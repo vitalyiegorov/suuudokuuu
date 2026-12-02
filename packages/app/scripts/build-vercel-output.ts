@@ -17,7 +17,7 @@ const landingExportEntryFile = join(landingExportDirectory, 'index.html');
 const vercelConfigFile = join(appDirectory, 'vercel.json');
 const buildOutputDirectory = join(appDirectory, '.vercel', 'output');
 const staticOutputDirectory = join(buildOutputDirectory, 'static');
-const functionsOutputDirectory = join(buildOutputDirectory, 'functions', 'api', 'beta');
+const functionsOutputDirectory = join(buildOutputDirectory, 'functions', 'api');
 
 const buildOutputApiVersion = 3;
 const jsonIndentation = 4;
@@ -134,17 +134,17 @@ const composeStaticOutput = () => {
     cpSync(landingExportDirectory, staticOutputDirectory, { recursive: true });
 };
 
-const createEndpointEntryContents = (endpointName: string) =>
+const createEndpointEntryContents = (endpointModule: string) =>
     [
-        `import endpoint from './vercel-functions/api/beta/${endpointName}.ts';`,
+        `import endpoint from ${JSON.stringify(endpointModule)};`,
         `import { createNodeHandler } from './vercel-functions/shared/create-node-handler.util.ts';`,
         ``,
         `export default createNodeHandler(endpoint);`,
         ``
     ].join('\n');
 
-const buildBetaFunction = async (endpointName: string) => {
-    const functionDirectory = join(functionsOutputDirectory, `${endpointName}.func`);
+const buildFunction = async (functionPath: string, endpointModule: string) => {
+    const functionDirectory = join(functionsOutputDirectory, `${functionPath}.func`);
 
     await build({
         bundle: true,
@@ -154,10 +154,10 @@ const buildBetaFunction = async (endpointName: string) => {
         platform: 'node',
         sourcemap: false,
         stdin: {
-            contents: createEndpointEntryContents(endpointName),
+            contents: createEndpointEntryContents(endpointModule),
             loader: 'ts',
             resolveDir: appDirectory,
-            sourcefile: `${endpointName}.entry.ts`
+            sourcefile: `${functionPath}.entry.ts`
         },
         target: 'node22'
     });
@@ -177,7 +177,10 @@ async function main(): Promise<void> {
 
     composeStaticOutput();
 
-    await Promise.all(betaEndpointNames.map(buildBetaFunction));
+    await Promise.all([
+        ...betaEndpointNames.map(name => buildFunction(`beta/${name}`, `./vercel-functions/api/beta/${name}.ts`)),
+        buildFunction('mcp', fileURLToPath(import.meta.resolve('@suuudokuuu/mcp')))
+    ]);
 
     assertStaticDestinationsExist(routes);
 
