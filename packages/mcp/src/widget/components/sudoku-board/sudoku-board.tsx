@@ -1,3 +1,4 @@
+import { useFieldSnapshot } from '@suuudokuuu/field-core/react';
 import { FieldGame } from '@suuudokuuu/field-dom';
 import { defaultSudokuConfig } from '@suuudokuuu/generator';
 import { useState } from 'react';
@@ -40,6 +41,8 @@ interface Props {
 
 export const SudokuBoard = ({ app, engine, givenCellKeys, playUrl }: Props) => {
     const [hasLinkFailed, setHasLinkFailed] = useState(false);
+    const { isWon } = useFieldSnapshot(engine);
+    const completionMessage = isWon ? 'Solved! Every row, column, and box is complete.' : '';
 
     const renderNarration = () => null;
 
@@ -57,6 +60,9 @@ export const SudokuBoard = ({ app, engine, givenCellKeys, playUrl }: Props) => {
     return (
         <>
             <FieldGame engine={engine} givenCellKeys={givenCellKeys} labels={labels} narrationRenderer={renderNarration} />
+            <p className="board-status" role="status">
+                {completionMessage}
+            </p>
             <footer>
                 <a href={playUrl} onClick={openInApp} rel="noreferrer" target="_blank">
                     Open in Suuudokuuu
