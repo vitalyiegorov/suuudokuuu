@@ -27,17 +27,16 @@ const record = Schema.decodeUnknownSync(Schema.Record(Schema.String, Schema.Unkn
 const requireType = <Value>(matches: (value: unknown) => value is Value, value: unknown): Value =>
     matches(value) ? value : assert.fail(`Unexpected MCP response: ${JSON.stringify(value).slice(0, 1000)}`);
 
-const rpc = (method: string, params: object = {}, headers?: HeadersInit) =>
+const rpc = (method: string, params: object = {}) =>
     Effect.promise(async () => {
-        const requestHeaders = new Headers(headers);
-        requestHeaders.set('Accept', 'application/json, text/event-stream');
-        requestHeaders.set('Content-Type', 'application/json');
-        requestHeaders.set('MCP-Protocol-Version', protocolVersion);
-
         const response = await fetch(
             new Request(endpoint, {
                 method: 'POST',
-                headers: requestHeaders,
+                headers: {
+                    Accept: 'application/json, text/event-stream',
+                    'Content-Type': 'application/json',
+                    'MCP-Protocol-Version': protocolVersion
+                },
                 body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params })
             })
         );
@@ -169,23 +168,51 @@ it.effect('reports unparseable, contradictory, and ambiguous grids', () =>
 it.effect('explains a logical move and respects the current grid', () =>
     Effect.gen(function* () {
         const result = yield* callTool('next_hint', { puzzle });
-        const complete = yield* callTool('next_hint', { puzzle, progress: solution });
+        const complete = yield* callTool('next_hint', { puzzle, progress: solution.match(/.{9}/gu)?.join('\n') });
         const changedClues = yield* callTool('next_hint', { puzzle, progress: `1${solution.slice(1)}` });
 
         assert.deepInclude(result.structuredContent, { technique: 'Naked Single', targets: [{ cell: 'r5c5', digit: 5 }] });
         assert.include(JSON.stringify(result.content), 'Place 5 at r5c5');
-        assert.deepEqual(complete.structuredContent, { explanation: 'The grid is complete.' });
+        assert.deepEqual(complete.structuredContent, { steps: [], explanation: 'The grid is complete.' });
         assert.isTrue(changedClues.isError);
     })
 );
 
-it.effect('returns a self-contained board and selects the resource domain per host', () =>
+it.effect('explains a placement reached through a candidate elimination', () =>
+    Effect.gen(function* () {
+        const eliminationPuzzle = '.3.1.......17..63.5..623..1...2...13..38.1..61..3.48..357986142894512367.1.437.8.';
+        const result = yield* callTool('next_hint', { puzzle: eliminationPuzzle });
+        const { technique, steps, targets } = result.structuredContent;
+
+        assert.deepEqual(steps, [
+            {
+                technique: 'Pointing Pair',
+                kind: 'elimination',
+                targets: [
+                    { cell: 'r1c1', digit: 2 },
+                    { cell: 'r1c3', digit: 2 }
+                ]
+            },
+            {
+                technique: 'Pointing Pair',
+                kind: 'elimination',
+                targets: [
+                    { cell: 'r1c7', digit: 4 },
+                    { cell: 'r3c7', digit: 4 }
+                ]
+            },
+            { technique: 'Hidden Single', kind: 'placement', targets: [{ cell: 'r3c2', digit: 4 }] }
+        ]);
+        assert.strictEqual(technique, 'Hidden Single');
+        assert.deepEqual(targets, [{ cell: 'r3c2', digit: 4 }]);
+        assert.include(JSON.stringify(result.content), 'Place 4 at r3c2 using Hidden Single');
+        assert.include(JSON.stringify(result.content), 'Pointing Pair rules out 4 at r1c7');
+    })
+);
+
+it.effect('returns a self-contained board with the resource metadata', () =>
     Effect.gen(function* () {
         const result = requireType(isSpecType.ReadResourceResult, yield* rpc('resources/read', { uri: boardUri }));
-        const claudeResult = requireType(
-            isSpecType.ReadResourceResult,
-            yield* rpc('resources/read', { uri: boardUri }, { 'User-Agent': 'Claude-User/1.0' })
-        );
         const resource = requireType(isSpecType.TextResourceContents, result.contents[0]);
 
         assert.strictEqual(resource.uri, boardUri);
@@ -193,13 +220,10 @@ it.effect('returns a self-contained board and selects the resource domain per ho
         assert.match(resource.text, /^<!doctype html>.*<style>[\s\S]+<script>[\s\S]+<\/script>/u);
         const { _meta: metadata } = resource;
         assert.deepEqual(metadata, {
-            ui: { domain: 'https://www.suuudokuuu.com', prefersBorder: true, csp: { connectDomains: [], resourceDomains: [] } },
+            ui: { prefersBorder: true, csp: { connectDomains: [], resourceDomains: [] } },
+            'openai/widgetDomain': 'https://www.suuudokuuu.com',
             'openai/widgetCSP': { redirect_domains: ['https://www.suuudokuuu.com'] }
         });
-
-        const [{ _meta: claudeMetadata }] = claudeResult.contents;
-        const { ui } = claudeMetadata ?? {};
-        assert.match(JSON.stringify(ui), /"[\da-f]{32}\.claudemcpcontent\.com"/u);
     })
 );
 

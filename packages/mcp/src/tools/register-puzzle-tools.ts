@@ -1,8 +1,6 @@
 import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
 import { DifficultyEnum } from '@suuudokuuu/generator';
-import { forgeDailyPuzzle, forgeSerializablePuzzle, getDailyDateString, getDailyDifficulty } from '@suuudokuuu/puzzle-forge';
-import * as Clock from 'effect/Clock';
-import * as Effect from 'effect/Effect';
+import { forgeSerializablePuzzle, getDailyDateString, getDailyDifficulty, getDailyPuzzleSeed } from '@suuudokuuu/puzzle-forge';
 import { z } from 'zod';
 
 import { isDefined } from '@rnw-community/shared';
@@ -71,25 +69,11 @@ export const registerPuzzleTools = (server: McpServer): void => {
             inputSchema: z.object({}),
             outputSchema: puzzleOutputSchema.extend({ date: z.iso.date() })
         },
-        () =>
-            Effect.runPromise(
-                Clock.currentTimeMillis.pipe(
-                    Effect.map(timestamp => {
-                        const date = getDailyDateString(timestamp);
-                        const { sudoku, rating, isRatingCeiling } = forgeDailyPuzzle(date);
+        () => {
+            const date = getDailyDateString(Date.now());
+            const difficulty = getDailyDifficulty(date);
 
-                        return buildPuzzleResult(
-                            {
-                                sudokuString: sudoku.toString(),
-                                solutionString: sudoku.FullField.flatMap(row => row.map(cell => cell.value)).join(''),
-                                rating,
-                                isRatingCeiling
-                            },
-                            getDailyDifficulty(date),
-                            date
-                        );
-                    })
-                )
-            )
+            return buildPuzzleResult(forgeSerializablePuzzle(difficulty, getDailyPuzzleSeed(date)), difficulty, date);
+        }
     );
 };

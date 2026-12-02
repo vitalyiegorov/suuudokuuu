@@ -2,7 +2,13 @@ import { parsePuzzleText } from '@suuudokuuu/encoder';
 import { Sudoku } from '@suuudokuuu/generator';
 import { BitmaskSolver } from '@suuudokuuu/solver-bitmask';
 import { GRID_CELL_COUNT, UNIQUENESS_COUNT_LIMIT, formatGridString, parseGridString } from '@suuudokuuu/solver-core';
-import { SolutionTechniqueEnum, TechniqueManager } from '@suuudokuuu/techniques';
+import {
+    CandidateContext,
+    SolutionTechniqueEnum,
+    TECHNIQUE_NAMES,
+    createTechniqueStrategies,
+    findProgressingStep
+} from '@suuudokuuu/techniques';
 
 import { isDefined } from '@rnw-community/shared';
 
@@ -12,49 +18,77 @@ import type { CallToolResult } from '@modelcontextprotocol/server';
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { TechniqueResultInterface } from '@suuudokuuu/techniques';
 
+const MAX_EXPLAINED_ELIMINATIONS = 3;
 const formatCell = ({ x, y }: Pick<CellInterface, 'x' | 'y'>): string => `r${y + 1}c${x + 1}`;
 
-const formatTechnique = (technique: SolutionTechniqueEnum): string =>
-    SolutionTechniqueEnum[technique]
-        .replaceAll(/([a-z])([A-Z])/gu, '$1 $2')
-        .replaceAll(/([A-Z])([A-Z][a-z])/gu, '$1 $2')
-        .replaceAll(/\b([A-Z]+) (Wing|Chain)\b/gu, '$1-$2')
-        .replace('ALSXZ', 'ALS-XZ')
-        .replace('Sue De Coq', 'Sue de Coq');
-
-const explainHint = ({ cell, eliminations, kind, reasonCells, technique, value }: TechniqueResultInterface): CallToolResult => {
-    const techniqueName = formatTechnique(technique);
-    const targets = (kind === 'placement' ? [{ cell, value }] : eliminations).map(target => ({
-        cell: formatCell(target.cell),
-        digit: target.value
-    }));
-    const pattern = reasonCells.map(formatCell).join(', ');
-    const action = targets.map(target => `${target.digit} from ${target.cell}`).join(', ');
-    const placement = `Place ${value} at ${formatCell(cell)}.`;
-    let explanation = `${techniqueName} in ${pattern} rules out ${action}.`;
+const explainPlacement = ({ cell, reasonCells, technique, value }: TechniqueResultInterface): string => {
+    const placement = `Place ${value} at ${formatCell(cell)} using ${TECHNIQUE_NAMES[technique]}.`;
 
     if (technique === SolutionTechniqueEnum.FullHouse) {
-        explanation = `${placement} It fills the only empty cell in its row, column, or box.`;
-    } else if (technique === SolutionTechniqueEnum.NakedSingle) {
-        explanation = `${placement} Every other digit already appears in its row, column, or box.`;
-    } else if (technique === SolutionTechniqueEnum.HiddenSingle) {
-        explanation = `${placement} It is the only cell that can hold ${value} in one of its units.`;
-    } else if (kind === 'placement') {
-        explanation = `${placement} The ${techniqueName} pattern at ${pattern} forces this digit.`;
+        return `${placement} It fills the only empty cell in its row, column, or box.`;
+    }
+    if (technique === SolutionTechniqueEnum.NakedSingle) {
+        return `${placement} It is the only remaining candidate in that cell.`;
+    }
+    if (technique === SolutionTechniqueEnum.HiddenSingle) {
+        return `${placement} It is the only cell that can hold ${value} in one of its units.`;
     }
 
-    return { structuredContent: { technique: techniqueName, targets, explanation }, content: [toolText(explanation)] };
+    return `${placement} The pattern at ${reasonCells.map(formatCell).join(', ')} forces this digit.`;
+};
+
+const explainHint = (
+    eliminations: readonly TechniqueResultInterface[],
+    placement: TechniqueResultInterface | null,
+    isComplete: boolean
+): CallToolResult => {
+    const steps = eliminations.map(({ eliminations: removedCandidates, technique }) => ({
+        technique: TECHNIQUE_NAMES[technique],
+        kind: 'elimination',
+        targets: removedCandidates.map(target => ({
+            cell: formatCell(target.cell),
+            digit: target.value
+        }))
+    }));
+    const explanationLines = steps
+        .slice(0, MAX_EXPLAINED_ELIMINATIONS)
+        .map(
+            ({ technique, targets }) => `${technique} rules out ${targets.map(target => `${target.digit} at ${target.cell}`).join(', ')}.`
+        );
+    const omitted = steps.length - explanationLines.length;
+
+    if (omitted > 0) {
+        explanationLines.push(`Additional elimination steps: ${omitted}.`);
+    }
+
+    if (placement?.kind !== 'placement') {
+        const status = isComplete ? 'The grid is complete.' : 'No supported logical technique found a placement in this grid.';
+        const explanation = [status, ...explanationLines].join('\n');
+
+        return { structuredContent: { steps, explanation }, content: [toolText(explanation)] };
+    }
+
+    const hint = {
+        technique: TECHNIQUE_NAMES[placement.technique],
+        targets: [{ cell: formatCell(placement.cell), digit: placement.value }]
+    };
+    const explanation = [explainPlacement(placement), ...explanationLines].join('\n');
+
+    return {
+        structuredContent: { ...hint, steps: [...steps, { ...hint, kind: placement.kind }], explanation },
+        content: [toolText(explanation)]
+    };
 };
 
 export const nextHint = (text: string, progress?: string): CallToolResult => {
     const puzzle = parsePuzzleText(text);
-    const current = progress?.replaceAll('0', '.') ?? puzzle;
-
-    if (!isDefined(puzzle) || !isDefined(current)) {
+    if (!isDefined(puzzle)) {
         return toolError(`Paste a Sudoku grid with ${GRID_CELL_COUNT} cells. Use 0 or a dot for empty cells.`);
     }
 
-    if (current.length !== GRID_CELL_COUNT || /[^1-9.]/u.test(current)) {
+    const current = isDefined(progress) ? parsePuzzleText(progress) : puzzle;
+
+    if (!isDefined(current)) {
         return toolError(`Progress must contain ${GRID_CELL_COUNT} digits or dots, with 0 or a dot for empty cells.`);
     }
 
@@ -75,13 +109,16 @@ export const nextHint = (text: string, progress?: string): CallToolResult => {
         return toolError('The solver could not verify the grid. Check your entries and retry.');
     }
 
-    const step = new TechniqueManager(Sudoku.fromPuzzleAndSolution(current, formatGridString(solution))).findNextStep();
+    const strategies = createTechniqueStrategies();
+    const deductions: TechniqueResultInterface[] = [];
+    let context = CandidateContext.fromSudoku(Sudoku.fromPuzzleAndSolution(current, formatGridString(solution)));
+    let step = findProgressingStep(context, strategies);
 
-    if (!isDefined(step) || step.technique === SolutionTechniqueEnum.Guess) {
-        const explanation = isDefined(step) ? 'No supported logical technique found a move in this grid.' : 'The grid is complete.';
-
-        return { structuredContent: { explanation }, content: [toolText(explanation)] };
+    while (step?.kind === 'elimination') {
+        deductions.push(step);
+        context = context.withEliminations(step.eliminations);
+        step = findProgressingStep(context, strategies);
     }
 
-    return explainHint(step);
+    return explainHint(deductions, step, context.isSolved());
 };

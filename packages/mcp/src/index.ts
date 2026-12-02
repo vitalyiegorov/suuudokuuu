@@ -7,11 +7,11 @@ const CORS_HEADERS = {
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': '*',
     'Access-Control-Expose-Headers': 'MCP-Protocol-Version',
-    Vary: 'Origin, User-Agent'
+    Vary: 'Origin'
 };
 
 const handlePost = async (request: Request): Promise<Response> => {
-    const server = createServer(request);
+    const server = createServer();
     const transport = new WebStandardStreamableHTTPServerTransport({ enableJsonResponse: true });
 
     try {
