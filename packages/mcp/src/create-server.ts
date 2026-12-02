@@ -9,7 +9,9 @@ import { nextHint } from './tools/next-hint.js';
 import { registerPuzzleTools } from './tools/register-puzzle-tools.js';
 import { solveSudoku } from './tools/solve-sudoku.js';
 
-const puzzleInput = z.string().describe('Sudoku grid with digits for clues and zeros or dots for blanks.');
+const GRID_TEXT_MAX_LENGTH = 2000;
+const gridText = z.string().max(GRID_TEXT_MAX_LENGTH);
+const puzzleInput = gridText.describe('Sudoku grid with digits for clues and zeros or dots for blanks.');
 const hintTargets = z.array(z.object({ cell: z.string(), digit: z.number().int() }));
 
 export const createServer = (): McpServer => {
@@ -47,7 +49,7 @@ export const createServer = (): McpServer => {
             annotations: READ_ONLY_ANNOTATIONS,
             inputSchema: z.object({
                 puzzle: puzzleInput,
-                progress: z.string().describe('Current 81-cell grid, including all original clues.').optional()
+                progress: gridText.describe('Current 81-cell grid, including all original clues.').optional()
             }),
             outputSchema: z.object({
                 technique: z.string().optional(),

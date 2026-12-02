@@ -1,6 +1,6 @@
 {
     "name": "@suuudokuuu/mcp",
-    "version": "0.1.0",
+    "version": "2.44.15",
     "private": true,
     "files": [
         "dist/**/*"

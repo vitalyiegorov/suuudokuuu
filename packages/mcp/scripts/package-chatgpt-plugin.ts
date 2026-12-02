@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+import packageJson from '../package.json' with { type: 'json' };
 import pluginJson from '../store/chatgpt/plugin.json' with { type: 'json' };
 
 const LONG_DESCRIPTION_LIMIT = 4000;
@@ -19,6 +20,9 @@ const textLimits: readonly (readonly [string, string, number])[] = [
     ...listing.defaultPrompt.map((prompt): readonly [string, string, number] => ['defaultPrompt', prompt, DEFAULT_PROMPT_LIMIT])
 ];
 const problems = [
+    ...(pluginJson.version === packageJson.version
+        ? []
+        : [`plugin.json version ${pluginJson.version} differs from package.json ${packageJson.version}`]),
     ...textLimits.filter(([, text, limit]) => text.length > limit).map(([field, , limit]) => `${field} is longer than ${limit}`),
     ...[listing.logo, listing.composerIcon]
         .filter(assetPath => !existsSync(new URL(assetPath, `file://${pluginDirectory}`)))

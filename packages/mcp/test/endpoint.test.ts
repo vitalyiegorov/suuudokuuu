@@ -157,11 +157,13 @@ it.effect('reports unparseable, contradictory, and ambiguous grids', () =>
         const unparseable = yield* callTool('solve_sudoku', { puzzle: '75 cells' });
         const contradiction = yield* callTool('solve_sudoku', { puzzle: `55${puzzle.slice(2)}` });
         const ambiguous = yield* callTool('solve_sudoku', { puzzle: '.'.repeat(GRID_CELL_COUNT) });
+        const oversized = yield* callTool('solve_sudoku', { puzzle: `${' '.repeat(GRID_CELL_COUNT * GRID_CELL_COUNT)}${puzzle}` });
 
         assert.isTrue(unparseable.isError);
         assert.include(JSON.stringify(unparseable.content), '81 cells');
         assert.deepEqual(contradiction.structuredContent, { isValid: false, hasUniqueSolution: false });
         assert.deepEqual(ambiguous.structuredContent, { isValid: true, hasUniqueSolution: false });
+        assert.isTrue(oversized.isError);
     })
 );
 

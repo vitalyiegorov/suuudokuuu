@@ -1,7 +1,7 @@
 {
     "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
     "name": "suuudokuuu",
-    "version": "1.0.0",
+    "version": "2.44.15",
     "description": "Play and solve Sudoku in chat: new puzzles at seven difficulty levels, the daily puzzle, grid checking and solving, and logical hints.",
     "author": {
         "name": "Vitalii Yehorov",

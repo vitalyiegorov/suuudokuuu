@@ -5,7 +5,9 @@ import { GRID_CELL_COUNT, UNIQUENESS_COUNT_LIMIT, formatGridString, parseGridStr
 
 import { isDefined } from '@rnw-community/shared';
 
-import { sharedPuzzleUrl, toolError, toolText } from './tool-result.js';
+import { sharedPuzzleUrl } from '../utils/shared-puzzle-url.util.js';
+import { toolError } from '../utils/tool-error.util.js';
+import { toolText } from '../utils/tool-text.util.js';
 
 import type { CallToolResult } from '@modelcontextprotocol/server';
 

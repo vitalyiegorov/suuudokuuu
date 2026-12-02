@@ -6,8 +6,8 @@ import { z } from 'zod';
 import { isDefined } from '@rnw-community/shared';
 
 import { BOARD_URI, READ_ONLY_ANNOTATIONS } from '../constants/protocol.constant.js';
-
-import { sharedPuzzleUrl, toolText } from './tool-result.js';
+import { sharedPuzzleUrl } from '../utils/shared-puzzle-url.util.js';
+import { toolText } from '../utils/tool-text.util.js';
 
 import type { McpServer } from '@modelcontextprotocol/server';
 import type { SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';
