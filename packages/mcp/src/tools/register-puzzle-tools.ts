@@ -36,7 +36,9 @@ const buildPuzzleResult = (
         isRatingCeiling,
         difficulty: Object.values(DifficultyEnum).indexOf(difficulty)
     });
-    const text = isDefined(date) ? `Here is the ${difficulty} daily Sudoku for ${date} (UTC).` : `Here is a ${difficulty} Sudoku puzzle.`;
+    const text = isDefined(date)
+        ? `Here is the ${difficulty} daily Sudoku for ${date} (UTC).`
+        : `Here is a new Sudoku puzzle at ${difficulty} difficulty.`;
 
     return {
         structuredContent: { difficulty, puzzle: sudokuString, rating, playUrl, ...(isDefined(date) && { date }) },

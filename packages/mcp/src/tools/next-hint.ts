@@ -63,7 +63,9 @@ const explainHint = (
     }
 
     if (placement?.kind !== 'placement') {
-        const status = isComplete ? 'The grid is complete.' : 'No supported logical technique found a placement in this grid.';
+        const status = isComplete
+            ? 'The grid is complete.'
+            : 'No supported logical technique found a placement in this grid. Use solve_sudoku to see the solution.';
         const explanation = [status, ...explanationLines].join('\n');
 
         return { structuredContent: { steps, explanation }, content: [toolText(explanation)] };
