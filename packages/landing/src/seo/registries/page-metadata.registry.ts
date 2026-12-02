@@ -36,6 +36,7 @@ import { privacyPolicyPageMetadata } from '../../app/(en)/privacy-policy/metadat
 import { relaxingSudokuPageMetadata } from '../../app/(en)/relaxing-sudoku/metadata';
 import { solverPageMetadata } from '../../app/(en)/solver/metadata';
 import { sudokuForSeniorsPageMetadata } from '../../app/(en)/sudoku-for-seniors/metadata';
+import { sudokuInChatGptAndClaudePageMetadata } from '../../app/(en)/sudoku-in-chatgpt-and-claude/metadata';
 import { sudokuKeyboardShortcutsPageMetadata } from '../../app/(en)/sudoku-keyboard-shortcuts/metadata';
 import { sudokuScannerPageMetadata } from '../../app/(en)/sudoku-scanner/metadata';
 import { sudokuTipsPageMetadata } from '../../app/(en)/sudoku-tips/metadata';
@@ -176,6 +177,7 @@ export const PAGE_METADATA_REGISTRY: readonly PageMetadataInterface[] = [
     sudokuKeyboardShortcutsPageMetadata,
     challengeAFriendPageMetadata,
     sudokuScannerPageMetadata,
+    sudokuInChatGptAndClaudePageMetadata,
     trackYourProgressPageMetadata,
     aboutPageMetadata
 ];
