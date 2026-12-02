@@ -3,10 +3,10 @@ import { ratePuzzle } from '@suuudokuuu/rating';
 import { BitmaskSolver } from '@suuudokuuu/solver-bitmask';
 import { UNIQUENESS_COUNT_LIMIT, formatGridString, parseGridString } from '@suuudokuuu/solver-core';
 import { DLXSolver } from '@suuudokuuu/solver-dlx';
+import { TECHNIQUE_NAMES } from '@suuudokuuu/techniques';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { TECHNIQUE_NAMES } from '../../techniques/constants/technique-name.constant';
 import { TECHNIQUE_PAGE_PATHS } from '../../techniques/constants/technique-page-path.constant';
 import { SolvePathBuilder } from '../classes/solve-path-builder';
 import { ENTRY_BLANK_CHARACTER, ENTRY_GRID_BLANK_CHARACTER, ENTRY_GRID_SIZE } from '../constants/puzzle-entry.constant';

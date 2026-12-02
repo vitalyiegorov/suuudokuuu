@@ -1,0 +1,64 @@
+:root {
+    color-scheme: light dark;
+    font-family: system-ui, sans-serif;
+    --field-cell-size: min(calc((100vw - 26px) / 9), 2.8rem);
+    --field-button-padding: 0.4rem 0.2rem;
+    --field-border-color: light-dark(#c3cdd9, #454b53);
+    --field-border-strong-color: light-dark(#344256, #d9e3ef);
+    --field-surface-color: light-dark(#fff, #20252d);
+    --field-cell-given-color: light-dark(#192536, #f3f6fa);
+    --field-cell-given-background-color: light-dark(#eef2f8, #292f38);
+    --field-cell-color: light-dark(#1857a0, #8bc1ff);
+    --field-cell-wrong-color: light-dark(#a22132, #ff8088);
+    --field-candidate-color: light-dark(#566171, #c0cad6);
+    --field-button-color: light-dark(#192536, #f3f6fa);
+    --field-button-background-color: light-dark(#eef2f8, #323945);
+    --field-muted-color: light-dark(#566171, #c0cad6);
+}
+
+:root[data-theme='light'] {
+    color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    padding: 0.75rem;
+    color: CanvasText;
+}
+
+@media (max-width: 400px) {
+    :root {
+        --field-cell-size: calc((100vw - 10px) / 9);
+        --field-gap: 0.375rem;
+    }
+
+    body {
+        padding: 0.25rem;
+    }
+}
+
+.board-status {
+    min-height: 1.25em;
+    margin: 0.5rem 0 0;
+    font-weight: 600;
+    color: var(--field-cell-color);
+}
+
+#board {
+    text-align: center;
+}
+
+footer {
+    margin-top: 0.75rem;
+}
+
+footer a {
+    display: inline-block;
+    padding: 0.35rem 0.5rem;
+    color: var(--field-cell-color);
+    text-underline-offset: 0.2em;
+}

@@ -1,0 +1,53 @@
+{
+    "name": "@suuudokuuu/mcp",
+    "version": "2.44.15",
+    "private": true,
+    "files": [
+        "dist/**/*"
+    ],
+    "type": "module",
+    "sideEffects": false,
+    "main": "dist/esm/index.js",
+    "module": "dist/esm/index.js",
+    "types": "dist/esm/index.d.ts",
+    "exports": {
+        ".": {
+            "import": "./dist/esm/index.js",
+            "types": "./dist/esm/index.d.ts"
+        }
+    },
+    "scripts": {
+        "build": "node scripts/build-widget.ts && tsrs --pretty -p tsconfig.build-esm.json && find ./dist -name '*.tsbuildinfo' -delete",
+        "ts": "tsrs -p . && tsrs -p tsconfig.test.json",
+        "store:chatgpt": "node scripts/package-chatgpt-plugin.ts",
+        "test": "vitest run",
+        "test:coverage": "vitest run --coverage"
+    },
+    "dependencies": {
+        "@modelcontextprotocol/ext-apps": "2.0.4",
+        "@modelcontextprotocol/server": "2.4.0",
+        "@rnw-community/shared": "2.29.0",
+        "@suuudokuuu/encoder": "workspace:*",
+        "@suuudokuuu/field-core": "workspace:*",
+        "@suuudokuuu/field-dom": "workspace:*",
+        "@suuudokuuu/generator": "workspace:*",
+        "@suuudokuuu/puzzle-forge": "workspace:*",
+        "@suuudokuuu/rating": "workspace:*",
+        "@suuudokuuu/solver-bitmask": "workspace:*",
+        "@suuudokuuu/solver-core": "workspace:*",
+        "@suuudokuuu/techniques": "workspace:*",
+        "effect": "4.1.2",
+        "react": "19.3.0",
+        "react-dom": "19.3.0",
+        "zod": "4.6.7"
+    },
+    "devDependencies": {
+        "@effect/vitest": "4.1.2",
+        "@suuudokuuu/test-kit": "workspace:*",
+        "@types/react": "19.3.0",
+        "@types/react-dom": "19.3.0",
+        "@vitest/coverage-v8": "5.1.0",
+        "esbuild": "0.28.2",
+        "vitest": "5.1.0"
+    }
+}

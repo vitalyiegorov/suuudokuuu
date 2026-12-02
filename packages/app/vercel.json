@@ -11,6 +11,10 @@
             }
         },
         {
+            "src": "^/mcp/?$",
+            "dest": "/api/mcp"
+        },
+        {
             "src": "^/(.+)/$",
             "status": 308,
             "headers": {

@@ -226,8 +226,8 @@ The import sheet offers native document scanning, web camera capture, Photos on 
 
 ## Vercel Web Deploy
 
-1. `vercel-functions/api/beta/*.ts` are web-standard `{ fetch }` endpoints; `vercel-functions/shared/create-node-handler.util.ts` bridges them to the Node `(request, response)` signature the Vercel Node launcher calls.
-2. `scripts/build-vercel-output.ts` (`pnpm build:vercel`) emits a Build Output API v3 tree in `.vercel/output`: `static/` composed from the Expo web export and the `@suuudokuuu/landing` static export, one esbuild bundle per endpoint in `functions/api/beta/<name>.func`, and `config.json`. It needs both `dist/index.html` (`pnpm export:web`) and `packages/landing/out/index.html` (`pnpm turbo run build --filter=@suuudokuuu/landing`).
+1. `vercel-functions/api/beta/*.ts` and `@suuudokuuu/mcp` expose web-standard `{ fetch }` endpoints. `vercel-functions/shared/create-node-handler.util.ts` adapts them to the Vercel launcher’s Node `(request, response)` signature.
+2. `scripts/build-vercel-output.ts` (`pnpm build:vercel`) emits a Build Output API v3 tree in `.vercel/output`: `static/` composed from the Expo web export and the `@suuudokuuu/landing` static export, esbuild bundles for `functions/api/beta/<name>.func` and `functions/api/mcp.func`, and `config.json`. It needs both `dist/index.html` (`pnpm export:web`) and `packages/landing/out/index.html` (`pnpm turbo run build --filter=@suuudokuuu/landing`).
 3. `vercel.json` stays the single source of truth for routes; the build script reads them from it.
 4. CI deploys the prebuilt tree with `vercel deploy --prebuilt` from `packages/app`, so the functions are never installed or compiled on Vercel.
 

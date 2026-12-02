@@ -10,3 +10,4 @@ export { applyCellEventsToField, removeCellEventsFromField } from './@generic/ut
 
 export { GameStateSerializer } from './game-state-serializer/classes/game-state-serializer';
 export { parsePuzzleText } from './puzzle-text-parser/utils/parse-puzzle-text.util';
+export { encodeSharedPuzzle } from './@generic/utils/encode-shared-puzzle.util';

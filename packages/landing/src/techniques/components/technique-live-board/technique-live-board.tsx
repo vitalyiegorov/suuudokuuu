@@ -6,7 +6,7 @@ import { FieldEngine, findStepScript } from '@suuudokuuu/field-core';
 import { useFieldSnapshot } from '@suuudokuuu/field-core/react';
 import { FieldGame, getGivenCellKeys } from '@suuudokuuu/field-dom';
 import { DifficultyEnum } from '@suuudokuuu/generator';
-import { createTechniqueStrategies } from '@suuudokuuu/techniques';
+import { TECHNIQUE_NAMES, createTechniqueStrategies } from '@suuudokuuu/techniques';
 import { track } from '@vercel/analytics';
 import { useState } from 'react';
 
@@ -14,7 +14,6 @@ import { isDefined } from '@rnw-community/shared';
 
 import { CLIENT_MESSAGES } from '../../../i18n/constants/client-messages.constant';
 import { SITE_PLAY_URL } from '../../../seo/constants/site.constant';
-import { TECHNIQUE_NAMES } from '../../constants/technique-name.constant';
 import { buildFieldLabels } from '../../utils/build-field-labels.util';
 import { renderTechniqueNarration } from '../../utils/render-technique-narration.util';
 

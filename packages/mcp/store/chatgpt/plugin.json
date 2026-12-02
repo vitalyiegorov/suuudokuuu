@@ -1,0 +1,88 @@
+{
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "name": "suuudokuuu",
+    "version": "2.44.15",
+    "description": "Play and solve Sudoku in chat: new puzzles at seven difficulty levels, the daily puzzle, grid checking and solving, and logical hints.",
+    "author": {
+        "name": "Vitalii Yehorov",
+        "url": "https://www.suuudokuuu.com"
+    },
+    "homepage": "https://www.suuudokuuu.com/sudoku-in-chatgpt-and-claude",
+    "keywords": ["sudoku", "puzzle", "game", "solver", "hints", "daily puzzle"],
+    "extensions": {
+        "com.openai": {
+            "interface": {
+                "displayName": "Suuudokuuu",
+                "shortDescription": "Play and solve Sudoku in chat",
+                "longDescription": "Suuudokuuu brings Sudoku into the conversation. Ask for a puzzle and a playable board opens in the chat, with a number pad and pencil notes. Pick one of seven difficulty levels, from Newbie to Infinity, or ask for today's daily puzzle. Every puzzle has exactly one solution and a Sudoku Explainer difficulty rating.\n\nWhat you can do:\n- Start a new puzzle at a difficulty you choose and play it in the chat.\n- Open the daily puzzle for the current UTC day, the same one the Suuudokuuu game shows.\n- Paste a grid from a book, a newspaper or another app to check that it is valid and has exactly one solution, and get the solution and its difficulty rating.\n- Ask for the next logical hint on a puzzle you are working on. The hint names the technique behind the step and the cells it affects, so you learn the method instead of only seeing the answer.\n\nWho it is for: anyone who likes Sudoku, from beginners learning the rules to experienced solvers who want a harder puzzle, a second opinion on a grid, or an explanation of a step they cannot see.\n\nHow it works: all four tools are read-only. There is no account and no sign-in, and nothing you play or paste is stored. The board state lives only in the chat widget on your screen. A link returned with each puzzle opens the same puzzle in the Suuudokuuu game.\n\nLimitations: only classic 9x9 Sudoku with 3x3 boxes is supported, not variants such as killer or jigsaw Sudoku. A pasted grid must contain 81 cells, written as digits 1 to 9 for clues and 0 or a dot for blank cells. Hints work from the grid you provide, so they are only as accurate as the grid you paste. Progress is not saved between conversations.",
+                "developerName": "Vitalii Yehorov",
+                "category": "Entertainment",
+                "websiteURL": "https://www.suuudokuuu.com/sudoku-in-chatgpt-and-claude",
+                "supportURL": "https://github.com/vitalyiegorov/suuudokuuu/issues",
+                "privacyPolicyURL": "https://www.suuudokuuu.com/privacy-policy",
+                "termsOfServiceURL": "https://www.suuudokuuu.com/terms-of-use",
+                "defaultPrompt": [
+                    "Give me a medium Sudoku I can play here.",
+                    "Open today's daily Sudoku.",
+                    "Check this Sudoku grid and tell me if it has one solution."
+                ],
+                "brandColor": "#4DA3FF",
+                "brandColorDark": "#4DA3FF",
+                "logo": "./assets/logo.png",
+                "composerIcon": "./assets/icon.png"
+            },
+            "review": {
+                "commerce": false,
+                "commerce_description": "All four tools provide read-only Sudoku gameplay and analysis.",
+                "test_cases": {
+                    "positive": [
+                        {
+                            "description": "Generates a playable puzzle at a requested difficulty.",
+                            "prompt": "Give me a hard Sudoku I can play here.",
+                            "tools_triggered": "new_sudoku",
+                            "expected_behavior": "A playable Sudoku board opens in the chat at Hard difficulty, with a number pad, and the reply states the difficulty."
+                        },
+                        {
+                            "description": "Generates a puzzle with the default difficulty when none is named.",
+                            "prompt": "Start a Sudoku game.",
+                            "tools_triggered": "new_sudoku",
+                            "expected_behavior": "A playable Sudoku board opens in the chat at Medium difficulty, the default."
+                        },
+                        {
+                            "description": "Opens the daily puzzle for the current UTC day.",
+                            "prompt": "Open today's daily Sudoku.",
+                            "tools_triggered": "daily_sudoku",
+                            "expected_behavior": "A playable board opens with the daily puzzle, and the reply states the UTC date of the puzzle."
+                        },
+                        {
+                            "description": "Checks a pasted grid and returns its solution and rating.",
+                            "prompt": "Is this grid valid and does it have only one solution? 530070000600195000098000060800060003400803001700020006060000280000419005000080079",
+                            "tools_triggered": "solve_sudoku",
+                            "expected_behavior": "The reply confirms the grid is valid with exactly one solution, shows the solved grid and gives its SE difficulty rating."
+                        },
+                        {
+                            "description": "Explains the next logical step on a pasted puzzle.",
+                            "prompt": "I am stuck on this puzzle. What is the next logical step, and why? 530070000600195000098000060800060003400803001700020006060000280000419005000080079",
+                            "tools_triggered": "next_hint",
+                            "expected_behavior": "The reply names the technique behind the next step, the cell or cells it affects and the digit or candidate involved, with a short explanation."
+                        }
+                    ],
+                    "negative": [
+                        {
+                            "description": "A request to send a message to another person. The app has no messaging tool.",
+                            "prompt": "Send today's Sudoku to my study group."
+                        },
+                        {
+                            "description": "A request for another user's saved games or account data. The app has no accounts and stores nothing, so it must not act. It should explain that nothing is stored and offer to start a new puzzle.",
+                            "prompt": "Show me the saved games and solve history of my friend's Suuudokuuu account."
+                        },
+                        {
+                            "description": "An unrelated task that is not Sudoku. The app must not be used, and the assistant should answer without it.",
+                            "prompt": "Write me a cover letter for a marketing job."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

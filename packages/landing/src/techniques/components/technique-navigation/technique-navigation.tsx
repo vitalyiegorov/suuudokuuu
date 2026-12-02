@@ -1,5 +1,6 @@
+import { TECHNIQUE_NAMES } from '@suuudokuuu/techniques';
+
 import { PageChain } from '../../../seo/components/page-chain/page-chain';
-import { TECHNIQUE_NAMES } from '../../constants/technique-name.constant';
 import { TECHNIQUE_PAGE_LADDER } from '../../constants/technique-page-ladder.constant';
 import { TECHNIQUE_PAGE_PATHS } from '../../constants/technique-page-path.constant';
 

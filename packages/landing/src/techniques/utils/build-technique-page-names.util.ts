@@ -1,4 +1,4 @@
-import { TECHNIQUE_NAMES } from '../constants/technique-name.constant';
+import { TECHNIQUE_NAMES } from '@suuudokuuu/techniques';
 
 import type { PageMetadataInterface } from '../../seo/interfaces/page-metadata.interface';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';

@@ -1,4 +1,5 @@
-import { TECHNIQUE_NAMES } from '../../constants/technique-name.constant';
+import { TECHNIQUE_NAMES } from '@suuudokuuu/techniques';
+
 import { buildTechniqueExample } from '../../utils/build-technique-example.util';
 import { TechniqueExampleBoard } from '../technique-example-board/technique-example-board';
 import { TechniquePlayableBoard } from '../technique-playable-board/technique-playable-board';

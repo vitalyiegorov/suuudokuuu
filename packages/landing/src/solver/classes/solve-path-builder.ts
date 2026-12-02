@@ -1,11 +1,10 @@
 import { findRevealStepScript, getCellKey, techniqueResultToStepScript } from '@suuudokuuu/field-core';
 import { Sudoku } from '@suuudokuuu/generator';
 import { seTechniqueOrder } from '@suuudokuuu/rating';
-import { CandidateContext, TechniqueManager } from '@suuudokuuu/techniques';
+import { TECHNIQUE_NAMES, CandidateContext, TechniqueManager } from '@suuudokuuu/techniques';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { TECHNIQUE_NAMES } from '../../techniques/constants/technique-name.constant';
 import { TECHNIQUE_PAGE_PATHS } from '../../techniques/constants/technique-page-path.constant';
 import { renderTechniqueNarration } from '../../techniques/utils/render-technique-narration.util';
 
