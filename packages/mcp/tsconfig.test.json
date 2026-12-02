@@ -1,0 +1,9 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.test.json",
+        "declaration": false,
+        "declarationMap": false
+    },
+    "include": ["test", "vitest.config.mts"]
+}

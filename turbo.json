@@ -35,6 +35,22 @@
         "test:coverage": {
             "dependsOn": ["transit", "^build"],
             "outputs": ["coverage/**"]
+        },
+        "@suuudokuuu/mcp#build": {
+            "dependsOn": ["^build"],
+            "outputs": ["dist/**", "src/generated/**"],
+            "inputs": ["$TURBO_DEFAULT$", "!test/**", "!coverage/**", "!vitest.config.mts", "!tsconfig.test.json"]
+        },
+        "@suuudokuuu/mcp#ts": {
+            "dependsOn": ["transit", "build"],
+            "outputs": ["node_modules/.cache/tsbuildinfo*.json", "**/node_modules/.cache/tsbuildinfo*.json"]
+        },
+        "@suuudokuuu/mcp#test": {
+            "dependsOn": ["transit", "build"]
+        },
+        "@suuudokuuu/mcp#test:coverage": {
+            "dependsOn": ["transit", "build"],
+            "outputs": ["coverage/**"]
         }
     }
 }
