@@ -1,6 +1,6 @@
+import { TECHNIQUE_NAMES } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { TECHNIQUE_NAMES } from '../../constants/technique-name.constant';
 import { TECHNIQUE_PAGE_PATHS } from '../../constants/technique-page-path.constant';
 
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';

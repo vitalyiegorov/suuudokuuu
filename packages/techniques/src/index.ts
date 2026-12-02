@@ -17,3 +17,5 @@ export { CandidateContext } from './@generic/classes/candidate-context/candidate
 export { TechniqueManager } from './@generic/classes/technique-manager/technique-manager';
 export { createTechniqueStrategies } from './@generic/utils/create-technique-strategies.util';
 export { findPlacementChain } from './@generic/utils/find-placement-chain.util';
+export { TECHNIQUE_NAMES } from './@generic/constants/technique-name.constant';
+export { findProgressingStep } from './@generic/utils/find-progressing-step.util';

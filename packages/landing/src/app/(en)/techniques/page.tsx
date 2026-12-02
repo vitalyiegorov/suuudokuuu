@@ -1,4 +1,4 @@
-import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+import { TECHNIQUE_NAMES, SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
 import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
@@ -12,7 +12,6 @@ import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../techniques/components/technique-link/technique-link';
 import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary';
-import { TECHNIQUE_NAMES } from '../../../techniques/constants/technique-name.constant';
 import { TECHNIQUE_PAGE_LADDER } from '../../../techniques/constants/technique-page-ladder.constant';
 import { TECHNIQUE_PAGE_PATHS } from '../../../techniques/constants/technique-page-path.constant';
 import { homePageMetadata } from '../metadata';

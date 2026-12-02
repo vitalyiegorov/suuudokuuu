@@ -1,9 +1,7 @@
 import { StepScriptStepKindEnum } from '@suuudokuuu/field-core';
-import { ChainLinkEnum, ForcingOutcomeKindEnum, SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+import { TECHNIQUE_NAMES, ChainLinkEnum, ForcingOutcomeKindEnum, SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 import { isDefined } from '@rnw-community/shared';
-
-import { TECHNIQUE_NAMES } from '../constants/technique-name.constant';
 
 import { formatCellLabel } from './format-cell-label.util';
 

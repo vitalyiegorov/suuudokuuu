@@ -1,18 +1,18 @@
 'use client';
 
-import '@suuudokuuu/field-dom/styles.css';
 import { setupI18n } from '@lingui/core';
+import '@suuudokuuu/field-dom/styles.css';
 import { FieldEngine, HintLevelEnum, HintRegionKindEnum, buildStepScriptState, findHintStepScript } from '@suuudokuuu/field-core';
 import { useFieldSnapshot } from '@suuudokuuu/field-core/react';
 import { FieldBoard, getGivenCellKeys } from '@suuudokuuu/field-dom';
 import { DifficultyEnum } from '@suuudokuuu/generator';
+import { TECHNIQUE_NAMES } from '@suuudokuuu/techniques';
 import { useState } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
 import { CLIENT_MESSAGES } from '../../../i18n/constants/client-messages.constant';
 import { SITE_PLAY_URL } from '../../../seo/constants/site.constant';
-import { TECHNIQUE_NAMES } from '../../../techniques/constants/technique-name.constant';
 import { buildFieldLabels } from '../../../techniques/utils/build-field-labels.util';
 import { formatCellLabel } from '../../../techniques/utils/format-cell-label.util';
 import { renderTechniqueNarration } from '../../../techniques/utils/render-technique-narration.util';

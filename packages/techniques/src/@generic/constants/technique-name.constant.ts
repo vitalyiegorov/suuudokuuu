@@ -1,6 +1,6 @@
-import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+import { SolutionTechniqueEnum } from '../enums/solution-technique.enum';
 
-export const TECHNIQUE_NAMES: Record<SolutionTechniqueEnum, string> = {
+export const TECHNIQUE_NAMES: Readonly<Record<SolutionTechniqueEnum, string>> = {
     [SolutionTechniqueEnum.Guess]: 'Guess',
     [SolutionTechniqueEnum.FullHouse]: 'Full House',
     [SolutionTechniqueEnum.NakedSingle]: 'Naked Single',
