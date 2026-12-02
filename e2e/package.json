@@ -7,10 +7,10 @@
         "test:ios": "e2e run --target ios"
     },
     "devDependencies": {
-        "@e2e-dev/mobile": "0.13.0",
+        "@e2e-dev/mobile": "0.12.5",
         "@types/node": "26.6.6",
-        "agent-device": "0.21.44",
-        "e2e": "0.26.0",
+        "agent-device": "0.21.43",
+        "e2e": "0.22.0",
         "typescript": "npm:@typescript/typescript6@6.0.2"
     },
     "overrides": {
