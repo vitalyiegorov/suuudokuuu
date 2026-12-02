@@ -14,7 +14,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(termsOfUsePageMetadata);
 
 const CONTACT_EMAIL = 'vitalyiegorov@gmail.com';
-const EFFECTIVE_DATE = '5 November 2026';
+const EFFECTIVE_DATE = '2 December 2026';
 const LAST_UPDATED_DATE = '2 December 2026';
 
 const TermsOfUsePage = () => (

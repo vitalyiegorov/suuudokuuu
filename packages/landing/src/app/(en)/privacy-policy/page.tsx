@@ -1,8 +1,11 @@
+import Link from 'next/link';
+
 import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { SITE_NAME, SITE_ORIGIN } from '../../../seo/constants/site.constant';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
 import { homePageMetadata } from '../metadata';
+import { sudokuInChatGptAndClaudePageMetadata } from '../sudoku-in-chatgpt-and-claude/metadata';
 
 import { privacyPolicyPageMetadata } from './metadata';
 
@@ -62,23 +65,20 @@ const PrivacyPolicyPage = () => (
         </p>
         <h2>5. The ChatGPT and Claude App</h2>
         <p>
-            {SITE_NAME} is also available as an app in ChatGPT and as a connector in Claude, served from{' '}
-            <a href={`${SITE_ORIGIN}/mcp`}>{SITE_ORIGIN}/mcp</a>. This section describes what that service receives.
+            The <Link href={sudokuInChatGptAndClaudePageMetadata.path}>{SITE_NAME} app in ChatGPT and connector in Claude</Link> use the
+            endpoint <code>{SITE_ORIGIN}/mcp</code>.
         </p>
         <p>
-            5.1 What the server receives: the arguments of a tool call, which are the difficulty you ask for, a Sudoku grid you paste to be
-            checked or solved, and the progress grid you send with a hint request. It also receives the standard request metadata, such as
-            the time, the IP address and the user agent, which our hosting provider logs as part of serving the request.
+            5.1 Account and personal information. {SITE_NAME} has no account or sign-in for this service. We do not collect your name, email
+            address or conversation history. The server uses the requested difficulty and any Sudoku grids you send to answer the tool call.
+            We do not store those grids. The board state lives only in the chat widget.
         </p>
         <p>
-            5.2 What we do not collect: there is no account or sign-in, and the server does not receive your conversation history, your
-            name, your email address or any other personal data. We do not store the grids you send. The board state lives only in the chat
-            widget on your screen.
+            5.2 Request metadata. Our hosting provider keeps operational request logs that include the IP address, request time and user
+            agent. ChatGPT or Claude may attach identifiers, locale or approximate location information to a tool call. The {SITE_NAME}{' '}
+            server ignores those fields and does not store them.
         </p>
-        <p>
-            5.3 Use of data: the data is used only to answer the request and is not sold, shared for advertising or used to train any model.
-            The app has no ads.
-        </p>
+        <p>5.3 Use of data. We do not sell this data, share it for advertising or use it to train models. The app has no ads.</p>
         <p>
             5.4 Your conversation: ChatGPT is operated by OpenAI and Claude by Anthropic. Your conversation, including what you type and
             what the assistant answers, is governed by the privacy policy of the product you use, and not by this one.

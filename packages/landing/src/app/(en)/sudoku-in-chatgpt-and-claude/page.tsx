@@ -35,9 +35,8 @@ const SudokuInChatGptAndClaudePage = () => (
             <BreadcrumbListItem>Sudoku in ChatGPT and Claude</BreadcrumbListItem>
         </PageHeader>
         <p>
-            {SITE_NAME} is available as an app in ChatGPT and as a connector in Claude. Ask for a puzzle and a playable Sudoku board opens
-            in the conversation. You can also paste a grid to check or solve it, or ask for the next logical hint on a puzzle you are
-            working on.
+            Add {SITE_NAME} as a custom app in ChatGPT or a custom connector in Claude. Ask for a puzzle to open a playable Sudoku board in
+            the conversation. You can also paste a grid to check or solve it, or ask for the next logical hint.
         </p>
         <TechniqueSummary>
             <ul>
@@ -75,22 +74,22 @@ const SudokuInChatGptAndClaudePage = () => (
         </p>
         <h3>Next hint</h3>
         <p>
-            <code>next_hint</code> takes a puzzle and, optionally, your progress so far, and explains the next logical step: the technique
-            behind it and the cells it affects. It follows the same technique ladder as the{' '}
+            <code>next_hint</code> takes a puzzle and, optionally, your progress so far. It explains the next logical placement and includes
+            the techniques and cells involved in any preceding candidate eliminations. It uses the same techniques as the{' '}
             <Link href={solverPageMetadata.path}>step-by-step solver</Link>.
         </p>
         <p>Example prompt: “I am stuck on this puzzle. What is the next logical step, and why?”</p>
         <h2>How to add it</h2>
         <HowTo name="How to use Suuudokuuu in ChatGPT or Claude">
-            <HowToStep name="In ChatGPT">
-                Open the app directory and search for “Suuudokuuu”. Add it, then ask for a puzzle in any conversation.
+            <HowToStep name="Add a custom app in ChatGPT">
+                On ChatGPT web, open Plugins, select the plus button, then choose Add custom MCP server. If you see Apps settings instead,
+                enable Developer Mode if prompted and select Create. Name it {SITE_NAME}, enter <code>{MCP_URL}</code> as the MCP server
+                URL, and choose no authentication. Add it to a new chat and ask for a puzzle.
             </HowToStep>
-            <HowToStep name="In Claude">
-                Open the connectors directory and search for “Suuudokuuu”. Add it, then ask for a puzzle in any conversation.
-            </HowToStep>
-            <HowToStep name="With a custom connector">
-                In either product you can add a custom connector or custom app and give it this address: <code>{MCP_URL}</code>. It needs no
-                sign-in and no API key.
+            <HowToStep name="Add a custom connector in Claude">
+                On Claude web or desktop, open Settings and go to Connectors, or open Customize and go to Connectors if that is where your
+                version shows them. Select Add, then Add custom connector. Name it {SITE_NAME} and enter <code>{MCP_URL}</code>. Choose No
+                sign in, add the connector, then enable it in your chat and ask for a puzzle.
             </HowToStep>
         </HowTo>
         <h2>Your data</h2>
@@ -107,8 +106,8 @@ const SudokuInChatGptAndClaudePage = () => (
         <FaqPage>
             <FaqHeading>Sudoku in ChatGPT and Claude FAQ</FaqHeading>
             <Faq>
-                <FaqQuestion>Do I need an account to use {SITE_NAME} in ChatGPT or Claude?</FaqQuestion>
-                <FaqAnswer>No. There is no account, no sign-in and no API key.</FaqAnswer>
+                <FaqQuestion>Do I need a {SITE_NAME} account?</FaqQuestion>
+                <FaqAnswer>The custom app and connector work without a separate account, sign-in or API key.</FaqAnswer>
             </Faq>
             <Faq>
                 <FaqQuestion>Is my game saved?</FaqQuestion>
@@ -122,8 +121,17 @@ const SudokuInChatGptAndClaudePage = () => (
                 <FaqAnswer>Newbie, Easy, Medium, Hard, Nightmare, Hell and Infinity. If you do not name one, you get Medium.</FaqAnswer>
             </Faq>
             <Faq>
-                <FaqQuestion>What address do I use for a custom connector?</FaqQuestion>
-                <FaqAnswer>Use {MCP_URL}. It is a remote server over streamable HTTP and it needs no authentication.</FaqAnswer>
+                <FaqQuestion>What address do I use for a custom app or connector?</FaqQuestion>
+                <FaqAnswer>
+                    Use <code>{MCP_URL}</code> in either host. Choose no authentication.
+                </FaqAnswer>
+            </Faq>
+            <Faq>
+                <FaqQuestion>How do I add {SITE_NAME} from a directory?</FaqQuestion>
+                <FaqAnswer>
+                    Once {SITE_NAME} is listed in the ChatGPT app directory or the Claude connectors directory, search for “{SITE_NAME}” in
+                    that directory and add it from the listing. You can use the custom setup above in the meantime.
+                </FaqAnswer>
             </Faq>
             <Faq>
                 <FaqQuestion>Can it change or delete anything?</FaqQuestion>
