@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.45.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.44.15...v2.45.0) (2026-12-02)
+
+### Bug Fixes
+
+* move the e2e agent-device to 0.21.43 for the simlock 0.9.0 farm ([#875](https://github.com/vitalyiegorov/suuudokuuu/issues/875)) ([5660e45](https://github.com/vitalyiegorov/suuudokuuu/commit/5660e45b4254a38501f5169857517a806b919dab))
+
+### Features
+
+* **mcp:** add the Suuudokuuu app for ChatGPT and Claude ([#878](https://github.com/vitalyiegorov/suuudokuuu/issues/878)) ([b403c7d](https://github.com/vitalyiegorov/suuudokuuu/commit/b403c7dc1b69c2742f76fa87c08afe6249c428ac))
+
+
 ## [2.44.15](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.44.14...v2.44.15) (2026-11-21)
 
 **Note:** Version bump only for package @suuudokuuu/root

@@ -1,6 +1,6 @@
 {
     "name": "@suuudokuuu/encoder",
-    "version": "2.41.1",
+    "version": "2.45.0",
     "private": true,
     "files": [
         "dist/**/*"

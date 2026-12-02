@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.45.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.44.15...v2.45.0) (2026-12-02)
+
+**Note:** Version bump only for package @suuudokuuu/progress
+
+
+
+
+
 ## [2.44.3](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.44.2...v2.44.3) (2026-11-11)
 
 **Note:** Version bump only for package @suuudokuuu/progress
