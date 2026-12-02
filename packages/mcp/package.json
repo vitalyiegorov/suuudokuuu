@@ -19,6 +19,7 @@
     "scripts": {
         "build": "node scripts/build-widget.ts && tsrs --pretty -p tsconfig.build-esm.json && find ./dist -name '*.tsbuildinfo' -delete",
         "ts": "tsrs -p . && tsrs -p tsconfig.test.json",
+        "store:chatgpt": "node scripts/package-chatgpt-plugin.ts",
         "test": "vitest run",
         "test:coverage": "vitest run --coverage"
     },
