@@ -1,6 +1,6 @@
 import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
-import { SITE_NAME } from '../../../seo/constants/site.constant';
+import { SITE_NAME, SITE_ORIGIN } from '../../../seo/constants/site.constant';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
 import { homePageMetadata } from '../metadata';
 
@@ -12,6 +12,7 @@ export const metadata: Metadata = buildPageMetadata(privacyPolicyPageMetadata);
 
 const CONTACT_EMAIL = 'vitalyiegorov@gmail.com';
 const EFFECTIVE_DATE = '25 May 2023';
+const LAST_UPDATED_DATE = '2 December 2026';
 
 const PrivacyPolicyPage = () => (
     <main>
@@ -59,18 +60,41 @@ const PrivacyPolicyPage = () => (
             parent or guardian becomes aware that their child has provided us with personal information without their consent, they should
             contact us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We will promptly delete the information from our records.
         </p>
-        <h2>5. Changes to this Privacy Policy</h2>
+        <h2>5. The ChatGPT and Claude App</h2>
+        <p>
+            {SITE_NAME} is also available as an app in ChatGPT and as a connector in Claude, served from{' '}
+            <a href={`${SITE_ORIGIN}/mcp`}>{SITE_ORIGIN}/mcp</a>. This section describes what that service receives.
+        </p>
+        <p>
+            5.1 What the server receives: the arguments of a tool call, which are the difficulty you ask for, a Sudoku grid you paste to be
+            checked or solved, and the progress grid you send with a hint request. It also receives the standard request metadata, such as
+            the time, the IP address and the user agent, which our hosting provider logs as part of serving the request.
+        </p>
+        <p>
+            5.2 What we do not collect: there is no account or sign-in, and the server does not receive your conversation history, your
+            name, your email address or any other personal data. We do not store the grids you send. The board state lives only in the chat
+            widget on your screen.
+        </p>
+        <p>
+            5.3 Use of data: the data is used only to answer the request and is not sold, shared for advertising or used to train any model.
+            The app has no ads.
+        </p>
+        <p>
+            5.4 Your conversation: ChatGPT is operated by OpenAI and Claude by Anthropic. Your conversation, including what you type and
+            what the assistant answers, is governed by the privacy policy of the product you use, and not by this one.
+        </p>
+        <h2>6. Changes to this Privacy Policy</h2>
         <p>
             We may update our Privacy Policy from time to time. We will notify you of any changes by posting the updated Privacy Policy
             within the App. We recommend that you review this Privacy Policy periodically for any updates or modifications.
         </p>
-        <h2>6. Contact Us</h2>
+        <h2>7. Contact Us</h2>
         <p>
             If you have any questions or concerns about this Privacy Policy or our privacy practices, please contact us at{' '}
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
         <p>By using {SITE_NAME}, you agree to the collection and use of information as described in this Privacy Policy.</p>
-        <p>Last updated: {EFFECTIVE_DATE}</p>
+        <p>Last updated: {LAST_UPDATED_DATE}</p>
     </main>
 );
 

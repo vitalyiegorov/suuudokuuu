@@ -15,6 +15,7 @@ export const metadata: Metadata = buildPageMetadata(termsOfUsePageMetadata);
 
 const CONTACT_EMAIL = 'vitalyiegorov@gmail.com';
 const EFFECTIVE_DATE = '5 November 2026';
+const LAST_UPDATED_DATE = '2 December 2026';
 
 const TermsOfUsePage = () => (
     <main>
@@ -24,8 +25,9 @@ const TermsOfUsePage = () => (
         </PageHeader>
         <p>Terms of Use Effective Date: {EFFECTIVE_DATE}</p>
         <p>
-            These terms apply to the {SITE_NAME} sudoku apps for iOS and Android and to the {SITE_NAME} website (together, the “App”). By
-            using the App, you agree to them. If you do not agree, please do not use it.
+            These terms apply to the {SITE_NAME} sudoku apps for iOS and Android, to the {SITE_NAME} website and to the {SITE_NAME} app in
+            ChatGPT and connector in Claude (together, the “App”). By using the App, you agree to them. If you do not agree, please do not
+            use it.
         </p>
         <h2>1. Who We Are</h2>
         <p>
@@ -94,7 +96,7 @@ const TermsOfUsePage = () => (
             If you have any questions or complaints about these terms or the App, please contact us at{' '}
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
-        <p>Last updated: {EFFECTIVE_DATE}</p>
+        <p>Last updated: {LAST_UPDATED_DATE}</p>
     </main>
 );
 
