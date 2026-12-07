@@ -1339,6 +1339,10 @@ msgstr "立即玩困难数独"
 msgid "Play Hell Sudoku now"
 msgstr "立即玩地狱数独"
 
+#: src/play/utils/build-chat-play-labels.util.ts
+msgid "Play in ChatGPT"
+msgstr "在 ChatGPT 中玩"
+
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 msgid "Play Infinity Sudoku now"
 msgstr "立即玩无限数独"
@@ -1495,6 +1499,18 @@ msgstr "Everest 和 AI Escargot 等纪录级题目，按最初发表时的样子
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Scan for missing units"
 msgstr "查找缺失的单元"
+
+#: src/play/utils/build-chat-play-labels.util.ts
+msgid "Set up first"
+msgstr "先设置"
+
+#: src/play/utils/build-chat-play-labels.util.ts
+msgid "Set up first in ChatGPT"
+msgstr "先在 ChatGPT 中设置"
+
+#: src/play/utils/build-chat-play-labels.util.ts
+msgid "Set up in Claude"
+msgstr "在 Claude 中设置"
 
 #: src/home/components/home-page/home-page.tsx
 msgid "Seven difficulty levels from Newbie through Hell to Infinity, the top tier serving record puzzles such as Everest and AI Escargot"

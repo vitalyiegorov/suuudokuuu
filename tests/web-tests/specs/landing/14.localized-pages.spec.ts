@@ -7,6 +7,15 @@ import { fetchPageHtml } from '../../src/utils/fetch-page-html.util';
 const arabicEasyPath = '/ar/sudoku/easy';
 const spanishEasyPath = '/es/sudoku/easy';
 
+test('serves translated chat actions and an accessible setup label in the Spanish home HTML', async ({ request }) => {
+    const html = await fetchPageHtml(request, '/es');
+
+    expect(html).toContain('>Juega en ChatGPT</a>');
+    expect(html).toContain('>Configura en Claude</a>');
+    expect(html).toContain('>Configura primero</a>');
+    expect(html).toContain('aria-label="Configura primero en ChatGPT"');
+});
+
 test('serves a right-to-left tier page with its own canonical, title and localized sibling links', async ({ request }) => {
     const html = await fetchPageHtml(request, arabicEasyPath);
 
@@ -27,4 +36,7 @@ test('opens the live board with its labels in the page language', async ({ page 
 
     await expect(page.getByRole('grid', { name: 'Tablero de sudoku interactivo' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Juega en Fácil en la app completa' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Juega en ChatGPT' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Configura en Claude' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Configura primero en ChatGPT' })).toHaveText('Configura primero');
 });

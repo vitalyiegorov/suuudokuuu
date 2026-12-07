@@ -16,6 +16,7 @@ import { renderTechniqueNarration } from '../../../techniques/utils/render-techn
 import { DIFFICULTY_PAGE_PATHS } from '../../constants/difficulty-page-path.constant';
 import { buildDifficultyPlayUrl } from '../../utils/build-difficulty-play-url.util';
 
+import type { ChatPlayLabelsInterface } from '../../../play/interfaces/chat-play-labels.interface';
 import type { MessageDescriptor } from '@lingui/core';
 import type { SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';
 
@@ -33,6 +34,7 @@ interface Props {
     difficulty: DifficultyEnum;
     puzzle: string;
     solution: string;
+    readonly chatPlayLabels: ChatPlayLabelsInterface;
 }
 
 interface LiveBoardState {
@@ -79,7 +81,7 @@ const liveBoardReducer = (state: LiveBoardState, action: LiveBoardAction): LiveB
 };
 
 export const DifficultyLiveBoard = (props: Props) => {
-    const { difficulty } = props;
+    const { chatPlayLabels, difficulty } = props;
     const [i18n] = useState(() => setupI18n({ locale: document.documentElement.lang, messages: CLIENT_MESSAGES }));
     const fieldLabels = buildFieldLabels(i18n);
     const [{ engine, givenCellKeys, isForging, puzzle }, dispatch] = useReducer(liveBoardReducer, props, createInitialLiveBoardState);
@@ -111,7 +113,7 @@ export const DifficultyLiveBoard = (props: Props) => {
                 </button>
                 <a href={buildDifficultyPlayUrl(difficulty)}>{i18n._(msg`Play ${difficultyName} in the full app`)}</a>
             </div>
-            {isDifficultyPage ? <ChatPlayButtons difficulty={difficulty} puzzle={puzzle} /> : null}
+            {isDifficultyPage ? <ChatPlayButtons difficulty={difficulty} labels={chatPlayLabels} puzzle={puzzle} /> : null}
         </div>
     );
 };
