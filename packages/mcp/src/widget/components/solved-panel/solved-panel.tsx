@@ -1,3 +1,4 @@
+import * as Effect from 'effect/Effect';
 import { useState } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
@@ -20,18 +21,28 @@ interface Props {
 
 export const SolvedPanel = ({ app, elapsedSeconds, mistakes, onNewPuzzle, puzzle: { date, difficulty, rating } }: Props) => {
     const [isShared, setIsShared] = useState(false);
+    const [isSharing, setIsSharing] = useState(false);
     const duration = formatDuration(elapsedSeconds);
     const mistakesText = mistakes === 0 ? 'no mistakes' : `${mistakes} ${mistakes === 1 ? 'mistake' : 'mistakes'}`;
     const puzzleName = isDefined(date) ? `the ${date} daily ${difficulty} Sudoku` : `a ${difficulty} Sudoku`;
     const canShare = isDefined(app.getHostCapabilities()?.message);
     const shareLabel = isShared ? 'Shared' : 'Share result';
+    const isShareDisabled = isSharing || isShared;
 
     const handleShare = () => {
-        setIsShared(true);
-        app.sendMessage({
-            role: 'user',
-            content: [{ type: 'text', text: `I solved ${puzzleName} on Suuudokuuu in ${duration} with ${mistakesText}.` }]
-        }).catch(() => void setIsShared(false));
+        setIsSharing(true);
+        Effect.runFork(
+            Effect.tryPromise(() =>
+                app.sendMessage({
+                    role: 'user',
+                    content: [{ type: 'text', text: `I solved ${puzzleName} on Suuudokuuu in ${duration} with ${mistakesText}.` }]
+                })
+            ).pipe(
+                Effect.tap(result => Effect.sync(() => void setIsShared(result.isError !== true))),
+                Effect.ignore,
+                Effect.ensuring(Effect.sync(() => void setIsSharing(false)))
+            )
+        );
     };
 
     return (
@@ -58,7 +69,7 @@ export const SolvedPanel = ({ app, elapsedSeconds, mistakes, onNewPuzzle, puzzle
                         </button>
                     )}
                     {canShare && (
-                        <button className="pill-button solved-panel__share" disabled={isShared} onClick={handleShare} type="button">
+                        <button className="pill-button solved-panel__share" disabled={isShareDisabled} onClick={handleShare} type="button">
                             <WidgetIcon icon={WidgetIconEnum.SHARE} />
                             {shareLabel}
                         </button>

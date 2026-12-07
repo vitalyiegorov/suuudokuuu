@@ -21,6 +21,10 @@ interface ShortcutActionsInterface {
 
 const getShortcut = (engine: FieldEngine, event: KeyboardEvent, actions: ShortcutActionsInterface): (() => void) | null => {
     const { isWon, stepScript } = engine.getSnapshot();
+    if (isWon) {
+        return null;
+    }
+
     const key = event.key.toLowerCase();
     const isCommand = event.metaKey || event.ctrlKey;
     if (digitPattern.test(key) && !isCommand) {
@@ -34,13 +38,12 @@ const getShortcut = (engine: FieldEngine, event: KeyboardEvent, actions: Shortcu
     const shortcuts: Readonly<Partial<Record<string, () => void>>> = {
         ...(key === 'z' && { [key]: event.shiftKey ? actions.onRedo : actions.onUndo }),
         ...(isCommand && key === 'y' && { [key]: actions.onRedo }),
-        ...(!isCommand &&
-            !isWon && {
-                backspace: actions.onErase,
-                delete: actions.onErase,
-                h: actions.onHint,
-                ...(key === 'n' && { [key]: () => void engine.toggleInputMode() })
-            })
+        ...(!isCommand && {
+            backspace: actions.onErase,
+            delete: actions.onErase,
+            h: actions.onHint,
+            ...(key === 'n' && { [key]: () => void engine.toggleInputMode() })
+        })
     };
 
     return shortcuts[key] ?? null;
