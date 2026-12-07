@@ -99,7 +99,7 @@ A consumer can pass `onDigit` to share digit input between the board and its key
 
 ```typescript
 export { FieldBoard, FieldGame, FieldStepPlayer };
-export { getGivenCellKeys, getKeyDirection };
+export { getGivenCellKeys };
 export type { FieldCellViewInterface, FieldGameLabelsInterface };
 ```
 
