@@ -41,11 +41,11 @@ export const FieldBoard = ({
     const selectedCellRef = useRef<HTMLButtonElement>(null);
     const isKeyboardDrivenRef = useRef(false);
 
-    const { hintLevel, revealedImplicationCount: snapshotLinkCount, selectedCell, stepIndex, stepScript } = snapshot;
+    const { hintLevel, selectedCell, stepIndex, stepScript } = snapshot;
     const selectedCellKey = isDefined(selectedCell) ? getCellKey(selectedCell) : null;
     const context: FieldCellViewContextInterface = {
         givenCellKeys,
-        stepState: stepState ?? buildStepScriptState(stepScript, stepIndex, hintLevel, snapshotLinkCount),
+        stepState: stepState ?? buildStepScriptState(stepScript, stepIndex, hintLevel),
         ...(isDefined(selectedCell) && { selectedCell }),
         ...(isDefined(mistakeCell) && { mistakeCell })
     };

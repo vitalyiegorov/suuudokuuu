@@ -63,7 +63,7 @@ The snapshot carries no given/user distinction, so the consumer supplies `givenC
 
 `@suuudokuuu/field-core`'s `buildStepScriptState(stepScript, stepIndex)` folds steps `0..stepIndex` into pattern cells, revealed candidates, struck candidates, and placed values; `FieldBoard` passes the result as `context.stepState`. `FieldStepPlayer` keeps an empty live narration region mounted when `snapshot.stepScript` is `null`; controls and progress appear only while a script is running. Narration is structured, never prose: `narrationRenderer(step)` receives the whole step (kind plus `{ technique, cells, values }`) and returns the consumer's localized node.
 
-A consumer can pass a page-specific `stepState` to `FieldBoard` for its own presentation of a script. Eliminated candidates render as struck digits even when the cell has no player notes. Revealed candidates carry `data-revealed` so hint styles can distinguish them from the player's other notes.
+A consumer can pass a page-specific `stepState` to `FieldBoard` to reveal a witness progressively using the state's `revealedImplicationCount`. The board renders the full witness when it derives its own state. Eliminated candidates render as struck digits even when the cell has no player notes. Revealed candidates carry `data-revealed` so hint styles can distinguish them from the player's other notes.
 
 ### Witness overlay
 
