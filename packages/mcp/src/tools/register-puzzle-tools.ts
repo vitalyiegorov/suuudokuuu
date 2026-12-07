@@ -59,8 +59,8 @@ const buildPuzzleResult = (
         difficulty: Object.values(DifficultyEnum).indexOf(difficulty)
     });
     const text = [
-        'The Sudoku is open in the interactive Suuudokuuu board above.',
-        'Do not redraw the grid, list its digits, or add a play link or button. Reply briefly and invite the player to ask for a hint.',
+        'When the interactive Suuudokuuu board is shown, do not redraw the grid, list its digits, or add a play link or button; reply briefly and invite the player to ask for a hint.',
+        `If your client cannot show the board, share this play link instead: ${playUrl}`,
         'When the player asks for help, call next_hint with this puzzle and the latest progress grid the board shared with you.'
     ].join(' ');
 

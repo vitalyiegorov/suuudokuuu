@@ -26,7 +26,7 @@ export const createServer = (): McpServer => {
         },
         {
             instructions:
-                'Suuudokuuu provides playable Sudoku puzzles, a daily challenge, grid solving, and logical hints. new_sudoku, daily_sudoku, and play_sudoku open an interactive board the player sees, so never redraw the grid in chat.'
+                'Suuudokuuu provides playable Sudoku puzzles, a daily challenge, grid solving, and logical hints. new_sudoku, daily_sudoku, and play_sudoku open an interactive board; where it is shown, never redraw the grid in chat.'
         }
     );
 

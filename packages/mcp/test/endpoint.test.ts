@@ -154,7 +154,7 @@ it.effect('opens a given grid on the board with its rating, derived difficulty, 
         assert.deepInclude(metadata, { solution });
         assert.isTrue(Object.values(DifficultyEnum).some(tier => tier === difficulty));
         assert.include(chosen.structuredContent, { difficulty: DifficultyEnum.Hard });
-        assert.include(JSON.stringify(result.content), 'Do not redraw the grid');
+        assert.include(JSON.stringify(result.content), 'do not redraw the grid');
         assert.include(JSON.stringify(chosen.content), 'invite the player to ask for a hint');
         assert.notInclude(JSON.stringify(chosen.content), DifficultyEnum.Hard);
     })
