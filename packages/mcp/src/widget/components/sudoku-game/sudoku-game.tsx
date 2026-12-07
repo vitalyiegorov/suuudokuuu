@@ -19,6 +19,7 @@ import { SolvedPanel } from '../solved-panel/solved-panel';
 import { WidgetIcon } from '../widget-icon/widget-icon';
 
 import type { WidgetGameInterface } from '../../interfaces/widget-game.interface';
+import type { WidgetProgressInterface } from '../../interfaces/widget-progress.interface';
 import type { App } from '@modelcontextprotocol/ext-apps';
 import type { FieldSnapshotInterface } from '@suuudokuuu/field-core';
 import type { DifficultyEnum } from '@suuudokuuu/generator';
@@ -40,6 +41,9 @@ interface Props {
     readonly onLoadPuzzle?: (difficulty?: DifficultyEnum, focusFirstEditable?: boolean) => void;
 }
 
+const cloneCandidateValues = (candidates: WidgetProgressInterface['candidates']) =>
+    Object.fromEntries(Object.entries(candidates).map(([key, values]) => [key, [...values]]));
+
 const createGameEngine = ({ progress, puzzle }: WidgetGameInterface): FieldEngine =>
     new FieldEngine({
         sudokuString: progress?.progress ?? puzzle.puzzle,
@@ -47,7 +51,8 @@ const createGameEngine = ({ progress, puzzle }: WidgetGameInterface): FieldEngin
         difficulty: puzzle.difficulty,
         ...(isDefined(puzzle.solution) && { solutionString: puzzle.solution }),
         ...(isDefined(progress) && {
-            candidates: Object.fromEntries(Object.entries(progress.candidates).map(([key, values]) => [key, [...values]])),
+            candidates: cloneCandidateValues(progress.candidates),
+            eliminatedCandidates: cloneCandidateValues(progress.eliminatedCandidates),
             mistakes: progress.mistakes
         })
     });

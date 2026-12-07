@@ -1,3 +1,4 @@
+import * as Clock from 'effect/Clock';
 import * as Effect from 'effect/Effect';
 import * as Fiber from 'effect/Fiber';
 import { useEffect, useState } from 'react';
@@ -13,11 +14,19 @@ export const useElapsedSeconds = (initialSeconds: number, isRunning: boolean): n
         }
 
         const fiber = Effect.runFork(
-            Effect.sync(() => void setElapsedSeconds(seconds => seconds + 1)).pipe(Effect.delay('1 second'), Effect.forever)
+            Effect.gen(function* () {
+                const startedAt = yield* Clock.currentTimeMillis;
+
+                return yield* Clock.currentTimeMillis.pipe(
+                    Effect.tap(now => Effect.sync(() => void setElapsedSeconds(initialSeconds + Math.floor((now - startedAt) / 1000)))),
+                    Effect.delay('1 second'),
+                    Effect.forever
+                );
+            })
         );
 
         return () => void Effect.runFork(Fiber.interrupt(fiber));
-    }, [isRunning]);
+    }, [initialSeconds, isRunning]);
 
     return elapsedSeconds;
 };

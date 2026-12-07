@@ -1,4 +1,5 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
+import * as Effect from 'effect/Effect';
 import * as Option from 'effect/Option';
 import * as Schema from 'effect/Schema';
 
@@ -16,6 +17,9 @@ const decodeProgress = Schema.decodeUnknownOption(
         }),
         progress: Schema.String.check(Schema.isPattern(gridPattern)),
         candidates: Schema.Record(Schema.String, Schema.Array(Schema.Int)),
+        eliminatedCandidates: Schema.Record(Schema.String, Schema.Array(Schema.Int)).pipe(
+            Schema.withDecodingDefaultKey(Effect.succeed({}))
+        ),
         mistakes: Schema.Int,
         elapsedSeconds: Schema.Int
     })

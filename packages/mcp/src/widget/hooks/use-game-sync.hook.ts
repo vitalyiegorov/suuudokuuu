@@ -11,6 +11,7 @@ import type { App } from '@modelcontextprotocol/ext-apps';
 import type { FieldSnapshotInterface } from '@suuudokuuu/field-core';
 
 const MODEL_CONTEXT_DELAY = '1200 millis';
+const ELAPSED_SAVE_INTERVAL_SECONDS = 15;
 
 const describeProgress = (puzzle: WidgetPuzzleInterface, snapshot: Pick<FieldSnapshotInterface, 'isWon' | 'mistakes' | 'sudokuString'>) => {
     const blankCount = Array.from(snapshot.sudokuString).filter(value => value === '.').length;
@@ -24,9 +25,9 @@ const describeProgress = (puzzle: WidgetPuzzleInterface, snapshot: Pick<FieldSna
 export const useGameSync = (app: App, puzzle: WidgetPuzzleInterface, snapshot: FieldSnapshotInterface, elapsedSeconds: number) => {
     const [widgetState] = useState(() => new OpenAiWidgetState());
     const elapsedSecondsRef = useRef(elapsedSeconds);
-    const { candidates, isWon, mistakes, sudokuString } = snapshot;
+    const { candidates, eliminatedCandidates, isWon, mistakes, sudokuString } = snapshot;
     const canUpdateModelContext = isDefined(app.getHostCapabilities()?.updateModelContext);
-    const hasProgress = sudokuString !== puzzle.puzzle || mistakes > 0;
+    const elapsedSaveInterval = Math.floor(elapsedSeconds / ELAPSED_SAVE_INTERVAL_SECONDS);
 
     useEffect(() => {
         elapsedSecondsRef.current = elapsedSeconds;
@@ -39,13 +40,14 @@ export const useGameSync = (app: App, puzzle: WidgetPuzzleInterface, snapshot: F
             puzzle: publicPuzzle,
             progress: sudokuString,
             candidates,
+            eliminatedCandidates,
             mistakes,
             elapsedSeconds: elapsedSecondsRef.current
         });
-    }, [widgetState, puzzle, sudokuString, candidates, mistakes, isWon]);
+    }, [widgetState, puzzle, sudokuString, candidates, eliminatedCandidates, mistakes, elapsedSaveInterval]);
 
     useEffect(() => {
-        if (!canUpdateModelContext || !hasProgress) {
+        if (!canUpdateModelContext) {
             return emptyFn;
         }
 
@@ -67,5 +69,5 @@ export const useGameSync = (app: App, puzzle: WidgetPuzzleInterface, snapshot: F
         );
 
         return () => void Effect.runFork(Fiber.interrupt(fiber));
-    }, [app, canUpdateModelContext, hasProgress, puzzle, sudokuString, mistakes, isWon]);
+    }, [app, canUpdateModelContext, puzzle, sudokuString, mistakes, isWon]);
 };
