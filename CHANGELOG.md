@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.46.2](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.46.1...v2.46.2) (2026-12-07)
+
+### Bug Fixes
+
+* **mcp:** declare no-auth access in the ChatGPT package ([#885](https://github.com/vitalyiegorov/suuudokuuu/issues/885)) ([aa69aa1](https://github.com/vitalyiegorov/suuudokuuu/commit/aa69aa1942486fe96b8d6e92d0c7acea9ceacf47))
+
+
 ## [2.46.1](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.46.0...v2.46.1) (2026-12-07)
 
 **Note:** Version bump only for package @suuudokuuu/root
