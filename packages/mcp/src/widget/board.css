@@ -450,7 +450,7 @@ a:focus-visible {
 }
 
 .game .field-cell__candidate[data-eliminated='true'] {
-    color: color-mix(in srgb, var(--widget-ink-muted) 75%, transparent);
+    color: var(--widget-ink-muted);
     font-weight: 400;
 }
 

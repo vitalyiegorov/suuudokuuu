@@ -35,15 +35,30 @@ export const useGameSync = (app: App, puzzle: WidgetPuzzleInterface, snapshot: F
 
     useEffect(() => {
         const { solution: _solution, ...publicPuzzle } = puzzle;
+        const save = () => {
+            widgetState.write({
+                puzzle: publicPuzzle,
+                progress: sudokuString,
+                candidates,
+                eliminatedCandidates,
+                mistakes,
+                elapsedSeconds: elapsedSecondsRef.current
+            });
+        };
+        const saveWhenHidden = () => {
+            if (document.visibilityState === 'hidden') {
+                save();
+            }
+        };
 
-        widgetState.write({
-            puzzle: publicPuzzle,
-            progress: sudokuString,
-            candidates,
-            eliminatedCandidates,
-            mistakes,
-            elapsedSeconds: elapsedSecondsRef.current
-        });
+        save();
+        document.addEventListener('visibilitychange', saveWhenHidden);
+        window.addEventListener('pagehide', save);
+
+        return () => {
+            document.removeEventListener('visibilitychange', saveWhenHidden);
+            window.removeEventListener('pagehide', save);
+        };
     }, [widgetState, puzzle, sudokuString, candidates, eliminatedCandidates, mistakes, elapsedSaveInterval]);
 
     useEffect(() => {
