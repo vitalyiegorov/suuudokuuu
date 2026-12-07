@@ -7,6 +7,8 @@ scene list in `tests/app-tests/scripts/screenshot-scenes.ts`, or
 `packages/app/fastlane/screenshots/`. The store-media skill
 (`.agents/skills/store-media/SKILL.md`) owns listing texts, captions, design
 decisions, and publishing; this document owns the capture mechanics.
+The committed store images are Git LFS objects: install git-lfs and run
+`git lfs pull` before composing or reviewing them.
 
 ## TL;DR
 

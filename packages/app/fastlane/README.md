@@ -4,6 +4,9 @@ This directory holds the App Store and Google Play listing metadata pushed by
 fastlane, plus the automation that keeps the English release notes current on
 every release.
 
+Images and videos here are Git LFS objects: install git-lfs and run
+`git lfs pull` before working with them.
+
 ## Layout
 
 ```text

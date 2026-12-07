@@ -36,6 +36,8 @@ before relying on them.
 
 ## File map
 
+Store images and videos under `packages/app/fastlane/` are Git LFS objects: install git-lfs and run `git lfs pull` before working with them.
+
 - `packages/app/fastlane/metadata/ios/<locale>/` - 12 App Store locales: ar-SA,
   de-DE, en-US, es-ES, es-MX, fr-FR, hi, id, pt-BR, sv, uk, zh-Hans (no bn/ur, Apple
   does not support them). Files: name, subtitle, keywords, promotional_text,
