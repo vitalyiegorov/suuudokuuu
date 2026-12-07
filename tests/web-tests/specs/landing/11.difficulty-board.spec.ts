@@ -41,8 +41,22 @@ test('plays the Hard board in place after the reader asks for it', async ({ page
     await expect(liveBoard.getByRole('gridcell')).toHaveCount(sudokuCellCount);
     await expect(staticBoard).toBeHidden();
 
-    await liveBoard.getByRole('gridcell', { name: `${blankLabel}, empty` }).click();
-    await page.getByRole('button', { name: new RegExp(`^Enter ${blankValue},`, 'u') }).click();
+    const blankCell = liveBoard.getByRole('gridcell', { name: `${blankLabel}, empty` });
+    const entryButton = page.getByRole('button', { name: new RegExp(`^Enter ${blankValue},`, 'u') });
+    await blankCell.click();
+    const rejectedDigit = blankValue === '1' ? '2' : '1';
+    const rejectedDigitButton = page.getByRole('button', { name: new RegExp(`^Enter ${rejectedDigit},`, 'u') });
+    await rejectedDigitButton.click();
+    await expect(blankCell).toHaveAttribute('data-wrong', 'true');
+    await expect(blankCell.locator('.field-cell__value')).toHaveText(rejectedDigit);
+    const notesButton = page.getByRole('button', { name: 'Notes' });
+    await notesButton.click();
+    await entryButton.click();
+    await expect(blankCell.locator('.field-cell__candidates')).toContainText(blankValue);
+    await page.getByRole('button', { name: 'Undo' }).click();
+    await expect(blankCell).toHaveAttribute('data-wrong', 'false');
+    await notesButton.click();
+    await entryButton.click();
     await expect(liveBoard.getByRole('gridcell', { name: `${blankLabel}, ${blankValue}` })).toBeVisible();
 
     await expect(page.getByRole('link', { name: 'Play Hard in the full app' })).toHaveAttribute(
