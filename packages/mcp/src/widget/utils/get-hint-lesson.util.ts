@@ -6,7 +6,7 @@ import {
     getDeductionRegion,
     getHintRegion
 } from '@suuudokuuu/field-core';
-import { CandidateContext, ForcingOutcomeKindEnum, SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+import { TECHNIQUE_NAMES, CandidateContext, ForcingOutcomeKindEnum, SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 import { isDefined } from '@rnw-community/shared';
 
@@ -18,6 +18,7 @@ import type {
     HintRegionInterface,
     StepScriptCandidateInterface,
     StepScriptInterface,
+    StepScriptStateInterface,
     StepScriptStepType
 } from '@suuudokuuu/field-core';
 import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
@@ -94,12 +95,12 @@ const buildEliminationPage = (
             ? `${firstElimination.value} in ${cellName(firstElimination.cell)}`
             : `the crossed digits${destinationName}`;
     const precedingStep = script.steps.at(revealIndex - 1);
-    const sourceRow = (script.steps.at(revealIndex)?.narration.cells.at(0) ?? firstElimination.cell).y + 1;
-    const reason =
+    const crossed = strike.eliminations.length === 1 ? removed : `${strike.narration.values.join(', ')} in the crossed spots`;
+    const fallback =
         precedingStep?.kind === StepScriptStepKindEnum.SHOW_BRANCH
-            ? describeBranchElimination(precedingStep.branch.outcome)
-            : `The marks in row ${sourceRow} rule out`;
-    const text = description?.text ?? `${reason} ${removed}.`;
+            ? `${describeBranchElimination(precedingStep.branch.outcome)} ${removed}.`
+            : `${TECHNIQUE_NAMES[strike.narration.technique]} rules out ${crossed}.`;
+    const text = description?.text ?? fallback;
     const pointing = description?.pointing;
     const eliminated = strike.eliminations.map(({ cell, value }) => `${value} at ${cellName(cell)}`).join(', ');
     const effect: HintPageInterface = {
@@ -213,8 +214,8 @@ const describeBranchOutcome = (outcome: ForcingOutcomeType): string => {
 };
 
 const buildWitnessPage = (
-    script: StepScriptInterface,
-    step: Extract<StepScriptStepType, { kind: StepScriptStepKindEnum.SHOW_CHAIN | StepScriptStepKindEnum.SHOW_BRANCH }>
+    step: Extract<StepScriptStepType, { kind: StepScriptStepKindEnum.SHOW_CHAIN | StepScriptStepKindEnum.SHOW_BRANCH }>,
+    stepState: StepScriptStateInterface
 ): HintPageInterface => {
     if (step.kind === StepScriptStepKindEnum.SHOW_CHAIN) {
         const [first] = step.chain;
@@ -224,14 +225,14 @@ const buildWitnessPage = (
             ? `At least one linked end in ${unitName(commonUnit)} is right.`
             : `The links force ${first.value} in row ${first.cell.y + 1} or ${last.value} in row ${last.cell.y + 1}.`;
 
-        return { region: null, stepState: buildStepScriptState(script, 0), text, announcement: text };
+        return { region: null, stepState, text, announcement: text };
     }
 
     const { assumption, outcome } = step.branch;
     const cause = `Trying ${assumption.value} in ${cellName(assumption.cell)}`;
     const text = `${cause} ${describeBranchOutcome(outcome)}.`;
 
-    return { region: null, stepState: buildStepScriptState(script, 0), text, announcement: text };
+    return { region: null, stepState, text, announcement: text };
 };
 
 const explainPointingResult = (result: HintPageInterface, effect: HintPageInterface): HintPageInterface => {
@@ -275,22 +276,22 @@ export const getHintLesson = (
         return buildSingleLesson(script, sudoku.Field, placement);
     }
     const field = sudoku.Field.flat();
-    const [firstStep] = steps;
-    const hasWitness = firstStep.kind === StepScriptStepKindEnum.SHOW_CHAIN || firstStep.kind === StepScriptStepKindEnum.SHOW_BRANCH;
-    const deductions = steps.flatMap((step, index) =>
-        step.kind === StepScriptStepKindEnum.StrikeCandidates ? [buildEliminationPage(script, step, index, field)] : []
-    );
+    const walkthrough = steps.flatMap<{ effect: HintPageInterface; evidence?: HintPageInterface }>((step, index) => {
+        if (step.kind === StepScriptStepKindEnum.SHOW_CHAIN || step.kind === StepScriptStepKindEnum.SHOW_BRANCH) {
+            return [{ effect: buildWitnessPage(step, buildStepScriptState(script, index)) }];
+        }
+
+        return step.kind === StepScriptStepKindEnum.StrikeCandidates ? [buildEliminationPage(script, step, index, field)] : [];
+    });
     const result = isDefined(placement) ? buildResultPage(script, placement, sudoku, earlierEliminations) : null;
-    const lastDeduction = deductions.at(-1);
-    const combineResult = isDefined(result) && isDefined(lastDeduction?.evidence);
+    const combineResult = isDefined(result) && isDefined(walkthrough.at(-1)?.evidence);
 
     return [
-        ...(hasWitness ? [buildWitnessPage(script, firstStep)] : []),
-        ...deductions.flatMap(({ evidence, effect }, index) => {
+        ...walkthrough.flatMap(({ evidence, effect }, index) => {
             if (!isDefined(evidence)) {
                 return [effect];
             }
-            const resultPage = combineResult && index === deductions.length - 1 ? explainPointingResult(result, effect) : effect;
+            const resultPage = combineResult && index === walkthrough.length - 1 ? explainPointingResult(result, effect) : effect;
 
             return [evidence, resultPage];
         }),

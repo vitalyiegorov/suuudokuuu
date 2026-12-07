@@ -172,3 +172,42 @@ it.effect('keeps a forcing-chain witness, crossed candidates and the placement w
         assert.strictEqual(pages[2].text, "The crossed digits leave column 4's 8 here.");
     })
 );
+
+it.effect('shows both forcing witnesses in script order with their own overlays', () =>
+    Effect.sync(() => {
+        const eliminatedCandidates = { '0-6': [4], '1-6': [4], '8-6': [4, 3], '3-6': [3], '5-6': [3], '2-8': [7], '8-7': [6, 9] };
+        const engine = new FieldEngine({
+            sudokuString: '.17.2..455.4....12.231457..1724.3.563..25.471.45..1...4.1.3.5..23.5..1..75.81....',
+            difficulty: DifficultyEnum.Hell,
+            eliminatedCandidates
+        });
+        const script = findHintStepScript(engine.Sudoku, eliminatedCandidates);
+        const witnesses = script?.steps.filter(step => step.kind === StepScriptStepKindEnum.SHOW_BRANCH) ?? [];
+        const pages = getHintLesson(script, engine.Sudoku, eliminatedCandidates);
+
+        assert.lengthOf(witnesses, 2);
+        assert.deepEqual(
+            pages.flatMap(page => page.stepState.explanation ?? []),
+            witnesses
+        );
+        assert.strictEqual(pages[0].text, 'Trying 8 in row 2 column 2 leaves no place for 8 in row 5.');
+        assert.strictEqual(pages[1].text, 'The conflict rules out 8 in row 2 column 2.');
+        assert.strictEqual(pages[4].text, 'Trying 6 in row 6 column 1 gives row 7 column 4 two digits.');
+        assert.strictEqual(pages[5].text, 'The conflict rules out 6 in row 6 column 1.');
+    })
+);
+
+it.effect('names a column X-Wing and the struck digit without attributing it to a pattern row', () =>
+    Effect.sync(() => {
+        const engine = new FieldEngine({
+            sudokuString: '867945123913682745452317....294.35811358.9..4.48.51.3.376198452594..6.1.2815.4..6',
+            difficulty: DifficultyEnum.Hard
+        });
+        const script = findHintStepScript(engine.Sudoku);
+        const [deduction] = getHintLesson(script, engine.Sudoku, {});
+
+        assert.strictEqual(script?.technique, SolutionTechniqueEnum.XWing);
+        assert.strictEqual(deduction.text, 'X-Wing rules out 7 in the crossed spots.');
+        assert.strictEqual(deduction.announcement, `${deduction.text} Cross out 7 at row 4 column 5, 7 at row 8 column 5.`);
+    })
+);
