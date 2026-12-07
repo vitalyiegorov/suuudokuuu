@@ -22,7 +22,7 @@
         },
         {
             "file": "screenshots/03-next-hint.png",
-            "prompt": "I'm stuck, give me a hint."
+            "prompt": "Give me a Sudoku I can play here. Then press Hint on the board to open the lesson."
         },
         {
             "file": "screenshots/04-solved.png",
