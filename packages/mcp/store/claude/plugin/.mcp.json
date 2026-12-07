@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+        "suuudokuuu": {
+            "type": "http",
+            "url": "https://www.suuudokuuu.com/mcp"
+        }
+    }
+}

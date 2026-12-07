@@ -1,0 +1,18 @@
+{
+    "name": "suuudokuuu",
+    "displayName": "Suuudokuuu",
+    "version": "2.46.2",
+    "description": "Play, check and solve Sudoku in Claude: new puzzles at seven difficulty levels, the daily puzzle, grid checking and solving, and logical hints on an interactive board.",
+    "author": {
+        "name": "Vitalii Yehorov",
+        "url": "https://www.suuudokuuu.com"
+    },
+    "homepage": "https://www.suuudokuuu.com/sudoku-in-chatgpt-and-claude",
+    "repository": "https://github.com/vitalyiegorov/suuudokuuu",
+    "keywords": ["sudoku", "puzzle", "game", "solver", "hints", "daily puzzle"],
+    "icon": "./icon.png",
+    "documentationUrl": "https://www.suuudokuuu.com/sudoku-in-chatgpt-and-claude",
+    "supportUrl": "https://github.com/vitalyiegorov/suuudokuuu/issues",
+    "privacyPolicyUrl": "https://www.suuudokuuu.com/privacy-policy",
+    "termsOfServiceUrl": "https://www.suuudokuuu.com/terms-of-use"
+}
