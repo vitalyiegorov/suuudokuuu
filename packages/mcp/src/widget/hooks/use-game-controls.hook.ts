@@ -83,11 +83,6 @@ const useHintControls = (engine: FieldEngine, { isWon, stepScript }: Pick<FieldS
         }
     }, [isWon, stepScript]);
 
-    const stopHint = () => {
-        hintReturnCellRef.current = null;
-        engine.stopStepScript();
-    };
-
     const onHint = (event?: MouseEvent<HTMLButtonElement>) => {
         const { eliminatedCandidates, hintEliminationStreak, selectedCell, stepScript } = engine.getSnapshot();
         if (isDefined(stepScript)) {
@@ -106,7 +101,8 @@ const useHintControls = (engine: FieldEngine, { isWon, stepScript }: Pick<FieldS
     const onCloseHint = () => {
         shouldRestoreFocusRef.current = true;
         const returnCell = hintReturnCellRef.current;
-        stopHint();
+        hintReturnCellRef.current = null;
+        engine.stopStepScript();
         if (!isDefined(engine.getSnapshot().selectedCell) && isDefined(returnCell)) {
             engine.selectCell(returnCell);
         }
@@ -119,7 +115,7 @@ const useHintControls = (engine: FieldEngine, { isWon, stepScript }: Pick<FieldS
         engine.applyStepScript();
     };
 
-    return { hintPageIndex, setHintPageIndex, onApplyHint, onCloseHint, onHint, shouldFocusResultRef, stopHint };
+    return { hintPageIndex, setHintPageIndex, onApplyHint, onCloseHint, onHint, shouldFocusResultRef };
 };
 
 const focusFirstEditableCell = (engine: FieldEngine) => {
@@ -130,10 +126,7 @@ const focusFirstEditableCell = (engine: FieldEngine) => {
 
 export const useGameControls = (engine: FieldEngine, snapshot: FieldSnapshotInterface, focusFirstEditable: boolean) => {
     const { candidates, selectedCell } = snapshot;
-    const { hintPageIndex, setHintPageIndex, onApplyHint, onCloseHint, onHint, shouldFocusResultRef, stopHint } = useHintControls(
-        engine,
-        snapshot
-    );
+    const { hintPageIndex, setHintPageIndex, onApplyHint, onCloseHint, onHint, shouldFocusResultRef } = useHintControls(engine, snapshot);
     const [mistakeCell, setMistakeCell] = useState<CellInterface | null>(null);
     const hasMistake = isDefined(mistakeCell) && engine.Sudoku.isSameCell(mistakeCell, selectedCell);
     const canErase =
@@ -157,14 +150,12 @@ export const useGameControls = (engine: FieldEngine, snapshot: FieldSnapshotInte
             return;
         }
         shouldFocusResultRef.current = focusResult;
-        stopHint();
         const result = engine.inputValue(digit);
         setMistakeCell(result?.isCorrect === false ? result.cell : null);
     };
 
     const onUndo = () => {
         if (engine.undo()) {
-            stopHint();
             setMistakeCell(null);
         }
     };
@@ -172,7 +163,6 @@ export const useGameControls = (engine: FieldEngine, snapshot: FieldSnapshotInte
     const onRedo = (event?: MouseEvent<HTMLButtonElement>) => {
         shouldFocusResultRef.current = !isDefined(event) || event.detail === 0;
         if (engine.redo()) {
-            stopHint();
             setMistakeCell(null);
         }
     };
@@ -182,7 +172,6 @@ export const useGameControls = (engine: FieldEngine, snapshot: FieldSnapshotInte
             return;
         }
 
-        stopHint();
         if (hasMistake) {
             setMistakeCell(null);
         } else if (engine.canEraseValue(selectedCell)) {
