@@ -63,9 +63,8 @@ const SolverPage = () => (
             the puzzle yourself instead of copying 50 digits off a screen.
         </p>
         <p>
-            This solver runs entirely in your browser. Nothing is uploaded, nothing is stored, and no account is needed. It is the same
-            source-available technique library that powers hints inside the Suuudokuuu game, so every technique it names is one the app’s
-            hints can show you mid-game.
+            This solver runs entirely in your browser and requires no account. It uses the same source-available technique library that
+            powers hints inside the Suuudokuuu game, so every technique it names is one the app’s hints can show you mid-game.
         </p>
         <TechniqueSummary>
             <ul>
@@ -83,7 +82,10 @@ const SolverPage = () => (
                     Any step replays on a live board with the pattern cells highlighted and the candidates drawn in, and the next-step
                     button walks you through the whole solve to the finished grid.
                 </li>
-                <li>Everything runs in your browser: nothing is uploaded, nothing is stored, no account is needed.</li>
+                <li>
+                    Solving runs entirely in your browser and requires no account. Opening the puzzle in ChatGPT includes your grid in the
+                    prompt.
+                </li>
             </ul>
         </TechniqueSummary>
         <IslandLocaleProvider>
@@ -235,10 +237,7 @@ const SolverPage = () => (
             </Faq>
             <Faq>
                 <FaqQuestion>Is the sudoku solver free?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. It is free, source-available, ad-free and requires no account. It runs entirely in your browser, so the puzzle you
-                    enter never leaves your device.
-                </FaqAnswer>
+                <FaqAnswer>Yes. The browser solver is free, source-available, ad-free and requires no account.</FaqAnswer>
             </Faq>
         </FaqPage>
     </main>

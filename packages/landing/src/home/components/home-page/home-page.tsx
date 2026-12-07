@@ -25,6 +25,7 @@ import { StoreBadgeCampaignEnum } from '../../../chrome/enums/store-badge-campai
 import { DifficultyBoard } from '../../../difficulty/components/difficulty-board/difficulty-board';
 import { DifficultyLink } from '../../../difficulty/components/difficulty-link/difficulty-link';
 import { activateLocale } from '../../../i18n/utils/activate-locale.util';
+import { ChatPlayButtons } from '../../../play/components/chat-play-buttons/chat-play-buttons';
 import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
 import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
@@ -82,6 +83,7 @@ export const HomePage = ({ locale }: Props) => {
                 <Trans>Play now</Trans>
             </a>
             <StoreBadges campaign={StoreBadgeCampaignEnum.HOME} />
+            <ChatPlayButtons difficulty={DifficultyEnum.Medium} />
             <h2>
                 <Trans>Why players stay</Trans>
             </h2>

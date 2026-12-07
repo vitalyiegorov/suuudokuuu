@@ -897,6 +897,143 @@ strong {
     gap: 0.75rem 1.25rem;
 }
 
+.chat-play-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.85rem;
+    margin: 0 0 1.5rem;
+}
+
+.hero__cta:has(+ .chat-play-buttons) {
+    margin-bottom: 0.75rem;
+}
+
+.chat-play-buttons__action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.chat-play-buttons__action a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.chat-play-buttons__action .technique-embed__action {
+    padding: 0.45rem 0.8rem;
+    text-decoration: none;
+}
+
+.chat-play-buttons__setup {
+    padding-inline: 0.8rem;
+    color: var(--landing-muted-text-color);
+    font-size: 0.85rem;
+    text-decoration-color: currentColor;
+}
+
+.difficulty-board__live .chat-play-buttons {
+    margin: 0;
+}
+
+.chat-sudoku__hero {
+    display: grid;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.chat-sudoku__hero .chat-play-buttons {
+    margin: 0;
+}
+
+.chat-sudoku__intro {
+    max-width: 38ch;
+    font-size: 1.1rem;
+}
+
+.chat-sudoku__preview {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    aspect-ratio: 1;
+    margin: 0;
+    border: 1px solid var(--landing-border-color);
+    border-radius: var(--landing-radius-large);
+    background-color: var(--landing-surface-color);
+    overflow: clip;
+    container-type: inline-size;
+}
+
+.chat-sudoku__preview img {
+    object-fit: contain;
+}
+
+.chat-sudoku__preview .puzzle-board {
+    --landing-cell-size: min(2rem, 8.5cqw);
+
+    margin: 0;
+}
+
+.chat-sudoku__preview .sudoku-board {
+    margin: 0;
+}
+
+.chat-sudoku__tools,
+.chat-sudoku__setup {
+    display: grid;
+    gap: 1rem;
+}
+
+.chat-sudoku__tools section,
+.chat-sudoku__setup section {
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--landing-border-color);
+    border-radius: var(--landing-radius);
+    background-color: var(--landing-surface-color);
+    overflow-wrap: anywhere;
+}
+
+.chat-sudoku__tools h3,
+.chat-sudoku__setup h3 {
+    margin-top: 0;
+}
+
+.chat-sudoku__tools p:last-child,
+.chat-sudoku__setup p:last-child {
+    margin-bottom: 0;
+}
+
+.chat-sudoku__tools q,
+.chat-sudoku__menu {
+    color: var(--landing-text-color);
+}
+
+.chat-sudoku__setup section {
+    scroll-margin-top: 1rem;
+}
+
+.chat-sudoku__endpoint {
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 43rem) {
+    .chat-sudoku__hero {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+
+    .chat-sudoku__setup {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .chat-sudoku .how-to {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2rem;
+    }
+}
+
 .technique-embed__footer {
     margin: 0;
     font-size: 0.85rem;

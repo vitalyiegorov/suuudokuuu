@@ -7,6 +7,7 @@ import { sudokuDifficultyRatingPageMetadata } from '../../../app/(en)/guides/sud
 import { solverPageMetadata } from '../../../app/(en)/solver/metadata';
 import { DIFFICULTY_NAMES } from '../../../difficulty/constants/difficulty-name.constant';
 import { DIFFICULTY_PAGE_PATHS } from '../../../difficulty/constants/difficulty-page-path.constant';
+import { ChatPlayButtons } from '../../../play/components/chat-play-buttons/chat-play-buttons';
 import { PlayablePuzzleBoard } from '../../../puzzle/components/playable-puzzle-board/playable-puzzle-board';
 import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board';
 import { buildSharedPuzzleUrl } from '../../../puzzle/utils/build-shared-puzzle-url.util';
@@ -63,6 +64,7 @@ export const DailyPuzzle = ({ date }: Props) => {
                 The {difficultyName} daily sudoku for {formattedDate}.
             </PlayablePuzzleBoard>
             {appLink}
+            <ChatPlayButtons difficulty={difficulty} puzzle={puzzle.sudokuString} />
             <dl className="solver-output">
                 <dt className="solver-output__term">Difficulty</dt>
                 <dd className="solver-output__description">{difficultyName}</dd>

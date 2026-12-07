@@ -56,6 +56,7 @@ const buildSolution = (puzzle: string, solutionBoard: string): SolverSolutionInt
 
     return {
         kind: 'solved',
+        puzzle,
         solutionBoard,
         difficulty: Sudoku.fromString(puzzle).Difficulty,
         rating,

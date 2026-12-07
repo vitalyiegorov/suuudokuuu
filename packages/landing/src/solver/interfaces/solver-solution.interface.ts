@@ -3,6 +3,7 @@ import type { DifficultyEnum } from '@suuudokuuu/generator';
 
 export interface SolverSolutionInterface extends SolvePathInterface {
     readonly kind: 'solved';
+    readonly puzzle: string;
     readonly solutionBoard: string;
     readonly difficulty: DifficultyEnum;
     readonly rating: number;

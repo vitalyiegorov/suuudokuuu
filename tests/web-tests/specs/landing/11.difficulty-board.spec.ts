@@ -49,6 +49,9 @@ test('plays the Hard board in place after the reader asks for it', async ({ page
         'href',
         buildDifficultyPlayUrl(DifficultyEnum.Hard)
     );
+    const chatGptLink = page.getByRole('link', { name: 'Play in ChatGPT' });
+    const originalChatHref = `https://chatgpt.com/?q=${encodeURIComponent(`Use Suuudokuuu to play this Sudoku: ${givens}`)}`;
+    await expect(chatGptLink).toHaveAttribute('href', originalChatHref);
 
     const readCellLabels = async () =>
         (await liveBoard.getByRole('gridcell').evaluateAll(cells => cells.map(cell => cell.ariaLabel))).join('|');
@@ -57,6 +60,7 @@ test('plays the Hard board in place after the reader asks for it', async ({ page
     await newPuzzleButton.click();
     await expect.poll(readCellLabels).not.toBe(playedCellLabels);
     await expect(newPuzzleButton).toBeEnabled();
+    await expect(chatGptLink).not.toHaveAttribute('href', originalChatHref);
 
     expect(pageErrors).toEqual([]);
 });
