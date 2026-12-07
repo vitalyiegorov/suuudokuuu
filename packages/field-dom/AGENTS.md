@@ -71,7 +71,7 @@ On a `SHOW_CHAIN` or `SHOW_BRANCH` slide `buildStepScriptState` returns the slid
 
 ### Keyboard model
 
-`FieldBoard` uses a roving tabindex. Only the selected cell (or `0-0` when nothing is selected) is tabbable; the board moves DOM focus after keyboard-driven selection changes and never steals focus on mount or pointer selection.
+`FieldBoard` uses a roving tabindex. Only the selected cell (or `0-0` when nothing is selected) is tabbable; the board moves DOM focus after keyboard-driven selection changes and never steals focus on mount or pointer selection. Keyboard focus (`:focus-visible`) on an unselected cell selects it, so a digit typed right after Tab lands in that cell.
 
 | Key        | Action                                                           |
 | ---------- | ---------------------------------------------------------------- |

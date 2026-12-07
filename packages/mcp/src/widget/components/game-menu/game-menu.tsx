@@ -49,7 +49,7 @@ export const GameMenu = ({ app, isPending, onDailyPuzzle, onNewPuzzle, puzzle }:
     const handleClose = () => void setIsOpen(false);
 
     const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) {
+        if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) {
             setIsOpen(false);
         }
     };
