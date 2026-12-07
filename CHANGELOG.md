@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.47.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.46.3...v2.47.0) (2026-12-07)
+
+### Features
+
+* **mcp:** publish the Claude plugin bundle ([#887](https://github.com/vitalyiegorov/suuudokuuu/issues/887)) ([da7d2e7](https://github.com/vitalyiegorov/suuudokuuu/commit/da7d2e735059956dc62bc5cb72dcb05b5f9ab410))
+
+
 ## [2.46.3](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.46.2...v2.46.3) (2026-12-07)
 
 **Note:** Version bump only for package @suuudokuuu/root

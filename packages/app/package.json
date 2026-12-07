@@ -1,6 +1,6 @@
 {
     "name": "@suuudokuuu/app",
-    "version": "2.46.3",
+    "version": "2.47.0",
     "private": true,
     "main": "index.ts",
     "scripts": {
