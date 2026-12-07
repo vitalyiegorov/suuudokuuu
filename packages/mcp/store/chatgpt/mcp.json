@@ -3,7 +3,14 @@
     "mcpServers": {
         "suuudokuuu": {
             "type": "streamable-http",
-            "url": "https://www.suuudokuuu.com/mcp"
+            "url": "https://www.suuudokuuu.com/mcp",
+            "extensions": {
+                "com.openai": {
+                    "auth": {
+                        "type": "none"
+                    }
+                }
+            }
         }
     }
 }
