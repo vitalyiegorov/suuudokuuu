@@ -1301,10 +1301,6 @@ a:focus-visible {
         display: contents;
     }
 
-    :root:not([data-display-mode='fullscreen']) .game[data-state='hint'] .game-actions {
-        grid-area: tools;
-    }
-
     :root:not([data-display-mode='fullscreen']) .game[data-state='hint'] .game-keypad {
         grid-area: keys;
     }
