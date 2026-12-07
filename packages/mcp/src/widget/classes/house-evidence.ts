@@ -1,34 +1,14 @@
-import { HintRegionKindEnum, StepScriptStepKindEnum, getBoxNumber, getCellKey, getHintRegion } from '@suuudokuuu/field-core';
-import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+import { HintRegionKindEnum, getCellKey } from '@suuudokuuu/field-core';
 
 import { isDefined } from '@rnw-community/shared';
 
-import type { HintRegionInterface, StepScriptCandidateInterface, StepScriptStepType } from '@suuudokuuu/field-core';
+import { houseKinds } from '../constants/house-kinds.constant';
+import { joinNumbers } from '../utils/join-numbers.util';
+import { unitName } from '../utils/unit-name.util';
+import { unitNumber } from '../utils/unit-number.util';
+
+import type { HintRegionInterface } from '@suuudokuuu/field-core';
 import type { CellInterface } from '@suuudokuuu/generator';
-
-const unitNames = {
-    [HintRegionKindEnum.BOX]: 'box',
-    [HintRegionKindEnum.ROW]: 'row',
-    [HintRegionKindEnum.COLUMN]: 'column',
-    [HintRegionKindEnum.CELL]: 'cell'
-};
-
-export const houseKinds = [HintRegionKindEnum.BOX, HintRegionKindEnum.ROW, HintRegionKindEnum.COLUMN];
-
-export const unitNumber = (cell: CellInterface, kind: HintRegionKindEnum): number =>
-    ({
-        [HintRegionKindEnum.ROW]: cell.y + 1,
-        [HintRegionKindEnum.COLUMN]: cell.x + 1,
-        [HintRegionKindEnum.CELL]: 0,
-        [HintRegionKindEnum.BOX]: getBoxNumber(cell)
-    })[kind];
-
-export const unitName = ({ kind, number }: HintRegionInterface): string => `${unitNames[kind]} ${number}`;
-
-export const cellName = ({ x, y }: CellInterface): string => `row ${y + 1} column ${x + 1}`;
-
-const joinNumbers = (values: readonly number[]) =>
-    values.length < 2 ? values.join('') : `${values.slice(0, -1).join(', ')} and ${values.at(-1)}`;
 
 export class HouseEvidence {
     readonly eliminatedCandidates = new Map<string, number[]>();
@@ -57,7 +37,7 @@ export class HouseEvidence {
                 return [];
             }
             const sorted = [...numbers].sort((left, right) => left - right);
-            const name = unitNames[kind];
+            const name = kind.toLowerCase();
             const label = sorted.length === 1 ? name : `${name}${kind === HintRegionKindEnum.BOX ? 'es' : 's'}`;
 
             return [`${label} ${joinNumbers(sorted)}`];
@@ -100,65 +80,3 @@ export class HouseEvidence {
         return true;
     }
 }
-
-const describeLineElimination = (
-    { technique, cells, values }: StepScriptStepType['narration'],
-    eliminations: readonly StepScriptCandidateInterface[]
-) => {
-    const [firstCell] = cells;
-    const [value] = values;
-    const isPointing = technique === SolutionTechniqueEnum.PointingPair || technique === SolutionTechniqueEnum.PointingTriple;
-    if (
-        (!isPointing && technique !== SolutionTechniqueEnum.BoxLineReduction) ||
-        !isDefined(firstCell) ||
-        values.length !== 1 ||
-        eliminations.some(elimination => elimination.value !== value)
-    ) {
-        return null;
-    }
-    const box = { kind: HintRegionKindEnum.BOX, number: unitNumber(firstCell, HintRegionKindEnum.BOX) };
-    const kind = cells.every(cell => cell.y === firstCell.y) ? HintRegionKindEnum.ROW : HintRegionKindEnum.COLUMN;
-    const line = { kind, number: unitNumber(firstCell, kind) };
-    if (!isPointing) {
-        return {
-            region: box,
-            text: `${unitName(line)}'s ${value} must go in ${unitName(box)}, so cross out the other ${value}s there.`,
-            pointing: null
-        };
-    }
-
-    return {
-        region: line,
-        text: `Cross out the ${value}s in ${unitName(line)} outside ${unitName(box)}.`,
-        pointing: { box, line, value }
-    };
-};
-
-export const describeHouseElimination = (
-    pattern: StepScriptStepType | undefined,
-    eliminations: readonly StepScriptCandidateInterface[]
-) => {
-    if (pattern?.kind !== StepScriptStepKindEnum.RevealCandidates) {
-        return null;
-    }
-
-    const { technique, values, unitCells } = pattern.narration;
-    if (!isDefined(unitCells)) {
-        return describeLineElimination(pattern.narration, eliminations);
-    }
-
-    const unit = getHintRegion(unitCells);
-    if (!isDefined(unit)) {
-        return null;
-    }
-
-    const isHidden = [SolutionTechniqueEnum.HiddenPair, SolutionTechniqueEnum.HiddenTriple, SolutionTechniqueEnum.HiddenQuad].includes(
-        technique
-    );
-    const digits = joinNumbers(values);
-    const text = isHidden
-        ? `In ${unitName(unit)}, ${digits} go here. Cross out the rest.`
-        : `These cells need ${digits}. Cross them out elsewhere in ${unitName(unit)}.`;
-
-    return { region: null, text, pointing: null };
-};

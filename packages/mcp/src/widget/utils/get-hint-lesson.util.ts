@@ -1,21 +1,20 @@
-import {
-    HintRegionKindEnum,
-    StepScriptStepKindEnum,
-    buildStepScriptState,
-    getCellKey,
-    getDeductionRegion,
-    getHintRegion
-} from '@suuudokuuu/field-core';
-import { TECHNIQUE_NAMES, CandidateContext, ForcingOutcomeKindEnum, SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+import { HintRegionKindEnum, StepScriptStepKindEnum, buildStepScriptState, getHintRegion } from '@suuudokuuu/field-core';
+import { TECHNIQUE_NAMES, ForcingOutcomeKindEnum, SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { HouseEvidence, cellName, describeHouseElimination, houseKinds, unitName, unitNumber } from '../classes/house-evidence';
+import { HouseEvidence } from '../classes/house-evidence';
+import { PlacementLesson } from '../classes/placement-lesson';
+import { emptyStepState } from '../constants/empty-step-state.constant';
+
+import { cellName } from './cell-name.util';
+import { joinNumbers } from './join-numbers.util';
+import { unitName } from './unit-name.util';
+import { unitNumber } from './unit-number.util';
 
 import type { HintPageInterface } from '../interfaces/hint-page.interface';
 import type {
     FieldSnapshotInterface,
-    HintRegionInterface,
     StepScriptCandidateInterface,
     StepScriptInterface,
     StepScriptStateInterface,
@@ -24,53 +23,69 @@ import type {
 import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
 import type { ForcingOutcomeType } from '@suuudokuuu/techniques';
 
-const emptyStepState = buildStepScriptState(null, 0);
-
-const buildHiddenEvidence = (
-    placement: StepScriptCandidateInterface,
-    region: HintRegionInterface,
-    evidence: HouseEvidence
-): HintPageInterface => {
-    const { cell, value } = placement;
-    const { eliminatedCandidates, patternCellKeys, ruledOutCells } = evidence;
-    const text = evidence.describeWitnesses(value, region);
-
-    return {
-        region,
-        previewTarget: cell,
-        stepState: { ...emptyStepState, patternCellKeys, eliminatedCandidates },
-        text,
-        announcement: `${text} Crossed cells are ${ruledOutCells.map(cellName).join(', ')}.`
-    };
-};
-
-const buildPlacementPage = (
-    { cell, value }: StepScriptCandidateInterface,
-    region: HintRegionInterface | null,
-    text: string,
-    marks?: HouseEvidence | null
-): HintPageInterface => {
-    const targetCellKey = getCellKey(cell);
-
-    return {
-        region,
-        target: cell,
-        stepState: {
-            ...emptyStepState,
-            targetCellKey,
-            placedValues: new Map([[targetCellKey, value]]),
-            patternCellKeys: marks?.patternCellKeys ?? emptyStepState.patternCellKeys,
-            eliminatedCandidates: marks?.eliminatedCandidates ?? emptyStepState.eliminatedCandidates
-        },
-        text,
-        announcement: `${text} The surviving cell is ${cellName(cell)}.`
-    };
-};
-
 const describeBranchElimination = ({ kind }: ForcingOutcomeType) =>
     kind === ForcingOutcomeKindEnum.COMMON_ELIMINATIONS || kind === ForcingOutcomeKindEnum.COMMON_PLACEMENT
         ? 'The trials rule out'
         : 'The conflict rules out';
+
+const describeLineElimination = (
+    { technique, cells, values }: StepScriptStepType['narration'],
+    eliminations: readonly StepScriptCandidateInterface[]
+) => {
+    const [firstCell] = cells;
+    const [value] = values;
+    const isPointing = technique === SolutionTechniqueEnum.PointingPair || technique === SolutionTechniqueEnum.PointingTriple;
+    if (
+        (!isPointing && technique !== SolutionTechniqueEnum.BoxLineReduction) ||
+        !isDefined(firstCell) ||
+        values.length !== 1 ||
+        eliminations.some(elimination => elimination.value !== value)
+    ) {
+        return null;
+    }
+    const box = { kind: HintRegionKindEnum.BOX, number: unitNumber(firstCell, HintRegionKindEnum.BOX) };
+    const kind = cells.every(cell => cell.y === firstCell.y) ? HintRegionKindEnum.ROW : HintRegionKindEnum.COLUMN;
+    const line = { kind, number: unitNumber(firstCell, kind) };
+    if (!isPointing) {
+        return {
+            region: box,
+            text: `${unitName(line)}'s ${value} must go in ${unitName(box)}, so cross out the other ${value}s there.`,
+            pointing: null
+        };
+    }
+
+    return {
+        region: line,
+        text: `Cross out the ${value}s in ${unitName(line)} outside ${unitName(box)}.`,
+        pointing: { box, line, value }
+    };
+};
+
+const describeHouseElimination = (pattern: StepScriptStepType | undefined, eliminations: readonly StepScriptCandidateInterface[]) => {
+    if (pattern?.kind !== StepScriptStepKindEnum.RevealCandidates) {
+        return null;
+    }
+
+    const { technique, values, unitCells } = pattern.narration;
+    if (!isDefined(unitCells)) {
+        return describeLineElimination(pattern.narration, eliminations);
+    }
+
+    const unit = getHintRegion(unitCells);
+    if (!isDefined(unit)) {
+        return null;
+    }
+
+    const isHidden = [SolutionTechniqueEnum.HiddenPair, SolutionTechniqueEnum.HiddenTriple, SolutionTechniqueEnum.HiddenQuad].includes(
+        technique
+    );
+    const digits = joinNumbers(values);
+    const text = isHidden
+        ? `In ${unitName(unit)}, ${digits} go here. Cross out the rest.`
+        : `These cells need ${digits}. Cross them out elsewhere in ${unitName(unit)}.`;
+
+    return { region: null, text, pointing: null };
+};
 
 const buildEliminationPage = (
     script: StepScriptInterface,
@@ -129,66 +144,6 @@ const buildEliminationPage = (
     };
 
     return { evidence, effect };
-};
-
-const buildResultPage = (
-    script: StepScriptInterface,
-    placement: StepScriptCandidateInterface,
-    sudoku: Sudoku,
-    earlierEliminations: FieldSnapshotInterface['eliminatedCandidates']
-): HintPageInterface => {
-    const { cell, value } = placement;
-    const context = CandidateContext.fromSudoku(sudoku).withEliminations(script.eliminations);
-    const earlierByCell = new Map(Object.entries(earlierEliminations));
-    const targetKey = getCellKey(cell);
-    const competingCells = context
-        .getBlankCells()
-        .filter(
-            candidate =>
-                context.getCandidates(candidate).includes(value) && !(earlierByCell.get(getCellKey(candidate))?.includes(value) ?? false)
-        );
-    const houses = houseKinds.map(kind => ({ kind, number: unitNumber(cell, kind) }));
-    const survivingHouses = houses.filter(({ kind, number }) =>
-        competingCells.every(candidate => getCellKey(candidate) === targetKey || unitNumber(candidate, kind) !== number)
-    );
-    const revealIndex = script.steps.findLastIndex(step => step.kind === StepScriptStepKindEnum.RevealCandidates);
-    const preferred = getDeductionRegion(script.steps, revealIndex);
-    const house =
-        survivingHouses.find(region => preferred?.kind === region.kind && preferred.number === region.number) ?? survivingHouses.at(0);
-    const text = isDefined(house)
-        ? `The crossed digits leave ${unitName(house)}'s ${value} here.`
-        : `The crossed digits leave only ${value} here in row ${cell.y + 1}.`;
-    const marks = isDefined(house) ? new HouseEvidence(sudoku.Field.flat(), value, new Set([targetKey]), house) : null;
-
-    return buildPlacementPage(placement, house ?? null, text, marks);
-};
-
-const buildSingleLesson = (
-    script: StepScriptInterface,
-    field: FieldSnapshotInterface['field'],
-    placement: StepScriptCandidateInterface
-) => {
-    const { steps, technique } = script;
-    const region = getDeductionRegion(steps, 0);
-    const { value } = placement;
-    if (technique === SolutionTechniqueEnum.HiddenSingle && isDefined(region) && region.kind !== HintRegionKindEnum.CELL) {
-        const marks = new HouseEvidence(field.flat(), value, new Set([getCellKey(placement.cell)]), region);
-
-        return [
-            buildHiddenEvidence(placement, region, marks),
-            buildPlacementPage(placement, region, `So ${unitName(region)}'s ${value} can only go here.`, marks)
-        ];
-    }
-    if (technique === SolutionTechniqueEnum.FullHouse && isDefined(region) && region.kind !== HintRegionKindEnum.CELL) {
-        return [buildPlacementPage(placement, region, `Only ${value} is missing in ${unitName(region)}.`)];
-    }
-
-    const text =
-        technique === SolutionTechniqueEnum.Guess
-            ? `The solution puts ${value} in ${cellName(placement.cell)}.`
-            : `Row ${placement.cell.y + 1}, its column and box leave only ${value} here.`;
-
-    return [buildPlacementPage(placement, null, text)];
 };
 
 const describeBranchOutcome = (outcome: ForcingOutcomeType): string => {
@@ -272,8 +227,9 @@ export const getHintLesson = (
         return [];
     }
     const { steps, placement } = script;
-    if (isDefined(placement) && steps.length === 2) {
-        return buildSingleLesson(script, sudoku.Field, placement);
+    const placementLesson = isDefined(placement) ? new PlacementLesson(script, placement) : null;
+    if (isDefined(placementLesson) && steps.length === 2) {
+        return placementLesson.buildSingleLesson(sudoku.Field);
     }
     const field = sudoku.Field.flat();
     const walkthrough = steps.flatMap<{ effect: HintPageInterface; evidence?: HintPageInterface }>((step, index) => {
@@ -283,7 +239,7 @@ export const getHintLesson = (
 
         return step.kind === StepScriptStepKindEnum.StrikeCandidates ? [buildEliminationPage(script, step, index, field)] : [];
     });
-    const result = isDefined(placement) ? buildResultPage(script, placement, sudoku, earlierEliminations) : null;
+    const result = placementLesson?.buildResultPage(sudoku, earlierEliminations);
     const combineResult = isDefined(result) && isDefined(walkthrough.at(-1)?.evidence);
 
     return [
