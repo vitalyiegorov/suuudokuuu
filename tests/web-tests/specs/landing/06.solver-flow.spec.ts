@@ -74,6 +74,11 @@ test('steps through a pasted puzzle from the first move to the finished grid', a
     await page.getByRole('button', { name: 'Solve step by step' }).click();
 
     await expect(page.locator('.solver-result .solver-output')).toContainText('SE rating');
+    const originalPuzzlePrompt = `Use Suuudokuuu to play this Sudoku: ${pastedPuzzle.replaceAll('0', '.')}`;
+    await expect(page.getByRole('link', { name: 'Play in ChatGPT' })).toHaveAttribute(
+        'href',
+        `https://chatgpt.com/?q=${encodeURIComponent(originalPuzzlePrompt)}`
+    );
 
     const steps = page.locator('.solver-steps__item');
     const stepStatus = page.locator('.solver-step-controls__status');

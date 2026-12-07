@@ -1,3 +1,4 @@
+import { useLingui } from '@lingui/react/macro';
 import { forgeSerializablePuzzle, getDailyDifficulty, getDailyPuzzleSeed } from '@suuudokuuu/puzzle-forge';
 import Link from 'next/link';
 
@@ -7,6 +8,8 @@ import { sudokuDifficultyRatingPageMetadata } from '../../../app/(en)/guides/sud
 import { solverPageMetadata } from '../../../app/(en)/solver/metadata';
 import { DIFFICULTY_NAMES } from '../../../difficulty/constants/difficulty-name.constant';
 import { DIFFICULTY_PAGE_PATHS } from '../../../difficulty/constants/difficulty-page-path.constant';
+import { ChatPlayButtons } from '../../../play/components/chat-play-buttons/chat-play-buttons';
+import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.util';
 import { PlayablePuzzleBoard } from '../../../puzzle/components/playable-puzzle-board/playable-puzzle-board';
 import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board';
 import { buildSharedPuzzleUrl } from '../../../puzzle/utils/build-shared-puzzle-url.util';
@@ -24,8 +27,10 @@ interface Props {
 }
 
 export const DailyPuzzle = ({ date }: Props) => {
+    const { i18n } = useLingui();
     const difficulty = getDailyDifficulty(date);
     const puzzle = forgeSerializablePuzzle(difficulty, getDailyPuzzleSeed(date));
+    const chatPlayLabels = buildChatPlayLabels(i18n);
     const { revealedCellCount, steps } = new SolvePathBuilder(puzzle.sudokuString).build();
     const formattedDate = formatDailyDate(date);
     const difficultyName = DIFFICULTY_NAMES[difficulty];
@@ -59,10 +64,13 @@ export const DailyPuzzle = ({ date }: Props) => {
                 that day, everywhere in the world: the board is forged from the UTC date alone, so the app, this page and the archive all
                 arrive at it independently.
             </p>
-            <PlayablePuzzleBoard difficulty={difficulty} puzzle={puzzle}>
-                The {difficultyName} daily sudoku for {formattedDate}.
-            </PlayablePuzzleBoard>
-            {appLink}
+            <div className="daily-puzzle__play">
+                <PlayablePuzzleBoard chatPlayLabels={chatPlayLabels} difficulty={difficulty} puzzle={puzzle}>
+                    The {difficultyName} daily sudoku for {formattedDate}.
+                </PlayablePuzzleBoard>
+                {appLink}
+                <ChatPlayButtons difficulty={difficulty} labels={chatPlayLabels} puzzle={puzzle.sudokuString} />
+            </div>
             <dl className="solver-output">
                 <dt className="solver-output__term">Difficulty</dt>
                 <dd className="solver-output__description">{difficultyName}</dd>

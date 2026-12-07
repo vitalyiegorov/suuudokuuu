@@ -9,10 +9,12 @@ import { DifficultyEnum } from '@suuudokuuu/generator';
 import { useReducer, useState } from 'react';
 
 import { CLIENT_MESSAGES } from '../../../i18n/constants/client-messages.constant';
+import { ChatPlayButtons } from '../../../play/components/chat-play-buttons/chat-play-buttons';
 import { buildFieldLabels } from '../../../techniques/utils/build-field-labels.util';
 import { renderTechniqueNarration } from '../../../techniques/utils/render-technique-narration.util';
 import { buildDifficultyPlayUrl } from '../../utils/build-difficulty-play-url.util';
 
+import type { ChatPlayLabelsInterface } from '../../../play/interfaces/chat-play-labels.interface';
 import type { MessageDescriptor } from '@lingui/core';
 import type { SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';
 
@@ -30,11 +32,13 @@ interface Props {
     difficulty: DifficultyEnum;
     puzzle: string;
     solution: string;
+    readonly chatPlayLabels?: ChatPlayLabelsInterface;
 }
 
 interface LiveBoardState {
     readonly engine: FieldEngine;
     readonly givenCellKeys: ReturnType<typeof getGivenCellKeys>;
+    readonly puzzle: string;
     readonly isForging: boolean;
 }
 
@@ -51,11 +55,13 @@ type LiveBoardAction =
           readonly type: LiveBoardActionTypeEnum.PUZZLE_FORGED;
           readonly engine: FieldEngine;
           readonly givenCellKeys: ReturnType<typeof getGivenCellKeys>;
+          readonly puzzle: string;
       };
 
 const createInitialLiveBoardState = ({ difficulty, puzzle, solution }: Props): LiveBoardState => ({
     engine: new FieldEngine({ sudokuString: puzzle, solutionString: solution, difficulty }),
     givenCellKeys: getGivenCellKeys(puzzle),
+    puzzle,
     isForging: false
 });
 
@@ -66,24 +72,25 @@ const liveBoardReducer = (state: LiveBoardState, action: LiveBoardAction): LiveB
         case LiveBoardActionTypeEnum.FORGE_FAILED:
             return { ...state, isForging: false };
         case LiveBoardActionTypeEnum.PUZZLE_FORGED:
-            return { engine: action.engine, givenCellKeys: action.givenCellKeys, isForging: false };
+            return { engine: action.engine, givenCellKeys: action.givenCellKeys, puzzle: action.puzzle, isForging: false };
         default:
             return state;
     }
 };
 
 export const DifficultyLiveBoard = (props: Props) => {
-    const { difficulty } = props;
+    const { chatPlayLabels, difficulty } = props;
     const [i18n] = useState(() => setupI18n({ locale: document.documentElement.lang, messages: CLIENT_MESSAGES }));
     const fieldLabels = buildFieldLabels(i18n);
-    const [{ engine, givenCellKeys, isForging }, dispatch] = useReducer(liveBoardReducer, props, createInitialLiveBoardState);
+    const [{ engine, givenCellKeys, isForging, puzzle }, dispatch] = useReducer(liveBoardReducer, props, createInitialLiveBoardState);
     const difficultyName = i18n._(DIFFICULTY_NAME_MESSAGES[difficulty]);
 
     const startForgedPuzzle = ({ solutionString, sudokuString }: SerializedPuzzleInterface) => {
         dispatch({
             type: LiveBoardActionTypeEnum.PUZZLE_FORGED,
             engine: new FieldEngine({ sudokuString, solutionString, difficulty }),
-            givenCellKeys: getGivenCellKeys(sudokuString)
+            givenCellKeys: getGivenCellKeys(sudokuString),
+            puzzle: sudokuString
         });
     };
 
@@ -103,6 +110,7 @@ export const DifficultyLiveBoard = (props: Props) => {
                 </button>
                 <a href={buildDifficultyPlayUrl(difficulty)}>{i18n._(msg`Play ${difficultyName} in the full app`)}</a>
             </div>
+            {chatPlayLabels ? <ChatPlayButtons difficulty={difficulty} labels={chatPlayLabels} puzzle={puzzle} /> : null}
         </div>
     );
 };

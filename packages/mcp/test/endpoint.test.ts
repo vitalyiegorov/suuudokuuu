@@ -85,26 +85,27 @@ it.effect('initializes without a session', () =>
 
         const result = requireType(isSpecType.InitializeResult, response);
         assert.strictEqual(result.protocolVersion, protocolVersion);
-        assert.include(result.serverInfo, { name: 'suuudokuuu', title: 'Suuudokuuu' });
+        assert.include(result.serverInfo, { name: 'suuudokuuu', title: 'Suuudokuuu', websiteUrl: 'https://www.suuudokuuu.com' });
+        assert.match(result.serverInfo.icons?.[0]?.src ?? '', /^data:image\/png;base64,/u);
         assert.property(result.capabilities, 'tools');
         assert.property(result.capabilities, 'resources');
         assert.include(result.instructions ?? '', 'Sudoku');
     })
 );
 
-it.effect('lists four read-only tools and links only the puzzle tools to the widget', () =>
+it.effect('lists five read-only tools and links only the board tools to the widget', () =>
     Effect.gen(function* () {
         const result = requireType(isSpecType.ListToolsResult, yield* rpc('tools/list'));
 
         assert.sameMembers(
             result.tools.map(tool => tool.name),
-            ['new_sudoku', 'daily_sudoku', 'solve_sudoku', 'next_hint']
+            ['new_sudoku', 'daily_sudoku', 'play_sudoku', 'solve_sudoku', 'next_hint']
         );
 
         for (const { title, annotations, inputSchema, outputSchema, name, _meta: metadata } of result.tools) {
             const { type } = outputSchema ?? {};
             const { ui, 'ui/resourceUri': toolUri } = metadata ?? {};
-            const resourceUri = ['new_sudoku', 'daily_sudoku'].includes(name) ? boardUri : undefined;
+            const resourceUri = ['new_sudoku', 'daily_sudoku', 'play_sudoku'].includes(name) ? boardUri : undefined;
 
             assert.isNotEmpty(title ?? '');
             assert.deepEqual(annotations, { readOnlyHint: true, destructiveHint: false, openWorldHint: false });
@@ -140,6 +141,34 @@ it.effect('returns a dated daily puzzle with its solution in widget metadata', (
     })
 );
 
+it.effect('opens a given grid on the board with its rating, derived difficulty, and hidden solution', () =>
+    Effect.gen(function* () {
+        const result = yield* callTool('play_sudoku', { puzzle });
+        const chosen = yield* callTool('play_sudoku', { puzzle, difficulty: DifficultyEnum.Hard });
+
+        const { _meta: metadata, structuredContent } = result;
+        const { difficulty } = structuredContent;
+
+        assertPuzzleResult(result);
+        assert.include(structuredContent, { puzzle });
+        assert.deepInclude(metadata, { solution });
+        assert.isTrue(Object.values(DifficultyEnum).some(tier => tier === difficulty));
+        assert.include(chosen.structuredContent, { difficulty: DifficultyEnum.Hard });
+        assert.include(JSON.stringify(result.content), 'do not redraw the grid');
+        assert.include(JSON.stringify(chosen.content), 'invite the player to ask for a hint');
+        assert.notInclude(JSON.stringify(chosen.content), DifficultyEnum.Hard);
+    })
+);
+
+it.effect('refuses to open an ambiguous grid on the board', () =>
+    Effect.gen(function* () {
+        const result = yield* callTool('play_sudoku', { puzzle: `.${puzzle.slice(1, 40)}`.padEnd(GRID_CELL_COUNT, '.') });
+
+        assert.isTrue(result.isError);
+        assert.include(JSON.stringify(result.content), 'more than one solution');
+    })
+);
+
 it.effect('solves a unique grid and links to the original puzzle', () =>
     Effect.gen(function* () {
         const result = yield* callTool('solve_sudoku', { puzzle });
@@ -148,6 +177,7 @@ it.effect('solves a unique grid and links to the original puzzle', () =>
 
         assert.include(result.structuredContent, { isValid: true, hasUniqueSolution: true, solution });
         assert.isNumber(rating);
+        assert.notInclude(JSON.stringify(result.content), 'ask for a hint');
         assert.strictEqual(new GameStateSerializer().decodeState(playUrl.split('/').at(-1) ?? '').field, puzzle);
     })
 );
@@ -223,6 +253,8 @@ it.effect('returns a self-contained board with the resource metadata', () =>
         const { _meta: metadata } = resource;
         assert.deepEqual(metadata, {
             ui: { prefersBorder: true, csp: { connectDomains: [], resourceDomains: [] } },
+            'openai/widgetDescription': requireType(isString, metadata?.['openai/widgetDescription']),
+            'openai/widgetPrefersBorder': true,
             'openai/widgetDomain': 'https://www.suuudokuuu.com',
             'openai/widgetCSP': { redirect_domains: ['https://www.suuudokuuu.com'] }
         });

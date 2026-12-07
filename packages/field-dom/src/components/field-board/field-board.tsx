@@ -6,12 +6,10 @@ import { useEffect, useRef } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { FIRST_CELL_KEY } from '../../constants/field-grid.constant';
-import { buildFieldCellView } from '../../utils/build-field-cell-view.util';
 import { getFieldClassName } from '../../utils/get-field-class-name.util';
 import { getKeyDigit } from '../../utils/get-key-digit.util';
 import { getKeyDirection } from '../../utils/get-key-direction.util';
-import { FieldCell } from '../field-cell/field-cell';
+import { FieldBoardRow } from '../field-board-row/field-board-row';
 import { FieldWitnessOverlay } from '../field-witness-overlay/field-witness-overlay';
 
 import type { FieldBoardLabelsInterface } from '../../interfaces/field-board-labels.interface';
@@ -23,33 +21,39 @@ import type { KeyboardEvent } from 'react';
 const EMPTY_GIVEN_CELL_KEYS: ReadonlySet<string> = new Set<string>();
 const INPUT_MODE_KEY = 'n';
 
-interface Props {
-    engine: FieldEngine;
-    labels: FieldBoardLabelsInterface;
-    givenCellKeys?: ReadonlySet<string>;
-    mistakeCell?: FieldCellType;
-    className?: string;
+interface Props extends Partial<Pick<FieldCellViewContextInterface, 'givenCellKeys' | 'mistakeCell' | 'stepState'>> {
+    readonly engine: FieldEngine;
+    readonly labels: FieldBoardLabelsInterface;
+    readonly className?: string;
+    readonly onDigit?: (digit: number) => void;
 }
 
-export const FieldBoard = ({ className, engine, givenCellKeys = EMPTY_GIVEN_CELL_KEYS, labels, mistakeCell }: Props) => {
+export const FieldBoard = ({
+    className,
+    engine,
+    givenCellKeys = EMPTY_GIVEN_CELL_KEYS,
+    labels,
+    mistakeCell,
+    onDigit,
+    stepState
+}: Props) => {
     const snapshot = useFieldSnapshot(engine);
     const selectedCellRef = useRef<HTMLButtonElement>(null);
     const isKeyboardDrivenRef = useRef(false);
 
-    const { selectedCell } = snapshot;
+    const { hintLevel, selectedCell, stepIndex, stepScript } = snapshot;
     const selectedCellKey = isDefined(selectedCell) ? getCellKey(selectedCell) : null;
-    const focusableCellKey = selectedCellKey ?? FIRST_CELL_KEY;
     const context: FieldCellViewContextInterface = {
         givenCellKeys,
-        stepState: buildStepScriptState(snapshot.stepScript, snapshot.stepIndex, snapshot.hintLevel),
+        stepState: stepState ?? buildStepScriptState(stepScript, stepIndex, hintLevel),
         ...(isDefined(selectedCell) && { selectedCell }),
         ...(isDefined(mistakeCell) && { mistakeCell })
     };
-    const { explanation } = context.stepState;
-    const filledCells = snapshot.field.flat().filter(cell => cell.value !== 0);
+    const { explanation, revealedImplicationCount } = context.stepState;
 
     useEffect(() => {
         if (isKeyboardDrivenRef.current) {
+            isKeyboardDrivenRef.current = false;
             selectedCellRef.current?.focus();
         }
     }, [selectedCellKey]);
@@ -62,19 +66,24 @@ export const FieldBoard = ({ className, engine, givenCellKeys = EMPTY_GIVEN_CELL
     const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
         const direction = getKeyDirection(event.key);
         const digit = getKeyDigit(event.key);
-        const isInputModeKey = event.key.toLowerCase() === INPUT_MODE_KEY;
-
-        if (!isDefined(direction) && !isDefined(digit) && !isInputModeKey) {
+        if (
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            (!isDefined(direction) && !isDefined(digit) && event.key.toLowerCase() !== INPUT_MODE_KEY)
+        ) {
             return;
         }
 
         event.preventDefault();
-        isKeyboardDrivenRef.current = true;
-
         if (isDefined(direction)) {
+            isKeyboardDrivenRef.current = true;
+            if (!isDefined(selectedCell)) {
+                engine.selectCell(snapshot.field[0][0]);
+            }
             engine.moveSelection(direction);
         } else if (isDefined(digit)) {
-            engine.inputValue(digit);
+            (onDigit ?? engine.inputValue.bind(engine))(digit);
         } else {
             engine.toggleInputMode();
         }
@@ -89,26 +98,23 @@ export const FieldBoard = ({ className, engine, givenCellKeys = EMPTY_GIVEN_CELL
             role="grid"
         >
             {snapshot.field.map((row, rowIndex) => (
-                <div className="field-board__row" key={rowIndex} role="row">
-                    {row.map(cell => {
-                        const view = buildFieldCellView(cell, engine.getCellCandidates(cell), context);
-                        const cellRef = view.isSelected ? selectedCellRef : null;
-                        const isFocusable = view.key === focusableCellKey;
-
-                        return (
-                            <FieldCell
-                                isFocusable={isFocusable}
-                                key={view.key}
-                                label={labels.cell(cell)}
-                                onSelect={handleSelect}
-                                ref={cellRef}
-                                view={view}
-                            />
-                        );
-                    })}
-                </div>
+                <FieldBoardRow
+                    context={context}
+                    engine={engine}
+                    key={rowIndex}
+                    labels={labels}
+                    onSelect={handleSelect}
+                    row={row}
+                    selectedCellRef={selectedCellRef}
+                />
             ))}
-            {isDefined(explanation) ? <FieldWitnessOverlay explanation={explanation} filledCells={filledCells} /> : null}
+            {isDefined(explanation) && (
+                <FieldWitnessOverlay
+                    explanation={explanation}
+                    filledCells={snapshot.field.flat().filter(cell => cell.value !== 0)}
+                    revealedImplicationCount={revealedImplicationCount}
+                />
+            )}
         </div>
     );
 };

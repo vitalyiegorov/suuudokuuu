@@ -1,79 +1,79 @@
 import '@suuudokuuu/field-dom/styles.css';
 import './board.css';
-import { App } from '@modelcontextprotocol/ext-apps';
-import { FieldEngine } from '@suuudokuuu/field-core';
-import { getGivenCellKeys } from '@suuudokuuu/field-dom';
-import { DifficultyEnum } from '@suuudokuuu/generator';
-import { isCompleteValidGrid } from '@suuudokuuu/solver-core';
+import { App, applyDocumentTheme, applyHostFonts, applyHostStyleVariables } from '@modelcontextprotocol/ext-apps';
+import * as Effect from 'effect/Effect';
 import * as Option from 'effect/Option';
-import * as Schema from 'effect/Schema';
 import { createRoot } from 'react-dom/client';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { SITE_ORIGIN } from '../constants/site.constant.js';
+import { SudokuWidget } from './components/sudoku-widget/sudoku-widget.js';
+import { WidgetStatusEnum } from './enums/widget-status.enum.js';
+import { decodePuzzleResult } from './utils/decode-puzzle-result.util.js';
 
-import { SudokuBoard } from './components/sudoku-board/sudoku-board.js';
-
+import type { WidgetPuzzleInterface } from './interfaces/widget-puzzle.interface.js';
 import type { McpUiHostContext } from '@modelcontextprotocol/ext-apps';
-
-const sharedUrlPrefix = `${SITE_ORIGIN}/shared/`;
-const decodeBoard = Schema.decodeUnknownOption(
-    Schema.Struct({
-        structuredContent: Schema.Struct({
-            difficulty: Schema.Literals(Object.values(DifficultyEnum)),
-            puzzle: Schema.String.check(Schema.isPattern(/^[1-9.]{81}$/u)),
-            playUrl: Schema.String
-        }),
-        _meta: Schema.Struct({
-            solution: Schema.String.check(Schema.isPattern(/^[1-9]{81}$/u))
-        })
-    })
-);
-
-const applyTheme = (context?: McpUiHostContext) => {
-    if (isDefined(context?.theme)) {
-        document.documentElement.dataset['theme'] = context.theme;
-    }
-};
 
 const container = document.getElementById('board');
 
 if (isDefined(container)) {
     const root = createRoot(container);
-    const app = new App({ name: 'Suuudokuuu', version: '1' });
+    const app = new App({ name: 'Suuudokuuu', version: '2' }, {}, { autoResize: true });
+    let status = WidgetStatusEnum.CONNECTING;
+    let toolPuzzle: WidgetPuzzleInterface | null = null;
+    let resultCount = 0;
+    let hostContext: McpUiHostContext = {};
 
-    const puzzleError = <p role="status">This puzzle could not load. Request a new Sudoku to try again.</p>;
+    const render = () => {
+        root.render(<SudokuWidget app={app} hostContext={hostContext} key={resultCount} status={status} toolPuzzle={toolPuzzle} />);
+    };
 
-    root.render(<p role="status">Loading Sudoku…</p>);
-
-    app.addEventListener('toolresult', result => {
-        const board = decodeBoard(result);
-        if (Option.isNone(board)) {
-            root.render(puzzleError);
-
-            return;
+    const applyHostContext = (context: McpUiHostContext) => {
+        hostContext = { ...hostContext, ...context };
+        if (isDefined(context.theme)) {
+            applyDocumentTheme(context.theme);
         }
-
-        const {
-            structuredContent: { difficulty, puzzle, playUrl },
-            _meta: { solution }
-        } = board.value;
-        const isSafeUrl = playUrl.startsWith(sharedUrlPrefix) && /^_[\w-]+$/u.test(playUrl.slice(sharedUrlPrefix.length));
-        const matchesSolution = Array.from(puzzle).every((clue, index) => clue === '.' || clue === solution[index]);
-        if (!isSafeUrl || !matchesSolution || !isCompleteValidGrid(Uint8Array.from(solution, Number))) {
-            root.render(puzzleError);
-
-            return;
+        if (isDefined(context.styles?.variables)) {
+            applyHostStyleVariables(context.styles.variables);
         }
+        if (isDefined(context.styles?.css?.fonts)) {
+            applyHostFonts(context.styles.css.fonts);
+        }
+        document.documentElement.dataset['displayMode'] = hostContext.displayMode ?? 'inline';
+        document.documentElement.dataset['platform'] = hostContext.platform ?? 'web';
+        document.documentElement.style.setProperty('--safe-area-bottom', `${hostContext.safeAreaInsets?.bottom ?? 0}px`);
+        render();
+    };
 
-        const engine = new FieldEngine({ sudokuString: puzzle, solutionString: solution, difficulty });
-
-        root.render(<SudokuBoard app={app} engine={engine} givenCellKeys={getGivenCellKeys(puzzle)} playUrl={playUrl} />);
+    app.addEventListener('toolinput', () => {
+        if (status === WidgetStatusEnum.CONNECTING) {
+            status = WidgetStatusEnum.LOADING;
+            render();
+        }
     });
 
-    app.addEventListener('hostcontextchanged', applyTheme);
-    app.connect()
-        .then(() => void applyTheme(app.getHostContext()))
-        .catch(() => void root.render(<p role="status">The Sudoku board could not connect. Reopen the puzzle to try again.</p>));
+    app.addEventListener('toolresult', result => {
+        const puzzle = decodePuzzleResult(result);
+        toolPuzzle = Option.getOrNull(puzzle);
+        status = Option.isSome(puzzle) ? WidgetStatusEnum.READY : WidgetStatusEnum.INVALID;
+        resultCount += 1;
+        render();
+    });
+
+    app.addEventListener('hostcontextchanged', applyHostContext);
+    render();
+    Effect.runFork(
+        Effect.tryPromise(() => app.connect()).pipe(
+            Effect.match({
+                onSuccess: () => {
+                    status = status === WidgetStatusEnum.CONNECTING ? WidgetStatusEnum.LOADING : status;
+                    applyHostContext(app.getHostContext() ?? {});
+                },
+                onFailure: () => {
+                    status = WidgetStatusEnum.DISCONNECTED;
+                    render();
+                }
+            })
+        )
+    );
 }

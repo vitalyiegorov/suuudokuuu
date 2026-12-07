@@ -13,6 +13,7 @@ const pagePaths = [
     '/techniques/x-wing',
     '/guides/sudoku-difficulty-rating',
     '/sudoku/hard',
+    '/sudoku-in-chatgpt-and-claude',
     '/about',
     `/daily-sudoku/${DAILY_BUILD_DATE}`,
     '/hardest-sudoku-puzzles'
@@ -56,4 +57,20 @@ test('dates the daily Article to its puzzle date', async ({ request }) => {
     const html = await fetchPageHtml(request, `/daily-sudoku/${DAILY_BUILD_DATE}`);
 
     expect(readJsonLdSchema(html, 'Article')).toMatchObject({ datePublished: `${DAILY_BUILD_DATE}T00:00:00.000Z` });
+});
+
+test('exports the chat setup links, how-to steps and FAQs', async ({ request }) => {
+    const html = await fetchPageHtml(request, '/sudoku-in-chatgpt-and-claude');
+
+    expect(html).toContain('id="chatgpt"');
+    expect(html).toContain('id="claude"');
+    expect(html).toContain('href="/sudoku-in-chatgpt-and-claude#claude">Set up in Claude</a>');
+    expect(readJsonLdSchema(html, 'HowTo')).toMatchObject({
+        step: [
+            { name: 'Connect Suuudokuuu' },
+            { name: 'Choose a puzzle' },
+            { name: 'Play in the conversation', text: 'Fill cells and take notes on the board. Ask for a logical hint when you get stuck.' }
+        ]
+    });
+    expect(readJsonLdSchema(html, 'FAQPage')).not.toBeNull();
 });

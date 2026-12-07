@@ -1,6 +1,6 @@
-import { Sudoku, cloneField, emptyScoredCells, getCellKey } from '@suuudokuuu/generator';
+import { emptyScoredCells, getCellKey } from '@suuudokuuu/generator';
 
-import { isDefined } from '@rnw-community/shared';
+import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
 import { HintLevelEnum } from '../../step-script/enums/hint-level.enum';
 import { StepScriptStepKindEnum } from '../../step-script/enums/step-script-step-kind.enum';
@@ -11,9 +11,9 @@ import {
     getCandidateStateWithoutValue,
     getToggledCandidates
 } from '../utils/candidate-mutation.util';
-import { getNeighbourCell } from '../utils/get-neighbour-cell.util';
 import { pruneCandidates } from '../utils/prune-candidates.util';
 
+import { FieldGrid } from './field-grid';
 import { FieldHintPages } from './field-hint-pages';
 import { FieldHistory } from './field-history';
 import { FieldStore } from './field-store';
@@ -27,16 +27,14 @@ import type { FieldSnapshotInterface } from '../interfaces/field-snapshot.interf
 import type { SerializedFieldStateInterface } from '../interfaces/serialized-field-state.interface';
 import type { FieldDirectionType } from '../types/field-direction.type';
 import type { FieldInputModeType } from '../types/field-input-mode.type';
-import type { CellInterface, DifficultyEnum } from '@suuudokuuu/generator';
+import type { CellInterface, DifficultyEnum, Sudoku } from '@suuudokuuu/generator';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 export class FieldEngine extends FieldStore {
     private readonly difficulty: DifficultyEnum;
+    private readonly grid: FieldGrid;
     private readonly history = new FieldHistory();
     private readonly hintPages = new FieldHintPages();
-
-    private sudoku: Sudoku;
-    private selectedCell?: CellInterface;
     private candidateState: FieldCandidateStateInterface;
     private inputMode: FieldInputModeType;
     private showAutoCandidates: boolean;
@@ -47,21 +45,19 @@ export class FieldEngine extends FieldStore {
     constructor(options: FieldEngineOptionsInterface) {
         super();
         this.difficulty = options.difficulty;
-        this.sudoku = isDefined(options.solutionString)
-            ? Sudoku.fromPuzzleAndSolution(options.sudokuString, options.solutionString)
-            : Sudoku.fromString(options.sudokuString);
+        this.grid = new FieldGrid(options);
         this.candidateState = { candidates: options.candidates ?? {}, eliminatedCandidates: options.eliminatedCandidates ?? {} };
         this.inputMode = options.inputMode ?? 'normal';
         this.showAutoCandidates = options.showAutoCandidates ?? false;
         this.mistakes = options.mistakes ?? 0;
     }
     get Sudoku(): Sudoku {
-        return this.sudoku;
+        return this.grid.Sudoku;
     }
 
     serialize(): SerializedFieldStateInterface {
         return {
-            sudokuString: this.sudoku.toString(),
+            sudokuString: this.grid.Sudoku.toString(),
             difficulty: this.difficulty,
             ...cloneCandidateState(this.candidateState),
             inputMode: this.inputMode,
@@ -71,12 +67,12 @@ export class FieldEngine extends FieldStore {
     }
 
     selectCell(cell?: CellInterface): void {
-        this.selectedCell = cell;
+        this.grid.selectCell(cell);
         this.publish();
     }
 
     moveSelection(direction: FieldDirectionType): void {
-        this.selectedCell = getNeighbourCell(this.sudoku, direction, this.selectedCell);
+        this.grid.moveSelection(direction);
         this.publish();
     }
 
@@ -94,13 +90,13 @@ export class FieldEngine extends FieldStore {
 
     getCellCandidates(cell: CellInterface): number[] {
         return this.showAutoCandidates
-            ? getAutoCellCandidates(this.sudoku, this.candidateState.eliminatedCandidates, cell)
+            ? getAutoCellCandidates(this.grid.Sudoku, this.candidateState.eliminatedCandidates, cell)
             : (this.candidateState.candidates[getCellKey(cell)] ?? []);
     }
 
     inputValue(value: number): FieldMoveResultInterface | null {
-        const { selectedCell } = this;
-        if (!this.sudoku.isBlankCell(selectedCell)) {
+        const { SelectedCell: selectedCell } = this.grid;
+        if (!this.grid.Sudoku.isBlankCell(selectedCell)) {
             return null;
         }
 
@@ -114,12 +110,12 @@ export class FieldEngine extends FieldStore {
     }
 
     placeValue(cell: CellInterface, value: number, hintTechnique?: SolutionTechniqueEnum): FieldMoveResultInterface | null {
-        if (!this.sudoku.isBlankCell(cell)) {
+        if (!this.grid.Sudoku.isBlankCell(cell)) {
             return null;
         }
         const targetCell = { ...cell, value };
 
-        return this.sudoku.isCorrectValue(targetCell)
+        return this.grid.Sudoku.isCorrectValue(targetCell)
             ? this.registerPlacement(targetCell, hintTechnique)
             : this.registerMistake(targetCell);
     }
@@ -127,6 +123,25 @@ export class FieldEngine extends FieldStore {
     toggleCandidate(cell: CellInterface, value: number): void {
         const candidates = getToggledCandidates(this.candidateState.candidates, cell, value);
         this.commitCandidateState({ ...this.candidateState, candidates });
+    }
+
+    clearCandidates(cell: CellInterface): void {
+        const cellKey = getCellKey(cell);
+        if (isNotEmptyArray(this.candidateState.candidates[cellKey])) {
+            this.commitCandidateState({ ...this.candidateState, candidates: { ...this.candidateState.candidates, [cellKey]: [] } });
+        }
+    }
+
+    readonly canEraseValue = (cell: CellInterface): boolean => this.grid.getEraseIndex(cell) >= 0;
+
+    eraseValue(cell: CellInterface): void {
+        const sudokuString = this.grid.getErasedGrid(cell);
+        if (isDefined(sudokuString)) {
+            const previous = this.captureState();
+            const next = { ...previous, sudokuString, eliminatedCandidates: {}, hintEliminationStreak: 0 };
+            this.history.push({ previous, next });
+            this.restoreState(next);
+        }
     }
 
     removeCandidate(cell: CellInterface, value: number): void {
@@ -145,7 +160,7 @@ export class FieldEngine extends FieldStore {
     startStepScript(script: StepScriptInterface, hintLevel = HintLevelEnum.WALKTHROUGH): void {
         this.stepScript = script;
         this.hintPages.start(script, hintLevel);
-        delete this.selectedCell;
+        this.grid.selectCell();
         this.publish();
     }
 
@@ -180,8 +195,9 @@ export class FieldEngine extends FieldStore {
         }
 
         const nextState = getCandidateStateWithEliminations(this.candidateState, script.eliminations, this.showAutoCandidates);
-
         const { placement } = script;
+        const placementTechnique =
+            script.steps.findLast(step => isDefined(step.narration.placement))?.narration.technique ?? script.technique;
         const strikeSteps = isDefined(placement) ? [] : script.steps.filter(step => step.kind === StepScriptStepKindEnum.StrikeCandidates);
 
         if (nextState !== this.candidateState) {
@@ -189,11 +205,7 @@ export class FieldEngine extends FieldStore {
         }
 
         if (isDefined(placement)) {
-            this.placeValue(
-                placement.cell,
-                placement.value,
-                script.steps.findLast(step => isDefined(step.narration.placement))?.narration.technique ?? script.technique
-            );
+            this.placeValue(placement.cell, placement.value, placementTechnique);
         }
 
         this.stopStepScript();
@@ -209,29 +221,22 @@ export class FieldEngine extends FieldStore {
 
     protected override createSnapshot(): FieldSnapshotInterface {
         return {
-            field: cloneField(this.sudoku.Field),
+            ...this.grid.Snapshot,
             difficulty: this.difficulty,
-            sudokuString: this.sudoku.toString(),
             ...this.candidateState,
             inputMode: this.inputMode,
             showAutoCandidates: this.showAutoCandidates,
             mistakes: this.mistakes,
-            isWon: this.sudoku.PossibleValues.length === 0,
             canUndo: this.history.CanUndo,
             canRedo: this.history.CanRedo,
             stepScript: this.stepScript,
-            ...this.hintPages.CurrentPage,
-            hintPageIndex: this.hintPages.PageIndex,
-            hintPageCount: this.hintPages.PageCount,
-            isNextPageCharged: this.hintPages.IsNextPageCharged,
-            hintEliminationStreak: this.hintEliminationStreak,
-            ...(isDefined(this.selectedCell) && { selectedCell: this.selectedCell })
+            ...this.hintPages.Snapshot,
+            hintEliminationStreak: this.hintEliminationStreak
         };
     }
 
     private showHintPage(pageIndex: number): number {
         const revealedLevelCount = this.hintPages.showPage(pageIndex);
-
         if (revealedLevelCount >= 0) {
             this.publish();
         }
@@ -241,12 +246,12 @@ export class FieldEngine extends FieldStore {
 
     private registerPlacement(cell: CellInterface, hintTechnique?: SolutionTechniqueEnum): FieldMoveResultInterface {
         const previousState = this.captureState();
-        const scoredCells = this.sudoku.setCellValue(cell);
-        this.candidateState = { ...this.candidateState, candidates: pruneCandidates(this.sudoku, this.candidateState.candidates, cell) };
-        this.selectedCell = { ...cell };
+        const scoredCells = this.grid.Sudoku.setCellValue(cell);
+        const candidates = pruneCandidates(this.grid.Sudoku, this.candidateState.candidates, cell);
+        this.candidateState = { ...this.candidateState, candidates };
+        this.grid.selectCell({ ...cell });
         this.hintEliminationStreak = 0;
         this.history.push({ previous: previousState, next: this.captureState() });
-
         const result: FieldMoveResultInterface = { cell, isCorrect: true, scoredCells, ...(isDefined(hintTechnique) && { hintTechnique }) };
 
         this.publish();
@@ -278,17 +283,14 @@ export class FieldEngine extends FieldStore {
     private captureState(): FieldHistoryStateInterface {
         const { hintEliminationStreak } = this;
 
-        return { sudokuString: this.sudoku.toString(), ...cloneCandidateState(this.candidateState), hintEliminationStreak };
+        return { sudokuString: this.grid.Sudoku.toString(), ...cloneCandidateState(this.candidateState), hintEliminationStreak };
     }
 
     private restoreState(state: FieldHistoryStateInterface | null): boolean {
         if (!isDefined(state)) {
             return false;
         }
-        if (state.sudokuString !== this.sudoku.toString()) {
-            this.sudoku = Sudoku.fromString(state.sudokuString);
-        }
-
+        this.grid.restore(state.sudokuString);
         this.candidateState = cloneCandidateState(state);
         this.hintEliminationStreak = state.hintEliminationStreak;
         this.publish();

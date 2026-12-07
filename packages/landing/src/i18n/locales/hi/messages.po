@@ -1339,6 +1339,10 @@ msgstr "कठिन सुडोकू अभी खेलें"
 msgid "Play Hell Sudoku now"
 msgstr "नरक सुडोकू अभी खेलें"
 
+#: src/play/utils/build-chat-play-labels.util.ts
+msgid "Play in ChatGPT"
+msgstr "ChatGPT में खेलें"
+
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 msgid "Play Infinity Sudoku now"
 msgstr "अनंत सुडोकू अभी खेलें"
@@ -1495,6 +1499,18 @@ msgstr "Everest और AI Escargot जैसी रिकॉर्ड पहे�
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Scan for missing units"
 msgstr "छूटे हुए अंक वाली इकाइयाँ खोजें"
+
+#: src/play/utils/build-chat-play-labels.util.ts
+msgid "Set up first"
+msgstr "पहले सेट अप करें"
+
+#: src/play/utils/build-chat-play-labels.util.ts
+msgid "Set up first in ChatGPT"
+msgstr "पहले ChatGPT में सेट अप करें"
+
+#: src/play/utils/build-chat-play-labels.util.ts
+msgid "Set up in Claude"
+msgstr "Claude में सेट अप करें"
 
 #: src/home/components/home-page/home-page.tsx
 msgid "Seven difficulty levels from Newbie through Hell to Infinity, the top tier serving record puzzles such as Everest and AI Escargot"

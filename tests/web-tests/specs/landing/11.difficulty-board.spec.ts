@@ -19,6 +19,23 @@ test('serves the Hard board in the static HTML and deep-links every play CTA to 
     expect(html).not.toContain('Play Hard in the full app');
 });
 
+test('accepts a digit on the first keyboard-focused cell without activation', async ({ page }) => {
+    await page.goto(hardPagePath);
+
+    const givens = (await page.locator('.difficulty-board__static td.sudoku-cell').allTextContents())
+        .map(text => text.trim() || '.')
+        .join('');
+    const solution = Sudoku.fromString(givens, defaultSudokuConfig).FullField;
+    await page.getByRole('button', { name: 'Play this puzzle here' }).press('Enter');
+
+    const firstCell = page.getByRole('gridcell', { name: /^r1c1,/u });
+    await expect(firstCell).toHaveAccessibleName('r1c1, empty');
+    await firstCell.focus();
+    await expect(firstCell).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press(String(solution[0][0].value));
+    await expect(firstCell.locator('.field-cell__value')).toHaveText(String(solution[0][0].value));
+});
+
 test('plays the Hard board in place after the reader asks for it', async ({ page }) => {
     const pageErrors: string[] = [];
     page.on('pageerror', error => pageErrors.push(error.message));
@@ -41,14 +58,31 @@ test('plays the Hard board in place after the reader asks for it', async ({ page
     await expect(liveBoard.getByRole('gridcell')).toHaveCount(sudokuCellCount);
     await expect(staticBoard).toBeHidden();
 
-    await liveBoard.getByRole('gridcell', { name: `${blankLabel}, empty` }).click();
-    await page.getByRole('button', { name: new RegExp(`^Enter ${blankValue},`, 'u') }).click();
+    const blankCell = liveBoard.getByRole('gridcell', { name: `${blankLabel}, empty` });
+    const entryButton = page.getByRole('button', { name: new RegExp(`^Enter ${blankValue},`, 'u') });
+    await blankCell.click();
+    const rejectedDigit = blankValue === '1' ? '2' : '1';
+    const rejectedDigitButton = page.getByRole('button', { name: new RegExp(`^Enter ${rejectedDigit},`, 'u') });
+    await rejectedDigitButton.click();
+    await expect(blankCell).toHaveAttribute('data-wrong', 'true');
+    await expect(blankCell.locator('.field-cell__value')).toHaveText(rejectedDigit);
+    const notesButton = page.getByRole('button', { name: 'Notes' });
+    await notesButton.click();
+    await entryButton.click();
+    await expect(blankCell.locator('.field-cell__candidates')).toContainText(blankValue);
+    await page.getByRole('button', { name: 'Undo' }).click();
+    await expect(blankCell).toHaveAttribute('data-wrong', 'false');
+    await notesButton.click();
+    await entryButton.click();
     await expect(liveBoard.getByRole('gridcell', { name: `${blankLabel}, ${blankValue}` })).toBeVisible();
 
     await expect(page.getByRole('link', { name: 'Play Hard in the full app' })).toHaveAttribute(
         'href',
         buildDifficultyPlayUrl(DifficultyEnum.Hard)
     );
+    const chatGptLink = page.getByRole('link', { name: 'Play in ChatGPT' });
+    const originalChatHref = `https://chatgpt.com/?q=${encodeURIComponent(`Use Suuudokuuu to play this Sudoku: ${givens}`)}`;
+    await expect(chatGptLink).toHaveAttribute('href', originalChatHref);
 
     const readCellLabels = async () =>
         (await liveBoard.getByRole('gridcell').evaluateAll(cells => cells.map(cell => cell.ariaLabel))).join('|');
@@ -57,6 +91,7 @@ test('plays the Hard board in place after the reader asks for it', async ({ page
     await newPuzzleButton.click();
     await expect.poll(readCellLabels).not.toBe(playedCellLabels);
     await expect(newPuzzleButton).toBeEnabled();
+    await expect(chatGptLink).not.toHaveAttribute('href', originalChatHref);
 
     expect(pageErrors).toEqual([]);
 });

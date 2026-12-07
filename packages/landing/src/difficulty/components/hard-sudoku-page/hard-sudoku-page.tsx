@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import Link from 'next/link';
 
@@ -24,6 +24,7 @@ import { xyzWingPageMetadata } from '../../../app/(en)/techniques/xyz-wing/metad
 import { StoreBadges } from '../../../chrome/components/store-badges/store-badges';
 import { StoreBadgeCampaignEnum } from '../../../chrome/enums/store-badge-campaign.enum';
 import { activateLocale } from '../../../i18n/utils/activate-locale.util';
+import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.util';
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
@@ -50,6 +51,7 @@ interface Props {
 
 export const HardSudokuPage = ({ locale }: Props) => {
     activateLocale(locale);
+    const { i18n } = useLingui();
     const hardReport = getTierTechniqueReport(DifficultyEnum.Hard);
     const clueCount = getDifficultyClueCount(DifficultyEnum.Hard);
     const { sampleSize } = hardReport;
@@ -69,7 +71,7 @@ export const HardSudokuPage = ({ locale }: Props) => {
                     <Trans>Hard</Trans>
                 </BreadcrumbListItem>
             </PageHeader>
-            <DifficultyBoard difficulty={DifficultyEnum.Hard}>
+            <DifficultyBoard chatPlayLabels={buildChatPlayLabels(i18n)} difficulty={DifficultyEnum.Hard}>
                 <Trans>A Hard board from the same generator the app uses. Play it right here.</Trans>
             </DifficultyBoard>
             <p>

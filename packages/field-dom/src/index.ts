@@ -1,4 +1,5 @@
 export type { FieldGameLabelsInterface } from './interfaces/field-game-labels.interface';
+export type { FieldCellViewInterface } from './interfaces/field-cell-view.interface';
 
 export { FieldBoard } from './components/field-board/field-board';
 export { FieldGame } from './components/field-game/field-game';

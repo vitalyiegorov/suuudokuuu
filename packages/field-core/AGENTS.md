@@ -78,6 +78,8 @@ on<K extends keyof FieldEventMapInterface>(event: K, handler: (payload: FieldEve
 
 Undo rebuilds the `Sudoku` instance from the stored grid string, so `engine.Sudoku` is not a stable reference. Read the board through the snapshot or re-read `engine.Sudoku` after every mutation.
 
+`eraseValue(cell)` clears a player entry through the same history and clears deductions made with that entry present. When hydrating saved progress, pass `originalPuzzleString` to identify the givens.
+
 ### StepScript
 
 A technique-agnostic, ordered list of primitive steps: `RevealCandidates`, `StrikeCandidates`, `PlaceValue`. Every step carries a `narration` payload of `{ technique, cells, values, placement? }` — a structured slot the consumer renders into localized text. Never put prose in this package.
@@ -108,6 +110,7 @@ Results that carry a structured witness get explanation slides before their reve
 - React is an optional peer dependency reachable only through the `./react` subpath. Never import `react`, `react-dom`, or `react-native` from the main entry.
 - Candidate semantics must stay byte-identical to the app slice they replaced: notes append in input order, a placement clears the placed cell and intersects every blank peer's notes with the recomputed possible values.
 - When auto-candidates are enabled, `getCellCandidates` returns the row/column/box-computed set minus `eliminatedCandidates` for that cell; `removeCandidate` records into `eliminatedCandidates` instead of the (unused, in that mode) notes store. This is what lets an applied step script's eliminations actually disappear from the auto-candidate display instead of only clearing the walkthrough overlay.
+- `clearCandidates(cell)` empties a cell's notes as one undoable change and does nothing when the cell has none.
 - The engine never throws for ordinary user input. Wrong values become mistakes, filled cells reject the move with `null`.
 
 ## Testing

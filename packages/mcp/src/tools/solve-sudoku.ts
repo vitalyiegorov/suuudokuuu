@@ -15,7 +15,7 @@ export const solveSudoku = (text: string): CallToolResult => {
     const puzzle = parsePuzzleText(text);
 
     if (!isDefined(puzzle)) {
-        return toolError(`Paste a Sudoku grid with ${GRID_CELL_COUNT} cells. Use digits 1–9 for clues and 0 or a dot for empty cells.`);
+        return toolError(`Expected ${GRID_CELL_COUNT} cells of 1–9, 0 or a dot.`);
     }
 
     const grid = parseGridString(puzzle.replaceAll('.', '0'));
@@ -39,7 +39,7 @@ export const solveSudoku = (text: string): CallToolResult => {
     const solvedGrid = solver.solve(grid);
 
     if (!isDefined(solvedGrid)) {
-        return toolError('The solver could not produce a solution. Check the grid and retry.');
+        return toolError('The solver could not solve this grid.');
     }
 
     const solution = formatGridString(solvedGrid);

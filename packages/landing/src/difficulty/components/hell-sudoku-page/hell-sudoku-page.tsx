@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { HELL_CORPUS_MAXIMUM_GIVEN_COUNT, HELL_CORPUS_MINIMUM_GIVEN_COUNT, hellCorpusSize } from '@suuudokuuu/hell-corpus';
 import Link from 'next/link';
@@ -24,6 +24,7 @@ import { xyChainPageMetadata } from '../../../app/(en)/techniques/xy-chain/metad
 import { StoreBadges } from '../../../chrome/components/store-badges/store-badges';
 import { StoreBadgeCampaignEnum } from '../../../chrome/enums/store-badge-campaign.enum';
 import { activateLocale } from '../../../i18n/utils/activate-locale.util';
+import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.util';
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
@@ -50,6 +51,7 @@ interface Props {
 
 export const HellSudokuPage = ({ locale }: Props) => {
     activateLocale(locale);
+    const { i18n } = useLingui();
     const hellReport = getTierTechniqueReport(DifficultyEnum.Hell);
     const nightmareReport = getTierTechniqueReport(DifficultyEnum.Nightmare);
     const { sampleSize } = hellReport;
@@ -71,7 +73,7 @@ export const HellSudokuPage = ({ locale }: Props) => {
                     <Trans>Hell</Trans>
                 </BreadcrumbListItem>
             </PageHeader>
-            <DifficultyBoard difficulty={DifficultyEnum.Hell}>
+            <DifficultyBoard chatPlayLabels={buildChatPlayLabels(i18n)} difficulty={DifficultyEnum.Hell}>
                 <Trans>A Hell board from the same verified corpus the app uses. Play it right here.</Trans>
             </DifficultyBoard>
             <p>

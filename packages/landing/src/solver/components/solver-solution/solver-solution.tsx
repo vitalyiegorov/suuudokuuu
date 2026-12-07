@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
+import { ChatPlayButtons } from '../../../play/components/chat-play-buttons/chat-play-buttons';
 import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board';
 import { SolverStepList } from '../solver-step-list/solver-step-list';
 
@@ -53,6 +54,7 @@ export const SolverSolution = ({ onSelectStep, selectedStepIndex, solution }: Pr
                 <dt className="solver-output__term">Steps</dt>
                 <dd className="solver-output__description">{solution.steps.length}</dd>
             </dl>
+            <ChatPlayButtons difficulty={solution.difficulty} puzzle={solution.puzzle} />
             <h3>Step-by-step solution</h3>
             <p>
                 Each step names the technique that proves it and links to its guide. Open a step to replay it on a live board, then press Go

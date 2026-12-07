@@ -1339,6 +1339,10 @@ msgstr "Jogar sudoku difícil agora"
 msgid "Play Hell Sudoku now"
 msgstr "Jogar sudoku Inferno agora"
 
+#: src/play/utils/build-chat-play-labels.util.ts
+msgid "Play in ChatGPT"
+msgstr "Jogue no ChatGPT"
+
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 msgid "Play Infinity Sudoku now"
 msgstr "Jogar sudoku Infinito agora"
@@ -1495,6 +1499,18 @@ msgstr "Sudokus recordistas como o Everest e o AI Escargot, impressos como foram
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Scan for missing units"
 msgstr "Procure unidades incompletas"
+
+#: src/play/utils/build-chat-play-labels.util.ts
+msgid "Set up first"
+msgstr "Configure primeiro"
+
+#: src/play/utils/build-chat-play-labels.util.ts
+msgid "Set up first in ChatGPT"
+msgstr "Configure primeiro no ChatGPT"
+
+#: src/play/utils/build-chat-play-labels.util.ts
+msgid "Set up in Claude"
+msgstr "Configure no Claude"
 
 #: src/home/components/home-page/home-page.tsx
 msgid "Seven difficulty levels from Newbie through Hell to Infinity, the top tier serving record puzzles such as Everest and AI Escargot"

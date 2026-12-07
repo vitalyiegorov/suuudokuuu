@@ -1,0 +1,7 @@
+export enum WidgetStatusEnum {
+    CONNECTING = 'CONNECTING',
+    LOADING = 'LOADING',
+    READY = 'READY',
+    INVALID = 'INVALID',
+    DISCONNECTED = 'DISCONNECTED'
+}

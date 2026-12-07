@@ -9,6 +9,7 @@ import { getStepLinkCount } from '../../step-script/utils/get-step-link-count.ut
 import type { HintPageInterface } from '../../step-script/interfaces/hint-page.interface';
 import type { StepScriptInterface } from '../../step-script/interfaces/step-script.interface';
 import type { StepScriptStepType } from '../../step-script/types/step-script-step.type';
+import type { FieldSnapshotInterface } from '../interfaces/field-snapshot.interface';
 
 const singleLinkPageLimit = 6;
 const linkGroupSize = 4;
@@ -38,6 +39,18 @@ export class FieldHintPages {
 
     get PageCount(): number {
         return this.pages.length;
+    }
+
+    get Snapshot(): Pick<
+        FieldSnapshotInterface,
+        'hintLevel' | 'hintPageCount' | 'hintPageIndex' | 'isNextPageCharged' | 'revealedImplicationCount' | 'stepIndex'
+    > {
+        return {
+            ...this.CurrentPage,
+            hintPageIndex: this.pageIndex,
+            hintPageCount: this.PageCount,
+            isNextPageCharged: this.IsNextPageCharged
+        };
     }
 
     get IsNextPageCharged(): boolean {
