@@ -19,6 +19,23 @@ test('serves the Hard board in the static HTML and deep-links every play CTA to 
     expect(html).not.toContain('Play Hard in the full app');
 });
 
+test('accepts a digit on the first keyboard-focused cell without activation', async ({ page }) => {
+    await page.goto(hardPagePath);
+
+    const givens = (await page.locator('.difficulty-board__static td.sudoku-cell').allTextContents())
+        .map(text => text.trim() || '.')
+        .join('');
+    const solution = Sudoku.fromString(givens, defaultSudokuConfig).FullField;
+    await page.getByRole('button', { name: 'Play this puzzle here' }).press('Enter');
+
+    const firstCell = page.getByRole('gridcell', { name: /^r1c1,/u });
+    await expect(firstCell).toHaveAccessibleName('r1c1, empty');
+    await firstCell.focus();
+    await expect(firstCell).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press(String(solution[0][0].value));
+    await expect(firstCell.locator('.field-cell__value')).toHaveText(String(solution[0][0].value));
+});
+
 test('plays the Hard board in place after the reader asks for it', async ({ page }) => {
     const pageErrors: string[] = [];
     page.on('pageerror', error => pageErrors.push(error.message));

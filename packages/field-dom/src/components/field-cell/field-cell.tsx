@@ -5,7 +5,7 @@ import { FieldCellCandidates } from '../field-cell-candidates/field-cell-candida
 
 import type { FieldCellViewInterface } from '../../interfaces/field-cell-view.interface';
 import type { FieldCellType } from '../../types/field-cell.type';
-import type { Ref } from 'react';
+import type { FocusEvent, Ref } from 'react';
 
 interface Props {
     view: FieldCellViewInterface;
@@ -37,6 +37,12 @@ export const FieldCell = ({ isFocusable, label, onSelect, ref, view }: Props) =>
         onSelect(view.cell);
     };
 
+    const handleFocus = (event: FocusEvent<HTMLButtonElement>) => {
+        if (!view.isSelected && event.currentTarget.matches(':focus-visible')) {
+            onSelect(view.cell);
+        }
+    };
+
     return (
         <button
             aria-label={label}
@@ -51,6 +57,7 @@ export const FieldCell = ({ isFocusable, label, onSelect, ref, view }: Props) =>
             data-target={view.isTargetCell}
             data-wrong={view.isWrong}
             onClick={handleClick}
+            onFocus={handleFocus}
             ref={ref}
             role="gridcell"
             tabIndex={tabIndex}
