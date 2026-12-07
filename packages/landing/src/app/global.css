@@ -966,10 +966,6 @@ strong {
     container-type: inline-size;
 }
 
-.chat-sudoku__preview img {
-    object-fit: contain;
-}
-
 .chat-sudoku__preview .puzzle-board {
     --landing-cell-size: min(2rem, 8.5cqw);
 

@@ -146,7 +146,7 @@ That is what makes the schema and the visible copy structurally incapable of dri
 
 The home page is the one content page with no `PageHeader` and no `Article` schema: it is a `WebSite` plus `SoftwareApplication` surface, not an article, and a product landing page does not want a “Updated …” line above the fold.
 
-`HowTo` renders only the visible steps; it does not emit JSON-LD, and there is no `HowToSchema` primitive. Prefer `Breadcrumbs` over `BreadcrumbListSchema` unless a page renders the trail itself in a different shape.
+`HowTo` renders the visible steps. Pass `withSchema` to publish HowTo JSON-LD from the same `HowToStep` children. Prefer `Breadcrumbs` over `BreadcrumbListSchema` unless a page renders the trail itself in a different shape.
 
 **When not to use slots.** Compound children are for authored content. Data that is computed, generated, or enumerated at build time stays a prop the component maps over — `TierLadderTable` reading `getTierTechniqueReports()`, `PuzzleBoard` parsing a givens string, `TechniqueExampleBoard` rendering a `TechniqueExampleInterface`. Hand-listing generated rows as JSX children would be worse, not better.
 

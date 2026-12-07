@@ -19,16 +19,20 @@ export const ChatPlayButtons = ({ difficulty, puzzle }: Props) => {
 
     return (
         <div className="chat-play-buttons">
-            {Object.values(CHAT_PLAY_LINKS).map(({ listingUrl, name, promptUrl, setupAnchor }) => {
+            {Object.values(CHAT_PLAY_LINKS).map(({ name, promptUrl, setupAnchor }) => {
                 const setupHref = `${sudokuInChatGptAndClaudePageMetadata.path}#${setupAnchor}`;
-                const playHref = listingUrl ?? (isDefined(promptUrl) ? `${promptUrl}${encodedPrompt}` : setupHref);
+                const hasPrompt = isDefined(promptUrl);
+                const label = hasPrompt ? `Play in ${name}` : `Set up in ${name}`;
+                const destination = hasPrompt
+                    ? { href: `${promptUrl}${encodedPrompt}`, rel: 'noopener noreferrer', target: '_blank' }
+                    : { href: setupHref };
 
                 return (
                     <div className="chat-play-buttons__action" key={setupAnchor}>
-                        <a className="technique-embed__action" href={playHref} rel="noopener noreferrer" target="_blank">
-                            Play in {name}
+                        <a className="technique-embed__action" {...destination}>
+                            {label}
                         </a>
-                        {isDefined(listingUrl) ? null : (
+                        {hasPrompt && (
                             <a aria-label={`Set up first in ${name}`} className="chat-play-buttons__setup" href={setupHref}>
                                 Set up first
                             </a>

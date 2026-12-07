@@ -64,9 +64,13 @@ test('exports the chat setup links, how-to steps and FAQs', async ({ request }) 
 
     expect(html).toContain('id="chatgpt"');
     expect(html).toContain('id="claude"');
-    expect(html).toContain('href="/sudoku-in-chatgpt-and-claude#claude"');
+    expect(html).toContain('href="/sudoku-in-chatgpt-and-claude#claude">Set up in Claude</a>');
     expect(readJsonLdSchema(html, 'HowTo')).toMatchObject({
-        step: [{ name: 'Connect Suuudokuuu' }, { name: 'Choose a puzzle' }, { name: 'Play in the conversation' }]
+        step: [
+            { name: 'Connect Suuudokuuu' },
+            { name: 'Choose a puzzle' },
+            { name: 'Play in the conversation', text: 'Fill cells and take notes on the board. Ask for a logical hint when you get stuck.' }
+        ]
     });
     expect(readJsonLdSchema(html, 'FAQPage')).not.toBeNull();
 });
