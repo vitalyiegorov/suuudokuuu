@@ -19,7 +19,9 @@ const describeProgress = (puzzle: WidgetPuzzleInterface, snapshot: Pick<FieldSna
         ? 'The player solved it. If you reply, say “Nice solve.”'
         : `${blankCount} cells are still empty. Pass this progress to next_hint when the player asks for a hint.`;
 
-    return `Live Suuudokuuu board for puzzle ${puzzle.puzzle}. Current progress (dots are empty cells): ${snapshot.sudokuString}. ${state} Mistakes: ${snapshot.mistakes}. Do not redraw the board.`;
+    const date = isDefined(puzzle.date) ? ` daily Sudoku for ${puzzle.date} (UTC)` : ' Sudoku';
+
+    return `The live Suuudokuuu board is the current ${puzzle.difficulty}${date}: ${puzzle.puzzle}. Use it for hints instead of earlier puzzles. Current progress (dots are empty cells): ${snapshot.sudokuString}. ${state} Mistakes: ${snapshot.mistakes}. Do not redraw the board.`;
 };
 
 export const useGameSync = (app: App, puzzle: WidgetPuzzleInterface, snapshot: FieldSnapshotInterface, elapsedSeconds: number) => {

@@ -16,12 +16,6 @@ import { WidgetMessage } from '../widget-message/widget-message';
 import type { WidgetPuzzleInterface } from '../../interfaces/widget-puzzle.interface';
 import type { App, McpUiHostContext } from '@modelcontextprotocol/ext-apps';
 
-const describeNewPuzzle = ({ date, difficulty, puzzle }: WidgetPuzzleInterface): string => {
-    const subject = isDefined(date) ? `the ${difficulty} daily Sudoku for ${date} (UTC)` : `a new ${difficulty} Sudoku`;
-
-    return `The player switched the board to ${subject}: ${puzzle}. It replaces every earlier puzzle in this chat, so the current difficulty is ${difficulty}; use this puzzle for hints.`;
-};
-
 interface Props {
     readonly app: App;
     readonly status: WidgetStatusEnum;
@@ -55,13 +49,6 @@ export const SudokuWidget = ({ app, hostContext, status, toolPuzzle }: Props) =>
         cancelPuzzleLoadRef.current = Effect.runCallback(
             Effect.tryPromise(signal => app.callServerTool({ name, arguments: toolArguments }, { signal })).pipe(
                 Effect.map(result => decodePuzzleResult(result)),
-                Effect.tap(puzzle =>
-                    Option.isSome(puzzle)
-                        ? Effect.tryPromise(signal =>
-                              app.updateModelContext({ content: [{ type: 'text', text: describeNewPuzzle(puzzle.value) }] }, { signal })
-                          ).pipe(Effect.ignore)
-                        : Effect.void
-                ),
                 Effect.match({
                     onFailure: () => void finishLoading(Option.none()),
                     onSuccess: puzzle => void finishLoading(puzzle, focusFirstEditable)
