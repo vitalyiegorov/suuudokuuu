@@ -29,6 +29,13 @@
             "continue": true
         },
         {
+            "src": "^/\\.well-known/openai-apps-challenge$",
+            "headers": {
+                "Content-Type": "text/plain; charset=utf-8"
+            },
+            "continue": true
+        },
+        {
             "src": "/ota/manifest\\.plist",
             "dest": "/api/beta/manifest"
         },
