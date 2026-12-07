@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.46.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.45.0...v2.46.0) (2026-12-07)
+
+### Features
+
+* **mcp:** polish the Sudoku widget for ChatGPT and Claude ([#882](https://github.com/vitalyiegorov/suuudokuuu/issues/882)) ([0c54172](https://github.com/vitalyiegorov/suuudokuuu/commit/0c541726dce61775494fa2a522939f2fc66a8b63)), closes [#881](https://github.com/vitalyiegorov/suuudokuuu/issues/881)
+
+
 # [2.45.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.44.15...v2.45.0) (2026-12-02)
 
 ### Bug Fixes
