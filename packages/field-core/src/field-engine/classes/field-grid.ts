@@ -48,8 +48,9 @@ export class FieldGrid {
 
     getEraseIndex(cell: CellInterface): number {
         const index = cell.y * this.sudoku.Field.length + cell.x;
+        const originalValue = this.originalPuzzleString[index];
 
-        return this.originalPuzzleString[index] === '.' && !this.sudoku.isBlankCell(cell) ? index : -1;
+        return (originalValue === '.' || originalValue === '0') && !this.sudoku.isBlankCell(cell) ? index : -1;
     }
 
     getErasedGrid(cell: CellInterface): string | null {

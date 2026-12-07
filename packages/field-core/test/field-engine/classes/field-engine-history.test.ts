@@ -9,17 +9,19 @@ import { findStepScript } from '../../../src/step-script/utils/find-step-script.
 const sudokuString = '.3.678912672195348198342567.59761423426853791713924856961537284287419635345286179';
 
 describe('FieldEngine history invariants', () => {
-    effectIt.effect('erases a resumed player entry and preserves givens, other notes, and undo history', () =>
+    effectIt.effect.each(['.', '0'])('erases a resumed entry over a %s blank and preserves givens, notes, and undo history', blank =>
         Effect.sync(() => {
             const engine = new FieldEngine({
                 sudokuString: `5${sudokuString.slice(1)}`,
-                originalPuzzleString: sudokuString,
+                originalPuzzleString: sudokuString.replaceAll('.', blank),
                 difficulty: DifficultyEnum.Newbie,
                 candidates: { '0-2': [4] },
                 eliminatedCandidates: { '2-7': [6] }
             });
             const [[placed, given]] = engine.getSnapshot().field;
 
+            assert.isTrue(engine.canEraseValue(placed));
+            assert.isFalse(engine.canEraseValue(given));
             engine.eraseValue(given);
             assert.isFalse(engine.getSnapshot().canUndo);
             engine.selectCell(placed);
