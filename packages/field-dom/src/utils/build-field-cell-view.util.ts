@@ -19,19 +19,29 @@ export const buildFieldCellView = (
     const isPeerCell =
         isDefined(selectedCell) && (selectedCell.x === cell.x || selectedCell.y === cell.y || selectedCell.group === cell.group);
     const hasSelectedValue = isDefined(selectedCell) && cell.value !== BLANK_CELL_VALUE && cell.value === selectedCell.value;
+    const isWrong = isDefined(mistakeCell) && mistakeCell.x === cell.x && mistakeCell.y === cell.y;
+    const isConflicting =
+        isDefined(mistakeCell) &&
+        !isWrong &&
+        cell.value === mistakeCell.value &&
+        (mistakeCell.x === cell.x || mistakeCell.y === cell.y || mistakeCell.group === cell.group);
+
+    const revealedCandidates = stepState.revealedCandidates.get(key) ?? [];
 
     return {
         cell,
         key,
-        value: cell.value,
+        value: isWrong && cell.value === BLANK_CELL_VALUE ? mistakeCell.value : cell.value,
         placedValue: stepState.placedValues.get(key) ?? BLANK_CELL_VALUE,
-        candidates: [...new Set([...candidates, ...(stepState.revealedCandidates.get(key) ?? [])])].sort((left, right) => left - right),
+        candidates: [...new Set([...candidates, ...revealedCandidates])].sort((left, right) => left - right),
         eliminatedCandidates: stepState.eliminatedCandidates.get(key) ?? [],
+        revealedCandidates,
         isGiven: givenCellKeys.has(key),
         isSelected,
         isHighlighted: isPeerCell && !isSelected,
         isSameValue: hasSelectedValue && !isSelected,
-        isWrong: isDefined(mistakeCell) && mistakeCell.x === cell.x && mistakeCell.y === cell.y,
+        isWrong,
+        isConflicting,
         isPatternCell: stepState.patternCellKeys.has(key),
         isTargetCell: stepState.targetCellKey === key
     };

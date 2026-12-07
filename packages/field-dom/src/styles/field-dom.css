@@ -185,6 +185,10 @@
         color: var(--field-cell-wrong-color);
     }
 
+    .field-cell[data-conflicting='true'] {
+        color: var(--field-cell-wrong-color);
+    }
+
     .field-cell__value {
         font-size: var(--field-cell-value-size);
         font-weight: 600;

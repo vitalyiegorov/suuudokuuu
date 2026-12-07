@@ -28,6 +28,7 @@ This package owns markup, cell state vocabulary, keyboard/pointer interaction, a
 src/
 ├── components/
 │   ├── field-board/           # role="grid" 9x9 board, keyboard + pointer input
+│   ├── field-board-row/       # role="row", cell labels and roving tab stops
 │   ├── field-cell/            # role="gridcell" button, value or candidates
 │   ├── field-cell-candidates/ # 3x3 candidate mini grid
 │   ├── field-number-pad/      # digits with remaining counts, mode/undo/redo
@@ -50,9 +51,9 @@ src/
 
 ### Cell view model
 
-`buildFieldCellView(cell, candidates, context)` — an internal helper, fed by `engine.getCellCandidates(cell)` — maps a snapshot cell into `FieldCellViewInterface`. It keeps the landing's static-board vocabulary — `candidates`, `eliminatedCandidates`, `placedValue`, `isPatternCell`, `isTargetCell` — so the prerendered technique tables and the live board describe cells the same way. Interactive state adds `isSelected`, `isHighlighted`, `isSameValue`, `isWrong`, `isGiven`.
+`buildFieldCellView(cell, candidates, context)` — an internal helper, fed by `engine.getCellCandidates(cell)` — maps a snapshot cell into `FieldCellViewInterface`. It keeps the landing's static-board vocabulary — `candidates`, `eliminatedCandidates`, `placedValue`, `isPatternCell`, `isTargetCell` — so the prerendered technique tables and the live board describe cells the same way. Interactive state adds `isSelected`, `isHighlighted`, `isSameValue`, `isWrong`, `isConflicting` (a peer already holding the rejected digit), `isGiven`.
 
-`FieldCell` renders every flag as a `data-*` attribute (`data-selected`, `data-highlighted`, `data-same-value`, `data-wrong`, `data-given`, `data-pattern`, `data-target`, plus `data-placed` on the value span). CSS owns what each state looks like.
+`FieldCell` renders every flag as a `data-*` attribute (`data-selected`, `data-highlighted`, `data-same-value`, `data-wrong`, `data-conflicting`, `data-given`, `data-pattern`, `data-target`, plus `data-placed` on the value span). CSS owns what each state looks like.
 
 ### Givens
 
@@ -62,9 +63,11 @@ The snapshot carries no given/user distinction, so the consumer supplies `givenC
 
 `@suuudokuuu/field-core`'s `buildStepScriptState(stepScript, stepIndex)` folds steps `0..stepIndex` into pattern cells, revealed candidates, struck candidates, and placed values; `FieldBoard` passes the result as `context.stepState`. `FieldStepPlayer` keeps an empty live narration region mounted when `snapshot.stepScript` is `null`; controls and progress appear only while a script is running. Narration is structured, never prose: `narrationRenderer(step)` receives the whole step (kind plus `{ technique, cells, values }`) and returns the consumer's localized node.
 
+A consumer can pass a page-specific `stepState` to `FieldBoard` for its own presentation of a script. Eliminated candidates render as struck digits even when the cell has no player notes. Revealed candidates carry `data-revealed` so hint styles can distinguish them from the player's other notes.
+
 ### Witness overlay
 
-On a `SHOW_CHAIN` or `SHOW_BRANCH` slide `buildStepScriptState` returns the slide as `explanation`, and `FieldBoard` draws `FieldWitnessOverlay`, an `aria-hidden` SVG laid over the board on a 27 by 27 candidate grid (`getWitnessPoint`). A chain slide draws every chain candidate and a `line[data-link]` per link (`STRONG` solid, `WEAK` dashed); links are masked out of filled cells so a line never strikes through a given. A branch slide draws the assumption (inside `g[data-assumption]`), every implication, and the outcome cells and candidates (`[data-outcome]`). Candidates carry `data-candidate="y-x-value"`. With more than nine slides `FieldStepPlayer` shows the step count instead of dots.
+On a `SHOW_CHAIN` or `SHOW_BRANCH` slide `buildStepScriptState` returns the slide as `explanation`, and `FieldBoard` draws `FieldWitnessOverlay`, an `aria-hidden` SVG laid over the board on a 27 by 27 candidate grid (`getWitnessPoint`). A chain slide draws the revealed candidates and one `line[data-link]` per revealed link (`STRONG` solid, `WEAK` dashed). The mask keeps lines clear of filled cells. A branch slide draws the assumption (inside `g[data-assumption]`) and revealed implications. The outcome cells and candidates (`[data-outcome]`) appear with the final implication. Candidates carry `data-candidate="y-x-value"`. With more than nine slides `FieldStepPlayer` shows the step count instead of dots.
 
 ### Keyboard model
 
@@ -76,14 +79,14 @@ On a `SHOW_CHAIN` or `SHOW_BRANCH` slide `buildStepScriptState` returns the slid
 | `1`–`9`    | `engine.inputValue` (value or note, depending on the input mode) |
 | `n` / `N`  | `engine.toggleInputMode`                                         |
 
-`0`, `Backspace`, and `Delete` are deliberately unbound: `FieldEngine` exposes no clear operation, givens and placed values are immutable, and a note is removed by pressing its digit again.
+A consumer can pass `onDigit` to share digit input between the board and its keypad. A note can be removed by pressing its digit again. The consumer owns bindings for keys such as `Backspace` and `Delete`, with `FieldEngine.eraseValue` and `FieldEngine.clearCandidates` for erasing entries and notes.
 
 ## Rules
 
 - Dependencies stay at `react` (peer), `@suuudokuuu/field-core`, and `@rnw-community/shared`. Bundle discipline is a feature; do not add a styling, icon, or utility library.
 - Never import `react-dom`, `react-native`, or any framework router. JSX and React hooks only.
 - Every component file starts with `'use client'` so a Next.js App Router consumer can import them from a server component. The entry must not carry the directive: the pure utilities it re-exports have to stay callable during prerender.
-- Every interactive element is a real `<button>` and gets its accessible name from the `labels` prop.
+- Every interactive element is a real `<button>` and gets its accessible name from the `labels` prop. `labels.cell(cell, view)` also receives the cell view model, so a consumer can name notes and mistakes.
 - CSS lives in one stylesheet, wrapped in `@layer field-dom` so unlayered consumer rules win. Theme only through `--field-*` custom properties and always ship a default.
 - Respect `prefers-reduced-motion`: transitions are disabled under the reduce media query.
 
@@ -96,8 +99,8 @@ On a `SHOW_CHAIN` or `SHOW_BRANCH` slide `buildStepScriptState` returns the slid
 
 ```typescript
 export { FieldBoard, FieldGame, FieldStepPlayer };
-export { getGivenCellKeys };
-export type { FieldGameLabelsInterface };
+export { getGivenCellKeys, getKeyDirection };
+export type { FieldCellViewInterface, FieldGameLabelsInterface };
 ```
 
 `@suuudokuuu/field-dom/styles.css` exports the stylesheet.

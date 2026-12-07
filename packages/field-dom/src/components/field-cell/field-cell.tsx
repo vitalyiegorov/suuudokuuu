@@ -24,7 +24,13 @@ export const FieldCell = ({ isFocusable, label, onSelect, ref, view }: Props) =>
             {displayValue}
         </span>
     );
-    const cellCandidates = <FieldCellCandidates candidates={view.candidates} eliminatedCandidates={view.eliminatedCandidates} />;
+    const cellCandidates = (
+        <FieldCellCandidates
+            candidates={view.candidates}
+            eliminatedCandidates={view.eliminatedCandidates}
+            revealedCandidates={view.revealedCandidates}
+        />
+    );
     const content = displayValue === BLANK_CELL_VALUE ? cellCandidates : cellValue;
 
     const handleClick = () => {
@@ -36,6 +42,7 @@ export const FieldCell = ({ isFocusable, label, onSelect, ref, view }: Props) =>
             aria-label={label}
             aria-selected={view.isSelected}
             className="field-cell"
+            data-conflicting={view.isConflicting}
             data-given={view.isGiven}
             data-highlighted={view.isHighlighted}
             data-pattern={view.isPatternCell}

@@ -65,6 +65,27 @@ describe('buildFieldCellView', () => {
         expect(view.isWrong).toBe(true);
     });
 
+    it('shows the rejected digit in a blank mistake cell', () => {
+        const cell = createCell(2, 3);
+        const view = buildFieldCellView(cell, [5], createContext({ mistakeCell: createCell(2, 3, 6) }));
+
+        expect(view.value).toBe(6);
+        expect(view.isWrong).toBe(true);
+    });
+
+    it('marks peers that already hold the rejected digit', () => {
+        const mistakeCell = createCell(2, 3, 6);
+        const rowView = buildFieldCellView(createCell(2, 8, 6), [], createContext({ mistakeCell }));
+        const groupView = buildFieldCellView(createCell(1, 4, 6), [], createContext({ mistakeCell }));
+        const unrelatedView = buildFieldCellView(createCell(6, 0, 6), [], createContext({ mistakeCell }));
+        const otherDigitView = buildFieldCellView(createCell(2, 0, 5), [], createContext({ mistakeCell }));
+
+        expect(rowView.isConflicting).toBe(true);
+        expect(groupView.isConflicting).toBe(true);
+        expect(unrelatedView.isConflicting).toBe(false);
+        expect(otherDigitView.isConflicting).toBe(false);
+    });
+
     it('merges revealed step candidates with the stored notes', () => {
         const cell = createCell(0, 0);
         const stepState = {
@@ -78,6 +99,7 @@ describe('buildFieldCellView', () => {
         const view = buildFieldCellView(cell, [9, 3, 9], createContext({ stepState }));
 
         expect(view.candidates).toEqual([3, 7, 9]);
+        expect(view.revealedCandidates).toEqual([3, 7]);
         expect(view.eliminatedCandidates).toEqual([7]);
         expect(view.placedValue).toBe(3);
         expect(view.isPatternCell).toBe(true);
