@@ -4,20 +4,30 @@ import { z } from 'zod';
 
 import { BOARD_URI, READ_ONLY_ANNOTATIONS } from './constants/protocol.constant.js';
 import { SITE_ORIGIN } from './constants/site.constant.js';
-import { boardHtml, version } from './generated/board.js';
+import { puzzleInput, gridText } from './constants/tool-input.constant.js';
+import { appIconDataUri, boardHtml, version } from './generated/board.js';
 import { nextHint } from './tools/next-hint.js';
 import { registerPuzzleTools } from './tools/register-puzzle-tools.js';
 import { solveSudoku } from './tools/solve-sudoku.js';
 
-const GRID_TEXT_MAX_LENGTH = 2000;
-const gridText = z.string().max(GRID_TEXT_MAX_LENGTH);
-const puzzleInput = gridText.describe('Sudoku grid with digits for clues and zeros or dots for blanks.');
 const hintTargets = z.array(z.object({ cell: z.string(), digit: z.number().int() }));
+
+const WIDGET_DESCRIPTION =
+    'An interactive Sudoku board the player already sees and plays: grid, number pad, notes, timer, mistakes, step-by-step hints, and new puzzles. Do not redraw the grid in text.';
 
 export const createServer = (): McpServer => {
     const server = new McpServer(
-        { name: 'suuudokuuu', title: 'Suuudokuuu', version },
-        { instructions: 'Suuudokuuu provides playable Sudoku puzzles, a daily challenge, grid solving, and logical hints.' }
+        {
+            name: 'suuudokuuu',
+            title: 'Suuudokuuu',
+            version,
+            websiteUrl: SITE_ORIGIN,
+            icons: [{ src: appIconDataUri, mimeType: 'image/png', sizes: ['256x256'] }]
+        },
+        {
+            instructions:
+                'Suuudokuuu provides playable Sudoku puzzles, a daily challenge, grid solving, and logical hints. new_sudoku, daily_sudoku, and play_sudoku open an interactive board the player sees, so never redraw the grid in chat.'
+        }
     );
 
     registerPuzzleTools(server);
@@ -49,7 +59,11 @@ export const createServer = (): McpServer => {
             annotations: READ_ONLY_ANNOTATIONS,
             inputSchema: z.object({
                 puzzle: puzzleInput,
-                progress: gridText.describe('Current 81-cell grid, including all original clues.').optional()
+                progress: gridText
+                    .describe(
+                        "The player's current 81-cell grid from the Suuudokuuu board, including the original clues. The board shares it with you after the player's moves; pass the latest one so the hint fits their game."
+                    )
+                    .optional()
             }),
             outputSchema: z.object({
                 technique: z.string().optional(),
@@ -61,7 +75,7 @@ export const createServer = (): McpServer => {
         ({ puzzle, progress }) => nextHint(puzzle, progress)
     );
 
-    registerAppResource(server, 'Sudoku board', BOARD_URI, { description: 'Playable Sudoku grid with a number pad and notes.' }, () => ({
+    registerAppResource(server, 'Sudoku board', BOARD_URI, { description: WIDGET_DESCRIPTION }, () => ({
         contents: [
             {
                 uri: BOARD_URI,
@@ -72,6 +86,8 @@ export const createServer = (): McpServer => {
                         prefersBorder: true,
                         csp: { connectDomains: [], resourceDomains: [] }
                     },
+                    'openai/widgetDescription': WIDGET_DESCRIPTION,
+                    'openai/widgetPrefersBorder': true,
                     'openai/widgetDomain': SITE_ORIGIN,
                     'openai/widgetCSP': { redirect_domains: [SITE_ORIGIN] }
                 }

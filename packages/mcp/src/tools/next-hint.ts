@@ -86,30 +86,30 @@ const explainHint = (
 export const nextHint = (text: string, progress?: string): CallToolResult => {
     const puzzle = parsePuzzleText(text);
     if (!isDefined(puzzle)) {
-        return toolError(`Paste a Sudoku grid with ${GRID_CELL_COUNT} cells. Use 0 or a dot for empty cells.`);
+        return toolError(`Expected ${GRID_CELL_COUNT} cells of 1–9, 0 or a dot.`);
     }
 
     const current = isDefined(progress) ? parsePuzzleText(progress) : puzzle;
 
     if (!isDefined(current)) {
-        return toolError(`Progress must contain ${GRID_CELL_COUNT} digits or dots, with 0 or a dot for empty cells.`);
+        return toolError(`Progress needs ${GRID_CELL_COUNT} cells of 1–9, 0 or a dot.`);
     }
 
     if (Array.from(puzzle).some((given, index) => given !== '.' && given !== current[index])) {
-        return toolError('Progress must keep every original clue in its original cell.');
+        return toolError('Progress must keep every original clue.');
     }
 
     const grid = parseGridString(current.replaceAll('.', '0'));
     const solver = new BitmaskSolver();
 
     if (solver.countSolutions(grid, UNIQUENESS_COUNT_LIMIT) !== 1) {
-        return toolError('A hint needs a grid with one solution. Check for incorrect entries or add missing clues.');
+        return toolError('A hint needs a grid with exactly one solution.');
     }
 
     const solution = solver.solve(grid);
 
     if (!isDefined(solution)) {
-        return toolError('The solver could not verify the grid. Check your entries and retry.');
+        return toolError('The solver could not verify this grid.');
     }
 
     const strategies = createTechniqueStrategies();
