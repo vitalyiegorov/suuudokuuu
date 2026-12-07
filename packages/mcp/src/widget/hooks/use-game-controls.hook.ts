@@ -52,8 +52,8 @@ const getShortcut = (engine: FieldEngine, event: KeyboardEvent, actions: Shortcu
 const useHintControls = (engine: FieldEngine, { isWon, stepScript }: Pick<FieldSnapshotInterface, 'isWon' | 'stepScript'>) => {
     const [hintPageIndex, setHintPageIndex] = useState(0);
     const hintReturnCellRef = useRef<CellInterface | null>(null);
+    const hintReturnFocusRef = useRef<HTMLElement | null>(null);
     const hintFocusVisibleRef = useRef(false);
-    const shouldRestoreFocusRef = useRef(false);
     const shouldFocusResultRef = useRef(false);
     const wasWonRef = useRef(isWon);
 
@@ -61,7 +61,7 @@ const useHintControls = (engine: FieldEngine, { isWon, stepScript }: Pick<FieldS
         const justWon = isWon && !wasWonRef.current;
         wasWonRef.current = isWon;
         if (justWon) {
-            shouldRestoreFocusRef.current = false;
+            hintReturnFocusRef.current = null;
             const result = document.querySelector<HTMLElement>('.solved-panel');
             const column = result?.closest<HTMLElement>('.game__playfield');
             if (isDefined(column) && isDefined(result) && column.clientHeight > 0) {
@@ -77,9 +77,9 @@ const useHintControls = (engine: FieldEngine, { isWon, stepScript }: Pick<FieldS
             document
                 .querySelector<HTMLElement>('.hint-panel__primary')
                 ?.focus({ preventScroll: true, focusVisible: hintFocusVisibleRef.current });
-        } else if (shouldRestoreFocusRef.current) {
-            shouldRestoreFocusRef.current = false;
-            document.querySelector<HTMLElement>(hintButtonSelector)?.focus({ preventScroll: true });
+        } else if (isDefined(hintReturnFocusRef.current)) {
+            hintReturnFocusRef.current.focus({ preventScroll: true });
+            hintReturnFocusRef.current = null;
         }
     }, [isWon, stepScript]);
 
@@ -91,6 +91,11 @@ const useHintControls = (engine: FieldEngine, { isWon, stepScript }: Pick<FieldS
         const script = findHintStepScript(engine.Sudoku, eliminatedCandidates, hintEliminationStreak);
 
         if (isDefined(script)) {
+            const focusedElement = document.activeElement;
+            hintReturnFocusRef.current =
+                !isDefined(event) && focusedElement instanceof HTMLElement && focusedElement.matches('.game__board [role="gridcell"]')
+                    ? focusedElement
+                    : document.querySelector<HTMLElement>(hintButtonSelector);
             hintReturnCellRef.current = selectedCell ?? null;
             hintFocusVisibleRef.current = !isDefined(event) || event.detail === 0;
             setHintPageIndex(0);
@@ -99,7 +104,6 @@ const useHintControls = (engine: FieldEngine, { isWon, stepScript }: Pick<FieldS
     };
 
     const onCloseHint = () => {
-        shouldRestoreFocusRef.current = true;
         const returnCell = hintReturnCellRef.current;
         hintReturnCellRef.current = null;
         engine.stopStepScript();
@@ -110,8 +114,8 @@ const useHintControls = (engine: FieldEngine, { isWon, stepScript }: Pick<FieldS
 
     const onApplyHint = (event: MouseEvent<HTMLButtonElement>) => {
         shouldFocusResultRef.current = event.detail === 0;
-        shouldRestoreFocusRef.current = true;
         hintReturnCellRef.current = null;
+        hintReturnFocusRef.current = document.querySelector<HTMLElement>(hintButtonSelector);
         engine.applyStepScript();
     };
 

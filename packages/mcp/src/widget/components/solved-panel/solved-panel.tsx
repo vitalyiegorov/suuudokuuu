@@ -23,6 +23,7 @@ interface Props {
 export const SolvedPanel = ({ app, elapsedSeconds, isPending, mistakes, onNewPuzzle, puzzle: { date, difficulty, rating } }: Props) => {
     const [isShared, setIsShared] = useState(false);
     const [isSharing, setIsSharing] = useState(false);
+    const [hasShareFailed, setHasShareFailed] = useState(false);
     const duration = formatDuration(elapsedSeconds);
     const mistakesText = mistakes === 0 ? 'no mistakes' : `${mistakes} ${mistakes === 1 ? 'mistake' : 'mistakes'}`;
     const puzzleName = isDefined(date) ? `the ${date} daily ${difficulty} Sudoku` : `a ${difficulty} Sudoku`;
@@ -32,6 +33,7 @@ export const SolvedPanel = ({ app, elapsedSeconds, isPending, mistakes, onNewPuz
 
     const handleShare = () => {
         setIsSharing(true);
+        setHasShareFailed(false);
         Effect.runFork(
             Effect.tryPromise(() =>
                 app.sendMessage({
@@ -39,17 +41,25 @@ export const SolvedPanel = ({ app, elapsedSeconds, isPending, mistakes, onNewPuz
                     content: [{ type: 'text', text: `I solved ${puzzleName} on Suuudokuuu in ${duration} with ${mistakesText}.` }]
                 })
             ).pipe(
-                Effect.tap(result => Effect.sync(() => void setIsShared(result.isError !== true))),
-                Effect.ignore,
-                Effect.ensuring(Effect.sync(() => void setIsSharing(false)))
+                Effect.match({
+                    onFailure: () => true,
+                    onSuccess: result => result.isError === true
+                }),
+                Effect.tap(hasFailed =>
+                    Effect.sync(() => {
+                        setHasShareFailed(hasFailed);
+                        setIsShared(!hasFailed);
+                        setIsSharing(false);
+                    })
+                )
             )
         );
     };
 
     return (
-        <section aria-labelledby="solved-title" className="solved-panel" role="status" tabIndex={-1}>
+        <section aria-labelledby="solved-title" className="solved-panel" tabIndex={-1}>
             <div className="solved-panel__content">
-                <div className="solved-panel__summary">
+                <div className="solved-panel__summary" role="status">
                     <h2 className="solved-panel__title" id="solved-title">
                         Solved in{' '}
                         <span className="solved-panel__duration">
@@ -77,6 +87,9 @@ export const SolvedPanel = ({ app, elapsedSeconds, isPending, mistakes, onNewPuz
                     )}
                 </div>
             </div>
+            <p aria-live="polite" className="solved-panel__share-error">
+                {hasShareFailed && 'Couldn’t share. Try again.'}
+            </p>
         </section>
     );
 };

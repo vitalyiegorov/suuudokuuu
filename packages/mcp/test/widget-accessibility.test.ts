@@ -62,5 +62,6 @@ it.effect('disables the solved panel’s New puzzle action during a load', () =>
         assert.match(pending, /<button[^>]*disabled=""[^>]*>New puzzle<\/button>/u);
         assert.match(ready, /<button[^>]*>New puzzle<\/button>/u);
         assert.notInclude(ready, 'disabled');
+        assert.include(ready, '<p aria-live="polite" class="solved-panel__share-error"></p>');
     })
 );

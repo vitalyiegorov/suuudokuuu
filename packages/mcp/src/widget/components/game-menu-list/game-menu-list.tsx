@@ -16,8 +16,8 @@ interface Props {
     readonly app: App;
     readonly puzzle: Pick<WidgetPuzzleInterface, 'date' | 'difficulty' | 'playUrl'>;
     readonly onClose: () => void;
-    readonly onNewPuzzle?: (difficulty: DifficultyEnum) => void;
-    readonly onDailyPuzzle?: () => void;
+    readonly onNewPuzzle?: (difficulty: DifficultyEnum, focusFirstEditable: boolean) => void;
+    readonly onDailyPuzzle?: (focusFirstEditable: boolean) => void;
 }
 
 export const GameMenuList = ({
@@ -30,9 +30,9 @@ export const GameMenuList = ({
     const isDaily = isDefined(date);
     const menuDifficulties = difficulties.includes(currentDifficulty) ? difficulties : [...difficulties, currentDifficulty];
 
-    const handleDaily = () => {
+    const handleDaily = (event: MouseEvent<HTMLButtonElement>) => {
         onClose();
-        onDailyPuzzle?.();
+        onDailyPuzzle?.(event.detail === 0);
     };
 
     const handleOpenLink = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -58,9 +58,9 @@ export const GameMenuList = ({
                         New puzzle
                     </p>
                     {menuDifficulties.map(difficulty => {
-                        const handleSelect = () => {
+                        const handleSelect = (event: MouseEvent<HTMLButtonElement>) => {
                             onClose();
-                            onNewPuzzle(difficulty);
+                            onNewPuzzle(difficulty, event.detail === 0);
                         };
 
                         return (

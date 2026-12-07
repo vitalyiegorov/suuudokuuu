@@ -9,7 +9,7 @@ import { WidgetIcon } from '../widget-icon/widget-icon';
 import type { WidgetPuzzleInterface } from '../../interfaces/widget-puzzle.interface';
 import type { App } from '@modelcontextprotocol/ext-apps';
 import type { DifficultyEnum } from '@suuudokuuu/generator';
-import type { KeyboardEvent } from 'react';
+import type { FocusEvent, KeyboardEvent } from 'react';
 
 const menuItemSelector = '[role="menuitem"]';
 const focusSteps: Readonly<Record<string, number>> = { ArrowDown: 1, ArrowUp: -1 };
@@ -18,8 +18,8 @@ interface Props {
     readonly app: App;
     readonly puzzle: Pick<WidgetPuzzleInterface, 'date' | 'difficulty' | 'playUrl'>;
     readonly isPending: boolean;
-    readonly onNewPuzzle?: (difficulty: DifficultyEnum) => void;
-    readonly onDailyPuzzle?: () => void;
+    readonly onNewPuzzle?: (difficulty: DifficultyEnum, focusFirstEditable: boolean) => void;
+    readonly onDailyPuzzle?: (focusFirstEditable: boolean) => void;
 }
 
 export const GameMenu = ({ app, isPending, onDailyPuzzle, onNewPuzzle, puzzle }: Props) => {
@@ -48,12 +48,18 @@ export const GameMenu = ({ app, isPending, onDailyPuzzle, onNewPuzzle, puzzle }:
 
     const handleClose = () => void setIsOpen(false);
 
+    const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+            setIsOpen(false);
+        }
+    };
+
     const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
         const items = Array.from(menuRef.current?.querySelectorAll<HTMLElement>(menuItemSelector) ?? []);
         const focusedIndex = items.findIndex(item => item === document.activeElement);
         const step = focusSteps[event.key];
 
-        if (event.key === 'Escape') {
+        if (event.key === 'Escape' && isOpen) {
             event.stopPropagation();
             setIsOpen(false);
             buttonRef.current?.focus();
@@ -65,7 +71,7 @@ export const GameMenu = ({ app, isPending, onDailyPuzzle, onNewPuzzle, puzzle }:
     };
 
     return (
-        <div className="game-menu" onKeyDown={handleKeyDown} ref={menuRef}>
+        <div className="game-menu" onBlur={handleBlur} onKeyDown={handleKeyDown} ref={menuRef}>
             <button
                 aria-busy={isPending}
                 aria-expanded={isOpen}

@@ -1031,6 +1031,16 @@ a:focus-visible {
     height: 17px;
 }
 
+.solved-panel__share-error {
+    margin: 8px 0 0;
+    color: var(--widget-danger);
+    font-size: 0.8667rem;
+}
+
+.solved-panel__share-error:empty {
+    margin: 0;
+}
+
 .game[data-state='solved'] .field-cell {
     outline: none;
     background-color: transparent;

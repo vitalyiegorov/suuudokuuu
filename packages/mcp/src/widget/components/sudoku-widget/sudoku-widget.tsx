@@ -57,11 +57,11 @@ export const SudokuWidget = ({ app, hostContext, status, toolPuzzle }: Props) =>
         );
     };
 
-    const handleLoadPuzzle = (difficulty?: DifficultyEnum, focusFirstEditable = false) => {
+    const handleLoadPuzzle = (difficulty: DifficultyEnum | null, focusFirstEditable = false) => {
         if (isDefined(difficulty)) {
             loadPuzzle('new_sudoku', { difficulty }, focusFirstEditable);
         } else {
-            loadPuzzle('daily_sudoku', {});
+            loadPuzzle('daily_sudoku', {}, focusFirstEditable);
         }
     };
 

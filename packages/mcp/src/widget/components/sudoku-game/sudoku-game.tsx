@@ -38,7 +38,7 @@ interface Props {
     readonly game: WidgetGameInterface;
     readonly children: ReactNode;
     readonly isPending: boolean;
-    readonly onLoadPuzzle?: (difficulty?: DifficultyEnum, focusFirstEditable?: boolean) => void;
+    readonly onLoadPuzzle?: (difficulty: DifficultyEnum | null, focusFirstEditable: boolean) => void;
 }
 
 const cloneCandidateValues = (candidates: WidgetProgressInterface['candidates']) =>
@@ -128,7 +128,12 @@ export const SudokuGame = ({ app, children, game, isPending, onLoadPuzzle }: Pro
     const solvedProps = isDefined(onLoadPuzzle)
         ? { onNewPuzzle: (event: MouseEvent<HTMLButtonElement>) => void onLoadPuzzle(puzzle.difficulty, event.detail === 0) }
         : {};
-    const menuTools = isDefined(onLoadPuzzle) ? { onDailyPuzzle: onLoadPuzzle, ...(!snapshot.isWon && { onNewPuzzle: onLoadPuzzle }) } : {};
+    const menuTools = isDefined(onLoadPuzzle)
+        ? {
+              onDailyPuzzle: (focusFirstEditable: boolean) => void onLoadPuzzle(null, focusFirstEditable),
+              ...(!snapshot.isWon && { onNewPuzzle: onLoadPuzzle })
+          }
+        : {};
     const { canErase, hintPageIndex, mistakeCell, setHintPageIndex, onApplyHint, onCloseHint, onDigit, onErase, onHint, onRedo, onUndo } =
         useGameControls(engine, snapshot, focusFirstEditable === true);
     const playfieldRef = usePlayfieldClip(layoutState, hintPageIndex);
