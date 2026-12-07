@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import Link from 'next/link';
 
@@ -19,6 +19,7 @@ import { xyChainPageMetadata } from '../../../app/(en)/techniques/xy-chain/metad
 import { StoreBadges } from '../../../chrome/components/store-badges/store-badges';
 import { StoreBadgeCampaignEnum } from '../../../chrome/enums/store-badge-campaign.enum';
 import { activateLocale } from '../../../i18n/utils/activate-locale.util';
+import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.util';
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
@@ -45,6 +46,7 @@ interface Props {
 
 export const NightmareSudokuPage = ({ locale }: Props) => {
     activateLocale(locale);
+    const { i18n } = useLingui();
     const nightmareReport = getTierTechniqueReport(DifficultyEnum.Nightmare);
     const clueCount = getDifficultyClueCount(DifficultyEnum.Nightmare);
     const { sampleSize } = nightmareReport;
@@ -64,7 +66,7 @@ export const NightmareSudokuPage = ({ locale }: Props) => {
                     <Trans>Nightmare</Trans>
                 </BreadcrumbListItem>
             </PageHeader>
-            <DifficultyBoard difficulty={DifficultyEnum.Nightmare}>
+            <DifficultyBoard chatPlayLabels={buildChatPlayLabels(i18n)} difficulty={DifficultyEnum.Nightmare}>
                 <Trans>A Nightmare board from the same generator the app uses. Play it right here.</Trans>
             </DifficultyBoard>
             <p>

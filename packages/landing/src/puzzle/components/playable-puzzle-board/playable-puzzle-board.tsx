@@ -1,26 +1,27 @@
 import { useLingui } from '@lingui/react/macro';
 
 import { DifficultyPlayableBoard } from '../../../difficulty/components/difficulty-playable-board/difficulty-playable-board';
-import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.util';
 import { PuzzleBoard } from '../puzzle-board/puzzle-board';
 
+import type { ChatPlayLabelsInterface } from '../../../play/interfaces/chat-play-labels.interface';
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 import type { SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';
 import type { ReactNode } from 'react';
 
 interface Props {
+    readonly chatPlayLabels?: ChatPlayLabelsInterface;
     puzzle: Pick<SerializedPuzzleInterface, 'solutionString' | 'sudokuString'>;
     difficulty: DifficultyEnum;
     children: ReactNode;
 }
 
-export const PlayablePuzzleBoard = ({ children, difficulty, puzzle: { solutionString, sudokuString } }: Props) => {
-    const { i18n, t } = useLingui();
+export const PlayablePuzzleBoard = ({ chatPlayLabels, children, difficulty, puzzle: { solutionString, sudokuString } }: Props) => {
+    const { t } = useLingui();
     const boardPuzzle = { solutionString, sudokuString };
 
     return (
         <DifficultyPlayableBoard
-            chatPlayLabels={buildChatPlayLabels(i18n)}
+            chatPlayLabels={chatPlayLabels}
             difficulty={difficulty}
             loadingLabel={t`Loading the board…`}
             playLabel={t`Play this puzzle here`}

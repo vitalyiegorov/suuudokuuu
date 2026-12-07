@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import Link from 'next/link';
 
@@ -19,6 +19,7 @@ import { pointingTriplePageMetadata } from '../../../app/(en)/techniques/pointin
 import { StoreBadges } from '../../../chrome/components/store-badges/store-badges';
 import { StoreBadgeCampaignEnum } from '../../../chrome/enums/store-badge-campaign.enum';
 import { activateLocale } from '../../../i18n/utils/activate-locale.util';
+import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.util';
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
@@ -45,6 +46,7 @@ interface Props {
 
 export const MediumSudokuPage = ({ locale }: Props) => {
     activateLocale(locale);
+    const { i18n } = useLingui();
     const mediumReport = getTierTechniqueReport(DifficultyEnum.Medium);
     const clueCount = getDifficultyClueCount(DifficultyEnum.Medium);
     const { sampleSize, singlesOnlyPuzzleCount } = mediumReport;
@@ -64,7 +66,7 @@ export const MediumSudokuPage = ({ locale }: Props) => {
                     <Trans>Medium</Trans>
                 </BreadcrumbListItem>
             </PageHeader>
-            <DifficultyBoard difficulty={DifficultyEnum.Medium}>
+            <DifficultyBoard chatPlayLabels={buildChatPlayLabels(i18n)} difficulty={DifficultyEnum.Medium}>
                 <Trans>A Medium board from the same generator the app uses. Play it right here.</Trans>
             </DifficultyBoard>
             <p>

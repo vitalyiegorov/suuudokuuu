@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import Link from 'next/link';
 
@@ -16,6 +16,7 @@ import { nakedSinglePageMetadata } from '../../../app/(en)/techniques/naked-sing
 import { StoreBadges } from '../../../chrome/components/store-badges/store-badges';
 import { StoreBadgeCampaignEnum } from '../../../chrome/enums/store-badge-campaign.enum';
 import { activateLocale } from '../../../i18n/utils/activate-locale.util';
+import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.util';
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
@@ -41,6 +42,7 @@ interface Props {
 
 export const NewbieSudokuPage = ({ locale }: Props) => {
     activateLocale(locale);
+    const { i18n } = useLingui();
     const newbieReport = getTierTechniqueReport(DifficultyEnum.Newbie);
     const clueCount = getDifficultyClueCount(DifficultyEnum.Newbie);
     const { sampleSize } = newbieReport;
@@ -60,7 +62,7 @@ export const NewbieSudokuPage = ({ locale }: Props) => {
                     <Trans>Newbie</Trans>
                 </BreadcrumbListItem>
             </PageHeader>
-            <DifficultyBoard difficulty={DifficultyEnum.Newbie}>
+            <DifficultyBoard chatPlayLabels={buildChatPlayLabels(i18n)} difficulty={DifficultyEnum.Newbie}>
                 <Trans>A Newbie board from the same generator the app uses. Play it right here.</Trans>
             </DifficultyBoard>
             <p>

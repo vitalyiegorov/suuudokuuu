@@ -19,7 +19,7 @@ interface Props {
     playLabel: string;
     loadingLabel: string;
     children: ReactNode;
-    readonly chatPlayLabels: ChatPlayLabelsInterface;
+    readonly chatPlayLabels?: ChatPlayLabelsInterface;
 }
 
 export const DifficultyPlayableBoard = ({ chatPlayLabels, children, difficulty, loadingLabel, playLabel, puzzle }: Props) => {

@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { INFINITY_CORPUS_MINIMUM_RATING, infinityCorpusSize } from '@suuudokuuu/hell-corpus';
 import { SE_RATING_CEILING } from '@suuudokuuu/rating';
@@ -22,6 +22,7 @@ import { techniquesPageMetadata } from '../../../app/(en)/techniques/metadata';
 import { StoreBadges } from '../../../chrome/components/store-badges/store-badges';
 import { StoreBadgeCampaignEnum } from '../../../chrome/enums/store-badge-campaign.enum';
 import { activateLocale } from '../../../i18n/utils/activate-locale.util';
+import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.util';
 import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board';
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
@@ -60,6 +61,7 @@ const minimumRatingLabel = INFINITY_CORPUS_MINIMUM_RATING.toFixed(1);
 
 export const InfinitySudokuPage = ({ locale }: Props) => {
     activateLocale(locale);
+    const { i18n } = useLingui();
     const hellReport = getTierTechniqueReport(DifficultyEnum.Hell);
     const { sampleSize } = hellReport;
     const hellSeRatingRange = formatSeRatingRange(hellReport);
@@ -79,7 +81,7 @@ export const InfinitySudokuPage = ({ locale }: Props) => {
                     <Trans>Infinity</Trans>
                 </BreadcrumbListItem>
             </PageHeader>
-            <DifficultyBoard difficulty={DifficultyEnum.Infinity}>
+            <DifficultyBoard chatPlayLabels={buildChatPlayLabels(i18n)} difficulty={DifficultyEnum.Infinity}>
                 <Trans>An Infinity record puzzle from the same curated set the app uses, reshuffled. Play it right here.</Trans>
             </DifficultyBoard>
             <p>

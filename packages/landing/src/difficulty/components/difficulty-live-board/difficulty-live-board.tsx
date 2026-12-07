@@ -6,14 +6,12 @@ import { msg } from '@lingui/core/macro';
 import { FieldEngine } from '@suuudokuuu/field-core';
 import { FieldGame, getGivenCellKeys } from '@suuudokuuu/field-dom';
 import { DifficultyEnum } from '@suuudokuuu/generator';
-import { usePathname } from 'next/navigation';
 import { useReducer, useState } from 'react';
 
 import { CLIENT_MESSAGES } from '../../../i18n/constants/client-messages.constant';
 import { ChatPlayButtons } from '../../../play/components/chat-play-buttons/chat-play-buttons';
 import { buildFieldLabels } from '../../../techniques/utils/build-field-labels.util';
 import { renderTechniqueNarration } from '../../../techniques/utils/render-technique-narration.util';
-import { DIFFICULTY_PAGE_PATHS } from '../../constants/difficulty-page-path.constant';
 import { buildDifficultyPlayUrl } from '../../utils/build-difficulty-play-url.util';
 
 import type { ChatPlayLabelsInterface } from '../../../play/interfaces/chat-play-labels.interface';
@@ -34,7 +32,7 @@ interface Props {
     difficulty: DifficultyEnum;
     puzzle: string;
     solution: string;
-    readonly chatPlayLabels: ChatPlayLabelsInterface;
+    readonly chatPlayLabels?: ChatPlayLabelsInterface;
 }
 
 interface LiveBoardState {
@@ -86,7 +84,6 @@ export const DifficultyLiveBoard = (props: Props) => {
     const fieldLabels = buildFieldLabels(i18n);
     const [{ engine, givenCellKeys, isForging, puzzle }, dispatch] = useReducer(liveBoardReducer, props, createInitialLiveBoardState);
     const difficultyName = i18n._(DIFFICULTY_NAME_MESSAGES[difficulty]);
-    const isDifficultyPage = usePathname().endsWith(DIFFICULTY_PAGE_PATHS[difficulty]);
 
     const startForgedPuzzle = ({ solutionString, sudokuString }: SerializedPuzzleInterface) => {
         dispatch({
@@ -113,7 +110,7 @@ export const DifficultyLiveBoard = (props: Props) => {
                 </button>
                 <a href={buildDifficultyPlayUrl(difficulty)}>{i18n._(msg`Play ${difficultyName} in the full app`)}</a>
             </div>
-            {isDifficultyPage ? <ChatPlayButtons difficulty={difficulty} labels={chatPlayLabels} puzzle={puzzle} /> : null}
+            {chatPlayLabels ? <ChatPlayButtons difficulty={difficulty} labels={chatPlayLabels} puzzle={puzzle} /> : null}
         </div>
     );
 };
