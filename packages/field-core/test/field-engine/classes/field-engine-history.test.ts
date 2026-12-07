@@ -1,4 +1,6 @@
+import { assert, it as effectIt } from '@effect/vitest';
 import { DifficultyEnum } from '@suuudokuuu/generator';
+import * as Effect from 'effect/Effect';
 import { describe, expect, it } from 'vitest';
 
 import { FieldEngine } from '../../../src/field-engine/classes/field-engine';
@@ -7,6 +9,33 @@ import { findStepScript } from '../../../src/step-script/utils/find-step-script.
 const sudokuString = '.3.678912672195348198342567.59761423426853791713924856961537284287419635345286179';
 
 describe('FieldEngine history invariants', () => {
+    effectIt.effect('erases a resumed player entry and preserves givens, other notes, and undo history', () =>
+        Effect.sync(() => {
+            const engine = new FieldEngine({
+                sudokuString: `5${sudokuString.slice(1)}`,
+                originalPuzzleString: sudokuString,
+                difficulty: DifficultyEnum.Newbie,
+                candidates: { '0-2': [4] },
+                eliminatedCandidates: { '2-7': [6] }
+            });
+            const [[placed, given]] = engine.getSnapshot().field;
+
+            engine.eraseValue(given);
+            assert.isFalse(engine.getSnapshot().canUndo);
+            engine.selectCell(placed);
+            engine.eraseValue(placed);
+            assert.strictEqual(engine.getSnapshot().sudokuString, sudokuString);
+            assert.strictEqual(engine.getSnapshot().selectedCell?.value, 0);
+            assert.deepEqual(engine.getSnapshot().candidates, { '0-2': [4] });
+            assert.deepEqual(engine.getSnapshot().eliminatedCandidates, {});
+            assert.isTrue(engine.undo());
+            assert.strictEqual(engine.getSnapshot().selectedCell?.value, 5);
+            assert.deepEqual(engine.getSnapshot().eliminatedCandidates, { '2-7': [6] });
+            assert.isTrue(engine.redo());
+            assert.strictEqual(engine.getSnapshot().sudokuString, sudokuString);
+        })
+    );
+
     it('ignores missing notes and preserves other notes when toggling with undo', () => {
         const engine = new FieldEngine({ sudokuString, difficulty: DifficultyEnum.Newbie });
         const [[cell]] = engine.getSnapshot().field;

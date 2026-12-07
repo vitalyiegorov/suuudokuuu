@@ -5,6 +5,7 @@ import type { DifficultyEnum } from '@suuudokuuu/generator';
 export interface FieldEngineOptionsInterface {
     sudokuString: string;
     readonly solutionString?: string;
+    readonly originalPuzzleString?: string;
     difficulty: DifficultyEnum;
     candidates?: FieldCandidatesType;
     eliminatedCandidates?: FieldCandidatesType;

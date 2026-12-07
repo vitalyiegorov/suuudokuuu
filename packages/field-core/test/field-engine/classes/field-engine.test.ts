@@ -225,6 +225,28 @@ describe('FieldEngine', () => {
             expect(engine.getSnapshot().canRedo).toBe(false);
         });
 
+        it('clears every note in a cell as one undoable change', () => {
+            expect.assertions(4);
+
+            const engine = createEngine();
+            const cell = getCell(engine, 0, 0);
+
+            engine.clearCandidates(cell);
+
+            expect(engine.getSnapshot().canUndo).toBe(false);
+
+            engine.toggleCandidate(cell, 5);
+            engine.toggleCandidate(cell, 3);
+            engine.clearCandidates(cell);
+
+            expect(engine.getSnapshot().candidates['0-0']).toEqual([]);
+
+            engine.undo();
+
+            expect(engine.getSnapshot().candidates['0-0']).toEqual([5, 3]);
+            expect(engine.getSnapshot().canRedo).toBe(true);
+        });
+
         it('prunes peer notes that a placement invalidates', () => {
             expect.assertions(2);
 
