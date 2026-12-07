@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+
+command -v git-lfs >/dev/null 2>&1 || exit 0
+git lfs pre-push "$@"

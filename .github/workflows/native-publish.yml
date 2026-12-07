@@ -101,6 +101,9 @@ jobs:
                 PUSH_SCREENSHOTS=${{ inputs.push_screenshots }}
             ios-pre-submit-command: |
                 export PATH="$HOME/.rbenv/shims:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+                command -v git-lfs >/dev/null || brew install git-lfs
+                git lfs install --local --skip-repo
+                git lfs pull --include='packages/app/fastlane/screenshots/variants,packages/app/fastlane/metadata'
                 fastlane store_preflight
             ios-post-submit-command: |
                 export PATH="$HOME/.rbenv/shims:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
@@ -117,6 +120,12 @@ jobs:
                   sudo apt-get update -qq
                   sudo apt-get -o DPkg::Lock::Timeout=300 install -y -qq --no-install-recommends ruby ruby-dev ruby-bundler
                 fi
+                if ! command -v git-lfs >/dev/null; then
+                  sudo apt-get update -qq
+                  sudo apt-get -o DPkg::Lock::Timeout=300 install -y -qq --no-install-recommends git-lfs
+                fi
+                git lfs install --local --skip-repo
+                git lfs pull --include='packages/app/fastlane/screenshots/variants,packages/app/fastlane/metadata'
                 export BUNDLE_PATH="$RUNNER_TEMP/bundle"
                 BUNDLE_JOBS=4 bundle install --quiet
                 bundle exec fastlane store_preflight
