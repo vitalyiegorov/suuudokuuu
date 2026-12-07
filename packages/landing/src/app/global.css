@@ -18,6 +18,7 @@
     --landing-radius-large: 0.875rem;
     --landing-transition: 160ms ease-out;
     --landing-scale: 1;
+    --landing-header-offset: 4.5rem;
     --landing-cell-size: clamp(1.9rem, calc(8vw * var(--landing-scale, 1)), 3.5rem);
 
     color-scheme: dark;
@@ -421,6 +422,10 @@ strong {
 }
 
 @media (max-width: 40rem) {
+    :root {
+        --landing-header-offset: 6.75rem;
+    }
+
     .site-header {
         flex-wrap: wrap;
         row-gap: 0.75rem;
@@ -937,6 +942,10 @@ strong {
     margin: 0;
 }
 
+.daily-puzzle__play:has(.difficulty-board__live) > .chat-play-buttons {
+    display: none;
+}
+
 .chat-sudoku__hero {
     display: grid;
     align-items: center;
@@ -1007,7 +1016,7 @@ strong {
 }
 
 .chat-sudoku__setup section {
-    scroll-margin-top: 1rem;
+    scroll-margin-top: var(--landing-header-offset);
 }
 
 .chat-sudoku__endpoint {
