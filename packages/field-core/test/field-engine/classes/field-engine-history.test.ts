@@ -27,10 +27,14 @@ describe('FieldEngine history invariants', () => {
             engine.selectCell(placed);
             engine.eraseValue(placed);
             assert.strictEqual(engine.getSnapshot().sudokuString, sudokuString);
+            const [[cleared]] = engine.getSnapshot().field;
             assert.strictEqual(engine.getSnapshot().selectedCell?.value, 0);
+            assert.isFalse(engine.canEraseValue(cleared));
             assert.deepEqual(engine.getSnapshot().candidates, { '0-2': [4] });
             assert.deepEqual(engine.getSnapshot().eliminatedCandidates, {});
             assert.isTrue(engine.undo());
+            const [[restored]] = engine.getSnapshot().field;
+            assert.isTrue(engine.canEraseValue(restored));
             assert.strictEqual(engine.getSnapshot().selectedCell?.value, 5);
             assert.deepEqual(engine.getSnapshot().eliminatedCandidates, { '2-7': [6] });
             assert.isTrue(engine.redo());
