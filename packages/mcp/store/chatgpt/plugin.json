@@ -1,7 +1,7 @@
 {
     "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
     "name": "suuudokuuu",
-    "version": "2.44.15",
+    "version": "2.46.0",
     "description": "Play and solve Sudoku in chat: new puzzles at seven difficulty levels, the daily puzzle, grid checking and solving, and logical hints.",
     "author": {
         "name": "Vitalii Yehorov",
@@ -14,7 +14,7 @@
             "interface": {
                 "displayName": "Suuudokuuu",
                 "shortDescription": "Play and solve Sudoku in chat",
-                "longDescription": "Suuudokuuu brings Sudoku into the conversation. Ask for a puzzle and a playable board opens in the chat, with a number pad and pencil notes. Pick one of seven difficulty levels, from Newbie to Infinity, or ask for today's daily puzzle. Every puzzle has exactly one solution and a Sudoku Explainer difficulty rating.\n\nWhat you can do:\n- Start a new puzzle at a difficulty you choose and play it in the chat.\n- Open the daily puzzle for the current UTC day, the same one the Suuudokuuu game shows.\n- Paste a grid from a book, a newspaper or another app to check that it is valid and has exactly one solution, and get the solution and its difficulty rating.\n- Ask for the next logical hint on a puzzle you are working on. The hint names the technique behind the step and the cells it affects, so you learn the method instead of only seeing the answer.\n\nWho it is for: anyone who likes Sudoku, from beginners learning the rules to experienced solvers who want a harder puzzle, a second opinion on a grid, or an explanation of a step they cannot see.\n\nHow it works: all four tools are read-only. There is no account and no sign-in, and nothing you play or paste is stored. The board state lives only in the chat widget on your screen. A link returned with each puzzle opens the same puzzle in the Suuudokuuu game.\n\nLimitations: only classic 9x9 Sudoku with 3x3 boxes is supported, not variants such as killer or jigsaw Sudoku. A pasted grid must contain 81 cells, written as digits 1 to 9 for clues and 0 or a dot for blank cells. Hints work from the grid you provide, so they are only as accurate as the grid you paste. Progress is not saved between conversations.",
+                "longDescription": "Suuudokuuu brings Sudoku into the conversation. Ask for a puzzle and a playable board opens in the chat, with a number pad and pencil notes. Pick one of seven difficulty levels, from Newbie to Infinity, or ask for today's daily puzzle. Every puzzle has exactly one solution and a Sudoku Explainer difficulty rating.\n\nWhat you can do:\n- Start a new puzzle at a difficulty you choose and play it in the chat.\n- Open the daily puzzle for the current UTC day, the same one the Suuudokuuu game shows.\n- Paste a grid from a book, a newspaper or another app to play it on the board, or to check that it is valid and has exactly one solution, and get the solution and its difficulty rating.\n- Ask for the next logical hint on a puzzle you are working on. On the board the hint walks through the step page by page and names the technique and the cells it affects, so you learn the method instead of only seeing the answer.\n\nWho it is for: anyone who likes Sudoku, from beginners learning the rules to experienced solvers who want a harder puzzle, a second opinion on a grid, or an explanation of a step they cannot see.\n\nHow it works: all five tools are read-only. There is no account and no sign-in, and nothing you play or paste is stored. The board state lives only in the chat widget on your screen. A link returned with each puzzle opens the same puzzle in the Suuudokuuu game.\n\nLimitations: only classic 9x9 Sudoku with 3x3 boxes is supported, not variants such as killer or jigsaw Sudoku. A pasted grid must contain 81 cells, written as digits 1 to 9 for clues and 0 or a dot for blank cells. Hints work from the grid you provide, so they are only as accurate as the grid you paste. Progress is not saved between conversations.",
                 "developerName": "Vitalii Yehorov",
                 "category": "Entertainment",
                 "websiteURL": "https://www.suuudokuuu.com/sudoku-in-chatgpt-and-claude",
@@ -33,7 +33,7 @@
             },
             "review": {
                 "commerce": false,
-                "commerce_description": "All four tools provide read-only Sudoku gameplay and analysis.",
+                "commerce_description": "All five tools provide read-only Sudoku gameplay and analysis.",
                 "test_cases": {
                     "positive": [
                         {
@@ -43,16 +43,16 @@
                             "expected_behavior": "A playable Sudoku board opens in the chat at Hard difficulty, with a number pad, and the reply states the difficulty."
                         },
                         {
-                            "description": "Generates a puzzle with the default difficulty when none is named.",
-                            "prompt": "Start a Sudoku game.",
-                            "tools_triggered": "new_sudoku",
-                            "expected_behavior": "A playable Sudoku board opens in the chat at Medium difficulty, the default."
-                        },
-                        {
                             "description": "Opens the daily puzzle for the current UTC day.",
                             "prompt": "Open today's daily Sudoku.",
                             "tools_triggered": "daily_sudoku",
                             "expected_behavior": "A playable board opens with the daily puzzle, and the reply states the UTC date of the puzzle."
+                        },
+                        {
+                            "description": "Opens a pasted puzzle on the board.",
+                            "prompt": "Let me play this Sudoku here: 530070000600195000098000060800060003400803001700020006060000280000419005000080079",
+                            "tools_triggered": "play_sudoku",
+                            "expected_behavior": "A playable board opens with the pasted grid as its clues, and the reply states its difficulty."
                         },
                         {
                             "description": "Checks a pasted grid and returns its solution and rating.",
