@@ -2,7 +2,7 @@
     "slug": "suuudokuuu",
     "name": "Suuudokuuu",
     "oneLiner": "Play, check and solve Sudoku in chat: new puzzles, the daily puzzle and logical hints.",
-    "description": "Suuudokuuu brings Sudoku into the conversation. Ask for a puzzle and a playable board opens in the chat, with a number pad and pencil notes. Choose one of seven difficulty levels, from Newbie to Infinity, or open the daily puzzle for the current UTC day. Every puzzle has exactly one solution and a Sudoku Explainer difficulty rating.\n\nPaste a grid from a book or another app to check that it is valid and has exactly one solution, and get the solution and its rating. Ask for the next logical hint on a puzzle you are working on, and the connector names the technique behind the step and the cells it affects.\n\nAll four tools are read-only. There is no account and no sign-in, and nothing you play or paste is stored; the board state lives only in the chat widget. Only classic 9x9 Sudoku is supported.",
+    "description": "Suuudokuuu brings Sudoku into the conversation. Ask for a puzzle and a playable board opens in the chat, with a number pad, pencil notes, undo and step-by-step hints drawn on the board. Choose one of seven difficulty levels, from Newbie to Infinity, or open the daily puzzle for the current UTC day. Every puzzle has exactly one solution and a Sudoku Explainer difficulty rating.\n\nPaste a grid from a book or another app to play it on the board, or to check that it is valid and has exactly one solution and get the solution and its rating. Ask for the next logical hint on a puzzle you are working on, and the connector names the technique behind the step and the cells it affects.\n\nAll five tools are read-only. There is no account and no sign-in, and nothing you play or paste is stored on our servers; the board state lives only in the chat widget. Only classic 9x9 Sudoku is supported.",
     "categories": ["Games", "Education"],
     "documentationUrl": "https://www.suuudokuuu.com/sudoku-in-chatgpt-and-claude",
     "privacyPolicyUrl": "https://www.suuudokuuu.com/privacy-policy",
@@ -21,12 +21,12 @@
             "prompt": "Open today's daily Sudoku."
         },
         {
-            "file": "screenshots/03-solve-grid.png",
-            "prompt": "Is this grid valid and does it have only one solution? 530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+            "file": "screenshots/03-next-hint.png",
+            "prompt": "Give me a Sudoku I can play here. Then press Hint on the board to open the lesson."
         },
         {
-            "file": "screenshots/04-next-hint.png",
-            "prompt": "I am stuck on this puzzle. What is the next logical step, and why? 530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+            "file": "screenshots/04-solved.png",
+            "prompt": "Let me play this Sudoku here: 530070000600195000098000060800060003400803001700020006060000280000419005000080079"
         }
     ]
 }
