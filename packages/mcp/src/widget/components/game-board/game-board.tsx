@@ -11,12 +11,15 @@ import type { FieldCellViewInterface } from '@suuudokuuu/field-dom';
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { FocusEvent, KeyboardEvent, PointerEvent } from 'react';
 
-const describeCellState = ({ candidates, isConflicting, isGiven, isWrong, value }: FieldCellViewInterface): string => {
-    if (value === defaultSudokuConfig.blankCellValue) {
+const describeCellState = ({ candidates, isConflicting, isGiven, isWrong, placedValue, value }: FieldCellViewInterface): string => {
+    const displayValue = placedValue === defaultSudokuConfig.blankCellValue ? value : placedValue;
+    if (displayValue === defaultSudokuConfig.blankCellValue) {
         return isNotEmptyArray(candidates) ? `notes ${candidates.join(' ')}` : 'empty';
     }
 
-    return [value, ...(isGiven ? ['given'] : []), ...(isWrong ? ['wrong entry'] : []), ...(isConflicting ? ['conflicts'] : [])].join(', ');
+    return [displayValue, ...(isGiven ? ['given'] : []), ...(isWrong ? ['wrong entry'] : []), ...(isConflicting ? ['conflicts'] : [])].join(
+        ', '
+    );
 };
 
 const boardLabels = {

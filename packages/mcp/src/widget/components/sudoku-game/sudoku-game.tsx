@@ -163,6 +163,7 @@ export const SudokuGame = ({ app, children, game, isPending, onLoadPuzzle }: Pro
                         <SolvedPanel
                             app={app}
                             elapsedSeconds={elapsedSeconds}
+                            isPending={isPending}
                             mistakes={snapshot.mistakes}
                             puzzle={puzzle}
                             {...solvedProps}

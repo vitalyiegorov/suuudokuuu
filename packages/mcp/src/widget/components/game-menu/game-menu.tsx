@@ -59,7 +59,8 @@ export const GameMenu = ({ app, isPending, onDailyPuzzle, onNewPuzzle, puzzle }:
             buttonRef.current?.focus();
         } else if (isDefined(step) && isOpen) {
             event.preventDefault();
-            items.at((focusedIndex + step) % items.length)?.focus();
+            const nextIndex = focusedIndex < 0 ? Math.min(step, 0) : (focusedIndex + step) % items.length;
+            items.at(nextIndex)?.focus();
         }
     };
 

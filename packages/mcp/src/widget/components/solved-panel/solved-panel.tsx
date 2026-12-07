@@ -16,10 +16,11 @@ interface Props {
     readonly puzzle: Pick<WidgetPuzzleInterface, 'date' | 'difficulty' | 'rating'>;
     readonly elapsedSeconds: number;
     readonly mistakes: number;
+    readonly isPending: boolean;
     readonly onNewPuzzle?: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
-export const SolvedPanel = ({ app, elapsedSeconds, mistakes, onNewPuzzle, puzzle: { date, difficulty, rating } }: Props) => {
+export const SolvedPanel = ({ app, elapsedSeconds, isPending, mistakes, onNewPuzzle, puzzle: { date, difficulty, rating } }: Props) => {
     const [isShared, setIsShared] = useState(false);
     const [isSharing, setIsSharing] = useState(false);
     const duration = formatDuration(elapsedSeconds);
@@ -64,7 +65,7 @@ export const SolvedPanel = ({ app, elapsedSeconds, mistakes, onNewPuzzle, puzzle
                 </div>
                 <div className="solved-panel__actions">
                     {isDefined(onNewPuzzle) && (
-                        <button className="pill-button pill-button--primary" onClick={onNewPuzzle} type="button">
+                        <button className="pill-button pill-button--primary" disabled={isPending} onClick={onNewPuzzle} type="button">
                             New puzzle
                         </button>
                     )}

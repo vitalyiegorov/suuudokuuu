@@ -1,9 +1,9 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import * as Effect from 'effect/Effect';
 import * as Option from 'effect/Option';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-import { isDefined } from '@rnw-community/shared';
+import { emptyFn, isDefined } from '@rnw-community/shared';
 
 import { OpenAiWidgetState } from '../../classes/openai-widget-state';
 import { WidgetStatusEnum } from '../../enums/widget-status.enum';
@@ -47,9 +47,12 @@ export const SudokuWidget = ({ app, hostContext, status, toolPuzzle }: Props) =>
     const [game, setGame] = useState(() => restoreGame(toolPuzzle));
     const [isPending, setIsPending] = useState(false);
     const [hasLoadFailed, setHasLoadFailed] = useState(false);
+    const cancelPuzzleLoadRef = useRef<() => void>(emptyFn);
     const canCallTools = isDefined(app.getHostCapabilities()?.serverTools);
     const displayMode = hostContext.displayMode ?? 'inline';
     const canChangeDisplayMode = hostContext.availableDisplayModes?.includes('fullscreen') === true;
+
+    useEffect(() => () => void cancelPuzzleLoadRef.current(), []);
 
     const finishLoading = (puzzle: Option.Option<WidgetPuzzleInterface>, focusFirstEditable = false) => {
         setIsPending(false);
@@ -60,15 +63,16 @@ export const SudokuWidget = ({ app, hostContext, status, toolPuzzle }: Props) =>
     };
 
     const loadPuzzle = (name: string, toolArguments: Readonly<Record<string, string>>, focusFirstEditable = false) => {
+        cancelPuzzleLoadRef.current();
         setIsPending(true);
         setHasLoadFailed(false);
-        Effect.runFork(
-            Effect.tryPromise(() => app.callServerTool({ name, arguments: toolArguments })).pipe(
+        cancelPuzzleLoadRef.current = Effect.runCallback(
+            Effect.tryPromise(signal => app.callServerTool({ name, arguments: toolArguments }, { signal })).pipe(
                 Effect.map(result => decodePuzzleResult(result)),
                 Effect.tap(puzzle =>
                     Option.isSome(puzzle)
-                        ? Effect.tryPromise(() =>
-                              app.updateModelContext({ content: [{ type: 'text', text: describeNewPuzzle(puzzle.value) }] })
+                        ? Effect.tryPromise(signal =>
+                              app.updateModelContext({ content: [{ type: 'text', text: describeNewPuzzle(puzzle.value) }] }, { signal })
                           ).pipe(Effect.ignore)
                         : Effect.void
                 ),

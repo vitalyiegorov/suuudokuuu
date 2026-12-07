@@ -31,6 +31,7 @@ export const GameKeypad = ({ engine, onDigit }: Props) => {
                 const label = isComplete ? `${digit} complete` : actionLabel;
                 const tabIndex = isDisabled ? -1 : 0;
                 const noteProps = isNotesMode && !isComplete ? { className: 'game-keypad__note' } : {};
+                const noteButtonProps = { ...(isNotesMode && { 'aria-pressed': isNoted }) };
 
                 const handleInput = (event: MouseEvent<HTMLButtonElement>) => void onDigit(digit, event.detail === 0);
 
@@ -46,6 +47,7 @@ export const GameKeypad = ({ engine, onDigit }: Props) => {
                         onClick={handleInput}
                         tabIndex={tabIndex}
                         type="button"
+                        {...noteButtonProps}
                     >
                         <span {...noteProps}>{digit}</span>
                     </button>

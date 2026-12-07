@@ -450,7 +450,7 @@ a:focus-visible {
 }
 
 .game .field-cell__candidate[data-eliminated='true'] {
-    color: color-mix(in srgb, var(--widget-ink-muted) 45%, transparent);
+    color: color-mix(in srgb, var(--widget-ink-muted) 75%, transparent);
     font-weight: 400;
 }
 
@@ -467,8 +467,7 @@ a:focus-visible {
     font-size: max(14px, calc(var(--field-cell-size) * 0.6));
 }
 
-.game .field-cell__candidates:has([data-revealed='true'], [data-eliminated='true']) > [data-revealed='false'][data-eliminated='false'],
-.game .field-cell__candidates:has([data-eliminated='true']) > [data-eliminated='false'] {
+.game .field-cell__candidates:has([data-revealed='true'], [data-eliminated='true']) > [data-revealed='false'][data-eliminated='false'] {
     visibility: hidden;
 }
 

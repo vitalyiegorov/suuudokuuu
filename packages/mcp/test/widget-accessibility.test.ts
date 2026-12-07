@@ -1,0 +1,66 @@
+import { assert, it } from '@effect/vitest';
+import { App } from '@modelcontextprotocol/ext-apps';
+import { FieldEngine, findHintStepScript } from '@suuudokuuu/field-core';
+import { DifficultyEnum } from '@suuudokuuu/generator';
+import * as Effect from 'effect/Effect';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+
+import { emptyFn } from '@rnw-community/shared';
+
+import { GameBoard } from '../src/widget/components/game-board/game-board';
+import { GameKeypad } from '../src/widget/components/game-keypad/game-keypad';
+import { SolvedPanel } from '../src/widget/components/solved-panel/solved-panel';
+import { getHintLesson } from '../src/widget/utils/get-hint-lesson.util';
+
+const puzzle = '.4..19.......4.....9758....3..1...4......62.3..42..95...3...5.4.......182.....37.';
+
+it.effect('labels a hint placement with the digit it displays', () =>
+    Effect.sync(() => {
+        const engine = new FieldEngine({ sudokuString: puzzle, difficulty: DifficultyEnum.Hard });
+        const hintPages = getHintLesson(findHintStepScript(engine.Sudoku), engine.Sudoku, {});
+        const boardProps = { engine, originalPuzzle: puzzle, hintPages, onDigit: emptyFn };
+
+        assert.include(renderToStaticMarkup(createElement(GameBoard, { ...boardProps, hintPageIndex: 0 })), 'aria-label="R8C1, empty"');
+        assert.include(renderToStaticMarkup(createElement(GameBoard, { ...boardProps, hintPageIndex: 1 })), 'aria-label="R8C1, 4"');
+        assert.strictEqual(engine.getSnapshot().sudokuString, puzzle);
+    })
+);
+
+it.effect('exposes pressed states for notes and omits them for digit entry', () =>
+    Effect.sync(() => {
+        const engine = new FieldEngine({ sudokuString: puzzle, difficulty: DifficultyEnum.Hard });
+        const [[cell]] = engine.getSnapshot().field;
+        engine.selectCell(cell);
+        engine.toggleInputMode();
+        engine.inputValue(1);
+        const keypad = createElement(GameKeypad, { engine, onDigit: emptyFn });
+        const notes = renderToStaticMarkup(keypad);
+
+        assert.match(notes, /<button[^>]*aria-label="Note 1"[^>]*aria-pressed="true"/u);
+        assert.match(notes, /<button[^>]*aria-label="Note 2"[^>]*aria-pressed="false"/u);
+
+        engine.toggleInputMode();
+        const digits = renderToStaticMarkup(keypad);
+        assert.include(digits, 'aria-label="Enter 1"');
+        assert.notInclude(digits, 'aria-pressed');
+    })
+);
+
+it.effect('disables the solved panel’s New puzzle action during a load', () =>
+    Effect.sync(() => {
+        const panelProps = {
+            app: new App({ name: 'Suuudokuuu', version: '1.0.0' }),
+            puzzle: { difficulty: DifficultyEnum.Hard, rating: 3.2 },
+            elapsedSeconds: 100,
+            mistakes: 0,
+            onNewPuzzle: emptyFn
+        };
+        const pending = renderToStaticMarkup(createElement(SolvedPanel, { ...panelProps, isPending: true }));
+        const ready = renderToStaticMarkup(createElement(SolvedPanel, { ...panelProps, isPending: false }));
+
+        assert.match(pending, /<button[^>]*disabled=""[^>]*>New puzzle<\/button>/u);
+        assert.match(ready, /<button[^>]*>New puzzle<\/button>/u);
+        assert.notInclude(ready, 'disabled');
+    })
+);
