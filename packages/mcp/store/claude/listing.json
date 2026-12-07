@@ -21,12 +21,12 @@
             "prompt": "Open today's daily Sudoku."
         },
         {
-            "file": "screenshots/03-solve-grid.png",
-            "prompt": "Is this grid valid and does it have only one solution? 530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+            "file": "screenshots/03-next-hint.png",
+            "prompt": "I'm stuck, give me a hint."
         },
         {
-            "file": "screenshots/04-next-hint.png",
-            "prompt": "I am stuck on this puzzle. What is the next logical step, and why? 530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+            "file": "screenshots/04-solved.png",
+            "prompt": "Let me play this Sudoku here: 530070000600195000098000060800060003400803001700020006060000280000419005000080079"
         }
     ]
 }
