@@ -13,22 +13,8 @@ import { GameSkeleton } from '../game-skeleton/game-skeleton';
 import { SudokuGame } from '../sudoku-game/sudoku-game';
 import { WidgetMessage } from '../widget-message/widget-message';
 
-import type { WidgetGameInterface } from '../../interfaces/widget-game.interface';
 import type { WidgetPuzzleInterface } from '../../interfaces/widget-puzzle.interface';
 import type { App, McpUiHostContext } from '@modelcontextprotocol/ext-apps';
-
-const restoreGame = (toolPuzzle: WidgetPuzzleInterface | null): WidgetGameInterface | null =>
-    Option.match(new OpenAiWidgetState().read(), {
-        onNone: () => (isDefined(toolPuzzle) ? { puzzle: toolPuzzle, key: 0 } : null),
-        onSome: progress => ({
-            puzzle: {
-                ...progress.puzzle,
-                ...(toolPuzzle?.puzzle === progress.puzzle.puzzle && isDefined(toolPuzzle.solution) && { solution: toolPuzzle.solution })
-            },
-            progress,
-            key: 0
-        })
-    });
 
 const describeNewPuzzle = ({ date, difficulty, puzzle }: WidgetPuzzleInterface): string => {
     const subject = isDefined(date) ? `the ${difficulty} daily Sudoku for ${date} (UTC)` : `a new ${difficulty} Sudoku`;
@@ -44,7 +30,7 @@ interface Props {
 }
 
 export const SudokuWidget = ({ app, hostContext, status, toolPuzzle }: Props) => {
-    const [game, setGame] = useState(() => restoreGame(toolPuzzle));
+    const [game, setGame] = useState(() => new OpenAiWidgetState().restoreGame(toolPuzzle));
     const [isPending, setIsPending] = useState(false);
     const [hasLoadFailed, setHasLoadFailed] = useState(false);
     const cancelPuzzleLoadRef = useRef<() => void>(emptyFn);

@@ -3,11 +3,11 @@ import { isCompleteValidGrid } from '@suuudokuuu/solver-core';
 import * as Option from 'effect/Option';
 import * as Schema from 'effect/Schema';
 
-import { SITE_ORIGIN } from '../../constants/site.constant.js';
+import { isTrustedPlayUrl } from './is-trusted-play-url.util.js';
+import { preservesGivens } from './preserves-givens.util.js';
 
 import type { WidgetPuzzleInterface } from '../interfaces/widget-puzzle.interface';
 
-const sharedUrlPrefix = `${SITE_ORIGIN}/shared/`;
 const decodeResult = Schema.decodeUnknownOption(
     Schema.Struct({
         structuredContent: Schema.Struct({
@@ -28,10 +28,7 @@ const isTrustedPuzzle = ({
     puzzle,
     solution
 }: Pick<WidgetPuzzleInterface, 'playUrl' | 'puzzle'> & { readonly solution: string }) =>
-    playUrl.startsWith(sharedUrlPrefix) &&
-    /^_[\w-]+$/u.test(playUrl.slice(sharedUrlPrefix.length)) &&
-    Array.from(puzzle).every((clue, index) => clue === '.' || clue === solution[index]) &&
-    isCompleteValidGrid(Uint8Array.from(solution, Number));
+    isTrustedPlayUrl(playUrl) && preservesGivens(puzzle, solution) && isCompleteValidGrid(Uint8Array.from(solution, Number));
 
 export const decodePuzzleResult = (result: unknown): Option.Option<WidgetPuzzleInterface> =>
     decodeResult(result).pipe(
