@@ -1,5 +1,5 @@
-L'import par photo lit davantage de grilles.
+Une feuille d'import plus calme et plus claire.
 
-• Les thèmes sombres, les cases ombrées ou surlignées, les annotations et les captures d'écran avec des lignes tracées sur la grille sont désormais bien lus.
-• Les indices imprimés et vos propres saisies sont mieux distingués, et la feuille d'import reste immobile pendant que vous corrigez une case.
-• « Lancer la grille » démarre désormais la difficulté choisie, même si vous la touchez juste avant.
+• La grille, le pavé numérique et le bouton Jouer restent en place pendant que vous saisissez, collez, scannez ou corrigez une case.
+• Des libellés plus clairs après un scan : Donné et Rempli, les chiffres douteux marqués de points, et les chiffres faux en rouge avant que Jouer ne les efface.
+• Un bouton Retour remplace la corbeille, et un collage raté vous indique quoi copier.

@@ -1,5 +1,5 @@
 {
-    "baseRef": "v2.43.1",
-    "generatedAtCommit": "9ac1e523d811288701cf3112a2249a107b188e27",
-    "generatedFor": "2.44.11"
+    "baseRef": "v2.44.12",
+    "generatedAtCommit": "c8a3bcefe9482f3ec14f6b98e0d30c8300e8cc44",
+    "generatedFor": "2.47.0"
 }

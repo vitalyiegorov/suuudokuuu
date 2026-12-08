@@ -1,5 +1,5 @@
-Impor foto kini membaca lebih banyak teka-teki.
+Lembar impor yang lebih tenang dan jelas.
 
-• Tema gelap, kotak yang diarsir atau disorot, tanda pensil, dan tangkapan layar dengan garis di atas kisi kini terbaca dengan benar.
-• Petunjuk tercetak dan isian Anda dibedakan dengan lebih andal, dan lembar impor tetap diam saat Anda memperbaiki kotak.
-• “Mulai teka-teki” kini memulai tingkat kesulitan yang Anda pilih, bahkan jika Anda mengetuknya tepat sebelum itu.
+• Papan, tombol angka, dan tombol Main tetap di tempatnya saat kamu mengetik, menempel, memindai, atau memperbaiki sel.
+• Teks lebih jelas setelah memindai: Diberikan dan Diisi, angka yang meragukan ditandai titik, dan angka yang salah tampil merah sebelum Main menghapusnya.
+• Tombol kembali menggantikan ikon tempat sampah, dan tempel yang gagal memberi tahu apa yang perlu disalin.

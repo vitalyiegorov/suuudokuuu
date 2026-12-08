@@ -1,5 +1,5 @@
-Photo import reads more boards.
+A calmer, clearer import sheet.
 
-• Dark themes, shaded or highlighted cells, pencil marks, and screenshots with lines drawn across the grid now read correctly.
-• Printed clues and your own entries are told apart more reliably, and the import sheet stays still while you fix a cell.
-• Start now begins the difficulty you picked, even when you tap it just before Start.
+• The board, number pad and Play button stay in place while you type, paste, scan or fix a cell.
+• Clearer wording after a scan: Given and Filled in, doubtful digits marked with dots, and wrong digits shown in red before Play clears them.
+• A back button replaces the trash icon, and a failed paste tells you what to copy instead.

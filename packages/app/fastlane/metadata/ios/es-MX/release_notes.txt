@@ -1,5 +1,5 @@
-La importación por foto lee más sudokus.
+Una hoja de importación más tranquila y clara.
 
-• Ahora se leen bien los temas oscuros, las casillas sombreadas o resaltadas, las anotaciones y las capturas con líneas trazadas sobre la cuadrícula.
-• Las pistas impresas y tus propias entradas se distinguen con más fiabilidad, y la hoja de importación se queda quieta mientras corriges una casilla.
-• «Iniciar sudoku» ahora empieza con la dificultad que elegiste, incluso si la tocas justo antes de iniciar.
+• El tablero, el teclado numérico y el botón Jugar ya no se mueven mientras escribes, pegas, escaneas o corriges una celda.
+• Textos más claros tras escanear: Dado y Escrito, los dígitos dudosos marcados con puntos y los erróneos en rojo antes de que Jugar los borre.
+• Un botón Atrás sustituye a la papelera, y si el pegado falla te indica qué copiar.
