@@ -1,5 +1,5 @@
-Der Foto-Import erkennt mehr Rätsel.
+Ein ruhigeres, klareres Import-Blatt.
 
-• Dunkle Designs, schattierte oder hervorgehobene Felder, Notizen und Screenshots mit Linien quer über dem Raster werden jetzt richtig erkannt.
-• Vorgaben und deine eigenen Einträge werden zuverlässiger unterschieden, und das Import-Blatt bleibt ruhig, während du ein Feld korrigierst.
-• „Rätsel starten“ beginnt jetzt mit der gewählten Schwierigkeit, auch wenn du sie kurz vor dem Start antippst.
+• Raster, Ziffernblock und die Spielen-Taste bleiben an ihrem Platz, während du eingibst, einfügst, scannst oder ein Feld korrigierst.
+• Klarere Texte nach dem Scannen: Vorgegeben und Eingetragen, unsichere Ziffern sind gepunktet markiert, und falsche Ziffern erscheinen rot, bevor Spielen sie entfernt.
+• Eine Zurück-Taste ersetzt den Papierkorb, und ein fehlgeschlagenes Einfügen sagt dir, was du kopieren sollst.

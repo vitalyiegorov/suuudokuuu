@@ -1,5 +1,5 @@
-Fotoimporten läser fler pussel.
+Ett lugnare och tydligare importblad.
 
-• Mörka teman, skuggade eller markerade rutor, blyertsmarkeringar och skärmdumpar med linjer dragna över rutnätet läses nu korrekt.
-• Tryckta ledtrådar och dina egna inmatningar skiljs åt säkrare, och importbladet ligger stilla medan du rättar en ruta.
-• ”Starta pussel” börjar nu den svårighetsgrad du valde, även om du trycker på den strax före.
+• Rutnätet, sifferknapparna och Spela-knappen ligger kvar medan du skriver, klistrar in, skannar eller rättar en ruta.
+• Tydligare text efter en skanning: Given och Ifylld, osäkra siffror markeras med prickar och felaktiga siffror visas i rött innan Spela rensar dem.
+• En bakåtknapp ersätter papperskorgen, och en misslyckad inklistring berättar vad du ska kopiera.
