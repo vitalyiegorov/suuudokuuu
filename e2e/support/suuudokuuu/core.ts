@@ -71,10 +71,10 @@ export async function scrollDown(ctx: Ctx): Promise<void> {
     await ctx.screen.swipe({ direction: 'down' });
 }
 
-async function acceptOpenInPrompt({ screen }: Ctx): Promise<void> {
+async function acceptOpenInPrompt({ screen, device }: Ctx): Promise<void> {
     const prompt = screen.getByText(/^Open in /u);
     if (await prompt.first().isVisible()) {
-        await screen.getByText('Open').last().tap();
+        await device.alert('accept');
         await expect(prompt.first()).toBeHidden({ timeout: WAIT_QUICK });
     }
 }
