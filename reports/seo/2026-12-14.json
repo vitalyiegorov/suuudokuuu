@@ -1,0 +1,1009 @@
+{
+    "generatedAt": "2026-12-14T06:36:20.575Z",
+    "origin": "https://www.suuudokuuu.com",
+    "searchConsole": {
+        "property": "sc-domain:suuudokuuu.com",
+        "current": {
+            "range": {
+                "start": "2026-11-14",
+                "end": "2026-12-11"
+            },
+            "totals": {
+                "clicks": 1222,
+                "impressions": 26721,
+                "ctr": 0.04573182141386924,
+                "position": 11.861008195801055
+            }
+        },
+        "previous": {
+            "range": {
+                "start": "2026-10-17",
+                "end": "2026-11-13"
+            },
+            "totals": {
+                "clicks": 378,
+                "impressions": 9952,
+                "ctr": 0.037982315112540195,
+                "position": 16.699557877813504
+            }
+        },
+        "topQueries": [
+            {
+                "key": "كتاب سودوكو pdf",
+                "clicks": 74,
+                "impressions": 395,
+                "ctr": 0.18734177215189873,
+                "position": 3.670886075949367
+            },
+            {
+                "key": "سودوكو pdf",
+                "clicks": 54,
+                "impressions": 227,
+                "ctr": 0.23788546255506607,
+                "position": 3.2863436123348015
+            },
+            {
+                "key": "سودوكو للطباعة pdf",
+                "clicks": 51,
+                "impressions": 160,
+                "ctr": 0.31875,
+                "position": 3.325
+            },
+            {
+                "key": "سودوكو جاهزة للطباعة pdf",
+                "clicks": 33,
+                "impressions": 161,
+                "ctr": 0.20496894409937888,
+                "position": 4.509316770186335
+            },
+            {
+                "key": "golden nugget sudoku",
+                "clicks": 30,
+                "impressions": 120,
+                "ctr": 0.25,
+                "position": 2.458333333333333
+            },
+            {
+                "key": "судоку для друку",
+                "clicks": 20,
+                "impressions": 547,
+                "ctr": 0.03656307129798903,
+                "position": 6.751371115173675
+            },
+            {
+                "key": "كتاب سودوكو متوسط pdf",
+                "clicks": 20,
+                "impressions": 92,
+                "ctr": 0.21739130434782608,
+                "position": 3.369565217391304
+            },
+            {
+                "key": "سودوكو pdf للطباعة",
+                "clicks": 16,
+                "impressions": 43,
+                "ctr": 0.37209302325581395,
+                "position": 2.9302325581395348
+            },
+            {
+                "key": "sudoku",
+                "clicks": 15,
+                "impressions": 960,
+                "ctr": 0.015625,
+                "position": 11.841666666666667
+            },
+            {
+                "key": "سودوكو للطباعة",
+                "clicks": 14,
+                "impressions": 90,
+                "ctr": 0.15555555555555556,
+                "position": 5.333333333333333
+            },
+            {
+                "key": "سودوكو سهل pdf",
+                "clicks": 9,
+                "impressions": 72,
+                "ctr": 0.125,
+                "position": 3.9583333333333335
+            },
+            {
+                "key": "كتاب سودوكو للطباعة",
+                "clicks": 8,
+                "impressions": 50,
+                "ctr": 0.16,
+                "position": 4.46
+            },
+            {
+                "key": "sudoku explainer rating",
+                "clicks": 6,
+                "impressions": 21,
+                "ctr": 0.2857142857142857,
+                "position": 2.142857142857143
+            },
+            {
+                "key": "hardest sudoku",
+                "clicks": 5,
+                "impressions": 244,
+                "ctr": 0.020491803278688523,
+                "position": 22.17622950819672
+            },
+            {
+                "key": "sudoku golden nugget",
+                "clicks": 5,
+                "impressions": 19,
+                "ctr": 0.2631578947368421,
+                "position": 2.1578947368421053
+            },
+            {
+                "key": "sudoku les plus difficiles au monde",
+                "clicks": 5,
+                "impressions": 62,
+                "ctr": 0.08064516129032258,
+                "position": 6.032258064516129
+            },
+            {
+                "key": "سودوكو بي دي اف",
+                "clicks": 5,
+                "impressions": 23,
+                "ctr": 0.21739130434782608,
+                "position": 3.608695652173913
+            },
+            {
+                "key": "ملف سودوكو للطباعة",
+                "clicks": 5,
+                "impressions": 36,
+                "ctr": 0.1388888888888889,
+                "position": 4.5
+            },
+            {
+                "key": "se rating sudoku",
+                "clicks": 4,
+                "impressions": 23,
+                "ctr": 0.17391304347826086,
+                "position": 3.1739130434782608
+            },
+            {
+                "key": "sudoku gratis",
+                "clicks": 4,
+                "impressions": 106,
+                "ctr": 0.03773584905660377,
+                "position": 17.764150943396228
+            }
+        ],
+        "topPages": [
+            {
+                "key": "https://www.suuudokuuu.com/ar/printable",
+                "clicks": 488,
+                "impressions": 3054,
+                "ctr": 0.15979043876882776,
+                "position": 4.567779960707269
+            },
+            {
+                "key": "https://www.suuudokuuu.com/hardest-sudoku-puzzles",
+                "clicks": 93,
+                "impressions": 3318,
+                "ctr": 0.02802893309222423,
+                "position": 12.760096443640748
+            },
+            {
+                "key": "https://www.suuudokuuu.com/hardest-sudoku-puzzles/golden-nugget",
+                "clicks": 85,
+                "impressions": 442,
+                "ctr": 0.19230769230769232,
+                "position": 2.475113122171946
+            },
+            {
+                "key": "https://www.suuudokuuu.com/guides/sudoku-difficulty-rating",
+                "clicks": 61,
+                "impressions": 1486,
+                "ctr": 0.04104979811574697,
+                "position": 8.04306864064603
+            },
+            {
+                "key": "https://www.suuudokuuu.com/es",
+                "clicks": 55,
+                "impressions": 3129,
+                "ctr": 0.01757750079897731,
+                "position": 11.493767976989453
+            },
+            {
+                "key": "https://www.suuudokuuu.com/uk/printable",
+                "clicks": 42,
+                "impressions": 804,
+                "ctr": 0.05223880597014925,
+                "position": 7.062189054726368
+            },
+            {
+                "key": "https://www.suuudokuuu.com/ar/printable/medium",
+                "clicks": 29,
+                "impressions": 459,
+                "ctr": 0.06318082788671024,
+                "position": 6.671023965141612
+            },
+            {
+                "key": "https://www.suuudokuuu.com/hardest-sudoku-puzzles/everest",
+                "clicks": 26,
+                "impressions": 172,
+                "ctr": 0.1511627906976744,
+                "position": 4.046511627906977
+            },
+            {
+                "key": "https://www.suuudokuuu.com/",
+                "clicks": 25,
+                "impressions": 291,
+                "ctr": 0.0859106529209622,
+                "position": 6.666666666666667
+            },
+            {
+                "key": "https://www.suuudokuuu.com/ar/printable/easy",
+                "clicks": 24,
+                "impressions": 259,
+                "ctr": 0.09266409266409266,
+                "position": 6.073359073359073
+            },
+            {
+                "key": "https://www.suuudokuuu.com/uk",
+                "clicks": 16,
+                "impressions": 637,
+                "ctr": 0.02511773940345369,
+                "position": 7.623233908948195
+            },
+            {
+                "key": "https://www.suuudokuuu.com/sudoku-for-seniors",
+                "clicks": 13,
+                "impressions": 319,
+                "ctr": 0.04075235109717868,
+                "position": 13.620689655172415
+            },
+            {
+                "key": "https://www.suuudokuuu.com/sudoku-scanner",
+                "clicks": 13,
+                "impressions": 233,
+                "ctr": 0.055793991416309016,
+                "position": 9.437768240343347
+            },
+            {
+                "key": "https://www.suuudokuuu.com/uk/printable/easy",
+                "clicks": 13,
+                "impressions": 100,
+                "ctr": 0.13,
+                "position": 10.31
+            },
+            {
+                "key": "https://www.suuudokuuu.com/uk/sudoku/hard",
+                "clicks": 12,
+                "impressions": 577,
+                "ctr": 0.02079722703639515,
+                "position": 6.84055459272097
+            },
+            {
+                "key": "https://www.suuudokuuu.com/es/sudoku/infinity",
+                "clicks": 10,
+                "impressions": 319,
+                "ctr": 0.03134796238244514,
+                "position": 14.09717868338558
+            },
+            {
+                "key": "https://www.suuudokuuu.com/fr/sudoku/infinity",
+                "clicks": 10,
+                "impressions": 403,
+                "ctr": 0.02481389578163772,
+                "position": 10.064516129032258
+            },
+            {
+                "key": "https://www.suuudokuuu.com/printable/infinity",
+                "clicks": 10,
+                "impressions": 56,
+                "ctr": 0.17857142857142858,
+                "position": 5.714285714285714
+            },
+            {
+                "key": "https://www.suuudokuuu.com/sv",
+                "clicks": 10,
+                "impressions": 272,
+                "ctr": 0.03676470588235294,
+                "position": 8.536764705882353
+            },
+            {
+                "key": "https://www.suuudokuuu.com/fr/printable/easy",
+                "clicks": 9,
+                "impressions": 346,
+                "ctr": 0.02601156069364162,
+                "position": 20.8121387283237
+            }
+        ],
+        "strikingDistanceQueries": [
+            {
+                "key": "sudoku online",
+                "clicks": 1,
+                "impressions": 1121,
+                "ctr": 0.0008920606601248885,
+                "position": 10.48349687778769
+            },
+            {
+                "key": "sudoku",
+                "clicks": 15,
+                "impressions": 960,
+                "ctr": 0.015625,
+                "position": 11.841666666666667
+            },
+            {
+                "key": "how to start sudoku",
+                "clicks": 0,
+                "impressions": 748,
+                "ctr": 0,
+                "position": 8.68850267379679
+            },
+            {
+                "key": "судоку для друку",
+                "clicks": 20,
+                "impressions": 547,
+                "ctr": 0.03656307129798903,
+                "position": 6.751371115173675
+            },
+            {
+                "key": "sudoku guide",
+                "clicks": 0,
+                "impressions": 217,
+                "ctr": 0,
+                "position": 7.43778801843318
+            },
+            {
+                "key": "سودوكو جاهزة للطباعة pdf",
+                "clicks": 33,
+                "impressions": 161,
+                "ctr": 0.20496894409937888,
+                "position": 4.509316770186335
+            },
+            {
+                "key": "sudoku diabolico",
+                "clicks": 1,
+                "impressions": 158,
+                "ctr": 0.006329113924050633,
+                "position": 11.037974683544304
+            },
+            {
+                "key": "судоку",
+                "clicks": 1,
+                "impressions": 133,
+                "ctr": 0.007518796992481203,
+                "position": 8.616541353383457
+            },
+            {
+                "key": "sudoku online gratis",
+                "clicks": 1,
+                "impressions": 116,
+                "ctr": 0.008620689655172414,
+                "position": 14.405172413793103
+            },
+            {
+                "key": "sudoku gratis sin anuncios",
+                "clicks": 1,
+                "impressions": 110,
+                "ctr": 0.00909090909090909,
+                "position": 9.754545454545454
+            },
+            {
+                "key": "se rating",
+                "clicks": 0,
+                "impressions": 110,
+                "ctr": 0,
+                "position": 5.6
+            },
+            {
+                "key": "судоку складні",
+                "clicks": 1,
+                "impressions": 107,
+                "ctr": 0.009345794392523364,
+                "position": 7.822429906542056
+            },
+            {
+                "key": "sudoku gratis",
+                "clicks": 4,
+                "impressions": 106,
+                "ctr": 0.03773584905660377,
+                "position": 17.764150943396228
+            },
+            {
+                "key": "складні судоку",
+                "clicks": 2,
+                "impressions": 96,
+                "ctr": 0.020833333333333332,
+                "position": 6.364583333333333
+            },
+            {
+                "key": "sudoku facile avec correction",
+                "clicks": 0,
+                "impressions": 95,
+                "ctr": 0,
+                "position": 9.357894736842105
+            },
+            {
+                "key": "سودوكو للطباعة",
+                "clicks": 14,
+                "impressions": 90,
+                "ctr": 0.15555555555555556,
+                "position": 5.333333333333333
+            },
+            {
+                "key": "نماذج سودوكو متوسط",
+                "clicks": 1,
+                "impressions": 90,
+                "ctr": 0.011111111111111112,
+                "position": 6.0777777777777775
+            },
+            {
+                "key": "hardest sudoku ever",
+                "clicks": 2,
+                "impressions": 78,
+                "ctr": 0.02564102564102564,
+                "position": 12.166666666666666
+            },
+            {
+                "key": "судоку складні безкоштовно",
+                "clicks": 2,
+                "impressions": 74,
+                "ctr": 0.02702702702702703,
+                "position": 8.5
+            },
+            {
+                "key": "sudoku diabólico",
+                "clicks": 0,
+                "impressions": 64,
+                "ctr": 0,
+                "position": 12
+            }
+        ],
+        "lowCtrPages": [
+            {
+                "key": "https://www.suuudokuuu.com/learn-sudoku",
+                "clicks": 1,
+                "impressions": 1214,
+                "ctr": 0.0008237232289950577,
+                "position": 9.337726523887973
+            },
+            {
+                "key": "https://www.suuudokuuu.com/uk",
+                "clicks": 16,
+                "impressions": 637,
+                "ctr": 0.02511773940345369,
+                "position": 7.623233908948195
+            },
+            {
+                "key": "https://www.suuudokuuu.com/uk/sudoku/hard",
+                "clicks": 12,
+                "impressions": 577,
+                "ctr": 0.02079722703639515,
+                "position": 6.84055459272097
+            },
+            {
+                "key": "https://www.suuudokuuu.com/sudoku-keyboard-shortcuts",
+                "clicks": 4,
+                "impressions": 354,
+                "ctr": 0.011299435028248588,
+                "position": 6.906779661016949
+            },
+            {
+                "key": "https://www.suuudokuuu.com/uk/sudoku/medium",
+                "clicks": 4,
+                "impressions": 278,
+                "ctr": 0.014388489208633094,
+                "position": 7.9784172661870505
+            },
+            {
+                "key": "https://www.suuudokuuu.com/sv",
+                "clicks": 10,
+                "impressions": 272,
+                "ctr": 0.03676470588235294,
+                "position": 8.536764705882353
+            },
+            {
+                "key": "https://www.suuudokuuu.com/track-your-progress",
+                "clicks": 7,
+                "impressions": 204,
+                "ctr": 0.03431372549019608,
+                "position": 6.455882352941177
+            },
+            {
+                "key": "https://www.suuudokuuu.com/17-clue-sudoku",
+                "clicks": 2,
+                "impressions": 82,
+                "ctr": 0.024390243902439025,
+                "position": 8.073170731707318
+            },
+            {
+                "key": "https://www.suuudokuuu.com/techniques/full-house",
+                "clicks": 0,
+                "impressions": 79,
+                "ctr": 0,
+                "position": 9.645569620253164
+            },
+            {
+                "key": "https://www.suuudokuuu.com/sv/how-to-play",
+                "clicks": 0,
+                "impressions": 75,
+                "ctr": 0,
+                "position": 8.986666666666666
+            },
+            {
+                "key": "https://www.suuudokuuu.com/zh/sudoku/hell",
+                "clicks": 2,
+                "impressions": 74,
+                "ctr": 0.02702702702702703,
+                "position": 9.45945945945946
+            },
+            {
+                "key": "https://www.suuudokuuu.com/ar/sudoku/newbie",
+                "clicks": 1,
+                "impressions": 67,
+                "ctr": 0.014925373134328358,
+                "position": 9.552238805970148
+            },
+            {
+                "key": "https://www.suuudokuuu.com/techniques/nishio-forcing-chain",
+                "clicks": 1,
+                "impressions": 60,
+                "ctr": 0.016666666666666666,
+                "position": 6.25
+            },
+            {
+                "key": "https://www.suuudokuuu.com/pt-br/sudoku/infinity",
+                "clicks": 1,
+                "impressions": 50,
+                "ctr": 0.02,
+                "position": 7.8
+            }
+        ],
+        "byLocale": [
+            {
+                "clicks": 407,
+                "impressions": 13030,
+                "ctr": 0.03123561013046815,
+                "position": 13.123100537221795,
+                "key": "en"
+            },
+            {
+                "clicks": 86,
+                "impressions": 4587,
+                "ctr": 0.018748637453673424,
+                "position": 13.407237846086767,
+                "key": "es"
+            },
+            {
+                "clicks": 554,
+                "impressions": 3976,
+                "ctr": 0.13933601609657947,
+                "position": 5.1949195171026155,
+                "key": "ar"
+            },
+            {
+                "clicks": 95,
+                "impressions": 2610,
+                "ctr": 0.03639846743295019,
+                "position": 7.746743295019157,
+                "key": "uk"
+            },
+            {
+                "clicks": 26,
+                "impressions": 1024,
+                "ctr": 0.025390625,
+                "position": 19.9970703125,
+                "key": "fr"
+            },
+            {
+                "clicks": 17,
+                "impressions": 752,
+                "ctr": 0.022606382978723406,
+                "position": 21.48005319148936,
+                "key": "pt-BR"
+            },
+            {
+                "clicks": 31,
+                "impressions": 730,
+                "ctr": 0.04246575342465753,
+                "position": 10.389041095890411,
+                "key": "sv"
+            },
+            {
+                "clicks": 9,
+                "impressions": 417,
+                "ctr": 0.02158273381294964,
+                "position": 13.896882494004796,
+                "key": "de"
+            },
+            {
+                "clicks": 7,
+                "impressions": 164,
+                "ctr": 0.042682926829268296,
+                "position": 7.676829268292683,
+                "key": "id"
+            },
+            {
+                "clicks": 3,
+                "impressions": 121,
+                "ctr": 0.024793388429752067,
+                "position": 8.429752066115702,
+                "key": "zh"
+            },
+            {
+                "clicks": 4,
+                "impressions": 113,
+                "ctr": 0.035398230088495575,
+                "position": 6.20353982300885,
+                "key": "bn"
+            },
+            {
+                "clicks": 0,
+                "impressions": 11,
+                "ctr": 0,
+                "position": 5.181818181818182,
+                "key": "hi"
+            },
+            {
+                "clicks": 0,
+                "impressions": 4,
+                "ctr": 0,
+                "position": 25.25,
+                "key": "ur"
+            }
+        ],
+        "bySection": [
+            {
+                "clicks": 699,
+                "impressions": 6680,
+                "ctr": 0.10464071856287425,
+                "position": 8.785329341317365,
+                "key": "printable"
+            },
+            {
+                "clicks": 116,
+                "impressions": 4619,
+                "ctr": 0.025113660965576965,
+                "position": 10.500108248538645,
+                "key": "home"
+            },
+            {
+                "clicks": 211,
+                "impressions": 4031,
+                "ctr": 0.0523443314314066,
+                "position": 11.046390473827834,
+                "key": "hardest-sudoku-puzzles"
+            },
+            {
+                "clicks": 68,
+                "impressions": 3596,
+                "ctr": 0.018909899888765295,
+                "position": 13.560344827586206,
+                "key": "sudoku"
+            },
+            {
+                "clicks": 61,
+                "impressions": 1637,
+                "ctr": 0.03726328649969456,
+                "position": 8.848503359804521,
+                "key": "guides"
+            },
+            {
+                "clicks": 6,
+                "impressions": 1562,
+                "ctr": 0.0038412291933418692,
+                "position": 18.615236875800257,
+                "key": "techniques"
+            },
+            {
+                "clicks": 1,
+                "impressions": 1214,
+                "ctr": 0.0008237232289950577,
+                "position": 9.337726523887973,
+                "key": "learn-sudoku"
+            },
+            {
+                "clicks": 9,
+                "impressions": 653,
+                "ctr": 0.013782542113323124,
+                "position": 20.450229709035224,
+                "key": "solver"
+            },
+            {
+                "clicks": 5,
+                "impressions": 633,
+                "ctr": 0.007898894154818325,
+                "position": 20.834123222748815,
+                "key": "how-to-play"
+            },
+            {
+                "clicks": 2,
+                "impressions": 628,
+                "ctr": 0.0031847133757961785,
+                "position": 29.133757961783438,
+                "key": "large-print-sudoku"
+            },
+            {
+                "clicks": 14,
+                "impressions": 370,
+                "ctr": 0.03783783783783784,
+                "position": 7.991891891891892,
+                "key": "daily-sudoku"
+            },
+            {
+                "clicks": 4,
+                "impressions": 363,
+                "ctr": 0.011019283746556474,
+                "position": 15.534435261707989,
+                "key": "glossary"
+            },
+            {
+                "clicks": 4,
+                "impressions": 354,
+                "ctr": 0.011299435028248588,
+                "position": 6.906779661016949,
+                "key": "sudoku-keyboard-shortcuts"
+            },
+            {
+                "clicks": 13,
+                "impressions": 319,
+                "ctr": 0.04075235109717868,
+                "position": 13.620689655172415,
+                "key": "sudoku-for-seniors"
+            },
+            {
+                "clicks": 13,
+                "impressions": 233,
+                "ctr": 0.055793991416309016,
+                "position": 9.437768240343347,
+                "key": "sudoku-scanner"
+            },
+            {
+                "clicks": 7,
+                "impressions": 204,
+                "ctr": 0.03431372549019608,
+                "position": 6.455882352941177,
+                "key": "track-your-progress"
+            },
+            {
+                "clicks": 0,
+                "impressions": 171,
+                "ctr": 0,
+                "position": 28.116959064327485,
+                "key": "blank-sudoku-grid"
+            },
+            {
+                "clicks": 1,
+                "impressions": 104,
+                "ctr": 0.009615384615384616,
+                "position": 12.115384615384615,
+                "key": "why-suuudokuuu"
+            },
+            {
+                "clicks": 2,
+                "impressions": 82,
+                "ctr": 0.024390243902439025,
+                "position": 8.073170731707318,
+                "key": "17-clue-sudoku"
+            },
+            {
+                "clicks": 0,
+                "impressions": 51,
+                "ctr": 0,
+                "position": 7.862745098039217,
+                "key": "shared"
+            },
+            {
+                "clicks": 2,
+                "impressions": 23,
+                "ctr": 0.08695652173913043,
+                "position": 8.91304347826087,
+                "key": "challenge-a-friend"
+            },
+            {
+                "clicks": 1,
+                "impressions": 12,
+                "ctr": 0.08333333333333333,
+                "position": 5.25,
+                "key": "about"
+            }
+        ],
+        "countries": [
+            {
+                "key": "egy",
+                "clicks": 125,
+                "impressions": 1286,
+                "ctr": 0.09720062208398134,
+                "position": 5.908242612752722
+            },
+            {
+                "key": "dza",
+                "clicks": 107,
+                "impressions": 653,
+                "ctr": 0.1638591117917305,
+                "position": 6.010719754977029
+            },
+            {
+                "key": "irq",
+                "clicks": 101,
+                "impressions": 450,
+                "ctr": 0.22444444444444445,
+                "position": 3.991111111111111
+            },
+            {
+                "key": "ukr",
+                "clicks": 94,
+                "impressions": 2543,
+                "ctr": 0.0369642154935116,
+                "position": 7.399921352732992
+            },
+            {
+                "key": "usa",
+                "clicks": 81,
+                "impressions": 3997,
+                "ctr": 0.020265198899174382,
+                "position": 13.05879409557168
+            },
+            {
+                "key": "sau",
+                "clicks": 48,
+                "impressions": 421,
+                "ctr": 0.11401425178147269,
+                "position": 7.116389548693586
+            },
+            {
+                "key": "esp",
+                "clicks": 47,
+                "impressions": 2848,
+                "ctr": 0.016502808988764044,
+                "position": 13.260533707865168
+            },
+            {
+                "key": "mar",
+                "clicks": 39,
+                "impressions": 372,
+                "ctr": 0.10483870967741936,
+                "position": 10.32258064516129
+            },
+            {
+                "key": "syr",
+                "clicks": 34,
+                "impressions": 210,
+                "ctr": 0.1619047619047619,
+                "position": 3.880952380952381
+            },
+            {
+                "key": "deu",
+                "clicks": 32,
+                "impressions": 684,
+                "ctr": 0.04678362573099415,
+                "position": 11.773391812865498
+            },
+            {
+                "key": "swe",
+                "clicks": 32,
+                "impressions": 806,
+                "ctr": 0.03970223325062035,
+                "position": 9.838709677419354
+            },
+            {
+                "key": "ind",
+                "clicks": 29,
+                "impressions": 478,
+                "ctr": 0.060669456066945605,
+                "position": 12.698744769874477
+            },
+            {
+                "key": "can",
+                "clicks": 28,
+                "impressions": 597,
+                "ctr": 0.04690117252931323,
+                "position": 12.075376884422111
+            },
+            {
+                "key": "fra",
+                "clicks": 28,
+                "impressions": 1040,
+                "ctr": 0.026923076923076925,
+                "position": 20.01923076923077
+            },
+            {
+                "key": "gbr",
+                "clicks": 25,
+                "impressions": 540,
+                "ctr": 0.046296296296296294,
+                "position": 13.101851851851851
+            },
+            {
+                "key": "bra",
+                "clicks": 24,
+                "impressions": 1307,
+                "ctr": 0.018362662586074982,
+                "position": 16.26396327467483
+            },
+            {
+                "key": "mex",
+                "clicks": 20,
+                "impressions": 647,
+                "ctr": 0.030911901081916538,
+                "position": 12.097372488408038
+            },
+            {
+                "key": "lby",
+                "clicks": 17,
+                "impressions": 71,
+                "ctr": 0.23943661971830985,
+                "position": 4.169014084507042
+            },
+            {
+                "key": "omn",
+                "clicks": 16,
+                "impressions": 83,
+                "ctr": 0.1927710843373494,
+                "position": 8.012048192771084
+            },
+            {
+                "key": "aus",
+                "clicks": 15,
+                "impressions": 366,
+                "ctr": 0.040983606557377046,
+                "position": 13.53825136612022
+            }
+        ],
+        "devices": [
+            {
+                "key": "MOBILE",
+                "clicks": 778,
+                "impressions": 14902,
+                "ctr": 0.05220775734800698,
+                "position": 10.577506374983225
+            },
+            {
+                "key": "DESKTOP",
+                "clicks": 371,
+                "impressions": 11019,
+                "ctr": 0.03366911697976223,
+                "position": 13.893729013522098
+            },
+            {
+                "key": "TABLET",
+                "clicks": 73,
+                "impressions": 800,
+                "ctr": 0.09125,
+                "position": 7.77125
+            }
+        ],
+        "sitemaps": [
+            {
+                "path": "https://www.suuudokuuu.com/sitemap.xml",
+                "lastSubmitted": "2026-10-05T05:36:29.811Z",
+                "lastDownloaded": "2026-12-13T16:09:21.662Z",
+                "isPending": false,
+                "warnings": 0,
+                "errors": 0,
+                "submitted": 397,
+                "indexed": 0
+            }
+        ]
+    },
+    "coreWebVitals": {
+        "origin": "https://www.suuudokuuu.com",
+        "metrics": [
+            {
+                "metric": "LCP (ms)",
+                "p75": 1405,
+                "good": 0.907,
+                "needsImprovement": 0.046,
+                "poor": 0.047
+            },
+            {
+                "metric": "CLS",
+                "p75": 0,
+                "good": 0.9756,
+                "needsImprovement": 0.0156,
+                "poor": 0.0088
+            },
+            {
+                "metric": "INP (ms)",
+                "p75": 94,
+                "good": 0.9392,
+                "needsImprovement": 0.0509,
+                "poor": 0.0099
+            }
+        ]
+    }
+}
