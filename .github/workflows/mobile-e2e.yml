@@ -67,7 +67,7 @@ jobs:
             contents: read
             packages: write
             actions: read
-        uses: rnw-community/mobile-ci/.github/workflows/ios-maestro.yml@f8fd0b9805d1c426c581b876128c5df52e70dc91 # fix/e2e-simlock-global-capacity
+        uses: rnw-community/mobile-ci/.github/workflows/ios-maestro.yml@4978b71c1029651a11998f94cbda07cd7b2ddf36 # fix/e2e-simlock-global-capacity
         with:
             control-runner-labels: '["self-hosted","linux-portable-2x4"]'
             install-command: pnpm install --frozen-lockfile
@@ -132,7 +132,7 @@ jobs:
             contents: read
             packages: write
             actions: read
-        uses: rnw-community/mobile-ci/.github/workflows/android-maestro.yml@f8fd0b9805d1c426c581b876128c5df52e70dc91 # fix/e2e-simlock-global-capacity
+        uses: rnw-community/mobile-ci/.github/workflows/android-maestro.yml@4978b71c1029651a11998f94cbda07cd7b2ddf36 # fix/e2e-simlock-global-capacity
         with:
             control-runner-labels: '["self-hosted","linux-portable-2x4"]'
             install-command: pnpm install --frozen-lockfile
