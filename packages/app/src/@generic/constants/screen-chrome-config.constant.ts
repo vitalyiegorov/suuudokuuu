@@ -4,9 +4,9 @@ import { SCREEN_CHROME_DEFAULT_CONFIG } from '@rnw-community/react-native-screen
 
 import { PageHorizontalPaddingConstant } from './page-horizontal-padding.constant';
 
-export const AppScreenChromeWashAlpha = 0;
+export const AppScreenChromeWashAlpha = 0.08;
 
-export const AppScreenChromeSolidAlpha = 0.5;
+export const AppScreenChromeSolidAlpha = 0.56;
 
 export const AppScreenChromeLayoutConfig = {
     contentHorizontalPadding: PageHorizontalPaddingConstant,
@@ -16,10 +16,10 @@ export const AppScreenChromeLayoutConfig = {
 
 export const AppScreenChromeConfig = {
     headerHeight: SCREEN_CHROME_DEFAULT_CONFIG.headerHeight + AppScreenChromeLayoutConfig.headerTopInset,
-    intensity: 60,
-    maxBlurIntensity: 72,
+    intensity: 40,
+    maxBlurIntensity: 44,
     topFadeHeight: 128,
-    headerBackdropHeight: 240
+    headerBackdropHeight: 128
 };
 
 export const AppScreenChromeHeaderBackdropScrollAnimation = {

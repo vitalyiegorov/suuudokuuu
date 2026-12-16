@@ -22,7 +22,6 @@ interface Props {
 const ChromeScrollPageTopFadeHeight = 144;
 const ChromeScrollPageContentTuck = 36;
 const ChromeScrollPageContentInsetTop = AppScreenChromeLayoutConfig.headerTopInset + 40;
-const ChromeScrollPageFooterFadeIntensity = 80;
 const ChromeScrollPageFooterMinReserve = 132;
 const ChromeScrollPageFooterExtraReserve = 88;
 
@@ -37,7 +36,7 @@ export const ChromeScrollPage = ({ children, footer, testID }: Props) => {
     const bandClearanceInset = ChromeScrollPageTopFadeHeight - ChromeScrollPageContentTuck - insets.top;
     const contentInsetTop = Math.max(ChromeScrollPageContentInsetTop, bandClearanceInset);
     const footerReserve = Math.max(ChromeScrollPageFooterMinReserve, footerHeight + insets.bottom + ChromeScrollPageFooterExtraReserve);
-    const footerEdgeFadeProps = { height: footerReserve - insets.bottom, intensity: ChromeScrollPageFooterFadeIntensity };
+    const footerEdgeFadeProps = { height: footerReserve - insets.bottom };
     const topEdgeFadeProps = { height: ChromeScrollPageTopFadeHeight - insets.top };
     const footerBand = (
         <StickyFooterBand contentStyle={styles.footer} edgeFadeProps={footerEdgeFadeProps}>

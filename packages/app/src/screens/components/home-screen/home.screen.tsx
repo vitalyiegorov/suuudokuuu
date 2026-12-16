@@ -39,12 +39,7 @@ import { updateSettings } from '../../../settings/utils/update-settings.util';
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { StoreIntentSchema } from '../../schema/store-intent.schema';
 
-import {
-    HomeScreenBottomScrollPadding,
-    HomeScreenTopContentPadding,
-    HomeScreenTopOverlayHeight,
-    HomeScreenTopOverlayIntensity
-} from './constant/home-screen.constant';
+import { HomeScreenBottomScrollPadding, HomeScreenTopContentPadding, HomeScreenTopOverlayHeight } from './constant/home-screen.constant';
 import { HomeScreenBestRun } from './home-screen-best-run/home-screen-best-run';
 import { HomeScreenContinueRow } from './home-screen-continue-row/home-screen-continue-row';
 import { HomeScreenIntentSpotlight } from './home-screen-intent-spotlight/home-screen-intent-spotlight';
@@ -116,7 +111,7 @@ export const HomeScreen = () => {
     const startButtonText = isGameStarted ? t`Start new puzzle` : t`Start puzzle`;
     const contentInsetBottom = HomeScreenBottomScrollPadding + tabBarInset;
     const contentInsetTop = homeScreenGetContentInsetTop(safeAreaInsets.top);
-    const topEdgeFadeProps = { height: contentInsetTop, intensity: HomeScreenTopOverlayIntensity };
+    const topEdgeFadeProps = { height: contentInsetTop };
     const contentStackStyles = hasStoreIntent ? [styles.contentStack, styles.intentContentStack] : styles.contentStack;
     const playActions = (
         <HomeScreenPlayActions
