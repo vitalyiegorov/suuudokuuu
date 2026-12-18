@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.48.1](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.48.0...v2.48.1) (2026-12-18)
+
+### Bug Fixes
+
+* **app:** prevent edge blur from hiding resting and scrolled-to-end content ([#890](https://github.com/vitalyiegorov/suuudokuuu/issues/890)) ([4419278](https://github.com/vitalyiegorov/suuudokuuu/commit/4419278e773f1fb6a27fc6f35e2bb12ec29ae95f))
+
+
 # [2.48.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.47.1...v2.48.0) (2026-12-16)
 
 ### Features
