@@ -6,6 +6,7 @@ import { isNotEmptyString } from '@rnw-community/shared';
 
 import { PageHead } from '../@generic/components/page-head/page-head';
 import { PageHeader } from '../@generic/components/page-header/page-header';
+import { PageHorizontalSafeAreaEdges, PageSafeAreaEdges } from '../@generic/components/page/constant/page-safe-area-edges.constant';
 import { Page } from '../@generic/components/page/page';
 import { HomeHrefConstant } from '../@generic/constants/home-href.constant';
 import { useCurrentRun } from '../game/query/use-current-run.query';
@@ -19,13 +20,14 @@ export default function GamePage() {
     const isGameStarted = isNotEmptyString(sudokuString);
     const title = shouldShowPauseScreen ? t`Game paused` : t`Be wise, be smart, be quick...`;
     const description = t`Solve a Sudoku puzzle online with hints, notes, and mistake tracking.`;
+    const pageEdges = shouldShowPauseScreen ? PageHorizontalSafeAreaEdges : PageSafeAreaEdges;
 
     if (!isGameStarted) {
         return <Redirect href={HomeHrefConstant} />;
     }
 
     return (
-        <Page>
+        <Page edges={pageEdges}>
             <PageHead description={description} title={t`Play Sudoku — Suuudokuuu`} />
             <PageHeader title={title} />
 

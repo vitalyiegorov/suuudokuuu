@@ -5,6 +5,7 @@ import { isNotEmptyString } from '@rnw-community/shared';
 
 import { PageHead } from '../@generic/components/page-head/page-head';
 import { PageHeader } from '../@generic/components/page-header/page-header';
+import { PageHorizontalSafeAreaEdges } from '../@generic/components/page/constant/page-safe-area-edges.constant';
 import { Page } from '../@generic/components/page/page';
 import { HomeHrefConstant } from '../@generic/constants/home-href.constant';
 import { useCurrentRun } from '../game/query/use-current-run.query';
@@ -19,7 +20,7 @@ export default function PausePage() {
     }
 
     return (
-        <Page>
+        <Page edges={PageHorizontalSafeAreaEdges}>
             <PageHead isNoIndex />
             <PageHeader title={t`Game paused`} />
 

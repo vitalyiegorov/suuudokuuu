@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ScreenChromeScrollView } from '@rnw-community/react-native-screen-chrome';
 
-import { AppScreenChromeLayoutConfig } from '../../constants/screen-chrome-config.constant';
+import {
+    AppScreenChromeConfig,
+    AppScreenChromeLayoutConfig,
+    AppScreenChromeTopFadeScrollAnimation
+} from '../../constants/screen-chrome-config.constant';
 import { ChromePage } from '../chrome-page/chrome-page';
 import { StickyFooterBand } from '../sticky-footer-band/sticky-footer-band';
 
@@ -19,25 +22,20 @@ interface Props {
     readonly testID?: string;
 }
 
-const ChromeScrollPageTopFadeHeight = 144;
-const ChromeScrollPageContentTuck = 36;
 const ChromeScrollPageContentInsetTop = AppScreenChromeLayoutConfig.headerTopInset + 40;
-const ChromeScrollPageFooterMinReserve = 132;
-const ChromeScrollPageFooterExtraReserve = 88;
+const ChromeScrollPageFooterMinReserve = 96;
+const ChromeScrollPageFooterExtraReserve = 28;
 
 export const ChromeScrollPage = ({ children, footer, testID }: Props) => {
-    const insets = useSafeAreaInsets();
     const [footerHeight, setFooterHeight] = useState(0);
 
     const handleFooterLayout = (event: LayoutChangeEvent) => {
         setFooterHeight(event.nativeEvent.layout.height);
     };
 
-    const bandClearanceInset = ChromeScrollPageTopFadeHeight - ChromeScrollPageContentTuck - insets.top;
-    const contentInsetTop = Math.max(ChromeScrollPageContentInsetTop, bandClearanceInset);
-    const footerReserve = Math.max(ChromeScrollPageFooterMinReserve, footerHeight + insets.bottom + ChromeScrollPageFooterExtraReserve);
-    const footerEdgeFadeProps = { height: footerReserve - insets.bottom };
-    const topEdgeFadeProps = { height: ChromeScrollPageTopFadeHeight - insets.top };
+    const footerContentInset = Math.max(ChromeScrollPageFooterMinReserve, footerHeight + ChromeScrollPageFooterExtraReserve);
+    const footerEdgeFadeProps = { height: footerContentInset };
+    const topEdgeFadeProps = { height: AppScreenChromeConfig.topFadeHeight, scrollAnimation: AppScreenChromeTopFadeScrollAnimation };
     const footerBand = (
         <StickyFooterBand contentStyle={styles.footer} edgeFadeProps={footerEdgeFadeProps}>
             <View onLayout={handleFooterLayout}>{footer}</View>
@@ -48,9 +46,9 @@ export const ChromeScrollPage = ({ children, footer, testID }: Props) => {
         <ChromePage contentStyle={styles.chromeContent} footer={footerBand} testID={testID} topEdgeFadeProps={topEdgeFadeProps}>
             <ScreenChromeScrollView
                 contentContainerStyle={styles.scrollContent}
-                contentInsetBottom={footerReserve}
+                contentInsetBottom={footerContentInset}
                 contentInsetMode="additive"
-                contentInsetTop={contentInsetTop}
+                contentInsetTop={ChromeScrollPageContentInsetTop}
                 showsVerticalScrollIndicator={false}
                 style={styles.scrollView}
             >
