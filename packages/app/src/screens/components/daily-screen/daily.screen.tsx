@@ -9,6 +9,7 @@ import { isDefined } from '@rnw-community/shared';
 import { ChromePage } from '../../../@generic/components/chrome-page/chrome-page';
 import { Header } from '../../../@generic/components/header/header';
 import { TabBarInsetContext } from '../../../@generic/components/main-tab-layout/context/tab-bar-inset.context';
+import { AppScreenChromeTopFadeScrollAnimation } from '../../../@generic/constants/screen-chrome-config.constant';
 import { DailyCard } from '../../../daily/components/daily-card/daily-card';
 import { DailyNextPuzzleBar } from '../../../daily/components/daily-next-puzzle-bar/daily-next-puzzle-bar';
 import { DailyRecentSolves } from '../../../daily/components/daily-recent-solves/daily-recent-solves';
@@ -28,7 +29,10 @@ import { DailyScreenStyles as styles } from './daily-screen.styles';
 
 const DailyScreenBottomScrollPadding = 12;
 const DailyScreenTopContentPadding = 12;
-const DailyScreenTopEdgeFadeProps = { height: DailyScreenTopContentPadding };
+const DailyScreenTopEdgeFadeProps = {
+    height: DailyScreenTopContentPadding,
+    scrollAnimation: AppScreenChromeTopFadeScrollAnimation
+};
 
 export const DailyScreen = () => {
     const { t } = useLingui();

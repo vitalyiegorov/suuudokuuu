@@ -16,6 +16,7 @@ import { ChromePage } from '../../../@generic/components/chrome-page/chrome-page
 import { Header } from '../../../@generic/components/header/header';
 import { TabBarInsetContext } from '../../../@generic/components/main-tab-layout/context/tab-bar-inset.context';
 import { SupportUkrainePill } from '../../../@generic/components/support-ukraine-pill/support-ukraine-pill';
+import { AppScreenChromeTopFadeScrollAnimation } from '../../../@generic/constants/screen-chrome-config.constant';
 import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook';
 import { getBrand } from '../../../@generic/utils/get-brand.util';
 import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util';
@@ -111,7 +112,7 @@ export const HomeScreen = () => {
     const startButtonText = isGameStarted ? t`Start new puzzle` : t`Start puzzle`;
     const contentInsetBottom = HomeScreenBottomScrollPadding + tabBarInset;
     const contentInsetTop = homeScreenGetContentInsetTop(safeAreaInsets.top);
-    const topEdgeFadeProps = { height: contentInsetTop };
+    const topEdgeFadeProps = { height: contentInsetTop, scrollAnimation: AppScreenChromeTopFadeScrollAnimation };
     const contentStackStyles = hasStoreIntent ? [styles.contentStack, styles.intentContentStack] : styles.contentStack;
     const playActions = (
         <HomeScreenPlayActions

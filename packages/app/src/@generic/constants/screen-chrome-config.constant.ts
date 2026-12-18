@@ -18,10 +18,17 @@ export const AppScreenChromeConfig = {
     headerHeight: SCREEN_CHROME_DEFAULT_CONFIG.headerHeight + AppScreenChromeLayoutConfig.headerTopInset,
     intensity: 40,
     maxBlurIntensity: 44,
-    topFadeHeight: 128,
-    headerBackdropHeight: 128
+    topFadeHeight: 84,
+    bottomFadeHeight: 96,
+    headerBackdropHeight: 84
 };
 
 export const AppScreenChromeHeaderBackdropScrollAnimation = {
     opacityInputRange: [SCREEN_CHROME_DEFAULT_CONFIG.collapseStart, SCREEN_CHROME_DEFAULT_CONFIG.smallTitleStart]
+} as const;
+
+const AppScreenChromeTopFadeDistance = 24;
+
+export const AppScreenChromeTopFadeScrollAnimation = {
+    opacityInputRange: [0, AppScreenChromeTopFadeDistance]
 } as const;
