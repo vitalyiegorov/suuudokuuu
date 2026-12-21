@@ -277,23 +277,14 @@ const addCoverPage = (doc: PDFDocument, fonts: TypographyInterface, title: strin
 };
 
 const embedFonts = async (doc: PDFDocument, locale: string): Promise<TypographyInterface> => {
-    const isRightToLeft = RIGHT_TO_LEFT_LOCALES.includes(locale);
-    const embeddedFonts = EMBEDDED_FONTS.get(locale);
-
-    if (!isDefined(embeddedFonts)) {
-        return {
-            regular: await doc.embedFont(StandardFonts.Helvetica),
-            bold: await doc.embedFont(StandardFonts.HelveticaBold),
-            isRightToLeft
-        };
-    }
+    const { regular, bold } = EMBEDDED_FONTS.get(locale) ?? { regular: StandardFonts.Helvetica, bold: StandardFonts.HelveticaBold };
 
     doc.registerFontkit(fontkit);
 
     return {
-        regular: await doc.embedFont(embeddedFonts.regular, { subset: true }),
-        bold: await doc.embedFont(embeddedFonts.bold, { subset: true }),
-        isRightToLeft
+        regular: await doc.embedFont(regular, { subset: true }),
+        bold: await doc.embedFont(bold, { subset: true }),
+        isRightToLeft: RIGHT_TO_LEFT_LOCALES.includes(locale)
     };
 };
 
