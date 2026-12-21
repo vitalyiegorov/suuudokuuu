@@ -91,11 +91,6 @@ interface TypographyInterface {
     isRightToLeft: boolean;
 }
 
-interface PointInterface {
-    x: number;
-    y: number;
-}
-
 interface GridPlacementInterface {
     x: number;
     gridTopY: number;
@@ -127,7 +122,14 @@ const toSolutionDigits = (givens: string): string =>
         .FullField.flatMap(row => row.map(cell => String(cell.value)))
         .join('');
 
-const drawCenteredText = (page: PDFPage, font: PDFFont, text: string, center: PointInterface, size: number, color = GRAY): void => {
+const drawCenteredText = (
+    page: PDFPage,
+    font: PDFFont,
+    text: string,
+    center: { x: number; y: number },
+    size: number,
+    color = GRAY
+): void => {
     const runs = ARABIC_PATTERN.test(text) ? text.split(BIDIRECTIONAL_RUN_PATTERN).filter(isNotEmptyString).toReversed() : [text];
     let x = center.x - font.widthOfTextAtSize(text, size) / 2;
 

@@ -41,7 +41,7 @@ export const PRINTABLE_PDF_LABELS: Readonly<
         },
         puzzlesHeading: 'الألغاز',
         solutionsHeading: 'الحلول',
-        puzzleLabel: 'لغز',
+        puzzleLabel: 'اللغز',
         solutionLabel: 'الحل',
         documentTitle: bookletName => `${bookletName}: كتيّب ألغاز للطباعة`,
         puzzleCountLine: puzzleCount => `${puzzleCount} لغزا مجانيا للطباعة مع الحلول`,
