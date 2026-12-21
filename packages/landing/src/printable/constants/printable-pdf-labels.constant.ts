@@ -164,13 +164,13 @@ export const PRINTABLE_PDF_LABELS: Readonly<
     },
     uk: {
         bookletNames: {
-            [DifficultyEnum.Newbie]: 'Судоку для новачків',
+            [DifficultyEnum.Newbie]: 'Судоку «Новачок»',
             [DifficultyEnum.Easy]: 'Легке судоку',
             [DifficultyEnum.Medium]: 'Середнє судоку',
             [DifficultyEnum.Hard]: 'Важке судоку',
-            [DifficultyEnum.Nightmare]: 'Кошмарне судоку',
-            [DifficultyEnum.Hell]: 'Пекельне судоку',
-            [DifficultyEnum.Infinity]: 'Нескінченне судоку'
+            [DifficultyEnum.Nightmare]: 'Судоку «Кошмар»',
+            [DifficultyEnum.Hell]: 'Судоку «Пекло»',
+            [DifficultyEnum.Infinity]: 'Судоку «Нескінченність»'
         },
         puzzlesHeading: 'Головоломки',
         solutionsHeading: 'Відповіді',

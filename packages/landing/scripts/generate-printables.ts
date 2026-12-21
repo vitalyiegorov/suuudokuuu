@@ -1,5 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 
 import * as fontkit from '@pdf-lib/fontkit';
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
@@ -61,7 +60,22 @@ const LABEL_FONT_SIZE = 10;
 const FOOTER_FONT_SIZE = 9;
 const COVER_LINE_GAP = 22;
 const COVER_LINE_START_OFFSET = 150;
-const FONTS_DIRECTORY = join(process.cwd(), 'scripts', 'fonts');
+const EMBEDDED_FONT_PATHS = new Map([
+    [
+        'ar',
+        {
+            regular: '@expo-google-fonts/almarai/400Regular/Almarai_400Regular.ttf',
+            bold: '@expo-google-fonts/almarai/700Bold/Almarai_700Bold.ttf'
+        }
+    ],
+    [
+        'uk',
+        {
+            regular: '@expo-google-fonts/roboto/400Regular/Roboto_400Regular.ttf',
+            bold: '@expo-google-fonts/roboto/700Bold/Roboto_700Bold.ttf'
+        }
+    ]
+]);
 const ARABIC_PATTERN = /\p{Script=Arabic}/u;
 const BIDIRECTIONAL_RUN_PATTERN = /(\w(?:[\w ./:-]*\w)?| )/u;
 
@@ -75,6 +89,11 @@ interface TypographyInterface {
     regular: PDFFont;
     bold: PDFFont;
     isRightToLeft: boolean;
+}
+
+interface PointInterface {
+    x: number;
+    y: number;
 }
 
 interface GridPlacementInterface {
@@ -108,28 +127,32 @@ const toSolutionDigits = (givens: string): string =>
         .FullField.flatMap(row => row.map(cell => String(cell.value)))
         .join('');
 
-const placeCenteredRuns = (font: PDFFont, text: string, size: number, centerX: number): { run: string; x: number }[] => {
+const drawCenteredText = (page: PDFPage, font: PDFFont, text: string, center: PointInterface, size: number, color = GRAY): void => {
     const runs = ARABIC_PATTERN.test(text) ? text.split(BIDIRECTIONAL_RUN_PATTERN).filter(isNotEmptyString).toReversed() : [text];
-    let x = centerX - font.widthOfTextAtSize(text, size) / 2;
+    let x = center.x - font.widthOfTextAtSize(text, size) / 2;
 
-    return runs.map(run => {
-        const placedRun = { run, x };
-
+    for (const run of runs) {
+        page.drawText(run, { x, y: center.y, size, font, color });
         x += font.widthOfTextAtSize(run, size);
-
-        return placedRun;
-    });
-};
-
-const drawCenteredText = (page: PDFPage, font: PDFFont, text: string, y: number, size: number, color = BLACK): void => {
-    for (const { run, x } of placeCenteredRuns(font, text, size, PAGE_WIDTH / 2)) {
-        page.drawText(run, { x, y, size, font, color });
     }
 };
 
 const drawPageChrome = (page: PDFPage, fonts: TypographyInterface, headerText: string): void => {
-    drawCenteredText(page, fonts.bold, headerText, PAGE_HEIGHT - PAGE_MARGIN - HEADER_FONT_SIZE, HEADER_FONT_SIZE);
-    drawCenteredText(page, fonts.regular, `${SITE_NAME} — ${SITE_ORIGIN}`, PAGE_MARGIN - FOOTER_FONT_SIZE, FOOTER_FONT_SIZE, GRAY);
+    drawCenteredText(
+        page,
+        fonts.bold,
+        headerText,
+        { x: PAGE_WIDTH / 2, y: PAGE_HEIGHT - PAGE_MARGIN - HEADER_FONT_SIZE },
+        HEADER_FONT_SIZE,
+        BLACK
+    );
+    drawCenteredText(
+        page,
+        fonts.regular,
+        `${SITE_NAME} — ${SITE_ORIGIN}`,
+        { x: PAGE_WIDTH / 2, y: PAGE_MARGIN - FOOTER_FONT_SIZE },
+        FOOTER_FONT_SIZE
+    );
 };
 
 const getGridArrangement = (puzzlesPerPage: number): GridArrangementInterface => {
@@ -205,12 +228,6 @@ const drawGridDigits = (page: PDFPage, font: PDFFont, x: number, gridTopY: numbe
     });
 };
 
-const drawCenteredLabel = (page: PDFPage, font: PDFFont, text: string, placement: GridPlacementInterface, gridSize: number): void => {
-    for (const { run, x } of placeCenteredRuns(font, text, LABEL_FONT_SIZE, placement.x + gridSize / 2)) {
-        page.drawText(run, { x, y: placement.labelY, size: LABEL_FONT_SIZE, font, color: GRAY });
-    }
-};
-
 const addGridPages = (
     doc: PDFDocument,
     fonts: TypographyInterface,
@@ -232,7 +249,13 @@ const addGridPages = (
 
             drawGridLines(page, placement.x, placement.gridTopY, gridSize);
             drawGridDigits(page, fonts.regular, placement.x, placement.gridTopY, gridSize, digits);
-            drawCenteredLabel(page, fonts.bold, `${labelPrefix} ${pageStart + offset + 1}`, placement, gridSize);
+            drawCenteredText(
+                page,
+                fonts.bold,
+                `${labelPrefix} ${pageStart + offset + 1}`,
+                { x: placement.x + gridSize / 2, y: placement.labelY },
+                LABEL_FONT_SIZE
+            );
         });
     }
 };
@@ -240,25 +263,24 @@ const addGridPages = (
 const addCoverPage = (doc: PDFDocument, fonts: TypographyInterface, title: string, lines: string[]): void => {
     const page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
 
-    drawCenteredText(page, fonts.bold, title, PAGE_HEIGHT - COVER_LINE_START_OFFSET, TITLE_FONT_SIZE);
+    drawCenteredText(page, fonts.bold, title, { x: PAGE_WIDTH / 2, y: PAGE_HEIGHT - COVER_LINE_START_OFFSET }, TITLE_FONT_SIZE, BLACK);
 
     lines.forEach((line, index) => {
         drawCenteredText(
             page,
             fonts.regular,
             line,
-            PAGE_HEIGHT - COVER_LINE_START_OFFSET - TITLE_FONT_SIZE - (index + 1) * COVER_LINE_GAP,
-            SUBTITLE_FONT_SIZE,
-            GRAY
+            { x: PAGE_WIDTH / 2, y: PAGE_HEIGHT - COVER_LINE_START_OFFSET - TITLE_FONT_SIZE - (index + 1) * COVER_LINE_GAP },
+            SUBTITLE_FONT_SIZE
         );
     });
 };
 
 const embedFonts = async (doc: PDFDocument, locale: string): Promise<TypographyInterface> => {
     const isRightToLeft = RIGHT_TO_LEFT_LOCALES.includes(locale);
-    const regularPath = join(FONTS_DIRECTORY, `${locale}-regular.ttf`);
+    const fontPaths = EMBEDDED_FONT_PATHS.get(locale);
 
-    if (!existsSync(regularPath)) {
+    if (!isDefined(fontPaths)) {
         return {
             regular: await doc.embedFont(StandardFonts.Helvetica),
             bold: await doc.embedFont(StandardFonts.HelveticaBold),
@@ -269,8 +291,8 @@ const embedFonts = async (doc: PDFDocument, locale: string): Promise<TypographyI
     doc.registerFontkit(fontkit);
 
     return {
-        regular: await doc.embedFont(readFileSync(regularPath), { subset: true }),
-        bold: await doc.embedFont(readFileSync(join(FONTS_DIRECTORY, `${locale}-bold.ttf`)), { subset: true }),
+        regular: await doc.embedFont(readFileSync(require.resolve(fontPaths.regular)), { subset: true }),
+        bold: await doc.embedFont(readFileSync(require.resolve(fontPaths.bold)), { subset: true }),
         isRightToLeft
     };
 };
