@@ -44,7 +44,7 @@ export const PRINTABLE_PDF_LABELS: Readonly<
         puzzleLabel: 'لغز',
         solutionLabel: 'الحل',
         documentTitle: bookletName => `${bookletName}: كتيّب ألغاز للطباعة`,
-        puzzleCountLine: puzzleCount => `${puzzleCount} لغزًا مجانيًا للطباعة مع الحلول`,
+        puzzleCountLine: puzzleCount => `${puzzleCount} لغزا مجانيا للطباعة مع الحلول`,
         pageCountLine: (pageCount, puzzlesPerPage) => `ملف PDF من ${pageCount} صفحات، ورق US Letter، ${puzzlesPerPage} ألغاز في كل صفحة`,
         playMoreLine: `العب المزيد على ${SITE_ORIGIN}`
     },

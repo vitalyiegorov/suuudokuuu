@@ -2,7 +2,7 @@
     "ignore": ["packages/app/fingerprint.config.js", "packages/hell-corpus/scripts/shared/rate-puzzle-worker.mjs"],
     "ignoreDependencies": [
         "@babel/core",
-        "@expo-google-fonts/.+",
+        "@expo-google-fonts/inter",
         "@expo/fingerprint",
         "babel-plugin-react-compiler",
         "eas-build-cache-provider",

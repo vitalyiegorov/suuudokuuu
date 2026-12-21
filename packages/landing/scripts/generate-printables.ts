@@ -60,19 +60,19 @@ const LABEL_FONT_SIZE = 10;
 const FOOTER_FONT_SIZE = 9;
 const COVER_LINE_GAP = 22;
 const COVER_LINE_START_OFFSET = 150;
-const EMBEDDED_FONT_PATHS = new Map([
+const EMBEDDED_FONTS = new Map([
     [
         'ar',
         {
-            regular: '@expo-google-fonts/almarai/400Regular/Almarai_400Regular.ttf',
-            bold: '@expo-google-fonts/almarai/700Bold/Almarai_700Bold.ttf'
+            regular: readFileSync(require.resolve('@expo-google-fonts/almarai/400Regular/Almarai_400Regular.ttf')),
+            bold: readFileSync(require.resolve('@expo-google-fonts/almarai/700Bold/Almarai_700Bold.ttf'))
         }
     ],
     [
         'uk',
         {
-            regular: '@expo-google-fonts/roboto/400Regular/Roboto_400Regular.ttf',
-            bold: '@expo-google-fonts/roboto/700Bold/Roboto_700Bold.ttf'
+            regular: readFileSync(require.resolve('@expo-google-fonts/roboto/400Regular/Roboto_400Regular.ttf')),
+            bold: readFileSync(require.resolve('@expo-google-fonts/roboto/700Bold/Roboto_700Bold.ttf'))
         }
     ]
 ]);
@@ -278,9 +278,9 @@ const addCoverPage = (doc: PDFDocument, fonts: TypographyInterface, title: strin
 
 const embedFonts = async (doc: PDFDocument, locale: string): Promise<TypographyInterface> => {
     const isRightToLeft = RIGHT_TO_LEFT_LOCALES.includes(locale);
-    const fontPaths = EMBEDDED_FONT_PATHS.get(locale);
+    const embeddedFonts = EMBEDDED_FONTS.get(locale);
 
-    if (!isDefined(fontPaths)) {
+    if (!isDefined(embeddedFonts)) {
         return {
             regular: await doc.embedFont(StandardFonts.Helvetica),
             bold: await doc.embedFont(StandardFonts.HelveticaBold),
@@ -291,8 +291,8 @@ const embedFonts = async (doc: PDFDocument, locale: string): Promise<TypographyI
     doc.registerFontkit(fontkit);
 
     return {
-        regular: await doc.embedFont(readFileSync(require.resolve(fontPaths.regular)), { subset: true }),
-        bold: await doc.embedFont(readFileSync(require.resolve(fontPaths.bold)), { subset: true }),
+        regular: await doc.embedFont(embeddedFonts.regular, { subset: true }),
+        bold: await doc.embedFont(embeddedFonts.bold, { subset: true }),
         isRightToLeft
     };
 };

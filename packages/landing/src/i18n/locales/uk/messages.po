@@ -521,7 +521,7 @@ msgstr "Чи пропонує Suuudokuuu версію цієї збірки ве
 
 #: src/printable/components/printable-download-card/printable-download-card.tsx
 msgid "Download {title} (PDF)"
-msgstr "Завантажити {title} (PDF)"
+msgstr "Завантажити PDF: {title}"
 
 #: src/chrome/components/store-badges/store-badges.tsx
 msgid "Download on the App Store"
