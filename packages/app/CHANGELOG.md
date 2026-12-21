@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.48.2](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.48.1...v2.48.2) (2026-12-21)
+
+### Bug Fixes
+
+* **app:** upgrade screen chrome for even edge blur falloff ([#891](https://github.com/vitalyiegorov/suuudokuuu/issues/891)) ([090886f](https://github.com/vitalyiegorov/suuudokuuu/commit/090886f1ad0721c30018ac09d28f6032450acf6e))
+
+
 ## [2.48.1](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.48.0...v2.48.1) (2026-12-18)
 
 ### Bug Fixes
