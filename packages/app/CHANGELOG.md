@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.48.3](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.48.2...v2.48.3) (2026-12-21)
+
+### Bug Fixes
+
+* **app:** keep the scrolled screen title clear of blurred content ([#892](https://github.com/vitalyiegorov/suuudokuuu/issues/892)) ([2c0970d](https://github.com/vitalyiegorov/suuudokuuu/commit/2c0970d4fb1c0974c85c21a7c6c48f211e458c74))
+
+
 ## [2.48.2](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.48.1...v2.48.2) (2026-12-21)
 
 ### Bug Fixes
