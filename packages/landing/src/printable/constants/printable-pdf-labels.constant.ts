@@ -29,6 +29,25 @@ export const PRINTABLE_PDF_LABELS: Readonly<
         pageCountLine: (pageCount, puzzlesPerPage) => `${pageCount}-page PDF, US Letter, ${puzzlesPerPage} puzzles per page`,
         playMoreLine: `Play more at ${SITE_ORIGIN}`
     },
+    ar: {
+        bookletNames: {
+            [DifficultyEnum.Newbie]: 'سودوكو مبتدئ',
+            [DifficultyEnum.Easy]: 'سودوكو سهل',
+            [DifficultyEnum.Medium]: 'سودوكو متوسط',
+            [DifficultyEnum.Hard]: 'سودوكو صعب',
+            [DifficultyEnum.Nightmare]: 'سودوكو كابوس',
+            [DifficultyEnum.Hell]: 'سودوكو جحيم',
+            [DifficultyEnum.Infinity]: 'سودوكو لانهاية'
+        },
+        puzzlesHeading: 'الألغاز',
+        solutionsHeading: 'الحلول',
+        puzzleLabel: 'لغز',
+        solutionLabel: 'الحل',
+        documentTitle: bookletName => `${bookletName}: كتيّب ألغاز للطباعة`,
+        puzzleCountLine: puzzleCount => `${puzzleCount} لغزًا مجانيًا للطباعة مع الحلول`,
+        pageCountLine: (pageCount, puzzlesPerPage) => `ملف PDF من ${pageCount} صفحات، ورق US Letter، ${puzzlesPerPage} ألغاز في كل صفحة`,
+        playMoreLine: `العب المزيد على ${SITE_ORIGIN}`
+    },
     de: {
         bookletNames: {
             [DifficultyEnum.Newbie]: 'Sudoku Anfänger',
@@ -142,5 +161,25 @@ export const PRINTABLE_PDF_LABELS: Readonly<
         puzzleCountLine: puzzleCount => `${puzzleCount} gratis sudokun att skriva ut, med lösningar`,
         pageCountLine: (pageCount, puzzlesPerPage) => `PDF på ${pageCount} sidor, US Letter, ${puzzlesPerPage} sudokun per sida`,
         playMoreLine: `Spela fler på ${SITE_ORIGIN}`
+    },
+    uk: {
+        bookletNames: {
+            [DifficultyEnum.Newbie]: 'Судоку «Новачок»',
+            [DifficultyEnum.Easy]: 'Легке судоку',
+            [DifficultyEnum.Medium]: 'Середнє судоку',
+            [DifficultyEnum.Hard]: 'Важке судоку',
+            [DifficultyEnum.Nightmare]: 'Судоку «Кошмар»',
+            [DifficultyEnum.Hell]: 'Судоку «Пекло»',
+            [DifficultyEnum.Infinity]: 'Судоку «Нескінченність»'
+        },
+        puzzlesHeading: 'Головоломки',
+        solutionsHeading: 'Відповіді',
+        puzzleLabel: 'Головоломка',
+        solutionLabel: 'Відповідь',
+        documentTitle: bookletName => `${bookletName}: збірка головоломок для друку`,
+        puzzleCountLine: puzzleCount => `${puzzleCount} безкоштовних судоку для друку з відповідями`,
+        pageCountLine: (pageCount, puzzlesPerPage) =>
+            `PDF на ${pageCount} сторінок, US Letter, по ${puzzlesPerPage} головоломки на сторінці`,
+        playMoreLine: `Грайте більше на ${SITE_ORIGIN}`
     }
 };
