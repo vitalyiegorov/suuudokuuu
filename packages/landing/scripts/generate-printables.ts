@@ -122,37 +122,18 @@ const toSolutionDigits = (givens: string): string =>
         .FullField.flatMap(row => row.map(cell => String(cell.value)))
         .join('');
 
-const drawCenteredText = (
-    page: PDFPage,
-    font: PDFFont,
-    text: string,
-    center: { x: number; y: number },
-    size: number,
-    color = GRAY
-): void => {
-    const visualText = ARABIC_PATTERN.test(text)
-        ? text.replaceAll(LEFT_TO_RIGHT_RUN_PATTERN, run => Array.from(run).toReversed().join(''))
-        : text;
+const toVisualText = (text: string): string =>
+    ARABIC_PATTERN.test(text) ? text.replaceAll(LEFT_TO_RIGHT_RUN_PATTERN, run => Array.from(run).toReversed().join('')) : text;
 
-    page.drawText(visualText, { x: center.x - font.widthOfTextAtSize(text, size) / 2, y: center.y, size, font, color });
+const drawCenteredText = (page: PDFPage, font: PDFFont, text: string, y: number, size: number, color = BLACK): void => {
+    const width = font.widthOfTextAtSize(text, size);
+
+    page.drawText(toVisualText(text), { x: (PAGE_WIDTH - width) / 2, y, size, font, color });
 };
 
 const drawPageChrome = (page: PDFPage, fonts: TypographyInterface, headerText: string): void => {
-    drawCenteredText(
-        page,
-        fonts.bold,
-        headerText,
-        { x: PAGE_WIDTH / 2, y: PAGE_HEIGHT - PAGE_MARGIN - HEADER_FONT_SIZE },
-        HEADER_FONT_SIZE,
-        BLACK
-    );
-    drawCenteredText(
-        page,
-        fonts.regular,
-        `${SITE_NAME} — ${SITE_ORIGIN}`,
-        { x: PAGE_WIDTH / 2, y: PAGE_MARGIN - FOOTER_FONT_SIZE },
-        FOOTER_FONT_SIZE
-    );
+    drawCenteredText(page, fonts.bold, headerText, PAGE_HEIGHT - PAGE_MARGIN - HEADER_FONT_SIZE, HEADER_FONT_SIZE);
+    drawCenteredText(page, fonts.regular, `${SITE_NAME} — ${SITE_ORIGIN}`, PAGE_MARGIN - FOOTER_FONT_SIZE, FOOTER_FONT_SIZE, GRAY);
 };
 
 const getGridArrangement = (puzzlesPerPage: number): GridArrangementInterface => {
@@ -228,6 +209,18 @@ const drawGridDigits = (page: PDFPage, font: PDFFont, x: number, gridTopY: numbe
     });
 };
 
+const drawCenteredLabel = (page: PDFPage, font: PDFFont, text: string, placement: GridPlacementInterface, gridSize: number): void => {
+    const width = font.widthOfTextAtSize(text, LABEL_FONT_SIZE);
+
+    page.drawText(toVisualText(text), {
+        x: placement.x + (gridSize - width) / 2,
+        y: placement.labelY,
+        size: LABEL_FONT_SIZE,
+        font,
+        color: GRAY
+    });
+};
+
 const addGridPages = (
     doc: PDFDocument,
     fonts: TypographyInterface,
@@ -249,13 +242,7 @@ const addGridPages = (
 
             drawGridLines(page, placement.x, placement.gridTopY, gridSize);
             drawGridDigits(page, fonts.regular, placement.x, placement.gridTopY, gridSize, digits);
-            drawCenteredText(
-                page,
-                fonts.bold,
-                `${labelPrefix} ${pageStart + offset + 1}`,
-                { x: placement.x + gridSize / 2, y: placement.labelY },
-                LABEL_FONT_SIZE
-            );
+            drawCenteredLabel(page, fonts.bold, `${labelPrefix} ${pageStart + offset + 1}`, placement, gridSize);
         });
     }
 };
@@ -263,15 +250,16 @@ const addGridPages = (
 const addCoverPage = (doc: PDFDocument, fonts: TypographyInterface, title: string, lines: string[]): void => {
     const page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
 
-    drawCenteredText(page, fonts.bold, title, { x: PAGE_WIDTH / 2, y: PAGE_HEIGHT - COVER_LINE_START_OFFSET }, TITLE_FONT_SIZE, BLACK);
+    drawCenteredText(page, fonts.bold, title, PAGE_HEIGHT - COVER_LINE_START_OFFSET, TITLE_FONT_SIZE);
 
     lines.forEach((line, index) => {
         drawCenteredText(
             page,
             fonts.regular,
             line,
-            { x: PAGE_WIDTH / 2, y: PAGE_HEIGHT - COVER_LINE_START_OFFSET - TITLE_FONT_SIZE - (index + 1) * COVER_LINE_GAP },
-            SUBTITLE_FONT_SIZE
+            PAGE_HEIGHT - COVER_LINE_START_OFFSET - TITLE_FONT_SIZE - (index + 1) * COVER_LINE_GAP,
+            SUBTITLE_FONT_SIZE,
+            GRAY
         );
     });
 };
