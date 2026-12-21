@@ -290,8 +290,8 @@ importers:
         specifier: 3.0.11
         version: 3.0.11(react-native-reanimated@4.7.1(react-native-worklets@0.13.0(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(react-native@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(react-native@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
       '@rnw-community/react-native-screen-chrome':
-        specifier: 3.4.0
-        version: 3.4.0(cbdc29026b02a87c2bc1d4d1e0651653)
+        specifier: 3.5.3
+        version: 3.5.3(cbdc29026b02a87c2bc1d4d1e0651653)
       '@rnw-community/shared':
         specifier: 2.29.0
         version: 2.29.0
@@ -3960,8 +3960,8 @@ packages:
       react-native: '>=0.78'
       react-native-reanimated: '>=4.1.0 <5'
 
-  '@rnw-community/react-native-screen-chrome@3.4.0':
-    resolution: {integrity: sha512-R6dqu0tagmdC4L60bVbUv1ozHPLVQSN7YzfjY3W3UDtXMLNOBAXPOLwaCEnqYReJr75caNi15wDFDItz3sSB4w==}
+  '@rnw-community/react-native-screen-chrome@3.5.3':
+    resolution: {integrity: sha512-CvY9TovT5Ygq1osyYxV17dThGXxcOBlMeqkAYlmuzLPrGzSP7JnmOFwaFyupkk4BrgriBMcvTsqfjlgt4lVMDA==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@rnw-community/react-native-collapsible-header': '>=2.18.0 <4'
@@ -3977,6 +3977,10 @@ packages:
 
   '@rnw-community/shared@3.3.1':
     resolution: {integrity: sha512-oGSeGJL7zNv3fCfHEhbrbuf1b16VriWzmUziONyoPpXcc90FDt5VcqcnrbywLNLzFQi7VWsVcsR9vox/yuKK+Q==}
+    engines: {node: '>=22.0.0'}
+
+  '@rnw-community/shared@3.5.1':
+    resolution: {integrity: sha512-M5xz28MFHoCuJ6jXm5jyg89eDVR13GxoIiBqhyy5xsopXWZ/YelL/kdnDDucKPH6ysl+koO0wgKPOBQM5ZHLvw==}
     engines: {node: '>=22.0.0'}
 
   '@rolldown/binding-android-arm-eabi@1.2.16':
@@ -11387,10 +11391,10 @@ snapshots:
       react-native: 0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
       react-native-reanimated: 4.7.1(react-native-worklets@0.13.0(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(react-native@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(react-native@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
 
-  '@rnw-community/react-native-screen-chrome@3.4.0(cbdc29026b02a87c2bc1d4d1e0651653)':
+  '@rnw-community/react-native-screen-chrome@3.5.3(cbdc29026b02a87c2bc1d4d1e0651653)':
     dependencies:
       '@rnw-community/react-native-collapsible-header': 3.0.11(react-native-reanimated@4.7.1(react-native-worklets@0.13.0(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(react-native@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(react-native@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
-      '@rnw-community/shared': 3.3.1
+      '@rnw-community/shared': 3.5.1
       expo: 58.0.23(@babel/core@7.29.13(supports-color@8.1.1))(@expo/metro-runtime@58.0.17)(@typescript/typescript6@6.0.2)(expo-router@58.0.30)(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(encoding@0.1.13)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.0(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(react-native@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(react-native@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)
       react: 19.3.0
       react-compiler-runtime: 1.0.0(react@19.3.0)
@@ -11401,6 +11405,8 @@ snapshots:
   '@rnw-community/shared@2.29.0': {}
 
   '@rnw-community/shared@3.3.1': {}
+
+  '@rnw-community/shared@3.5.1': {}
 
   '@rolldown/binding-android-arm-eabi@1.2.16':
     optional: true
