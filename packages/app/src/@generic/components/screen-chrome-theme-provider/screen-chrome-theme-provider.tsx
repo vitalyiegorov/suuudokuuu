@@ -4,7 +4,7 @@ import { use } from 'react';
 import { ScreenChromeProvider } from '@rnw-community/react-native-screen-chrome';
 
 import { ThemeContext } from '../../../theme/context/theme.context';
-import { AppScreenChromeConfig, AppScreenChromeSolidAlpha } from '../../constants/screen-chrome-config.constant';
+import { AppScreenChromeConfig } from '../../constants/screen-chrome-config.constant';
 import { applyColorAlpha } from '../../utils/apply-color-alpha.util';
 
 import { ScreenChromeWashAlphaContext } from './context/screen-chrome-wash-alpha.context';
@@ -14,38 +14,25 @@ import type { ReactNode } from 'react';
 
 interface Props {
     readonly children: ReactNode;
-    readonly washAlpha?: number;
 }
 
-const LightSolidAlpha = 0.52;
-const DarkFallbackSolidAlpha = 0.88;
-const LightFallbackSolidAlpha = 0.92;
-const DarkFallbackWashAlpha = 0.16;
-const LightFallbackWashAlpha = 0.18;
+const FallbackVeilAlpha = 0.92;
 
-export const ScreenChromeThemeProvider = ({ children, washAlpha }: Props) => {
+export const ScreenChromeThemeProvider = ({ children }: Props) => {
     const { colorScheme, theme } = use(ThemeContext);
-    const inheritedWashAlpha = use(ScreenChromeWashAlphaContext);
+    const washAlpha = use(ScreenChromeWashAlphaContext);
 
     const isDark = colorScheme === ColorSchemaEnum.Dark;
-    const resolvedWashAlpha = washAlpha ?? inheritedWashAlpha;
     const screenChromeColorScheme: ScreenChromeColorScheme = isDark ? 'dark' : 'light';
-    const solidAlpha = isDark ? AppScreenChromeSolidAlpha : LightSolidAlpha;
-    const fallbackSolidAlpha = isDark ? DarkFallbackSolidAlpha : LightFallbackSolidAlpha;
-    const fallbackWashAlpha = isDark ? DarkFallbackWashAlpha : LightFallbackWashAlpha;
+    const veilColor = applyColorAlpha(theme.colors.background, washAlpha);
+    const fallbackVeilColor = applyColorAlpha(theme.colors.background, Math.max(FallbackVeilAlpha, washAlpha));
     const screenChromeConfig: ScreenChromeConfigOverridesInterface = {
         ...AppScreenChromeConfig,
         colors: {
-            [screenChromeColorScheme]: {
-                solid: applyColorAlpha(theme.colors.background, Math.max(solidAlpha, resolvedWashAlpha)),
-                wash: applyColorAlpha(theme.colors.background, resolvedWashAlpha)
-            }
+            [screenChromeColorScheme]: { solid: veilColor, wash: veilColor }
         },
         fallbackColors: {
-            [screenChromeColorScheme]: {
-                solid: applyColorAlpha(theme.colors.background, Math.max(fallbackSolidAlpha, resolvedWashAlpha)),
-                wash: applyColorAlpha(theme.colors.background, Math.max(fallbackWashAlpha, resolvedWashAlpha))
-            }
+            [screenChromeColorScheme]: { solid: fallbackVeilColor, wash: fallbackVeilColor }
         }
     };
 
