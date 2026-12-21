@@ -4,7 +4,7 @@ import * as fontkit from '@pdf-lib/fontkit';
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 
-import { isDefined, isNotEmptyString } from '@rnw-community/shared';
+import { isDefined } from '@rnw-community/shared';
 
 import { printableSudokuPageMetadata } from '../src/app/(en)/printable/metadata';
 import { DIFFICULTY_LADDER, DIFFICULTY_NAMES } from '../src/difficulty/constants/difficulty-name.constant';
@@ -77,7 +77,7 @@ const EMBEDDED_FONTS = new Map([
     ]
 ]);
 const ARABIC_PATTERN = /\p{Script=Arabic}/u;
-const BIDIRECTIONAL_RUN_PATTERN = /(\w(?:[\w ./:-]*\w)?| )/u;
+const LEFT_TO_RIGHT_RUN_PATTERN = /\w(?:[\w ./:-]*\w)?/gu;
 
 const CONTENT_LEFT = PAGE_MARGIN;
 const CONTENT_WIDTH = PAGE_WIDTH - PAGE_MARGIN * 2;
@@ -130,13 +130,11 @@ const drawCenteredText = (
     size: number,
     color = GRAY
 ): void => {
-    const runs = ARABIC_PATTERN.test(text) ? text.split(BIDIRECTIONAL_RUN_PATTERN).filter(isNotEmptyString).toReversed() : [text];
-    let x = center.x - font.widthOfTextAtSize(text, size) / 2;
+    const visualText = ARABIC_PATTERN.test(text)
+        ? text.replaceAll(LEFT_TO_RIGHT_RUN_PATTERN, run => Array.from(run).toReversed().join(''))
+        : text;
 
-    for (const run of runs) {
-        page.drawText(run, { x, y: center.y, size, font, color });
-        x += font.widthOfTextAtSize(run, size);
-    }
+    page.drawText(visualText, { x: center.x - font.widthOfTextAtSize(text, size) / 2, y: center.y, size, font, color });
 };
 
 const drawPageChrome = (page: PDFPage, fonts: TypographyInterface, headerText: string): void => {

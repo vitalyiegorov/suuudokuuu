@@ -529,7 +529,7 @@ msgstr "Завантажити в App Store"
 
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Download the PDF and open it in any PDF reader, then print at 100% scale on US Letter paper. Every grid is drawn with vector lines and standard PDF fonts, so there is nothing to rasterize and no quality loss at any print size."
-msgstr "Завантажте PDF і відкрийте його в будь-якій програмі для перегляду PDF, а потім друкуйте в масштабі 100% на папері US Letter. Кожну сітку намальовано векторними лініями та стандартними шрифтами PDF, тож нічого не потрібно растеризувати, і якість не втрачається за жодного розміру друку."
+msgstr "Завантажте PDF і відкрийте його в будь-якій програмі для перегляду PDF, а потім друкуйте в масштабі 100% на папері US Letter. Кожну сітку намальовано векторними лініями та вбудованими шрифтами PDF, тож нічого не потрібно растеризувати, і якість не втрачається за жодного розміру друку."
 
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 msgid "Each game reshuffles the grid, so a familiar record puzzle never looks the same twice."
