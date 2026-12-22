@@ -3,15 +3,31 @@ import { expect, test } from '@playwright/test';
 import { fetchPageHtml } from '../../src/utils/fetch-page-html.util';
 import { readJsonLdSchema } from '../../src/utils/json-ld.util';
 
+import type { APIRequestContext } from '@playwright/test';
+
 const printableHubPath = '/printable';
 
 const printableTierCount = 7;
+const nonLatinBookletLocales = ['ar', 'uk'];
 const okStatus = 200;
 const pdfMagicBytes = '%PDF-';
 const pdfMagicByteLength = pdfMagicBytes.length;
 
 const DownloadLinkPattern = /<a class="printable-download__cta[^"]*"[^>]*href="([^"]+\.pdf)"/gu;
 const TierLinkPattern = /<h3><a href="(\/printable\/[a-z]+)">/gu;
+
+const expectPdfDocuments = async (request: APIRequestContext, paths: string[]): Promise<void> => {
+    const documents = await Promise.all(
+        paths.map(async path => {
+            const response = await request.get(path);
+            const body = await response.body();
+
+            return `${path} ${response.status()} ${body.subarray(0, pdfMagicByteLength).toString('latin1')}`;
+        })
+    );
+
+    expect(documents).toEqual(paths.map(path => `${path} ${okStatus} ${pdfMagicBytes}`));
+};
 
 test('the printable hub lists every booklet and publishes the tier list as structured data', async ({ request }) => {
     const html = await fetchPageHtml(request, printableHubPath);
@@ -31,14 +47,17 @@ test('every booklet link downloads a real PDF document', async ({ request }) => 
     const html = await fetchPageHtml(request, printableHubPath);
     const downloadPaths = Array.from(html.matchAll(DownloadLinkPattern), match => match[1]);
 
-    const documents = await Promise.all(
-        downloadPaths.map(async path => {
-            const response = await request.get(path);
-            const body = await response.body();
-
-            return `${path} ${response.status()} ${body.subarray(0, pdfMagicByteLength).toString('latin1')}`;
-        })
-    );
-
-    expect(documents).toEqual(downloadPaths.map(path => `${path} ${okStatus} ${pdfMagicBytes}`));
+    await expectPdfDocuments(request, downloadPaths);
 });
+
+for (const locale of nonLatinBookletLocales) {
+    test(`the ${locale} printable hub serves its own booklet for every tier`, async ({ request }) => {
+        const html = await fetchPageHtml(request, `/${locale}${printableHubPath}`);
+        const localizedPaths = Array.from(html.matchAll(DownloadLinkPattern), match => match[1]).filter(path =>
+            path.startsWith(`/${locale}/`)
+        );
+
+        expect(new Set(localizedPaths).size).toBe(printableTierCount);
+        await expectPdfDocuments(request, localizedPaths);
+    });
+}

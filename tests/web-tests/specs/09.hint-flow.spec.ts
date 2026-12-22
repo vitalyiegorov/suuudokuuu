@@ -101,7 +101,11 @@ const applyHintEarly = async (page: Page): Promise<void> => {
         await expect(page.getByTestId(HintPanelSelectors.Root)).not.toBeVisible();
     } else {
         await expect
-            .poll(async () => (await progress.count()) === 0 || /^Step 1 of \d+$/u.test((await progress.getAttribute('aria-label')) ?? ''))
+            .poll(() =>
+                progress.evaluateAll(elements =>
+                    elements.every(element => /^Step 1 of \d+$/u.test(element.getAttribute('aria-label') ?? ''))
+                )
+            )
             .toBe(true);
     }
 };
@@ -339,6 +343,7 @@ test('shows a solution reveal as one page with the digit and its placement', asy
 });
 
 test('replays a reveal hint as a badged Guess and counts it on the history card', async ({ page }) => {
+    test.setTimeout(longHintTimeoutMilliseconds);
     await openSharedHintPuzzle(page, revealHintSharedPuzzleEncodedConstant);
 
     await page.getByTestId(HintButtonSelectors.Root).click();

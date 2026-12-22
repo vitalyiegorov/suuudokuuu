@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+
+import * as fontkit from '@pdf-lib/fontkit';
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 
@@ -19,7 +22,7 @@ import {
 } from '../src/printable/constants/printable-page-count.constant';
 import { PRINTABLE_PDF_LABELS } from '../src/printable/constants/printable-pdf-labels.constant';
 import { PRINTABLE_BOOKLET_PUZZLES, PRINTABLE_LARGE_PRINT_PUZZLES } from '../src/printable/constants/printable-sample.constant';
-import { SITE_NAME, SITE_ORIGIN } from '../src/seo/constants/site.constant';
+import { DEFAULT_LOCALE, RIGHT_TO_LEFT_LOCALES, SITE_NAME, SITE_ORIGIN } from '../src/seo/constants/site.constant';
 import { buildLocalePath } from '../src/seo/utils/build-locale-path.util';
 import { EMPTY_PUZZLE_ENTRY } from '../src/solver/constants/puzzle-entry.constant';
 
@@ -57,6 +60,24 @@ const LABEL_FONT_SIZE = 10;
 const FOOTER_FONT_SIZE = 9;
 const COVER_LINE_GAP = 22;
 const COVER_LINE_START_OFFSET = 150;
+const EMBEDDED_FONTS = new Map([
+    [
+        'ar',
+        {
+            regular: readFileSync(require.resolve('@expo-google-fonts/almarai/400Regular/Almarai_400Regular.ttf')),
+            bold: readFileSync(require.resolve('@expo-google-fonts/almarai/700Bold/Almarai_700Bold.ttf'))
+        }
+    ],
+    [
+        'uk',
+        {
+            regular: readFileSync(require.resolve('@expo-google-fonts/roboto/400Regular/Roboto_400Regular.ttf')),
+            bold: readFileSync(require.resolve('@expo-google-fonts/roboto/700Bold/Roboto_700Bold.ttf'))
+        }
+    ]
+]);
+const ARABIC_PATTERN = /\p{Script=Arabic}/u;
+const LEFT_TO_RIGHT_RUN_PATTERN = /\w(?:[\w ./:-]*\w)?/gu;
 
 const CONTENT_LEFT = PAGE_MARGIN;
 const CONTENT_WIDTH = PAGE_WIDTH - PAGE_MARGIN * 2;
@@ -64,9 +85,10 @@ const CONTENT_TOP = PAGE_HEIGHT - PAGE_MARGIN - HEADER_HEIGHT;
 const CONTENT_BOTTOM = PAGE_MARGIN + FOOTER_HEIGHT;
 const CONTENT_HEIGHT = CONTENT_TOP - CONTENT_BOTTOM;
 
-interface FontsInterface {
+interface TypographyInterface {
     regular: PDFFont;
     bold: PDFFont;
+    isRightToLeft: boolean;
 }
 
 interface GridPlacementInterface {
@@ -100,13 +122,16 @@ const toSolutionDigits = (givens: string): string =>
         .FullField.flatMap(row => row.map(cell => String(cell.value)))
         .join('');
 
+const toVisualText = (text: string): string =>
+    ARABIC_PATTERN.test(text) ? text.replaceAll(LEFT_TO_RIGHT_RUN_PATTERN, run => Array.from(run).toReversed().join('')) : text;
+
 const drawCenteredText = (page: PDFPage, font: PDFFont, text: string, y: number, size: number, color = BLACK): void => {
     const width = font.widthOfTextAtSize(text, size);
 
-    page.drawText(text, { x: (PAGE_WIDTH - width) / 2, y, size, font, color });
+    page.drawText(toVisualText(text), { x: (PAGE_WIDTH - width) / 2, y, size, font, color });
 };
 
-const drawPageChrome = (page: PDFPage, fonts: FontsInterface, headerText: string): void => {
+const drawPageChrome = (page: PDFPage, fonts: TypographyInterface, headerText: string): void => {
     drawCenteredText(page, fonts.bold, headerText, PAGE_HEIGHT - PAGE_MARGIN - HEADER_FONT_SIZE, HEADER_FONT_SIZE);
     drawCenteredText(page, fonts.regular, `${SITE_NAME} — ${SITE_ORIGIN}`, PAGE_MARGIN - FOOTER_FONT_SIZE, FOOTER_FONT_SIZE, GRAY);
 };
@@ -121,7 +146,11 @@ const getGridArrangement = (puzzlesPerPage: number): GridArrangementInterface =>
     return arrangement;
 };
 
-const computeGridPlacements = (columns: number, rows: number): { gridSize: number; placements: GridPlacementInterface[] } => {
+const computeGridPlacements = (
+    columns: number,
+    rows: number,
+    isRightToLeft: boolean
+): { gridSize: number; placements: GridPlacementInterface[] } => {
     const blockWidth = (CONTENT_WIDTH - (columns - 1) * GRID_GAP) / columns;
     const blockHeight = (CONTENT_HEIGHT - (rows - 1) * GRID_GAP) / rows;
     const gridSize = Math.min(blockWidth, blockHeight - LABEL_HEIGHT);
@@ -133,7 +162,8 @@ const computeGridPlacements = (columns: number, rows: number): { gridSize: numbe
 
     for (let row = 0; row < rows; row += 1) {
         for (let column = 0; column < columns; column += 1) {
-            const blockX = CONTENT_LEFT + column * (blockWidth + GRID_GAP);
+            const visualColumn = isRightToLeft ? columns - 1 - column : column;
+            const blockX = CONTENT_LEFT + visualColumn * (blockWidth + GRID_GAP);
             const blockTopY = startTopY - row * (blockActualHeight + GRID_GAP);
             const gridTopY = blockTopY - LABEL_HEIGHT;
 
@@ -182,19 +212,25 @@ const drawGridDigits = (page: PDFPage, font: PDFFont, x: number, gridTopY: numbe
 const drawCenteredLabel = (page: PDFPage, font: PDFFont, text: string, placement: GridPlacementInterface, gridSize: number): void => {
     const width = font.widthOfTextAtSize(text, LABEL_FONT_SIZE);
 
-    page.drawText(text, { x: placement.x + (gridSize - width) / 2, y: placement.labelY, size: LABEL_FONT_SIZE, font, color: GRAY });
+    page.drawText(toVisualText(text), {
+        x: placement.x + (gridSize - width) / 2,
+        y: placement.labelY,
+        size: LABEL_FONT_SIZE,
+        font,
+        color: GRAY
+    });
 };
 
 const addGridPages = (
     doc: PDFDocument,
-    fonts: FontsInterface,
+    fonts: TypographyInterface,
     headerText: string,
     labelPrefix: string,
     items: string[],
     perPage: number
 ): void => {
     const { columns, rows } = getGridArrangement(perPage);
-    const { gridSize, placements } = computeGridPlacements(columns, rows);
+    const { gridSize, placements } = computeGridPlacements(columns, rows, fonts.isRightToLeft);
 
     for (let pageStart = 0; pageStart < items.length; pageStart += perPage) {
         const page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
@@ -211,7 +247,7 @@ const addGridPages = (
     }
 };
 
-const addCoverPage = (doc: PDFDocument, fonts: FontsInterface, title: string, lines: string[]): void => {
+const addCoverPage = (doc: PDFDocument, fonts: TypographyInterface, title: string, lines: string[]): void => {
     const page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
 
     drawCenteredText(page, fonts.bold, title, PAGE_HEIGHT - COVER_LINE_START_OFFSET, TITLE_FONT_SIZE);
@@ -228,15 +264,26 @@ const addCoverPage = (doc: PDFDocument, fonts: FontsInterface, title: string, li
     });
 };
 
-const embedFonts = async (doc: PDFDocument): Promise<FontsInterface> => ({
-    regular: await doc.embedFont(StandardFonts.Helvetica),
-    bold: await doc.embedFont(StandardFonts.HelveticaBold)
-});
+const embedFonts = async (doc: PDFDocument, locale: string): Promise<TypographyInterface> => {
+    const { regular, bold } = EMBEDDED_FONTS.get(locale) ?? { regular: StandardFonts.Helvetica, bold: StandardFonts.HelveticaBold };
 
-const buildBookletDocument = async (booklet: BookletInterface, labels: PrintablePdfLabelsInterface): Promise<PDFDocument> => {
+    doc.registerFontkit(fontkit);
+
+    return {
+        regular: await doc.embedFont(regular, { subset: true }),
+        bold: await doc.embedFont(bold, { subset: true }),
+        isRightToLeft: RIGHT_TO_LEFT_LOCALES.includes(locale)
+    };
+};
+
+const buildBookletDocument = async (
+    booklet: BookletInterface,
+    labels: PrintablePdfLabelsInterface,
+    locale: string
+): Promise<PDFDocument> => {
     const solutions = booklet.puzzles.map(toSolutionDigits);
     const doc = await PDFDocument.create();
-    const fonts = await embedFonts(doc);
+    const fonts = await embedFonts(doc, locale);
 
     doc.setTitle(labels.documentTitle(booklet.name));
     doc.setAuthor(SITE_NAME);
@@ -276,7 +323,7 @@ const LARGE_PRINT_BOOKLET: BookletInterface = {
 
 const buildBlankGridDocument = async (): Promise<PDFDocument> => {
     const doc = await PDFDocument.create();
-    const fonts = await embedFonts(doc);
+    const fonts = await embedFonts(doc, DEFAULT_LOCALE);
 
     doc.setTitle('Blank Sudoku Grid — Printable Practice Sheets');
     doc.setAuthor(SITE_NAME);
@@ -302,7 +349,7 @@ const buildBlankGridDocument = async (): Promise<PDFDocument> => {
 const buildFamousPuzzleDocument = async ({ givens, name }: FamousPuzzleInterface): Promise<PDFDocument> => {
     const puzzle = givens.replaceAll('0', BLANK_CHARACTER);
     const doc = await PDFDocument.create();
-    const fonts = await embedFonts(doc);
+    const fonts = await embedFonts(doc, DEFAULT_LOCALE);
 
     doc.setTitle(`${name} Sudoku — Printable Puzzle and Solution`);
     doc.setAuthor(SITE_NAME);
@@ -332,12 +379,16 @@ const generate = async (): Promise<void> => {
             await writePdf(
                 outputDirectory,
                 `${DIFFICULTY_NAMES[difficulty].toLowerCase()}.pdf`,
-                await buildBookletDocument(buildTierBooklet(difficulty, labels), labels)
+                await buildBookletDocument(buildTierBooklet(difficulty, labels), labels, locale)
             );
         }
     }
 
-    await writePdf(englishDirectory, 'large-print.pdf', await buildBookletDocument(LARGE_PRINT_BOOKLET, PRINTABLE_PDF_LABELS.en));
+    await writePdf(
+        englishDirectory,
+        'large-print.pdf',
+        await buildBookletDocument(LARGE_PRINT_BOOKLET, PRINTABLE_PDF_LABELS.en, DEFAULT_LOCALE)
+    );
     await writePdf(englishDirectory, 'blank-grid.pdf', await buildBlankGridDocument());
 
     for (const famousPuzzle of FAMOUS_PUZZLES) {

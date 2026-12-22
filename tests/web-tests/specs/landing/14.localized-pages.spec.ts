@@ -25,9 +25,10 @@ test('serves a right-to-left tier page with its own canonical, title and localiz
     expect(html).toContain('href="/ar/sudoku/medium"');
 });
 
-test('links the localized booklet on Latin-script locales and the English booklet elsewhere', async ({ request }) => {
+test('links the localized booklet where one exists and the English booklet elsewhere', async ({ request }) => {
     expect(await fetchPageHtml(request, '/de/printable/hard')).toContain('href="/de/printable/hard.pdf"');
-    expect(await fetchPageHtml(request, '/uk/printable/hard')).toContain('href="/printable/hard.pdf"');
+    expect(await fetchPageHtml(request, '/uk/printable/hard')).toContain('href="/uk/printable/hard.pdf"');
+    expect(await fetchPageHtml(request, '/hi/printable/hard')).toContain('href="/printable/hard.pdf"');
 });
 
 test('opens the live board with its labels in the page language', async ({ page }) => {

@@ -96,7 +96,7 @@ msgstr "{PRINTABLE_BLANK_GRID_PAGE_COUNT} صفحات"
 #: src/printable/components/printable-nightmare-sudoku-page/printable-nightmare-sudoku-page.tsx
 #: src/printable/components/printable-tier-card/printable-tier-card.tsx
 msgid "{PRINTABLE_BOOKLET_PAGE_COUNT} pages"
-msgstr "{PRINTABLE_BOOKLET_PAGE_COUNT} صفحة"
+msgstr "{PRINTABLE_BOOKLET_PAGE_COUNT} صفحات"
 
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 #: src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx
@@ -116,11 +116,11 @@ msgstr "{PRINTABLE_BOOKLET_SIZE} لغزًا"
 #: src/printable/components/printable-medium-sudoku-page/printable-medium-sudoku-page.tsx
 #: src/printable/components/printable-nightmare-sudoku-page/printable-nightmare-sudoku-page.tsx
 msgid "{PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages, {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with the solved grids at the back."
-msgstr "{PRINTABLE_BOOKLET_SIZE} لغزًا موزعة على {PRINTABLE_BOOKLET_PAGE_COUNT} صفحة، بواقع {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} في كل صفحة، مع الشبكات المحلولة في آخر الكتيّب."
+msgstr "{PRINTABLE_BOOKLET_SIZE} لغزًا موزعة على {PRINTABLE_BOOKLET_PAGE_COUNT} صفحات، بواقع {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} في كل صفحة، مع الشبكات المحلولة في آخر الكتيّب."
 
 #: src/printable/components/printable-newbie-sudoku-page/printable-newbie-sudoku-page.tsx
 msgid "{PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with the solved grids at the back."
-msgstr "{PRINTABLE_BOOKLET_SIZE} لغزًا موزعة على {PRINTABLE_BOOKLET_PAGE_COUNT} صفحة، تُطبع بواقع {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} في كل صفحة مع الشبكات المحلولة في آخر الكتيّب."
+msgstr "{PRINTABLE_BOOKLET_SIZE} لغزًا موزعة على {PRINTABLE_BOOKLET_PAGE_COUNT} صفحات، تُطبع بواقع {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} في كل صفحة مع الشبكات المحلولة في آخر الكتيّب."
 
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 #: src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx
@@ -137,7 +137,7 @@ msgstr "{PRINTABLE_BOOKLET_SIZE} لغزًا قياسيًا تُطبع بواقع
 
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "{PRINTABLE_LARGE_PRINT_PAGE_COUNT} pages"
-msgstr "{PRINTABLE_LARGE_PRINT_PAGE_COUNT} صفحة"
+msgstr "{PRINTABLE_LARGE_PRINT_PAGE_COUNT} صفحات"
 
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "{PRINTABLE_LARGE_PRINT_SIZE} puzzles"
@@ -257,7 +257,7 @@ msgstr "المعطى (أو الرقم المعطى) هو رقم مطبوع عل�
 
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 msgid "A cover page states the puzzle and page counts up front, then {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page so a single sheet holds {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} complete grids. The last pages hold every solved grid at the same layout, so checking an answer never means hunting through a different page format. The whole file is vector graphics and a standard PDF font, so it prints cleanly at any size a printer supports. Our published sample of {sampleSize} Easy boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
-msgstr "تذكر صفحة الغلاف عدد الألغاز وعدد الصفحات في البداية، ثم تُطبع {PRINTABLE_BOOKLET_SIZE} لغزًا بواقع {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} في كل صفحة، فتضم الورقة الواحدة {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} شبكات كاملة. وتحمل الصفحات الأخيرة كل الشبكات المحلولة بالتنسيق نفسه، فلا يعني التحقق من إجابة البحث في صفحة بتنسيق مختلف. والملف كله رسومات متجهة وخط PDF قياسي، فيُطبع بوضوح بأي حجم تدعمه الطابعة. وتقاس عيّنتنا المنشورة من {sampleSize} لوحة سهلة عند SE {seRatingRange} — وهي أرقام يقيسها <0>دليل تقييم صعوبة سودوكو</0> مباشرة ولا يفترضها افتراضًا."
+msgstr "تذكر صفحة الغلاف عدد الألغاز وعدد الصفحات في البداية، ثم تُطبع {PRINTABLE_BOOKLET_SIZE} لغزًا بواقع {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} في كل صفحة، فتضم الورقة الواحدة {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} شبكات كاملة. وتحمل الصفحات الأخيرة كل الشبكات المحلولة بالتنسيق نفسه، فلا يعني التحقق من إجابة البحث في صفحة بتنسيق مختلف. والملف كله رسومات متجهة وخطوط PDF مضمّنة، فيُطبع بوضوح بأي حجم تدعمه الطابعة. وتقاس عيّنتنا المنشورة من {sampleSize} لوحة سهلة عند SE {seRatingRange} — وهي أرقام يقيسها <0>دليل تقييم صعوبة سودوكو</0> مباشرة ولا يفترضها افتراضًا."
 
 #: src/difficulty/components/medium-sudoku-page/medium-sudoku-page.tsx
 msgid "A digit confined to two cells of one box that also share a row or column. It can then be erased from the rest of that row or column, since one of those two cells must hold it."
@@ -529,7 +529,7 @@ msgstr "حمّل من App Store"
 
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Download the PDF and open it in any PDF reader, then print at 100% scale on US Letter paper. Every grid is drawn with vector lines and standard PDF fonts, so there is nothing to rasterize and no quality loss at any print size."
-msgstr "نزّل ملف PDF وافتحه في أي قارئ PDF، ثم اطبعه بمقياس 100% على ورق US Letter. كل شبكة مرسومة بخطوط متجهة وخطوط PDF قياسية، فلا شيء يُحوَّل إلى بكسلات ولا تفقد الجودة بأي حجم طباعة."
+msgstr "نزّل ملف PDF وافتحه في أي قارئ PDF، ثم اطبعه بمقياس 100% على ورق US Letter. كل شبكة مرسومة بخطوط متجهة وخطوط PDF مضمّنة، فلا شيء يُحوَّل إلى بكسلات ولا تفقد الجودة بأي حجم طباعة."
 
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 msgid "Each game reshuffles the grid, so a familiar record puzzle never looks the same twice."
@@ -1677,7 +1677,7 @@ msgstr "المستويات الأخرى تُعرَّف بالتقنيات الت
 
 #: src/printable/components/printable-newbie-sudoku-page/printable-newbie-sudoku-page.tsx
 msgid "The PDF opens with a cover page stating the puzzle and page counts, moves into {PRINTABLE_BOOKLET_SIZE} puzzles printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, and closes with every solved grid on the final pages so answers never sit next to an unsolved puzzle. Every grid is drawn with vector lines and the standard PDF Helvetica font, so it stays sharp at any print size and never depends on a scanned image. Our published sample of {sampleSize} Newbie boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
-msgstr "يبدأ ملف PDF بصفحة غلاف تذكر عدد الألغاز وعدد الصفحات، ثم ينتقل إلى {PRINTABLE_BOOKLET_SIZE} لغزًا مطبوعة بواقع {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} في كل صفحة، ويُختتم بكل الشبكات المحلولة في الصفحات الأخيرة بحيث لا تجاور الإجابات لغزًا غير محلول أبدًا. وكل شبكة مرسومة بخطوط متجهة وخط Helvetica القياسي في PDF، فتبقى حادة بأي حجم طباعة ولا تعتمد على صورة ممسوحة. وتقيس عيّنتنا المنشورة من {sampleSize} لوحة مبتدئ SE {seRatingRange} — وهي أرقام يقيسها <0>دليل تقييم صعوبة سودوكو</0> مباشرة ولا يفترضها افتراضًا."
+msgstr "يبدأ ملف PDF بصفحة غلاف تذكر عدد الألغاز وعدد الصفحات، ثم ينتقل إلى {PRINTABLE_BOOKLET_SIZE} لغزًا مطبوعة بواقع {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} في كل صفحة، ويُختتم بكل الشبكات المحلولة في الصفحات الأخيرة بحيث لا تجاور الإجابات لغزًا غير محلول أبدًا. وكل شبكة مرسومة بخطوط متجهة وخطوط PDF مضمّنة، فتبقى حادة بأي حجم طباعة ولا تعتمد على صورة ممسوحة. وتقيس عيّنتنا المنشورة من {sampleSize} لوحة مبتدئ SE {seRatingRange} — وهي أرقام يقيسها <0>دليل تقييم صعوبة سودوكو</0> مباشرة ولا يفترضها افتراضًا."
 
 #: src/printable/components/printable-newbie-sudoku-page/printable-newbie-sudoku-page.tsx
 msgid "The printable Newbie Sudoku booklet is a free PDF of {clueCount}-clue puzzles where every blank is reachable with a full house or a naked single — a property each puzzle was checked for before it went into the PDF. It is the booklet to hand a first-time solver, a classroom just learning the rules, or anyone who wants a puzzle that never demands a second guess."
