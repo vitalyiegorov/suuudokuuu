@@ -730,7 +730,12 @@
                 "import/no-mutable-exports": "error",
                 "typescript/consistent-generic-constructors": "error",
                 "typescript/consistent-indexed-object-style": "error",
-                "typescript/prefer-for-of": "error"
+                "typescript/prefer-for-of": "error",
+                "import/max-dependencies": "off",
+                "import/no-unassigned-import": "off",
+                "typescript/no-unsafe-enum-assignment": "off",
+                "typescript/prefer-enum-initializers": "off",
+                "no-redeclare": "off"
             },
             "plugins": ["typescript", "import"],
             "env": {
@@ -889,7 +894,6 @@
                 "unicorn/prefer-array-flat-map": "error",
                 "unicorn/prefer-native-coercion-functions": "error",
                 "unicorn/prefer-object-from-entries": "error",
-                "unicorn/prefer-response-static-json": "off",
                 "unicorn/prefer-set-size": "error",
                 "unicorn/prefer-string-replace-all": "error",
                 "unicorn/prefer-string-starts-ends-with": "error",
@@ -899,16 +903,34 @@
                 "unicorn/consistent-existence-index-check": "error",
                 "unicorn/custom-error-definition": "error",
                 "unicorn/explicit-timer-delay": "error",
-                "unicorn/no-document-cookie": "error",
                 "unicorn/no-magic-array-flat-depth": "error",
                 "unicorn/no-useless-collection-argument": "error",
                 "unicorn/prefer-default-parameters": "error",
                 "unicorn/prefer-logical-operator-over-ternary": "error",
                 "unicorn/prefer-modern-math-apis": "error",
-                "unicorn/prefer-negative-index": "error",
                 "unicorn/prefer-node-protocol": "error",
                 "unicorn/require-array-join-separator": "error",
-                "unicorn/require-module-attributes": "error"
+                "unicorn/require-module-attributes": "error",
+                "oxc/no-map-spread": "off",
+                "unicorn/consistent-function-scoping": "off",
+                "unicorn/no-array-callback-reference": "off",
+                "unicorn/no-array-reverse": "off",
+                "unicorn/no-array-sort": "off",
+                "unicorn/no-new-array": "off",
+                "unicorn/no-useless-spread": "off",
+                "unicorn/no-useless-switch-case": "off",
+                "unicorn/no-useless-undefined": "off",
+                "unicorn/prefer-array-find": "off",
+                "unicorn/prefer-at": "off",
+                "unicorn/prefer-code-point": "off",
+                "unicorn/prefer-dom-node-dataset": "off",
+                "unicorn/prefer-number-coercion": "off",
+                "unicorn/prefer-query-selector": "off",
+                "unicorn/prefer-set-has": "off",
+                "unicorn/prefer-single-call": "off",
+                "unicorn/prefer-top-level-await": "off",
+                "unicorn/prefer-blob-reading-methods": "off",
+                "unicorn/prefer-event-target": "off"
             }
         },
         {
@@ -963,10 +985,8 @@
                         ],
                         "ignoreFunctions": ["format", "cva"]
                     }
-                ],
-                "react/todo": "off"
-            },
-            "plugins": ["react"]
+                ]
+            }
         },
         {
             "files": ["packages/landing/src/**/*.{ts,tsx}"],
@@ -1100,7 +1120,11 @@
                 "eslint-react/web-api-no-leaked-resize-observer": "error",
                 "react-effect/no-pass-live-state-to-parent": "error",
                 "react-effect/no-external-store-subscription": "error",
-                "react/self-closing-comp": "error"
+                "react/self-closing-comp": "error",
+                "react/capitalized-calls": "off",
+                "react/exhaustive-effect-dependencies": "off",
+                "react/no-array-index-key": "off",
+                "react/no-unstable-nested-components": "off"
             },
             "plugins": ["react"]
         },
@@ -1163,7 +1187,10 @@
                 "react/button-has-type": "error",
                 "react/iframe-missing-sandbox": "error",
                 "react/jsx-no-script-url": "error",
-                "react/checked-requires-onchange-or-readonly": "error"
+                "react/checked-requires-onchange-or-readonly": "error",
+                "jsx-a11y/control-has-associated-label": "off",
+                "jsx-a11y/interactive-supports-focus": "off",
+                "jsx-a11y/prefer-tag-over-role": "off"
             }
         },
         {
@@ -1243,7 +1270,9 @@
                 "max-lines": "off",
                 "max-statements": "off",
                 "func-names": "off",
-                "promise/no-nesting": "off"
+                "promise/no-nesting": "off",
+                "vitest/no-conditional-in-test": "off",
+                "vitest/require-to-throw-message": "off"
             },
             "plugins": ["vitest", "promise"]
         },
@@ -1408,7 +1437,7 @@
             "rules": {
                 "oxc/erasing-op": "off"
             },
-            "plugins": ["unicorn", "oxc"]
+            "plugins": ["oxc"]
         },
         {
             "files": ["**/*.{js,mjs,cjs}"],
@@ -1422,61 +1451,6 @@
             "rules": {
                 "id-length": "off"
             }
-        },
-        {
-            "files": ["**/*.{ts,tsx,mts,cts}"],
-            "rules": {
-                "import/max-dependencies": "off",
-                "import/no-unassigned-import": "off",
-                "oxc/no-map-spread": "off",
-                "typescript/no-unsafe-enum-assignment": "off",
-                "typescript/prefer-enum-initializers": "off",
-                "unicorn/consistent-function-scoping": "off",
-                "unicorn/no-array-callback-reference": "off",
-                "unicorn/no-array-reverse": "off",
-                "unicorn/no-array-sort": "off",
-                "unicorn/no-new-array": "off",
-                "unicorn/no-useless-spread": "off",
-                "unicorn/no-useless-switch-case": "off",
-                "unicorn/no-useless-undefined": "off",
-                "unicorn/prefer-array-find": "off",
-                "unicorn/prefer-at": "off",
-                "unicorn/prefer-code-point": "off",
-                "unicorn/prefer-dom-node-dataset": "off",
-                "unicorn/prefer-number-coercion": "off",
-                "unicorn/prefer-query-selector": "off",
-                "unicorn/prefer-set-has": "off",
-                "unicorn/prefer-single-call": "off",
-                "unicorn/prefer-top-level-await": "off"
-            },
-            "plugins": ["import", "oxc", "typescript", "unicorn"]
-        },
-        {
-            "files": ["**/*.{ts,tsx}"],
-            "rules": {
-                "react/capitalized-calls": "off",
-                "react/exhaustive-effect-dependencies": "off",
-                "react/no-array-index-key": "off",
-                "react/no-unstable-nested-components": "off"
-            },
-            "plugins": ["react"]
-        },
-        {
-            "files": ["packages/field-dom/**/*.tsx", "packages/landing/**/*.tsx"],
-            "rules": {
-                "jsx-a11y/control-has-associated-label": "off",
-                "jsx-a11y/interactive-supports-focus": "off",
-                "jsx-a11y/prefer-tag-over-role": "off"
-            },
-            "plugins": ["jsx-a11y"]
-        },
-        {
-            "files": ["**/*.spec.ts", "**/*.spec.tsx", "**/test/**/*.test.ts", "**/test/**/*.test.tsx"],
-            "rules": {
-                "vitest/no-conditional-in-test": "off",
-                "vitest/require-to-throw-message": "off"
-            },
-            "plugins": ["vitest"]
         },
         {
             "files": [
@@ -1506,8 +1480,5 @@
                 "max-statements": "off"
             }
         }
-    ],
-    "rules": {
-        "no-redeclare": "off"
-    }
+    ]
 }

@@ -28,7 +28,7 @@
     },
     "devDependencies": {
         "@expo-google-fonts/inter": "0.4.2",
-        "@napi-rs/canvas": "1.2.1",
+        "@napi-rs/canvas": "1.1.0",
         "@playwright/test": "1.66.1",
         "@suuudokuuu/test-kit": "workspace:*",
         "@vitest/coverage-v8": "5.1.2",

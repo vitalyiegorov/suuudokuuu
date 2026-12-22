@@ -2,7 +2,7 @@
 
 `.oxlintrc.json` extends the `@effect/tsgo` `strict` preset and turns on `correctness`, `suspicious`, `pedantic` and `perf` as errors. `nursery`, `style` and `restriction` stay off as categories, with single rules picked from them.
 
-A rule of a plugin only takes effect in an override that lists that plugin, so the `off` entries live in overrides at the end of the file. To audit, set a rule to `error`, run `pnpm lint`, then fix the hits or record the rule here. Hit counts are from 2026-12-22 with Oxlint 1.98.0.
+A rule of a plugin only takes effect in an override that lists that plugin, so the `off` entries live in the override that loads the plugin. To audit, set a rule to `error`, run `pnpm lint`, then fix the hits or record the rule here. Hit counts are from 2026-12-22 with Oxlint 1.98.0.
 
 ## Off everywhere
 
@@ -21,6 +21,9 @@ A rule of a plugin only takes effect in an override that lists that plugin, so t
 | `unicorn/prefer-array-find`             | 15   | `find` widens the type to `T \| undefined`                                                         |
 | `unicorn/prefer-array-index-of`         | 3    | `indexOf(document.activeElement)` does not type-check                                              |
 | `unicorn/prefer-at`                     | 7    | `at` widens the type to `T \| undefined`                                                           |
+| `unicorn/prefer-blob-reading-methods`   | 0    | React Native's `Blob` has no `text()` or `arrayBuffer()`                                           |
+| `unicorn/prefer-event-target`           | 0    | Hermes has no `EventTarget` to extend                                                              |
+| `unicorn/no-document-cookie`            | 0    | The Cookie Store API it asks for is missing from older Safari versions                             |
 | `unicorn/prefer-code-point`             | 9    | `codePointAt` differs from `charCodeAt` in the codecs                                              |
 | `unicorn/prefer-top-level-await`        | 7    | Style; script entry points call `main()`                                                           |
 | `unicorn/no-new-array`                  | 7    | Style; preallocation by length                                                                     |
