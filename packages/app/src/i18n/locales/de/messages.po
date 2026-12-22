@@ -1297,6 +1297,10 @@ msgstr "Leichtes Aufwärmen"
 msgid "Link {revealedLinkCount} of {linkCount}"
 msgstr "Verbindung {revealedLinkCount} von {linkCount}"
 
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.web.ts
+msgid "Link copied"
+msgstr "Link kopiert"
+
 #: src/screens/components/beta-screen/components/beta-loading-status/beta-loading-status.tsx
 msgid "Loading development build"
 msgstr "Entwicklungs-Build wird geladen"

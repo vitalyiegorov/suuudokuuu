@@ -1,6 +1,6 @@
 import { HintLevelEnum, buildStepScriptState } from '@suuudokuuu/field-core';
 import { use } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import Animated, { Easing, FadeIn, FadeInUp, FadeOut, LinearTransition } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -26,9 +26,12 @@ const panelExitDurationMs = 150;
 const panelResizeDurationMs = 200;
 const pageFadeDurationMs = 150;
 
-const panelEntering = FadeInUp.withInitialValues({ opacity: 0, transform: [{ translateY: panelEnterOffset }] })
-    .duration(HintPanelEnterDurationMillisecondsConstant)
-    .easing(panelEaseOut);
+const panelEntering =
+    Platform.OS === 'web'
+        ? FadeIn.duration(HintPanelEnterDurationMillisecondsConstant).easing(panelEaseOut)
+        : FadeInUp.withInitialValues({ opacity: 0, transform: [{ translateY: panelEnterOffset }] })
+              .duration(HintPanelEnterDurationMillisecondsConstant)
+              .easing(panelEaseOut);
 const panelReducedEntering = FadeIn.duration(pageFadeDurationMs);
 const panelExiting = FadeOut.duration(panelExitDurationMs);
 const panelLayout = LinearTransition.duration(panelResizeDurationMs).easing(panelEaseOut);

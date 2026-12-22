@@ -54,6 +54,7 @@ const revealPuzzleSolution = '81275364994368217567549128315423789636984572128716
 const revealedCellIndex = 69;
 const fieldSize = 9;
 
+const hintEntranceSettleMilliseconds = 1000;
 const smallPhoneViewportWidth = 375;
 const smallPhoneViewportHeight = 667;
 const nakedPairPuzzle = '003020000020380740040000230007000920052830100001002050390015002274968010510203090';
@@ -872,4 +873,41 @@ test.describe('localized hint actions on a tablet', () => {
         await showAnswer.click();
         await expect(page.getByTestId(HintPanelSelectors.ApplyButton)).toBeVisible();
     });
+});
+
+test('keeps an open hint below the board when the window is resized', async ({ page }) => {
+    const sizes = [
+        { height: 1180, width: 820 },
+        { height: 640, width: 360 },
+        { height: 1180, width: 820 },
+        { height: 820, width: 1180 },
+        { height: 852, width: 393 }
+    ];
+
+    await page.setViewportSize({ height: 1180, width: 820 });
+    await openSharedHintPuzzle(page, pointingPairHintSharedPuzzleEncodedConstant);
+    await page.getByTestId(HintButtonSelectors.Root).click();
+
+    const panel = page.getByTestId(HintPanelSelectors.Root).last();
+
+    await expect(panel).toBeVisible();
+    await page.waitForTimeout(hintEntranceSettleMilliseconds);
+
+    for (const size of sizes) {
+        await page.setViewportSize(size);
+        await expect
+            .poll(async () => {
+                const [bounds, lastCell] = await Promise.all([panel.boundingBox(), page.getByTestId(cellTestId(8, 8)).boundingBox()]);
+
+                if (bounds === null || lastCell === null) {
+                    return false;
+                }
+
+                const isInside = bounds.y >= 0 && bounds.y + bounds.height <= size.height;
+                const isClear = bounds.y >= lastCell.y + lastCell.height || bounds.x >= lastCell.x + lastCell.width;
+
+                return isInside && isClear;
+            })
+            .toBe(true);
+    }
 });

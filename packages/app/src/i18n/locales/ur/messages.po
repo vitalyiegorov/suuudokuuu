@@ -1295,6 +1295,10 @@ msgstr "ہلکی وارم اَپ"
 msgid "Link {revealedLinkCount} of {linkCount}"
 msgstr "ربط {revealedLinkCount} از {linkCount}"
 
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.web.ts
+msgid "Link copied"
+msgstr "لنک کاپی ہو گیا"
+
 #: src/screens/components/beta-screen/components/beta-loading-status/beta-loading-status.tsx
 msgid "Loading development build"
 msgstr "ڈیولپمنٹ بِلڈ لوڈ ہو رہا ہے"

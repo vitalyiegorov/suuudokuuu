@@ -1295,6 +1295,10 @@ msgstr "হালকা ওয়ার্ম-আপ"
 msgid "Link {revealedLinkCount} of {linkCount}"
 msgstr "{linkCount}-এর মধ্যে সংযোগ {revealedLinkCount}"
 
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.web.ts
+msgid "Link copied"
+msgstr "লিঙ্ক কপি করা হয়েছে"
+
 #: src/screens/components/beta-screen/components/beta-loading-status/beta-loading-status.tsx
 msgid "Loading development build"
 msgstr "ডেভেলপমেন্ট বিল্ড লোড হচ্ছে"

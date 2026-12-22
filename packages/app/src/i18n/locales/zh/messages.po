@@ -1295,6 +1295,10 @@ msgstr "轻度热身"
 msgid "Link {revealedLinkCount} of {linkCount}"
 msgstr "第 {revealedLinkCount} 环，共 {linkCount} 环"
 
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.web.ts
+msgid "Link copied"
+msgstr "链接已复制"
+
 #: src/screens/components/beta-screen/components/beta-loading-status/beta-loading-status.tsx
 msgid "Loading development build"
 msgstr "正在加载开发版本"

@@ -3,6 +3,7 @@ import {
     GameScreenSelectors,
     HeaderBackButtonSelectors,
     HomeScreenSelectors,
+    PauseScreenSelectors,
     SettingsScreenSelectors
 } from '@suuudokuuu/app/src/selectors';
 
@@ -57,4 +58,25 @@ test('pauses the timer in settings and resumes the persisted game after reload',
     const resumedSeconds = parseTimerSeconds(resumedText ?? '0:00');
 
     expect(resumedSeconds).toBeGreaterThanOrEqual(advancedSeconds);
+});
+
+test('copies the puzzle link when the browser cannot share', async ({ page }) => {
+    await page.addInitScript(() => {
+        Object.defineProperty(window.navigator, 'share', { value: undefined });
+        Object.defineProperty(window.navigator, 'canShare', { value: undefined });
+    });
+    await launchHome(page);
+    await startNewGame(page);
+    await page.getByTestId(GameScreenSelectors.PauseButton).click();
+
+    const [dialogMessage] = await Promise.all([
+        page.waitForEvent('dialog').then(async dialog => {
+            await dialog.accept();
+
+            return dialog.message();
+        }),
+        page.getByTestId(PauseScreenSelectors.ShareButton).click()
+    ]);
+
+    expect(dialogMessage).toMatch(/^Link copied\n.+\/shared\/.+$/u);
 });

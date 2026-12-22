@@ -1295,6 +1295,10 @@ msgstr "إحماء خفيف"
 msgid "Link {revealedLinkCount} of {linkCount}"
 msgstr "الرابط {revealedLinkCount} من {linkCount}"
 
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.web.ts
+msgid "Link copied"
+msgstr "تم نسخ الرابط"
+
 #: src/screens/components/beta-screen/components/beta-loading-status/beta-loading-status.tsx
 msgid "Loading development build"
 msgstr "جارٍ تحميل إصدار التطوير"

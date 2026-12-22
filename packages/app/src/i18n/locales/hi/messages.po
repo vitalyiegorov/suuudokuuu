@@ -1295,6 +1295,10 @@ msgstr "हल्का वार्म-अप"
 msgid "Link {revealedLinkCount} of {linkCount}"
 msgstr "कुल {linkCount} में से कड़ी {revealedLinkCount}"
 
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.web.ts
+msgid "Link copied"
+msgstr "लिंक कॉपी हो गया"
+
 #: src/screens/components/beta-screen/components/beta-loading-status/beta-loading-status.tsx
 msgid "Loading development build"
 msgstr "डेवलपमेंट बिल्ड लोड हो रहा है"
