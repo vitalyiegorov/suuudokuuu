@@ -504,7 +504,6 @@
                 "typescript/prefer-promise-reject-errors": "error",
                 "typescript/prefer-readonly": "error",
                 "typescript/prefer-readonly-parameter-types": "off",
-                "typescript/prefer-reduce-type-parameter": "error",
                 "typescript/prefer-regexp-exec": "error",
                 "typescript/prefer-return-this-type": "error",
                 "typescript/prefer-string-starts-ends-with": "error",
@@ -753,8 +752,7 @@
                 "n/no-unsupported-features/es-builtins": "error",
                 "n/no-unsupported-features/node-builtins": "error",
                 "n/process-exit-as-throw": "error",
-                "n/hashbang": "error",
-                "node/handle-callback-err": "error"
+                "n/hashbang": "error"
             },
             "globals": {
                 "__dirname": "readonly",
@@ -902,19 +900,13 @@
                 "unicorn/custom-error-definition": "error",
                 "unicorn/explicit-timer-delay": "error",
                 "unicorn/no-document-cookie": "error",
-                "unicorn/no-length-as-slice-end": "error",
                 "unicorn/no-magic-array-flat-depth": "error",
                 "unicorn/no-useless-collection-argument": "error",
-                "unicorn/prefer-array-index-of": "off",
                 "unicorn/prefer-default-parameters": "error",
-                "unicorn/prefer-includes": "error",
                 "unicorn/prefer-logical-operator-over-ternary": "error",
                 "unicorn/prefer-modern-math-apis": "error",
                 "unicorn/prefer-negative-index": "error",
                 "unicorn/prefer-node-protocol": "error",
-                "unicorn/prefer-optional-catch-binding": "error",
-                "unicorn/prefer-string-trim-start-end": "error",
-                "unicorn/prefer-structured-clone": "error",
                 "unicorn/require-array-join-separator": "error",
                 "unicorn/require-module-attributes": "error"
             }
@@ -1108,8 +1100,6 @@
                 "eslint-react/web-api-no-leaked-resize-observer": "error",
                 "react-effect/no-pass-live-state-to-parent": "error",
                 "react-effect/no-external-store-subscription": "error",
-                "react/no-react-children": "off",
-                "react/rule-suppression": "error",
                 "react/self-closing-comp": "error"
             },
             "plugins": ["react"]
@@ -1416,8 +1406,7 @@
         {
             "files": ["**/test/**/*.test.ts", "**/test/**/*.spec.util.ts"],
             "rules": {
-                "oxc/erasing-op": "off",
-                "unicorn/prefer-structured-clone": "off"
+                "oxc/erasing-op": "off"
             },
             "plugins": ["unicorn", "oxc"]
         },
@@ -1437,26 +1426,11 @@
         {
             "files": ["**/*.{ts,tsx,mts,cts}"],
             "rules": {
-                "import/default": "off",
-                "import/extensions": "off",
                 "import/max-dependencies": "off",
-                "import/named": "off",
-                "import/namespace": "off",
-                "import/no-cycle": "off",
-                "import/no-named-as-default": "off",
-                "import/no-named-as-default-member": "off",
                 "import/no-unassigned-import": "off",
-                "oxc/erasing-op": "off",
                 "oxc/no-map-spread": "off",
-                "typescript/explicit-function-return-type": "off",
-                "typescript/no-meaningless-void-operator": "off",
                 "typescript/no-unsafe-enum-assignment": "off",
-                "typescript/non-nullable-type-assertion-style": "off",
                 "typescript/prefer-enum-initializers": "off",
-                "typescript/prefer-optional-chain": "off",
-                "typescript/prefer-readonly-parameter-types": "off",
-                "typescript/promise-function-async": "off",
-                "typescript/require-await": "off",
                 "unicorn/consistent-function-scoping": "off",
                 "unicorn/no-array-callback-reference": "off",
                 "unicorn/no-array-reverse": "off",
@@ -1466,7 +1440,6 @@
                 "unicorn/no-useless-switch-case": "off",
                 "unicorn/no-useless-undefined": "off",
                 "unicorn/prefer-array-find": "off",
-                "unicorn/prefer-array-index-of": "off",
                 "unicorn/prefer-at": "off",
                 "unicorn/prefer-code-point": "off",
                 "unicorn/prefer-dom-node-dataset": "off",
@@ -1474,7 +1447,6 @@
                 "unicorn/prefer-query-selector": "off",
                 "unicorn/prefer-set-has": "off",
                 "unicorn/prefer-single-call": "off",
-                "unicorn/prefer-structured-clone": "off",
                 "unicorn/prefer-top-level-await": "off"
             },
             "plugins": ["import", "oxc", "typescript", "unicorn"]
@@ -1483,19 +1455,9 @@
             "files": ["**/*.{ts,tsx}"],
             "rules": {
                 "react/capitalized-calls": "off",
-                "react/display-name": "off",
                 "react/exhaustive-effect-dependencies": "off",
-                "react/forbid-component-props": "off",
-                "react/function-component-definition": "off",
-                "react/jsx-no-constructed-context-values": "off",
-                "react/jsx-no-literals": "off",
-                "react/jsx-props-no-spreading": "off",
                 "react/no-array-index-key": "off",
-                "react/no-react-children": "off",
-                "react/no-unsafe": "off",
-                "react/no-unstable-nested-components": "off",
-                "react/react-in-jsx-scope": "off",
-                "react/todo": "off"
+                "react/no-unstable-nested-components": "off"
             },
             "plugins": ["react"]
         },
@@ -1511,7 +1473,6 @@
         {
             "files": ["**/*.spec.ts", "**/*.spec.tsx", "**/test/**/*.test.ts", "**/test/**/*.test.tsx"],
             "rules": {
-                "vitest/expect-expect": "off",
                 "vitest/no-conditional-in-test": "off",
                 "vitest/require-to-throw-message": "off"
             },

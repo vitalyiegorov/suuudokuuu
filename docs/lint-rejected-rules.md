@@ -52,35 +52,10 @@ Rules already off before this audit keep their entry in `.oxlintrc.json`.
 | ------------------------------------- | ----------------------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `unicorn/prefer-response-static-json` | everywhere but `packages/landing`   | 0    | React Native's `Response` has no static `json`, so the rewrite crashes at runtime                                                                    |
 | `oxc/erasing-op`                      | tests                               | 2    | `0 * GRID_SIZE + 3` documents the row and column                                                                                                     |
-| `unicorn/prefer-structured-clone`     | tests                               | 1    | A JSON round trip asserts that the value serializes                                                                                                  |
 | `max-lines-per-function`              | `**/*.{js,mjs,cjs}`                 | 3    | Expo config and corpus build scripts                                                                                                                 |
 | `no-underscore-dangle`                | `**/*.{js,mjs,cjs}`                 | 1    | Expo registry global in a Metro shim                                                                                                                 |
 | `id-length`                           | `font-size-multipliers.constant.ts` | 2    | `s` and `m` are persisted setting values                                                                                                             |
-| `max-statements`                      | the files below                     | 21   | Oxlint 1.98 applies `ignoreTopLevelFunctions` only to a file with one top-level function, as ESLint does; splitting these functions is separate work |
-
-`max-statements` is off in:
-
-- `packages/app/src/game/utils/game-get-step-narration.util.ts`
-- `packages/app/src/game/utils/game-get-subset-narration.util.ts`
-- `packages/app/src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx`
-- `packages/app/src/screens/components/home-screen/home.screen.tsx`
-- `packages/app/src/screens/components/import-screen/import-status/import-status.tsx`
-- `packages/encoder/src/@generic/utils/timeline-event-stream-codec.util.ts`
-- `packages/encoder/src/puzzle-text-parser/utils/parse-puzzle-text.util.ts`
-- `packages/field-core/src/step-script/utils/build-step-script-state.util.ts`
-- `packages/grid-vision/src/utils/extract-cell-glyph.util.ts`
-- `packages/grid-vision/src/utils/find-grid-board.util.ts`
-- `packages/grid-vision/src/utils/label-components.util.ts`
-- `packages/grid-vision/src/utils/read-cell-ink.util.ts`
-- `packages/grid-vision/src/utils/recognize-grid.util.ts`
-- `packages/grid-vision/src/utils/strip-crossing-strokes.util.ts`
-- `packages/landing/src/learn/components/hint-demo-live-board/hint-demo-live-board.tsx`
-- `packages/landing/src/solver/components/solver-entry-panel/solver-entry-panel.tsx`
-- `packages/landing/src/solver/utils/solve-puzzle.util.ts`
-- `packages/mcp/src/tools/next-hint.ts`
-- `packages/mcp/src/widget/components/hint-panel/hint-panel.tsx`
-- `packages/mcp/src/widget/components/sudoku-game/sudoku-game.tsx`
-- `packages/mcp/src/widget/utils/get-hint-lesson.util.ts`
+| `max-statements`                      | 21 listed files                     | 21   | Oxlint 1.98 applies `ignoreTopLevelFunctions` only to a file with one top-level function, as ESLint does; splitting these functions is separate work |
 
 ## Warnings
 
