@@ -7,6 +7,8 @@ import { AppState } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
+import { awaitCurrentRunRefresh } from './await-current-run-refresh.util';
+
 export const gameTimerFocusEffect = (openPauseScreen: () => void) =>
     Effect.gen(function* () {
         const currentRunService = yield* CurrentRunService;
@@ -55,7 +57,11 @@ export const gameTimerFocusEffect = (openPauseScreen: () => void) =>
         const pauseOnBackground = Effect.raceFirst(
             tickForever,
             Effect.repeat(nextAppState, { until: appState => appState !== 'active' })
-        ).pipe(Effect.andThen(Effect.uninterruptible(currentRunService.pause())), Effect.andThen(Effect.sync(openPauseScreen)));
+        ).pipe(
+            Effect.andThen(Effect.uninterruptible(currentRunService.pause())),
+            Effect.andThen(Effect.ignore(awaitCurrentRunRefresh)),
+            Effect.andThen(Effect.sync(openPauseScreen))
+        );
 
         yield* isChallengeRun ? runChallengeTimer(true) : pauseOnBackground;
     }).pipe(Effect.scoped);

@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
 import { SharedPayloadKindEnum } from '@suuudokuuu/encoder';
-import { gameStateToString, getDayStreak } from '@suuudokuuu/progress';
+import { gameStateToString, getDayStreak, isHintFreeRun } from '@suuudokuuu/progress';
 import { Redirect } from 'expo-router';
 
 import { isPositiveNumber } from '@rnw-community/shared';
@@ -40,12 +40,13 @@ export const WinnerScreen = () => {
     const { difficulty, hasNewPersonalBestScore, isRatingCeiling, mistakes, rating, score } = gameState;
 
     const scoreText = i18n.number(score);
-    const isCleanWin = mistakes === 0;
-    const winDescriptor = isCleanWin ? t`Clean win` : t`Completed`;
-    const calmDescriptor = t`Solved`;
+    const hintFreeDescriptor = mistakes === 0 ? t`Clean win` : t`Completed`;
+    const isHintFree = isHintFreeRun(gameState);
+    const winDescriptor = isHintFree ? hintFreeDescriptor : t`Solved with hints`;
+    const calmDescriptor = isHintFree ? t`Solved` : t`Solved with hints`;
     const levelText = getLevelRatingText(completedGameResult.difficultyText, rating, isRatingCeiling);
-    const scoredDescriptorText = `${winDescriptor} • ${levelText} • ${completedGameResult.mistakesTypeText}`;
-    const calmDescriptorText = `${calmDescriptor} • ${levelText}`;
+    const scoredDescriptorText = `${winDescriptor} · ${levelText} · ${completedGameResult.mistakesTypeText}`;
+    const calmDescriptorText = `${calmDescriptor} · ${levelText}`;
     const moveCount = getTimelineCellSteps(gameState.timelineEvents).length;
     const dailyStreak = isPositiveNumber(gameState.dailyDayNumber) ? getDayStreak(dailyCompletedDayNumbers, gameState.dailyDayNumber) : 0;
     const dailySummary = isPositiveNumber(dailyStreak) ? <DailyStreakSummary bestStreak={dailyBestStreak} streak={dailyStreak} /> : null;

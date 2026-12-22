@@ -14,13 +14,13 @@ export const CompletedGameItemStyles = StyleSheet.create(theme => ({
         fontSize: 22,
         fontWeight: '800',
         lineHeight: 27,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     eyebrow: {
         fontSize: theme.typography.size.xs,
         fontWeight: '700',
         lineHeight: 16,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     header: {
         alignItems: 'center',

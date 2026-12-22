@@ -18,39 +18,38 @@ const LabelLineHeight = 12;
 const ValueFontSize = 16;
 const ValueLineHeight = 20;
 
-export const GameScreenMetricsStyles = StyleSheet.create((_theme, rt) => {
-    const isCompactStrip = !appLayoutScreenIsWide(rt.screen) && rt.screen.width <= CompactStripMaxScreenWidth;
+const isCompactStrip = (width: number, height: number): boolean =>
+    !appLayoutScreenIsWide({ width, height }) && width <= CompactStripMaxScreenWidth;
 
-    return {
-        container: {
-            alignSelf: appLayoutScreenIsWide(rt.screen) ? 'stretch' : 'flex-start',
-            flexGrow: appLayoutScreenIsWide(rt.screen) ? 1 : 0,
-            justifyContent: appLayoutScreenIsWide(rt.screen) ? 'space-between' : 'flex-start',
-            minHeight: appLayoutScreenIsWide(rt.screen) ? WideStripMinHeight : CompactStripHeight,
-            paddingHorizontal: 0,
-            paddingVertical: appLayoutScreenIsWide(rt.screen) ? WideStripPaddingVertical : CompactStripPaddingVertical
-        },
-        item: {
-            gap: 3,
-            minWidth: 0,
-            paddingHorizontal: isCompactStrip ? CompactItemPaddingHorizontal : 7,
-            width: 'auto'
-        },
-        label: {
-            fontSize: isCompactStrip ? CompactLabelFontSize : LabelFontSize,
-            letterSpacing: isCompactStrip ? CompactLabelLetterSpacing : LabelLetterSpacing,
-            lineHeight: isCompactStrip ? CompactLabelLineHeight : LabelLineHeight
-        },
-        separator: {
-            height: 28,
-            marginHorizontal: 0
-        },
-        value: {
-            fontVariant: ['tabular-nums'],
-            fontWeight: '800',
-            letterSpacing: -0.2,
-            fontSize: isCompactStrip ? CompactValueFontSize : ValueFontSize,
-            lineHeight: isCompactStrip ? CompactValueLineHeight : ValueLineHeight
-        }
-    };
-});
+export const GameScreenMetricsStyles = StyleSheet.create((_theme, rt) => ({
+    container: {
+        alignSelf: appLayoutScreenIsWide(rt.screen) ? 'stretch' : 'flex-start',
+        flexGrow: appLayoutScreenIsWide(rt.screen) ? 1 : 0,
+        justifyContent: appLayoutScreenIsWide(rt.screen) ? 'space-between' : 'flex-start',
+        minHeight: appLayoutScreenIsWide(rt.screen) ? WideStripMinHeight : CompactStripHeight,
+        paddingHorizontal: 0,
+        paddingVertical: appLayoutScreenIsWide(rt.screen) ? WideStripPaddingVertical : CompactStripPaddingVertical
+    },
+    item: {
+        gap: 3,
+        minWidth: 0,
+        paddingHorizontal: isCompactStrip(rt.screen.width, rt.screen.height) ? CompactItemPaddingHorizontal : 7,
+        width: 'auto'
+    },
+    label: {
+        fontSize: isCompactStrip(rt.screen.width, rt.screen.height) ? CompactLabelFontSize : LabelFontSize,
+        letterSpacing: isCompactStrip(rt.screen.width, rt.screen.height) ? CompactLabelLetterSpacing : LabelLetterSpacing,
+        lineHeight: isCompactStrip(rt.screen.width, rt.screen.height) ? CompactLabelLineHeight : LabelLineHeight
+    },
+    separator: {
+        height: 28,
+        marginHorizontal: 0
+    },
+    value: {
+        fontVariant: ['tabular-nums'],
+        fontWeight: '800',
+        letterSpacing: -0.2,
+        fontSize: isCompactStrip(rt.screen.width, rt.screen.height) ? CompactValueFontSize : ValueFontSize,
+        lineHeight: isCompactStrip(rt.screen.width, rt.screen.height) ? CompactValueLineHeight : ValueLineHeight
+    }
+}));

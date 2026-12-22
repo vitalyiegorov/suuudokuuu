@@ -31,18 +31,18 @@ test('04 statistics screen', async ({ suuudokuuu }) => {
         await core.expectId(ctx, 'ReplayControlsSelectors.Root');
         await core.expectIdText(ctx, 'ReplayHeaderSelectors.Level', /^Newbie$/iu);
         await core.tapId(ctx, 'ReplayControlsSelectors.NextButton');
-        await core.expectText(ctx, 'Move 1 / 1', core.WAIT_SLOW);
+        await core.expectText(ctx, 'Move 1/1', core.WAIT_SLOW);
         await core.tapId(ctx, 'ReplayControlsSelectors.PreviousButton');
-        await core.expectText(ctx, 'Move 0 / 1', core.WAIT_SLOW);
+        await core.expectText(ctx, 'Move 0/1', core.WAIT_SLOW);
         const scrubber = await byId(ctx.screen, 'ReplayScrubberSelectors.Root').boundingBox();
         if (scrubber === null) {
             throw new Error('ReplayScrubberSelectors.Root has no bounds');
         }
         const middle = { x: scrubber.x + scrubber.width / 2, y: scrubber.y + scrubber.height / 2 };
         await ctx.screen.swipe({ from: middle, to: { x: scrubber.x + scrubber.width - 1, y: middle.y }, duration: 400 });
-        await core.expectText(ctx, 'Move 1 / 1', core.WAIT_SLOW);
+        await core.expectText(ctx, 'Move 1/1', core.WAIT_SLOW);
         await core.tapId(ctx, 'ReplayControlsSelectors.PreviousButton');
-        await core.expectText(ctx, 'Move 0 / 1', core.WAIT_SLOW);
+        await core.expectText(ctx, 'Move 0/1', core.WAIT_SLOW);
         await core.expectId(ctx, 'ReplayShareActionSelectors.Button');
     });
 

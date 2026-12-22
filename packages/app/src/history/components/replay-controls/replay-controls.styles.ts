@@ -1,25 +1,21 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-const ReplayControlsMaxWidth = 280;
+const ReplayControlsMaxWidth = 480;
 
 export const ReplayControlsStyles = StyleSheet.create(theme => ({
     container: {
         alignSelf: 'center',
-        gap: theme.spacing.lg,
+        gap: theme.spacing.md,
         maxWidth: ReplayControlsMaxWidth,
         width: '100%'
     },
     card: {
-        borderCurve: 'continuous',
-        borderRadius: theme.radius.lg,
-        borderWidth: 1,
-        gap: theme.spacing.md,
-        paddingHorizontal: theme.spacing.lg,
-        paddingVertical: theme.spacing.md,
+        gap: theme.spacing.xs,
         width: '100%'
     },
     metaRow: {
         alignItems: 'center',
+        direction: 'ltr',
         flexDirection: 'row',
         gap: theme.spacing.md,
         justifyContent: 'space-between',
@@ -27,15 +23,16 @@ export const ReplayControlsStyles = StyleSheet.create(theme => ({
     },
     metaText: {
         fontSize: theme.typography.size.sm,
-        fontWeight: '800',
-        opacity: 0.48
+        color: theme.colors.text.hint,
+        fontWeight: '800'
     },
     metaValue: {
-        fontWeight: '900',
-        opacity: 1
+        color: theme.colors.text.primary,
+        fontWeight: '900'
     },
     controlsRow: {
         alignItems: 'center',
+        direction: 'ltr',
         flexDirection: 'row',
         gap: theme.spacing.lg,
         justifyContent: 'center',

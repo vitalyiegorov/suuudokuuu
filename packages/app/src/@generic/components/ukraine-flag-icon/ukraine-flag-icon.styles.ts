@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-export const UkraineFlagIconStyles = StyleSheet.create(theme => ({
+export const UkraineFlagIconStyles = StyleSheet.create({
     blueStripe: {
         backgroundColor: '#005BBB',
         height: 8,
@@ -9,7 +9,6 @@ export const UkraineFlagIconStyles = StyleSheet.create(theme => ({
     container: {
         borderRadius: 2,
         height: 16,
-        marginStart: theme.spacing.sm,
         overflow: 'hidden',
         width: 26
     },
@@ -18,4 +17,4 @@ export const UkraineFlagIconStyles = StyleSheet.create(theme => ({
         height: 8,
         width: '100%'
     }
-}));
+});

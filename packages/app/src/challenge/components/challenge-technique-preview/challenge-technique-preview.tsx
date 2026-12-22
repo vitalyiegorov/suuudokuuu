@@ -4,8 +4,6 @@ import { use } from 'react';
 import { Text, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
-import { isEmptyArray } from '@rnw-community/shared';
-
 import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook';
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { getChallengeTimelineMarks } from '../../utils/get-challenge-timeline-marks.util';
@@ -18,6 +16,7 @@ import type { ChallengeAwayRangeInterface } from '../../interfaces/challenge-awa
 import type { ChallengeTechniqueEventInterface } from '../../interfaces/challenge-technique-event.interface';
 import type { ViewStyle } from 'react-native';
 
+const MINIMUM_EVENT_COUNT = 3;
 const TICK_COUNT = 60;
 const MARK_BASE_HEIGHT = 10;
 const MARK_HEIGHT_STEP = 4;
@@ -38,7 +37,7 @@ export const ChallengeTechniquePreview = ({ awayRanges, events, totalTime }: Pro
 
     const isMotionReduced = useReduceMotion();
 
-    if (isEmptyArray(events)) {
+    if (events.length < MINIMUM_EVENT_COUNT) {
         return null;
     }
 

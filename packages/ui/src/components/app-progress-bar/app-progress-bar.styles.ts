@@ -7,10 +7,11 @@ export const AppProgressBarStyles = StyleSheet.create(theme => ({
         height: '100%'
     },
     remainder: {
-        height: '100%'
+        backgroundColor: theme.colors.inkText,
+        height: '100%',
+        opacity: 0.25
     },
     track: {
-        backgroundColor: theme.colors.overlayDark,
         height: 6,
         borderRadius: theme.radius.pill,
         flexDirection: 'row',

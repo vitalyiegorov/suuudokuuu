@@ -18,7 +18,6 @@ import { Field, FieldRef } from '../../../game/components/field/field';
 import { GameTimerController } from '../../../game/components/game-timer-controller/game-timer-controller';
 import { HintPanel } from '../../../game/components/hint-panel/hint-panel';
 import { GameToolsSlotReservedHeightConstant } from '../../../game/constant/board-cell-size.constant';
-import { HiddenFromAccessibilityPropsConstant } from '../../../game/constant/hidden-from-accessibility-props.constant';
 import { GameContext } from '../../../game/context/game.context';
 import { useBoardGeometry } from '../../../game/hooks/use-board-geometry.hook';
 import { useKeyboardControls } from '../../../game/hooks/use-keyboard-controls/use-keyboard-controls.hook';
@@ -57,9 +56,11 @@ export const GameScreen = () => {
     const [, hapticImpact] = useVibration();
 
     const { sizeClass } = useAppLayout();
-    const { fontScale, width } = useWindowDimensions();
+    const { fontScale, height, width } = useWindowDimensions();
     const isWideLayout = sizeClass === 'wide';
-    const reservedBoardHeight = isWideLayout ? 0 : GameToolsSlotReservedHeightConstant + gameGetControlsSlackHeight(fontScale, width);
+    const reservedBoardHeight = isWideLayout
+        ? 0
+        : GameToolsSlotReservedHeightConstant + gameGetControlsSlackHeight(fontScale, width, height);
     const { cellSize: boardCellSize, cellMargin: boardCellMargin, boardSize, onBoardAreaLayout } = useBoardGeometry(reservedBoardHeight);
     const { challengeState, isChallengeRun, maxMistakes, mistakes, score } = useCurrentRun();
     const { hasTimer, isLeftHanded, keepActiveCell } = useSettings();
@@ -106,8 +107,9 @@ export const GameScreen = () => {
     };
 
     const handlePause = () => {
-        void runCurrentRunCommand(currentRunService => currentRunService.pause()).catch(emptyFn);
-        router.replace('/pause');
+        const openPauseScreen = () => void router.replace('/pause');
+
+        void runCurrentRunCommand(currentRunService => currentRunService.pause()).then(openPauseScreen, openPauseScreen);
     };
 
     const handleSelectValue = (value: number) => {
@@ -145,8 +147,6 @@ export const GameScreen = () => {
 
     const hideAutoCandidates = maxMistakes === 0;
     const gameActionsIconColor = theme.colors.surface.raisedText;
-    const isHintActive = isDefined(snapshot.stepScript);
-    const wideActionsPointerEvents = isHintActive ? 'none' : 'auto';
     const hintPanelAvailableHeight = isWideLayout ? boardSize : gameRowHeight;
     const hintPanel = isPositiveNumber(controlsTop) ? (
         <HintPanel availableHeight={hintPanelAvailableHeight} controlsTop={controlsTop} />
@@ -168,10 +168,10 @@ export const GameScreen = () => {
     );
     const shareAction = { ...(hasSharing && !isChallengeRun && { onShare: handleShare }) };
     const pauseAction = { ...(!isChallengeRun && { onPause: handlePause }) };
-    const gameActions = (
-        <GameActions actionIconColor={gameActionsIconColor} onExit={handleExit} onOpenSettings={handleOpenSettings} {...shareAction} />
+    const compactGameActions = (
+        <GameActions actionIconColor={gameActionsIconColor} onExit={handleExit} onOpenSettings={handleOpenSettings} {...pauseAction} />
     );
-    const gameActionsWithPause = (
+    const wideGameActions = (
         <GameActions
             actionIconColor={gameActionsIconColor}
             onExit={handleExit}
@@ -200,7 +200,7 @@ export const GameScreen = () => {
             {isWideLayout ? null : (
                 <View style={styles.topBar}>
                     {statusBlock}
-                    {gameActions}
+                    {compactGameActions}
                 </View>
             )}
 
@@ -236,15 +236,7 @@ export const GameScreen = () => {
                         {isWideLayout ? <GameInputTools hideAutoCandidates={hideAutoCandidates} isLeftHanded={isLeftHanded} /> : null}
                     </View>
 
-                    {isWideLayout ? (
-                        <View
-                            pointerEvents={wideActionsPointerEvents}
-                            style={styles.wideActions(isHintActive)}
-                            {...(isHintActive && HiddenFromAccessibilityPropsConstant)}
-                        >
-                            {gameActionsWithPause}
-                        </View>
-                    ) : null}
+                    {isWideLayout ? wideGameActions : null}
 
                     {isWideLayout ? hintPanel : null}
                 </View>

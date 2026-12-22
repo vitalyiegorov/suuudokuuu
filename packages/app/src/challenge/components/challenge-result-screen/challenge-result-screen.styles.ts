@@ -1,12 +1,15 @@
+import { ContentWidthConstant } from '@suuudokuuu/ui/theme';
 import { StyleSheet } from 'react-native';
+
+import { PageHorizontalPaddingConstant } from '../../../@generic/constants/page-horizontal-padding.constant';
 
 export const ChallengeResultScreenStyles = StyleSheet.create({
     content: {
         alignItems: 'stretch',
         flexGrow: 1,
-        gap: 14,
-        maxWidth: 560,
-        paddingHorizontal: 18,
+        gap: 20,
+        maxWidth: ContentWidthConstant.standard,
+        paddingHorizontal: PageHorizontalPaddingConstant,
         paddingTop: 16,
         width: '100%'
     },
@@ -24,10 +27,8 @@ export const ChallengeResultScreenStyles = StyleSheet.create({
         textAlign: 'center'
     },
     title: {
-        fontFamily: 'Inter_700Bold',
         fontSize: 30,
         letterSpacing: -0.8,
-        marginBottom: 2,
-        textAlign: 'center'
+        marginBottom: -12
     }
 });

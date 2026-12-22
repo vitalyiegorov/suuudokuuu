@@ -6,27 +6,26 @@ import { AppScreenChromeLayoutConfig } from '../../constants/screen-chrome-confi
 const CollapsibleHeaderRowHorizontalPadding = 16;
 const CollapsibleHeaderSlotWidth = 44;
 
-const contentCapWidth = AppScreenChromeLayoutConfig.contentMaxWidth + AppScreenChromeLayoutConfig.contentHorizontalPadding * 2;
+export const CollapsibleChromePageCapWidth =
+    AppScreenChromeLayoutConfig.contentMaxWidth + AppScreenChromeLayoutConfig.contentHorizontalPadding * 2;
 const rowGutter = AppScreenChromeLayoutConfig.contentHorizontalPadding - CollapsibleHeaderRowHorizontalPadding;
 const titleGutter = AppScreenChromeLayoutConfig.contentHorizontalPadding + CollapsibleHeaderSlotWidth;
-const cappedHeaderLayer = {
-    marginHorizontal: 'auto',
-    maxWidth: contentCapWidth,
-    paddingTop: AppScreenChromeLayoutConfig.headerTopInset,
-    width: '100%'
-} as const;
 
 export const CollapsibleChromePageStyles = StyleSheet.create({
-    content: {
-        alignItems: 'center',
-        flex: 1,
+    column: {
+        maxWidth: CollapsibleChromePageCapWidth,
         paddingHorizontal: PageHorizontalPaddingConstant,
         width: '100%'
     },
+    content: {
+        flex: 1,
+        width: '100%'
+    },
     expandedTitleLayer: {
-        ...cappedHeaderLayer,
         alignItems: 'flex-start',
-        paddingHorizontal: titleGutter
+        paddingEnd: AppScreenChromeLayoutConfig.contentHorizontalPadding,
+        paddingStart: titleGutter,
+        paddingTop: AppScreenChromeLayoutConfig.headerTopInset
     },
     frame: {
         flex: 1
@@ -34,12 +33,18 @@ export const CollapsibleChromePageStyles = StyleSheet.create({
     largeTitle: {
         fontSize: 31,
         marginBottom: 0,
-        textAlign: 'left',
+        textAlign: 'start',
         transform: [{ translateY: 2 }]
     },
     persistentLayer: {
-        ...cappedHeaderLayer,
-        paddingHorizontal: rowGutter
+        paddingHorizontal: rowGutter,
+        paddingTop: AppScreenChromeLayoutConfig.headerTopInset
+    },
+    scrollContent: {
+        alignItems: 'center'
+    },
+    scrollView: {
+        width: '100%'
     },
     smallTitle: {
         fontSize: 17,
@@ -47,7 +52,7 @@ export const CollapsibleChromePageStyles = StyleSheet.create({
         transform: [{ translateY: 3 }]
     },
     tabRootExpandedTitleLayer: {
-        paddingHorizontal: AppScreenChromeLayoutConfig.contentHorizontalPadding
+        paddingStart: AppScreenChromeLayoutConfig.contentHorizontalPadding
     },
     titleLayer: {
         paddingTop: AppScreenChromeLayoutConfig.headerTopInset

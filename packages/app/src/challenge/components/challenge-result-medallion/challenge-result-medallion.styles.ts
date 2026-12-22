@@ -3,13 +3,12 @@ import { StyleSheet } from 'react-native';
 export const ChallengeResultMedallionStyles = StyleSheet.create({
     medal: {
         alignItems: 'center',
-        borderRadius: 27,
-        height: 92,
+        borderRadius: 22,
+        height: 72,
         justifyContent: 'center',
-        width: 92
+        width: 72
     },
     wrap: {
-        alignSelf: 'center',
-        marginBottom: 18
+        alignSelf: 'center'
     }
 });

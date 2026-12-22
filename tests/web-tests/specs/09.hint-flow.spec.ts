@@ -289,7 +289,7 @@ test('chains a pointing pair into the hidden single it enables and places the di
     const next = page.getByTestId(HintPanelSelectors.NextButton);
 
     await page.getByTestId(HintButtonSelectors.Root).click();
-    await expect(page.getByTestId(HintStepNarrationSelectors.TECHNIQUE_CHAIN)).toHaveText('Pointing Pair → Hidden Single');
+    await expect(page.getByTestId(HintStepNarrationSelectors.TECHNIQUE_CHAIN)).toHaveText('→ Hidden Single');
     await next.click();
     await expect(page.getByTestId(HintStepNarrationSelectors.Narration)).toHaveText(
         'In box 6, 4 fits only in the highlighted cells, and they all lie in column 7.'
@@ -360,6 +360,8 @@ test('replays a reveal hint as a badged Guess and counts it on the history card'
     await expect(page.getByTestId(WinnerScreenSelectors.Root)).toBeVisible({ timeout: winnerScreenTimeoutMilliseconds });
     await expect(page.getByTestId(CompletedGameTechniqueSummarySelectors.Root)).toBeVisible();
     await expect(page.getByTestId(CompletedGameTechniqueSummarySelectors.HintSummary)).toHaveText('1 reveal');
+    await expect(page.getByText(/^Solved with hints/u)).toBeVisible();
+    await expect(page.getByText('New personal best')).toHaveCount(0);
     await page.getByTestId(WinnerScreenSelectors.HomeButton).click();
     await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
     await page.getByText('Stats').click();
@@ -415,7 +417,7 @@ test('walks a long Nishio hint link by link under the header of the technique ea
     const pageCount = await readPageCount(page);
 
     expect(pageCount).toBeGreaterThan(8);
-    await expect(page.getByTestId(HintStepNarrationSelectors.TECHNIQUE_CHAIN)).toHaveText('Nishio Forcing Chain → Naked Single');
+    await expect(page.getByTestId(HintStepNarrationSelectors.TECHNIQUE_CHAIN)).toHaveText('→ Naked Single');
 
     const branch = page.getByTestId(FieldWitnessOverlaySelectors.Branch);
     const outcome = page.getByTestId(FieldWitnessOverlaySelectors.Outcome);
@@ -822,7 +824,7 @@ test.describe('the reported naked pair hint in Ukrainian on a small phone', () =
         await page.getByTestId(ImportScreenSelectors.PlayButton).click();
         await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
         await page.getByTestId(HintButtonSelectors.Root).click();
-        await expect(page.getByTestId(HintStepNarrationSelectors.TECHNIQUE_CHAIN)).toHaveText('Відкрита пара → Відкритий одинак');
+        await expect(page.getByTestId(HintStepNarrationSelectors.TECHNIQUE_CHAIN)).toHaveText('→ Відкритий одинак');
 
         for (const [pageIndex, [pageTechnique, pageNarration]] of nakedPairHintPages.entries()) {
             await expect(page.getByTestId(HintPanelSelectors.Progress)).toHaveAttribute(

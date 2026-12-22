@@ -22,7 +22,7 @@ test('14 infinity difficulty run', async ({ suuudokuuu }) => {
         await scrollTo(ctx.screen, core.byText(ctx.screen, 'World-record puzzles'));
         await game.startNewGame(ctx);
         await core.expectNoId(ctx, 'GameScreenSelectors.Level');
-        await pausedDetails(ctx, /Infinity · \d+\.\d\+? • /iu);
+        await pausedDetails(ctx, /Infinity · \d+\.\d\+? · /iu);
     });
 
     await core.phase('shared infinity puzzle', async () => {

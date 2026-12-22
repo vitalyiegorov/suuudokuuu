@@ -6,6 +6,7 @@ export const ReplayShareActionStyles = StyleSheet.create({
     button: {
         borderRadius: ReplayShareActionButtonSize / 2,
         height: ReplayShareActionButtonSize,
+        marginStart: 'auto',
         width: ReplayShareActionButtonSize
     }
 });

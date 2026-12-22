@@ -23,7 +23,7 @@ const theme = {
 describe('appButtonGetTextColor', () => {
     it('selects the same theme token for text, icon and loader tint in every supported variant', () => {
         expect(appButtonGetTextColor(theme, 'primary')).toBe('ink-text');
-        expect(appButtonGetTextColor(theme, 'glass')).toBe('ink-text');
+        expect(appButtonGetTextColor(theme, 'glass')).toBe('primary-text');
         expect(appButtonGetTextColor(theme, 'secondary')).toBe('subtle-text');
         expect(appButtonGetTextColor(theme, 'ghost')).toBe('primary-text');
         expect(appButtonGetTextColor(theme, 'inverted')).toBe('raised-text');

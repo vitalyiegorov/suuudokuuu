@@ -51,3 +51,26 @@ for (const tab of tabs) {
         await expectTabScreen(page, tab);
     });
 }
+
+test('the arrow keys move focus along the tab bar and Enter opens the focused tab', async ({ page }) => {
+    await launchHome(page);
+
+    const playTab = page.getByTestId(MainTabSelectors.Play);
+    const settingsTab = page.getByTestId(MainTabSelectors.Settings);
+
+    await expect(page.getByRole('tablist')).toBeVisible();
+    await playTab.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByTestId(MainTabSelectors.Daily)).toBeFocused();
+    await page.keyboard.press('End');
+    await expect(settingsTab).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expect(playTab).toBeFocused();
+    await page.keyboard.press('ArrowLeft');
+    await expect(settingsTab).toBeFocused();
+    await expect(page).toHaveURL('/play');
+
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId(SettingsScreenSelectors.Root)).toBeVisible();
+    await expect(settingsTab).toHaveAttribute('aria-selected', 'true');
+});

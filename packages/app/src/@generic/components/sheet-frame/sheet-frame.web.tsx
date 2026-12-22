@@ -1,12 +1,14 @@
 import { useLingui } from '@lingui/react/macro';
 import { router } from 'expo-router';
+import LucideX from 'lucide-react-native/icons/x';
 import { use, useEffect, useRef } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { HomeHrefConstant } from '../../constants/home-href.constant';
-import { applyColorAlpha } from '../../utils/apply-color-alpha.util';
+import { getSheetBackgroundColor } from '../../utils/get-sheet-background-color.util';
 
+import { SheetFrameSelectors } from './sheet-frame.selectors';
 import { SheetFrameStyles as styles } from './sheet-frame.styles';
 
 import type { KeyboardEvent, ReactNode, SyntheticEvent } from 'react';
@@ -15,6 +17,7 @@ interface Props {
     readonly accessibilityLabel: string;
     readonly children: ReactNode;
     readonly detents: readonly number[];
+    readonly isContentSized?: boolean;
 }
 
 const dialogStyle = {
@@ -22,6 +25,7 @@ const dialogStyle = {
     border: 0,
     height: '100%',
     margin: 0,
+    outline: 'none',
     maxHeight: 'none',
     maxWidth: 'none',
     padding: 0,
@@ -30,12 +34,9 @@ const dialogStyle = {
 
 const focusableSelector = 'button,[href],input,select,textarea,[tabindex]';
 
-const SheetBackdropAlpha = 0.4;
-const SheetHandleAlpha = 0.3;
-
-export const SheetFrame = ({ accessibilityLabel, children, detents }: Props) => {
+export const SheetFrame = ({ accessibilityLabel, children, detents, isContentSized = false }: Props) => {
     const { t } = useLingui();
-    const { theme } = use(ThemeContext);
+    const { colorScheme, theme } = use(ThemeContext);
     const dialogRef = useRef<HTMLDialogElement>(null);
 
     useEffect(() => {
@@ -43,9 +44,7 @@ export const SheetFrame = ({ accessibilityLabel, children, detents }: Props) => 
         const previousFocus = document.activeElement;
 
         dialog?.showModal();
-        Array.from(dialog?.querySelectorAll<HTMLElement>(focusableSelector) ?? [])
-            .find(element => element.tabIndex >= 0 && !element.matches(':disabled,[aria-disabled="true"]'))
-            ?.focus();
+        dialog?.focus();
 
         return () => {
             dialog?.close();
@@ -88,9 +87,12 @@ export const SheetFrame = ({ accessibilityLabel, children, detents }: Props) => 
     };
 
     const [initialDetent = 1] = detents;
-    const backdropStyles = [styles.backdrop, { backgroundColor: applyColorAlpha(theme.colors.ink, SheetBackdropAlpha) }];
-    const panelStyles = [styles.panel, { backgroundColor: theme.colors.background, height: `${initialDetent * 100}%` as const }];
-    const handleStyles = [styles.handle, { backgroundColor: applyColorAlpha(theme.colors.text.primary, SheetHandleAlpha) }];
+    const [maximumDetent = 1] = detents.slice(-1);
+    const panelStyles = [
+        styles.panel,
+        { backgroundColor: getSheetBackgroundColor(theme, colorScheme) },
+        isContentSized ? { maxHeight: `${maximumDetent * 100}%` as const } : { height: `${initialDetent * 100}%` as const }
+    ];
 
     return (
         <dialog
@@ -100,12 +102,21 @@ export const SheetFrame = ({ accessibilityLabel, children, detents }: Props) => 
             onKeyDown={handleKeyDown}
             ref={dialogRef}
             style={dialogStyle}
+            tabIndex={-1}
         >
             <View style={styles.root}>
-                <Pressable tabIndex={-1} accessibilityLabel={t`Close`} onPress={handleClose} style={backdropStyles} />
+                <Pressable aria-hidden onPress={handleClose} style={styles.backdrop(colorScheme)} tabIndex={-1} />
                 <View style={panelStyles}>
-                    <View style={handleStyles} />
                     {children}
+                    <Pressable
+                        accessibilityLabel={t`Close`}
+                        accessibilityRole="button"
+                        onPress={handleClose}
+                        style={styles.close}
+                        testID={SheetFrameSelectors.CloseButton}
+                    >
+                        <LucideX color={theme.colors.text.primary} size={24} />
+                    </Pressable>
                 </View>
             </View>
         </dialog>

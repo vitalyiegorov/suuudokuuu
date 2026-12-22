@@ -9,16 +9,28 @@ export const RatingExplainerStyles = StyleSheet.create(theme => ({
     },
     title: {
         fontSize: theme.typography.size.xl,
-        fontWeight: '700'
+        marginBottom: 0,
+        textAlign: 'start',
+        _web: {
+            paddingEnd: 44
+        }
     },
     sectionTitle: {
         fontSize: theme.typography.size.md,
         fontWeight: '700',
-        marginTop: theme.spacing.sm
+        textAlign: 'auto'
     },
     bodyText: {
         fontSize: theme.typography.size.sm,
-        lineHeight: 20
+        lineHeight: 20,
+        textAlign: 'auto'
+    },
+    hardestSolveRow: {
+        alignItems: 'center',
+        flexDirection: 'row',
+        gap: theme.spacing.sm,
+        justifyContent: 'space-between',
+        marginTop: theme.spacing.sm
     },
     currentRatingRow: {
         alignItems: 'center',

@@ -23,7 +23,7 @@ export const HistoryTechniquesStyles = StyleSheet.create(() => ({
         fontSize: 13,
         fontWeight: '600',
         lineHeight: 17,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     summaryName: {
         fontWeight: '700'

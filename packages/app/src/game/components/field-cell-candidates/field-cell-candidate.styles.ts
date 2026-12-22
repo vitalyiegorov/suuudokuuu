@@ -2,9 +2,10 @@ import { StyleSheet } from 'react-native-unistyles';
 
 export const FieldCellCandidateStyles = StyleSheet.create(() => ({
     textCandidate: (cellSize: number) => ({
-        height: (cellSize - 2) / 3,
+        fontFamily: 'Inter_500Medium',
+        height: Math.ceil((cellSize - 2) / 3),
         includeFontPadding: false,
-        lineHeight: (cellSize - 2) / 3,
+        lineHeight: Math.ceil((cellSize - 2) / 3),
         position: 'absolute',
         textAlign: 'center',
         textAlignVertical: 'center',

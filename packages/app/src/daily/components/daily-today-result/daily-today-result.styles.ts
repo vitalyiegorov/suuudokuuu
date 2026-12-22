@@ -21,7 +21,7 @@ export const DailyTodayResultStyles = StyleSheet.create(theme => ({
         fontSize: 15.5,
         fontWeight: '700',
         lineHeight: 20,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     titleRow: {
         alignItems: 'center',

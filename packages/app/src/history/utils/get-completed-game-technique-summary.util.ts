@@ -18,6 +18,7 @@ export const getCompletedGameTechniqueSummary = (encodedState: string): Complete
         event.kind === TimelineEventKindEnum.Cell && event.hinted === true ? [event.technique] : []
     );
     const revealCount = hintedTechniques.filter(technique => technique === SolutionTechniqueEnum.Guess).length;
+    const hintMarkerCount = gameState.timelineEvents.filter(event => event.kind === TimelineEventKindEnum.Hint).length;
     const usageCounts: Partial<Record<SolutionTechniqueEnum, number>> = {};
 
     for (const event of getRunTechniqueEvents(timeline.events, timeline.givens)) {
@@ -26,7 +27,7 @@ export const getCompletedGameTechniqueSummary = (encodedState: string): Complete
 
     return {
         techniqueUsageList: historyGetTechniqueUsageList(usageCounts).slice(0, CompletedGameTechniqueSummaryLimit),
-        hintCount: hintedTechniques.length - revealCount,
+        hintCount: Math.max(hintMarkerCount, hintedTechniques.length) - revealCount,
         revealCount
     };
 };

@@ -5,6 +5,7 @@ import { useUnistyles } from 'react-native-unistyles';
 
 import { isDefined, isPositiveNumber } from '@rnw-community/shared';
 
+import { applyColorAlpha } from '../../utils/apply-color-alpha.util';
 import { formatSeRatingValue } from '../../utils/format-se-rating-value.util';
 import { BlackTextStyles } from '../black-text/black-text.styles';
 
@@ -28,8 +29,8 @@ export const RatingBadge = ({ isCeiling, rating, onPress }: Props) => {
 
     const ratingLabel = formatSeRatingValue(rating, isCeiling);
     const rampColor = ratingBadgeGetColor(theme, rating);
-    const pillStyles = [styles.pill, { backgroundColor: theme.colors.surface.subtle, borderColor: rampColor }];
-    const valueStyles = [BlackTextStyles.text, styles.value, { color: rampColor }];
+    const pillStyles = [styles.pill, { backgroundColor: theme.colors.surface.subtle, borderColor: applyColorAlpha(rampColor, 1) }];
+    const valueStyles = [BlackTextStyles.text, styles.value, { color: theme.colors.surface.subtleText }];
 
     const badge = (
         <View style={pillStyles} testID={RatingBadgeSelectors.Root}>

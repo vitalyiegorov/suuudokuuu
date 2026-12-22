@@ -11,39 +11,27 @@ import { HomeScreenSelectors } from '../home-screen.selectors';
 import { HomeScreenStyles as styles } from '../home-screen.styles';
 
 const ContinueIconSize = 18;
-const ProgressTotalPercent = 100;
 
 interface Props {
     readonly currentElapsedTimeText: string;
-    readonly currentProgressPercent: number;
     readonly currentProgressText: string;
 }
 
-export const HomeScreenContinueRow = ({ currentElapsedTimeText, currentProgressPercent, currentProgressText }: Props) => {
+export const HomeScreenContinueRow = ({ currentElapsedTimeText, currentProgressText }: Props) => {
     const { theme } = use(ThemeContext);
     const handleContinue = useResumeGame();
 
-    const continueRowStyles = [styles.continueRow, { backgroundColor: theme.colors.surface.subtle }];
-    const continueProgressFillStyles = [
-        styles.continueProgressFill,
-        { backgroundColor: theme.colors.numpad.track, flex: currentProgressPercent }
-    ];
-    const continueProgressRemainderStyles = { flex: ProgressTotalPercent - currentProgressPercent };
-    const continueIconStyles = [styles.continueIcon, { backgroundColor: theme.colors.ink }];
-    const continueTitleStyles = [styles.continueTitle, { color: theme.colors.text.primary }];
-    const continueElapsedStyles = [styles.continueElapsed, { color: theme.colors.text.hint }];
-    const continueProgressTextStyles = [styles.continueProgressText, { color: theme.colors.text.primary }];
+    const continueRowStyles = [styles.continueRow, { backgroundColor: theme.colors.ink }];
+    const continueIconStyles = [styles.continueIcon, { backgroundColor: theme.colors.inkText }];
+    const continueTitleStyles = [styles.continueTitle, { color: theme.colors.inkText }];
+    const continueElapsedStyles = [styles.continueElapsed, { color: theme.colors.inkText }];
+    const continueProgressTextStyles = [styles.continueProgressText, { color: theme.colors.inkText }];
 
     return (
         <Pressable accessibilityRole="button" onPress={handleContinue} style={continueRowStyles} testID={HomeScreenSelectors.ResumeButton}>
-            <View style={styles.continueProgressTrack}>
-                <View style={continueProgressFillStyles} />
-                <View style={continueProgressRemainderStyles} />
-            </View>
-
             <View style={styles.continueContent}>
                 <View style={continueIconStyles}>
-                    <Play color={theme.colors.inkText} fill={theme.colors.inkText} size={ContinueIconSize} />
+                    <Play color={theme.colors.ink} fill={theme.colors.ink} size={ContinueIconSize} />
                 </View>
 
                 <View style={styles.continueCopy}>

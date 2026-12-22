@@ -1,5 +1,5 @@
-import { StyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native';
 
-import { historyContentScreenStyles } from '../../utils/history-content-screen-styles.util';
-
-export const HistoryGamesScreenStyles = StyleSheet.create(historyContentScreenStyles);
+export const HistoryGamesScreenStyles = StyleSheet.create({
+    scrollViewContainer: { gap: 14 }
+});

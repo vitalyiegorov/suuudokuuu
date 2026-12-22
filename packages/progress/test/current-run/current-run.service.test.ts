@@ -235,6 +235,7 @@ describe('CurrentRunService', () => {
             const fieldState = { sudokuString: placedSudokuString, candidates: {}, eliminatedCandidates: {} };
 
             yield* saveRun();
+            yield* currentRunService.openHint(SolutionTechniqueEnum.Guess);
             yield* currentRunService.hint([]);
             yield* currentRunService.save({
                 ...fieldState,
@@ -279,10 +280,7 @@ describe('CurrentRunService', () => {
                 candidates: { '1-1': [2] },
                 eliminatedCandidates: { '1-1': [7], '5-5': [7] },
                 undoneMoves: [],
-                timelineEvents: [
-                    { kind: TimelineEventKindEnum.Hint, ts: 0 },
-                    { kind: TimelineEventKindEnum.Hint, ts: 0 }
-                ]
+                timelineEvents: []
             });
         }).pipe(Effect.provide(ProgressTestLayer))
     );
@@ -352,6 +350,38 @@ describe('CurrentRunService', () => {
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
+    it.effect('counts a hinted win as played and won but not as clean or a personal best', () =>
+        Effect.gen(function* () {
+            yield* finishRun({ score: 500, elapsedTime: 100, rating: 3.4 }, true, false);
+            yield* finishRun(
+                {
+                    score: 900,
+                    elapsedTime: 40,
+                    rating: 8.5,
+                    isRatingCeiling: true,
+                    timelineEvents: [{ kind: TimelineEventKindEnum.Hint, ts: 0 }]
+                },
+                true,
+                false
+            );
+
+            assert.isFalse((yield* getRun).hasNewPersonalBestScore);
+            assert.deepInclude(
+                yield* Effect.flatMap(DifficultyStatsRepository, repository => repository.findByDifficulty(DifficultyEnum.Medium)),
+                {
+                    gamesCompleted: 2,
+                    gamesWon: 2,
+                    gamesWonWithoutMistakes: 1,
+                    bestRating: 3.4,
+                    bestScore: 500,
+                    bestTime: 100,
+                    averageTime: 70,
+                    isBestRatingCeiling: false
+                }
+            );
+        }).pipe(Effect.provide(ProgressTestLayer))
+    );
+
     it.effect('records a won daily result against the day it started on and no daily day for an ordinary win', () =>
         Effect.gen(function* () {
             yield* TestClock.setTime(firstDayMs + dayInMilliseconds);
@@ -409,6 +439,28 @@ describe('CurrentRunService', () => {
                 { gamesCompleted: 1, gamesLost: 1, gamesWon: 0 }
             );
             assert.deepStrictEqual(yield* Effect.flatMap(CompletedGameRepository, repository => repository.findAll), []);
+        }).pipe(Effect.provide(ProgressTestLayer))
+    );
+
+    it.effect('records every opened hint, applied or not, and charges it unless it is a guess', () =>
+        Effect.gen(function* () {
+            const currentRunService = yield* CurrentRunService;
+            const hintPenalty = scoring.calculateHintPenalty(penaltyParams);
+
+            yield* saveRun({ score: hintPenalty + 1 });
+            yield* currentRunService.openHint(SolutionTechniqueEnum.Guess);
+
+            assert.strictEqual((yield* getRun).score, hintPenalty + 1);
+
+            yield* currentRunService.openHint(SolutionTechniqueEnum.NakedSingle);
+
+            assert.deepInclude(yield* getRun, {
+                score: 1,
+                timelineEvents: [
+                    { kind: TimelineEventKindEnum.Hint, ts: 0 },
+                    { kind: TimelineEventKindEnum.Hint, ts: 0 }
+                ]
+            });
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 

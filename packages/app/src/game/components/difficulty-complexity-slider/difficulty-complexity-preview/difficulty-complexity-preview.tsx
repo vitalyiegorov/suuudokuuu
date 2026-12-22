@@ -1,4 +1,4 @@
-import { type ReactNode, use } from 'react';
+import { use } from 'react';
 import { View } from 'react-native';
 
 import { BlackText } from '../../../../@generic/components/black-text/black-text';
@@ -15,7 +15,6 @@ import { DifficultyComplexityPreviewCell } from '../difficulty-complexity-previe
 import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles';
 
 interface Props {
-    readonly children: ReactNode;
     readonly isChallengeMode: boolean;
     readonly maxMistakes: number;
     readonly selectedDifficultyDescription: string;
@@ -24,13 +23,13 @@ interface Props {
 }
 
 export const DifficultyComplexityPreview = (props: Props) => {
-    const { children, isChallengeMode, maxMistakes, selectedDifficultyDescription, selectedDifficultyLabel, selectedIndex } = props;
+    const { isChallengeMode, maxMistakes, selectedDifficultyDescription, selectedDifficultyLabel, selectedIndex } = props;
     const { theme } = use(ThemeContext);
     const activeCellCount = DifficultyComplexitySliderActiveCellBaseCount + selectedIndex * DifficultyComplexitySliderActiveCellStep;
     const activeCellOpacity =
         DifficultyComplexitySliderPreviewCellBaseOpacity + selectedIndex * DifficultyComplexitySliderPreviewCellOpacityStep;
     const previewBorderColor = isChallengeMode ? theme.colors.text.primary : theme.colors.surface.border;
-    const previewStyles = [styles.preview, { backgroundColor: 'transparent', borderColor: previewBorderColor }];
+    const previewStyles = [styles.preview(isChallengeMode), { backgroundColor: 'transparent', borderColor: previewBorderColor }];
     const challengeConditions = isChallengeMode ? <ChallengeConditionsRow /> : null;
     const previewGridFrameStyles = [styles.previewGridFrame, { borderColor: theme.colors.surface.border }];
     const titleStyles = [styles.previewTitle, { color: theme.colors.text.primary }];
@@ -59,8 +58,6 @@ export const DifficultyComplexityPreview = (props: Props) => {
             <View style={styles.previewText}>
                 <BlackText style={titleStyles}>{selectedDifficultyLabel}</BlackText>
                 <BlackText style={subtitleStyles}>{selectedDifficultyDescription}</BlackText>
-                {children}
-
                 {challengeConditions}
             </View>
         </View>

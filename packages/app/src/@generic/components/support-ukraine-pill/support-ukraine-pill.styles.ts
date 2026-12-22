@@ -3,6 +3,8 @@ import { StyleSheet } from 'react-native-unistyles';
 export const SupportUkrainePillStyles = StyleSheet.create(theme => ({
     container: {
         alignItems: 'center',
+        backgroundColor: theme.colors.candidate.fill,
+        borderColor: theme.colors.surface.border,
         borderCurve: 'continuous',
         borderRadius: theme.radius.pill,
         borderWidth: 1,

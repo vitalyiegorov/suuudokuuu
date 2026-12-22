@@ -1,9 +1,9 @@
 import { useLingui } from '@lingui/react/macro';
 import { SharedPayloadKindEnum } from '@suuudokuuu/encoder';
-import LucideShare from 'lucide-react-native/icons/share';
 import { use } from 'react';
 
 import { AppLinkButton } from '../../../@generic/components/app-link-button/app-link-button';
+import { ShareIconConstant } from '../../../@generic/constants/share-icon.constant';
 import { useShareGameState } from '../../../game/hooks/use-share-game-state/use-share-game-state.hook';
 import { decodeSharedGameState } from '../../../game/utils/decode-shared-game-state.util';
 import { ThemeContext } from '../../../theme/context/theme.context';
@@ -30,7 +30,7 @@ export const DailyShareButton = ({ encodedState }: Props) => {
             testID={DailyShareButtonSelectors.Button}
             variant="primary"
         >
-            <LucideShare color={theme.colors.inkText} size={ShareIconSize} />
+            <ShareIconConstant color={theme.colors.inkText} size={ShareIconSize} />
         </AppLinkButton>
     );
 };

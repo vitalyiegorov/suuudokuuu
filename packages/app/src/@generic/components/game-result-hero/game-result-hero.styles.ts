@@ -38,10 +38,9 @@ export const GameResultHeroStyles = StyleSheet.create({
         textTransform: 'uppercase'
     },
     title: {
-        fontSize: 34,
-        fontWeight: '900',
-        lineHeight: 39,
-        textAlign: 'center'
+        fontSize: 30,
+        letterSpacing: -0.8,
+        marginBottom: 0
     },
     value: {
         fontSize: 72,

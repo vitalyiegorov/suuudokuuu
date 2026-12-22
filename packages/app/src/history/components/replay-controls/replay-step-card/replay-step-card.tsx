@@ -1,10 +1,8 @@
 import { Trans } from '@lingui/react/macro';
-import { use } from 'react';
 import { Text, View } from 'react-native';
 
 import { BlackText } from '../../../../@generic/components/black-text/black-text';
 import { useTimerText } from '../../../../@generic/hooks/use-timer-text.hook';
-import { ThemeContext } from '../../../../theme/context/theme.context';
 import { ReplayScrubber } from '../../replay-scrubber/replay-scrubber';
 import { ReplayControlsStyles as styles } from '../replay-controls.styles';
 
@@ -21,22 +19,20 @@ interface Props {
 }
 
 export const ReplayStepCard = ({ awayRanges, children, currentStep, elapsedTime, onScrubStep, totalSteps }: Props) => {
-    const { theme } = use(ThemeContext);
     const elapsedTimeText = useTimerText(elapsedTime);
-    const cardStyles = [styles.card, { backgroundColor: theme.colors.surface.subtle, borderColor: theme.colors.surface.border }];
 
     return (
-        <View style={cardStyles}>
+        <View style={styles.card}>
+            {children}
+
             <View style={styles.metaRow}>
                 <BlackText style={styles.metaText}>
-                    <Trans>Move</Trans> <Text style={styles.metaValue}>{currentStep}</Text> / {totalSteps}
+                    <Trans>Move</Trans> <Text style={styles.metaValue}>{currentStep}</Text>/{totalSteps}
                 </BlackText>
                 <BlackText style={styles.metaText}>
                     <Trans>Step time</Trans> <Text style={styles.metaValue}>{elapsedTimeText}</Text>
                 </BlackText>
             </View>
-
-            {children}
 
             <ReplayScrubber awayRanges={awayRanges} currentStep={currentStep} onScrubStep={onScrubStep} totalSteps={totalSteps} />
         </View>

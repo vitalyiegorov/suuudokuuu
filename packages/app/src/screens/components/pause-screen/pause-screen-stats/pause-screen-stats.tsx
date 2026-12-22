@@ -19,6 +19,14 @@ export const PauseScreenStats = ({ timeText, scoreText, mistakesText }: Props) =
     return (
         <AppMetricStrip separatorStyle={styles.separator} style={styles.strip}>
             <AppMetricStripValueItem
+                label={t`Mistakes`}
+                labelStyle={styles.label}
+                style={styles.item}
+                testID={PauseScreenSelectors.MistakesValue}
+                value={mistakesText}
+                valueStyle={styles.value}
+            />
+            <AppMetricStripValueItem
                 label={t`Time`}
                 labelStyle={styles.label}
                 style={styles.item}
@@ -36,14 +44,6 @@ export const PauseScreenStats = ({ timeText, scoreText, mistakesText }: Props) =
                     valueStyle={styles.value}
                 />
             )}
-            <AppMetricStripValueItem
-                label={t`Mistakes`}
-                labelStyle={styles.label}
-                style={styles.item}
-                testID={PauseScreenSelectors.MistakesValue}
-                value={mistakesText}
-                valueStyle={styles.value}
-            />
         </AppMetricStrip>
     );
 };

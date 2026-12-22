@@ -78,7 +78,7 @@ export const SharedScreen = ({ stateString }: Props) => {
                     testID={SharedScreenSelectors.ConfirmButton}
                     text={confirmText}
                 />
-                <AppLinkButton href={HomeHrefConstant} testID={SharedScreenSelectors.CancelButton} text={t`Cancel`} />
+                <AppLinkButton href={HomeHrefConstant} testID={SharedScreenSelectors.CancelButton} text={t`Cancel`} variant="ghost" />
             </View>
         </View>
     );

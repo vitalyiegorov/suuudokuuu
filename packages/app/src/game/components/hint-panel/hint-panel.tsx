@@ -1,6 +1,6 @@
 import { HintLevelEnum, buildStepScriptState } from '@suuudokuuu/field-core';
 import { use } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, FadeIn, FadeInUp, FadeOut, LinearTransition } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -55,7 +55,8 @@ export const HintPanel = ({ controlsTop, availableHeight }: Props) => {
     }
 
     const { hintRegion } = buildStepScriptState(stepScript, stepIndex, hintLevel, revealedImplicationCount);
-    const containerStyles = [styles.container, { backgroundColor: theme.colors.surface.raised, borderColor: theme.colors.surface.border }];
+    const containerStyles = [styles.container, { backgroundColor: theme.colors.background, borderColor: theme.colors.surface.border }];
+    const surfaceStyles = [StyleSheet.absoluteFill, { backgroundColor: theme.colors.surface.group }];
     const isLastPage = hintPageIndex >= hintPageCount - 1;
     const isSinglePage = hintPageCount <= 1;
     const placementValue = isLastPage ? stepScript.placement?.value : null;
@@ -69,6 +70,7 @@ export const HintPanel = ({ controlsTop, availableHeight }: Props) => {
             style={styles.region(controlsTop, availableHeight, insets)}
         >
             <Animated.View style={containerStyles} testID={HintPanelSelectors.Root} {...(!isMotionReduced && { layout: panelLayout })}>
+                <View style={surfaceStyles} />
                 <HintPanelHeader />
                 <Animated.View entering={pageEntering} key={hintPageIndex} style={styles.page}>
                     {hintLevel === HintLevelEnum.WALKTHROUGH ? (

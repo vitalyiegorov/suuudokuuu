@@ -9,7 +9,7 @@ export const HistorySolverProfileStyles = StyleSheet.create(theme => ({
         fontSize: 11,
         fontWeight: '800',
         letterSpacing: 1.1,
-        textAlign: 'left',
+        textAlign: 'start',
         textTransform: 'uppercase'
     },
     hero: {
@@ -25,7 +25,7 @@ export const HistorySolverProfileStyles = StyleSheet.create(theme => ({
         fontWeight: '800',
         letterSpacing: -1.5,
         lineHeight: 60,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     spectrum: {
         flexDirection: 'row',
@@ -35,6 +35,6 @@ export const HistorySolverProfileStyles = StyleSheet.create(theme => ({
     subtitle: {
         fontSize: 14,
         fontWeight: '600',
-        textAlign: 'left'
+        textAlign: 'start'
     }
 }));

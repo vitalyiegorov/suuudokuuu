@@ -12,6 +12,7 @@ const emptyStepState = {
     revealedImplicationCount: 0,
     patternCellKeys: new Set<string>(),
     candidateCellKeys: new Set<string>(),
+    patternValues: [],
     targetCellKey: null,
     revealedCandidates: new Map<string, number[]>(),
     eliminatedCandidates: new Map<string, number[]>(),
@@ -91,6 +92,7 @@ describe('buildFieldCellView', () => {
         const stepState = {
             ...emptyStepState,
             patternCellKeys: new Set(['0-0']),
+            patternValues: [],
             targetCellKey: '0-0',
             revealedCandidates: new Map([['0-0', [3, 7]]]),
             eliminatedCandidates: new Map([['0-0', [7]]]),

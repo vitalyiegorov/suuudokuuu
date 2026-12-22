@@ -4,14 +4,14 @@ export const DailyRecentSolvesStyles = StyleSheet.create(theme => ({
     empty: {
         fontSize: 14,
         lineHeight: 19,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     eyebrow: {
         fontSize: 11.5,
         fontWeight: '800',
         letterSpacing: 1.1,
         lineHeight: 14,
-        textAlign: 'left',
+        textAlign: 'start',
         textTransform: 'uppercase'
     },
     list: {

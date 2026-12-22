@@ -2,8 +2,8 @@ import { use } from 'react';
 import { ScrollView, View } from 'react-native';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text';
+import { Header } from '../../../@generic/components/header/header';
 import { ThemeContext } from '../../../theme/context/theme.context';
-import { settingsOptionSheetGetColors } from '../../utils/settings-option-sheet-get-colors.util';
 import { SettingsOptionSheetItem } from '../settings-option-sheet-item/settings-option-sheet-item';
 
 import { SettingsOptionSheetSelectors } from './settings-option-sheet.selectors';
@@ -20,21 +20,12 @@ interface Props {
 export const SettingsOptionSheet = ({ description, items, title }: Props) => {
     const { theme } = use(ThemeContext);
 
-    const sheetColors = settingsOptionSheetGetColors(theme);
-    const groupStyles = [
-        styles.group,
-        {
-            backgroundColor: sheetColors.panelBackground
-        }
-    ];
-    const descriptionStyles = [styles.description, { color: sheetColors.descriptionColor }];
+    const descriptionStyles = [styles.description, { color: theme.colors.text.hint }];
 
     return (
         <>
             <View collapsable={false} style={styles.header}>
-                <BlackText style={styles.title} testID={SettingsOptionSheetSelectors.Title}>
-                    {title}
-                </BlackText>
+                <Header style={styles.title} testID={SettingsOptionSheetSelectors.Title} text={title} />
                 <BlackText style={descriptionStyles} testID={SettingsOptionSheetSelectors.Description}>
                     {description}
                 </BlackText>
@@ -47,7 +38,7 @@ export const SettingsOptionSheet = ({ description, items, title }: Props) => {
                 style={styles.list}
                 testID={SettingsOptionSheetSelectors.Root}
             >
-                <View style={groupStyles}>
+                <View style={styles.group}>
                     {items.map((item, index) => {
                         const hasDivider = index < items.length - 1;
 

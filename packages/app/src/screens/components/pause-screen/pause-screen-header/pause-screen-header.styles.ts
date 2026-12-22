@@ -1,6 +1,8 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-export const PauseScreenHeaderStyles = StyleSheet.create(theme => ({
+import { ShortScreenHeightConstant } from '../../../../@generic/constants/short-screen-height.constant';
+
+export const PauseScreenHeaderStyles = StyleSheet.create((theme, rt) => ({
     chip: {
         alignItems: 'center',
         alignSelf: 'center',
@@ -23,15 +25,14 @@ export const PauseScreenHeaderStyles = StyleSheet.create(theme => ({
         alignItems: 'center',
         borderCurve: 'continuous',
         borderRadius: 22,
+        display: rt.screen.height < ShortScreenHeightConstant ? 'none' : 'flex',
         height: 72,
         justifyContent: 'center',
         width: 72
     },
     title: {
-        fontSize: theme.typography.size.xxl,
-        fontWeight: '900',
+        fontSize: 30,
         letterSpacing: -0.8,
-        lineHeight: 34,
-        textAlign: 'center'
+        marginBottom: 0
     }
 }));

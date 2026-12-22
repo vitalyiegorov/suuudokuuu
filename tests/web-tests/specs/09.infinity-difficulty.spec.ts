@@ -37,7 +37,7 @@ test('starts a curated Infinity puzzle from the home screen with its rating visi
     await expect(page.getByTestId(PauseScreenSelectors.Root)).toBeVisible({ timeout: pauseScreenTimeoutMilliseconds });
     await bringAppToForeground(page);
 
-    await expect(page.getByTestId(PauseScreenSelectors.DetailsValue)).toHaveText(/Infinity · \d+\.\d\+? • /u);
+    await expect(page.getByTestId(PauseScreenSelectors.DetailsValue)).toHaveText(/Infinity · \d+\.\d\+? · /u);
 
     expect(pageErrors).toEqual([]);
 
@@ -70,6 +70,6 @@ test('pauses an Infinity run when the document backgrounds before game initializ
     await expect(page.getByTestId(PauseScreenSelectors.Root)).toBeVisible({ timeout: pauseScreenTimeoutMilliseconds });
     await bringAppToForeground(page);
 
-    await expect(page.getByTestId(PauseScreenSelectors.DetailsValue)).toHaveText(/Infinity · \d+\.\d\+? • /u);
+    await expect(page.getByTestId(PauseScreenSelectors.DetailsValue)).toHaveText(/Infinity · \d+\.\d\+? · /u);
     await quitCurrentGame(page, PauseScreenSelectors.QuitButton);
 });

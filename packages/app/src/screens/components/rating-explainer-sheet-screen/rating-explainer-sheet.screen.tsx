@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react/macro';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import LucideX from 'lucide-react-native/icons/x';
 import { use, useEffect } from 'react';
-import { ScrollView, View } from 'react-native';
+import { Platform, ScrollView, View } from 'react-native';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
@@ -51,20 +51,25 @@ export const RatingExplainerSheetScreen = () => {
         }
     };
 
+    const sheetTitle = t`The SE difficulty scale`;
+    const webScrollProps = Platform.OS === 'web' ? { accessibilityLabel: sheetTitle, role: 'region' as const, tabIndex: 0 as const } : {};
+
     return (
-        <SheetFrame accessibilityLabel={t`The SE difficulty scale`} detents={RatingExplainerDetents}>
-            <ScrollView contentContainerStyle={styles.sheetContent} showsVerticalScrollIndicator={false}>
-                <View style={styles.sheetHeader}>
-                    <AppIconButton
-                        accessibilityLabel={t`Close`}
-                        hitSlop={10}
-                        onPress={handleClose}
-                        testID={RatingExplainerSheetScreenSelectors.CloseButton}
-                        variant="ghost"
-                    >
-                        <LucideX color={theme.colors.text.primary} />
-                    </AppIconButton>
-                </View>
+        <SheetFrame accessibilityLabel={sheetTitle} detents={RatingExplainerDetents} isContentSized>
+            <ScrollView contentContainerStyle={styles.sheetContent} showsVerticalScrollIndicator={false} {...webScrollProps}>
+                {Platform.OS === 'web' ? null : (
+                    <View style={styles.sheetHeader}>
+                        <AppIconButton
+                            accessibilityLabel={t`Close`}
+                            hitSlop={10}
+                            onPress={handleClose}
+                            testID={RatingExplainerSheetScreenSelectors.CloseButton}
+                            variant="ghost"
+                        >
+                            <LucideX color={theme.colors.text.primary} />
+                        </AppIconButton>
+                    </View>
+                )}
 
                 <RatingExplainer
                     bestRating={bestRating}

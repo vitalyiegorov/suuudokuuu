@@ -8,7 +8,7 @@ export const HistoryMetricStyles = StyleSheet.create(() => ({
     },
     label: {
         fontSize: 10,
-        letterSpacing: 0.9
+        letterSpacing: 0.5
     },
     value: {
         fontSize: 16,

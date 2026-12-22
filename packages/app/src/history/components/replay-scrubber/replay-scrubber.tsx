@@ -39,12 +39,10 @@ export const ReplayScrubber = ({ awayRanges, currentStep, onScrubStep, totalStep
 
     const stepProgress = replayGetStepProgress(currentStep, totalSteps);
     const stepProgressPercent: `${number}%` = `${stepProgress * 100}%`;
-    const trackStyles = [styles.track, { backgroundColor: theme.colors.numpad.track }];
-    const fillStyles = [styles.fill, { backgroundColor: theme.colors.numpad.trackFilled, width: stepProgressPercent }];
-    const thumbStyles = [
-        styles.thumb,
-        { backgroundColor: theme.colors.numpad.trackFilled, borderColor: theme.colors.background, left: stepProgressPercent }
-    ];
+    const railStyles = [styles.rail, { backgroundColor: theme.colors.overlayLight }];
+    const fillStyles = [styles.fill, { backgroundColor: theme.colors.ink, width: stepProgressPercent }];
+    const thumbStyles = [styles.thumb, { backgroundColor: theme.colors.background, left: stepProgressPercent }];
+    const thumbCoreStyles = [styles.thumbCore, { backgroundColor: theme.colors.ink }];
     const accessibilityActions = [{ name: 'increment' }, { name: 'decrement' }];
 
     return (
@@ -58,14 +56,16 @@ export const ReplayScrubber = ({ awayRanges, currentStep, onScrubStep, totalStep
                 aria-valuemin={0}
                 aria-valuenow={currentStep}
                 onAccessibilityAction={handleAccessibilityAction}
-                onLayout={handleRailLayout}
                 style={styles.hitArea}
                 testID={ReplayScrubberSelectors.Root}
             >
-                <View style={trackStyles}>
+                <View style={railStyles} />
+                <View onLayout={handleRailLayout} style={styles.track}>
                     <View style={fillStyles} />
                     <ChallengeAwayBands ranges={awayRanges} variant="default" />
-                    <View style={thumbStyles} />
+                    <View style={thumbStyles}>
+                        <View style={thumbCoreStyles} />
+                    </View>
                 </View>
             </View>
         </GestureDetector>

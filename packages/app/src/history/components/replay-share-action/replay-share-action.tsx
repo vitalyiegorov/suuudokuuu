@@ -1,10 +1,10 @@
 import { useLingui } from '@lingui/react/macro';
 import { SharedPayloadKindEnum } from '@suuudokuuu/encoder';
-import LucideShare2 from 'lucide-react-native/icons/share-2';
 import LucideSwords from 'lucide-react-native/icons/swords';
 import { use } from 'react';
 
 import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button';
+import { ShareIconConstant } from '../../../@generic/constants/share-icon.constant';
 import { useShareChallenge } from '../../../game/hooks/use-share-challenge/use-share-challenge.hook';
 import { useShareGameState } from '../../../game/hooks/use-share-game-state/use-share-game-state.hook';
 import { ThemeContext } from '../../../theme/context/theme.context';
@@ -29,13 +29,14 @@ export const ReplayShareAction = ({ gameState }: Props) => {
     const { isChallengeRun } = gameState;
     const handlePress = isChallengeRun ? handleShareChallenge : handleSharePuzzle;
     const accessibilityLabel = isChallengeRun ? t`Challenge` : t`Share puzzle`;
-    const ShareIcon = isChallengeRun ? LucideSwords : LucideShare2;
+    const ShareIcon = isChallengeRun ? LucideSwords : ShareIconConstant;
     const iconColor = theme.colors.surface.raisedText;
 
     return (
         <AppIconButton
             accessibilityLabel={accessibilityLabel}
             onPress={handlePress}
+            size="compact"
             style={styles.button}
             testID={ReplayShareActionSelectors.Button}
             variant="inverted"

@@ -35,13 +35,13 @@ export const HintStepNarrationStyles = StyleSheet.create(theme => ({
         fontSize: theme.typography.size.sm,
         fontVariant: ['tabular-nums'],
         fontWeight: '700',
-        textAlign: 'left'
+        textAlign: 'start'
     },
     narration: {
         flexShrink: 1,
         fontSize: theme.typography.size.md,
         fontWeight: '600',
         lineHeight: narrationLineHeight,
-        textAlign: 'left'
+        textAlign: 'start'
     }
 }));

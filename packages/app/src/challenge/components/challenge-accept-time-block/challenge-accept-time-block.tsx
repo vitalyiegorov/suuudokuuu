@@ -17,7 +17,6 @@ export const ChallengeAcceptTimeBlock = ({ opponentTotalTimeText }: Props) => {
 
     const timeLabelStyle = [styles.timeLabel, { color: theme.colors.text.hint }];
     const timeValueStyle = [styles.timeValue, { color: theme.colors.text.primary }];
-    const beatTextStyle = [styles.beatText, { color: theme.colors.text.primary }];
 
     return (
         <View style={styles.timeBlock}>
@@ -30,9 +29,6 @@ export const ChallengeAcceptTimeBlock = ({ opponentTotalTimeText }: Props) => {
                 testID={ChallengeAcceptScreenSelectors.OpponentTime}
             >
                 {opponentTotalTimeText}
-            </Text>
-            <Text maxFontSizeMultiplier={MaxFontSizeMultiplierConstant} style={beatTextStyle}>
-                <Trans>Can you beat them?</Trans>
             </Text>
         </View>
     );

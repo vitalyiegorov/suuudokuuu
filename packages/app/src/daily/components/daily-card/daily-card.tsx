@@ -1,9 +1,7 @@
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util';
 import { ThemeContext } from '../../../theme/context/theme.context';
-import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant';
 
 import { DailyCardStyles as styles } from './daily-card.styles';
 
@@ -19,8 +17,8 @@ export const DailyCard = ({ children }: Props) => {
     const cardStyles = [
         styles.card,
         {
-            backgroundColor: applyColorAlpha(theme.colors.text.primary, DailyTintAlpha.surface),
-            borderColor: applyColorAlpha(theme.colors.text.primary, DailyTintAlpha.divider)
+            backgroundColor: theme.colors.surface.group,
+            borderColor: theme.colors.surface.border
         }
     ];
 

@@ -44,7 +44,7 @@ export const WinnerScreenActions = ({ gameState, retrySetup }: Props) => {
                 onPress={handlePlayAgain}
                 testID={WinnerScreenSelectors.PlayAgainButton}
             >
-                <LucideRotateCcw color={theme.colors.inkText} />
+                <LucideRotateCcw color={theme.colors.surface.raisedText} />
             </GlassIconButton>
         );
         const shareAction = isChallengeShareable ? (

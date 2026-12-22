@@ -1,11 +1,13 @@
+import { useLingui } from '@lingui/react';
 import { View } from 'react-native';
 
+import { i18nIsRightToLeftLocale } from '../../../../@generic/utils/i18n-is-right-to-left-locale.util';
 import { DifficultyComplexitySliderDifficulties } from '../constant/difficulty-complexity-slider.constant';
 import { DifficultyComplexityRailOption } from '../difficulty-complexity-rail-option/difficulty-complexity-rail-option';
 import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
-import type { StyleProp, ViewStyle } from 'react-native';
+import type { ViewStyle } from 'react-native';
 
 interface Props {
     readonly labelDifficulties: readonly DifficultyEnum[];
@@ -14,22 +16,37 @@ interface Props {
 }
 
 const OptionCount = DifficultyComplexitySliderDifficulties.length;
-const LabelSlotStyleEntries = new Map<DifficultyEnum, StyleProp<ViewStyle>>(
-    DifficultyComplexitySliderDifficulties.map((difficulty, index) => [
-        difficulty,
-        {
-            alignItems: 'center',
-            justifyContent: 'center',
-            left: `${((index + 0.5) / OptionCount) * 100}%`,
-            position: 'absolute',
-            transform: [{ translateX: '-50%' }],
-            width: `${(2 / OptionCount) * 100}%`,
-            ...(index % 2 === 1 ? { bottom: 0 } : { top: 0 })
-        }
-    ])
-);
+const LastOptionIndex = OptionCount - 1;
+
+const getLabelSlotStyle = (difficulty: DifficultyEnum, isRightToLeft: boolean): ViewStyle => {
+    const index = DifficultyComplexitySliderDifficulties.indexOf(difficulty);
+    const visualIndex = isRightToLeft ? LastOptionIndex - index : index;
+    const slotStyle: ViewStyle = {
+        justifyContent: 'center',
+        position: 'absolute',
+        width: `${(2 / OptionCount) * 100}%`,
+        ...(index % 2 === 1 ? { bottom: 0 } : { top: 0 })
+    };
+
+    if (visualIndex === 0) {
+        return { ...slotStyle, alignItems: 'flex-start', left: 0 };
+    }
+
+    if (visualIndex === LastOptionIndex) {
+        return { ...slotStyle, alignItems: 'flex-end', right: 0 };
+    }
+
+    return {
+        ...slotStyle,
+        alignItems: 'center',
+        left: `${((visualIndex + 0.5) / OptionCount) * 100}%`,
+        transform: [{ translateX: '-50%' }]
+    };
+};
 
 export const DifficultyComplexityRailLabelRow = ({ labelDifficulties, onPressDifficulty, selectedDifficulty }: Props) => {
+    const { i18n } = useLingui();
+    const isRightToLeft = i18nIsRightToLeftLocale(i18n.locale);
     const handlePress = (difficulty: DifficultyEnum) => () => {
         onPressDifficulty(difficulty);
     };
@@ -42,7 +59,7 @@ export const DifficultyComplexityRailLabelRow = ({ labelDifficulties, onPressDif
                     key={difficulty}
                     onPress={handlePress(difficulty)}
                     selectedDifficulty={selectedDifficulty}
-                    style={LabelSlotStyleEntries.get(difficulty)}
+                    style={getLabelSlotStyle(difficulty, isRightToLeft)}
                 />
             ))}
         </View>

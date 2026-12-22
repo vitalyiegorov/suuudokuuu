@@ -14,14 +14,17 @@ interface Props {
 export const ChallengeStatCountBadge = ({ count, testID }: Props) => {
     const { theme } = use(ThemeContext);
 
-    const badgeStyle = [styles.badge, { backgroundColor: theme.colors.danger, borderColor: theme.colors.background }];
+    const ringStyle = [styles.ring, { backgroundColor: theme.colors.background }];
+    const badgeStyle = [styles.badge, { backgroundColor: theme.colors.danger }];
     const countStyle = [styles.count, { color: theme.colors.dangerText }];
 
     return (
-        <View style={badgeStyle}>
-            <Text maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={countStyle} testID={testID}>
-                {count}
-            </Text>
+        <View style={ringStyle}>
+            <View style={badgeStyle}>
+                <Text maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={countStyle} testID={testID}>
+                    {count}
+                </Text>
+            </View>
         </View>
     );
 };

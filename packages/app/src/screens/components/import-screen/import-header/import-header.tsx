@@ -50,6 +50,7 @@ export const ImportHeader = ({ isResetVisible, width, onReset }: Props) => {
                 testID={ImportScreenSelectors.Title}
                 text={t`Import a puzzle`}
             />
+            <View style={styles.resetSlot} />
         </View>
     );
 };

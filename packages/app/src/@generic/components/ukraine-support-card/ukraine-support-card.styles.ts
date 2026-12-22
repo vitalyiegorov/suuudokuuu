@@ -19,7 +19,6 @@ export const UkraineSupportCardStyles = StyleSheet.create(theme => ({
         marginTop: theme.spacing.md
     },
     flag: {
-        marginStart: 0,
         marginEnd: 10
     },
     title: {

@@ -6,7 +6,7 @@ export const DailyRecentSolveResultStyles = StyleSheet.create(() => ({
         fontVariant: ['tabular-nums'],
         fontWeight: '500',
         lineHeight: 15,
-        textAlign: 'right'
+        textAlign: 'end'
     },
     root: {
         alignItems: 'flex-end',
@@ -17,6 +17,6 @@ export const DailyRecentSolveResultStyles = StyleSheet.create(() => ({
         fontVariant: ['tabular-nums'],
         fontWeight: '700',
         lineHeight: 19,
-        textAlign: 'right'
+        textAlign: 'end'
     }
 }));

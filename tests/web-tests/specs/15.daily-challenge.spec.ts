@@ -11,6 +11,7 @@ import {
     DailyTodaySummarySelectors,
     DailyWeekDaySelectors,
     GameScreenSelectors,
+    MainTabSelectors,
     SettingsOptionSheetSelectors,
     WinnerScreenSelectors
 } from '@suuudokuuu/app/src/selectors';
@@ -28,7 +29,7 @@ const todayDayNumber = getDailyDayNumber(todayDateString);
 const gameScreenTimeoutMilliseconds = 15000;
 const winnerScreenTimeoutMilliseconds = 15000;
 const solveTestTimeoutMilliseconds = 120000;
-const winnerScreenLatencyBudgetMilliseconds = 1500;
+const winnerScreenLatencyBudgetMilliseconds = 750;
 
 const measureWinnerScreenLatency = (page: Page): Promise<number> =>
     page.evaluate(
@@ -55,7 +56,7 @@ const measureWinnerScreenLatency = (page: Page): Promise<number> =>
     );
 
 const openDailyTab = async (page: Page): Promise<void> => {
-    await page.getByText('Daily', { exact: true }).click();
+    await page.getByTestId(MainTabSelectors.Daily).click();
     await expect(page.getByTestId(DailyScreenSelectors.Root)).toBeVisible();
 };
 
@@ -76,11 +77,20 @@ const solveTodaysDaily = async (page: Page): Promise<number> => {
         throw new Error('Today’s daily puzzle has no blank cells');
     }
 
+    const lateScriptUrls: string[] = [];
+
+    page.on('request', request => {
+        if (request.resourceType() === 'script') {
+            lateScriptUrls.push(request.url());
+        }
+    });
+
     const winnerScreenLatency = measureWinnerScreenLatency(page);
     await page.getByTestId(cellTestId(lastBlankCell.y, lastBlankCell.x)).click();
     await page.keyboard.press(String(sudoku.getCorrectValue(lastBlankCell)));
 
     await expect(page.getByTestId(WinnerScreenSelectors.Root)).toBeVisible({ timeout: winnerScreenTimeoutMilliseconds });
+    expect(lateScriptUrls).toStrictEqual([]);
 
     return winnerScreenLatency;
 };
@@ -154,6 +164,6 @@ test('daily streak labels follow a language switch without a reload', async ({ p
     await page.getByText(/^Language/u).click();
     await page.getByTestId(SettingsOptionSheetSelectors.Root).getByText('Українська', { exact: true }).click();
 
-    await page.getByText('Щодня', { exact: true }).click();
+    await page.getByTestId(MainTabSelectors.Daily).click();
     await expect(dailyScreen.getByTestId(DailyWeekCardSelectors.BestStreak)).toHaveText('Найкраща серія: 1 день');
 });

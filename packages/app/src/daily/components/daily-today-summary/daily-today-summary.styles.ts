@@ -18,14 +18,14 @@ export const DailyTodaySummaryStyles = StyleSheet.create(theme => ({
         fontSize: 15.5,
         fontWeight: '600',
         lineHeight: 20,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     eyebrow: {
         fontSize: 11.5,
         fontWeight: '800',
         letterSpacing: 1.1,
         lineHeight: 14,
-        textAlign: 'left',
+        textAlign: 'start',
         textTransform: 'uppercase'
     },
     root: {

@@ -6,7 +6,6 @@ import { isNotEmptyString } from '@rnw-community/shared';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text';
 import { ThemeContext } from '../../../theme/context/theme.context';
-import { settingsOptionSheetGetColors } from '../../utils/settings-option-sheet-get-colors.util';
 import { SettingsOptionSheetSelectors } from '../settings-option-sheet/settings-option-sheet.selectors';
 
 import { SettingsOptionSheetRowStyles as styles } from './settings-option-sheet-row.styles';
@@ -28,11 +27,9 @@ export const SettingsOptionSheetRow = ({
 }: Props) => {
     const { theme } = use(ThemeContext);
 
-    const sheetColors = settingsOptionSheetGetColors(theme);
-    const containerStyles = [styles.container, { backgroundColor: sheetColors.panelBackground }];
     const titleStyles = [styles.title, isSelected ? styles.selectedTitle : null];
-    const descriptionStyles = [styles.description, { color: sheetColors.descriptionColor }];
-    const checkColor = sheetColors.panelText;
+    const descriptionStyles = [styles.description, { color: theme.colors.text.hint }];
+    const checkColor = theme.colors.text.primary;
     const check = isSelected ? <Check color={checkColor} height={22} strokeWidth={2.25} width={22} /> : null;
     const accessibilityState = { selected: isSelected };
     const accessibilityLabel = isNotEmptyString(description) ? `${label}, ${description}` : label;
@@ -43,7 +40,7 @@ export const SettingsOptionSheetRow = ({
             accessibilityRole="button"
             accessibilityState={accessibilityState}
             onPress={onPress}
-            style={containerStyles}
+            style={styles.container}
             testID={testID}
         >
             <View style={styles.content}>
@@ -51,7 +48,7 @@ export const SettingsOptionSheetRow = ({
                     {label}
                 </BlackText>
                 {isNotEmptyString(description) ? (
-                    <BlackText numberOfLines={1} style={descriptionStyles}>
+                    <BlackText numberOfLines={2} style={descriptionStyles}>
                         {description}
                     </BlackText>
                 ) : null}

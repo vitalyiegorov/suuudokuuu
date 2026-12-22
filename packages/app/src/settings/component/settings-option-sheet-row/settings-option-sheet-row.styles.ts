@@ -23,7 +23,7 @@ export const SettingsOptionSheetRowStyles = StyleSheet.create(theme => ({
     description: {
         fontSize: theme.typography.size.xs,
         lineHeight: 17,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     selectedTitle: {
         fontWeight: '700'
@@ -31,6 +31,6 @@ export const SettingsOptionSheetRowStyles = StyleSheet.create(theme => ({
     title: {
         fontSize: theme.typography.size.md,
         lineHeight: 22,
-        textAlign: 'left'
+        textAlign: 'start'
     }
 }));

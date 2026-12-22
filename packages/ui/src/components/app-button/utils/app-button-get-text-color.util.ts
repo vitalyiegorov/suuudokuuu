@@ -13,8 +13,9 @@ export const appButtonGetTextColor = (theme: Pick<ThemeInterface, 'colors'>, var
             return theme.colors.dangerText;
         case 'boardSelected':
             return theme.colors.board.selectedText;
-        case 'primary':
         case 'glass':
+            return theme.colors.text.primary;
+        case 'primary':
         default:
             return theme.colors.inkText;
     }

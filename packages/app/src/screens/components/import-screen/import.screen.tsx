@@ -13,6 +13,7 @@ import { useUnistyles } from 'react-native-unistyles';
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
 import { SheetFrame } from '../../../@generic/components/sheet-frame/sheet-frame';
+import { ShortScreenHeightConstant } from '../../../@generic/constants/short-screen-height.constant';
 import { useVibration } from '../../../@generic/hooks/use-vibration.hook';
 import { appRuntime } from '../../../@generic/runtime/app.runtime';
 import { logErrorCause } from '../../../@generic/utils/log-error-cause.util';
@@ -21,7 +22,6 @@ import { useConfirmRunReplacement } from '../../../game/hooks/use-confirm-run-re
 import { gameGetBoardGeometry } from '../../../game/utils/game-get-board-geometry.util';
 import { useSettings } from '../../../settings/query/use-settings.query';
 
-import { ImportCompactFrameHeightConstant } from './constants/import-compact-frame-height.constant';
 import { ImportCompactPressHeightConstant } from './constants/import-compact-press-height.constant';
 import { ImportHeaderHeightConstant } from './constants/import-header-height.constant';
 import { ImportRegularPressHeightConstant } from './constants/import-regular-press-height.constant';
@@ -85,7 +85,7 @@ export const ImportScreen = ({ initialText }: Props) => {
 
     const hasBoard = hasDigits || isTyping || isRecognizing;
     const fontScale = Math.min(window.fontScale, MaxFontSizeMultiplierConstant);
-    const isCompact = rt.screen.height < ImportCompactFrameHeightConstant;
+    const isCompact = rt.screen.height < ShortScreenHeightConstant;
     const pressHeight = isCompact ? ImportCompactPressHeightConstant : ImportRegularPressHeightConstant;
     const gap = isCompact ? SpacingConstant.sm : SpacingConstant.md;
     const headerHeight = ImportHeaderHeightConstant - (isCompact ? SpacingConstant.md : 0);

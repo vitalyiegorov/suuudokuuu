@@ -13,12 +13,12 @@ export const HistoryEmptyStateStyles = StyleSheet.create(theme => ({
     message: {
         fontSize: theme.typography.size.sm,
         lineHeight: 19,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     title: {
         fontSize: 22,
         fontWeight: '800',
         lineHeight: 27,
-        textAlign: 'left'
+        textAlign: 'start'
     }
 }));

@@ -16,9 +16,9 @@ export const BWLightTheme: ThemeInterface = {
             hint: 'rgba(0, 0, 0, 0.62)'
         },
         board: {
-            selected: 'rgba(0, 255, 0, 1)',
+            selected: 'rgba(98, 212, 124, 1)',
             selectedText: 'rgba(0, 0, 0, 1)',
-            sameValue: 'rgba(0, 255, 0, 0.5)',
+            sameValue: 'rgba(98, 212, 124, 0.45)',
             sameValueText: 'rgba(0, 0, 0, 1)',
             error: 'rgba(255, 0, 0, 1)',
             filled: 'rgba(0, 0, 0, 0.01)',
@@ -28,8 +28,8 @@ export const BWLightTheme: ThemeInterface = {
             text: 'rgba(0, 0, 0, 0.62)',
             textSelected: 'rgba(0, 0, 0, 1)',
             fill: 'rgb(255, 255, 255)',
-            fillSelected: 'rgba(0, 255, 0, 0.5)',
-            borderSelected: 'rgba(0, 255, 0, 1)'
+            fillSelected: 'rgba(98, 212, 124, 0.45)',
+            borderSelected: 'rgba(98, 212, 124, 1)'
         },
         numpad: {
             track: 'rgba(0, 0, 0, 0.12)',
@@ -65,20 +65,20 @@ export const BWDarkTheme: ThemeInterface = {
             hint: 'rgba(255, 255, 255, 0.5)'
         },
         board: {
-            selected: 'rgba(0, 255, 0, 0.64)',
-            selectedText: 'rgba(255, 255, 255, 1)',
-            sameValue: 'rgba(0, 255, 0, 0.5)',
+            selected: 'rgba(76, 190, 104, 1)',
+            selectedText: 'rgba(0, 0, 0, 1)',
+            sameValue: 'rgba(76, 190, 104, 0.5)',
             sameValueText: 'rgba(255, 255, 255, 1)',
             error: 'rgba(212, 0, 0, 1)',
             filled: 'rgba(255, 255, 255, 0.2)',
             emptyText: 'rgba(255, 255, 255, 0.1)'
         },
         candidate: {
-            text: 'rgba(255, 255, 255, 0.5)',
+            text: 'rgba(255, 255, 255, 0.68)',
             textSelected: 'rgba(255, 255, 255, 1)',
             fill: 'rgb(0, 0, 0)',
-            fillSelected: 'rgba(0, 255, 0, 0.5)',
-            borderSelected: 'rgba(0, 255, 0, 0.7)'
+            fillSelected: 'rgba(76, 190, 104, 0.5)',
+            borderSelected: 'rgba(76, 190, 104, 1)'
         },
         numpad: {
             track: 'rgba(255, 255, 255, 0.14)',

@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-const PauseScreenContentMaxWidth = 560;
+import { PageHorizontalPaddingConstant } from '../../../@generic/constants/page-horizontal-padding.constant';
 
-export const PauseScreenStyles = StyleSheet.create(() => ({
+export const PauseScreenStyles = StyleSheet.create((theme, rt) => ({
     asideColumn: {
         gap: 14,
         width: '100%'
@@ -16,9 +16,9 @@ export const PauseScreenStyles = StyleSheet.create(() => ({
         flexDirection: 'column',
         flexGrow: 1,
         gap: 14,
-        justifyContent: 'space-between',
-        maxWidth: PauseScreenContentMaxWidth,
-        paddingHorizontal: 18,
+        justifyContent: rt.screen.width > theme.contentWidth.standard ? 'center' : 'space-between',
+        maxWidth: theme.contentWidth.standard,
+        paddingHorizontal: PageHorizontalPaddingConstant,
         paddingTop: 16,
         width: '100%'
     },

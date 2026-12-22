@@ -1,5 +1,7 @@
 import { StyleSheet } from 'react-native-unistyles';
 
+import { ShortScreenHeightConstant } from '../../../@generic/constants/short-screen-height.constant';
+
 const DifficultyComplexitySliderStaticStyles = {
     header: {
         alignItems: 'flex-start',
@@ -18,17 +20,6 @@ const DifficultyComplexitySliderStaticStyles = {
         lineHeight: 14,
         textAlign: 'center'
     },
-    optionTrigger: {
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: '100%',
-        _web: {
-            cursor: 'pointer',
-            _hover: {
-                opacity: 0.85
-            }
-        }
-    },
     panel: {
         gap: 11,
         width: '100%'
@@ -45,11 +36,6 @@ const DifficultyComplexitySliderStaticStyles = {
         gap: 3,
         width: 72
     },
-    previewMistakeBadgeText: {
-        fontSize: 11,
-        fontWeight: '800',
-        lineHeight: 13
-    },
     previewText: {
         flex: 1,
         gap: 3
@@ -59,7 +45,7 @@ const DifficultyComplexitySliderStaticStyles = {
         fontWeight: '800',
         letterSpacing: 0,
         lineHeight: 27,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     sliderRail: {
         height: 40,
@@ -68,45 +54,49 @@ const DifficultyComplexitySliderStaticStyles = {
     },
     sliderThumb: {
         borderRadius: 13,
-        borderWidth: 4,
         height: 26,
         left: 0,
         position: 'absolute',
+        padding: 4,
         top: 7,
         width: 26
+    },
+    sliderThumbCore: {
+        borderRadius: 9,
+        flex: 1
     },
     subtitle: {
         fontSize: 13,
         lineHeight: 18,
-        textAlign: 'left'
+        textAlign: 'start'
     }
 } as const;
 
-export const DifficultyComplexitySliderStyles = StyleSheet.create(theme => ({
+export const DifficultyComplexitySliderStyles = StyleSheet.create((theme, rt) => ({
     ...DifficultyComplexitySliderStaticStyles,
     difficultyName: {
         fontSize: theme.typography.size.xl,
         fontWeight: '800',
         letterSpacing: 0,
         lineHeight: 29,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     difficultySummary: {
         flex: 1,
         gap: theme.spacing.xs
     },
-    preview: {
+    preview: (isChallengeMode: boolean) => ({
         alignItems: 'center',
         borderCurve: 'continuous',
         borderRadius: 14,
         borderWidth: 1,
+        display: rt.screen.height < ShortScreenHeightConstant && !isChallengeMode ? 'none' : 'flex',
         flexDirection: 'row',
         gap: 14,
-        minHeight: 132,
         paddingHorizontal: 13,
         paddingVertical: theme.spacing.md,
         width: '100%'
-    },
+    }),
     previewGridFrame: {
         alignItems: 'center',
         borderCurve: 'continuous',
@@ -115,33 +105,13 @@ export const DifficultyComplexitySliderStyles = StyleSheet.create(theme => ({
         justifyContent: 'center',
         padding: theme.spacing.sm
     },
-    previewMistakeBadge: {
-        borderCurve: 'continuous',
-        borderRadius: theme.radius.pill,
-        borderWidth: 1,
-        paddingHorizontal: 9,
-        paddingVertical: theme.spacing.xs
-    },
-    previewMistakeDescription: {
-        flex: 1,
-        fontSize: theme.typography.size.xs,
-        lineHeight: 16,
-        textAlign: 'left'
-    },
-    previewMistakeRow: {
-        alignItems: 'center',
-        flexDirection: 'row',
-        gap: theme.spacing.sm,
-        paddingTop: theme.spacing.xs,
-        width: '100%'
-    },
-    sliderFill: {
+    sliderFill: (isRightToLeft: boolean) => ({
         borderRadius: theme.radius.pill,
         height: 4,
-        left: 0,
         position: 'absolute',
-        top: 18
-    },
+        top: 18,
+        ...(isRightToLeft ? { right: 0 } : { left: 0 })
+    }),
     sliderTrack: {
         borderRadius: theme.radius.pill,
         height: 4,
@@ -161,6 +131,6 @@ export const DifficultyComplexitySliderStyles = StyleSheet.create(theme => ({
         fontWeight: '800',
         letterSpacing: 0,
         lineHeight: 18,
-        textAlign: 'left'
+        textAlign: 'start'
     }
 }));

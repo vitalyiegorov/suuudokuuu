@@ -218,7 +218,12 @@ export default ({ config }) =>
                 }
             ],
             'expo-font',
-            'expo-localization',
+            [
+                'expo-localization',
+                {
+                    supportedLocales: ['en', 'uk', 'fr', 'de', 'es', 'sv', 'zh-Hans', 'hi', 'ar', 'bn', 'pt', 'id', 'ur']
+                }
+            ],
             'expo-sharing',
             'expo-splash-screen',
             'expo-status-bar',

@@ -8,7 +8,6 @@ export const DailyTintAlpha = {
     missedBorder: 0.22,
     outline: 0.1,
     secondaryText: 0.72,
-    surface: 0.06,
     upcomingBorder: 0.08,
     upcomingText: 0.3
 } as const;

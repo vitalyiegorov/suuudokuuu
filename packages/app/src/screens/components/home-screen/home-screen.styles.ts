@@ -1,6 +1,13 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-import { HomeScreenContentStackCompactGap } from './constant/home-screen.constant';
+import { PageHorizontalPaddingConstant } from '../../../@generic/constants/page-horizontal-padding.constant';
+import { ShortScreenHeightConstant } from '../../../@generic/constants/short-screen-height.constant';
+
+import { HomeScreenContentStackCompactGap, HomeScreenSetupSectionGap } from './constant/home-screen.constant';
+
+const NarrowScreenWidth = 375;
+const OptionDescriptionFontSize = 12;
+const OptionDescriptionNarrowFontSize = 11;
 
 const HomeScreenStaticStyles = {
     bestRun: {
@@ -8,21 +15,14 @@ const HomeScreenStaticStyles = {
         flexDirection: 'row',
         gap: 14,
         justifyContent: 'space-between',
-        paddingHorizontal: 2,
         paddingVertical: 8,
         width: '100%'
     },
-    bestRunCopy: {
-        flex: 1,
-        gap: 3,
-        minWidth: 0
-    },
     bestRunLabel: {
-        fontSize: 12,
-        fontWeight: '800',
-        opacity: 0.46,
-        textAlign: 'left',
-        textTransform: 'uppercase'
+        flex: 1,
+        fontSize: 14,
+        fontWeight: '700',
+        textAlign: 'start'
     },
     bestRunLink: {
         width: '100%',
@@ -41,12 +41,6 @@ const HomeScreenStaticStyles = {
         alignItems: 'center',
         flexDirection: 'row',
         gap: 20
-    },
-    bestRunTitle: {
-        fontSize: 18,
-        fontWeight: '800',
-        lineHeight: 23,
-        textAlign: 'left'
     },
     content: {
         alignItems: 'stretch'
@@ -73,7 +67,7 @@ const HomeScreenStaticStyles = {
         fontSize: 15,
         fontWeight: '800',
         lineHeight: 19,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     continueIcon: {
         alignItems: 'center',
@@ -82,25 +76,11 @@ const HomeScreenStaticStyles = {
         justifyContent: 'center',
         width: 40
     },
-    continueProgressFill: {
-        height: '100%'
-    },
     continueProgressText: {
         fontSize: 18,
         fontWeight: '800',
         lineHeight: 23,
-        minWidth: 44,
-        textAlign: 'right'
-    },
-    continueProgressTrack: {
-        borderRadius: 23,
-        bottom: 0,
-        flexDirection: 'row',
-        left: 0,
-        overflow: 'hidden',
-        position: 'absolute',
-        right: 0,
-        top: 0
+        textAlign: 'end'
     },
     continueRow: {
         borderRadius: 23,
@@ -119,7 +99,7 @@ const HomeScreenStaticStyles = {
         fontSize: 18,
         fontWeight: '800',
         lineHeight: 23,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     fieldGroup: {
         gap: 9,
@@ -128,7 +108,7 @@ const HomeScreenStaticStyles = {
     fieldLabel: {
         fontSize: 14,
         fontWeight: '700',
-        textAlign: 'left'
+        textAlign: 'start'
     },
     hero: {
         alignItems: 'center',
@@ -140,32 +120,12 @@ const HomeScreenStaticStyles = {
     historyValue: {
         fontSize: 19,
         fontWeight: '800',
-        textAlign: 'right'
+        textAlign: 'end'
     },
     hintText: {
         fontSize: 13,
         lineHeight: 18,
-        textAlign: 'left'
-    },
-    optionCard: {
-        borderCurve: 'continuous',
-        borderRadius: 18,
-        borderWidth: 1,
-        gap: 3,
-        minHeight: 64,
-        paddingHorizontal: 12,
-        paddingVertical: 11,
-        _web: {
-            cursor: 'pointer',
-            _hover: {
-                opacity: 0.85
-            }
-        }
-    },
-    optionDescription: {
-        fontSize: 12,
-        lineHeight: 16,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     importLink: {
         alignItems: 'center',
@@ -195,11 +155,11 @@ const HomeScreenStaticStyles = {
     optionTitle: {
         fontSize: 16,
         fontWeight: '700',
-        textAlign: 'left'
+        textAlign: 'start'
     },
     playActions: {
         alignItems: 'center',
-        gap: 14,
+        gap: 4,
         paddingTop: 8,
         width: '100%'
     },
@@ -207,9 +167,9 @@ const HomeScreenStaticStyles = {
         alignSelf: 'center',
         borderRadius: 999,
         maxWidth: '100%',
-        minHeight: 68,
+        minHeight: 64,
         paddingHorizontal: 24,
-        paddingVertical: 12,
+        paddingVertical: 8,
         width: '100%'
     },
     scrollView: {
@@ -247,16 +207,16 @@ const HomeScreenStaticStyles = {
         lineHeight: 36,
         marginBottom: 0,
         minWidth: 0,
-        textAlign: 'left'
+        textAlign: 'start'
     }
 } as const;
 
-export const HomeScreenStyles = StyleSheet.create(theme => ({
+export const HomeScreenStyles = StyleSheet.create((theme, rt) => ({
     ...HomeScreenStaticStyles,
     contentStack: {
         alignItems: 'stretch',
         flexDirection: 'column',
-        gap: HomeScreenContentStackCompactGap,
+        gap: rt.screen.height < ShortScreenHeightConstant ? theme.spacing.md : HomeScreenContentStackCompactGap,
         width: '100%'
     },
     masthead: {
@@ -266,16 +226,36 @@ export const HomeScreenStyles = StyleSheet.create(theme => ({
     intentContentStack: {
         gap: 20
     },
+    optionCard: {
+        borderCurve: 'continuous',
+        borderRadius: 18,
+        borderWidth: 1,
+        gap: 3,
+        minHeight: 64,
+        paddingHorizontal: rt.screen.width < NarrowScreenWidth ? theme.spacing.sm : theme.spacing.md,
+        paddingVertical: 11,
+        _web: {
+            cursor: 'pointer',
+            _hover: {
+                opacity: 0.85
+            }
+        }
+    },
+    optionDescription: {
+        fontSize: rt.screen.width < NarrowScreenWidth ? OptionDescriptionNarrowFontSize : OptionDescriptionFontSize,
+        lineHeight: 16,
+        textAlign: 'start'
+    },
     scrollContent: {
         alignItems: 'center',
         alignSelf: 'center',
-        maxWidth: theme.contentWidth.standard,
+        maxWidth: theme.contentWidth.standard + PageHorizontalPaddingConstant * 2,
         paddingBottom: 28,
-        paddingHorizontal: 20,
+        paddingHorizontal: PageHorizontalPaddingConstant,
         width: '100%'
     },
     setupSection: {
-        gap: 15,
+        gap: rt.screen.height < ShortScreenHeightConstant ? theme.spacing.sm : HomeScreenSetupSectionGap,
         width: '100%'
     }
 }));

@@ -1,5 +1,4 @@
 import { useLingui } from '@lingui/react/macro';
-import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
 
 import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page';
 import { ScreenChromeWashAlphaContext } from '../../../@generic/components/screen-chrome-theme-provider/context/screen-chrome-wash-alpha.context';
@@ -22,8 +21,7 @@ export const HistoryScreen = () => {
     return (
         <ScreenChromeWashAlphaContext value={HistoryScreenHeaderWashAlpha}>
             <CollapsibleChromePage
-                contentContainerStyle={resolveUnistyleForAnimated(HistoryScreenStyles.scrollViewContainer)}
-                style={resolveUnistyleForAnimated(HistoryScreenStyles.scrollView)}
+                contentContainerStyle={HistoryScreenStyles.scrollViewContainer}
                 testID={HistoryScreenSelectors.Root}
                 title={t`Statistics`}
             >

@@ -28,7 +28,7 @@ export const HomeScreenIntentSpotlightStyles = StyleSheet.create(theme => ({
         color: theme.colors.text.hint,
         fontSize: 13,
         lineHeight: 18,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     card: {
         backgroundColor: theme.colors.surface.raised,
@@ -83,7 +83,7 @@ export const HomeScreenIntentSpotlightStyles = StyleSheet.create(theme => ({
         fontSize: 12,
         fontWeight: '700',
         lineHeight: 17,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     title: {
         color: theme.colors.text.primary,
@@ -91,6 +91,6 @@ export const HomeScreenIntentSpotlightStyles = StyleSheet.create(theme => ({
         fontSize: 17,
         fontWeight: '800',
         lineHeight: 22,
-        textAlign: 'left'
+        textAlign: 'start'
     }
 }));

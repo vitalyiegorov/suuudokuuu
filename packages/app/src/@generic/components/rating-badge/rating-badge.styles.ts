@@ -3,6 +3,7 @@ import { StyleSheet } from 'react-native-unistyles';
 export const RatingBadgeStyles = StyleSheet.create(theme => ({
     pill: {
         alignItems: 'center',
+        alignSelf: 'flex-start',
         borderCurve: 'continuous',
         borderRadius: theme.radius.pill,
         borderWidth: 1,

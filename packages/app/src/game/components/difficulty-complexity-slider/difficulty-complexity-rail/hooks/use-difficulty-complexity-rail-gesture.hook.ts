@@ -10,6 +10,7 @@ import type { LayoutChangeEvent } from 'react-native';
 
 interface Parameters {
     readonly difficultyStopFraction: number;
+    readonly isRightToLeft: boolean;
     readonly maxDifficultyIndex: number;
     readonly onCommitDifficultyIndex: (difficultyIndex: number) => void;
     readonly optionCount: number;
@@ -22,7 +23,7 @@ const RailGestureHitSlop = SpacingConstant.sm;
 const RailInstantAnimationDurationMs = 0;
 
 export const useDifficultyComplexityRailGesture = (parameters: Parameters) => {
-    const { difficultyStopFraction, maxDifficultyIndex, onCommitDifficultyIndex, optionCount } = parameters;
+    const { difficultyStopFraction, isRightToLeft, maxDifficultyIndex, onCommitDifficultyIndex, optionCount } = parameters;
     const isMotionReduced = useReduceMotion();
     const [railWidth, setRailWidth] = useState(0);
     const difficultyProgressValue = useSharedValue(difficultyStopFraction);
@@ -45,9 +46,9 @@ export const useDifficultyComplexityRailGesture = (parameters: Parameters) => {
             return 0;
         }
 
-        const clampedPositionX = Math.min(Math.max(positionX, 0), railWidth);
+        const positionFraction = Math.min(Math.max(positionX, 0), railWidth) / railWidth;
 
-        return clampedPositionX / railWidth;
+        return isRightToLeft ? 1 - positionFraction : positionFraction;
     };
 
     const getDifficultyIndexFromFraction = (positionFraction: number): number => {

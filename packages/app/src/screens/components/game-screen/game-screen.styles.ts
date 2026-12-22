@@ -12,7 +12,7 @@ export const GameScreenStyles = StyleSheet.create((theme, rt) => ({
         flexDirection: 'column',
         gap: theme.spacing.sm,
         justifyContent: 'flex-start',
-        paddingBottom: rt.insets.bottom + theme.spacing.xs,
+        paddingBottom: Math.max(rt.insets.bottom, theme.spacing.sm) + theme.spacing.xs,
         paddingHorizontal: appLayoutScreenIsWide(rt.screen) ? theme.spacing.md : 0,
         paddingTop: theme.spacing.xs
     },
@@ -59,7 +59,7 @@ export const GameScreenStyles = StyleSheet.create((theme, rt) => ({
         flexShrink: 0,
         justifyContent: 'center',
         paddingBottom: theme.spacing.sm,
-        paddingTop: gameGetControlsSlackHeight(rt.fontScale, rt.screen.width)
+        paddingTop: gameGetControlsSlackHeight(rt.fontScale, rt.screen.width, rt.screen.height)
     },
     panelArea: (boardSize: number) => {
         const isWideLayout = appLayoutScreenIsWide(rt.screen);
@@ -75,9 +75,6 @@ export const GameScreenStyles = StyleSheet.create((theme, rt) => ({
             width: isWideLayout ? GameSidePanelWidthConstant : '100%'
         };
     },
-    wideActions: (isHintActive: boolean) => ({
-        opacity: isHintActive ? 0 : 1
-    }),
     panelInputArea: {
         alignItems: 'center',
         flexShrink: 1,

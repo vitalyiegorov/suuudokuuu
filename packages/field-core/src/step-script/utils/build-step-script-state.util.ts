@@ -130,6 +130,9 @@ const getDeductionPatternCells = (steps: readonly StepScriptStepType[], revealIn
 const getUnitCellKeys = (steps: readonly StepScriptStepType[], revealIndex: number): string[] =>
     ((revealIndex < 0 ? null : steps.at(revealIndex))?.narration.unitCells ?? []).map(getCellKey);
 
+const getPatternValues = (steps: readonly StepScriptStepType[], revealIndex: number): readonly number[] =>
+    (revealIndex < 0 ? null : steps.at(revealIndex))?.narration.values ?? [];
+
 export const buildStepScriptState = (
     stepScript: StepScriptInterface | null,
     stepIndex: number,
@@ -145,6 +148,7 @@ export const buildStepScriptState = (
         candidateCellKeys: new Set(),
         revealedImplicationCount: 0,
         patternCellKeys: new Set(),
+        patternValues: [],
         targetCellKey: null,
         revealedCandidates: new Map(),
         eliminatedCandidates: new Map(),
@@ -165,6 +169,7 @@ export const buildStepScriptState = (
         return {
             ...emptyState,
             patternCellKeys,
+            patternValues: getPatternValues(scriptSteps, firstRevealIndex),
             candidateCellKeys: new Set([...patternCellKeys, ...getUnitCellKeys(scriptSteps, firstRevealIndex)])
         };
     }
@@ -195,6 +200,7 @@ export const buildStepScriptState = (
     return {
         ...emptyState,
         patternCellKeys,
+        patternValues: getPatternValues(steps, revealIndex),
         candidateCellKeys: new Set([
             ...patternCellKeys,
             ...getUnitCellKeys(steps, revealIndex),

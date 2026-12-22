@@ -1,6 +1,8 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-const ScreenHorizontalPadding = 20;
+import { PageHorizontalPaddingConstant } from '../../../@generic/constants/page-horizontal-padding.constant';
+
+const GlyphOverflowPadding = 8;
 
 export const DailyScreenStyles = StyleSheet.create(theme => ({
     actionButton: {
@@ -12,9 +14,9 @@ export const DailyScreenStyles = StyleSheet.create(theme => ({
         alignItems: 'stretch',
         alignSelf: 'center',
         gap: theme.spacing.lg,
-        maxWidth: theme.contentWidth.standard,
+        maxWidth: theme.contentWidth.standard + PageHorizontalPaddingConstant * 2,
         paddingBottom: 28,
-        paddingHorizontal: ScreenHorizontalPadding,
+        paddingHorizontal: PageHorizontalPaddingConstant,
         width: '100%'
     },
     scrollView: {
@@ -26,9 +28,11 @@ export const DailyScreenStyles = StyleSheet.create(theme => ({
         fontSize: 32,
         letterSpacing: -0.7,
         lineHeight: 38,
-        marginBottom: 0,
+        marginBottom: -GlyphOverflowPadding,
+        marginTop: -GlyphOverflowPadding,
         minWidth: 0,
-        textAlign: 'left'
+        paddingVertical: GlyphOverflowPadding,
+        textAlign: 'start'
     },
     todayAction: {
         paddingBottom: theme.spacing.md,

@@ -7,11 +7,11 @@ export const ChallengeStatTileStyles = StyleSheet.create({
         gap: 10
     },
     label: {
+        alignSelf: 'stretch',
         fontFamily: 'Inter_700Bold',
         fontSize: 11,
         letterSpacing: -0.1,
         lineHeight: 14,
-        minHeight: 28,
         textAlign: 'center'
     },
     tile: {

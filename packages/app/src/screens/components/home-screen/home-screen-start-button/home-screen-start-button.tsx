@@ -7,24 +7,24 @@ import type { StyleProp, ViewStyle } from 'react-native';
 
 interface Props {
     readonly children: ReactNode;
-    readonly emberVariant: AppButtonVariant | null;
     readonly isLoading: boolean;
     readonly onPress: () => void;
     readonly style: StyleProp<ViewStyle>;
     readonly testID: string;
+    readonly variant: AppButtonVariant;
 }
 
-export const HomeScreenStartButton = ({ children, emberVariant, isLoading, onPress, style, testID }: Props) => {
-    if (emberVariant !== null) {
+export const HomeScreenStartButton = ({ children, isLoading, onPress, style, testID, variant }: Props) => {
+    if (variant === 'dangerFilled' || variant === 'boardSelected') {
         return (
-            <HomeScreenStartButtonEmber isLoading={isLoading} onPress={onPress} style={style} testID={testID} variant={emberVariant}>
+            <HomeScreenStartButtonEmber isLoading={isLoading} onPress={onPress} style={style} testID={testID} variant={variant}>
                 {children}
             </HomeScreenStartButtonEmber>
         );
     }
 
     return (
-        <AppButton isLoading={isLoading} onPress={onPress} size="large" style={style} testID={testID} variant="primary">
+        <AppButton isLoading={isLoading} onPress={onPress} size="large" style={style} testID={testID} variant={variant}>
             {children}
         </AppButton>
     );

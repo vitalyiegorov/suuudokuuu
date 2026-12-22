@@ -19,7 +19,7 @@ export const HistoryProgressBoxCellStyles = StyleSheet.create(theme => ({
         fontSize: 12,
         fontWeight: '600',
         lineHeight: 15,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     rightLine: {
         borderEndColor: theme.colors.surface.border,
@@ -42,6 +42,6 @@ export const HistoryProgressBoxCellStyles = StyleSheet.create(theme => ({
         fontWeight: '800',
         letterSpacing: -0.8,
         lineHeight: 30,
-        textAlign: 'left'
+        textAlign: 'start'
     }
 }));

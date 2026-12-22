@@ -26,6 +26,8 @@ export { CurrentRunService } from './current-run/service/current-run.service';
 export type { CurrentRunType } from './current-run/type/current-run.type';
 export type { TimelineEventType } from './current-run/type/timeline-event.type';
 export { gameStateToString } from './current-run/utils/game-state-to-string.util';
+export { getSudokuProgress } from './current-run/utils/get-sudoku-progress.util';
+export { isHintFreeRun } from './current-run/utils/is-hint-free-run.util';
 export { getTimelineCellTechniques } from './current-run/utils/get-timeline-cell-techniques.util';
 
 export { DifficultyStatsRepository } from './difficulty-stats/repository/difficulty-stats.repository';

@@ -82,6 +82,7 @@ describe('progressive hint levels', () => {
             assert.isAbove(patternState.patternCellKeys.size, 0);
             assert.deepEqual(patternState.patternCellKeys, new Set(script.patternCells.map(getCellKey)));
             assert.deepEqual(patternState.revealedCandidates.size, 0);
+            assert.isNotEmpty(patternState.patternValues);
             assert.isAbove(walkthroughState.revealedCandidates.size, 0);
             assert.deepEqual(walkthroughState.patternCellKeys, patternState.patternCellKeys);
             assert.deepEqual(buildStepScriptState(null, 0, HintLevelEnum.PATTERN).patternCellKeys.size, 0);

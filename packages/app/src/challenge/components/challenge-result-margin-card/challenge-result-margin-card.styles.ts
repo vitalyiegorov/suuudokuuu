@@ -15,13 +15,6 @@ export const ChallengeResultMarginCardStyles = StyleSheet.create({
         opacity: 0.35,
         width: '100%'
     },
-    header: {
-        alignItems: 'center',
-        flexDirection: 'row',
-        gap: 12,
-        justifyContent: 'space-between',
-        width: '100%'
-    },
     label: {
         fontFamily: 'Inter_700Bold',
         fontSize: 11,
@@ -29,7 +22,6 @@ export const ChallengeResultMarginCardStyles = StyleSheet.create({
         textTransform: 'uppercase'
     },
     textColumn: {
-        flex: 1,
         gap: 3
     },
     timeLabel: {

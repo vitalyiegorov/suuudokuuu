@@ -22,9 +22,9 @@ test('22 challenge over live game', async ({ suuudokuuu }) => {
         await game.openNewbieHistory(ctx);
         await core.expectId(ctx, 'CompletedGameTechniqueSummarySelectors.Root');
         await core.tapId(ctx, 'CompletedGameItemSelectors.ReplayButton');
-        await core.expectText(ctx, 'Move 0 / 1', core.WAIT_SLOW);
+        await core.expectText(ctx, 'Move 0/1', core.WAIT_SLOW);
         await core.tapId(ctx, 'ReplayControlsSelectors.NextButton');
-        await core.expectText(ctx, 'Move 1 / 1', core.WAIT_SLOW);
+        await core.expectText(ctx, 'Move 1/1', core.WAIT_SLOW);
     });
 
     await core.phase('back home', async () => {

@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-import { ImportCompactFrameHeightConstant } from '../constants/import-compact-frame-height.constant';
+import { ShortScreenHeightConstant } from '../../../../@generic/constants/short-screen-height.constant';
 import { ImportCompactPressHeightConstant } from '../constants/import-compact-press-height.constant';
 import { ImportRegularPressHeightConstant } from '../constants/import-regular-press-height.constant';
 
@@ -9,7 +9,7 @@ export const ImportCellPadStyles = StyleSheet.create((theme, rt) => ({
     button: {
         flexBasis: 0,
         flexGrow: 1,
-        height: rt.screen.height < ImportCompactFrameHeightConstant ? ImportCompactPressHeightConstant : ImportRegularPressHeightConstant,
+        height: rt.screen.height < ShortScreenHeightConstant ? ImportCompactPressHeightConstant : ImportRegularPressHeightConstant,
         paddingVertical: theme.spacing.xs,
         paddingHorizontal: theme.spacing.xs,
         justifyContent: 'center'
@@ -25,7 +25,7 @@ export const ImportCellPadStyles = StyleSheet.create((theme, rt) => ({
     },
     firstButton: { paddingStart: 0 },
     lastButton: { paddingEnd: 0 },
-    row: { flexDirection: 'row', width: '100%' },
+    row: { direction: 'ltr', flexDirection: 'row', width: '100%' },
     pressed: { opacity: 0.85 },
     pad: { width: '100%' },
     disabledPad: { opacity: 0.5 }

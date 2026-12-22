@@ -7,6 +7,7 @@ import { Text, View } from 'react-native';
 import { isNotEmptyString } from '@rnw-community/shared';
 
 import { ChromeScrollPage } from '../../../@generic/components/chrome-scroll-page/chrome-scroll-page';
+import { Header } from '../../../@generic/components/header/header';
 import { ScreenActionBar } from '../../../@generic/components/screen-action-bar/screen-action-bar';
 import { UkraineSupportCard } from '../../../@generic/components/ukraine-support-card/ukraine-support-card';
 import { HomeHrefConstant } from '../../../@generic/constants/home-href.constant';
@@ -78,7 +79,6 @@ export const ChallengeResultScreen = (props: Props) => {
     const badgeText = `${flavorText} · ${levelText} · ${mistakesText}`;
 
     const ukraineSupportContext = result === ChallengeResult.Lost ? 'loser' : 'winner';
-    const titleStyle = [styles.title, { color: theme.colors.text.primary }];
     const pillStyle = [styles.pill, { backgroundColor: theme.colors.ink }];
     const pillTextStyle = [styles.pillText, { color: theme.colors.inkText }];
 
@@ -90,9 +90,7 @@ export const ChallengeResultScreen = (props: Props) => {
             <View style={styles.content}>
                 <ChallengeResultMedallion result={result} />
 
-                <Text maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={titleStyle}>
-                    {title}
-                </Text>
+                <Header maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={styles.title} text={title} />
 
                 <View style={pillStyle}>
                     <Text

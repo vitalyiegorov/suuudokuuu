@@ -10,6 +10,7 @@ export { AppSettingsSection } from './components/app-settings-section/app-settin
 export { AppSurfaceCard } from './components/app-surface-card/app-surface-card';
 export { AppToggle } from './components/app-toggle/app-toggle';
 export { useAppLayout } from './hooks/use-app-layout.hook';
+export { FitText } from './components/fit-text/fit-text';
 export { appLayoutScreenIsWide } from './hooks/utils/app-layout-screen-is-wide.util';
 export { resolveUnistyleForAnimated } from './utils/resolve-unistyle-for-animated.util';
 export { ReduceMotionContext } from './context/reduce-motion.context';

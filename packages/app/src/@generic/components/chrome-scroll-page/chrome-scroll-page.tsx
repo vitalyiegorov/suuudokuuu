@@ -1,5 +1,6 @@
+import { ContentWidthConstant } from '@suuudokuuu/ui/theme';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { View, useWindowDimensions } from 'react-native';
 
 import { ScreenChromeScrollView } from '@rnw-community/react-native-screen-chrome';
 
@@ -8,7 +9,9 @@ import {
     AppScreenChromeLayoutConfig,
     AppScreenChromeTopFadeScrollAnimation
 } from '../../constants/screen-chrome-config.constant';
+import { ShortScreenHeightConstant } from '../../constants/short-screen-height.constant';
 import { ChromePage } from '../chrome-page/chrome-page';
+import { ScreenChromeWashAlphaContext } from '../screen-chrome-theme-provider/context/screen-chrome-wash-alpha.context';
 import { StickyFooterBand } from '../sticky-footer-band/sticky-footer-band';
 
 import { ChromeScrollPageStyles as styles } from './chrome-scroll-page.styles';
@@ -23,37 +26,47 @@ interface Props {
 }
 
 const ChromeScrollPageContentInsetTop = AppScreenChromeLayoutConfig.headerTopInset + 40;
+const ChromeScrollPageShortContentInsetTop = AppScreenChromeLayoutConfig.headerTopInset;
 const ChromeScrollPageFooterMinReserve = 96;
-const ChromeScrollPageFooterExtraReserve = 28;
+const ChromeScrollPageFooterExtraReserve = 16;
 
 export const ChromeScrollPage = ({ children, footer, testID }: Props) => {
+    const { height, width } = useWindowDimensions();
     const [footerHeight, setFooterHeight] = useState(0);
 
     const handleFooterLayout = (event: LayoutChangeEvent) => {
         setFooterHeight(event.nativeEvent.layout.height);
     };
 
-    const footerContentInset = Math.max(ChromeScrollPageFooterMinReserve, footerHeight + ChromeScrollPageFooterExtraReserve);
-    const footerEdgeFadeProps = { height: footerContentInset };
+    const isFooterInline = width > ContentWidthConstant.standard;
+    const stickyContentInset = Math.max(ChromeScrollPageFooterMinReserve, footerHeight + ChromeScrollPageFooterExtraReserve);
+    const footerEdgeFadeProps = { height: stickyContentInset };
     const topEdgeFadeProps = { height: AppScreenChromeConfig.topFadeHeight, scrollAnimation: AppScreenChromeTopFadeScrollAnimation };
-    const footerBand = (
+    const contentInsetTop = height < ShortScreenHeightConstant ? ChromeScrollPageShortContentInsetTop : ChromeScrollPageContentInsetTop;
+    const contentInsetBottom = isFooterInline ? 0 : stickyContentInset;
+    const chromeContentStyle = isFooterInline ? styles.inlineChromeContent : styles.chromeContent;
+    const scrollViewStyle = isFooterInline ? styles.inlineScrollView : styles.scrollView;
+    const footerBand = isFooterInline ? null : (
         <StickyFooterBand contentStyle={styles.footer} edgeFadeProps={footerEdgeFadeProps}>
             <View onLayout={handleFooterLayout}>{footer}</View>
         </StickyFooterBand>
     );
 
     return (
-        <ChromePage contentStyle={styles.chromeContent} footer={footerBand} testID={testID} topEdgeFadeProps={topEdgeFadeProps}>
-            <ScreenChromeScrollView
-                contentContainerStyle={styles.scrollContent}
-                contentInsetBottom={footerContentInset}
-                contentInsetMode="additive"
-                contentInsetTop={ChromeScrollPageContentInsetTop}
-                showsVerticalScrollIndicator={false}
-                style={styles.scrollView}
-            >
-                {children}
-            </ScreenChromeScrollView>
-        </ChromePage>
+        <ScreenChromeWashAlphaContext value={1}>
+            <ChromePage contentStyle={chromeContentStyle} footer={footerBand} testID={testID} topEdgeFadeProps={topEdgeFadeProps}>
+                <ScreenChromeScrollView
+                    contentContainerStyle={styles.scrollContent}
+                    contentInsetBottom={contentInsetBottom}
+                    contentInsetMode="additive"
+                    contentInsetTop={contentInsetTop}
+                    showsVerticalScrollIndicator={false}
+                    style={scrollViewStyle}
+                >
+                    {children}
+                </ScreenChromeScrollView>
+                {isFooterInline ? <View style={styles.inlineFooter}>{footer}</View> : null}
+            </ChromePage>
+        </ScreenChromeWashAlphaContext>
     );
 };

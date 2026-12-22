@@ -3,9 +3,7 @@ import { use } from 'react';
 import { View } from 'react-native';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util';
 import { ThemeContext } from '../../../theme/context/theme.context';
-import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant';
 import { DailyRecentSolveRow } from '../daily-recent-solve-row/daily-recent-solve-row';
 
 import { DailyRecentSolvesSelectors } from './daily-recent-solves.selectors';
@@ -23,7 +21,7 @@ export const DailyRecentSolves = ({ days }: Props) => {
     const eyebrowStyles = [styles.eyebrow, { color: theme.colors.text.hint }];
     const emptyStyles = [styles.empty, { color: theme.colors.text.hint }];
     const rows = days.map((day, index) => ({ day, hasTopDivider: index > 0 }));
-    const listStyles = [styles.list, { backgroundColor: applyColorAlpha(theme.colors.text.primary, DailyTintAlpha.surface) }];
+    const listStyles = [styles.list, { backgroundColor: theme.colors.surface.group }];
 
     return (
         <View style={styles.root} testID={DailyRecentSolvesSelectors.Root}>

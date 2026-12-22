@@ -1,6 +1,6 @@
 import { CompactMaxFontSizeMultiplierConstant, MetricMinimumFontScaleConstant } from '@suuudokuuu/ui/theme';
 import { use } from 'react';
-import { View } from 'react-native';
+import { View, useWindowDimensions } from 'react-native';
 
 import {
     CollapsibleHeader,
@@ -19,7 +19,7 @@ import { Header } from '../header/header';
 import { TabBarInsetContext } from '../main-tab-layout/context/tab-bar-inset.context';
 import { ScreenChromeThemeProvider } from '../screen-chrome-theme-provider/screen-chrome-theme-provider';
 
-import { CollapsibleChromePageStyles as styles } from './collapsible-chrome-page.styles';
+import { CollapsibleChromePageCapWidth, CollapsibleChromePageStyles as styles } from './collapsible-chrome-page.styles';
 
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
@@ -28,7 +28,6 @@ interface Props {
     readonly children: ReactNode;
     readonly contentContainerStyle?: StyleProp<ViewStyle>;
     readonly footer?: ReactNode;
-    readonly style?: StyleProp<ViewStyle>;
     readonly testID?: string;
     readonly title: string;
 }
@@ -37,16 +36,20 @@ const CollapsibleChromePageFooterContentInset = 96;
 const ScreenChromeContentInsetTop = AppScreenChromeConfig.headerHeight + 8;
 
 export const CollapsibleChromePage = (props: Props) => {
-    const { children, contentContainerStyle, footer, style, testID, title } = props;
+    const { children, contentContainerStyle, footer, testID, title } = props;
 
     const backdropRecompositeRef = useBackdropRecompositeRef();
     const tabBarInset = use(TabBarInsetContext);
+    const { width } = useWindowDimensions();
 
     const footerInset = isDefined(footer) ? CollapsibleChromePageFooterContentInset : 0;
     const contentInsetBottom = footerInset + tabBarInset;
     const isTabRoot = tabBarInset > 0;
     const backButton = isTabRoot ? null : <HeaderBackButton />;
-    const expandedTitleLayerStyles = [styles.expandedTitleLayer, isTabRoot && styles.tabRootExpandedTitleLayer];
+    const contentColumnStyle = { marginHorizontal: Math.max(0, (width - CollapsibleChromePageCapWidth) / 2) };
+    const expandedTitleLayerStyles = [styles.expandedTitleLayer, isTabRoot && styles.tabRootExpandedTitleLayer, contentColumnStyle];
+    const columnStyles = [styles.column, contentContainerStyle];
+    const persistentLayerStyles = [styles.persistentLayer, contentColumnStyle];
 
     return (
         <View ref={backdropRecompositeRef} style={styles.frame}>
@@ -54,15 +57,15 @@ export const CollapsibleChromePage = (props: Props) => {
                 <ScreenChromeFrame>
                     <View style={styles.content}>
                         <ScreenChromeScrollView
-                            contentContainerStyle={contentContainerStyle}
+                            contentContainerStyle={styles.scrollContent}
                             contentInsetBottom={contentInsetBottom}
                             contentInsetMode="additive"
                             contentInsetTop={ScreenChromeContentInsetTop}
                             showsVerticalScrollIndicator={false}
-                            style={style}
+                            style={styles.scrollView}
                             testID={testID}
                         >
-                            {children}
+                            <View style={columnStyles}>{children}</View>
                         </ScreenChromeScrollView>
                     </View>
 
@@ -71,7 +74,7 @@ export const CollapsibleChromePage = (props: Props) => {
                     <CollapsibleHeader
                         collapsedContentContainerStyle={styles.titleLayer}
                         expandedContentContainerStyle={expandedTitleLayerStyles}
-                        persistentContentContainerStyle={styles.persistentLayer}
+                        persistentContentContainerStyle={persistentLayerStyles}
                     >
                         <CollapsibleHeaderSlot>{backButton}</CollapsibleHeaderSlot>
                         <CollapsibleHeaderTitleSlot>

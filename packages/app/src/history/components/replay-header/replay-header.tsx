@@ -1,30 +1,35 @@
 import { useLingui } from '@lingui/react/macro';
 import { AppMetricStrip, AppMetricStripValueItem } from '@suuudokuuu/ui';
+import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
 import { router } from 'expo-router';
-import { Pressable } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
+import { Header } from '../../../@generic/components/header/header';
 import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook';
 import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util';
 import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util';
+import { getMistakesValueText } from '../../../@generic/utils/get-mistakes-value-text.util';
 import { getRatingExplainerHref } from '../../../@generic/utils/get-rating-explainer-href.util';
+import { ReplayShareAction } from '../replay-share-action/replay-share-action';
 
 import { ReplayHeaderSelectors } from './replay-header.selectors';
 import { ReplayHeaderStyles as styles } from './replay-header.styles';
 
-import type { CompletedGameType } from '@suuudokuuu/progress';
+import type { CompletedGameType, CurrentRunType } from '@suuudokuuu/progress';
+import type { ReactNode } from 'react';
 
 interface Props {
+    readonly children: ReactNode;
     readonly game: CompletedGameType;
+    readonly gameState: CurrentRunType;
 }
 
-const RelaxedMistakeLimit = 99;
-
-export const ReplayHeader = ({ game }: Props) => {
+export const ReplayHeader = ({ children, game, gameState }: Props) => {
     const { t } = useLingui();
     const elapsedTimeText = useTimerText(game.elapsedTime);
-    const mistakesValue = game.maxMistakes >= RelaxedMistakeLimit ? `${game.mistakes}/∞` : `${game.mistakes}/${game.maxMistakes}`;
+    const mistakesValue = getMistakesValueText(game.mistakes, game.maxMistakes);
     const hasRating = isPositiveNumber(game.rating);
     const levelText = getLevelRatingText(t(getDifficultyMessage(game.difficulty)), game.rating, game.isRatingCeiling);
 
@@ -32,48 +37,53 @@ export const ReplayHeader = ({ game }: Props) => {
         router.push(getRatingExplainerHref(game.rating, game.isRatingCeiling));
     };
 
-    const levelValueItem = (
-        <AppMetricStripValueItem
-            label={t`Level`}
-            labelStyle={styles.label}
-            style={styles.item}
+    const levelTitle = (
+        <Header
+            maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+            numberOfLines={1}
+            style={styles.level}
             testID={ReplayHeaderSelectors.Level}
-            value={levelText}
-            valueStyle={styles.value}
+            text={levelText}
         />
-    );
-    const levelItem = hasRating ? (
-        <Pressable accessibilityRole="button" onPress={handlePressLevel} style={styles.levelPressable}>
-            {levelValueItem}
-        </Pressable>
-    ) : (
-        levelValueItem
     );
 
     return (
-        <AppMetricStrip separatorStyle={styles.separator} style={styles.container}>
-            {levelItem}
-            <AppMetricStripValueItem
-                label={t`Score`}
-                labelStyle={styles.label}
-                style={styles.item}
-                value={String(game.score)}
-                valueStyle={styles.value}
-            />
-            <AppMetricStripValueItem
-                label={t`Mistakes`}
-                labelStyle={styles.label}
-                style={styles.item}
-                value={mistakesValue}
-                valueStyle={styles.value}
-            />
-            <AppMetricStripValueItem
-                label={t`Time`}
-                labelStyle={styles.label}
-                style={styles.item}
-                value={elapsedTimeText}
-                valueStyle={styles.value}
-            />
-        </AppMetricStrip>
+        <View style={styles.container}>
+            <View style={styles.titleRow}>
+                {children}
+                {hasRating ? (
+                    <Pressable accessibilityRole="button" onPress={handlePressLevel} style={styles.levelPressable}>
+                        {levelTitle}
+                    </Pressable>
+                ) : (
+                    levelTitle
+                )}
+                <ReplayShareAction gameState={gameState} />
+            </View>
+
+            <AppMetricStrip separatorStyle={styles.separator} style={styles.strip}>
+                <AppMetricStripValueItem
+                    label={t`Mistakes`}
+                    labelStyle={styles.label}
+                    style={styles.item}
+                    value={mistakesValue}
+                    valueStyle={styles.value}
+                />
+                <AppMetricStripValueItem
+                    label={t`Time`}
+                    labelStyle={styles.label}
+                    style={styles.item}
+                    value={elapsedTimeText}
+                    valueStyle={styles.value}
+                />
+                <AppMetricStripValueItem
+                    label={t`Score`}
+                    labelStyle={styles.label}
+                    style={styles.item}
+                    value={String(game.score)}
+                    valueStyle={styles.value}
+                />
+            </AppMetricStrip>
+        </View>
     );
 };

@@ -12,9 +12,9 @@ export const ChallengeRunTapeStyles = StyleSheet.create({
         justifyContent: 'space-between'
     },
     label: {
-        fontFamily: 'Inter_600SemiBold',
-        fontSize: 12.5,
-        letterSpacing: 0.9,
+        fontFamily: 'Inter_700Bold',
+        fontSize: 11,
+        letterSpacing: 1,
         textTransform: 'uppercase'
     }
 });

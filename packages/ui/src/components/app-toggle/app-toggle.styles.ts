@@ -6,9 +6,6 @@ export const AppToggleStyles = StyleSheet.create(theme => ({
     knob: {
         borderRadius: AppToggleKnobSize / 2,
         height: AppToggleKnobSize,
-        left: AppToggleKnobInset,
-        position: 'absolute',
-        top: AppToggleKnobInset,
         width: AppToggleKnobSize
     },
     pressable: {
@@ -20,11 +17,13 @@ export const AppToggleStyles = StyleSheet.create(theme => ({
         }
     },
     track: {
+        alignItems: 'center',
         borderCurve: 'continuous',
         borderRadius: AppToggleTrackHeight / 2,
-        direction: 'ltr',
+        flexDirection: 'row',
         height: AppToggleTrackHeight,
         overflow: 'hidden',
+        paddingHorizontal: AppToggleKnobInset,
         width: AppToggleTrackWidth
     },
     trackFill: {
