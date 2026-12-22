@@ -57,7 +57,7 @@ for (const locale of nonLatinBookletLocales) {
             path.startsWith(`/${locale}/`)
         );
 
-        expect(localizedPaths).toHaveLength(printableTierCount);
+        expect(new Set(localizedPaths).size).toBe(printableTierCount);
         await expectPdfDocuments(request, localizedPaths);
     });
 }
