@@ -14,7 +14,7 @@ A rule of a plugin only takes effect in an override that lists that plugin, so t
 | `typescript/prefer-enum-initializers`     | 37   | Several enums persist their numeric values                                                                      |
 | `unicorn/no-array-callback-reference`     | 291  | Misfires on Effect data-first calls                                                                             |
 | `unicorn/no-array-sort`                   | 77   | Hermes support for `toSorted` is not proven                                                                     |
-| `unicorn/no-array-reverse`                | 5    | Hermes support for `toReversed` is not proven                                                                   |
+| `unicorn/no-array-reverse`                | 5    | Every hit reverses a fresh copy, so nothing shared is mutated                                                   |
 | `unicorn/consistent-function-scoping`     | 25   | Style; moving closures out creates single-use module helpers                                                    |
 | `unicorn/prefer-number-coercion`          | 22   | `Number` parses differently from `parseInt`                                                                     |
 | `unicorn/prefer-set-has`                  | 17   | Style; small fixed arrays                                                                                       |
