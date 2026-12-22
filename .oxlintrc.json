@@ -1427,7 +1427,7 @@
             }
         },
         {
-            "files": ["**/test/**/*.test.ts", "**/test/**/*.spec.util.ts"],
+            "files": ["packages/generator/test/@generic/utils/field-to-grid.util.test.ts"],
             "rules": {
                 "oxc/erasing-op": "off"
             },
