@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.49.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.48.3...v2.49.0) (2026-12-22)
+
+### Features
+
+* **landing:** add Arabic and Ukrainian printable booklets ([#893](https://github.com/vitalyiegorov/suuudokuuu/issues/893)) ([1863b7a](https://github.com/vitalyiegorov/suuudokuuu/commit/1863b7ab48a4af46bcd6008be0faeebcc3c9c7d7))
+
+
 ## [2.48.3](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.48.2...v2.48.3) (2026-12-21)
 
 ### Bug Fixes
