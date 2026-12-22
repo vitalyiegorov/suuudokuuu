@@ -8,6 +8,7 @@ import { DEFAULT_LOCALE, SITE_ORIGIN, SUPPORTED_LOCALES } from '../src/seo/const
 
 const SERVICE_ACCOUNT_ENVIRONMENT_VARIABLE = 'GCP_SA_KEY';
 const CRUX_API_KEY_ENVIRONMENT_VARIABLE = 'CRUX_API_KEY';
+const BING_API_KEY_ENVIRONMENT_VARIABLE = 'BING_WEBMASTER_API_KEY';
 const STEP_SUMMARY_ENVIRONMENT_VARIABLE = 'GITHUB_STEP_SUMMARY';
 const OUTPUT_ENVIRONMENT_VARIABLE = 'GITHUB_OUTPUT';
 const REGRESSION_RATIO = 0.7;
@@ -19,6 +20,9 @@ const SEARCH_CONSOLE_SCOPE = 'https://www.googleapis.com/auth/webmasters.readonl
 const SEARCH_CONSOLE_API_ORIGIN = 'https://www.googleapis.com/webmasters/v3';
 const CRUX_NO_DATA_STATUS = 404;
 const CRUX_ENDPOINT = 'https://chromeuxreport.googleapis.com/v1/records:queryRecord';
+const BING_API_ORIGIN = 'https://ssl.bing.com/webmaster/api.svc/json';
+const BING_SITE_URL = 'https://suuudokuuu.com/';
+const BING_DATE_PATTERN = /^\/Date\((?<milliseconds>\d+)(?:[+-]\d{4})?\)\/$/u;
 
 const TOKEN_LIFETIME_SECONDS = 3600;
 const MILLISECONDS_PER_DAY = 86_400_000;
@@ -90,6 +94,21 @@ interface SearchConsoleReportInterface {
     sitemaps: SitemapStatusInterface[];
 }
 
+interface BingRowInterface {
+    readonly source: Record<string, unknown>;
+    readonly day: string;
+    readonly clicks: number;
+    readonly impressions: number;
+}
+
+interface BingReportInterface {
+    readonly current: Pick<SearchTotalsInterface, 'clicks' | 'impressions' | 'ctr'>;
+    readonly previous: Pick<SearchTotalsInterface, 'clicks' | 'impressions' | 'ctr'>;
+    readonly currentRange: DateRangeInterface;
+    readonly previousRange: DateRangeInterface;
+    readonly topQueries: SearchRowInterface[];
+}
+
 interface WebVitalInterface {
     metric: string;
     p75: number;
@@ -108,6 +127,7 @@ interface SeoReportInterface {
     origin: string;
     searchConsole: SearchConsoleReportInterface | null;
     coreWebVitals: CoreWebVitalsReportInterface | null;
+    readonly bing: BingReportInterface | string;
 }
 
 const log = (message: string): void => {
@@ -345,11 +365,12 @@ const aggregatePages = (rows: SearchRowInterface[], dimension: 'locale' | 'secti
         .sort((first, second) => second.impressions - first.impressions);
 };
 
-const collectSearchConsole = async (rawKey: string): Promise<SearchConsoleReportInterface> => {
+const collectSearchConsole = async (
+    rawKey: string,
+    currentRange: DateRangeInterface,
+    previousRange: DateRangeInterface
+): Promise<SearchConsoleReportInterface> => {
     const accessToken = await requestAccessToken(parseServiceAccount(rawKey));
-    const currentRange = buildDateRange(shiftDate(new Date(), -DATA_LAG_DAYS));
-    const previousRange = buildDateRange(shiftDate(new Date(currentRange.start), -1));
-
     const queries = await querySearchRows(accessToken, currentRange, 'query');
     const pages = await querySearchRows(accessToken, currentRange, 'page');
 
@@ -367,6 +388,98 @@ const collectSearchConsole = async (rawKey: string): Promise<SearchConsoleReport
         devices: await querySearchRows(accessToken, currentRange, 'device'),
         sitemaps: await querySitemaps(accessToken)
     };
+};
+
+const readRequiredNumber = (source: Record<string, unknown>, key: string): number => {
+    const value = source[key];
+
+    if (!isNumber(value)) {
+        throw new Error(`The Bing row is missing the "${key}" number field.`);
+    }
+
+    return value;
+};
+
+const toBingRow = (value: unknown): BingRowInterface => {
+    const source = readRecord(value, 'The Bing row');
+    const milliseconds = BING_DATE_PATTERN.exec(readRequiredString(source, 'Date', 'The Bing row'))?.groups?.['milliseconds'];
+
+    if (!isDefined(milliseconds)) {
+        throw new Error('The Bing row has an unknown date format.');
+    }
+
+    return {
+        source,
+        day: toIsoDay(new Date(Number(milliseconds))),
+        clicks: readRequiredNumber(source, 'Clicks'),
+        impressions: readRequiredNumber(source, 'Impressions')
+    };
+};
+
+const requestBingRows = async (apiKey: string, method: string): Promise<BingRowInterface[] | string> => {
+    const parameters = new URLSearchParams({ apikey: apiKey, siteUrl: BING_SITE_URL });
+    const response = await fetch(`${BING_API_ORIGIN}/${method}?${parameters.toString()}`);
+
+    if (!response.ok) {
+        return `unavailable (HTTP ${response.status})`;
+    }
+
+    const rows = readRecord(await readJsonResponse(response, `Bing ${method}`), `The Bing ${method} response`)['d'];
+
+    return Array.isArray(rows) ? rows.map(toBingRow) : 'unavailable (unexpected response)';
+};
+
+const isWithinRange = ({ day }: BingRowInterface, { start, end }: DateRangeInterface): boolean => day >= start && day <= end;
+
+const sumBingTotals = (rows: BingRowInterface[]): BingReportInterface['current'] => {
+    const clicks = rows.reduce((total, row) => total + row.clicks, 0);
+    const impressions = rows.reduce((total, row) => total + row.impressions, 0);
+
+    return { clicks, impressions, ctr: impressions === 0 ? 0 : clicks / impressions };
+};
+
+const aggregateBingQueries = (rows: BingRowInterface[]): SearchRowInterface[] =>
+    [...Map.groupBy(rows, row => readRequiredString(row.source, 'Query', 'The Bing row'))]
+        .map(([key, queryRows]) => {
+            const totals = sumBingTotals(queryRows);
+            const weightedPosition = queryRows.reduce(
+                (total, row) => total + readRequiredNumber(row.source, 'AvgImpressionPosition') * row.impressions,
+                0
+            );
+
+            return { key, ...totals, position: totals.impressions === 0 ? 0 : weightedPosition / totals.impressions };
+        })
+        .sort((first, second) => second.clicks - first.clicks || second.impressions - first.impressions)
+        .slice(0, TOP_ROW_LIMIT);
+
+const collectBing = async (
+    apiKey: string,
+    currentRange: DateRangeInterface,
+    previousRange: DateRangeInterface
+): Promise<BingReportInterface | string> => {
+    try {
+        const traffic = await requestBingRows(apiKey, 'GetRankAndTrafficStats');
+
+        if (isString(traffic)) {
+            return traffic;
+        }
+
+        const queries = await requestBingRows(apiKey, 'GetQueryStats');
+
+        if (isString(queries)) {
+            return queries;
+        }
+
+        return {
+            current: sumBingTotals(traffic.filter(row => isWithinRange(row, currentRange))),
+            previous: sumBingTotals(traffic.filter(row => isWithinRange(row, previousRange))),
+            currentRange,
+            previousRange,
+            topQueries: aggregateBingQueries(queries.filter(row => isWithinRange(row, currentRange)))
+        };
+    } catch {
+        return 'unavailable (request failed or unexpected response)';
+    }
 };
 
 const toWebVital = (metrics: Record<string, unknown>, key: string, label: string): WebVitalInterface => {
@@ -429,48 +542,37 @@ const formatChange = (current: number, previous: number, format: (value: number)
 const buildTable = (headers: string[], rows: string[][]): string =>
     [`| ${headers.join(' | ')} |`, `| ${headers.map(() => '---').join(' | ')} |`, ...rows.map(row => `| ${row.join(' | ')} |`)].join('\n');
 
+const buildComparisonTable = (rows: readonly (readonly [string, number, number, (value: number) => string])[]): string =>
+    buildTable(
+        ['Metric', 'Last 28 days', 'Prior 28 days', 'Change'],
+        rows.map(([label, current, previous, format]) => [
+            label,
+            format(current),
+            format(previous),
+            formatChange(current, previous, format)
+        ])
+    );
+
+const buildRowsTable = (label: string, rows: SearchRowInterface[]): string =>
+    buildTable(
+        [label, 'Clicks', 'Impressions', 'CTR', 'Position'],
+        rows.map(row => [
+            row.key,
+            formatCount(row.clicks),
+            formatCount(row.impressions),
+            formatPercent(row.ctr),
+            formatPosition(row.position)
+        ])
+    );
+
 const buildSearchConsoleMarkdown = (report: SearchConsoleReportInterface): string => {
     const { current, previous } = report;
-    const totalsTable = buildTable(
-        ['Metric', 'Last 28 days', 'Prior 28 days', 'Change'],
-        [
-            [
-                'Clicks',
-                formatCount(current.totals.clicks),
-                formatCount(previous.totals.clicks),
-                formatChange(current.totals.clicks, previous.totals.clicks, formatCount)
-            ],
-            [
-                'Impressions',
-                formatCount(current.totals.impressions),
-                formatCount(previous.totals.impressions),
-                formatChange(current.totals.impressions, previous.totals.impressions, formatCount)
-            ],
-            [
-                'CTR',
-                formatPercent(current.totals.ctr),
-                formatPercent(previous.totals.ctr),
-                formatChange(current.totals.ctr, previous.totals.ctr, formatPercent)
-            ],
-            [
-                'Average position',
-                formatPosition(current.totals.position),
-                formatPosition(previous.totals.position),
-                formatChange(current.totals.position, previous.totals.position, formatPosition)
-            ]
-        ]
-    );
-    const rowsTable = (label: string, rows: SearchRowInterface[]): string =>
-        buildTable(
-            [label, 'Clicks', 'Impressions', 'CTR', 'Position'],
-            rows.map(row => [
-                row.key,
-                formatCount(row.clicks),
-                formatCount(row.impressions),
-                formatPercent(row.ctr),
-                formatPosition(row.position)
-            ])
-        );
+    const totalsTable = buildComparisonTable([
+        ['Clicks', current.totals.clicks, previous.totals.clicks, formatCount],
+        ['Impressions', current.totals.impressions, previous.totals.impressions, formatCount],
+        ['CTR', current.totals.ctr, previous.totals.ctr, formatPercent],
+        ['Average position', current.totals.position, previous.totals.position, formatPosition]
+    ]);
     const sitemapTable = buildTable(
         ['Sitemap', 'Last downloaded', 'Submitted', 'Indexed', 'Errors', 'Warnings'],
         report.sitemaps.map(sitemap => [
@@ -488,21 +590,21 @@ const buildSearchConsoleMarkdown = (report: SearchConsoleReportInterface): strin
         `${current.range.start} → ${current.range.end} against ${previous.range.start} → ${previous.range.end}`,
         totalsTable,
         `### Top ${TOP_ROW_LIMIT} queries`,
-        rowsTable('Query', report.topQueries),
+        buildRowsTable('Query', report.topQueries),
         `### Top ${TOP_ROW_LIMIT} pages`,
-        rowsTable('Page', report.topPages),
+        buildRowsTable('Page', report.topPages),
         '### Striking distance queries',
-        rowsTable('Query', report.strikingDistanceQueries),
+        buildRowsTable('Query', report.strikingDistanceQueries),
         '### Low-CTR pages',
-        rowsTable('Page', report.lowCtrPages),
+        buildRowsTable('Page', report.lowCtrPages),
         '### By locale',
-        rowsTable('Locale', report.byLocale),
+        buildRowsTable('Locale', report.byLocale),
         '### By section',
-        rowsTable('Section', report.bySection),
+        buildRowsTable('Section', report.bySection),
         '### Countries',
-        rowsTable('Country', report.countries),
+        buildRowsTable('Country', report.countries),
         '### Devices',
-        rowsTable('Device', report.devices),
+        buildRowsTable('Device', report.devices),
         '### Sitemaps',
         sitemapTable
     ].join('\n\n');
@@ -523,10 +625,33 @@ const buildCoreWebVitalsMarkdown = (report: CoreWebVitalsReportInterface): strin
         )
     ].join('\n\n');
 
+const buildBingMarkdown = (report: BingReportInterface | string): string => {
+    const heading = `### Bing — ${BING_SITE_URL}`;
+
+    if (isString(report)) {
+        return `${heading}\n\n${report}`;
+    }
+
+    const { current, previous, currentRange, previousRange } = report;
+
+    return [
+        heading,
+        `${currentRange.start} → ${currentRange.end} against ${previousRange.start} → ${previousRange.end}`,
+        buildComparisonTable([
+            ['Clicks', current.clicks, previous.clicks, formatCount],
+            ['Impressions', current.impressions, previous.impressions, formatCount],
+            ['CTR', current.ctr, previous.ctr, formatPercent]
+        ]),
+        `### Top ${TOP_ROW_LIMIT} Bing queries`,
+        buildRowsTable('Query', report.topQueries)
+    ].join('\n\n');
+};
+
 const buildMarkdown = (report: SeoReportInterface, reportPath: string): string => {
     const sections = [
         `## SEO report — ${toIsoDay(new Date(report.generatedAt))}`,
         ...(isDefined(report.searchConsole) ? [buildSearchConsoleMarkdown(report.searchConsole)] : []),
+        buildBingMarkdown(report.bing),
         ...(isDefined(report.coreWebVitals) ? [buildCoreWebVitalsMarkdown(report.coreWebVitals)] : []),
         `Raw snapshot: \`${reportPath}\``
     ];
@@ -575,6 +700,7 @@ const writeReport = (report: SeoReportInterface): string => {
 const generateReport = async (): Promise<void> => {
     const serviceAccountKey = process.env[SERVICE_ACCOUNT_ENVIRONMENT_VARIABLE];
     const cruxApiKey = process.env[CRUX_API_KEY_ENVIRONMENT_VARIABLE];
+    const bingApiKey = process.env[BING_API_KEY_ENVIRONMENT_VARIABLE];
 
     if (!isNotEmptyString(serviceAccountKey)) {
         log(
@@ -588,17 +714,26 @@ const generateReport = async (): Promise<void> => {
         );
     }
 
-    if (!isNotEmptyString(serviceAccountKey) && !isNotEmptyString(cruxApiKey)) {
+    if (!isNotEmptyString(bingApiKey)) {
+        log(`${BING_API_KEY_ENVIRONMENT_VARIABLE} is not set, skipping the Bing section. See packages/landing/docs/indexing.md.`);
+    }
+
+    if (!isNotEmptyString(serviceAccountKey) && !isNotEmptyString(cruxApiKey) && !isNotEmptyString(bingApiKey)) {
         log('No report secrets are available, so nothing was written. This is expected for forks, contributors and local runs.');
 
         return;
     }
 
+    const currentRange = buildDateRange(shiftDate(new Date(), -DATA_LAG_DAYS));
+    const previousRange = buildDateRange(shiftDate(new Date(currentRange.start), -1));
     const report: SeoReportInterface = {
         generatedAt: new Date().toISOString(),
         origin: SITE_ORIGIN,
-        searchConsole: isNotEmptyString(serviceAccountKey) ? await collectSearchConsole(serviceAccountKey) : null,
-        coreWebVitals: isNotEmptyString(cruxApiKey) ? await collectCoreWebVitals(cruxApiKey) : null
+        searchConsole: isNotEmptyString(serviceAccountKey)
+            ? await collectSearchConsole(serviceAccountKey, currentRange, previousRange)
+            : null,
+        coreWebVitals: isNotEmptyString(cruxApiKey) ? await collectCoreWebVitals(cruxApiKey) : null,
+        bing: isNotEmptyString(bingApiKey) ? await collectBing(bingApiKey, currentRange, previousRange) : 'not configured'
     };
     const reportPath = writeReport(report);
 

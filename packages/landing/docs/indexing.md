@@ -177,6 +177,7 @@ Do not retry blindly. Recheck the key file, the host, the `keyLocation` and URL 
 1. Add the same site. Importing from Google Search Console carries the verification and the sitemap across in one step.
 2. Submit the same sitemap URL explicitly even after an import.
 3. Confirm IndexNow shows as connected under the IndexNow section once the key file is live and a submission has been accepted.
+4. The weekly SEO report reads `BING_WEBMASTER_API_KEY` (an Actions secret) to add Bing clicks, impressions and top queries; without it the Bing section says `not configured`.
 
 ### 7.3 Submission is an accelerator, not a substitute
 
