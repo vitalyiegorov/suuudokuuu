@@ -21,7 +21,7 @@ interface Props {
 export const DifficultyComplexitySlider = ({ difficulty, onChange }: Props) => {
     const { theme } = use(ThemeContext);
     const selectedDifficultyIndex = DifficultyComplexitySliderDifficulties.indexOf(difficulty);
-    const selectedIndex = selectedDifficultyIndex < 0 ? DifficultyComplexitySliderInitialIndex : selectedDifficultyIndex;
+    const selectedIndex = selectedDifficultyIndex === -1 ? DifficultyComplexitySliderInitialIndex : selectedDifficultyIndex;
     const selectedDifficulty = DifficultyComplexitySliderDifficulties[selectedIndex] ?? DifficultyEnum.Easy;
     const titleStyles = [styles.title, { color: theme.colors.text.primary }];
 

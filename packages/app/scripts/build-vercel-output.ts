@@ -7,7 +7,7 @@ import { z } from 'zod';
 
 import { getErrorMessage, isNotEmptyArray, isString } from '@rnw-community/shared';
 
-const scriptDirectory = dirname(fileURLToPath(import.meta.url));
+const scriptDirectory = import.meta.dirname;
 const appDirectory = dirname(scriptDirectory);
 const packagesDirectory = dirname(appDirectory);
 const webExportDirectory = join(appDirectory, 'dist');

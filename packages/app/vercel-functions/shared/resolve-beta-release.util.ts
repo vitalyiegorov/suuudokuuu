@@ -119,7 +119,7 @@ const resolveFirstValidCandidate = async (
     return { ...release, checksums };
 };
 
-export const resolveBetaRelease = async (dependencies: ResolveBetaReleaseDependencies = { fetch }): Promise<ResolveBetaReleaseResult> => {
+export const resolveBetaRelease = async (dependencies: ResolveBetaReleaseDependencies): Promise<ResolveBetaReleaseResult> => {
     const signal = AbortSignal.timeout(UpstreamRequestTimeoutMilliseconds);
     const requestResult = await requestGithubReleases(dependencies, signal);
     if (requestResult.status === 'failure') {

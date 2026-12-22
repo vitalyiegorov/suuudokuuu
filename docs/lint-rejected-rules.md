@@ -1,0 +1,87 @@
+# Lint rules not enabled
+
+`.oxlintrc.json` extends the `@effect/tsgo` `strict` preset and turns on `correctness`, `suspicious`, `pedantic` and `perf` as errors. `nursery`, `style` and `restriction` stay off as categories, with single rules picked from them.
+
+A rule of a plugin only takes effect in an override that lists that plugin, so the `off` entries live in overrides at the end of the file. To audit, set a rule to `error`, run `pnpm lint`, then fix the hits or record the rule here. Hit counts are from 2026-12-22 with Oxlint 1.98.0.
+
+## Off everywhere
+
+| Rule                                    | Hits | Why                                                                                                |
+| --------------------------------------- | ---- | -------------------------------------------------------------------------------------------------- |
+| `import/max-dependencies`               | 262  | Composition files import many modules by design                                                    |
+| `import/no-unassigned-import`           | 25   | CSS, polyfills and runtime setup are side-effect imports                                           |
+| `typescript/no-unsafe-enum-assignment`  | 104  | Route params and persisted values are enum strings; no safe autofix                                |
+| `typescript/prefer-enum-initializers`   | 37   | Several enums persist their numeric values                                                         |
+| `unicorn/no-array-callback-reference`   | 291  | Misfires on Effect data-first calls                                                                |
+| `unicorn/no-array-sort`                 | 77   | Hermes support for `toSorted` is not proven                                                        |
+| `unicorn/no-array-reverse`              | 5    | Hermes support for `toReversed` is not proven                                                      |
+| `unicorn/consistent-function-scoping`   | 25   | Style; moving closures out creates single-use module helpers                                       |
+| `unicorn/prefer-number-coercion`        | 22   | `Number` parses differently from `parseInt`                                                        |
+| `unicorn/prefer-set-has`                | 17   | Style; small fixed arrays                                                                          |
+| `unicorn/prefer-array-find`             | 15   | `find` widens the type to `T \| undefined`                                                         |
+| `unicorn/prefer-array-index-of`         | 3    | `indexOf(document.activeElement)` does not type-check                                              |
+| `unicorn/prefer-at`                     | 7    | `at` widens the type to `T \| undefined`                                                           |
+| `unicorn/prefer-code-point`             | 9    | `codePointAt` differs from `charCodeAt` in the codecs                                              |
+| `unicorn/prefer-top-level-await`        | 7    | Style; script entry points call `main()`                                                           |
+| `unicorn/no-new-array`                  | 7    | Style; preallocation by length                                                                     |
+| `unicorn/no-useless-switch-case`        | 6    | Conflicts with `typescript/switch-exhaustiveness-check`                                            |
+| `unicorn/no-useless-undefined`          | 4    | Tests and returns pass `undefined` on purpose                                                      |
+| `unicorn/no-useless-spread`             | 2    | Listeners are copied so one can unsubscribe while being notified                                   |
+| `unicorn/prefer-single-call`            | 5    | Style                                                                                              |
+| `unicorn/prefer-dom-node-dataset`       | 5    | Playwright specs read attributes by name                                                           |
+| `unicorn/prefer-query-selector`         | 2    | `getElementById` is exact                                                                          |
+| `oxc/no-map-spread`                     | 16   | Spread in `map` is the immutable form                                                              |
+| `react/todo`                            | 28   | Oxlint 1.98 React Compiler cannot lower Lingui tagged templates that the Babel macro removes first |
+| `react/no-array-index-key`              | 21   | Board cells are positional and never reorder                                                       |
+| `react/exhaustive-effect-dependencies`  | 6    | Following it changes when effects run                                                              |
+| `react/capitalized-calls`               | 6    | `Gesture.Tap()` style builders are not components                                                  |
+| `react/no-unstable-nested-components`   | 4    | Expo Router `tabBarIcon` is a render callback                                                      |
+| `react/no-react-children`               | 3    | The `Children` utilities are used on purpose                                                       |
+| `jsx-a11y/prefer-tag-over-role`         | 17   | Board markup uses ARIA grid roles; other tags change the DOM and styles                            |
+| `jsx-a11y/interactive-supports-focus`   | 2    | Grid containers use roving focus on cells                                                          |
+| `jsx-a11y/control-has-associated-label` | 2    | Read-only board cells                                                                              |
+| `vitest/no-conditional-in-test`         | 121  | Table and corpus tests branch on fixtures                                                          |
+| `vitest/require-to-throw-message`       | 20   | Messages are not part of the tested contract                                                       |
+| `eslint/no-redeclare`                   | 1    | A const and an interface share one name; the type checker covers redeclaration                     |
+
+Rules already off before this audit keep their entry in `.oxlintrc.json`.
+
+## Off in one place
+
+| Rule                                  | Where                               | Hits | Why                                                                                                                                                  |
+| ------------------------------------- | ----------------------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `unicorn/prefer-response-static-json` | everywhere but `packages/landing`   | 0    | React Native's `Response` has no static `json`, so the rewrite crashes at runtime                                                                    |
+| `oxc/erasing-op`                      | tests                               | 2    | `0 * GRID_SIZE + 3` documents the row and column                                                                                                     |
+| `unicorn/prefer-structured-clone`     | tests                               | 1    | A JSON round trip asserts that the value serializes                                                                                                  |
+| `max-lines-per-function`              | `**/*.{js,mjs,cjs}`                 | 3    | Expo config and corpus build scripts                                                                                                                 |
+| `no-underscore-dangle`                | `**/*.{js,mjs,cjs}`                 | 1    | Expo registry global in a Metro shim                                                                                                                 |
+| `id-length`                           | `font-size-multipliers.constant.ts` | 2    | `s` and `m` are persisted setting values                                                                                                             |
+| `max-statements`                      | the files below                     | 21   | Oxlint 1.98 applies `ignoreTopLevelFunctions` only to a file with one top-level function, as ESLint does; splitting these functions is separate work |
+
+`max-statements` is off in:
+
+- `packages/app/src/game/utils/game-get-step-narration.util.ts`
+- `packages/app/src/game/utils/game-get-subset-narration.util.ts`
+- `packages/app/src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx`
+- `packages/app/src/screens/components/home-screen/home.screen.tsx`
+- `packages/app/src/screens/components/import-screen/import-status/import-status.tsx`
+- `packages/encoder/src/@generic/utils/timeline-event-stream-codec.util.ts`
+- `packages/encoder/src/puzzle-text-parser/utils/parse-puzzle-text.util.ts`
+- `packages/field-core/src/step-script/utils/build-step-script-state.util.ts`
+- `packages/grid-vision/src/utils/extract-cell-glyph.util.ts`
+- `packages/grid-vision/src/utils/find-grid-board.util.ts`
+- `packages/grid-vision/src/utils/label-components.util.ts`
+- `packages/grid-vision/src/utils/read-cell-ink.util.ts`
+- `packages/grid-vision/src/utils/recognize-grid.util.ts`
+- `packages/grid-vision/src/utils/strip-crossing-strokes.util.ts`
+- `packages/landing/src/learn/components/hint-demo-live-board/hint-demo-live-board.tsx`
+- `packages/landing/src/solver/components/solver-entry-panel/solver-entry-panel.tsx`
+- `packages/landing/src/solver/utils/solve-puzzle.util.ts`
+- `packages/mcp/src/tools/next-hint.ts`
+- `packages/mcp/src/widget/components/hint-panel/hint-panel.tsx`
+- `packages/mcp/src/widget/components/sudoku-game/sudoku-game.tsx`
+- `packages/mcp/src/widget/utils/get-hint-lesson.util.ts`
+
+## Warnings
+
+`typescript/no-deprecated` stays a warning (33 hits) until the separate deprecation migration, so `pnpm lint` does not pass `--deny-warnings`.

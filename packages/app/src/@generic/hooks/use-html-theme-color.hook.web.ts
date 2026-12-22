@@ -10,7 +10,7 @@ const getThemeColorMeta = () => {
         const meta = document.createElement('meta');
         meta.name = 'theme-color';
         meta.content = '';
-        document.head.appendChild(meta);
+        document.head.append(meta);
 
         return meta;
     }
