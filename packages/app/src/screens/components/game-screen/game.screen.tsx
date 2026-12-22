@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react/macro';
 import { useAppLayout } from '@suuudokuuu/ui';
 import { ImpactFeedbackStyle } from 'expo-haptics';
 import { useRouter } from 'expo-router';
-import { use, useEffect, useRef, useState } from 'react';
+import { use, useRef, useState } from 'react';
 import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 
 import { emptyFn, isDefined, isNotEmptyString, isPositiveNumber } from '@rnw-community/shared';
@@ -29,7 +29,6 @@ import { gameToggleCellCandidate } from '../../../game/utils/game-toggle-cell-ca
 import { runCurrentRunCommand } from '../../../game/utils/run-current-run-command.util';
 import { useSettings } from '../../../settings/query/use-settings.query';
 import { ThemeContext } from '../../../theme/context/theme.context';
-import { gameScreenSetSharingAvailable } from '../../utils/game-screen-set-sharing-available.util';
 
 import { GameActions } from './game-actions/game-actions';
 import { GameInputTools } from './game-input-tools/game-input-tools';
@@ -70,14 +69,11 @@ export const GameScreen = () => {
     const availableValuesRefs = useRef<Record<number, AvailableValuesItemRef | null>>({});
     const fieldRef = useRef<FieldRef>(null);
 
-    const [hasSharing, setHasSharing] = useState(false);
     const [controlsTop, setControlsTop] = useState(0);
     const [gameRowHeight, setGameRowHeight] = useState(0);
 
     const { selectedCell } = snapshot;
     const maxMistakesReached = mistakes >= maxMistakes;
-
-    useEffect(() => void gameScreenSetSharingAvailable(setHasSharing), []);
 
     const handleShare = useShareGame();
     const handleOpenSettings = () => {
@@ -166,7 +162,7 @@ export const GameScreen = () => {
             score={score}
         />
     );
-    const shareAction = { ...(hasSharing && !isChallengeRun && { onShare: handleShare }) };
+    const shareAction = { ...(!isChallengeRun && { onShare: handleShare }) };
     const pauseAction = { ...(!isChallengeRun && { onPause: handlePause }) };
     const compactGameActions = (
         <GameActions actionIconColor={gameActionsIconColor} onExit={handleExit} onOpenSettings={handleOpenSettings} {...pauseAction} />
