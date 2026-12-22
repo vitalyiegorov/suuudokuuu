@@ -24,7 +24,7 @@ import type { TranslatedPageGroupInterface } from '../../interfaces/translated-p
 const TRANSLATED_PAGES = PAGE_METADATA_REGISTRY.filter(({ translations }) => isDefined(translations));
 
 const hasSameLocales = (firstPage: PageMetadataInterface, secondPage: PageMetadataInterface): boolean =>
-    getPageLocales(firstPage).join() === getPageLocales(secondPage).join();
+    getPageLocales(firstPage).join(',') === getPageLocales(secondPage).join(',');
 
 const TRANSLATED_PAGE_GROUPS: readonly TranslatedPageGroupInterface[] = TRANSLATED_PAGES.filter(
     (pageMetadata, index) => TRANSLATED_PAGES.findIndex(otherPage => hasSameLocales(otherPage, pageMetadata)) === index

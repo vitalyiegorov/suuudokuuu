@@ -51,9 +51,7 @@ export class HypothesisPathTracer {
         const isNeededByOrder = new Uint8Array(this.placements.placedCellIndexes.length);
         const pendingOrders = [0, ...causes];
 
-        for (let pendingIndex = 0; pendingIndex < pendingOrders.length; pendingIndex += 1) {
-            const order = pendingOrders[pendingIndex];
-
+        for (const order of pendingOrders) {
             if (isNeededByOrder[order] === 0) {
                 isNeededByOrder[order] = 1;
                 pendingOrders.push(...this.getPlacementCauses(order));

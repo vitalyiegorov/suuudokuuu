@@ -57,7 +57,7 @@ export const gameGetSubsetNarration = (
     hintLevel = HintLevelEnum.WALKTHROUGH
 ): MessageDescriptor | null => {
     const revealIndex = steps.slice(0, stepIndex + 1).findLastIndex(isRevealStep);
-    const revealStep = revealIndex < 0 ? null : steps.at(revealIndex);
+    const revealStep = revealIndex === -1 ? null : steps.at(revealIndex);
     const step = steps.at(stepIndex);
     const region = getDeductionRegion(steps, revealIndex);
     const family = isDefined(revealStep) ? techniqueNarrationFamilyConstant[revealStep.narration.technique] : null;

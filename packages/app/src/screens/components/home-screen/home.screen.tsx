@@ -94,7 +94,7 @@ export const HomeScreen = () => {
     const selectedMistakesOption = mistakeOptions.find(option => option.maxMistakes === maxMistakes) ?? standardMistakesOption;
     const selectedDifficultyIndexFromSettings = DifficultyComplexitySliderDifficulties.indexOf(difficulty);
     const selectedDifficultyIndex =
-        selectedDifficultyIndexFromSettings < 0 ? DifficultyComplexitySliderInitialIndex : selectedDifficultyIndexFromSettings;
+        selectedDifficultyIndexFromSettings === -1 ? DifficultyComplexitySliderInitialIndex : selectedDifficultyIndexFromSettings;
     const selectedDifficulty = DifficultyComplexitySliderDifficulties[selectedDifficultyIndex] ?? difficulty;
     const selectedDifficultyLabel = t(getDifficultyMessage(difficulty));
     const selectedDifficultyDescription = t(homeScreenGetDifficultyDescription(selectedDifficulty));

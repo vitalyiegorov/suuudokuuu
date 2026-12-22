@@ -10,7 +10,8 @@ minimumReleaseAgeExclude:
     - '@effect/tsgo-*'
 
 patchedDependencies:
-    '@effect/sql-sqlite-wasm@4.1.2': patches/@effect__sql-sqlite-wasm@4.1.2.patch
+    # ScopedRef.fromAcquire is uninterruptible, so opening the SQLite worker could not be cancelled. Drop once upstream wraps it.
+    '@effect/sql-sqlite-wasm@4.2.1': patches/@effect__sql-sqlite-wasm@4.2.1.patch
 
 allowBuilds:
     esbuild: false

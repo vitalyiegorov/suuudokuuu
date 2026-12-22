@@ -1,14 +1,13 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
 
 import { getErrorMessage, isNotEmptyString } from '@rnw-community/shared';
 
-const scriptDirectory = dirname(fileURLToPath(import.meta.url));
+const scriptDirectory = import.meta.dirname;
 const appDirectory = dirname(scriptDirectory);
 const repositoryRootDirectory = dirname(dirname(appDirectory));
 
@@ -109,7 +108,7 @@ function getPreviousTag(latestTag: string): string | undefined {
         .split('\n')
         .filter(tag => tag.length > 0);
     const latestTagIndex = sortedTags.indexOf(latestTag);
-    const hasPreviousTag = latestTagIndex >= 0 && latestTagIndex + 1 < sortedTags.length;
+    const hasPreviousTag = latestTagIndex !== -1 && latestTagIndex + 1 < sortedTags.length;
 
     return hasPreviousTag ? sortedTags[latestTagIndex + 1] : undefined;
 }

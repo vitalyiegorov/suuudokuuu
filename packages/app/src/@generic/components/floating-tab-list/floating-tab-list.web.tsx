@@ -42,8 +42,12 @@ const handleKeyDown = (event: KeyDownEvent) => {
     }
 
     const tabs = Array.from(currentTarget.querySelectorAll<HTMLElement>('[role="tab"]'));
-    const isRightToLeft = window.getComputedStyle(currentTarget).direction === 'rtl';
-    const nextTabIndex = getNextTabIndex(key, tabs.indexOf(target), tabs.length, isRightToLeft);
+    const nextTabIndex = getNextTabIndex(
+        key,
+        tabs.indexOf(target),
+        tabs.length,
+        window.getComputedStyle(currentTarget).direction === 'rtl'
+    );
 
     if (nextTabIndex !== null) {
         event.preventDefault();

@@ -1,13 +1,12 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import { z } from 'zod';
 
 import { getErrorMessage } from '@rnw-community/shared';
 
-const scriptDirectory = dirname(fileURLToPath(import.meta.url));
+const scriptDirectory = import.meta.dirname;
 const appDirectory = dirname(scriptDirectory);
 const easConfigurationFile = join(appDirectory, 'eas.json');
 

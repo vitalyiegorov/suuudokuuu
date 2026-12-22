@@ -1,6 +1,6 @@
 {
     "name": "@suuudokuuu/grid-vision",
-    "version": "2.44.11",
+    "version": "2.49.1",
     "private": true,
     "files": [
         "dist/**/*"
@@ -18,23 +18,23 @@
     },
     "scripts": {
         "build": "pnpm build:esm && find ./dist -name '*.tsbuildinfo' -delete",
-        "build:esm": "tsrs --pretty -p tsconfig.build-esm.json",
+        "build:esm": "effect-tsgo tsrs --pretty -p tsconfig.build-esm.json",
         "capture:fixtures": "tsx scripts/capture-app-fixtures.ts",
         "render:fixtures": "tsx scripts/render-synthetic-fixtures.ts",
         "test": "vitest run",
         "test:coverage": "vitest run --coverage",
         "train": "tsx scripts/train-digit-classifier.ts",
-        "ts": "tsrs -p . && tsrs -p tsconfig.test.json"
+        "ts": "effect-tsgo tsrs -p . && effect-tsgo tsrs -p tsconfig.test.json"
     },
     "devDependencies": {
         "@expo-google-fonts/inter": "0.4.2",
         "@napi-rs/canvas": "1.1.0",
-        "@playwright/test": "1.64.1",
+        "@playwright/test": "1.66.1",
         "@suuudokuuu/test-kit": "workspace:*",
-        "@vitest/coverage-v8": "5.1.0",
+        "@vitest/coverage-v8": "5.1.2",
         "jpeg-js": "0.4.4",
-        "tsx": "4.23.15",
-        "vite": "8.3.6",
-        "vitest": "5.1.0"
+        "tsx": "4.23.16",
+        "vite": "8.4.4",
+        "vitest": "5.1.2"
     }
 }

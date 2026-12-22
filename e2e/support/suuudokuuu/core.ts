@@ -104,7 +104,7 @@ export async function seconds(ctx: Ctx, testId: string): Promise<number> {
     const value = Number(minutes) * 60 + Number(rest);
 
     if (!Number.isFinite(value)) {
-        throw new Error(`${testId} does not read as mm:ss`);
+        throw new TypeError(`${testId} does not read as mm:ss`);
     }
 
     return value;

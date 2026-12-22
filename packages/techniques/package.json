@@ -1,6 +1,6 @@
 {
     "name": "@suuudokuuu/techniques",
-    "version": "2.45.0",
+    "version": "2.49.1",
     "private": true,
     "files": [
         "dist/**/*"
@@ -21,11 +21,11 @@
         "bench:profile": "node --cpu-prof --cpu-prof-dir=.bench-profiles scripts/benchmark.mjs",
         "bench:summary": "node scripts/profile-summary.mjs",
         "build": "pnpm build:esm && pnpm build:cjs && find ./dist -name '*.tsbuildinfo' -delete",
-        "build:cjs": "tsrs --pretty -p tsconfig.build-cjs.json",
-        "build:esm": "tsrs --pretty -p tsconfig.build-esm.json",
+        "build:cjs": "effect-tsgo tsrs --pretty -p tsconfig.build-cjs.json",
+        "build:esm": "effect-tsgo tsrs --pretty -p tsconfig.build-esm.json",
         "test": "vitest run",
         "test:coverage": "vitest run --coverage",
-        "ts": "tsrs -p . && tsrs -p tsconfig.test.json"
+        "ts": "effect-tsgo tsrs -p . && effect-tsgo tsrs -p tsconfig.test.json"
     },
     "dependencies": {
         "@rnw-community/shared": "2.29.0",
@@ -33,8 +33,8 @@
     },
     "devDependencies": {
         "@suuudokuuu/test-kit": "workspace:*",
-        "@vitest/coverage-v8": "5.1.0",
-        "vite": "8.3.6",
-        "vitest": "5.1.0"
+        "@vitest/coverage-v8": "5.1.2",
+        "vite": "8.4.4",
+        "vitest": "5.1.2"
     }
 }
