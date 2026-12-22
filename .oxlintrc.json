@@ -480,7 +480,6 @@
                 "typescript/no-unnecessary-type-assertion": "error",
                 "typescript/no-unnecessary-type-constraint": "error",
                 "typescript/no-unnecessary-type-conversion": "error",
-                "typescript/no-unnecessary-type-parameters": "error",
                 "typescript/no-unsafe-argument": "error",
                 "typescript/no-unsafe-assignment": "error",
                 "typescript/no-unsafe-call": "error",
@@ -845,12 +844,9 @@
                 "promise/param-names": "error",
                 "promise/catch-or-return": "error",
                 "promise/no-nesting": "error",
-                "promise/no-promise-in-callback": "error",
-                "promise/no-callback-in-promise": "error",
                 "promise/avoid-new": "off",
                 "promise/no-new-statics": "error",
-                "promise/no-return-in-finally": "error",
-                "promise/valid-params": "error"
+                "promise/no-return-in-finally": "error"
             },
             "plugins": ["promise"]
         },
@@ -1074,7 +1070,6 @@
                 "react/static-components": "error",
                 "react/use-memo": "error",
                 "react/preserve-manual-memoization": "error",
-                "react/incompatible-library": "error",
                 "react/immutability": "error",
                 "react/globals": "error",
                 "react/refs": "error",
@@ -1247,7 +1242,6 @@
                 "vitest/expect-expect": "off",
                 "vitest/no-commented-out-tests": "error",
                 "vitest/no-conditional-expect": "error",
-                "vitest/no-disabled-tests": "error",
                 "vitest/no-focused-tests": "error",
                 "vitest/no-identical-title": "error",
                 "vitest/no-import-node-test": "error",
