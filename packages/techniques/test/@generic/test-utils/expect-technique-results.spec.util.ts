@@ -74,10 +74,8 @@ const validateResult = (context: CandidateContext, result: TechniqueResultInterf
 
     validateUniqueEliminations(eliminations);
 
-    if (result.kind === 'placement' || result.kind === 'guess') {
-        if (eliminations.length !== 0) {
-            throw new Error(`${result.kind} results cannot report eliminations`);
-        }
+    if ((result.kind === 'placement' || result.kind === 'guess') && eliminations.length > 0) {
+        throw new Error(`${result.kind} results cannot report eliminations`);
     }
 
     if (result.kind === 'elimination') {

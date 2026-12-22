@@ -5,7 +5,7 @@
     "scripts": {
         "seed:check": "tsx --conditions=import scripts/seed-database-fixtures.ts --check",
         "seed:fixtures": "tsx --conditions=import scripts/seed-database-fixtures.ts",
-        "ts": "tsrs -p scripts"
+        "ts": "effect-tsgo tsrs -p scripts"
     },
     "dependencies": {
         "@rnw-community/shared": "2.29.0",
@@ -14,9 +14,9 @@
         "@suuudokuuu/progress": "workspace:*",
         "@suuudokuuu/techniques": "workspace:*",
         "@suuudokuuu/test-kit": "workspace:*",
-        "effect": "4.1.2"
+        "effect": "4.2.1"
     },
     "devDependencies": {
-        "tsx": "4.23.15"
+        "tsx": "4.23.16"
     }
 }

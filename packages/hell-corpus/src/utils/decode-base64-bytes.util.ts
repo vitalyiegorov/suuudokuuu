@@ -19,7 +19,7 @@ export const decodeBase64Bytes = (base64: string): Uint8Array => {
         const third = BASE64_ALPHABET.indexOf(base64.charAt(charOffset + 2));
         const fourth = BASE64_ALPHABET.indexOf(base64.charAt(charOffset + 3));
 
-        if (first < 0 || second < 0 || third < 0 || fourth < 0) {
+        if (first === -1 || second === -1 || third === -1 || fourth === -1) {
             throw new Error('Invalid corpus base64 character');
         }
 
