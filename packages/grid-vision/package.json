@@ -1,6 +1,6 @@
 {
     "name": "@suuudokuuu/grid-vision",
-    "version": "2.44.11",
+    "version": "2.49.1",
     "private": true,
     "files": [
         "dist/**/*"

@@ -1,6 +1,6 @@
 {
     "name": "@suuudokuuu/progress",
-    "version": "2.46.0",
+    "version": "2.49.1",
     "private": true,
     "files": [
         "dist/**/*"
