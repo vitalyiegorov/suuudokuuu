@@ -139,7 +139,7 @@ jobs:
             - name: Install e2e suite dependencies
               run: npm ci --prefix e2e --no-audit --no-fund
 
-            - uses: rnw-community/mobile-ci/actions/e2e-simlock-install@8f7ddfa8f1e53b59118844ebd264c08cc2c84c2f # v5.0.0
+            - uses: rnw-community/mobile-ci/actions/e2e-simlock-install@2585be596fc9d83dd249453881e0c2a3340ec3b4 # v5.0.1
               with:
                   e2e-dir: e2e
 
@@ -314,7 +314,7 @@ jobs:
         permissions:
             contents: write
             pull-requests: write
-        uses: rnw-community/mobile-ci/.github/workflows/expo-ota-preview.yml@8f7ddfa8f1e53b59118844ebd264c08cc2c84c2f # v5.0.0
+        uses: rnw-community/mobile-ci/.github/workflows/expo-ota-preview.yml@2585be596fc9d83dd249453881e0c2a3340ec3b4 # v5.0.1
         with:
             app-dir: packages/app
             scheme: suuudokuuu

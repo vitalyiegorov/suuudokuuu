@@ -82,7 +82,7 @@ jobs:
 
             - name: Resolve the runtime versions
               id: runtime
-              uses: rnw-community/mobile-ci/actions/ota-runtime-version@8f7ddfa8f1e53b59118844ebd264c08cc2c84c2f # v5.0.0
+              uses: rnw-community/mobile-ci/actions/ota-runtime-version@2585be596fc9d83dd249453881e0c2a3340ec3b4 # v5.0.1
               with:
                   app-dir: packages/app
                   eas-profile: production
@@ -127,7 +127,7 @@ jobs:
 
             - name: Publish the EAS update
               if: ${{ !inputs.dry_run }}
-              uses: rnw-community/mobile-ci/actions/eas-update@8f7ddfa8f1e53b59118844ebd264c08cc2c84c2f # v5.0.0
+              uses: rnw-community/mobile-ci/actions/eas-update@2585be596fc9d83dd249453881e0c2a3340ec3b4 # v5.0.1
               with:
                   app-dir: packages/app
                   channel: production
