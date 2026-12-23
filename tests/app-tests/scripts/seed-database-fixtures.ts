@@ -213,7 +213,7 @@ const checkFixtures = Effect.gen(function* () {
     );
 
     return yield* isNotEmptyArray(staleFixtures)
-        ? Effect.die(`Stale seed fixtures: ${staleFixtures.join(', ')}. Regenerate them with pnpm --filter ./tests/app-tests seed:fixtures`)
+        ? Effect.die(`Stale seed fixtures: ${staleFixtures.join(', ')}. Regenerate them with bun run --cwd tests/app-tests seed:fixtures`)
         : Effect.void;
 });
 

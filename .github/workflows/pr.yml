@@ -14,6 +14,9 @@ on:
     pull_request:
         types: [opened, synchronize, reopened, ready_for_review]
 
+permissions:
+    contents: read
+
 jobs:
     changes:
         name: Detect mobile changes
@@ -100,34 +103,43 @@ jobs:
                       !/packages/app/fastlane/creative-assets
                   sparse-checkout-cone-mode: false
 
-            - name: Setup pnpm
-              uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+            - name: Setup Bun
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+              with:
+                  bun-version-file: package.json
+                  no-cache: true
+
+            - name: Restore Bun's install cache
+              uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+              with:
+                  path: ~/.bun/install/cache
+                  key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+                  restore-keys: bun-${{ runner.os }}-
 
             - name: Setup Node
               uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
               with:
                   node-version-file: .nvmrc
-                  cache: pnpm
 
             - name: Install dependencies
-              run: pnpm install --frozen-lockfile
+              run: bun install --frozen-lockfile
 
             - name: E2E seed fixtures are current
-              run: pnpm --filter @suuudokuuu/app-tests seed:check
+              run: bun run --cwd tests/app-tests seed:check
 
             - name: Lingui catalogs are up to date
-              run: pnpm i18n:check
+              run: bun run i18n:check
 
             - name: Formatting checks
-              run: pnpm format:check
+              run: bun run format:check
 
             - name: Typescript checks
-              run: pnpm ts
+              run: bun run ts
 
             - name: Install e2e suite dependencies
               run: npm ci --prefix e2e --no-audit --no-fund
 
-            - uses: rnw-community/mobile-ci/actions/e2e-simlock-install@d5fdd5f7dc5e4cb6b352f310a2fa494638a9795f # v4.16.0
+            - uses: rnw-community/mobile-ci/actions/e2e-simlock-install@8f7ddfa8f1e53b59118844ebd264c08cc2c84c2f # v5.0.0
               with:
                   e2e-dir: e2e
 
@@ -135,18 +147,18 @@ jobs:
               run: npm run ts --prefix e2e
 
             - name: Lint checks
-              run: pnpm lint
+              run: bun run lint
 
             - name: Deadcode detection
               env:
                   KNIP_DISABLE_RAW_TRANSFER: '1'
-              run: pnpm deadcode
+              run: bun run deadcode
 
             - name: Copy/Paste detection
-              run: pnpm cpd
+              run: bun run cpd
 
             - name: Unit tests
-              run: pnpm test:coverage --concurrency=1
+              run: bun run test:coverage --concurrency=1
 
             - name: Landing tier reports match the sample
               env:
@@ -154,7 +166,7 @@ jobs:
               run: |
                   git fetch --no-tags --depth=1 origin "$BASE_SHA"
                   if ! git diff --quiet "$BASE_SHA" "$GITHUB_SHA" -- packages/rating packages/techniques packages/puzzle-forge packages/landing/src/rating; then
-                    pnpm --filter @suuudokuuu/landing check:tier-reports
+                    bun run --cwd packages/landing check:tier-reports
                   fi
 
             - name: Upload coverage reports to Codecov
@@ -204,7 +216,6 @@ jobs:
         env:
             VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
             VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-            VERCEL_CLI_VERSION: '64.2.0'
         steps:
             - name: Checkout repository
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -218,33 +229,42 @@ jobs:
                       !/packages/app/fastlane/creative-assets
                   sparse-checkout-cone-mode: false
 
-            - name: Setup pnpm
-              uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+            - name: Setup Bun
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+              with:
+                  bun-version-file: package.json
+                  no-cache: true
+
+            - name: Restore Bun's install cache
+              uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+              with:
+                  path: ~/.bun/install/cache
+                  key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+                  restore-keys: bun-${{ runner.os }}-
 
             - name: Setup Node
               uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
               with:
                   node-version-file: .nvmrc
-                  cache: pnpm
 
             - name: Install dependencies
-              run: pnpm install --frozen-lockfile
+              run: bun install --frozen-lockfile
 
             - name: Build expo web
-              run: pnpm turbo run export:web --filter=@suuudokuuu/app
+              run: bunx --no-install turbo run export:web --filter=@suuudokuuu/app
 
             - name: Build landing export
-              run: pnpm turbo run build --filter=@suuudokuuu/landing
+              run: bunx --no-install turbo run build --filter=@suuudokuuu/landing
 
             - name: Pull Vercel project settings
               working-directory: packages/app
               env:
                   VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-              run: pnpm dlx "vercel@${VERCEL_CLI_VERSION}" pull --yes --environment=preview --token="$VERCEL_TOKEN"
+              run: bunx --no-install vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
 
             - name: Build Vercel output
               working-directory: packages/app
-              run: pnpm build:vercel
+              run: bun run build:vercel
 
             - name: Deploy Vercel preview
               id: deploy
@@ -254,7 +274,7 @@ jobs:
                   VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
               run: |
                   set -euo pipefail
-                  preview_url=$(pnpm dlx "vercel@${VERCEL_CLI_VERSION}" deploy --prebuilt --token="$VERCEL_TOKEN" 2>vercel-deploy.log | tail -n1)
+                  preview_url=$(bunx --no-install vercel deploy --prebuilt --token="$VERCEL_TOKEN" 2>vercel-deploy.log | tail -n1)
                   if [[ "$preview_url" != https://* ]]; then
                     echo "::error::Vercel deploy did not return a preview URL. Got: $preview_url"
                     cat vercel-deploy.log
@@ -294,13 +314,14 @@ jobs:
         permissions:
             contents: write
             pull-requests: write
-        uses: rnw-community/mobile-ci/.github/workflows/expo-ota-preview.yml@d5fdd5f7dc5e4cb6b352f310a2fa494638a9795f # v4.16.0
+        uses: rnw-community/mobile-ci/.github/workflows/expo-ota-preview.yml@8f7ddfa8f1e53b59118844ebd264c08cc2c84c2f # v5.0.0
         with:
             app-dir: packages/app
             scheme: suuudokuuu
             ota-backend: eas
             eas-profile: preview
-            install-command: pnpm install --frozen-lockfile
+            install-command: bun install --frozen-lockfile
+            package-manager: bun
             runner-labels: '["self-hosted","trf-linux-amd64-4x8"]'
         secrets:
             EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
