@@ -1,6 +1,6 @@
 {
     "name": "@suuudokuuu/ui",
-    "version": "2.50.0",
+    "version": "2.50.2",
     "private": true,
     "sideEffects": false,
     "main": "src/index.ts",
