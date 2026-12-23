@@ -68,12 +68,12 @@ export default defineConfig({
     ],
     webServer: [
         {
-            command: `pnpm exec serve --single --listen ${webServerPort} ${webAppDistDirectory}`,
+            command: `bun run serve --single --listen ${webServerPort} ${webAppDistDirectory}`,
             port: webServerPort,
             reuseExistingServer: !isCi
         },
         {
-            command: `pnpm exec serve --listen ${landingServerPort} ${landingOutDirectory}`,
+            command: `bun run serve --listen ${landingServerPort} ${landingOutDirectory}`,
             port: landingServerPort,
             reuseExistingServer: !isCi
         }

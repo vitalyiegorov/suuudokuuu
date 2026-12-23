@@ -17,7 +17,7 @@
         }
     },
     "scripts": {
-        "build": "pnpm build:esm && pnpm build:cjs && find ./dist -name '*.tsbuildinfo' -delete",
+        "build": "bun run build:esm && bun run build:cjs && find ./dist -name '*.tsbuildinfo' -delete",
         "build:cjs": "effect-tsgo tsrs --pretty -p tsconfig.build-cjs.json",
         "build:corpus": "node ./scripts/build-corpus.mjs",
         "build:esm": "effect-tsgo tsrs --pretty -p tsconfig.build-esm.json",

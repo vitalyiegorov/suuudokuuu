@@ -17,7 +17,7 @@
         }
     },
     "scripts": {
-        "build": "pnpm build:esm && find ./dist -name '*.tsbuildinfo' -delete",
+        "build": "bun run build:esm && find ./dist -name '*.tsbuildinfo' -delete",
         "build:esm": "effect-tsgo tsrs --pretty -p tsconfig.build-esm.json",
         "test": "vitest run",
         "test:coverage": "vitest run --coverage",

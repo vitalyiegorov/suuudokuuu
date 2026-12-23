@@ -20,7 +20,7 @@
         "bench": "node scripts/benchmark.mjs",
         "bench:profile": "node --cpu-prof --cpu-prof-dir=.bench-profiles scripts/benchmark.mjs",
         "bench:summary": "node scripts/profile-summary.mjs",
-        "build": "pnpm build:esm && pnpm build:cjs && find ./dist -name '*.tsbuildinfo' -delete",
+        "build": "bun run build:esm && bun run build:cjs && find ./dist -name '*.tsbuildinfo' -delete",
         "build:cjs": "effect-tsgo tsrs --pretty -p tsconfig.build-cjs.json",
         "build:esm": "effect-tsgo tsrs --pretty -p tsconfig.build-esm.json",
         "test": "vitest run",

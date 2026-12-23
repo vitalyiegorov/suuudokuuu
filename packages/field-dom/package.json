@@ -20,7 +20,7 @@
         "./styles.css": "./dist/field-dom.css"
     },
     "scripts": {
-        "build": "pnpm build:esm && pnpm build:styles && find ./dist -name '*.tsbuildinfo' -delete",
+        "build": "bun run build:esm && bun run build:styles && find ./dist -name '*.tsbuildinfo' -delete",
         "build:esm": "effect-tsgo tsrs --pretty -p tsconfig.build-esm.json",
         "build:styles": "cp src/styles/field-dom.css dist/field-dom.css",
         "test": "vitest run",

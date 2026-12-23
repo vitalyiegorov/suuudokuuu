@@ -17,13 +17,13 @@
         }
     },
     "scripts": {
-        "build": "pnpm build:esm && find ./dist -name '*.tsbuildinfo' -delete",
+        "build": "bun run build:esm && find ./dist -name '*.tsbuildinfo' -delete",
         "build:esm": "effect-tsgo tsrs --pretty -p tsconfig.build-esm.json",
-        "capture:fixtures": "tsx scripts/capture-app-fixtures.ts",
-        "render:fixtures": "tsx scripts/render-synthetic-fixtures.ts",
+        "capture:fixtures": "bun scripts/capture-app-fixtures.ts",
+        "render:fixtures": "bun scripts/render-synthetic-fixtures.ts",
         "test": "vitest run",
         "test:coverage": "vitest run --coverage",
-        "train": "tsx scripts/train-digit-classifier.ts",
+        "train": "bun scripts/train-digit-classifier.ts",
         "ts": "effect-tsgo tsrs -p . && effect-tsgo tsrs -p tsconfig.test.json"
     },
     "devDependencies": {
@@ -33,7 +33,6 @@
         "@suuudokuuu/test-kit": "workspace:*",
         "@vitest/coverage-v8": "5.1.2",
         "jpeg-js": "0.4.4",
-        "tsx": "4.23.16",
         "vite": "8.4.4",
         "vitest": "5.1.2"
     }
