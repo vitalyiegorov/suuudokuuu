@@ -623,7 +623,29 @@
                 "typescript/no-unsafe-enum-assignment": "off",
                 "typescript/prefer-enum-initializers": "off",
                 "no-redeclare": "off",
-                "typescript/no-non-null-asserted-nullish-coalescing": "error"
+                "typescript/no-non-null-asserted-nullish-coalescing": "error",
+                "typescript/array-type": [
+                    "error",
+                    {
+                        "default": "array"
+                    }
+                ],
+                "typescript/consistent-type-assertions": [
+                    "error",
+                    {
+                        "assertionStyle": "never"
+                    }
+                ],
+                "typescript/consistent-type-definitions": ["error", "interface"],
+                "typescript/consistent-type-imports": "error",
+                "typescript/triple-slash-reference": [
+                    "error",
+                    {
+                        "path": "never",
+                        "types": "never",
+                        "lib": "always"
+                    }
+                ]
             },
             "plugins": ["typescript", "import"],
             "env": {
@@ -773,7 +795,14 @@
                 "unicorn/prefer-top-level-await": "off",
                 "unicorn/prefer-blob-reading-methods": "off",
                 "unicorn/prefer-event-target": "off",
-                "unicorn/no-useless-error-capture-stack-trace": "error"
+                "unicorn/no-useless-error-capture-stack-trace": "error",
+                "unicorn/catch-error-name": [
+                    "error",
+                    {
+                        "name": "error"
+                    }
+                ],
+                "unicorn/prefer-negative-index": "error"
             }
         },
         {
@@ -828,7 +857,10 @@
                         ],
                         "ignoreFunctions": ["format", "cva"]
                     }
-                ]
+                ],
+                "lingui/no-plural-inside-trans": "error",
+                "lingui/require-directive-reset": "error",
+                "lingui/require-implicit-id": "error"
             }
         },
         {
@@ -838,7 +870,10 @@
                 "lingui/no-single-tag-to-translate": "error",
                 "lingui/no-single-variables-to-translate": "error",
                 "lingui/no-trans-inside-trans": "error",
-                "lingui/no-expression-in-message": "error"
+                "lingui/no-expression-in-message": "error",
+                "lingui/no-plural-inside-trans": "error",
+                "lingui/require-directive-reset": "error",
+                "lingui/require-implicit-id": "error"
             }
         },
         {
@@ -932,7 +967,13 @@
                 "react/capitalized-calls": "off",
                 "react/exhaustive-effect-dependencies": "off",
                 "react/no-array-index-key": "off",
-                "react/no-unstable-nested-components": "off"
+                "react/no-unstable-nested-components": "off",
+                "react-effect/no-adjust-state-on-prop-change": "error",
+                "react-effect/no-chain-state-updates": "error",
+                "react-effect/no-derived-state": "error",
+                "react-effect/no-initialize-state": "error",
+                "react-effect/no-pass-data-to-parent": "error",
+                "react-effect/no-reset-all-state-on-prop-change": "error"
             },
             "plugins": ["react"]
         },
@@ -1023,7 +1064,10 @@
                 "bun:test/no-focused-tests": "error",
                 "bun:test/no-identical-title": "error",
                 "bun:test/no-interpolation-in-snapshots": "error",
-                "bun:test/no-standalone-expect": "error",
+                "bun:test/no-standalone-expect": [
+                    "error",
+                    { "additionalTestBlockFunctions": ["it", "it.effect", "it.effect.each", "it.scoped", "it.live"] }
+                ],
                 "bun:test/no-unneeded-async-expect-function": "error",
                 "bun:test/prefer-snapshot-hint": "error",
                 "bun:test/require-mock-type-parameters": "error",

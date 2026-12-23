@@ -1,5 +1,4 @@
 import { useLingui } from '@lingui/react/macro';
-import { DifficultyEnum } from '@suuudokuuu/generator';
 import { ImpactFeedbackStyle } from 'expo-haptics';
 import { useRef } from 'react';
 import { View } from 'react-native';
@@ -20,6 +19,7 @@ import { DifficultyComplexitySliderStyles as styles } from '../difficulty-comple
 
 import { useDifficultyComplexityRailGesture } from './hooks/use-difficulty-complexity-rail-gesture.hook';
 
+import type { DifficultyEnum } from '@suuudokuuu/generator';
 import type { AccessibilityActionEvent } from 'react-native';
 
 interface Props {

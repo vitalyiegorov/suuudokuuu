@@ -8,7 +8,6 @@ import { CODEC_PREFIX, CODEC_VERSION_BITS, CODEC_VERSION_V3 } from '../../@gener
 import { CELL_INDEX_BITS, TIMESTAMP_BITS, VALUE_BITS } from '../../@generic/constants/bit-encoding.constant';
 import { SharedPayloadKindEnum } from '../../@generic/enums/shared-payload-kind.enum';
 import { TimelineEventKindEnum } from '../../@generic/enums/timeline-event-kind.enum';
-import { SolutionStepInterface } from '../../@generic/interfaces/solution-step.interface';
 import { base64urlToBytes } from '../../@generic/utils/base64url-to-bytes.util';
 import { isValidCellIndex } from '../../@generic/utils/is-valid-cell-index.util';
 import { isValidCellValue } from '../../@generic/utils/is-valid-cell-value.util';
@@ -18,6 +17,7 @@ import { GameStateBinaryCodecV3 } from '../../game-state-binary-codec/classes/ga
 import { SudokuStringEncoder } from '../../sudoku-string-encoder/classes/sudoku-string-encoder';
 
 import type { DecodedGameStateInterface } from '../../@generic/interfaces/decoded-game-state.interface';
+import type { SolutionStepInterface } from '../../@generic/interfaces/solution-step.interface';
 import type { TimelineEventInterface } from '../../@generic/interfaces/timeline-event.interface';
 import type { EncodableGameStateInterface } from '../../game-state-binary-codec/classes/game-state-binary-codec-v3';
 

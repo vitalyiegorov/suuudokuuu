@@ -10,7 +10,7 @@ import type { PageMetadataInterface } from '../../interfaces/page-metadata.inter
 
 interface Props {
     metadata: Pick<PageMetadataInterface, 'path' | 'title' | 'translations'>;
-    items: ReadonlyArray<Pick<PageMetadataInterface, 'path' | 'title' | 'translations'>>;
+    items: readonly Pick<PageMetadataInterface, 'path' | 'title' | 'translations'>[];
 }
 
 export const ItemListSchema = ({ items, metadata }: Props) => {

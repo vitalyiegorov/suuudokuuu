@@ -1,4 +1,3 @@
-import { Sudoku } from '@suuudokuuu/generator';
 import { AppProgressBar, AppSurfaceCard } from '@suuudokuuu/ui';
 import { use } from 'react';
 import { View } from 'react-native';
@@ -9,6 +8,8 @@ import { PauseScreenBoardPreview } from '../pause-screen-board-preview/pause-scr
 import { PauseScreenSelectors } from '../pause-screen.selectors';
 
 import { PauseScreenProgressCardStyles as styles } from './pause-screen-progress-card.styles';
+
+import type { Sudoku } from '@suuudokuuu/generator';
 
 interface Props {
     readonly sudoku: Sudoku;

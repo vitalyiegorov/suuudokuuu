@@ -2,7 +2,7 @@
 
 `.oxlintrc.json` extends the `@effect/tsgo` `strict` preset and turns on `correctness`, `suspicious`, `pedantic` and `perf` as errors. `nursery`, `style` and `restriction` stay off as categories, with single rules picked from them.
 
-A rule of a plugin only takes effect in an override that lists that plugin, so the `off` entries live in the override that loads the plugin. To audit, set a rule to `error`, run `pnpm lint`, then fix the hits or record the rule here. Hit counts are from 2026-12-22 with Oxlint 1.98.0.
+A rule of a plugin only takes effect in an override that lists that plugin, so the `off` entries live in the override that loads the plugin. To audit, set a rule to `error`, run `bun run lint`, then fix the hits or record the rule here. Hit counts are from 2026-12-22 with Oxlint 1.98.0.
 
 ## Off everywhere
 
@@ -49,6 +49,18 @@ A rule of a plugin only takes effect in an override that lists that plugin, so t
 
 Rules already off before this audit keep their entry in `.oxlintrc.json`.
 
+## Rules of the shared standard not enabled
+
+Hit counts are from 2026-12-23. Each needs a change in behaviour, message source or file layout, or more edits than a tooling change should carry.
+
+| Rule                                    | Hits | Why                                                                              |
+| --------------------------------------- | ---- | -------------------------------------------------------------------------------- |
+| `import/no-default-export`              | 151  | Expo Router, Next.js and tool configs require default exports                    |
+| `effecttsgo/missing-concurrency-option` | 19   | Needs an explicit `concurrency` on sequential calls, shipped migrations included |
+| `lingui/consistent-plural-format`       | 16   | Changes message source and the compiled catalogs                                 |
+| `react-effect/no-event-handler`         | 5    | Moving the logic out of the effect changes when it runs                          |
+| `unicorn/filename-case`                 | 1    | Expo Router takes the `completedAt` route parameter from the file name           |
+
 ## Off in one place
 
 | Rule                                  | Where                                  | Hits | Why                                                                                                                                                  |
@@ -63,4 +75,4 @@ Rules already off before this audit keep their entry in `.oxlintrc.json`.
 
 ## Warnings
 
-`typescript/no-deprecated` stays a warning (33 hits) until the separate deprecation migration, so `pnpm lint` does not pass `--deny-warnings`.
+`typescript/no-deprecated` stays a warning (33 hits) until the separate deprecation migration, so `bun run lint` does not pass `--deny-warnings`.

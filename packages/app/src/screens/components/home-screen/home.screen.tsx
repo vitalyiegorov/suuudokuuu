@@ -1,5 +1,4 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { DifficultyEnum } from '@suuudokuuu/generator';
 import { getSudokuProgress } from '@suuudokuuu/progress';
 import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
 import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
@@ -50,6 +49,8 @@ import { HomeScreenSelectors } from './home-screen.selectors';
 import { HomeScreenStyles as styles } from './home-screen.styles';
 import { type HomeScreenOptionCardInterface } from './interface/home-screen-option-card.interface';
 import { homeScreenGetDifficultyDescription } from './utils/home-screen-get-difficulty-description.util';
+
+import type { DifficultyEnum } from '@suuudokuuu/generator';
 
 // oxlint-disable-next-line max-lines-per-function
 export const HomeScreen = () => {

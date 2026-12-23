@@ -1,5 +1,4 @@
 import { i18n } from '@lingui/core';
-import * as Cause from 'effect/Cause';
 import * as Effect from 'effect/Effect';
 import * as Fiber from 'effect/Fiber';
 import * as FiberHandle from 'effect/FiberHandle';
@@ -10,6 +9,7 @@ import { messages as enMessages } from '../../i18n/locales/en/messages';
 import { applyPluralRulesPolyfill } from './i18n-plural-rules.polyfill';
 
 import type { SettingsType } from '@suuudokuuu/progress';
+import type * as Cause from 'effect/Cause';
 
 applyPluralRulesPolyfill();
 

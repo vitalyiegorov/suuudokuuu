@@ -20,13 +20,13 @@ import type { CellInterface } from '@suuudokuuu/generator';
 
 const noLineIndex = -1;
 
-type FishBaseTypeScanType = {
+interface FishBaseTypeScanType {
     readonly baseType: LineType;
     readonly values: number[];
     readonly targetCell?: CellInterface;
-};
+}
 
-type CoverEliminationScanType = {
+interface CoverEliminationScanType {
     readonly index: UnitValueIndex;
     readonly coverIndexes: readonly number[];
     readonly coverType: LineType;
@@ -35,7 +35,7 @@ type CoverEliminationScanType = {
     readonly value: number;
     readonly isEligibleCell?: (cell: CellInterface) => boolean;
     readonly targetCell?: CellInterface;
-};
+}
 
 export abstract class AbstractFishTechnique<
     TDescriptor extends SizedTechniqueDescriptorInterface = SizedTechniqueDescriptorInterface

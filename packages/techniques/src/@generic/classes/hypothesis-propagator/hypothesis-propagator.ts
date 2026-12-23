@@ -5,7 +5,6 @@ import { ForcingOutcomeKindEnum } from '../../enums/forcing-outcome-kind.enum';
 import { getPropagationKey } from '../../utils/get-propagation-key.util';
 import { getValueBit } from '../../utils/get-value-bit.util';
 import { hasMaskValue } from '../../utils/has-mask-value.util';
-import { CandidateContext } from '../candidate-context/candidate-context';
 import { HypothesisPathTracer } from '../hypothesis-path-tracer/hypothesis-path-tracer';
 
 import type { HypothesisBoardInterface } from '../../interfaces/hypothesis-board.interface';
@@ -13,6 +12,7 @@ import type { HypothesisPlacementsInterface } from '../../interfaces/hypothesis-
 import type { HypothesisPropagationInterface } from '../../interfaces/hypothesis-propagation.interface';
 import type { IndexedCandidateInterface } from '../../interfaces/indexed-candidate.interface';
 import type { ForcingContradictionType } from '../../types/forcing-outcome.type';
+import type { CandidateContext } from '../candidate-context/candidate-context';
 
 const NO_HIDDEN_SINGLE_POSITION = -1;
 const CONTRADICTION_POSITION = -2;

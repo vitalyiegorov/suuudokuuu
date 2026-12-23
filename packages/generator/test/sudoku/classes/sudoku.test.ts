@@ -48,7 +48,7 @@ describe('Sudoku - Basic Operations', () => {
         expect.assertions(1);
 
         const sudoku = ExtendedSudoku.fromString(testFieldsString);
-        const cells: Array<CellInterface | undefined> = [sudoku.Field[0][0], undefined];
+        const cells: (CellInterface | undefined)[] = [sudoku.Field[0][0], undefined];
         const blankCells: CellInterface[] = cells.filter(cell => sudoku.isBlankCell(cell));
 
         expect(blankCells).toEqual([sudoku.Field[0][0]]);
