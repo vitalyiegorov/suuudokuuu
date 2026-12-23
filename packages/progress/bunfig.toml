@@ -1,1 +1,6 @@
 env = false
+
+[test]
+coverageSkipTestFiles = true
+coverageReporter = ["text", "lcov"]
+coveragePathIgnorePatterns = ["../**"]
