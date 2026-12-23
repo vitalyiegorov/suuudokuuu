@@ -1,5 +1,7 @@
-Ein ruhigeres, klareres Import-Blatt.
+Ein klareres Spiel und mehr Platz auf Tablets.
 
-• Raster, Ziffernblock und die Spielen-Taste bleiben an ihrem Platz, während du eingibst, einfügst, scannst oder ein Feld korrigierst.
-• Klarere Texte nach dem Scannen: Vorgegeben und Eingetragen, unsichere Ziffern sind gepunktet markiert, und falsche Ziffern erscheinen rot, bevor Spielen sie entfernt.
-• Eine Zurück-Taste ersetzt den Papierkorb, und ein fehlgeschlagenes Einfügen sagt dir, was du kopieren sollst.
+• Dein offenes Spiel steht auf dem Startbildschirm ganz oben, mit Fortschritt.
+• Pause sitzt in der Spielleiste, und die Zeit stimmt immer.
+• Ein sanfteres Grün markiert das gewählte Feld, Notizen sind zentriert.
+• Tablets bekommen größere Zifferntasten in einer Reihe.
+• Ein Sieg mit Hilfe heißt jetzt „Mit Hinweisen gelöst“.

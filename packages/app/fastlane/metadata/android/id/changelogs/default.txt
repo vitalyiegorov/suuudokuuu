@@ -1,5 +1,8 @@
-Lembar impor yang lebih tenang dan jelas.
+Permainan lebih jelas dan lebih lega di tablet.
 
-• Papan, tombol angka, dan tombol Main tetap di tempatnya saat kamu mengetik, menempel, memindai, atau memperbaiki sel.
-• Teks lebih jelas setelah memindai: Diberikan dan Diisi, angka yang meragukan ditandai titik, dan angka yang salah tampil merah sebelum Main menghapusnya.
-• Tombol kembali menggantikan ikon tempat sampah, dan tempel yang gagal memberi tahu apa yang perlu disalin.
+• Kartu petunjuk kini selalu muncul.
+• Permainan yang belum selesai tampil paling atas di Beranda, lengkap dengan progresnya.
+• Jeda ada di bilah permainan, dan waktunya selalu tepat.
+• Hijau yang lebih lembut menandai sel terpilih, dan catatan kini di tengah.
+• Tablet mendapat tombol angka lebih besar dalam satu baris.
+• Kemenangan dengan bantuan kini tertulis “Selesai dengan petunjuk”.

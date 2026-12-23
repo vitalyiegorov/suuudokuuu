@@ -1,5 +1,7 @@
-Ett lugnare och tydligare importblad.
+Ett tydligare spel och mer plats på surfplattor.
 
-• Rutnätet, sifferknapparna och Spela-knappen ligger kvar medan du skriver, klistrar in, skannar eller rättar en ruta.
-• Tydligare text efter en skanning: Given och Ifylld, osäkra siffror markeras med prickar och felaktiga siffror visas i rött innan Spela rensar dem.
-• En bakåtknapp ersätter papperskorgen, och en misslyckad inklistring berättar vad du ska kopiera.
+• Ditt öppna spel visas först på Hem, med hur långt du har kommit.
+• Paus finns i spelraden, och tiden stämmer alltid.
+• En mjukare grön färg markerar vald ruta, och anteckningar är centrerade.
+• Surfplattor får större siffertangenter på en rad.
+• En vinst med hjälp heter nu ”Löst med ledtrådar”.

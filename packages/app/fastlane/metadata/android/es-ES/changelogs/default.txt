@@ -1,5 +1,8 @@
-Una hoja de importación más tranquila y clara.
+Una partida más clara y más espacio en tabletas.
 
-• El tablero, el teclado numérico y el botón Jugar ya no se mueven mientras escribes, pegas, escaneas o corriges una celda.
-• Textos más claros tras escanear: Dado y Escrito, los dígitos dudosos marcados con puntos y los erróneos en rojo antes de que Jugar los borre.
-• Un botón Atrás sustituye a la papelera, y si el pegado falla te indica qué copiar.
+• La tarjeta de sugerencia ahora aparece siempre.
+• Tu partida abierta aparece primero en Inicio, con su progreso.
+• Pausa está en la barra de juego y el tiempo siempre es correcto.
+• Un verde más suave marca la casilla elegida y las notas están centradas.
+• Las tabletas tienen teclas numéricas más grandes en una sola fila.
+• Una victoria con ayuda ahora dice «Resuelto con sugerencias».
