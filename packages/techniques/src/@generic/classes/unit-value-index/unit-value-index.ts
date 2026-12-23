@@ -6,10 +6,10 @@ import type { LineType } from '../../types/line.type';
 import type { CandidateContext } from '../candidate-context/candidate-context';
 import type { CellInterface } from '@suuudokuuu/generator';
 
-type MutableUnitValueEntryType = {
+interface MutableUnitValueEntryType {
     readonly cells: CellInterface[];
     readonly positions: number[];
-};
+}
 
 type UnitValueEntriesType = (MutableUnitValueEntryType | undefined)[];
 

@@ -1,16 +1,17 @@
+import { describe, expect, it } from 'bun:test';
+
 /* oxlint-disable no-magic-numbers */
 import { BitOutputStream } from '@thi.ng/bitstream';
 import { compressToEncodedURIComponent } from 'lz-string';
-import { describe, expect, it } from 'vitest';
 
 import { CELL_INDEX_BITS, TIMESTAMP_BITS, VALUE_BITS } from '../../../src/@generic/constants/bit-encoding.constant';
 import { SharedPayloadKindEnum } from '../../../src/@generic/enums/shared-payload-kind.enum';
 import { TimelineEventKindEnum } from '../../../src/@generic/enums/timeline-event-kind.enum';
-import { SolutionStepInterface } from '../../../src/@generic/interfaces/solution-step.interface';
 import { GameStateSerializer } from '../../../src/game-state-serializer/classes/game-state-serializer';
 import { SudokuStringEncoder } from '../../../src/sudoku-string-encoder/classes/sudoku-string-encoder';
 import { givens } from '../../fixtures';
 
+import type { SolutionStepInterface } from '../../../src/@generic/interfaces/solution-step.interface';
 import type { TimelineEventInterface } from '../../../src/@generic/interfaces/timeline-event.interface';
 
 describe('GameStateSerializer', () => {

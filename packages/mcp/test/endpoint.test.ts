@@ -1,9 +1,10 @@
-import { assert, it } from '@effect/vitest';
+import { it } from '@effect/vitest';
 import { RESOURCE_MIME_TYPE } from '@modelcontextprotocol/ext-apps/server';
 import { deserializeMessage, isCallToolResult, isJSONRPCResultResponse, isSpecType } from '@modelcontextprotocol/server';
 import { GameStateSerializer } from '@suuudokuuu/encoder';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { GRID_CELL_COUNT } from '@suuudokuuu/solver-core';
+import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import * as Schema from 'effect/Schema';
 

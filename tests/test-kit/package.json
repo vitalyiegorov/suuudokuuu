@@ -11,22 +11,14 @@
         "./client": {
             "import": "./src/layer/make-test-sql-client-layer.util.ts",
             "types": "./src/layer/make-test-sql-client-layer.util.ts"
-        },
-        "./vitest": {
-            "import": "./src/vitest/create-vitest-config.util.ts",
-            "types": "./src/vitest/create-vitest-config.util.ts"
         }
     },
     "scripts": {
-        "ts": "effect-tsgo tsrs -p ."
+        "ts": "bun check --no-script -p ."
     },
     "dependencies": {
         "@effect/sql-sqlite-node": "4.2.1",
         "effect": "4.2.1"
-    },
-    "devDependencies": {
-        "vite": "8.4.4",
-        "vitest": "5.1.2"
     },
     "peerDependencies": {
         "@suuudokuuu/progress": "workspace:*"

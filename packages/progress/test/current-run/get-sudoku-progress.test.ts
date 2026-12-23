@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
-import { describe, expect, it } from 'vitest';
 
 import { getSudokuProgress } from '../../src/current-run/utils/get-sudoku-progress.util';
 

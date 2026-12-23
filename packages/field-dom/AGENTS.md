@@ -5,12 +5,12 @@ Lightweight React DOM components that render a `@suuudokuuu/field-core` `FieldEn
 ## Commands
 
 ```bash
-pnpm build              # Build ESM + copy the stylesheet
-pnpm build:esm         # TypeScript -> /dist/esm
-pnpm build:styles      # Copy src/styles/field-dom.css -> dist/field-dom.css
-pnpm test              # Vitest tests
-pnpm test:coverage     # With coverage report
-pnpm ts                # TypeScript check
+bun run build              # Build ESM + copy the stylesheet
+bun run build:esm         # TypeScript -> /dist/esm
+bun run build:styles      # Copy src/styles/field-dom.css -> dist/field-dom.css
+bun run test              # Unit tests
+bun run test:coverage     # With coverage report
+bun run ts                # TypeScript check
 ```
 
 ## Ownership Boundary
@@ -92,7 +92,7 @@ A consumer can pass `onDigit` to share digit input between the board and its key
 
 ## Testing
 
-- Vitest tests in `test/**/*.test.ts` cover the pure view-model and input-mapping utilities. Coverage thresholds: statements 99%, branches 94%, lines 99%, functions 100%.
+- `bun test` files in `test/**/*.test.ts` cover the pure view-model and input-mapping utilities. Coverage thresholds: lines 99%, functions 100%.
 - Component rendering is not unit tested; there is no jsdom setup in this monorepo. Rendering is covered by the landing E2E specs.
 
 ## Exports

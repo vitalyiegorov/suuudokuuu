@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
-import { describe, expect, it } from 'vitest';
 
 import {
     SE_CHAIN_RATING_MAXIMUM,

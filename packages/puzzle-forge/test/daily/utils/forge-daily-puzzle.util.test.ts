@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { DAILY_DIFFICULTY_LADDER } from '../../../src/@generic/constants/daily-challenge.constant';
 import { DIFFICULTY_BANDS } from '../../../src/@generic/constants/difficulty-band.constant';

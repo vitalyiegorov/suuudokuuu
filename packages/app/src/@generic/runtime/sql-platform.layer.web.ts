@@ -30,8 +30,8 @@ const sqliteWorker = Effect.gen(function* () {
 
                 return Effect.runPromiseWith(context)(Deferred.await(released));
             })
-            .catch((cause: unknown) => {
-                resume(Effect.die(cause));
+            .catch((error: unknown) => {
+                resume(Effect.die(error));
             });
     });
 

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { GRID_CELL_COUNT } from '../../src/constants/grid.constant';
 import { collectSolverDisagreements } from '../../src/testing/utils/collect-solver-disagreements.util';

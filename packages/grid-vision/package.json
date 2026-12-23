@@ -17,24 +17,19 @@
         }
     },
     "scripts": {
-        "build": "pnpm build:esm && find ./dist -name '*.tsbuildinfo' -delete",
+        "build": "bun run build:esm && find ./dist -name '*.tsbuildinfo' -delete",
         "build:esm": "effect-tsgo tsrs --pretty -p tsconfig.build-esm.json",
-        "capture:fixtures": "tsx scripts/capture-app-fixtures.ts",
-        "render:fixtures": "tsx scripts/render-synthetic-fixtures.ts",
-        "test": "vitest run",
-        "test:coverage": "vitest run --coverage",
-        "train": "tsx scripts/train-digit-classifier.ts",
-        "ts": "effect-tsgo tsrs -p . && effect-tsgo tsrs -p tsconfig.test.json"
+        "capture:fixtures": "bun scripts/capture-app-fixtures.ts",
+        "render:fixtures": "bun scripts/render-synthetic-fixtures.ts",
+        "test": "bun test --parallel=4 --timeout=60000 ./test",
+        "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test",
+        "train": "bun scripts/train-digit-classifier.ts",
+        "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
     },
     "devDependencies": {
-        "@expo-google-fonts/inter": "0.4.2",
-        "@napi-rs/canvas": "1.1.0",
+        "@expo-google-fonts/inter": "0.4.3",
+        "@napi-rs/canvas": "1.2.1",
         "@playwright/test": "1.66.1",
-        "@suuudokuuu/test-kit": "workspace:*",
-        "@vitest/coverage-v8": "5.1.2",
-        "jpeg-js": "0.4.4",
-        "tsx": "4.23.16",
-        "vite": "8.4.4",
-        "vitest": "5.1.2"
+        "jpeg-js": "0.4.4"
     }
 }

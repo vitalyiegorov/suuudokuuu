@@ -1,4 +1,4 @@
 #!/usr/bin/env sh
 
-pnpm exec lint-staged
-pnpm ts
+bunx --bun --no-install lint-staged
+bun run ts

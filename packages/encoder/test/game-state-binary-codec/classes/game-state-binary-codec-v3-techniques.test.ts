@@ -1,6 +1,6 @@
 import { givens } from '../../fixtures';
 /* oxlint-disable no-magic-numbers */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { SharedPayloadKindEnum } from '../../../src/@generic/enums/shared-payload-kind.enum';
 import { TimelineEventKindEnum } from '../../../src/@generic/enums/timeline-event-kind.enum';
@@ -92,7 +92,7 @@ describe('GameStateBinaryCodecV3 technique trailer', () => {
         const withStream = codec.decode(codec.encode(buildChallenge({ techniques: [1, 2, 3] })));
         const withoutStream = codec.decode(codec.encode(buildChallenge({})));
 
-        expect({ ...withStream, techniques: null }).toStrictEqual(withoutStream);
+        expect({ ...withStream, techniques: null }).toStrictEqual<object>(withoutStream);
     });
 
     it('should carry the stream on handoff payloads after the metadata trailer', () => {

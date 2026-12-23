@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { SolutionTechniqueEnum } from '../../../src/@generic/enums/solution-technique.enum';
 import { SimpleColoringTechnique } from '../../../src/simple-coloring-technique/classes/simple-coloring.technique';

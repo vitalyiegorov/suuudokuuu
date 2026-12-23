@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { DifficultyEnum, emptyScoredCells } from '@suuudokuuu/generator';
-import { describe, expect, it } from 'vitest';
 
 import { SudokuScoring } from '../../src/scoring/class/sudoku-scoring';
 import { defaultScoringConfig } from '../../src/scoring/constant/default-scoring-config.constant';

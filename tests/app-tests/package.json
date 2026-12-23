@@ -3,9 +3,9 @@
     "version": "1.18.0",
     "private": true,
     "scripts": {
-        "seed:check": "tsx --conditions=import scripts/seed-database-fixtures.ts --check",
-        "seed:fixtures": "tsx --conditions=import scripts/seed-database-fixtures.ts",
-        "ts": "effect-tsgo tsrs -p scripts"
+        "seed:check": "bun scripts/seed-database-fixtures.ts --check",
+        "seed:fixtures": "bun scripts/seed-database-fixtures.ts",
+        "ts": "bun check --no-script -p scripts"
     },
     "dependencies": {
         "@rnw-community/shared": "2.29.0",
@@ -15,8 +15,5 @@
         "@suuudokuuu/techniques": "workspace:*",
         "@suuudokuuu/test-kit": "workspace:*",
         "effect": "4.2.1"
-    },
-    "devDependencies": {
-        "tsx": "4.23.16"
     }
 }

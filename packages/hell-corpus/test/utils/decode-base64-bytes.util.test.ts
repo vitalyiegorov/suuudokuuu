@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { decodeBase64Bytes } from '../../src/utils/decode-base64-bytes.util';
 

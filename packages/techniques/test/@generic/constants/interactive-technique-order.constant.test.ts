@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { interactiveTechniqueOrder } from '../../../src/@generic/constants/interactive-technique-order.constant';
 import { SolutionTechniqueEnum } from '../../../src/@generic/enums/solution-technique.enum';

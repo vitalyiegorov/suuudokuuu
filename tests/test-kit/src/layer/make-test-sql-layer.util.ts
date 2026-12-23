@@ -1,5 +1,6 @@
-import { runDatabaseMigrations } from '@suuudokuuu/progress';
 import * as Layer from 'effect/Layer';
+
+import { runDatabaseMigrations } from '../../../../packages/progress/src';
 
 import { makeTestSqlClientLayer } from './make-test-sql-client-layer.util';
 

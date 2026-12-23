@@ -2,8 +2,8 @@
     "extends": "../../tsconfig.json",
     "compilerOptions": {
         "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.json",
-        "types": ["node"]
+        "types": ["node", "bun"]
     },
-    "include": ["./src"],
+    "include": ["./src", "./scripts"],
     "exclude": ["node_modules"]
 }

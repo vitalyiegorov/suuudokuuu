@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'bun:test';
 
 import { DifficultyEnum } from '../../../src/@generic/enums/difficulty.enum';
 import { defaultSudokuConfig } from '../../../src/@generic/interfaces/sudoku-config.interface';

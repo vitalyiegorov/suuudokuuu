@@ -1,5 +1,4 @@
 import { useAtomValue } from '@effect/atom-react/Hooks';
-import { DifficultyEnum } from '@suuudokuuu/generator';
 import { useAppLayout } from '@suuudokuuu/ui';
 import * as AsyncResult from 'effect/reactivity/AsyncResult';
 import { Redirect } from 'expo-router';
@@ -24,6 +23,8 @@ import { getReplayTimeline } from '../../../history/utils/get-replay-timeline.ut
 import { getSudokuAtStep } from '../../../history/utils/get-sudoku-at-step.util';
 
 import { ReplayScreenStyles as styles } from './replay-screen.styles';
+
+import type { DifficultyEnum } from '@suuudokuuu/generator';
 
 interface Props {
     readonly difficulty: DifficultyEnum;

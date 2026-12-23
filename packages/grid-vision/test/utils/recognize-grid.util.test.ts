@@ -1,8 +1,8 @@
+import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 
 import { createCanvas } from '@napi-rs/canvas';
 import jpeg from 'jpeg-js';
-import { describe, expect, it } from 'vitest';
 
 import { renderFlatGrid } from '../../scripts/shared/render-synthetic-photo';
 import { SeededRandom } from '../../scripts/shared/seeded-random';
@@ -132,9 +132,9 @@ describe('recognizeGrid', () => {
         const wrongEntryCounts = gridFixtures
             .filter(fixture => fixture.handwritten.length > 0)
             .map(fixture => {
-                expect(Array.from(fixture.expected, (digit, index) => (fixture.handwritten[index] === 'h' ? '.' : digit)).join('')).toBe(
-                    printed
-                );
+                expect(Array.from(fixture.expected, (digit, index) => (fixture.handwritten[index] === 'h' ? '.' : digit)).join('')).toBe<
+                    string | undefined
+                >(printed);
 
                 return Array.from(fixture.expected).filter(
                     (digit, index) => fixture.handwritten[index] === 'h' && digit !== solution[index]

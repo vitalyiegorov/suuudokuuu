@@ -1,6 +1,7 @@
+import { describe, expect, it } from 'bun:test';
+
 import { collectSolverDisagreements } from '@suuudokuuu/solver-core/testing';
 import { DLXSolver } from '@suuudokuuu/solver-dlx';
-import { describe, expect, it } from 'vitest';
 
 import { BitmaskSolver } from '../../src/classes/bitmask-solver';
 

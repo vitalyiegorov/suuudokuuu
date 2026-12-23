@@ -2,10 +2,10 @@
     "extends": "./tsconfig.json",
     "compilerOptions": {
         "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.test.json",
-        "types": ["node"],
+        "types": ["node", "bun"],
         "declaration": false,
         "declarationMap": false
     },
-    "include": ["./test", "./vitest.config.mts"],
+    "include": ["./test"],
     "exclude": ["node_modules", "dist"]
 }

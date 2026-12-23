@@ -23,12 +23,12 @@
         }
     },
     "scripts": {
-        "build": "pnpm build:esm && pnpm build:cjs && find ./dist -name '*.tsbuildinfo' -delete",
+        "build": "bun run build:esm && bun run build:cjs && find ./dist -name '*.tsbuildinfo' -delete",
         "build:cjs": "effect-tsgo tsrs --pretty -p tsconfig.build-cjs.json",
         "build:esm": "effect-tsgo tsrs --pretty -p tsconfig.build-esm.json",
-        "test": "vitest run",
-        "test:coverage": "vitest run --coverage",
-        "ts": "effect-tsgo tsrs -p . && effect-tsgo tsrs -p tsconfig.test.json"
+        "test": "CI=false bun test --parallel=4 --timeout=60000 ./test",
+        "test:coverage": "CI=false bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../../tests/test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts' --exclude 'src/react/**'",
+        "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
     },
     "dependencies": {
         "@rnw-community/shared": "2.29.0",
@@ -40,13 +40,11 @@
         "@suuudokuuu/hell-corpus": "workspace:*",
         "@suuudokuuu/rating": "workspace:*",
         "@suuudokuuu/solver-core": "workspace:*",
-        "@suuudokuuu/test-kit": "workspace:*",
-        "@types/react": "19.3.0",
-        "@vitest/coverage-v8": "5.1.2",
+        "@types/chai": "5.2.3",
+        "@types/react": "19.3.4",
+        "chai": "6.3.0",
         "effect": "4.2.1",
-        "react": "19.3.0",
-        "vite": "8.4.4",
-        "vitest": "5.1.2"
+        "react": "19.3.0"
     },
     "peerDependencies": {
         "react": ">=19.0.0"

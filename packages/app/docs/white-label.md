@@ -112,7 +112,7 @@ assets. After editing it:
 1. Run `expo prebuild` (or trigger an EAS build) to regenerate the native
    projects — Metro reloading JavaScript is not enough.
 2. Re-verify the resolved config with
-   `cd packages/app && npx expo config --type public` to confirm the new
+   `cd packages/app && bunx expo config --type public` to confirm the new
    values took effect.
 3. Re-run the deep-link e2e test
    (`e2e/tests/02.game-screen-win.e2e.ts`) after the rebuild

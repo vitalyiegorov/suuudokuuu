@@ -1,9 +1,8 @@
-import { expect } from 'vitest';
+import { expect } from 'bun:test';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { CandidateContext } from '../../../src/@generic/classes/candidate-context/candidate-context';
-
+import type { CandidateContext } from '../../../src/@generic/classes/candidate-context/candidate-context';
 import type { TechniqueResultInterface } from '../../../src/@generic/interfaces/technique-result.interface';
 import type { TechniqueResultExpectationInterface } from '../interfaces/technique-result-expectation.spec.interface';
 import type { CandidateCoordinateSpecType } from '../types/candidate-coordinate.spec.type';

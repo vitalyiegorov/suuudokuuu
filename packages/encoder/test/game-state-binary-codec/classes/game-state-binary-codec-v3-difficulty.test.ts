@@ -1,6 +1,6 @@
 import { givens } from '../../fixtures';
 /* oxlint-disable no-magic-numbers */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { DIFFICULTY_CODE_MAX } from '../../../src/@generic/constants/binary-codec.constant';
 import { SharedPayloadKindEnum } from '../../../src/@generic/enums/shared-payload-kind.enum';
@@ -128,7 +128,7 @@ describe('GameStateBinaryCodecV3 difficulty trailer', () => {
         const withDifficulty = codec.decode(codec.encode(buildState({ difficulty: DIFFICULTY_CODE_MAX, timelineEvents })));
         const withoutDifficulty = codec.decode(codec.encode(buildState({ difficulty: null, timelineEvents })));
 
-        expect({ ...withDifficulty, difficulty: null }).toStrictEqual(withoutDifficulty);
+        expect({ ...withDifficulty, difficulty: null }).toStrictEqual<object>(withoutDifficulty);
     });
 
     it('should keep payloads byte-identical when no difficulty is supplied', () => {

@@ -1,7 +1,8 @@
-import { assert, describe, it } from '@effect/vitest';
+import { describe, it } from '@effect/vitest';
 import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
 import { DifficultyEnum, emptyScoredCells } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import * as Exit from 'effect/Exit';
 import * as Option from 'effect/Option';

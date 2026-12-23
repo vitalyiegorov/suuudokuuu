@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { GRID_BOX_SIZE, GRID_CELL_COUNT, GRID_SIZE } from '@suuudokuuu/solver-core';
-import { describe, expect, it } from 'vitest';
 
 import { ALL_UNIT_CELLS } from '../../src/constants/unit-cells.constant';
 

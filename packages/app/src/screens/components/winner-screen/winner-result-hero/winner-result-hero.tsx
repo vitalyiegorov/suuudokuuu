@@ -1,5 +1,4 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { DifficultyEnum } from '@suuudokuuu/generator';
 import { AppSurfaceCard } from '@suuudokuuu/ui';
 import LucideSparkles from 'lucide-react-native/icons/sparkles';
 import LucideTrophy from 'lucide-react-native/icons/trophy';
@@ -14,6 +13,8 @@ import { ThemeContext } from '../../../../theme/context/theme.context';
 
 import { winnerResultHeroGetCelebrationVariant } from './utils/winner-result-hero-get-celebration-variant.util';
 import { WinnerResultHeroStyles as styles } from './winner-result-hero.styles';
+
+import type { DifficultyEnum } from '@suuudokuuu/generator';
 
 const HeroPulseSize = 96;
 const PersonalBestIconSize = 20;

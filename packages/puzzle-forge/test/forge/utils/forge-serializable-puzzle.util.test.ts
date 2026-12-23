@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { DifficultyEnum, Sudoku } from '@suuudokuuu/generator';
-import { describe, expect, it } from 'vitest';
 
 import { forgeDailyPuzzle } from '../../../src/daily/utils/forge-daily-puzzle.util';
 import { getDailyDifficulty } from '../../../src/daily/utils/get-daily-difficulty.util';

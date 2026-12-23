@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { BOX_BY_CELL, COLUMN_BY_CELL, GRID_CELL_COUNT, GRID_SIZE, ROW_BY_CELL } from '../../src/index';
 

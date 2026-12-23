@@ -1,6 +1,7 @@
+import { describe, expect, it } from 'bun:test';
+
 import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
-import { describe, expect, it } from 'vitest';
 
 import { getTimelineCellTechniques } from '../../src/current-run/utils/get-timeline-cell-techniques.util';
 

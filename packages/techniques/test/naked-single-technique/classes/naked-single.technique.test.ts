@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
-import { describe, expect, it } from 'vitest';
 
 import { isDefined } from '@rnw-community/shared';
 
@@ -33,7 +34,7 @@ const expectedReasonCells = (context: CandidateContext, y: number, x: number): [
         .filter(peer => !context.isBlankCell(peer))
         .sort(byPosition);
 
-    return [[y, x], ...filledPeers.map(peer => [peer.y, peer.x] as [number, number])];
+    return [[y, x], ...filledPeers.map((peer): [number, number] => [peer.y, peer.x])];
 };
 
 describe('NakedSingleTechnique', () => {

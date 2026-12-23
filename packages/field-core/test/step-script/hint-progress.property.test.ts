@@ -1,8 +1,9 @@
+import { describe, expect, it } from 'bun:test';
+
 import { DifficultyEnum, Sudoku, defaultSudokuConfig, getCellKey } from '@suuudokuuu/generator';
 import { getHellCorpusRecord, getInfinityCorpusPuzzle, hellCorpusSize } from '@suuudokuuu/hell-corpus';
 import { createSeededRandom } from '@suuudokuuu/solver-core';
 import { findPlacementChain } from '@suuudokuuu/techniques';
-import { describe, expect, it } from 'vitest';
 
 import { FieldEngine } from '../../src/field-engine/classes/field-engine';
 import { StepScriptStepKindEnum } from '../../src/step-script/enums/step-script-step-kind.enum';

@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { BitOutputStream } from '@thi.ng/bitstream';
-import { describe, expect, it } from 'vitest';
 
 import {
     CODEC_RESERVED_BITS,

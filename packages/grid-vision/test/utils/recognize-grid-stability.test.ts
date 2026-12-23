@@ -1,8 +1,8 @@
+import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 
 import { createCanvas } from '@napi-rs/canvas';
 import jpeg from 'jpeg-js';
-import { describe, expect, it } from 'vitest';
 
 import { WHOLE_IMAGE_REGION, readCanvasRegion } from '../../scripts/shared/read-canvas-region';
 import { FIXTURE_DIRECTORY, readFixtureManifest } from '../../scripts/shared/write-fixture';

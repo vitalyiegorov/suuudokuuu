@@ -5,12 +5,12 @@ Pure TypeScript Sudoku generation, gameplay state, navigation, and scoring engin
 ## Commands
 
 ```bash
-pnpm build
-pnpm build:esm
-pnpm build:cjs
-pnpm ts
-pnpm test
-pnpm test:coverage
+bun run build
+bun run build:esm
+bun run build:cjs
+bun run ts
+bun run test
+bun run test:coverage
 ```
 
 ## Structure
@@ -52,7 +52,7 @@ src/
 3. Utility functions stay in `src/@generic/utils` and use the `.util.ts` suffix.
 4. Keep one utility per file.
 5. Re-export public API directly from `src/index.ts`.
-6. Tests live in `test/**/*.test.ts` (Vitest, `@effect/vitest` for Effect code), not colocated `.spec.ts` files.
+6. Tests live in `test/**/*.test.ts` (`bun test`, `it.effect` from `@effect/vitest` for Effect code), not colocated `.spec.ts` files.
 
 ## Testing
 
@@ -61,7 +61,7 @@ src/
 3. After generator changes, run:
 
 ```bash
-pnpm test && pnpm ts && pnpm build
+bunx --no-install turbo run test ts build --filter=@suuudokuuu/generator
 ```
 
 Run the root validation sequence before finishing.

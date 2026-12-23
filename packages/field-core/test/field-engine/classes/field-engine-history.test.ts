@@ -1,7 +1,9 @@
-import { assert, it as effectIt } from '@effect/vitest';
+import { describe, expect, it } from 'bun:test';
+
+import { it as effectIt } from '@effect/vitest';
 import { DifficultyEnum } from '@suuudokuuu/generator';
+import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
-import { describe, expect, it } from 'vitest';
 
 import { FieldEngine } from '../../../src/field-engine/classes/field-engine';
 import { findStepScript } from '../../../src/step-script/utils/find-step-script.util';

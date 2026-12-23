@@ -1,6 +1,6 @@
 import { givens as givensMask, solvedBoard } from '../../fixtures';
 /* oxlint-disable no-magic-numbers */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { GRID_CELL_COUNT, GRID_EMPTY_CELL } from '../../../src/@generic/constants/grid.constant';
 import { GameStateBinaryCodec } from '../../../src/game-state-binary-codec/classes/game-state-binary-codec';

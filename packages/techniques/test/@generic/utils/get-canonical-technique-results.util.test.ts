@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
-import { describe, expect, it } from 'vitest';
 
 import { SolutionTechniqueEnum } from '../../../src/@generic/enums/solution-technique.enum';
 import { createPlacementResult } from '../../../src/@generic/utils/create-placement-result.util';

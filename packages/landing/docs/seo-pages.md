@@ -265,7 +265,7 @@ Rebuilding looks equivalent and is not. Two enumerations drift the moment one ga
 
 The canonical flow is: resolve the target host or configuration, pass it to the sitemap helper, submit or assert exactly the URLs it returns.
 
-Keep a regression check asserting that the submitted list is the sitemap-derived list and contains no URL outside the target host. Today that check is `pnpm --filter @suuudokuuu/landing submit:indexnow --dry-run`, which needs no key, prints the exact list that would be submitted, and fails on any URL outside the `SITE_ORIGIN` host; its output must diff clean against the `<loc>` entries of the built `sitemap.xml`.
+Keep a regression check asserting that the submitted list is the sitemap-derived list and contains no URL outside the target host. Today that check is `bun run --cwd packages/landing submit:indexnow --dry-run`, which needs no key, prints the exact list that would be submitted, and fails on any URL outside the `SITE_ORIGIN` host; its output must diff clean against the `<loc>` entries of the built `sitemap.xml`.
 
 ### 4.2 Host- or locale-dependent metadata routes are `force-dynamic`, never time-`revalidate`
 
@@ -299,7 +299,7 @@ Treat a rejected submission as a configuration question, not a retry loop: reche
 6. Add the extra schema the page earns: `ArticleSchema` explicitly on article routes, `SoftwareApplicationSchema` for product surfaces and `FaqPage` for questions. Use `HowTo` for visible procedures without HowTo JSON-LD. Feed each one children or sidecar fields — never a duplicated string.
 7. Link outward through neighbouring sidecars, and add the inbound link from at least one hub page so the new URL is reachable.
 8. Add prev / next navigation if the page belongs to a chain.
-9. Run `pnpm --filter @suuudokuuu/landing ts` and `pnpm --filter @suuudokuuu/landing lint`, then the root validation sequence: `pnpm format && pnpm ts && pnpm lint && pnpm deadcode && pnpm cpd`.
+9. Run `bun run --cwd packages/landing ts` and `bun run --cwd packages/landing lint`, then the root validation sequence: `bun run format && bun run ts && bun run lint && bun run deadcode && bun run cpd`.
 10. Confirm the new URL appears in the built `sitemap.xml`, and that the exported HTML contains the visible copy and the JSON-LD without JavaScript.
 
 ## 6. Generated guide data
@@ -308,6 +308,6 @@ Treat a rejected submission as a configuration question, not a retry loop: reche
 
 ## 7. Lighthouse budgets
 
-After building the export, run `pnpm --filter @suuudokuuu/landing check:lighthouse`. Set `CHROME_PATH` to a local Chromium executable when Chrome is not installed; CI reuses Playwright's Chromium. LHCI serves `out/` itself and audits `/`, `/techniques/x-wing.html`, `/sudoku/hard.html`, and `/pt-br/sudoku/easy.html` once each with default mobile emulation. The `.html` suffix is required by its static server. Reports stay in the ignored `.lighthouseci/` directory, including HTML reports under `.lighthouseci/reports/`; CI uploads that directory as the `lighthouse-report` workflow artifact, also when a budget fails.
+After building the export, run `bun run --cwd packages/landing check:lighthouse`. Set `CHROME_PATH` to a local Chromium executable when Chrome is not installed; CI reuses Playwright's Chromium. LHCI serves `out/` itself and audits `/`, `/techniques/x-wing.html`, `/sudoku/hard.html`, and `/pt-br/sudoku/easy.html` once each with default mobile emulation. The `.html` suffix is required by its static server. Reports stay in the ignored `.lighthouseci/` directory, including HTML reports under `.lighthouseci/reports/`; CI uploads that directory as the `lighthouse-report` workflow artifact, also when a budget fails.
 
 The initial mobile baseline scored 100 for SEO and accessibility with zero CLS on every page, so SEO and accessibility must remain 100, crawlability must pass, and CLS must stay at or below 0.1, and initial script transfer must stay at or below 170 KB (baseline 149–152 KB). Performance below 90, LCP above 2,500 ms, and TBT above 300 ms warn because shared-runner lab timings vary. Baseline performance ranged from 84 to 99, LCP from 1,605 to 2,394 ms, and TBT from 124 to 621 ms; X-Wing already exceeds the advisory performance and TBT thresholds. These eight assertions protect stable quality while exposing performance work without making noisy timings block changes.

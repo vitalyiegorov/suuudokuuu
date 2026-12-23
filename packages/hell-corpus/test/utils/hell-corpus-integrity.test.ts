@@ -1,7 +1,8 @@
+import { describe, expect, it } from 'bun:test';
+
 import { BitmaskSolver } from '@suuudokuuu/solver-bitmask';
 import { GRID_CELL_COUNT, UNIQUENESS_COUNT_LIMIT, parseGridString } from '@suuudokuuu/solver-core';
 import { DLXSolver } from '@suuudokuuu/solver-dlx';
-import { describe, expect, it } from 'vitest';
 
 import { HELL_CORPUS_SIZE } from '../../src/constants/hell-corpus-data.constant';
 import { HELL_CORPUS_MAXIMUM_GIVEN_COUNT, HELL_CORPUS_MINIMUM_GIVEN_COUNT } from '../../src/constants/hell-corpus.constant';

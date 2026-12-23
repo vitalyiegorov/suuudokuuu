@@ -13,7 +13,7 @@
         },
         "transit": {
             "dependsOn": ["^transit"],
-            "inputs": ["$TURBO_DEFAULT$", "!test/**", "!coverage/**", "!vitest.config.mts", "!tsconfig.test.json"]
+            "inputs": ["$TURBO_DEFAULT$", "!test/**", "!coverage/**", "!tsconfig.test.json"]
         },
         "export:web": {
             "outputs": ["dist/**"],
@@ -22,7 +22,7 @@
         "build": {
             "dependsOn": ["^build"],
             "outputs": ["dist/**"],
-            "inputs": ["$TURBO_DEFAULT$", "!test/**", "!coverage/**", "!vitest.config.mts", "!tsconfig.test.json"]
+            "inputs": ["$TURBO_DEFAULT$", "!test/**", "!coverage/**", "!tsconfig.test.json"]
         },
         "@suuudokuuu/landing#build": {
             "dependsOn": ["^build"],
@@ -34,12 +34,13 @@
         },
         "test:coverage": {
             "dependsOn": ["transit", "^build"],
+            "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tests/test-kit/scripts/**"],
             "outputs": ["coverage/**"]
         },
         "@suuudokuuu/mcp#build": {
             "dependsOn": ["^build"],
             "outputs": ["dist/**", "src/generated/**"],
-            "inputs": ["$TURBO_DEFAULT$", "!test/**", "!coverage/**", "!vitest.config.mts", "!tsconfig.test.json"]
+            "inputs": ["$TURBO_DEFAULT$", "!test/**", "!coverage/**", "!tsconfig.test.json"]
         },
         "@suuudokuuu/mcp#ts": {
             "dependsOn": ["transit", "build"],

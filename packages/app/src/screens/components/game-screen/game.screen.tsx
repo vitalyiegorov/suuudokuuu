@@ -14,7 +14,7 @@ import { i18nIsRightToLeftLocale } from '../../../@generic/utils/i18n-is-right-t
 import { ChallengeRaceHud } from '../../../challenge/components/challenge-race-hud/challenge-race-hud';
 import { ChallengeRecordHud } from '../../../challenge/components/challenge-record-hud/challenge-record-hud';
 import { ChallengeScreenshotRecorder } from '../../../challenge/components/challenge-screenshot-recorder/challenge-screenshot-recorder';
-import { Field, FieldRef } from '../../../game/components/field/field';
+import { Field } from '../../../game/components/field/field';
 import { GameTimerController } from '../../../game/components/game-timer-controller/game-timer-controller';
 import { HintPanel } from '../../../game/components/hint-panel/hint-panel';
 import { GameToolsSlotReservedHeightConstant } from '../../../game/constant/board-cell-size.constant';
@@ -41,6 +41,7 @@ import { GameTechniqueBadge } from './game-technique-badge/game-technique-badge'
 import { useGameEngineEvents } from './hooks/use-game-engine-events.hook';
 
 import type { AvailableValuesItemRef } from '../../../game/components/available-values-item/available-values-item';
+import type { FieldRef } from '../../../game/components/field/field';
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { LayoutChangeEvent } from 'react-native';
 

@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
-import { describe, expect, it } from 'vitest';
 
 import { CandidateContext } from '../../../../src/@generic/classes/candidate-context/candidate-context';
 

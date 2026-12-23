@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { FieldHistory } from '../../../src/field-engine/classes/field-history';
 

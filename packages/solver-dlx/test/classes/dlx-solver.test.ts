@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { collectSolverConformanceFailures } from '@suuudokuuu/solver-core/testing';
-import { describe, expect, it } from 'vitest';
 
 import { DLXSolver } from '../../src/classes/dlx-solver';
 

@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'bun:test';
 
 import { parsePuzzleText } from '../../../src/puzzle-text-parser/utils/parse-puzzle-text.util';
 

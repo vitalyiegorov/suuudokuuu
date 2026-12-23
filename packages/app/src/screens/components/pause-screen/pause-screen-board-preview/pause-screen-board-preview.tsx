@@ -1,10 +1,11 @@
-import { Sudoku } from '@suuudokuuu/generator';
 import { use } from 'react';
 import { View } from 'react-native';
 
 import { ThemeContext } from '../../../../theme/context/theme.context';
 
 import { PauseScreenBoardPreviewStyles as styles } from './pause-screen-board-preview.styles';
+
+import type { Sudoku } from '@suuudokuuu/generator';
 
 interface Props {
     readonly sudoku: Sudoku;

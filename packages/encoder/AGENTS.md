@@ -5,11 +5,11 @@ Pure TypeScript package for compact binary encoding and decoding of Sudoku puzzl
 ## Commands
 
 ```bash
-pnpm build
-pnpm build:esm
-pnpm ts
-pnpm test
-pnpm test:coverage
+bun run build
+bun run build:esm
+bun run ts
+bun run test
+bun run test:coverage
 ```
 
 ## Structure
@@ -106,7 +106,7 @@ The technique trailer is the fourth generation and sits after the metadata trail
 3. Shared utilities stay in `src/@generic/utils` and use the `.util.ts` suffix.
 4. Shared constants stay in `src/@generic/constants` and use the `.constant.ts` suffix; shared enums stay in `src/@generic/enums`.
 5. Re-export public API directly from `src/index.ts`.
-6. Tests live in `test/**/*.test.ts` (Vitest, `@effect/vitest` for Effect code), not colocated `.spec.ts` files.
+6. Tests live in `test/**/*.test.ts` (`bun test`, `it.effect` from `@effect/vitest` for Effect code), not colocated `.spec.ts` files.
 
 ## Testing
 
@@ -116,7 +116,7 @@ The technique trailer is the fourth generation and sits after the metadata trail
 4. After encoder changes, run:
 
 ```bash
-pnpm test && pnpm ts && pnpm build
+bun run test && bun run ts && bun run build
 ```
 
 Run the root validation sequence before finishing.

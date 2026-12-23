@@ -1,6 +1,7 @@
+import { describe, expect, it, vi } from 'bun:test';
+
 import { DifficultyEnum, Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum, TechniqueManager, createTechniqueStrategies } from '@suuudokuuu/techniques';
-import { describe, expect, it, vi } from 'vitest';
 
 import { FieldEngine } from '../../../src/field-engine/classes/field-engine';
 import { findRevealStepScript } from '../../../src/step-script/utils/find-hint-step-script.util';

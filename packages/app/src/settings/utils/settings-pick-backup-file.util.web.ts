@@ -1,7 +1,8 @@
 import * as Effect from 'effect/Effect';
-import * as Option from 'effect/Option';
 
 import { isDefined } from '@rnw-community/shared';
+
+import type * as Option from 'effect/Option';
 
 export const settingsPickBackupFile = Effect.callback<Option.Option<string>>(resume => {
     const input = document.createElement('input');

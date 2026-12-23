@@ -17,14 +17,14 @@
         }
     },
     "scripts": {
-        "build": "pnpm build:esm && pnpm build:cjs && find ./dist -name '*.tsbuildinfo' -delete",
+        "build": "bun run build:esm && bun run build:cjs && find ./dist -name '*.tsbuildinfo' -delete",
         "build:cjs": "effect-tsgo tsrs --pretty -p tsconfig.build-cjs.json",
         "build:corpus": "node ./scripts/build-corpus.mjs",
         "build:esm": "effect-tsgo tsrs --pretty -p tsconfig.build-esm.json",
         "build:infinity-corpus": "node ./scripts/build-infinity-corpus.mjs",
-        "test": "vitest run",
-        "test:coverage": "vitest run --coverage",
-        "ts": "effect-tsgo tsrs -p . && effect-tsgo tsrs -p tsconfig.test.json"
+        "test": "bun test --parallel=4 --timeout=60000 ./test",
+        "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../../tests/test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts' --exclude 'src/constants/hell-corpus-data.constant.ts' --exclude 'src/constants/infinity-corpus-data.constant.ts'",
+        "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
     },
     "dependencies": {
         "@rnw-community/shared": "2.29.0",
@@ -34,10 +34,6 @@
         "@suuudokuuu/rating": "workspace:*",
         "@suuudokuuu/solver-bitmask": "workspace:*",
         "@suuudokuuu/solver-dlx": "workspace:*",
-        "@suuudokuuu/techniques": "workspace:*",
-        "@suuudokuuu/test-kit": "workspace:*",
-        "@vitest/coverage-v8": "5.1.2",
-        "vite": "8.4.4",
-        "vitest": "5.1.2"
+        "@suuudokuuu/techniques": "workspace:*"
     }
 }

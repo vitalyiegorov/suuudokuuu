@@ -17,22 +17,16 @@
         }
     },
     "scripts": {
-        "build": "pnpm build:esm && pnpm build:cjs && find ./dist -name '*.tsbuildinfo' -delete",
+        "build": "bun run build:esm && bun run build:cjs && find ./dist -name '*.tsbuildinfo' -delete",
         "build:cjs": "effect-tsgo tsrs --pretty -p tsconfig.build-cjs.json",
         "build:esm": "effect-tsgo tsrs --pretty -p tsconfig.build-esm.json",
-        "test": "vitest run",
-        "test:coverage": "vitest run --coverage",
-        "ts": "effect-tsgo tsrs -p . && effect-tsgo tsrs -p tsconfig.test.json"
+        "test": "bun test --parallel=4 --timeout=60000 ./test",
+        "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../../tests/test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts'",
+        "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
     },
     "dependencies": {
         "@rnw-community/shared": "2.29.0",
         "@suuudokuuu/solver-bitmask": "workspace:*",
         "@suuudokuuu/solver-core": "workspace:*"
-    },
-    "devDependencies": {
-        "@suuudokuuu/test-kit": "workspace:*",
-        "@vitest/coverage-v8": "5.1.2",
-        "vite": "8.4.4",
-        "vitest": "5.1.2"
     }
 }

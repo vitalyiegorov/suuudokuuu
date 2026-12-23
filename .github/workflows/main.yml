@@ -48,14 +48,23 @@ jobs:
                       !/packages/app/fastlane/creative-assets
                   sparse-checkout-cone-mode: false
 
-            - name: Setup pnpm
-              uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+            - name: Setup Bun
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+              with:
+                  bun-version-file: package.json
+                  no-cache: true
+
+            - name: Cache Bun's install cache
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+              with:
+                  path: ~/.bun/install/cache
+                  key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+                  restore-keys: bun-${{ runner.os }}-
 
             - name: Setup Node
               uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
               with:
                   node-version-file: .nvmrc
-                  cache: pnpm
 
             - name: Setup Git user
               run: |
@@ -78,10 +87,10 @@ jobs:
                   fi
 
             - name: Install dependencies
-              run: pnpm install --frozen-lockfile
+              run: bun install --frozen-lockfile
 
             - name: Sync Lingui catalogs
-              run: pnpm i18n:sync
+              run: bun run i18n:sync
 
             - name: Commit Lingui catalog changes
               run: |
@@ -100,7 +109,7 @@ jobs:
                   git rebase origin/main
 
             - name: Publish a release
-              run: pnpm release
+              run: bun run release
 
     web-deploy:
         name: Vercel deploy Web
@@ -110,8 +119,6 @@ jobs:
         timeout-minutes: 20
         permissions:
             contents: read
-        env:
-            VERCEL_CLI_VERSION: '64.2.0'
         steps:
             - name: Checkout repository
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -126,20 +133,29 @@ jobs:
                       !/packages/app/fastlane/creative-assets
                   sparse-checkout-cone-mode: false
 
-            - name: Setup pnpm
-              uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+            - name: Setup Bun
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+              with:
+                  bun-version-file: package.json
+                  no-cache: true
+
+            - name: Cache Bun's install cache
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+              with:
+                  path: ~/.bun/install/cache
+                  key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+                  restore-keys: bun-${{ runner.os }}-
 
             - name: Setup Node
               uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
               with:
                   node-version-file: .nvmrc
-                  cache: pnpm
 
             - name: Install dependencies
-              run: pnpm install --frozen-lockfile
+              run: bun install --frozen-lockfile
 
             - name: Build expo web
-              run: pnpm turbo run export:web --filter=@suuudokuuu/app
+              run: bunx --no-install turbo run export:web --filter=@suuudokuuu/app
 
             - name: Resolve the landing build date
               run: echo "LANDING_BUILD_DATE=$(date -u +%F)" >> "$GITHUB_ENV"
@@ -147,32 +163,32 @@ jobs:
             - name: Build landing export
               env:
                   INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
-              run: pnpm turbo run build --filter=@suuudokuuu/landing
+              run: bunx --no-install turbo run build --filter=@suuudokuuu/landing
 
             - name: Check landing hreflang clusters
-              run: pnpm --filter @suuudokuuu/landing check:hreflang
+              run: bun run --cwd packages/landing check:hreflang
 
             - name: Pull Vercel project settings
               working-directory: packages/app
               env:
                   VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-              run: pnpm dlx "vercel@${VERCEL_CLI_VERSION}" pull --yes --environment=production --token="$VERCEL_TOKEN"
+              run: bunx --no-install vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
 
             - name: Build Vercel output
               working-directory: packages/app
-              run: pnpm build:vercel
+              run: bun run build:vercel
 
             - name: Deploy to Vercel
               working-directory: packages/app
               env:
                   VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-              run: pnpm dlx "vercel@${VERCEL_CLI_VERSION}" deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+              run: bunx --no-install vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
 
             - name: Check the live site
-              run: pnpm --filter @suuudokuuu/landing check:live
+              run: bun run --cwd packages/landing check:live
 
             - name: Submit changed pages to IndexNow
               env:
                   INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
                   INDEXNOW_MODE: ${{ github.event_name == 'schedule' && '--daily' || github.event_name == 'push' && '--recent' || '' }}
-              run: pnpm --filter @suuudokuuu/landing submit:indexnow ${INDEXNOW_MODE:+"$INDEXNOW_MODE"}
+              run: bun run --cwd packages/landing submit:indexnow ${INDEXNOW_MODE:+"$INDEXNOW_MODE"}

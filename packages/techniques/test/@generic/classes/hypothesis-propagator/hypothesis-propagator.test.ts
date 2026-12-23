@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
-import { describe, expect, it } from 'vitest';
 
 import { CandidateContext } from '../../../../src/@generic/classes/candidate-context/candidate-context';
 import { HypothesisPropagator } from '../../../../src/@generic/classes/hypothesis-propagator/hypothesis-propagator';
@@ -59,7 +60,7 @@ describe('HypothesisPropagator', () => {
         const propagation = createPropagator(forcingChainBoard).propagate(cellIndex, value);
 
         expect(propagation.hasContradiction).toBe(true);
-        expect(propagation.contradiction?.kind).toBe(kind);
+        expect(propagation.contradiction?.kind).toBe<unknown>(kind);
     });
 
     it('builds an indexed board with every unit and peer set', () => {

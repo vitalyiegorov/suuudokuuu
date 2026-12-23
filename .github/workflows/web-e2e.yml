@@ -17,8 +17,8 @@ on:
             - 'patches/**'
             - 'types/**'
             - 'package.json'
-            - 'pnpm-lock.yaml'
-            - 'pnpm-workspace.yaml'
+            - 'bun.lock'
+            - 'bunfig.toml'
             - 'tsconfig*.json'
             - 'turbo.json'
             - '.github/workflows/web-e2e.yml'
@@ -54,33 +54,43 @@ jobs:
                       !/packages/app/fastlane/creative-assets
                   sparse-checkout-cone-mode: false
 
-            - name: Setup pnpm
-              uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+            - name: Setup Bun
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+              with:
+                  bun-version-file: package.json
+                  no-cache: true
+
+            - name: Restore Bun's install cache
+              uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+              with:
+                  path: ~/.bun/install/cache
+                  key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+                  restore-keys: bun-${{ runner.os }}-
 
             - name: Setup Node
               uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
               with:
                   node-version-file: .nvmrc
-                  cache: pnpm
 
             - name: Install dependencies
-              run: pnpm install --frozen-lockfile
+              run: bun install --frozen-lockfile
 
             - name: Export Expo web build
-              run: pnpm turbo run export:web --filter=@suuudokuuu/app
+              run: bunx --no-install turbo run export:web --filter=@suuudokuuu/app
 
             - name: Build landing export
-              run: pnpm turbo run build --filter=@suuudokuuu/landing
+              run: bunx --no-install turbo run build --filter=@suuudokuuu/landing
 
             - name: Check landing hreflang clusters
-              run: pnpm --filter @suuudokuuu/landing check:hreflang
+              run: bun run --cwd packages/landing check:hreflang
 
             - name: Check landing content overlap
-              run: pnpm --filter @suuudokuuu/landing check:content-overlap
+              run: bun run --cwd packages/landing check:content-overlap
 
             - name: Resolve the Playwright version
               id: playwright-version
-              run: echo "version=$(pnpm --filter @suuudokuuu/web-tests exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+              working-directory: tests/web-tests
+              run: echo "version=$(bunx --no-install playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
 
             - name: Cache Playwright browsers
               id: playwright-cache
@@ -91,15 +101,17 @@ jobs:
 
             - name: Install Playwright browsers
               if: steps.playwright-cache.outputs.cache-hit != 'true'
-              run: pnpm --filter @suuudokuuu/web-tests exec playwright install --with-deps chromium webkit
+              working-directory: tests/web-tests
+              run: bunx --no-install playwright install --with-deps chromium webkit
 
             - name: Install Playwright OS dependencies
               if: steps.playwright-cache.outputs.cache-hit == 'true'
-              run: pnpm --filter @suuudokuuu/web-tests exec playwright install-deps chromium webkit
+              working-directory: tests/web-tests
+              run: bunx --no-install playwright install-deps chromium webkit
 
             - name: Check landing Lighthouse budgets
               run: |
-                  CHROME_PATH="$(pnpm --filter @suuudokuuu/web-tests exec node -p "require('@playwright/test').chromium.executablePath()")" pnpm --filter @suuudokuuu/landing check:lighthouse
+                  CHROME_PATH="$(cd tests/web-tests && node -p "require('@playwright/test').chromium.executablePath()")" bun run --cwd packages/landing check:lighthouse
 
             - name: Upload Lighthouse reports
               if: ${{ !cancelled() }}
@@ -111,7 +123,7 @@ jobs:
                   retention-days: 7
 
             - name: Run Playwright web E2E
-              run: pnpm --filter @suuudokuuu/web-tests test:e2e
+              run: bun run --cwd tests/web-tests test:e2e
 
             - name: Upload Playwright report
               if: failure()

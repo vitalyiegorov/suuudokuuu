@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { getFieldStepDotState } from '../../src/utils/get-field-step-dot-state.util';
 

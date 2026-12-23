@@ -181,7 +181,7 @@ app runs, so they always match the current schema:
   timer hidden. `screenshot` has no run.
 
 Change the data there, regenerate with
-`pnpm --filter ./tests/app-tests seed:fixtures`, and commit the databases;
+`bun run --cwd tests/app-tests seed:fixtures`, and commit the databases;
 `seed:check` in PR CI fails when a committed database no longer matches what
 the seed produces. A new schema migration only needs the regeneration.
 

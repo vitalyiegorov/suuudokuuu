@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { GRID_CELL_COUNT } from '@suuudokuuu/solver-core';
-import { describe, expect, it } from 'vitest';
 
 import { HELL_CORPUS_RECORD_BYTES } from '../../src/constants/hell-corpus-data.constant';
 import { HELL_CORPUS_MINIMUM_GIVEN_COUNT } from '../../src/constants/hell-corpus.constant';

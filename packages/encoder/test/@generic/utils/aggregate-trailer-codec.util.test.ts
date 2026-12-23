@@ -1,6 +1,7 @@
+import { describe, expect, it } from 'bun:test';
+
 /* oxlint-disable no-magic-numbers */
 import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
-import { describe, expect, it } from 'vitest';
 
 import {
     AGGREGATE_COUNT_LARGE_BITS,

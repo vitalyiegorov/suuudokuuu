@@ -1,0 +1,19 @@
+env = false
+
+[install]
+auto = "disable"
+minimumReleaseAge = "1d"
+minimumReleaseAgeExcludes = [
+    "@effect/tsgo",
+    "@effect/tsgo-darwin-arm64",
+    "@effect/tsgo-darwin-x64",
+    "@effect/tsgo-linux-arm",
+    "@effect/tsgo-linux-arm64",
+    "@effect/tsgo-linux-x64",
+    "@effect/tsgo-win32-arm64",
+    "@effect/tsgo-win32-x64",
+    "@rnw-community/eslint-plugin",
+    "@rnw-community/react-native-collapsible-header",
+    "@rnw-community/react-native-screen-chrome",
+    "@rnw-community/shared"
+]

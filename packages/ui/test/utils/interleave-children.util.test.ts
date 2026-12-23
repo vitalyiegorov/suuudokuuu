@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { createElement, isValidElement } from 'react';
-import { describe, expect, it } from 'vitest';
 
 import { interleaveChildren } from '../../src/utils/interleave-children.util';
 

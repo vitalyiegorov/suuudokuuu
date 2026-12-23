@@ -1,6 +1,7 @@
+import { describe, expect, it } from 'bun:test';
+
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum, TechniqueManager, createTechniqueStrategies } from '@suuudokuuu/techniques';
-import { describe, expect, it } from 'vitest';
 
 import { isDefined } from '@rnw-community/shared';
 
@@ -97,7 +98,7 @@ describe('techniqueResultToStepScript', () => {
         expect(script.placement).toEqual({ cell: result.cell, value: result.value });
         expect(script.patternCells).toEqual(result.reasonCells);
         expect(result.blockingCells).not.toHaveLength(0);
-        expect(revealStep).toEqual({
+        expect(revealStep).toEqual<unknown>({
             kind: StepScriptStepKindEnum.RevealCandidates,
             patternCells: result.blockingCells,
             candidates: [{ cell: result.cell, value: result.value }],

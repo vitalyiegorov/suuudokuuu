@@ -1,6 +1,7 @@
+import { describe, expect, it } from 'bun:test';
+
 import { DifficultyEnum, Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
-import { describe, expect, it } from 'vitest';
 
 import { DIFFICULTY_BANDS } from '../../../src/@generic/constants/difficulty-band.constant';
 import { createPuzzleBandMatcher } from '../../../src/forge/utils/match-puzzle-band.util';

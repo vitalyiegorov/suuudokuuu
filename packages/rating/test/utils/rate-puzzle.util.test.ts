@@ -1,6 +1,7 @@
+import { describe, expect, it } from 'bun:test';
+
 import { Sudoku } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum, TechniqueManager } from '@suuudokuuu/techniques';
-import { describe, expect, it } from 'vitest';
 
 import { SE_RATING_CEILING } from '../../src/constants/se-rating-ceiling.constant';
 import { seTechniqueOrder } from '../../src/constants/se-technique-order.constant';

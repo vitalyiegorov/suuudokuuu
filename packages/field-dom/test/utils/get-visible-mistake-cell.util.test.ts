@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { getVisibleMistakeCell } from '../../src/utils/get-visible-mistake-cell.util';
 

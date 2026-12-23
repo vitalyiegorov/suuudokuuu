@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { DifficultyEnum, Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
-import { describe, expect, it } from 'vitest';
 
 import { DIFFICULTY_BANDS } from '../../../src/@generic/constants/difficulty-band.constant';
 
@@ -19,7 +20,7 @@ describe('DIFFICULTY_BANDS', () => {
     it('should keep the append-only tier list unchanged', () => {
         expect.assertions(2);
 
-        expect(Object.values(DifficultyEnum)).toStrictEqual(legacyDifficultyOrder);
+        expect(Object.values(DifficultyEnum)).toStrictEqual<unknown>(legacyDifficultyOrder);
         expect(Object.keys(DIFFICULTY_BANDS)).toStrictEqual(legacyDifficultyOrder);
     });
 

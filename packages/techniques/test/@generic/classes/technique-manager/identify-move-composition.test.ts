@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
-import { describe, expect, it } from 'vitest';
 
 import { TechniqueManager } from '../../../../src/@generic/classes/technique-manager/technique-manager';
 import { interactiveTechniqueOrder } from '../../../../src/@generic/constants/interactive-technique-order.constant';

@@ -1,7 +1,8 @@
+import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
+
 import { DifficultyEnum, getCellKey } from '@suuudokuuu/generator';
 import { getInfinityCorpusPuzzle } from '@suuudokuuu/hell-corpus';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { isDefined } from '@rnw-community/shared';
 

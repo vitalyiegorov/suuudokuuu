@@ -108,10 +108,10 @@ const ANDROID_STATUS_BAR = [
     'am broadcast -a com.android.systemui.demo -e command notifications -e visible false'
 ].join(' && ');
 
-type Scene = {
+interface Scene {
     readonly seed?: { readonly sceneState?: string; readonly difficulty?: string };
     readonly run: (media: Media, cell: Cell) => Promise<void>;
-};
+}
 
 const deepLinkScene = (name: string, readyId: string): Scene => {
     const scene = AllScenes.find(candidate => candidate.name === name);

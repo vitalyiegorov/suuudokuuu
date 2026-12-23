@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
-import { describe, expect, it } from 'vitest';
 
 import { CandidateContext } from '../../../src/@generic/classes/candidate-context/candidate-context';
 import { SolutionTechniqueEnum } from '../../../src/@generic/enums/solution-technique.enum';
@@ -46,7 +47,7 @@ describe('XYChainTechnique', () => {
         const context = createCandidateContextFromMap([0, 0, [1, 2]], [0, 1, [2, 3]], [1, 1, [1, 3]], [2, 2, [1, 4]]);
         const [result] = new XYChainTechnique().find(context, { cell: context.getRowCells(2)[2], value: 4, intent: 'direct' });
 
-        expect(result.chain?.map(node => [node.cell.y, node.cell.x, node.value, node.link])).toEqual([
+        expect(result.chain?.map(node => [node.cell.y, node.cell.x, node.value, node.link])).toEqual<unknown>([
             [0, 0, 1, undefined],
             [0, 0, 2, 'STRONG'],
             [0, 1, 2, 'WEAK'],

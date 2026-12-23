@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { ratePuzzle } from '@suuudokuuu/rating';
-import { describe, expect, it } from 'vitest';
 
 import { HELL_CORPUS_SIZE } from '../../src/constants/hell-corpus-data.constant';
 import { HELL_CORPUS_MINIMUM_RATING } from '../../src/constants/hell-corpus.constant';
