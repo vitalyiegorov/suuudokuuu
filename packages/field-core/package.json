@@ -41,7 +41,7 @@
         "@suuudokuuu/rating": "workspace:*",
         "@suuudokuuu/solver-core": "workspace:*",
         "@types/chai": "5.2.3",
-        "@types/react": "19.3.0",
+        "@types/react": "19.3.4",
         "chai": "6.3.0",
         "effect": "4.2.1",
         "react": "19.3.0"

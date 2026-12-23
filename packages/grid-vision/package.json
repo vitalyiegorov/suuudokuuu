@@ -27,8 +27,8 @@
         "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
     },
     "devDependencies": {
-        "@expo-google-fonts/inter": "0.4.2",
-        "@napi-rs/canvas": "1.1.0",
+        "@expo-google-fonts/inter": "0.4.3",
+        "@napi-rs/canvas": "1.2.1",
         "@playwright/test": "1.66.1",
         "jpeg-js": "0.4.4"
     }
