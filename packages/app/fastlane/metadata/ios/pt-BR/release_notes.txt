@@ -1,5 +1,7 @@
-Uma folha de importação mais calma e clara.
+Um jogo mais claro e mais espaço em tablets.
 
-• O tabuleiro, o teclado numérico e o botão Jogar ficam no lugar enquanto você digita, cola, escaneia ou corrige uma célula.
-• Textos mais claros após escanear: Dado e Preenchido, dígitos duvidosos marcados com pontos e dígitos errados em vermelho antes de Jogar apagá-los.
-• Um botão Voltar substitui a lixeira, e uma colagem que falha diz o que copiar.
+• Seu jogo aberto aparece primeiro no Início, com o progresso.
+• Pausar fica na barra do jogo, e o tempo está sempre certo.
+• O tema Clássico marca a célula escolhida com um verde mais suave, e as notas ficam centralizadas.
+• Tablets ganham teclas numéricas maiores.
+• Uma vitória com ajuda agora diz “Resolvido com dicas”.

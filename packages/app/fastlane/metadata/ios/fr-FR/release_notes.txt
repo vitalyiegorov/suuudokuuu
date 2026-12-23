@@ -1,5 +1,7 @@
-Une feuille d'import plus calme et plus claire.
+Une partie plus claire et plus de place sur tablette.
 
-• La grille, le pavé numérique et le bouton Jouer restent en place pendant que vous saisissez, collez, scannez ou corrigez une case.
-• Des libellés plus clairs après un scan : Donné et Rempli, les chiffres douteux marqués de points, et les chiffres faux en rouge avant que Jouer ne les efface.
-• Un bouton Retour remplace la corbeille, et un collage raté vous indique quoi copier.
+• Votre partie en cours s’affiche en premier sur l’accueil, avec sa progression.
+• Pause est dans la barre de jeu et le temps est toujours exact.
+• Le thème Classique marque la case choisie d’un vert plus doux et les notes sont centrées.
+• Sur tablette, les touches des chiffres sont plus grandes.
+• Une victoire avec aide indique « Résolu avec des indices ».
