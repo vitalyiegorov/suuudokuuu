@@ -36,7 +36,8 @@
                 "vercel-functions/shared/create-node-handler.util.ts!",
                 "metro/wa-sqlite-factory.web.js!",
                 "src/@generic/runtime/sqlite-opfs.worker.ts!"
-            ]
+            ],
+            "ignoreDependencies": ["@react-native-masked-view/masked-view"]
         },
         "e2e": {
             "entry": ["e2e.config.ts", "media.config.ts", "media/**/*.e2e.ts", "tests/**/*.e2e.ts"],
