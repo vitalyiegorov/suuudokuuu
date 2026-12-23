@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.50.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.49.1...v2.50.0) (2026-12-23)
+
+### Features
+
+* **app:** polish the app on web, phones and tablets ([#901](https://github.com/vitalyiegorov/suuudokuuu/issues/901)) ([0e6a0bc](https://github.com/vitalyiegorov/suuudokuuu/commit/0e6a0bc44a7a693b6536acdfcaed53f70c97c3a3))
+
+
 ## [2.49.1](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.49.0...v2.49.1) (2026-12-22)
 
 **Note:** Version bump only for package @suuudokuuu/landing
