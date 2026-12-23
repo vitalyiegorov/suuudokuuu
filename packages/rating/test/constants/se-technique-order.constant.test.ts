@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
-import { describe, expect, it } from 'vitest';
 
 import { seTechniqueOrder } from '../../src/constants/se-technique-order.constant';
 import { seTechniqueRatings } from '../../src/constants/se-technique-rating.constant';

@@ -1,5 +1,5 @@
 /* oxlint-disable no-magic-numbers */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { TimelineEventKindEnum } from '../../../src/@generic/enums/timeline-event-kind.enum';
 import { applyCellEventsToField, removeCellEventsFromField } from '../../../src/@generic/utils/timeline-event-stream-codec.util';

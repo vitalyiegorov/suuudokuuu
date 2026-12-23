@@ -1,6 +1,7 @@
+import { describe, expect, it } from 'bun:test';
+
 import { BitmaskSolver } from '@suuudokuuu/solver-bitmask';
 import { createSeededRandom, UNIQUENESS_COUNT_LIMIT } from '@suuudokuuu/solver-core';
-import { describe, expect, it } from 'vitest';
 
 import { DifficultyEnum } from '../../../src/@generic/enums/difficulty.enum';
 import { defaultSudokuConfig } from '../../../src/@generic/interfaces/sudoku-config.interface';

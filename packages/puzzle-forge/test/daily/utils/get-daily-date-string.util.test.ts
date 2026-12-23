@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { DAILY_MILLISECONDS_PER_DAY } from '../../../src/@generic/constants/daily-challenge.constant';
 import { getDailyDateString } from '../../../src/daily/utils/get-daily-date-string.util';

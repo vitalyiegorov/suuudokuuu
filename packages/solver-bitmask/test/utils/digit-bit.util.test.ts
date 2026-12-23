@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { GRID_SIZE } from '@suuudokuuu/solver-core';
-import { describe, expect, it } from 'vitest';
 
 import { bitForDigit, digitForBit } from '../../src/utils/digit-bit.util';
 

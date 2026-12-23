@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { GRID_DIGIT_MASK, GRID_SIZE } from '@suuudokuuu/solver-core';
-import { describe, expect, it } from 'vitest';
 
 import { countMaskBits } from '../../src/utils/count-mask-bits.util';
 

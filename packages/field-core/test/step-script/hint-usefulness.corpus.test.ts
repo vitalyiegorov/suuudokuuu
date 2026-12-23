@@ -1,10 +1,12 @@
+import { describe } from 'bun:test';
+
 import { it } from '@effect/vitest';
 import { DifficultyEnum, getCellKey } from '@suuudokuuu/generator';
 import { getHellCorpusRecord, hellCorpusSize } from '@suuudokuuu/hell-corpus';
 import { seTechniqueRatings } from '@suuudokuuu/rating';
 import { CandidateContext, SolutionTechniqueEnum, createTechniqueStrategies } from '@suuudokuuu/techniques';
+import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
-import { assert, describe } from 'vitest';
 
 import { FieldEngine } from '../../src/field-engine/classes/field-engine';
 import { HintLevelEnum } from '../../src/step-script/enums/hint-level.enum';

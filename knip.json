@@ -46,6 +46,9 @@
         "packages/mcp": {
             "entry": ["src/index.ts!", "src/widget/board.tsx!"],
             "project": ["src/**/*.{ts,tsx}", "scripts/**/*.ts", "!src/generated/**"]
+        },
+        "packages/solver-core": {
+            "entry": ["src/index.ts!", "src/testing/index.ts!"]
         }
     },
     "ignoreBinaries": ["ffmpeg"]

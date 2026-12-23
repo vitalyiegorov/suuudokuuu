@@ -1,5 +1,6 @@
-import { assert, describe, it } from '@effect/vitest';
+import { describe, it } from '@effect/vitest';
 import { DifficultyEnum, emptyScoredCells } from '@suuudokuuu/generator';
+import { assert } from 'chai';
 import * as Deferred from 'effect/Deferred';
 import * as Effect from 'effect/Effect';
 import * as Fiber from 'effect/Fiber';

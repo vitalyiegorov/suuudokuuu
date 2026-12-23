@@ -19,8 +19,8 @@
     "scripts": {
         "build": "bun run build:esm && find ./dist -name '*.tsbuildinfo' -delete",
         "build:esm": "effect-tsgo tsrs --pretty -p tsconfig.build-esm.json",
-        "test": "vitest run",
-        "test:coverage": "vitest run --coverage",
+        "test": "CI=false bun test --parallel=4 --timeout=60000 ./test",
+        "test:coverage": "CI=false bun test --parallel=4 --timeout=60000 --coverage ./test",
         "ts": "effect-tsgo tsrs -p . && effect-tsgo tsrs -p tsconfig.test.json"
     },
     "dependencies": {
@@ -33,8 +33,7 @@
         "@effect/vitest": "4.2.1",
         "@suuudokuuu/field-core": "workspace:*",
         "@suuudokuuu/test-kit": "workspace:*",
-        "@vitest/coverage-v8": "5.1.2",
-        "vite": "8.4.4",
-        "vitest": "5.1.2"
+        "@types/chai": "5.2.3",
+        "chai": "6.3.0"
     }
 }

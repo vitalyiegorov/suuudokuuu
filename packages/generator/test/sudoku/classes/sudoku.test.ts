@@ -1,6 +1,7 @@
+import { describe, expect, it, vi } from 'bun:test';
+
 import { BitmaskSolver } from '@suuudokuuu/solver-bitmask';
 import { createSeededRandom } from '@suuudokuuu/solver-core';
-import { describe, expect, it, vi } from 'vitest';
 
 import { DifficultyEnum } from '../../../src/@generic/enums/difficulty.enum';
 import { emptyScoredCells } from '../../../src/@generic/interfaces/scored-cells.interface';

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { formatGridString } from '../../src/utils/format-grid-string.util';
 import { parseGridString } from '../../src/utils/parse-grid-string.util';

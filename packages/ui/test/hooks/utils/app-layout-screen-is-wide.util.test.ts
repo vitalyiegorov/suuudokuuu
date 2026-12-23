@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { appLayoutScreenIsWide } from '../../../src/hooks/utils/app-layout-screen-is-wide.util';
 import { Breakpoints } from '../../../src/theme/constant/breakpoints.constant';

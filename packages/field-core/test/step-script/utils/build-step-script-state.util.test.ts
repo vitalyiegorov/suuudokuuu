@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
-import { describe, expect, it } from 'vitest';
 
 import { HintLevelEnum } from '../../../src/step-script/enums/hint-level.enum';
 import { StepScriptStepKindEnum } from '../../../src/step-script/enums/step-script-step-kind.enum';

@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
-import { describe, expect, it } from 'vitest';
 
 import { CandidateContext } from '../../../src/@generic/classes/candidate-context/candidate-context';
 import { FORCING_CHAIN_MIN_CELLS } from '../../../src/@generic/constants/forcing-chain-scan.constant';
@@ -23,7 +24,7 @@ describe('RegionForcingChainTechnique', () => {
         const [result] = new RegionForcingChainTechnique().find(createContext(regionPlacementBoard));
 
         expect(result.branches?.length).toBeGreaterThan(1);
-        expect(new Set(result.branches?.map(branch => `${branch.assumption.cell.y}-${branch.assumption.cell.x}`)).size).toBe(
+        expect(new Set(result.branches?.map(branch => `${branch.assumption.cell.y}-${branch.assumption.cell.x}`)).size).toBe<unknown>(
             result.branches?.length
         );
         expect(

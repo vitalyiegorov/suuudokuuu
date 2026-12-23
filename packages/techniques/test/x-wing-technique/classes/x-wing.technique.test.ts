@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
-import { describe, expect, it } from 'vitest';
 
 import { CandidateContext } from '../../../src/@generic/classes/candidate-context/candidate-context';
 import { SolutionTechniqueEnum } from '../../../src/@generic/enums/solution-technique.enum';
@@ -68,7 +69,7 @@ describe('XWingTechnique', () => {
             [3, 6],
             [3, 7]
         ]);
-        expect(baseRowFish?.eliminations.map(elimination => [elimination.cell.y, elimination.cell.x, elimination.value])).toEqual(
+        expect(baseRowFish?.eliminations.map(elimination => [elimination.cell.y, elimination.cell.x, elimination.value])).toEqual<unknown>(
             expect.arrayContaining([
                 [6, 6, 3],
                 [6, 7, 3]

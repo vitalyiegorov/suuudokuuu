@@ -1,6 +1,7 @@
+import { describe, expect, it } from 'bun:test';
+
 import { GRID_CELL_COUNT, parseGridString } from '@suuudokuuu/solver-core';
 import { collectSolverConformanceFailures } from '@suuudokuuu/solver-core/testing';
-import { describe, expect, it } from 'vitest';
 
 import { BitmaskSolver } from '../../src/classes/bitmask-solver';
 

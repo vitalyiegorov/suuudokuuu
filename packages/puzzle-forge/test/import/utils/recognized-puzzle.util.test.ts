@@ -1,5 +1,6 @@
-import { assert, describe, it } from '@effect/vitest';
+import { describe, it } from '@effect/vitest';
 import { defaultSudokuConfig } from '@suuudokuuu/generator';
+import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 
 import {

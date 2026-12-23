@@ -1,6 +1,6 @@
 import { givens } from '../../fixtures';
 /* oxlint-disable no-magic-numbers */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { AGGREGATE_COUNT_LARGE_BITS } from '../../../src/@generic/constants/binary-codec.constant';
 import { SharedPayloadKindEnum } from '../../../src/@generic/enums/shared-payload-kind.enum';
@@ -93,7 +93,7 @@ describe('GameStateBinaryCodecV3 aggregate trailer', () => {
         const withTrailer = codec.decode(codec.encode(buildChallenge({ pencilCount: 9, screenshotCount: 2, timelineEvents })));
         const withoutTrailer = codec.decode(codec.encode(buildChallenge({ pencilCount: null, screenshotCount: null, timelineEvents })));
 
-        expect({ ...withTrailer, pencilCount: null, screenshotCount: null }).toStrictEqual(withoutTrailer);
+        expect({ ...withTrailer, pencilCount: null, screenshotCount: null }).toStrictEqual<object>(withoutTrailer);
     });
 
     it('should keep puzzle payloads byte-identical regardless of known counts', () => {

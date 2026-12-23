@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { GRID_CELL_COUNT } from '../../src/constants/grid.constant';
 import { isCompleteValidGrid } from '../../src/utils/is-complete-valid-grid.util';

@@ -1,6 +1,6 @@
 import { solvedBoard as original } from '../../fixtures';
 /* oxlint-disable no-magic-numbers */
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'bun:test';
 
 import { SudokuStringEncoder } from '../../../src/sudoku-string-encoder/classes/sudoku-string-encoder';
 

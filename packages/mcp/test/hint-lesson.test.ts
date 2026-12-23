@@ -1,7 +1,8 @@
-import { assert, it } from '@effect/vitest';
+import { it } from '@effect/vitest';
 import { FieldEngine, HintRegionKindEnum, StepScriptStepKindEnum, findHintStepScript, getCellKey } from '@suuudokuuu/field-core';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 
 import { getHintLesson } from '../src/widget/utils/get-hint-lesson.util';

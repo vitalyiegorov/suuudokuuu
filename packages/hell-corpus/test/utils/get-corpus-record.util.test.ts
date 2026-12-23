@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { getCorpusRecord } from '../../src/utils/get-corpus-record.util';
 

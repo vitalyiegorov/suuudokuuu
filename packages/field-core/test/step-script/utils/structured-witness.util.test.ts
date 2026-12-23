@@ -1,6 +1,7 @@
+import { describe, expect, it } from 'bun:test';
+
 import { DifficultyEnum, Sudoku, defaultSudokuConfig, getCellKey } from '@suuudokuuu/generator';
 import { ForcingOutcomeKindEnum, SolutionTechniqueEnum, TechniqueManager, createTechniqueStrategies } from '@suuudokuuu/techniques';
-import { describe, expect, it } from 'vitest';
 
 import { FieldEngine } from '../../../src/field-engine/classes/field-engine';
 import { HintLevelEnum } from '../../../src/step-script/enums/hint-level.enum';
@@ -76,7 +77,7 @@ describe('structured witness playback', () => {
         const revealIndex = script.steps.findIndex(step => !isWitnessStep(step));
         const [, branchStep] = script.steps;
 
-        expect(buildStepScriptState(script, 1)).toEqual({
+        expect(buildStepScriptState(script, 1)).toEqual<unknown>({
             explanation: script.steps[1],
             hintRegion: buildStepScriptState(script, revealIndex).hintRegion,
             regionCellKeys: new Set(),

@@ -1,6 +1,6 @@
 import { givens } from '../../fixtures';
 /* oxlint-disable no-magic-numbers */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { SharedPayloadKindEnum } from '../../../src/@generic/enums/shared-payload-kind.enum';
 import { TimelineEventKindEnum } from '../../../src/@generic/enums/timeline-event-kind.enum';
@@ -69,6 +69,6 @@ describe('GameStateBinaryCodecV3 hint trailer', () => {
         const withHints = codec.decode(codec.encode(buildChallenge({ techniques: [1, 2, 3], hints: [true, false, true] })));
         const withoutHints = codec.decode(codec.encode(buildChallenge({ techniques: [1, 2, 3] })));
 
-        expect({ ...withHints, hints: null }).toStrictEqual(withoutHints);
+        expect({ ...withHints, hints: null }).toStrictEqual<object>(withoutHints);
     });
 });

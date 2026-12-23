@@ -1,8 +1,9 @@
+import { describe, expect, it } from 'bun:test';
+
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { HELL_CORPUS_MINIMUM_RATING, INFINITY_CORPUS_MINIMUM_RATING } from '@suuudokuuu/hell-corpus';
 import { SE_RATING_CEILING } from '@suuudokuuu/rating';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
-import { describe, expect, it } from 'vitest';
 
 import { DIFFICULTY_BANDS, PUZZLE_FORGE_MAX_ATTEMPTS } from '../../../src/@generic/constants/difficulty-band.constant';
 import { forgePuzzle } from '../../../src/forge/utils/forge-puzzle.util';

@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { GRID_BLANK_VALUE, GRID_SIZE } from '@suuudokuuu/solver-core';
-import { describe, expect, it } from 'vitest';
 
 import { defaultSudokuConfig } from '../../../src/@generic/interfaces/sudoku-config.interface';
 import { createEmptyField } from '../../../src/@generic/utils/create-empty-field.util';

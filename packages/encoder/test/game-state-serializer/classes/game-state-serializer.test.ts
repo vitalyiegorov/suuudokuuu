@@ -1,7 +1,8 @@
+import { describe, expect, it } from 'bun:test';
+
 /* oxlint-disable no-magic-numbers */
 import { BitOutputStream } from '@thi.ng/bitstream';
 import { compressToEncodedURIComponent } from 'lz-string';
-import { describe, expect, it } from 'vitest';
 
 import { CELL_INDEX_BITS, TIMESTAMP_BITS, VALUE_BITS } from '../../../src/@generic/constants/bit-encoding.constant';
 import { SharedPayloadKindEnum } from '../../../src/@generic/enums/shared-payload-kind.enum';

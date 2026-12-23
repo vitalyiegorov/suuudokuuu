@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { createCanvas } from '@napi-rs/canvas';
-import { describe, expect, it } from 'vitest';
 
 import { WHOLE_IMAGE_REGION, readCanvasRegion } from '../../scripts/shared/read-canvas-region';
 import { GridRecognitionKindEnum, recognizeGrid } from '../../src';

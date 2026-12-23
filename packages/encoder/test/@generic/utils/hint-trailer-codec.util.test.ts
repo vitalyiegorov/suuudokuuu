@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
-import { describe, expect, it } from 'vitest';
 
 import { HINT_TRAILER_VERSION_BITS } from '../../../src/@generic/constants/binary-codec.constant';
 import { readHintTrailer, writeHintTrailer } from '../../../src/@generic/utils/hint-trailer-codec.util';

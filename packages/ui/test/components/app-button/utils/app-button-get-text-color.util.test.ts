@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { appButtonGetTextColor } from '../../../../src/components/app-button/utils/app-button-get-text-color.util';
 

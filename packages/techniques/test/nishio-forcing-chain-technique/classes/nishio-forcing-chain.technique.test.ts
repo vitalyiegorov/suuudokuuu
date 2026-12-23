@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
-import { describe, expect, it } from 'vitest';
 
 import { CandidateContext } from '../../../src/@generic/classes/candidate-context/candidate-context';
 import { FORCING_CHAIN_MIN_CELLS } from '../../../src/@generic/constants/forcing-chain-scan.constant';
@@ -22,7 +23,7 @@ describe('NishioForcingChainTechnique', () => {
         for (const result of results) {
             expect(result.branches).toHaveLength(1);
             expect(result.branches?.[0].assumption).toEqual(result.eliminations[0]);
-            expect(['EMPTY_CELL', 'NO_POSITION', 'ASSIGNMENT_CONFLICT']).toContain(result.branches?.[0].outcome.kind);
+            expect(['EMPTY_CELL', 'NO_POSITION', 'ASSIGNMENT_CONFLICT']).toContain<unknown>(result.branches?.[0].outcome.kind);
         }
     });
     it('eliminates a candidate whose hypothesis propagates to a contradiction', () => {

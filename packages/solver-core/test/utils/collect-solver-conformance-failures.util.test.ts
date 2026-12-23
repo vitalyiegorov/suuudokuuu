@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { solverConformanceCases } from '../../src/testing/constants/solver-conformance-cases.constant';
 import { collectSolverConformanceFailures } from '../../src/testing/utils/collect-solver-conformance-failures.util';

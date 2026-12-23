@@ -1,7 +1,8 @@
+import { describe, expect, it } from 'bun:test';
+
 import { ratePuzzle } from '@suuudokuuu/rating';
 import { BitmaskSolver } from '@suuudokuuu/solver-bitmask';
 import { GRID_CELL_COUNT, UNIQUENESS_COUNT_LIMIT, createSeededRandom, parseGridString } from '@suuudokuuu/solver-core';
-import { describe, expect, it } from 'vitest';
 
 import { getHellCorpusRecord } from '../../src/utils/get-hell-corpus-record.util';
 import { pickRatedCorpusPuzzle } from '../../src/utils/pick-rated-corpus-puzzle.util';

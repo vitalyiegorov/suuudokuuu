@@ -1,7 +1,8 @@
-import { assert, it } from '@effect/vitest';
+import { it } from '@effect/vitest';
 import { App } from '@modelcontextprotocol/ext-apps';
 import { FieldEngine, findHintStepScript } from '@suuudokuuu/field-core';
 import { DifficultyEnum } from '@suuudokuuu/generator';
+import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';

@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
-import { describe, expect, it } from 'vitest';
 
 import { CandidateContext } from '../../../../src/@generic/classes/candidate-context/candidate-context';
 import { TechniqueManager } from '../../../../src/@generic/classes/technique-manager/technique-manager';
@@ -58,7 +59,7 @@ describe('TechniqueManager', () => {
         );
         const manager = new TechniqueManager(sudoku);
 
-        expect(manager.findNextStep()).toEqual(
+        expect(manager.findNextStep()).toEqual<unknown>(
             expect.objectContaining({ technique: SolutionTechniqueEnum.FullHouse, cell: sudoku.Field[0][8], value: 9 })
         );
     });
@@ -101,7 +102,7 @@ describe('TechniqueManager', () => {
         );
         const manager = new TechniqueManager(sudoku);
 
-        expect(manager.findNextStep()).toEqual(
+        expect(manager.findNextStep()).toEqual<unknown>(
             expect.objectContaining({ technique: SolutionTechniqueEnum.FullHouse, cell: sudoku.Field[0][8], value: 9 })
         );
         expect(manager.identifyMove({ ...sudoku.Field[4][4], value: 9 }).technique).toBe(SolutionTechniqueEnum.NakedSingle);

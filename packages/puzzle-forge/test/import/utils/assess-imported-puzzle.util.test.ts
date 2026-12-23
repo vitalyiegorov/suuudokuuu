@@ -1,9 +1,10 @@
+import { describe, expect, it } from 'bun:test';
+
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { HELL_CORPUS_MINIMUM_RATING, getHellCorpusRecord } from '@suuudokuuu/hell-corpus';
 import { SE_RATING_CEILING } from '@suuudokuuu/rating';
 import { isCompleteValidGrid, parseGridString } from '@suuudokuuu/solver-core';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
-import { describe, expect, it } from 'vitest';
 
 import { ImportedPuzzleAssessmentKindEnum } from '../../../src/@generic/enums/imported-puzzle-assessment-kind.enum';
 import { assessImportedPuzzle } from '../../../src/import/utils/assess-imported-puzzle.util';

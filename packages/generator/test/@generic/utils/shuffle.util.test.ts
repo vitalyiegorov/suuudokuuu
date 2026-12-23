@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
+
 import { createSeededRandom } from '@suuudokuuu/solver-core';
-import { describe, expect, it } from 'vitest';
 
 import { shuffle } from '../../../src/@generic/utils/shuffle.util';
 
