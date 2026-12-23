@@ -215,7 +215,7 @@ export class RunService extends Context.Service<RunService>()('@suuudokuuu/progr
 
 ## Testing
 
-- Tests run on `bun test` (`bun run test` from the root or a package). Effect tests use `it.effect` from `@effect/vitest`, everything else imports from `bun:test`, and `assert` comes from `chai`. Module mocking and `.only` are lint errors. `test:coverage` also holds each package to its line and function totals; Bun reports no branch coverage. They live in `packages/<package>/test/**/*.test.ts`, not colocated `.spec.ts` files. Cross-package scenarios live in `tests/*`; shared harness code lives in `tests/test-kit`, not in a scenario suite.
+- Tests run on `bun test`: `bun run test` from the root, or `bunx --no-install turbo run test --filter=@suuudokuuu/<package>` for one package, which first builds the packages it imports from `dist`. Effect tests use `it.effect` from `@effect/vitest`, everything else imports from `bun:test`, and `assert` comes from `chai`. Module mocking and `.only` are lint errors. `test:coverage` also holds each package to its line and function totals; Bun reports no branch coverage. They live in `packages/<package>/test/**/*.test.ts`, not colocated `.spec.ts` files. Cross-package scenarios live in `tests/*`; shared harness code lives in `tests/test-kit`, not in a scenario suite.
 - `packages/app` and `packages/landing` host no unit tests. Pure logic that needs tests belongs in a domain package (`progress`, `generator`, ...); UI behavior is covered by the e2e suite and Playwright.
 - Mobile E2E coverage (iOS and Android CI) lives under `e2e`, one test per user scenario.
 - Web E2E coverage lives under `tests/web-tests` (Playwright against the Expo web export).

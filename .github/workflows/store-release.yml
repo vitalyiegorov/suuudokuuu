@@ -46,7 +46,6 @@ jobs:
             ios-app-id: '6449440933'
             ios-version: ${{ inputs.ios_version }}
             ios-release-type: AFTER_APPROVAL
-            ios-replace-in-review: true
             android-package: com.vitaliiyehorov.suuudokuuu
             android-from-track: internal
             android-to-track: production

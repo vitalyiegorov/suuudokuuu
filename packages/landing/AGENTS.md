@@ -14,7 +14,7 @@ Read the root `AGENTS.md` first. Every engineering rule there applies here.
 bun run --cwd packages/landing start   # next dev
 bun run --cwd packages/landing build   # next build -> static export in out/
 bun run --cwd packages/landing ts
-bun run --cwd packages/landing lint
+bun run lint   # from the root, covers every package
 bun run --cwd packages/landing generate:rating-sample      # re-forge the committed guide sample, changes every published number
 bun run --cwd packages/landing check:tier-reports           # ~65 s, fails when the committed reports drift from the sample
 bun run --cwd packages/landing check:hreflang               # after build: every hreflang cluster in out/ is reciprocal and matches sitemap.xml

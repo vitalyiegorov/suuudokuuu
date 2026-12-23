@@ -61,7 +61,7 @@ src/
 3. After generator changes, run:
 
 ```bash
-bun run test && bun run ts && bun run build
+bunx --no-install turbo run test ts build --filter=@suuudokuuu/generator
 ```
 
 Run the root validation sequence before finishing.
