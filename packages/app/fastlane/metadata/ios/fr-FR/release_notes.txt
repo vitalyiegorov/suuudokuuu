@@ -2,6 +2,6 @@ Une partie plus claire et plus de place sur tablette.
 
 • Votre partie en cours s’affiche en premier sur l’accueil, avec sa progression.
 • Pause est dans la barre de jeu et le temps est toujours exact.
-• Un vert plus doux marque la case choisie et les notes sont centrées.
-• Sur tablette, les touches sont plus grandes et sur une seule rangée.
+• Le thème Classique marque la case choisie d’un vert plus doux et les notes sont centrées.
+• Sur tablette, les touches des chiffres sont plus grandes.
 • Une victoire avec aide indique « Résolu avec des indices ».

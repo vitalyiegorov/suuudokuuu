@@ -3,6 +3,6 @@ Permainan lebih jelas dan lebih lega di tablet.
 • Kartu petunjuk kini selalu muncul.
 • Permainan yang belum selesai tampil paling atas di Beranda, lengkap dengan progresnya.
 • Jeda ada di bilah permainan, dan waktunya selalu tepat.
-• Hijau yang lebih lembut menandai sel terpilih, dan catatan kini di tengah.
-• Tablet mendapat tombol angka lebih besar dalam satu baris.
+• Tema Klasik menandai sel terpilih dengan hijau yang lebih lembut, dan catatan kini di tengah.
+• Tablet mendapat tombol angka lebih besar.
 • Kemenangan dengan bantuan kini tertulis “Selesai dengan petunjuk”.

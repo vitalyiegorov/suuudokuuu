@@ -3,6 +3,6 @@ Um jogo mais claro e mais espaço em tablets.
 • O cartão de dica agora aparece sempre.
 • Seu jogo aberto aparece primeiro no Início, com o progresso.
 • Pausar fica na barra do jogo, e o tempo está sempre certo.
-• Um verde mais suave marca a célula escolhida, e as notas ficam centralizadas.
-• Tablets ganham teclas numéricas maiores em uma só fileira.
+• O tema Clássico marca a célula escolhida com um verde mais suave, e as notas ficam centralizadas.
+• Tablets ganham teclas numéricas maiores.
 • Uma vitória com ajuda agora diz “Resolvido com dicas”.

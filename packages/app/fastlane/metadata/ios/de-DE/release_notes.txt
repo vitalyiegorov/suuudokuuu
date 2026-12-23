@@ -2,6 +2,6 @@ Ein klareres Spiel und mehr Platz auf Tablets.
 
 • Dein offenes Spiel steht auf dem Startbildschirm ganz oben, mit Fortschritt.
 • Pause sitzt in der Spielleiste, und die Zeit stimmt immer.
-• Ein sanfteres Grün markiert das gewählte Feld, Notizen sind zentriert.
-• Tablets bekommen größere Zifferntasten in einer Reihe.
+• Das Design „Klassisch“ markiert das gewählte Feld in sanfterem Grün, Notizen sind zentriert.
+• Tablets bekommen größere Zifferntasten.
 • Ein Sieg mit Hilfe heißt jetzt „Mit Hinweisen gelöst“.

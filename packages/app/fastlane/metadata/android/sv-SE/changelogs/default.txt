@@ -3,6 +3,6 @@ Ett tydligare spel och mer plats på surfplattor.
 • Ledtrådskortet visas nu varje gång.
 • Ditt öppna spel visas först på Hem, med hur långt du har kommit.
 • Paus finns i spelraden, och tiden stämmer alltid.
-• En mjukare grön färg markerar vald ruta, och anteckningar är centrerade.
-• Surfplattor får större siffertangenter på en rad.
+• Temat Klassisk markerar vald ruta med en mjukare grön färg, och anteckningar är centrerade.
+• Surfplattor får större siffertangenter.
 • En vinst med hjälp heter nu ”Löst med ledtrådar”.

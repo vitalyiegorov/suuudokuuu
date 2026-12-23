@@ -2,6 +2,6 @@ A clearer game, and more room on tablets.
 
 • Your open game comes first on Home, with its progress.
 • Pause sits in the game bar, and the time is always right.
-• A softer green marks the selected cell, and notes are centred.
-• Tablets get larger number keys in one row.
+• The Classic theme marks the selected cell in a softer green, and notes are centred.
+• Tablets get larger number keys.
 • A win with help now says Solved with hints.
