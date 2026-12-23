@@ -5,26 +5,26 @@ Main Sudoku game application built with Expo 58, React Native 0.88, React 19.3, 
 ## Commands
 
 ```bash
-pnpm start
-pnpm ios
-pnpm ios:device
-pnpm android
-pnpm web
-pnpm prebuild
+bun run start
+bun run ios
+bun run ios:device
+bun run android
+bun run web
+bun run prebuild
 
-pnpm export:web
-pnpm build:vercel
+bun run export:web
+bun run build:vercel
 
-pnpm i18n:sync
-pnpm ts
+bun run i18n:sync
+bun run ts
 ```
 
-The app hosts no unit tests. Logic that needs tests lives in `@suuudokuuu/progress` or another domain package and is tested there with Vitest.
+The app hosts no unit tests. Logic that needs tests lives in `@suuudokuuu/progress` or another domain package and is tested there with `bun test`.
 
 After modifying user-facing text, run:
 
 ```bash
-pnpm i18n:sync
+bun run i18n:sync
 ```
 
 ## Structure
@@ -220,14 +220,14 @@ The import sheet offers native document scanning, web camera capture, Photos on 
 4. Prefer `<Trans>` in JSX: `<Trans>Score</Trans>` instead of `{t\`Score\`}`.
 5. Use `plural(...)` from Lingui macros for count-sensitive user-facing text instead of concatenating counts with fixed singular/plural labels.
 6. Do not call `i18n.t()`. Use `t`, `<Trans>`, `msg`, or `plural` macros so extraction stays static.
-7. After text changes, run `pnpm i18n:sync`.
-8. Before finishing i18n work, run `pnpm i18n:check` from the repo root.
+7. After text changes, run `bun run i18n:sync`.
+8. Before finishing i18n work, run `bun run i18n:check` from the repo root.
 9. Keep every locale's `messages.po` and compiled `messages.ts` under `src/i18n/locales` in sync.
 
 ## Vercel Web Deploy
 
 1. `vercel-functions/api/beta/*.ts` and `@suuudokuuu/mcp` expose web-standard `{ fetch }` endpoints. `vercel-functions/shared/create-node-handler.util.ts` adapts them to the Vercel launcher’s Node `(request, response)` signature.
-2. `scripts/build-vercel-output.ts` (`pnpm build:vercel`) emits a Build Output API v3 tree in `.vercel/output`: `static/` composed from the Expo web export and the `@suuudokuuu/landing` static export, esbuild bundles for `functions/api/beta/<name>.func` and `functions/api/mcp.func`, and `config.json`. It needs both `dist/index.html` (`pnpm export:web`) and `packages/landing/out/index.html` (`pnpm turbo run build --filter=@suuudokuuu/landing`).
+2. `scripts/build-vercel-output.ts` (`bun run build:vercel`) emits a Build Output API v3 tree in `.vercel/output`: `static/` composed from the Expo web export and the `@suuudokuuu/landing` static export, esbuild bundles for `functions/api/beta/<name>.func` and `functions/api/mcp.func`, and `config.json`. It needs both `dist/index.html` (`bun run export:web`) and `packages/landing/out/index.html` (`bun run turbo run build --filter=@suuudokuuu/landing`).
 3. `vercel.json` stays the single source of truth for routes; the build script reads them from it.
 4. CI deploys the prebuilt tree with `vercel deploy --prebuilt` from `packages/app`, so the functions are never installed or compiled on Vercel.
 
@@ -316,13 +316,13 @@ The import sheet offers native document scanning, web camera capture, Photos on 
 
 ## Verification
 
-Run app-level checks after app changes, then `pnpm lint` from the root:
+Run app-level checks after app changes, then `bun run lint` from the root:
 
 ```bash
-pnpm ts
+bun run ts
 ```
 
-Run `pnpm test` from the root when scoring, persistence services, or other domain logic in `progress` changes; the app itself has no unit tests. Run the e2e suite (`e2e/AGENTS.md`) when routes, selectors, deep links, sharing, or end screens change.
+Run `bun run test` from the root when scoring, persistence services, or other domain logic in `progress` changes; the app itself has no unit tests. Run the e2e suite (`e2e/AGENTS.md`) when routes, selectors, deep links, sharing, or end screens change.
 
 ## Running On A Local Simulator
 
@@ -339,5 +339,5 @@ xcrun simctl launch booted com.vitalyiegorov.suuudokuuu.dev
 Then tap **Enter URL manually**, type `http://localhost:<port>`, and tap **Connect**. The launcher's "Recently opened" list shows which port the client used previously.
 
 5. The dev client resumes a cached bundle when launched plain, so an unchanged screen does not prove Metro is unreachable. Metro logging no bundle request is the signal that nothing fetched.
-6. Native rebuilds work through `pnpm ios`, `pnpm ios:device` and `pnpm prebuild`, which pin `LANG` and `LC_ALL` to `en_US.UTF-8`. Only native dependency or app-config changes need that path.
+6. Native rebuilds work through `bun run ios`, `bun run ios:device` and `bun run prebuild`, which pin `LANG` and `LC_ALL` to `en_US.UTF-8`. Only native dependency or app-config changes need that path.
 7. Do not call `expo run:ios`, `expo prebuild` or `pod install` directly unless the shell exports a UTF-8 locale. With `LANG` unset, Ruby resolves the filesystem encoding to US-ASCII, `Dir.pwd` comes back as ASCII-8BIT, and CocoaPods dies in `Pod::Config#installation_root` with `Unicode Normalization not appropriate for ASCII-8BIT`, which then fails `xcodebuild` with "sandbox is not in sync with the Podfile.lock". Prefer the package scripts, which already set the locale.

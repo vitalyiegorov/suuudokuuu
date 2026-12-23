@@ -73,7 +73,7 @@ Release notes are generated **locally, never in CI**, and the committed files
 are the source of truth. The flow:
 
 1. When a PR finishes a user-facing task, run
-   `pnpm --filter @suuudokuuu/app store:notes` locally (or hand-edit the
+   `bun run --cwd packages/app store:notes` locally (or hand-edit the
    `release_notes.txt`/`default.txt` files) and commit the result with the PR.
    Notes accumulate PR by PR until the next store publish.
 2. The script writes `metadata/release-notes-state.json` recording the base
@@ -139,7 +139,7 @@ falls back to the plain English path below.
 Run it locally with:
 
 ```bash
-pnpm --filter @suuudokuuu/app store:notes
+bun run --cwd packages/app store:notes
 ```
 
 Check freshness (the same check the publish workflow runs):

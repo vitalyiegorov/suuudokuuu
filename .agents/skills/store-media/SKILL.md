@@ -103,7 +103,7 @@ Store images and videos under `packages/app/fastlane/` are Git LFS objects: inst
 ## Workflows
 
 Release notes (local-first, never CI): run
-`pnpm --filter @suuudokuuu/app store:notes` in a PR that finishes user-facing
+`bun run --cwd packages/app store:notes` in a PR that finishes user-facing
 work, commit the result. With `ANTHROPIC_API_KEY` set it writes model-authored
 notes for all 13 locales (model `claude-opus-5`, override `STORE_NOTES_MODEL`);
 without it, plain English fallback.

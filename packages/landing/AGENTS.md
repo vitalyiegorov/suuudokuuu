@@ -11,17 +11,17 @@ Read the root `AGENTS.md` first. Every engineering rule there applies here.
 ## Commands
 
 ```bash
-pnpm --filter @suuudokuuu/landing start   # next dev
-pnpm --filter @suuudokuuu/landing build   # next build -> static export in out/
-pnpm --filter @suuudokuuu/landing ts
-pnpm --filter @suuudokuuu/landing lint
-pnpm --filter @suuudokuuu/landing generate:rating-sample      # re-forge the committed guide sample, changes every published number
-pnpm --filter @suuudokuuu/landing check:tier-reports           # ~65 s, fails when the committed reports drift from the sample
-pnpm --filter @suuudokuuu/landing check:hreflang               # after build: every hreflang cluster in out/ is reciprocal and matches sitemap.xml
-pnpm --filter @suuudokuuu/landing i18n:sync                    # extract and strictly compile the Lingui catalogs
-pnpm --filter @suuudokuuu/landing submit:indexnow --dry-run   # print the sitemap-derived URL list
-pnpm --filter @suuudokuuu/landing submit:indexnow             # needs INDEXNOW_KEY, run after deploy
-pnpm --filter @suuudokuuu/landing seo:report                  # needs GCP_SA_KEY and CRUX_API_KEY, run weekly by CI
+bun run --cwd packages/landing start   # next dev
+bun run --cwd packages/landing build   # next build -> static export in out/
+bun run --cwd packages/landing ts
+bun run --cwd packages/landing lint
+bun run --cwd packages/landing generate:rating-sample      # re-forge the committed guide sample, changes every published number
+bun run --cwd packages/landing check:tier-reports           # ~65 s, fails when the committed reports drift from the sample
+bun run --cwd packages/landing check:hreflang               # after build: every hreflang cluster in out/ is reciprocal and matches sitemap.xml
+bun run --cwd packages/landing i18n:sync                    # extract and strictly compile the Lingui catalogs
+bun run --cwd packages/landing submit:indexnow --dry-run   # print the sitemap-derived URL list
+bun run --cwd packages/landing submit:indexnow             # needs INDEXNOW_KEY, run after deploy
+bun run --cwd packages/landing seo:report                  # needs GCP_SA_KEY and CRUX_API_KEY, run weekly by CI
 ```
 
 The static export lands in `packages/landing/out`. Both `packages/landing/.next` and `packages/landing/out` are git-ignored.
@@ -230,10 +230,10 @@ English is served from the site root. Every other locale is served under `/<loca
 
 - `SUPPORTED_LOCALES` in `site.constant.ts` lists only the locales that have a landing catalog. Adding a locale means appending its code there and to `LOCALE_NAMES`, running `i18n:sync`, and translating its `messages.po`.
 - A page is published in a locale when its sidecar has a `translations.<locale>` entry carrying the translated `title`, `headline`, `metaTitle` and `metaDescription`. `getPageLocales` turns that into the page's locale list, which drives `generateStaticParams` in the `[locale]` route, the hreflang alternates, the sitemap, `llms.txt`, IndexNow and the header's `LanguageSwitcher`. Sidecars stay plain strings, because scripts and Playwright specs import them without the Lingui macro transform.
-- Body copy goes through Lingui macros. `lingui compile --strict` (run by `i18n:sync`, so by `pnpm i18n:check` in CI) fails on any untranslated message, and `lingui/no-unlocalized-strings` lints the localized modules listed in the root `.oxlintrc.json`; add a page's component folder there when localizing it. One catalog per locale means every catalog locale translates every macro message; split the catalog per page once two localized pages need different locale sets.
+- Body copy goes through Lingui macros. `lingui compile --strict` (run by `i18n:sync`, so by `bun run i18n:check` in CI) fails on any untranslated message, and `lingui/no-unlocalized-strings` lints the localized modules listed in the root `.oxlintrc.json`; add a page's component folder there when localizing it. One catalog per locale means every catalog locale translates every macro message; split the catalog per page once two localized pages need different locale sets.
 - `SiteDocument` renders `<html lang dir>`, with `dir="rtl"` for `RIGHT_TO_LEFT_LOCALES` (`ar`, `ur`), and activates the locale for server components through `activateLocale`. A localized page component calls `activateLocale` too, because Next renders layouts and pages independently. `extractNodeText` resolves `<Trans>` children through the active locale, so FAQ and feature JSON-LD stay in the page's language.
 - Strings are resolved on the server wherever a client component can take them as props (header controls, the board's play button). Only the live boards translate on the client: their strings live in the files listed as `CLIENT_MESSAGE_SOURCES` in `lingui.config.ts`, which compile into a separate `client/messages` catalog. The difficulty and technique live boards import `CLIENT_MESSAGES` themselves and build their own `setupI18n` instance for the document's `lang`, so the Lingui runtime and every client catalog load with the on-demand live-board chunk and never with the page. The solver workbench, which renders eagerly, is wrapped in `IslandLocaleProvider` instead. Pages without a live board ship no Lingui runtime and no messages.
-- `pnpm --filter @suuudokuuu/landing check:hreflang` reads `out/` after a build and fails unless every page lists itself and an `x-default` that points to its English URL, every alternate exists in the export and declares the same cluster, and `sitemap.xml` carries exactly the same clusters. The web E2E workflow and the production deploy run it after the landing build.
+- `bun run --cwd packages/landing check:hreflang` reads `out/` after a build and fails unless every page lists itself and an `x-default` that points to its English URL, every alternate exists in the export and declares the same cluster, and `sitemap.xml` carries exactly the same clusters. The web E2E workflow and the production deploy run it after the landing build.
 - Localized today, in every app locale: the home page, the `/sudoku` hub and its seven tier landers, `/how-to-play`, and the `/printable` hub and its seven tier pages. Their bodies live in `src/home`, `src/difficulty/components/*-page`, `src/how-to-play` and `src/printable/components/printable-*-page`.
 - Shared primitives localize themselves from the active locale (`getActiveLocale`): `PageHeader`, `ArticleSchema`, `ItemListSchema` and `PageChainLink` take the English sidecar and read its translation, and every internal link goes through `buildLocalizedPagePath(pageMetadata)`, which points at the reader's locale when that page is published in it and at the English page otherwise.
 - `scripts/generate-printables.ts` writes a tier booklet set per entry in `PRINTABLE_PDF_LABELS` (`src/printable/constants/printable-pdf-labels.constant.ts`): English under `/printable`, the others under `/<locale>/printable`. Latin-script locales use the standard PDF fonts. The locales in `EMBEDDED_FONTS` (`ar`, `uk`) embed a subset of an `@expo-google-fonts` family instead; Inter, Noto Sans, PT Sans and Arimo lose glyphs when `@pdf-lib/fontkit` subsets them, so render a new family before you use it. Arabic is shaped by `@pdf-lib/fontkit`, which reverses the whole line, so the script reverses Latin and digit runs first; GPOS positioning is not applied, so an Arabic font must carry its letters with their dots as whole glyphs and labels stay free of vowel marks. `PrintableDownloadCard` links the localized file when it exists and the English one otherwise.
@@ -247,7 +247,7 @@ English is served from the site root. Every other locale is served under `/<loca
 3. Register the sidecar in `src/seo/registries/page-metadata.registry.ts`.
 4. Write the body copy inline in the page.
 5. Add JSON-LD with the compound schema components where it applies.
-6. Run `pnpm --filter @suuudokuuu/landing ts` and `pnpm --filter @suuudokuuu/landing lint`, then the root validation sequence.
+6. Run `bun run --cwd packages/landing ts` and `bun run --cwd packages/landing lint`, then the root validation sequence.
 
 ## Technique pages and the worked-example pipeline
 
@@ -304,7 +304,7 @@ The build date is `LANDING_BUILD_DATE` when it is a `YYYY-MM-DD` string, else to
 
 The guides under `src/app/(en)/guides` publish measured numbers, never hand-written ones. `TierLadderTable` and `TechniqueFrequencyTable` call `getTierTechniqueReports()` during static generation; the reports are committed in `tier-technique-reports.constant.ts` and both guides read that same data.
 
-`RATING_SAMPLE_PUZZLES` in `src/rating/constants/rating-sample.constant.ts` is a committed, fixed sample of `RATING_SAMPLE_SIZE` rated puzzles per difficulty, each entry a `{ puzzle, rating, isRatingCeiling }` record. Sourcing is random and the Hell corpus is large, so the sample is frozen in source to keep every build deterministic and every published number reproducible. The file is written by `scripts/generate-rating-sample.ts` (`pnpm --filter @suuudokuuu/landing generate:rating-sample`): the five generated tiers come from `forgePuzzle(difficulty)` in `@suuudokuuu/puzzle-forge`, retried until the board is in band so the sample proves the tier contract; the Hell entries are spread evenly across `@suuudokuuu/hell-corpus`, which carry a verified rating. The same script writes the derived reports, and `check:tier-reports` checks them against the fixed sample. Regenerating the sample changes every number on both guides, the six rated difficulty landers and their printable booklets, so treat it as data, not as code to tidy.
+`RATING_SAMPLE_PUZZLES` in `src/rating/constants/rating-sample.constant.ts` is a committed, fixed sample of `RATING_SAMPLE_SIZE` rated puzzles per difficulty, each entry a `{ puzzle, rating, isRatingCeiling }` record. Sourcing is random and the Hell corpus is large, so the sample is frozen in source to keep every build deterministic and every published number reproducible. The file is written by `scripts/generate-rating-sample.ts` (`bun run --cwd packages/landing generate:rating-sample`): the five generated tiers come from `forgePuzzle(difficulty)` in `@suuudokuuu/puzzle-forge`, retried until the board is in band so the sample proves the tier contract; the Hell entries are spread evenly across `@suuudokuuu/hell-corpus`, which carry a verified rating. The same script writes the derived reports, and `check:tier-reports` checks them against the fixed sample. Regenerating the sample changes every number on both guides, the six rated difficulty landers and their printable booklets, so treat it as data, not as code to tidy.
 
 The sample, the tier reports and both guide tables cover the six tiers in `RATED_DIFFICULTY_LADDER`, typed `RatedDifficultyType`; `DIFFICULTY_LADDER`, `DIFFICULTY_NAMES` and `DIFFICULTY_PAGE_PATHS` cover every `DifficultyEnum` member. Infinity is deliberately outside the rated sample: its puzzles carry the SE ratings independent raters publish, above `SE_RATING_CEILING`, and our technique ladder cannot finish any of them, so they would put unmeasured numbers into tables that promise measured ones. The Infinity lander and booklet read their facts from `src/difficulty/constants/infinity-corpus.constant.ts`, which derives the rating and clue ranges from `@suuudokuuu/hell-corpus`, and the booklet prints the first `PRINTABLE_BOOKLET_SIZE` records of that corpus unchanged. Keep each entry on one line: the generator emits tier arrays at top level precisely so a full entry fits inside the 140-column print width and the file stays under the `max-lines` limit.
 

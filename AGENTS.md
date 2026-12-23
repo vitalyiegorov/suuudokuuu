@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Suuudokuuu is a source-available Sudoku game built with React Native and Expo. This monorepo has seventeen core packages and one shared test harness: `app` for the game UI and the platform/runtime edge, `ui` for shared React Native components, hooks, and the theme contract, `progress` for the persisted SQL schema, migrations, repositories, reactivity keys, and the player-progress domain services (current run, finishing a run into history and stats, backup), `landing` for the static Next.js content and SEO site, `generator` for Sudoku generation, gameplay state, navigation, and scoring, `solver-core` for the shared solver contract, grid utilities, and conformance helpers, `solver-dlx` for the Dancing Links exact-cover solver, `solver-bitmask` for the typed-array bitmask solver, `techniques` for solving-technique detection and the logical-solve driver, `rating` for Sudoku Explainer difficulty rating, `puzzle-forge` for technique-aware puzzle sourcing per difficulty tier, `field-core` for the headless interactive field engine and technique step-script player, `field-dom` for the React DOM board renderer, `encoder` for compact shareable game-state encoding, `hell-corpus` for the bundled, verified Hell-difficulty and Infinity puzzle corpora, `grid-vision` for on-device recognition of a sudoku grid and its digits from an image, and `mcp` for the public MCP Apps endpoint and playable Sudoku widget. `tests/test-kit` holds the shared Vitest and in-memory SQLite test harness.
+Suuudokuuu is a source-available Sudoku game built with React Native and Expo. This monorepo has seventeen core packages and one shared test harness: `app` for the game UI and the platform/runtime edge, `ui` for shared React Native components, hooks, and the theme contract, `progress` for the persisted SQL schema, migrations, repositories, reactivity keys, and the player-progress domain services (current run, finishing a run into history and stats, backup), `landing` for the static Next.js content and SEO site, `generator` for Sudoku generation, gameplay state, navigation, and scoring, `solver-core` for the shared solver contract, grid utilities, and conformance helpers, `solver-dlx` for the Dancing Links exact-cover solver, `solver-bitmask` for the typed-array bitmask solver, `techniques` for solving-technique detection and the logical-solve driver, `rating` for Sudoku Explainer difficulty rating, `puzzle-forge` for technique-aware puzzle sourcing per difficulty tier, `field-core` for the headless interactive field engine and technique step-script player, `field-dom` for the React DOM board renderer, `encoder` for compact shareable game-state encoding, `hell-corpus` for the bundled, verified Hell-difficulty and Infinity puzzle corpora, `grid-vision` for on-device recognition of a sudoku grid and its digits from an image, and `mcp` for the public MCP Apps endpoint and playable Sudoku widget. `tests/test-kit` holds the in-memory SQLite test harness and the coverage threshold check.
 
 Persistence is Effect v4 services over SQLite (op-sqlite on native, wa-sqlite on web) with `@effect/atom-react` atoms for reads.
 
@@ -10,39 +10,39 @@ Persistence is Effect v4 services over SQLite (op-sqlite on native, wa-sqlite on
 - `CLAUDE.md` is a symlink to `AGENTS.md` at the root and in every package scope.
 - Package-level `AGENTS.md` files override and refine this root file for their own directories.
 - Project skills live in `.agents/skills`. Claude-visible skills in `.claude/skills` must be symlinks to the matching `.agents/skills/<skill>` directory.
-- Only the repo's own skills are committed. Third-party skills are pinned in `skills-lock.json` and restored locally with `npx skills install`; their installed copies are git-ignored. Add one with `npx skills add <source>` and commit only the lock change.
+- Only the repo's own skills are committed. Third-party skills are pinned in `skills-lock.json` and restored locally with `bunx skills install`; their installed copies are git-ignored. Add one with `bunx skills add <source>` and commit only the lock change.
 - Keep instruction text provider-neutral. Put tool-specific behavior in skills or local/global agent config, not in package docs.
 
 ## Commands
 
 ```bash
-pnpm install
+bun install
 
-pnpm build
-pnpm build:force
+bun run build
+bun run build:force
 
-pnpm format
-pnpm format:check
-pnpm ts
-pnpm lint
-pnpm lint:fix
-pnpm deadcode
-pnpm cpd
-pnpm test
+bun run format
+bun run format:check
+bun run ts
+bun run lint
+bun run lint:fix
+bun run deadcode
+bun run cpd
+bun run test
 
-pnpm deps:check
-pnpm deps:dedupe
+bun run deps:check
+bun run deps:dedupe
 ```
 
 Before finishing code changes, run this validation sequence from the root:
 
 ```bash
-pnpm format && pnpm ts && pnpm lint && pnpm deadcode && pnpm cpd
+bun run format && bun run ts && bun run lint && bun run deadcode && bun run cpd
 ```
 
-Run `pnpm test` when behavior, algorithms, serialization, persistence, scoring, or app flows change. Run package-specific tests when the blast radius is narrow.
+Run `bun run test` when behavior, algorithms, serialization, persistence, scoring, or app flows change. Run package-specific tests when the blast radius is narrow.
 
-Tooling: Node 26 (`.nvmrc`) and pnpm 12. Every dependency is pinned exactly except Expo-managed packages, which keep the range `expo install` writes. `pnpm lint` runs type-aware oxlint once over the whole repo from `.oxlintrc.json` through `effect-tsgo --tsrs-lint oxlint --type-aware`, so the type-aware rules run on `tsrs` and the Effect rules from `@effect/tsgo` run in the same pass; React and React Compiler rules run natively (write Reanimated shared values with `.set()` so the compiler rules understand them), and rules oxlint has no native port for run as oxlint JS plugins (ESLint plugins, plus local rules in `eslint-rules/`). Type-aware rules cover `.ts`, `.tsx`, `.mts`, and `.cts` files. `void` does not bypass promise rejection checks, and unused suppressions are errors. Deprecated SDK uses remain warnings for a separate migration. `pnpm format` runs oxfmt from `.oxfmtrc.json`, which also sorts imports and `package.json` files. `pnpm ts` and library builds check and emit with `effect-tsgo tsrs` (TypeScript 7.1). The `tsrs` dependency stays only for the app `ts` script, which the Expo fingerprint hashes; change it together with the next native change. Rules that are off are recorded in `docs/lint-rejected-rules.md`. The `typescript` package name resolves to `@typescript/typescript6` so tools that load the compiler JS API keep working.
+Tooling: Bun 1.5 (`packageManager` and `engines.bun`) installs, runs scripts, tests, lints, type-checks and formats; Node 26 (`.nvmrc`) still runs Expo, Metro, Next.js, Playwright and the script entrypoints invoked with `node`. Every dependency is pinned exactly except Expo-managed packages, which keep the range `expo install` writes, and `bunfig.toml` delays new releases by one day. `bun run lint` runs two passes: `bun lint --type-aware` over the whole repo from `.oxlintrc.json`, then `bun run lint:effect`, which runs the `@effect/tsgo` rules from `.oxlintrc.effect.json` through `effect-tsgo --tsrs-lint oxlint` together with the one type-aware rule `bun lint` lacks. React and React Compiler rules run natively (write Reanimated shared values with `.set()` so the compiler rules understand them), and rules without a native port run as JS plugins (ESLint plugins, plus local rules in `eslint-rules/`). Type-aware rules cover `.ts`, `.tsx`, `.mts`, and `.cts` files. `void` does not bypass promise rejection checks, and unused suppressions are errors. Deprecated SDK uses remain warnings for a separate migration. `bun run format` runs `bun fmt` from `.oxfmtrc.json`, which also sorts imports and `package.json` files. `bun run ts` type-checks with `bun check`; library builds emit with `effect-tsgo tsrs` (TypeScript 7.1). Rules that are off are recorded in `docs/lint-rejected-rules.md`. The `typescript` package name resolves to `@typescript/typescript6` so tools that load the compiler JS API keep working.
 
 Node script entrypoints under `packages/*/scripts` and `tests/app-tests/scripts` are runtime edges. Their lint override permits Node globals and CLI logging, sequential IO, experimental APIs supported by the minimum Node version, and larger orchestration functions. App-source Hermes checks remain unchanged. The nested script `package.json` files only select ESM, so `n/no-extraneous-import` cannot see the owning workspace dependencies there; Knip remains the dependency check.
 
@@ -70,7 +70,7 @@ packages/
 e2e/                    # iOS and Android E2E suite: tester-army e2e on simlock devices, a standalone npm project
 tests/
 ├── app-tests/          # Store-screenshot and app-preview capture, and the e2e suite's database fixtures
-├── test-kit/           # Shared Vitest config and makeTestSqlLayer() in-memory SQLite harness
+├── test-kit/           # makeTestSqlLayer() in-memory SQLite harness and coverage threshold check
 └── web-tests/          # Playwright web E2E specs
 ```
 
@@ -166,8 +166,8 @@ Use `.filter(isDefined)` only when the mapped array can actually contain nullish
 - Prefer `<Trans>` in JSX: `<Trans>Score</Trans>` instead of `{t\`Score\`}`.
 - Use `plural(...)` from Lingui macros for count-sensitive user-facing text instead of concatenating counts with fixed singular/plural labels.
 - Do not call `i18n.t()`. Use `t`, `<Trans>`, `msg`, or `plural` macros so extraction stays static.
-- After changing user-facing app text, run `pnpm i18n:sync` from the root or `pnpm --filter @suuudokuuu/app i18n:sync` from the package.
-- Before PRs, run `pnpm i18n:check` to prove `messages.po` and generated `messages.ts` files under `packages/app/src/i18n/locales` are current.
+- After changing user-facing app text, run `bun run i18n:sync` from the root or `bun run --cwd packages/app i18n:sync` for the app only.
+- Before PRs, run `bun run i18n:check` to prove `messages.po` and generated `messages.ts` files under `packages/app/src/i18n/locales` are current.
 
 ## Effect
 
@@ -185,8 +185,8 @@ All effectful logic runs on Effect v4 (`effect`, pinned exactly). API names are 
 - **Runtime.** One app `ManagedRuntime` and one atom runtime share a memo map (`packages/app/src/@generic/runtime/app.runtime.ts`). Components run commands with `appRuntime.runPromise`; an effect started from `useEffect` uses `runFork` and interrupts the fiber in cleanup. No `Effect.runPromise`/`runSync` inside services.
 - **Concurrency and time.** `Schedule`, `Effect.retry`/`repeat`, `Effect.timeout`, `Effect.sleep`, `Semaphore`, `FiberMap`, `Effect.acquireRelease`. Never `Promise.race`, generation counters, promise-chain mutexes, or boolean cancel flags.
 - **Imports by subpath.** `import * as Effect from 'effect/Effect'`, never the `effect` barrel. Metro does not tree-shake, and the barrel adds megabytes to the bundle.
-- **Diagnostics.** Effect diagnostics are oxlint rules: `.oxlintrc.json` extends the `@effect/tsgo` `strict` preset and adds the Effect-scoped rules in its overrides. The `@effect/language-service` block in the root `tsconfig.json` keeps `diagnostics: false` and holds only plugin options such as `allowedUnstableApis`. `pnpm lint` must report no errors. Apply a rule's suggestions only through a temporary config holding that one rule (`effect-tsgo --tsrs-lint oxlint --type-aware --fix-suggestions -c <config>`), then type-check and review the diff; `--fix-suggestions` on the real config rewrites code for every rule.
-- **Tests.** Vitest with `@effect/vitest`: every test is `it.effect('...', () => Effect.gen(function* () {...}))`, with `it.layer` for shared layers and `makeTestSqlLayer()` from `tests/test-kit` for an in-memory database. No `async` test bodies, no `runPromise` or `try`/`catch` in tests; assert failures with `Effect.flip`/`Effect.exit`. Time-dependent tests use `TestClock`.
+- **Diagnostics.** Effect diagnostics are oxlint rules: `.oxlintrc.effect.json` extends the `@effect/tsgo` `strict` preset and adds the Effect-scoped rules in its overrides. The `@effect/language-service` block in the root `tsconfig.json` keeps `diagnostics: false` and holds only plugin options such as `allowedUnstableApis`. `bun run lint` must report no errors. Apply a rule's suggestions only through a temporary config holding that one rule (`bunx effect-tsgo --tsrs-lint oxlint --type-aware --fix-suggestions -c <config>`), then type-check and review the diff; `--fix-suggestions` on the real config rewrites code for every rule.
+- **Tests.** `bun test` with `@effect/vitest`: every test is `it.effect('...', () => Effect.gen(function* () {...}))`, with `it.layer` for shared layers and `makeTestSqlLayer()` from `tests/test-kit` for an in-memory database. No `async` test bodies, no `runPromise` or `try`/`catch` in tests; assert failures with `Effect.flip`/`Effect.exit`. Time-dependent tests use `TestClock`.
 
 ```ts
 import * as Context from 'effect/Context';
@@ -215,12 +215,11 @@ export class RunService extends Context.Service<RunService>()('@suuudokuuu/progr
 
 ## Testing
 
-- Tests use Vitest and `@effect/vitest`. They live in `packages/<package>/test/**/*.test.ts`, not colocated `.spec.ts` files. Cross-package scenarios live in `tests/*`; shared harness code lives in `tests/test-kit`, not in a scenario suite.
+- Tests run on `bun test` (`bun run test` from the root or a package). Effect tests use `it.effect` from `@effect/vitest`, everything else imports from `bun:test`, and `assert` comes from `chai`. Module mocking and `.only` are lint errors. `test:coverage` also holds each package to its line and function totals; Bun reports no branch coverage. They live in `packages/<package>/test/**/*.test.ts`, not colocated `.spec.ts` files. Cross-package scenarios live in `tests/*`; shared harness code lives in `tests/test-kit`, not in a scenario suite.
 - `packages/app` and `packages/landing` host no unit tests. Pure logic that needs tests belongs in a domain package (`progress`, `generator`, ...); UI behavior is covered by the e2e suite and Playwright.
 - Mobile E2E coverage (iOS and Android CI) lives under `e2e`, one test per user scenario.
 - Web E2E coverage lives under `tests/web-tests` (Playwright against the Expo web export).
 - Add or update tests when changing puzzle generation, solving, serialization, scoring, SQL migrations, repositories, or externally visible behavior.
-- Migrating packages still on Jest convert to Vitest mechanically, keeping every assertion.
 
 ## Agent Orchestration And Model Economy
 
@@ -286,7 +285,7 @@ Never mention AI tools, bots, generated output, co-authors, or automation servic
 ## PR Review
 
 - Read and analyze every review comment, including those from bots. Fetch all of them: inline comments (`gh api repos/<owner>/<repo>/pulls/<n>/comments`) and nitpicks collapsed inside `<details>` blocks, which `gh pr view` truncates.
-- Validate each finding against the codebase before judging it: read the cited code, trace the behavior, and check the convention the reviewer invokes against what the repo actually does. Bots routinely generalize a rule from one package to another, cite a guideline that has a documented exception, or flag duplication that `pnpm cpd` already passes. State a verdict per finding (valid, partially valid, or invalid) with the concrete evidence.
+- Validate each finding against the codebase before judging it: read the cited code, trace the behavior, and check the convention the reviewer invokes against what the repo actually does. Bots routinely generalize a rule from one package to another, cite a guideline that has a documented exception, or flag duplication that `bun run cpd` already passes. State a verdict per finding (valid, partially valid, or invalid) with the concrete evidence.
 - Act on the verdicts on the PR thread. Valid or partially valid: fix the root cause (not necessarily the literal suggested diff) and reply on the thread describing the fix. Invalid: reply with line-level evidence and resolve it. Never apply a suggested diff blindly, and never merge with an unanswered thread. When a valid finding would widen the PR, file a follow-up issue and say so on the thread.
 - Never lower a timeout, weaken an assertion, or relax a test on a reviewer's say-so when the test has not been run.
 - Note when a bot review is incomplete (rate limits, partial runs, reviews older than the latest commits) instead of implying the PR came back clean.
@@ -309,7 +308,7 @@ Algorithm-heavy techniques/generator exceptions require a short, human-readable 
 
 ## Important Notes
 
-- Use `pnpm`, never `npm` or `yarn`.
+- Use `bun`, never `npm`, `pnpm` or `yarn`; only the standalone `e2e` project installs with `npm`.
 - The TypeScript `lib` is `ES2022` plus the `ES2024.Object`/`Collection`/`Promise`/`String` and `ESNext.Collection`/`Iterator`/`Promise` entries, plus `types/hermes-runtime.d.ts`, which declares only the newer built-ins the shipped Hermes engine implements. Node runs the tests, so a newer API compiles and passes tests yet throws on device; never raise `lib` or add a declaration without checking the Hermes version in `packages/app` supports it.
 - The root config has no `DOM` lib and no `node` types, so domain packages cannot reach browser or Node globals; only `app`, `ui`, `field-dom`, `landing` and `web-tests` add `DOM`, and only Node-run code (tests, scripts, `test-kit`, `vercel-functions`) adds `node`. Hermes has no `Intl.Segmenter`, `ListFormat`, `RelativeTimeFormat`, `DisplayNames`, `Locale` or `PluralRules` (the app polyfills `PluralRules` for Lingui), no global `crypto`, `SharedArrayBuffer` or `Atomics` (lint forbids them), and its `localeCompare` collates per platform, so sort machine keys by code unit.
 - Do not modify `.jscpd.json`; fix duplication in source or restructure narrowly.

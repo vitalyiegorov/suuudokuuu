@@ -11,12 +11,12 @@ rating → techniques → generator → solver-bitmask → solver-core
 ## Commands
 
 ```bash
-pnpm build              # Build ESM + CommonJS
-pnpm build:esm         # TypeScript -> ESM /dist/esm
-pnpm build:cjs         # TypeScript -> CommonJS /dist/cjs
-pnpm test              # Vitest tests
-pnpm test:coverage     # With coverage report
-pnpm ts                # TypeScript check
+bun run build              # Build ESM + CommonJS
+bun run build:esm         # TypeScript -> ESM /dist/esm
+bun run build:cjs         # TypeScript -> CommonJS /dist/cjs
+bun run test              # Unit tests
+bun run test:coverage     # With coverage report
+bun run ts                # TypeScript check
 ```
 
 ## Structure
@@ -202,7 +202,7 @@ Closing the remaining 3.3% needs a tie-break that does not read cell coordinates
 
 ## Testing
 
-- Tests live in `test/**/*.test.ts` (Vitest)
+- Tests live in `test/**/*.test.ts` (`bun test`)
 - Fixtures are fixed 81-character board strings fed through `Sudoku.fromString`; never `Sudoku.create`, which uses unseeded randomness
 - `rate-puzzle.util.test.ts` guards known-technique boards against their SE values, one board each whose hardest step is an Empty Rectangle, a Sue de Coq or an ALS-XZ and that the ladder without that technique prices higher, max-over-path aggregation, ceiling reporting for an Infinity-corpus board no technique can finish, an exact rating for a board that only the uniqueness techniques unblock, one that only a forcing chain unblocks, a hell-corpus board priced above the XY-Chain base by its chain length, and determinism across repeated calls
 - `get-step-rating.util.test.ts` guards the length ladder: every band boundary for both chain bases and all three forcing chain bases, the 7.6 and 8.5 clamps, monotonicity in the chain length, the fallback to the table value when a step carries no length, and flat pricing for every other technique

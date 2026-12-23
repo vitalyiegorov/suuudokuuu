@@ -5,13 +5,13 @@ Pure TypeScript recognition of a printed or on-screen sudoku from an RGBA image.
 ## Commands
 
 ```bash
-pnpm build
-pnpm ts
-pnpm test
-pnpm test:coverage
-pnpm train
-pnpm render:fixtures
-pnpm capture:fixtures
+bun run build
+bun run ts
+bun run test
+bun run test:coverage
+bun run train
+bun run render:fixtures
+bun run capture:fixtures
 ```
 
 ## Pipeline
@@ -36,26 +36,26 @@ pnpm capture:fixtures
 2. Keep the public API to `recognizeGrid`, `GridRecognitionKindEnum`, and the input and result types.
 3. The classifier weights decode once when `classify-glyph.util.ts` is evaluated. To run recognition on a worklet runtime, add `@suuudokuuu/grid-vision` to `importForwarding.moduleNames` in `packages/app/babel.config.js` the way `@suuudokuuu/puzzle-forge` is, so the module evaluates inside that runtime. The RGBA buffer crosses runtimes as a cloned typed array. Neither has been verified on a device yet.
 4. Hermes interprets this code without a JIT, so the per-pixel paths (the warp, the labeller, the thin-ink filter, the glyph darkness, the background color of a cell and the classifier layers) are plain loops over typed arrays with no callback and no allocation per pixel. A `projectPoint` call per warped pixel alone cost 380 ms per board. Measured with the Hermes 0.12 release CLI on the 1320x2868 screenshot of #861: 2.1 s for both passes with JPEG reads at quality 0.9 (0.4 s decoding, 0.4 s locating, 1.3 s reading), against 1.7 s for the single 768 px pass before. The annotation erase, the crossing-line cut (skipped in a cell without a line between opposite edges) and the light-ink pass (skipped below 30 light pixels) keep the reading pass of a plain board at the cost it had before: 0.38 s locating and 1.38 s reading a 920x2000 post screenshot, against 0.43 s and 1.35 s without them. The lattice search costs about 1 s per pass and runs only when the component search finds nothing; a trusted lattice replaces the cut-off fallback, which costs about 4 s. Re-measure after touching these paths: bundle a harness with esbuild and run it with the `hermes` CLI.
-5. Glyph extraction is shared by recognition and training. Any change to thresholds, cropping, or glyph sampling requires `pnpm train` and committing the regenerated weights module.
+5. Glyph extraction is shared by recognition and training. Any change to thresholds, cropping, or glyph sampling requires `bun run train` and committing the regenerated weights module.
 
 ## Training
 
-1. `pnpm train` registers every font under `/usr/share/fonts` whose file name matches the allowlist in `scripts/shared/register-digit-fonts.ts`, plus Inter from `@expo-google-fonts/inter`, skipping hairline and black weights. Every fifth font is held out.
+1. `bun run train` registers every font under `/usr/share/fonts` whose file name matches the allowlist in `scripts/shared/register-digit-fonts.ts`, plus Inter from `@expo-google-fonts/inter`, skipping hairline and black weights. Every fifth font is held out.
 2. Three kinds of seeded images are read, all with training fonts: 1,500 photos from `scripts/shared/render-synthetic-photo.ts` (lined and app-style boxed grids with per-digit scale, offset, rotation within 8 degrees and stroke weight, then perspective, lighting, noise, blur, background clutter and JPEG artifacts), 700 of the same grids left flat and rescaled between 0.7 and 1.6 like a screenshot, and 240 phone screenshots from `scripts/shared/render-phone-screenshot.ts` (a photographed light board with colored player entries, highlighted cells and pencil marks inside a dark page), each read once as the overview and once through its closer region.
 3. Every image goes through `readGridGlyphs`. Reads whose empty cells do not line up with the puzzle are dropped as misaligned.
 4. Every glyph is shifted by up to 1.6 px, rescaled by up to 12% and given a gamma between 0.7 and 1.4 each time it is shown.
 5. The network in `LAYERS` (two strided convolutions and two dense layers) trains with plain SGD for 14 epochs. The script prints held-out accuracy per epoch, quantizes to int8, fits the softmax temperature that minimises held-out loss, and rewrites the weights module with the layer list, the temperature and the weights.
 
-Training and `pnpm render:fixtures` both read the fonts installed on the machine, so the weights and the synthetic fixtures are machine-specific. Record the printed accuracy in the PR whenever the weights change, and regenerate fixtures only together with the manifest.
+Training and `bun run render:fixtures` both read the fonts installed on the machine, so the weights and the synthetic fixtures are machine-specific. Record the printed accuracy in the PR whenever the weights change, and regenerate fixtures only together with the manifest.
 
 ## Fixtures
 
 `test/fixtures/manifest.txt` lists every fixture with its expected 81-character puzzle string, or `none` for images without a grid. An optional third field is an 81-character handwriting mask (`h` for handwritten, `.` otherwise); handwritten digits remain in the expected puzzle. The Vitest gate requires at least 99.5% correct cells and at least 90% exactly recognized grids on the fixtures as committed. `recognize-grid-stability.test.ts` reads every fixture again after a shift, a rescale to 90% and to 80%, and a JPEG recompression: every app screenshot must still read exactly, and the photographed fixtures must keep 99.5% of their cells and 85% exact grids. A single read is not evidence; a change that only holds on the committed pixels fails here.
 
 - `app-ios-pencil-marks-dark.jpg`: a real iOS screenshot of a dark board with shaded given cells, highlighted row, column and box, green selection cells, and pencil marks; it must read exactly, and the handwriting gate above already forbids flags on it.
-- `app-*-390.jpg`, `app-classic-dark-800.jpg`: real screenshots of the web export in every preset theme, light and dark. Serve `packages/app/dist` on port 4173 (see `tests/web-tests/AGENTS.md`) and run `pnpm capture:fixtures`, which reads the expected puzzle from the board cells.
+- `app-*-390.jpg`, `app-classic-dark-800.jpg`: real screenshots of the web export in every preset theme, light and dark. Serve `packages/app/dist` on port 4173 (see `tests/web-tests/AGENTS.md`) and run `bun run capture:fixtures`, which reads the expected puzzle from the board cells.
 - `handwritten-photo-*.jpg`: six seeded photos with blue pen and pencil-grey entries; require at least 95% filled-cell mask accuracy and zero flags on all other fixtures.
-- `printed-photo-*.jpg`, `screen-photo-*.jpg`, `no-grid-*.jpg`: seeded synthetic photos from `pnpm render:fixtures`, using held-out fonts only. Screen photos re-photograph the light app screenshots.
+- `printed-photo-*.jpg`, `screen-photo-*.jpg`, `no-grid-*.jpg`: seeded synthetic photos from `bun run render:fixtures`, using held-out fonts only. Screen photos re-photograph the light app screenshots.
 - `recognize-phone-screenshot.test.ts` has no fixture file, because the case needs the full-size source: it renders four seeded 1320x2868 phone screenshots of a photographed light board (player entries in the majority, highlighted cells, pencil marks) and reads each through the overview and its closer region with smooth and aliased resizing at two JPEG qualities. Every digit must match, no clue may be flagged as an entry, and at most two entries may be missed (an entry on the selected cell reads as a clue).
 - `recognize-styled-board.test.ts` has no fixture file either: it draws three boards from shared screenshot styles (a dimmed board with white digits on green cells under a hint card, a dim violet board with light highlighted cells, and chain lines across digits and pencil marks) and reads each smooth at JPEG 90 and aliased at JPEG 75. Every cell must match and no clue may be flagged as an entry.
 - Keep each fixture a JPEG of at most 800 px and under 150 KB. Real phone photos of printed puzzles belong here too; never add copyrighted images.

@@ -29,7 +29,7 @@ The reference implementation this package borrows from exposes IndexNow as a sec
 
 `next.config.ts` sets `output: 'export'`. A static export has no runtime: no route handlers, no middleware, no server actions, no request context. A submission endpoint would have nothing to run on, and gating it behind a secret would be meaningless because there is no server to hold the secret.
 
-The submission surface is therefore `scripts/submit-indexnow.ts`, a `tsx` CLI in the same shape as `scripts/generate-printables.ts`. It runs from CI **after** the export is deployed, or from a maintainer's machine. The secret gate is replaced by the only gate a CLI has: whoever runs it must already hold `INDEXNOW_KEY`.
+The submission surface is therefore `scripts/submit-indexnow.ts`, a TypeScript CLI in the same shape as `scripts/generate-printables.ts`. It runs from CI **after** the export is deployed, or from a maintainer's machine. The secret gate is replaced by the only gate a CLI has: whoever runs it must already hold `INDEXNOW_KEY`.
 
 Everything else about the design is unchanged from the route version, in particular the URL-derivation rule below.
 
@@ -43,7 +43,7 @@ These come from `docs/seo-pages.md` §4 and from a production indexing incident 
 
 `src/indexing/utils/build-indexable-pages.util.ts` is the single enumeration of every indexable URL. It carries one entry per page per published locale, with the localized title and description. `src/app/sitemap.ts` maps over it to produce `sitemap.xml`, with each entry's hreflang alternates as `xhtml:link` elements, and `check:hreflang` proves those alternates match the exported pages. `buildLlmsTxt` groups its English subset into `llms.txt`. `scripts/submit-indexnow.ts` submits it.
 
-After building, `pnpm --filter @suuudokuuu/landing check:content-overlap` compares five-word shingles from exported `<main>` text between pages with the same HTML language. Dates in paths are keyed as `:date`, so the daily puzzle rollover keeps the same keys; the gate runs in the PR web E2E workflow, not in the production deploy. It rejects new pairs with Jaccard similarity ≥ 0.3 and increases above the committed baseline plus 0.02; resolved pairs are reported without failing. After reviewing intentional overlap changes, run `pnpm --filter @suuudokuuu/landing check:content-overlap --write-baseline` and commit `scripts/content-overlap.baseline.json`.
+After building, `bun run --cwd packages/landing check:content-overlap` compares five-word shingles from exported `<main>` text between pages with the same HTML language. Dates in paths are keyed as `:date`, so the daily puzzle rollover keeps the same keys; the gate runs in the PR web E2E workflow, not in the production deploy. It rejects new pairs with Jaccard similarity ≥ 0.3 and increases above the committed baseline plus 0.02; resolved pairs are reported without failing. After reviewing intentional overlap changes, run `bun run --cwd packages/landing check:content-overlap --write-baseline` and commit `scripts/content-overlap.baseline.json`.
 
 Nothing else may build a submitted or sitemap URL list from `PAGE_METADATA_REGISTRY`; other readers, such as the site header and the Open Graph image generator, do not produce URL lists. Two enumerations look equivalent until one grows a filter, a locale or a conditional entry the other lacks; from that moment the submitted set silently stops matching the crawlable set, and on a multi-host build it submits URLs that do not belong to the host being submitted for, which corrupts ownership signals in the search consoles.
 
@@ -96,9 +96,9 @@ Never print it, never paste it into a PR, an issue or a commit. Check for presen
 ### 5.2 Running the scripts
 
 ```bash
-INDEXNOW_KEY=<key> pnpm --filter @suuudokuuu/landing build      # writes public/<key>.txt into the export
-pnpm --filter @suuudokuuu/landing submit:indexnow --dry-run     # prints the URL list, submits nothing
-INDEXNOW_KEY=<key> pnpm --filter @suuudokuuu/landing submit:indexnow
+INDEXNOW_KEY=<key> bun run --cwd packages/landing build      # writes public/<key>.txt into the export
+bun run --cwd packages/landing submit:indexnow --dry-run     # prints the URL list, submits nothing
+INDEXNOW_KEY=<key> bun run --cwd packages/landing submit:indexnow
 ```
 
 Before it submits, `submit-indexnow.ts` fetches its own key location and fails if the file is not served with status 200 or its content is not the key, so a failed run names the broken half instead of IndexNow's bare `403 Forbidden`.
@@ -122,7 +122,7 @@ The key file must already be live when the submission runs, otherwise IndexNow a
 
 `scripts/check-live.ts` runs in `main.yml` right after the production deploy, including the nightly daily-puzzle run, and before IndexNow submission. It fetches the live `sitemap.xml`, requests every `<loc>` without following redirects, and fails unless each answers `200` with a `<link rel="canonical">` equal to its `loc` and no `noindex` robots meta; `/robots.txt` and `/llms.txt` must answer `200` too. Requests run eight at a time, and a failing URL is retried once after five seconds so CDN propagation does not fail a deploy. Crawler user-agent checks are unnecessary because a static export serves every user agent the same HTML.
 
-Run it locally with `pnpm --filter @suuudokuuu/landing check:live`. Pass `--origin <url>` to check a preview deployment: the sitemap and pages are fetched from that origin while canonicals are still compared with the production `loc` values.
+Run it locally with `bun run --cwd packages/landing check:live`. Pass `--origin <url>` to check a preview deployment: the sitemap and pages are fetched from that origin while canonicals are still compared with the production `loc` values.
 
 ### 5.5 Key rotation
 
@@ -203,7 +203,7 @@ Most of that list is answered automatically by the weekly SEO report below; the 
 
 `.github/workflows/seo-report.yml` runs `scripts/seo-report.ts` every Monday at 06:00 UTC, and on `workflow_dispatch`. The script pulls the last 28 days of Search Console data against the prior 28 days, the top 20 queries, the top 20 pages, the sitemap submission status, and the CrUX field Core Web Vitals for the origin. It appends a markdown table to the run summary and commits the raw JSON to `reports/seo/<YYYY-MM-DD>.json` on `main` with the `PUSH_TO_PROTECTED_TOKEN` secret, which the `main` ruleset lets bypass the pull-request rule like the release workflow, so the history is greppable from a checkout instead of living in a dashboard.
 
-Run it locally with `pnpm --filter @suuudokuuu/landing seo:report`. Without the secrets it prints which sections it is skipping, writes nothing and exits `0`, exactly like `submit:indexnow`. With secrets present it prints the same markdown to stdout when `GITHUB_STEP_SUMMARY` is unset. When `GITHUB_OUTPUT` is set it also writes `regressed` (28-day clicks or impressions below 70% of the prior window, with at least 20 prior clicks) and `report_path`; the workflow then opens one `SEO weekly report: regression detected` issue, or comments on the open one.
+Run it locally with `bun run --cwd packages/landing seo:report`. Without the secrets it prints which sections it is skipping, writes nothing and exits `0`, exactly like `submit:indexnow`. With secrets present it prints the same markdown to stdout when `GITHUB_STEP_SUMMARY` is unset. When `GITHUB_OUTPUT` is set it also writes `regressed` (28-day clicks or impressions below 70% of the prior window, with at least 20 prior clicks) and `report_path`; the workflow then opens one `SEO weekly report: regression detected` issue, or comments on the open one.
 
 ### 9.1 `GCP_SA_KEY` — Search Console access
 

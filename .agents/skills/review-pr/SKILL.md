@@ -682,7 +682,7 @@ For each human review comment:
 1. **Read the file** at the specified path
 2. **Understand the context** around the line number
 3. **Implement the requested change**
-4. **Run validation** (`pnpm format && pnpm ts && pnpm lint && pnpm deadcode && pnpm cpd`)
+4. **Run validation** (`bun run format && bun run ts && bun run lint && bun run deadcode && bun run cpd`)
 
 ### 5. Commit and Push
 
@@ -751,7 +751,7 @@ digraph address_review {
         implement [label="Implement fix"];
     }
 
-    validate [label="5. Run validation\npnpm format && pnpm ts && pnpm lint"];
+    validate [label="5. Run validation\nbun run format && bun run ts && bun run lint"];
     commit [label="6. Commit & push"];
     done [label="Done" shape=ellipse];
 

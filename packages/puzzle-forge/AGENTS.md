@@ -19,10 +19,10 @@ The generator stays a pure, dependency-clean puzzle engine: it still only knows 
 ## Commands
 
 ```bash
-pnpm build
-pnpm ts
-pnpm test
-pnpm test:coverage
+bun run build
+bun run ts
+bun run test
+bun run test:coverage
 ```
 
 ## Structure

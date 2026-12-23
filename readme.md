@@ -27,35 +27,35 @@ The website at [www.suuudokuuu.com](https://www.suuudokuuu.com/) also hosts guid
 
 ## Quick start
 
-Requirements: Node 26 (see [`.nvmrc`](.nvmrc)) and pnpm 12 (pinned in [`package.json`](package.json) `packageManager`).
+Requirements: Node 26 (see [`.nvmrc`](.nvmrc)) and Bun 1.5 (pinned in [`package.json`](package.json) `packageManager`).
 
 ```bash
-pnpm install                               # also builds the workspace packages
-pnpm --filter @suuudokuuu/app web          # the app in a browser
-pnpm --filter @suuudokuuu/app ios          # or android; needs the native toolchain
-pnpm --filter @suuudokuuu/landing start    # the website
+bun install                               # also builds the workspace packages
+bun run --cwd packages/app web          # the app in a browser
+bun run --cwd packages/app ios          # or android; needs the native toolchain
+bun run --cwd packages/landing start    # the website
 ```
 
 Common root commands:
 
 ```bash
-pnpm build          # build all packages (Turborepo)
-pnpm test           # unit tests (Vitest)
-pnpm format         # oxfmt
-pnpm ts             # type check
-pnpm lint           # type-aware oxlint
-pnpm deadcode       # Knip
-pnpm cpd            # copy-paste detection (jscpd)
-pnpm i18n:sync      # extract and compile Lingui catalogs
+bun run build          # build all packages (Turborepo)
+bun run test           # unit tests (bun test)
+bun run format         # bun fmt
+bun run ts             # type check
+bun run lint           # type-aware bun lint + Effect rules
+bun run deadcode       # Knip
+bun run cpd            # copy-paste detection (jscpd)
+bun run i18n:sync      # extract and compile Lingui catalogs
 ```
 
 Before you open a pull request, run the validation sequence from the repo root:
 
 ```bash
-pnpm format && pnpm ts && pnpm lint && pnpm deadcode && pnpm cpd
+bun run format && bun run ts && bun run lint && bun run deadcode && bun run cpd
 ```
 
-Run `pnpm test` as well when you change behaviour, algorithms, serialization, persistence or scoring, and `pnpm i18n:check` when you change user-facing text.
+Run `bun run test` as well when you change behaviour, algorithms, serialization, persistence or scoring, and `bun run i18n:check` when you change user-facing text.
 
 ## Packages
 
@@ -77,17 +77,17 @@ Run `pnpm test` as well when you change behaviour, algorithms, serialization, pe
 | [`packages/encoder`](packages/encoder/AGENTS.md)           | Compact encoding of game state for share links and replays                           |
 | [`packages/hell-corpus`](packages/hell-corpus)             | Bundled, verified Hell and Infinity puzzle corpora                                   |
 | [`packages/grid-vision`](packages/grid-vision/AGENTS.md)   | On-device recognition of a Sudoku grid and its digits from an image                  |
-| [`tests/test-kit`](tests/test-kit)                         | Shared Vitest config and in-memory SQLite test harness                               |
+| [`tests/test-kit`](tests/test-kit)                         | In-memory SQLite test harness and coverage threshold check                           |
 | [`tests/app-tests`](tests/app-tests/AGENTS.md)             | Store screenshot and app preview capture, and the E2E database fixtures              |
 | [`tests/web-tests`](tests/web-tests/AGENTS.md)             | Playwright E2E tests against the Expo web export                                     |
-| [`e2e`](e2e/AGENTS.md)                                     | iOS and Android E2E suite (standalone npm project, not a pnpm workspace)             |
+| [`e2e`](e2e/AGENTS.md)                                     | iOS and Android E2E suite (standalone npm project, not a Bun workspace)              |
 
 Each linked `AGENTS.md` describes that package's rules and structure. The root [`AGENTS.md`](AGENTS.md) holds the engineering rules for the whole repo.
 
 ## Continuous integration and releases
 
 - **Pull requests** ([`pr.yml`](.github/workflows/pr.yml)) run formatting, type checks, lint, dead-code and copy-paste detection, unit tests and a Lingui catalog check. When a change can affect the app, they also run mobile and web E2E and publish a Vercel web preview and an EAS Update preview. The PR title must follow [Conventional Commits](https://www.conventionalcommits.org/) ([`pr-title.yml`](.github/workflows/pr-title.yml)).
-- **Merges to `main`** ([`main.yml`](.github/workflows/main.yml)) sync the Lingui catalogs, run `pnpm release` (Lerna bumps versions from the commit history, writes the changelog and creates a GitHub release) and deploy the web app and the website to Vercel.
+- **Merges to `main`** ([`main.yml`](.github/workflows/main.yml)) sync the Lingui catalogs, run `bun run release` (Lerna bumps versions from the commit history, writes the changelog and creates a GitHub release) and deploy the web app and the website to Vercel.
 - **Store builds** ([`native-publish.yml`](.github/workflows/native-publish.yml), manual) build the released version with EAS and upload it to App Store Connect and the Google Play internal track, together with the store metadata from [`packages/app/fastlane`](packages/app/fastlane).
 - **Store release** ([`store-release.yml`](.github/workflows/store-release.yml), manual, dry run by default) submits the iOS build for App Review and promotes the Android build from internal to production.
 - **Over-the-air updates** ([`ota-production.yml`](.github/workflows/ota-production.yml), manual, dry run by default) publish an EAS Update to the production channel only when the last store build has the same runtime version.
