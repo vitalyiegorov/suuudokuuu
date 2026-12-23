@@ -1,13 +1,13 @@
 import { useLingui } from '@lingui/react/macro';
-import LucideLogOut from 'lucide-react-native/icons/log-out';
 import LucidePause from 'lucide-react-native/icons/pause';
 import LucideSettings from 'lucide-react-native/icons/settings';
-import LucideShare2 from 'lucide-react-native/icons/share-2';
 import { View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
 import { AppIconButton } from '../../../../@generic/components/app-icon-button/app-icon-button';
+import { ExitIcon } from '../../../../@generic/components/exit-icon/exit-icon';
+import { ShareIconConstant } from '../../../../@generic/constants/share-icon.constant';
 import { GameScreenSelectors } from '../game-screen.selectors';
 
 import { GameActionsStyles as styles } from './game-actions.styles';
@@ -44,7 +44,7 @@ export const GameActions = ({ actionIconColor, onExit, onOpenSettings, onPause, 
                     testID={GameScreenSelectors.ShareButton}
                     variant="inverted"
                 >
-                    <LucideShare2 color={actionIconColor} />
+                    <ShareIconConstant color={actionIconColor} />
                 </AppIconButton>
             ) : null}
             <AppIconButton
@@ -63,7 +63,7 @@ export const GameActions = ({ actionIconColor, onExit, onOpenSettings, onPause, 
                 testID={GameScreenSelectors.QuitButton}
                 variant="inverted"
             >
-                <LucideLogOut color={actionIconColor} />
+                <ExitIcon color={actionIconColor} />
             </AppIconButton>
         </View>
     );

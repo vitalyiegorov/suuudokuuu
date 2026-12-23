@@ -1,13 +1,15 @@
 import { useLingui } from '@lingui/react/macro';
 import { AppSettingsRow } from '@suuudokuuu/ui';
 import { Link } from 'expo-router';
+import ChevronLeft from 'lucide-react-native/icons/chevron-left';
+import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text';
+import { i18nIsRightToLeftLocale } from '../../../@generic/utils/i18n-is-right-to-left-locale.util';
 import { ThemeContext } from '../../../theme/context/theme.context';
 
 import { SettingsOptionLinkStyles as styles } from './settings-option-link.styles';
@@ -24,7 +26,8 @@ interface Props {
 
 export const SettingsOptionLink = ({ description, href, testID, title, value }: Props) => {
     const { theme } = use(ThemeContext);
-    const { t } = useLingui();
+    const { i18n, t } = useLingui();
+    const DisclosureChevron = i18nIsRightToLeftLocale(i18n.locale) ? ChevronLeft : ChevronRight;
 
     const valueStyles = [styles.value, { color: theme.colors.text.hint }];
     const trailing = (
@@ -32,9 +35,7 @@ export const SettingsOptionLink = ({ description, href, testID, title, value }: 
             <BlackText numberOfLines={1} style={valueStyles}>
                 {value}
             </BlackText>
-            <Svg fill="none" height={12} opacity={0.6} viewBox="0 0 7 12" width={7}>
-                <Path d="m1,1,5,5-5,5" stroke={theme.colors.text.hint} strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} />
-            </Svg>
+            <DisclosureChevron color={theme.colors.text.hint} size={18} />
         </View>
     );
     const accessibilityLabel = isNotEmptyString(description) ? `${title}, ${description}` : title;

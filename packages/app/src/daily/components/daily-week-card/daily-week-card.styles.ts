@@ -14,6 +14,6 @@ export const DailyWeekCardStyles = StyleSheet.create(theme => ({
         lineHeight: 18,
         paddingHorizontal: 16,
         paddingVertical: theme.spacing.md,
-        textAlign: 'left'
+        textAlign: 'start'
     }
 }));

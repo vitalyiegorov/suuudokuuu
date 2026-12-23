@@ -3,8 +3,12 @@ import { StyleSheet } from 'react-native-unistyles';
 
 import { DigitButtonFontSizeCapDivider, DigitButtonFontSizeDivider } from '../constant/font-size.constant';
 import { GameNumpadWideDigitSizeConstant } from '../constant/game-numpad-digits.constant';
-import { PanelControlPillRadiusConstant, PanelControlSizeConstant } from '../constant/panel-control-size.constant';
+import { PanelControlPillRadiusConstant } from '../constant/panel-control-size.constant';
+import { gameGetNumpadDigitSize } from '../utils/game-get-numpad-digit-size.util';
 import { getFittedFontSize } from '../utils/get-fitted-font-size.util';
+
+const getDigitSize = (width: number, height: number): number =>
+    appLayoutScreenIsWide({ width, height }) ? GameNumpadWideDigitSizeConstant : gameGetNumpadDigitSize(width);
 
 export const DigitButtonStyles = StyleSheet.create((_theme, rt) => ({
     button: {
@@ -17,22 +21,18 @@ export const DigitButtonStyles = StyleSheet.create((_theme, rt) => ({
         width: '100%'
     },
     container: {
-        height: appLayoutScreenIsWide(rt.screen) ? GameNumpadWideDigitSizeConstant : PanelControlSizeConstant,
+        height: getDigitSize(rt.screen.width, rt.screen.height),
         position: 'relative',
-        width: appLayoutScreenIsWide(rt.screen) ? GameNumpadWideDigitSizeConstant : PanelControlSizeConstant
+        width: getDigitSize(rt.screen.width, rt.screen.height)
     },
-    digitText: (fontSizeMultiplier: number, fontScale: number) => {
-        const digitSize = appLayoutScreenIsWide(rt.screen) ? GameNumpadWideDigitSizeConstant : PanelControlSizeConstant;
-
-        return {
-            fontSize: getFittedFontSize(
-                digitSize / DigitButtonFontSizeDivider,
-                digitSize / DigitButtonFontSizeCapDivider,
-                fontSizeMultiplier,
-                fontScale
-            )
-        };
-    },
+    digitText: (fontSizeMultiplier: number, fontScale: number) => ({
+        fontSize: getFittedFontSize(
+            getDigitSize(rt.screen.width, rt.screen.height) / DigitButtonFontSizeDivider,
+            getDigitSize(rt.screen.width, rt.screen.height) / DigitButtonFontSizeCapDivider,
+            fontSizeMultiplier,
+            fontScale
+        )
+    }),
     exhausted: {
         opacity: 0.35
     }

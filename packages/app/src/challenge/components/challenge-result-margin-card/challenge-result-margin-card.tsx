@@ -1,10 +1,6 @@
 import { plural } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { CompactMaxFontSizeMultiplierConstant, MaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
-import LucideBan from 'lucide-react-native/icons/ban';
-import LucideMinus from 'lucide-react-native/icons/minus';
-import LucideTurtle from 'lucide-react-native/icons/turtle';
-import LucideZap from 'lucide-react-native/icons/zap';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
@@ -16,9 +12,6 @@ import { ChallengeResultScreenSelectors } from '../challenge-result-screen/chall
 import { ChallengeResultMarginCardStyles as styles } from './challenge-result-margin-card.styles';
 
 import type { ChallengeDurationPartsInterface } from '../../interfaces/challenge-duration.interface';
-import type { LucideIcon } from 'lucide-react-native';
-
-const ICON_SIZE = 28;
 
 interface Props {
     readonly durationParts: ChallengeDurationPartsInterface;
@@ -40,17 +33,13 @@ export const ChallengeResultMarginCard = (props: Props) => {
 
     let labelText = t`Result`;
     let valueText = marginText;
-    let Icon: LucideIcon = LucideMinus;
     if (lostByMistakes) {
         labelText = t`Out of mistakes`;
         valueText = mistakesText;
-        Icon = LucideBan;
     } else if (result === ChallengeResult.Won) {
         labelText = t`Winning margin`;
-        Icon = LucideZap;
     } else if (result === ChallengeResult.Lost) {
         labelText = t`Time behind`;
-        Icon = LucideTurtle;
     }
 
     const labelStyle = [styles.label, { color: theme.colors.text.hint }];
@@ -62,25 +51,22 @@ export const ChallengeResultMarginCard = (props: Props) => {
 
     return (
         <View style={styles.card}>
-            <View style={styles.header}>
-                <View style={styles.textColumn}>
-                    <Text maxFontSizeMultiplier={MaxFontSizeMultiplierConstant} style={labelStyle}>
-                        {labelText}
+            <View style={styles.textColumn}>
+                <Text maxFontSizeMultiplier={MaxFontSizeMultiplierConstant} style={labelStyle}>
+                    {labelText}
+                </Text>
+                <Text
+                    maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+                    style={valueStyle}
+                    testID={ChallengeResultScreenSelectors.MarginValue}
+                >
+                    {valueText}
+                </Text>
+                {lostByMistakes ? (
+                    <Text maxFontSizeMultiplier={MaxFontSizeMultiplierConstant} style={captionStyle}>
+                        <Trans>Did not finish the board</Trans>
                     </Text>
-                    <Text
-                        maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
-                        style={valueStyle}
-                        testID={ChallengeResultScreenSelectors.MarginValue}
-                    >
-                        {valueText}
-                    </Text>
-                    {lostByMistakes ? (
-                        <Text maxFontSizeMultiplier={MaxFontSizeMultiplierConstant} style={captionStyle}>
-                            <Trans>Did not finish the board</Trans>
-                        </Text>
-                    ) : null}
-                </View>
-                <Icon color={theme.colors.text.primary} size={ICON_SIZE} strokeWidth={2} />
+                ) : null}
             </View>
 
             <View style={dividerStyle} />

@@ -11,7 +11,7 @@ export const HomeScreenSectionHeaderStyles = StyleSheet.create(theme => ({
         fontSize: 13,
         fontWeight: '900',
         lineHeight: 17,
-        textAlign: 'left',
+        textAlign: 'start',
         textTransform: 'uppercase'
     },
     line: {

@@ -142,6 +142,7 @@ test('keeps the root game screen out of the tab order so Tab and Space never out
     const focusedTestId = await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? '');
     expect(focusedTestId).not.toBe(GameScreenSelectors.Root);
 
+    await root.focus();
     const scrollYBeforeSpace = await page.evaluate(() => window.scrollY);
     await page.keyboard.press('Space');
     const scrollYAfterSpace = await page.evaluate(() => window.scrollY);

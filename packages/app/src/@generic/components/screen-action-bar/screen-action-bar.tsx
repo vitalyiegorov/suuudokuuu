@@ -1,5 +1,7 @@
 import { View } from 'react-native';
 
+import { isDefined } from '@rnw-community/shared';
+
 import { ScreenActionBarStyles as styles } from './screen-action-bar.styles';
 
 import type { ReactNode } from 'react';
@@ -12,8 +14,8 @@ interface Props {
 
 export const ScreenActionBar = ({ children, left, right }: Props) => (
     <View style={styles.container}>
-        <View style={styles.side}>{left}</View>
+        {isDefined(left) ? <View style={styles.side}>{left}</View> : null}
         <View style={styles.main}>{children}</View>
-        <View style={styles.side}>{right}</View>
+        {isDefined(right) ? <View style={styles.side}>{right}</View> : null}
     </View>
 );

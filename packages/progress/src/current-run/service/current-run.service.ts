@@ -1,5 +1,6 @@
 import { SharedPayloadKindEnum, TimelineEventKindEnum } from '@suuudokuuu/encoder';
 import { defaultSudokuConfig, getCellKey } from '@suuudokuuu/generator';
+import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import * as Clock from 'effect/Clock';
 import * as Context from 'effect/Context';
 import * as Effect from 'effect/Effect';
@@ -22,13 +23,13 @@ import { initialCurrentRun } from '../constant/initial-current-run.constant';
 import { RunPhaseEnum } from '../enum/run-phase.enum';
 import { CurrentRunRepository } from '../repository/current-run.repository';
 import { gameStateToString } from '../utils/game-state-to-string.util';
+import { isHintFreeRun } from '../utils/is-hint-free-run.util';
 
 import type { DifficultyStatsType } from '../../difficulty-stats/type/difficulty-stats.type';
 import type { PlayerStatsType } from '../../player-stats/type/player-stats.type';
 import type { CurrentRunType } from '../type/current-run.type';
 import type { CellTimelineEventType, TimelineEventType } from '../type/timeline-event.type';
 import type { CellInterface, ScoredCellsInterface } from '@suuudokuuu/generator';
-import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 type TechniqueUsageCountsType = PlayerStatsType['techniqueUsageCounts'];
 type FieldStateType = Pick<CurrentRunType, 'candidates' | 'eliminatedCandidates' | 'sudokuString'>;
@@ -162,6 +163,9 @@ const chargeHintLevel = (run: CurrentRunType): CurrentRunType => ({
     score: Math.max(run.score - scoring.calculateHintPenalty(run), 0)
 });
 
+const openHint = (run: CurrentRunType, technique: SolutionTechniqueEnum): CurrentRunType =>
+    withTimelineMarker(technique === SolutionTechniqueEnum.Guess ? run : chargeHintLevel(run), TimelineEventKindEnum.Hint);
+
 const applyHint = (run: CurrentRunType, eliminations: readonly { cell: CellInterface; value: number }[]): CurrentRunType => {
     const candidates = { ...run.candidates };
     const eliminatedCandidates = { ...run.eliminatedCandidates };
@@ -177,7 +181,7 @@ const applyHint = (run: CurrentRunType, eliminations: readonly { cell: CellInter
     });
 
     return {
-        ...withTimelineMarker(chargeHintLevel(run), TimelineEventKindEnum.Hint),
+        ...chargeHintLevel(run),
         undoneMoves: [],
         candidates,
         eliminatedCandidates
@@ -290,18 +294,20 @@ const getFinishedStats = (stats: DifficultyStatsType, run: CurrentRunType, isWon
         };
     }
 
-    const isBestRating = run.rating > stats.bestRating;
+    const isHintFree = isHintFreeRun(run);
+    const isBestRating = isHintFree && run.rating > stats.bestRating;
+    const isBestTime = isHintFree && (stats.bestTime === 0 || run.elapsedTime < stats.bestTime);
 
     return {
         ...stats,
         gamesCompleted: stats.gamesCompleted + 1,
         averageTime: (stats.averageTime * stats.gamesWon + run.elapsedTime) / (stats.gamesWon + 1),
-        bestTime: stats.bestTime === 0 || run.elapsedTime < stats.bestTime ? run.elapsedTime : stats.bestTime,
+        bestTime: isBestTime ? run.elapsedTime : stats.bestTime,
         gamesWon: stats.gamesWon + 1,
-        gamesWonWithoutMistakes: stats.gamesWonWithoutMistakes + (run.mistakes === 0 ? 1 : 0),
+        gamesWonWithoutMistakes: stats.gamesWonWithoutMistakes + (isHintFree && run.mistakes === 0 ? 1 : 0),
         hardcoreWon: stats.hardcoreWon + (run.maxMistakes === 0 ? 1 : 0),
         challengesWon: stats.challengesWon + challengeCount,
-        bestScore: Math.max(stats.bestScore, run.score),
+        bestScore: isHintFree ? Math.max(stats.bestScore, run.score) : stats.bestScore,
         bestRating: isBestRating ? run.rating : stats.bestRating,
         isBestRatingCeiling: isBestRating ? run.isRatingCeiling : stats.isBestRatingCeiling
     };
@@ -363,7 +369,8 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()('@su
                 const run = currentRun.value;
                 const stats = yield* difficultyStatsRepository.findByDifficulty(run.difficulty);
                 const playerStats = yield* playerStatsRepository.get;
-                const hasNewPersonalBestScore = isWon && !isChallenge && run.challengeState === '' && run.score > stats.bestScore;
+                const hasNewPersonalBestScore =
+                    isWon && !isChallenge && run.challengeState === '' && isHintFreeRun(run) && run.score > stats.bestScore;
 
                 yield* currentRunRepository.save({
                     ...run,
@@ -434,6 +441,7 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()('@su
             screenshot: updateRun(run => (run.isChallengeRun ? withTimelineMarker(run, TimelineEventKindEnum.Screenshot) : run)),
             save: (move: Parameters<typeof saveMove>[1]) => updateRun(run => saveMove(run, move)),
             classifyMove: (move: Parameters<typeof classifyMove>[0]) => updateRunWithStats(classifyMove(move)),
+            openHint: (technique: SolutionTechniqueEnum) => updateRun(run => openHint(run, technique)),
             revealHintLevel: updateRun(chargeHintLevel),
             hint: (eliminations: readonly { cell: CellInterface; value: number }[]) => updateRun(run => applyHint(run, eliminations)),
             undo: (fieldState: FieldStateType) => updateRunWithStats(undoMove(fieldState)),

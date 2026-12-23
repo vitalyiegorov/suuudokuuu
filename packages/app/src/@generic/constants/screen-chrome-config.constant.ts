@@ -28,6 +28,15 @@ export const AppScreenChromeConfig = {
             0.625: { color: 'rgba(0,0,0,0.85)' },
             0.75: { color: 'rgba(0,0,0,0.5)' },
             0.875: { color: 'rgba(0,0,0,0.15)' }
+        },
+        bottom: {
+            0.125: { color: 'rgba(0,0,0,0.15)' },
+            0.25: { color: 'rgba(0,0,0,0.5)' },
+            0.375: { color: 'rgba(0,0,0,0.85)' },
+            0.5: { color: '#000000' },
+            0.625: { color: '#000000' },
+            0.75: { color: '#000000' },
+            0.875: { color: '#000000' }
         }
     }
 };

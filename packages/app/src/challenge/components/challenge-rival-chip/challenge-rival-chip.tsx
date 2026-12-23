@@ -2,6 +2,7 @@ import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
+import { BlackText } from '../../../@generic/components/black-text/black-text';
 import { ThemeContext } from '../../../theme/context/theme.context';
 
 import { ChallengeRivalChipStyles as styles } from './challenge-rival-chip.styles';
@@ -26,9 +27,14 @@ export const ChallengeRivalChip = ({ chipText }: Props) => {
                     {RivalInitial}
                 </Text>
             </View>
-            <Text maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} numberOfLines={1} style={chipTextStyle}>
+            <BlackText
+                adjustsFontSizeToFit
+                maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+                numberOfLines={1}
+                style={chipTextStyle}
+            >
                 {chipText}
-            </Text>
+            </BlackText>
         </View>
     );
 };

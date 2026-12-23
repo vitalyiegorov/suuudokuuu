@@ -1,4 +1,3 @@
-import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
 import * as Clock from 'effect/Clock';
 import * as Context from 'effect/Context';
 import * as Duration from 'effect/Duration';
@@ -10,6 +9,7 @@ import * as SqlClient from 'effect/sql/SqlClient';
 import * as SqlSchema from 'effect/sql/SqlSchema';
 
 import { CurrentRunRepository } from '../../current-run/repository/current-run.repository';
+import { isHintFreeRun } from '../../current-run/utils/is-hint-free-run.util';
 import { DifficultyStatsRepository } from '../../difficulty-stats/repository/difficulty-stats.repository';
 
 const minimumGamesWon = 3;
@@ -40,15 +40,12 @@ export class StoreReviewService extends Context.Service<StoreReviewService>()('@
                     const difficultyStats = yield* difficultyStatsRepository.findAll;
                     const lastRequest = yield* findLastRequest();
                     const gamesWon = difficultyStats.reduce((total, stats) => total + stats.gamesWon, 0);
-                    const isHintFreeRun = Option.exists(currentRun, run =>
-                        run.timelineEvents.every(event => event.kind !== TimelineEventKindEnum.Hint)
-                    );
                     const isThrottled = Option.exists(
                         lastRequest,
                         request => request.appVersion === appVersion || nowMs - request.requestedAt < requestIntervalMs
                     );
 
-                    if (!isHintFreeRun || isThrottled || gamesWon < minimumGamesWon) {
+                    if (!Option.exists(currentRun, isHintFreeRun) || isThrottled || gamesWon < minimumGamesWon) {
                         return false;
                     }
 

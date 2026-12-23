@@ -42,7 +42,7 @@ export const i18nActivateLanguage = Effect.fn('i18nActivateLanguage')(function* 
         Effect.gen(function* () {
             if (language !== i18n.locale) {
                 const { messages } = yield* Effect.tryPromise(catalogLoaders[language]);
-                yield* Effect.sync(() => void i18n.loadAndActivate({ locale: language, messages }));
+                yield* Effect.sync(() => void i18n.loadAndActivate({ locale: language, locales: `${language}-u-nu-latn`, messages }));
             }
         })
     );

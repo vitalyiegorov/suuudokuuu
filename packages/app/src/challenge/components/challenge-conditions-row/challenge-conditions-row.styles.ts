@@ -13,6 +13,6 @@ export const ChallengeConditionsRowStyles = StyleSheet.create(theme => ({
         fontSize: 11,
         fontWeight: '700',
         lineHeight: 15,
-        textAlign: 'left'
+        textAlign: 'start'
     }
 }));

@@ -59,11 +59,9 @@ export const AppToggle = ({ accessibilityLabel, disabled = false, onValueChange,
     const knobAnimatedStyles = useAnimatedStyle(() => ({
         backgroundColor: interpolateColor(progress.value, [0, 1], [knobOffColor, knobOnColor]),
         opacity: interpolate(progress.value, [0, 1], [AppToggleOffKnobOpacity, 1]),
-        transform: [
-            { translateX: interpolate(progress.value, [0, 1], [0, AppToggleKnobTravel]) },
-            { scale: interpolate(progress.value, [0, 1], [AppToggleOffKnobScale, 1]) }
-        ]
+        transform: [{ scale: interpolate(progress.value, [0, 1], [AppToggleOffKnobScale, 1]) }]
     }));
+    const knobTravelAnimatedStyles = useAnimatedStyle(() => ({ width: interpolate(progress.value, [0, 1], [0, AppToggleKnobTravel]) }));
     const pressableStyles = [resolveUnistyleForAnimated(styles.pressable), pressableAnimatedStyles];
     const trackStyles = [styles.track, { opacity: disabled ? AppToggleDisabledOpacity : 1 }];
     const trackFillStyles = [resolveUnistyleForAnimated(styles.trackFill), trackFillAnimatedStyles];
@@ -86,6 +84,7 @@ export const AppToggle = ({ accessibilityLabel, disabled = false, onValueChange,
         >
             <View style={trackStyles}>
                 <Animated.View style={trackFillStyles} />
+                <Animated.View style={knobTravelAnimatedStyles} />
                 <Animated.View style={knobStyles} />
             </View>
         </AnimatedPressable>

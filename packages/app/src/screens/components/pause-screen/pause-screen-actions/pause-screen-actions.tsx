@@ -1,13 +1,13 @@
 import { useLingui } from '@lingui/react/macro';
-import LucideLogOut from 'lucide-react-native/icons/log-out';
 import LucidePlay from 'lucide-react-native/icons/play';
-import LucideShare2 from 'lucide-react-native/icons/share-2';
 import { use } from 'react';
 import { type PressableProps } from 'react-native';
 
 import { AppLinkButton } from '../../../../@generic/components/app-link-button/app-link-button';
+import { ExitIcon } from '../../../../@generic/components/exit-icon/exit-icon';
 import { GlassIconButton } from '../../../../@generic/components/glass-icon-button/glass-icon-button';
 import { ScreenActionBar } from '../../../../@generic/components/screen-action-bar/screen-action-bar';
+import { ShareIconConstant } from '../../../../@generic/constants/share-icon.constant';
 import { ThemeContext } from '../../../../theme/context/theme.context';
 import { PauseScreenSelectors } from '../pause-screen.selectors';
 
@@ -23,12 +23,12 @@ export const PauseScreenActions = ({ onQuit, onResume, onShare }: Props) => {
 
     const shareButton = (
         <GlassIconButton accessibilityLabel={t`Share puzzle`} onPress={onShare} testID={PauseScreenSelectors.ShareButton}>
-            <LucideShare2 color={theme.colors.inkText} />
+            <ShareIconConstant color={theme.colors.surface.raisedText} />
         </GlassIconButton>
     );
     const quitButton = (
         <GlassIconButton accessibilityLabel={t`Quit`} onPress={onQuit} testID={PauseScreenSelectors.QuitButton}>
-            <LucideLogOut color={theme.colors.danger} />
+            <ExitIcon color={theme.colors.danger} />
         </GlassIconButton>
     );
 

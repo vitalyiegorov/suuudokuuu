@@ -126,6 +126,15 @@ describe('gameStateToString', () => {
         expect(decoded.timelineEvents).toStrictEqual(events);
     });
 
+    it('should keep a hint that placed no digit in the payload', () => {
+        expect.assertions(1);
+
+        const events: TimelineEventType[] = [{ kind: TimelineEventKindEnum.Hint, ts: 4 }];
+        const decoded = serializer.decodeState(gameStateToString(buildCurrentRunType(events), SharedPayloadKindEnum.Handoff));
+
+        expect(decoded.timelineEvents).toStrictEqual(events);
+    });
+
     it('should not carry the locally derived technique into the payload', () => {
         expect.assertions(1);
 

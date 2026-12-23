@@ -13,7 +13,6 @@ msgstr ""
 
 #. placeholder {0}: 0
 #. placeholder {0}: 3
-#. placeholder {0}: 99
 #: src/scoring/components/scoring.screen.tsx
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, zero {# أخطاء} one {# خطأ} two {# خطآن} few {# أخطاء} many {# خطأ} other {# خطأ}}"
@@ -63,6 +62,10 @@ msgstr "{count, plural, =2 {رقمان {digit} في الصف {row}} other {# م�
 msgid "{dateText}, {stateText}"
 msgstr "{dateText}، {stateText}"
 
+#: src/screens/components/history-games-screen/history-games.screen.tsx
+msgid "{difficultyLabel} games"
+msgstr "ألعاب: {difficultyLabel}"
+
 #: src/game/utils/game-get-subset-narration.util.ts
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "يجب أن توضع الأرقام {digitList} في الخلايا {cellList}: هذه الخلايا لا يمكن أن تكون إلا {digitChoice}."
@@ -93,7 +96,7 @@ msgstr "{foregroundLabel} على {backgroundLabel}: {contrastRatioText} — ال
 
 #: src/history/components/history-difficulty/history-difficulty.tsx
 msgid "{gamesCompleted, plural, one {# game played} other {# games played}}"
-msgstr "{gamesCompleted, plural, zero {# ألعاب ملعوبة} one {# لعبة ملعوبة} two {# لعبتان ملعوبتان} few {# ألعاب ملعوبة} many {# لعبة ملعوبة} other {# لعبة ملعوبة}}"
+msgstr "{gamesCompleted, plural, zero {لا ألعاب} one {لعبة واحدة} two {لعبتان} few {# ألعاب} many {# لعبة} other {# لعبة}}"
 
 #: src/history/components/completed-game-technique-summary/completed-game-technique-summary.tsx
 msgid "{hintCount, plural, one {# hint} other {# hints}}"
@@ -381,7 +384,7 @@ msgid "Bands"
 msgstr "النطاقات"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Base Score"
+msgid "Base score"
 msgstr "النقاط الأساسية"
 
 #: src/scoring/components/scoring.screen.tsx
@@ -427,6 +430,10 @@ msgstr "ألوان اللوحة ومظهر الشاشات"
 msgid "Board states told apart by lightness and outlines, not hue"
 msgstr "تُميَّز حالات اللوحة بالإضاءة والحدود، لا بدرجة اللون"
 
+#: src/scoring/components/scoring.screen.tsx
+msgid "Box (3×3 cells)"
+msgstr "مربع (3×3 خانات)"
+
 #: src/game/utils/game-get-step-narration.util.ts
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "بقي في المربع {regionNumber} خلية فارغة واحدة، لذا توضع {value} هناك."
@@ -458,10 +465,6 @@ msgstr "تم الإنشاء:"
 #: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
 msgid "Calm play"
 msgstr "لعب هادئ"
-
-#: src/challenge/components/challenge-accept-time-block/challenge-accept-time-block.tsx
-msgid "Can you beat them?"
-msgstr "هل يمكنك التفوق عليهم؟"
 
 #: src/game/hooks/use-confirm-run-replacement.hook.ts
 #: src/game/hooks/use-share-game.hook.ts
@@ -503,7 +506,7 @@ msgid "Challenge"
 msgstr "التحدي"
 
 #: src/screens/components/challenge-won-screen/challenge-won.screen.tsx
-msgid "Challenge Back"
+msgid "Challenge back"
 msgstr "رد التحدي"
 
 #: src/challenge/components/challenge-result-screen/challenge-result-screen.tsx
@@ -621,7 +624,7 @@ msgid "Commit {commitShortSha}"
 msgstr "الالتزام {commitShortSha}"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Complete rows, columns, and blocks for huge bonuses"
+msgid "Complete rows, columns, and boxes for huge bonuses"
 msgstr "أكمل الصفوف والأعمدة والمربعات لتحصل على مكافآت كبيرة"
 
 #: src/screens/components/winner-screen/winner.screen.tsx
@@ -637,7 +640,7 @@ msgid "Completion animations"
 msgstr "حركات الإكمال"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Completion Bonuses"
+msgid "Completion bonuses"
 msgstr "مكافآت الإكمال"
 
 #: src/screens/components/daily-screen/daily.screen.tsx
@@ -688,11 +691,11 @@ msgstr "d"
 
 #: src/@generic/components/floating-tab-layout/floating-tab-layout.tsx
 #: src/@generic/components/native-tab-layout/native-tab-layout.tsx
+#: src/screens/components/daily-screen/daily.screen.tsx
 msgid "Daily"
 msgstr "يومي"
 
 #: src/daily/components/daily-streak-summary/daily-streak-summary.tsx
-#: src/screens/components/daily-screen/daily.screen.tsx
 msgid "Daily challenge"
 msgstr "التحدي اليومي"
 
@@ -951,7 +954,6 @@ msgid "Game settings"
 msgstr "إعدادات اللعبة"
 
 #: src/app/history/[difficulty]/index.tsx
-#: src/screens/components/history-games-screen/history-games.screen.tsx
 msgid "Games"
 msgstr "الألعاب"
 
@@ -979,10 +981,6 @@ msgstr "مُعطى"
 #: src/settings/hooks/use-settings-option-labels.hook.ts
 msgid "Gold"
 msgstr "ذهبي"
-
-#: src/scoring/components/scoring.screen.tsx
-msgid "Group(3x3 cells)"
-msgstr "مربع (3x3 خانات)"
 
 #: src/settings/hooks/use-theme-token-labels.hook.ts
 msgid "Grouped surface"
@@ -1102,8 +1100,8 @@ msgstr "مقدار حركة اللوحة والشاشات"
 
 #: src/app/scoring.tsx
 #: src/scoring/components/scoring.screen.tsx
-msgid "How Scoring Works"
-msgstr "كيف يعمل احتساب النقاط"
+msgid "How scoring works"
+msgstr "حساب النقاط"
 
 #: src/game/hooks/use-share-challenge/use-share-challenge.hook.ts
 msgid "I completed this Sudoku in {elapsedTimeString}. Can you beat me?"
@@ -1124,10 +1122,6 @@ msgstr "إذا {path} → يجب أن تكون {cell} هي {value}، وهذا ل
 #: src/game/utils/game-get-step-narration.util.ts
 msgid "If {path} → {value} has no place left in the outlined cells. So {assumptionCell} is not {assumptionValue}."
 msgstr "إذا {path} → لا يبقى مكان للرقم {value} في الخلايا المؤطرة. إذن {assumptionCell} ليست {assumptionValue}."
-
-#: src/scoring/components/scoring.screen.tsx
-msgid "Immortal"
-msgstr "خالد"
 
 #: src/settings/component/settings-backup-section/settings-backup-section.tsx
 msgid "Import"
@@ -1268,10 +1262,6 @@ msgstr "الإبقاء على كل الحركات حتى عندما يقلّل �
 msgid "Keep selection after tapping outside the board"
 msgstr "الحفاظ على التحديد بعد النقر خارج اللوحة"
 
-#: src/screens/components/home-screen/home-screen-best-run/home-screen-best-run.tsx
-msgid "Keep the streak"
-msgstr "حافظ على السلسلة"
-
 #: src/screens/components/settings-screen/settings.screen.tsx
 #: src/settings/hooks/use-settings-option-sheet-config.hook.ts
 msgid "Language"
@@ -1289,10 +1279,6 @@ msgstr "أرقام أكبر لقراءة أسهل"
 msgid "Left-handed layout"
 msgstr "تخطيط لليد اليسرى"
 
-#: src/history/components/replay-header/replay-header.tsx
-msgid "Level"
-msgstr "المستوى"
-
 #: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
 msgid "Light"
 msgstr "فاتح"
@@ -1308,6 +1294,10 @@ msgstr "إحماء خفيف"
 #: src/game/components/hint-chain-blocks/hint-chain-blocks.tsx
 msgid "Link {revealedLinkCount} of {linkCount}"
 msgstr "الرابط {revealedLinkCount} من {linkCount}"
+
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.web.ts
+msgid "Link copied"
+msgstr "تم نسخ الرابط"
 
 #: src/screens/components/beta-screen/components/beta-loading-status/beta-loading-status.tsx
 msgid "Loading development build"
@@ -1356,7 +1346,7 @@ msgid "Match the reduce motion setting of your device"
 msgstr "المطابقة مع إعداد تقليل الحركة في جهازك"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Max Mistakes bonus"
+msgid "Max mistakes bonus"
 msgstr "مكافأة الأخطاء المسموحة"
 
 #: src/settings/hooks/use-settings-option-descriptions.hook.ts
@@ -1381,7 +1371,7 @@ msgid "minimum {minimumHintPenalty} points"
 msgstr "الحد الأدنى {minimumHintPenalty} نقاط"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Minimum Score"
+msgid "Minimum score"
 msgstr "الحد الأدنى للنقاط"
 
 #: src/@generic/components/completed-game-result-details/completed-game-result-details.tsx
@@ -1460,6 +1450,10 @@ msgstr "صحيفة أو كتاب أو شاشة"
 msgid "Next"
 msgstr "التالي"
 
+#: src/history/components/replay-controls/replay-step-navigation/replay-step-navigation.tsx
+msgid "Next move"
+msgstr "النقلة التالية"
+
 #: src/@generic/utils/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Nightmare"
@@ -1472,10 +1466,6 @@ msgstr "تم اختيار كابوس. اطّلع على تقييم SE لكل ل�
 #: src/@generic/constants/technique-labels.constant.ts
 msgid "Nishio Forcing Chain"
 msgstr "سلسلة إجبار نيشيو"
-
-#: src/scoring/components/scoring.screen.tsx
-msgid "no bonus"
-msgstr "لا مكافأة"
 
 #: src/screens/components/beta-screen/components/beta-empty-status/beta-empty-status.tsx
 msgid "No complete development build has been published yet. Please check again later."
@@ -1493,6 +1483,7 @@ msgstr "بدون مسافات إضافية بين الخلايا"
 msgid "No games yet"
 msgstr "لا توجد ألعاب بعد"
 
+#: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "No limit"
 msgstr "بلا حد"
@@ -1743,6 +1734,10 @@ msgstr "تدرّب على منطق أصعب"
 msgid "Presets"
 msgstr "الإعدادات المسبقة"
 
+#: src/history/components/replay-controls/replay-step-navigation/replay-step-navigation.tsx
+msgid "Previous move"
+msgstr "النقلة السابقة"
+
 #: src/settings/hooks/use-theme-token-labels.hook.ts
 msgid "Primary text"
 msgstr "النص الأساسي"
@@ -1822,6 +1817,7 @@ msgid "Region Forcing Chain"
 msgstr "سلسلة إجبار المنطقة"
 
 #: src/@generic/utils/get-mistakes-type-text.util.ts
+#: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Relaxed"
 msgstr "مريح"
@@ -2138,8 +2134,12 @@ msgid "Solved today"
 msgstr "تم الحل اليوم"
 
 #: src/daily/components/daily-today-result/daily-today-result.tsx
-msgid "Solved today • {difficultyLabel}"
-msgstr "تم الحل اليوم • {difficultyLabel}"
+msgid "Solved today · {difficultyLabel}"
+msgstr "تم الحل اليوم · {difficultyLabel}"
+
+#: src/screens/components/winner-screen/winner.screen.tsx
+msgid "Solved with hints"
+msgstr "حُلّت بتلميحات"
 
 #: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
 msgid "Some color combinations are hard to read. Save anyway?"
@@ -2441,7 +2441,7 @@ msgid "Tiny"
 msgstr "صغير جدًا"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Tips for High Scores"
+msgid "Tips for high scores"
 msgstr "نصائح لنتائج أعلى"
 
 #: src/game/utils/game-get-step-narration.util.ts

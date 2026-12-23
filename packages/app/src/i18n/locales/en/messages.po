@@ -15,7 +15,6 @@ msgstr ""
 
 #. placeholder {0}: 0
 #. placeholder {0}: 3
-#. placeholder {0}: 99
 #: src/scoring/components/scoring.screen.tsx
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, one {# mistake} other {# mistakes}}"
@@ -64,6 +63,10 @@ msgstr "{count, plural, =2 {Two {digit}s in row {row}} other {# {digit}s in row 
 #: src/daily/components/daily-week-day/daily-week-day.tsx
 msgid "{dateText}, {stateText}"
 msgstr "{dateText}, {stateText}"
+
+#: src/screens/components/history-games-screen/history-games.screen.tsx
+msgid "{difficultyLabel} games"
+msgstr "{difficultyLabel} games"
 
 #: src/game/utils/game-get-subset-narration.util.ts
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
@@ -383,8 +386,8 @@ msgid "Bands"
 msgstr "Bands"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Base Score"
-msgstr "Base Score"
+msgid "Base score"
+msgstr "Base score"
 
 #: src/scoring/components/scoring.screen.tsx
 msgid "Be fast to minimize time penalties"
@@ -429,6 +432,10 @@ msgstr "Board colors and screen appearance"
 msgid "Board states told apart by lightness and outlines, not hue"
 msgstr "Board states told apart by lightness and outlines, not hue"
 
+#: src/scoring/components/scoring.screen.tsx
+msgid "Box (3×3 cells)"
+msgstr "Box (3×3 cells)"
+
 #: src/game/utils/game-get-step-narration.util.ts
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "Box {regionNumber} has one empty cell left, so {value} goes there."
@@ -460,10 +467,6 @@ msgstr "Built:"
 #: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
 msgid "Calm play"
 msgstr "Calm play"
-
-#: src/challenge/components/challenge-accept-time-block/challenge-accept-time-block.tsx
-msgid "Can you beat them?"
-msgstr "Can you beat them?"
 
 #: src/game/hooks/use-confirm-run-replacement.hook.ts
 #: src/game/hooks/use-share-game.hook.ts
@@ -505,8 +508,8 @@ msgid "Challenge"
 msgstr "Challenge"
 
 #: src/screens/components/challenge-won-screen/challenge-won.screen.tsx
-msgid "Challenge Back"
-msgstr "Challenge Back"
+msgid "Challenge back"
+msgstr "Challenge back"
 
 #: src/challenge/components/challenge-result-screen/challenge-result-screen.tsx
 msgid "Challenge lost"
@@ -623,8 +626,8 @@ msgid "Commit {commitShortSha}"
 msgstr "Commit {commitShortSha}"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Complete rows, columns, and blocks for huge bonuses"
-msgstr "Complete rows, columns, and blocks for huge bonuses"
+msgid "Complete rows, columns, and boxes for huge bonuses"
+msgstr "Complete rows, columns, and boxes for huge bonuses"
 
 #: src/screens/components/winner-screen/winner.screen.tsx
 msgid "Completed"
@@ -639,8 +642,8 @@ msgid "Completion animations"
 msgstr "Completion animations"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Completion Bonuses"
-msgstr "Completion Bonuses"
+msgid "Completion bonuses"
+msgstr "Completion bonuses"
 
 #: src/screens/components/daily-screen/daily.screen.tsx
 #: src/screens/components/home-screen/home-screen-continue-row/home-screen-continue-row.tsx
@@ -690,11 +693,11 @@ msgstr "d"
 
 #: src/@generic/components/floating-tab-layout/floating-tab-layout.tsx
 #: src/@generic/components/native-tab-layout/native-tab-layout.tsx
+#: src/screens/components/daily-screen/daily.screen.tsx
 msgid "Daily"
 msgstr "Daily"
 
 #: src/daily/components/daily-streak-summary/daily-streak-summary.tsx
-#: src/screens/components/daily-screen/daily.screen.tsx
 msgid "Daily challenge"
 msgstr "Daily challenge"
 
@@ -953,7 +956,6 @@ msgid "Game settings"
 msgstr "Game settings"
 
 #: src/app/history/[difficulty]/index.tsx
-#: src/screens/components/history-games-screen/history-games.screen.tsx
 msgid "Games"
 msgstr "Games"
 
@@ -981,10 +983,6 @@ msgstr "Given"
 #: src/settings/hooks/use-settings-option-labels.hook.ts
 msgid "Gold"
 msgstr "Gold"
-
-#: src/scoring/components/scoring.screen.tsx
-msgid "Group(3x3 cells)"
-msgstr "Group(3x3 cells)"
 
 #: src/settings/hooks/use-theme-token-labels.hook.ts
 msgid "Grouped surface"
@@ -1104,8 +1102,8 @@ msgstr "How much the board and screens may move"
 
 #: src/app/scoring.tsx
 #: src/scoring/components/scoring.screen.tsx
-msgid "How Scoring Works"
-msgstr "How Scoring Works"
+msgid "How scoring works"
+msgstr "How scoring works"
 
 #: src/game/hooks/use-share-challenge/use-share-challenge.hook.ts
 msgid "I completed this Sudoku in {elapsedTimeString}. Can you beat me?"
@@ -1126,10 +1124,6 @@ msgstr "If {path} → {cell} would have to be {value}, which is no longer possib
 #: src/game/utils/game-get-step-narration.util.ts
 msgid "If {path} → {value} has no place left in the outlined cells. So {assumptionCell} is not {assumptionValue}."
 msgstr "If {path} → {value} has no place left in the outlined cells. So {assumptionCell} is not {assumptionValue}."
-
-#: src/scoring/components/scoring.screen.tsx
-msgid "Immortal"
-msgstr "Immortal"
 
 #: src/settings/component/settings-backup-section/settings-backup-section.tsx
 msgid "Import"
@@ -1270,10 +1264,6 @@ msgstr "Keep every animation even when the system reduces motion"
 msgid "Keep selection after tapping outside the board"
 msgstr "Keep selection after tapping outside the board"
 
-#: src/screens/components/home-screen/home-screen-best-run/home-screen-best-run.tsx
-msgid "Keep the streak"
-msgstr "Keep the streak"
-
 #: src/screens/components/settings-screen/settings.screen.tsx
 #: src/settings/hooks/use-settings-option-sheet-config.hook.ts
 msgid "Language"
@@ -1291,10 +1281,6 @@ msgstr "Larger digits for easier reading"
 msgid "Left-handed layout"
 msgstr "Left-handed layout"
 
-#: src/history/components/replay-header/replay-header.tsx
-msgid "Level"
-msgstr "Level"
-
 #: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
 msgid "Light"
 msgstr "Light"
@@ -1310,6 +1296,10 @@ msgstr "Light warm-up"
 #: src/game/components/hint-chain-blocks/hint-chain-blocks.tsx
 msgid "Link {revealedLinkCount} of {linkCount}"
 msgstr "Link {revealedLinkCount} of {linkCount}"
+
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.web.ts
+msgid "Link copied"
+msgstr "Link copied"
 
 #: src/screens/components/beta-screen/components/beta-loading-status/beta-loading-status.tsx
 msgid "Loading development build"
@@ -1358,8 +1348,8 @@ msgid "Match the reduce motion setting of your device"
 msgstr "Match the reduce motion setting of your device"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Max Mistakes bonus"
-msgstr "Max Mistakes bonus"
+msgid "Max mistakes bonus"
+msgstr "Max mistakes bonus"
 
 #: src/settings/hooks/use-settings-option-descriptions.hook.ts
 msgid "Maximum separation between board states"
@@ -1383,8 +1373,8 @@ msgid "minimum {minimumHintPenalty} points"
 msgstr "minimum {minimumHintPenalty} points"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Minimum Score"
-msgstr "Minimum Score"
+msgid "Minimum score"
+msgstr "Minimum score"
 
 #: src/@generic/components/completed-game-result-details/completed-game-result-details.tsx
 #: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
@@ -1462,6 +1452,10 @@ msgstr "Newspaper, book or screen"
 msgid "Next"
 msgstr "Next"
 
+#: src/history/components/replay-controls/replay-step-navigation/replay-step-navigation.tsx
+msgid "Next move"
+msgstr "Next move"
+
 #: src/@generic/utils/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Nightmare"
@@ -1474,10 +1468,6 @@ msgstr "Nightmare is set. See every puzzle's SE rating; Hell and Infinity go fur
 #: src/@generic/constants/technique-labels.constant.ts
 msgid "Nishio Forcing Chain"
 msgstr "Nishio Forcing Chain"
-
-#: src/scoring/components/scoring.screen.tsx
-msgid "no bonus"
-msgstr "no bonus"
 
 #: src/screens/components/beta-screen/components/beta-empty-status/beta-empty-status.tsx
 msgid "No complete development build has been published yet. Please check again later."
@@ -1495,6 +1485,7 @@ msgstr "No extra gaps between cells"
 msgid "No games yet"
 msgstr "No games yet"
 
+#: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "No limit"
 msgstr "No limit"
@@ -1745,6 +1736,10 @@ msgstr "Practice harder logic"
 msgid "Presets"
 msgstr "Presets"
 
+#: src/history/components/replay-controls/replay-step-navigation/replay-step-navigation.tsx
+msgid "Previous move"
+msgstr "Previous move"
+
 #: src/settings/hooks/use-theme-token-labels.hook.ts
 msgid "Primary text"
 msgstr "Primary text"
@@ -1824,6 +1819,7 @@ msgid "Region Forcing Chain"
 msgstr "Region Forcing Chain"
 
 #: src/@generic/utils/get-mistakes-type-text.util.ts
+#: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Relaxed"
 msgstr "Relaxed"
@@ -2140,8 +2136,12 @@ msgid "Solved today"
 msgstr "Solved today"
 
 #: src/daily/components/daily-today-result/daily-today-result.tsx
-msgid "Solved today • {difficultyLabel}"
-msgstr "Solved today • {difficultyLabel}"
+msgid "Solved today · {difficultyLabel}"
+msgstr "Solved today · {difficultyLabel}"
+
+#: src/screens/components/winner-screen/winner.screen.tsx
+msgid "Solved with hints"
+msgstr "Solved with hints"
 
 #: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
 msgid "Some color combinations are hard to read. Save anyway?"
@@ -2443,8 +2443,8 @@ msgid "Tiny"
 msgstr "Tiny"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Tips for High Scores"
-msgstr "Tips for High Scores"
+msgid "Tips for high scores"
+msgstr "Tips for high scores"
 
 #: src/game/utils/game-get-step-narration.util.ts
 msgid "To avoid the deadly pattern, {eliminationList}."

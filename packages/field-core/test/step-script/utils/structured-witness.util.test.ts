@@ -95,6 +95,7 @@ describe('structured witness playback', () => {
             revealedImplicationCount:
                 script.steps[1].kind === StepScriptStepKindEnum.SHOW_BRANCH ? script.steps[1].branch.implications.length : 0,
             patternCellKeys: new Set(),
+            patternValues: [],
             targetCellKey: null,
             revealedCandidates: new Map(),
             eliminatedCandidates: new Map(),

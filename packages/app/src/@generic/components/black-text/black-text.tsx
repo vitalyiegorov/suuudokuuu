@@ -1,6 +1,6 @@
+import { FitText } from '@suuudokuuu/ui';
 import { MaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
 import { use } from 'react';
-import { Text } from 'react-native';
 
 import { ThemeContext } from '../../../theme/context/theme.context';
 
@@ -14,5 +14,5 @@ export const BlackText = ({ style, ...props }: Props) => {
     const { theme } = use(ThemeContext);
     const textStyles = [BlackTextStyles.text, { color: theme.colors.text.primary }, style];
 
-    return <Text maxFontSizeMultiplier={MaxFontSizeMultiplierConstant} style={textStyles} {...props} />;
+    return <FitText maxFontSizeMultiplier={MaxFontSizeMultiplierConstant} style={textStyles} {...props} />;
 };

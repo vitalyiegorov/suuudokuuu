@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { appButtonGetTextColor } from './utils/app-button-get-text-color.util';
@@ -56,7 +57,8 @@ export const AppButtonStyles = StyleSheet.create((theme: UnistylesThemeInterface
     pressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
     text: {
         color: appButtonGetTextColor(theme, 'primary'),
-        fontWeight: '800',
+        fontWeight: Platform.select({ android: '700', default: '800' }),
+        textAlign: 'center',
         variants: {
             size: {
                 compact: { fontSize: 15, lineHeight: 20 },
@@ -68,7 +70,7 @@ export const AppButtonStyles = StyleSheet.create((theme: UnistylesThemeInterface
                 secondary: { color: appButtonGetTextColor(theme, 'secondary') },
                 ghost: { color: appButtonGetTextColor(theme, 'ghost') },
                 inverted: { color: appButtonGetTextColor(theme, 'inverted') },
-                glass: {},
+                glass: { color: appButtonGetTextColor(theme, 'glass') },
                 dangerFilled: { color: appButtonGetTextColor(theme, 'dangerFilled') },
                 boardSelected: { color: appButtonGetTextColor(theme, 'boardSelected') }
             }

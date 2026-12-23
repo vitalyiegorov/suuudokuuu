@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
 import { SharedPayloadKindEnum } from '@suuudokuuu/encoder';
-import { gameStateToString } from '@suuudokuuu/progress';
+import { gameStateToString, getSudokuProgress } from '@suuudokuuu/progress';
 import { Redirect } from 'expo-router';
 
 import { CompletedGameResultDetails } from '../../../@generic/components/completed-game-result-details/completed-game-result-details';
@@ -8,7 +8,6 @@ import { GameResultPage } from '../../../@generic/components/game-result-page/ga
 import { HomeHrefConstant } from '../../../@generic/constants/home-href.constant';
 import { useCompletedGameResult } from '../../../@generic/hooks/use-completed-game-result.hook';
 import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util';
-import { getSudokuProgress } from '../../../@generic/utils/get-sudoku-progress.util';
 import { CompletedGameTechniqueSummary } from '../../../history/components/completed-game-technique-summary/completed-game-technique-summary';
 
 import { LoserScreenActions } from './loser-screen-actions/loser-screen-actions';
@@ -30,9 +29,9 @@ export const LoserScreen = () => {
     const { gameState, retrySetup, timeText } = completedGameResult;
     const { isRatingCeiling, mistakes, rating } = gameState;
 
-    const progress = getSudokuProgress(gameState.sudokuString);
+    const progress = getSudokuProgress(gameState);
     const levelText = getLevelRatingText(completedGameResult.difficultyText, rating, isRatingCeiling);
-    const detailsText = `${t`Incomplete`} • ${levelText} • ${completedGameResult.mistakesTypeText}`;
+    const detailsText = `${t`Incomplete`} · ${levelText} · ${completedGameResult.mistakesTypeText}`;
     const footer = <LoserScreenActions retrySetup={retrySetup} />;
 
     return (

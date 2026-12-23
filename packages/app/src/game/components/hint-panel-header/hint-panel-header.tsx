@@ -6,11 +6,12 @@ import LucideX from 'lucide-react-native/icons/x';
 import { use, useEffect, useRef } from 'react';
 import { View } from 'react-native';
 
-import { isDefined } from '@rnw-community/shared';
+import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
 import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button';
 import { BlackText } from '../../../@generic/components/black-text/black-text';
 import { techniqueLabelsConstant } from '../../../@generic/constants/technique-labels.constant';
+import { i18nIsRightToLeftLocale } from '../../../@generic/utils/i18n-is-right-to-left-locale.util';
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { HintPanelEnterDurationMillisecondsConstant } from '../../constant/hint-panel-enter-duration.constant';
 import { GameContext } from '../../context/game.context';
@@ -29,7 +30,8 @@ export const HintPanelHeader = () => {
     const { hintLevel, stepIndex, stepScript } = snapshot;
     const technique =
         hintLevel === HintLevelEnum.WALKTHROUGH ? stepScript?.steps.at(stepIndex)?.narration.technique : stepScript?.technique;
-    const chainTechniques = [...new Set(stepScript?.steps.map(step => step.narration.technique))];
+    const remainingSteps = stepScript?.steps.slice(hintLevel === HintLevelEnum.WALKTHROUGH ? stepIndex : 0);
+    const remainingTechniques = [...new Set(remainingSteps?.map(step => step.narration.technique))];
 
     useEffect(() => {
         const focusTimeout = setTimeout(() => headerRef.current?.focus(), HintPanelEnterDurationMillisecondsConstant);
@@ -46,8 +48,11 @@ export const HintPanelHeader = () => {
     const getTechniqueName = (stepTechnique: SolutionTechniqueEnum): string =>
         stepTechnique === SolutionTechniqueEnum.Guess ? t`Reveal` : i18n._(techniqueLabelsConstant[stepTechnique]);
     const techniqueName = getTechniqueName(technique);
-    const isTechniqueChain = chainTechniques.length > 1;
-    const techniqueChain = chainTechniques.map(getTechniqueName).join(' → ');
+    const chainArrow = i18nIsRightToLeftLocale(i18n.locale) ? '←' : '→';
+    const followingTechniques = remainingTechniques
+        .filter(remainingTechnique => remainingTechnique !== technique)
+        .map(followingTechnique => `${chainArrow} ${getTechniqueName(followingTechnique)}`)
+        .join(' ');
     const handleDismiss = () => {
         engine.stopStepScript();
     };
@@ -64,14 +69,14 @@ export const HintPanelHeader = () => {
                 >
                     {techniqueName}
                 </BlackText>
-                {isTechniqueChain ? (
+                {isNotEmptyString(followingTechniques) ? (
                     <BlackText
                         maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
                         numberOfLines={2}
                         style={styles.techniqueChain}
                         testID={HintStepNarrationSelectors.TECHNIQUE_CHAIN}
                     >
-                        {techniqueChain}
+                        {followingTechniques}
                     </BlackText>
                 ) : null}
             </View>

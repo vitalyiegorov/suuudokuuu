@@ -1,7 +1,6 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { defaultScoringConfig } from '@suuudokuuu/progress';
-import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
@@ -20,14 +19,13 @@ export const ScoringScreen = () => {
 
     const textStyle = { color: theme.colors.text.primary };
     const headingStyle = { color: theme.colors.text.primary, fontWeight: 'bold' as const, fontSize: 16, marginTop: 16, marginBottom: 8 };
-    const codeStyle = { color: theme.colors.text.primary, fontFamily: 'monospace', fontWeight: 'bold' as const };
+    const codeStyle = { color: theme.colors.text.primary, fontVariant: ['tabular-nums' as const], fontWeight: 'bold' as const };
 
     return (
         <CollapsibleChromePage
-            contentContainerStyle={resolveUnistyleForAnimated(styles.scrollViewContent)}
-            style={resolveUnistyleForAnimated(styles.scrollView)}
+            contentContainerStyle={styles.scrollViewContent}
             testID={ScoringScreenSelectors.Root}
-            title={t`How Scoring Works`}
+            title={t`How scoring works`}
         >
             <View style={styles.section}>
                 <Text style={textStyle}>
@@ -37,7 +35,7 @@ export const ScoringScreen = () => {
 
             <View style={styles.section}>
                 <Text style={headingStyle}>
-                    <Trans>Base Score</Trans>
+                    <Trans>Base score</Trans>
                 </Text>
                 <Text style={textStyle}>
                     <Trans>Each correct placement starts with a base value:</Trans>{' '}
@@ -99,17 +97,14 @@ export const ScoringScreen = () => {
 
             <View style={styles.section}>
                 <Text style={headingStyle}>
-                    <Trans>Max Mistakes bonus</Trans>
+                    <Trans>Max mistakes bonus</Trans>
                 </Text>
                 <Text style={textStyle}>
                     <Trans>Playing with fewer mistakes allowed gives you a score multiplier:</Trans>
                 </Text>
                 <ListItem listItemStyle={styles.listItem} textStyle={textStyle}>
-                    • <Trans>Immortal</Trans> (<Plural value={99} one="# mistake" other="# mistakes" />
-                    ):{' '}
-                    <Text style={codeStyle}>
-                        ×{defaultScoringConfig.maxMistakesCoefficients[99]}(<Trans>no bonus</Trans>)
-                    </Text>
+                    • <Trans>Relaxed</Trans> (<Trans>No limit</Trans>):{' '}
+                    <Text style={codeStyle}>×{defaultScoringConfig.maxMistakesCoefficients[99]}</Text>
                 </ListItem>
                 <ListItem listItemStyle={styles.listItem} textStyle={textStyle}>
                     • <Trans>Standard</Trans> (<Plural value={3} one="# mistake" other="# mistakes" />
@@ -123,7 +118,7 @@ export const ScoringScreen = () => {
 
             <View style={styles.section}>
                 <Text style={headingStyle}>
-                    <Trans>Completion Bonuses</Trans>
+                    <Trans>Completion bonuses</Trans>
                 </Text>
                 <Text style={textStyle}>
                     <Trans>Extra points are awarded when your placement completes:</Trans>
@@ -137,7 +132,7 @@ export const ScoringScreen = () => {
                     <Trans>of current score</Trans>
                 </ListItem>
                 <ListItem listItemStyle={styles.listItem} textStyle={textStyle}>
-                    • <Trans>Group(3x3 cells)</Trans>: <Text style={codeStyle}>×{defaultScoringConfig.lastInGroupCoefficientConstant}</Text>{' '}
+                    • <Trans>Box (3×3 cells)</Trans>: <Text style={codeStyle}>×{defaultScoringConfig.lastInGroupCoefficientConstant}</Text>{' '}
                     <Trans>of current score</Trans>
                 </ListItem>
                 <ListItem listItemStyle={styles.listItem} textStyle={textStyle}>
@@ -199,7 +194,7 @@ export const ScoringScreen = () => {
 
             <View style={styles.section}>
                 <Text style={headingStyle}>
-                    <Trans>Minimum Score</Trans>
+                    <Trans>Minimum score</Trans>
                 </Text>
                 <Text style={textStyle}>
                     <Trans>No matter how many penalties, you always earn at least</Trans>{' '}
@@ -209,13 +204,13 @@ export const ScoringScreen = () => {
 
             <View style={styles.section}>
                 <Text style={headingStyle}>
-                    <Trans>Tips for High Scores</Trans>
+                    <Trans>Tips for high scores</Trans>
                 </Text>
                 <ListItem listItemStyle={styles.listItem} textStyle={textStyle}>
                     • <Trans>Play on higher difficulties for bigger multipliers</Trans>
                 </ListItem>
                 <ListItem listItemStyle={styles.listItem} textStyle={textStyle}>
-                    • <Trans>Complete rows, columns, and blocks for huge bonuses</Trans>
+                    • <Trans>Complete rows, columns, and boxes for huge bonuses</Trans>
                 </ListItem>
                 <ListItem listItemStyle={styles.listItem} textStyle={textStyle}>
                     • <Trans>Be fast to minimize time penalties</Trans>

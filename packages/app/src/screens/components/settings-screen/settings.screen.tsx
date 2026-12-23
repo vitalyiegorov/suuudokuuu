@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import { AppSettingsSection, resolveUnistyleForAnimated } from '@suuudokuuu/ui';
+import { AppSettingsSection } from '@suuudokuuu/ui';
 import Constants from 'expo-constants';
 import { View } from 'react-native';
 
@@ -23,12 +23,7 @@ export const SettingsScreen = () => {
     const version = Constants.expoConfig?.version ?? t`Unknown`;
 
     return (
-        <CollapsibleChromePage
-            contentContainerStyle={resolveUnistyleForAnimated(styles.scrollViewContent)}
-            style={resolveUnistyleForAnimated(styles.scrollView)}
-            testID={SettingsScreenSelectors.Root}
-            title={t`Settings`}
-        >
+        <CollapsibleChromePage contentContainerStyle={styles.scrollViewContent} testID={SettingsScreenSelectors.Root} title={t`Settings`}>
             <View style={styles.primaryColumn}>
                 <AppSettingsSection title={t`Game`}>
                     <SettingsOptionLink

@@ -20,14 +20,9 @@ export const ThemeEditorColorRow = ({ label, onPress, testID, value }: Props) =>
     const { theme } = use(ThemeContext);
     const { t } = useLingui();
 
-    const swatchFrameStyles = [styles.swatchFrame, { borderColor: theme.colors.surface.border }];
-    const swatchStyles = [styles.swatch, { backgroundColor: value }];
+    const swatchStyles = [styles.swatch, { backgroundColor: value, borderColor: theme.colors.surface.border }];
     const accessibilityValue = { text: value };
-    const trailing = (
-        <View style={swatchFrameStyles}>
-            <View style={swatchStyles} />
-        </View>
-    );
+    const trailing = <View style={swatchStyles} />;
 
     return (
         <Pressable

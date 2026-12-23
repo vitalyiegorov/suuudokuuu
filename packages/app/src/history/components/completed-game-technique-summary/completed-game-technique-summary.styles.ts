@@ -6,7 +6,7 @@ export const CompletedGameTechniqueSummaryStyles = StyleSheet.create(theme => ({
         fontSize: theme.typography.size.xs,
         fontWeight: '700',
         lineHeight: 16,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     row: {
         flexDirection: 'row',

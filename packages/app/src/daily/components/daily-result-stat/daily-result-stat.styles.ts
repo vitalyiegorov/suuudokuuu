@@ -5,7 +5,7 @@ export const DailyResultStatStyles = StyleSheet.create(() => ({
         fontSize: 12,
         fontWeight: '600',
         lineHeight: 14,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     root: {
         flex: 1,
@@ -17,6 +17,6 @@ export const DailyResultStatStyles = StyleSheet.create(() => ({
         fontWeight: '800',
         letterSpacing: -0.6,
         lineHeight: 28,
-        textAlign: 'left'
+        textAlign: 'start'
     }
 }));

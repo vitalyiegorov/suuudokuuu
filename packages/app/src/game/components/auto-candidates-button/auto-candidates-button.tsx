@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import LucideHandHelping from 'lucide-react-native/icons/hand-helping';
+import LucideGrid3x3 from 'lucide-react-native/icons/grid-3x3';
 import { use } from 'react';
 
 import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button';
@@ -38,7 +38,7 @@ export const AutoCandidatesButton = ({ sizeStyle }: Props) => {
             testID={GameScreenSelectors.TipsButton}
             variant={buttonVariant}
         >
-            <LucideHandHelping color={iconColor} />
+            <LucideGrid3x3 color={iconColor} />
         </AppIconButton>
     );
 };

@@ -70,10 +70,9 @@ export const ReplayScreen = ({ difficulty, completedAt }: Props) => {
     const { sudoku, highlightedCellKey, elapsedTime, moveClassification, isHintedMove } = getSudokuAtStep(gameState, currentStep);
     const awayRanges = getChallengeAwayRanges(replayTimeline.events, completedGame.elapsedTime);
     const headerRow = (
-        <View style={styles.headerRow}>
+        <ReplayHeader game={completedGame} gameState={gameState}>
             <ReplayActions />
-            <ReplayHeader game={completedGame} />
-        </View>
+        </ReplayHeader>
     );
     const replayControls = (
         <ReplayControls>
@@ -88,7 +87,6 @@ export const ReplayScreen = ({ difficulty, completedAt }: Props) => {
             </ReplayStepCard>
             <ReplayStepNavigation
                 currentStep={currentStep}
-                gameState={gameState}
                 onNextStep={handleNextStep}
                 onPrevStep={handlePrevStep}
                 totalSteps={totalSteps}

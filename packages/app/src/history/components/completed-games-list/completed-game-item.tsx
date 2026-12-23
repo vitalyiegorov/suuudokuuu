@@ -11,6 +11,7 @@ import { BlackText } from '../../../@generic/components/black-text/black-text';
 import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook';
 import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util';
 import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util';
+import { getMistakesValueText } from '../../../@generic/utils/get-mistakes-value-text.util';
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { CompletedGameTechniqueSummary } from '../completed-game-technique-summary/completed-game-technique-summary';
 import { HistoryMetric } from '../history-metric/history-metric';
@@ -35,7 +36,7 @@ export const CompletedGameItem = ({ game }: Props) => {
     const iconColor = theme.colors.inkText;
     const replayTextStyles = [styles.replayText, { color: iconColor }];
     const completedDateText = i18n.date(new Date(game.completedAt));
-    const mistakesValue = game.maxMistakes >= 99 ? String(game.mistakes) : `${game.mistakes}/${game.maxMistakes}`;
+    const mistakesValue = getMistakesValueText(game.mistakes, game.maxMistakes);
     const elapsedTimeText = useTimerText(game.elapsedTime);
     const isReplayable = isNotEmptyString(game.encodedState);
     const levelText = getLevelRatingText(t(getDifficultyMessage(game.difficulty)), game.rating, game.isRatingCeiling);
@@ -65,9 +66,9 @@ export const CompletedGameItem = ({ game }: Props) => {
             </View>
 
             <AppMetricStrip style={styles.metrics}>
-                <HistoryMetric label={t`Score`} value={String(game.score)} />
-                <HistoryMetric label={t`Time`} value={elapsedTimeText} />
                 <HistoryMetric label={t`Mistakes`} value={mistakesValue} />
+                <HistoryMetric label={t`Time`} value={elapsedTimeText} />
+                <HistoryMetric label={t`Score`} value={String(game.score)} />
             </AppMetricStrip>
 
             <CompletedGameTechniqueSummary encodedState={game.encodedState} />

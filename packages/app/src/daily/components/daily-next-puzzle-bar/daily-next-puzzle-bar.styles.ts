@@ -6,7 +6,7 @@ export const DailyNextPuzzleBarStyles = StyleSheet.create(theme => ({
         fontVariant: ['tabular-nums'],
         fontWeight: '600',
         lineHeight: 18,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     root: {
         alignItems: 'center',
@@ -34,6 +34,6 @@ export const DailyNextPuzzleBarStyles = StyleSheet.create(theme => ({
         fontSize: 12.5,
         fontWeight: '500',
         lineHeight: 15,
-        textAlign: 'left'
+        textAlign: 'start'
     }
 }));

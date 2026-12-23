@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Gesture } from 'react-native-gesture-handler';
 
 import { replayGetStepFromPosition } from '../../../utils/replay-get-step-from-position.util';
+import { ReplayScrubberThumbSizeConstant } from '../constant/replay-scrubber-thumb-size.constant';
 
 import type { LayoutChangeEvent } from 'react-native';
 
@@ -22,7 +23,7 @@ export const useReplayScrubberGesture = ({ onScrubStep, totalSteps }: Parameters
     };
 
     const scrubToPosition = (positionX: number) => {
-        onScrubStep(replayGetStepFromPosition(positionX, railWidth, totalSteps));
+        onScrubStep(replayGetStepFromPosition(positionX - ReplayScrubberThumbSizeConstant / 2, railWidth, totalSteps));
     };
 
     const scrubberTapGesture = Gesture.Tap()

@@ -13,7 +13,6 @@ msgstr ""
 
 #. placeholder {0}: 0
 #. placeholder {0}: 3
-#. placeholder {0}: 99
 #: src/scoring/components/scoring.screen.tsx
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, one {# غلطی} other {# غلطیاں}}"
@@ -62,6 +61,10 @@ msgstr "{count, plural, =2 {قطار {row} میں دو {digit}} other {قطار 
 #: src/daily/components/daily-week-day/daily-week-day.tsx
 msgid "{dateText}, {stateText}"
 msgstr "{dateText}، {stateText}"
+
+#: src/screens/components/history-games-screen/history-games.screen.tsx
+msgid "{difficultyLabel} games"
+msgstr "{difficultyLabel} گیمز"
 
 #: src/game/utils/game-get-subset-narration.util.ts
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
@@ -381,7 +384,7 @@ msgid "Bands"
 msgstr "درجے"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Base Score"
+msgid "Base score"
 msgstr "بنیادی اسکور"
 
 #: src/scoring/components/scoring.screen.tsx
@@ -427,6 +430,10 @@ msgstr "بورڈ کے رنگ اور اسکرین کی شکل"
 msgid "Board states told apart by lightness and outlines, not hue"
 msgstr "بورڈ کی حالتیں رنگت سے نہیں بلکہ روشنی اور خاکے سے الگ کی جاتی ہیں"
 
+#: src/scoring/components/scoring.screen.tsx
+msgid "Box (3×3 cells)"
+msgstr "بلاک (3×3 خانے)"
+
 #: src/game/utils/game-get-step-narration.util.ts
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "بلاک {regionNumber} میں صرف ایک خالی خانہ بچا ہے، اس لیے {value} وہیں جائے گا۔"
@@ -458,10 +465,6 @@ msgstr "تیار کیا گیا:"
 #: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
 msgid "Calm play"
 msgstr "پُرسکون کھیل"
-
-#: src/challenge/components/challenge-accept-time-block/challenge-accept-time-block.tsx
-msgid "Can you beat them?"
-msgstr "کیا آپ انہیں ہرا سکتے ہیں؟"
 
 #: src/game/hooks/use-confirm-run-replacement.hook.ts
 #: src/game/hooks/use-share-game.hook.ts
@@ -503,7 +506,7 @@ msgid "Challenge"
 msgstr "چیلنج"
 
 #: src/screens/components/challenge-won-screen/challenge-won.screen.tsx
-msgid "Challenge Back"
+msgid "Challenge back"
 msgstr "جوابی چیلنج دیں"
 
 #: src/challenge/components/challenge-result-screen/challenge-result-screen.tsx
@@ -621,7 +624,7 @@ msgid "Commit {commitShortSha}"
 msgstr "کمیٹ {commitShortSha}"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Complete rows, columns, and blocks for huge bonuses"
+msgid "Complete rows, columns, and boxes for huge bonuses"
 msgstr "بڑے بونس کے لیے قطاریں، کالم اور بلاک مکمل کریں"
 
 #: src/screens/components/winner-screen/winner.screen.tsx
@@ -637,7 +640,7 @@ msgid "Completion animations"
 msgstr "تکمیل کی اینیمیشنز"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Completion Bonuses"
+msgid "Completion bonuses"
 msgstr "مکمل کرنے کے بونس"
 
 #: src/screens/components/daily-screen/daily.screen.tsx
@@ -688,11 +691,11 @@ msgstr "d"
 
 #: src/@generic/components/floating-tab-layout/floating-tab-layout.tsx
 #: src/@generic/components/native-tab-layout/native-tab-layout.tsx
+#: src/screens/components/daily-screen/daily.screen.tsx
 msgid "Daily"
 msgstr "روزانہ"
 
 #: src/daily/components/daily-streak-summary/daily-streak-summary.tsx
-#: src/screens/components/daily-screen/daily.screen.tsx
 msgid "Daily challenge"
 msgstr "روزانہ چیلنج"
 
@@ -951,7 +954,6 @@ msgid "Game settings"
 msgstr "گیم سیٹنگز"
 
 #: src/app/history/[difficulty]/index.tsx
-#: src/screens/components/history-games-screen/history-games.screen.tsx
 msgid "Games"
 msgstr "گیمز"
 
@@ -979,10 +981,6 @@ msgstr "دیا گیا"
 #: src/settings/hooks/use-settings-option-labels.hook.ts
 msgid "Gold"
 msgstr "سنہرا"
-
-#: src/scoring/components/scoring.screen.tsx
-msgid "Group(3x3 cells)"
-msgstr "بلاک (3x3 خانے)"
 
 #: src/settings/hooks/use-theme-token-labels.hook.ts
 msgid "Grouped surface"
@@ -1102,7 +1100,7 @@ msgstr "بورڈ اور اسکرینیں کتنی حرکت کر سکتی ہیں"
 
 #: src/app/scoring.tsx
 #: src/scoring/components/scoring.screen.tsx
-msgid "How Scoring Works"
+msgid "How scoring works"
 msgstr "اسکور کیسے کام کرتا ہے"
 
 #: src/game/hooks/use-share-challenge/use-share-challenge.hook.ts
@@ -1124,10 +1122,6 @@ msgstr "اگر {path} → {cell} کو {value} ہونا پڑے گا، جو اب �
 #: src/game/utils/game-get-step-narration.util.ts
 msgid "If {path} → {value} has no place left in the outlined cells. So {assumptionCell} is not {assumptionValue}."
 msgstr "اگر {path} → فریم شدہ خانوں میں {value} کے لیے کوئی جگہ نہیں بچتی۔ لہٰذا {assumptionCell} {assumptionValue} نہیں ہے۔"
-
-#: src/scoring/components/scoring.screen.tsx
-msgid "Immortal"
-msgstr "لافانی"
 
 #: src/settings/component/settings-backup-section/settings-backup-section.tsx
 msgid "Import"
@@ -1268,10 +1262,6 @@ msgstr "سسٹم کے حرکت کم کرنے پر بھی تمام اینیمیش
 msgid "Keep selection after tapping outside the board"
 msgstr "بورڈ کے باہر ٹیپ کرنے کے بعد بھی انتخاب برقرار رکھیں"
 
-#: src/screens/components/home-screen/home-screen-best-run/home-screen-best-run.tsx
-msgid "Keep the streak"
-msgstr "سلسلہ جاری رکھیں"
-
 #: src/screens/components/settings-screen/settings.screen.tsx
 #: src/settings/hooks/use-settings-option-sheet-config.hook.ts
 msgid "Language"
@@ -1289,10 +1279,6 @@ msgstr "آسان پڑھنے کے لیے بڑے ہندسے"
 msgid "Left-handed layout"
 msgstr "بائیں ہاتھ کا لے آؤٹ"
 
-#: src/history/components/replay-header/replay-header.tsx
-msgid "Level"
-msgstr "سطح"
-
 #: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
 msgid "Light"
 msgstr "لائٹ"
@@ -1308,6 +1294,10 @@ msgstr "ہلکی وارم اَپ"
 #: src/game/components/hint-chain-blocks/hint-chain-blocks.tsx
 msgid "Link {revealedLinkCount} of {linkCount}"
 msgstr "ربط {revealedLinkCount} از {linkCount}"
+
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.web.ts
+msgid "Link copied"
+msgstr "لنک کاپی ہو گیا"
 
 #: src/screens/components/beta-screen/components/beta-loading-status/beta-loading-status.tsx
 msgid "Loading development build"
@@ -1356,7 +1346,7 @@ msgid "Match the reduce motion setting of your device"
 msgstr "اپنے آلے کی حرکت کم کرنے والی سیٹنگ کے مطابق چلیں"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Max Mistakes bonus"
+msgid "Max mistakes bonus"
 msgstr "اجازت شدہ غلطیوں کا بونس"
 
 #: src/settings/hooks/use-settings-option-descriptions.hook.ts
@@ -1381,7 +1371,7 @@ msgid "minimum {minimumHintPenalty} points"
 msgstr "کم از کم {minimumHintPenalty} پوائنٹس"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Minimum Score"
+msgid "Minimum score"
 msgstr "کم از کم اسکور"
 
 #: src/@generic/components/completed-game-result-details/completed-game-result-details.tsx
@@ -1460,6 +1450,10 @@ msgstr "اخبار، کتاب یا اسکرین"
 msgid "Next"
 msgstr "اگلا"
 
+#: src/history/components/replay-controls/replay-step-navigation/replay-step-navigation.tsx
+msgid "Next move"
+msgstr "اگلی چال"
+
 #: src/@generic/utils/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Nightmare"
@@ -1472,10 +1466,6 @@ msgstr "ڈراؤنا خواب منتخب ہے۔ ہر پہیلی کی SE درجہ
 #: src/@generic/constants/technique-labels.constant.ts
 msgid "Nishio Forcing Chain"
 msgstr "نیشیو جبری زنجیر"
-
-#: src/scoring/components/scoring.screen.tsx
-msgid "no bonus"
-msgstr "کوئی بونس نہیں"
 
 #: src/screens/components/beta-screen/components/beta-empty-status/beta-empty-status.tsx
 msgid "No complete development build has been published yet. Please check again later."
@@ -1493,6 +1483,7 @@ msgstr "خانوں کے درمیان اضافی فاصلہ نہیں"
 msgid "No games yet"
 msgstr "ابھی کوئی کھیل نہیں"
 
+#: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "No limit"
 msgstr "کوئی حد نہیں"
@@ -1743,6 +1734,10 @@ msgstr "مزید مشکل منطق کی مشق کریں"
 msgid "Presets"
 msgstr "پری سیٹس"
 
+#: src/history/components/replay-controls/replay-step-navigation/replay-step-navigation.tsx
+msgid "Previous move"
+msgstr "پچھلی چال"
+
 #: src/settings/hooks/use-theme-token-labels.hook.ts
 msgid "Primary text"
 msgstr "بنیادی متن"
@@ -1822,6 +1817,7 @@ msgid "Region Forcing Chain"
 msgstr "خطہ جبری زنجیر"
 
 #: src/@generic/utils/get-mistakes-type-text.util.ts
+#: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Relaxed"
 msgstr "آرام دہ"
@@ -2138,8 +2134,12 @@ msgid "Solved today"
 msgstr "آج حل ہو گیا"
 
 #: src/daily/components/daily-today-result/daily-today-result.tsx
-msgid "Solved today • {difficultyLabel}"
-msgstr "آج حل ہوا • {difficultyLabel}"
+msgid "Solved today · {difficultyLabel}"
+msgstr "آج حل ہوا · {difficultyLabel}"
+
+#: src/screens/components/winner-screen/winner.screen.tsx
+msgid "Solved with hints"
+msgstr "اشاروں سے حل"
 
 #: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
 msgid "Some color combinations are hard to read. Save anyway?"
@@ -2441,7 +2441,7 @@ msgid "Tiny"
 msgstr "ننھا"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Tips for High Scores"
+msgid "Tips for high scores"
 msgstr "ہائی اسکور کے مشورے"
 
 #: src/game/utils/game-get-step-narration.util.ts

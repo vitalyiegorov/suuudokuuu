@@ -1,22 +1,20 @@
 import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
-import { type ComponentProps, use } from 'react';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
 import { AppIconButton } from '../app-icon-button/app-icon-button';
 
 import { GlassIconButtonStyles as styles } from './glass-icon-button.styles';
 
+import type { ComponentProps } from 'react';
+
 interface Props extends ComponentProps<typeof AppIconButton> {}
 
 export const GlassIconButton = (props: Props) => {
-    const { theme } = use(ThemeContext);
-
     if (!isLiquidGlassAvailable()) {
-        return <AppIconButton variant="primary" {...props} />;
+        return <AppIconButton variant="inverted" {...props} />;
     }
 
     return (
-        <GlassView glassEffectStyle="regular" style={styles.glass} tintColor={theme.colors.ink}>
+        <GlassView glassEffectStyle="regular" style={styles.glass}>
             <AppIconButton {...props} variant="glass" />
         </GlassView>
     );

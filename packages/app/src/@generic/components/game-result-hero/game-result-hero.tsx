@@ -3,7 +3,7 @@ import { type ReactNode, use } from 'react';
 import { Text, View } from 'react-native';
 
 import { ThemeContext } from '../../../theme/context/theme.context';
-import { BlackText } from '../black-text/black-text';
+import { Header } from '../header/header';
 
 import { GameResultHeroStyles as styles } from './game-result-hero.styles';
 
@@ -16,7 +16,6 @@ interface Props {
 
 export const GameResultHero = ({ children, descriptorText, icon, titleText }: Props) => {
     const { theme } = use(ThemeContext);
-    const titleStyles = [styles.title, { color: theme.colors.text.primary }];
     const descriptorPillStyles = [styles.descriptorPill, { borderColor: theme.colors.surface.border }];
     const descriptorTextStyles = [styles.descriptorText, { color: theme.colors.text.primary }];
 
@@ -24,9 +23,7 @@ export const GameResultHero = ({ children, descriptorText, icon, titleText }: Pr
         <View style={styles.container}>
             {icon}
 
-            <BlackText maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={titleStyles}>
-                {titleText}
-            </BlackText>
+            <Header maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={styles.title} text={titleText} />
 
             <View style={styles.descriptorRow}>
                 <View style={descriptorPillStyles}>

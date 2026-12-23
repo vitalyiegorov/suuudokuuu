@@ -21,18 +21,13 @@ export const HomeScreenBestRun = ({ bestScore, bestTime }: Props) => {
         <Link asChild href="/scoring">
             <Pressable accessibilityRole="button" style={styles.bestRunLink}>
                 <View style={styles.bestRun}>
-                    <View style={styles.bestRunCopy}>
-                        <BlackText style={styles.bestRunLabel}>
-                            <Trans>Your best run</Trans>
-                        </BlackText>
-                        <BlackText numberOfLines={1} style={styles.bestRunTitle}>
-                            <Trans>Keep the streak</Trans>
-                        </BlackText>
-                    </View>
+                    <BlackText style={styles.bestRunLabel}>
+                        <Trans>Your best run</Trans>
+                    </BlackText>
 
                     <View style={styles.bestRunMetrics}>
-                        <HomeScreenBestRunMetric label={t`Score`} testID={HomeScreenSelectors.BestScore} value={String(bestScore)} />
                         <HomeScreenBestRunMetric label={t`Time`} value={bestTimeText} />
+                        <HomeScreenBestRunMetric label={t`Score`} testID={HomeScreenSelectors.BestScore} value={String(bestScore)} />
                     </View>
                 </View>
             </Pressable>

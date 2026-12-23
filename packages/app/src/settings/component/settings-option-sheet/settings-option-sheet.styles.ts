@@ -4,7 +4,7 @@ export const SettingsOptionSheetStyles = StyleSheet.create(theme => ({
     description: {
         fontSize: theme.typography.size.sm,
         lineHeight: 19,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     divider: {
         height: StyleSheet.hairlineWidth,
@@ -14,7 +14,10 @@ export const SettingsOptionSheetStyles = StyleSheet.create(theme => ({
         gap: 6,
         paddingBottom: 16,
         paddingHorizontal: 28,
-        paddingTop: 18
+        paddingTop: 18,
+        _web: {
+            paddingEnd: 60
+        }
     },
     group: {
         overflow: 'hidden',
@@ -33,7 +36,7 @@ export const SettingsOptionSheetStyles = StyleSheet.create(theme => ({
     },
     title: {
         fontSize: 28,
-        fontWeight: '700',
-        textAlign: 'left'
+        marginBottom: 0,
+        textAlign: 'start'
     }
 }));

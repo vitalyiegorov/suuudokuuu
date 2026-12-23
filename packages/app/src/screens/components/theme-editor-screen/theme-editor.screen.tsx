@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
 import { ColorSchemaEnum, CustomThemeRepository } from '@suuudokuuu/progress';
-import { AppButton, AppSettingsSection, resolveUnistyleForAnimated } from '@suuudokuuu/ui';
+import { AppButton, AppSettingsSection } from '@suuudokuuu/ui';
 import { validateCustomThemeColors } from '@suuudokuuu/ui/theme';
 import * as Effect from 'effect/Effect';
 import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
@@ -13,6 +13,7 @@ import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 import { Alert } from '../../../@generic/components/alert/alert';
 import { BlackText } from '../../../@generic/components/black-text/black-text';
 import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page';
+import { GlassIconButton } from '../../../@generic/components/glass-icon-button/glass-icon-button';
 import { StickyFooterBand } from '../../../@generic/components/sticky-footer-band/sticky-footer-band';
 import { appRuntime } from '../../../@generic/runtime/app.runtime';
 import { logErrorCause } from '../../../@generic/utils/log-error-cause.util';
@@ -186,22 +187,19 @@ export const ThemeEditorScreen = () => {
     const darkVariantButtonVariant = variant === ColorSchemaEnum.Dark ? 'primary' : 'secondary';
     const footer = (
         <StickyFooterBand contentStyle={styles.footer}>
-            <AppButton accessibilityLabel={t`Reset`} icon={RotateCcw} onPress={handleReset} size="large" variant="secondary" />
-            <AppButton
-                onPress={handleSave}
-                size="large"
-                style={styles.saveButton}
-                testID={ThemeEditorScreenSelectors.SaveButton}
-                text={t`Save`}
-            />
+            <GlassIconButton accessibilityLabel={t`Reset`} onPress={handleReset}>
+                <RotateCcw color={theme.colors.surface.raisedText} />
+            </GlassIconButton>
+            <View style={styles.saveButton}>
+                <AppButton onPress={handleSave} size="large" testID={ThemeEditorScreenSelectors.SaveButton} text={t`Save`} />
+            </View>
         </StickyFooterBand>
     );
 
     return (
         <CollapsibleChromePage
-            contentContainerStyle={resolveUnistyleForAnimated(styles.scrollContent)}
+            contentContainerStyle={styles.scrollContent}
             footer={footer}
-            style={resolveUnistyleForAnimated(styles.scrollView)}
             testID={ThemeEditorScreenSelectors.Root}
             title={t`Theme editor`}
         >

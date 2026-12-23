@@ -1,12 +1,12 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { DifficultyEnum } from '@suuudokuuu/generator';
+import { getSudokuProgress } from '@suuudokuuu/progress';
 import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
 import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
 import * as Schema from 'effect/Schema';
 import { useLocalSearchParams } from 'expo-router';
 import { use } from 'react';
 import { View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ScreenChromeScrollView } from '@rnw-community/react-native-screen-chrome';
 import { isNotEmptyString } from '@rnw-community/shared';
@@ -20,13 +20,11 @@ import { AppScreenChromeTopFadeScrollAnimation } from '../../../@generic/constan
 import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook';
 import { getBrand } from '../../../@generic/utils/get-brand.util';
 import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util';
-import { getSudokuProgress } from '../../../@generic/utils/get-sudoku-progress.util';
 import { ChallengeModeSwitch } from '../../../challenge/components/challenge-mode-switch/challenge-mode-switch';
 import {
     DifficultyComplexitySliderDifficulties,
     DifficultyComplexitySliderInitialIndex
 } from '../../../game/components/difficulty-complexity-slider/constant/difficulty-complexity-slider.constant';
-import { DifficultyComplexityPreviewMistakes } from '../../../game/components/difficulty-complexity-slider/difficulty-complexity-preview-mistakes/difficulty-complexity-preview-mistakes';
 import { DifficultyComplexityPreview } from '../../../game/components/difficulty-complexity-slider/difficulty-complexity-preview/difficulty-complexity-preview';
 import { DifficultyComplexitySlider } from '../../../game/components/difficulty-complexity-slider/difficulty-complexity-slider';
 import { GameContext } from '../../../game/context/game.context';
@@ -40,7 +38,7 @@ import { updateSettings } from '../../../settings/utils/update-settings.util';
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { StoreIntentSchema } from '../../schema/store-intent.schema';
 
-import { HomeScreenBottomScrollPadding, HomeScreenTopContentPadding, HomeScreenTopOverlayHeight } from './constant/home-screen.constant';
+import { HomeScreenBottomScrollPadding, HomeScreenTopContentPadding } from './constant/home-screen.constant';
 import { HomeScreenBestRun } from './home-screen-best-run/home-screen-best-run';
 import { HomeScreenContinueRow } from './home-screen-continue-row/home-screen-continue-row';
 import { HomeScreenIntentSpotlight } from './home-screen-intent-spotlight/home-screen-intent-spotlight';
@@ -53,9 +51,6 @@ import { HomeScreenStyles as styles } from './home-screen.styles';
 import { type HomeScreenOptionCardInterface } from './interface/home-screen-option-card.interface';
 import { homeScreenGetDifficultyDescription } from './utils/home-screen-get-difficulty-description.util';
 
-const homeScreenGetContentInsetTop = (safeAreaTop: number): number =>
-    Math.max(HomeScreenTopOverlayHeight, safeAreaTop + HomeScreenTopContentPadding) - safeAreaTop;
-
 // oxlint-disable-next-line max-lines-per-function
 export const HomeScreen = () => {
     const { createFromSettings, isCreatingGame } = use(GameContext);
@@ -64,7 +59,6 @@ export const HomeScreen = () => {
     const { intent, intentVisit } = useLocalSearchParams<{ intent?: string | string[]; intentVisit?: string | string[] }>();
     const hasStoreIntent = Schema.is(StoreIntentSchema)(intent);
     const scrollViewKey = isNotEmptyString(intentVisit) ? intentVisit : 'home';
-    const safeAreaInsets = useSafeAreaInsets();
     const tabBarInset = use(TabBarInsetContext);
     const { bestScore, bestTime } = useDifficultyStats().reduce((best, stats) => (stats.bestScore > best.bestScore ? stats : best), {
         bestScore: 0,
@@ -72,9 +66,9 @@ export const HomeScreen = () => {
     });
     const currentElapsedTime = useElapsedTime();
     const confirmRunReplacement = useConfirmRunReplacement();
-    const { sudokuString: currentSudokuString } = useCurrentRun();
+    const currentRun = useCurrentRun();
     const { lastGameChallengeMode: isChallengeMode, lastGameDifficulty: difficulty, lastGameMaxMistakes: maxMistakes } = useSettings();
-    const isGameStarted = isNotEmptyString(currentSudokuString);
+    const isGameStarted = isNotEmptyString(currentRun.sudokuString);
     const handleDifficultyChange = (newDifficulty: DifficultyEnum) => void updateSettings({ lastGameDifficulty: newDifficulty });
     const handleMaxMistakes = (newMaxMistakes: number) => () => void updateSettings({ lastGameMaxMistakes: newMaxMistakes });
     const handleStart = () => void confirmRunReplacement(createFromSettings);
@@ -104,15 +98,15 @@ export const HomeScreen = () => {
     const selectedDifficulty = DifficultyComplexitySliderDifficulties[selectedDifficultyIndex] ?? difficulty;
     const selectedDifficultyLabel = t(getDifficultyMessage(difficulty));
     const selectedDifficultyDescription = t(homeScreenGetDifficultyDescription(selectedDifficulty));
-    const challengeSummarySuffix = isChallengeMode ? ` • ${t`Challenge`}` : '';
-    const setupSummary = `${selectedDifficultyLabel} • ${selectedMistakesOption.title}${challengeSummarySuffix}`;
+    const challengeSummarySuffix = isChallengeMode ? ` · ${t`Challenge`}` : '';
+    const setupSummary = `${selectedDifficultyLabel} · ${selectedMistakesOption.title}${challengeSummarySuffix}`;
     const currentElapsedTimeText = useTimerText(currentElapsedTime);
-    const currentProgressPercent = getSudokuProgress(currentSudokuString).percent;
-    const currentProgressText = `${currentProgressPercent}%`;
+    const currentProgressText = `${getSudokuProgress(currentRun).percent}%`;
     const startButtonText = isGameStarted ? t`Start new puzzle` : t`Start puzzle`;
+    const startButtonVariant = isGameStarted ? 'ghost' : 'primary';
     const contentInsetBottom = HomeScreenBottomScrollPadding + tabBarInset;
-    const contentInsetTop = homeScreenGetContentInsetTop(safeAreaInsets.top);
-    const topEdgeFadeProps = { height: contentInsetTop, scrollAnimation: AppScreenChromeTopFadeScrollAnimation };
+    const topEdgeFadeProps = { height: HomeScreenTopContentPadding, scrollAnimation: AppScreenChromeTopFadeScrollAnimation };
+    const bestRun = bestScore > 0 ? <HomeScreenBestRun bestScore={bestScore} bestTime={bestTime} /> : null;
     const contentStackStyles = hasStoreIntent ? [styles.contentStack, styles.intentContentStack] : styles.contentStack;
     const playActions = (
         <HomeScreenPlayActions
@@ -121,15 +115,8 @@ export const HomeScreen = () => {
             onStart={handleStart}
             startButtonSubtitle={setupSummary}
             startButtonText={startButtonText}
-        >
-            {isGameStarted ? (
-                <HomeScreenContinueRow
-                    currentElapsedTimeText={currentElapsedTimeText}
-                    currentProgressPercent={currentProgressPercent}
-                    currentProgressText={currentProgressText}
-                />
-            ) : null}
-        </HomeScreenPlayActions>
+            startButtonVariant={startButtonVariant}
+        />
     );
     const intentIntroduction = hasStoreIntent ? (
         <>
@@ -166,7 +153,7 @@ export const HomeScreen = () => {
                 contentContainerStyle={resolveUnistyleForAnimated(styles.scrollContent)}
                 contentInsetBottom={contentInsetBottom}
                 contentInsetMode="additive"
-                contentInsetTop={contentInsetTop}
+                contentInsetTop={HomeScreenTopContentPadding}
                 key={scrollViewKey}
                 showsVerticalScrollIndicator={false}
                 style={resolveUnistyleForAnimated(styles.scrollView)}
@@ -184,7 +171,14 @@ export const HomeScreen = () => {
                             <SupportUkrainePill />
                         </View>
 
-                        {bestScore > 0 ? <HomeScreenBestRun bestScore={bestScore} bestTime={bestTime} /> : null}
+                        {isGameStarted ? (
+                            <HomeScreenContinueRow
+                                currentElapsedTimeText={currentElapsedTimeText}
+                                currentProgressText={currentProgressText}
+                            />
+                        ) : (
+                            bestRun
+                        )}
                     </View>
 
                     <View style={styles.setupSection}>
@@ -216,12 +210,7 @@ export const HomeScreen = () => {
                                     selectedDifficultyDescription={selectedDifficultyDescription}
                                     selectedDifficultyLabel={selectedDifficultyLabel}
                                     selectedIndex={selectedDifficultyIndex}
-                                >
-                                    <DifficultyComplexityPreviewMistakes
-                                        description={selectedMistakesOption.description}
-                                        label={selectedMistakesOption.title}
-                                    />
-                                </DifficultyComplexityPreview>
+                                />
                                 {playActions}
                             </>
                         )}

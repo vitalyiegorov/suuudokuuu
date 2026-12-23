@@ -7,6 +7,6 @@ export const HistorySectionTitleStyles = StyleSheet.create(theme => ({
         fontWeight: '800',
         letterSpacing: -0.45,
         lineHeight: 25,
-        textAlign: 'left'
+        textAlign: 'start'
     }
 }));

@@ -9,6 +9,7 @@ export interface StepScriptStateInterface {
     readonly candidateCellKeys: ReadonlySet<string>;
     readonly revealedImplicationCount: number;
     readonly patternCellKeys: ReadonlySet<string>;
+    readonly patternValues: readonly number[];
     readonly targetCellKey: string | null;
     readonly revealedCandidates: ReadonlyMap<string, number[]>;
     readonly eliminatedCandidates: ReadonlyMap<string, number[]>;

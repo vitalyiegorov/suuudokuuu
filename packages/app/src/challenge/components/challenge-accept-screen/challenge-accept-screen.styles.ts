@@ -1,4 +1,7 @@
+import { ContentWidthConstant } from '@suuudokuuu/ui/theme';
 import { StyleSheet } from 'react-native';
+
+import { PageHorizontalPaddingConstant } from '../../../@generic/constants/page-horizontal-padding.constant';
 
 export const ChallengeAcceptScreenStyles = StyleSheet.create({
     arsenalHeader: {
@@ -6,7 +9,7 @@ export const ChallengeAcceptScreenStyles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         marginBottom: 10,
-        marginTop: 30,
+        marginTop: 20,
         paddingHorizontal: 2
     },
     arsenalLabel: {
@@ -21,8 +24,10 @@ export const ChallengeAcceptScreenStyles = StyleSheet.create({
     },
     content: {
         alignItems: 'stretch',
-        maxWidth: 560,
-        paddingHorizontal: 20,
+        flexGrow: 1,
+        justifyContent: 'center',
+        maxWidth: ContentWidthConstant.standard,
+        paddingHorizontal: PageHorizontalPaddingConstant,
         paddingTop: 16,
         width: '100%'
     },
@@ -40,9 +45,8 @@ export const ChallengeAcceptScreenStyles = StyleSheet.create({
         width: '100%'
     },
     title: {
-        fontFamily: 'Inter_700Bold',
         fontSize: 30,
         letterSpacing: -0.8,
-        textAlign: 'center'
+        marginBottom: 0
     }
 });

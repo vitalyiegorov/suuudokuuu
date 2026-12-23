@@ -54,6 +54,7 @@ const revealPuzzleSolution = '81275364994368217567549128315423789636984572128716
 const revealedCellIndex = 69;
 const fieldSize = 9;
 
+const hintEntranceSettleMilliseconds = 1000;
 const smallPhoneViewportWidth = 375;
 const smallPhoneViewportHeight = 667;
 const nakedPairPuzzle = '003020000020380740040000230007000920052830100001002050390015002274968010510203090';
@@ -289,7 +290,7 @@ test('chains a pointing pair into the hidden single it enables and places the di
     const next = page.getByTestId(HintPanelSelectors.NextButton);
 
     await page.getByTestId(HintButtonSelectors.Root).click();
-    await expect(page.getByTestId(HintStepNarrationSelectors.TECHNIQUE_CHAIN)).toHaveText('Pointing Pair → Hidden Single');
+    await expect(page.getByTestId(HintStepNarrationSelectors.TECHNIQUE_CHAIN)).toHaveText('→ Hidden Single');
     await next.click();
     await expect(page.getByTestId(HintStepNarrationSelectors.Narration)).toHaveText(
         'In box 6, 4 fits only in the highlighted cells, and they all lie in column 7.'
@@ -360,6 +361,8 @@ test('replays a reveal hint as a badged Guess and counts it on the history card'
     await expect(page.getByTestId(WinnerScreenSelectors.Root)).toBeVisible({ timeout: winnerScreenTimeoutMilliseconds });
     await expect(page.getByTestId(CompletedGameTechniqueSummarySelectors.Root)).toBeVisible();
     await expect(page.getByTestId(CompletedGameTechniqueSummarySelectors.HintSummary)).toHaveText('1 reveal');
+    await expect(page.getByText(/^Solved with hints/u)).toBeVisible();
+    await expect(page.getByText('New personal best')).toHaveCount(0);
     await page.getByTestId(WinnerScreenSelectors.HomeButton).click();
     await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
     await page.getByText('Stats').click();
@@ -415,7 +418,7 @@ test('walks a long Nishio hint link by link under the header of the technique ea
     const pageCount = await readPageCount(page);
 
     expect(pageCount).toBeGreaterThan(8);
-    await expect(page.getByTestId(HintStepNarrationSelectors.TECHNIQUE_CHAIN)).toHaveText('Nishio Forcing Chain → Naked Single');
+    await expect(page.getByTestId(HintStepNarrationSelectors.TECHNIQUE_CHAIN)).toHaveText('→ Naked Single');
 
     const branch = page.getByTestId(FieldWitnessOverlaySelectors.Branch);
     const outcome = page.getByTestId(FieldWitnessOverlaySelectors.Outcome);
@@ -822,7 +825,7 @@ test.describe('the reported naked pair hint in Ukrainian on a small phone', () =
         await page.getByTestId(ImportScreenSelectors.PlayButton).click();
         await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
         await page.getByTestId(HintButtonSelectors.Root).click();
-        await expect(page.getByTestId(HintStepNarrationSelectors.TECHNIQUE_CHAIN)).toHaveText('Відкрита пара → Відкритий одинак');
+        await expect(page.getByTestId(HintStepNarrationSelectors.TECHNIQUE_CHAIN)).toHaveText('→ Відкритий одинак');
 
         for (const [pageIndex, [pageTechnique, pageNarration]] of nakedPairHintPages.entries()) {
             await expect(page.getByTestId(HintPanelSelectors.Progress)).toHaveAttribute(
@@ -870,4 +873,41 @@ test.describe('localized hint actions on a tablet', () => {
         await showAnswer.click();
         await expect(page.getByTestId(HintPanelSelectors.ApplyButton)).toBeVisible();
     });
+});
+
+test('keeps an open hint below the board when the window is resized', async ({ page }) => {
+    const sizes = [
+        { height: 1180, width: 820 },
+        { height: 640, width: 360 },
+        { height: 1180, width: 820 },
+        { height: 820, width: 1180 },
+        { height: 852, width: 393 }
+    ];
+
+    await page.setViewportSize({ height: 1180, width: 820 });
+    await openSharedHintPuzzle(page, pointingPairHintSharedPuzzleEncodedConstant);
+    await page.getByTestId(HintButtonSelectors.Root).click();
+
+    const panel = page.getByTestId(HintPanelSelectors.Root).last();
+
+    await expect(panel).toBeVisible();
+    await page.waitForTimeout(hintEntranceSettleMilliseconds);
+
+    for (const size of sizes) {
+        await page.setViewportSize(size);
+        await expect
+            .poll(async () => {
+                const [bounds, lastCell] = await Promise.all([panel.boundingBox(), page.getByTestId(cellTestId(8, 8)).boundingBox()]);
+
+                if (bounds === null || lastCell === null) {
+                    return false;
+                }
+
+                const isInside = bounds.y >= 0 && bounds.y + bounds.height <= size.height;
+                const isClear = bounds.y >= lastCell.y + lastCell.height || bounds.x >= lastCell.x + lastCell.width;
+
+                return isInside && isClear;
+            })
+            .toBe(true);
+    }
 });

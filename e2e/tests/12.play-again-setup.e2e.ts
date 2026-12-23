@@ -22,11 +22,11 @@ test('12 play again setup', async ({ suuudokuuu }) => {
             'suuudokuuu://shared/_NABHQzBFw6RglyoiRQQUouMgjrAma5QGGoYAggggggggggggggggghCEIQiEIQhCEIREREREklQL1IJUTJSvlHjqmsZOolrdPSOtkgQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgAAAA'
         );
         await core.expectText(ctx, '0/0');
-        await core.expectId(ctx, 'GameScreenSelectors.ShareButton');
+        await core.expectId(ctx, 'GameScreenSelectors.PauseButton');
         await core.expectNoId(ctx, 'ChallengeRecordHudSelectors.Root');
         await core.expectNoId(ctx, 'GameScreenSelectors.Rating');
         await loseAndPlayAgain(ctx, 'CellSelectors.Cell.4-7');
-        await core.expectId(ctx, 'GameScreenSelectors.ShareButton');
+        await core.expectId(ctx, 'GameScreenSelectors.PauseButton');
         await core.expectNoId(ctx, 'ChallengeRecordHudSelectors.Root');
         await core.expectNoId(ctx, 'GameScreenSelectors.Rating');
         await game.quitCurrentGame(ctx);
@@ -38,11 +38,11 @@ test('12 play again setup', async ({ suuudokuuu }) => {
             'suuudokuuu://shared/_NQAAB2wJqDtYxGE6y8YRKh82MBHPRMFSeYYAAgggggggggggggggghCEIQiEIQhCEIREREREklQiINYhMte9UhI-rk0UUjE1sxT1bAQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgAAAAAAAAA'
         );
         await core.expectId(ctx, 'ChallengeRecordHudSelectors.Root');
-        await core.expectNoId(ctx, 'GameScreenSelectors.ShareButton');
+        await core.expectNoId(ctx, 'GameScreenSelectors.PauseButton');
         await core.expectNoId(ctx, 'GameScreenSelectors.Rating');
         await loseAndPlayAgain(ctx, 'CellSelectors.Cell.4-1');
         await core.expectId(ctx, 'ChallengeRecordHudSelectors.Root');
-        await core.expectNoId(ctx, 'GameScreenSelectors.ShareButton');
+        await core.expectNoId(ctx, 'GameScreenSelectors.PauseButton');
         await core.expectNoId(ctx, 'GameScreenSelectors.Rating');
         await game.quitCurrentGame(ctx);
     });

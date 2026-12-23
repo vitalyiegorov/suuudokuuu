@@ -1,5 +1,4 @@
 import { useLingui } from '@lingui/react/macro';
-import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
 import { View } from 'react-native';
 
 import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page';
@@ -19,12 +18,7 @@ export const BetaScreen = () => {
     const { retry, state } = useBetaRelease();
 
     return (
-        <CollapsibleChromePage
-            contentContainerStyle={resolveUnistyleForAnimated(styles.scrollContent)}
-            style={resolveUnistyleForAnimated(styles.scrollView)}
-            testID={BetaScreenSelectors.Root}
-            title={t`Development builds`}
-        >
+        <CollapsibleChromePage contentContainerStyle={styles.scrollContent} testID={BetaScreenSelectors.Root} title={t`Development builds`}>
             {state.status === 'loading' && <BetaLoadingStatus />}
             {state.status === 'empty' && <BetaEmptyStatus />}
             {state.status === 'error' && <BetaErrorStatus onRetry={retry} />}

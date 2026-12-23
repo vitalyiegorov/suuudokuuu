@@ -7,10 +7,9 @@ export const PauseScreenBoardPreviewStyles = StyleSheet.create(() => ({
         width: 7.5
     },
     container: {
-        borderRadius: 15,
+        borderRadius: 6,
         direction: 'ltr',
         gap: 1.75,
-        overflow: 'hidden',
         padding: 2
     },
     row: {

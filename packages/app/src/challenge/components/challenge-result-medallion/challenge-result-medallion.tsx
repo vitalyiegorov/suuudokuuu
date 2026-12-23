@@ -13,10 +13,10 @@ import { ChallengeResult } from '../../interfaces/challenge-result.interface';
 
 import { ChallengeResultMedallionStyles as styles } from './challenge-result-medallion.styles';
 
-const MedallionSize = 92;
+const MedallionSize = 72;
 const AppearInput = [0, 1];
 const AppearScaleOutput = [0.5, 1];
-const IconSize = 42;
+const IconSize = 34;
 
 interface Props {
     readonly result: ChallengeResult;

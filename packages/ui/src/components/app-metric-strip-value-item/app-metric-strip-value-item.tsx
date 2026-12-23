@@ -1,8 +1,9 @@
-import { type StyleProp, Text, type TextStyle, type ViewStyle } from 'react-native';
+import { type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 
 import { CompactMaxFontSizeMultiplierConstant, MetricMinimumFontScaleConstant } from '../../theme/constant/font-scaling.constant';
 import { AppMetricStripItem } from '../app-metric-strip-item/app-metric-strip-item';
 import { AppMetricStripItemStyles as styles } from '../app-metric-strip-item/app-metric-strip-item.styles';
+import { FitText } from '../fit-text/fit-text';
 
 interface Props {
     readonly label: string;
@@ -18,7 +19,7 @@ export const AppMetricStripValueItem = ({ label, labelStyle, style, testID, valu
 
     return (
         <AppMetricStripItem label={label} labelStyle={labelStyle} style={style}>
-            <Text
+            <FitText
                 adjustsFontSizeToFit
                 maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
                 minimumFontScale={MetricMinimumFontScaleConstant}
@@ -27,7 +28,7 @@ export const AppMetricStripValueItem = ({ label, labelStyle, style, testID, valu
                 testID={testID}
             >
                 {value}
-            </Text>
+            </FitText>
         </AppMetricStripItem>
     );
 };

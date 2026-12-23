@@ -26,7 +26,7 @@ export const ChallengeWonScreen = () => {
             <PageHeader title={t`Challenge Won!`} />
 
             <ChallengeResultScreen gameState={gameState} result={ChallengeResult.Won}>
-                <ChallengeShareButton gameState={gameState} text={t`Challenge Back`} />
+                <ChallengeShareButton gameState={gameState} text={t`Challenge back`} />
             </ChallengeResultScreen>
         </Page>
     );

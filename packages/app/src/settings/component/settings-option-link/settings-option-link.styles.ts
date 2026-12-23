@@ -18,9 +18,8 @@ export const SettingsOptionLinkStyles = StyleSheet.create(theme => ({
     value: {
         fontFamily: theme.typography.fontFamily,
         fontSize: 15,
-        letterSpacing: -0.15,
         lineHeight: 20,
         maxWidth: theme.contentWidth.narrow,
-        textAlign: 'right'
+        textAlign: 'end'
     }
 }));

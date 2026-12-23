@@ -21,6 +21,6 @@ export const DailyStreakPillStyles = StyleSheet.create(theme => ({
         fontVariant: ['tabular-nums'],
         fontWeight: '800',
         lineHeight: 22,
-        textAlign: 'left'
+        textAlign: 'start'
     }
 }));

@@ -30,7 +30,7 @@ export const HistoryDifficultyStyles = StyleSheet.create(theme => ({
         fontVariant: ['tabular-nums'],
         fontWeight: '600',
         lineHeight: 15,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     title: {
         color: theme.colors.text.primary,
@@ -38,7 +38,7 @@ export const HistoryDifficultyStyles = StyleSheet.create(theme => ({
         fontWeight: '700',
         letterSpacing: -0.2,
         lineHeight: 19,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     titleGroup: {
         width: 118
@@ -64,6 +64,6 @@ export const HistoryDifficultyStyles = StyleSheet.create(theme => ({
         fontVariant: ['tabular-nums'],
         fontWeight: '800',
         minWidth: 56,
-        textAlign: 'right'
+        textAlign: 'end'
     }
 }));

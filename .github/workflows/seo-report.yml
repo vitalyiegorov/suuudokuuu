@@ -45,6 +45,7 @@ jobs:
               env:
                   GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
                   CRUX_API_KEY: ${{ secrets.CRUX_API_KEY }}
+                  BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
               run: pnpm --filter @suuudokuuu/landing seo:report
 
             - name: Commit the snapshot

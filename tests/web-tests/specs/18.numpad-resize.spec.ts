@@ -1,29 +1,34 @@
 import { expect, test } from '@playwright/test';
+import { UndoButtonSelectors } from '@suuudokuuu/app/src/selectors';
 
 import { launchHome } from '../src/utils/launch-home.util';
 import { startNewGame } from '../src/utils/start-new-game.util';
 import { valueButtonTestId } from '../src/utils/test-id.util';
 
-for (const portrait of [
-    { width: 375, height: 667 },
-    { width: 768, height: 1024 }
+for (const { digitSize, ...portrait } of [
+    { digitSize: '56px', width: 375, height: 667 },
+    { digitSize: '76px', width: 768, height: 1024 }
 ]) {
     test(`resizes active numpad digits through ${portrait.width}×${portrait.height} and back`, async ({ page }) => {
         await page.setViewportSize(portrait);
         await launchHome(page);
         await startNewGame(page);
         const digit = page.getByTestId(valueButtonTestId(9));
-        await expect(digit).toHaveCSS('width', '56px');
-        await expect(digit).toHaveCSS('height', '56px');
+        await expect(digit).toHaveCSS('width', digitSize);
+        await expect(digit).toHaveCSS('height', digitSize);
+        const undo = page.getByTestId(UndoButtonSelectors.Root);
+        const portraitToolSize = await undo.evaluate(element => getComputedStyle(element).width);
         const portraitFontSize = await digit.getByText('9', { exact: true }).evaluate(element => getComputedStyle(element).fontSize);
 
         await page.setViewportSize({ width: 1440, height: 900 });
         await expect(digit).toHaveCSS('width', '88px');
         await expect(digit).toHaveCSS('height', '88px');
+        await expect(undo).not.toHaveCSS('width', portraitToolSize);
 
         await page.setViewportSize(portrait);
-        await expect(digit).toHaveCSS('width', '56px');
-        await expect(digit).toHaveCSS('height', '56px');
+        await expect(undo).toHaveCSS('width', portraitToolSize);
+        await expect(digit).toHaveCSS('width', digitSize);
+        await expect(digit).toHaveCSS('height', digitSize);
         await expect(digit.getByText('9', { exact: true })).toHaveCSS('font-size', portraitFontSize);
         for (const value of [1, 2, 3, 4, 5, 6, 7, 8, 9]) {
             await expect(page.getByTestId(valueButtonTestId(value))).toBeInViewport({ ratio: 1 });

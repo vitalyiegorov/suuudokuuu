@@ -18,7 +18,8 @@ const shareableEventKinds: TimelineEventKindEnum[] = [
     TimelineEventKindEnum.Mistake,
     TimelineEventKindEnum.AutoCandidates,
     TimelineEventKindEnum.Away,
-    TimelineEventKindEnum.Return
+    TimelineEventKindEnum.Return,
+    TimelineEventKindEnum.Hint
 ];
 
 const countEventsOfKind = (events: readonly TimelineEventType[], kind: TimelineEventKindEnum): number =>

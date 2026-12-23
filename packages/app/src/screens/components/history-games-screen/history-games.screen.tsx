@@ -1,5 +1,4 @@
 import { useLingui } from '@lingui/react/macro';
-import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
 
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
@@ -24,16 +23,12 @@ export const HistoryGamesScreen = ({ difficulty }: Props) => {
     const completedGames = useCompletedGames().filter(game => game.difficulty === difficulty);
     const stats = useDifficultyStats().find(difficultyStats => difficultyStats.difficulty === difficulty);
 
-    const title = `${t(getDifficultyMessage(difficulty))} ${t`Games`}`;
+    const difficultyLabel = t(getDifficultyMessage(difficulty));
+    const title = t`${difficultyLabel} games`;
     const difficulties = [difficulty];
 
     return (
-        <CollapsibleChromePage
-            contentContainerStyle={resolveUnistyleForAnimated(styles.scrollViewContainer)}
-            style={resolveUnistyleForAnimated(styles.scrollView)}
-            testID={HistoryGamesScreenSelectors.Root}
-            title={title}
-        >
+        <CollapsibleChromePage contentContainerStyle={styles.scrollViewContainer} testID={HistoryGamesScreenSelectors.Root} title={title}>
             {isDefined(stats) ? <HistoryGamesSummaryBand stats={stats} /> : null}
 
             <HistoryGamesList

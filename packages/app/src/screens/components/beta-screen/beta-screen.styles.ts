@@ -1,8 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-import { pageColumnScrollViewStyle } from '../../utils/page-column-screen-styles.util';
-
-export const BetaScreenStyles = StyleSheet.create(theme => ({
+export const BetaScreenStyles = StyleSheet.create({
     readyContent: {
         gap: 20,
         width: '100%'
@@ -11,6 +9,5 @@ export const BetaScreenStyles = StyleSheet.create(theme => ({
         gap: 20,
         paddingBottom: 32,
         width: '100%'
-    },
-    scrollView: pageColumnScrollViewStyle(theme)
-}));
+    }
+});

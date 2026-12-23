@@ -3,6 +3,8 @@ import { StyleSheet } from 'react-native-unistyles';
 export const SettingsAppFooterStyles = StyleSheet.create(theme => ({
     action: {
         alignItems: 'center',
+        backgroundColor: theme.colors.surface.subtle,
+        borderColor: theme.colors.surface.border,
         borderCurve: 'continuous',
         borderRadius: theme.radius.pill,
         borderWidth: 1,
@@ -37,6 +39,8 @@ export const SettingsAppFooterStyles = StyleSheet.create(theme => ({
     },
     supportButton: {
         alignItems: 'center',
+        backgroundColor: theme.colors.surface.raised,
+        borderColor: theme.colors.surface.border,
         borderCurve: 'continuous',
         borderRadius: 22,
         borderWidth: 1,
@@ -58,7 +62,7 @@ export const SettingsAppFooterStyles = StyleSheet.create(theme => ({
         fontSize: theme.typography.size.lg,
         fontWeight: '900',
         lineHeight: 25,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     version: {
         fontSize: theme.typography.size.md,

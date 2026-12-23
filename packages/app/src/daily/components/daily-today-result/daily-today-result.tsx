@@ -41,7 +41,7 @@ export const DailyTodayResult = ({ difficulty, result }: Props) => {
                 </View>
 
                 <BlackText numberOfLines={1} style={titleStyles}>
-                    {t`Solved today • ${difficultyLabel}`}
+                    {t`Solved today · ${difficultyLabel}`}
                 </BlackText>
             </View>
 

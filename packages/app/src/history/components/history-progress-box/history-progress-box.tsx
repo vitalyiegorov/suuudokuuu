@@ -2,7 +2,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { View } from 'react-native';
 
 import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook';
-import { HistoryProgressCellToneEnum } from '../../enums/history-progress-cell-tone.enum';
+import { HistoryMissingValueText } from '../../constants/history-missing-value-text.constant';
 import { historyGetTotals } from '../../utils/history-get-totals.util';
 import { HistoryProgressBoxCell } from '../history-progress-box-cell/history-progress-box-cell';
 import { HistorySectionTitle } from '../history-section-title/history-section-title';
@@ -20,18 +20,20 @@ export const HistoryProgressBox = ({ difficultyStats, playedDayNumbers }: Props)
     const { t } = useLingui();
     const totals = historyGetTotals(difficultyStats, playedDayNumbers);
     const bestTimeText = useTimerText(totals.bestTime);
+    const bestScoreText = totals.bestScore > 0 ? String(totals.bestScore) : HistoryMissingValueText;
+    const bestTimeValueText = totals.bestTime > 0 ? bestTimeText : HistoryMissingValueText;
     const averageTimeText = useTimerText(totals.averageTime);
 
     const cells = [
-        { label: t`Played`, tone: HistoryProgressCellToneEnum.SHADED, value: String(totals.gamesCompleted) },
-        { label: t`Win rate`, tone: HistoryProgressCellToneEnum.SELECTED, value: `${totals.winRate}%` },
-        { label: t`Play streak`, tone: HistoryProgressCellToneEnum.SHADED, value: String(totals.dayStreak) },
-        { label: t`Best score`, tone: HistoryProgressCellToneEnum.PLAIN, value: String(totals.bestScore) },
-        { label: t`Best time`, tone: HistoryProgressCellToneEnum.SHADED, value: bestTimeText },
-        { label: t`Average`, tone: HistoryProgressCellToneEnum.PLAIN, value: averageTimeText },
-        { label: t`Lost`, tone: HistoryProgressCellToneEnum.PLAIN, value: String(totals.gamesLost) },
-        { label: t`Clean`, tone: HistoryProgressCellToneEnum.SHADED, value: String(totals.cleanWins) },
-        { label: t`Hardcore`, tone: HistoryProgressCellToneEnum.PLAIN, value: String(totals.hardcoreWins) }
+        { isSelected: false, label: t`Played`, value: String(totals.gamesCompleted) },
+        { isSelected: true, label: t`Win rate`, value: `${totals.winRate}%` },
+        { isSelected: false, label: t`Play streak`, value: String(totals.dayStreak) },
+        { isSelected: false, label: t`Best score`, value: bestScoreText },
+        { isSelected: false, label: t`Best time`, value: bestTimeValueText },
+        { isSelected: false, label: t`Average`, value: averageTimeText },
+        { isSelected: false, label: t`Lost`, value: String(totals.gamesLost) },
+        { isSelected: false, label: t`Clean`, value: String(totals.cleanWins) },
+        { isSelected: false, label: t`Hardcore`, value: String(totals.hardcoreWins) }
     ];
 
     return (
@@ -42,7 +44,13 @@ export const HistoryProgressBox = ({ difficultyStats, playedDayNumbers }: Props)
 
             <View style={styles.box}>
                 {cells.map((cell, index) => (
-                    <HistoryProgressBoxCell index={index} key={cell.label} label={cell.label} tone={cell.tone} value={cell.value} />
+                    <HistoryProgressBoxCell
+                        index={index}
+                        key={cell.label}
+                        label={cell.label}
+                        isSelected={cell.isSelected}
+                        value={cell.value}
+                    />
                 ))}
             </View>
         </View>

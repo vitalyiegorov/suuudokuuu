@@ -2,7 +2,7 @@ import { mixColors } from '@suuudokuuu/ui/theme';
 
 import type { FieldCellBackgroundColorParamsInterface } from '../interface/field-cell-background-color-params.interface';
 
-const hintTintProgress = 0.28;
+const hintTintProgress = 0.36;
 
 export const fieldCellGetBackgroundColor = (params: FieldCellBackgroundColorParamsInterface) => {
     const {

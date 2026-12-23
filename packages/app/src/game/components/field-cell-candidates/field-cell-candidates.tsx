@@ -32,10 +32,15 @@ const textCandidatePositionStyles: Record<number, typeof styles.textCandidatePos
 
 export const FieldCellCandidates = ({ cell, cellSize }: Props) => {
     const { theme } = use(ThemeContext);
-    const { activeValue, candidates, eliminatedCandidates, shouldShowCandidates } = useFieldCellState(cell);
+    const { activeValue, candidates, eliminatedCandidates, isActive, patternCandidates, shouldShowCandidates } = useFieldCellState(cell);
 
     const fontSize = useCandidateFontSize(cellSize);
     const { showActiveCandidates } = useSettings();
+
+    const patternCandidateStyle = {
+        color: isActive ? theme.colors.board.selectedText : theme.colors.text.primary,
+        fontFamily: 'Inter_700Bold'
+    };
 
     const getCandidateTextStyles = (candidate: number) => {
         const textCandidatePositionStyle = textCandidatePositionStyles[candidate];
@@ -46,12 +51,13 @@ export const FieldCellCandidates = ({ cell, cellSize }: Props) => {
             resolveUnistyleForAnimated(styles.textCandidate(cellSize)),
             {
                 fontSize,
-                color: theme.colors.candidate.text
+                color: isActive ? theme.colors.board.selectedText : theme.colors.candidate.text
             },
             cs(isCandidateActive && showActiveCandidates, {
                 backgroundColor: theme.colors.candidate.fillSelected,
                 color: theme.colors.candidate.textSelected
             }),
+            cs(patternCandidates.includes(candidate), patternCandidateStyle),
             cs(isCandidateEliminated, {
                 color: theme.colors.danger,
                 textDecorationLine: 'line-through'

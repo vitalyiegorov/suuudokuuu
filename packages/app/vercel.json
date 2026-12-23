@@ -40,14 +40,7 @@
             "dest": "/api/beta/manifest"
         },
         {
-            "src": "/beta/?",
-            "headers": {
-                "X-Robots-Tag": "noindex, follow"
-            },
-            "continue": true
-        },
-        {
-            "src": "^/(?:play|import)/?$",
+            "src": "^/(?:play|game|game-settings|pause|winner|loser|challenge-won|challenge-lost|scoring|beta|daily|import)/?$",
             "headers": {
                 "X-Robots-Tag": "noindex, follow"
             },
@@ -56,6 +49,13 @@
         {
             "src": "^/(?:play|game|game-settings|pause|winner|loser|challenge-won|challenge-lost|scoring|beta|daily|import)/?$",
             "dest": "/_app/index.html"
+        },
+        {
+            "src": "^/(?:shared|history|settings|start|rating-explainer)(?:/.*)?$",
+            "headers": {
+                "X-Robots-Tag": "noindex, follow"
+            },
+            "continue": true
         },
         {
             "src": "^/campaign(?:/.*)?$",

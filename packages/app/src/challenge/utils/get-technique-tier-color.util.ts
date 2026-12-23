@@ -5,6 +5,8 @@ import type { ThemeInterface } from '@suuudokuuu/ui/theme';
 type TierColorSurface = 'default' | 'inverted';
 type TierColorResolver = (theme: Pick<ThemeInterface, 'colors'>) => string;
 
+const InvertedAdvancedTierColor = 'rgb(128, 138, 255)';
+
 const tierColorResolvers: Record<TierColorSurface, Record<ChallengeTechniqueTierEnum, TierColorResolver>> = {
     default: {
         [ChallengeTechniqueTierEnum.Guess]: theme => theme.colors.danger,
@@ -14,7 +16,7 @@ const tierColorResolvers: Record<TierColorSurface, Record<ChallengeTechniqueTier
     },
     inverted: {
         [ChallengeTechniqueTierEnum.Guess]: theme => theme.colors.danger,
-        [ChallengeTechniqueTierEnum.Advanced]: theme => theme.colors.accent,
+        [ChallengeTechniqueTierEnum.Advanced]: () => InvertedAdvancedTierColor,
         [ChallengeTechniqueTierEnum.Clever]: theme => theme.colors.inkText,
         [ChallengeTechniqueTierEnum.Basic]: theme => theme.colors.overlayDark
     }

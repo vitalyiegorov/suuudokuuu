@@ -15,7 +15,7 @@ export const DailyRecentSolveRowStyles = StyleSheet.create(theme => ({
         fontSize: 15.5,
         fontWeight: '600',
         lineHeight: 19,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     details: {
         flex: 1,
@@ -30,7 +30,7 @@ export const DailyRecentSolveRowStyles = StyleSheet.create(theme => ({
         fontSize: 12.5,
         fontWeight: '500',
         lineHeight: 15,
-        textAlign: 'left'
+        textAlign: 'start'
     },
     divider: {
         end: 0,

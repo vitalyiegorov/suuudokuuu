@@ -1,5 +1,4 @@
-import { useLingui } from '@lingui/react';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { SE_RATING_CEILING } from '@suuudokuuu/rating';
 import { use } from 'react';
 import { View } from 'react-native';
@@ -11,6 +10,7 @@ import { getSeRatingBand } from '../../../history/utils/get-se-rating-band.util'
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { formatSeRatingValue } from '../../utils/format-se-rating-value.util';
 import { BlackText } from '../black-text/black-text';
+import { Header } from '../header/header';
 import { RatingBadge } from '../rating-badge/rating-badge';
 
 import { RatingExplainerSelectors } from './rating-explainer.selectors';
@@ -25,7 +25,7 @@ interface Props {
 }
 
 export const RatingExplainer = ({ rating, isCeiling, bestRating }: Props) => {
-    const { _ } = useLingui();
+    const { t } = useLingui();
     const { theme } = use(ThemeContext);
 
     const currentBand = getSeRatingBand(rating);
@@ -33,19 +33,18 @@ export const RatingExplainer = ({ rating, isCeiling, bestRating }: Props) => {
     const hasBestRating = isPositiveNumber(bestRating.rating);
     const seRatingCeilingText = formatSeRatingValue(SE_RATING_CEILING, false);
 
-    const titleStyles = [styles.title, { color: theme.colors.text.primary }];
     const sectionTitleStyles = [styles.sectionTitle, { color: theme.colors.text.primary }];
     const bodyTextStyles = [styles.bodyText, { color: theme.colors.text.hint }];
     const bandRowStyles = [styles.bandRow, { borderColor: theme.colors.surface.border }];
     const bandNameStyles = [styles.bandName, { color: theme.colors.text.primary }];
     const bandRangeStyles = [styles.bandRange, { color: theme.colors.text.hint }];
-    const currentBandNameStyles = [styles.bandName, { color: theme.colors.accent }];
+    const currentBandRowStyles = [styles.bandRow, { backgroundColor: theme.colors.ink, borderColor: theme.colors.ink }];
+    const currentBandNameStyles = [styles.bandName, { color: theme.colors.inkText }];
+    const currentBandRangeStyles = [styles.bandRange, { color: theme.colors.inkText }];
 
     return (
         <View style={styles.container} testID={RatingExplainerSelectors.Root}>
-            <BlackText style={titleStyles}>
-                <Trans>The SE difficulty scale</Trans>
-            </BlackText>
+            <Header style={styles.title} text={t`The SE difficulty scale`} />
 
             <BlackText style={bodyTextStyles}>
                 <Trans>
@@ -57,7 +56,7 @@ export const RatingExplainer = ({ rating, isCeiling, bestRating }: Props) => {
             {hasCurrentRating && (
                 <View style={styles.currentRatingRow}>
                     <RatingBadge isCeiling={isCeiling} rating={rating} />
-                    {isDefined(currentBand) && <BlackText style={bandNameStyles}>{_(currentBand.nameMessage)}</BlackText>}
+                    {isDefined(currentBand) && <BlackText style={bandNameStyles}>{t(currentBand.nameMessage)}</BlackText>}
                 </View>
             )}
 
@@ -77,25 +76,27 @@ export const RatingExplainer = ({ rating, isCeiling, bestRating }: Props) => {
             <View style={styles.bandList}>
                 {seRatingBands.map(band => {
                     const isCurrentBand = currentBand?.id === band.id;
-                    const rowStyles = [bandRowStyles, isCurrentBand && { borderColor: theme.colors.accent }];
+                    const rowStyles = isCurrentBand ? currentBandRowStyles : bandRowStyles;
                     const nameStyles = isCurrentBand ? currentBandNameStyles : bandNameStyles;
+                    const rangeStyles = isCurrentBand ? currentBandRangeStyles : bandRangeStyles;
 
                     return (
                         <View key={band.id} style={rowStyles}>
-                            <BlackText style={nameStyles}>{_(band.nameMessage)}</BlackText>
-                            <BlackText style={bandRangeStyles}>{band.label}</BlackText>
+                            <BlackText style={nameStyles}>{t(band.nameMessage)}</BlackText>
+                            <BlackText style={rangeStyles}>{band.label}</BlackText>
                         </View>
                     );
                 })}
             </View>
 
-            <BlackText style={sectionTitleStyles}>
-                <Trans>Your hardest solve</Trans>
-            </BlackText>
+            <View style={styles.hardestSolveRow}>
+                <BlackText style={sectionTitleStyles}>
+                    <Trans>Your hardest solve</Trans>
+                </BlackText>
+                {hasBestRating && <RatingBadge isCeiling={bestRating.isRatingCeiling} rating={bestRating.rating} />}
+            </View>
 
-            {hasBestRating ? (
-                <RatingBadge isCeiling={bestRating.isRatingCeiling} rating={bestRating.rating} />
-            ) : (
+            {!hasBestRating && (
                 <BlackText style={bodyTextStyles}>
                     <Trans>You have not finished a rated puzzle yet.</Trans>
                 </BlackText>

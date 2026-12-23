@@ -12,7 +12,7 @@ export default function ScoringPage() {
     return (
         <Page edges={PageHorizontalSafeAreaEdges}>
             <PageHead isNoIndex />
-            <PageHeader title={t`How Scoring Works`} />
+            <PageHeader title={t`How scoring works`} />
 
             <ScoringScreen />
         </Page>

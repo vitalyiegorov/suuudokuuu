@@ -1,7 +1,9 @@
 import { useLingui } from '@lingui/react/macro';
-import { AppButton, AppSettingsSection, resolveUnistyleForAnimated } from '@suuudokuuu/ui';
+import { AppButton, AppSettingsSection } from '@suuudokuuu/ui';
+import { ContentWidthConstant } from '@suuudokuuu/ui/theme';
 import { router } from 'expo-router';
 import { use } from 'react';
+import { useWindowDimensions } from 'react-native';
 
 import { isNotEmptyArray } from '@rnw-community/shared';
 
@@ -21,6 +23,7 @@ import { ThemesScreenStyles as styles } from './themes-screen.styles';
 
 export const ThemesScreen = () => {
     const { t } = useLingui();
+    const { width } = useWindowDimensions();
     const { changeTheme } = use(ThemeContext);
     const activeThemeId = useSettings().theme;
     const customThemes = useCustomThemes();
@@ -31,17 +34,16 @@ export const ThemesScreen = () => {
         router.push({ pathname: '/settings/themes/editor', params: { sourceThemeId: activeThemeId } });
     };
 
-    const footer = (
-        <StickyFooterBand contentStyle={styles.footer}>
-            <AppButton onPress={handleCreate} size="large" testID={ThemesScreenSelectors.CreateButton} text={t`Create theme`} />
-        </StickyFooterBand>
+    const isFooterInline = width > ContentWidthConstant.standard;
+    const createButton = (
+        <AppButton onPress={handleCreate} size="large" testID={ThemesScreenSelectors.CreateButton} text={t`Create theme`} />
     );
+    const footer = isFooterInline ? null : <StickyFooterBand contentStyle={styles.footer}>{createButton}</StickyFooterBand>;
 
     return (
         <CollapsibleChromePage
-            contentContainerStyle={resolveUnistyleForAnimated(styles.scrollContent)}
+            contentContainerStyle={styles.scrollContent}
             footer={footer}
-            style={resolveUnistyleForAnimated(styles.scrollView)}
             testID={ThemesScreenSelectors.Root}
             title={t`Theme`}
         >
@@ -87,6 +89,8 @@ export const ThemesScreen = () => {
                     })}
                 </AppSettingsSection>
             )}
+
+            {isFooterInline ? createButton : null}
         </CollapsibleChromePage>
     );
 };

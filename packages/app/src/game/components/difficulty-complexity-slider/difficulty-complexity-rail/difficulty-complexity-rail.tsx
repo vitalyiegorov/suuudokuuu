@@ -1,23 +1,21 @@
 import { useLingui } from '@lingui/react/macro';
 import { DifficultyEnum } from '@suuudokuuu/generator';
-import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
 import { ImpactFeedbackStyle } from 'expo-haptics';
-import { use } from 'react';
+import { useRef } from 'react';
 import { View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
-import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { useVibration } from '../../../../@generic/hooks/use-vibration.hook';
 import { getDifficultyMessage } from '../../../../@generic/utils/get-difficulty-message.util';
-import { ThemeContext } from '../../../../theme/context/theme.context';
+import { i18nIsRightToLeftLocale } from '../../../../@generic/utils/i18n-is-right-to-left-locale.util';
 import {
     DifficultyComplexitySliderBottomLabelDifficulties,
     DifficultyComplexitySliderDifficulties,
     DifficultyComplexitySliderMaxIndex,
-    DifficultyComplexitySliderThumbRadius,
     DifficultyComplexitySliderTopLabelDifficulties
 } from '../constant/difficulty-complexity-slider.constant';
 import { DifficultyComplexityRailLabelRow } from '../difficulty-complexity-rail-label-row/difficulty-complexity-rail-label-row';
+import { DifficultyComplexityRailTrack } from '../difficulty-complexity-rail-track/difficulty-complexity-rail-track';
 import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles';
 
 import { useDifficultyComplexityRailGesture } from './hooks/use-difficulty-complexity-rail-gesture.hook';
@@ -33,47 +31,37 @@ interface Props {
 
 export const DifficultyComplexityRail = (props: Props) => {
     const { difficulty, onChange, selectedDifficulty, selectedIndex } = props;
-    const { t } = useLingui();
-    const { theme } = use(ThemeContext);
+    const { i18n, t } = useLingui();
     const [, hapticImpact] = useVibration();
+    const requestedDifficultyRef = useRef(difficulty);
     const optionCount = DifficultyComplexitySliderDifficulties.length;
+    const isRightToLeft = i18nIsRightToLeftLocale(i18n.locale);
     const difficultyStopFraction = (selectedIndex + 0.5) / optionCount;
 
     const setSelectedDifficulty = (newDifficulty: DifficultyEnum) => {
-        if (newDifficulty !== difficulty) {
+        if (newDifficulty !== requestedDifficultyRef.current) {
             hapticImpact(ImpactFeedbackStyle.Light);
+        }
+
+        if (newDifficulty !== requestedDifficultyRef.current || newDifficulty !== difficulty) {
+            requestedDifficultyRef.current = newDifficulty;
             onChange(newDifficulty);
         }
     };
 
     const commitDifficultyIndex = (newDifficultyIndex: number) => {
-        const newDifficulty = DifficultyComplexitySliderDifficulties[newDifficultyIndex] ?? selectedDifficulty;
-
-        setSelectedDifficulty(newDifficulty);
+        setSelectedDifficulty(DifficultyComplexitySliderDifficulties[newDifficultyIndex] ?? selectedDifficulty);
     };
 
     const { difficultyProgressValue, handleRailLayout, railGesture, railWidth } = useDifficultyComplexityRailGesture({
         difficultyStopFraction,
+        isRightToLeft,
         maxDifficultyIndex: DifficultyComplexitySliderMaxIndex,
         onCommitDifficultyIndex: commitDifficultyIndex,
         optionCount
     });
 
-    const sliderTrackStyles = [styles.sliderTrack, { backgroundColor: theme.colors.text.primary }];
-    const sliderFillStyles = [resolveUnistyleForAnimated(styles.sliderFill), { backgroundColor: theme.colors.text.primary }];
-    const sliderThumbStyles = [
-        resolveUnistyleForAnimated(styles.sliderThumb),
-        { backgroundColor: theme.colors.text.primary, borderColor: theme.colors.background }
-    ];
-    const sliderFillAnimatedStyles = useAnimatedStyle(() => ({ width: difficultyProgressValue.value * railWidth }));
-    const sliderFillWithAnimatedStyles = [sliderFillStyles, sliderFillAnimatedStyles];
-    const sliderThumbAnimatedStyles = useAnimatedStyle(() => ({
-        opacity: railWidth > 0 ? 1 : 0,
-        transform: [{ translateX: difficultyProgressValue.value * railWidth - DifficultyComplexitySliderThumbRadius }]
-    }));
-    const sliderThumbWithAnimatedStyles = [sliderThumbStyles, sliderThumbAnimatedStyles];
     const currentDifficultyLabel = t(getDifficultyMessage(selectedDifficulty));
-    const railAccessibilityLabel = t`Difficulty`;
     const railAccessibilityValue = { max: DifficultyComplexitySliderMaxIndex, min: 0, now: selectedIndex, text: currentDifficultyLabel };
     const railAccessibilityActions = [{ name: 'increment' }, { name: 'decrement' }];
 
@@ -98,7 +86,7 @@ export const DifficultyComplexityRail = (props: Props) => {
             <GestureDetector gesture={railGesture}>
                 <View
                     accessibilityActions={railAccessibilityActions}
-                    accessibilityLabel={railAccessibilityLabel}
+                    accessibilityLabel={t`Difficulty`}
                     accessibilityRole="adjustable"
                     accessibilityValue={railAccessibilityValue}
                     aria-valuemax={DifficultyComplexitySliderMaxIndex}
@@ -110,9 +98,11 @@ export const DifficultyComplexityRail = (props: Props) => {
                     onLayout={handleRailLayout}
                     style={styles.sliderRail}
                 >
-                    <View style={sliderTrackStyles} />
-                    <Animated.View style={sliderFillWithAnimatedStyles} />
-                    <Animated.View style={sliderThumbWithAnimatedStyles} />
+                    <DifficultyComplexityRailTrack
+                        difficultyProgressValue={difficultyProgressValue}
+                        isRightToLeft={isRightToLeft}
+                        railWidth={railWidth}
+                    />
                 </View>
             </GestureDetector>
 

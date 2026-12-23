@@ -1,6 +1,6 @@
 import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
 import { use } from 'react';
-import { Pressable, Text } from 'react-native';
+import { Platform, Pressable, Text } from 'react-native';
 
 import { cs } from '@rnw-community/shared';
 
@@ -21,6 +21,8 @@ interface Props {
     readonly testID?: string;
 }
 
+const RovingTabIndexProps = Platform.OS === 'web' ? { tabIndex: -1 as const } : {};
+
 export const FloatingTabBarItem = (props: Props) => {
     const { accessibilityLabel, children, isFocused, label, onPress, testID } = props;
 
@@ -39,6 +41,7 @@ export const FloatingTabBarItem = (props: Props) => {
             onPress={onPress}
             style={segmentStyles}
             testID={testID}
+            {...(!isFocused && RovingTabIndexProps)}
         >
             {children}
             <Text

@@ -9,6 +9,7 @@ import { Text, View } from 'react-native';
 import { AppLinkButton } from '../../../@generic/components/app-link-button/app-link-button';
 import { ChromeScrollPage } from '../../../@generic/components/chrome-scroll-page/chrome-scroll-page';
 import { GlassIconButton } from '../../../@generic/components/glass-icon-button/glass-icon-button';
+import { Header } from '../../../@generic/components/header/header';
 import { ScreenActionBar } from '../../../@generic/components/screen-action-bar/screen-action-bar';
 import { HomeHrefConstant } from '../../../@generic/constants/home-href.constant';
 import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook';
@@ -53,7 +54,6 @@ export const ChallengeAcceptScreen = ({ opponentTotalTime, challengeState, isLoa
     const arsenalTagText = t({ message: plural(arsenalCardCount, { one: '# technique', other: '# techniques' }) });
 
     const medallionStyle = [styles.medallion, { backgroundColor: theme.colors.ink }];
-    const titleStyle = [styles.title, { color: theme.colors.text.primary }];
     const arsenalLabelStyle = [styles.arsenalLabel, { color: theme.colors.text.hint }];
     const arsenalTagStyle = [styles.arsenalTag, { color: theme.colors.text.hint }];
 
@@ -63,7 +63,7 @@ export const ChallengeAcceptScreen = ({ opponentTotalTime, challengeState, isLoa
             href={HomeHrefConstant}
             testID={ChallengeAcceptScreenSelectors.MaybeLaterButton}
         >
-            <LucideX color={theme.colors.inkText} />
+            <LucideX color={theme.colors.surface.raisedText} />
         </GlassIconButton>
     );
 
@@ -85,9 +85,7 @@ export const ChallengeAcceptScreen = ({ opponentTotalTime, challengeState, isLoa
                     <LucideSwords color={theme.colors.inkText} size={MEDALLION_ICON_SIZE} strokeWidth={1.9} />
                 </View>
 
-                <Text maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={titleStyle}>
-                    {t`Accept challenge?`}
-                </Text>
+                <Header maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={styles.title} text={t`Accept challenge?`} />
 
                 <ChallengeRivalChip chipText={chipText} />
 

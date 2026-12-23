@@ -12,7 +12,7 @@ test('24 store intent landing', async ({ suuudokuuu }) => {
         await core.expectId(ctx, 'HomeScreenIntentSpotlightSelectors.Setup');
         await core.expectText(ctx, 'Nightmare');
         await core.scrollToId(ctx, 'HomeScreenSelectors.StartButton');
-        await core.expectIdText(ctx, 'HomeScreenSelectors.StartButton', /Nightmare • Standard/iu);
+        await core.expectIdText(ctx, 'HomeScreenSelectors.StartButton', /Nightmare · Standard/iu);
         await core.scrollDown(ctx);
     });
 

@@ -6,7 +6,7 @@ import { useWindowDimensions } from 'react-native';
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
 import { BlackText } from '../../../../@generic/components/black-text/black-text';
-import { ImportCompactFrameHeightConstant } from '../constants/import-compact-frame-height.constant';
+import { ShortScreenHeightConstant } from '../../../../@generic/constants/short-screen-height.constant';
 import { ImportScreenSelectors } from '../import-screen.selectors';
 
 import { ImportReviewGuidanceStyles as styles } from './import-review-guidance.styles';
@@ -35,7 +35,7 @@ export const ImportReviewGuidance = ({ clueString, entryString, lead, assessment
             ? t({ message: plural(droppedCount, { one: 'Play clears # wrong digit in red', other: 'Play clears # wrong digits in red' }) })
             : null;
     const entriesText = isCompleted ? t`Play starts from the printed clues` : (droppedText ?? keptText);
-    const lineCount = height < ImportCompactFrameHeightConstant ? 1 : 2;
+    const lineCount = height < ShortScreenHeightConstant ? 1 : 2;
     const guidance = [lead, entriesText].filter(isNotEmptyString).join(' · ');
 
     return guidance.length > 0 ? (

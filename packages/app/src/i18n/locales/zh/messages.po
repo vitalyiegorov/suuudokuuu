@@ -13,7 +13,6 @@ msgstr ""
 
 #. placeholder {0}: 0
 #. placeholder {0}: 3
-#. placeholder {0}: 99
 #: src/scoring/components/scoring.screen.tsx
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, one {# 个错误} other {# 个错误}}"
@@ -62,6 +61,10 @@ msgstr "{count, plural, =2 {第 {row} 行有两个 {digit}} other {第 {row} 行
 #: src/daily/components/daily-week-day/daily-week-day.tsx
 msgid "{dateText}, {stateText}"
 msgstr "{dateText}，{stateText}"
+
+#: src/screens/components/history-games-screen/history-games.screen.tsx
+msgid "{difficultyLabel} games"
+msgstr "{difficultyLabel}对局"
 
 #: src/game/utils/game-get-subset-narration.util.ts
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
@@ -381,7 +384,7 @@ msgid "Bands"
 msgstr "区间"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Base Score"
+msgid "Base score"
 msgstr "基础分"
 
 #: src/scoring/components/scoring.screen.tsx
@@ -427,6 +430,10 @@ msgstr "棋盘颜色和界面外观"
 msgid "Board states told apart by lightness and outlines, not hue"
 msgstr "棋盘状态通过明暗和轮廓区分，而非色相"
 
+#: src/scoring/components/scoring.screen.tsx
+msgid "Box (3×3 cells)"
+msgstr "宫（3×3 格）"
+
 #: src/game/utils/game-get-step-narration.util.ts
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "宫 {regionNumber} 只剩一个空格，{value} 应填在那里。"
@@ -458,10 +465,6 @@ msgstr "构建于："
 #: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
 msgid "Calm play"
 msgstr "平静游戏"
-
-#: src/challenge/components/challenge-accept-time-block/challenge-accept-time-block.tsx
-msgid "Can you beat them?"
-msgstr "你能超过他们吗？"
 
 #: src/game/hooks/use-confirm-run-replacement.hook.ts
 #: src/game/hooks/use-share-game.hook.ts
@@ -503,7 +506,7 @@ msgid "Challenge"
 msgstr "挑战"
 
 #: src/screens/components/challenge-won-screen/challenge-won.screen.tsx
-msgid "Challenge Back"
+msgid "Challenge back"
 msgstr "回敬挑战"
 
 #: src/challenge/components/challenge-result-screen/challenge-result-screen.tsx
@@ -621,7 +624,7 @@ msgid "Commit {commitShortSha}"
 msgstr "提交 {commitShortSha}"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Complete rows, columns, and blocks for huge bonuses"
+msgid "Complete rows, columns, and boxes for huge bonuses"
 msgstr "完成行、列和宫可获得高额奖励"
 
 #: src/screens/components/winner-screen/winner.screen.tsx
@@ -637,7 +640,7 @@ msgid "Completion animations"
 msgstr "完成动画"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Completion Bonuses"
+msgid "Completion bonuses"
 msgstr "完成奖励"
 
 #: src/screens/components/daily-screen/daily.screen.tsx
@@ -688,11 +691,11 @@ msgstr "d"
 
 #: src/@generic/components/floating-tab-layout/floating-tab-layout.tsx
 #: src/@generic/components/native-tab-layout/native-tab-layout.tsx
+#: src/screens/components/daily-screen/daily.screen.tsx
 msgid "Daily"
 msgstr "每日"
 
 #: src/daily/components/daily-streak-summary/daily-streak-summary.tsx
-#: src/screens/components/daily-screen/daily.screen.tsx
 msgid "Daily challenge"
 msgstr "每日挑战"
 
@@ -951,7 +954,6 @@ msgid "Game settings"
 msgstr "游戏设置"
 
 #: src/app/history/[difficulty]/index.tsx
-#: src/screens/components/history-games-screen/history-games.screen.tsx
 msgid "Games"
 msgstr "对局"
 
@@ -979,10 +981,6 @@ msgstr "题目"
 #: src/settings/hooks/use-settings-option-labels.hook.ts
 msgid "Gold"
 msgstr "金色"
-
-#: src/scoring/components/scoring.screen.tsx
-msgid "Group(3x3 cells)"
-msgstr "宫（3x3 格）"
 
 #: src/settings/hooks/use-theme-token-labels.hook.ts
 msgid "Grouped surface"
@@ -1102,7 +1100,7 @@ msgstr "棋盘和界面的动效幅度"
 
 #: src/app/scoring.tsx
 #: src/scoring/components/scoring.screen.tsx
-msgid "How Scoring Works"
+msgid "How scoring works"
 msgstr "计分规则"
 
 #: src/game/hooks/use-share-challenge/use-share-challenge.hook.ts
@@ -1124,10 +1122,6 @@ msgstr "如果 {path} → {cell} 必须是 {value}，但这已不可能。所以
 #: src/game/utils/game-get-step-narration.util.ts
 msgid "If {path} → {value} has no place left in the outlined cells. So {assumptionCell} is not {assumptionValue}."
 msgstr "如果 {path} → {value} 在加框的单元格中已无位置。所以 {assumptionCell} 不是 {assumptionValue}。"
-
-#: src/scoring/components/scoring.screen.tsx
-msgid "Immortal"
-msgstr "不朽"
 
 #: src/settings/component/settings-backup-section/settings-backup-section.tsx
 msgid "Import"
@@ -1268,10 +1262,6 @@ msgstr "即使系统减弱动态效果也保留全部动画"
 msgid "Keep selection after tapping outside the board"
 msgstr "点按棋盘外后仍保持选择"
 
-#: src/screens/components/home-screen/home-screen-best-run/home-screen-best-run.tsx
-msgid "Keep the streak"
-msgstr "保持连胜"
-
 #: src/screens/components/settings-screen/settings.screen.tsx
 #: src/settings/hooks/use-settings-option-sheet-config.hook.ts
 msgid "Language"
@@ -1289,10 +1279,6 @@ msgstr "更大的数字，更易阅读"
 msgid "Left-handed layout"
 msgstr "左手布局"
 
-#: src/history/components/replay-header/replay-header.tsx
-msgid "Level"
-msgstr "级别"
-
 #: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
 msgid "Light"
 msgstr "浅色"
@@ -1308,6 +1294,10 @@ msgstr "轻度热身"
 #: src/game/components/hint-chain-blocks/hint-chain-blocks.tsx
 msgid "Link {revealedLinkCount} of {linkCount}"
 msgstr "第 {revealedLinkCount} 环，共 {linkCount} 环"
+
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.web.ts
+msgid "Link copied"
+msgstr "链接已复制"
 
 #: src/screens/components/beta-screen/components/beta-loading-status/beta-loading-status.tsx
 msgid "Loading development build"
@@ -1356,7 +1346,7 @@ msgid "Match the reduce motion setting of your device"
 msgstr "跟随设备的“减弱动态效果”设置"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Max Mistakes bonus"
+msgid "Max mistakes bonus"
 msgstr "允许错误奖励"
 
 #: src/settings/hooks/use-settings-option-descriptions.hook.ts
@@ -1381,7 +1371,7 @@ msgid "minimum {minimumHintPenalty} points"
 msgstr "至少 {minimumHintPenalty} 分"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Minimum Score"
+msgid "Minimum score"
 msgstr "最低分"
 
 #: src/@generic/components/completed-game-result-details/completed-game-result-details.tsx
@@ -1460,6 +1450,10 @@ msgstr "报纸、书本或屏幕"
 msgid "Next"
 msgstr "下一步"
 
+#: src/history/components/replay-controls/replay-step-navigation/replay-step-navigation.tsx
+msgid "Next move"
+msgstr "下一步"
+
 #: src/@generic/utils/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Nightmare"
@@ -1472,10 +1466,6 @@ msgstr "已选择噩梦。查看每道谜题的 SE 评级；地狱和无限难�
 #: src/@generic/constants/technique-labels.constant.ts
 msgid "Nishio Forcing Chain"
 msgstr "Nishio 强制链"
-
-#: src/scoring/components/scoring.screen.tsx
-msgid "no bonus"
-msgstr "无奖励"
 
 #: src/screens/components/beta-screen/components/beta-empty-status/beta-empty-status.tsx
 msgid "No complete development build has been published yet. Please check again later."
@@ -1493,6 +1483,7 @@ msgstr "单元格之间不添加额外间距"
 msgid "No games yet"
 msgstr "还没有游戏"
 
+#: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "No limit"
 msgstr "无限制"
@@ -1743,6 +1734,10 @@ msgstr "练习更高难度的逻辑"
 msgid "Presets"
 msgstr "预设"
 
+#: src/history/components/replay-controls/replay-step-navigation/replay-step-navigation.tsx
+msgid "Previous move"
+msgstr "上一步"
+
 #: src/settings/hooks/use-theme-token-labels.hook.ts
 msgid "Primary text"
 msgstr "主要文字"
@@ -1822,6 +1817,7 @@ msgid "Region Forcing Chain"
 msgstr "区域强制链"
 
 #: src/@generic/utils/get-mistakes-type-text.util.ts
+#: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Relaxed"
 msgstr "轻松"
@@ -2138,8 +2134,12 @@ msgid "Solved today"
 msgstr "今日已解出"
 
 #: src/daily/components/daily-today-result/daily-today-result.tsx
-msgid "Solved today • {difficultyLabel}"
-msgstr "今天已完成 • {difficultyLabel}"
+msgid "Solved today · {difficultyLabel}"
+msgstr "今天已完成 · {difficultyLabel}"
+
+#: src/screens/components/winner-screen/winner.screen.tsx
+msgid "Solved with hints"
+msgstr "借助提示完成"
 
 #: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
 msgid "Some color combinations are hard to read. Save anyway?"
@@ -2441,7 +2441,7 @@ msgid "Tiny"
 msgstr "极小"
 
 #: src/scoring/components/scoring.screen.tsx
-msgid "Tips for High Scores"
+msgid "Tips for high scores"
 msgstr "高分技巧"
 
 #: src/game/utils/game-get-step-narration.util.ts

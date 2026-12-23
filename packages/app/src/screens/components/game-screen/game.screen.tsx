@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react/macro';
 import { useAppLayout } from '@suuudokuuu/ui';
 import { ImpactFeedbackStyle } from 'expo-haptics';
 import { useRouter } from 'expo-router';
-import { use, useEffect, useRef, useState } from 'react';
+import { use, useRef, useState } from 'react';
 import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 
 import { emptyFn, isDefined, isNotEmptyString, isPositiveNumber } from '@rnw-community/shared';
@@ -18,7 +18,6 @@ import { Field, FieldRef } from '../../../game/components/field/field';
 import { GameTimerController } from '../../../game/components/game-timer-controller/game-timer-controller';
 import { HintPanel } from '../../../game/components/hint-panel/hint-panel';
 import { GameToolsSlotReservedHeightConstant } from '../../../game/constant/board-cell-size.constant';
-import { HiddenFromAccessibilityPropsConstant } from '../../../game/constant/hidden-from-accessibility-props.constant';
 import { GameContext } from '../../../game/context/game.context';
 import { useBoardGeometry } from '../../../game/hooks/use-board-geometry.hook';
 import { useKeyboardControls } from '../../../game/hooks/use-keyboard-controls/use-keyboard-controls.hook';
@@ -30,7 +29,6 @@ import { gameToggleCellCandidate } from '../../../game/utils/game-toggle-cell-ca
 import { runCurrentRunCommand } from '../../../game/utils/run-current-run-command.util';
 import { useSettings } from '../../../settings/query/use-settings.query';
 import { ThemeContext } from '../../../theme/context/theme.context';
-import { gameScreenSetSharingAvailable } from '../../utils/game-screen-set-sharing-available.util';
 
 import { GameActions } from './game-actions/game-actions';
 import { GameInputTools } from './game-input-tools/game-input-tools';
@@ -57,9 +55,11 @@ export const GameScreen = () => {
     const [, hapticImpact] = useVibration();
 
     const { sizeClass } = useAppLayout();
-    const { fontScale, width } = useWindowDimensions();
+    const { fontScale, height, width } = useWindowDimensions();
     const isWideLayout = sizeClass === 'wide';
-    const reservedBoardHeight = isWideLayout ? 0 : GameToolsSlotReservedHeightConstant + gameGetControlsSlackHeight(fontScale, width);
+    const reservedBoardHeight = isWideLayout
+        ? 0
+        : GameToolsSlotReservedHeightConstant + gameGetControlsSlackHeight(fontScale, width, height);
     const { cellSize: boardCellSize, cellMargin: boardCellMargin, boardSize, onBoardAreaLayout } = useBoardGeometry(reservedBoardHeight);
     const { challengeState, isChallengeRun, maxMistakes, mistakes, score } = useCurrentRun();
     const { hasTimer, isLeftHanded, keepActiveCell } = useSettings();
@@ -69,14 +69,11 @@ export const GameScreen = () => {
     const availableValuesRefs = useRef<Record<number, AvailableValuesItemRef | null>>({});
     const fieldRef = useRef<FieldRef>(null);
 
-    const [hasSharing, setHasSharing] = useState(false);
     const [controlsTop, setControlsTop] = useState(0);
     const [gameRowHeight, setGameRowHeight] = useState(0);
 
     const { selectedCell } = snapshot;
     const maxMistakesReached = mistakes >= maxMistakes;
-
-    useEffect(() => void gameScreenSetSharingAvailable(setHasSharing), []);
 
     const handleShare = useShareGame();
     const handleOpenSettings = () => {
@@ -106,8 +103,9 @@ export const GameScreen = () => {
     };
 
     const handlePause = () => {
-        void runCurrentRunCommand(currentRunService => currentRunService.pause()).catch(emptyFn);
-        router.replace('/pause');
+        const openPauseScreen = () => void router.replace('/pause');
+
+        void runCurrentRunCommand(currentRunService => currentRunService.pause()).then(openPauseScreen, openPauseScreen);
     };
 
     const handleSelectValue = (value: number) => {
@@ -145,8 +143,6 @@ export const GameScreen = () => {
 
     const hideAutoCandidates = maxMistakes === 0;
     const gameActionsIconColor = theme.colors.surface.raisedText;
-    const isHintActive = isDefined(snapshot.stepScript);
-    const wideActionsPointerEvents = isHintActive ? 'none' : 'auto';
     const hintPanelAvailableHeight = isWideLayout ? boardSize : gameRowHeight;
     const hintPanel = isPositiveNumber(controlsTop) ? (
         <HintPanel availableHeight={hintPanelAvailableHeight} controlsTop={controlsTop} />
@@ -166,12 +162,12 @@ export const GameScreen = () => {
             score={score}
         />
     );
-    const shareAction = { ...(hasSharing && !isChallengeRun && { onShare: handleShare }) };
+    const shareAction = { ...(!isChallengeRun && { onShare: handleShare }) };
     const pauseAction = { ...(!isChallengeRun && { onPause: handlePause }) };
-    const gameActions = (
-        <GameActions actionIconColor={gameActionsIconColor} onExit={handleExit} onOpenSettings={handleOpenSettings} {...shareAction} />
+    const compactGameActions = (
+        <GameActions actionIconColor={gameActionsIconColor} onExit={handleExit} onOpenSettings={handleOpenSettings} {...pauseAction} />
     );
-    const gameActionsWithPause = (
+    const wideGameActions = (
         <GameActions
             actionIconColor={gameActionsIconColor}
             onExit={handleExit}
@@ -200,7 +196,7 @@ export const GameScreen = () => {
             {isWideLayout ? null : (
                 <View style={styles.topBar}>
                     {statusBlock}
-                    {gameActions}
+                    {compactGameActions}
                 </View>
             )}
 
@@ -236,15 +232,7 @@ export const GameScreen = () => {
                         {isWideLayout ? <GameInputTools hideAutoCandidates={hideAutoCandidates} isLeftHanded={isLeftHanded} /> : null}
                     </View>
 
-                    {isWideLayout ? (
-                        <View
-                            pointerEvents={wideActionsPointerEvents}
-                            style={styles.wideActions(isHintActive)}
-                            {...(isHintActive && HiddenFromAccessibilityPropsConstant)}
-                        >
-                            {gameActionsWithPause}
-                        </View>
-                    ) : null}
+                    {isWideLayout ? wideGameActions : null}
 
                     {isWideLayout ? hintPanel : null}
                 </View>

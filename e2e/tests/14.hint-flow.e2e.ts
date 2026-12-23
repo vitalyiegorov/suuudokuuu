@@ -28,7 +28,7 @@ test('14 hint flow', async ({ suuudokuuu }) => {
         await core.tapId(ctx, 'HintButtonSelectors.Root');
         await core.expectId(ctx, 'HintPanelSelectors.Root');
         await core.expectIdText(ctx, 'HintStepNarrationSelectors.Technique', /^Pointing Pair$/iu);
-        await core.expectIdText(ctx, 'HintStepNarrationSelectors.TechniqueChain', /^Pointing Pair → Hidden Single$/iu);
+        await core.expectIdText(ctx, 'HintStepNarrationSelectors.TechniqueChain', /^→ Hidden Single$/iu);
         await core.expectId(ctx, 'HintStepNarrationSelectors.Narration');
         await expectProgress(ctx, 1);
     });

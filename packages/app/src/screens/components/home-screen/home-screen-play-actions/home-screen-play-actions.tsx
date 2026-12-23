@@ -1,7 +1,7 @@
 import { Trans } from '@lingui/react/macro';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { Link } from 'expo-router';
-import { type ReactNode, use } from 'react';
+import { use } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { BlackText } from '../../../../@generic/components/black-text/black-text';
@@ -11,37 +11,37 @@ import { HomeScreenSelectors } from '../home-screen.selectors';
 import { HomeScreenStyles as styles } from '../home-screen.styles';
 
 interface Props {
-    readonly children?: ReactNode;
     readonly difficulty: DifficultyEnum;
     readonly isLoading: boolean;
     readonly onStart: () => void;
     readonly startButtonSubtitle: string;
     readonly startButtonText: string;
+    readonly startButtonVariant: 'ghost' | 'primary';
 }
 
-export const HomeScreenPlayActions = ({ children, difficulty, isLoading, onStart, startButtonSubtitle, startButtonText }: Props) => {
+export const HomeScreenPlayActions = (props: Props) => {
+    const { difficulty, isLoading, onStart, startButtonSubtitle, startButtonText, startButtonVariant } = props;
     const { theme } = use(ThemeContext);
     const isHellSelected = difficulty === DifficultyEnum.Hell;
     const isInfinitySelected = difficulty === DifficultyEnum.Infinity;
     const isSpecialTierSelected = isHellSelected || isInfinitySelected;
     const specialButtonVariant = isHellSelected ? 'dangerFilled' : 'boardSelected';
-    const startButtonVariant = isSpecialTierSelected ? specialButtonVariant : null;
+    const variant = isSpecialTierSelected ? specialButtonVariant : startButtonVariant;
+    const plainButtonTextColor = startButtonVariant === 'primary' ? theme.colors.inkText : theme.colors.text.primary;
     const specialButtonTextColor = isHellSelected ? theme.colors.dangerText : theme.colors.board.selectedText;
-    const startButtonTextColor = isSpecialTierSelected ? specialButtonTextColor : theme.colors.inkText;
+    const startButtonTextColor = isSpecialTierSelected ? specialButtonTextColor : plainButtonTextColor;
     const startButtonTitleStyles = [styles.startButtonTitle, { color: startButtonTextColor }];
     const startButtonSubtitleStyles = [styles.startButtonSubtitle, { color: startButtonTextColor }];
     const importLinkTextStyles = [styles.importLinkText, { color: theme.colors.text.hint }];
 
     return (
         <View style={styles.playActions}>
-            {children}
-
             <HomeScreenStartButton
-                emberVariant={startButtonVariant}
                 isLoading={isLoading}
                 onPress={onStart}
                 style={styles.primaryButton}
                 testID={HomeScreenSelectors.StartButton}
+                variant={variant}
             >
                 <View style={styles.startButtonContent}>
                     <BlackText style={startButtonTitleStyles}>{startButtonText}</BlackText>

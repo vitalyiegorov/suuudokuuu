@@ -39,6 +39,7 @@ export const useFieldCellState = (cell: CellInterface) => {
         isHighlighted: sudoku.isCellHighlighted(cell, selectedCell) && !isHintActive,
         isHintCell: stepState.patternCellKeys.has(cellKey) || stepState.regionCellKeys.has(cellKey),
         isTargetCell: stepState.targetCellKey === cellKey,
+        patternCandidates: stepState.patternCellKeys.has(cellKey) ? stepState.patternValues : [],
         isWrong: sudoku.isCellWrong(cell, selectedCell),
         shouldShowCandidates: isEmpty && candidates.length > 0 && !isDefined(hintValue)
     };

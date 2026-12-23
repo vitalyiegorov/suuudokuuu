@@ -6,6 +6,8 @@ import * as AsyncResult from 'effect/reactivity/AsyncResult';
 
 import { databaseQueryAtom } from '../../@generic/utils/database-query-atom.util';
 
+import { useCurrentRun } from './use-current-run.query';
+
 const elapsedTimeAtom = databaseQueryAtom(
     [ReactivityKeyEnum.RunClock],
     Effect.flatMap(CurrentRunRepository, currentRunRepository =>
@@ -13,4 +15,8 @@ const elapsedTimeAtom = databaseQueryAtom(
     )
 );
 
-export const useElapsedTime = () => AsyncResult.getOrElse(useAtomValue(elapsedTimeAtom), () => 0);
+export const useElapsedTime = () => {
+    const { elapsedTime } = useCurrentRun();
+
+    return AsyncResult.getOrElse(useAtomValue(elapsedTimeAtom), () => elapsedTime);
+};

@@ -13,42 +13,41 @@ const GameInputToolsWideSizeConstant = Math.floor((GamePanelWideRowWidthConstant
 const GameInputToolsMinRowWidthConstant =
     AppIconButtonSize * (GameInputToolsCountConstant - 1) + PanelControlPrimarySizeConstant + gameInputToolsGapsWidth;
 
-export const GameInputToolsStyles = StyleSheet.create((theme, rt) => {
-    const isWideLayout = appLayoutScreenIsWide(rt.screen);
-    const panelInnerWidth = rt.screen.width - GamePanelHorizontalPaddingConstant * 2;
-    const narrowRowWidth = Math.min(panelInnerWidth, Math.max(gameGetNumpadRowWidth(rt.screen.width), GameInputToolsMinRowWidthConstant));
-    const toolSize = isWideLayout ? GameInputToolsWideSizeConstant : AppIconButtonSize;
-    const primaryToolSize = isWideLayout ? GameInputToolsWideSizeConstant : PanelControlPrimarySizeConstant;
+const getNarrowRowWidth = (screenWidth: number): number =>
+    Math.min(
+        screenWidth - GamePanelHorizontalPaddingConstant * 2,
+        Math.max(gameGetNumpadRowWidth(screenWidth), GameInputToolsMinRowWidthConstant)
+    );
 
-    return {
-        inputControls: (isLeftHanded: boolean, areToolsHidden: boolean) => {
-            const narrowFlexDirection = isLeftHanded ? 'row-reverse' : 'row';
+export const GameInputToolsStyles = StyleSheet.create((theme, rt) => ({
+    inputControls: (isLeftHanded: boolean, areToolsHidden: boolean) => {
+        const isWideLayout = appLayoutScreenIsWide(rt.screen);
+        const narrowFlexDirection = isLeftHanded ? 'row-reverse' : 'row';
 
-            return {
-                alignItems: 'center',
-                alignSelf: 'center',
-                direction: 'ltr',
-                flexDirection: isWideLayout ? 'row' : narrowFlexDirection,
-                gap: theme.spacing.sm,
-                justifyContent: 'space-between',
-                opacity: areToolsHidden ? 0 : 1,
-                width: isWideLayout ? GamePanelWideRowWidthConstant : narrowRowWidth
-            };
-        },
-        utilityGroup: {
+        return {
             alignItems: 'center',
-            flexDirection: 'row',
-            gap: theme.spacing.sm
-        },
-        toolButton: {
-            borderRadius: PanelControlPillRadiusConstant,
-            height: toolSize,
-            width: toolSize
-        },
-        primaryToolButton: {
-            borderRadius: PanelControlPillRadiusConstant,
-            height: primaryToolSize,
-            width: primaryToolSize
-        }
-    };
-});
+            alignSelf: 'center',
+            direction: 'ltr',
+            flexDirection: isWideLayout ? 'row' : narrowFlexDirection,
+            gap: theme.spacing.sm,
+            justifyContent: 'space-between',
+            opacity: areToolsHidden ? 0 : 1,
+            width: isWideLayout ? GamePanelWideRowWidthConstant : getNarrowRowWidth(rt.screen.width)
+        };
+    },
+    utilityGroup: {
+        alignItems: 'center',
+        flexDirection: 'row',
+        gap: theme.spacing.sm
+    },
+    toolButton: {
+        borderRadius: PanelControlPillRadiusConstant,
+        height: appLayoutScreenIsWide(rt.screen) ? GameInputToolsWideSizeConstant : AppIconButtonSize,
+        width: appLayoutScreenIsWide(rt.screen) ? GameInputToolsWideSizeConstant : AppIconButtonSize
+    },
+    primaryToolButton: {
+        borderRadius: PanelControlPillRadiusConstant,
+        height: appLayoutScreenIsWide(rt.screen) ? GameInputToolsWideSizeConstant : PanelControlPrimarySizeConstant,
+        width: appLayoutScreenIsWide(rt.screen) ? GameInputToolsWideSizeConstant : PanelControlPrimarySizeConstant
+    }
+}));

@@ -43,12 +43,12 @@ test('expert link applies Nightmare and Standard, then dismisses without changin
     const spotlight = page.getByTestId(HomeScreenIntentSpotlightSelectors.ROOT);
     await expect(spotlight).toBeVisible();
     await expect(spotlight.getByText('Ready for a real challenge')).toBeVisible();
-    await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Nightmare • Standard');
+    await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Nightmare · Standard');
     await expect(page.getByTestId(HomeScreenSelectors.StartButton)).not.toContainText('Challenge');
     await page.getByTestId(HomeScreenIntentSpotlightSelectors.DISMISS).click();
     await expect(spotlight).not.toBeVisible();
     await expect(page).not.toHaveURL(/intent=/u);
-    await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Nightmare • Standard');
+    await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Nightmare · Standard');
 });
 
 test('quiet link disables challenge mode and persists Easy with Relaxed mistakes', async ({ page }) => {
@@ -57,10 +57,10 @@ test('quiet link disables challenge mode and persists Easy with Relaxed mistakes
     await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Challenge');
     await page.goto('/start/quiet');
     await expect(page.getByTestId(HomeScreenIntentSpotlightSelectors.ROOT)).toBeVisible();
-    await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Easy • Relaxed');
+    await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Easy · Relaxed');
     await expect(page.getByTestId(HomeScreenSelectors.StartButton)).not.toContainText('Challenge');
     await page.goto('/play');
-    await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Easy • Relaxed');
+    await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Easy · Relaxed');
     await expect(page.getByTestId(HomeScreenIntentSpotlightSelectors.ROOT)).not.toBeVisible();
 });
 
@@ -69,7 +69,7 @@ test('techniques link offers the rating explainer and finished-game replay guida
     const spotlight = page.getByTestId(HomeScreenIntentSpotlightSelectors.ROOT);
     await expect(spotlight).toBeVisible();
     await expect(spotlight).toContainText('Replay finished puzzles move by move from History');
-    await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Hard • Standard');
+    await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Hard · Standard');
     await page.getByTestId(HomeScreenIntentSpotlightSelectors.RATING_LINK).click();
     await expect(page).toHaveURL(/\/rating-explainer\//u);
     await expect(page.getByTestId(RatingExplainerSelectors.Root)).toBeVisible();
@@ -77,12 +77,12 @@ test('techniques link offers the rating explainer and finished-game replay guida
 
 test('unknown and repeated intent params leave the saved setup unchanged', async ({ page }) => {
     await page.goto('/start/quiet');
-    await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Easy • Relaxed');
+    await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Easy · Relaxed');
     await page.goto('/start/unknown');
-    await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Easy • Relaxed');
+    await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Easy · Relaxed');
     await expect(page.getByTestId(HomeScreenIntentSpotlightSelectors.ROOT)).not.toBeVisible();
     await page.goto('/play?intent=expert&intent=quiet');
-    await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Easy • Relaxed');
+    await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Easy · Relaxed');
     await expect(page.getByTestId(HomeScreenIntentSpotlightSelectors.ROOT)).not.toBeVisible();
 });
 

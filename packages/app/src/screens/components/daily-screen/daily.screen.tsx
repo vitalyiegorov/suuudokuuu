@@ -28,7 +28,7 @@ import { DailyScreenSelectors } from './daily-screen.selectors';
 import { DailyScreenStyles as styles } from './daily-screen.styles';
 
 const DailyScreenBottomScrollPadding = 12;
-const DailyScreenTopContentPadding = 12;
+const DailyScreenTopContentPadding = 26;
 const DailyScreenTopEdgeFadeProps = {
     height: DailyScreenTopContentPadding,
     scrollAnimation: AppScreenChromeTopFadeScrollAnimation
@@ -95,7 +95,7 @@ export const DailyScreen = () => {
                 style={resolveUnistyleForAnimated(styles.scrollView)}
             >
                 <View style={styles.titleRow}>
-                    <Header maxFontSizeMultiplier={1.2} numberOfLines={2} style={styles.title} text={t`Daily challenge`} />
+                    <Header maxFontSizeMultiplier={1.2} numberOfLines={1} style={styles.title} text={t`Daily`} />
 
                     <DailyStreakPill isTodaySolved={isCompleted} streak={streak} />
                 </View>

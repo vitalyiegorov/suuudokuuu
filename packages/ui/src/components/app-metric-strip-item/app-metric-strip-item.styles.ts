@@ -1,5 +1,7 @@
 import { StyleSheet } from 'react-native-unistyles';
 
+const labelGlyphOverflowPadding = 4;
+
 export const AppMetricStripItemStyles = StyleSheet.create(theme => ({
     item: {
         alignItems: 'center',
@@ -13,6 +15,8 @@ export const AppMetricStripItemStyles = StyleSheet.create(theme => ({
         fontWeight: '900',
         letterSpacing: 0.3,
         lineHeight: 11,
+        marginVertical: -labelGlyphOverflowPadding,
+        paddingVertical: labelGlyphOverflowPadding,
         textTransform: 'uppercase'
     },
     value: {

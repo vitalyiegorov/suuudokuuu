@@ -1,7 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Link } from 'expo-router';
 import { use } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text';
 import { UkraineFlagIcon } from '../../../@generic/components/ukraine-flag-icon/ukraine-flag-icon';
@@ -22,20 +22,6 @@ export const SettingsAppFooter = ({ version }: Props) => {
 
     const { appName } = getBrand();
     const versionLabel = t`${appName} · v${version}`;
-    const supportButtonStyle = StyleSheet.flatten([
-        styles.supportButton,
-        {
-            backgroundColor: theme.colors.surface.raised,
-            borderColor: theme.colors.surface.border
-        }
-    ]);
-    const actionStyle = StyleSheet.flatten([
-        styles.action,
-        {
-            backgroundColor: theme.colors.surface.subtle,
-            borderColor: theme.colors.surface.border
-        }
-    ]);
     const supportTextStyles = [styles.supportText, { color: theme.colors.surface.raisedText }];
     const actionTextStyles = [styles.actionText, { color: theme.colors.surface.subtleText }];
     const versionStyles = [styles.version, { color: theme.colors.text.hint }];
@@ -46,7 +32,7 @@ export const SettingsAppFooter = ({ version }: Props) => {
                 <Pressable
                     accessibilityLabel={t`Support Ukraine`}
                     accessibilityRole="link"
-                    style={supportButtonStyle}
+                    style={styles.supportButton}
                     testID={SettingsAppFooterSelectors.SupportUkraineLink}
                 >
                     <BlackText numberOfLines={1} style={supportTextStyles}>
@@ -62,7 +48,7 @@ export const SettingsAppFooter = ({ version }: Props) => {
                     href="https://github.com/vitalyiegorov/suuudokuuu/issues/new"
                     testID={SettingsAppFooterSelectors.ReportBugLink}
                 >
-                    <Pressable accessibilityRole="link" style={actionStyle} testID={SettingsAppFooterSelectors.ReportBugLink}>
+                    <Pressable accessibilityRole="link" style={styles.action} testID={SettingsAppFooterSelectors.ReportBugLink}>
                         <BlackText numberOfLines={1} style={actionTextStyles}>
                             <Trans>Report a bug</Trans>
                         </BlackText>
@@ -70,7 +56,7 @@ export const SettingsAppFooter = ({ version }: Props) => {
                 </Link>
 
                 <Link asChild href="/privacy-policy" testID={SettingsAppFooterSelectors.PrivacyPolicyLink}>
-                    <Pressable accessibilityRole="link" style={actionStyle} testID={SettingsAppFooterSelectors.PrivacyPolicyLink}>
+                    <Pressable accessibilityRole="link" style={styles.action} testID={SettingsAppFooterSelectors.PrivacyPolicyLink}>
                         <BlackText numberOfLines={1} style={actionTextStyles}>
                             <Trans>Privacy policy</Trans>
                         </BlackText>

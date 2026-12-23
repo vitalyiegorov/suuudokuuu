@@ -16,6 +16,9 @@
         "packages/field-dom": {
             "entry": ["src/index.ts!"]
         },
+        "packages/ui": {
+            "entry": ["src/**/*.web.{ts,tsx}!"]
+        },
         "packages/landing": {
             "entry": [
                 "src/app/**/{page,layout,template,default,error,not-found,global-not-found,loading,route,sitemap,robots,manifest,metadata}.{ts,tsx}!",

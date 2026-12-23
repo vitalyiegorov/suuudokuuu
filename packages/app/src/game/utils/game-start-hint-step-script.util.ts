@@ -10,10 +10,9 @@ import type { FieldEngine, StepScriptInterface } from '@suuudokuuu/field-core';
 export const gameStartHintStepScript = (engine: FieldEngine, stepScript: StepScriptInterface): void => {
     if (stepScript.technique === SolutionTechniqueEnum.Guess) {
         engine.startStepScript(stepScript);
-
-        return;
+    } else {
+        engine.startStepScript(stepScript, HintLevelEnum.TECHNIQUE);
     }
 
-    engine.startStepScript(stepScript, HintLevelEnum.TECHNIQUE);
-    void runCurrentRunCommand(currentRunService => currentRunService.revealHintLevel).catch(emptyFn);
+    void runCurrentRunCommand(currentRunService => currentRunService.openHint(stepScript.technique)).catch(emptyFn);
 };
