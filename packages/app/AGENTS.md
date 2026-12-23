@@ -307,6 +307,10 @@ The import sheet offers native document scanning, web camera capture, Photos on 
 9. Import `reanimated-color-picker` components by their `lib/module` path, never from the package
    root. The barrel pulls every panel and slider, and with them about 450 KB of unused PNGs.
    `src/reanimated-color-picker.d.ts` maps each deep path to the barrel's types.
+10. Keep `@babel/traverse` at 7.29.13 in `bun.lock` until the `react-native-worklets` plugin supports newer
+    versions. They mark every import as non-constant, so `importForwarding` silently skips
+    `@suuudokuuu/puzzle-forge`: an imported puzzle "could not be checked", and generation falls back to the JS
+    thread. The `25.import-puzzle` e2e test catches it.
 
 ## Error Handling
 
