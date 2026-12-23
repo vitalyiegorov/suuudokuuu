@@ -5,7 +5,7 @@
     "scripts": {
         "seed:check": "bun scripts/seed-database-fixtures.ts --check",
         "seed:fixtures": "bun scripts/seed-database-fixtures.ts",
-        "ts": "effect-tsgo tsrs -p scripts"
+        "ts": "bun check --no-script -p scripts"
     },
     "dependencies": {
         "@rnw-community/shared": "2.29.0",

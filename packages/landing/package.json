@@ -21,7 +21,7 @@
         "seo:report": "bun scripts/seo-report.ts",
         "start": "bun run generate:printables && bun run generate:og-images && bun run generate:indexing && next dev",
         "submit:indexnow": "bun scripts/submit-indexnow.ts",
-        "ts": "effect-tsgo tsrs -p ."
+        "ts": "next typegen && bun check --no-script -p ."
     },
     "dependencies": {
         "@lingui/core": "6.13.0",

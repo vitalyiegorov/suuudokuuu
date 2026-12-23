@@ -1,6 +1,5 @@
 {
     "$schema": "./node_modules/oxlint/configuration_schema.json",
-    "extends": ["./node_modules/@effect/tsgo/oxlint-presets/strict.json"],
     "plugins": [],
     "jsPlugins": [
         {
@@ -275,6 +274,21 @@
                     },
                     {
                         "object": "vi",
+                        "property": "doMock",
+                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
+                    },
+                    {
+                        "object": "mock",
+                        "property": "module",
+                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
+                    },
+                    {
+                        "object": "jest",
+                        "property": "mock",
+                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
+                    },
+                    {
+                        "object": "jest",
                         "property": "doMock",
                         "message": "Replace module mocking with a real dependency seam such as a test Layer."
                     }
@@ -608,7 +622,8 @@
                 "import/no-unassigned-import": "off",
                 "typescript/no-unsafe-enum-assignment": "off",
                 "typescript/prefer-enum-initializers": "off",
-                "no-redeclare": "off"
+                "no-redeclare": "off",
+                "typescript/no-non-null-asserted-nullish-coalescing": "error"
             },
             "plugins": ["typescript", "import"],
             "env": {
@@ -757,7 +772,8 @@
                 "unicorn/prefer-single-call": "off",
                 "unicorn/prefer-top-level-await": "off",
                 "unicorn/prefer-blob-reading-methods": "off",
-                "unicorn/prefer-event-target": "off"
+                "unicorn/prefer-event-target": "off",
+                "unicorn/no-useless-error-capture-stack-trace": "error"
             }
         },
         {
@@ -999,7 +1015,110 @@
                 "func-names": "off",
                 "promise/no-nesting": "off",
                 "vitest/no-conditional-in-test": "off",
-                "vitest/require-to-throw-message": "off"
+                "vitest/require-to-throw-message": "off",
+                "bun:test/no-commented-out-tests": "error",
+                "bun:test/no-conditional-expect": "error",
+                "bun:test/no-conditional-tests": "error",
+                "bun:test/no-disabled-tests": "error",
+                "bun:test/no-focused-tests": "error",
+                "bun:test/no-identical-title": "error",
+                "bun:test/no-interpolation-in-snapshots": "error",
+                "bun:test/no-standalone-expect": "error",
+                "bun:test/no-unneeded-async-expect-function": "error",
+                "bun:test/prefer-snapshot-hint": "error",
+                "bun:test/require-mock-type-parameters": "error",
+                "bun:test/valid-describe-callback": "error",
+                "bun:test/valid-expect": "error",
+                "bun:test/valid-expect-in-promise": "error",
+                "bun:test/valid-title": "error",
+                "bun:test/warn-todo": "error",
+                "no-restricted-properties": [
+                    "error",
+                    {
+                        "object": "Reflect",
+                        "property": "get",
+                        "message": "Use typed property access, `in` narrowing, or decode the value with Schema."
+                    },
+                    {
+                        "object": "Reflect",
+                        "property": "apply",
+                        "message": "Call the function directly with typed arguments."
+                    },
+                    {
+                        "object": "globalThis",
+                        "property": "crypto",
+                        "message": "The Hermes engine the app ships has no global crypto."
+                    },
+                    {
+                        "object": "globalThis",
+                        "property": "SharedArrayBuffer",
+                        "message": "The Hermes engine the app ships has no SharedArrayBuffer."
+                    },
+                    {
+                        "object": "globalThis",
+                        "property": "Atomics",
+                        "message": "The Hermes engine the app ships has no Atomics."
+                    },
+                    {
+                        "object": "Intl",
+                        "property": "Segmenter",
+                        "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
+                    },
+                    {
+                        "object": "Intl",
+                        "property": "ListFormat",
+                        "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
+                    },
+                    {
+                        "object": "Intl",
+                        "property": "RelativeTimeFormat",
+                        "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
+                    },
+                    {
+                        "object": "Intl",
+                        "property": "DisplayNames",
+                        "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
+                    },
+                    {
+                        "object": "Intl",
+                        "property": "Locale",
+                        "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
+                    },
+                    {
+                        "object": "Intl",
+                        "property": "supportedValuesOf",
+                        "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
+                    },
+                    {
+                        "object": "vi",
+                        "property": "mock",
+                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
+                    },
+                    {
+                        "object": "vi",
+                        "property": "doMock",
+                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
+                    },
+                    {
+                        "object": "mock",
+                        "property": "module",
+                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
+                    },
+                    {
+                        "object": "jest",
+                        "property": "mock",
+                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
+                    },
+                    {
+                        "object": "jest",
+                        "property": "doMock",
+                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
+                    },
+                    {
+                        "property": "only",
+                        "message": "A focused test silently skips every other test."
+                    }
+                ]
             },
             "plugins": ["vitest", "promise"]
         },
@@ -1076,78 +1195,6 @@
             "files": ["e2e/**/*.ts", "tests/app-tests/scripts/**/*.{ts,mts,cts}", "packages/app/scripts/**/*.{ts,mts,cts}"],
             "rules": {
                 "n/no-extraneous-import": "off"
-            }
-        },
-        {
-            "files": ["**/*.{ts,tsx,mts,cts}"],
-            "rules": {
-                "effecttsgo/map-map-error-to-map-both": "error",
-                "effecttsgo/instance-of-schema": "error",
-                "effecttsgo/new-schema-class": "error",
-                "effecttsgo/prefer-schema-type-property": "error",
-                "effecttsgo/provide-merge-all-to-array": "error",
-                "effecttsgo/yield-in-call-argument": "error",
-                "effecttsgo/type-union-to-schema-union": "error",
-                "effecttsgo/schema-union-of-literals": "error",
-                "effecttsgo/global-console-in-effect": "error",
-                "effecttsgo/global-date-in-effect": "error",
-                "effecttsgo/global-fetch-in-effect": "error",
-                "effecttsgo/global-json-in-effect": "error",
-                "effecttsgo/global-random-in-effect": "error",
-                "effecttsgo/global-timers-in-effect": "error",
-                "effecttsgo/crypto-random-uuid-in-effect": "error",
-                "effecttsgo/process-env-in-effect": "error",
-                "effecttsgo/strict-effect-provide": "error",
-                "effecttsgo/any-unknown-in-error-context": "error",
-                "effecttsgo/missing-effect-service-dependency": "error",
-                "effecttsgo/unsafe-effect-type-assertion": "error",
-                "effecttsgo/service-not-as-class": "error",
-                "effecttsgo/deterministic-keys": "off",
-                "effecttsgo/missed-pipeable-opportunity": "off",
-                "effecttsgo/effect-try-without-catch": "off",
-                "effecttsgo/api-stability-leak": "off"
-            }
-        },
-        {
-            "files": ["packages/app/**/*.{ts,tsx}", "packages/progress/**/*.ts", "tests/test-kit/**/*.ts"],
-            "rules": {
-                "effecttsgo/global-fetch": "error"
-            }
-        },
-        {
-            "files": ["packages/progress/src/**/*.{service,repository}.ts", "tests/test-kit/src/**/*.ts"],
-            "rules": {
-                "effecttsgo/async-function": "error",
-                "effecttsgo/new-promise": "error",
-                "effecttsgo/global-console": "error",
-                "effecttsgo/global-date": "error",
-                "effecttsgo/global-random": "error",
-                "effecttsgo/global-timers": "error",
-                "effecttsgo/node-builtin-import": "error",
-                "effecttsgo/process-env": "error",
-                "effecttsgo/crypto-random-uuid": "error"
-            }
-        },
-        {
-            "files": ["packages/progress/src/**/*.ts"],
-            "rules": {
-                "effecttsgo/schema-number": "off"
-            }
-        },
-        {
-            "files": ["**/test/**/*.{ts,tsx}", "tests/app-tests/scripts/**/*.ts"],
-            "rules": {
-                "effecttsgo/strict-effect-provide": "off",
-                "effecttsgo/yield-in-call-argument": "off",
-                "effecttsgo/global-json-in-effect": "off",
-                "effecttsgo/global-date-in-effect": "off",
-                "effecttsgo/unstable-api-usage": "off"
-            }
-        },
-        {
-            "files": ["tests/test-kit/src/**/*.ts"],
-            "rules": {
-                "effecttsgo/lazy-effect": "off"
             }
         },
         {

@@ -16,7 +16,7 @@
         "start": "expo start --dev-client -c",
         "store:notes": "node scripts/generate-store-release-notes.ts",
         "dev-build:preflight": "node scripts/preflight-development-build.ts",
-        "ts": "tsrs -p . && tsrs -p scripts && tsrs -p vercel-functions",
+        "ts": "bun check --no-script -p . && bun check --no-script -p scripts && bun check --no-script -p vercel-functions",
         "web": "expo start --web"
     },
     "dependencies": {

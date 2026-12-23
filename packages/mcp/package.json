@@ -18,7 +18,7 @@
     },
     "scripts": {
         "build": "node scripts/build-widget.ts && effect-tsgo tsrs --pretty -p tsconfig.build-esm.json && find ./dist -name '*.tsbuildinfo' -delete",
-        "ts": "effect-tsgo tsrs -p . && effect-tsgo tsrs -p tsconfig.test.json",
+        "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json",
         "store:chatgpt": "node scripts/package-chatgpt-plugin.ts",
         "test": "CI=false bun test --parallel=4 --timeout=60000 ./test",
         "test:coverage": "CI=false bun test --parallel=4 --timeout=60000 --coverage ./test"

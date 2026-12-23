@@ -1,7 +1,6 @@
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import { GameStateSerializer, TimelineEventKindEnum, applyCellEventsToField } from '@suuudokuuu/encoder';
 import { DifficultyEnum } from '@suuudokuuu/generator';
@@ -61,7 +60,7 @@ const screenshotSettings: SettingsType = {
     lastStatsDifficulty: DifficultyEnum.Easy
 };
 
-const fixturesDirectory = join(fileURLToPath(new URL('.', import.meta.url)), '..', 'fixtures');
+const fixturesDirectory = join(import.meta.dirname, '..', 'fixtures');
 const databasesDirectory = join(fixturesDirectory, 'databases');
 const screenshotRival = new GameStateSerializer().decodeState(ScreenshotChallengeLink);
 

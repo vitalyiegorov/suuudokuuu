@@ -14,7 +14,7 @@
         }
     },
     "scripts": {
-        "ts": "effect-tsgo tsrs -p ."
+        "ts": "bun check --no-script -p ."
     },
     "dependencies": {
         "@effect/sql-sqlite-node": "4.2.1",

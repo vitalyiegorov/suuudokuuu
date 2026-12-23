@@ -24,7 +24,7 @@
         "test": "bun test --parallel=4 --timeout=60000 ./test",
         "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test",
         "train": "bun scripts/train-digit-classifier.ts",
-        "ts": "effect-tsgo tsrs -p . && effect-tsgo tsrs -p tsconfig.test.json"
+        "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
     },
     "devDependencies": {
         "@expo-google-fonts/inter": "0.4.2",
