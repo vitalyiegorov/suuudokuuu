@@ -23,7 +23,7 @@
         "build:esm": "effect-tsgo tsrs --pretty -p tsconfig.build-esm.json",
         "build:infinity-corpus": "node ./scripts/build-infinity-corpus.mjs",
         "test": "bun test --parallel=4 --timeout=60000 ./test",
-        "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../../tests/test-kit/src/coverage/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts' --exclude 'src/constants/hell-corpus-data.constant.ts' --exclude 'src/constants/infinity-corpus-data.constant.ts'",
+        "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../../tests/test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts' --exclude 'src/constants/hell-corpus-data.constant.ts' --exclude 'src/constants/infinity-corpus-data.constant.ts'",
         "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
     },
     "dependencies": {
