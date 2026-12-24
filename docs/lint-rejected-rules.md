@@ -1,6 +1,6 @@
 # Lint rules not enabled
 
-`.oxlintrc.json` extends the `@effect/tsgo` `strict` preset and turns on `correctness`, `suspicious`, `pedantic` and `perf` as errors. `nursery`, `style` and `restriction` stay off as categories, with single rules picked from them.
+`tsconfig.effect-rules.json` lists the rules of the `@effect/tsgo` `strict` preset; `.oxlintrc.json`, read by `bun lint`, turns on `correctness`, `suspicious`, `pedantic` and `perf` as errors. `nursery`, `style` and `restriction` stay off as categories, with single rules picked from them.
 
 A rule of a plugin only takes effect in an override that lists that plugin, so the `off` entries live in the override that loads the plugin. To audit, set a rule to `error`, run `bun run lint`, then fix the hits or record the rule here. Hit counts are from 2026-12-22 with Oxlint 1.98.0.
 

@@ -1,0 +1,214 @@
+{
+    "compilerOptions": {
+        "plugins": [
+            {
+                "name": "@effect/language-service",
+                "allowedUnstableApis": [
+                    "@effect/atom-react",
+                    "@effect/sql-sqlite-node",
+                    "@effect/sql-sqlite-react-native",
+                    "@effect/sql-sqlite-wasm",
+                    "@effect/vitest",
+                    "effect/http",
+                    "effect/reactivity",
+                    "effect/sql"
+                ],
+                "diagnosticSeverity": {
+                    "abortControllerInEffect": "error",
+                    "acquireReleaseDisposable": "error",
+                    "allOfMapToForEach": "error",
+                    "catchAllTagDispatchToCatchTag": "error",
+                    "catchAllToMapError": "error",
+                    "catchChainToFirstSuccessOf": "error",
+                    "catchConditionalRefailToCatchIf": "error",
+                    "catchDieToOrDie": "error",
+                    "catchIfTagToCatchTag": "error",
+                    "catchRefailToTapError": "error",
+                    "catchTagToCatchReason": "error",
+                    "catchToIgnore": "error",
+                    "catchToOrElseSucceed": "error",
+                    "catchUnfailableEffect": "error",
+                    "classSelfMismatch": "error",
+                    "duplicatePackage": "error",
+                    "effectFnIife": "error",
+                    "effectFnImplicitAny": "error",
+                    "effectFnOpportunity": "error",
+                    "effectGenUsesAdapter": "error",
+                    "effectInFailure": "error",
+                    "effectInVoidSuccess": "error",
+                    "effectMapFlatten": "error",
+                    "effectMapVoid": "error",
+                    "effectSleepZeroToYieldNow": "error",
+                    "effectSucceedWithUndefined": "error",
+                    "effectSucceedWithVoid": "error",
+                    "emptySchemaStructInTool": "error",
+                    "errorPayloadShadowsName": "error",
+                    "experimentalApiUsage": "error",
+                    "failCauseToConstructor": "error",
+                    "flatMapConditionalToFilterOrFail": "error",
+                    "flatMapIdentityToFlatten": "error",
+                    "flatMapIgnoredParamToAndThen": "error",
+                    "flatMapMapToZipWith": "error",
+                    "flatMapProvideServiceToProvideServiceEffect": "error",
+                    "flatMapToMap": "error",
+                    "flatMapToTap": "error",
+                    "floatingEffect": "error",
+                    "floatingEffectInVitest": "error",
+                    "genericEffectServices": "error",
+                    "globalErrorInEffectCatch": "error",
+                    "globalErrorInEffectFailure": "error",
+                    "layerMergeAllWithDependencies": "error",
+                    "lazyEffect": "error",
+                    "lazyPromiseInEffectSync": "error",
+                    "leakingRequirements": "error",
+                    "manualMetricTapToTrack": "error",
+                    "mapConstToAs": "error",
+                    "mapSomeCatchNoSuchElement": "error",
+                    "mapSomeToAsSome": "error",
+                    "matchBooleanToIsSuccess": "error",
+                    "matchEffectToMapBoth": "error",
+                    "matchEffectToMatch": "error",
+                    "matchToResultOrOption": "error",
+                    "missingEffectContext": "error",
+                    "missingEffectError": "error",
+                    "missingLayerContext": "error",
+                    "missingReturnYieldStar": "error",
+                    "missingStarInYieldEffectGen": "error",
+                    "multipleCatchTag": "error",
+                    "multipleEffectProvide": "error",
+                    "nonObjectEffectServiceType": "error",
+                    "obsoleteMatchImport": "error",
+                    "obsoleteSchemaImport": "error",
+                    "onExitFailureToOnError": "error",
+                    "optionMatchBooleanToPredicate": "error",
+                    "optionMatchToCombinator": "error",
+                    "optionMatchToFromOption": "error",
+                    "outdatedApi": "error",
+                    "overriddenSchemaConstructor": "error",
+                    "preferSucceedSomeOrNone": "error",
+                    "preferTypedSchemaDecoder": "error",
+                    "preferUnsafeConstructor": "error",
+                    "promiseInEffectSuccess": "error",
+                    "provideLayerSucceedToProvideService": "error",
+                    "raceFirstWithSleepToTimeout": "error",
+                    "redundantMapError": "error",
+                    "redundantOrDie": "error",
+                    "redundantSchemaTagIdentifier": "error",
+                    "resultMatchToFromResult": "error",
+                    "returnEffectInGen": "error",
+                    "runEffectInsideEffect": "error",
+                    "runOfExitToRunExit": "error",
+                    "schemaClassMissingBrand": "error",
+                    "schemaClassObjectLiteral": "error",
+                    "schemaLiteralNonFinite": "error",
+                    "schemaNumber": "error",
+                    "schemaOpaqueInstanceMember": "error",
+                    "schemaStructWithTag": "error",
+                    "schemaSyncInEffect": "error",
+                    "scopeInLayerEffect": "error",
+                    "suspendFailToFailSync": "error",
+                    "syncToSucceed": "error",
+                    "timeoutCatchTagToTimeoutOrElse": "error",
+                    "tryCatchInEffectGen": "error",
+                    "unknownInEffectCatch": "error",
+                    "unnecessaryEffectGen": "error",
+                    "unnecessaryFailYieldableError": "error",
+                    "unnecessaryPipe": "error",
+                    "unnecessaryPipeChain": "error",
+                    "unnecessaryTypeofType": "error",
+                    "unstableApiUsage": "error",
+                    "preferNamespaceImport": "error",
+                    "unnecessaryArrowBlock": "error",
+                    "mapMapErrorToMapBoth": "error",
+                    "instanceOfSchema": "error",
+                    "newSchemaClass": "error",
+                    "preferSchemaTypeProperty": "error",
+                    "provideMergeAllToArray": "error",
+                    "yieldInCallArgument": "error",
+                    "typeUnionToSchemaUnion": "error",
+                    "schemaUnionOfLiterals": "error",
+                    "globalConsoleInEffect": "error",
+                    "globalDateInEffect": "error",
+                    "globalFetchInEffect": "error",
+                    "globalJsonInEffect": "error",
+                    "globalRandomInEffect": "error",
+                    "globalTimersInEffect": "error",
+                    "cryptoRandomUUIDInEffect": "error",
+                    "processEnvInEffect": "error",
+                    "strictEffectProvide": "error",
+                    "anyUnknownInErrorContext": "error",
+                    "missingEffectServiceDependency": "error",
+                    "unsafeEffectTypeAssertion": "error",
+                    "serviceNotAsClass": "error",
+                    "deterministicKeys": "off",
+                    "missedPipeableOpportunity": "off",
+                    "effectTryWithoutCatch": "off",
+                    "apiStabilityLeak": "off"
+                },
+                "overrides": [
+                    {
+                        "include": [
+                            "**/packages/app/**/*.ts",
+                            "**/packages/app/**/*.tsx",
+                            "**/packages/progress/**/*.ts",
+                            "**/tests/test-kit/**/*.ts"
+                        ],
+                        "options": {
+                            "diagnosticSeverity": {
+                                "globalFetch": "error"
+                            }
+                        }
+                    },
+                    {
+                        "include": [
+                            "**/packages/progress/src/**/*.service.ts",
+                            "**/packages/progress/src/**/*.repository.ts",
+                            "**/tests/test-kit/src/**/*.ts"
+                        ],
+                        "options": {
+                            "diagnosticSeverity": {
+                                "asyncFunction": "error",
+                                "newPromise": "error",
+                                "globalConsole": "error",
+                                "globalDate": "error",
+                                "globalRandom": "error",
+                                "globalTimers": "error",
+                                "nodeBuiltinImport": "error",
+                                "processEnv": "error",
+                                "cryptoRandomUUID": "error"
+                            }
+                        }
+                    },
+                    {
+                        "include": ["**/packages/progress/src/**/*.ts"],
+                        "options": {
+                            "diagnosticSeverity": {
+                                "schemaNumber": "off"
+                            }
+                        }
+                    },
+                    {
+                        "include": ["**/test/**/*.ts", "**/test/**/*.tsx", "**/tests/app-tests/scripts/**/*.ts"],
+                        "options": {
+                            "diagnosticSeverity": {
+                                "strictEffectProvide": "off",
+                                "yieldInCallArgument": "off",
+                                "globalJsonInEffect": "off",
+                                "globalDateInEffect": "off",
+                                "unstableApiUsage": "off"
+                            }
+                        }
+                    },
+                    {
+                        "include": ["**/tests/test-kit/src/**/*.ts"],
+                        "options": {
+                            "diagnosticSeverity": {
+                                "lazyEffect": "off"
+                            }
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}
