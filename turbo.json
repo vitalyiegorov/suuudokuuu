@@ -26,8 +26,11 @@
         },
         "@suuudokuuu/landing#build": {
             "dependsOn": ["^build"],
-            "env": ["INDEXNOW_KEY", "LANDING_BUILD_DATE"],
-            "outputs": ["out/**", ".next/**", "!.next/cache/**"]
+            "env": ["INDEXNOW_KEY", "LANDING_BUILD_DATE", "VERCEL", "VERCEL_ENV"],
+            "outputs": ["out/**", ".next/**", "!.next/cache/**", "!.next/dev/**"]
+        },
+        "//#lint:repo": {
+            "dependsOn": ["@suuudokuuu/app#build"]
         },
         "test": {
             "dependsOn": ["transit", "^build"]
