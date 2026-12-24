@@ -91,6 +91,7 @@ src/
 4. Preserve the existing theme contract in `ThemeInterface` from `@suuudokuuu/ui` (`packages/ui/src/theme/interface/theme.interface.ts`).
 5. Keep test selectors in nearby `*.selectors.ts` files when a screen or component is targeted by the e2e suite.
 6. Never transform a theme color inside a unistyles `StyleSheet.create` (for example `applyColorAlpha(theme.colors.ink, 0.4)`). On web the theme values there are CSS variables, so the result is a malformed declaration that truncates every unistyles rule after it. Derive such colors in the component from `ThemeContext` instead.
+7. Board colours form one brightness ladder: empty, filled, highlighted row/column/box, same digit, selected. Each step must stay visible on a dimmed phone in a dark room, so compare the composited colours at low brightness, not only at full. In dark mode the lines inside a 3x3 box use `surface.border` and only the box outline uses `ink`, except in the accessibility presets (`hasErrorOutline`), which keep every line in `ink`.
 
 ### Tab screen insets
 

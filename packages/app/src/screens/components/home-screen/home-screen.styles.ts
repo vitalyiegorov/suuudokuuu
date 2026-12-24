@@ -192,7 +192,7 @@ const HomeScreenStaticStyles = {
         fontSize: 13,
         fontWeight: '700',
         lineHeight: 17,
-        opacity: 0.72,
+        opacity: 0.88,
         textAlign: 'center'
     },
     startButtonTitle: {
