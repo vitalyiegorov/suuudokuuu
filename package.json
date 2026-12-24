@@ -31,7 +31,7 @@
         "ts:force": "turbo run ts --force",
         "version": "bun install --lockfile-only --ignore-scripts --registry https://registry.npmjs.org && git add bun.lock",
         "lint:repo": "bun lint --no-script --type-aware && bun run lint:effect",
-        "lint:effect": "git ls-files '*tsconfig.json' '*tsconfig.effect.json' ':!e2e' ':!packages/landing/tsconfig.json' | xargs -P 4 -I{} effect-tsgo tsrs --noEmit --incremental false -p {}"
+        "lint:effect": "p=$(git ls-files '*tsconfig.json' '*tsconfig.effect.json' ':!e2e' ':!packages/landing/tsconfig.json') && [ -n \"$p\" ] && echo \"$p\" | xargs -P 4 -I{} effect-tsgo tsrs --noEmit --incremental false -p {}"
     },
     "devDependencies": {
         "@babel/core": "7.29.13",
