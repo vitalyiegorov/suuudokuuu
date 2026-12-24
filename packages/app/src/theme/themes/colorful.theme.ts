@@ -16,20 +16,20 @@ export const ColorfulLightTheme: ThemeInterface = {
             hint: '#3D5130'
         },
         board: {
-            selected: '#AFCEBE',
-            selectedText: '#2A3B4D',
-            sameValue: '#D9E3D8',
+            selected: '#4F9A77',
+            selectedText: '#14202C',
+            sameValue: '#B0D6C2',
             sameValueText: '#2A3B4D',
             error: '#FBDE66',
-            filled: '#E1DACA',
+            filled: '#EBE5D9',
             emptyText: 'rgba(74, 97, 58, 0.75)'
         },
         candidate: {
             text: '#3D5130',
             textSelected: '#2A3B4D',
             fill: '#FFFFFF',
-            fillSelected: '#D9E3D8',
-            borderSelected: '#AFCEBE'
+            fillSelected: '#B0D6C2',
+            borderSelected: '#4F9A77'
         },
         numpad: {
             track: '#F6DA99',
@@ -40,7 +40,7 @@ export const ColorfulLightTheme: ThemeInterface = {
         surface: {
             raised: '#FFFFFF',
             raisedText: '#2A3B4D',
-            subtle: '#D0C7B8',
+            subtle: '#D9D0C1',
             subtleText: '#2A3B4D',
             subtleHint: 'rgba(42, 59, 77, 0.85)',
             group: 'rgba(255, 255, 255, 0.72)',
@@ -67,17 +67,17 @@ export const ColorfulDarkTheme: ThemeInterface = {
         board: {
             selected: '#4B613A',
             selectedText: '#EDECE7',
-            sameValue: '#829B74',
+            sameValue: '#9DB58E',
             sameValueText: '#1B1B1A',
             error: '#CD6058',
-            filled: '#D0C7B8',
+            filled: '#E9E3D8',
             emptyText: 'rgba(205, 208, 194, 0.75)'
         },
         candidate: {
             text: 'rgba(205, 208, 194, 0.75)',
             textSelected: '#1B1B1A',
             fill: '#2A3B4D',
-            fillSelected: '#829B74',
+            fillSelected: '#9DB58E',
             borderSelected: '#4B613A'
         },
         numpad: {
@@ -89,11 +89,11 @@ export const ColorfulDarkTheme: ThemeInterface = {
         surface: {
             raised: '#FFFFFF',
             raisedText: '#2A3B4D',
-            subtle: '#8FA8C1',
+            subtle: '#B9C8D6',
             subtleText: '#2A3B4D',
             subtleHint: '#2A3B4D',
             group: 'rgba(0, 0, 0, 0.16)',
-            border: 'rgba(143, 168, 193, 0.3)'
+            border: 'rgba(143, 168, 193, 0.5)'
         }
     }
 };
