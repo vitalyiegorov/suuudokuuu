@@ -203,7 +203,7 @@
     },
     "packages/landing": {
       "name": "@suuudokuuu/landing",
-      "version": "2.50.2",
+      "version": "2.50.3",
       "dependencies": {
         "@lingui/core": "6.13.0",
         "@lingui/react": "6.13.0",
