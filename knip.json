@@ -6,8 +6,7 @@
         "@expo/fingerprint",
         "babel-plugin-react-compiler",
         "eas-build-cache-provider",
-        "@effect/language-service",
-        "oxlint"
+        "@effect/language-service"
     ],
     "workspaces": {
         "packages/field-core": {
@@ -50,6 +49,11 @@
         },
         "packages/solver-core": {
             "entry": ["src/index.ts!", "src/testing/index.ts!"]
+        },
+        ".": {
+            "oxlint": {
+                "config": [".oxlintrc.json"]
+            }
         }
     },
     "ignoreBinaries": ["ffmpeg"]

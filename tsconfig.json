@@ -1,4 +1,5 @@
 {
+    "extends": "./tsconfig.effect-rules.json",
     "files": ["./types/hermes-runtime.d.ts"],
     "compilerOptions": {
         "esModuleInterop": true,
@@ -44,22 +45,6 @@
         "incremental": true,
         "isolatedModules": true,
         "removeComments": false,
-        "resolveJsonModule": true,
-        "plugins": [
-            {
-                "name": "@effect/language-service",
-                "diagnostics": false,
-                "allowedUnstableApis": [
-                    "@effect/atom-react",
-                    "@effect/sql-sqlite-node",
-                    "@effect/sql-sqlite-react-native",
-                    "@effect/sql-sqlite-wasm",
-                    "@effect/vitest",
-                    "effect/http",
-                    "effect/reactivity",
-                    "effect/sql"
-                ]
-            }
-        ]
+        "resolveJsonModule": true
     }
 }

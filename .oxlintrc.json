@@ -1,7 +1,8 @@
 {
-    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "$schema": "./node_modules/@effect/tsgo/oxlint-schema.json",
     "plugins": [],
     "jsPlugins": [
+        { "name": "@stylistic", "specifier": "@stylistic/eslint-plugin" },
         {
             "name": "lingui",
             "specifier": "eslint-plugin-lingui"
@@ -13,14 +14,6 @@
         {
             "name": "@rnw-community",
             "specifier": "@rnw-community/eslint-plugin"
-        },
-        {
-            "name": "ts-eslint",
-            "specifier": "@typescript-eslint/eslint-plugin"
-        },
-        {
-            "name": "eslint-js",
-            "specifier": "./eslint-rules/eslint-js.mjs"
         },
         {
             "name": "suuudokuuu",
@@ -438,18 +431,18 @@
                 "import/no-duplicates": "error",
                 "import/no-cycle": "off",
                 "import/extensions": "off",
-                "eslint-js/camelcase": [
+                "camelcase": [
                     "error",
                     {
                         "properties": "never"
                     }
                 ],
-                "eslint-js/consistent-this": "error",
-                "eslint-js/newline-before-return": "error",
-                "eslint-js/no-undef-init": "error",
-                "eslint-js/require-atomic-updates": "error",
+                "consistent-this": "error",
+                "@stylistic/padding-line-between-statements": ["error", { "blankLine": "always", "prev": "*", "next": "return" }],
+                "no-undef-init": "error",
+                "require-atomic-updates": "error",
                 "suuudokuuu/enum-member-case": "error",
-                "ts-eslint/member-ordering": [
+                "typescript/member-ordering": [
                     "error",
                     {
                         "classes": [
