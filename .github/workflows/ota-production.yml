@@ -41,10 +41,10 @@ jobs:
             APP_VARIANT: production
             EXPO_NO_TELEMETRY: '1'
         steps:
-            - name: Require main for a real publish
-              if: ${{ !inputs.dry_run && github.ref != 'refs/heads/main' }}
+            - name: Require main or a hotfix branch for a real publish
+              if: ${{ !inputs.dry_run && github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/heads/hotfix/') }}
               run: |
-                  echo "::error::Publish OTA updates from main only: dispatch with --ref main, or tick dry_run."
+                  echo "::error::Publish OTA updates from main or a hotfix/* branch only: dispatch with --ref main, or tick dry_run."
                   exit 1
 
             - name: Checkout repository
