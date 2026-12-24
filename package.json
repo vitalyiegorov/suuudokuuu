@@ -29,7 +29,7 @@
         "test:coverage": "turbo run test:coverage",
         "ts": "turbo run ts",
         "ts:force": "turbo run ts --force",
-        "version": "bun install --lockfile-only --ignore-scripts && git add bun.lock",
+        "version": "bun install --lockfile-only --ignore-scripts --registry https://registry.npmjs.org && git add bun.lock",
         "lint:effect": "effect-tsgo --tsrs-lint oxlint --config .oxlintrc.effect.json --type-aware"
     },
     "devDependencies": {
