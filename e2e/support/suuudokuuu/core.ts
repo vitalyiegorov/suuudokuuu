@@ -114,6 +114,7 @@ interface DeviceState {
     readonly importPhoto: (ctx: Ctx, api: SimlockApi, lease: string, photo: Buffer) => Promise<boolean>;
     readonly prepare: (api: SimlockApi, lease: string) => Promise<void>;
     readonly seed: (api: SimlockApi, lease: string, database?: Buffer) => Promise<void>;
+    readonly terminate: (api: SimlockApi, lease: string) => Promise<unknown>;
 }
 
 const DEVICE_STATES: Record<Platform, DeviceState> = {
@@ -141,7 +142,6 @@ const DEVICE_STATES: Record<Platform, DeviceState> = {
             }
         },
         seed: async (api, lease, database) => {
-            await exec(api, lease, ['terminate', bundleId('ios')]);
             const container = (await mustExec(api, lease, ['get_app_container', bundleId('ios'), 'data'])).trim();
             if (!container.startsWith('/')) {
                 throw new Error(`unexpected app data container for ${bundleId('ios')}: ${container}`);
@@ -150,7 +150,8 @@ const DEVICE_STATES: Record<Platform, DeviceState> = {
             if (database !== undefined) {
                 await writeFile(api, lease, `${container}/Library/suuudokuuu.db`, database);
             }
-        }
+        },
+        terminate: (api, lease) => exec(api, lease, ['terminate', bundleId('ios')])
     },
     android: {
         importPhoto: async (ctx, api, lease, photo) => {
@@ -176,7 +177,7 @@ const DEVICE_STATES: Record<Platform, DeviceState> = {
         seed: async (api, lease, database) => {
             const directory = `/data/data/${bundleId('android')}/databases`;
             const installed = `${directory}/suuudokuuu.db`;
-            await mustExec(api, lease, ['shell', `am force-stop ${bundleId('android')} && mkdir -p ${directory} && rm -f ${installed}*`]);
+            await mustExec(api, lease, ['shell', `mkdir -p ${directory} && rm -f ${installed}*`]);
             if (database !== undefined) {
                 await mustExec(
                     api,
@@ -188,7 +189,8 @@ const DEVICE_STATES: Record<Platform, DeviceState> = {
                     database.toString('base64')
                 );
             }
-        }
+        },
+        terminate: (api, lease) => mustExec(api, lease, ['shell', `am force-stop ${bundleId('android')}`])
     }
 };
 
@@ -213,6 +215,7 @@ export class Suuudokuuu {
             await phase('prepare device', () => this.#prepare(state, lease));
             prepared.add(lease);
         }
+        await this.terminate();
         await phase('seed', () =>
             state.seed(this.api, lease, typeof fixture === 'string' ? readFileSync(new URL(`${fixture}.db`, DATABASES)) : fixture)
         );
@@ -222,6 +225,10 @@ export class Suuudokuuu {
             await tapId(this.ctx, 'MainTabSelectors.Play');
             await expectId(this.ctx, 'HomeScreenSelectors.Root', WAIT_SLOW);
         });
+    }
+
+    async terminate(): Promise<void> {
+        await DEVICE_STATES[this.ctx.device.unstable_raw.platform].terminate(this.api, await this.lease());
     }
 
     async importPhoto(file: URL): Promise<boolean> {

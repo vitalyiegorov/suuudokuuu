@@ -14,18 +14,19 @@ export const gameTimerFocusEffect = (openPauseScreen: () => void) =>
         const currentRunService = yield* CurrentRunService;
         const appStates = yield* Queue.unbounded<string>();
 
-        yield* Effect.acquireRelease(
+        const { isActiveAtFocus } = yield* Effect.acquireRelease(
             Effect.sync(() => {
                 const subscription = AppState.addEventListener('change', appState => void Queue.offerUnsafe(appStates, appState));
                 const initialAppState = AppState.currentState;
+                const isActive = !isDefined(initialAppState) || initialAppState === 'active';
 
-                if (isDefined(initialAppState) && initialAppState !== 'active') {
+                if (!isActive) {
                     Queue.offerUnsafe(appStates, initialAppState);
                 }
 
-                return subscription;
+                return { isActiveAtFocus: isActive, subscription };
             }),
-            subscription => Effect.sync(() => void subscription.remove())
+            ({ subscription }) => Effect.sync(() => void subscription.remove())
         );
 
         const { isChallengeRun, shouldRunTimer } = yield* Effect.uninterruptible(currentRunService.focus());
@@ -54,6 +55,11 @@ export const gameTimerFocusEffect = (openPauseScreen: () => void) =>
                 yield* runChallengeTimer(appState === 'active');
             });
 
+        const startClockWhenActive = currentRunService.stopClock.pipe(
+            Effect.andThen(Effect.repeat(nextAppState, { until: appState => appState === 'active' })),
+            Effect.andThen(Effect.uninterruptible(currentRunService.resume))
+        );
+
         const pauseOnBackground = Effect.raceFirst(
             tickForever,
             Effect.repeat(nextAppState, { until: appState => appState !== 'active' })
@@ -63,5 +69,7 @@ export const gameTimerFocusEffect = (openPauseScreen: () => void) =>
             Effect.andThen(Effect.sync(openPauseScreen))
         );
 
-        yield* isChallengeRun ? runChallengeTimer(true) : pauseOnBackground;
+        const runOrdinaryTimer = isActiveAtFocus ? pauseOnBackground : Effect.andThen(startClockWhenActive, pauseOnBackground);
+
+        yield* isChallengeRun ? runChallengeTimer(true) : runOrdinaryTimer;
     }).pipe(Effect.scoped);
