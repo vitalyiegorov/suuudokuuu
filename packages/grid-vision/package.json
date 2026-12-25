@@ -1,6 +1,6 @@
 {
     "name": "@suuudokuuu/grid-vision",
-    "version": "2.51.0",
+    "version": "2.51.1",
     "private": true,
     "type": "module",
     "sideEffects": false,
