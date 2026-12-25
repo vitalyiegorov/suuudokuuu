@@ -4,11 +4,11 @@
     "globalDependencies": ["tsconfig*.json", "types/**", ".env*"],
     "tasks": {
         "ts": {
-            "dependsOn": ["transit"],
+            "dependsOn": ["^transit"],
             "outputs": ["node_modules/.cache/tsbuildinfo*.json", "**/node_modules/.cache/tsbuildinfo*.json"]
         },
         "@suuudokuuu/web-tests#ts": {
-            "dependsOn": ["transit", "@suuudokuuu/app#ts", "@suuudokuuu/landing#ts"],
+            "dependsOn": ["^transit", "@suuudokuuu/app#ts", "@suuudokuuu/landing#ts"],
             "outputs": ["node_modules/.cache/tsbuildinfo*.json", "**/node_modules/.cache/tsbuildinfo*.json"]
         },
         "transit": {
@@ -31,10 +31,10 @@
             "inputs": ["scripts/**", "package.json"]
         },
         "test": {
-            "dependsOn": ["transit"]
+            "dependsOn": ["^transit"]
         },
         "test:coverage": {
-            "dependsOn": ["transit"],
+            "dependsOn": ["^transit"],
             "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tests/test-kit/scripts/**"],
             "outputs": ["coverage/**"]
         },
@@ -44,14 +44,14 @@
             "inputs": ["$TURBO_DEFAULT$", "!test/**", "!coverage/**", "!tsconfig.test.json"]
         },
         "@suuudokuuu/mcp#ts": {
-            "dependsOn": ["transit", "build"],
+            "dependsOn": ["build"],
             "outputs": ["node_modules/.cache/tsbuildinfo*.json", "**/node_modules/.cache/tsbuildinfo*.json"]
         },
         "@suuudokuuu/mcp#test": {
-            "dependsOn": ["transit", "build"]
+            "dependsOn": ["build"]
         },
         "@suuudokuuu/mcp#test:coverage": {
-            "dependsOn": ["transit", "build"],
+            "dependsOn": ["build"],
             "outputs": ["coverage/**"]
         }
     }

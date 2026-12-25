@@ -12,7 +12,7 @@ bun run android
 bun run web
 bun run prebuild
 
-bun run export:web
+bunx --no-install turbo run export:web --filter=@suuudokuuu/app
 bun run build:vercel
 
 bun run i18n:sync
