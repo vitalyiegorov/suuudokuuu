@@ -21,7 +21,6 @@
         },
         "build": {
             "dependsOn": ["^build"],
-            "outputs": ["dist/**"],
             "inputs": ["$TURBO_DEFAULT$", "!test/**", "!coverage/**", "!tsconfig.test.json"]
         },
         "@suuudokuuu/landing#build": {
@@ -45,7 +44,7 @@
         },
         "@suuudokuuu/mcp#build": {
             "dependsOn": ["^build"],
-            "outputs": ["dist/**", "src/generated/**"],
+            "outputs": ["src/generated/**"],
             "inputs": ["$TURBO_DEFAULT$", "!test/**", "!coverage/**", "!tsconfig.test.json"]
         },
         "@suuudokuuu/mcp#ts": {
