@@ -1,7 +1,6 @@
-Ett tydligare spel och mer plats på surfplattor.
+Nya pussel kommer snabbare, och det mörka brädet är skönare för ögonen på natten.
 
-• Ditt öppna spel visas först på Hem, med hur långt du har kommit.
-• Paus finns i spelraden, och tiden stämmer alltid.
-• Temat Klassisk markerar vald ruta med en mjukare grön färg, och anteckningar är centrerade.
-• Surfplattor får större siffertangenter.
-• En vinst med hjälp heter nu ”Löst med ledtrådar”.
+• Nya pussel är klara mycket snabbare, särskilt på de svåra nivåerna.
+• Ledtrådar öppnas snabbare, och det gör även ett pussel som importeras från ett foto.
+• I mörkt läge bländar brädet mindre, och den valda rutan och likadana siffror syns tydligt.
+• Brädet svarar snabbare när du trycker på en ruta eller skriver in en siffra.

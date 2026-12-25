@@ -1,7 +1,6 @@
-Une partie plus claire et plus de place sur tablette.
+Les nouvelles grilles arrivent plus vite, et la grille sombre est plus douce pour les yeux la nuit.
 
-• Votre partie en cours s’affiche en premier sur l’accueil, avec sa progression.
-• Pause est dans la barre de jeu et le temps est toujours exact.
-• Le thème Classique marque la case choisie d’un vert plus doux et les notes sont centrées.
-• Sur tablette, les touches des chiffres sont plus grandes.
-• Une victoire avec aide indique « Résolu avec des indices ».
+• Les nouvelles grilles sont prêtes bien plus vite, surtout aux niveaux difficiles.
+• Les indices s’ouvrent plus vite, tout comme une grille importée depuis une photo.
+• En mode sombre, la grille éblouit moins, et la case choisie et les chiffres identiques se voient bien.
+• La grille réagit plus vite quand vous touchez une case ou saisissez un chiffre.

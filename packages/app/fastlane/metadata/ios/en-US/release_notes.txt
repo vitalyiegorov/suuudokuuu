@@ -1,7 +1,6 @@
-A clearer game, and more room on tablets.
+New boards come faster, and the dark board is easier on the eyes at night.
 
-• Your open game comes first on Home, with its progress.
-• Pause sits in the game bar, and the time is always right.
-• The Classic theme marks the selected cell in a softer green, and notes are centred.
-• Tablets get larger number keys.
-• A win with help now says Solved with hints.
+• New boards are ready much sooner, most of all on the hard levels.
+• Hints open faster, and so does a puzzle imported from a photo.
+• In dark mode the board glares less, and the selected cell and its matching digits are easy to see.
+• The board responds faster when you tap a cell or enter a digit.

@@ -1,8 +1,6 @@
-Permainan lebih jelas dan lebih lega di tablet.
+Teka-teki baru lebih cepat siap, dan papan gelap lebih nyaman di mata pada malam hari.
 
-• Kartu petunjuk kini selalu muncul.
-• Permainan yang belum selesai tampil paling atas di Beranda, lengkap dengan progresnya.
-• Jeda ada di bilah permainan, dan waktunya selalu tepat.
-• Tema Klasik menandai sel terpilih dengan hijau yang lebih lembut, dan catatan kini di tengah.
-• Tablet mendapat tombol angka lebih besar.
-• Kemenangan dengan bantuan kini tertulis “Selesai dengan petunjuk”.
+• Teka-teki baru siap jauh lebih cepat, terutama di tingkat sulit.
+• Petunjuk terbuka lebih cepat, begitu juga teka-teki yang diimpor dari foto.
+• Dalam mode gelap papan tidak sesilau sebelumnya, dan sel terpilih serta angka yang sama mudah terlihat.
+• Papan merespons lebih cepat saat kamu mengetuk sel atau memasukkan angka.

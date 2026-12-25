@@ -1,8 +1,6 @@
-Una partida más clara y más espacio en tabletas.
+Los sudokus nuevos llegan antes y el tablero oscuro es más suave para la vista de noche.
 
-• La tarjeta de sugerencia ahora aparece siempre.
-• Tu partida abierta aparece primero en Inicio, con su progreso.
-• Pausa está en la barra de juego y el tiempo siempre es correcto.
-• El tema Clásico marca la casilla elegida con un verde más suave y las notas están centradas.
-• Las tabletas tienen teclas numéricas más grandes.
-• Una victoria con ayuda ahora dice «Resuelto con sugerencias».
+• Los sudokus nuevos están listos mucho antes, sobre todo en los niveles difíciles.
+• Las sugerencias se abren más rápido, y también un sudoku importado desde una foto.
+• En modo oscuro el tablero deslumbra menos, y la celda seleccionada y los números iguales se ven bien.
+• El tablero responde más rápido al tocar una celda o introducir un número.
