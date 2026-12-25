@@ -137,7 +137,7 @@ The repo is moving to the fleet architecture standard, the `repo-architecture` s
 
 - Every source file is `src/<module>/<kind>/<name>.<kind>.ts(x)`, at exactly that depth. A module is one capability named by a singular noun. Modules never nest, and `@generic` holds what two or more modules share.
 - Kinds are the closed list in `settings.architecture.kinds`. `class` (a stateful engine or codec) and `technique` (one solving technique) are this repo's additions to the standard.
-- A file exports one entity, named after the file. Names in `enum`, `interface` and `type` files end in `Enum`, `Interface` and `Type`. Only a package's `src/index.ts` re-exports, by name, never with `export *`.
+- A file exports one entity, named after the file. Names in `enum`, `interface` and `type` files end in `Enum`, `Interface` and `Type`. Only a package's entry files re-export, by name, never with `export *`: `src/index.ts` and, for a declared entry point such as `./testing`, a file listed in `settings.architecture.entryFiles`.
 - Tests are `test/<module>/<name>.test.ts`, where the module may be `@generic`, and shared fixtures are `test/@generic/<kind>/<name>.<kind>.ts`.
 - A package imports another by its package name, or by an entry point its `exports` declares by name, and only the ones `settings.architecture.packageDirections` allows. A new dependency goes there and in the manifest.
 
