@@ -61,7 +61,7 @@ jobs:
             contents: read
             packages: write
             actions: read
-        uses: rnw-community/mobile-ci/.github/workflows/seed-native-cache.yml@b5c87d443049d8da37f67dec08816b8bea95dfda # v5.1.0
+        uses: rnw-community/mobile-ci/.github/workflows/seed-native-cache.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
         with:
             control-runner-labels: '["self-hosted","linux-portable-2x4"]'
             install-command: bun install --frozen-lockfile
