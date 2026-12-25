@@ -1492,7 +1492,6 @@
                 "packages/mcp/**",
                 "packages/progress/**",
                 "packages/puzzle-forge/**",
-                "packages/rating/**",
                 "packages/solver-bitmask/**",
                 "packages/solver-core/**",
                 "packages/solver-dlx/**",

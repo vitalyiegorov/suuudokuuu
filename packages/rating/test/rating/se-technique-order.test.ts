@@ -2,8 +2,8 @@ import { describe, expect, it } from 'bun:test';
 
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { seTechniqueOrder } from '../../src/constants/se-technique-order.constant';
-import { seTechniqueRatings } from '../../src/constants/se-technique-ratings.constant';
+import { seTechniqueOrder } from '../../src/rating/constant/se-technique-order.constant';
+import { seTechniqueRatings } from '../../src/rating/constant/se-technique-ratings.constant';
 
 const enumMemberCount = Object.keys(SolutionTechniqueEnum).length / 2;
 

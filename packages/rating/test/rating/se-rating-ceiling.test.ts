@@ -2,10 +2,10 @@ import { describe, expect, it } from 'bun:test';
 
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { SE_BAND_MAXIMUM } from '../../src/constants/se-band-maximum.constant';
-import { seLengthPricedBandMaximums } from '../../src/constants/se-length-priced-band-maximums.constant';
-import { SE_RATING_CEILING } from '../../src/constants/se-rating-ceiling.constant';
-import { seTechniqueRatings } from '../../src/constants/se-technique-ratings.constant';
+import { SE_BAND_MAXIMUM } from '../../src/rating/constant/se-band-maximum.constant';
+import { seLengthPricedBandMaximums } from '../../src/rating/constant/se-length-priced-band-maximums.constant';
+import { SE_RATING_CEILING } from '../../src/rating/constant/se-rating-ceiling.constant';
+import { seTechniqueRatings } from '../../src/rating/constant/se-technique-ratings.constant';
 
 const { chain: SE_CHAIN_RATING_MAXIMUM, forcingChain: SE_FORCING_CHAIN_RATING_MAXIMUM } = SE_BAND_MAXIMUM;
 

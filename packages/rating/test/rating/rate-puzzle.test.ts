@@ -3,11 +3,11 @@ import { describe, expect, it } from 'bun:test';
 import { Sudoku } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum, TechniqueManager } from '@suuudokuuu/techniques';
 
-import { SE_RATING_CEILING } from '../../src/constants/se-rating-ceiling.constant';
-import { seTechniqueOrder } from '../../src/constants/se-technique-order.constant';
-import { seTechniqueRatings } from '../../src/constants/se-technique-ratings.constant';
-import { getStepRating } from '../../src/utils/get-step-rating.util';
-import { ratePuzzle } from '../../src/utils/rate-puzzle.util';
+import { SE_RATING_CEILING } from '../../src/rating/constant/se-rating-ceiling.constant';
+import { seTechniqueOrder } from '../../src/rating/constant/se-technique-order.constant';
+import { seTechniqueRatings } from '../../src/rating/constant/se-technique-ratings.constant';
+import { getStepRating } from '../../src/rating/util/get-step-rating.util';
+import { ratePuzzle } from '../../src/rating/util/rate-puzzle.util';
 
 const hiddenSingleBoard = '5..6178.3.19.3264.8364957..421..93.8..51832.4387..6..915.3..9...9.7514.6674.28...';
 const nakedSingleBoard = '4..357......4165..3.728964173.92.854.48765.121....376.2196..43.57.19.28...45321..';

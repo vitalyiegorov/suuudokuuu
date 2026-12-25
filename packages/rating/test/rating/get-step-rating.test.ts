@@ -2,10 +2,10 @@ import { describe, expect, it } from 'bun:test';
 
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { SE_BAND_MAXIMUM } from '../../src/constants/se-band-maximum.constant';
-import { SE_CHAIN_LENGTH_THRESHOLDS } from '../../src/constants/se-chain-length-thresholds.constant';
-import { seTechniqueRatings } from '../../src/constants/se-technique-ratings.constant';
-import { getStepRating } from '../../src/utils/get-step-rating.util';
+import { SE_BAND_MAXIMUM } from '../../src/rating/constant/se-band-maximum.constant';
+import { SE_CHAIN_LENGTH_THRESHOLDS } from '../../src/rating/constant/se-chain-length-thresholds.constant';
+import { seTechniqueRatings } from '../../src/rating/constant/se-technique-ratings.constant';
+import { getStepRating } from '../../src/rating/util/get-step-rating.util';
 
 import type { TechniqueResultInterface } from '@suuudokuuu/techniques';
 

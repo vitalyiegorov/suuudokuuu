@@ -1,7 +1,7 @@
-import { SE_CHAIN_LENGTH_INCREMENT } from '../constants/se-chain-length-increment.constant';
-import { SE_CHAIN_LENGTH_THRESHOLDS } from '../constants/se-chain-length-thresholds.constant';
-import { seLengthPricedBandMaximums } from '../constants/se-length-priced-band-maximums.constant';
-import { seTechniqueRatings } from '../constants/se-technique-ratings.constant';
+import { SE_CHAIN_LENGTH_INCREMENT } from '../constant/se-chain-length-increment.constant';
+import { SE_CHAIN_LENGTH_THRESHOLDS } from '../constant/se-chain-length-thresholds.constant';
+import { seLengthPricedBandMaximums } from '../constant/se-length-priced-band-maximums.constant';
+import { seTechniqueRatings } from '../constant/se-technique-ratings.constant';
 
 import type { TechniqueResultInterface } from '@suuudokuuu/techniques';
 
