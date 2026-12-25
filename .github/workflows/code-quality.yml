@@ -18,8 +18,6 @@ permissions:
 env:
     TURBO_TEAM: vitalyiegorov
     TURBO_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-    RCT_USE_PREBUILT_RNCORE: 1
-    RCT_USE_RN_DEP: 1
 
 jobs:
     code-quality:

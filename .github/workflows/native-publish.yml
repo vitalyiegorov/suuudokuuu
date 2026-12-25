@@ -65,7 +65,6 @@ jobs:
             build-profile: production
             submit-profile: production
             write-store-record: true
-            release-tag: ${{ github.ref_name }}
             eas-cli-version: '20.5.1'
             required-android-abi: arm64-v8a
             # eas.json submit.production.ios.ascApiKeyPath resolves relative to app-dir.
