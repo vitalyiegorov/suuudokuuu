@@ -1,0 +1,1 @@
+export const SE_CHAIN_LENGTH_INCREMENT = 0.1;

@@ -1,7 +1,8 @@
-export type { PuzzleRatingInterface } from './interfaces/puzzle-rating.interface';
+export type { PuzzleRatingInterface } from './rating/interface/puzzle-rating.interface';
 
-export { ratePuzzle } from './utils/rate-puzzle.util';
-export { seTechniqueRatings } from './constants/se-technique-rating.constant';
-export { SE_RATING_CEILING } from './constants/se-rating-ceiling.constant';
-export { SE_CHAIN_LENGTH_INCREMENT, SE_CHAIN_RATING_MINIMUM } from './constants/se-chain-rating.constant';
-export { seTechniqueOrder } from './constants/se-technique-order.constant';
+export { ratePuzzle } from './rating/util/rate-puzzle.util';
+export { seTechniqueRatings } from './rating/constant/se-technique-ratings.constant';
+export { SE_RATING_CEILING } from './rating/constant/se-rating-ceiling.constant';
+export { SE_CHAIN_LENGTH_INCREMENT } from './rating/constant/se-chain-length-increment.constant';
+export { SE_CHAIN_RATING_MINIMUM } from './rating/constant/se-chain-rating-minimum.constant';
+export { seTechniqueOrder } from './rating/constant/se-technique-order.constant';

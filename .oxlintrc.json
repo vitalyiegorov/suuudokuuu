@@ -85,6 +85,10 @@
                 "packages/ui",
                 "tests/test-kit"
             ],
+            "rootModules": {
+                "packages/encoder": "game-state",
+                "packages/field-dom": "game"
+            },
             "packageDirections": {
                 "@suuudokuuu/app": [
                     "@suuudokuuu/encoder",
@@ -1435,8 +1439,6 @@
                 "packages/app/src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx",
                 "packages/app/src/screens/components/home-screen/home.screen.tsx",
                 "packages/app/src/screens/components/import-screen/import-status/import-status.tsx",
-                "packages/encoder/src/@generic/utils/timeline-event-stream-codec.util.ts",
-                "packages/encoder/src/puzzle-text-parser/utils/parse-puzzle-text.util.ts",
                 "packages/field-core/src/step-script/utils/build-step-script-state.util.ts",
                 "packages/grid-vision/src/utils/extract-cell-glyph.util.ts",
                 "packages/grid-vision/src/utils/find-grid-board.util.ts",
@@ -1468,6 +1470,12 @@
             }
         },
         {
+            "files": ["packages/encoder/test/**/*.test.ts"],
+            "rules": {
+                "no-magic-numbers": "off"
+            }
+        },
+        {
             "files": ["packages/app/src/app/history/[[]difficulty[]]/[[]completedAt[]].tsx"],
             "plugins": ["unicorn"],
             "rules": {
@@ -1477,16 +1485,13 @@
         {
             "files": [
                 "packages/app/**",
-                "packages/encoder/**",
                 "packages/field-core/**",
-                "packages/field-dom/**",
                 "packages/generator/**",
                 "packages/grid-vision/**",
                 "packages/landing/**",
                 "packages/mcp/**",
                 "packages/progress/**",
                 "packages/puzzle-forge/**",
-                "packages/rating/**",
                 "packages/solver-bitmask/**",
                 "packages/solver-core/**",
                 "packages/solver-dlx/**",
@@ -1506,7 +1511,6 @@
         {
             "files": [
                 "packages/app/src/@generic/**",
-                "packages/encoder/src/@generic/utils/encode-shared-puzzle.util.ts",
                 "packages/progress/src/@generic/layer/progress.layer.ts",
                 "packages/progress/src/backup/service/backup.service.ts",
                 "packages/progress/src/current-run/service/current-run.service.ts",

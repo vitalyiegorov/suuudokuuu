@@ -1,8 +1,8 @@
-export type { FieldGameLabelsInterface } from './interfaces/field-game-labels.interface';
-export type { FieldCellViewInterface } from './interfaces/field-cell-view.interface';
+export type { FieldGameLabelsInterface } from './game/interface/field-game-labels.interface';
+export type { FieldCellViewInterface } from './board/interface/field-cell-view.interface';
 
-export { FieldBoard } from './components/field-board/field-board';
-export { FieldGame } from './components/field-game/field-game';
-export { FieldStepPlayer } from './components/field-step-player/field-step-player';
+export { FieldBoard } from './board/component/field-board.component';
+export { FieldGame } from './game/component/field-game.component';
+export { FieldStepPlayer } from './step-player/component/field-step-player.component';
 
-export { getGivenCellKeys } from './utils/get-given-cell-keys.util';
+export { getGivenCellKeys } from './board/util/get-given-cell-keys.util';

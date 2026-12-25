@@ -23,24 +23,28 @@ This package owns markup, cell state vocabulary, keyboard/pointer interaction, a
 
 ```text
 src/
-├── components/
-│   ├── field-board/           # role="grid" 9x9 board, keyboard + pointer input
-│   ├── field-board-row/       # role="row", cell labels and roving tab stops
-│   ├── field-cell/            # role="gridcell" button, value or candidates
-│   ├── field-cell-candidates/ # 3x3 candidate mini grid
-│   ├── field-number-pad/      # digits with remaining counts, mode/undo/redo
-│   ├── field-step-player/     # step controls, progress dots or count, aria-live narration
-│   ├── field-witness-overlay/ # SVG chain and forcing-branch witness over the board
-│   ├── field-chain-witness/   # Masked chain links and candidates
-│   ├── field-branch-witness/  # Assumption, implications, and branch outcome
-│   ├── field-witness-candidate/ # Candidate position in a chain or branch
-│   └── field-game/            # composition shell over the four pieces
-├── constants/field-grid.constant.ts
-├── hooks/use-field-mistake-cell.hook.ts
-├── interfaces/                # Label contracts, cell view model, step state
-├── styles/field-dom.css       # Single stylesheet, exported as ./styles.css
-├── types/
-├── utils/                     # Pure view-model and input mapping helpers
+├── board/                     # Imports no other module
+│   ├── component/
+│   │   ├── field-board              # role="grid" 9x9 board, keyboard + pointer input
+│   │   ├── field-board-row          # role="row", cell labels and roving tab stops
+│   │   ├── field-cell               # role="gridcell" button, value or candidates
+│   │   ├── field-cell-candidates    # 3x3 candidate mini grid
+│   │   ├── field-witness-overlay    # SVG chain and forcing-branch witness over the board
+│   │   ├── field-chain-witness      # Masked chain links and candidates
+│   │   ├── field-branch-witness     # Assumption, implications, and branch outcome
+│   │   └── field-witness-candidate  # Candidate position in a chain or branch
+│   ├── constant/, interface/, type/ # Blank cell value, cell view model, board labels
+│   └── util/                        # Cell view model, key mapping, givens, witness points
+├── step-player/               # Imports no other module
+│   ├── component/field-step-player  # step controls, progress dots or count, aria-live narration
+│   ├── interface/, type/            # Labels and the narration renderer
+│   └── util/
+├── game/                      # Root module: composes the other two, nothing imports it
+│   ├── component/field-game         # composition shell over the board, number pad and step player
+│   ├── component/field-number-pad   # digits with remaining counts, mode/undo/redo
+│   ├── hook/use-field-mistake-cell  # the rejected digit that is still on show
+│   ├── interface/, util/
+│   └── style/field-dom.css          # Single stylesheet, exported as ./styles.css
 └── index.ts
 ```
 
