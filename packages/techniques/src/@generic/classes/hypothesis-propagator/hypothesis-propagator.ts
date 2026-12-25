@@ -46,7 +46,10 @@ export class HypothesisPropagator {
         );
         this.initialUnitPlacedMasks = board.unitCellIndexes.map(cellIndexes =>
             cellIndexes.reduce(
-                (mask, cellIndex) => mask + (board.cellValues[cellIndex] > 0 ? getValueBit(board.cellValues[cellIndex]) : 0),
+                (mask, cellIndex) =>
+                    board.cellValues[cellIndex] === 0 || hasMaskValue(mask, board.cellValues[cellIndex])
+                        ? mask
+                        : mask + getValueBit(board.cellValues[cellIndex]),
                 0
             )
         );
@@ -275,8 +278,7 @@ export class HypothesisPropagator {
 
     static fromContext(context: CandidateContext): HypothesisPropagator {
         const cells = context.getCells();
-        const valueCount = context.getValues().length;
-        const unitCellIndexes = context.getUnits().map(unit => unit.cells.map(unitCell => unitCell.y * valueCount + unitCell.x));
+        const { cellIndexes, unitDescriptors, unitPlacesByCellIndex, values } = context.geometry;
 
         return new HypothesisPropagator({
             cells,
@@ -286,12 +288,10 @@ export class HypothesisPropagator {
                     .getCandidates(cell)
                     .reduce((mask, candidate) => (hasMaskValue(mask, candidate) ? mask : mask + getValueBit(candidate)), 0)
             ),
-            peerIndexes: cells.map(cell => context.getPeers(cell).map(peer => peer.y * valueCount + peer.x)),
-            unitCellIndexes,
-            cellUnitIndexes: cells.map((_, cellIndex) =>
-                unitCellIndexes.flatMap((unitCells, unitIndex) => (unitCells.includes(cellIndex) ? [unitIndex] : []))
-            ),
-            valueCount
+            peerIndexes: cellIndexes.map(cellIndex => context.geometry.getPeerCellIndexes(cellIndex)),
+            unitCellIndexes: unitDescriptors.map(unitDescriptor => unitDescriptor.cellIndexes),
+            cellUnitIndexes: unitPlacesByCellIndex.map(unitPlaces => unitPlaces.map(({ unitPosition }) => unitPosition)),
+            valueCount: values.length
         });
     }
 }

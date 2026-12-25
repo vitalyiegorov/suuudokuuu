@@ -11,6 +11,12 @@ import type { CandidateContext } from '../candidate-context/candidate-context';
 
 /* oxlint-disable no-bitwise -- plays singles on candidate bitmasks */
 export class SinglesRunner {
+    private static readonly finders: ReadonlyMap<SolutionTechniqueEnum, (runner: SinglesRunner) => boolean> = new Map([
+        [SolutionTechniqueEnum.FullHouse, runner => runner.findFullHouse()],
+        [SolutionTechniqueEnum.NakedSingle, runner => runner.findNakedSingle(runner.context.geometry.cellIndexes)],
+        [SolutionTechniqueEnum.HiddenSingle, runner => runner.findHiddenSingle()]
+    ]);
+
     private readonly candidateMasks: Uint16Array;
     private readonly blankCounts: number[];
     private readonly unitCellIndexes: readonly (readonly number[])[];
@@ -45,18 +51,7 @@ export class SinglesRunner {
     }
 
     private findTechnique(): SolutionTechniqueEnum | undefined {
-        // oxlint-disable-next-line no-undefined -- a contradiction ends the run without a technique
-        return this.hasContradiction ? undefined : this.singleTechniques.find(technique => this.findSingle(technique));
-    }
-
-    private findSingle(technique: SolutionTechniqueEnum): boolean {
-        if (technique === SolutionTechniqueEnum.FullHouse) {
-            return this.findFullHouse();
-        }
-
-        return technique === SolutionTechniqueEnum.HiddenSingle
-            ? this.findHiddenSingle()
-            : this.findNakedSingle(this.context.geometry.cellIndexes);
+        return this.singleTechniques.find(technique => !this.hasContradiction && SinglesRunner.finders.get(technique)?.(this) === true);
     }
 
     private findFullHouse(): boolean {
@@ -137,6 +132,10 @@ export class SinglesRunner {
                 this.hasContradiction ||= candidateMasks[peerCellIndex] === 0;
             }
         }
+    }
+
+    static canPlay(technique: SolutionTechniqueEnum): boolean {
+        return SinglesRunner.finders.has(technique);
     }
 }
 /* oxlint-enable no-bitwise */

@@ -85,7 +85,7 @@ export abstract class AbstractFishTechnique<
         const eliminations: CandidateEliminationInterface[] = [];
 
         for (const coverIndex of coverIndexes) {
-            const coverUnitPosition = index.getLineUnitPosition(coverType, coverIndex);
+            const coverUnitPosition = index.geometry.unitPositionsByType[coverType][coverIndex];
 
             for (const cell of index.getUnitValueEntry(coverUnitPosition, value).cells) {
                 const baseIndex = this.getCellIndexByLineType(cell, baseType);
@@ -103,7 +103,7 @@ export abstract class AbstractFishTechnique<
     private findByBaseType(index: UnitValueIndex, scan: FishBaseTypeScanType): TechniqueResultInterface[] {
         const { baseType, values, targetCell } = scan;
         const results: TechniqueResultInterface[] = [];
-        const baseUnitPositions = index.getLineUnitPositions(baseType);
+        const baseUnitPositions = index.geometry.unitPositionsByType[baseType];
         const coverType: LineType = baseType === 'row' ? 'column' : 'row';
         const targetBaseIndex = isDefined(targetCell) ? this.getCellIndexByLineType(targetCell, baseType) : noLineIndex;
 

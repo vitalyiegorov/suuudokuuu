@@ -17,7 +17,7 @@ export class PointingTechnique extends AbstractSizedTechnique {
         const results: TechniqueResultInterface[] = [];
         const index = getContextUnitValueIndex(context);
 
-        for (const unitPosition of index.groupUnitPositions) {
+        for (const unitPosition of context.geometry.unitPositionsByType.group) {
             for (const value of context.getValues()) {
                 if (countMaskBits(index.getPositionMask(unitPosition, value)) === this.size) {
                     const { cells } = index.getUnitValueEntry(unitPosition, value);

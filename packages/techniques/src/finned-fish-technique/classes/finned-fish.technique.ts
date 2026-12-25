@@ -50,11 +50,11 @@ export class FinnedFishTechnique extends AbstractFishTechnique<FinnedFishTechniq
         const finCount = countMaskBits(possibleCoverMask) - this.size;
         const results: TechniqueResultInterface[] = [];
 
-        if (finCount < 1 || finCount > index.maxGroupSpan) {
+        if (finCount < 1 || finCount > index.geometry.maxGroupSpan) {
             return results;
         }
 
-        for (const groupSpanMask of index.groupSpanMasks[base.baseType]) {
+        for (const groupSpanMask of index.geometry.groupSpanMasks[base.baseType]) {
             // oxlint-disable-next-line no-bitwise -- keeps the cover lines that cross one group, the only place fins can share
             for (const finMask of getFinMasks(possibleCoverMask & groupSpanMask, finCount)) {
                 results.push(...this.findWithFins(index, base, { coverMask: possibleCoverMask - finMask, finMask, targetCell }));

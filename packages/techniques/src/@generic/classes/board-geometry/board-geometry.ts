@@ -4,6 +4,7 @@ import { getPositionBit } from '../../utils/get-position-bit.util';
 
 import type { BoardUnitDescriptorInterface } from '../../interfaces/board-unit-descriptor.interface';
 import type { UnitPlaceInterface } from '../../interfaces/unit-place.interface';
+import type { CandidateUnitTypeType } from '../../types/candidate-unit-type.type';
 import type { LineType } from '../../types/line.type';
 import type { CellInterface, FieldInterface, SudokuConfigInterface } from '@suuudokuuu/generator';
 
@@ -22,11 +23,11 @@ export class BoardGeometry {
     readonly unitPlacesByCellIndex: readonly (readonly UnitPlaceInterface[])[];
     readonly maxGroupSpan: number;
     readonly groupSpanMasks: Readonly<Record<LineType, readonly number[]>>;
+    readonly unitPositionsByType: Readonly<Record<CandidateUnitTypeType | 'line', readonly number[]>>;
 
     private readonly fieldSize: number;
     private readonly groupByCellIndex: readonly number[];
-    private readonly rowCellIndexes: readonly (readonly number[])[];
-    private readonly columnCellIndexes: readonly (readonly number[])[];
+    private readonly lineCellIndexes: Readonly<Record<LineType, readonly (readonly number[])[]>>;
     private readonly groupCellIndexesByGroup: ReadonlyMap<number, readonly number[]>;
     private readonly peerCellIndexes: readonly (readonly number[])[];
     private readonly peerFlags: Uint8Array;
@@ -37,11 +38,16 @@ export class BoardGeometry {
         this.cellIndexes = Array.from({ length: this.cellCount }, (_, cellIndex) => cellIndex);
         this.values = Array.from({ length: this.fieldSize }, (_, index) => index + 1);
         this.groupByCellIndex = this.createGroupByCellIndex(field);
-        this.rowCellIndexes = this.createRowCellIndexes();
-        this.columnCellIndexes = this.createColumnCellIndexes();
+        this.lineCellIndexes = { row: this.createRowCellIndexes(), column: this.createColumnCellIndexes() };
         this.groupCellIndexesByGroup = this.createGroupCellIndexesByGroup();
         this.unitDescriptors = this.createUnitDescriptors();
         this.unitPlacesByCellIndex = this.createUnitPlacesByCellIndex();
+        this.unitPositionsByType = {
+            row: this.createUnitPositions('row'),
+            column: this.createUnitPositions('column'),
+            group: this.createUnitPositions('group'),
+            line: this.createUnitPositions('row', 'column')
+        };
         this.maxGroupSpan = Math.max(config.fieldGroupWidth, config.fieldGroupHeight);
         this.groupSpanMasks = {
             row: this.createGroupSpanMasks(config.fieldGroupWidth),
@@ -58,7 +64,7 @@ export class BoardGeometry {
     }
 
     getColumnCellIndexes(columnIndex: number): readonly number[] {
-        return this.columnCellIndexes[columnIndex];
+        return this.lineCellIndexes.column[columnIndex];
     }
 
     getGroupCellIndexes(groupIndex: number): readonly number[] {
@@ -141,8 +147,8 @@ export class BoardGeometry {
         const unitDescriptors: BoardUnitDescriptorInterface[] = [];
 
         for (let index = 0; index < this.fieldSize; index += 1) {
-            unitDescriptors.push({ type: 'row', index, cellIndexes: this.rowCellIndexes[index] });
-            unitDescriptors.push({ type: 'column', index, cellIndexes: this.columnCellIndexes[index] });
+            unitDescriptors.push({ type: 'row', index, cellIndexes: this.lineCellIndexes.row[index] });
+            unitDescriptors.push({ type: 'column', index, cellIndexes: this.lineCellIndexes.column[index] });
         }
 
         const sortedGroupIndexes = [...this.groupCellIndexesByGroup.keys()].sort(
@@ -154,6 +160,10 @@ export class BoardGeometry {
         }
 
         return unitDescriptors;
+    }
+
+    private createUnitPositions(...unitTypes: readonly CandidateUnitTypeType[]): readonly number[] {
+        return this.unitDescriptors.flatMap(({ type }, unitPosition) => (unitTypes.includes(type) ? [unitPosition] : []));
     }
 
     private createUnitPlacesByCellIndex(): readonly (readonly UnitPlaceInterface[])[] {
@@ -175,8 +185,8 @@ export class BoardGeometry {
             const rowIndex = Math.floor(cellIndex / this.fieldSize);
             const columnIndex = cellIndex % this.fieldSize;
             const candidatePeerIndexes = [
-                ...this.rowCellIndexes[rowIndex],
-                ...this.columnCellIndexes[columnIndex],
+                ...this.lineCellIndexes.row[rowIndex],
+                ...this.lineCellIndexes.column[columnIndex],
                 ...this.getGroupCellIndexes(this.groupByCellIndex[cellIndex])
             ];
             const seenCellIndexes = new Set<number>();

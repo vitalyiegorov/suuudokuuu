@@ -16,11 +16,11 @@ export class BoxLineReductionTechnique implements TechniqueStrategyInterface {
         const results: TechniqueResultInterface[] = [];
         const index = getContextUnitValueIndex(context);
 
-        for (const unitPosition of index.lineUnitPositions) {
+        for (const unitPosition of context.geometry.unitPositionsByType.line) {
             for (const value of context.getValues()) {
                 const cellCount = countMaskBits(index.getPositionMask(unitPosition, value));
 
-                if (cellCount > 1 && cellCount <= index.maxGroupSpan) {
+                if (cellCount > 1 && cellCount <= context.geometry.maxGroupSpan) {
                     const { cells } = index.getUnitValueEntry(unitPosition, value);
                     const [{ group }] = cells;
 

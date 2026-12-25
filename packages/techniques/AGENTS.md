@@ -82,7 +82,7 @@ Consumers that rate or solve keep using the full registry, and so does every bul
 
 A step is accepted only when it still changes the threaded context: a placement needs candidates left in its cell, and an elimination needs at least one of its values to still be a candidate. That keeps every iteration monotonic, so the driver cannot repeat a step and always terminates.
 
-`solveWithBareSingles` returns the same steps in the same order for callers that only read the technique, cell and value of a step, such as `ratePuzzle` and `matchPuzzleBand`. `SinglesRunner` plays every run of singles on one set of masks instead of building a context per placement, so a single's `reasonCells` holds only the solved cell and it has no `blockingCells`. The driver builds a `CandidateContext` only when a harder technique has to look at the board. A hint or a solve path shown to a player needs `solveLogically`.
+`solveWithBareSingles` returns the same steps in the same order for callers that only read the technique, cell and value of a step, such as `ratePuzzle` and `matchPuzzleBand`. `SinglesRunner` plays every run of singles on one set of masks instead of building a context per placement, so a single's `reasonCells` holds only the solved cell and it has no `blockingCells`. The runner's `canPlay` decides which leading strategies it takes over; `solve-with-bare-singles.test.ts` compares the two drivers step by step. The driver builds a `CandidateContext` only when a harder technique has to look at the board. A hint or a solve path shown to a player needs `solveLogically`.
 
 `LogicalSolveResultInterface` carries the ordered `steps`, one `outcome`, and `wasSearchCapped`:
 
@@ -249,7 +249,7 @@ Sharing it across strategies is sound because a context is an immutable snapshot
 
 For line units the position inside the unit is also the fish cover index — a row unit is ordered by `x`, a column unit by `y` — so the fish scans read base cells, cover indexes, and the body/fin partition straight off the index instead of re-deriving them from `getCandidates` per base-unit combination.
 
-Every strategy that scans units reads it, the singles and intersections included. Building the masks is one pass over the board.
+Every strategy that scans units reads it, the singles and intersections included. Building the masks is one pass over the board. The layout it shares with every context of the same board shape, such as the unit positions per type, stays on its `geometry`.
 
 Hermes, not Node, is the engine that matters here, and it punishes patterns V8 hides. In a hot loop read a typed array's length once and iterate by index: `index < typedArray.length` is about three times slower and `for...of` over a typed array about five times slower. Never create an object with a getter or a closure inside a loop: on Hermes it saw the loop variables of the last iteration. `HiddenSingleTechnique` and `NakedSingleTechnique` build their lazy results in a method for that reason. Check a change to this package on the Hermes engine the app ships as well as in Node.
 

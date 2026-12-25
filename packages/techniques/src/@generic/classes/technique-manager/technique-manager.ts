@@ -19,10 +19,8 @@ import type { TechniqueStrategyInterface } from '../../interfaces/technique-stra
 import type { LogicalSolveOutcomeType } from '../../types/logical-solve-outcome.type';
 import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
 
-const singleTechniques = [SolutionTechniqueEnum.FullHouse, SolutionTechniqueEnum.NakedSingle, SolutionTechniqueEnum.HiddenSingle];
-
 const getLeadingSingles = (strategies: readonly TechniqueStrategyInterface[]): SolutionTechniqueEnum[] => {
-    const firstHarderPosition = strategies.findIndex(strategy => !singleTechniques.includes(strategy.technique));
+    const firstHarderPosition = strategies.findIndex(strategy => !SinglesRunner.canPlay(strategy.technique));
 
     return strategies.slice(0, firstHarderPosition === -1 ? strategies.length : firstHarderPosition).map(strategy => strategy.technique);
 };
