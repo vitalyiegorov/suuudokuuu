@@ -26,7 +26,7 @@ It is a standalone npm project, not a Bun workspace member: mobile-ci hashes thi
 4. Nothing host-side may need device tools (`xcrun`, `adb`, `sqlite3`): the suite runs on Linux. Reach the device through simlock's exec API.
 5. A scenario passes on both platforms: platform differences live in `core.ts`, never in a test.
 6. A new test is done when it passes twice in a row with `E2E_RETRIES=0` on each platform.
-7. Some fixtures are pinned to an older payload on purpose, and a failing assertion is not a reason to re-encode them. The rival link in `08.challenge-accept-preview` predates both the rating trailer and the technique trailer, so it is the only end-to-end coverage of the legacy path: the unknown-rating chip and the `getChallengeTechniqueEvents` replay that derives the rival arsenal when the payload carries no stored techniques. Verify a fixture's payload with `GameStateSerializer.decodeState` from `packages/encoder/dist/esm` before assuming a fixture is stale.
+7. Some fixtures are pinned to an older payload on purpose, and a failing assertion is not a reason to re-encode them. The rival link in `08.challenge-accept-preview` predates both the rating trailer and the technique trailer, so it is the only end-to-end coverage of the legacy path: the unknown-rating chip and the `getChallengeTechniqueEvents` replay that derives the rival arsenal when the payload carries no stored techniques. Verify a fixture's payload with `GameStateSerializer.decodeState` from `@suuudokuuu/encoder` before assuming a fixture is stale.
 
 ## Reruns
 

@@ -5,6 +5,5 @@
         "types": ["node"],
         "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.json"
     },
-    "include": ["src", "scripts"],
-    "exclude": ["node_modules", "dist"]
+    "include": ["src", "scripts"]
 }

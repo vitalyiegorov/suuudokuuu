@@ -5,9 +5,6 @@ Sudoku solving-technique detection engine. Given a board state, identifies which
 ## Commands
 
 ```bash
-bun run build              # Build ESM + CommonJS
-bun run build:esm         # TypeScript -> ESM /dist/esm
-bun run build:cjs         # TypeScript -> CommonJS /dist/cjs
 bun run test              # Unit tests
 bun run test:coverage     # With coverage report
 bun run ts                # TypeScript check
@@ -310,6 +307,6 @@ export type {
 
 `CandidateContext` is exported so a consumer can list every deduction one technique makes on a board, `strategy.find(CandidateContext.fromSudoku(sudoku))`, where `findNextStep` returns only the first one.
 
-## Build
+## Dependencies
 
-Dual output: ESM (`dist/esm/`) + CommonJS (`dist/cjs/`). Dependencies: `@rnw-community/shared`, `@suuudokuuu/generator` (one-way, generator never imports techniques).
+`@rnw-community/shared`, `@suuudokuuu/generator` (one-way, generator never imports techniques).

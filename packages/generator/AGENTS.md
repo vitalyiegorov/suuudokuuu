@@ -5,9 +5,6 @@ Pure TypeScript Sudoku generation, gameplay state, navigation, and scoring engin
 ## Commands
 
 ```bash
-bun run build
-bun run build:esm
-bun run build:cjs
 bun run ts
 bun run test
 bun run test:coverage
@@ -61,7 +58,7 @@ src/
 3. After generator changes, run:
 
 ```bash
-bunx --no-install turbo run test ts build --filter=@suuudokuuu/generator
+bunx --no-install turbo run test ts --filter=@suuudokuuu/generator
 ```
 
 Run the root validation sequence before finishing.

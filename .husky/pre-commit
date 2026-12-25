@@ -1,4 +1,4 @@
 #!/usr/bin/env sh
 
-bunx --bun --no-install lint-staged
 bun run ts
+bunx --bun --no-install lint-staged

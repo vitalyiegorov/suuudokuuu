@@ -11,9 +11,6 @@ rating → techniques → generator → solver-bitmask → solver-core
 ## Commands
 
 ```bash
-bun run build              # Build ESM + CommonJS
-bun run build:esm         # TypeScript -> ESM /dist/esm
-bun run build:cjs         # TypeScript -> CommonJS /dist/cjs
 bun run test              # Unit tests
 bun run test:coverage     # With coverage report
 bun run ts                # TypeScript check
@@ -216,6 +213,6 @@ export { ratePuzzle, seTechniqueRatings, SE_RATING_CEILING, SE_CHAIN_LENGTH_INCR
 export type { PuzzleRatingInterface };
 ```
 
-## Build
+## Dependencies
 
-Dual output: ESM (`dist/esm/`) + CommonJS (`dist/cjs/`). Dependencies: `@suuudokuuu/generator`, `@suuudokuuu/techniques` (one-way; neither imports rating).
+`@suuudokuuu/generator`, `@suuudokuuu/techniques` (one-way; neither imports rating).

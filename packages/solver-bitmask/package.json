@@ -2,24 +2,11 @@
     "name": "@suuudokuuu/solver-bitmask",
     "version": "2.51.0",
     "private": true,
-    "files": [
-        "dist/**/*"
-    ],
     "sideEffects": false,
-    "main": "dist/cjs/index.js",
-    "module": "dist/esm/index.js",
-    "types": "dist/esm/index.d.ts",
     "exports": {
-        ".": {
-            "node": "./dist/cjs/index.js",
-            "import": "./dist/esm/index.js",
-            "require": "./dist/cjs/index.js"
-        }
+        ".": "./src/index.ts"
     },
     "scripts": {
-        "build": "bun run build:esm && bun run build:cjs && find ./dist -name '*.tsbuildinfo' -delete",
-        "build:cjs": "effect-tsgo tsrs --pretty -p tsconfig.build-cjs.json",
-        "build:esm": "effect-tsgo tsrs --pretty -p tsconfig.build-esm.json",
         "test": "bun test --parallel=4 --timeout=60000 ./test",
         "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../../tests/test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts'",
         "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"

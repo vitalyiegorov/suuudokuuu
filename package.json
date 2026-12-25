@@ -22,7 +22,6 @@
         "i18n:sync": "bun run --filter @suuudokuuu/app --filter @suuudokuuu/landing i18n:sync",
         "lint": "turbo run lint:repo",
         "lint:fix": "bun lint --no-script --type-aware --fix",
-        "postinstall": "turbo run build --filter='!...@suuudokuuu/landing'",
         "prepare": "husky",
         "test": "turbo run test test:repo",
         "test:coverage": "turbo run test:coverage test:repo",
