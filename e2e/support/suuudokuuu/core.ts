@@ -201,7 +201,7 @@ export class Suuudokuuu {
     constructor(readonly ctx: Ctx) {}
 
     async lease(): Promise<string> {
-        this.#lease ??= await leaseIdForUdid(this.api, this.ctx.device.unstable_raw.deviceId);
+        this.#lease ??= await leaseIdForUdid(this.api, this.ctx.device.unstable_raw.deviceId, this.ctx.device.unstable_raw.session);
 
         return this.#lease;
     }
