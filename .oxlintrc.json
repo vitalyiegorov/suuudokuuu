@@ -89,6 +89,7 @@
                 "packages/encoder": "game-state",
                 "packages/field-core": "field-engine",
                 "packages/field-dom": "game",
+                "packages/grid-vision": "grid-recognition",
                 "packages/techniques": "technique-manager"
             },
             "packageDirections": {
@@ -257,7 +258,7 @@
         "**/babel.config.js",
         "**/fingerprint.config.js",
         "packages/hell-corpus/src/corpus/constant/{hell,infinity}-corpus.constant.ts",
-        "packages/grid-vision/src/constants/digit-classifier-weights.constant.ts"
+        "packages/grid-vision/src/glyph/constant/digit-classifier-weights.constant.ts"
     ],
     "overrides": [
         {
@@ -1442,12 +1443,10 @@
                 "packages/app/src/screens/components/home-screen/home.screen.tsx",
                 "packages/app/src/screens/components/import-screen/import-status/import-status.tsx",
                 "packages/field-core/src/step-script/util/build-step-script-state.util.ts",
-                "packages/grid-vision/src/utils/extract-cell-glyph.util.ts",
-                "packages/grid-vision/src/utils/find-grid-board.util.ts",
-                "packages/grid-vision/src/utils/label-components.util.ts",
-                "packages/grid-vision/src/utils/read-cell-ink.util.ts",
-                "packages/grid-vision/src/utils/recognize-grid.util.ts",
-                "packages/grid-vision/src/utils/strip-crossing-strokes.util.ts",
+                "packages/grid-vision/src/glyph/util/extract-cell-glyph.util.ts",
+                "packages/grid-vision/src/glyph/util/read-cell-ink.util.ts",
+                "packages/grid-vision/src/glyph/util/run-classifier-layer.util.ts",
+                "packages/grid-vision/src/image/util/label-components.util.ts",
                 "packages/landing/src/learn/components/hint-demo-live-board/hint-demo-live-board.tsx",
                 "packages/landing/src/solver/components/solver-entry-panel/solver-entry-panel.tsx",
                 "packages/landing/src/solver/utils/solve-puzzle.util.ts",
@@ -1510,7 +1509,6 @@
         {
             "files": [
                 "packages/app/**",
-                "packages/grid-vision/**",
                 "packages/landing/**",
                 "packages/mcp/**",
                 "packages/progress/**",
