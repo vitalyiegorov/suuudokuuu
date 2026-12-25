@@ -2,13 +2,12 @@ import { describe, expect, it } from 'bun:test';
 
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import {
-    SE_CHAIN_RATING_MAXIMUM,
-    SE_FORCING_CHAIN_RATING_MAXIMUM,
-    seLengthPricedBandMaximums
-} from '../../src/constants/se-chain-rating.constant';
+import { SE_BAND_MAXIMUM } from '../../src/constants/se-band-maximum.constant';
+import { seLengthPricedBandMaximums } from '../../src/constants/se-length-priced-band-maximums.constant';
 import { SE_RATING_CEILING } from '../../src/constants/se-rating-ceiling.constant';
-import { seTechniqueRatings } from '../../src/constants/se-technique-rating.constant';
+import { seTechniqueRatings } from '../../src/constants/se-technique-ratings.constant';
+
+const { chain: SE_CHAIN_RATING_MAXIMUM, forcingChain: SE_FORCING_CHAIN_RATING_MAXIMUM } = SE_BAND_MAXIMUM;
 
 describe('SE_RATING_CEILING', () => {
     it('should equal the maximum reachable length-priced band value', () => {

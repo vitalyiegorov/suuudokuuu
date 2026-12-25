@@ -5,7 +5,7 @@ import { SolutionTechniqueEnum, TechniqueManager } from '@suuudokuuu/techniques'
 
 import { SE_RATING_CEILING } from '../../src/constants/se-rating-ceiling.constant';
 import { seTechniqueOrder } from '../../src/constants/se-technique-order.constant';
-import { seTechniqueRatings } from '../../src/constants/se-technique-rating.constant';
+import { seTechniqueRatings } from '../../src/constants/se-technique-ratings.constant';
 import { getStepRating } from '../../src/utils/get-step-rating.util';
 import { ratePuzzle } from '../../src/utils/rate-puzzle.util';
 

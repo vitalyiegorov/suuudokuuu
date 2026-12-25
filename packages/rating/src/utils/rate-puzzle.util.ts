@@ -3,7 +3,7 @@ import { SolutionTechniqueEnum, TechniqueManager } from '@suuudokuuu/techniques'
 
 import { SE_RATING_CEILING } from '../constants/se-rating-ceiling.constant';
 import { seTechniqueOrder } from '../constants/se-technique-order.constant';
-import { seTechniqueRatings } from '../constants/se-technique-rating.constant';
+import { seTechniqueRatings } from '../constants/se-technique-ratings.constant';
 
 import { getStepRating } from './get-step-rating.util';
 

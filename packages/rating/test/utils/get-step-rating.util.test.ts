@@ -2,15 +2,14 @@ import { describe, expect, it } from 'bun:test';
 
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import {
-    SE_CHAIN_LENGTH_THRESHOLDS,
-    SE_CHAIN_RATING_MAXIMUM,
-    SE_FORCING_CHAIN_RATING_MAXIMUM
-} from '../../src/constants/se-chain-rating.constant';
-import { seTechniqueRatings } from '../../src/constants/se-technique-rating.constant';
+import { SE_BAND_MAXIMUM } from '../../src/constants/se-band-maximum.constant';
+import { SE_CHAIN_LENGTH_THRESHOLDS } from '../../src/constants/se-chain-length-thresholds.constant';
+import { seTechniqueRatings } from '../../src/constants/se-technique-ratings.constant';
 import { getStepRating } from '../../src/utils/get-step-rating.util';
 
 import type { TechniqueResultInterface } from '@suuudokuuu/techniques';
+
+const { chain: SE_CHAIN_RATING_MAXIMUM, forcingChain: SE_FORCING_CHAIN_RATING_MAXIMUM } = SE_BAND_MAXIMUM;
 
 const cell = { x: 0, y: 0, group: 0, value: 0 };
 

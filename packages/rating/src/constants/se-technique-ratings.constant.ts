@@ -1,11 +1,7 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import {
-    SE_CHAIN_RATING_MINIMUM,
-    SE_FORCING_CHAIN_RATING_MAXIMUM,
-    SE_FORCING_CHAIN_RATING_MINIMUM,
-    SE_MULTIPLE_FORCING_CHAIN_RATING
-} from './se-chain-rating.constant';
+import { SE_BAND_MAXIMUM } from './se-band-maximum.constant';
+import { SE_CHAIN_RATING_MINIMUM } from './se-chain-rating-minimum.constant';
 
 export const seTechniqueRatings: Record<SolutionTechniqueEnum, number> = {
     [SolutionTechniqueEnum.FullHouse]: 1.0,
@@ -39,8 +35,8 @@ export const seTechniqueRatings: Record<SolutionTechniqueEnum, number> = {
     [SolutionTechniqueEnum.XChain]: SE_CHAIN_RATING_MINIMUM,
     [SolutionTechniqueEnum.XYChain]: 7.0,
     [SolutionTechniqueEnum.AIC]: 7.2,
-    [SolutionTechniqueEnum.NishioForcingChain]: SE_FORCING_CHAIN_RATING_MINIMUM,
-    [SolutionTechniqueEnum.CellForcingChain]: SE_MULTIPLE_FORCING_CHAIN_RATING,
-    [SolutionTechniqueEnum.RegionForcingChain]: SE_MULTIPLE_FORCING_CHAIN_RATING,
-    [SolutionTechniqueEnum.Guess]: SE_FORCING_CHAIN_RATING_MAXIMUM
+    [SolutionTechniqueEnum.NishioForcingChain]: 7.5,
+    [SolutionTechniqueEnum.CellForcingChain]: 8.0,
+    [SolutionTechniqueEnum.RegionForcingChain]: 8.0,
+    [SolutionTechniqueEnum.Guess]: SE_BAND_MAXIMUM.forcingChain
 };

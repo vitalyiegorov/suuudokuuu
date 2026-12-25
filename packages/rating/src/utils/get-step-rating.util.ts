@@ -1,12 +1,11 @@
-import {
-    SE_CHAIN_LENGTH_INCREMENT,
-    SE_CHAIN_LENGTH_THRESHOLDS,
-    SE_RATING_DECIMAL_SCALE,
-    seLengthPricedBandMaximums
-} from '../constants/se-chain-rating.constant';
-import { seTechniqueRatings } from '../constants/se-technique-rating.constant';
+import { SE_CHAIN_LENGTH_INCREMENT } from '../constants/se-chain-length-increment.constant';
+import { SE_CHAIN_LENGTH_THRESHOLDS } from '../constants/se-chain-length-thresholds.constant';
+import { seLengthPricedBandMaximums } from '../constants/se-length-priced-band-maximums.constant';
+import { seTechniqueRatings } from '../constants/se-technique-ratings.constant';
 
 import type { TechniqueResultInterface } from '@suuudokuuu/techniques';
+
+const SE_RATING_DECIMAL_SCALE = 10;
 
 const getChainLengthDifficulty = (chainLength: number): number =>
     SE_CHAIN_LENGTH_THRESHOLDS.filter(threshold => chainLength > threshold).length * SE_CHAIN_LENGTH_INCREMENT;
