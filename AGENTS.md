@@ -309,7 +309,11 @@ Merging to `main` ships nothing. Only the owner releases; agents never start a r
 1. `gh workflow run release.yml` opens or updates the `chore: release v<version>` PR. release-please takes the version and `CHANGELOG.md` from the Conventional Commits since the last tag and writes one version to the root and every `packages/*/package.json`, the two plugin manifests in `packages/mcp/store` and `.release-please-manifest.json`. Never edit those by hand.
    Run it again before merging if `main` moved, or the new commits ship under the old version without a changelog entry. Check that the PR changes only versions and the changelog.
 2. Merging that PR creates the tag and the GitHub release. The code quality checks and web E2E run on that commit. When they pass, the release is marked as latest and `deploy-production.yml` deploys the website from its tag. When they fail, nothing deploys, and store builds and production OTAs refuse that tag.
-3. The nightly run of `deploy-production.yml` always deploys the release marked as latest, so it never ships unreleased or unchecked code.
+   The nightly run of `deploy-production.yml` always deploys the release marked as latest, so it never ships unreleased or unchecked code.
+3. Store build: `gh workflow run native-publish.yml --ref v<version>`, once the release is marked as latest. It uploads iOS to TestFlight and Android to the Play internal track, and records the runtime version of each build on the release. Nothing reaches users yet. Test both builds.
+4. Stores: a separate step that needs its own yes from the owner. `gh workflow run store-release.yml --ref v<version>` only prints the plan. Adding `-f dry_run=false` submits the iOS build for App Review, which publishes it by itself once approved, and promotes the Play internal release to production.
+
+Before step 1, commit store release notes in every language that cover everything since the last store build (`packages/app/fastlane/README.md`); the script only looks back to the last tag, so add older changes by hand. Check that the version will be higher than the one live on the App Store.
 
 - If a job after `Release PR and tag` fails for a reason outside the code, use "Re-run failed jobs". A fresh run finds no pending release and skips the deploy. If the code is wrong, fix it on `main` and release a new version.
 - If `Release PR and tag` failed after it created the tag, re-run it once. It fails again, but clears the `autorelease: pending` label that blocks the next release PR. That version stays undeployed; release a new one.
@@ -317,7 +321,8 @@ Merging to `main` ships nothing. Only the owner releases; agents never start a r
 - Roll the website back with `gh release edit v<older version> --latest`, then `gh workflow run deploy-production.yml`.
 - PRs are squashed, so only the PR title and description reach the changelog. To force a version, for example when the App Store is ahead, end the description of a PR, after its council section, with a `## Version` section that holds only `Release-As: x.y.z`. Merge it before step 1.
 - `GITHUB_TOKEN` opens the release PR, so the required checks `Required CI` and `Lint the PR Title` do not start by themselves. The owner either approves its workflow runs and merges when they pass, or merges with admin rights; the checks in step 2 run in both cases. `validate-pr.mjs` accepts this PR without the sections above.
-- Start store builds with `gh workflow run native-publish.yml --ref v<version>`. Publish production OTAs from a release tag or a `hotfix/*` branch, never from `main`. In both workflows a release tag works only while its release is marked as latest.
+- Store builds and production OTAs accept a release tag only while its release is marked as latest. OTAs also run from a `hotfix/*` branch, never from `main`.
+- An OTA reaches only installs with the same runtime version, and `ota-production.yml` refuses a runtime that differs from the last recorded store build. After a native change, users get the new code only through steps 3 and 4. Until step 3 has run, fix the version in the stores from a `hotfix/*` branch cut from its tag.
 - The Android store build runs on the self-hosted 16 GiB pool `trf-linux-amd64-4x16`. The first store build after this change proves it: check that the Android build job ran on a `trf-linux-4x16-*` runner and uploaded the AAB. If the pool cannot build it, set `android-runner-labels` in `native-publish.yml` back to `'["ubuntu-latest"]'` and release a new version, because a store build uses the workflow file of its tag.
 
 ## PR Review
