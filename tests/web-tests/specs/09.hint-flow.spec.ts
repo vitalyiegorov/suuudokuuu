@@ -154,7 +154,9 @@ const readCellAttributes = async (page: Page, attribute: 'aria-label' | 'backgro
                 (elements, attributeName) =>
                     elements.map((element): readonly [string, string | null] => [
                         element.getAttribute('data-testid') ?? '',
-                        attributeName === 'background' ? getComputedStyle(element).backgroundColor : element.getAttribute(attributeName)
+                        attributeName === 'background'
+                            ? getComputedStyle(element.firstElementChild ?? element).backgroundColor
+                            : element.getAttribute(attributeName)
                     ]),
                 attribute
             )

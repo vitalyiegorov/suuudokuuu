@@ -43,7 +43,7 @@ src/
 ratePuzzle(puzzleString: string): PuzzleRatingInterface
 ```
 
-The input is always a puzzle string, never a live `Sudoku` instance, so a rating depends on nothing but the 81 characters passed in. `Sudoku.fromString` rebuilds a deterministic board, `TechniqueManager.solveLogically(seTechniqueOrder)` produces the solve path, and the rating is the maximum step value over that path. A step value is the technique's table value for every technique except the length-priced chains, where `getStepRating` reads `chainLength` off the step.
+The input is always a puzzle string, never a live `Sudoku` instance, so a rating depends on nothing but the 81 characters passed in. `Sudoku.fromString` rebuilds a deterministic board, `TechniqueManager.solveWithBareSingles(seTechniqueOrder)` produces the solve path (the steps of `solveLogically` without the cells that explain a single), and the rating is the maximum step value over that path. A step value is the technique's table value for every technique except the length-priced chains, where `getStepRating` reads `chainLength` off the step.
 
 ```typescript
 interface PuzzleRatingInterface {

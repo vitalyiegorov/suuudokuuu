@@ -45,7 +45,7 @@ src/
 │   │   └── field-engine.ts              # Public engine API
 │   ├── interfaces/                      # Snapshot, options, serialized state, events
 │   ├── types/                           # Input mode, direction, candidates map
-│   └── utils/                           # pruneCandidates, getNeighbourCell
+│   └── utils/                           # pruneCandidates, getNeighbourCell, addFieldCellStates
 ├── step-script/
 │   ├── enums/step-script-step-kind.enum.ts
 │   ├── interfaces/                      # Step union members, narration, state
@@ -67,6 +67,8 @@ on<K extends keyof FieldEventMapInterface>(event: K, handler: (payload: FieldEve
 ```
 
 `subscribe` and `getSnapshot` are bound instance fields so their identity is stable across renders. The snapshot is rebuilt only when state changes, so `getSnapshot()` returns the same reference between mutations — never build a snapshot lazily per call. Mutating methods must end with `this.publish()`.
+
+`snapshot.cellStates[y][x]` is everything one board cell shows: its `content` (value, candidates, selected, wrong) plus highlights and hint marks. `addFieldCellStates` keeps the previous object for a cell, and separately for its `content`, when nothing in it changed. A renderer can therefore subscribe each cell to its own state and re-render only the cells that look different.
 
 ### Events
 
