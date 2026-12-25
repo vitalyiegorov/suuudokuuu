@@ -1520,7 +1520,7 @@
         },
         {
             "files": [
-                "packages/app/**",
+                "packages/app/src/**",
                 "packages/encoder/src/@generic/utils/encode-shared-puzzle.util.ts",
                 "packages/field-dom/src/components/field-board/field-board.tsx",
                 "packages/field-dom/src/components/field-game/field-game.tsx",

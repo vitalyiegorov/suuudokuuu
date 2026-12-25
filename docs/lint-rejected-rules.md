@@ -78,7 +78,7 @@ Hit counts are from 2026-12-23. Each needs a change in behaviour, message source
 
 `packages/lint` is the lint plugin of the fleet architecture standard. It is copied unchanged, so the linter and the formatter skip its files and a new version is a plain copy. Its own tests run in `bun run test`.
 
-The last two overrides in `.oxlintrc.json` turn its rules off for the paths that have not moved to the standard layout yet: whole packages for the layout rules, single files for `module-boundaries` except in `packages/app` and `tests/web-tests`. The full run had 3,197 hits on 2026-12-25. The lists only shrink, and #917 ends when both are gone.
+The last two overrides in `.oxlintrc.json` turn its rules off for the paths that have not moved to the standard layout yet: whole packages for the layout rules, single files for `module-boundaries` except in `packages/app/src` and `tests/web-tests`. The full run had 3,197 hits on 2026-12-25. The lists only shrink, and #917 ends when both are gone.
 
 ## Warnings
 

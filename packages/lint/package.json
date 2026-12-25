@@ -10,8 +10,6 @@
         "ts": "bun check --no-script -p . && bun check --no-script -p test"
     },
     "devDependencies": {
-        "@oxlint/plugins": "1.98.0",
-        "@types/bun": "1.5.0",
-        "@types/node": "26.6.12"
+        "@oxlint/plugins": "1.98.0"
     }
 }

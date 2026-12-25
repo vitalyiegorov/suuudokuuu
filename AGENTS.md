@@ -88,7 +88,7 @@ tests/
 - Read `packages/puzzle-forge/AGENTS.md` before changing what a difficulty tier means: the per-tier technique bands, blank-cell targets, the attempt budget, or how the app asks for a new board.
 - Read `packages/hell-corpus/scripts/build-corpus.mjs` before changing the bundled Hell-difficulty puzzle corpus, its build/verification CLI, or the packed record format.
 - Read `packages/grid-vision/AGENTS.md` before changing grid detection, glyph extraction, the digit classifier or its training script, or the recognition fixtures.
-- Read `packages/lint/AGENTS.md` before changing the layout rules or `settings.architecture` in `.oxlintrc.json`. Its `typecheck` script is `ts` here.
+- Read `packages/lint/AGENTS.md` before changing the layout rules or `settings.architecture` in `.oxlintrc.json`. Type-check it with `bun run ts --filter=@suuudokuuu/lint`.
 - Read `packages/mcp/AGENTS.md` before changing the MCP endpoint, tool schemas, or playable widget.
 - Read `packages/landing/AGENTS.md` before changing the landing site: App Router routes, page metadata sidecars, the metadata registry, JSON-LD schema components, `sitemap.ts`, `robots.ts`, `manifest.ts`, or landing copy.
 - Read the `@rnw-community/react-native-screen-chrome` and `@rnw-community/react-native-collapsible-header` readmes before changing screen chrome: the app consumes those published primitives and owns only the thin page wrappers in `packages/app/src/@generic/components`.
@@ -133,7 +133,7 @@ tests/
 
 ## Layout
 
-The repo is moving to the fleet architecture standard, the `repo-architecture` skill, one package at a time (#917). The lint plugin in `packages/lint` enforces it. The last two entries of `.oxlintrc.json` list the paths that have not moved yet. A PR that moves a package deletes its entries there; never add one. `packageDirections` is therefore not enforced yet in `app` and `web-tests`, nor in the files the last entry names.
+The repo is moving to the fleet architecture standard, the `repo-architecture` skill, one package at a time (#917). The lint plugin in `packages/lint` enforces it. The last two entries of `.oxlintrc.json` list the paths that have not moved yet. A PR that moves a package deletes its entries there. Never add one, except a single file in the last entry that must import a subpath entry point still open in #921, #925, #929 or #931. `packageDirections` is therefore not enforced yet in `packages/app/src` and `web-tests`, nor in the files the last entry names.
 
 - Every source file is `src/<module>/<kind>/<name>.<kind>.ts(x)`, at exactly that depth. A module is one capability named by a singular noun. Modules never nest, and `@generic` holds what two or more modules share.
 - Kinds are the closed list in `settings.architecture.kinds`. `class` (a stateful engine or codec) and `technique` (one solving technique) are this repo's additions to the standard. `enum` stays until #937 removes enums.

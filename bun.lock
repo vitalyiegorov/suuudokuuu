@@ -244,8 +244,6 @@
       "version": "0.1.0",
       "devDependencies": {
         "@oxlint/plugins": "1.98.0",
-        "@types/bun": "1.5.0",
-        "@types/node": "26.6.12",
       },
     },
     "packages/mcp": {
