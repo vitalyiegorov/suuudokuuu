@@ -308,11 +308,13 @@ interface LocaleReleaseNotes {
     play: string;
 }
 
-const releaseNotesStateSchema = Schema.Struct({
-    baseRef: Schema.String,
-    generatedAtCommit: Schema.String,
-    generatedFor: Schema.String
-});
+const releaseNotesStateSchema = Schema.fromJsonString(
+    Schema.Struct({
+        baseRef: Schema.String,
+        generatedAtCommit: Schema.String,
+        generatedFor: Schema.String
+    })
+);
 
 type ReleaseNotesState = typeof releaseNotesStateSchema.Type;
 
@@ -338,7 +340,7 @@ function checkReleaseNotesFreshness(metadataDirectory: string): void {
         return;
     }
 
-    const state = Schema.decodeSync(Schema.fromJsonString(releaseNotesStateSchema))(readFileSync(stateFilePath, 'utf8'));
+    const state = Schema.decodeSync(releaseNotesStateSchema)(readFileSync(stateFilePath, 'utf8'));
 
     let commitSubjectsSinceGeneration: string[];
     try {

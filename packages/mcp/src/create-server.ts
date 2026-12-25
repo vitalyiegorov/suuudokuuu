@@ -12,18 +12,20 @@ import { solveSudoku } from './tools/solve-sudoku.js';
 import { toolSchema } from './utils/tool-schema.util.js';
 
 const hintTargets = Schema.Array(Schema.Struct({ cell: Schema.String, digit: Schema.Int }));
-const hintOutput = Schema.Struct({
-    technique: Schema.optionalKey(Schema.String),
-    targets: Schema.optionalKey(hintTargets),
-    steps: Schema.Array(
-        Schema.Struct({
-            technique: Schema.String,
-            kind: Schema.Literals(['elimination', 'placement']),
-            targets: hintTargets
-        })
-    ),
-    explanation: Schema.String
-});
+const hintOutput = toolSchema(
+    Schema.Struct({
+        technique: Schema.optionalKey(Schema.String),
+        targets: Schema.optionalKey(hintTargets),
+        steps: Schema.Array(
+            Schema.Struct({
+                technique: Schema.String,
+                kind: Schema.Literals(['elimination', 'placement']),
+                targets: hintTargets
+            })
+        ),
+        explanation: Schema.String
+    })
+);
 
 const WIDGET_DESCRIPTION =
     'An interactive Sudoku board the player already sees and plays: grid, number pad, notes, timer, mistakes, step-by-step hints, and new puzzles. Do not redraw the grid in text.';
@@ -83,7 +85,7 @@ export const createServer = (): McpServer => {
                     )
                 })
             ),
-            outputSchema: toolSchema(hintOutput)
+            outputSchema: hintOutput
         },
         ({ puzzle, progress }) => nextHint(puzzle, progress)
     );
