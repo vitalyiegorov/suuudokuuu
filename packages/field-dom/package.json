@@ -8,11 +8,11 @@
     ],
     "exports": {
         ".": "./src/index.ts",
-        "./styles.css": "./src/styles/field-dom.css"
+        "./styles.css": "./src/game/style/field-dom.css"
     },
     "scripts": {
         "test": "bun test --parallel=4 --timeout=60000 ./test",
-        "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../../tests/test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts' --exclude 'src/hooks/**'",
+        "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../../tests/test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts' --exclude 'src/game/hook/**'",
         "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
     },
     "dependencies": {

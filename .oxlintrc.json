@@ -86,7 +86,8 @@
                 "tests/test-kit"
             ],
             "rootModules": {
-                "packages/encoder": "game-state"
+                "packages/encoder": "game-state",
+                "packages/field-dom": "game"
             },
             "packageDirections": {
                 "@suuudokuuu/app": [
@@ -1485,7 +1486,6 @@
             "files": [
                 "packages/app/**",
                 "packages/field-core/**",
-                "packages/field-dom/**",
                 "packages/generator/**",
                 "packages/grid-vision/**",
                 "packages/landing/**",

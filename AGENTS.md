@@ -83,7 +83,7 @@ tests/
 - Read `packages/techniques/AGENTS.md` before changing solving techniques, candidate context, strategy ordering, or move classification.
 - Read `packages/rating/AGENTS.md` before changing the SE value table, the cheapest-first technique order, ceiling reporting, or the `ratePuzzle` API.
 - Read `packages/field-core/AGENTS.md` before changing the headless field engine: snapshots, subscriptions, engine events, candidates and input modes, undo/redo, engine serialization, or the StepScript model, mapper, and player.
-- Read `packages/field-dom/AGENTS.md` before changing the React DOM board: component APIs, label contracts, the narration renderer, cell state data attributes, keyboard handling, or `src/styles/field-dom.css` and its `--field-*` custom properties.
+- Read `packages/field-dom/AGENTS.md` before changing the React DOM board: component APIs, label contracts, the narration renderer, cell state data attributes, keyboard handling, or `src/game/style/field-dom.css` and its `--field-*` custom properties.
 - Read `packages/encoder/AGENTS.md` before changing binary formats, solution-step encoding, URL serialization, compression, or decode error behavior.
 - Read `packages/puzzle-forge/AGENTS.md` before changing what a difficulty tier means: the per-tier technique bands, blank-cell targets, the attempt budget, or how the app asks for a new board.
 - Read `packages/hell-corpus/AGENTS.md` before changing the bundled Hell and Infinity puzzles, their build scripts, or the packed record format.
