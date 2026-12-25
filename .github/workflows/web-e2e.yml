@@ -22,6 +22,7 @@ on:
             - 'tsconfig*.json'
             - 'turbo.json'
             - '.github/workflows/web-e2e.yml'
+            - '.github/workflows/tested-tree.yml'
 
 permissions:
     contents: read
@@ -37,8 +38,21 @@ env:
     LANDING_BUILD_DATE: '2026-11-14'
 
 jobs:
+    tested:
+        name: Tested tree
+        if: ${{ github.event_name == 'push' }}
+        permissions:
+            contents: read
+            actions: read
+            pull-requests: read
+        uses: ./.github/workflows/tested-tree.yml
+        with:
+            suites: '["web-e2e / Playwright web E2E"]'
+
     playwright:
         name: Playwright web E2E
+        needs: [tested]
+        if: ${{ !cancelled() && needs.tested.outputs.passed != 'true' }}
         runs-on: [self-hosted, linux-portable-4x8]
         timeout-minutes: 20
         steps:

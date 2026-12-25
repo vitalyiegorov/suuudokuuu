@@ -12,7 +12,6 @@ concurrency:
 
 on:
     pull_request:
-        types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
     contents: read
@@ -139,7 +138,7 @@ jobs:
             - name: Install e2e suite dependencies
               run: npm ci --prefix e2e --no-audit --no-fund
 
-            - uses: rnw-community/mobile-ci/actions/e2e-simlock-install@58f449527d70c8e77ec79c56faa0edce1fd84cbb # v5.0.2
+            - uses: rnw-community/mobile-ci/actions/e2e-simlock-install@b5c87d443049d8da37f67dec08816b8bea95dfda # v5.1.0
               with:
                   e2e-dir: e2e
 
@@ -176,8 +175,7 @@ jobs:
         # Starts alongside code-quality instead of after it: the e2e plan/build
         # is the long pole, and Required CI still fails the PR on either. A fork
         # gets no SIMLOCK_TOKEN, so its iOS suite could not lease a simulator.
-        if: ${{ needs.changes.outputs.mobile == 'true' && github.event.pull_request.head.repo.full_name == github.repository }}
-        needs: [changes]
+        if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
         # Each nesting level can only narrow the token, so the scopes mobile-ci's
         # plan job needs to read a published base binary have to be granted here
         # as well as on the jobs inside mobile-e2e.yml. Granting them only there
@@ -187,6 +185,7 @@ jobs:
             contents: read
             packages: write
             actions: read
+            pull-requests: read
         uses: ./.github/workflows/mobile-e2e.yml
         secrets:
             SIMLOCK_TOKEN: ${{ secrets.SIMLOCK_TOKEN }}
@@ -196,6 +195,8 @@ jobs:
         needs: [changes]
         permissions:
             contents: read
+            actions: read
+            pull-requests: read
         uses: ./.github/workflows/web-e2e.yml
         secrets:
             VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
@@ -314,7 +315,7 @@ jobs:
         permissions:
             contents: write
             pull-requests: write
-        uses: rnw-community/mobile-ci/.github/workflows/expo-ota-preview.yml@58f449527d70c8e77ec79c56faa0edce1fd84cbb # v5.0.2
+        uses: rnw-community/mobile-ci/.github/workflows/expo-ota-preview.yml@b5c87d443049d8da37f67dec08816b8bea95dfda # v5.1.0
         with:
             app-dir: packages/app
             scheme: suuudokuuu
@@ -391,7 +392,7 @@ jobs:
                     exit 0
                   fi
 
-                  if [ "$MOBILE_RESULT" = 'false' ] && [ "$MOBILE_E2E_RESULT" = 'skipped' ] && [ "$WEB_E2E_RESULT" = 'skipped' ]; then
+                  if [ "$MOBILE_RESULT" = 'false' ] && [ "$WEB_E2E_RESULT" = 'skipped' ] && { [ "$MOBILE_E2E_RESULT" = 'success' ] || { [ "$MOBILE_E2E_RESULT" = 'skipped' ] && [ "$FORK_PULL_REQUEST" = 'true' ]; }; }; then
                     exit 0
                   fi
 

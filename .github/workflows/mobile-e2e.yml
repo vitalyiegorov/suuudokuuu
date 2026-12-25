@@ -9,10 +9,8 @@ name: Mobile E2E
 # compiles native code. The plan job computes the target's native key on the
 # x86_64 Linux pool, fetches the base binary published for that key from GHCR,
 # repacks it with this commit's JavaScript, and hands the result to the test
-# job. Only a key with no published base reaches the macOS builder or
-# Gradle - and when that happens on main, the binary it produces is published
-# as the base for the next run. seed-native-cache.yml is the warm-up that keeps
-# that from ever being a pull request's problem.
+# job. Only a key with no published base reaches the macOS builder or Gradle.
+# seed-native-cache.yml publishes the missing base from main.
 #
 # Both platforms run one tester-army e2e suite (e2e/) from Linux against
 # devices leased from the simlock farm: iOS simulators and arm64 Android
@@ -47,6 +45,7 @@ on:
             - 'tsconfig*.json'
             - 'turbo.json'
             - '.github/workflows/mobile-e2e.yml'
+            - '.github/workflows/tested-tree.yml'
 
 permissions:
     contents: read
@@ -56,8 +55,21 @@ concurrency:
     cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+    tested:
+        name: Tested tree
+        if: ${{ github.event_name == 'push' }}
+        permissions:
+            contents: read
+            actions: read
+            pull-requests: read
+        uses: ./.github/workflows/tested-tree.yml
+        with:
+            suites: '["mobile-e2e / iOS E2E / E2E suite (e2e)", "mobile-e2e / Android E2E / E2E suite (e2e)"]'
+
     ios:
         name: iOS E2E
+        needs: [tested]
+        if: ${{ !cancelled() && needs.tested.outputs.passed != 'true' }}
         # A reusable workflow can only narrow the token its caller grants, never
         # widen it. Without these three scopes the plan job cannot read the base
         # binary and a main run cannot publish one, so every run silently falls
@@ -67,7 +79,7 @@ jobs:
             contents: read
             packages: write
             actions: read
-        uses: rnw-community/mobile-ci/.github/workflows/ios-e2e.yml@58f449527d70c8e77ec79c56faa0edce1fd84cbb # v5.0.2
+        uses: rnw-community/mobile-ci/.github/workflows/ios-e2e.yml@b5c87d443049d8da37f67dec08816b8bea95dfda # v5.1.0
         with:
             control-runner-labels: '["self-hosted","linux-portable-2x4"]'
             install-command: bun install --frozen-lockfile
@@ -82,6 +94,7 @@ jobs:
             trigger-paths: |
                 .github/workflows/mobile-e2e.yml
                 .github/workflows/pr.yml
+                .github/workflows/tested-tree.yml
                 patches/**
                 e2e/**
             target-packages: |
@@ -128,11 +141,13 @@ jobs:
 
     android:
         name: Android E2E
+        needs: [tested]
+        if: ${{ !cancelled() && needs.tested.outputs.passed != 'true' }}
         permissions:
             contents: read
             packages: write
             actions: read
-        uses: rnw-community/mobile-ci/.github/workflows/android-e2e.yml@58f449527d70c8e77ec79c56faa0edce1fd84cbb # v5.0.2
+        uses: rnw-community/mobile-ci/.github/workflows/android-e2e.yml@b5c87d443049d8da37f67dec08816b8bea95dfda # v5.1.0
         with:
             control-runner-labels: '["self-hosted","linux-portable-2x4"]'
             install-command: bun install --frozen-lockfile
@@ -143,6 +158,7 @@ jobs:
             trigger-paths: |
                 .github/workflows/mobile-e2e.yml
                 .github/workflows/pr.yml
+                .github/workflows/tested-tree.yml
                 patches/**
                 e2e/**
             target-packages: |

@@ -22,7 +22,7 @@
         "i18n:sync": "bun run --filter @suuudokuuu/app --filter @suuudokuuu/landing i18n:sync",
         "lint": "turbo run lint:repo",
         "lint:fix": "bun lint --no-script --type-aware --fix",
-        "postinstall": "turbo run build",
+        "postinstall": "turbo run build --filter='!...@suuudokuuu/landing'",
         "prepare": "husky",
         "release": "lerna publish --yes --conventional-commits --create-release=github -m \"chore: release %s [skip ci]\"",
         "test": "turbo run test",

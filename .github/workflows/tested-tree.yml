@@ -1,0 +1,54 @@
+name: Tested tree
+
+on:
+    workflow_call:
+        inputs:
+            suites:
+                description: JSON array of the pull request jobs that must have passed on this exact tree.
+                required: true
+                type: string
+        outputs:
+            passed:
+                description: "'true' when the pull request merged as this commit passed every suite on this tree; any lookup error leaves it 'false'."
+                value: ${{ jobs.lookup.outputs.passed }}
+
+permissions: {}
+
+jobs:
+    lookup:
+        name: Look for a pull request run of this tree
+        runs-on: [self-hosted, linux-portable-2x4]
+        timeout-minutes: 5
+        permissions:
+            contents: read
+            actions: read
+            pull-requests: read
+        outputs:
+            passed: ${{ steps.tree.outputs.passed }}
+        steps:
+            - name: Compare this tree with the trees its pull request tested
+              id: tree
+              shell: bash
+              env:
+                  GITHUB_TOKEN: ${{ github.token }}
+                  SUITES: ${{ inputs.suites }}
+                  TREE: ${{ github.event.head_commit.tree_id }}
+              run: |
+                  set -uo pipefail
+                  api() {
+                    curl -fsS --max-time 10 -H "Authorization: Bearer $GITHUB_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/$1"
+                  }
+                  passed=false
+                  while read -r run_id merge_sha; do
+                    api "git/commits/$merge_sha" | jq -e '.tree.sha == env.TREE' > /dev/null || continue
+                    if api "actions/runs/$run_id/jobs?per_page=100" | jq -e --argjson suites "$SUITES" '$suites != [] and $suites - [.jobs[] | select(.conclusion == "success") | .name] == []' > /dev/null; then
+                      passed=true
+                      echo "::notice::Pull request run $run_id passed on this exact tree ($TREE), so its suites do not run again: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run_id"
+                      break
+                    fi
+                    echo "::notice::Pull request run $run_id has this exact tree, but not every suite in $SUITES is confirmed to have passed there."
+                  done < <(
+                    head_sha=$(api "commits/$GITHUB_SHA/pulls" | jq -er '.[] | select(.merge_commit_sha == env.GITHUB_SHA) | .head.sha') &&
+                      api "actions/workflows/pr.yml/runs?event=pull_request&status=success&head_sha=$head_sha" | jq -r '.workflow_runs[] | select(any(.referenced_workflows[]?; (.ref // "" | startswith("refs/pull/")) and (.path | split("@")[1]) != .sha) | not) | "\(.id) \(first(.referenced_workflows[]? | select(.path == "\(env.GITHUB_WORKFLOW_REF | split("@")[0])@\(.sha)" and (.ref // "" | startswith("refs/pull/"))).sha))"'
+                  )
+                  echo "passed=$passed" >> "$GITHUB_OUTPUT"
