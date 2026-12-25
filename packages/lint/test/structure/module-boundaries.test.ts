@@ -40,6 +40,14 @@ createRuleTester().run("module-boundaries", moduleBoundariesRule, {
     ),
     at("apps/web/scripts/build.ts", "import { a } from '../src/x/util/a.util.ts';"),
     at("apps/web/scripts/build.ts", "import manifest from '..';"),
+    {
+      ...at("apps/web/src/app/_layout.tsx", "import { a } from '../portal/screen/a.screen.tsx';"),
+      options: [{ ...options[0], entryDirs: ["apps/web/src/app"] }],
+    },
+    {
+      ...at("apps/web/src/app/layout.tsx", "import { a } from '../portal/screen/a.screen.tsx';"),
+      options: [{ ...options[0], frameworkDirs: ["apps/web/src/app"] }],
+    },
     at("apps/web/metro.config.js", "const app = require('.');"),
     at("apps/web/test/booking/booking.test.ts", "import { a } from '../..';"),
     {
@@ -68,14 +76,14 @@ createRuleTester().run("module-boundaries", moduleBoundariesRule, {
         "apps/web/src/booking/hook/use-booking.hook.ts",
         "import { a } from '../../portal/layer/app.layer.ts';",
       ),
-      errors: [{ message: /Nothing imports the root module "portal"/ }],
+      errors: [{ message: /Only routes and entry files import the root module "portal"/ }],
     },
     {
       ...at(
         "apps/api/src/booking/service/booking.service.ts",
         "export * from '../../platform/layer/platform.layer.ts';",
       ),
-      errors: [{ message: /Nothing imports the root module "platform"/ }],
+      errors: [{ message: /Only routes and entry files import the root module "platform"/ }],
     },
   ],
 });

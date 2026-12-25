@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, it } from "bun:test";
 import { PluginConstant } from "../../../src/plugin/constant/plugin.constant.ts";
-import type { RuleTester } from "../interface/rule-tester.interface.ts";
+import type { RuleTesterInterface } from "../interface/rule-tester.interface.ts";
 import { lintCases } from "./lint-cases.util.ts";
 
 /** Tests a rule through `bun lint`, rooted where the fixture paths live (`/r` unless given). */
-export function createRuleTester(cwd = "/r"): RuleTester {
+export function createRuleTester(cwd = "/r"): RuleTesterInterface {
   return {
     run: (name, rule, { invalid, valid }) => {
       const ruleName = Object.entries(PluginConstant.rules).find(

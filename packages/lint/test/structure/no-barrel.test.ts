@@ -4,6 +4,11 @@ import { createRuleTester } from "../@generic/util/create-rule-tester.util.ts";
 createRuleTester().run("no-barrel", noBarrelRule, {
   valid: [
     {
+      code: "export { A } from './a/hook/use-a.hook.ts';\nexport { B } from './a/hook/use-b.hook.ts';",
+      filename: "/r/packages/core/src/react.ts",
+      options: [{ entryFiles: ["packages/core/src/react.ts"] }],
+    },
+    {
       code: "export { A } from './a/schema/a.schema.ts';",
       filename: "/r/packages/core/src/index.ts",
     },
@@ -17,6 +22,23 @@ createRuleTester().run("no-barrel", noBarrelRule, {
     },
   ],
   invalid: [
+    {
+      code: "export { A } from './a/hook/use-a.hook.ts';\nexport const B = 1;",
+      filename: "/r/packages/core/src/react.ts",
+      options: [{ entryFiles: ["packages/core/src/react.ts"] }],
+      errors: [{ message: /holds only/ }],
+    },
+    {
+      code: "export { A } from './a/hook/use-a.hook.ts';",
+      filename: "/r/packages/core/src/react.ts",
+      errors: [{ message: /or its entryFiles/ }],
+    },
+    {
+      code: "export { A } from './a.ts';",
+      filename: "/r/apps/web/src/main.tsx",
+      options: [{ entryFiles: ["apps/web/src/main.tsx"] }],
+      errors: [{ message: /or its entryFiles/ }],
+    },
     {
       code: "export { A } from './a.ts';\nexport const B = 1;",
       filename: "/r/packages/core/src/index.ts",

@@ -89,7 +89,7 @@ createRuleTester().run("module-boundaries in a single-package repository", modul
       code: "import { a } from '../../app/layer/app.layer.ts';",
       filename: "/r/src/booking/util/a.util.ts",
       options: [boundaries],
-      errors: [{ message: /Nothing imports the root module "app"/ }],
+      errors: [{ message: /Only routes and entry files import the root module "app"/ }],
     },
     {
       code: "import { a } from '../../booking/util/a.util.ts';",

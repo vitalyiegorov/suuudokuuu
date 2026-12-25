@@ -117,7 +117,7 @@ tests/
 15. Public class methods come before private methods.
 16. Always brace control-flow bodies.
 17. Keep class boundaries cohesive. One-method classes are functions in disguise. Use a class only when it holds state, several cohesive methods share private helpers, or two or more consumers share the logic.
-18. Do not add re-export-only files. Re-export public package API directly from the package `index.ts`.
+18. Do not add re-export-only files, except a package's entry files (see Layout). Re-export public package API directly from the package `index.ts`.
 19. The single-consumer rule covers every artifact type: `*.util.ts`, `*.constant.ts`, reducers, type aliases, mapping records, and discriminated-union action types. Before creating one, grep for the name; if exactly one file imports it, inline it in that consumer (a module-level `const`, or a private member for a class consumer). Inline single-use helpers in their consumer. A coverage gate is never a reason to split a file. Never create a single-use util, interface, or wrapper to appease a lint rule or a review comment; fix the underlying design instead. Domain interfaces and enums may live in their own files for navigation even with one consumer.
 20. Enum members are `UPPER_CASE` with `UPPER_CASE` string values (`TRANSFER = 'TRANSFER'`). When a pre-existing serialized value (storage key, persisted column, URL parameter) uses another casing, keep the value string and uppercase only the key. Magic strings that name a thing and are referenced at two or more sites (hook states, reducer action types, storage keys, subsystem names) become an enum. This applies to new code; existing enums are migrated opportunistically when touched.
 21. Interface fields are `readonly` by default. An interface that is a mutable accumulator becomes a class with explicit mutation methods.
@@ -133,15 +133,15 @@ tests/
 
 ## Layout
 
-The repo is moving to the fleet architecture standard, the `repo-architecture` skill, one package at a time (#917). The lint plugin in `packages/lint` enforces it. The last two entries of `.oxlintrc.json` list the paths that have not moved yet. A PR that moves a package deletes its entries there. Never add one, except a single file in the last entry that must import a subpath entry point still open in #921, #925, #929 or #931. `packageDirections` is therefore not enforced yet in `packages/app/src` and `web-tests`, nor in the files the last entry names.
+The repo is moving to the fleet architecture standard, the `repo-architecture` skill, one package at a time (#917). The lint plugin in `packages/lint` enforces it. The last two entries of `.oxlintrc.json` list the paths that have not moved yet. A PR that moves a package deletes its entries there. Never add one. `packageDirections` is therefore not enforced yet in `packages/app/src/@generic` and `web-tests`, nor in the files the last entry names.
 
 - Every source file is `src/<module>/<kind>/<name>.<kind>.ts(x)`, at exactly that depth. A module is one capability named by a singular noun. Modules never nest, and `@generic` holds what two or more modules share.
-- Kinds are the closed list in `settings.architecture.kinds`. `class` (a stateful engine or codec), `technique` (one solving technique) and `enum` are this repo's additions to the standard.
-- A file exports one entity, named after the file. Only a package's `src/index.ts` re-exports, by name, never with `export *`.
-- Tests are `test/<module>/<name>.test.ts`, and shared fixtures are `test/@generic/<kind>/<name>.<kind>.ts`.
-- A package imports another by its package name only, and only the ones `settings.architecture.packageDirections` allows. A new dependency goes there and in the manifest.
+- Kinds are the closed list in `settings.architecture.kinds`. `class` (a stateful engine or codec) and `technique` (one solving technique) are this repo's additions to the standard.
+- A file exports one entity, named after the file. Names in `enum`, `interface` and `type` files end in `Enum`, `Interface` and `Type`. Only a package's entry files re-export, by name, never with `export *`: `src/index.ts` and, for a declared entry point such as `./testing`, a file listed in `settings.architecture.entryFiles`.
+- Tests are `test/<module>/<name>.test.ts`, where the module may be `@generic`, and shared fixtures are `test/@generic/<kind>/<name>.<kind>.ts`.
+- A package imports another by its package name, or by an entry point its `exports` declares by name, and only the ones `settings.architecture.packageDirections` allows. A new dependency goes there and in the manifest.
 
-Enums and interfaces stay, with their `Enum` and `Interface` endings, and so does Unistyles. Every other difference from the standard needs the owner's yes and is recorded on #917.
+Enums and interfaces stay, and so does Unistyles. Every other difference from the standard needs the owner's yes and is recorded on #917.
 
 ## File Organization
 

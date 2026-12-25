@@ -4,6 +4,7 @@ import { hookCallsHookRule } from "../../structure/rule/hook-calls-hook.rule.ts"
 import { moduleBoundariesRule } from "../../structure/rule/module-boundaries.rule.ts";
 import { noBarrelRule } from "../../structure/rule/no-barrel.rule.ts";
 import { oneExportPerFileRule } from "../../structure/rule/one-export-per-file.rule.ts";
+import { workspaceNameRule } from "../../structure/rule/workspace-name.rule.ts";
 
 /** The plugin object. `bun lint` reads it from the default export of `src/index.ts`. */
 export const PluginConstant = {
@@ -15,5 +16,6 @@ export const PluginConstant = {
     "no-barrel": noBarrelRule,
     "module-boundaries": moduleBoundariesRule,
     "hook-calls-hook": hookCallsHookRule,
+    "workspace-name": workspaceNameRule,
   },
 };

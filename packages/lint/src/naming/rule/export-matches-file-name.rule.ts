@@ -2,7 +2,7 @@ import { DEFAULT_WORKSPACE_ROOTS } from "../../@generic/constant/default-workspa
 import { DEFAULT_PLATFORMS } from "../../@generic/constant/default-platforms.constant.ts";
 import { FRAMEWORK_EXPORTS } from "../../@generic/constant/framework-exports.constant.ts";
 import { OPTIONS_SCHEMA } from "../../@generic/constant/options-schema.constant.ts";
-import type { ParsedFileName } from "../../@generic/interface/parsed-file-name.interface.ts";
+import type { ParsedFileNameInterface } from "../../@generic/interface/parsed-file-name.interface.ts";
 import type { Rule } from "@oxlint/plugins";
 import { collectExports } from "../../@generic/util/collect-exports.util.ts";
 import { isEntryFile } from "../../@generic/util/is-entry-file.util.ts";
@@ -18,6 +18,9 @@ const DEFAULT_SUFFIX_KINDS: readonly string[] = [
   "service",
   "repository",
   "layer",
+  "enum",
+  "interface",
+  "type",
 ];
 
 /** `type-guard` -> `TypeGuard`. */
@@ -53,7 +56,7 @@ function toMatcher(name: string): RegExp {
 
 /** Kebab-case export names a file may carry: `booking`, `booking-style` or `style-booking` for `booking.style.ts`. */
 function expectedExportNames(
-  parsed: ParsedFileName,
+  parsed: ParsedFileNameInterface,
   suffixKinds: readonly string[],
 ): readonly string[] {
   if (parsed.kind === undefined) {
@@ -75,7 +78,7 @@ export const exportMatchesFileNameRule: Rule = {
     type: "problem",
     docs: {
       description:
-        "The exported entity's kebab-case name equals the file name, with the kind suffix for schema, error, service, repository and layer.",
+        "The exported entity's kebab-case name equals the file name, with the kind suffix for schema, error, service, repository, layer, enum, interface and type.",
     },
     schema: OPTIONS_SCHEMA,
   },

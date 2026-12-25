@@ -1,5 +1,5 @@
-import type { RuleCase } from "./rule-case.interface.ts";
+import type { RuleCaseInterface } from "./rule-case.interface.ts";
 
-export interface InvalidRuleCase extends RuleCase {
+export interface InvalidRuleCaseInterface extends RuleCaseInterface {
   readonly errors: number | readonly { readonly message: RegExp }[];
 }

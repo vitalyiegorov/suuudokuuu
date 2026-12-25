@@ -1,9 +1,30 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-const cache = new Map<string, ReadonlyMap<string, string>>();
+/** What the boundary rules read from the `package.json` of a workspace. */
+interface WorkspacePackage {
+  /** The folder (`packages/notes`) when the manifest has no name. */
+  readonly name: string;
+  /** Subpaths declared in `exports`, such as `@x/field/react`. Patterns, `null` entries and `./src` paths don't count. */
+  readonly entryPoints: ReadonlySet<string>;
+  /** Names in `dependencies`, `peerDependencies` and `optionalDependencies`. */
+  readonly runtimeDependencies: ReadonlySet<string>;
+}
 
-function readName(file: string): string | undefined {
+const RUNTIME_DEPENDENCY_KEYS = ["dependencies", "peerDependencies", "optionalDependencies"];
+const cache = new Map<string, ReadonlyMap<string, WorkspacePackage>>();
+
+const readEntries = (source: unknown, key: string): readonly (readonly [string, unknown])[] => {
+  const value: unknown =
+    typeof source === "object" && source !== null ? Reflect.get(source, key) : undefined;
+  return typeof value === "object" && value !== null ? Object.entries(value) : [];
+};
+
+const isEntryPoint = ([key, target]: readonly [string, unknown]): boolean =>
+  key.startsWith("./") && !key.includes("*") && !/^\.\/src(\/|$)/.test(key) && target !== null;
+
+function readPackage(cwd: string, workspace: string): WorkspacePackage | undefined {
+  const file = join(cwd, workspace, "package.json");
   if (!existsSync(file)) {
     return undefined;
   }
@@ -14,12 +35,22 @@ function readName(file: string): string | undefined {
     // Fail loudly and name the file: skipping it would let that workspace's imports through.
     throw new Error(`Malformed ${file}`, { cause: error });
   }
-  return typeof manifest === "object" &&
-    manifest !== null &&
-    "name" in manifest &&
-    typeof manifest.name === "string"
-    ? manifest.name
-    : undefined;
+  const declaredName: unknown =
+    typeof manifest === "object" && manifest !== null ? Reflect.get(manifest, "name") : undefined;
+  const name = typeof declaredName === "string" && declaredName ? declaredName : workspace;
+  return {
+    name,
+    entryPoints: new Set(
+      readEntries(manifest, "exports")
+        .filter(isEntryPoint)
+        .map(([key]) => `${name}${key.slice(1)}`),
+    ),
+    runtimeDependencies: new Set(
+      RUNTIME_DEPENDENCY_KEYS.flatMap((key) =>
+        readEntries(manifest, key).map(([dependency]) => dependency),
+      ),
+    ),
+  };
 }
 
 function listWorkspaces(cwd: string, root: string): readonly string[] {
@@ -31,22 +62,22 @@ function listWorkspaces(cwd: string, root: string): readonly string[] {
     : [];
 }
 
-/** Maps each workspace under `workspaceRoots` (`packages/ui`, or `.`) to its package name, read once per run. */
+/** Maps each workspace under `workspaceRoots` (`packages/ui`, or `.`) to its manifest, read once per run. */
 export function readWorkspacePackages(
   cwd: string,
   workspaceRoots: readonly string[],
-): ReadonlyMap<string, string> {
+): ReadonlyMap<string, WorkspacePackage> {
   const key = `${cwd}\n${workspaceRoots.join("\n")}`;
   const cached = cache.get(key);
   if (cached !== undefined) {
     return cached;
   }
-  const packages = new Map<string, string>();
+  const packages = new Map<string, WorkspacePackage>();
   for (const root of workspaceRoots) {
     for (const workspace of listWorkspaces(cwd, root)) {
-      const name = readName(join(cwd, workspace, "package.json"));
-      if (name !== undefined) {
-        packages.set(workspace, name);
+      const workspacePackage = readPackage(cwd, workspace);
+      if (workspacePackage !== undefined) {
+        packages.set(workspace, workspacePackage);
       }
     }
   }

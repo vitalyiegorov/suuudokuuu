@@ -1,7 +1,7 @@
 import { DEFAULT_WORKSPACE_ROOTS } from "../../@generic/constant/default-workspace-roots.constant.ts";
 import { DEFAULT_PLATFORMS } from "../../@generic/constant/default-platforms.constant.ts";
 import { OPTIONS_SCHEMA } from "../../@generic/constant/options-schema.constant.ts";
-import type { Location } from "../../@generic/interface/location.interface.ts";
+import type { LocationInterface } from "../../@generic/interface/location.interface.ts";
 import type { Rule } from "@oxlint/plugins";
 import { isEntryFile } from "../../@generic/util/is-entry-file.util.ts";
 import { isFrameworkFile } from "../../@generic/util/is-framework-file.util.ts";
@@ -21,6 +21,7 @@ const DEFAULT_FRAMEWORK_FILES: readonly string[] = [
   "error",
   "global-error",
   "not-found",
+  "global-not-found",
   "forbidden",
   "unauthorized",
   "sitemap",
@@ -37,6 +38,7 @@ const DEFAULT_KINDS: readonly string[] = [
   "schema",
   "type",
   "interface",
+  "enum",
   "error",
   "endpoint",
   "group",
@@ -140,22 +142,22 @@ function checkTest(
   if (feature === undefined || second === undefined) {
     return `"test/${feature}" is outside a module. Use test/<module>/<name>.test.ts(x).`;
   }
+  if (relative.length === 2 && isModule(feature) && /\.test\.tsx?$/.test(second)) {
+    return undefined;
+  }
   if (feature === "@generic") {
     if (relative.length !== 3 || third === undefined || !kinds.includes(second)) {
-      return "Test kit files live in test/@generic/<kind>/<name>.<kind>.ts.";
+      return "test/@generic holds <name>.test.ts(x) and test kit files, <kind>/<name>.<kind>.ts.";
     }
     return checkKindFile(second, third, platforms);
   }
   if (!isKebab(feature)) {
     return `Module folder "${feature}" must be kebab-case or "@generic".`;
   }
-  if (relative.length === 2 && /\.test\.tsx?$/.test(second)) {
-    return undefined;
-  }
   return `"${relative.join("/")}" must be test/<module>/<name>.test.ts(x).`;
 }
 
-function checkOutside(location: Location): string | undefined {
+function checkOutside(location: LocationInterface): string | undefined {
   if (location.relative.length === 1 && ROOT_FILE.test(location.relative[0] ?? "")) {
     return undefined;
   }
@@ -164,7 +166,7 @@ function checkOutside(location: Location): string | undefined {
 
 /** Files below a framework directory need a framework name inside kebab-case, dynamic or group folders. */
 function checkFrameworkFile(
-  location: Location,
+  location: LocationInterface,
   frameworkFiles: readonly string[],
 ): string | undefined {
   const fileName = location.relative.at(-1) ?? "";
