@@ -51,7 +51,7 @@ export const FieldCellSurface = ({ cellSize, children, comboAnimationGeneration,
     return (
         <View style={surfaceStyles}>
             {children}
-            <FieldCellCandidates cellSize={cellSize} state={state} />
+            {state.shouldShowCandidates ? <FieldCellCandidates cellSize={cellSize} state={state} /> : null}
             <FieldCellText cellSize={cellSize} comboAnimationGeneration={comboAnimationGeneration} state={state} />
         </View>
     );

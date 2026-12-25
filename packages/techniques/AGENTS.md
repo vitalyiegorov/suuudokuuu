@@ -253,7 +253,7 @@ Every strategy that scans units reads it, the singles and intersections included
 
 Hermes, not Node, is the engine that matters here, and it punishes patterns V8 hides. In a hot loop read a typed array's length once and iterate by index: `index < typedArray.length` is about three times slower and `for...of` over a typed array about five times slower. Never create an object with a getter or a closure inside a loop: on Hermes it saw the loop variables of the last iteration. `HiddenSingleTechnique` and `NakedSingleTechnique` build their lazy results in a method for that reason. Check a change to this package on the Hermes engine the app ships as well as in Node.
 
-`forEachCombination` in `get-combinations.util.ts` walks combinations through a single reused buffer, so a scan that only reads a combination allocates no array per combination. `getCombinations` is that same walk with a copy per combination and stays the right choice whenever the combinations outlive the walk, as they do for the value combinations `HiddenSubsetTechnique` reuses across all 27 units.
+`forEachCombination` in `get-combinations.util.ts` walks combinations through a single reused buffer, so a scan that only reads a combination allocates no array per combination. `getCombinations` is that same walk with a copy per combination and stays the right choice whenever the combinations outlive the walk, as they do for the fin combinations of `FinnedFishTechnique`.
 
 ## Rules
 

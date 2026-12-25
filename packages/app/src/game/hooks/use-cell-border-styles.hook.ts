@@ -16,10 +16,10 @@ export const useCellBorderStyles = (cell: Pick<CellInterface, 'x' | 'y'>): ViewS
     const innerLineColor = colorScheme === ColorSchemaEnum.Dark && !theme.hasErrorOutline ? surface.border : ink;
 
     return {
-        borderBottomWidth: (cell.y + 1) % fieldGroupHeight === 0 ? 1 : 0,
         borderColor: ink,
         borderLeftColor: cell.x % fieldGroupWidth === 0 ? ink : innerLineColor,
-        borderRightWidth: (cell.x + 1) % fieldGroupWidth === 0 ? 1 : 0,
-        borderTopColor: cell.y % fieldGroupHeight === 0 ? ink : innerLineColor
+        borderTopColor: cell.y % fieldGroupHeight === 0 ? ink : innerLineColor,
+        ...((cell.x + 1) % fieldGroupWidth === 0 && { borderRightWidth: 1 }),
+        ...((cell.y + 1) % fieldGroupHeight === 0 && { borderBottomWidth: 1 })
     };
 };

@@ -8,7 +8,6 @@ import { hasMaskValue } from '../../../@generic/utils/has-mask-value.util';
 import type { CandidateContext } from '../../../@generic/classes/candidate-context/candidate-context';
 import type { UnitValueIndex } from '../../../@generic/classes/unit-value-index/unit-value-index';
 import type { AlmostLockedSetInterface } from '../../interfaces/almost-locked-set.interface';
-import type { SetLinkInterface } from '../../interfaces/set-link.interface';
 import type { ValueGroupInterface } from '../../interfaces/value-group.interface';
 
 export class AlmostLockedSetScan {
@@ -19,7 +18,7 @@ export class AlmostLockedSetScan {
     private readonly seerRanks: number[];
     private readonly sharedSetKeys = new Set<string>();
     private readonly groupsByFirstCandidate: ValueGroupInterface[][] = [];
-    private readonly linksByGroup = new Map<ValueGroupInterface, readonly SetLinkInterface[]>();
+    private readonly linksByGroup = new Map<ValueGroupInterface, readonly number[]>();
 
     constructor(private readonly context: CandidateContext) {
         this.index = getContextUnitValueIndex(context);
@@ -31,7 +30,7 @@ export class AlmostLockedSetScan {
         }
     }
 
-    getLinks(group: ValueGroupInterface): readonly SetLinkInterface[] {
+    getLinkedSetPositions(group: ValueGroupInterface): readonly number[] {
         const links = this.linksByGroup.get(group) ?? this.createLinks(group);
 
         this.linksByGroup.set(group, links);
@@ -120,8 +119,8 @@ export class AlmostLockedSetScan {
         return valueGroup;
     }
 
-    private createLinks({ value, seerCellIndexes }: ValueGroupInterface): SetLinkInterface[] {
-        const links: SetLinkInterface[] = [];
+    private createLinks({ value, seerCellIndexes }: ValueGroupInterface): number[] {
+        const links: { readonly rank: number; readonly setPosition: number }[] = [];
 
         seerCellIndexes.forEach((cellIndex, position) => {
             this.seerRanks[cellIndex] = position + 1;
@@ -141,7 +140,9 @@ export class AlmostLockedSetScan {
             this.seerRanks[cellIndex] = 0;
         }
 
-        return links.sort((left, right) => left.rank - right.rank || right.setPosition - left.setPosition);
+        return links
+            .sort((left, right) => left.rank - right.rank || right.setPosition - left.setPosition)
+            .map(({ setPosition }) => setPosition);
     }
 
     private getLinkRank(cellIndexes: readonly number[]): number {

@@ -68,6 +68,10 @@ export const FieldCellText = ({ cellSize, comboAnimationGeneration, state }: Pro
     const text = getText();
 
     if (text === '') {
+        if (isComboAnimating) {
+            setIsComboAnimating(false);
+        }
+
         return null;
     }
 

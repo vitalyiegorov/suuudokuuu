@@ -18,17 +18,13 @@ interface Props {
 }
 
 export const FieldCellCandidates = ({ cellSize, state }: Props) => {
-    const { activeCandidate, patternCandidates, shouldShowCandidates } = state;
+    const { activeCandidate, patternCandidates } = state;
     const { candidates, eliminatedCandidates, isActive } = state.content;
 
     const { theme } = use(ThemeContext);
 
     const fontSize = useCandidateFontSize(cellSize);
     const { showActiveCandidates } = useSettings();
-
-    if (!shouldShowCandidates) {
-        return null;
-    }
 
     const candidateSize = (cellSize - 2) / candidatesPerRow;
     const textStyle: TextStyle = {

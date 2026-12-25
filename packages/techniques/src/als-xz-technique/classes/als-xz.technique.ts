@@ -19,7 +19,7 @@ export class ALSXZTechnique implements TechniqueStrategyInterface {
 
         scan.almostLockedSets.forEach((first, firstPosition) => {
             for (const restrictedGroup of first.valueGroups) {
-                for (const { setPosition } of scan.getLinks(restrictedGroup)) {
+                for (const setPosition of scan.getLinkedSetPositions(restrictedGroup)) {
                     if (setPosition > firstPosition) {
                         results.push(...this.createResults(context, first, scan.almostLockedSets[setPosition], restrictedGroup.value));
                     }
