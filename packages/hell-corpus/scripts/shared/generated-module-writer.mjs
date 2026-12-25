@@ -15,4 +15,9 @@ export const writeGeneratedCorpusModule = ({ outputFile, header, constantName, r
 
     mkdirSync(dirname(outputFile), { recursive: true });
     writeFileSync(outputFile, fileContents, 'utf8');
+    writeFileSync(
+        outputFile.replace('.constant.ts', '-size.constant.ts'),
+        `export const ${constantName}_SIZE = ${records.length};\n`,
+        'utf8'
+    );
 };

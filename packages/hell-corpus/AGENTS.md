@@ -8,10 +8,9 @@ Read the root `AGENTS.md` first. Every engineering rule there applies here.
 
 One module, `src/corpus`:
 
-- `constant/hell-corpus.constant.ts` and `constant/infinity-corpus.constant.ts` are generated: the packed records of one corpus and the bytes per record. Never edit them by hand.
-- `constant/*-corpus-size.constant.ts` hold the record counts as plain numbers, so a page that shows a count does not bundle the records. When a rebuild changes a count, update the number; the tests fail until it matches.
+- `constant/hell-corpus.constant.ts` and `constant/infinity-corpus.constant.ts` are generated: the packed records of one corpus and the bytes per record. Their `*-corpus-size.constant.ts` siblings hold the record count as a plain number, so a page that shows a count does not bundle the records. Never edit the four by hand.
 - `util/get-*` reads one record by index, unchanged. `util/pick-*` draws one at random and returns a disguised copy: rows, columns, bands and digits are permuted and the grid may be transposed. The solution stays unique and the copy carries the stored rating.
-- `scripts/` builds the two generated files.
+- `scripts/` builds the generated files.
 
 ## Record Format
 
