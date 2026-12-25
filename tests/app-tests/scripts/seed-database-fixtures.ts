@@ -4,15 +4,7 @@ import { join } from 'node:path';
 
 import { GameStateSerializer, TimelineEventKindEnum, applyCellEventsToField } from '@suuudokuuu/encoder';
 import { DifficultyEnum } from '@suuudokuuu/generator';
-import {
-    BackupService,
-    CurrentRunRepository,
-    CurrentRunService,
-    ProgressLayer,
-    SettingsRepository,
-    ThemeEnum,
-    initialCurrentRun
-} from '@suuudokuuu/progress';
+import { BackupService, CurrentRunService, ProgressLayer, SettingsService, ThemeEnum, initialCurrentRun } from '@suuudokuuu/progress';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import { makeTestSqlLayer } from '@suuudokuuu/test-kit';
 import * as Effect from 'effect/Effect';
@@ -94,15 +86,15 @@ const seedChallengeHistory = Effect.fn('seedChallengeHistory')(function* (link: 
 });
 
 const seedScreenshot = Effect.fn('seedScreenshot')(function* (settings: SettingsType, run?: Partial<CurrentRunType>) {
-    const settingsRepository = yield* SettingsRepository;
+    const settingsService = yield* SettingsService;
     const backupService = yield* BackupService;
-    const currentRunRepository = yield* CurrentRunRepository;
+    const currentRunService = yield* CurrentRunService;
 
-    yield* settingsRepository.initialize(settings);
+    yield* settingsService.initialize(settings);
     yield* backupService.importBackup(readFileSync(join(fixturesDirectory, 'screenshot-backup.json'), 'utf8')).pipe(Effect.orDie);
 
     if (isDefined(run)) {
-        yield* currentRunRepository.save({ ...initialCurrentRun, ...run });
+        yield* currentRunService.start({ ...initialCurrentRun, ...run });
     }
 });
 

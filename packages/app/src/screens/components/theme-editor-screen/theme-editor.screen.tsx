@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import { ColorSchemaEnum, CustomThemeRepository } from '@suuudokuuu/progress';
+import { ColorSchemaEnum, CustomThemeService } from '@suuudokuuu/progress';
 import { AppButton, AppSettingsSection } from '@suuudokuuu/ui';
 import { validateCustomThemeColors } from '@suuudokuuu/ui/theme';
 import * as Effect from 'effect/Effect';
@@ -91,8 +91,8 @@ export const ThemeEditorScreen = () => {
     };
     const persistDraft = () => {
         appRuntime.runFork(
-            Effect.flatMap(CustomThemeRepository, customThemeRepository =>
-                customThemeRepository.upsert({ ...draftTheme, name: draftTheme.name.trim(), updatedAt: Date.now() })
+            Effect.flatMap(CustomThemeService, customThemeService =>
+                customThemeService.upsert({ ...draftTheme, name: draftTheme.name.trim(), updatedAt: Date.now() })
             ).pipe(
                 Effect.tap(() =>
                     Effect.sync(() => {
@@ -130,7 +130,7 @@ export const ThemeEditorScreen = () => {
                 style: 'destructive',
                 onPress: () => {
                     appRuntime.runFork(
-                        Effect.flatMap(CustomThemeRepository, customThemeRepository => customThemeRepository.remove(draftTheme.id)).pipe(
+                        Effect.flatMap(CustomThemeService, customThemeService => customThemeService.remove(draftTheme.id)).pipe(
                             Effect.tap(() =>
                                 Effect.sync(() => {
                                     if (activeThemeId === draftTheme.id) {
@@ -160,8 +160,8 @@ export const ThemeEditorScreen = () => {
         const duplicateName = t`${draftThemeName} copy`;
 
         appRuntime.runFork(
-            Effect.flatMap(CustomThemeRepository, customThemeRepository =>
-                customThemeRepository.upsert(createCustomTheme(duplicateName, draftTheme.id, customThemes, Date.now()))
+            Effect.flatMap(CustomThemeService, customThemeService =>
+                customThemeService.upsert(createCustomTheme(duplicateName, draftTheme.id, customThemes, Date.now()))
             ).pipe(
                 Effect.tap(() => Effect.sync(leaveEditor)),
                 Effect.tapCause(logErrorCause)

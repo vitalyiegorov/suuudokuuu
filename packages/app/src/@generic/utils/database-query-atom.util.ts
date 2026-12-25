@@ -1,4 +1,4 @@
-import { SettingsRepository, runDatabaseMigrations } from '@suuudokuuu/progress';
+import { SettingsService, runDatabaseMigrations } from '@suuudokuuu/progress';
 import * as Effect from 'effect/Effect';
 import * as Atom from 'effect/reactivity/Atom';
 
@@ -14,12 +14,12 @@ import type { ReactivityKeyEnum } from '@suuudokuuu/progress';
 export const databaseBootAtom = appAtomRuntime
     .atom(
         Effect.gen(function* () {
-            const settingsRepository = yield* SettingsRepository;
+            const settingsService = yield* SettingsService;
 
             yield* runDatabaseMigrations;
-            yield* settingsRepository.initialize(getDefaultSettings());
+            yield* settingsService.initialize(getDefaultSettings());
 
-            const { language } = yield* settingsRepository.get;
+            const { language } = yield* settingsService.get;
 
             yield* i18nActivateLanguage(language).pipe(Effect.tapCause(logErrorCause), Effect.ignoreCause);
         }).pipe(Effect.tapCause(logErrorCause))

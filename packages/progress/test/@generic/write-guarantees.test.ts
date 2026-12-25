@@ -11,15 +11,14 @@ import * as TestClock from 'effect/testing/TestClock';
 
 import { ReactivityKeyEnum } from '../../src/@generic/enum/reactivity-key.enum';
 import { BackupService } from '../../src/backup/service/backup.service';
-import { CompletedGameRepository } from '../../src/completed-game/repository/completed-game.repository';
+import { CompletedGameService } from '../../src/completed-game/service/completed-game.service';
 import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant';
-import { CurrentRunRepository } from '../../src/current-run/repository/current-run.repository';
 import { CurrentRunService } from '../../src/current-run/service/current-run.service';
 import { ThemeEnum } from '../../src/custom-theme/enum/theme.enum';
-import { CustomThemeRepository } from '../../src/custom-theme/repository/custom-theme.repository';
-import { DifficultyStatsRepository } from '../../src/difficulty-stats/repository/difficulty-stats.repository';
-import { PlayerStatsRepository } from '../../src/player-stats/repository/player-stats.repository';
-import { SettingsRepository } from '../../src/settings/repository/settings.repository';
+import { CustomThemeService } from '../../src/custom-theme/service/custom-theme.service';
+import { DifficultyStatsService } from '../../src/difficulty-stats/service/difficulty-stats.service';
+import { PlayerStatsService } from '../../src/player-stats/service/player-stats.service';
+import { SettingsService } from '../../src/settings/service/settings.service';
 import { StoreReviewService } from '../../src/store-review/service/store-review.service';
 import { initialSettings, themeColors } from '../progress-fixtures';
 import { ProgressTestLayer } from '../progress-test.layer';
@@ -90,19 +89,19 @@ const backup = {
 };
 
 const saveRun = (run: Partial<CurrentRunType> = {}) =>
-    Effect.flatMap(CurrentRunRepository, repository =>
-        repository.save({ ...initialCurrentRun, sudokuString: startedSudokuString, difficulty: DifficultyEnum.Medium, ...run })
+    Effect.flatMap(CurrentRunService, service =>
+        service.start({ ...initialCurrentRun, sudokuString: startedSudokuString, difficulty: DifficultyEnum.Medium, ...run })
     );
 
-const fillHistory = Effect.flatMap(CompletedGameRepository, repository =>
-    repository.insertMany(Array.from({ length: fullHistoryCount }, (_, index) => makeGame(index + 1)))
+const fillHistory = Effect.flatMap(CompletedGameService, service =>
+    service.merge(Array.from({ length: fullHistoryCount }, (_, index) => makeGame(index + 1)))
 );
 
-const winThreeGames = Effect.flatMap(DifficultyStatsRepository, repository =>
-    Effect.flatMap(repository.findByDifficulty(DifficultyEnum.Medium), stats => repository.save({ ...stats, gamesWon: 3 }))
+const winThreeGames = Effect.flatMap(DifficultyStatsService, service =>
+    Effect.flatMap(service.findByDifficulty(DifficultyEnum.Medium), stats => service.save({ ...stats, gamesWon: 3 }))
 );
 
-const insertGame = Effect.flatMap(CompletedGameRepository, repository => repository.insert(makeGame(fullHistoryCount + 1)));
+const insertGame = Effect.flatMap(CompletedGameService, service => service.insert(makeGame(fullHistoryCount + 1)));
 
 const importBackup = Effect.flatMap(BackupService, service => service.importBackup(JSON.stringify(backup))).pipe(Effect.orDie);
 
@@ -165,7 +164,7 @@ const atomicWrites = [
         failingTable: 'completed_games',
         changedTables: ['completed_games'],
         setup: fillHistory,
-        write: Effect.flatMap(CompletedGameRepository, repository => repository.insertMany([makeGame(fullHistoryCount + 1)]))
+        write: Effect.flatMap(CompletedGameService, service => service.merge([makeGame(fullHistoryCount + 1)]))
     }
 ] as const;
 
@@ -182,8 +181,8 @@ const refreshesAfterCommit: readonly {
         key: ReactivityKeyEnum.Settings,
         table: 'settings',
         operation: 'INSERT',
-        setup: Effect.flatMap(SettingsRepository, repository => repository.initialize(initialSettings)),
-        write: Effect.flatMap(SettingsRepository, repository => repository.update({ language: 'de' }))
+        setup: Effect.flatMap(SettingsService, service => service.initialize(initialSettings)),
+        write: Effect.flatMap(SettingsService, service => service.update({ language: 'de' }))
     },
     {
         name: 'a game insert',
@@ -276,38 +275,27 @@ const refreshedKeys: readonly {
         keys: [...runKeys, PlayerStats, DifficultyStats],
         write: onRun(service => service.finish(false, false))
     },
-    { name: 'CurrentRunRepository.remove', keys: runKeys, write: Effect.flatMap(CurrentRunRepository, repository => repository.remove) },
-    { name: 'DifficultyStatsRepository.save', keys: [DifficultyStats], write: winThreeGames },
+    { name: 'DifficultyStatsService.save', keys: [DifficultyStats], write: winThreeGames },
     {
-        name: 'PlayerStatsRepository.save',
+        name: 'PlayerStatsService.save',
         keys: [PlayerStats],
-        write: Effect.flatMap(PlayerStatsRepository, repository => repository.save(backup.playerStats))
+        write: Effect.flatMap(PlayerStatsService, service => service.save(backup.playerStats))
     },
-    { name: 'CompletedGameRepository.insert', keys: [CompletedGames], write: insertGame },
+    { name: 'CompletedGameService.insert', keys: [CompletedGames], write: insertGame },
     {
-        name: 'CompletedGameRepository.insertMany',
+        name: 'CompletedGameService.merge',
         keys: [CompletedGames],
-        write: Effect.flatMap(CompletedGameRepository, repository => repository.insertMany([makeGame(1)]))
+        write: Effect.flatMap(CompletedGameService, service => service.merge([makeGame(1)]))
     },
     {
-        name: 'CompletedGameRepository.removeAll',
-        keys: [CompletedGames],
-        write: Effect.flatMap(CompletedGameRepository, repository => repository.removeAll)
-    },
-    {
-        name: 'CustomThemeRepository.upsert',
+        name: 'CustomThemeService.upsert',
         keys: [CustomThemes],
-        write: Effect.flatMap(CustomThemeRepository, repository => repository.upsert(theme))
+        write: Effect.flatMap(CustomThemeService, service => service.upsert(theme))
     },
     {
-        name: 'CustomThemeRepository.remove',
+        name: 'CustomThemeService.remove',
         keys: [CustomThemes],
-        write: Effect.flatMap(CustomThemeRepository, repository => repository.remove(theme.id))
-    },
-    {
-        name: 'CustomThemeRepository.removeAll',
-        keys: [CustomThemes],
-        write: Effect.flatMap(CustomThemeRepository, repository => repository.removeAll)
+        write: Effect.flatMap(CustomThemeService, service => service.remove(theme.id))
     },
     { name: 'BackupService.importBackup', keys: [CompletedGames, DifficultyStats, PlayerStats, CustomThemes], write: importBackup },
     { name: 'StoreReviewService.claimAfterWin', keys: [], write: claimAfterWin }

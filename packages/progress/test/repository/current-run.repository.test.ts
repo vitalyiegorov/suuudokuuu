@@ -2,14 +2,15 @@ import { describe, it } from '@effect/vitest';
 import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+import { makeTestSqlLayer } from '@suuudokuuu/test-kit';
 import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
+import * as Layer from 'effect/Layer';
 import * as Option from 'effect/Option';
 
 import { ReactivityKeyEnum } from '../../src/@generic/enum/reactivity-key.enum';
 import { RunPhaseEnum } from '../../src/current-run/enum/run-phase.enum';
 import { CurrentRunRepository } from '../../src/current-run/repository/current-run.repository';
-import { ProgressTestLayer } from '../progress-test.layer';
 import { trackInvalidations } from '../track-invalidations.util';
 
 import type { CurrentRunType } from '../../src/current-run/type/current-run.type';
@@ -49,6 +50,8 @@ const firstTickMs = 2600;
 const secondTickMs = 3100;
 const pausedTickMs = 9000;
 
+const RepositoryTestLayer = CurrentRunRepository.layer.pipe(Layer.provideMerge(makeTestSqlLayer()));
+
 describe('CurrentRunRepository', () => {
     it.effect('round-trips the run and its timeline events', () =>
         Effect.gen(function* () {
@@ -59,7 +62,7 @@ describe('CurrentRunRepository', () => {
             yield* currentRunRepository.save(currentRun);
 
             assert.deepStrictEqual(yield* currentRunRepository.get, Option.some(currentRun));
-        }).pipe(Effect.provide(ProgressTestLayer))
+        }).pipe(Effect.provide(RepositoryTestLayer))
     );
 
     it.effect('ticks the wall-clock time since the checkpoint of an unpaused run under the run clock key only', () =>
@@ -90,6 +93,6 @@ describe('CurrentRunRepository', () => {
                 ReactivityKeyEnum.RunClock,
                 ReactivityKeyEnum.RunClock
             ]);
-        }).pipe(Effect.scoped, Effect.provide(ProgressTestLayer))
+        }).pipe(Effect.scoped, Effect.provide(RepositoryTestLayer))
     );
 });

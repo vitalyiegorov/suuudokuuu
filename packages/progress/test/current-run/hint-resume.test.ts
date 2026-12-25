@@ -7,7 +7,6 @@ import * as Option from 'effect/Option';
 import * as Struct from 'effect/Struct';
 
 import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant';
-import { CurrentRunRepository } from '../../src/current-run/repository/current-run.repository';
 import { CurrentRunService } from '../../src/current-run/service/current-run.service';
 import { ProgressTestLayer } from '../progress-test.layer';
 
@@ -16,7 +15,6 @@ const board = '00007094007009000530000507008740010046308000000000708080070000070
 describe('committed hint deductions', () => {
     it.effect.each(['no notes', 'pencil notes', 'auto candidates'])('survive resume and undo/redo with %s', noteMode =>
         Effect.gen(function* () {
-            const repository = yield* CurrentRunRepository;
             const service = yield* CurrentRunService;
             const engine = new FieldEngine({
                 sudokuString: board,
@@ -32,7 +30,7 @@ describe('committed hint deductions', () => {
                 }
             }
 
-            yield* repository.save({ ...initialCurrentRun, ...engine.serialize() });
+            yield* service.start({ ...initialCurrentRun, ...engine.serialize() });
 
             const firstScript = findHintStepScript(engine.Sudoku);
 
@@ -49,17 +47,17 @@ describe('committed hint deductions', () => {
 
             assert.isNotNull(nextScript);
             assert.notDeepEqual(nextScript.eliminations, firstScript.eliminations);
-            assert.deepStrictEqual(Option.getOrThrow(yield* repository.get).eliminatedCandidates, progressedState.eliminatedCandidates);
+            assert.deepStrictEqual(Option.getOrThrow(yield* service.get).eliminatedCandidates, progressedState.eliminatedCandidates);
 
             engine.undo();
             yield* service.undo(Struct.pick(engine.serialize(), ['sudokuString', 'candidates', 'eliminatedCandidates']));
 
-            assert.deepStrictEqual(Option.getOrThrow(yield* repository.get).eliminatedCandidates, {});
+            assert.deepStrictEqual(Option.getOrThrow(yield* service.get).eliminatedCandidates, {});
 
             engine.redo();
             yield* service.redo(Struct.pick(engine.serialize(), ['sudokuString', 'candidates', 'eliminatedCandidates']));
 
-            const persistedRun = Option.getOrThrow(yield* repository.get);
+            const persistedRun = Option.getOrThrow(yield* service.get);
             const restored = new FieldEngine({
                 ...persistedRun,
                 candidates: Object.fromEntries(Object.entries(persistedRun.candidates).map(([key, values]) => [key, [...values]])),

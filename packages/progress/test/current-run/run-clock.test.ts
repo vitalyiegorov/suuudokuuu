@@ -7,9 +7,8 @@ import * as Fiber from 'effect/Fiber';
 import * as Option from 'effect/Option';
 import * as TestClock from 'effect/testing/TestClock';
 
-import { CompletedGameRepository } from '../../src/completed-game/repository/completed-game.repository';
+import { CompletedGameService } from '../../src/completed-game/service/completed-game.service';
 import { RunPhaseEnum } from '../../src/current-run/enum/run-phase.enum';
-import { CurrentRunRepository } from '../../src/current-run/repository/current-run.repository';
 import { CurrentRunService } from '../../src/current-run/service/current-run.service';
 import { SudokuScoring } from '../../src/scoring/class/sudoku-scoring';
 import { defaultScoringConfig } from '../../src/scoring/constant/default-scoring-config.constant';
@@ -81,7 +80,7 @@ describe('run clock', () => {
             yield* setTimeAfterStart(closedMs + finishedAfterResumeMs);
             yield* currentRunService.finish(true, false);
 
-            const [completedGame] = yield* Effect.flatMap(CompletedGameRepository, repository => repository.findAll);
+            const [completedGame] = yield* Effect.flatMap(CompletedGameService, service => service.findAll);
             const finishedElapsedTime = Math.floor((pausedAtMs + finishedAfterResumeMs) / millisecondsPerSecond);
             const placementScore = scoring.calculate({
                 scoredCells: emptyScoredCells,
@@ -166,8 +165,8 @@ describe('run clock', () => {
                 phase: RunPhaseEnum.FINISHED,
                 hasNewPersonalBestScore: false
             });
-            assert.lengthOf(yield* Effect.flatMap(CompletedGameRepository, repository => repository.findAll), 1);
-            assert.isTrue(Option.isNone(yield* Effect.flatMap(CurrentRunRepository, repository => repository.get)));
+            assert.lengthOf(yield* Effect.flatMap(CompletedGameService, service => service.findAll), 1);
+            assert.isTrue(Option.isNone(yield* Effect.flatMap(CurrentRunService, service => service.get)));
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 });

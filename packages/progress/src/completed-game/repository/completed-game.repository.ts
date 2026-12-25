@@ -76,8 +76,7 @@ export class CompletedGameRepository extends Context.Service<CompletedGameReposi
                         )
                     )
                 );
-            }, Effect.orDie),
-            removeAll: reactivity.mutation([ReactivityKeyEnum.CompletedGames], sql`DELETE FROM completed_games`).pipe(Effect.orDie)
+            }, Effect.orDie)
         };
     })
 }) {

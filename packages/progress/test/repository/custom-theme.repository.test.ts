@@ -1,12 +1,13 @@
 import { describe, it } from '@effect/vitest';
+import { makeTestSqlLayer } from '@suuudokuuu/test-kit';
 import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
+import * as Layer from 'effect/Layer';
 import * as SqlClient from 'effect/sql/SqlClient';
 
 import { ThemeEnum } from '../../src/custom-theme/enum/theme.enum';
 import { CustomThemeRepository } from '../../src/custom-theme/repository/custom-theme.repository';
 import { themeColors } from '../progress-fixtures';
-import { ProgressTestLayer } from '../progress-test.layer';
 
 import type { CustomThemeType } from '../../src/custom-theme/type/custom-theme.type';
 
@@ -22,6 +23,8 @@ const firstTheme: CustomThemeType = {
 const secondTheme: CustomThemeType = { ...firstTheme, id: 'custom-second', name: 'Second' };
 const thirdTheme: CustomThemeType = { ...firstTheme, id: 'custom-third', name: 'Third' };
 
+const RepositoryTestLayer = CustomThemeRepository.layer.pipe(Layer.provideMerge(makeTestSqlLayer()));
+
 describe('CustomThemeRepository', () => {
     it.effect('keeps insertion order across updates and removes by id', () =>
         Effect.gen(function* () {
@@ -32,7 +35,7 @@ describe('CustomThemeRepository', () => {
             yield* customThemeRepository.remove(secondTheme.id);
 
             assert.deepStrictEqual(yield* customThemeRepository.findAll, [renamedFirstTheme, thirdTheme]);
-        }).pipe(Effect.provide(ProgressTestLayer))
+        }).pipe(Effect.provide(RepositoryTestLayer))
     );
 
     it.effect('fills the grouped surface for a theme stored before the token existed', () =>
@@ -53,6 +56,6 @@ describe('CustomThemeRepository', () => {
             ]);
 
             assert.deepStrictEqual(storedGroups, ['rgba(128, 128, 128, 0.12)', 'rgba(128, 128, 128, 0.12)']);
-        }).pipe(Effect.provide(ProgressTestLayer))
+        }).pipe(Effect.provide(RepositoryTestLayer))
     );
 });

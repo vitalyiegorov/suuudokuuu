@@ -1,5 +1,5 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
-import { SettingsRepository } from '@suuudokuuu/progress';
+import { SettingsService } from '@suuudokuuu/progress';
 import * as Effect from 'effect/Effect';
 import * as AtomRegistry from 'effect/reactivity/AtomRegistry';
 import { useNavigation, useRouter } from 'expo-router';
@@ -31,8 +31,8 @@ export const StoreIntentScreen = ({ intent }: Props) => {
     useEffect(() => {
         const intentVisit = navigation.getState()?.routes.at(-1)?.key;
         const presetFiber = appRuntime.runFork(
-            Effect.flatMap(SettingsRepository, settingsRepository =>
-                settingsRepository.update({
+            Effect.flatMap(SettingsService, settingsService =>
+                settingsService.update({
                     ...IntentPresets[intent],
                     lastGameChallengeMode: false
                 })

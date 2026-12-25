@@ -1,22 +1,20 @@
 import * as Layer from 'effect/Layer';
 
 import { BackupService } from '../../backup/service/backup.service';
-import { CompletedGameRepository } from '../../completed-game/repository/completed-game.repository';
-import { CurrentRunRepository } from '../../current-run/repository/current-run.repository';
+import { CompletedGameService } from '../../completed-game/service/completed-game.service';
 import { CurrentRunService } from '../../current-run/service/current-run.service';
-import { CustomThemeRepository } from '../../custom-theme/repository/custom-theme.repository';
-import { DifficultyStatsRepository } from '../../difficulty-stats/repository/difficulty-stats.repository';
-import { PlayerStatsRepository } from '../../player-stats/repository/player-stats.repository';
-import { SettingsRepository } from '../../settings/repository/settings.repository';
+import { CustomThemeService } from '../../custom-theme/service/custom-theme.service';
+import { DifficultyStatsService } from '../../difficulty-stats/service/difficulty-stats.service';
+import { PlayerStatsService } from '../../player-stats/service/player-stats.service';
+import { SettingsService } from '../../settings/service/settings.service';
 import { StoreReviewService } from '../../store-review/service/store-review.service';
 
 export const ProgressLayer = Layer.mergeAll(
-    SettingsRepository.layer,
-    CustomThemeRepository.layer,
-    CurrentRunRepository.layer,
-    DifficultyStatsRepository.layer,
-    CompletedGameRepository.layer,
-    PlayerStatsRepository.layer,
+    SettingsService.layer,
+    CustomThemeService.layer,
+    DifficultyStatsService.layer,
+    CompletedGameService.layer,
+    PlayerStatsService.layer,
     CurrentRunService.layer,
     StoreReviewService.layer,
     BackupService.layer

@@ -6,4 +6,4 @@ The backup file written by `BackupService` is a storage compatibility contract t
 
 Store review claims are internal transaction state read only by `StoreReviewService`. They have no reactive subscribers, so their writes do not publish a reactivity mutation.
 
-`SettingsRepository.initialize` runs inside the boot atom before any settings reader exists, so it must not publish a reactivity mutation either: invalidating the settings atoms mid-boot rebuilds them re-entrantly, and the nested query overflows the wa-sqlite WASM stack on WebKit (PR #558 web E2E, `RangeError: Maximum call stack size exceeded`).
+`SettingsService.initialize` runs inside the boot atom before any settings reader exists, so it must not publish a reactivity mutation either: invalidating the settings atoms mid-boot rebuilds them re-entrantly, and the nested query overflows the wa-sqlite WASM stack on WebKit (PR #558 web E2E, `RangeError: Maximum call stack size exceeded`).

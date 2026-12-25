@@ -1,10 +1,11 @@
 import { describe, it } from '@effect/vitest';
 import { DifficultyEnum } from '@suuudokuuu/generator';
+import { makeTestSqlLayer } from '@suuudokuuu/test-kit';
 import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
+import * as Layer from 'effect/Layer';
 
 import { CompletedGameRepository } from '../../src/completed-game/repository/completed-game.repository';
-import { ProgressTestLayer } from '../progress-test.layer';
 
 const insertedGamesCount = 25;
 const maxGamesPerDifficulty = 20;
@@ -25,6 +26,8 @@ const makeGame = (difficulty: DifficultyEnum, completedAt: number, dailyDayNumbe
     completedAt,
     dailyDayNumber
 });
+
+const RepositoryTestLayer = CompletedGameRepository.layer.pipe(Layer.provideMerge(makeTestSqlLayer()));
 
 describe('CompletedGameRepository', () => {
     it.effect('keeps the newest games per difficulty, newest first', () =>
@@ -47,7 +50,7 @@ describe('CompletedGameRepository', () => {
             );
             assert.strictEqual(allGames.length, maxGamesPerDifficulty + 1);
             assert.deepStrictEqual(allGames.at(-1), makeGame(DifficultyEnum.Hell, 0));
-        }).pipe(Effect.provide(ProgressTestLayer))
+        }).pipe(Effect.provide(RepositoryTestLayer))
     );
 
     it.effect('retains daily results alongside twenty ordinary games per difficulty', () =>
@@ -65,7 +68,7 @@ describe('CompletedGameRepository', () => {
             assert.strictEqual(allGames.length, maxGamesPerDifficulty + 1);
             assert.deepStrictEqual(allGames.at(-1), dailyGame);
             assert.strictEqual((yield* completedGameRepository.findDailyResults).length, 1);
-        }).pipe(Effect.provide(ProgressTestLayer))
+        }).pipe(Effect.provide(RepositoryTestLayer))
     );
 
     it.effect('bulk imports history with the same retention and daily preservation rules', () =>
@@ -87,7 +90,7 @@ describe('CompletedGameRepository', () => {
                 allGames.filter(game => game.dailyDayNumber !== null),
                 [dailyGame]
             );
-        }).pipe(Effect.provide(ProgressTestLayer))
+        }).pipe(Effect.provide(RepositoryTestLayer))
     );
 
     it.effect('finds the first result of every daily, newest day first, and skips ordinary games', () =>
@@ -108,6 +111,6 @@ describe('CompletedGameRepository', () => {
                 { dailyDayNumber: firstDailyDayNumber + 1, encodedState: 'Hard-3', elapsedTime: 303, score: 903, mistakes: 0 },
                 { dailyDayNumber: firstDailyDayNumber, encodedState: 'Easy-1', elapsedTime: 301, score: 901, mistakes: 0 }
             ]);
-        }).pipe(Effect.provide(ProgressTestLayer))
+        }).pipe(Effect.provide(RepositoryTestLayer))
     );
 });

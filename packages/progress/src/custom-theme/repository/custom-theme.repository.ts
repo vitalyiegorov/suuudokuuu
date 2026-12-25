@@ -35,8 +35,7 @@ export class CustomThemeRepository extends Context.Service<CustomThemeRepository
             upsert: (theme: CustomThemeType) =>
                 reactivity.mutation([ReactivityKeyEnum.CustomThemes], upsertTheme(theme)).pipe(Effect.orDie),
             remove: (id: typeof CustomThemeIdSchema.Type) =>
-                reactivity.mutation([ReactivityKeyEnum.CustomThemes], deleteTheme(id)).pipe(Effect.orDie),
-            removeAll: reactivity.mutation([ReactivityKeyEnum.CustomThemes], sql`DELETE FROM custom_themes`).pipe(Effect.orDie)
+                reactivity.mutation([ReactivityKeyEnum.CustomThemes], deleteTheme(id)).pipe(Effect.orDie)
         };
     })
 }) {
