@@ -1,4 +1,6 @@
-import { GRID_SIZE, PIXEL_CENTER } from '../constants/grid-vision.constant';
+import { GRID_SIZE, PIXEL_CENTER, RIDGE } from '../constants/grid-vision.constant';
+
+import { findRidges } from './find-ridges.util';
 
 import type { GrayImageInterface } from '../interfaces/gray-image.interface';
 import type { PointInterface } from '../interfaces/point.interface';
@@ -8,11 +10,6 @@ const BOX_SIZE = 3;
 const BOX_LINE_WEIGHT = 2;
 const CELL_LINE_WEIGHT = 0.5;
 const CELL_CENTER_WEIGHT = 0.75;
-const RIDGE_CONTRAST = 6;
-const RIDGE_REACH = 3;
-const STEP_CONTRAST = 24;
-const STEP = 1;
-const RIDGE = 2;
 const MINIMUM_SIDE_RATIO = 0.25;
 const MAXIMUM_SIDE_RATIO = 1.05;
 const PITCH_STEP = 0.25;
@@ -41,30 +38,6 @@ interface CombInterface {
     readonly score: number;
 }
 
-const findRidges = ({ width, height, data }: GrayImageInterface, isHorizontal: boolean): Uint8Array => {
-    const ridges = new Uint8Array(width * height);
-    const step = isHorizontal ? width : 1;
-
-    for (let index = 0; index < ridges.length; index += 1) {
-        const position = isHorizontal ? Math.floor(index / width) : index % width;
-        const limit = isHorizontal ? height : width;
-        let kind = 0;
-
-        for (let reach = 1; reach <= RIDGE_REACH && kind < RIDGE && position - reach >= 0 && position + reach < limit; reach += 1) {
-            const before = data[index - reach * step] - data[index];
-            const after = data[index + reach * step] - data[index];
-            const isRidge =
-                (before >= RIDGE_CONTRAST && after >= RIDGE_CONTRAST) || (before <= -RIDGE_CONTRAST && after <= -RIDGE_CONTRAST);
-
-            kind = isRidge ? RIDGE : Math.max(kind, Math.abs(before - after) >= STEP_CONTRAST ? STEP : 0);
-        }
-
-        ridges[index] = kind;
-    }
-
-    return ridges;
-};
-
 const measureProfile = (
     gray: GrayImageInterface,
     ridges: Uint8Array,
@@ -76,19 +49,28 @@ const measureProfile = (
     const lines = new Float32Array(isRows ? gray.height : gray.width);
     const frame = new Float32Array(lines.length);
 
-    for (let line = 0; line < lines.length; line += 1) {
+    const alongStep = isRows ? 1 : gray.width;
+    const lineStep = isRows ? gray.width : 1;
+    const spanLength = Math.max(1, last - first);
+
+    const lineCount = lines.length;
+
+    for (let line = 0; line < lineCount; line += 1) {
+        const offset = line * lineStep;
         let ridgeSum = 0;
         let edgeSum = 0;
 
-        for (let along = first; along < last; along += 1) {
-            const kind = ridges[isRows ? line * gray.width + along : along * gray.width + line];
+        for (let index = offset + first * alongStep; index < offset + last * alongStep; index += alongStep) {
+            const kind = ridges[index];
 
-            ridgeSum += kind === RIDGE ? 1 : 0;
-            edgeSum += kind === 0 ? 0 : 1;
+            if (kind !== 0) {
+                edgeSum += 1;
+                ridgeSum += kind === RIDGE ? 1 : 0;
+            }
         }
 
-        lines[line] = ridgeSum / Math.max(1, last - first);
-        frame[line] = edgeSum / Math.max(1, last - first);
+        lines[line] = ridgeSum / spanLength;
+        frame[line] = edgeSum / spanLength;
     }
 
     return { lines, frame };
@@ -105,29 +87,65 @@ const readBand = (profile: Float32Array, position: number, reach = 1): number =>
     return strongest;
 };
 
-const readLine = (profile: ProfileInterface, line: number, position: number): number =>
-    readBand(line === 0 || line === GRID_SIZE ? profile.frame : profile.lines, position, LINE_REACH);
+const spreadBands = (profile: Float32Array): Float32Array => {
+    const bands = new Float32Array(profile.length + 2 * LINE_REACH);
 
-const scoreComb = (profile: ProfileInterface, start: number, pitch: number): number => {
+    const bandCount = profile.length + 2 * LINE_REACH;
+
+    for (let index = 0; index < bandCount; index += 1) {
+        bands[index] = readBand(profile, index - LINE_REACH, LINE_REACH);
+    }
+
+    return bands;
+};
+
+const scoreComb = ({ lines, frame }: ProfileInterface, start: number, pitch: number): number => {
+    const { round } = Math;
+    const { length } = lines;
     let score = 0;
 
-    for (let line = 0; line < LINE_COUNT; line += 1) {
-        score += (line % BOX_SIZE === 0 ? BOX_LINE_WEIGHT : CELL_LINE_WEIGHT) * readLine(profile, line, start + line * pitch);
-        score -= line < GRID_SIZE ? CELL_CENTER_WEIGHT * readBand(profile.lines, start + (line + PIXEL_CENTER) * pitch) : 0;
+    for (let line = 0; line <= GRID_SIZE; line += 1) {
+        const linePosition = round(start + line * pitch) + LINE_REACH;
+        const profile = line === 0 || line === GRID_SIZE ? frame : lines;
+        const strength = linePosition >= 0 && linePosition < length ? profile[linePosition] : 0;
+
+        score += (line % BOX_SIZE === 0 ? BOX_LINE_WEIGHT : CELL_LINE_WEIGHT) * strength;
+
+        if (line < GRID_SIZE) {
+            const cellPosition = round(start + (line + PIXEL_CENTER) * pitch) + LINE_REACH;
+
+            score -= CELL_CENTER_WEIGHT * (cellPosition >= 0 && cellPosition < length ? lines[cellPosition] : 0);
+        }
     }
 
     return score;
 };
 
+const findSimilarComb = (combs: readonly CombInterface[], start: number, pitch: number): number => {
+    for (let index = 0; index < combs.length; index += 1) {
+        const comb = combs[index];
+        const startGap = comb.start - start;
+        const pitchGap = comb.pitch - pitch;
+        const halfPitch = comb.pitch / 2;
+        const pitchSlack = comb.pitch * PITCH_TOLERANCE;
+
+        if (startGap <= halfPitch && -startGap <= halfPitch && pitchGap <= pitchSlack && -pitchGap <= pitchSlack) {
+            return index;
+        }
+    }
+
+    return -1;
+};
+
 const findCombs = (profile: ProfileInterface, minimumPitch: number, maximumPitch: number): CombInterface[] => {
+    const { length } = profile.lines;
+    const banded = { lines: spreadBands(profile.lines), frame: spreadBands(profile.frame) };
     const combs: CombInterface[] = [];
 
     for (let pitch = maximumPitch; pitch >= minimumPitch; pitch -= PITCH_STEP) {
-        for (let start = -pitch; start + (GRID_SIZE - 1) * pitch < profile.lines.length; start += 1) {
-            const score = scoreComb(profile, start, pitch);
-            const similar = combs.findIndex(
-                comb => Math.abs(comb.start - start) <= comb.pitch / 2 && Math.abs(comb.pitch - pitch) <= comb.pitch * PITCH_TOLERANCE
-            );
+        for (let start = -pitch; start + (GRID_SIZE - 1) * pitch < length; start += 1) {
+            const score = scoreComb(banded, start, pitch);
+            const similar = findSimilarComb(combs, start, pitch);
             const weakest = similar === -1 && combs.length === CANDIDATE_COUNT ? combs.length - 1 : similar;
             const isBetter = weakest === -1 || score > combs[weakest].score + SMALLER_PITCH_MARGIN * Math.abs(combs[weakest].score);
 

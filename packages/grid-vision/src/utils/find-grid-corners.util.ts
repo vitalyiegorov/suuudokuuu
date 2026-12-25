@@ -14,7 +14,21 @@ const BRIDGE_RADIUS_RATIO = 0.008;
 const MINIMUM_GRID_SIDE_RATIO = 0.25;
 const MAXIMUM_CANDIDATE_COUNT = 3;
 
+const findInComponent = (mask: BinaryImageInterface, labels: Int32Array, label: number, range: readonly [number, number, number]) => {
+    const { data } = mask;
+    const [from, to, step] = range;
+
+    for (let index = from; index !== to; index += step) {
+        if (data[index] === 1 && labels[index] === label) {
+            return index;
+        }
+    }
+
+    return -1;
+};
+
 const findCorners = (mask: BinaryImageInterface, labels: Int32Array, component: ConnectedComponentInterface): PointInterface[] => {
+    const { label, minX, maxX, minY, maxY } = component;
     const corners = [
         { x: 0, y: 0, score: Infinity },
         { x: 0, y: 0, score: -Infinity },
@@ -22,16 +36,18 @@ const findCorners = (mask: BinaryImageInterface, labels: Int32Array, component: 
         { x: 0, y: 0, score: Infinity }
     ];
 
-    for (let y = component.minY; y <= component.maxY; y += 1) {
-        for (let x = component.minX; x <= component.maxX; x += 1) {
-            const index = y * mask.width + x;
+    for (let y = minY; y <= maxY; y += 1) {
+        const offset = y * mask.width;
+        const first = findInComponent(mask, labels, label, [offset + minX, offset + maxX + 1, 1]);
 
-            if (mask.data[index] === 1 && labels[index] === component.label) {
-                corners[0] = x + y < corners[0].score ? { x, y, score: x + y } : corners[0];
-                corners[1] = x - y > corners[1].score ? { x: x + 1, y, score: x - y } : corners[1];
-                corners[2] = x + y > corners[2].score ? { x: x + 1, y: y + 1, score: x + y } : corners[2];
-                corners[3] = x - y < corners[3].score ? { x, y: y + 1, score: x - y } : corners[3];
-            }
+        if (first !== -1) {
+            const left = first - offset;
+            const right = findInComponent(mask, labels, label, [offset + maxX, first - 1, -1]) - offset;
+
+            corners[0] = left + y < corners[0].score ? { x: left, y, score: left + y } : corners[0];
+            corners[1] = right - y > corners[1].score ? { x: right + 1, y, score: right - y } : corners[1];
+            corners[2] = right + y > corners[2].score ? { x: right + 1, y: y + 1, score: right + y } : corners[2];
+            corners[3] = left - y < corners[3].score ? { x: left, y: y + 1, score: left - y } : corners[3];
         }
     }
 

@@ -1,8 +1,15 @@
 import type { BinaryImageInterface } from '../interfaces/binary-image.interface';
 import type { ConnectedComponentInterface } from '../interfaces/connected-component.interface';
 
-const findRoot = (parents: number[], label: number): number => {
-    let root = label;
+interface InkRunsInterface {
+    readonly starts: number[];
+    readonly ends: number[];
+    readonly rows: number[];
+    readonly parents: number[];
+}
+
+const findRoot = (parents: number[], run: number): number => {
+    let root = run;
 
     while (parents[root] !== root) {
         parents[root] = parents[parents[root]];
@@ -12,61 +19,87 @@ const findRoot = (parents: number[], label: number): number => {
     return root;
 };
 
-const joinLabels = (parents: number[], label: number, neighbor: number): number => {
-    if (neighbor === 0 || neighbor === label) {
-        return label;
-    }
+const linkRuns = ({ starts, ends, parents }: InkRunsInterface, run: number, first: number, last: number): void => {
+    const end = ends[run];
 
-    const neighborRoot = findRoot(parents, neighbor);
-    const root = label === 0 ? neighborRoot : findRoot(parents, label);
+    for (let above = first; above < last && starts[above] <= end; above += 1) {
+        const aboveRoot = findRoot(parents, above);
+        const root = findRoot(parents, run);
 
-    parents[Math.max(root, neighborRoot)] = Math.min(root, neighborRoot);
-
-    return Math.min(root, neighborRoot);
-};
-
-const labelInk = ({ width, data }: BinaryImageInterface, labels: Int32Array): number[] => {
-    const parents = [0];
-
-    for (let index = 0; index < data.length; index += 1) {
-        if (data[index] === 1) {
-            const column = index % width;
-            const hasRowAbove = index >= width;
-            const west = joinLabels(parents, 0, column > 0 ? labels[index - 1] : 0);
-            const northWest = joinLabels(parents, west, hasRowAbove && column > 0 ? labels[index - width - 1] : 0);
-            const north = joinLabels(parents, northWest, hasRowAbove ? labels[index - width] : 0);
-            const label = joinLabels(parents, north, hasRowAbove && column < width - 1 ? labels[index - width + 1] : 0);
-
-            labels[index] = label === 0 ? parents.push(parents.length) - 1 : label;
+        if (aboveRoot < root) {
+            parents[root] = aboveRoot;
+        } else {
+            parents[aboveRoot] = root;
         }
     }
+};
 
-    return parents;
+const findRuns = ({ width, height, data }: BinaryImageInterface): InkRunsInterface => {
+    const runs: InkRunsInterface = { starts: [], ends: [], rows: [], parents: [] };
+    const { starts, ends, rows, parents } = runs;
+    let count = 0;
+    let previousFirst = 0;
+
+    for (let y = 0; y < height; y += 1) {
+        const offset = y * width;
+        const rowFirst = count;
+        let above = previousFirst;
+
+        for (let x = 0; x < width; x += 1) {
+            if (data[offset + x] === 1) {
+                const start = x;
+
+                while (x + 1 < width && data[offset + x + 1] === 1) {
+                    x += 1;
+                }
+
+                while (above < rowFirst && ends[above] < start) {
+                    above += 1;
+                }
+
+                starts[count] = start;
+                ends[count] = x + 1;
+                rows[count] = y;
+                parents[count] = count;
+                linkRuns(runs, count, above, rowFirst);
+                count += 1;
+            }
+        }
+
+        previousFirst = rowFirst;
+    }
+
+    return runs;
 };
 
 export const labelComponents = (mask: BinaryImageInterface) => {
-    const labels = new Int32Array(mask.width * mask.height);
-    const parents = labelInk(mask, labels);
-    const componentByRoot = new Int32Array(parents.length);
+    const { width } = mask;
+    const labels = new Int32Array(width * mask.height);
+    const { starts, ends, rows, parents } = findRuns(mask);
+    const componentByRun: number[] = [];
     const components: { -readonly [Key in keyof ConnectedComponentInterface]: number }[] = [];
 
-    for (let index = 0; index < labels.length; index += 1) {
-        if (labels[index] !== 0) {
-            const root = findRoot(parents, labels[index]);
-            const x = index % mask.width;
-            const y = (index - x) / mask.width;
+    for (let run = 0; run < starts.length; run += 1) {
+        const parent = parents[run];
+        const start = starts[run];
+        const end = ends[run];
+        const y = rows[run];
+        const label = parent === run ? components.length + 1 : componentByRun[parent];
 
-            if (componentByRoot[root] === 0) {
-                componentByRoot[root] = components.push({ label: components.length + 1, area: 0, minX: x, maxX: x, minY: y, maxY: y });
-            }
+        if (parent === run) {
+            components.push({ label, area: 0, minX: start, maxX: end - 1, minY: y, maxY: y });
+        }
 
-            const component = components[componentByRoot[root] - 1];
+        const component = components[label - 1];
 
-            component.area += 1;
-            component.minX = x < component.minX ? x : component.minX;
-            component.maxX = x > component.maxX ? x : component.maxX;
-            component.maxY = y;
-            labels[index] = component.label;
+        componentByRun[run] = label;
+        component.area += end - start;
+        component.minX = start < component.minX ? start : component.minX;
+        component.maxX = end - 1 > component.maxX ? end - 1 : component.maxX;
+        component.maxY = y;
+
+        for (let index = y * width + start; index < y * width + end; index += 1) {
+            labels[index] = label;
         }
     }
 

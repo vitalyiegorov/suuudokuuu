@@ -17,10 +17,11 @@ const decodeBase64 = (base64: string): Uint8Array => {
     const bytes = new Uint8Array((base64.length / BASE64_GROUP_LENGTH) * BYTES_PER_GROUP);
 
     for (let group = 0; group * BASE64_GROUP_LENGTH < base64.length; group += 1) {
-        const value = Array.from(base64.slice(group * BASE64_GROUP_LENGTH, (group + 1) * BASE64_GROUP_LENGTH)).reduce(
-            (total, character) => total * BASE64_RADIX + BASE64_ALPHABET.indexOf(character),
-            0
-        );
+        let value = 0;
+
+        for (let index = group * BASE64_GROUP_LENGTH; index < (group + 1) * BASE64_GROUP_LENGTH; index += 1) {
+            value = value * BASE64_RADIX + BASE64_ALPHABET.indexOf(base64[index]);
+        }
 
         bytes[group * BYTES_PER_GROUP] = Math.floor(value / (BYTE_RADIX * BYTE_RADIX));
         bytes[group * BYTES_PER_GROUP + 1] = Math.floor(value / BYTE_RADIX) % BYTE_RADIX;

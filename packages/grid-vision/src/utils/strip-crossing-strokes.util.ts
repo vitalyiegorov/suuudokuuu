@@ -31,7 +31,9 @@ const measureEdgeContact = (labels: Int32Array, label: number, edge: number, siz
     let sumY = 0;
     let count = 0;
 
-    for (let pixel = 0; pixel < labels.length; pixel += 1) {
+    const { length } = labels;
+
+    for (let pixel = 0; pixel < length; pixel += 1) {
         const across = isRowEdge ? Math.floor(pixel / size) : pixel % size;
 
         if (labels[pixel] === label && across >= first && across <= first + CROSSING_EDGE) {
@@ -48,7 +50,9 @@ const eraseCrossingChord = (data: Uint8Array, labels: Int32Array, component: Con
     const [first, second] = findCrossedEdges(component, size).map(edge => measureEdgeContact(labels, component.label, edge, size));
     const length = Math.max(1, Math.hypot(second.x - first.x, second.y - first.y));
 
-    for (let pixel = 0; pixel < data.length; pixel += 1) {
+    const pixelCount = data.length;
+
+    for (let pixel = 0; pixel < pixelCount; pixel += 1) {
         const x = pixel % size;
         const y = Math.floor(pixel / size);
         const distance = Math.abs((second.x - first.x) * (first.y - y) - (first.x - x) * (second.y - first.y)) / length;
@@ -57,12 +61,13 @@ const eraseCrossingChord = (data: Uint8Array, labels: Int32Array, component: Con
     }
 };
 
-export const stripCrossingStrokes = (crop: BinaryImageInterface): BinaryImageInterface => {
-    const { labels, components } = labelComponents(crop);
+export const stripCrossingStrokes = (crop: BinaryImageInterface) => {
+    const labelled = labelComponents(crop);
+    const { labels, components } = labelled;
     const crossingPieces = components.filter(component => findCrossedEdges(component, crop.width).length > 0);
 
     if (crossingPieces.length === 0) {
-        return crop;
+        return labelled;
     }
 
     const data = crop.data.slice();
@@ -80,9 +85,11 @@ export const stripCrossingStrokes = (crop: BinaryImageInterface): BinaryImageInt
         ...stripped.components.map(remainder => findTouchedEdges(remainder, crop.width).some(edge => crossedEdges.has(edge)))
     ];
 
-    for (let pixel = 0; pixel < data.length; pixel += 1) {
+    const pixelCount = data.length;
+
+    for (let pixel = 0; pixel < pixelCount; pixel += 1) {
         data[pixel] = isCrossingLabel[labels[pixel]] === 1 && isRemainder[stripped.labels[pixel]] ? 0 : data[pixel];
     }
 
-    return { ...crop, data };
+    return labelComponents({ ...crop, data });
 };

@@ -1,16 +1,19 @@
 import type { BinaryImageInterface } from '../interfaces/binary-image.interface';
 import type { GrayImageInterface } from '../interfaces/gray-image.interface';
 
-const buildIntegralImage = (image: GrayImageInterface): Float64Array => {
-    const stride = image.width + 1;
-    const integral = new Float64Array(stride * (image.height + 1));
+const buildIntegralImage = ({ width, height, data }: GrayImageInterface): Float64Array => {
+    const stride = width + 1;
+    const integral = new Float64Array(stride * (height + 1));
 
-    for (let y = 0; y < image.height; y += 1) {
+    for (let y = 0; y < height; y += 1) {
+        const source = y * width;
+        const above = y * stride + 1;
+        const current = above + stride;
         let rowSum = 0;
 
-        for (let x = 0; x < image.width; x += 1) {
-            rowSum += image.data[y * image.width + x];
-            integral[(y + 1) * stride + x + 1] = integral[y * stride + x + 1] + rowSum;
+        for (let x = 0; x < width; x += 1) {
+            rowSum += data[source + x];
+            integral[current + x] = integral[above + x] + rowSum;
         }
     }
 
@@ -18,26 +21,28 @@ const buildIntegralImage = (image: GrayImageInterface): Float64Array => {
 };
 
 export const adaptiveThreshold = (image: GrayImageInterface, radius: number, sensitivity: number): BinaryImageInterface => {
-    const { width, height } = image;
+    const { width, height, data: source } = image;
     const stride = width + 1;
     const integral = buildIntegralImage(image);
     const data = new Uint8Array(width * height);
+    const paperRatio = 1 - sensitivity;
 
     for (let y = 0; y < height; y += 1) {
-        const top = Math.max(0, y - radius);
-        const bottom = Math.min(height, y + radius + 1);
+        const top = y > radius ? y - radius : 0;
+        const bottom = y + radius + 1 < height ? y + radius + 1 : height;
+        const topRow = top * stride;
+        const bottomRow = bottom * stride;
+        const windowHeight = bottom - top;
+        const offset = y * width;
 
         for (let x = 0; x < width; x += 1) {
-            const left = Math.max(0, x - radius);
-            const right = Math.min(width, x + radius + 1);
-            const windowSum =
-                integral[bottom * stride + right] -
-                integral[top * stride + right] -
-                integral[bottom * stride + left] +
-                integral[top * stride + left];
-            const isInk = image.data[y * width + x] * (right - left) * (bottom - top) < windowSum * (1 - sensitivity);
+            const left = x > radius ? x - radius : 0;
+            const right = x + radius + 1 < width ? x + radius + 1 : width;
+            const windowSum = integral[bottomRow + right] - integral[topRow + right] - integral[bottomRow + left] + integral[topRow + left];
 
-            data[y * width + x] = isInk ? 1 : 0;
+            if (source[offset + x] * (right - left) * windowHeight < windowSum * paperRatio) {
+                data[offset + x] = 1;
+            }
         }
     }
 
