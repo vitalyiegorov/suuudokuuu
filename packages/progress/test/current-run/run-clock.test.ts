@@ -9,6 +9,7 @@ import * as TestClock from 'effect/testing/TestClock';
 
 import { CompletedGameRepository } from '../../src/completed-game/repository/completed-game.repository';
 import { RunPhaseEnum } from '../../src/current-run/enum/run-phase.enum';
+import { CurrentRunRepository } from '../../src/current-run/repository/current-run.repository';
 import { CurrentRunService } from '../../src/current-run/service/current-run.service';
 import { SudokuScoring } from '../../src/scoring/class/sudoku-scoring';
 import { defaultScoringConfig } from '../../src/scoring/constant/default-scoring-config.constant';
@@ -166,6 +167,7 @@ describe('run clock', () => {
                 hasNewPersonalBestScore: false
             });
             assert.lengthOf(yield* Effect.flatMap(CompletedGameRepository, repository => repository.findAll), 1);
+            assert.isTrue(Option.isNone(yield* Effect.flatMap(CurrentRunRepository, repository => repository.get)));
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 });
