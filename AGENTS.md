@@ -141,7 +141,7 @@ The repo is moving to the fleet architecture standard, the `repo-architecture` s
 - Tests are `test/<module>/<name>.test.ts`, and shared fixtures are `test/@generic/<kind>/<name>.<kind>.ts`.
 - A package imports another by its package name only, and only the ones `settings.architecture.packageDirections` allows. A new dependency goes there and in the manifest.
 
-Enums, interfaces and their current names stay, and so does Unistyles. Every other difference from the standard needs the owner's yes and is recorded on #917.
+Enums and interfaces stay, with their `Enum` and `Interface` endings, and so does Unistyles. Every other difference from the standard needs the owner's yes and is recorded on #917.
 
 ## File Organization
 

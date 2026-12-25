@@ -82,4 +82,4 @@ The last two overrides in `.oxlintrc.json` turn its rules off for the paths that
 
 ## Warnings
 
-`typescript/no-deprecated` stays a warning (33 hits) until the separate deprecation migration, so `bun run lint` does not pass `--deny-warnings`.
+`typescript/no-deprecated` stays a warning (23 hits) until #945 fixes them, so `bun run lint` does not pass `--deny-warnings`.
