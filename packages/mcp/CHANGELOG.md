@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.50.7](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.50.6...v2.50.7) (2026-12-25)
+
+**Note:** Version bump only for package @suuudokuuu/mcp
+
+
+
+
+
 ## [2.50.5](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.50.4...v2.50.5) (2026-12-25)
 
 **Note:** Version bump only for package @suuudokuuu/mcp
