@@ -26,7 +26,6 @@
     "ignorePatterns": [
         ".agents/**",
         ".claude/**",
-        ".release-please-manifest.json",
         "**/CHANGELOG.md",
         "packages/{app,landing}/src/i18n/locales/**/messages.ts",
         "packages/grid-vision/src/constants/digit-classifier-weights.constant.ts",

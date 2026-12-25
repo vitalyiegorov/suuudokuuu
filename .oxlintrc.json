@@ -230,8 +230,7 @@
         "architecture/module-boundaries": "error",
         "architecture/no-barrel": "error",
         "architecture/one-export-per-file": "error",
-        "architecture/workspace-name": "error",
-        "oxc/no-const-enum": "error"
+        "architecture/workspace-name": "error"
     },
     "ignorePatterns": [
         ".agents/**",
@@ -936,6 +935,7 @@
                 "unicorn/prefer-node-protocol": "error",
                 "unicorn/require-array-join-separator": "error",
                 "unicorn/require-module-attributes": "error",
+                "oxc/no-const-enum": "error",
                 "oxc/no-map-spread": "off",
                 "unicorn/consistent-function-scoping": "off",
                 "unicorn/no-array-callback-reference": "off",
