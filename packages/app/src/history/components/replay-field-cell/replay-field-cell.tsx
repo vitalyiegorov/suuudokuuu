@@ -31,7 +31,8 @@ export const ReplayFieldCell = ({ sudoku, cell, cellSize, cellMargin, isHighligh
         ...useCellBorderStyles(sudoku, cell, cellMargin)
     ];
 
-    const textColor = isEmpty ? theme.colors.board.emptyText : theme.colors.ink;
+    const filledTextColor = isHighlighted ? theme.colors.board.selectedText : theme.colors.ink;
+    const textColor = isEmpty ? theme.colors.board.emptyText : filledTextColor;
     const textStyles = [{ fontSize, color: textColor }];
     const cellValue = isEmpty ? '' : value;
 

@@ -18,7 +18,7 @@ export const ColorblindSafeLightTheme: ThemeInterface = {
         board: {
             selected: '#0b4f9c',
             selectedText: '#ffffff',
-            sameValue: '#bbd9f2',
+            sameValue: '#9CC9EF',
             sameValueText: '#0b2440',
             error: '#e8a860',
             filled: '#ededed',
@@ -40,7 +40,7 @@ export const ColorblindSafeLightTheme: ThemeInterface = {
         surface: {
             raised: '#ffffff',
             raisedText: '#111111',
-            subtle: '#e4e4e4',
+            subtle: '#D8DEE5',
             subtleText: '#111111',
             subtleHint: '#3a3a3a',
             group: '#f2f2f2',
@@ -65,9 +65,9 @@ export const ColorblindSafeDarkTheme: ThemeInterface = {
             hint: '#bdbdbd'
         },
         board: {
-            selected: '#8cc5f0',
+            selected: '#74b3e6',
             selectedText: '#001428',
-            sameValue: '#0e3a63',
+            sameValue: '#14548F',
             sameValueText: '#eaf3fb',
             error: '#8a4d00',
             filled: '#1f1f1f',
@@ -89,7 +89,7 @@ export const ColorblindSafeDarkTheme: ThemeInterface = {
         surface: {
             raised: '#0a0a0a',
             raisedText: '#f2f2f2',
-            subtle: '#26303a',
+            subtle: '#2C3846',
             subtleText: '#f2f2f2',
             subtleHint: '#bdbdbd',
             group: '#161618',

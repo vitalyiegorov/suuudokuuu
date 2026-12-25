@@ -16,9 +16,9 @@ export const NewspaperLightTheme: ThemeInterface = {
             hint: 'rgba(26, 26, 26, 0.68)'
         },
         board: {
-            selected: '#cccccc',
-            selectedText: '#1a1a1a',
-            sameValue: '#cfcfcf',
+            selected: '#4d4d4d',
+            selectedText: '#ffffff',
+            sameValue: '#c2c2c2',
             sameValueText: '#1a1a1a',
             error: '#EBB0AB',
             filled: '#f5f5f5',
@@ -40,7 +40,7 @@ export const NewspaperLightTheme: ThemeInterface = {
         surface: {
             raised: '#ffffff',
             raisedText: '#1a1a1a',
-            subtle: '#eaeaea',
+            subtle: '#e2e2e2',
             subtleText: '#1a1a1a',
             subtleHint: 'rgba(26, 26, 26, 0.65)',
             group: '#ffffff',
@@ -65,9 +65,9 @@ export const NewspaperDarkTheme: ThemeInterface = {
             hint: 'rgba(240, 240, 240, 0.5)'
         },
         board: {
-            selected: '#4d4d4d',
-            selectedText: '#f0f0f0',
-            sameValue: '#444444',
+            selected: '#a4a4a4',
+            selectedText: '#121212',
+            sameValue: '#545454',
             sameValueText: '#f0f0f0',
             error: '#8C2622',
             filled: '#1a1a1a',
@@ -89,7 +89,7 @@ export const NewspaperDarkTheme: ThemeInterface = {
         surface: {
             raised: '#000000',
             raisedText: '#f0f0f0',
-            subtle: '#2a2a2a',
+            subtle: '#333333',
             subtleText: '#f0f0f0',
             subtleHint: 'rgba(240, 240, 240, 0.65)',
             group: 'rgba(0, 0, 0, 0.3)',

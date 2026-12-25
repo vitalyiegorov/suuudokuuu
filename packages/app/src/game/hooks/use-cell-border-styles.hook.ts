@@ -1,3 +1,5 @@
+import { defaultSudokuConfig } from '@suuudokuuu/generator';
+import { ColorSchemaEnum } from '@suuudokuuu/progress';
 import { use } from 'react';
 
 import { ThemeContext } from '../../theme/context/theme.context';
@@ -6,9 +8,18 @@ import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
 import type { StyleProp, ViewStyle } from 'react-native';
 
 export const useCellBorderStyles = (sudoku: Sudoku, cell: CellInterface, cellMargin: number): StyleProp<ViewStyle>[] => {
-    const { theme } = use(ThemeContext);
+    const { colorScheme, theme } = use(ThemeContext);
+    const { ink, surface } = theme.colors;
 
-    const styles: StyleProp<ViewStyle>[] = [{ borderColor: theme.colors.ink }];
+    const innerLineColor = colorScheme === ColorSchemaEnum.Dark && !theme.hasErrorOutline ? surface.border : ink;
+    const styles: StyleProp<ViewStyle>[] = [
+        {
+            borderColor: ink,
+            borderLeftColor: cell.x % defaultSudokuConfig.fieldGroupWidth === 0 ? ink : innerLineColor,
+            borderTopColor: cell.y % defaultSudokuConfig.fieldGroupHeight === 0 ? ink : innerLineColor
+        }
+    ];
+
     if (sudoku.isLastInCellGroupX(cell)) {
         styles.push([{ borderRightWidth: 1, marginRight: cellMargin }]);
     }
