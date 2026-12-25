@@ -93,7 +93,7 @@ export const ColorfulDarkTheme: ThemeInterface = {
             subtleText: '#2A3B4D',
             subtleHint: '#2A3B4D',
             group: 'rgba(0, 0, 0, 0.16)',
-            border: 'rgba(143, 168, 193, 0.3)'
+            border: 'rgba(143, 168, 193, 0.5)'
         }
     }
 };

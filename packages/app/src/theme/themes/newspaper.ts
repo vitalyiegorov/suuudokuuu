@@ -89,7 +89,7 @@ export const NewspaperDarkTheme: ThemeInterface = {
         surface: {
             raised: '#000000',
             raisedText: '#f0f0f0',
-            subtle: '#2a2a2a',
+            subtle: '#333333',
             subtleText: '#f0f0f0',
             subtleHint: 'rgba(240, 240, 240, 0.65)',
             group: 'rgba(0, 0, 0, 0.3)',

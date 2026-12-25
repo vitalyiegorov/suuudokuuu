@@ -65,20 +65,20 @@ export const BWDarkTheme: ThemeInterface = {
             hint: 'rgba(255, 255, 255, 0.5)'
         },
         board: {
-            selected: 'rgb(22, 166, 82)',
+            selected: 'rgb(21, 156, 78)',
             selectedText: 'rgba(255, 255, 255, 1)',
-            sameValue: 'rgb(11, 106, 48)',
+            sameValue: 'rgb(11, 112, 51)',
             sameValueText: 'rgba(255, 255, 255, 1)',
             error: 'rgba(212, 0, 0, 1)',
-            filled: 'rgba(255, 255, 255, 0.13)',
+            filled: 'rgba(255, 255, 255, 0.14)',
             emptyText: 'rgba(255, 255, 255, 0.1)'
         },
         candidate: {
             text: 'rgba(255, 255, 255, 0.68)',
             textSelected: 'rgba(255, 255, 255, 1)',
             fill: 'rgb(0, 0, 0)',
-            fillSelected: 'rgb(11, 106, 48)',
-            borderSelected: 'rgb(22, 166, 82)'
+            fillSelected: 'rgb(11, 112, 51)',
+            borderSelected: 'rgb(21, 156, 78)'
         },
         numpad: {
             track: 'rgba(255, 255, 255, 0.14)',
@@ -89,7 +89,7 @@ export const BWDarkTheme: ThemeInterface = {
         surface: {
             raised: 'rgb(0, 0, 0)',
             raisedText: 'rgba(255, 255, 255, 1)',
-            subtle: 'rgba(255, 255, 255, 0.22)',
+            subtle: 'rgba(255, 255, 255, 0.26)',
             subtleText: 'rgba(255, 255, 255, 1)',
             subtleHint: 'rgba(255, 255, 255, 0.75)',
             group: 'rgba(255, 255, 255, 0.085)',
