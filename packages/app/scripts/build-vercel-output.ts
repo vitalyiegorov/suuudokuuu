@@ -2,8 +2,8 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import * as Schema from 'effect/Schema';
 import { build } from 'esbuild';
-import { z } from 'zod';
 
 import { getErrorMessage, isNotEmptyArray, isString } from '@rnw-community/shared';
 
@@ -41,17 +41,16 @@ const functionConfiguration = {
     runtime: 'nodejs22.x'
 };
 
-const vercelConfigSchema = z.object({ routes: z.array(z.object({ dest: z.optional(z.string()) }).catchall(z.unknown())) });
+const vercelRouteSchema = Schema.StructWithRest(Schema.Struct({ dest: Schema.optionalKey(Schema.String) }), [
+    Schema.Record(Schema.String, Schema.Unknown)
+]);
+const vercelConfigSchema = Schema.fromJsonString(Schema.Struct({ routes: Schema.Array(vercelRouteSchema) }));
 
 const writeJsonFile = (filePath: string, value: unknown) => {
     writeFileSync(filePath, `${JSON.stringify(value, null, jsonIndentation)}\n`);
 };
 
-const readVercelRoutes = () => {
-    const vercelConfigContents: unknown = JSON.parse(readFileSync(vercelConfigFile, 'utf8'));
-
-    return vercelConfigSchema.parse(vercelConfigContents).routes;
-};
+const readVercelRoutes = () => Schema.decodeSync(vercelConfigSchema)(readFileSync(vercelConfigFile, 'utf8')).routes;
 
 const assertExportExists = (entryFile: string, exportName: string, buildCommand: string) => {
     if (!existsSync(entryFile)) {
@@ -116,7 +115,7 @@ const createAppShellDocument = () => {
         .replace('</body>', `${scriptLoader}</body>`);
 };
 
-const assertStaticDestinationsExist = (routes: { dest?: string }[]) => {
+const assertStaticDestinationsExist = (routes: readonly { readonly dest?: string }[]) => {
     const htmlDestinations = routes.flatMap(route => (isString(route.dest) && route.dest.endsWith(htmlExtension) ? [route.dest] : []));
     const missingDestinations = htmlDestinations.filter(destination => !existsSync(join(staticOutputDirectory, destination)));
 

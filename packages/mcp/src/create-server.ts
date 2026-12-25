@@ -1,16 +1,29 @@
 import { RESOURCE_MIME_TYPE, registerAppResource } from '@modelcontextprotocol/ext-apps/server';
 import { McpServer } from '@modelcontextprotocol/server';
-import { z } from 'zod';
+import * as Schema from 'effect/Schema';
 
 import { BOARD_URI, READ_ONLY_ANNOTATIONS } from './constants/protocol.constant.js';
 import { SITE_ORIGIN } from './constants/site.constant.js';
-import { puzzleInput, gridText } from './constants/tool-input.constant.js';
+import { gridText, playUrlOutput, puzzleInput } from './constants/tool-input.constant.js';
 import { appIconDataUri, boardHtml, version } from './generated/board.js';
 import { nextHint } from './tools/next-hint.js';
 import { registerPuzzleTools } from './tools/register-puzzle-tools.js';
 import { solveSudoku } from './tools/solve-sudoku.js';
+import { toolSchema } from './utils/tool-schema.util.js';
 
-const hintTargets = z.array(z.object({ cell: z.string(), digit: z.number().int() }));
+const hintTargets = Schema.Array(Schema.Struct({ cell: Schema.String, digit: Schema.Int }));
+const hintOutput = Schema.Struct({
+    technique: Schema.optionalKey(Schema.String),
+    targets: Schema.optionalKey(hintTargets),
+    steps: Schema.Array(
+        Schema.Struct({
+            technique: Schema.String,
+            kind: Schema.Literals(['elimination', 'placement']),
+            targets: hintTargets
+        })
+    ),
+    explanation: Schema.String
+});
 
 const WIDGET_DESCRIPTION =
     'An interactive Sudoku board the player already sees and plays: grid, number pad, notes, timer, mistakes, step-by-step hints, and new puzzles. Do not redraw the grid in text.';
@@ -39,14 +52,16 @@ export const createServer = (): McpServer => {
             description:
                 'Checks a pasted Sudoku grid for validity and uniqueness, and returns the solution and SE rating for a unique grid.',
             annotations: READ_ONLY_ANNOTATIONS,
-            inputSchema: z.object({ puzzle: puzzleInput }),
-            outputSchema: z.object({
-                isValid: z.boolean(),
-                hasUniqueSolution: z.boolean(),
-                solution: z.string().optional(),
-                rating: z.number().optional(),
-                playUrl: z.url().optional()
-            })
+            inputSchema: toolSchema(Schema.Struct({ puzzle: puzzleInput })),
+            outputSchema: toolSchema(
+                Schema.Struct({
+                    isValid: Schema.Boolean,
+                    hasUniqueSolution: Schema.Boolean,
+                    solution: Schema.optionalKey(Schema.String),
+                    rating: Schema.optionalKey(Schema.Finite),
+                    playUrl: Schema.optionalKey(playUrlOutput)
+                })
+            )
         },
         ({ puzzle }) => solveSudoku(puzzle)
     );
@@ -57,20 +72,18 @@ export const createServer = (): McpServer => {
             title: 'Next Sudoku Hint',
             description: 'Explains the next logical placement on a Sudoku grid, including candidate eliminations along the way.',
             annotations: READ_ONLY_ANNOTATIONS,
-            inputSchema: z.object({
-                puzzle: puzzleInput,
-                progress: gridText
-                    .describe(
-                        "The player's current 81-cell grid from the Suuudokuuu board, including the original clues. The board shares it with you after the player's moves; pass the latest one so the hint fits their game."
+            inputSchema: toolSchema(
+                Schema.Struct({
+                    puzzle: puzzleInput,
+                    progress: Schema.optionalKey(
+                        gridText.annotate({
+                            description:
+                                "The player's current 81-cell grid from the Suuudokuuu board, including the original clues. The board shares it with you after the player's moves; pass the latest one so the hint fits their game."
+                        })
                     )
-                    .optional()
-            }),
-            outputSchema: z.object({
-                technique: z.string().optional(),
-                targets: hintTargets.optional(),
-                steps: z.array(z.object({ technique: z.string(), kind: z.enum(['elimination', 'placement']), targets: hintTargets })),
-                explanation: z.string()
-            })
+                })
+            ),
+            outputSchema: toolSchema(hintOutput)
         },
         ({ puzzle, progress }) => nextHint(puzzle, progress)
     );

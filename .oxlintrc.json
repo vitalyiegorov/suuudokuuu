@@ -1464,32 +1464,6 @@
         },
         {
             "files": [
-                "packages/mcp/src/constants/tool-input.constant.ts",
-                "packages/mcp/src/create-server.ts",
-                "packages/mcp/src/tools/register-puzzle-tools.ts",
-                "packages/app/scripts/build-vercel-output.ts",
-                "packages/app/scripts/generate-store-release-notes.ts",
-                "packages/app/scripts/preflight-development-build.ts",
-                "packages/app/vercel-functions/shared/github-release.schema.ts",
-                "packages/app/vercel-functions/shared/release-metadata.schema.ts"
-            ],
-            "rules": {
-                "no-restricted-imports": [
-                    "error",
-                    {
-                        "paths": [
-                            {
-                                "name": "effect",
-                                "message": "Import the Effect module by subpath."
-                            }
-                        ],
-                        "patterns": [{ "group": ["zod/**"], "message": "Effect Schema is the only validator." }]
-                    }
-                ]
-            }
-        },
-        {
-            "files": [
                 "packages/app/**",
                 "packages/encoder/**",
                 "packages/field-core/**",

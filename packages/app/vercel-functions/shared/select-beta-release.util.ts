@@ -1,3 +1,6 @@
+import * as Option from 'effect/Option';
+import * as Schema from 'effect/Schema';
+
 import {
     DevelopmentApkAssetName,
     DevelopmentChecksumsAssetName,
@@ -15,16 +18,9 @@ import type { GithubRelease, GithubReleaseAsset } from './github-release.schema.
 
 const MetadataMarkerPattern = /^<!-- suuudokuuu-development-metadata (.+?) -->/u;
 
-const parseMetadataJson = (metadataJson: string) => {
-    try {
-        const metadataInput: unknown = JSON.parse(metadataJson);
-        const metadataResult = releaseMetadataSchema.safeParse(metadataInput);
-
-        return metadataResult.success ? metadataResult.data : null;
-    } catch {
-        return null;
-    }
-};
+const decodeMetadataJson = Schema.decodeOption(Schema.fromJsonString(releaseMetadataSchema), { onExcessProperty: 'error' });
+const decodeGithubRelease = Schema.decodeUnknownOption(githubReleaseSchema);
+const isGithubReleaseList = Schema.is(githubReleasesSchema);
 
 const parseReleaseMetadata = (releaseBody: string): ParsedReleaseMetadata | null => {
     const markerOccurrences = releaseBody.split(DevelopmentMetadataMarkerPrefix).length - 1;
@@ -35,7 +31,7 @@ const parseReleaseMetadata = (releaseBody: string): ParsedReleaseMetadata | null
         return null;
     }
 
-    const metadata = parseMetadataJson(metadataJson);
+    const metadata = Option.getOrNull(decodeMetadataJson(metadataJson));
     if (metadata === null) {
         return null;
     }
@@ -183,27 +179,16 @@ const compareCandidates = (first: NumberedBetaReleaseCandidate, second: Numbered
     return first.publishAttempt > second.publishAttempt ? -1 : 1;
 };
 
-const parseNumberedCandidate = (input: unknown): NumberedBetaReleaseCandidate | null => {
-    const releaseResult = githubReleaseSchema.safeParse(input);
-
-    return releaseResult.success ? createNumberedCandidate(releaseResult.data) : null;
-};
-
 const createCandidates = (releases: readonly unknown[]): readonly BetaReleaseCandidate[] =>
     releases
         .flatMap(input => {
-            const numberedCandidate = parseNumberedCandidate(input);
+            const release = Option.getOrNull(decodeGithubRelease(input));
+            const numberedCandidate = release === null ? null : createNumberedCandidate(release);
 
             return numberedCandidate === null ? [] : [numberedCandidate];
         })
         .sort(compareCandidates)
         .map(numberedCandidate => numberedCandidate.candidate);
 
-export const parseBetaReleaseCandidates = (input: unknown): BetaReleaseCandidatesParseResult => {
-    const releasesResult = githubReleasesSchema.safeParse(input);
-    if (!releasesResult.success) {
-        return { status: 'invalid' };
-    }
-
-    return { candidates: createCandidates(releasesResult.data), status: 'valid' };
-};
+export const parseBetaReleaseCandidates = (input: unknown): BetaReleaseCandidatesParseResult =>
+    isGithubReleaseList(input) ? { candidates: createCandidates(input), status: 'valid' } : { status: 'invalid' };

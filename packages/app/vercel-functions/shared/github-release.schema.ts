@@ -1,22 +1,24 @@
-import { z } from 'zod';
+import * as Schema from 'effect/Schema';
 
-const githubReleaseAssetSchema = z.object({
-    browser_download_url: z.string(),
-    name: z.string(),
-    size: z.number()
+import { utcDateTimeSchema } from './utc-date-time.schema.js';
+
+const githubReleaseAssetSchema = Schema.Struct({
+    browser_download_url: Schema.String,
+    name: Schema.String,
+    size: Schema.Finite
 });
 
-export const githubReleaseSchema = z.object({
-    assets: z.array(githubReleaseAssetSchema),
-    body: z.string().nullable(),
-    draft: z.boolean(),
-    name: z.string().nullable(),
-    prerelease: z.boolean(),
-    published_at: z.iso.datetime({ offset: false }).nullable(),
-    tag_name: z.string()
+export const githubReleaseSchema = Schema.Struct({
+    assets: Schema.Array(githubReleaseAssetSchema),
+    body: Schema.NullOr(Schema.String),
+    draft: Schema.Boolean,
+    name: Schema.NullOr(Schema.String),
+    prerelease: Schema.Boolean,
+    published_at: Schema.NullOr(utcDateTimeSchema),
+    tag_name: Schema.String
 });
 
-export const githubReleasesSchema = z.array(z.unknown());
+export const githubReleasesSchema = Schema.Array(Schema.Unknown);
 
-export type GithubRelease = z.infer<typeof githubReleaseSchema>;
-export type GithubReleaseAsset = z.infer<typeof githubReleaseAssetSchema>;
+export type GithubRelease = typeof githubReleaseSchema.Type;
+export type GithubReleaseAsset = typeof githubReleaseAssetSchema.Type;

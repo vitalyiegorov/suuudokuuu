@@ -9,9 +9,9 @@
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                     "difficulty": {
-                        "default": "Medium",
                         "type": "string",
-                        "enum": ["Newbie", "Easy", "Medium", "Hard", "Nightmare", "Hell", "Infinity"]
+                        "enum": ["Newbie", "Easy", "Medium", "Hard", "Nightmare", "Hell", "Infinity"],
+                        "default": "Medium"
                     }
                 }
             },
@@ -57,7 +57,6 @@
             "description": "Opens the Suuudokuuu daily puzzle for the current UTC date on the interactive board.",
             "inputSchema": {
                 "type": "object",
-                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {}
             },
             "annotations": {
@@ -94,7 +93,7 @@
                     "date": {
                         "type": "string",
                         "format": "date",
-                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|02-(?:0[1-9]|1\\d|2[0-8])))$"
                     }
                 },
                 "required": ["difficulty", "puzzle", "rating", "playUrl", "date"],
@@ -400,7 +399,7 @@
                 "content": [
                     {
                         "type": "text",
-                        "text": "Input validation error: Invalid arguments for tool solve_sudoku: puzzle: Invalid input: expected string, received undefined"
+                        "text": "Input validation error: Invalid arguments for tool solve_sudoku: puzzle: Missing key"
                     }
                 ],
                 "isError": true
@@ -415,7 +414,7 @@
                 "content": [
                     {
                         "type": "text",
-                        "text": "Input validation error: Invalid arguments for tool solve_sudoku: puzzle: Invalid input: expected string, received number"
+                        "text": "Input validation error: Invalid arguments for tool solve_sudoku: puzzle: Expected string"
                     }
                 ],
                 "isError": true
@@ -430,7 +429,7 @@
                 "content": [
                     {
                         "type": "text",
-                        "text": "Input validation error: Invalid arguments for tool solve_sudoku: puzzle: Too big: expected string to have <=2000 characters"
+                        "text": "Input validation error: Invalid arguments for tool solve_sudoku: puzzle: Expected a value with a length of at most 2000"
                     }
                 ],
                 "isError": true
@@ -482,7 +481,7 @@
                 "content": [
                     {
                         "type": "text",
-                        "text": "Input validation error: Invalid arguments for tool next_hint: progress: Invalid input: expected string, received null"
+                        "text": "Input validation error: Invalid arguments for tool next_hint: progress: Expected string"
                     }
                 ],
                 "isError": true
@@ -609,7 +608,7 @@
                 "content": [
                     {
                         "type": "text",
-                        "text": "Input validation error: Invalid arguments for tool play_sudoku: difficulty: Invalid option: expected one of \"Newbie\"|\"Easy\"|\"Medium\"|\"Hard\"|\"Nightmare\"|\"Hell\"|\"Infinity\""
+                        "text": "Input validation error: Invalid arguments for tool play_sudoku: difficulty: Expected \"Newbie\" | \"Easy\" | \"Medium\" | \"Hard\" | \"Nightmare\" | \"Hell\" | \"Infinity\""
                     }
                 ],
                 "isError": true
@@ -624,7 +623,7 @@
                 "content": [
                     {
                         "type": "text",
-                        "text": "Input validation error: Invalid arguments for tool new_sudoku: difficulty: Invalid option: expected one of \"Newbie\"|\"Easy\"|\"Medium\"|\"Hard\"|\"Nightmare\"|\"Hell\"|\"Infinity\""
+                        "text": "Input validation error: Invalid arguments for tool new_sudoku: difficulty: Expected \"Newbie\" | \"Easy\" | \"Medium\" | \"Hard\" | \"Nightmare\" | \"Hell\" | \"Infinity\""
                     }
                 ],
                 "isError": true
