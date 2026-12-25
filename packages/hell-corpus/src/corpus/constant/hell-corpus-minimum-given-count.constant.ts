@@ -1,0 +1,1 @@
+export const HELL_CORPUS_MINIMUM_GIVEN_COUNT = 17;

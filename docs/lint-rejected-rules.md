@@ -72,6 +72,7 @@ Hit counts are from 2026-12-23. Each needs a change in behaviour, message source
 | `no-underscore-dangle`                | `**/*.{js,mjs,cjs}`                    | 1    | Expo registry global in a Metro shim                                                                                                                 |
 | `id-length`                           | `font-size-multipliers.constant.ts`    | 2    | `s` and `m` are persisted setting values                                                                                                             |
 | `max-statements`                      | 21 listed files                        | 21   | Oxlint 1.98 applies `ignoreTopLevelFunctions` only to a file with one top-level function, as ESLint does; splitting these functions is separate work |
+| `no-bitwise`                          | 4 listed files of `hell-corpus`        | 24   | The puzzle records are packed bits                                                                                                                   |
 
 ## Architecture rules
 

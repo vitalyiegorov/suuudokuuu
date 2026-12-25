@@ -1,16 +1,23 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
-export const writeGeneratedCorpusModule = ({ outputFile, header, sizeName, size, base64Name, base64, recordBytes }) => {
+export const writeGeneratedCorpusModule = ({ outputFile, header, constantName, records, recordBytes }) => {
     const fileContents = [
         header,
-        `export const ${sizeName.replace('_SIZE', '_RECORD_BYTES')} = ${recordBytes};`,
-        `export const ${sizeName} = ${size};`,
+        "import type { CorpusRecordLookupInterface } from '../interface/corpus-record-lookup.interface';",
         '',
-        `export const ${base64Name} = '${base64}';`,
+        `export const ${constantName}: CorpusRecordLookupInterface = {`,
+        `    corpusBase64: '${records.join('')}',`,
+        `    recordBytes: ${recordBytes}`,
+        '};',
         ''
     ].join('\n');
 
     mkdirSync(dirname(outputFile), { recursive: true });
     writeFileSync(outputFile, fileContents, 'utf8');
+    writeFileSync(
+        outputFile.replace('.constant.ts', '-size.constant.ts'),
+        `export const ${constantName}_SIZE = ${records.length};\n`,
+        'utf8'
+    );
 };

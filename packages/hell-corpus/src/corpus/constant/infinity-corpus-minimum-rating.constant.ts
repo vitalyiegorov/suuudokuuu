@@ -1,0 +1,1 @@
+export const INFINITY_CORPUS_MINIMUM_RATING = 10.0;

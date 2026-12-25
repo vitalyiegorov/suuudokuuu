@@ -1,0 +1,1 @@
+export const INFINITY_CORPUS_SIZE = 100;

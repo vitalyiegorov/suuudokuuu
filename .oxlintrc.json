@@ -250,8 +250,7 @@
         "**/messages.ts",
         "**/babel.config.js",
         "**/fingerprint.config.js",
-        "packages/hell-corpus/src/constants/hell-corpus-data.constant.ts",
-        "packages/hell-corpus/src/constants/infinity-corpus-data.constant.ts",
+        "packages/hell-corpus/src/corpus/constant/{hell,infinity}-corpus.constant.ts",
         "packages/grid-vision/src/constants/digit-classifier-weights.constant.ts"
     ],
     "overrides": [
@@ -1458,6 +1457,17 @@
             }
         },
         {
+            "files": [
+                "packages/hell-corpus/src/corpus/util/decode-base64-bytes.util.ts",
+                "packages/hell-corpus/src/corpus/util/decode-corpus-rating.util.ts",
+                "packages/hell-corpus/src/corpus/util/decode-hell-corpus-record.util.ts",
+                "packages/hell-corpus/test/corpus/decode-hell-corpus-record.test.ts"
+            ],
+            "rules": {
+                "no-bitwise": "off"
+            }
+        },
+        {
             "files": ["packages/app/src/app/history/[[]difficulty[]]/[[]completedAt[]].tsx"],
             "plugins": ["unicorn"],
             "rules": {
@@ -1472,7 +1482,6 @@
                 "packages/field-dom/**",
                 "packages/generator/**",
                 "packages/grid-vision/**",
-                "packages/hell-corpus/**",
                 "packages/landing/**",
                 "packages/mcp/**",
                 "packages/progress/**",

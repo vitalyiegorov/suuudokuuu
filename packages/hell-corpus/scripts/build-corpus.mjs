@@ -15,7 +15,7 @@ import { encodeRatingByte, getCorpusRecordBytes, packPuzzleRecord } from './shar
 import { isSinglesSolvable } from './shared/singles-solvability.mjs';
 
 const SCRIPT_DIRECTORY = dirname(fileURLToPath(import.meta.url));
-const OUTPUT_FILE = join(SCRIPT_DIRECTORY, '..', 'src', 'constants', 'hell-corpus-data.constant.ts');
+const OUTPUT_FILE = join(SCRIPT_DIRECTORY, '..', 'src', 'corpus', 'constant', 'hell-corpus.constant.ts');
 
 const MAXIMUM_GIVEN_COUNT = 28;
 const RECORD_BYTES = getCorpusRecordBytes(MAXIMUM_GIVEN_COUNT);
@@ -203,10 +203,8 @@ const main = async () => {
     writeGeneratedCorpusModule({
         outputFile: OUTPUT_FILE,
         header: GENERATED_FILE_HEADER,
-        sizeName: 'HELL_CORPUS_SIZE',
-        size: records.length,
-        base64Name: 'HELL_CORPUS_BASE64',
-        base64: records.join(''),
+        constantName: 'HELL_CORPUS',
+        records,
         recordBytes: RECORD_BYTES
     });
 
