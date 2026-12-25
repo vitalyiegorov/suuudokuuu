@@ -3,6 +3,7 @@ import lzString from 'lz-string';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
+import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant';
 import { SharedPayloadKindEnum } from '../../@generic/enum/shared-payload-kind.enum';
 import { TimelineEventKindEnum } from '../../@generic/enum/timeline-event-kind.enum';
 import { isValidCellIndex } from '../../@generic/util/is-valid-cell-index.util';
@@ -12,7 +13,6 @@ import { GameStateBinaryCodec } from '../../binary-codec/class/game-state-binary
 import { BYTE_BITS } from '../../binary-codec/constant/byte-bits.constant';
 import { CODEC_HEADER } from '../../binary-codec/constant/codec-header.constant';
 import { GAME_STATE_V3_FORMAT } from '../../binary-codec/constant/game-state-v3-format.constant';
-import { SOLUTION_STEP_FORMAT } from '../../binary-codec/constant/solution-step-format.constant';
 import { base64urlCodec } from '../../binary-codec/util/base64url-codec.util';
 import { stringToUint8Array } from '../util/string-to-uint8-array.util';
 
@@ -123,12 +123,12 @@ export class GameStateSerializer {
 
         const input = new BitInputStream(stringToUint8Array(packed));
         const steps: SolutionStepInterface[] = [];
-        const bitsPerStep = SOLUTION_STEP_FORMAT.cellIndexBits + SOLUTION_STEP_FORMAT.valueBits + SOLUTION_STEP_FORMAT.timestampBits;
+        const bitsPerStep = BIT_ENCODING.cellIndexBits + BIT_ENCODING.valueBits + BIT_ENCODING.timestampBits;
 
         while (input.position + bitsPerStep <= input.length) {
-            const cellIndex = input.read(SOLUTION_STEP_FORMAT.cellIndexBits);
-            const value = input.read(SOLUTION_STEP_FORMAT.valueBits);
-            const ts = input.read(SOLUTION_STEP_FORMAT.timestampBits);
+            const cellIndex = input.read(BIT_ENCODING.cellIndexBits);
+            const value = input.read(BIT_ENCODING.valueBits);
+            const ts = input.read(BIT_ENCODING.timestampBits);
 
             if (isValidCellIndex(cellIndex) && isValidCellValue(value)) {
                 steps.push({ cellIndex, value, ts });

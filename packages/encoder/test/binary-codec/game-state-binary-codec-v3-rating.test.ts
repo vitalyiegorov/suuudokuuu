@@ -17,7 +17,6 @@ import { METADATA_TRAILER_FORMAT } from '../../src/binary-codec/constant/metadat
 import { TIMELINE_EVENTS_FORMAT } from '../../src/binary-codec/constant/timeline-events-format.constant';
 import { base64urlCodec } from '../../src/binary-codec/util/base64url-codec.util';
 import { givensCodec } from '../../src/binary-codec/util/givens-codec.util';
-import { hasNonCellEvents } from '../../src/binary-codec/util/has-non-cell-events.util';
 import { metadataTrailerCodec } from '../../src/binary-codec/util/metadata-trailer-codec.util';
 import { timelineEventsCodec } from '../../src/binary-codec/util/timeline-events-codec.util';
 import { givens } from '../@generic/constant/givens.constant';
@@ -28,7 +27,7 @@ import type { TimelineEventInterface } from '../../src/@generic/interface/timeli
 const { encode: bytesToBase64url } = base64urlCodec;
 const { write: writeGivens } = givensCodec;
 const { write: writeMetadataTrailer } = metadataTrailerCodec;
-const { write: writeTimelineEvents } = timelineEventsCodec;
+const { hasNonCellEvents, write: writeTimelineEvents } = timelineEventsCodec;
 
 const { minBits: AGGREGATE_TRAILER_MIN_BITS } = AGGREGATE_TRAILER_FORMAT;
 const { versionBits: CODEC_VERSION_BITS, maxMistakesBits: MAX_MISTAKES_BITS } = CODEC_HEADER;

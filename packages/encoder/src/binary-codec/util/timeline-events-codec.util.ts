@@ -1,9 +1,9 @@
 import { isDefined } from '@rnw-community/shared';
 
+import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant';
 import { TimelineEventKindEnum } from '../../@generic/enum/timeline-event-kind.enum';
 import { isValidCellIndex } from '../../@generic/util/is-valid-cell-index.util';
 import { isValidCellValue } from '../../@generic/util/is-valid-cell-value.util';
-import { SOLUTION_STEP_FORMAT } from '../constant/solution-step-format.constant';
 import { TIMELINE_EVENTS_FORMAT } from '../constant/timeline-events-format.constant';
 
 import { cellPositionsCodec } from './cell-positions-codec.util';
@@ -42,6 +42,8 @@ interface TimelineEventStreamsInterface {
 
 const isCellPayloadKind = (kind: TimelineEventKindEnum): kind is TimelineEventKindEnum.Pencil | TimelineEventKindEnum.Mistake =>
     kind === TimelineEventKindEnum.Pencil || kind === TimelineEventKindEnum.Mistake;
+
+const hasNonCellEvents = (events: TimelineEventInterface[]): boolean => events.some(event => event.kind !== TimelineEventKindEnum.Cell);
 
 const writeEventTags = (out: BitOutputStream, events: TimelineEventInterface[]): void => {
     for (const event of events) {
@@ -88,8 +90,8 @@ const write = (out: BitOutputStream, givens: string, events: TimelineEventInterf
                 throw new Error('Invalid timeline cell payload');
             }
 
-            out.write(event.cellIndex, SOLUTION_STEP_FORMAT.cellIndexBits);
-            out.write(event.value - 1, SOLUTION_STEP_FORMAT.valueBits);
+            out.write(event.cellIndex, BIT_ENCODING.cellIndexBits);
+            out.write(event.value - 1, BIT_ENCODING.valueBits);
         }
     }
 };
@@ -135,8 +137,8 @@ const readEventStreams = (input: BitInputStream, field: string, kinds: TimelineE
 
     for (const kind of kinds) {
         if (isCellPayloadKind(kind)) {
-            const cellIndex = input.read(SOLUTION_STEP_FORMAT.cellIndexBits);
-            const value = input.read(SOLUTION_STEP_FORMAT.valueBits) + 1;
+            const cellIndex = input.read(BIT_ENCODING.cellIndexBits);
+            const value = input.read(BIT_ENCODING.valueBits) + 1;
 
             if (!isValidCellIndex(cellIndex) || !isValidCellValue(value)) {
                 throw new Error('Invalid timeline cell payload');
@@ -190,4 +192,4 @@ const read = (input: BitInputStream, field: string, hasTagStream: boolean): Time
     return buildEvents(readEventStreams(input, field, kinds));
 };
 
-export const timelineEventsCodec = { read, write } as const;
+export const timelineEventsCodec = { hasNonCellEvents, read, write } as const;

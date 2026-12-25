@@ -3,9 +3,9 @@ import { describe, expect, it } from 'bun:test';
 import { BitOutputStream } from '@thi.ng/bitstream';
 import { compressToEncodedURIComponent } from 'lz-string';
 
+import { BIT_ENCODING } from '../../src/@generic/constant/bit-encoding.constant';
 import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum';
 import { TimelineEventKindEnum } from '../../src/@generic/enum/timeline-event-kind.enum';
-import { SOLUTION_STEP_FORMAT } from '../../src/binary-codec/constant/solution-step-format.constant';
 import { GameStateSerializer } from '../../src/game-state/class/game-state-serializer.class';
 import { SudokuStringEncoder } from '../../src/game-state/class/sudoku-string-encoder.class';
 import { givens } from '../@generic/constant/givens.constant';
@@ -13,7 +13,7 @@ import { givens } from '../@generic/constant/givens.constant';
 import type { SolutionStepInterface } from '../../src/@generic/interface/solution-step.interface';
 import type { TimelineEventInterface } from '../../src/@generic/interface/timeline-event.interface';
 
-const { cellIndexBits: CELL_INDEX_BITS, timestampBits: TIMESTAMP_BITS, valueBits: VALUE_BITS } = SOLUTION_STEP_FORMAT;
+const { cellIndexBits: CELL_INDEX_BITS, timestampBits: TIMESTAMP_BITS, valueBits: VALUE_BITS } = BIT_ENCODING;
 
 describe('GameStateSerializer', () => {
     const serializer = new GameStateSerializer();

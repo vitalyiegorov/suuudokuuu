@@ -13,7 +13,6 @@ import { base64urlCodec } from '../util/base64url-codec.util';
 import { clampToRange } from '../util/clamp-to-range.util';
 import { givensCodec } from '../util/givens-codec.util';
 import { handoffExtrasCodec } from '../util/handoff-extras-codec.util';
-import { hasNonCellEvents } from '../util/has-non-cell-events.util';
 import { hintTrailerCodec } from '../util/hint-trailer-codec.util';
 import { metadataTrailerCodec } from '../util/metadata-trailer-codec.util';
 import { removeCellEventsFromField } from '../util/remove-cell-events-from-field.util';
@@ -46,7 +45,7 @@ export class GameStateBinaryCodecV3 {
         }
 
         const events = state.kind === SharedPayloadKindEnum.Puzzle ? [] : state.timelineEvents;
-        const hasTagStream = hasNonCellEvents(events);
+        const hasTagStream = timelineEventsCodec.hasNonCellEvents(events);
         const out = new BitOutputStream();
 
         this.writeHeader(out, state, hasTagStream);

@@ -1,10 +1,10 @@
 import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
+import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant';
 import { GRID_CELL_COUNT } from '../../@generic/constant/grid-cell-count.constant';
 import { GRID_EMPTY_CELL } from '../../@generic/constant/grid-empty-cell.constant';
 import { CODEC_HEADER } from '../constant/codec-header.constant';
 import { GAME_STATE_V2_FORMAT } from '../constant/game-state-v2-format.constant';
-import { SOLUTION_STEP_FORMAT } from '../constant/solution-step-format.constant';
 import { base64urlCodec } from '../util/base64url-codec.util';
 import { cellPositionsCodec } from '../util/cell-positions-codec.util';
 import { clampToRange } from '../util/clamp-to-range.util';
@@ -15,7 +15,7 @@ import { packedValuesCodec } from '../util/packed-values-codec.util';
 import type { SolutionStepInterface } from '../../@generic/interface/solution-step.interface';
 
 export class GameStateBinaryCodec {
-    private readonly maxTimestamp = 2 ** SOLUTION_STEP_FORMAT.timestampBits - 1;
+    private readonly maxTimestamp = 2 ** BIT_ENCODING.timestampBits - 1;
 
     encode(field: string, steps: SolutionStepInterface[], maxMistakes: number, isChallenge: boolean): string {
         if (field.length !== GRID_CELL_COUNT) {
@@ -88,7 +88,7 @@ export class GameStateBinaryCodec {
         );
 
         for (const step of steps) {
-            out.write(clampToRange(step.ts, this.maxTimestamp), SOLUTION_STEP_FORMAT.timestampBits);
+            out.write(clampToRange(step.ts, this.maxTimestamp), BIT_ENCODING.timestampBits);
         }
     }
 
@@ -105,7 +105,7 @@ export class GameStateBinaryCodec {
 
         const timestamps: number[] = [];
         for (let stepIndex = 0; stepIndex < count; stepIndex += 1) {
-            timestamps.push(input.read(SOLUTION_STEP_FORMAT.timestampBits));
+            timestamps.push(input.read(BIT_ENCODING.timestampBits));
         }
 
         return cellIndexes.map((cellIndex, stepIndex) => ({

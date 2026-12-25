@@ -2,12 +2,12 @@ import { describe, expect, it } from 'bun:test';
 
 import { BitOutputStream } from '@thi.ng/bitstream';
 
+import { BIT_ENCODING } from '../../src/@generic/constant/bit-encoding.constant';
 import { GRID_CELL_COUNT } from '../../src/@generic/constant/grid-cell-count.constant';
 import { GameStateBinaryCodec } from '../../src/binary-codec/class/game-state-binary-codec.class';
 import { CODEC_HEADER } from '../../src/binary-codec/constant/codec-header.constant';
 import { GAME_STATE_V2_FORMAT } from '../../src/binary-codec/constant/game-state-v2-format.constant';
 import { PACKED_VALUES_FORMAT } from '../../src/binary-codec/constant/packed-values-format.constant';
-import { SOLUTION_STEP_FORMAT } from '../../src/binary-codec/constant/solution-step-format.constant';
 import { base64urlCodec } from '../../src/binary-codec/util/base64url-codec.util';
 import { givens as givensMask } from '../@generic/constant/givens.constant';
 
@@ -18,7 +18,7 @@ const { encode: bytesToBase64url } = base64urlCodec;
 const { reservedBits: CODEC_RESERVED_BITS, version: CODEC_VERSION, stepCountBits: STEP_COUNT_BITS } = GAME_STATE_V2_FORMAT;
 const { versionBits: CODEC_VERSION_BITS, maxMistakesBits: MAX_MISTAKES_BITS } = CODEC_HEADER;
 const { pairBits: VALUE_PAIR_BITS, tripletBits: VALUE_TRIPLET_BITS } = PACKED_VALUES_FORMAT;
-const { valueBits: VALUE_BITS } = SOLUTION_STEP_FORMAT;
+const { valueBits: VALUE_BITS } = BIT_ENCODING;
 const emptyCellCount = 51;
 const invalidPackedTriplet = 1023;
 const invalidPackedPair = 127;

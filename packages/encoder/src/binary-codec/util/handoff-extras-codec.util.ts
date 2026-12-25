@@ -1,7 +1,7 @@
+import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant';
 import { GRID_SIZE } from '../../@generic/constant/grid-size.constant';
 import { isValidCellIndex } from '../../@generic/util/is-valid-cell-index.util';
 import { isValidCellValue } from '../../@generic/util/is-valid-cell-value.util';
-import { SOLUTION_STEP_FORMAT } from '../constant/solution-step-format.constant';
 
 import { clampToRange } from './clamp-to-range.util';
 import { varintCodec } from './varint-codec.util';
@@ -61,7 +61,7 @@ const write = (out: BitOutputStream, extras: HandoffExtrasInterface, isChallenge
             throw new Error('Invalid candidate cell index');
         }
 
-        out.write(position, SOLUTION_STEP_FORMAT.cellIndexBits);
+        out.write(position, BIT_ENCODING.cellIndexBits);
         out.write(getCandidateMask(values), CANDIDATE_MASK_BITS);
     }
 
@@ -76,7 +76,7 @@ const read = (input: BitInputStream, isChallengeRun: boolean): HandoffExtrasInte
     const candidates: Record<number, number[]> = {};
 
     for (let entryIndex = 0; entryIndex < candidateCount; entryIndex += 1) {
-        const cellIndex = input.read(SOLUTION_STEP_FORMAT.cellIndexBits);
+        const cellIndex = input.read(BIT_ENCODING.cellIndexBits);
 
         if (!isValidCellIndex(cellIndex)) {
             throw new Error('Invalid candidate cell index');

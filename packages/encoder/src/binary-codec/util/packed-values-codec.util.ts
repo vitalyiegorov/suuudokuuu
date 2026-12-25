@@ -1,6 +1,6 @@
+import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant';
 import { isValidCellValue } from '../../@generic/util/is-valid-cell-value.util';
 import { PACKED_VALUES_FORMAT } from '../constant/packed-values-format.constant';
-import { SOLUTION_STEP_FORMAT } from '../constant/solution-step-format.constant';
 
 import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
@@ -29,7 +29,7 @@ const write = (out: BitOutputStream, values: number[]): void => {
     if (remaining === VALUE_PAIR_SIZE) {
         out.write((values[index] - 1) * VALUE_BASE + (values[index + 1] - 1), PACKED_VALUES_FORMAT.pairBits);
     } else if (remaining === 1) {
-        out.write(values[index] - 1, SOLUTION_STEP_FORMAT.valueBits);
+        out.write(values[index] - 1, BIT_ENCODING.valueBits);
     }
 };
 
@@ -42,7 +42,7 @@ const readRemainingPackedValues = (input: BitInputStream, remaining: number, val
 
         values.push(Math.floor(packed / VALUE_BASE) + 1, (packed % VALUE_BASE) + 1);
     } else if (remaining === 1) {
-        const packed = input.read(SOLUTION_STEP_FORMAT.valueBits);
+        const packed = input.read(BIT_ENCODING.valueBits);
         if (packed >= VALUE_BASE) {
             throw new Error('Invalid packed cell values');
         }
