@@ -22,6 +22,13 @@ test('26 game link', async ({ suuudokuuu }) => {
         await game.assertTimerAdvances(ctx);
     });
 
+    await core.phase('link into an app in the background', async () => {
+        await game.relaunchHome(ctx);
+        await ctx.device.home();
+        await openBoardFromLink(ctx);
+        await game.assertTimerAdvances(ctx);
+    });
+
     await core.phase('link starts the app', async () => {
         await suuudokuuu.terminate();
         await openBoardFromLink(ctx);
