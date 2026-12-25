@@ -12,12 +12,13 @@ interface ActiveInputsInterface {
 
 // oxlint-disable-next-line max-statements -- Kernel window clipping keeps per-input cost low on Hermes
 const collectActiveInputs = (
-    { inSize, inChannels, kernel, stride, padding }: ClassifierLayerInterface,
+    layer: ClassifierLayerInterface,
     input: Float32Array,
     position: number,
     { offsets, values }: ActiveInputsInterface
 ): number => {
-    const outSize = Math.floor((inSize + 2 * padding - kernel) / stride) + 1;
+    const { inSize, inChannels, kernel, stride, padding } = layer;
+    const outSize = measureLayerOutputSize(layer);
     const outColumn = position % outSize;
     const originX = outColumn * stride - padding;
     const originY = ((position - outColumn) / outSize) * stride - padding;
