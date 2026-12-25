@@ -9,17 +9,46 @@ const cwd = mkdtempSync(join(tmpdir(), "package-directions-"));
 afterAll(() => {
   rmSync(cwd, { recursive: true, force: true });
 });
-for (const [workspace, name] of [
-  ["apps/app", "@x/app"],
-  ["libs/core", "@x/core"],
-  ["packages/ui", "@x/ui"],
-  ["packages/components", "@x/components"],
-  ["packages/contracts", "@x/contracts"],
-  ["packages/fresh", "@x/fresh"],
-  ["packages/theme", "@x/design-system"],
+for (const [workspace, manifest] of [
+  [
+    "apps/app",
+    {
+      name: "@x/app",
+      dependencies: { "@x/ui": "workspace:*", "@x/components": "workspace:*" },
+      peerDependencies: { "@x/contracts": "workspace:*" },
+      devDependencies: { "@x/fresh": "workspace:*" },
+    },
+  ],
+  ["libs/core", { name: "@x/core" }],
+  [
+    "packages/ui",
+    {
+      name: "@x/ui",
+      exports: {
+        ".": "./src/index.ts",
+        "./styles.css": "./src/theme/style/theme.style.css",
+        "./react": { types: "./src/react.ts", default: "./src/react.ts" },
+        "./icons/*": "./src/icon/component/*.tsx",
+        "./internal": null,
+        "./src/theme": "./src/theme/index.ts",
+      },
+      dependencies: { "@x/app": "workspace:*" },
+    },
+  ],
+  [
+    "packages/components",
+    {
+      name: "@x/components",
+      dependencies: { "@x/ui": "workspace:*", "@x/contracts": "workspace:*" },
+    },
+  ],
+  ["packages/contracts", { name: "@x/contracts" }],
+  ["packages/fresh", { name: "@x/fresh" }],
+  ["packages/theme", { name: "@x/design-system", dependencies: { "@x/ui": "workspace:*" } }],
+  ["packages/unnamed", { devDependencies: { "@x/fresh": "workspace:*" } }],
 ] as const) {
   mkdirSync(join(cwd, workspace), { recursive: true });
-  writeFileSync(join(cwd, workspace, "package.json"), JSON.stringify({ name }));
+  writeFileSync(join(cwd, workspace, "package.json"), JSON.stringify(manifest));
 }
 mkdirSync(join(cwd, "packages/notes"));
 writeFileSync(join(cwd, "packages/helper.ts"), "export const helper = 1;");
@@ -43,13 +72,19 @@ const at = (workspace: string, code: string) => ({
 const rootScript = {
   filename: join(cwd, "scripts/build.ts"),
   settings: {
-    architecture: { workspaceRoots: ["apps", "libs"], packageWorkspaces: ["libs/core"] },
+    architecture: {
+      workspaceRoots: ["apps", "libs"],
+      packageWorkspaces: ["libs/core"],
+    },
   },
 };
 createRuleTester(cwd).run("module-boundaries custom library roots", moduleBoundariesRule, {
   valid: [
     { ...rootScript, code: "import { run } from '@x/core';" },
-    { ...rootScript, code: "import { start } from '../apps/app/src/start.ts';" },
+    {
+      ...rootScript,
+      code: "import { start } from '../apps/app/src/start.ts';",
+    },
     { ...rootScript, code: "const app = require('../apps/app');" },
   ],
   invalid: [
@@ -62,6 +97,12 @@ createRuleTester(cwd).run("module-boundaries custom library roots", moduleBounda
       ...rootScript,
       code: "const core = require('../libs/core');",
       errors: [{ message: /by its package name/ }],
+    },
+    {
+      code: "import { start } from '../../../apps/app/src/start.ts';",
+      filename: join(cwd, "tests/web-tests/specs/home.spec.ts"),
+      settings: { architecture: { workspaceRoots: ["apps", "packages", "tests"] } },
+      errors: [{ message: /may not leave its workspace/ }],
     },
   ],
 });
@@ -126,7 +167,7 @@ createRuleTester(cwd).run("module-boundaries package directions", moduleBoundari
       code: "type Booking = import('@x/contracts/src/booking').Booking;",
       filename: join(cwd, "tests/booking.ts"),
       settings,
-      errors: [{ message: /by its package name only/ }],
+      errors: [{ message: /by its package name or an entry point/ }],
     },
     {
       ...at("packages/ui", "type Profile = import('@x/app').Profile;"),
@@ -134,7 +175,7 @@ createRuleTester(cwd).run("module-boundaries package directions", moduleBoundari
     },
     {
       ...at("apps/app", "type Booking = import('@x/contracts/src/booking').Booking;"),
-      errors: [{ message: /by its package name only/ }],
+      errors: [{ message: /by its package name or an entry point/ }],
     },
     {
       ...at("packages/ui", "import App = require('@x/app');"),
@@ -186,13 +227,21 @@ createRuleTester(cwd).run("module-boundaries package directions", moduleBoundari
     },
     {
       ...at("packages/theme", "import { a } from '@x/components';"),
-      errors: [{ message: /"@x\/design-system" may not import .* it may import "@x\/ui"/ }],
+      errors: [
+        {
+          message: /"@x\/design-system" may not import .* it may import "@x\/ui"/,
+        },
+      ],
     },
     {
       code: "const { a } = require('@x/app');",
       filename: join(cwd, "packages/ui/metro.config.js"),
       settings,
-      errors: [{ message: /"@x\/ui" may not import the workspace package "@x\/app"/ }],
+      errors: [
+        {
+          message: /"@x\/ui" may not import the workspace package "@x\/app"/,
+        },
+      ],
     },
     {
       ...at("packages/notes", "import { a } from '@x/ui';"),
@@ -203,7 +252,7 @@ createRuleTester(cwd).run("module-boundaries package directions", moduleBoundari
         "packages/components",
         "import { Button } from '@x/ui/src/button/component/button.component.tsx';",
       ),
-      errors: [{ message: /Import "@x\/ui" by its package name only/ }],
+      errors: [{ message: /Import "@x\/ui" by its package name or an entry point/ }],
     },
   ],
 });
@@ -223,12 +272,84 @@ createRuleTester(cwd).run("module-boundaries deep imports", moduleBoundariesRule
     {
       code: "import { Button } from '@x/ui/src';",
       filename: join(cwd, "packages/components/src/booking/component/booking-card.component.tsx"),
-      errors: [{ message: /Import "@x\/ui" by its package name only, not "@x\/ui\/src"/ }],
+      errors: [
+        {
+          message: /Import "@x\/ui" by its package name or .*, not "@x\/ui\/src"/,
+        },
+      ],
     },
     {
       code: "const { a } = require('@x/contracts/src/booking/schema/booking.schema.ts');",
       filename: join(cwd, "apps/app/metro.config.js"),
-      errors: [{ message: /by its package name only/ }],
+      errors: [{ message: /by its package name or an entry point/ }],
+    },
+  ],
+});
+
+const inComponents = (code: string) => ({
+  code,
+  filename: join(cwd, "packages/components/src/booking/component/booking-card.component.tsx"),
+});
+createRuleTester(cwd).run("module-boundaries declared entry points", moduleBoundariesRule, {
+  valid: [
+    inComponents("import '@x/ui/styles.css';"),
+    inComponents("import { useButton } from '@x/ui/react';"),
+    {
+      code: "import '@x/ui/styles.css';",
+      filename: join(cwd, "tests/web-tests/specs/home.spec.ts"),
+    },
+  ],
+  invalid: [
+    {
+      ...inComponents("import '@x/ui/icons/play';"),
+      errors: [{ message: /"@x\/ui\/icons\/play"/ }],
+    },
+    {
+      ...inComponents("import '@x/ui/internal';"),
+      errors: [{ message: /"@x\/ui\/internal"/ }],
+    },
+    {
+      ...inComponents("import '@x/ui/src/theme';"),
+      errors: [{ message: /"@x\/ui\/src\/theme"/ }],
+    },
+    {
+      ...inComponents("import '@x/ui/reactive';"),
+      errors: [{ message: /"@x\/ui\/reactive"/ }],
+    },
+  ],
+});
+
+const inApp = (path: string, code: string) => ({
+  code,
+  filename: join(cwd, "apps/app", path),
+});
+const usesFresh = "import { fake } from '@x/fresh';";
+createRuleTester(cwd).run("module-boundaries runtime dependencies", moduleBoundariesRule, {
+  valid: [
+    inApp("src/booking/util/a.util.ts", "import type { Booking } from '@x/contracts';"),
+    inApp("src/booking/util/a.util.ts", "import { self } from '@x/app';"),
+    inApp("src/booking/util/a.test.ts", usesFresh),
+    inApp("test/booking/a.test.ts", usesFresh),
+    inApp("scripts/seed.ts", usesFresh),
+    inApp("metro.config.js", "const { fake } = require('@x/fresh');"),
+  ],
+  invalid: [
+    {
+      ...inApp("src/booking/util/a.util.ts", usesFresh),
+      errors: [
+        {
+          message: /"@x\/app" imports "@x\/fresh" in src\/ without a runtime dependency/,
+        },
+      ],
+    },
+    {
+      ...inApp("src/booking/util/a.util.ts", "import type { Fake } from '@x/fresh';"),
+      errors: [{ message: /without a runtime dependency/ }],
+    },
+    {
+      code: usesFresh,
+      filename: join(cwd, "packages/unnamed/src/booking/util/a.util.ts"),
+      errors: [{ message: /"packages\/unnamed" imports "@x\/fresh" in src\/ without/ }],
     },
   ],
 });

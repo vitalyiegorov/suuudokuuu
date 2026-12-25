@@ -1,4 +1,4 @@
-export interface ParsedFileName {
+export interface ParsedFileNameInterface {
   readonly name: string;
   /** `service` in `booking.service.ts`; `undefined` for `booking-card.tsx`. */
   readonly kind: string | undefined;

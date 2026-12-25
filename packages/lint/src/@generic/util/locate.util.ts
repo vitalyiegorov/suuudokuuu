@@ -1,7 +1,7 @@
 import { statSync } from "node:fs";
-import type { Location } from "../interface/location.interface.ts";
+import type { LocationInterface } from "../interface/location.interface.ts";
 
-function describe(workspace: string, rest: readonly string[]): Location {
+function describe(workspace: string, rest: readonly string[]): LocationInterface {
   const first = rest[0];
   const isArea = (first === "src" || first === "test") && rest.length > 1;
   return {
@@ -24,7 +24,7 @@ export function locate(
   filename: string,
   workspaceRoots: readonly string[],
   cwd: string,
-): Location | undefined {
+): LocationInterface | undefined {
   const path = filename.replaceAll("\\", "/");
   const prefix = cwd.replaceAll("\\", "/").replace(/\/+$/, "") + "/";
   if (!path.startsWith(prefix)) {

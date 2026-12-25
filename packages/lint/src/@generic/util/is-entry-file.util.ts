@@ -1,8 +1,8 @@
-import type { Location } from "../interface/location.interface.ts";
+import type { LocationInterface } from "../interface/location.interface.ts";
 
 /** True when the file is one of the configured entry files, or sits inside an entry directory. */
 export function isEntryFile(
-  location: Location,
+  location: LocationInterface,
   entryDirs: readonly string[],
   entryFiles: readonly string[],
 ): boolean {

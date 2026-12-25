@@ -1,6 +1,6 @@
 import type { Context } from "@oxlint/plugins";
 
-export interface RuleCase {
+export interface RuleCaseInterface {
   readonly code: string;
   readonly filename: string;
   readonly settings?: Context["settings"];

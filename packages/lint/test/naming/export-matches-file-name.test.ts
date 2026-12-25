@@ -21,7 +21,7 @@ createRuleTester().run("export-matches-file-name", exportMatchesFileNameRule, {
       "export class BookingRepository {}",
     ),
     at("apps/api/src/platform/layer/platform.layer.ts", "export const PlatformLayer = 1;"),
-    at("apps/api/src/booking/type/booking.type.ts", "export type Booking = string;"),
+    at("apps/api/src/booking/type/booking.type.ts", "export type BookingType = string;"),
     at("apps/web/src/booking/hook/use-bookings.hook.ts", "export function useBookings() {}"),
     at(
       "apps/web/src/booking/component/booking-card.component.tsx",
@@ -208,6 +208,48 @@ createRuleTester().run(
         code: "export const Anything = 1;",
         filename: "/r/apps/api/src/main.ts",
         errors: 1,
+      },
+    ],
+  },
+);
+
+createRuleTester().run(
+  "export-matches-file-name enum, interface and type",
+  exportMatchesFileNameRule,
+  {
+    valid: [
+      at(
+        "packages/core/src/game/enum/difficulty.enum.ts",
+        "export enum DifficultyEnum { EASY = 'Easy' }",
+      ),
+      at(
+        "packages/core/src/game/interface/puzzle.interface.ts",
+        "export interface PuzzleInterface { readonly grid: string }",
+      ),
+      {
+        code: "export interface Puzzle { readonly grid: string }",
+        filename: "/r/packages/core/src/game/interface/puzzle.interface.ts",
+        options: [{ suffixKinds: ["schema"] }],
+      },
+    ],
+    invalid: [
+      {
+        ...at(
+          "packages/core/src/game/enum/difficulty.enum.ts",
+          "export enum Difficulty { EASY = 'Easy' }",
+        ),
+        errors: [{ message: /the name ends in Enum/ }],
+      },
+      {
+        ...at(
+          "packages/core/src/game/interface/puzzle.interface.ts",
+          "export interface Puzzle { readonly grid: string }",
+        ),
+        errors: [{ message: /the name ends in Interface/ }],
+      },
+      {
+        ...at("packages/core/src/game/type/step.type.ts", "export type Step = string;"),
+        errors: [{ message: /the name ends in Type/ }],
       },
     ],
   },

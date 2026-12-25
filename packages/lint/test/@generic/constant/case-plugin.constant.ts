@@ -2,9 +2,9 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { Context, Rule } from "@oxlint/plugins";
 import { PluginConstant } from "../../../src/plugin/constant/plugin.constant.ts";
-import type { RuleCase } from "../interface/rule-case.interface.ts";
+import type { RuleCaseInterface } from "../interface/rule-case.interface.ts";
 
-const isCase = (value: unknown): value is RuleCase & { readonly cwd: string } =>
+const isCase = (value: unknown): value is RuleCaseInterface & { readonly cwd: string } =>
   typeof value === "object" && value !== null && "cwd" in value;
 
 function caseContext(context: Context): Context {

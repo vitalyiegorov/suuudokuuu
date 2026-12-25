@@ -1,10 +1,10 @@
-import type { ParsedFileName } from "../interface/parsed-file-name.interface.ts";
+import type { ParsedFileNameInterface } from "../interface/parsed-file-name.interface.ts";
 
 /** Splits `device-calendar.provider.web.ts` into name, kind, platform and extension. */
 export function parseFileName(
   fileName: string,
   platforms: readonly string[],
-): ParsedFileName | undefined {
+): ParsedFileNameInterface | undefined {
   const match = /^(.+)\.(tsx?|jsx?|mts|cts|mjs|cjs)$/.exec(fileName);
   if (match === null) {
     return undefined;

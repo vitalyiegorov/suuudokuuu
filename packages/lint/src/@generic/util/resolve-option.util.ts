@@ -1,4 +1,4 @@
-import type { OptionContext } from "../interface/option-context.interface.ts";
+import type { OptionContextInterface } from "../interface/option-context.interface.ts";
 import { readOption } from "./read-option.util.ts";
 
 function isStringList(value: unknown): value is readonly string[] {
@@ -10,7 +10,7 @@ function isStringList(value: unknown): value is readonly string[] {
  * A value of the wrong shape counts as unset.
  */
 export function resolveOption<Fallback>(
-  context: OptionContext,
+  context: OptionContextInterface,
   key: string,
   fallback: Fallback,
 ): readonly string[] | Fallback {

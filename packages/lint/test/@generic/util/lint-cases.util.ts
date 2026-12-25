@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { RuleCase } from "../interface/rule-case.interface.ts";
+import type { RuleCaseInterface } from "../interface/rule-case.interface.ts";
 
 const plugin = fileURLToPath(new URL("../constant/case-plugin.constant.ts", import.meta.url));
 
@@ -24,7 +24,7 @@ const isReport = (value: unknown): value is Report =>
 export function lintCases(
   rule: string,
   cwd: string,
-  cases: readonly RuleCase[],
+  cases: readonly RuleCaseInterface[],
 ): readonly (readonly string[])[] {
   const scratch = mkdtempSync(join(tmpdir(), "rule-tester-"));
   try {

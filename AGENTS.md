@@ -133,15 +133,15 @@ tests/
 
 ## Layout
 
-The repo is moving to the fleet architecture standard, the `repo-architecture` skill, one package at a time (#917). The lint plugin in `packages/lint` enforces it. The last two entries of `.oxlintrc.json` list the paths that have not moved yet. A PR that moves a package deletes its entries there. Never add one, except a single file in the last entry that must import a subpath entry point still open in #921, #925, #929 or #931. `packageDirections` is therefore not enforced yet in `packages/app/src` and `web-tests`, nor in the files the last entry names.
+The repo is moving to the fleet architecture standard, the `repo-architecture` skill, one package at a time (#917). The lint plugin in `packages/lint` enforces it. The last two entries of `.oxlintrc.json` list the paths that have not moved yet. A PR that moves a package deletes its entries there. Never add one. `packageDirections` is therefore not enforced yet in `packages/app/src` and `web-tests`, nor in the files the last entry names.
 
 - Every source file is `src/<module>/<kind>/<name>.<kind>.ts(x)`, at exactly that depth. A module is one capability named by a singular noun. Modules never nest, and `@generic` holds what two or more modules share.
-- Kinds are the closed list in `settings.architecture.kinds`. `class` (a stateful engine or codec), `technique` (one solving technique) and `enum` are this repo's additions to the standard.
-- A file exports one entity, named after the file. Only a package's `src/index.ts` re-exports, by name, never with `export *`.
-- Tests are `test/<module>/<name>.test.ts`, and shared fixtures are `test/@generic/<kind>/<name>.<kind>.ts`.
-- A package imports another by its package name only, and only the ones `settings.architecture.packageDirections` allows. A new dependency goes there and in the manifest.
+- Kinds are the closed list in `settings.architecture.kinds`. `class` (a stateful engine or codec) and `technique` (one solving technique) are this repo's additions to the standard.
+- A file exports one entity, named after the file. Names in `enum`, `interface` and `type` files end in `Enum`, `Interface` and `Type`. Only a package's `src/index.ts` re-exports, by name, never with `export *`.
+- Tests are `test/<module>/<name>.test.ts`, where the module may be `@generic`, and shared fixtures are `test/@generic/<kind>/<name>.<kind>.ts`.
+- A package imports another by its package name, or by an entry point its `exports` declares by name, and only the ones `settings.architecture.packageDirections` allows. A new dependency goes there and in the manifest.
 
-Enums and interfaces stay, with their `Enum` and `Interface` endings, and so does Unistyles. Every other difference from the standard needs the owner's yes and is recorded on #917.
+Enums and interfaces stay, and so does Unistyles. Every other difference from the standard needs the owner's yes and is recorded on #917.
 
 ## File Organization
 

@@ -66,7 +66,7 @@
             "version": "19.3.0"
         },
         "architecture": {
-            "workspaceRoots": ["packages", "tests"],
+            "workspaceRoots": ["apps", "packages", "tests"],
             "packageWorkspaces": [
                 "packages/encoder",
                 "packages/field-core",
@@ -229,7 +229,9 @@
         "architecture/hook-calls-hook": "error",
         "architecture/module-boundaries": "error",
         "architecture/no-barrel": "error",
-        "architecture/one-export-per-file": "error"
+        "architecture/one-export-per-file": "error",
+        "architecture/workspace-name": "error",
+        "oxc/no-const-enum": "error"
     },
     "ignorePatterns": [
         ".agents/**",
@@ -1496,26 +1498,10 @@
             "files": [
                 "packages/app/src/**",
                 "packages/encoder/src/@generic/utils/encode-shared-puzzle.util.ts",
-                "packages/field-dom/src/components/field-board/field-board.tsx",
-                "packages/field-dom/src/components/field-game/field-game.tsx",
-                "packages/field-dom/src/components/field-number-pad/field-number-pad.tsx",
-                "packages/field-dom/src/components/field-step-player/field-step-player.tsx",
-                "packages/landing/src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx",
-                "packages/landing/src/learn/components/hint-demo-live-board/hint-demo-live-board.tsx",
-                "packages/landing/src/solver/components/solver-step-preview/solver-step-preview.tsx",
-                "packages/landing/src/techniques/components/technique-live-board/technique-live-board.tsx",
-                "packages/mcp/src/widget/board.tsx",
-                "packages/mcp/src/widget/components/game-actions/game-actions.tsx",
-                "packages/mcp/src/widget/components/game-keypad/game-keypad.tsx",
-                "packages/mcp/src/widget/components/sudoku-game/sudoku-game.tsx",
                 "packages/progress/src/@generic/layer/progress.layer.ts",
                 "packages/progress/src/backup/service/backup.service.ts",
                 "packages/progress/src/current-run/service/current-run.service.ts",
                 "packages/progress/src/store-review/service/store-review.service.ts",
-                "packages/progress/test/repository/migration.test.ts",
-                "packages/solver-bitmask/test/classes/bitmask-solver.differential.test.ts",
-                "packages/solver-bitmask/test/classes/bitmask-solver.test.ts",
-                "packages/solver-dlx/test/classes/dlx-solver.test.ts",
                 "packages/techniques/src/@generic/utils/create-technique-strategies.util.ts",
                 "tests/test-kit/src/layer/make-test-sql-client-layer.util.ts",
                 "tests/test-kit/src/layer/make-test-sql-layer.util.ts",

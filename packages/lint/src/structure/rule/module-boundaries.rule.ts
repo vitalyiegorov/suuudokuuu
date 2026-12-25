@@ -2,7 +2,10 @@ import { dirname, resolve } from "node:path";
 import { DEFAULT_WORKSPACE_ROOTS } from "../../@generic/constant/default-workspace-roots.constant.ts";
 import { OPTIONS_SCHEMA } from "../../@generic/constant/options-schema.constant.ts";
 import type { Context, ESTree, Rule, Visitor } from "@oxlint/plugins";
+import { isEntryFile } from "../../@generic/util/is-entry-file.util.ts";
+import { isFrameworkFile } from "../../@generic/util/is-framework-file.util.ts";
 import { locate } from "../../@generic/util/locate.util.ts";
+import type { LocationInterface } from "../../@generic/interface/location.interface.ts";
 import { readOption } from "../../@generic/util/read-option.util.ts";
 import { resolveOption } from "../../@generic/util/resolve-option.util.ts";
 import { isPackageWorkspace } from "../util/is-package-workspace.util.ts";
@@ -11,6 +14,7 @@ import { readWorkspacePackages } from "../util/read-workspace-packages.util.ts";
 const NO_ROOT_MODULES: Readonly<Record<string, string>> = {};
 const DEFAULT_PRIVATE_KINDS: readonly string[] = ["repository"];
 const NO_DIRECTIONS: Readonly<Record<string, readonly string[]>> = {};
+const TEST_FILE = /\.(test|spec)\.[cm]?[jt]sx?$/;
 
 function isRecordOfStrings(value: unknown): value is Readonly<Record<string, string>> {
   return (
@@ -49,38 +53,47 @@ function literalSource(node: ESTree.Node | undefined): string | undefined {
 }
 
 /**
- * Reports a deep import of a workspace package (`@scope/pkg/src/x`), and a bare import that
- * `packageDirections`, when set, does not allow for this workspace.
+ * Reports an import of a workspace package that `packageDirections`, when set, does not allow, that
+ * shipped code uses without a runtime dependency on it, or that names a subpath its `exports` does not
+ * declare (`@scope/pkg/src/x`).
  */
 function packageCheck(
   context: Context,
   roots: readonly string[],
-  workspace: string | undefined,
+  from: LocationInterface | undefined,
 ): (node: { range: [number, number] }, source: string) => void {
   const directions =
     readOption(context, "packageDirections").find((value) => isRecordOfStringLists(value)) ??
     NO_DIRECTIONS;
   const checksDirections = Object.keys(directions).length > 0;
   const packages = readWorkspacePackages(context.cwd, roots);
-  const workspacePackages = new Set(packages.values());
+  const packagesByName = new Map([...packages.values()].map((item) => [item.name, item]));
+  const own = from === undefined ? undefined : packages.get(from.workspace);
   // A workspace without a package name is still denied by default; it is named by its folder.
-  const importer = workspace === undefined ? undefined : (packages.get(workspace) ?? workspace);
+  const importer = own?.name ?? from?.workspace;
   const allowed = importer === undefined ? undefined : (directions[importer] ?? []);
+  const isShipped = from?.area === "src" && !TEST_FILE.test(from.repoPath);
   return (node, source) => {
-    const target = packageName(source);
-    if (!workspacePackages.has(target)) {
+    const target = packagesByName.get(packageName(source));
+    if (target === undefined) {
       return;
     }
-    if (checksDirections && allowed && target !== importer && !allowed.includes(target)) {
-      const list = allowed.length > 0 ? allowed.map((name) => `"${name}"`).join(", ") : "none";
+    const { entryPoints, name } = target;
+    if (checksDirections && allowed && name !== importer && !allowed.includes(name)) {
+      const list = allowed.length > 0 ? allowed.map((item) => `"${item}"`).join(", ") : "none";
       context.report({
         node,
-        message: `"${importer}" may not import the workspace package "${target}"; it may import ${list} (see AGENTS.md, Workspaces).`,
+        message: `"${importer}" may not import the workspace package "${name}"; it may import ${list} (see AGENTS.md, Workspaces).`,
       });
-    } else if (source !== target) {
+    } else if (isShipped && own && name !== importer && !own.runtimeDependencies.has(name)) {
       context.report({
         node,
-        message: `Import "${target}" by its package name only, not "${source}" (see AGENTS.md, Layout).`,
+        message: `"${importer}" imports "${name}" in src/ without a runtime dependency on it; add it to "dependencies" or "peerDependencies", or move the import to test/ (see AGENTS.md, Workspaces).`,
+      });
+    } else if (source !== name && !entryPoints.has(source)) {
+      context.report({
+        node,
+        message: `Import "${name}" by its package name or an entry point its "exports" declares, not "${source}" (see AGENTS.md, Layout).`,
       });
     }
   };
@@ -114,12 +127,24 @@ function importVisitors(check: (node: ESTree.Node, source: string | undefined) =
   };
 }
 
+/** Routes and entry files start the app, so they may import its root module. */
+function startsApp(context: Context, from: LocationInterface): boolean {
+  return (
+    isFrameworkFile(from, resolveOption(context, "frameworkDirs", [])) ||
+    isEntryFile(
+      from,
+      resolveOption(context, "entryDirs", []),
+      resolveOption(context, "entryFiles", []),
+    )
+  );
+}
+
 export const moduleBoundariesRule: Rule = {
   meta: {
     type: "problem",
     docs: {
       description:
-        "@generic imports only @generic. Only the workspace's root module may import every module, and no module imports the root module. A workspace imports other workspaces by package name only, never by a deep or relative path, and only the ones `packageDirections` allows.",
+        "@generic imports only @generic. Only the workspace's root module may import every module, and only routes and entry files import the root module. A workspace imports other workspaces by package name or a declared entry point, never by a deep or relative path, only the ones `packageDirections` allows, and in src/ only its runtime dependencies.",
     },
     schema: OPTIONS_SCHEMA,
   },
@@ -136,7 +161,7 @@ export const moduleBoundariesRule: Rule = {
     }
     // Every file of a workspace, entry points and config included, imports other workspaces by
     // package name only; the module rules below apply only inside src/.
-    const checkPackage = packageCheck(context, roots, from?.workspace);
+    const checkPackage = packageCheck(context, roots, from);
     const check = (node: { range: [number, number] }, source: string | undefined): void => {
       if (source === undefined) {
         return;
@@ -181,10 +206,14 @@ export const moduleBoundariesRule: Rule = {
           node,
           message: `@generic is a leaf: it may import only @generic, not "${targetModule}" (see AGENTS.md, Layout).`,
         });
-      } else if (importer !== rootModule && targetModule === rootModule) {
+      } else if (
+        importer !== rootModule &&
+        targetModule === rootModule &&
+        !startsApp(context, from)
+      ) {
         context.report({
           node,
-          message: `Nothing imports the root module "${targetModule}"; it composes the other modules (see AGENTS.md, Layout).`,
+          message: `Only routes and entry files import the root module "${targetModule}"; it composes the other modules (see AGENTS.md, Layout).`,
         });
       } else if (
         importer !== rootModule &&
