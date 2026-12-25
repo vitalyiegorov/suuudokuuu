@@ -59,7 +59,7 @@ An input that is already complete produces no steps and rates at the cheapest va
 
 ### Ordering policy
 
-SE rates a puzzle as the hardest technique on the _rating-optimal_ path, so the solve must always reach for the cheapest technique that still makes progress. `seTechniqueOrder` is the SE-cheapest-first permutation of the registry and is passed to `solveLogically` as its plain enum-array parameter. It derives every technique except `Guess` from the enum, sorted by SE value and tie-broken by enum ordinal, as a readonly array.
+SE rates a puzzle as the hardest technique on the _rating-optimal_ path, so the solve must always reach for the cheapest technique that still makes progress. `seTechniqueOrder` is the SE-cheapest-first permutation of the registry and is passed to `solveWithBareSingles` as its plain enum-array parameter. It derives every technique except `Guess` from the enum, sorted by SE value and tie-broken by enum ordinal, as a readonly array.
 
 The order deliberately differs from `SolutionTechniqueEnum` ordinals: SE prices a Hidden Single (1.5) below a Naked Single (2.3), an X-Wing (3.2) below a Hidden Pair (3.4) and a Naked Triple (3.6), and a Naked Quad (5.0) above every wing. The registry-order rule in `packages/techniques/AGENTS.md` stays true; SE ordering lives only here.
 
@@ -67,7 +67,7 @@ A length-priced chain is ordered by the cheapest value it can report, which is i
 
 ### Ceiling reporting
 
-`solveLogically` returns `stuck` when no registered technique makes progress, and `contradiction` when a blank cell loses every candidate. Neither outcome yields a real SE number, so both report the ceiling: `rating` is the hardest value the ladder can express, `hardestTechnique` is `Guess`, and `isCeiling` is `true`. Consumers render that as "N+" (today "8.5+").
+`solveWithBareSingles` returns `stuck` when no registered technique makes progress, and `contradiction` when a blank cell loses every candidate. Neither outcome yields a real SE number, so both report the ceiling: `rating` is the hardest value the ladder can express, `hardestTechnique` is `Guess`, and `isCeiling` is `true`. Consumers render that as "N+" (today "8.5+").
 
 This is a first-class path, not an edge case. The curated Infinity corpus rates 10.6–11.9 on the published SE scale, far beyond the implemented ladder, so every one of its records comes back as a ceiling result. A ceiling rating equal to a non-ceiling one is not a contradiction: `isCeiling` is what separates "solved by the hardest technique we have" from "harder than every technique we have".
 
@@ -157,7 +157,7 @@ AIC keeps a flat 7.2. It is the one chain detector that does not minimise its le
 
 The three forcing chains are length-priced from the same ladder, off their own bases and against their own clamp, `SE_BAND_MAXIMUM.forcingChain` at 8.5. `seLengthPricedBandMaximums` is what makes a technique length-priced at all: a technique absent from that map is priced flat, whatever length its step reports.
 
-A Nishio forcing chain is SE's contradiction form and takes the band minimum of 7.5. A cell forcing chain and a region forcing chain are both SE's "Multiple Forcing Chains" and share its 8.0 base; they are separate enum members because they are separate arguments and get separate labels, not because SE prices them apart. The ladder is exactly ten increments wide, so 7.5 reaches 8.5 at the top of the ladder and 8.0 clamps from a 24-cell argument up.
+A Nishio forcing chain is SE's contradiction form and takes the band minimum of 7.5. A cell forcing chain and a region forcing chain are both SE's "Multiple Forcing Chains" and share its 8.0 base; they are separate enum members because they are separate arguments and get separate labels, not because SE prices them apart. The ladder is exactly ten increments wide, so 7.5 reaches 8.5 at the top of the ladder and 8.0 reaches 8.5 at 17 cells and stays there.
 
 `chainLength` for a forcing chain is the number of cells the argument placed, which for the multi-branch forms is the union over the branches rather than SE's sum over them. The union is bounded by the board, so it saturates the band more slowly than a sum would while still ordering shorter arguments below longer ones.
 
