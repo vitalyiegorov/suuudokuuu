@@ -88,7 +88,8 @@
             "rootModules": {
                 "packages/encoder": "game-state",
                 "packages/field-core": "field-engine",
-                "packages/field-dom": "game"
+                "packages/field-dom": "game",
+                "packages/techniques": "technique-manager"
             },
             "packageDirections": {
                 "@suuudokuuu/app": [
@@ -1471,7 +1472,23 @@
                 "packages/solver-bitmask/src/bitmask/class/bitmask-solver.class.ts",
                 "packages/solver-bitmask/src/bitmask/util/bit-for-digit.util.ts",
                 "packages/solver-core/src/solver/util/create-seeded-random.util.ts",
-                "packages/solver-core/src/solver/util/is-complete-valid-grid.util.ts"
+                "packages/solver-core/src/solver/util/is-complete-valid-grid.util.ts",
+                "packages/techniques/src/@generic/class/unit-value-index.class.ts",
+                "packages/techniques/src/@generic/util/count-mask-bits.util.ts",
+                "packages/techniques/src/@generic/util/get-position-bit.util.ts",
+                "packages/techniques/src/@generic/util/get-value-bit.util.ts",
+                "packages/techniques/src/@generic/util/has-mask-position.util.ts",
+                "packages/techniques/src/@generic/util/has-mask-value.util.ts",
+                "packages/techniques/src/@generic/util/has-single-bit.util.ts",
+                "packages/techniques/src/almost-locked-set/class/almost-locked-set-scan.class.ts",
+                "packages/techniques/src/almost-locked-set/technique/sue-de-coq.technique.ts",
+                "packages/techniques/src/fish/class/abstract-fish-technique.class.ts",
+                "packages/techniques/src/fish/technique/finned-fish.technique.ts",
+                "packages/techniques/src/forcing-chain/class/hypothesis-propagator.class.ts",
+                "packages/techniques/src/forcing-chain/util/create-forcing-chain-results.util.ts",
+                "packages/techniques/src/subset/technique/hidden-subset.technique.ts",
+                "packages/techniques/src/subset/technique/naked-subset.technique.ts",
+                "packages/techniques/src/technique-manager/class/singles-runner.class.ts"
             ],
             "rules": {
                 "no-bitwise": "off"
@@ -1497,7 +1514,6 @@
                 "packages/landing/**",
                 "packages/mcp/**",
                 "packages/progress/**",
-                "packages/techniques/**",
                 "packages/ui/**",
                 "tests/test-kit/**",
                 "tests/web-tests/src/**"
@@ -1517,7 +1533,6 @@
                 "packages/progress/src/backup/service/backup.service.ts",
                 "packages/progress/src/current-run/service/current-run.service.ts",
                 "packages/progress/src/store-review/service/store-review.service.ts",
-                "packages/techniques/src/@generic/utils/create-technique-strategies.util.ts",
                 "tests/test-kit/src/layer/make-test-sql-client-layer.util.ts",
                 "tests/test-kit/src/layer/make-test-sql-layer.util.ts",
                 "tests/web-tests/**"

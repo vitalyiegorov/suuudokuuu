@@ -1,0 +1,1 @@
+export const FORCING_CHAIN_MIN_BRANCHES = 2;
