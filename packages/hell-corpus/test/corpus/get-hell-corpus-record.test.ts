@@ -2,9 +2,9 @@ import { describe, expect, it } from 'bun:test';
 
 import { ratePuzzle } from '@suuudokuuu/rating';
 
-import { HELL_CORPUS_SIZE } from '../../src/constants/hell-corpus-data.constant';
-import { HELL_CORPUS_MINIMUM_RATING } from '../../src/constants/hell-corpus.constant';
-import { getHellCorpusRecord } from '../../src/utils/get-hell-corpus-record.util';
+import { HELL_CORPUS_MINIMUM_RATING } from '../../src/corpus/constant/hell-corpus-minimum-rating.constant';
+import { HELL_CORPUS_SIZE } from '../../src/corpus/constant/hell-corpus-size.constant';
+import { getHellCorpusRecord } from '../../src/corpus/util/get-hell-corpus-record.util';
 
 const SAMPLE_COUNT = 100;
 const NEGATIVE_INDEX = -1;

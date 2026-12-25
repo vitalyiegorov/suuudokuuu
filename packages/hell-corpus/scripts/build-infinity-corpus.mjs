@@ -13,7 +13,7 @@ import { isSinglesSolvable } from './shared/singles-solvability.mjs';
 
 const SCRIPT_DIRECTORY = dirname(fileURLToPath(import.meta.url));
 const SOURCE_FILE = join(SCRIPT_DIRECTORY, 'infinity-corpus-source.json');
-const OUTPUT_FILE = join(SCRIPT_DIRECTORY, '..', 'src', 'constants', 'infinity-corpus-data.constant.ts');
+const OUTPUT_FILE = join(SCRIPT_DIRECTORY, '..', 'src', 'corpus', 'constant', 'infinity-corpus.constant.ts');
 
 const MINIMUM_RATING = 10.0;
 const MAXIMUM_GIVEN_COUNT = 23;
@@ -123,11 +123,10 @@ const main = () => {
     writeGeneratedCorpusModule({
         outputFile: OUTPUT_FILE,
         header: GENERATED_FILE_HEADER,
-        sizeName: 'INFINITY_CORPUS_SIZE',
-        size: records.length,
-        base64Name: 'INFINITY_CORPUS_BASE64',
-        base64: records.join(''),
-        recordBytes: RECORD_BYTES
+        constantName: 'INFINITY_CORPUS',
+        records,
+        recordBytes: RECORD_BYTES,
+        recordBase64Length: RECORD_BASE64_LENGTH
     });
 
     const elapsedMs = Date.now() - startTime;

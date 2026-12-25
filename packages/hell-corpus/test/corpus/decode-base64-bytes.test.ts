@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { decodeBase64Bytes } from '../../src/utils/decode-base64-bytes.util';
+import { decodeBase64Bytes } from '../../src/corpus/util/decode-base64-bytes.util';
 
 const RECORD_BYTE_LENGTH = 21;
 const WIDE_SAMPLE_BYTE_LENGTH = 252;

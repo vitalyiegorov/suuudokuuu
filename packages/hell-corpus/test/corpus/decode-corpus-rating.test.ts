@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { decodeCorpusRating } from '../../src/utils/decode-corpus-rating.util';
+import { decodeCorpusRating } from '../../src/corpus/util/decode-corpus-rating.util';
 
 const UNRATED_BYTE = 0;
 const RATING_TEN_POINT_SIX_BYTE = 106;

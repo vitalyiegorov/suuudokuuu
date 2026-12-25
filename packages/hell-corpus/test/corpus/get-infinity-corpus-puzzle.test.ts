@@ -5,9 +5,9 @@ import { join } from 'node:path';
 import { BitmaskSolver } from '@suuudokuuu/solver-bitmask';
 import { GRID_CELL_COUNT, UNIQUENESS_COUNT_LIMIT, parseGridString } from '@suuudokuuu/solver-core';
 
-import { INFINITY_CORPUS_SIZE } from '../../src/constants/infinity-corpus-data.constant';
-import { INFINITY_CORPUS_MINIMUM_RATING } from '../../src/constants/infinity-corpus.constant';
-import { getInfinityCorpusPuzzle } from '../../src/utils/get-infinity-corpus-puzzle.util';
+import { INFINITY_CORPUS_MINIMUM_RATING } from '../../src/corpus/constant/infinity-corpus-minimum-rating.constant';
+import { INFINITY_CORPUS_SIZE } from '../../src/corpus/constant/infinity-corpus-size.constant';
+import { getInfinityCorpusPuzzle } from '../../src/corpus/util/get-infinity-corpus-puzzle.util';
 
 const NEGATIVE_INDEX = -1;
 const NON_INTEGER_INDEX = 1.5;
@@ -41,7 +41,7 @@ describe('getInfinityCorpusPuzzle', () => {
     });
 
     it('keeps the generated corpus constant well under a documented bundle-size ceiling', () => {
-        const generatedFilePath = join(__dirname, '..', '..', 'src', 'constants', 'infinity-corpus-data.constant.ts');
+        const generatedFilePath = join(__dirname, '..', '..', 'src', 'corpus', 'constant', 'infinity-corpus.constant.ts');
 
         expect(statSync(generatedFilePath).size).toBeLessThan(MAXIMUM_BUNDLE_SIZE_BYTES);
     });

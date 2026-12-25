@@ -1,0 +1,1 @@
+export const HELL_CORPUS_MAXIMUM_GIVEN_COUNT = 28;

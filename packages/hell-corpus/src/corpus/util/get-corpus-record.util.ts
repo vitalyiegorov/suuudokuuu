@@ -3,8 +3,8 @@ import { isNumber } from '@rnw-community/shared';
 import { decodeBase64Bytes } from './decode-base64-bytes.util';
 import { decodeHellCorpusRecord } from './decode-hell-corpus-record.util';
 
-import type { CorpusRecordLookupInterface } from '../interfaces/corpus-record-lookup.interface';
-import type { RatedCorpusPuzzleInterface } from '../interfaces/rated-corpus-puzzle.interface';
+import type { CorpusRecordLookupInterface } from '../interface/corpus-record-lookup.interface';
+import type { RatedCorpusPuzzleInterface } from '../interface/rated-corpus-puzzle.interface';
 
 export const getCorpusRecord = (lookup: CorpusRecordLookupInterface, index: number): RatedCorpusPuzzleInterface => {
     const { corpusBase64, corpusSize, recordBase64Length, recordBytes } = lookup;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { getCorpusRecord } from '../../src/utils/get-corpus-record.util';
+import { getCorpusRecord } from '../../src/corpus/util/get-corpus-record.util';
 
 const RECORD_BYTES = 22;
 const RECORD_BASE64_LENGTH = 32;

@@ -4,8 +4,8 @@ import { ratePuzzle } from '@suuudokuuu/rating';
 import { BitmaskSolver } from '@suuudokuuu/solver-bitmask';
 import { GRID_CELL_COUNT, UNIQUENESS_COUNT_LIMIT, createSeededRandom, parseGridString } from '@suuudokuuu/solver-core';
 
-import { getHellCorpusRecord } from '../../src/utils/get-hell-corpus-record.util';
-import { pickRatedCorpusPuzzle } from '../../src/utils/pick-rated-corpus-puzzle.util';
+import { getHellCorpusRecord } from '../../src/corpus/util/get-hell-corpus-record.util';
+import { pickRatedCorpusPuzzle } from '../../src/corpus/util/pick-rated-corpus-puzzle.util';
 
 const SEED_SAMPLE_COUNT = 50;
 const BASE_PUZZLE = getHellCorpusRecord(0).puzzle;

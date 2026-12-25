@@ -3,12 +3,10 @@ import { describe, expect, it } from 'bun:test';
 import { BitmaskSolver } from '@suuudokuuu/solver-bitmask';
 import { GRID_CELL_COUNT, UNIQUENESS_COUNT_LIMIT, createSeededRandom, parseGridString } from '@suuudokuuu/solver-core';
 
-import {
-    HELL_CORPUS_MAXIMUM_GIVEN_COUNT,
-    HELL_CORPUS_MINIMUM_GIVEN_COUNT,
-    HELL_CORPUS_MINIMUM_RATING
-} from '../../src/constants/hell-corpus.constant';
-import { pickHellPuzzleRecord } from '../../src/utils/pick-hell-puzzle-record.util';
+import { HELL_CORPUS_MAXIMUM_GIVEN_COUNT } from '../../src/corpus/constant/hell-corpus-maximum-given-count.constant';
+import { HELL_CORPUS_MINIMUM_GIVEN_COUNT } from '../../src/corpus/constant/hell-corpus-minimum-given-count.constant';
+import { HELL_CORPUS_MINIMUM_RATING } from '../../src/corpus/constant/hell-corpus-minimum-rating.constant';
+import { pickHellPuzzleRecord } from '../../src/corpus/util/pick-hell-puzzle-record.util';
 
 const DETERMINISM_SEED = 2026;
 const SEED_SAMPLE_COUNT = 20;

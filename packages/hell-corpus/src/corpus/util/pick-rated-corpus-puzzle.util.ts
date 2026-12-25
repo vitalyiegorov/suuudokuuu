@@ -1,6 +1,6 @@
 import { GRID_BLANK_VALUE, GRID_BOX_SIZE, GRID_CELL_COUNT, GRID_SIZE, formatGridString, parseGridString } from '@suuudokuuu/solver-core';
 
-import type { RatedCorpusPuzzleInterface } from '../interfaces/rated-corpus-puzzle.interface';
+import type { RatedCorpusPuzzleInterface } from '../interface/rated-corpus-puzzle.interface';
 import type { SeededRandomType } from '@suuudokuuu/solver-core';
 
 const createRandomPermutation = (size: number, random: SeededRandomType): number[] => {

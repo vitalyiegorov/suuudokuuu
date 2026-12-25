@@ -86,7 +86,7 @@ tests/
 - Read `packages/field-dom/AGENTS.md` before changing the React DOM board: component APIs, label contracts, the narration renderer, cell state data attributes, keyboard handling, or `src/styles/field-dom.css` and its `--field-*` custom properties.
 - Read `packages/encoder/AGENTS.md` before changing binary formats, solution-step encoding, URL serialization, compression, or decode error behavior.
 - Read `packages/puzzle-forge/AGENTS.md` before changing what a difficulty tier means: the per-tier technique bands, blank-cell targets, the attempt budget, or how the app asks for a new board.
-- Read `packages/hell-corpus/scripts/build-corpus.mjs` before changing the bundled Hell-difficulty puzzle corpus, its build/verification CLI, or the packed record format.
+- Read `packages/hell-corpus/AGENTS.md` before changing the bundled Hell and Infinity puzzles, their build scripts, or the packed record format.
 - Read `packages/grid-vision/AGENTS.md` before changing grid detection, glyph extraction, the digit classifier or its training script, or the recognition fixtures.
 - Read `packages/lint/AGENTS.md` before changing the layout rules or `settings.architecture` in `.oxlintrc.json`. Type-check it with `bun run ts --filter=@suuudokuuu/lint`.
 - Read `packages/mcp/AGENTS.md` before changing the MCP endpoint, tool schemas, or playable widget.
