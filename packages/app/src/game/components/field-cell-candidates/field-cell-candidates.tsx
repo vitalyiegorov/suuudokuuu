@@ -61,7 +61,7 @@ export const FieldCellCandidates = ({ cellSize, state }: Props) => {
             }),
             cs(patternCandidates.includes(candidate), patternCandidateStyle),
             cs(eliminatedCandidates.includes(candidate), {
-                color: theme.colors.danger,
+                color: isActive ? theme.colors.board.selectedText : theme.colors.danger,
                 textDecorationLine: 'line-through'
             })
         ];

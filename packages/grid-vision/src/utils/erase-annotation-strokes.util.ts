@@ -127,6 +127,10 @@ export const eraseAnnotationStrokes = (mask: BinaryImageInterface): BinaryImageI
         }
     }
 
+    if (rowStrokes.length === 0 && columnStrokes.length === 0) {
+        return mask;
+    }
+
     const data = mask.data.slice();
 
     eraseStrokes(mask, rowStrokes, WARPED_GRID_SIZE, data);

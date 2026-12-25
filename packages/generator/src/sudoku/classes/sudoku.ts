@@ -106,22 +106,6 @@ export class Sudoku extends SerializableSudoku {
         return isDefined(cell) && this.field[cell.y][cell.x].value === cell.value;
     }
 
-    isLastInCellGroupX(cell: CellInterface): boolean {
-        return cell.x < this.config.fieldSize - 1 && (cell.x + 1) % this.config.fieldGroupWidth === 0;
-    }
-
-    isLastInCellGroupY(cell: CellInterface): boolean {
-        return cell.y < this.config.fieldSize - 1 && (cell.y + 1) % this.config.fieldGroupHeight === 0;
-    }
-
-    isLastInRow(cell: CellInterface): boolean {
-        return cell.y === this.config.fieldSize - 1;
-    }
-
-    isLastInColumn(cell: CellInterface): boolean {
-        return cell.x === this.config.fieldSize - 1;
-    }
-
     isBlankCell(cell?: CellInterface): cell is CellInterface {
         return isDefined(cell) && this.gameField[cell.y][cell.x].value === this.config.blankCellValue;
     }

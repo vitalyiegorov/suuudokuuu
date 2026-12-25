@@ -19,8 +19,10 @@ import type { TechniqueStrategyInterface } from '../../interfaces/technique-stra
 import type { LogicalSolveOutcomeType } from '../../types/logical-solve-outcome.type';
 import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
 
+const singleTechniques = [SolutionTechniqueEnum.FullHouse, SolutionTechniqueEnum.NakedSingle, SolutionTechniqueEnum.HiddenSingle];
+
 const getLeadingSingles = (strategies: readonly TechniqueStrategyInterface[]): SolutionTechniqueEnum[] => {
-    const firstHarderPosition = strategies.findIndex(strategy => strategy.technique > SolutionTechniqueEnum.HiddenSingle);
+    const firstHarderPosition = strategies.findIndex(strategy => !singleTechniques.includes(strategy.technique));
 
     return strategies.slice(0, firstHarderPosition === -1 ? strategies.length : firstHarderPosition).map(strategy => strategy.technique);
 };
@@ -75,17 +77,17 @@ export class TechniqueManager {
 
     solveWithBareSingles(techniqueOrder?: readonly SolutionTechniqueEnum[]): LogicalSolveResultInterface {
         const orderedStrategies = this.getOrderedStrategies(techniqueOrder);
-        const singleTechniques = getLeadingSingles(orderedStrategies);
-        const harderStrategies = orderedStrategies.slice(singleTechniques.length);
+        const leadingSingles = getLeadingSingles(orderedStrategies);
+        const harderStrategies = orderedStrategies.slice(leadingSingles.length);
         const steps: TechniqueResultInterface[] = [];
 
-        let context = this.playSingles(CandidateContext.fromSudoku(this.sudoku), singleTechniques, steps);
+        let context = this.playSingles(CandidateContext.fromSudoku(this.sudoku), leadingSingles, steps);
         let step = findProgressingStep(context, harderStrategies);
         let wasSearchCapped = wasContextSearchCapped(context);
 
         while (isDefined(step)) {
             steps.push(step);
-            context = this.playSingles(applyTechniqueStep(context, step), singleTechniques, steps);
+            context = this.playSingles(applyTechniqueStep(context, step), leadingSingles, steps);
             step = findProgressingStep(context, harderStrategies);
             wasSearchCapped ||= wasContextSearchCapped(context);
         }
@@ -106,10 +108,10 @@ export class TechniqueManager {
 
     private playSingles(
         context: CandidateContext,
-        singleTechniques: readonly SolutionTechniqueEnum[],
+        leadingSingles: readonly SolutionTechniqueEnum[],
         steps: TechniqueResultInterface[]
     ): CandidateContext {
-        const singlesRunner = new SinglesRunner(context, singleTechniques);
+        const singlesRunner = new SinglesRunner(context, leadingSingles);
 
         steps.push(...singlesRunner.run());
 

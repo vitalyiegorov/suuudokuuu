@@ -89,7 +89,7 @@ export class CandidateContext {
             this.config,
             field,
             emptyCandidateMap,
-            Array.from(candidateMasks, mask => (mask === 0 ? emptyCandidates : getMaskValues(mask, this.config.fieldSize)))
+            Array.from(candidateMasks, mask => (mask === 0 ? emptyCandidates : Object.freeze(getMaskValues(mask, this.config.fieldSize))))
         );
     }
 
@@ -247,14 +247,15 @@ export class CandidateContext {
     }
 
     static fromSudoku(sudoku: Sudoku): CandidateContext {
-        const geometry = BoardGeometry.forBoard(sudoku.Config, sudoku.Field);
+        const field = sudoku.Field.map(row => row.map(cell => ({ ...cell })));
+        const geometry = BoardGeometry.forBoard(sudoku.Config, field);
         const candidatesByCellIndex: (readonly number[])[] = [];
 
         for (let cellIndex = 0; cellIndex < geometry.cellCount; cellIndex += 1) {
             candidatesByCellIndex.push(emptyCandidates);
         }
 
-        for (const row of sudoku.Field) {
+        for (const row of field) {
             for (const cell of row) {
                 if (sudoku.isBlankCell(cell)) {
                     candidatesByCellIndex[geometry.getCellIndex(cell)] = Object.freeze(sudoku.getCellCandidates(cell));
@@ -262,7 +263,7 @@ export class CandidateContext {
             }
         }
 
-        return new CandidateContext(sudoku.Config, sudoku.Field, emptyCandidateMap, candidatesByCellIndex);
+        return new CandidateContext(sudoku.Config, field, emptyCandidateMap, candidatesByCellIndex);
     }
 
     static getCellKey(cell: CellInterface): string {

@@ -25,9 +25,8 @@ export class EmptyRectangleTechnique implements TechniqueStrategyInterface {
     find(context: CandidateContext): TechniqueResultInterface[] {
         const index = getContextUnitValueIndex(context);
         const results: TechniqueResultInterface[] = [];
-        const boxPositions = index.units.flatMap((unit, unitPosition) => (unit.type === 'group' ? [unitPosition] : []));
 
-        for (const boxPosition of boxPositions) {
+        for (const boxPosition of index.groupUnitPositions) {
             for (const value of context.getValues()) {
                 for (const rectangle of this.findBoxRectangles(index.getUnitValueEntry(boxPosition, value).cells, value)) {
                     results.push(

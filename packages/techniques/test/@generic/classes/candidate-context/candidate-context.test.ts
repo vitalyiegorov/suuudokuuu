@@ -79,6 +79,16 @@ describe('CandidateContext', () => {
         expect(context.getCandidates(field[0][0])).toEqual([1, 2, 3]);
     });
 
+    it('should keep its cells when the sudoku is played on', () => {
+        const sudoku = Sudoku.fromString('53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79');
+        const [blankCell] = CandidateContext.fromSudoku(sudoku).getBlankCells();
+        const context = CandidateContext.fromSudoku(sudoku);
+
+        sudoku.setCellValue({ ...blankCell, value: sudoku.getCorrectValue(blankCell) });
+
+        expect(context.getRowCells(blankCell.y)[blankCell.x].value).toBe(sudoku.Config.blankCellValue);
+    });
+
     it('should place a value and prune the peer candidates', () => {
         expect.assertions(5);
 
