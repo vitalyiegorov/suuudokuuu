@@ -2046,7 +2046,7 @@ msgstr "Share puzzle"
 msgid "Share this game"
 msgstr "Share this game"
 
-#: src/screens/components/game-screen/game-actions/game-actions.tsx
+#: src/screens/components/game-screen/game-share-button/game-share-button.tsx
 msgid "Share this puzzle"
 msgstr "Share this puzzle"
 

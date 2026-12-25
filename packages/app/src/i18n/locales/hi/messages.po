@@ -2044,7 +2044,7 @@ msgstr "सुडोकू साझा करें"
 msgid "Share this game"
 msgstr "यह गेम शेयर करें"
 
-#: src/screens/components/game-screen/game-actions/game-actions.tsx
+#: src/screens/components/game-screen/game-share-button/game-share-button.tsx
 msgid "Share this puzzle"
 msgstr "यह सुडोकू साझा करें"
 
