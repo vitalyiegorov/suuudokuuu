@@ -73,7 +73,7 @@ Hit counts are from 2026-12-23. Each needs a change in behaviour, message source
 | `id-length`                           | `font-size-multipliers.constant.ts`    | 2    | `s` and `m` are persisted setting values                                                                                                             |
 | `max-statements`                      | 19 listed files                        | 19   | Oxlint 1.98 applies `ignoreTopLevelFunctions` only to a file with one top-level function, as ESLint does; splitting these functions is separate work |
 | `no-bitwise`                          | 4 listed files of `hell-corpus`        | 24   | The puzzle records are packed bits                                                                                                                   |
-| `no-magic-numbers`                    | `packages/encoder/test/**/*.test.ts`   | 827  | Codec tests spell out cell indexes, values and timestamps                                                                                            |
+| `no-magic-numbers`                    | `packages/encoder/test/**/*.test.ts`   | 115  | Codec tests spell out cell indexes, values and timestamps                                                                                            |
 
 ## Architecture rules
 

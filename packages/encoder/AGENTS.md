@@ -28,7 +28,7 @@ A codec is one `<name>-codec.util.ts` file that exports one object with its `rea
 ## Binary Format Rules
 
 1. Treat the bit widths in `binary-codec/constant` and the private width constants of each codec in `binary-codec/util` as format contracts.
-2. Treat the imported `@suuudokuuu/solver-core` grid constants as app and generator contracts.
+2. Treat the grid constants in `@generic/constant` as app and generator contracts.
 3. Preserve backward compatibility for shared URLs unless the change includes an explicit migration story.
 4. Emit new shareable game-state payloads with `GameStateSerializer.encodeState`, which always writes the `_`-prefixed v3 format.
 5. Keep the legacy v2 tuple codec (`GameStateSerializer.encode`/`decode`, `GameStateBinaryCodec`) and the pre-binary LZ-string colon-segmented decode path working for old shared links.

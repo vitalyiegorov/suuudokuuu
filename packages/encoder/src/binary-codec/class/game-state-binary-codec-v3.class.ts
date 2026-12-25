@@ -4,13 +4,13 @@ import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
 import { GRID_CELL_COUNT } from '../../@generic/constant/grid-cell-count.constant';
 import { SharedPayloadKindEnum } from '../../@generic/enum/shared-payload-kind.enum';
+import { TimelineEventKindEnum } from '../../@generic/enum/timeline-event-kind.enum';
 import { CODEC_HEADER } from '../constant/codec-header.constant';
 import { GAME_STATE_V3_FORMAT } from '../constant/game-state-v3-format.constant';
 import { TIMELINE_EVENTS_FORMAT } from '../constant/timeline-events-format.constant';
 import { aggregateTrailerCodec } from '../util/aggregate-trailer-codec.util';
 import { base64urlCodec } from '../util/base64url-codec.util';
 import { clampToRange } from '../util/clamp-to-range.util';
-import { countCellEvents } from '../util/count-cell-events.util';
 import { givensCodec } from '../util/givens-codec.util';
 import { handoffExtrasCodec } from '../util/handoff-extras-codec.util';
 import { hasNonCellEvents } from '../util/has-non-cell-events.util';
@@ -31,6 +31,9 @@ const payloadKindByCode: Record<number, SharedPayloadKindEnum> = {
     [SharedPayloadKindEnum.Handoff]: SharedPayloadKindEnum.Handoff,
     [SharedPayloadKindEnum.Challenge]: SharedPayloadKindEnum.Challenge
 };
+
+const countCellEvents = (events: TimelineEventInterface[]): number =>
+    events.filter(event => event.kind === TimelineEventKindEnum.Cell).length;
 
 export class GameStateBinaryCodecV3 {
     encode(state: EncodableGameStateInterface): string {
