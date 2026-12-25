@@ -39,6 +39,7 @@
         "useUnknownInCatchVariables": true,
         "allowSyntheticDefaultImports": true,
         "incremental": true,
+        "isolatedModules": true,
         "verbatimModuleSyntax": true,
         "resolveJsonModule": true
     }

@@ -17,14 +17,10 @@
         },
         "export:web": {
             "outputs": ["dist/**"],
-            "dependsOn": ["^build"]
-        },
-        "build": {
-            "dependsOn": ["^build"],
-            "inputs": ["$TURBO_DEFAULT$", "!test/**", "!coverage/**", "!tsconfig.test.json"]
+            "dependsOn": ["^transit", "@suuudokuuu/mcp#build"]
         },
         "@suuudokuuu/landing#build": {
-            "dependsOn": ["^build"],
+            "dependsOn": ["^transit"],
             "env": ["INDEXNOW_KEY", "LANDING_BUILD_DATE", "VERCEL", "VERCEL_ENV"],
             "outputs": ["out/**", ".next/**", "!.next/cache/**", "!.next/dev/**"]
         },
@@ -43,7 +39,7 @@
             "outputs": ["coverage/**"]
         },
         "@suuudokuuu/mcp#build": {
-            "dependsOn": ["^build"],
+            "dependsOn": ["^transit"],
             "outputs": ["src/generated/**"],
             "inputs": ["$TURBO_DEFAULT$", "!test/**", "!coverage/**", "!tsconfig.test.json"]
         },
