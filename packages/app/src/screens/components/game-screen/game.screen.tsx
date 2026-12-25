@@ -78,10 +78,8 @@ export const GameScreen = () => {
     };
 
     const handleConfirmedExit = () => {
-        const goHome = () => void router.dismissTo(HomeHrefConstant);
-
         engine.stopStepScript();
-        void runCurrentRunCommand(currentRunService => currentRunService.reset).then(goHome, goHome);
+        void runCurrentRunCommand(currentRunService => currentRunService.reset).catch(() => void router.dismissTo(HomeHrefConstant));
     };
     const handleExit = () => {
         Alert(t`Stop current run?`, t`All progress will be lost`, [
