@@ -83,12 +83,19 @@ function section(lines, name) {
     return content;
 }
 
-export function parsePullRequest({ title, body, head, draft }, repository) {
+function isReleasePullRequest(user, head, repository) {
+    return user?.login === 'github-actions[bot]' && head?.repo?.full_name === repository && head.ref.startsWith('release-please--');
+}
+
+export function parsePullRequest({ title, body, head, draft, user }, repository) {
     if (!title?.trim() || /[\r\n]/u.test(title)) {
         throw new Error('Expected one PR title');
     }
     rejectSkip(title);
     rejectSkip(body);
+    if (isReleasePullRequest(user, head, repository)) {
+        return { issues: [], notes: title };
+    }
     const lines = sections(body ?? '');
     const issues = new Set();
     const references = /\b(?:close[sd]?|fix(?:es|ed)?|resolve[sd]?|refs):?\s+(?:[\w./-]*#|https?:\/\/github\.com\/)/giu;

@@ -34,6 +34,24 @@ test('checks a draft without its council verdict', () => {
     assert.throws(() => parsePullRequest({ title, head, body: unjudged.replace('Closes #12', ''), draft: true }, repository));
 });
 
+test('accepts a release PR only from the workflow bot in the same repository', () => {
+    const release = {
+        title: 'chore: release v1.2.0',
+        body: '## 1.2.0\n<details><summary>Features</summary></details>',
+        head: { ...head, ref: 'release-please--branches--main', repo: { full_name: repository } },
+        user: { login: 'github-actions[bot]' }
+    };
+    assert.deepEqual(parsePullRequest(release, repository), { issues: [], notes: release.title });
+    for (const changed of [
+        { user: { login: 'someone' } },
+        { head: { ...release.head, ref: 'feature' } },
+        { head: { ...release.head, repo: { full_name: 'someone/fixture' } } },
+        { title: 'chore: release v1.2.0 [skip ci]' }
+    ]) {
+        assert.throws(() => parsePullRequest({ ...release, ...changed }, repository));
+    }
+});
+
 test('extracts a single release summary and unique local closing references', () => {
     const links = 'Fixes #12\n- Resolved example/fixture#13\nClose #12';
     assert.deepEqual(parsePullRequest({ title, head, body: body.replace('Closes #12', links).replaceAll('\n', '\r\n') }, repository), {

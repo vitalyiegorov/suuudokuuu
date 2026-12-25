@@ -307,14 +307,15 @@ The same workflow checks the PR title and every commit in the range against Conv
 Merging to `main` ships nothing. Only the owner releases; agents never start a release, a deploy, an OTA, a store build or a store submission unasked.
 
 1. `gh workflow run release.yml` opens or updates the `chore: release v<version>` PR. release-please takes the version and `CHANGELOG.md` from the Conventional Commits since the last tag and writes one version to the root and every `packages/*/package.json`, the two plugin manifests in `packages/mcp/store` and `.release-please-manifest.json`. Never edit those by hand.
+   Run it again before merging if `main` moved, or the new commits ship under the old version without a changelog entry. Check that the PR changes only versions and the changelog.
 2. Merging that PR creates the tag and the GitHub release. The code quality checks and web E2E run on that commit. When they pass, the release is marked as latest and `deploy-production.yml` deploys the website from its tag. When they fail, nothing deploys.
 3. The nightly run of `deploy-production.yml` always deploys the release marked as latest, so it never ships unreleased or unchecked code.
 
 - If a job after `Release PR and tag` fails for a reason outside the code, use "Re-run failed jobs". A fresh run finds no pending release and skips the deploy. If the code is wrong, fix it on `main` and release again.
 - Roll the website back with `gh release edit v<older version> --latest`, then `gh workflow run deploy-production.yml`.
 - To force a version, for example when the App Store is ahead, merge a commit with a `Release-As: x.y.z` footer before step 1.
-- Workflows do not start on the release PR, because `GITHUB_TOKEN` opens it.
-- Start store builds with `gh workflow run native-publish.yml --ref v<version>`. Publish production OTAs from a release tag or a `hotfix/*` branch.
+- `GITHUB_TOKEN` opens the release PR, so its checks wait for approval. `validate-pr.mjs` accepts it without the sections above.
+- Start store builds with `gh workflow run native-publish.yml --ref v<version>`. Publish production OTAs from a release tag or a `hotfix/*` branch, never from `main`.
 
 ## PR Review
 
