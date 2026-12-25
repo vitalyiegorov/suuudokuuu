@@ -133,7 +133,7 @@ tests/
 
 ## Layout
 
-The repo is moving to the fleet architecture standard, the `repo-architecture` skill, one package at a time (#917). The lint plugin in `packages/lint` enforces it. The last two entries of `.oxlintrc.json` list the paths that have not moved yet. A PR that moves a package deletes its entries there. Never add one. `packageDirections` is therefore not enforced yet in `packages/app/src` and `web-tests`, nor in the files the last entry names.
+The repo is moving to the fleet architecture standard, the `repo-architecture` skill, one package at a time (#917). The lint plugin in `packages/lint` enforces it. The last two entries of `.oxlintrc.json` list the paths that have not moved yet. A PR that moves a package deletes its entries there. Never add one. `packageDirections` is therefore not enforced yet in `packages/app/src/@generic` and `web-tests`, nor in the files the last entry names.
 
 - Every source file is `src/<module>/<kind>/<name>.<kind>.ts(x)`, at exactly that depth. A module is one capability named by a singular noun. Modules never nest, and `@generic` holds what two or more modules share.
 - Kinds are the closed list in `settings.architecture.kinds`. `class` (a stateful engine or codec) and `technique` (one solving technique) are this repo's additions to the standard.

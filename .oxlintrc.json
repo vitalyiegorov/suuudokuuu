@@ -1496,7 +1496,7 @@
         },
         {
             "files": [
-                "packages/app/src/**",
+                "packages/app/src/@generic/**",
                 "packages/encoder/src/@generic/utils/encode-shared-puzzle.util.ts",
                 "packages/progress/src/@generic/layer/progress.layer.ts",
                 "packages/progress/src/backup/service/backup.service.ts",
