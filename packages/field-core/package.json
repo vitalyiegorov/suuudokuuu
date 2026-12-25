@@ -6,11 +6,11 @@
     "sideEffects": false,
     "exports": {
         ".": "./src/index.ts",
-        "./react": "./src/react/use-field-snapshot.hook.ts"
+        "./react": "./src/field-engine/hook/use-field-snapshot.hook.ts"
     },
     "scripts": {
         "test": "CI=false bun test --parallel=4 --timeout=60000 ./test",
-        "test:coverage": "CI=false bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../../tests/test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts' --exclude 'src/react/**'",
+        "test:coverage": "CI=false bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../../tests/test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts' --exclude 'src/field-engine/hook/**'",
         "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
     },
     "dependencies": {

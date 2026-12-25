@@ -87,6 +87,7 @@
             ],
             "rootModules": {
                 "packages/encoder": "game-state",
+                "packages/field-core": "field-engine",
                 "packages/field-dom": "game"
             },
             "packageDirections": {
@@ -1439,7 +1440,7 @@
                 "packages/app/src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx",
                 "packages/app/src/screens/components/home-screen/home.screen.tsx",
                 "packages/app/src/screens/components/import-screen/import-status/import-status.tsx",
-                "packages/field-core/src/step-script/utils/build-step-script-state.util.ts",
+                "packages/field-core/src/step-script/util/build-step-script-state.util.ts",
                 "packages/grid-vision/src/utils/extract-cell-glyph.util.ts",
                 "packages/grid-vision/src/utils/find-grid-board.util.ts",
                 "packages/grid-vision/src/utils/label-components.util.ts",
@@ -1492,7 +1493,6 @@
         {
             "files": [
                 "packages/app/**",
-                "packages/field-core/**",
                 "packages/grid-vision/**",
                 "packages/landing/**",
                 "packages/mcp/**",

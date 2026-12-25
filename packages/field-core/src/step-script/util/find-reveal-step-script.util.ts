@@ -1,0 +1,38 @@
+import { getCellKey } from '@suuudokuuu/generator';
+import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+
+import { isDefined } from '@rnw-community/shared';
+
+import { techniqueResultToStepScript } from './technique-result-to-step-script.util';
+
+import type { FieldCandidatesType } from '../../@generic/type/field-candidates.type';
+import type { StepScriptInterface } from '../interface/step-script.interface';
+import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
+
+export const findRevealStepScript = (
+    sudoku: Sudoku,
+    eliminatedCandidates: FieldCandidatesType = {},
+    targetCell?: CellInterface
+): StepScriptInterface | null => {
+    const blankCells = sudoku.Field.flat().filter(cell => sudoku.isBlankCell(cell));
+    const getCandidateCount = (cell: CellInterface): number =>
+        sudoku.getCellCandidates(cell).filter(value => !(eliminatedCandidates[getCellKey(cell)] ?? []).includes(value)).length;
+    const getBlankPeerCount = (cell: CellInterface): number =>
+        blankCells.filter(peer => peer.x === cell.x || peer.y === cell.y || peer.group === cell.group).length;
+    const fewestCandidates = Math.min(...blankCells.map(getCandidateCount));
+    const [mostConstrainedCell] = blankCells
+        .filter(cell => getCandidateCount(cell) === fewestCandidates)
+        .sort((firstCell, secondCell) => getBlankPeerCount(secondCell) - getBlankPeerCount(firstCell));
+    const revealCell = sudoku.isBlankCell(targetCell) ? sudoku.Field[targetCell.y][targetCell.x] : mostConstrainedCell;
+
+    return isDefined(revealCell)
+        ? techniqueResultToStepScript({
+              technique: SolutionTechniqueEnum.Guess,
+              cell: revealCell,
+              value: sudoku.getCorrectValue(revealCell),
+              kind: 'guess',
+              eliminations: [],
+              reasonCells: [revealCell]
+          })
+        : null;
+};

@@ -29,27 +29,9 @@ The consuming app owns everything the engine deliberately does not know about:
 
 ## Structure
 
-```text
-src/
-├── @generic/
-│   ├── classes/typed-event-emitter.ts   # Map-typed on/emit, no `any`
-│   └── types/unsubscribe.type.ts
-├── field-engine/
-│   ├── classes/
-│   │   ├── field-store.ts               # subscribe/getSnapshot/on + snapshot cache
-│   │   ├── field-history.ts             # undo/redo cursor over history entries
-│   │   ├── field-hint-pages.ts          # hint pages, current page, highest revealed level
-│   │   └── field-engine.ts              # Public engine API
-│   ├── interfaces/                      # Snapshot, options, serialized state, events
-│   ├── types/                           # Input mode, direction, candidates map
-│   └── utils/                           # pruneCandidates, getNeighbourCell, addFieldCellStates
-├── step-script/
-│   ├── enums/step-script-step-kind.enum.ts
-│   ├── interfaces/                      # Step union members, narration, state
-│   ├── types/step-script-step.type.ts
-│   └── utils/                           # findStepScript, techniqueResultToStepScript, buildStepScriptState
-└── react/use-field-snapshot.hook.ts     # `@suuudokuuu/field-core/react` subpath
-```
+- `src/field-engine` is the root module: no other module in `src` may import it, only `src/index.ts` does. `FieldEngine` is the public API, built on `FieldStore` (subscribe, snapshot cache, events), `FieldGrid` (the board, selection and erasing), `FieldHistory` (undo and redo) and `FieldHintPages` (hint pages and the highest revealed level). Its `hook/use-field-snapshot.hook.ts` is the `./react` entry point.
+- `src/step-script` is stateless: the step shapes, the functions that find a hint or map a technique result to a script, and `buildStepScriptState`.
+- `src/@generic` holds only `FieldCandidatesType`, which both modules use.
 
 ## Key Concepts
 
@@ -117,8 +99,8 @@ Results that carry a structured witness get explanation slides before their reve
 - Tests live in `test/**/*.test.ts` (`bun test`), realistic boards through `Sudoku.fromStrings`.
 - Step-script mapping is verified against real `TechniqueManager` output, not fixtures — narrow the registry with `createTechniqueStrategies().filter(...)` to reach a specific technique.
 - `hint-levels.test.ts` covers level highlights and hint regions on real generator cells (never hand-built `group` values); `hint-pages.test.ts` covers page counts, Back/Next/skip charging, `isNextPageCharged`, and progressive link pages.
-- `find-hint-step-script.util.test.ts` holds one mined board per technique the default registry emits in a hint chain, each a position where that technique is the simplest available step (the X-Chain board also carries the eliminations of earlier hints), and applies each hint through a real `FieldEngine`. Every hint loop passes `snapshot.eliminatedCandidates` like the app, or elimination-only hints repeat forever. It also covers a budget-exhausted board, candidate-state continuation, undo, serialization, and explicit reveal. `hint-progress.property.test.ts` plays hints to the end over generated Newbie to Nightmare puzzles and `@suuudokuuu/hell-corpus` Hell and Infinity samples, without notes and with pencil notes or auto candidates, and asserts every hint makes safe progress, never strikes a solution candidate, and every run ends on a solved board after one placement per blank cell.
-- `hint-usefulness.corpus.test.ts` plays every hint, with eliminations, over every 20th Hell corpus board and gates the median forcing branch links (at most 8), fallback reveals (none), hints within 1.0 SE of the cheapest available step (at least 95%, using `seTechniqueRatings` from `@suuudokuuu/rating`), and the tinted cells on every page of every hint (`patternCellKeys`, `regionCellKeys` and the target, at most 14). The cap was 12 until the Hell corpus rebuild for Empty Rectangle, ALS-XZ and Sue de Coq moved board `000070090000008004042001070004000008800205009500000700070600130200800000060030000` into the sample: one of its hints routes through a 14-cell Simple Coloring, and the search before those detectors shows the same 14-cell coloring on that board. Run it with `--reporter=verbose` to see the metrics annotation.
+- `find-hint-step-script.test.ts` holds one mined board per technique the default registry emits in a hint chain, each a position where that technique is the simplest available step (the X-Chain board also carries the eliminations of earlier hints), and applies each hint through a real `FieldEngine`. Every hint loop passes `snapshot.eliminatedCandidates` like the app, or elimination-only hints repeat forever. It also covers a budget-exhausted board, candidate-state continuation, undo, serialization, and explicit reveal. `hint-progress.test.ts` plays hints to the end over generated Newbie to Nightmare puzzles and `@suuudokuuu/hell-corpus` Hell and Infinity samples, without notes and with pencil notes or auto candidates, and asserts every hint makes safe progress, never strikes a solution candidate, and every run ends on a solved board after one placement per blank cell.
+- `hint-usefulness.test.ts` plays every hint, with eliminations, over every 20th Hell corpus board and gates the median forcing branch links (at most 8), fallback reveals (none), hints within 1.0 SE of the cheapest available step (all of them, using `seTechniqueRatings` from `@suuudokuuu/rating`), and the tinted cells on every page of every hint (`patternCellKeys`, `regionCellKeys` and the target, at most 14). The cap was 12 until the Hell corpus rebuild for Empty Rectangle, ALS-XZ and Sue de Coq moved board `000070090000008004042001070004000008800205009500000700070600130200800000060030000` into the sample: one of its hints routes through a 14-cell Simple Coloring, and the search before those detectors shows the same 14-cell coloring on that board.
 - Coverage thresholds: lines 99%, functions 100%.
 
 ## Exports
