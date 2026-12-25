@@ -81,13 +81,13 @@ describe('CurrentRunService', () => {
             yield* currentRunService.pause(false);
 
             assert.deepInclude(yield* getRun, { phase: RunPhaseEnum.AWAY });
-            assert.deepStrictEqual(yield* currentRunService.focus(), { isChallengeRun: false, shouldRunTimer: true });
+            assert.deepStrictEqual(yield* currentRunService.focus(true), { isChallengeRun: false, shouldRunTimer: true });
             assert.deepInclude(yield* getRun, { phase: RunPhaseEnum.PLAYING });
 
             yield* currentRunService.pause();
 
             assert.deepInclude(yield* getRun, { phase: RunPhaseEnum.PAUSED });
-            assert.deepStrictEqual(yield* currentRunService.focus(), { isChallengeRun: false, shouldRunTimer: false });
+            assert.deepStrictEqual(yield* currentRunService.focus(true), { isChallengeRun: false, shouldRunTimer: false });
 
             yield* saveRun({ isChallengeRun: true });
             yield* currentRunService.pause();
@@ -107,14 +107,14 @@ describe('CurrentRunService', () => {
             );
             const finishedChallengeRun = yield* getRun;
 
-            assert.deepStrictEqual(yield* currentRunService.focus(), { isChallengeRun: true, shouldRunTimer: false });
+            assert.deepStrictEqual(yield* currentRunService.focus(true), { isChallengeRun: true, shouldRunTimer: false });
             assert.deepStrictEqual(yield* getRun, finishedChallengeRun);
 
             yield* finishRun({}, false, false);
             yield* currentRunService.pause(false);
             yield* currentRunService.resume;
 
-            assert.deepStrictEqual(yield* currentRunService.focus(), { isChallengeRun: false, shouldRunTimer: false });
+            assert.deepStrictEqual(yield* currentRunService.focus(true), { isChallengeRun: false, shouldRunTimer: false });
             assert.strictEqual((yield* getRun).phase, RunPhaseEnum.FINISHED);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
@@ -125,7 +125,7 @@ describe('CurrentRunService', () => {
 
             yield* TestClock.setTime(wallClockStartMs + anchoredElapsedTime * millisecondsPerSecond);
             yield* saveRun({ isChallengeRun: true, elapsedTime: anchoredElapsedTime });
-            yield* currentRunService.focus();
+            yield* currentRunService.focus(true);
 
             assert.strictEqual((yield* getRun).wallClockStartMs, wallClockStartMs);
 

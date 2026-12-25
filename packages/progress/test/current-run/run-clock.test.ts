@@ -49,7 +49,7 @@ const startRun = (isChallengeRun: boolean) =>
             maxMistakes: 3,
             dailyDayNumber: 0
         });
-        yield* currentRunService.focus();
+        yield* currentRunService.focus(true);
 
         return currentRunService;
     });
@@ -68,7 +68,7 @@ describe('run clock', () => {
             yield* setTimeAfterStart(closedMs);
             yield* currentRunService.tick;
             yield* currentRunService.resume;
-            yield* currentRunService.focus();
+            yield* currentRunService.focus(true);
             yield* setTimeAfterStart(closedMs + placedAfterResumeMs);
             yield* currentRunService.save({
                 sudokuString,
@@ -103,11 +103,11 @@ describe('run clock', () => {
             yield* currentRunService.stopClock;
             yield* setTimeAfterStart(closedMs);
             yield* currentRunService.tick;
-            yield* currentRunService.focus();
+            yield* currentRunService.focus(true);
             yield* setTimeAfterStart(closedMs + tickAfterReturnMs);
             yield* currentRunService.tick;
             yield* setTimeAfterStart(closedMs * 2);
-            yield* currentRunService.focus();
+            yield* currentRunService.focus(true);
             yield* setTimeAfterStart(closedMs * 2 + tickAfterReturnMs);
             yield* currentRunService.tick;
 
@@ -123,7 +123,7 @@ describe('run clock', () => {
             yield* currentRunService.focus(false);
             yield* setTimeAfterStart(closedMs * 2);
             yield* currentRunService.tick;
-            yield* currentRunService.focus();
+            yield* currentRunService.focus(true);
             yield* setTimeAfterStart(closedMs * 2 + tickAfterReturnMs);
             yield* currentRunService.tick;
 
@@ -138,7 +138,7 @@ describe('run clock', () => {
             yield* currentRunService.leaveRun;
             yield* currentRunService.stopClock;
             yield* setTimeAfterStart(challengeAwayMs);
-            yield* currentRunService.focus();
+            yield* currentRunService.focus(true);
 
             assert.strictEqual(yield* getElapsedTime, challengeAwayMs / millisecondsPerSecond);
         }).pipe(Effect.provide(ProgressTestLayer))

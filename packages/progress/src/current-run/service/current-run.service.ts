@@ -345,15 +345,14 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()('@su
         const updateRunWithStats = (statsMove: StatsMoveType) =>
             sql.withTransaction(Effect.andThen(tickClock, applyStatsMove(statsMove))).pipe(Effect.orDie);
         const updateRun = (update: (run: CurrentRunType) => CurrentRunType) => updateRunWithStats((run, counts) => [update(run), counts]);
-        const restartRun = (shouldStartClock = true) =>
-            Effect.flatMap(Clock.currentTimeMillis, nowMs =>
-                sql.withTransaction(
-                    applyStatsMove((run, counts) => [
-                        run.phase === RunPhaseEnum.FINISHED ? run : restartRunClock(resumeRun(run), shouldStartClock ? nowMs : 0),
-                        counts
-                    ])
-                )
-            ).pipe(Effect.orDie);
+        const restartRun = Effect.flatMap(Clock.currentTimeMillis, nowMs =>
+            sql.withTransaction(
+                applyStatsMove((run, counts) => [
+                    run.phase === RunPhaseEnum.FINISHED ? run : restartRunClock(resumeRun(run), nowMs),
+                    counts
+                ])
+            )
+        ).pipe(Effect.orDie);
         const returnToCurrentRun = Effect.flatMap(Clock.currentTimeMillis, nowMs => updateRun(run => returnToRun(run, nowMs)));
         const finishRun = Effect.fn('CurrentRunService.finish')(
             function* (isWon: boolean, isChallenge: boolean) {
@@ -414,27 +413,34 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()('@su
                 sql.withTransaction(Effect.tap(currentRunRepository.get, () => currentRunRepository.remove))
             ).pipe(Effect.orDie),
             pause: (shouldShowPauseScreen = true) => updateRun(run => pauseRun(run, shouldShowPauseScreen)),
-            resume: restartRun(),
+            resume: restartRun,
             tick: tickClock,
             stopClock: updateRun(run => (run.isChallengeRun ? run : { ...run, clockCheckpointMs: 0 })),
-            focus: Effect.fn('CurrentRunService.focus')(function* (shouldStartClock: boolean = true) {
-                const currentRun = yield* currentRunRepository.get;
+            focus: Effect.fn('CurrentRunService.focus')(
+                function* (shouldStartClock: boolean) {
+                    const nowMs = yield* Clock.currentTimeMillis;
+                    const currentRun = yield* currentRunRepository.get;
 
-                if (Option.isNone(currentRun)) {
-                    return { isChallengeRun: false, shouldRunTimer: false };
-                }
+                    if (Option.isNone(currentRun)) {
+                        return { isChallengeRun: false, shouldRunTimer: false };
+                    }
 
-                const { isChallengeRun, phase } = currentRun.value;
-                const shouldRunTimer = phase === RunPhaseEnum.PLAYING || phase === RunPhaseEnum.AWAY;
+                    const { isChallengeRun, phase } = currentRun.value;
+                    const shouldRunTimer = phase === RunPhaseEnum.PLAYING || phase === RunPhaseEnum.AWAY;
 
-                if (!shouldRunTimer) {
+                    if (!shouldRunTimer) {
+                        return { isChallengeRun, shouldRunTimer };
+                    }
+
+                    yield* isChallengeRun
+                        ? returnToCurrentRun
+                        : currentRunRepository.save(restartRunClock(resumeRun(currentRun.value), shouldStartClock ? nowMs : 0));
+
                     return { isChallengeRun, shouldRunTimer };
-                }
-
-                yield* isChallengeRun ? returnToCurrentRun : restartRun(shouldStartClock);
-
-                return { isChallengeRun, shouldRunTimer };
-            }),
+                },
+                sql.withTransaction,
+                Effect.orDie
+            ),
             returnToRun: returnToCurrentRun,
             leaveRun: updateRun(run =>
                 !run.isChallengeRun || isLastEventAway(run) ? run : withTimelineMarker(run, TimelineEventKindEnum.Away)

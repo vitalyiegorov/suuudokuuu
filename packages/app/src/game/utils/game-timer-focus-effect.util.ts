@@ -56,7 +56,7 @@ export const gameTimerFocusEffect = (openPauseScreen: () => void) =>
             });
 
         const startClockWhenActive = Effect.repeat(nextAppState, { until: appState => appState === 'active' }).pipe(
-            Effect.andThen(Effect.uninterruptible(currentRunService.focus()))
+            Effect.andThen(Effect.uninterruptible(currentRunService.focus(true)))
         );
 
         const pauseOnBackground = Effect.raceFirst(
@@ -68,7 +68,9 @@ export const gameTimerFocusEffect = (openPauseScreen: () => void) =>
             Effect.andThen(Effect.sync(openPauseScreen))
         );
 
-        const runOrdinaryTimer = isActiveAtFocus ? pauseOnBackground : Effect.andThen(startClockWhenActive, pauseOnBackground);
+        const runOrdinaryTimer = isActiveAtFocus
+            ? pauseOnBackground
+            : Effect.flatMap(startClockWhenActive, run => (run.shouldRunTimer ? pauseOnBackground : Effect.void));
 
         yield* isChallengeRun ? runChallengeTimer(true) : runOrdinaryTimer;
     }).pipe(Effect.scoped);

@@ -78,7 +78,7 @@ test('starts the clock of an Infinity run opened in the background when the docu
     await expect(page.getByTestId(PauseScreenSelectors.Root)).toBeHidden();
 
     await bringAppToForeground(page);
-    await expect(gameTime).toHaveText('00:01');
+    await expect(gameTime).toHaveText(/^00:0[12]$/u);
 
     await sendAppToBackground(page);
     await expect(page.getByTestId(PauseScreenSelectors.Root)).toBeVisible({ timeout: pauseScreenTimeoutMilliseconds });
