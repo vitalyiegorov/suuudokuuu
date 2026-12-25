@@ -213,6 +213,24 @@
             ]
         }
     },
+    "rules": {
+        "no-restricted-imports": [
+            "error",
+            {
+                "paths": [
+                    { "name": "effect", "message": "Import the Effect module by subpath." },
+                    { "name": "zod", "message": "Effect Schema is the only validator." }
+                ],
+                "patterns": [{ "group": ["zod/**"], "message": "Effect Schema is the only validator." }]
+            }
+        ],
+        "architecture/export-matches-file-name": "error",
+        "architecture/file-layout": "error",
+        "architecture/hook-calls-hook": "error",
+        "architecture/module-boundaries": "error",
+        "architecture/no-barrel": "error",
+        "architecture/one-export-per-file": "error"
+    },
     "ignorePatterns": [
         ".agents/**",
         ".claude/**",
@@ -1438,27 +1456,6 @@
             }
         },
         {
-            "files": ["**/*.{ts,tsx,mts,cts,js,mjs,cjs}"],
-            "rules": {
-                "no-restricted-imports": [
-                    "error",
-                    {
-                        "paths": [
-                            { "name": "effect", "message": "Import the Effect module by subpath." },
-                            { "name": "zod", "message": "Effect Schema is the only validator." }
-                        ],
-                        "patterns": [{ "group": ["zod/*"], "message": "Effect Schema is the only validator." }]
-                    }
-                ],
-                "architecture/export-matches-file-name": "error",
-                "architecture/file-layout": "error",
-                "architecture/hook-calls-hook": "error",
-                "architecture/module-boundaries": "error",
-                "architecture/no-barrel": "error",
-                "architecture/one-export-per-file": "error"
-            }
-        },
-        {
             "files": ["packages/app/src/app/history/[[]difficulty[]]/[[]completedAt[]].tsx"],
             "plugins": ["unicorn"],
             "rules": {
@@ -1485,7 +1482,8 @@
                                 "name": "effect",
                                 "message": "Import the Effect module by subpath."
                             }
-                        ]
+                        ],
+                        "patterns": [{ "group": ["zod/**"], "message": "Effect Schema is the only validator." }]
                     }
                 ]
             }
