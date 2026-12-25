@@ -239,6 +239,13 @@
         "rimraf": "6.1.6",
       },
     },
+    "packages/lint": {
+      "name": "@suuudokuuu/lint",
+      "version": "0.1.0",
+      "devDependencies": {
+        "@oxlint/plugins": "1.98.0",
+      },
+    },
     "packages/mcp": {
       "name": "@suuudokuuu/mcp",
       "version": "2.50.2",
@@ -1334,6 +1341,8 @@
 
     "@oxc-transform/binding-win32-x64-msvc": ["@oxc-transform/binding-win32-x64-msvc@0.111.0", "", { "os": "win32", "cpu": "x64" }, "sha512-QddKW4kBH0Wof6Y65eYCNHM4iOGmCTWLLcNYY1FGswhzmTYOUVXajNROR+iCXAOFnOF0ldtsR79SyqgyHH1Bgg=="],
 
+    "@oxlint/plugins": ["@oxlint/plugins@1.98.0", "", {}, "sha512-yOZ4Fq7szYty3KwAYADr66WhT27kwK41U26WgV08pWkp27WZFtdjuwJSzzgp5bTmSQe/q9DA1MU0W+j+KbXtZw=="],
+
     "@paulirish/trace_engine": ["@paulirish/trace_engine@0.0.53", "", { "dependencies": { "legacy-javascript": "latest", "third-party-web": "latest" } }, "sha512-PUl/vlfo08Oj804VI5nDPeSk9vyslnBlVzDDwFt8SUVxY8+KdGMkra/vrXjEEHe8gb7+RqVTfOIlGw0nyrEelA=="],
 
     "@pdf-lib/fontkit": ["@pdf-lib/fontkit@1.1.1", "", { "dependencies": { "pako": "^1.0.6" } }, "sha512-KjMd7grNapIWS/Dm0gvfHEilSyAmeLvrEGVcqLGi0VYebuqqzTbgF29efCx7tvx+IEbG3zQciRSWl3GkUSvjZg=="],
@@ -1515,6 +1524,8 @@
     "@suuudokuuu/hell-corpus": ["@suuudokuuu/hell-corpus@workspace:packages/hell-corpus"],
 
     "@suuudokuuu/landing": ["@suuudokuuu/landing@workspace:packages/landing"],
+
+    "@suuudokuuu/lint": ["@suuudokuuu/lint@workspace:packages/lint"],
 
     "@suuudokuuu/mcp": ["@suuudokuuu/mcp@workspace:packages/mcp"],
 

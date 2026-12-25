@@ -27,6 +27,7 @@
         "strictNullChecks": true,
         "noImplicitThis": true,
         "noImplicitAny": true,
+        "allowUnreachableCode": false,
         "noUnusedLocals": true,
         "noUnusedParameters": true,
         "noImplicitReturns": true,
