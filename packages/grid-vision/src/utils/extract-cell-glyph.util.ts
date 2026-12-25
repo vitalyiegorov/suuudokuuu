@@ -1,7 +1,7 @@
-import { CELL_SIZE, GLYPH_PIXEL_COUNT, GLYPH_SIZE, MAXIMUM_GRAY, PIXEL_CENTER } from '../constants/grid-vision.constant';
+import { CELL_SIZE, GLYPH_PIXEL_COUNT, GLYPH_SIZE, PIXEL_CENTER } from '../constants/grid-vision.constant';
 
 import { dilateMask } from './dilate-mask.util';
-import { labelComponents } from './label-components.util';
+import { invertLevels } from './invert-levels.util';
 import { stripCrossingStrokes } from './strip-crossing-strokes.util';
 
 import type { BinaryImageInterface } from '../interfaces/binary-image.interface';
@@ -45,56 +45,77 @@ const cropCell = (mask: BinaryImageInterface, row: number, column: number): Bina
 const readCellLevels = (gray: GrayImageInterface, row: number, column: number): Float32Array => {
     const levels = new Float32Array(CROP_SIZE * CROP_SIZE);
     const originOffset = (row * CELL_SIZE + CELL_MARGIN) * gray.width + column * CELL_SIZE + CELL_MARGIN;
+    const size = CROP_SIZE;
 
-    for (let pixel = 0; pixel < levels.length; pixel += 1) {
-        levels[pixel] = gray.data[originOffset + Math.floor(pixel / CROP_SIZE) * gray.width + (pixel % CROP_SIZE)];
+    for (let y = 0; y < size; y += 1) {
+        const start = originOffset + y * gray.width;
+
+        levels.set(gray.data.subarray(start, start + size), y * size);
     }
 
     return levels;
 };
 
 const cropLightInk = (levels: Float32Array): BinaryImageInterface | null => {
-    const background = levels.slice().sort()[Math.floor(levels.length / 2)];
-    const data = new Uint8Array(levels.length);
+    const contrast = LIGHT_INK_CONTRAST;
+    const { length } = levels;
+    const middle = Math.floor(length / 2);
+    let brightest = 0;
+
+    for (let pixel = 0; pixel < length; pixel += 1) {
+        brightest = levels[pixel] > brightest ? levels[pixel] : brightest;
+    }
+
+    let paperCount = 0;
+
+    for (let pixel = 0; pixel < length; pixel += 1) {
+        paperCount += levels[pixel] + contrast <= brightest ? 0 : 1;
+
+        if (paperCount >= length - middle) {
+            return null;
+        }
+    }
+
+    const threshold = levels.slice().sort()[middle] + contrast;
+    const data = new Uint8Array(length);
     let inkArea = 0;
 
-    for (let pixel = 0; pixel < data.length; pixel += 1) {
-        data[pixel] = levels[pixel] >= background + LIGHT_INK_CONTRAST ? 1 : 0;
-        inkArea += data[pixel];
+    for (let pixel = 0; pixel < length; pixel += 1) {
+        if (levels[pixel] >= threshold) {
+            data[pixel] = 1;
+            inkArea += 1;
+        }
     }
 
     return inkArea < MINIMUM_INK_AREA ? null : { width: CROP_SIZE, height: CROP_SIZE, data };
 };
 
-const invertLevels = (levels: Float32Array): Float32Array => {
-    const inverted = new Float32Array(levels.length);
-
-    for (let pixel = 0; pixel < levels.length; pixel += 1) {
-        inverted[pixel] = MAXIMUM_GRAY - levels[pixel];
-    }
-
-    return inverted;
-};
-
-const eraseGridLines = (crop: BinaryImageInterface): BinaryImageInterface => {
-    const data = crop.data.slice();
+const eraseGridLines = ({ width, height, data: source }: BinaryImageInterface): BinaryImageInterface => {
+    const data = source.slice();
+    const size = CROP_SIZE;
+    const minimumLineInk = LINE_INK_RATIO * size;
 
     for (const offset of EDGE_OFFSETS) {
         let rowInk = 0;
         let columnInk = 0;
 
-        for (let along = 0; along < CROP_SIZE; along += 1) {
-            rowInk += crop.data[offset * CROP_SIZE + along];
-            columnInk += crop.data[along * CROP_SIZE + offset];
+        for (let along = 0; along < size; along += 1) {
+            rowInk += source[offset * size + along];
+            columnInk += source[along * size + offset];
         }
 
-        for (let along = 0; along < CROP_SIZE; along += 1) {
-            data[offset * CROP_SIZE + along] = rowInk >= LINE_INK_RATIO * CROP_SIZE ? 0 : data[offset * CROP_SIZE + along];
-            data[along * CROP_SIZE + offset] = columnInk >= LINE_INK_RATIO * CROP_SIZE ? 0 : data[along * CROP_SIZE + offset];
+        if (rowInk >= minimumLineInk) {
+            data.fill(0, offset * size, offset * size + size);
+        }
+
+        if (columnInk >= minimumLineInk) {
+            for (let index = offset; index < size * size; index += size) {
+                data[index] = 0;
+            }
         }
     }
 
-    return { ...crop, data };
+    return { width, height, data };
 };
 
 const isCentralPiece = (component: ConnectedComponentInterface): boolean =>
@@ -131,18 +152,21 @@ const measureStrokeHeight = (pieces: readonly ConnectedComponentInterface[]): nu
 };
 
 const collectInkLevels = (levels: Float32Array, labels: Int32Array, isGlyphLabel: Uint8Array) => {
-    const glyphMask = new Uint8Array(labels.length);
+    const { length } = labels;
+    const glyphMask = new Uint8Array(length);
     let glyphArea = 0;
 
-    for (let pixel = 0; pixel < labels.length; pixel += 1) {
-        glyphMask[pixel] = isGlyphLabel[labels[pixel]];
-        glyphArea += glyphMask[pixel];
+    for (let pixel = 0; pixel < length; pixel += 1) {
+        if (isGlyphLabel[labels[pixel]] === 1) {
+            glyphMask[pixel] = 1;
+            glyphArea += 1;
+        }
     }
 
     const inkLevels = new Float32Array(glyphArea);
     let inkCount = 0;
 
-    for (let pixel = 0; pixel < labels.length; pixel += 1) {
+    for (let pixel = 0; pixel < length; pixel += 1) {
         if (glyphMask[pixel] === 1) {
             inkLevels[inkCount] = levels[pixel];
             inkCount += 1;
@@ -154,36 +178,75 @@ const collectInkLevels = (levels: Float32Array, labels: Int32Array, isGlyphLabel
 
 const measureDarkness = (levels: Float32Array, labels: Int32Array, isGlyphLabel: Uint8Array): Float32Array => {
     const { glyphMask, inkLevels } = collectInkLevels(levels, labels, isGlyphLabel);
-    const paper = levels.slice().sort()[Math.floor(levels.length / 2)];
+    const { length } = levels;
+    const paper = levels.slice().sort()[Math.floor(length / 2)];
     const contrast = Math.max(1, paper - inkLevels.sort()[Math.floor(INK_LEVEL_QUANTILE * inkLevels.length)]);
     const reach = dilateMask({ width: CROP_SIZE, height: CROP_SIZE, data: glyphMask }, GLYPH_REACH).data;
+    const darkness = new Float32Array(length);
 
-    for (let pixel = 0; pixel < levels.length; pixel += 1) {
-        levels[pixel] = reach[pixel] === 1 ? Math.min(1, Math.max(0, (paper - levels[pixel]) / contrast)) : 0;
+    for (let pixel = 0; pixel < length; pixel += 1) {
+        if (reach[pixel] === 1 && levels[pixel] < paper) {
+            darkness[pixel] = Math.min(1, (paper - levels[pixel]) / contrast);
+        }
     }
 
-    return levels;
+    return darkness;
 };
 
-const sampleGlyphPixel = (darkness: Float32Array, bounds: ConnectedComponentInterface, glyphIndex: number): number => {
-    const scale = GLYPH_BOX_SIZE / (Math.max(bounds.maxX - bounds.minX, bounds.maxY - bounds.minY) + 1);
-    const originX = (bounds.minX + bounds.maxX + 1) / 2 + ((glyphIndex % GLYPH_SIZE) - GLYPH_SIZE / 2) / scale;
-    const originY = (bounds.minY + bounds.maxY + 1) / 2 + (Math.floor(glyphIndex / GLYPH_SIZE) - GLYPH_SIZE / 2) / scale;
-    let inkSum = 0;
+const locateSamples = (center: number, scale: number): Int32Array => {
+    const samples = new Int32Array(GLYPH_SIZE * SUPERSAMPLE_COUNT);
 
-    for (let sample = 0; sample < SUPERSAMPLE_COUNT * SUPERSAMPLE_COUNT; sample += 1) {
-        const sourceX = Math.floor(originX + ((sample % SUPERSAMPLE_COUNT) + PIXEL_CENTER) / SUPERSAMPLE_COUNT / scale);
-        const sourceY = Math.floor(originY + (Math.floor(sample / SUPERSAMPLE_COUNT) + PIXEL_CENTER) / SUPERSAMPLE_COUNT / scale);
-        const isInside = sourceX >= 0 && sourceY >= 0 && sourceX < CROP_SIZE && sourceY < CROP_SIZE;
+    for (let index = 0; index < GLYPH_SIZE * SUPERSAMPLE_COUNT; index += 1) {
+        const sample = index % SUPERSAMPLE_COUNT;
+        const origin = center + ((index - sample) / SUPERSAMPLE_COUNT - GLYPH_SIZE / 2) / scale;
+        const source = Math.floor(origin + (sample + PIXEL_CENTER) / SUPERSAMPLE_COUNT / scale);
 
-        inkSum += isInside ? darkness[sourceY * CROP_SIZE + sourceX] : 0;
+        samples[index] = source >= 0 && source < CROP_SIZE ? source : -1;
     }
 
-    return inkSum / (SUPERSAMPLE_COUNT * SUPERSAMPLE_COUNT);
+    return samples;
+};
+
+const sampleGlyphPixel = (darkness: Float32Array, sourceXs: Int32Array, sourceYs: Int32Array, glyphIndex: number): number => {
+    const sampleCount = SUPERSAMPLE_COUNT;
+    const size = CROP_SIZE;
+    const column = glyphIndex % GLYPH_SIZE;
+    const firstX = column * sampleCount;
+    const firstY = ((glyphIndex - column) / GLYPH_SIZE) * sampleCount;
+    let inkSum = 0;
+
+    for (let sampleY = firstY; sampleY < firstY + sampleCount; sampleY += 1) {
+        const sourceY = sourceYs[sampleY];
+
+        if (sourceY >= 0) {
+            for (let sampleX = firstX; sampleX < firstX + sampleCount; sampleX += 1) {
+                const sourceX = sourceXs[sampleX];
+
+                if (sourceX >= 0) {
+                    inkSum += darkness[sourceY * size + sourceX];
+                }
+            }
+        }
+    }
+
+    return inkSum / (sampleCount * sampleCount);
+};
+
+const sampleGlyph = (darkness: Float32Array, bounds: ConnectedComponentInterface): Float32Array => {
+    const scale = GLYPH_BOX_SIZE / (Math.max(bounds.maxX - bounds.minX, bounds.maxY - bounds.minY) + 1);
+    const sourceXs = locateSamples((bounds.minX + bounds.maxX + 1) / 2, scale);
+    const sourceYs = locateSamples((bounds.minY + bounds.maxY + 1) / 2, scale);
+    const glyph = new Float32Array(GLYPH_PIXEL_COUNT);
+
+    for (let glyphIndex = 0; glyphIndex < GLYPH_PIXEL_COUNT; glyphIndex += 1) {
+        glyph[glyphIndex] = sampleGlyphPixel(darkness, sourceXs, sourceYs, glyphIndex);
+    }
+
+    return glyph;
 };
 
 const findGlyphPieces = (crop: BinaryImageInterface) => {
-    const { labels, components } = labelComponents(stripCrossingStrokes(eraseGridLines(crop)));
+    const { labels, components } = stripCrossingStrokes(eraseGridLines(crop));
     const pieces = components.filter(isCentralPiece);
     const bounds = pieces.length > 0 ? mergePieces(pieces) : null;
     const isGlyphLabel = new Uint8Array(components.length + 1);
@@ -217,7 +280,7 @@ export const extractCellGlyph = (
     const { labels, pieces, bounds, isGlyphLabel } = found;
 
     if (visitInk !== null) {
-        for (let pixel = 0; pixel < labels.length; pixel += 1) {
+        for (let pixel = 0; pixel < CROP_SIZE * CROP_SIZE; pixel += 1) {
             if (isGlyphLabel[labels[pixel]] === 1) {
                 visitInk(
                     column * CELL_SIZE + CELL_MARGIN + (pixel % CROP_SIZE),
@@ -230,7 +293,7 @@ export const extractCellGlyph = (
     const darkness = measureDarkness(isLightInk ? invertLevels(levels) : levels, labels, isGlyphLabel);
 
     return {
-        glyph: Float32Array.from({ length: GLYPH_PIXEL_COUNT }, (_, glyphIndex) => sampleGlyphPixel(darkness, bounds, glyphIndex)),
+        glyph: sampleGlyph(darkness, bounds),
         strokeHeight: measureStrokeHeight(pieces),
         isLightInk
     };

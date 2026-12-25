@@ -1,5 +1,5 @@
 import { BitmaskSolver } from '@suuudokuuu/solver-bitmask';
-import { GRID_BLANK_VALUE, GRID_SIZE, UNIQUENESS_COUNT_LIMIT } from '@suuudokuuu/solver-core';
+import { GRID_BLANK_VALUE, GRID_SIZE } from '@suuudokuuu/solver-core';
 
 import { isDefined } from '@rnw-community/shared';
 
@@ -104,22 +104,6 @@ export class Sudoku extends SerializableSudoku {
 
     isCorrectValue(cell?: CellInterface): boolean {
         return isDefined(cell) && this.field[cell.y][cell.x].value === cell.value;
-    }
-
-    isLastInCellGroupX(cell: CellInterface): boolean {
-        return cell.x < this.config.fieldSize - 1 && (cell.x + 1) % this.config.fieldGroupWidth === 0;
-    }
-
-    isLastInCellGroupY(cell: CellInterface): boolean {
-        return cell.y < this.config.fieldSize - 1 && (cell.y + 1) % this.config.fieldGroupHeight === 0;
-    }
-
-    isLastInRow(cell: CellInterface): boolean {
-        return cell.y === this.config.fieldSize - 1;
-    }
-
-    isLastInColumn(cell: CellInterface): boolean {
-        return cell.x === this.config.fieldSize - 1;
     }
 
     isBlankCell(cell?: CellInterface): cell is CellInterface {
@@ -276,10 +260,10 @@ export class Sudoku extends SerializableSudoku {
             const cellIndex = y * GRID_SIZE + x;
             const backup = grid[cellIndex];
             grid[cellIndex] = GRID_BLANK_VALUE;
-            if (this.solver.countSolutions(grid, UNIQUENESS_COUNT_LIMIT) === 1) {
-                blankCells += 1;
-            } else {
+            if (this.solver.hasSolutionWithout(grid, cellIndex, backup)) {
                 grid[cellIndex] = backup;
+            } else {
+                blankCells += 1;
             }
             if (blankCells >= targetBlankCells) {
                 break;

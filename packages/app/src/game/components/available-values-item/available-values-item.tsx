@@ -53,14 +53,14 @@ interface Props {
     readonly value: number;
     readonly progress: number;
     readonly remaining: number;
-    readonly correctValue?: number;
+    readonly isCorrect: boolean;
     readonly onSelect?: OnEventFn<number>;
     readonly ref: Ref<AvailableValuesItemRef>;
 }
 
 // oxlint-disable-next-line max-lines-per-function -- Layout/form component requires many lines
 export const AvailableValuesItem = (props: Props) => {
-    const { value, onSelect, progress, remaining, correctValue, ref } = props;
+    const { value, onSelect, progress, remaining, isCorrect, ref } = props;
 
     const { t } = useLingui();
     const { theme } = use(ThemeContext);
@@ -68,7 +68,6 @@ export const AvailableValuesItem = (props: Props) => {
     const isMotionReduced = useReduceMotion();
     const digitTextStyle = useDigitTextStyle();
 
-    const isCorrect = value === correctValue;
     const pressAnimatedBgColor = isCorrect ? theme.colors.board.sameValue : theme.colors.board.error;
 
     const animated = useSharedValue(0);

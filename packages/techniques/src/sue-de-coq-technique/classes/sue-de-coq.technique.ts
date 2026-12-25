@@ -1,6 +1,7 @@
 import { isNotEmptyArray } from '@rnw-community/shared';
 
 import { SolutionTechniqueEnum } from '../../@generic/enums/solution-technique.enum';
+import { countMaskBits } from '../../@generic/utils/count-mask-bits.util';
 import { createEliminationResults } from '../../@generic/utils/create-elimination-results.util';
 import { getValueBit } from '../../@generic/utils/get-value-bit.util';
 import { hasMaskValue } from '../../@generic/utils/has-mask-value.util';
@@ -41,7 +42,10 @@ const getValues = (valueMask: number, excludedMask = 0): number[] => {
     return values;
 };
 
-const sharesValue = (firstMask: number, secondMask: number): boolean => getValues(firstMask).some(value => hasMaskValue(secondMask, value));
+/* oxlint-disable no-bitwise -- compares value sets as bitmasks */
+const sharesValue = (firstMask: number, secondMask: number): boolean => (firstMask & secondMask) !== 0;
+const countOtherValues = (valueMask: number, excludedMask: number): number => countMaskBits(valueMask & ~excludedMask);
+/* oxlint-enable no-bitwise */
 
 const getCellSubsets = (context: CandidateContext, cells: readonly CellInterface[], minimumSize: number): CellSubsetInterface[] => {
     const subsets: CellSubsetInterface[] = [];
@@ -113,7 +117,7 @@ export class SueDeCoqTechnique implements TechniqueStrategyInterface {
             context,
             line.cells.filter(cell => box.cells.includes(cell)),
             minimumCoreSize
-        ).filter(core => getValues(core.valueMask).length >= core.cells.length + minimumCoreExtraValues);
+        ).filter(core => countMaskBits(core.valueMask) >= core.cells.length + minimumCoreExtraValues);
 
         if (cores.length === 0) {
             return [];
@@ -142,20 +146,13 @@ export class SueDeCoqTechnique implements TechniqueStrategyInterface {
         boxArms: readonly CellSubsetInterface[]
     ): TechniqueResultInterface[] {
         const { core } = intersection;
-        const getSlack = (arm: CellSubsetInterface): number => arm.cells.length - getValues(arm.valueMask, core.valueMask).length;
+        const getSlack = (arm: CellSubsetInterface): number => arm.cells.length - countOtherValues(arm.valueMask, core.valueMask);
         const isConnectedArm = (arm: CellSubsetInterface): boolean => sharesValue(arm.valueMask, core.valueMask);
-        const boxArmsBySlack = new Map<number, CellSubsetInterface[]>();
-
-        for (const boxArm of boxArms.filter(isConnectedArm)) {
-            const slack = getSlack(boxArm);
-
-            boxArmsBySlack.set(slack, [...(boxArmsBySlack.get(slack) ?? []), boxArm]);
-        }
-
+        const boxArmsBySlack = Map.groupBy(boxArms.filter(isConnectedArm), getSlack);
         const results: TechniqueResultInterface[] = [];
 
         for (const lineArm of lineArms.filter(isConnectedArm)) {
-            const requiredBoxSlack = getValues(core.valueMask).length - core.cells.length - getSlack(lineArm);
+            const requiredBoxSlack = countMaskBits(core.valueMask) - core.cells.length - getSlack(lineArm);
 
             for (const boxArm of boxArmsBySlack.get(requiredBoxSlack) ?? []) {
                 if (!sharesValue(lineArm.valueMask, boxArm.valueMask)) {

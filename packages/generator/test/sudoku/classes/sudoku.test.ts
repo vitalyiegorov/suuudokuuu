@@ -154,40 +154,6 @@ describe('Sudoku - Cell Highlighting and Comparison', () => {
     });
 });
 
-describe('Sudoku - Group Boundary Helpers', () => {
-    it('isLastInCellGroupX()', () => {
-        const sudoku = new Sudoku();
-
-        expect(sudoku.isLastInCellGroupX({ x: 2, y: 0, group: 0, value: 0 })).toBe(true);
-        expect(sudoku.isLastInCellGroupX({ x: 1, y: 0, group: 0, value: 0 })).toBe(false);
-    });
-
-    it('isLastInCellGroupY()', () => {
-        const sudoku = new Sudoku();
-
-        expect(sudoku.isLastInCellGroupY({ x: 0, y: 2, group: 0, value: 0 })).toBe(true);
-        expect(sudoku.isLastInCellGroupY({ x: 0, y: 1, group: 0, value: 0 })).toBe(false);
-    });
-});
-
-describe('Sudoku - Row Column Boundary Helpers', () => {
-    it('isLastInRow()', () => {
-        const sudoku = new Sudoku();
-
-        expect(sudoku.isLastInRow({ x: 0, y: 8, group: 0, value: 0 })).toBe(true);
-        expect(sudoku.isLastInRow({ x: 0, y: 7, group: 0, value: 0 })).toBe(false);
-        expect(sudoku.isLastInRow({ x: 8, y: 8, group: 0, value: 0 })).toBe(true);
-    });
-
-    it('isLastInColumn()', () => {
-        const sudoku = new Sudoku();
-
-        expect(sudoku.isLastInColumn({ x: 8, y: 0, group: 0, value: 0 })).toBe(true);
-        expect(sudoku.isLastInColumn({ x: 7, y: 0, group: 0, value: 0 })).toBe(false);
-        expect(sudoku.isLastInColumn({ x: 8, y: 8, group: 0, value: 0 })).toBe(true);
-    });
-});
-
 describe('Sudoku - Cell Value Operations', () => {
     it('setCellValue() throws on wrong value', () => {
         const sudoku = new Sudoku();

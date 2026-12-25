@@ -3,12 +3,14 @@ import { AppButton } from '@suuudokuuu/ui';
 import { use } from 'react';
 
 import { GameContext } from '../../context/game.context';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
 import { HintPanelSelectors } from '../hint-panel/hint-panel.selectors';
 import { HintPanelStyles as styles } from '../hint-panel/hint-panel.styles';
 
 export const HintStepperBack = () => {
     const { t } = useLingui();
-    const { engine, snapshot } = use(GameContext);
+    const { engine } = use(GameContext);
+    const snapshot = useGameSnapshot();
 
     const isFirstPage = snapshot.hintPageIndex === 0;
     const buttonStyles = [styles.stepperButton, isFirstPage && styles.disabledButton];

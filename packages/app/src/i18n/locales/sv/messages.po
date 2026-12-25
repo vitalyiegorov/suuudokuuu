@@ -2044,7 +2044,7 @@ msgstr "Dela sudoku"
 msgid "Share this game"
 msgstr "Dela det här spelet"
 
-#: src/screens/components/game-screen/game-actions/game-actions.tsx
+#: src/screens/components/game-screen/game-share-button/game-share-button.tsx
 msgid "Share this puzzle"
 msgstr "Dela det här sudokut"
 

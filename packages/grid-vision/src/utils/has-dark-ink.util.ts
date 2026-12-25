@@ -5,14 +5,18 @@ import type { GrayImageInterface } from '../interfaces/gray-image.interface';
 const LINE_SIDE_OFFSET = LINE_BAND + 4;
 
 const measureStripMean = (board: GrayImageInterface, position: number, isVertical: boolean): number => {
-    const across = Math.min(Math.max(position, 0), WARPED_GRID_SIZE - 1);
+    const size = WARPED_GRID_SIZE;
+    const across = Math.min(Math.max(position, 0), size - 1);
+    const { data } = board;
+    const step = isVertical ? size : 1;
+    const first = isVertical ? across : across * size;
     let sum = 0;
 
-    for (let along = 0; along < WARPED_GRID_SIZE; along += 1) {
-        sum += board.data[isVertical ? along * WARPED_GRID_SIZE + across : across * WARPED_GRID_SIZE + along];
+    for (let index = first; index < first + size * step; index += step) {
+        sum += data[index];
     }
 
-    return sum / WARPED_GRID_SIZE;
+    return sum / size;
 };
 
 const measureLineDeviation = (board: GrayImageInterface, linePosition: number, isVertical: boolean): number => {

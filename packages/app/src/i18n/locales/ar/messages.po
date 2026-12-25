@@ -2044,7 +2044,7 @@ msgstr "مشاركة السودوكو"
 msgid "Share this game"
 msgstr "مشاركة هذه اللعبة"
 
-#: src/screens/components/game-screen/game-actions/game-actions.tsx
+#: src/screens/components/game-screen/game-share-button/game-share-button.tsx
 msgid "Share this puzzle"
 msgstr "مشاركة هذا اللغز"
 

@@ -12,15 +12,18 @@ import {
 } from '../constants/grid-vision.constant';
 
 import { adaptiveThreshold } from './adaptive-threshold.util';
+import { downscaleLuma } from './downscale-luma.util';
 import { findCloserRegion } from './find-closer-region.util';
 import { findGridCorners } from './find-grid-corners.util';
 import { findGridLattice } from './find-grid-lattice.util';
 import { fitGridCorners } from './fit-grid-corners.util';
 import { hasDarkInk } from './has-dark-ink.util';
+import { invertLevels } from './invert-levels.util';
 import { keepThinInk } from './keep-thin-ink.util';
 import { projectPoint } from './project-point.util';
 import { refineGridCorners } from './refine-grid-corners.util';
 import { solveHomography } from './solve-homography.util';
+import { warpBoard } from './warp-board.util';
 
 import type { BinaryImageInterface } from '../interfaces/binary-image.interface';
 import type { GrayImageInterface } from '../interfaces/gray-image.interface';
@@ -43,88 +46,49 @@ const WARPED_TARGET_CORNERS: readonly PointInterface[] = [
     { x: 0, y: WARPED_GRID_SIZE }
 ];
 
-const toLuma = (image: RgbaImageInterface): GrayImageInterface => {
-    const data = new Float32Array(image.width * image.height);
-
-    for (let index = 0; index < data.length; index += 1) {
-        const offset = index * RGBA_CHANNEL_COUNT;
-
-        data[index] =
-            RED_LUMA_WEIGHT * image.data[offset] + GREEN_LUMA_WEIGHT * image.data[offset + 1] + BLUE_LUMA_WEIGHT * image.data[offset + 2];
-    }
-
-    return { width: image.width, height: image.height, data };
-};
-
-const measureDownscale = (image: GrayImageInterface): number => Math.max(1, Math.max(image.width, image.height) / MAXIMUM_IMAGE_SIDE);
-
-const downscaleLuma = (luma: GrayImageInterface, scale: number): GrayImageInterface => {
-    const width = Math.floor(luma.width / scale);
-    const height = Math.floor(luma.height / scale);
+const toLuma = ({ width, height, data: source }: RgbaImageInterface): GrayImageInterface => {
     const data = new Float32Array(width * height);
+    const channelCount = RGBA_CHANNEL_COUNT;
+    const red = RED_LUMA_WEIGHT;
+    const green = GREEN_LUMA_WEIGHT;
+    const blue = BLUE_LUMA_WEIGHT;
+    const { length } = data;
 
-    for (let index = 0; index < data.length; index += 1) {
-        const startX = Math.floor((index % width) * scale);
-        const endX = Math.max(startX + 1, Math.floor(((index % width) + 1) * scale));
-        const startY = Math.floor(Math.floor(index / width) * scale);
-        const endY = Math.max(startY + 1, Math.floor((Math.floor(index / width) + 1) * scale));
-        let sum = 0;
-
-        for (let sourceY = startY; sourceY < endY; sourceY += 1) {
-            for (let sourceX = startX; sourceX < endX; sourceX += 1) {
-                sum += luma.data[sourceY * luma.width + sourceX];
-            }
-        }
-
-        data[index] = sum / ((endX - startX) * (endY - startY));
+    for (let index = 0, offset = 0; index < length; index += 1, offset += channelCount) {
+        data[index] = red * source[offset] + green * source[offset + 1] + blue * source[offset + 2];
     }
 
     return { width, height, data };
 };
 
-const invertGray = (image: GrayImageInterface): GrayImageInterface => ({ ...image, data: image.data.map(value => MAXIMUM_GRAY - value) });
+const measureDownscale = (image: GrayImageInterface): number => Math.max(1, Math.max(image.width, image.height) / MAXIMUM_IMAGE_SIDE);
+
+const invertGray = (image: GrayImageInterface): GrayImageInterface => ({ ...image, data: invertLevels(image.data) });
 
 const projectWarpedPixel = (homography: Float64Array, index: number): PointInterface =>
     projectPoint(homography, (index % WARPED_GRID_SIZE) + PIXEL_CENTER, Math.floor(index / WARPED_GRID_SIZE) + PIXEL_CENTER);
 
-const warpBoard = ({ width, height, data: source }: GrayImageInterface, homography: Float64Array): GrayImageInterface => {
-    const [h00, h01, h02, h10, h11, h12, h20, h21, h22] = homography;
-    const data = new Float32Array(WARPED_GRID_SIZE * WARPED_GRID_SIZE);
-
-    for (let index = 0; index < data.length; index += 1) {
-        const x = (index % WARPED_GRID_SIZE) + PIXEL_CENTER;
-        const y = Math.floor(index / WARPED_GRID_SIZE) + PIXEL_CENTER;
-        const depth = h20 * x + h21 * y + h22;
-        const sourceX = Math.min(Math.max((h00 * x + h01 * y + h02) / depth - PIXEL_CENTER, 0), width - 1);
-        const sourceY = Math.min(Math.max((h10 * x + h11 * y + h12) / depth - PIXEL_CENTER, 0), height - 1);
-        const left = Math.floor(sourceX);
-        const top = Math.floor(sourceY);
-        const right = Math.min(left + 1, width - 1);
-        const bottomRow = Math.min(top + 1, height - 1) * width;
-        const horizontalWeight = sourceX - left;
-
-        data[index] =
-            (source[top * width + left] * (1 - horizontalWeight) + source[top * width + right] * horizontalWeight) * (1 - (sourceY - top)) +
-            (source[bottomRow + left] * (1 - horizontalWeight) + source[bottomRow + right] * horizontalWeight) * (sourceY - top);
-    }
-
-    return { width: WARPED_GRID_SIZE, height: WARPED_GRID_SIZE, data };
-};
-
 const measureLineCoverage = (mask: BinaryImageInterface, linePosition: number, isVertical: boolean): number => {
+    const { data } = mask;
+    const size = WARPED_GRID_SIZE;
+    const alongStep = isVertical ? size : 1;
+    const acrossStep = isVertical ? 1 : size;
+    const first = (linePosition - LINE_BAND) * acrossStep;
+    const end = first + (2 * LINE_BAND + 1) * acrossStep;
     let coveredCount = 0;
 
-    for (let along = 0; along < WARPED_GRID_SIZE; along += 1) {
-        let isCovered = false;
+    for (let along = 0; along < size; along += 1) {
+        const offset = along * alongStep;
 
-        for (let across = linePosition - LINE_BAND; across <= linePosition + LINE_BAND && !isCovered; across += 1) {
-            isCovered = mask.data[isVertical ? along * WARPED_GRID_SIZE + across : across * WARPED_GRID_SIZE + along] === 1;
+        for (let index = offset + first; index < offset + end; index += acrossStep) {
+            if (data[index] === 1) {
+                coveredCount += 1;
+                break;
+            }
         }
-
-        coveredCount += isCovered ? 1 : 0;
     }
 
-    return coveredCount / WARPED_GRID_SIZE;
+    return coveredCount / size;
 };
 
 const measureLineContrast = (mask: BinaryImageInterface, linePosition: number, isVertical: boolean): number => {

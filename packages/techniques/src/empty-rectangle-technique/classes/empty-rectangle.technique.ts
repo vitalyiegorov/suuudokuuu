@@ -25,9 +25,8 @@ export class EmptyRectangleTechnique implements TechniqueStrategyInterface {
     find(context: CandidateContext): TechniqueResultInterface[] {
         const index = getContextUnitValueIndex(context);
         const results: TechniqueResultInterface[] = [];
-        const boxPositions = index.units.flatMap((unit, unitPosition) => (unit.type === 'group' ? [unitPosition] : []));
 
-        for (const boxPosition of boxPositions) {
+        for (const boxPosition of index.geometry.unitPositionsByType.group) {
             for (const value of context.getValues()) {
                 for (const rectangle of this.findBoxRectangles(index.getUnitValueEntry(boxPosition, value).cells, value)) {
                     results.push(
@@ -69,7 +68,7 @@ export class EmptyRectangleTechnique implements TechniqueStrategyInterface {
         const crossedLine = isColumnLink ? rectangle.row : rectangle.column;
         const results: TechniqueResultInterface[] = [];
 
-        for (const linePosition of index.getLineUnitPositions(lineType)) {
+        for (const linePosition of index.geometry.unitPositionsByType[lineType]) {
             const linkCells = index.getUnitValueEntry(linePosition, rectangle.value).cells;
             const nearCell = linkCells.find(cell => (isColumnLink ? cell.y : cell.x) === crossedLine);
             const farCell = linkCells.find(cell => cell !== nearCell);

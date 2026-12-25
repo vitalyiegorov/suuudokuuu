@@ -7,20 +7,21 @@ import { isDefined } from '@rnw-community/shared';
 
 import { AppIconButton } from '../../../../@generic/components/app-icon-button/app-icon-button';
 import { ExitIcon } from '../../../../@generic/components/exit-icon/exit-icon';
-import { ShareIconConstant } from '../../../../@generic/constants/share-icon.constant';
 import { GameScreenSelectors } from '../game-screen.selectors';
 
 import { GameActionsStyles as styles } from './game-actions.styles';
+
+import type { ReactNode } from 'react';
 
 interface Props {
     readonly actionIconColor: string;
     readonly onExit: () => void;
     readonly onOpenSettings: () => void;
+    readonly children?: ReactNode;
     readonly onPause?: () => void;
-    readonly onShare?: () => void;
 }
 
-export const GameActions = ({ actionIconColor, onExit, onOpenSettings, onPause, onShare }: Props) => {
+export const GameActions = ({ actionIconColor, onExit, onOpenSettings, onPause, children }: Props) => {
     const { t } = useLingui();
 
     return (
@@ -36,17 +37,7 @@ export const GameActions = ({ actionIconColor, onExit, onOpenSettings, onPause, 
                     <LucidePause color={actionIconColor} />
                 </AppIconButton>
             ) : null}
-            {isDefined(onShare) ? (
-                <AppIconButton
-                    accessibilityLabel={t`Share this puzzle`}
-                    hitSlop={10}
-                    onPress={onShare}
-                    testID={GameScreenSelectors.ShareButton}
-                    variant="inverted"
-                >
-                    <ShareIconConstant color={actionIconColor} />
-                </AppIconButton>
-            ) : null}
+            {children}
             <AppIconButton
                 accessibilityLabel={t`Game settings`}
                 hitSlop={10}

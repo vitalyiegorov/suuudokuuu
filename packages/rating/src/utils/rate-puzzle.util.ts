@@ -21,7 +21,7 @@ const takeHardestRating = (hardest: PuzzleRatingInterface, step: TechniqueResult
 };
 
 export const ratePuzzle = (puzzleString: string): PuzzleRatingInterface => {
-    const solveResult = new TechniqueManager(Sudoku.fromString(puzzleString)).solveLogically(seTechniqueOrder);
+    const solveResult = new TechniqueManager(Sudoku.fromString(puzzleString)).solveWithBareSingles(seTechniqueOrder);
 
     if (solveResult.outcome !== 'solved') {
         return {

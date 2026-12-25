@@ -5,13 +5,15 @@ import { use } from 'react';
 import { emptyFn } from '@rnw-community/shared';
 
 import { GameContext } from '../../context/game.context';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
 import { runCurrentRunCommand } from '../../utils/run-current-run-command.util';
 import { HintPanelSelectors } from '../hint-panel/hint-panel.selectors';
 import { HintPanelStyles as styles } from '../hint-panel/hint-panel.styles';
 
 export const HintStepperNext = () => {
     const { t } = useLingui();
-    const { engine, snapshot } = use(GameContext);
+    const { engine } = use(GameContext);
+    const snapshot = useGameSnapshot();
 
     const handleNext = () => {
         if (engine.hintNext()) {

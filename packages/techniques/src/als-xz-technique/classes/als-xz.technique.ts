@@ -1,139 +1,33 @@
-import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
+import { isEmptyArray } from '@rnw-community/shared';
 
-import { CandidateContext } from '../../@generic/classes/candidate-context/candidate-context';
 import { SolutionTechniqueEnum } from '../../@generic/enums/solution-technique.enum';
 import { createEliminationResults } from '../../@generic/utils/create-elimination-results.util';
 
+import { AlmostLockedSetScan } from './almost-locked-set-scan/almost-locked-set-scan';
+
+import type { CandidateContext } from '../../@generic/classes/candidate-context/candidate-context';
 import type { TechniqueResultInterface } from '../../@generic/interfaces/technique-result.interface';
 import type { TechniqueStrategyInterface } from '../../@generic/interfaces/technique-strategy.interface';
-import type { CellInterface } from '@suuudokuuu/generator';
-
-interface AlmostLockedSetInterface {
-    readonly cells: readonly CellInterface[];
-    readonly values: readonly number[];
-    readonly cellsByValue: readonly (readonly CellInterface[])[];
-}
-
-const getCellsKey = (cells: readonly CellInterface[]): string => cells.map(cell => CandidateContext.getCellKey(cell)).join(',');
-
-const createAlmostLockedSet = (context: CandidateContext, cells: readonly CellInterface[]): AlmostLockedSetInterface => {
-    const cellsByValue: CellInterface[][] = Array.from({ length: context.getValues().length + 1 }, () => []);
-
-    for (const cell of cells) {
-        for (const value of context.getCandidates(cell)) {
-            cellsByValue[value].push(cell);
-        }
-    }
-
-    return { cells: [...cells], values: context.getValues().filter(value => isNotEmptyArray(cellsByValue[value])), cellsByValue };
-};
-
-const candidateKeyRowMultiplier = 256;
-const candidateKeyColumnMultiplier = 16;
-
-const getCandidateKey = (cell: CellInterface, value: number): number =>
-    cell.y * candidateKeyRowMultiplier + cell.x * candidateKeyColumnMultiplier + value;
-
-const getValueSeers = (context: CandidateContext, valueCells: readonly CellInterface[], value: number): CellInterface[] =>
-    context.getCommonPeers(valueCells).filter(cell => context.getCandidates(cell).includes(value));
-
-const indexByCandidate = (almostLockedSets: readonly AlmostLockedSetInterface[]): Map<number, number[]> => {
-    const setPositionsByCandidate = new Map<number, number[]>();
-
-    almostLockedSets.forEach((almostLockedSet, setPosition) => {
-        for (const value of almostLockedSet.values) {
-            for (const cell of almostLockedSet.cellsByValue[value]) {
-                const key = getCandidateKey(cell, value);
-                const setPositions = setPositionsByCandidate.get(key);
-
-                if (isDefined(setPositions)) {
-                    setPositions.push(setPosition);
-                } else {
-                    setPositionsByCandidate.set(key, [setPosition]);
-                }
-            }
-        }
-    });
-
-    return setPositionsByCandidate;
-};
+import type { AlmostLockedSetInterface } from '../interfaces/almost-locked-set.interface';
 
 export class ALSXZTechnique implements TechniqueStrategyInterface {
     readonly technique = SolutionTechniqueEnum.ALSXZ;
 
     find(context: CandidateContext): TechniqueResultInterface[] {
-        const almostLockedSets = this.findAlmostLockedSets(context);
-        const setPositionsByCandidate = indexByCandidate(almostLockedSets);
+        const scan = new AlmostLockedSetScan(context);
         const results: TechniqueResultInterface[] = [];
 
-        const linkCounts = new Array<number>(almostLockedSets.length).fill(0);
-
-        almostLockedSets.forEach((first, firstPosition) => {
-            for (const restrictedValue of first.values) {
-                const linkedPositions: number[] = [];
-
-                for (const seer of getValueSeers(context, first.cellsByValue[restrictedValue], restrictedValue)) {
-                    const setPositions = setPositionsByCandidate.get(getCandidateKey(seer, restrictedValue)) ?? [];
-
-                    for (let index = setPositions.length - 1; index >= 0 && setPositions[index] > firstPosition; index -= 1) {
-                        linkedPositions.push(setPositions[index]);
-                        linkCounts[setPositions[index]] += 1;
+        scan.almostLockedSets.forEach((first, firstPosition) => {
+            for (const restrictedGroup of first.valueGroups) {
+                for (const setPosition of scan.getLinkedSetPositions(restrictedGroup)) {
+                    if (setPosition > firstPosition) {
+                        results.push(...this.createResults(context, first, scan.almostLockedSets[setPosition], restrictedGroup.value));
                     }
-                }
-
-                for (const secondPosition of linkedPositions) {
-                    const second = almostLockedSets[secondPosition];
-
-                    if (linkCounts[secondPosition] === second.cellsByValue[restrictedValue].length) {
-                        results.push(...this.createResults(context, first, second, restrictedValue));
-                    }
-
-                    linkCounts[secondPosition] = 0;
                 }
             }
         });
 
         return results;
-    }
-
-    private findAlmostLockedSets(context: CandidateContext): AlmostLockedSetInterface[] {
-        const almostLockedSets = new Map<string, AlmostLockedSetInterface>();
-        const valueCounts = new Array<number>(context.getValues().length + 1).fill(0);
-        const chosenCells: CellInterface[] = [];
-
-        for (const unit of context.getUnits()) {
-            const unitCells = unit.cells.filter(cell => context.getCandidates(cell).length > 1);
-            const visit = (startPosition: number, distinctValueCount: number): void => {
-                for (let position = startPosition; position < unitCells.length; position += 1) {
-                    let nextDistinctValueCount = distinctValueCount;
-
-                    for (const value of context.getCandidates(unitCells[position])) {
-                        nextDistinctValueCount += valueCounts[value] === 0 ? 1 : 0;
-                        valueCounts[value] += 1;
-                    }
-
-                    chosenCells.push(unitCells[position]);
-
-                    if (nextDistinctValueCount === chosenCells.length + 1 && chosenCells.length < unitCells.length) {
-                        almostLockedSets.set(getCellsKey(chosenCells), createAlmostLockedSet(context, chosenCells));
-                    }
-
-                    if (nextDistinctValueCount - chosenCells.length <= unitCells.length - position) {
-                        visit(position + 1, nextDistinctValueCount);
-                    }
-
-                    chosenCells.pop();
-
-                    for (const value of context.getCandidates(unitCells[position])) {
-                        valueCounts[value] -= 1;
-                    }
-                }
-            };
-
-            visit(0, 0);
-        }
-
-        return [...almostLockedSets.values()];
     }
 
     private createResults(
@@ -142,16 +36,23 @@ export class ALSXZTechnique implements TechniqueStrategyInterface {
         second: AlmostLockedSetInterface,
         restrictedValue: number
     ): TechniqueResultInterface[] {
-        if (first.cells.some(cell => second.cells.includes(cell))) {
+        const cells = context.getCells();
+        const eliminations = first.valueGroups.flatMap(({ value, seerCellIndexes }) => {
+            const secondSeerCellIndexes =
+                value === restrictedValue ? [] : (second.valueGroups.find(group => group.value === value)?.seerCellIndexes ?? []);
+
+            return isEmptyArray(secondSeerCellIndexes)
+                ? []
+                : seerCellIndexes
+                      .filter(cellIndex => secondSeerCellIndexes.includes(cellIndex))
+                      .map(cellIndex => ({ cell: cells[cellIndex], value }));
+        });
+
+        if (isEmptyArray(eliminations) || first.cellIndexes.some(cellIndex => second.cellIndexes.includes(cellIndex))) {
             return [];
         }
 
-        const patternCells = [...first.cells, ...second.cells];
-        const eliminations = first.values
-            .filter(value => value !== restrictedValue && isNotEmptyArray(second.cellsByValue[value]))
-            .flatMap(value =>
-                getValueSeers(context, [...first.cellsByValue[value], ...second.cellsByValue[value]], value).map(cell => ({ cell, value }))
-            );
+        const patternCells = [...first.cellIndexes, ...second.cellIndexes].map(cellIndex => cells[cellIndex]);
         const patternValues = [restrictedValue, ...eliminations.map(elimination => elimination.value)];
 
         return createEliminationResults(this.technique, eliminations, patternCells).map(result => ({

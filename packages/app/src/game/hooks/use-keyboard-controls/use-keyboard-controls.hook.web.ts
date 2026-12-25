@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
-import { useCurrentRun } from '../../query/use-current-run.query';
+import { useCurrentRunValue } from '../../query/use-current-run.query';
 import { gameGetArrowTargetCell } from '../../utils/game-get-arrow-target-cell.util';
 import { gameToggleAutoCandidates } from '../../utils/game-toggle-auto-candidates.util';
 import { gameToggleCellCandidate } from '../../utils/game-toggle-cell-candidate.util';
@@ -27,17 +27,14 @@ const isIgnoredKeyDown = (event: KeyboardEvent): boolean =>
 const isBoardCellTarget = (target: EventTarget | null): boolean =>
     target instanceof HTMLElement && isDefined(target.closest('[role="grid"]'));
 
-// oxlint-disable-next-line max-params
 export const useKeyboardControls = (
     engine: FieldEngine,
-    selectedCell: CellInterface | undefined,
     onSelectCell: OnEventFn<CellInterface | undefined>,
     onSelectValue: OnEventFn<number>,
     onExit: OnEventFn<void>
 ) => {
     const isFocused = useIsFocused();
-    const { maxMistakes } = useCurrentRun();
-    const canToggleAutoCandidates = maxMistakes > 0;
+    const canToggleAutoCandidates = useCurrentRunValue(({ maxMistakes }) => maxMistakes > 0);
 
     useHistoryShortcut(engine);
 
@@ -54,8 +51,9 @@ export const useKeyboardControls = (
 
             const { key, code, shiftKey } = e;
             const sudoku = engine.Sudoku;
+            const { selectedCell, stepScript } = engine.getSnapshot();
 
-            if (isDefined(engine.getSnapshot().stepScript)) {
+            if (isDefined(stepScript)) {
                 if (key === 'Escape') {
                     e.preventDefault();
                     engine.stopStepScript();
@@ -129,5 +127,5 @@ export const useKeyboardControls = (
             window.removeEventListener('keydown', handleKeyDown);
             window.removeEventListener('keydown', handleBoardCellSpace, true);
         };
-    }, [isFocused, selectedCell, onSelectCell, onSelectValue, engine, onExit, canToggleAutoCandidates]);
+    }, [isFocused, onSelectCell, onSelectValue, engine, onExit, canToggleAutoCandidates]);
 };

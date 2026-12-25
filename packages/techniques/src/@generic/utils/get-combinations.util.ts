@@ -1,23 +1,8 @@
-const createInitialCombinationIndexes = (size: number): number[] => {
-    const combinationIndexes: number[] = [];
-
-    for (let position = 0; position < size; position += 1) {
-        combinationIndexes.push(position);
-    }
-
-    return combinationIndexes;
-};
-
-const fillCombinationFromIndexes = <T>(items: readonly T[], combinationIndexes: number[], combination: T[], size: number): void => {
-    for (let position = 0; position < size; position += 1) {
-        combination[position] = items[combinationIndexes[position]];
-    }
-};
-
-const advanceCombinationIndexes = (combinationIndexes: number[], itemCount: number, size: number): boolean => {
+const advanceCombination = <T>(items: readonly T[], combinationIndexes: number[], combination: T[]): boolean => {
+    const size = combination.length;
     let position = size - 1;
 
-    while (position >= 0 && combinationIndexes[position] === itemCount - size + position) {
+    while (position >= 0 && combinationIndexes[position] === items.length - size + position) {
         position -= 1;
     }
 
@@ -25,10 +10,12 @@ const advanceCombinationIndexes = (combinationIndexes: number[], itemCount: numb
         return false;
     }
 
-    combinationIndexes[position] += 1;
+    let itemIndex = combinationIndexes[position] + 1;
 
-    for (let nextPosition = position + 1; nextPosition < size; nextPosition += 1) {
-        combinationIndexes[nextPosition] = combinationIndexes[nextPosition - 1] + 1;
+    for (; position < size; position += 1) {
+        combinationIndexes[position] = itemIndex;
+        combination[position] = items[itemIndex];
+        itemIndex += 1;
     }
 
     return true;
@@ -39,14 +26,13 @@ export const forEachCombination = <T>(items: readonly T[], size: number, visitCo
         return;
     }
 
-    const combinationIndexes = createInitialCombinationIndexes(size);
-    const combination = new Array<T>(size);
+    const combinationIndexes = Array.from({ length: size }, (_, position) => position);
+    const combination = items.slice(0, size);
     let hasMoreCombinations = true;
 
     while (hasMoreCombinations) {
-        fillCombinationFromIndexes(items, combinationIndexes, combination, size);
         visitCombination(combination);
-        hasMoreCombinations = advanceCombinationIndexes(combinationIndexes, items.length, size);
+        hasMoreCombinations = advanceCombination(items, combinationIndexes, combination);
     }
 };
 

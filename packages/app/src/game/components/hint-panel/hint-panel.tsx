@@ -10,7 +10,7 @@ import { animationEaseOutCurveConstant } from '../../../@generic/constants/anima
 import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook';
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { HintPanelEnterDurationMillisecondsConstant } from '../../constant/hint-panel-enter-duration.constant';
-import { GameContext } from '../../context/game.context';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
 import { HintLevelNarration } from '../hint-level-narration/hint-level-narration';
 import { HintPanelApplyButton } from '../hint-panel-apply-button/hint-panel-apply-button';
 import { HintPanelHeader } from '../hint-panel-header/hint-panel-header';
@@ -44,7 +44,7 @@ interface Props {
 
 export const HintPanel = ({ controlsTop, availableHeight }: Props) => {
     const { theme } = use(ThemeContext);
-    const { snapshot } = use(GameContext);
+    const snapshot = useGameSnapshot();
 
     const insets = useSafeAreaInsets();
 

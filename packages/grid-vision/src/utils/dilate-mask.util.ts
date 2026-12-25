@@ -1,27 +1,36 @@
 import type { BinaryImageInterface } from '../interfaces/binary-image.interface';
 
-const dilateAlongAxis = (mask: BinaryImageInterface, radius: number, isHorizontal: boolean): BinaryImageInterface => {
-    const data = new Uint8Array(mask.data.length);
-    const lineCount = isHorizontal ? mask.height : mask.width;
-    const length = isHorizontal ? mask.width : mask.height;
-    const step = isHorizontal ? 1 : mask.width;
+const dilateAlongAxis = (mask: BinaryImageInterface, radius: number, spreadValue: number, isHorizontal: boolean) => {
+    const { width, height, data: source } = mask;
+    const data = source.slice();
+    const lineCount = isHorizontal ? height : width;
+    const length = isHorizontal ? width : height;
+    const step = isHorizontal ? 1 : width;
+    const lineStep = isHorizontal ? width : 1;
 
     for (let line = 0; line < lineCount; line += 1) {
-        const start = isHorizontal ? line * mask.width : line;
-        let count = 0;
+        const start = line * lineStep;
+        let wasSpreading = false;
 
-        for (let position = -radius; position < length; position += 1) {
-            count += position + radius < length ? mask.data[start + (position + radius) * step] : 0;
-            count -= position - radius - 1 >= 0 ? mask.data[start + (position - radius - 1) * step] : 0;
+        for (let index = start, position = 0; position < length; position += 1, index += step) {
+            const isSpreading = source[index] === spreadValue;
 
-            if (position >= 0) {
-                data[start + position * step] = count > 0 ? 1 : 0;
+            if (isSpreading !== wasSpreading) {
+                const first = isSpreading && position > radius ? position - radius : 0;
+                const end = position + radius < length ? position + radius : length;
+                const spreadEnd = start + (isSpreading ? position : end) * step;
+
+                for (let spread = start + (isSpreading ? first : position) * step; spread < spreadEnd; spread += step) {
+                    data[spread] = spreadValue;
+                }
+
+                wasSpreading = isSpreading;
             }
         }
     }
 
-    return { ...mask, data };
+    return { width, height, data };
 };
 
-export const dilateMask = (mask: BinaryImageInterface, radius: number): BinaryImageInterface =>
-    dilateAlongAxis(dilateAlongAxis(mask, radius, true), radius, false);
+export const dilateMask = (mask: BinaryImageInterface, radius: number, spreadValue = 1): BinaryImageInterface =>
+    dilateAlongAxis(dilateAlongAxis(mask, radius, spreadValue, true), radius, spreadValue, false);

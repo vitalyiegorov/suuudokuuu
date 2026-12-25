@@ -4,5 +4,5 @@ import type { CellInterface } from '@suuudokuuu/generator';
 export interface CandidateUnitInterface {
     readonly type: CandidateUnitTypeType;
     readonly index: number;
-    readonly cells: CellInterface[];
+    readonly cells: readonly CellInterface[];
 }

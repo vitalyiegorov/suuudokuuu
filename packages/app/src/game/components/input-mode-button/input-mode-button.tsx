@@ -5,6 +5,7 @@ import { use } from 'react';
 import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button';
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { GameContext } from '../../context/game.context';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
 import { gameToggleInputMode } from '../../utils/game-toggle-input-mode.util';
 
 import { InputModeButtonSelectors } from './input-mode-button.selectors';
@@ -18,7 +19,8 @@ interface Props {
 export const InputModeButton = ({ sizeStyle }: Props) => {
     const { t } = useLingui();
     const { theme } = use(ThemeContext);
-    const { engine, snapshot } = use(GameContext);
+    const { engine } = use(GameContext);
+    const snapshot = useGameSnapshot();
 
     const handleToggle = () => {
         gameToggleInputMode(engine);

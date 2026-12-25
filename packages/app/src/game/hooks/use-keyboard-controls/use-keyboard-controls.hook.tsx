@@ -10,16 +10,14 @@ import type { FieldEngine } from '@suuudokuuu/field-core';
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { NativeSyntheticEvent } from 'react-native';
 
-// oxlint-disable-next-line max-params
 export const useKeyboardControls = (
     engine: FieldEngine,
-    selectedCell: CellInterface | undefined,
     onSelectCell: OnEventFn<CellInterface | undefined>,
     onSelectValue: OnEventFn<number>,
     onExit: OnEventFn<void>
 ) => {
     const handleKeyPress = (event: NativeSyntheticEvent<{ readonly key: string }>) => {
-        const action = keyboardKeyToAction(event.nativeEvent.key, engine.Sudoku, selectedCell);
+        const action = keyboardKeyToAction(event.nativeEvent.key, engine.Sudoku, engine.getSnapshot().selectedCell);
 
         if (isDefined(engine.getSnapshot().stepScript)) {
             if (action.type === 'exit') {

@@ -61,7 +61,9 @@ const getCommonEliminations = (
     const eliminations: IndexedCandidateInterface[] = [];
 
     for (let cellIndex = 0; cellIndex < board.cells.length; cellIndex += 1) {
-        for (const value of getMaskValues(getCommonEliminationMask(propagations, cellIndex), board.valueCount)) {
+        const commonMask = getCommonEliminationMask(propagations, cellIndex);
+
+        for (const value of commonMask === 0 ? [] : getMaskValues(commonMask, board.valueCount)) {
             if (isScopedElimination(board.cells[cellIndex], value, scope)) {
                 eliminations.push({ cellIndex, value });
             }

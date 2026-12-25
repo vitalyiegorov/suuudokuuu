@@ -154,7 +154,9 @@ const readCellAttributes = async (page: Page, attribute: 'aria-label' | 'backgro
                 (elements, attributeName) =>
                     elements.map((element): readonly [string, string | null] => [
                         element.getAttribute('data-testid') ?? '',
-                        attributeName === 'background' ? getComputedStyle(element).backgroundColor : element.getAttribute(attributeName)
+                        attributeName === 'background'
+                            ? getComputedStyle(element.firstElementChild ?? element).backgroundColor
+                            : element.getAttribute(attributeName)
                     ]),
                 attribute
             )
@@ -787,6 +789,8 @@ test('moves keyboard focus into the open hint card, never into the hidden contro
     await expect(hintButton).toBeFocused();
 });
 
+const lightSelectedTextColor = 'rgb(0, 0, 0)';
+
 test('shows the candidates an elimination hint strikes while candidates are hidden, then removes them on apply', async ({ page }) => {
     await openSharedHintPuzzle(page, eliminationHintSharedPuzzleEncodedConstant);
 
@@ -806,7 +810,12 @@ test('shows the candidates an elimination hint strikes while candidates are hidd
     );
 
     await expect(struckCell).toHaveAttribute('aria-label', notesPattern);
-    await expect(struckCell.getByText(value, { exact: true })).toHaveCSS('text-decoration-line', 'line-through');
+    const struckNote = struckCell.getByText(value, { exact: true });
+
+    await expect(struckNote).toHaveCSS('text-decoration-line', 'line-through');
+
+    await struckCell.click();
+    await expect(struckNote).toHaveCSS('color', lightSelectedTextColor);
 
     await page.getByTestId(HintPanelSelectors.ContinueButton).click();
     await expect(page.getByTestId(HintPanelSelectors.Progress)).toHaveAttribute('aria-label', /^Step 1 of \d+$/u);

@@ -1,5 +1,5 @@
 import type { GameSetupInterface } from './game-setup.interface';
-import type { FieldEngine, FieldSnapshotInterface } from '@suuudokuuu/field-core';
+import type { FieldEngine } from '@suuudokuuu/field-core';
 import type { CurrentRunType } from '@suuudokuuu/progress';
 import type { ImportedPuzzleAssessmentKindEnum, ImportedPuzzleAssessmentType } from '@suuudokuuu/puzzle-forge';
 
@@ -16,5 +16,4 @@ export interface GameContextValueInterface {
     ) => void;
     readonly engine: FieldEngine;
     readonly isCreatingGame: boolean;
-    readonly snapshot: FieldSnapshotInterface;
 }

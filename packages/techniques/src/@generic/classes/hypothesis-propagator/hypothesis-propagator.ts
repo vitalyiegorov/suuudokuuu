@@ -2,8 +2,11 @@ import { isDefined } from '@rnw-community/shared';
 
 import { ASSUMPTION_REASON, NAKED_SINGLE_REASON } from '../../constants/hypothesis-reason.constant';
 import { ForcingOutcomeKindEnum } from '../../enums/forcing-outcome-kind.enum';
+import { getMaskValues } from '../../utils/get-mask-values.util';
+import { getPositionBit } from '../../utils/get-position-bit.util';
 import { getPropagationKey } from '../../utils/get-propagation-key.util';
 import { getValueBit } from '../../utils/get-value-bit.util';
+import { hasMaskPosition } from '../../utils/has-mask-position.util';
 import { hasMaskValue } from '../../utils/has-mask-value.util';
 import { HypothesisPathTracer } from '../hypothesis-path-tracer/hypothesis-path-tracer';
 
@@ -14,14 +17,16 @@ import type { IndexedCandidateInterface } from '../../interfaces/indexed-candida
 import type { ForcingContradictionType } from '../../types/forcing-outcome.type';
 import type { CandidateContext } from '../candidate-context/candidate-context';
 
-const NO_HIDDEN_SINGLE_POSITION = -1;
-const CONTRADICTION_POSITION = -2;
 const INTEGER_BIT_WIDTH = 32;
 
 export class HypothesisPropagator {
     private readonly propagations = new Map<number, HypothesisPropagationInterface>();
-    private masks = new Uint16Array();
+    private masks: Uint16Array = new Uint16Array();
     private placedValues = new Int8Array();
+    private unitPlacedMasks: number[];
+    private changedUnitsMask = 0;
+    private missingValuesMask = 0;
+    private hiddenSinglesMask = 0;
     private placedCellIndexes: number[] = [];
     private placementOrders = new Int8Array();
     private placementReasons: number[] = [];
@@ -31,7 +36,30 @@ export class HypothesisPropagator {
     private contradiction: ForcingContradictionType | null = null;
     private contradictionEliminations: IndexedCandidateInterface[] = [];
 
-    constructor(private readonly board: HypothesisBoardInterface) {}
+    private readonly unitsMaskByCellIndex: readonly number[];
+    private readonly initialUnitPlacedMasks: readonly number[];
+    private readonly initialUnitsMask: number;
+
+    constructor(private readonly board: HypothesisBoardInterface) {
+        this.unitsMaskByCellIndex = board.cellUnitIndexes.map(unitIndexes =>
+            unitIndexes.reduce((mask, unitIndex) => mask + getPositionBit(unitIndex), 0)
+        );
+        this.initialUnitPlacedMasks = board.unitCellIndexes.map(cellIndexes =>
+            cellIndexes.reduce(
+                (mask, cellIndex) =>
+                    board.cellValues[cellIndex] === 0 || hasMaskValue(mask, board.cellValues[cellIndex])
+                        ? mask
+                        : mask + getValueBit(board.cellValues[cellIndex]),
+                0
+            )
+        );
+        this.masks = board.candidateMasks;
+        this.unitPlacedMasks = [...this.initialUnitPlacedMasks];
+        this.initialUnitsMask = board.unitCellIndexes.reduce(
+            (mask, _, unitIndex) => mask + (this.scanUnit(unitIndex) ? getPositionBit(unitIndex) : 0),
+            0
+        );
+    }
 
     getBoard(): HypothesisBoardInterface {
         return this.board;
@@ -69,6 +97,8 @@ export class HypothesisPropagator {
         this.pendingCellIndexes = [cellIndex];
         this.pendingValues = [value];
         this.pendingReasons = [ASSUMPTION_REASON];
+        this.unitPlacedMasks = [...this.initialUnitPlacedMasks];
+        this.changedUnitsMask = this.initialUnitsMask;
         this.contradiction = null;
         this.contradictionEliminations = [];
     }
@@ -113,11 +143,7 @@ export class HypothesisPropagator {
             return;
         }
 
-        this.placedValues[cellIndex] = value;
-        this.placedCellIndexes.push(cellIndex);
-        this.placementOrders[cellIndex] = this.placedCellIndexes.length;
-        this.placementReasons.push(reason);
-        this.masks[cellIndex] = 0;
+        this.recordPlacement(cellIndex, value, reason);
 
         for (const peerIndex of this.board.peerIndexes[cellIndex]) {
             if (!this.removePeerCandidate(peerIndex, value)) {
@@ -126,12 +152,29 @@ export class HypothesisPropagator {
         }
     }
 
+    private recordPlacement(cellIndex: number, value: number, reason: number): void {
+        this.placedValues[cellIndex] = value;
+        this.placedCellIndexes.push(cellIndex);
+        this.placementOrders[cellIndex] = this.placedCellIndexes.length;
+        this.placementReasons.push(reason);
+        this.masks[cellIndex] = 0;
+        /* oxlint-disable no-bitwise -- marks the units of the cell for the next scan and records the value as placed in them */
+        this.changedUnitsMask |= this.unitsMaskByCellIndex[cellIndex];
+
+        for (const unitIndex of this.board.cellUnitIndexes[cellIndex]) {
+            this.unitPlacedMasks[unitIndex] |= getValueBit(value);
+        }
+        /* oxlint-enable no-bitwise */
+    }
+
     private removePeerCandidate(peerIndex: number, value: number): boolean {
         if (!hasMaskValue(this.masks[peerIndex], value)) {
             return true;
         }
 
         this.masks[peerIndex] -= getValueBit(value);
+        // oxlint-disable-next-line no-bitwise -- marks the units that lost a candidate for the next hidden single scan
+        this.changedUnitsMask |= this.unitsMaskByCellIndex[peerIndex];
 
         if (this.masks[peerIndex] === 0) {
             this.contradiction = { kind: ForcingOutcomeKindEnum.EMPTY_CELL, cell: this.board.cells[peerIndex] };
@@ -152,68 +195,66 @@ export class HypothesisPropagator {
     }
 
     private queueHiddenSingles(): boolean {
-        const { unitCellIndexes, valueCount } = this.board;
+        const { unitCellIndexes } = this.board;
+        const { changedUnitsMask } = this;
         let hasQueuedAssignments = false;
 
-        for (let unitIndex = 0; unitIndex < unitCellIndexes.length; unitIndex += 1) {
-            for (let value = 1; value <= valueCount; value += 1) {
-                hasQueuedAssignments = this.queueUnitHiddenSingle(unitIndex, value) || hasQueuedAssignments;
+        this.changedUnitsMask = 0;
 
-                if (isDefined(this.contradiction)) {
-                    return hasQueuedAssignments;
+        for (let unitIndex = 0; unitIndex < unitCellIndexes.length; unitIndex += 1) {
+            if (hasMaskPosition(changedUnitsMask, unitIndex) && this.scanUnit(unitIndex)) {
+                if (this.missingValuesMask !== 0) {
+                    this.setNoPositionContradiction(unitIndex, getMaskValues(this.missingValuesMask, this.board.valueCount)[0]);
+
+                    return false;
                 }
+
+                this.queueUnitHiddenSingles(unitIndex);
+                hasQueuedAssignments = true;
             }
         }
 
         return hasQueuedAssignments;
     }
 
-    private queueUnitHiddenSingle(unitIndex: number, value: number): boolean {
-        const unitCellIndexes = this.board.unitCellIndexes[unitIndex];
-        const positionIndex = this.getUnitHiddenSinglePosition(unitCellIndexes, value);
+    private scanUnit(unitIndex: number): boolean {
+        const { masks } = this;
+        const placedMask = this.unitPlacedMasks[unitIndex];
+        let repeatedMask = 0;
+        let admittedMask = 0;
 
-        if (positionIndex === CONTRADICTION_POSITION) {
-            this.contradiction = {
-                kind: ForcingOutcomeKindEnum.NO_POSITION,
-                unitCells: unitCellIndexes.map(cellIndex => this.board.cells[cellIndex]),
-                value
-            };
-            this.contradictionEliminations = this.getPathTracer().getNoPositionEliminations(unitIndex, value);
+        /* oxlint-disable no-bitwise -- splits the values still to place into those admitted once, more than once and nowhere */
+        for (const cellIndex of this.board.unitCellIndexes[unitIndex]) {
+            const mask = masks[cellIndex];
 
-            return false;
+            repeatedMask |= admittedMask & mask;
+            admittedMask |= mask;
         }
 
-        if (positionIndex === NO_HIDDEN_SINGLE_POSITION) {
-            return false;
-        }
+        this.missingValuesMask = ~(admittedMask | placedMask) & (getPositionBit(this.board.valueCount) - 1);
+        this.hiddenSinglesMask = admittedMask & ~repeatedMask & ~placedMask;
 
-        this.pendingCellIndexes.push(positionIndex);
-        this.pendingValues.push(value);
-        this.pendingReasons.push(unitIndex);
-
-        return true;
+        return (this.missingValuesMask | this.hiddenSinglesMask) !== 0;
+        /* oxlint-enable no-bitwise */
     }
 
-    private getUnitHiddenSinglePosition(unitCellIndexes: readonly number[], value: number): number {
-        const { cellValues } = this.board;
-        const { masks, placedValues } = this;
-        let singlePositionIndex = CONTRADICTION_POSITION;
-
-        for (const cellIndex of unitCellIndexes) {
-            if (cellValues[cellIndex] === value || placedValues[cellIndex] === value) {
-                return NO_HIDDEN_SINGLE_POSITION;
-            }
-
-            if (hasMaskValue(masks[cellIndex], value)) {
-                if (singlePositionIndex !== CONTRADICTION_POSITION) {
-                    return NO_HIDDEN_SINGLE_POSITION;
-                }
-
-                singlePositionIndex = cellIndex;
-            }
+    private queueUnitHiddenSingles(unitIndex: number): void {
+        for (const value of getMaskValues(this.hiddenSinglesMask, this.board.valueCount)) {
+            this.pendingCellIndexes.push(
+                ...this.board.unitCellIndexes[unitIndex].filter(cellIndex => hasMaskValue(this.masks[cellIndex], value))
+            );
+            this.pendingValues.push(value);
+            this.pendingReasons.push(unitIndex);
         }
+    }
 
-        return singlePositionIndex;
+    private setNoPositionContradiction(unitIndex: number, value: number): void {
+        this.contradiction = {
+            kind: ForcingOutcomeKindEnum.NO_POSITION,
+            unitCells: this.board.unitCellIndexes[unitIndex].map(cellIndex => this.board.cells[cellIndex]),
+            value
+        };
+        this.contradictionEliminations = this.getPathTracer().getNoPositionEliminations(unitIndex, value);
     }
 
     private createPropagation(): HypothesisPropagationInterface {
@@ -237,8 +278,7 @@ export class HypothesisPropagator {
 
     static fromContext(context: CandidateContext): HypothesisPropagator {
         const cells = context.getCells();
-        const valueCount = context.getValues().length;
-        const unitCellIndexes = context.getUnits().map(unit => unit.cells.map(unitCell => unitCell.y * valueCount + unitCell.x));
+        const { cellIndexes, unitDescriptors, unitPlacesByCellIndex, values } = context.geometry;
 
         return new HypothesisPropagator({
             cells,
@@ -248,12 +288,10 @@ export class HypothesisPropagator {
                     .getCandidates(cell)
                     .reduce((mask, candidate) => (hasMaskValue(mask, candidate) ? mask : mask + getValueBit(candidate)), 0)
             ),
-            peerIndexes: cells.map(cell => context.getPeers(cell).map(peer => peer.y * valueCount + peer.x)),
-            unitCellIndexes,
-            cellUnitIndexes: cells.map((_, cellIndex) =>
-                unitCellIndexes.flatMap((unitCells, unitIndex) => (unitCells.includes(cellIndex) ? [unitIndex] : []))
-            ),
-            valueCount
+            peerIndexes: cellIndexes.map(cellIndex => context.geometry.getPeerCellIndexes(cellIndex)),
+            unitCellIndexes: unitDescriptors.map(unitDescriptor => unitDescriptor.cellIndexes),
+            cellUnitIndexes: unitPlacesByCellIndex.map(unitPlaces => unitPlaces.map(({ unitPosition }) => unitPosition)),
+            valueCount: values.length
         });
     }
 }

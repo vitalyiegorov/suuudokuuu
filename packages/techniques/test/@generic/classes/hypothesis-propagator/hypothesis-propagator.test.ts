@@ -38,10 +38,10 @@ describe('HypothesisPropagator', () => {
             const board = HypothesisPropagator.fromContext(context).getBoard();
 
             expect(board.peerIndexes.map(peerIndexes => peerIndexes.map(peerIndex => board.cells[peerIndex]))).toEqual(
-                context.getCells().map(cell => context.getPeers(cell))
+                context.getCells().map(cell => [...context.getPeers(cell)])
             );
             expect(board.unitCellIndexes.map(cellIndexes => cellIndexes.map(cellIndex => board.cells[cellIndex]))).toEqual(
-                context.getUnits().map(unit => unit.cells)
+                context.getUnits().map(unit => [...unit.cells])
             );
         }
     );

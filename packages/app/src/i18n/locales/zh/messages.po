@@ -2044,7 +2044,7 @@ msgstr "分享数独"
 msgid "Share this game"
 msgstr "分享这局游戏"
 
-#: src/screens/components/game-screen/game-actions/game-actions.tsx
+#: src/screens/components/game-screen/game-share-button/game-share-button.tsx
 msgid "Share this puzzle"
 msgstr "分享这道数独"
 

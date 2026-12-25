@@ -28,21 +28,36 @@ const sumLineBand = (profile: Float32Array, center: number, weigh: (position: nu
 
 const findLineComb = (profile: Float32Array) => {
     const smoothed = profile.map((_, center) => sumLineBand(profile, center, position => LINE_BAND + 1 - Math.abs(position - center)));
-    let best = { start: 0, pitch: CELL_SIZE, score: -Infinity };
+    const lineCount = GRID_SIZE;
+    const boxSize = BOX_SIZE;
+    const boxWeight = BOX_LINE_WEIGHT;
+    const size = WARPED_GRID_SIZE;
+    const pixelCenter = PIXEL_CENTER;
+    let bestStart = 0;
+    let bestPitch: number = CELL_SIZE;
+    let bestScore = -Infinity;
 
     for (let pitch = MINIMUM_PITCH; pitch <= MAXIMUM_PITCH; pitch += PITCH_STEP) {
-        for (let start = WARPED_GRID_SIZE - GRID_END_SLACK - GRID_SIZE * pitch; start <= GRID_END_SLACK; start += 1) {
+        for (let start = size - GRID_END_SLACK - lineCount * pitch; start <= GRID_END_SLACK; start += 1) {
             let score = 0;
 
-            for (let line = 0; line <= GRID_SIZE; line += 1) {
-                score += (smoothed[Math.round(start + line * pitch)] ?? 0) * (line % BOX_SIZE === 0 ? BOX_LINE_WEIGHT : 1);
+            for (let line = 0; line <= lineCount; line += 1) {
+                const rounding = start + line * pitch + pixelCenter;
+
+                if (rounding >= 0 && rounding < size) {
+                    score += smoothed[rounding - (rounding % 1)] * (line % boxSize === 0 ? boxWeight : 1);
+                }
             }
 
-            best = score > best.score ? { start, pitch, score } : best;
+            if (score > bestScore) {
+                bestStart = start;
+                bestPitch = pitch;
+                bestScore = score;
+            }
         }
     }
 
-    return best;
+    return { start: bestStart, pitch: bestPitch };
 };
 
 const fitGridEdges = (mask: BinaryImageInterface, isVertical: boolean, stripCenter: number) => {

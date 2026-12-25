@@ -2,10 +2,10 @@ import { msg } from '@lingui/core/macro';
 
 import { isNotEmptyArray } from '@rnw-community/shared';
 
-import type { GameCellAccessibilityLabelParamsInterface } from '../interface/game-cell-accessibility-label-params.interface';
 import type { MessageDescriptor } from '@lingui/core';
+import type { FieldCellContentInterface } from '@suuudokuuu/field-core';
 
-export const gameGetCellAccessibilityLabel = (params: GameCellAccessibilityLabelParamsInterface): MessageDescriptor => {
+export const gameGetCellAccessibilityLabel = (params: Omit<FieldCellContentInterface, 'isActive'>): MessageDescriptor => {
     const { candidates, cell, eliminatedCandidates, isEmpty, isWrong } = params;
 
     const row = cell.y + 1;

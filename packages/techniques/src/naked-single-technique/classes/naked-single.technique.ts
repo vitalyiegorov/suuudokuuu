@@ -7,6 +7,7 @@ import { createPlacementResult } from '../../@generic/utils/create-placement-res
 import type { CandidateContext } from '../../@generic/classes/candidate-context/candidate-context';
 import type { TechniqueResultInterface } from '../../@generic/interfaces/technique-result.interface';
 import type { TechniqueStrategyInterface } from '../../@generic/interfaces/technique-strategy.interface';
+import type { CellInterface } from '@suuudokuuu/generator';
 
 export class NakedSingleTechnique implements TechniqueStrategyInterface {
     readonly technique = SolutionTechniqueEnum.NakedSingle;
@@ -19,15 +20,24 @@ export class NakedSingleTechnique implements TechniqueStrategyInterface {
             const [value] = candidates;
 
             if (candidates.length === 1 && isDefined(value)) {
+                results.push(this.createResult(context, cell, value));
+            }
+        }
+
+        return results;
+    }
+
+    private createResult(context: CandidateContext, cell: CellInterface, value: number): TechniqueResultInterface {
+        return {
+            ...createPlacementResult(this.technique, cell, value, []),
+            get reasonCells() {
                 const filledPeers = context
                     .getPeers(cell)
                     .filter(peer => !context.isBlankCell(peer))
                     .sort(compareCells);
 
-                results.push(createPlacementResult(this.technique, cell, value, [cell, ...filledPeers]));
+                return [cell, ...filledPeers];
             }
-        }
-
-        return results;
+        };
     }
 }

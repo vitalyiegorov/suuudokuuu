@@ -2,7 +2,9 @@ import { isDefined } from '@rnw-community/shared';
 
 import { SolutionTechniqueEnum } from '../../@generic/enums/solution-technique.enum';
 import { canSee } from '../../@generic/utils/can-see.util';
+import { getContextUnitValueIndex } from '../../@generic/utils/context-scan-state.util';
 import { createPlacementResult } from '../../@generic/utils/create-placement-result.util';
+import { hasSingleBit } from '../../@generic/utils/has-single-bit.util';
 import { isSameCell } from '../../@generic/utils/is-same-cell.util';
 
 import type { CandidateContext } from '../../@generic/classes/candidate-context/candidate-context';
@@ -37,23 +39,37 @@ export class HiddenSingleTechnique implements TechniqueStrategyInterface {
     find(context: CandidateContext): TechniqueResultInterface[] {
         const results: TechniqueResultInterface[] = [];
 
-        for (const unit of context.getUnits()) {
+        const index = getContextUnitValueIndex(context);
+
+        for (let unitPosition = 0; unitPosition < index.units.length; unitPosition += 1) {
             for (const value of context.getValues()) {
-                const cellsWithCandidate = unit.cells.filter(cell => context.getCandidates(cell).includes(value));
-                const [targetCell] = cellsWithCandidate;
+                if (hasSingleBit(index.getPositionMask(unitPosition, value))) {
+                    const [targetCell] = index.getUnitValueEntry(unitPosition, value).cells;
 
-                if (cellsWithCandidate.length === 1 && isDefined(targetCell) && context.getCandidates(targetCell).length > 1) {
-                    const filledCells = context.getCells().filter(cell => cell.value === value);
-                    const blockedCells = unit.cells.filter(cell => context.isBlankCell(cell) && !isSameCell(cell, targetCell));
-
-                    results.push({
-                        ...createPlacementResult(this.technique, targetCell, value, unit.cells),
-                        blockingCells: findBlockingCells(filledCells, blockedCells)
-                    });
+                    if (context.getCandidates(targetCell).length > 1) {
+                        results.push(this.createResult(context, index.units[unitPosition].cells, targetCell, value));
+                    }
                 }
             }
         }
 
         return results;
+    }
+
+    private createResult(
+        context: CandidateContext,
+        unitCells: readonly CellInterface[],
+        targetCell: CellInterface,
+        value: number
+    ): TechniqueResultInterface {
+        return {
+            ...createPlacementResult(this.technique, targetCell, value, unitCells),
+            get blockingCells() {
+                return findBlockingCells(
+                    context.getCells().filter(cell => cell.value === value),
+                    unitCells.filter(cell => context.isBlankCell(cell) && !isSameCell(cell, targetCell))
+                );
+            }
+        };
     }
 }

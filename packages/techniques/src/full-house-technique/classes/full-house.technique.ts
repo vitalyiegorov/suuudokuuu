@@ -6,6 +6,7 @@ import { createPlacementResult } from '../../@generic/utils/create-placement-res
 import type { CandidateContext } from '../../@generic/classes/candidate-context/candidate-context';
 import type { TechniqueResultInterface } from '../../@generic/interfaces/technique-result.interface';
 import type { TechniqueStrategyInterface } from '../../@generic/interfaces/technique-strategy.interface';
+import type { CellInterface } from '@suuudokuuu/generator';
 
 export class FullHouseTechnique implements TechniqueStrategyInterface {
     readonly technique = SolutionTechniqueEnum.FullHouse;
@@ -14,10 +15,9 @@ export class FullHouseTechnique implements TechniqueStrategyInterface {
         const results: TechniqueResultInterface[] = [];
 
         for (const unit of context.getUnits()) {
-            const blankCells = unit.cells.filter(cell => context.isBlankCell(cell));
-            const [targetCell] = blankCells;
+            const targetCell = this.getOnlyBlankCell(context, unit.cells);
 
-            if (blankCells.length === 1 && isDefined(targetCell)) {
+            if (isDefined(targetCell)) {
                 const candidates = context.getCandidates(targetCell);
                 const [value] = candidates;
 
@@ -28,5 +28,21 @@ export class FullHouseTechnique implements TechniqueStrategyInterface {
         }
 
         return results;
+    }
+
+    private getOnlyBlankCell(context: CandidateContext, unitCells: readonly CellInterface[]): CellInterface | null {
+        let onlyBlankCell: CellInterface | null = null;
+
+        for (const cell of unitCells) {
+            if (context.isBlankCell(cell)) {
+                if (isDefined(onlyBlankCell)) {
+                    return null;
+                }
+
+                onlyBlankCell = cell;
+            }
+        }
+
+        return onlyBlankCell;
     }
 }

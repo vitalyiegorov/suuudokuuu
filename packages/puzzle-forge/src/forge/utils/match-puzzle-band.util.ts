@@ -17,7 +17,7 @@ export const createPuzzleBandMatcher = (band: DifficultyBandInterface): ((sudoku
             return { isAboveSimplerLadder: true, isWithinBand: true };
         }
 
-        const { outcome, steps } = new TechniqueManager(sudoku, strategies).solveLogically();
+        const { outcome, steps } = new TechniqueManager(sudoku, strategies).solveWithBareSingles();
         const { simplerLadderMaxTechnique } = band;
         const isAboveSimplerLadder =
             !isDefined(simplerLadderMaxTechnique) || outcome !== 'solved' || steps.some(step => step.technique > simplerLadderMaxTechnique);

@@ -8,9 +8,9 @@ import { isDefined } from '@rnw-community/shared';
 import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button';
 import { useSettings } from '../../../settings/query/use-settings.query';
 import { ThemeContext } from '../../../theme/context/theme.context';
-import { GameContext } from '../../context/game.context';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
 import { useHintSearch } from '../../hooks/use-hint-search.hook';
-import { useCurrentRun } from '../../query/use-current-run.query';
+import { useCurrentRunValue } from '../../query/use-current-run.query';
 import { gameIsHintAvailable } from '../../utils/game-is-hint-available.util';
 
 import { HintButtonSelectors } from './hint-button.selectors';
@@ -24,9 +24,10 @@ interface Props {
 export const HintButton = ({ sizeStyle }: Props) => {
     const { t } = useLingui();
     const { theme } = use(ThemeContext);
-    const { snapshot } = use(GameContext);
+    const snapshot = useGameSnapshot();
 
-    const { difficulty, isChallengeRun } = useCurrentRun();
+    const difficulty = useCurrentRunValue(currentRun => currentRun.difficulty);
+    const isChallengeRun = useCurrentRunValue(currentRun => currentRun.isChallengeRun);
     const { allowHintsOnHardDifficulties } = useSettings();
     const { isSearchingHint, searchHint } = useHintSearch();
 

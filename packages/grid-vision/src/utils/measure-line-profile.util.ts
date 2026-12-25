@@ -3,19 +3,30 @@ import { CELL_SIZE, LINE_STRIP_LENGTH, WARPED_GRID_SIZE } from '../constants/gri
 import type { BinaryImageInterface } from '../interfaces/binary-image.interface';
 
 export const measureLineProfile = (mask: BinaryImageInterface, isVertical: boolean, stripCenter: number): Float32Array => {
-    const profile = new Float32Array(WARPED_GRID_SIZE);
+    const size = WARPED_GRID_SIZE;
+    const minimumRunLength = CELL_SIZE;
+    const profile = new Float32Array(size);
+    const { data } = mask;
+    const alongStep = isVertical ? size : 1;
+    const positionStep = isVertical ? 1 : size;
+    const firstAlong = (stripCenter - LINE_STRIP_LENGTH / 2) * alongStep;
+    const endAlong = firstAlong + LINE_STRIP_LENGTH * alongStep;
 
-    for (let position = 0; position < WARPED_GRID_SIZE; position += 1) {
+    for (let position = 0; position < size; position += 1) {
+        const offset = position * positionStep;
         let runLength = 0;
+        let total = 0;
 
-        for (let along = stripCenter - LINE_STRIP_LENGTH / 2; along <= stripCenter + LINE_STRIP_LENGTH / 2; along += 1) {
-            const isInk =
-                along < stripCenter + LINE_STRIP_LENGTH / 2 &&
-                mask.data[isVertical ? along * WARPED_GRID_SIZE + position : position * WARPED_GRID_SIZE + along] === 1;
-
-            profile[position] += !isInk && runLength >= CELL_SIZE ? runLength : 0;
-            runLength = isInk ? runLength + 1 : 0;
+        for (let index = offset + firstAlong; index < offset + endAlong; index += alongStep) {
+            if (data[index] === 1) {
+                runLength += 1;
+            } else {
+                total += runLength >= minimumRunLength ? runLength : 0;
+                runLength = 0;
+            }
         }
+
+        profile[position] = total + (runLength >= minimumRunLength ? runLength : 0);
     }
 
     return profile;

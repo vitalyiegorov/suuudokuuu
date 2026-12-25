@@ -7,6 +7,7 @@ import { emptyFn, isDefined } from '@rnw-community/shared';
 
 import { useVibration } from '../../../@generic/hooks/use-vibration.hook';
 import { GameContext } from '../../context/game.context';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
 import { useHintSearch } from '../../hooks/use-hint-search.hook';
 import { runCurrentRunCommand } from '../../utils/run-current-run-command.util';
 import { HintPanelSelectors } from '../hint-panel/hint-panel.selectors';
@@ -19,7 +20,8 @@ interface Props {
 
 export const HintPanelApplyButton = ({ style }: Props) => {
     const { t } = useLingui();
-    const { engine, snapshot } = use(GameContext);
+    const { engine } = use(GameContext);
+    const snapshot = useGameSnapshot();
     const [, hapticImpact] = useVibration();
     const { isSearchingHint, searchHint } = useHintSearch();
 

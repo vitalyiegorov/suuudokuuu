@@ -1,93 +1,50 @@
-import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
-import { use, useEffect, useState } from 'react';
-import Reanimated, { interpolate, useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
-import { scheduleOnRN } from 'react-native-worklets';
+import { use, useState } from 'react';
+import { Text } from 'react-native';
 
-import { cs, isDefined } from '@rnw-community/shared';
+import { isDefined } from '@rnw-community/shared';
 
-import { animationDurationConstant } from '../../../@generic/constants/animation.constant';
 import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook';
 import { useSettings } from '../../../settings/query/use-settings.query';
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { useCellFontSize } from '../../hooks/use-cell-font-size.hook';
-import { useFieldCellState } from '../../hooks/use-field-cell-state.hook';
+import { FieldCellComboText } from '../field-cell-combo-text/field-cell-combo-text';
 
-import { FieldCellTextStyles as styles } from './field-cell-text.styles';
-
-import type { CellInterface } from '@suuudokuuu/generator';
-
-const comboAnimationConfig = { duration: 6 * animationDurationConstant };
-const COMBO_FULL_TURN_DEGREES = 360;
-const COMBO_SCALE_PEAK = 1.5;
-const COMBO_TURN_INPUT = [0, 1];
-const COMBO_SCALE_INPUT = [0, 0.5, 1];
-const COMBO_SCALE_OUTPUT = [1, COMBO_SCALE_PEAK, 1];
-const COMBO_TURN_OUTPUT = [0, COMBO_FULL_TURN_DEGREES];
+import type { FieldCellStateInterface } from '@suuudokuuu/field-core';
+import type { TextStyle } from 'react-native';
 
 interface Props {
-    readonly cell: CellInterface;
     readonly cellSize: number;
     readonly comboAnimationGeneration: number;
+    readonly state: FieldCellStateInterface;
 }
 
-export const FieldCellText = (props: Props) => {
-    const { cell, cellSize, comboAnimationGeneration } = props;
+export const FieldCellText = ({ cellSize, comboAnimationGeneration, state }: Props) => {
+    const { hintValue, isActiveValue, isHighlighted, shouldShowCandidates } = state;
+    const { cell, isActive, isEmpty } = state.content;
 
     const { theme } = use(ThemeContext);
 
     const isMotionReduced = useReduceMotion();
-    const { showAreas, showComboAnimation: hasComboAnimation, showIdenticalNumbers } = useSettings();
+    const { showAreas, showComboAnimation, showIdenticalNumbers } = useSettings();
     const fontSize = useCellFontSize(cellSize);
-    const {
-        hintValue,
-        isActive,
-        isActiveValue,
-        isEmpty,
-        isHighlighted,
-        shouldShowCandidates: showAutoCandidates
-    } = useFieldCellState(cell);
 
     const [isComboAnimating, setIsComboAnimating] = useState(false);
     const [seenComboAnimationGeneration, setSeenComboAnimationGeneration] = useState(comboAnimationGeneration);
 
-    const comboAnimation = useSharedValue(0);
-
     if (comboAnimationGeneration !== seenComboAnimationGeneration) {
         setSeenComboAnimationGeneration(comboAnimationGeneration);
 
-        if (comboAnimationGeneration > 0 && !isMotionReduced) {
+        if (comboAnimationGeneration > 0 && showComboAnimation && !isMotionReduced) {
             setIsComboAnimating(true);
         }
     }
 
-    const comboAnimatedStyle = useAnimatedStyle(() => ({
-        transform: [
-            { rotate: `${interpolate(comboAnimation.value, COMBO_TURN_INPUT, COMBO_TURN_OUTPUT)}deg` },
-            { scale: interpolate(comboAnimation.value, COMBO_SCALE_INPUT, COMBO_SCALE_OUTPUT) }
-        ]
-    }));
-
-    useEffect(() => {
-        if (comboAnimationGeneration === 0 || isMotionReduced) {
-            return;
-        }
-
-        comboAnimation.set(
-            withSequence(
-                withTiming(1, comboAnimationConfig),
-                withTiming(0, { duration: 0 }, finished => {
-                    if (finished === true) {
-                        scheduleOnRN(setIsComboAnimating, false);
-                    }
-                })
-            )
-        );
-    }, [comboAnimationGeneration, isMotionReduced, comboAnimation]);
+    const handleComboFinish = () => {
+        setIsComboAnimating(false);
+    };
 
     const getCellTextColor = () => {
-        if (isActive) {
-            return theme.colors.board.selectedText;
-        } else if (isDefined(hintValue)) {
+        if (isActive || isDefined(hintValue)) {
             return theme.colors.board.selectedText;
         } else if (isActiveValue && showIdenticalNumbers) {
             return theme.colors.board.sameValueText;
@@ -102,26 +59,31 @@ export const FieldCellText = (props: Props) => {
 
     const getText = (): string => {
         if (isEmpty) {
-            if (isDefined(hintValue)) {
-                return hintValue.toString();
-            }
-
-            return isActive && !showAutoCandidates ? '•' : '';
+            return hintValue?.toString() ?? (isActive && !shouldShowCandidates ? '•' : '');
         }
 
         return cell.value.toString();
     };
 
-    const textStyles = [
-        { color: getCellTextColor() },
-        cs(isActive, resolveUnistyleForAnimated(styles.textActive)),
-        cs(isComboAnimating && hasComboAnimation && !isMotionReduced, comboAnimatedStyle),
-        { fontSize }
-    ];
+    const text = getText();
 
-    return (
-        <Reanimated.Text allowFontScaling={false} style={textStyles}>
-            {getText()}
-        </Reanimated.Text>
+    if (text === '') {
+        if (isComboAnimating) {
+            setIsComboAnimating(false);
+        }
+
+        return null;
+    }
+
+    const textStyle: TextStyle = { color: getCellTextColor(), fontSize, ...(isActive && { fontWeight: 'bold' }) };
+
+    return isComboAnimating ? (
+        <FieldCellComboText key={comboAnimationGeneration} onFinish={handleComboFinish} style={textStyle}>
+            {text}
+        </FieldCellComboText>
+    ) : (
+        <Text allowFontScaling={false} style={textStyle}>
+            {text}
+        </Text>
     );
 };

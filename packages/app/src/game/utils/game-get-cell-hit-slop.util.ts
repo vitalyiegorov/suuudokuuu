@@ -1,19 +1,12 @@
-import { isPositiveNumber } from '@rnw-community/shared';
+import { gameGetCellGap } from './game-get-cell-gap.util';
 
-import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
+import type { CellInterface } from '@suuudokuuu/generator';
 import type { Insets } from 'react-native';
 
-export const gameGetCellHitSlop = (sudoku: Sudoku, cell: CellInterface, cellMargin: number): Insets => {
+export const gameGetCellHitSlop = ({ x, y }: Pick<CellInterface, 'x' | 'y'>, cellMargin: number): Insets => {
     const gapReach = Math.floor(cellMargin / 2);
-    const hasGapAfterColumn = sudoku.isLastInCellGroupX(cell);
-    const hasGapBeforeColumn = isPositiveNumber(cell.x) && sudoku.isLastInCellGroupX({ ...cell, x: cell.x - 1 });
-    const hasGapAfterRow = sudoku.isLastInCellGroupY(cell);
-    const hasGapBeforeRow = isPositiveNumber(cell.y) && sudoku.isLastInCellGroupY({ ...cell, y: cell.y - 1 });
+    const gapAfter = gameGetCellGap({ x, y }, gapReach);
+    const gapBefore = gameGetCellGap({ x: x - 1, y: y - 1 }, gapReach);
 
-    return {
-        bottom: hasGapAfterRow ? gapReach : 0,
-        left: hasGapBeforeColumn ? gapReach : 0,
-        right: hasGapAfterColumn ? gapReach : 0,
-        top: hasGapBeforeRow ? gapReach : 0
-    };
+    return { bottom: gapAfter.marginBottom, left: gapBefore.marginRight, right: gapAfter.marginRight, top: gapBefore.marginBottom };
 };

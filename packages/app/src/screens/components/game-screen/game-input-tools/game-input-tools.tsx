@@ -1,4 +1,3 @@
-import { use } from 'react';
 import { View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
@@ -9,8 +8,8 @@ import { InputModeButton } from '../../../../game/components/input-mode-button/i
 import { RedoButton } from '../../../../game/components/redo-button/redo-button';
 import { UndoButton } from '../../../../game/components/undo-button/undo-button';
 import { HiddenFromAccessibilityPropsConstant } from '../../../../game/constant/hidden-from-accessibility-props.constant';
-import { GameContext } from '../../../../game/context/game.context';
-import { useCurrentRun } from '../../../../game/query/use-current-run.query';
+import { useGameSnapshot } from '../../../../game/hooks/use-game-snapshot.hook';
+import { useCurrentRunValue } from '../../../../game/query/use-current-run.query';
 
 import { GameInputToolsStyles as styles } from './game-input-tools.styles';
 
@@ -20,10 +19,9 @@ interface Props {
 }
 
 export const GameInputTools = ({ hideAutoCandidates, isLeftHanded }: Props) => {
-    const { snapshot } = use(GameContext);
-    const { isChallengeRun, maxMistakes } = useCurrentRun();
+    const snapshot = useGameSnapshot();
+    const canUseHistoryControls = useCurrentRunValue(({ isChallengeRun, maxMistakes }) => !isChallengeRun && maxMistakes !== 0);
 
-    const canUseHistoryControls = !isChallengeRun && maxMistakes !== 0;
     const areToolsHidden = isDefined(snapshot.stepScript);
     const toolsPointerEvents = areToolsHidden ? 'none' : 'auto';
 

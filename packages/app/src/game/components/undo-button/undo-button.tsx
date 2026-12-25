@@ -5,6 +5,7 @@ import { use } from 'react';
 import { isDefined } from '@rnw-community/shared';
 
 import { GameContext } from '../../context/game.context';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
 import { gameGetHistoryControls } from '../../utils/game-get-history-controls.util';
 import { GameHistoryButton } from '../game-history-button/game-history-button';
 
@@ -18,7 +19,8 @@ interface Props {
 
 export const UndoButton = ({ sizeStyle }: Props) => {
     const { t } = useLingui();
-    const { engine, snapshot } = use(GameContext);
+    const { engine } = use(GameContext);
+    const snapshot = useGameSnapshot();
 
     const { handleUndo } = gameGetHistoryControls(engine);
 

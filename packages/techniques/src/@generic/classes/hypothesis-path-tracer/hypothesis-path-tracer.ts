@@ -10,6 +10,11 @@ import type { IndexedCandidateInterface } from '../../interfaces/indexed-candida
 const NO_CELL = -1;
 const NO_LOCKED_ORDER = -1;
 
+interface ReplayStateInterface {
+    readonly masks: Uint16Array;
+    readonly values: Int8Array;
+}
+
 export class HypothesisPathTracer {
     private readonly replayMasks: Uint16Array;
     private readonly replayValues: Int8Array;
@@ -70,39 +75,65 @@ export class HypothesisPathTracer {
     }
 
     private getMinimalPath(orders: number[], eliminations: IndexedCandidateInterface[], lockedOrder: number): number[] {
+        const prefixes = this.replayPrefixes(orders);
         let keptOrders = orders;
 
-        for (let orderIndex = keptOrders.length - 1; orderIndex > 0; orderIndex -= 1) {
-            const reducedOrders = keptOrders.filter((_, keptIndex) => keptIndex !== orderIndex);
+        for (let orderIndex = orders.length - 1; orderIndex > 0; orderIndex -= 1) {
+            const laterOrders = keptOrders.slice(orderIndex + 1);
 
-            if (keptOrders[orderIndex] !== lockedOrder && this.isValidPath(reducedOrders, eliminations)) {
-                keptOrders = reducedOrders;
+            if (
+                orders[orderIndex] !== lockedOrder &&
+                orderIndex <= prefixes.length &&
+                this.isValidContinuation(prefixes[orderIndex - 1], laterOrders, eliminations)
+            ) {
+                keptOrders = [...orders.slice(0, orderIndex), ...laterOrders];
             }
         }
 
         return keptOrders.map(order => this.placements.placedCellIndexes[order]);
     }
 
-    private isValidPath(orders: number[], eliminations: IndexedCandidateInterface[]): boolean {
+    private replayPrefixes(orders: number[]): ReplayStateInterface[] {
+        const prefixes: ReplayStateInterface[] = [];
+
         this.replayMasks.set(this.board.candidateMasks);
         this.replayValues.fill(0);
 
         for (const [pathIndex, order] of orders.entries()) {
-            const cellIndex = this.placements.placedCellIndexes[order];
-            const value = this.placements.placedValues[cellIndex];
-
-            if (pathIndex > 0 && !this.isReplayForced(cellIndex, value)) {
-                return false;
+            if (!this.replayOrder(order, pathIndex === 0)) {
+                return prefixes;
             }
 
+            prefixes.push({ masks: this.replayMasks.slice(), values: this.replayValues.slice() });
+        }
+
+        return prefixes;
+    }
+
+    private isValidContinuation(prefix: ReplayStateInterface, orders: number[], eliminations: IndexedCandidateInterface[]): boolean {
+        this.replayMasks.set(prefix.masks);
+        this.replayValues.set(prefix.values);
+
+        return (
+            orders.every(order => this.replayOrder(order, false)) &&
+            eliminations.every(
+                elimination =>
+                    this.replayValues[elimination.cellIndex] !== elimination.value &&
+                    !hasMaskValue(this.replayMasks[elimination.cellIndex], elimination.value)
+            )
+        );
+    }
+
+    private replayOrder(order: number, isAssumption: boolean): boolean {
+        const cellIndex = this.placements.placedCellIndexes[order];
+        const value = this.placements.placedValues[cellIndex];
+        const isForced = isAssumption || this.isReplayForced(cellIndex, value);
+
+        if (isForced) {
             this.replayPlacement(cellIndex, value);
         }
 
-        return eliminations.every(
-            elimination =>
-                this.replayValues[elimination.cellIndex] !== elimination.value &&
-                !hasMaskValue(this.replayMasks[elimination.cellIndex], elimination.value)
-        );
+        return isForced;
     }
 
     private isReplayForced(cellIndex: number, value: number): boolean {

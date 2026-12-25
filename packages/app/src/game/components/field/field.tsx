@@ -1,16 +1,12 @@
 import { useLingui } from '@lingui/react/macro';
-import { buildStepScriptState, getCellKey } from '@suuudokuuu/field-core';
-import { isEmptyScoredCells } from '@suuudokuuu/generator';
+import { getCellKey } from '@suuudokuuu/field-core';
+import { defaultSudokuConfig, isEmptyScoredCells } from '@suuudokuuu/generator';
 import { type Ref, use, useImperativeHandle, useState } from 'react';
 import { View } from 'react-native';
-
-import { isDefined } from '@rnw-community/shared';
 
 import { GameContext } from '../../context/game.context';
 import { gameGetCellKeysToAnimate } from '../../utils/game-get-cell-keys-to-animate.util';
 import { gameIncrementCellAnimationGenerations } from '../../utils/game-increment-cell-animation-generations.util';
-import { FieldCellCandidates } from '../field-cell-candidates/field-cell-candidates';
-import { FieldCellText } from '../field-cell-text/field-cell-text';
 import { FieldCell } from '../field-cell/field-cell';
 import { FieldWitnessOverlay } from '../field-witness-overlay/field-witness-overlay';
 
@@ -31,17 +27,13 @@ interface Props {
     readonly ref: Ref<FieldRef>;
 }
 
+const cellPositionRows = Array.from({ length: defaultSudokuConfig.fieldSize }, (_row, y) =>
+    Array.from({ length: defaultSudokuConfig.fieldSize }, (_cell, x) => ({ x, y }))
+);
+
 export const Field = ({ cellSize, cellMargin, onSelect, ref }: Props) => {
     const { t } = useLingui();
-    const { engine, snapshot } = use(GameContext);
-
-    const sudoku = engine.Sudoku;
-    const { explanation, revealedImplicationCount } = buildStepScriptState(
-        snapshot.stepScript,
-        snapshot.stepIndex,
-        snapshot.hintLevel,
-        snapshot.revealedImplicationCount
-    );
+    const { engine } = use(GameContext);
 
     const [comboAnimationGenerations, setComboAnimationGenerations] = useState<Record<string, number>>({});
     const [successGenerations, setSuccessGenerations] = useState<Record<string, number>>({});
@@ -52,7 +44,7 @@ export const Field = ({ cellSize, cellMargin, onSelect, ref }: Props) => {
                 return;
             }
 
-            const cellKeysToAnimate = gameGetCellKeysToAnimate(sudoku, scoredCells);
+            const cellKeysToAnimate = gameGetCellKeysToAnimate(engine.Sudoku, scoredCells);
 
             setComboAnimationGenerations(previousGenerations =>
                 gameIncrementCellAnimationGenerations(previousGenerations, cellKeysToAnimate)
@@ -66,45 +58,29 @@ export const Field = ({ cellSize, cellMargin, onSelect, ref }: Props) => {
     }));
 
     const boardAccessibilityLabel = t`Sudoku board, 9 by 9 cells`;
-    const isWitnessVisible = isDefined(explanation) && cellSize > 0;
-    const filledCells = snapshot.field.flat().filter(cell => cell.value !== 0);
 
     return (
         <View accessibilityLabel={boardAccessibilityLabel} role="grid" style={styles.wrapper}>
-            {snapshot.field.map(row => (
-                <View key={`row-${row[0].y}`} role="row" style={styles.row}>
-                    {row.map(cell => {
-                        const cellKey = getCellKey(cell);
+            {cellPositionRows.map((positions, y) => (
+                <View key={`row-${y}`} role="row" style={styles.row}>
+                    {positions.map(position => {
+                        const cellKey = getCellKey(position);
 
                         return (
                             <FieldCell
-                                cell={cell}
                                 cellMargin={cellMargin}
                                 cellSize={cellSize}
-                                key={`cell-${cell.y}-${cell.x}`}
+                                comboAnimationGeneration={comboAnimationGenerations[cellKey] ?? 0}
+                                key={cellKey}
                                 onSelect={onSelect}
+                                position={position}
                                 successGeneration={successGenerations[cellKey] ?? 0}
-                            >
-                                <FieldCellCandidates cell={cell} cellSize={cellSize} />
-                                <FieldCellText
-                                    cell={cell}
-                                    cellSize={cellSize}
-                                    comboAnimationGeneration={comboAnimationGenerations[cellKey] ?? 0}
-                                />
-                            </FieldCell>
+                            />
                         );
                     })}
                 </View>
             ))}
-            {isWitnessVisible ? (
-                <FieldWitnessOverlay
-                    cellMargin={cellMargin}
-                    cellSize={cellSize}
-                    explanation={explanation}
-                    filledCells={filledCells}
-                    revealedImplicationCount={revealedImplicationCount}
-                />
-            ) : null}
+            <FieldWitnessOverlay cellMargin={cellMargin} cellSize={cellSize} />
         </View>
     );
 };

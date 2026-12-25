@@ -1,17 +1,16 @@
 import { useLingui } from '@lingui/react/macro';
 import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
-import { use } from 'react';
 import { View } from 'react-native';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { GameContext } from '../../context/game.context';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
 import { HintPanelShowAnswer } from '../hint-panel-show-answer/hint-panel-show-answer';
 import { HintPanelSelectors } from '../hint-panel/hint-panel.selectors';
 import { HintPanelStyles as styles } from '../hint-panel/hint-panel.styles';
 
 export const HintStepperProgress = () => {
     const { t } = useLingui();
-    const { snapshot } = use(GameContext);
+    const snapshot = useGameSnapshot();
     const isLastPage = snapshot.hintPageIndex >= snapshot.hintPageCount - 1;
     const currentStepNumber = snapshot.hintPageIndex + 1;
     const stepCount = snapshot.hintPageCount;
