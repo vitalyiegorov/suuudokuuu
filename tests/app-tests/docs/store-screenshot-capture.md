@@ -19,6 +19,8 @@ Capture runs from Linux against devices leased from the simlock farm, with the
 ```bash
 # 0. Non-negotiable: capture the current build. Take the apps from the newest
 #    successful mobile-e2e.yml run on main and check its head SHA.
+#    A push run that skipped its suites has no apps: use the pull request run
+#    its notice links, which tested the same tree.
 gh run list --workflow mobile-e2e.yml --branch main --status success -L 1 --json databaseId,headSha
 gh run download <run> -n ios-e2e-app-e2e       # Base.app, inside a tar.gz
 gh run download <run> -n android-e2e-app-e2e   # app-release.apk

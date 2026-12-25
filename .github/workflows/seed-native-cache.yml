@@ -36,6 +36,7 @@ on:
         # committed, so there is nothing to filter on for them.
         paths:
             - 'packages/**'
+            - 'patches/**'
             - 'package.json'
             - 'bun.lock'
             - 'bunfig.toml'

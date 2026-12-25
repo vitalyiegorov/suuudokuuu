@@ -12,7 +12,6 @@ concurrency:
 
 on:
     pull_request:
-        types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
     contents: read
@@ -176,8 +175,7 @@ jobs:
         # Starts alongside code-quality instead of after it: the e2e plan/build
         # is the long pole, and Required CI still fails the PR on either. A fork
         # gets no SIMLOCK_TOKEN, so its iOS suite could not lease a simulator.
-        if: ${{ needs.changes.outputs.mobile == 'true' && github.event.pull_request.head.repo.full_name == github.repository }}
-        needs: [changes]
+        if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
         # Each nesting level can only narrow the token, so the scopes mobile-ci's
         # plan job needs to read a published base binary have to be granted here
         # as well as on the jobs inside mobile-e2e.yml. Granting them only there
@@ -187,6 +185,7 @@ jobs:
             contents: read
             packages: write
             actions: read
+            pull-requests: read
         uses: ./.github/workflows/mobile-e2e.yml
         secrets:
             SIMLOCK_TOKEN: ${{ secrets.SIMLOCK_TOKEN }}
@@ -196,6 +195,8 @@ jobs:
         needs: [changes]
         permissions:
             contents: read
+            actions: read
+            pull-requests: read
         uses: ./.github/workflows/web-e2e.yml
         secrets:
             VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
@@ -391,7 +392,7 @@ jobs:
                     exit 0
                   fi
 
-                  if [ "$MOBILE_RESULT" = 'false' ] && [ "$MOBILE_E2E_RESULT" = 'skipped' ] && [ "$WEB_E2E_RESULT" = 'skipped' ]; then
+                  if [ "$MOBILE_RESULT" = 'false' ] && [ "$WEB_E2E_RESULT" = 'skipped' ] && { [ "$MOBILE_E2E_RESULT" = 'success' ] || { [ "$MOBILE_E2E_RESULT" = 'skipped' ] && [ "$FORK_PULL_REQUEST" = 'true' ]; }; }; then
                     exit 0
                   fi
 
