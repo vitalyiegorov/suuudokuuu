@@ -1,6 +1,8 @@
 import { isDefined } from '@rnw-community/shared';
 
 import { AbstractSizedTechnique } from '../../@generic/classes/abstract-sized-technique';
+import { getContextUnitValueIndex } from '../../@generic/utils/context-scan-state.util';
+import { countMaskBits } from '../../@generic/utils/count-mask-bits.util';
 import { createEliminationResults } from '../../@generic/utils/create-elimination-results.util';
 import { getUniqueValues } from '../../@generic/utils/get-unique-values.util';
 
@@ -13,13 +15,12 @@ import type { CellInterface } from '@suuudokuuu/generator';
 export class PointingTechnique extends AbstractSizedTechnique {
     find(context: CandidateContext): TechniqueResultInterface[] {
         const results: TechniqueResultInterface[] = [];
-        const groupUnits = context.getUnits().filter(unit => unit.type === 'group');
+        const index = getContextUnitValueIndex(context);
 
-        for (const groupUnit of groupUnits) {
+        for (const unitPosition of index.groupUnitPositions) {
             for (const value of context.getValues()) {
-                const cells = groupUnit.cells.filter(cell => context.getCandidates(cell).includes(value));
-
-                if (cells.length === this.size) {
+                if (countMaskBits(index.getPositionMask(unitPosition, value)) === this.size) {
+                    const { cells } = index.getUnitValueEntry(unitPosition, value);
                     const rowEliminations = this.getLineEliminations(context, cells, value, 'row');
                     const columnEliminations = this.getLineEliminations(context, cells, value, 'column');
 
@@ -34,7 +35,7 @@ export class PointingTechnique extends AbstractSizedTechnique {
 
     private getLineEliminations(
         context: CandidateContext,
-        cells: CellInterface[],
+        cells: readonly CellInterface[],
         value: number,
         lineType: LineType
     ): CandidateEliminationInterface[] {

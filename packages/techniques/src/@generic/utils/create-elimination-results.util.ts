@@ -8,7 +8,7 @@ import type { CellInterface } from '@suuudokuuu/generator';
 export const createEliminationResults = (
     technique: SolutionTechniqueEnum,
     eliminations: CandidateEliminationInterface[],
-    reasonCells: CellInterface[],
+    reasonCells: readonly CellInterface[],
     chainLength?: number
 ): TechniqueResultInterface[] => {
     if (eliminations.length === 0) {
@@ -24,7 +24,7 @@ export const createEliminationResults = (
             value: firstElimination.value,
             kind: 'elimination',
             eliminations,
-            reasonCells,
+            reasonCells: [...reasonCells],
             ...(isPositiveNumber(chainLength) && { chainLength })
         }
     ];

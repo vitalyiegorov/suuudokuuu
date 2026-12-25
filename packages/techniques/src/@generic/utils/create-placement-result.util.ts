@@ -6,12 +6,12 @@ export const createPlacementResult = (
     technique: SolutionTechniqueEnum,
     cell: CellInterface,
     value: number,
-    reasonCells: CellInterface[]
+    reasonCells: readonly CellInterface[]
 ): TechniqueResultInterface => ({
     technique,
     cell,
     value,
     kind: 'placement',
     eliminations: [],
-    reasonCells
+    reasonCells: [...reasonCells]
 });

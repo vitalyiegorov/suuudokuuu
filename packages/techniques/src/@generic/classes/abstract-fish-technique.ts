@@ -22,7 +22,7 @@ const noLineIndex = -1;
 
 interface FishBaseTypeScanType {
     readonly baseType: LineType;
-    readonly values: number[];
+    readonly values: readonly number[];
     readonly targetCell?: CellInterface;
 }
 
@@ -55,18 +55,15 @@ export abstract class AbstractFishTechnique<
         return lineType === 'row' ? cell.y : cell.x;
     }
 
-    protected getDistinctCoverIndexes(index: UnitValueIndex, base: FishBaseType): number[] {
-        const distinctCoverIndexes: number[] = [];
+    protected getCoverMask(index: UnitValueIndex, base: FishBaseType): number {
+        let coverMask = 0;
 
         for (const unitPosition of base.unitPositions) {
-            for (const position of index.getUnitValueEntry(unitPosition, base.value).positions) {
-                if (!distinctCoverIndexes.includes(position)) {
-                    distinctCoverIndexes.push(position);
-                }
-            }
+            // oxlint-disable-next-line no-bitwise -- unites the cover lines the base units can use
+            coverMask |= index.getPositionMask(unitPosition, base.value);
         }
 
-        return distinctCoverIndexes.sort((firstIndex, secondIndex) => firstIndex - secondIndex);
+        return coverMask;
     }
 
     protected getBaseIndexes(index: UnitValueIndex, base: FishBaseType): number[] {

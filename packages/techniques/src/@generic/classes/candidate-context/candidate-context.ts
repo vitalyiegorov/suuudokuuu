@@ -1,10 +1,12 @@
 import { isDefined, isEmptyArray, isNotEmptyArray } from '@rnw-community/shared';
 
+import { getMaskValues } from '../../utils/get-mask-values.util';
 import { isSameCell } from '../../utils/is-same-cell.util';
 import { BoardGeometry } from '../board-geometry/board-geometry';
 
 import type { CandidateEliminationInterface } from '../../interfaces/candidate-elimination.interface';
 import type { CandidateUnitInterface } from '../../interfaces/candidate-unit.interface';
+import type { TechniqueResultInterface } from '../../interfaces/technique-result.interface';
 import type { CandidateMapType } from '../../types/candidate-map.type';
 import type { CellInterface, FieldInterface, Sudoku, SudokuConfigInterface } from '@suuudokuuu/generator';
 
@@ -12,14 +14,14 @@ const emptyCandidates: readonly number[] = Object.freeze([]);
 const emptyCandidateMap: CandidateMapType = Object.freeze({});
 
 export class CandidateContext {
-    private readonly geometry: BoardGeometry;
+    readonly geometry: BoardGeometry;
     private readonly candidatesByCellIndex: readonly (readonly number[])[];
 
-    private cachedCells: CellInterface[] | null = null;
-    private cachedColumnCells: CellInterface[][] | null = null;
-    private cachedGroupCells: Map<number, CellInterface[]> | null = null;
-    private cachedUnits: CandidateUnitInterface[] | null = null;
-    private cachedPeerCells: (CellInterface[] | null)[] | null = null;
+    private cachedCells: readonly CellInterface[] | null = null;
+    private cachedColumnCells: readonly (readonly CellInterface[])[] | null = null;
+    private cachedGroupCells: ReadonlyMap<number, readonly CellInterface[]> | null = null;
+    private cachedUnits: readonly CandidateUnitInterface[] | null = null;
+    private cachedPeerCells: (readonly CellInterface[] | null)[] | null = null;
 
     constructor(
         private readonly config: SudokuConfigInterface,
@@ -37,34 +39,24 @@ export class CandidateContext {
         return cellIndex < 0 ? emptyCandidates : this.candidatesByCellIndex[cellIndex];
     }
 
-    withEliminations(eliminations: CandidateEliminationInterface[]): CandidateContext {
-        const eliminatedValuesByCellIndex = new Map<number, number[]>();
-
-        for (const elimination of eliminations) {
-            const cellIndex = this.geometry.getCellIndex(elimination.cell);
-
-            if (cellIndex >= 0) {
-                const eliminatedValues = eliminatedValuesByCellIndex.get(cellIndex);
-
-                if (isDefined(eliminatedValues)) {
-                    eliminatedValues.push(elimination.value);
-                } else {
-                    eliminatedValuesByCellIndex.set(cellIndex, [elimination.value]);
-                }
-            }
+    withEliminations(eliminations: readonly CandidateEliminationInterface[]): CandidateContext {
+        if (isEmptyArray(eliminations)) {
+            return this;
         }
 
         const nextCandidatesByCellIndex = [...this.candidatesByCellIndex];
 
-        for (const [cellIndex, eliminatedValues] of eliminatedValuesByCellIndex) {
-            const cellCandidates = this.candidatesByCellIndex[cellIndex];
-            const remainingCandidates = cellCandidates.filter(candidate => !eliminatedValues.includes(candidate));
+        for (const { cell, value } of eliminations) {
+            const cellIndex = this.geometry.getCellIndex(cell);
 
-            nextCandidatesByCellIndex[cellIndex] =
-                remainingCandidates.length === cellCandidates.length ? cellCandidates : Object.freeze(remainingCandidates);
+            if (cellIndex >= 0 && nextCandidatesByCellIndex[cellIndex].includes(value)) {
+                nextCandidatesByCellIndex[cellIndex] = Object.freeze(
+                    nextCandidatesByCellIndex[cellIndex].filter(candidate => candidate !== value)
+                );
+            }
         }
 
-        return new CandidateContext(this.config, this.field, emptyCandidateMap, nextCandidatesByCellIndex);
+        return this.createContextWithSameField(nextCandidatesByCellIndex);
     }
 
     withPlacement(cell: CellInterface, value: number): CandidateContext {
@@ -86,52 +78,77 @@ export class CandidateContext {
         return new CandidateContext(this.config, this.createFieldWithValue(cell, value), emptyCandidateMap, nextCandidatesByCellIndex);
     }
 
+    withPlacements(placements: readonly Pick<TechniqueResultInterface, 'cell' | 'value'>[], candidateMasks: Uint16Array): CandidateContext {
+        const field = this.field.map(row => [...row]);
+
+        for (const { cell, value } of placements) {
+            field[cell.y][cell.x] = { ...cell, value };
+        }
+
+        return new CandidateContext(
+            this.config,
+            field,
+            emptyCandidateMap,
+            Array.from(candidateMasks, mask => (mask === 0 ? emptyCandidates : getMaskValues(mask, this.config.fieldSize)))
+        );
+    }
+
     isBlankCell(cell: CellInterface): boolean {
         return cell.value === this.config.blankCellValue;
     }
 
     hasContradiction(): boolean {
-        return this.getCachedCells().some(cell => this.isBlankCell(cell) && isEmptyArray(this.getCandidates(cell)));
+        return this.getCells().some((cell, cellIndex) => this.isBlankCell(cell) && isEmptyArray(this.candidatesByCellIndex[cellIndex]));
     }
 
     isSolved(): boolean {
-        return this.getCachedCells().every(cell => !this.isBlankCell(cell));
+        return this.getCells().every(cell => !this.isBlankCell(cell));
     }
 
-    getCells(): CellInterface[] {
-        return [...this.getCachedCells()];
+    getCells(): readonly CellInterface[] {
+        this.cachedCells ??= this.field.flat();
+
+        return this.cachedCells;
     }
 
     getBlankCells(): CellInterface[] {
-        return this.getCachedCells().filter(cell => isNotEmptyArray(this.getCandidates(cell)));
+        return this.getCells().filter((_, cellIndex) => isNotEmptyArray(this.candidatesByCellIndex[cellIndex]));
     }
 
-    getValues(): number[] {
-        return [...this.geometry.values];
+    getValues(): readonly number[] {
+        return this.geometry.values;
     }
 
-    getRowCells(rowIndex: number): CellInterface[] {
-        return [...this.field[rowIndex]];
+    getRowCells(rowIndex: number): readonly CellInterface[] {
+        return this.field[rowIndex];
     }
 
-    getColumnCells(columnIndex: number): CellInterface[] {
-        return [...this.getCachedColumnCells()[columnIndex]];
+    getColumnCells(columnIndex: number): readonly CellInterface[] {
+        this.cachedColumnCells ??= Array.from({ length: this.config.fieldSize }, (_, index) =>
+            this.geometry.getColumnCellIndexes(index).map(cellIndex => this.getCells()[cellIndex])
+        );
+
+        return this.cachedColumnCells[columnIndex];
     }
 
-    getGroupCells(cell: Pick<CellInterface, 'group'>): CellInterface[] {
-        const groupCells = this.getCachedGroupCells().get(cell.group);
-
-        return isDefined(groupCells) ? [...groupCells] : [];
+    getGroupCells(cell: Pick<CellInterface, 'group'>): readonly CellInterface[] {
+        return this.getCachedGroupCells().get(cell.group) ?? [];
     }
 
-    getUnits(): CandidateUnitInterface[] {
-        return this.getCachedUnits().map(unit => ({ ...unit, cells: [...unit.cells] }));
+    getUnits(): readonly CandidateUnitInterface[] {
+        this.cachedUnits ??= this.geometry.unitDescriptors.map(unitDescriptor => ({
+            type: unitDescriptor.type,
+            index: unitDescriptor.index,
+            cells: unitDescriptor.cellIndexes.map(cellIndex => this.getCells()[cellIndex])
+        }));
+
+        return this.cachedUnits;
     }
 
-    getPeers(cell: CellInterface): CellInterface[] {
+    getPeers(cell: CellInterface): readonly CellInterface[] {
         const cellIndex = this.geometry.getCellIndex(cell);
 
-        return cellIndex < 0 ? [] : [...this.getCachedCellPeers(cellIndex)];
+        return cellIndex < 0 ? [] : this.getCachedCellPeers(cellIndex);
     }
 
     getCommonPeers(cells: readonly CellInterface[]): CellInterface[] {
@@ -144,12 +161,12 @@ export class CandidateContext {
         const otherCells = cells.slice(1);
 
         const firstCellIndex = this.geometry.getCellIndex(firstCell);
-        const otherPeerIndexes = otherCells.map(cell => this.geometry.getPeerCellIndexes(this.geometry.getCellIndex(cell)));
+        const otherCellIndexes = otherCells.map(cell => this.geometry.getCellIndex(cell));
 
         return this.geometry
             .getPeerCellIndexes(firstCellIndex)
-            .filter(peerCellIndex => otherPeerIndexes.every(peerIndexes => peerIndexes.includes(peerCellIndex)))
-            .map(peerCellIndex => this.getCachedCells()[peerCellIndex]);
+            .filter(peerCellIndex => otherCellIndexes.every(otherCellIndex => this.geometry.arePeers(otherCellIndex, peerCellIndex)))
+            .map(peerCellIndex => this.getCells()[peerCellIndex]);
     }
 
     private createCandidatesFromMap(candidateMap: CandidateMapType): readonly (readonly number[])[] {
@@ -172,26 +189,12 @@ export class CandidateContext {
         return candidatesByCellIndex;
     }
 
-    private getCachedCells(): CellInterface[] {
-        this.cachedCells ??= this.field.flat();
-
-        return this.cachedCells;
-    }
-
-    private getCachedColumnCells(): CellInterface[][] {
-        this.cachedColumnCells ??= Array.from({ length: this.config.fieldSize }, (_, columnIndex) =>
-            this.geometry.getColumnCellIndexes(columnIndex).map(cellIndex => this.getCachedCells()[cellIndex])
-        );
-
-        return this.cachedColumnCells;
-    }
-
-    private getCachedGroupCells(): Map<number, CellInterface[]> {
+    private getCachedGroupCells(): ReadonlyMap<number, readonly CellInterface[]> {
         if (isDefined(this.cachedGroupCells)) {
             return this.cachedGroupCells;
         }
 
-        const cells = this.getCachedCells();
+        const cells = this.getCells();
         const groupCells = new Map<number, CellInterface[]>();
 
         for (const unitDescriptor of this.geometry.unitDescriptors) {
@@ -208,24 +211,7 @@ export class CandidateContext {
         return groupCells;
     }
 
-    private getCachedUnits(): CandidateUnitInterface[] {
-        if (isDefined(this.cachedUnits)) {
-            return this.cachedUnits;
-        }
-
-        const cells = this.getCachedCells();
-        const units = this.geometry.unitDescriptors.map(unitDescriptor => ({
-            type: unitDescriptor.type,
-            index: unitDescriptor.index,
-            cells: unitDescriptor.cellIndexes.map(cellIndex => cells[cellIndex])
-        }));
-
-        this.cachedUnits = units;
-
-        return units;
-    }
-
-    private getCachedCellPeers(cellIndex: number): CellInterface[] {
+    private getCachedCellPeers(cellIndex: number): readonly CellInterface[] {
         this.cachedPeerCells ??= Array.from({ length: this.geometry.cellCount }, () => null);
 
         const cachedCellPeers = this.cachedPeerCells[cellIndex];
@@ -234,7 +220,7 @@ export class CandidateContext {
             return cachedCellPeers;
         }
 
-        const cells = this.getCachedCells();
+        const cells = this.getCells();
         const peerCells = this.geometry.getPeerCellIndexes(cellIndex).map(peerCellIndex => cells[peerCellIndex]);
 
         this.cachedPeerCells[cellIndex] = peerCells;
@@ -242,8 +228,22 @@ export class CandidateContext {
         return peerCells;
     }
 
+    private createContextWithSameField(candidatesByCellIndex: readonly (readonly number[])[]): CandidateContext {
+        const context = new CandidateContext(this.config, this.field, emptyCandidateMap, candidatesByCellIndex);
+
+        context.cachedCells = this.cachedCells;
+        context.cachedColumnCells = this.cachedColumnCells;
+        context.cachedGroupCells = this.cachedGroupCells;
+        context.cachedUnits = this.cachedUnits;
+        context.cachedPeerCells = this.cachedPeerCells;
+
+        return context;
+    }
+
     private createFieldWithValue(cell: CellInterface, value: number): FieldInterface {
-        return this.field.map(row => row.map(fieldCell => (isSameCell(fieldCell, cell) ? { ...fieldCell, value } : fieldCell)));
+        return this.field.map((row, rowIndex) =>
+            rowIndex === cell.y ? row.map(fieldCell => (isSameCell(fieldCell, cell) ? { ...fieldCell, value } : fieldCell)) : row
+        );
     }
 
     static fromSudoku(sudoku: Sudoku): CandidateContext {

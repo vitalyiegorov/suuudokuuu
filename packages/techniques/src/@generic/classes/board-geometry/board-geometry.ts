@@ -1,6 +1,10 @@
 import { isDefined } from '@rnw-community/shared';
 
+import { getPositionBit } from '../../utils/get-position-bit.util';
+
 import type { BoardUnitDescriptorInterface } from '../../interfaces/board-unit-descriptor.interface';
+import type { UnitPlaceInterface } from '../../interfaces/unit-place.interface';
+import type { LineType } from '../../types/line.type';
 import type { CellInterface, FieldInterface, SudokuConfigInterface } from '@suuudokuuu/generator';
 
 const emptyCellIndexes: readonly number[] = Object.freeze([]);
@@ -12,8 +16,12 @@ const getLayoutKey = (config: SudokuConfigInterface): string => `${config.fieldS
 
 export class BoardGeometry {
     readonly cellCount: number;
+    readonly cellIndexes: readonly number[];
     readonly values: readonly number[];
     readonly unitDescriptors: readonly BoardUnitDescriptorInterface[];
+    readonly unitPlacesByCellIndex: readonly (readonly UnitPlaceInterface[])[];
+    readonly maxGroupSpan: number;
+    readonly groupSpanMasks: Readonly<Record<LineType, readonly number[]>>;
 
     private readonly fieldSize: number;
     private readonly groupByCellIndex: readonly number[];
@@ -21,17 +29,26 @@ export class BoardGeometry {
     private readonly columnCellIndexes: readonly (readonly number[])[];
     private readonly groupCellIndexesByGroup: ReadonlyMap<number, readonly number[]>;
     private readonly peerCellIndexes: readonly (readonly number[])[];
+    private readonly peerFlags: Uint8Array;
 
     constructor(config: SudokuConfigInterface, field: FieldInterface) {
         this.fieldSize = config.fieldSize;
         this.cellCount = this.fieldSize * this.fieldSize;
+        this.cellIndexes = Array.from({ length: this.cellCount }, (_, cellIndex) => cellIndex);
         this.values = Array.from({ length: this.fieldSize }, (_, index) => index + 1);
         this.groupByCellIndex = this.createGroupByCellIndex(field);
         this.rowCellIndexes = this.createRowCellIndexes();
         this.columnCellIndexes = this.createColumnCellIndexes();
         this.groupCellIndexesByGroup = this.createGroupCellIndexesByGroup();
         this.unitDescriptors = this.createUnitDescriptors();
+        this.unitPlacesByCellIndex = this.createUnitPlacesByCellIndex();
+        this.maxGroupSpan = Math.max(config.fieldGroupWidth, config.fieldGroupHeight);
+        this.groupSpanMasks = {
+            row: this.createGroupSpanMasks(config.fieldGroupWidth),
+            column: this.createGroupSpanMasks(config.fieldGroupHeight)
+        };
         this.peerCellIndexes = this.createPeerCellIndexes();
+        this.peerFlags = this.createPeerFlags();
     }
 
     getCellIndex(cell: Pick<CellInterface, 'x' | 'y'>): number {
@@ -52,6 +69,31 @@ export class BoardGeometry {
         const peerCellIndexes = this.peerCellIndexes[cellIndex];
 
         return isDefined(peerCellIndexes) ? peerCellIndexes : emptyCellIndexes;
+    }
+
+    arePeers(cellIndex: number, otherCellIndex: number): boolean {
+        return this.peerFlags[cellIndex * this.cellCount + otherCellIndex] === 1;
+    }
+
+    private createGroupSpanMasks(groupSpan: number): readonly number[] {
+        const spanMask = getPositionBit(groupSpan) - 1;
+
+        return Array.from(
+            { length: this.fieldSize / groupSpan },
+            (_, spanIndex) => spanMask * getPositionBit(spanIndex * groupSpan)
+        ).reverse();
+    }
+
+    private createPeerFlags(): Uint8Array {
+        const peerFlags = new Uint8Array(this.cellCount * this.cellCount);
+
+        this.peerCellIndexes.forEach((peers, cellIndex) => {
+            for (const peerCellIndex of peers) {
+                peerFlags[cellIndex * this.cellCount + peerCellIndex] = 1;
+            }
+        });
+
+        return peerFlags;
     }
 
     private createGroupByCellIndex(field: FieldInterface): readonly number[] {
@@ -112,6 +154,18 @@ export class BoardGeometry {
         }
 
         return unitDescriptors;
+    }
+
+    private createUnitPlacesByCellIndex(): readonly (readonly UnitPlaceInterface[])[] {
+        const unitPlacesByCellIndex: UnitPlaceInterface[][] = Array.from({ length: this.cellCount }, () => []);
+
+        this.unitDescriptors.forEach(({ cellIndexes }, unitPosition) => {
+            cellIndexes.forEach((cellIndex, position) => {
+                unitPlacesByCellIndex[cellIndex].push({ unitPosition, positionBit: getPositionBit(position) });
+            });
+        });
+
+        return unitPlacesByCellIndex;
     }
 
     private createPeerCellIndexes(): readonly (readonly number[])[] {

@@ -132,25 +132,12 @@ export class SimpleColoringTechnique implements TechniqueStrategyInterface {
         value: number,
         component: ColoredComponentInterface
     ): CandidateEliminationInterface[] {
-        const invalidColors = new Set<ColorType>();
         const componentCells = [...component.cellsByKey.values()];
-
-        for (const cell of componentCells) {
-            const cellKey = CandidateContext.getCellKey(cell);
-            const color = component.colorsByKey.get(cellKey);
-
-            if (isDefined(color)) {
-                const hasSameColorPeer = context.getPeers(cell).some(peer => {
-                    const peerColor = component.colorsByKey.get(CandidateContext.getCellKey(peer));
-
-                    return peerColor === color;
-                });
-
-                if (hasSameColorPeer) {
-                    invalidColors.add(color);
-                }
-            }
-        }
+        const invalidColors = new Set(
+            this.getCellsByColor(component).flatMap((cells, color) =>
+                cells.some(cell => this.seesAnyCell(context, cell, cells)) ? [color] : []
+            )
+        );
 
         return componentCells
             .filter(cell => {
@@ -172,14 +159,14 @@ export class SimpleColoringTechnique implements TechniqueStrategyInterface {
             .getBlankCells()
             .filter(cell => context.getCandidates(cell).includes(value))
             .filter(cell => !component.colorsByKey.has(CandidateContext.getCellKey(cell)))
-            .filter(cell => {
-                const peerKeys = new Set(context.getPeers(cell).map(peer => CandidateContext.getCellKey(peer)));
-                const seesFirstColor = coloredCellsByColor[0].some(coloredCell => peerKeys.has(CandidateContext.getCellKey(coloredCell)));
-                const seesSecondColor = coloredCellsByColor[1].some(coloredCell => peerKeys.has(CandidateContext.getCellKey(coloredCell)));
-
-                return seesFirstColor && seesSecondColor;
-            })
+            .filter(cell => coloredCellsByColor.every(coloredCells => this.seesAnyCell(context, cell, coloredCells)))
             .map(cell => ({ cell, value }));
+    }
+
+    private seesAnyCell({ geometry }: CandidateContext, cell: CellInterface, otherCells: readonly CellInterface[]): boolean {
+        const cellIndex = geometry.getCellIndex(cell);
+
+        return otherCells.some(otherCell => geometry.arePeers(cellIndex, geometry.getCellIndex(otherCell)));
     }
 
     private getCellsByColor(component: ColoredComponentInterface): [CellInterface[], CellInterface[]] {

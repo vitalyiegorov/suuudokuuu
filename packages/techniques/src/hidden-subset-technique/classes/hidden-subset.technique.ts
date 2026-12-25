@@ -1,9 +1,9 @@
-import { isDefined } from '@rnw-community/shared';
-
 import { AbstractSizedTechnique } from '../../@generic/classes/abstract-sized-technique';
 import { getContextUnitValueIndex } from '../../@generic/utils/context-scan-state.util';
+import { countMaskBits } from '../../@generic/utils/count-mask-bits.util';
 import { createEliminationResults } from '../../@generic/utils/create-elimination-results.util';
-import { getCombinations } from '../../@generic/utils/get-combinations.util';
+import { forEachCombination } from '../../@generic/utils/get-combinations.util';
+import { getMaskPositions } from '../../@generic/utils/get-mask-positions.util';
 
 import type { CandidateContext } from '../../@generic/classes/candidate-context/candidate-context';
 import type { UnitValueIndex } from '../../@generic/classes/unit-value-index/unit-value-index';
@@ -15,16 +15,20 @@ export class HiddenSubsetTechnique extends AbstractSizedTechnique {
     find(context: CandidateContext): TechniqueResultInterface[] {
         const results: TechniqueResultInterface[] = [];
         const index = getContextUnitValueIndex(context);
-        const valueCombinations = getCombinations(context.getValues(), this.size);
 
         for (let unitPosition = 0; unitPosition < index.units.length; unitPosition += 1) {
             const unitCells = index.units[unitPosition].cells;
+            const subsetValues = context.getValues().filter(value => {
+                const positionCount = countMaskBits(index.getPositionMask(unitPosition, value));
 
-            for (const values of valueCombinations) {
-                const positions = this.getHiddenSubsetPositions(index, unitPosition, values);
+                return positionCount > 0 && positionCount <= this.size;
+            });
 
-                if (isDefined(positions)) {
-                    const cells = positions.map(position => unitCells[position]);
+            forEachCombination(subsetValues, this.size, values => {
+                const positionMask = this.getSubsetPositionMask(index, unitPosition, values);
+
+                if (countMaskBits(positionMask) === this.size) {
+                    const cells = getMaskPositions(positionMask).map(position => unitCells[position]);
                     const eliminations = this.getHiddenEliminations(context, cells, values);
 
                     results.push(
@@ -35,39 +39,28 @@ export class HiddenSubsetTechnique extends AbstractSizedTechnique {
                         }))
                     );
                 }
-            }
+            });
         }
 
         return results;
     }
 
-    private getHiddenSubsetPositions(index: UnitValueIndex, unitPosition: number, values: readonly number[]): number[] | null {
-        for (const value of values) {
-            const valuePositionCount = index.getUnitValueEntry(unitPosition, value).positions.length;
-
-            if (valuePositionCount === 0 || valuePositionCount > this.size) {
-                return null;
-            }
-        }
-
-        const positions: number[] = [];
+    private getSubsetPositionMask(index: UnitValueIndex, unitPosition: number, values: readonly number[]): number {
+        let positionMask = 0;
 
         for (const value of values) {
-            for (const position of index.getUnitValueEntry(unitPosition, value).positions) {
-                if (!positions.includes(position)) {
-                    if (positions.length === this.size) {
-                        return null;
-                    }
-
-                    positions.push(position);
-                }
-            }
+            // oxlint-disable-next-line no-bitwise -- unites the positions the subset values can take in the unit
+            positionMask |= index.getPositionMask(unitPosition, value);
         }
 
-        return positions.length === this.size ? positions.sort((firstPosition, secondPosition) => firstPosition - secondPosition) : null;
+        return positionMask;
     }
 
-    private getPatternCandidates(context: CandidateContext, cells: CellInterface[], values: number[]): CandidateEliminationInterface[] {
+    private getPatternCandidates(
+        context: CandidateContext,
+        cells: CellInterface[],
+        values: readonly number[]
+    ): CandidateEliminationInterface[] {
         return cells.flatMap(cell =>
             context
                 .getCandidates(cell)
@@ -76,7 +69,11 @@ export class HiddenSubsetTechnique extends AbstractSizedTechnique {
         );
     }
 
-    private getHiddenEliminations(context: CandidateContext, cells: CellInterface[], values: number[]): CandidateEliminationInterface[] {
+    private getHiddenEliminations(
+        context: CandidateContext,
+        cells: CellInterface[],
+        values: readonly number[]
+    ): CandidateEliminationInterface[] {
         const eliminations: CandidateEliminationInterface[] = [];
 
         for (const cell of cells) {

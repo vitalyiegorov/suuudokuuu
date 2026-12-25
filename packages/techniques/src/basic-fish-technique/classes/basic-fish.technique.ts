@@ -1,7 +1,9 @@
 import { isEmptyArray } from '@rnw-community/shared';
 
 import { AbstractFishTechnique } from '../../@generic/classes/abstract-fish-technique';
+import { countMaskBits } from '../../@generic/utils/count-mask-bits.util';
 import { createEliminationResults } from '../../@generic/utils/create-elimination-results.util';
+import { getMaskPositions } from '../../@generic/utils/get-mask-positions.util';
 
 import type { UnitValueIndex } from '../../@generic/classes/unit-value-index/unit-value-index';
 import type { TechniqueResultInterface } from '../../@generic/interfaces/technique-result.interface';
@@ -15,15 +17,15 @@ export class BasicFishTechnique extends AbstractFishTechnique {
     }
 
     protected findInUnits(index: UnitValueIndex, base: FishBaseType, targetCell?: CellInterface): TechniqueResultInterface[] {
-        const coverIndexes = this.getDistinctCoverIndexes(index, base);
+        const coverMask = this.getCoverMask(index, base);
 
-        if (coverIndexes.length !== this.size) {
+        if (countMaskBits(coverMask) !== this.size) {
             return [];
         }
 
         const eliminations = this.getCoverEliminations({
             index,
-            coverIndexes,
+            coverIndexes: getMaskPositions(coverMask),
             coverType: base.coverType,
             baseType: base.baseType,
             baseIndexes: this.getBaseIndexes(index, base),

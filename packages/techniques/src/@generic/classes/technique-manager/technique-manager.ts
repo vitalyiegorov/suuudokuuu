@@ -9,6 +9,7 @@ import { findProgressingStep } from '../../utils/find-progressing-step.util';
 import { isForcedPlacement } from '../../utils/is-forced-placement.util';
 import { isSameCell } from '../../utils/is-same-cell.util';
 import { CandidateContext } from '../candidate-context/candidate-context';
+import { SinglesRunner } from '../singles-runner/singles-runner';
 
 import type { LogicalSolveResultInterface } from '../../interfaces/logical-solve-result.interface';
 import type { MoveClassificationInterface } from '../../interfaces/move-classification.interface';
@@ -17,6 +18,12 @@ import type { TechniqueSearchTargetInterface } from '../../interfaces/technique-
 import type { TechniqueStrategyInterface } from '../../interfaces/technique-strategy.interface';
 import type { LogicalSolveOutcomeType } from '../../types/logical-solve-outcome.type';
 import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
+
+const getLeadingSingles = (strategies: readonly TechniqueStrategyInterface[]): SolutionTechniqueEnum[] => {
+    const firstHarderPosition = strategies.findIndex(strategy => strategy.technique > SolutionTechniqueEnum.HiddenSingle);
+
+    return strategies.slice(0, firstHarderPosition === -1 ? strategies.length : firstHarderPosition).map(strategy => strategy.technique);
+};
 
 export class TechniqueManager {
     private readonly strategies: TechniqueStrategyInterface[];
@@ -66,6 +73,26 @@ export class TechniqueManager {
         return { outcome: this.getSolveOutcome(context), steps, wasSearchCapped };
     }
 
+    solveWithBareSingles(techniqueOrder?: readonly SolutionTechniqueEnum[]): LogicalSolveResultInterface {
+        const orderedStrategies = this.getOrderedStrategies(techniqueOrder);
+        const singleTechniques = getLeadingSingles(orderedStrategies);
+        const harderStrategies = orderedStrategies.slice(singleTechniques.length);
+        const steps: TechniqueResultInterface[] = [];
+
+        let context = this.playSingles(CandidateContext.fromSudoku(this.sudoku), singleTechniques, steps);
+        let step = findProgressingStep(context, harderStrategies);
+        let wasSearchCapped = wasContextSearchCapped(context);
+
+        while (isDefined(step)) {
+            steps.push(step);
+            context = this.playSingles(applyTechniqueStep(context, step), singleTechniques, steps);
+            step = findProgressingStep(context, harderStrategies);
+            wasSearchCapped ||= wasContextSearchCapped(context);
+        }
+
+        return { outcome: this.getSolveOutcome(context), steps, wasSearchCapped };
+    }
+
     identifyMove(cell: CellInterface, techniqueOrder?: readonly SolutionTechniqueEnum[]): MoveClassificationInterface {
         const context = CandidateContext.fromSudoku(this.sudoku);
         const orderedStrategies = this.getOrderedStrategies(techniqueOrder);
@@ -75,6 +102,18 @@ export class TechniqueManager {
             this.findIndirectTechnique(context, orderedStrategies, cell, targetValue);
 
         return { technique: technique ?? SolutionTechniqueEnum.Guess, value: targetValue };
+    }
+
+    private playSingles(
+        context: CandidateContext,
+        singleTechniques: readonly SolutionTechniqueEnum[],
+        steps: TechniqueResultInterface[]
+    ): CandidateContext {
+        const singlesRunner = new SinglesRunner(context, singleTechniques);
+
+        steps.push(...singlesRunner.run());
+
+        return singlesRunner.getContext();
     }
 
     private getOrderedStrategies(techniqueOrder?: readonly SolutionTechniqueEnum[]): TechniqueStrategyInterface[] {

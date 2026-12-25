@@ -1,89 +1,57 @@
-import { isDefined } from '@rnw-community/shared';
+import { getMaskPositions } from '../../utils/get-mask-positions.util';
+import { getValueBit } from '../../utils/get-value-bit.util';
 
 import type { CandidateUnitInterface } from '../../interfaces/candidate-unit.interface';
 import type { UnitValueEntryInterface } from '../../interfaces/unit-value-entry.interface';
+import type { CandidateUnitTypeType } from '../../types/candidate-unit-type.type';
 import type { LineType } from '../../types/line.type';
 import type { CandidateContext } from '../candidate-context/candidate-context';
-import type { CellInterface } from '@suuudokuuu/generator';
 
-interface MutableUnitValueEntryType {
-    readonly cells: CellInterface[];
-    readonly positions: number[];
-}
-
-type UnitValueEntriesType = (MutableUnitValueEntryType | undefined)[];
-
-const emptyUnitValueEntry: UnitValueEntryInterface = Object.freeze({
-    cells: Object.freeze([]),
-    positions: Object.freeze([])
-});
-
-const addCellToEntries = (entries: UnitValueEntriesType, slot: number, cell: CellInterface, position: number): void => {
-    const entry = entries[slot];
-
-    if (isDefined(entry)) {
-        entry.cells.push(cell);
-        entry.positions.push(position);
-    } else {
-        entries[slot] = { cells: [cell], positions: [position] };
-    }
-};
-
-const createUnitValueEntries = (
-    context: CandidateContext,
-    units: readonly CandidateUnitInterface[],
-    valueSlotCount: number
-): UnitValueEntriesType => {
-    const entries: UnitValueEntriesType = new Array<MutableUnitValueEntryType | undefined>(units.length * valueSlotCount);
-
-    for (let unitPosition = 0; unitPosition < units.length; unitPosition += 1) {
-        const unitCells = units[unitPosition].cells;
-
-        for (let position = 0; position < unitCells.length; position += 1) {
-            const cell = unitCells[position];
-
-            for (const value of context.getCandidates(cell)) {
-                addCellToEntries(entries, unitPosition * valueSlotCount + value, cell, position);
-            }
-        }
-    }
-
-    return entries;
-};
-
-const createLineUnitPositions = (units: readonly CandidateUnitInterface[], lineType: LineType): number[] => {
-    const lineUnitPositions: number[] = [];
-
-    for (let unitPosition = 0; unitPosition < units.length; unitPosition += 1) {
-        if (units[unitPosition].type === lineType) {
-            lineUnitPositions.push(unitPosition);
-        }
-    }
-
-    return lineUnitPositions;
-};
+const createUnitPositions = (units: readonly CandidateUnitInterface[], types: readonly CandidateUnitTypeType[]): number[] =>
+    units.flatMap((unit, unitPosition) => (types.includes(unit.type) ? [unitPosition] : []));
 
 export class UnitValueIndex {
     readonly units: readonly CandidateUnitInterface[];
+    readonly candidateMasks: Uint16Array;
+    readonly maxGroupSpan: number;
+    readonly groupSpanMasks: Readonly<Record<LineType, readonly number[]>>;
+    readonly lineUnitPositions: readonly number[];
+    readonly groupUnitPositions: readonly number[];
 
     private readonly valueSlotCount: number;
-    private readonly entriesByUnitValue: readonly (MutableUnitValueEntryType | undefined)[];
+    private readonly positionMasks: Uint16Array;
+    private readonly entriesByUnitValue: (UnitValueEntryInterface | undefined)[];
     private readonly rowUnitPositions: readonly number[];
     private readonly columnUnitPositions: readonly number[];
 
     constructor(context: CandidateContext) {
         const units = context.getUnits();
-        const valueSlotCount = context.getValues().length + 1;
 
         this.units = units;
-        this.valueSlotCount = valueSlotCount;
-        this.entriesByUnitValue = createUnitValueEntries(context, units, valueSlotCount);
-        this.rowUnitPositions = createLineUnitPositions(units, 'row');
-        this.columnUnitPositions = createLineUnitPositions(units, 'column');
+        this.valueSlotCount = context.getValues().length + 1;
+        this.maxGroupSpan = context.geometry.maxGroupSpan;
+        this.groupSpanMasks = context.geometry.groupSpanMasks;
+        this.candidateMasks = new Uint16Array(context.geometry.cellCount);
+        this.positionMasks = new Uint16Array(units.length * this.valueSlotCount);
+        this.entriesByUnitValue = new Array<UnitValueEntryInterface | undefined>(this.positionMasks.length);
+        this.lineUnitPositions = createUnitPositions(units, ['row', 'column']);
+        this.groupUnitPositions = createUnitPositions(units, ['group']);
+        this.rowUnitPositions = createUnitPositions(units, ['row']);
+        this.columnUnitPositions = createUnitPositions(units, ['column']);
+        this.fillMasks(context);
+    }
+
+    getPositionMask(unitPosition: number, value: number): number {
+        return this.positionMasks[unitPosition * this.valueSlotCount + value];
     }
 
     getUnitValueEntry(unitPosition: number, value: number): UnitValueEntryInterface {
-        return this.entriesByUnitValue[unitPosition * this.valueSlotCount + value] ?? emptyUnitValueEntry;
+        const slot = unitPosition * this.valueSlotCount + value;
+        const { cells } = this.units[unitPosition];
+
+        this.entriesByUnitValue[slot] ??= this.createEntry(cells, this.positionMasks[slot]);
+
+        return this.entriesByUnitValue[slot];
     }
 
     getLineUnitPositions(lineType: LineType): readonly number[] {
@@ -92,5 +60,27 @@ export class UnitValueIndex {
 
     getLineUnitPosition(lineType: LineType, lineIndex: number): number {
         return this.getLineUnitPositions(lineType)[lineIndex];
+    }
+
+    private createEntry(cells: CandidateUnitInterface['cells'], positionMask: number): UnitValueEntryInterface {
+        const positions = getMaskPositions(positionMask);
+
+        return { cells: positions.map(position => cells[position]), positions };
+    }
+
+    private fillMasks(context: CandidateContext): void {
+        const { unitPlacesByCellIndex } = context.geometry;
+
+        context.getCells().forEach((cell, cellIndex) => {
+            for (const value of context.getCandidates(cell)) {
+                /* oxlint-disable no-bitwise -- marks the candidate in the cell and in each of its units */
+                this.candidateMasks[cellIndex] |= getValueBit(value);
+
+                for (const { positionBit, unitPosition } of unitPlacesByCellIndex[cellIndex]) {
+                    this.positionMasks[unitPosition * this.valueSlotCount + value] |= positionBit;
+                }
+                /* oxlint-enable no-bitwise */
+            }
+        });
     }
 }
