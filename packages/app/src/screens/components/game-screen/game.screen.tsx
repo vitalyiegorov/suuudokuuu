@@ -21,9 +21,7 @@ import { GameToolsSlotReservedHeightConstant } from '../../../game/constant/boar
 import { GameContext } from '../../../game/context/game.context';
 import { useBoardGeometry } from '../../../game/hooks/use-board-geometry.hook';
 import { useKeyboardControls } from '../../../game/hooks/use-keyboard-controls/use-keyboard-controls.hook';
-import { useShareGame } from '../../../game/hooks/use-share-game.hook';
-import { useCurrentRun } from '../../../game/query/use-current-run.query';
-import { useElapsedTime } from '../../../game/query/use-elapsed-time.query';
+import { useCurrentRunValue } from '../../../game/query/use-current-run.query';
 import { gameGetControlsSlackHeight } from '../../../game/utils/game-get-controls-slack-height.util';
 import { gameToggleCellCandidate } from '../../../game/utils/game-toggle-cell-candidate.util';
 import { runCurrentRunCommand } from '../../../game/utils/run-current-run-command.util';
@@ -31,14 +29,15 @@ import { useSettings } from '../../../settings/query/use-settings.query';
 import { ThemeContext } from '../../../theme/context/theme.context';
 
 import { GameActions } from './game-actions/game-actions';
+import { GameEngineEvents } from './game-engine-events/game-engine-events';
 import { GameInputTools } from './game-input-tools/game-input-tools';
 import { GameNumpad } from './game-numpad/game-numpad';
 import { GameNumpadStyles as numpadStyles } from './game-numpad/game-numpad.styles';
 import { GameScreenSelectors } from './game-screen.selectors';
 import { GameScreenStyles as styles } from './game-screen.styles';
+import { GameShareButton } from './game-share-button/game-share-button';
 import { GameStatusBlock } from './game-status-block/game-status-block';
 import { GameTechniqueBadge } from './game-technique-badge/game-technique-badge';
-import { useGameEngineEvents } from './hooks/use-game-engine-events.hook';
 
 import type { AvailableValuesItemRef } from '../../../game/components/available-values-item/available-values-item';
 import type { FieldRef } from '../../../game/components/field/field';
@@ -50,7 +49,7 @@ export const GameScreen = () => {
     const router = useRouter();
     const { i18n, t } = useLingui();
 
-    const { engine, snapshot } = use(GameContext);
+    const { engine } = use(GameContext);
     const { theme } = use(ThemeContext);
 
     const [, hapticImpact] = useVibration();
@@ -62,10 +61,10 @@ export const GameScreen = () => {
         ? 0
         : GameToolsSlotReservedHeightConstant + gameGetControlsSlackHeight(fontScale, width, height);
     const { cellSize: boardCellSize, cellMargin: boardCellMargin, boardSize, onBoardAreaLayout } = useBoardGeometry(reservedBoardHeight);
-    const { challengeState, isChallengeRun, maxMistakes, mistakes, score } = useCurrentRun();
-    const { hasTimer, isLeftHanded, keepActiveCell } = useSettings();
-    const hasRival = isNotEmptyString(challengeState);
-    const elapsedTime = useElapsedTime();
+    const hasRival = useCurrentRunValue(currentRun => isNotEmptyString(currentRun.challengeState));
+    const hideAutoCandidates = useCurrentRunValue(currentRun => currentRun.maxMistakes === 0);
+    const isChallengeRun = useCurrentRunValue(currentRun => currentRun.isChallengeRun);
+    const { isLeftHanded, keepActiveCell } = useSettings();
 
     const availableValuesRefs = useRef<Record<number, AvailableValuesItemRef | null>>({});
     const fieldRef = useRef<FieldRef>(null);
@@ -73,10 +72,6 @@ export const GameScreen = () => {
     const [controlsTop, setControlsTop] = useState(0);
     const [gameRowHeight, setGameRowHeight] = useState(0);
 
-    const { selectedCell } = snapshot;
-    const maxMistakesReached = mistakes >= maxMistakes;
-
-    const handleShare = useShareGame();
     const handleOpenSettings = () => {
         void runCurrentRunCommand(currentRunService => currentRunService.pause(false)).catch(emptyFn);
         router.push('/game-settings');
@@ -110,15 +105,15 @@ export const GameScreen = () => {
     };
 
     const handleSelectValue = (value: number) => {
-        const targetCell = snapshot.selectedCell;
+        const { inputMode, selectedCell: targetCell, stepScript } = engine.getSnapshot();
 
-        if (isDefined(snapshot.stepScript) || !engine.Sudoku.isBlankCell(targetCell)) {
+        if (isDefined(stepScript) || !engine.Sudoku.isBlankCell(targetCell)) {
             return;
         }
 
         availableValuesRefs.current[value]?.triggerAnimation();
 
-        if (snapshot.inputMode === 'candidate') {
+        if (inputMode === 'candidate') {
             gameToggleCellCandidate(engine, { ...targetCell, value });
             hapticImpact(ImpactFeedbackStyle.Light);
         } else {
@@ -138,44 +133,25 @@ export const GameScreen = () => {
         availableValuesRefs.current[value] = ref;
     };
 
-    useGameEngineEvents(fieldRef);
+    const keyboardControlsElement = useKeyboardControls(engine, handleSelectCell, handleSelectValue, handleExit);
 
-    const keyboardControlsElement = useKeyboardControls(engine, selectedCell, handleSelectCell, handleSelectValue, handleExit);
-
-    const hideAutoCandidates = maxMistakes === 0;
     const gameActionsIconColor = theme.colors.surface.raisedText;
     const hintPanelAvailableHeight = isWideLayout ? boardSize : gameRowHeight;
     const hintPanel = isPositiveNumber(controlsTop) ? (
         <HintPanel availableHeight={hintPanelAvailableHeight} controlsTop={controlsTop} />
     ) : null;
 
-    const numpadElement = (
-        <GameNumpad availableValuesRefsHandler={handleAvailableRef} onSelectValue={handleSelectValue} selectedCell={selectedCell} />
-    );
+    const numpadElement = <GameNumpad availableValuesRefsHandler={handleAvailableRef} onSelectValue={handleSelectValue} />;
 
-    const statusBlock = (
-        <GameStatusBlock
-            elapsedTime={elapsedTime}
-            hasTimer={hasTimer}
-            maxMistakes={maxMistakes}
-            maxMistakesReached={maxMistakesReached}
-            mistakes={mistakes}
-            score={score}
-        />
-    );
-    const shareAction = { ...(!isChallengeRun && { onShare: handleShare }) };
+    const statusBlock = <GameStatusBlock />;
     const pauseAction = { ...(!isChallengeRun && { onPause: handlePause }) };
     const compactGameActions = (
         <GameActions actionIconColor={gameActionsIconColor} onExit={handleExit} onOpenSettings={handleOpenSettings} {...pauseAction} />
     );
     const wideGameActions = (
-        <GameActions
-            actionIconColor={gameActionsIconColor}
-            onExit={handleExit}
-            onOpenSettings={handleOpenSettings}
-            {...pauseAction}
-            {...shareAction}
-        />
+        <GameActions actionIconColor={gameActionsIconColor} onExit={handleExit} onOpenSettings={handleOpenSettings} {...pauseAction}>
+            {isChallengeRun ? null : <GameShareButton iconColor={gameActionsIconColor} />}
+        </GameActions>
     );
     const challengeHudContent = hasRival ? <ChallengeRaceHud /> : <ChallengeRecordHud />;
     const challengeRecorder = isChallengeRun ? <ChallengeScreenshotRecorder /> : null;
@@ -191,6 +167,7 @@ export const GameScreen = () => {
             testID={GameScreenSelectors.Root}
         >
             <GameTimerController />
+            <GameEngineEvents fieldRef={fieldRef} />
             {keyboardControlsElement}
 
             {challengeRecorder}

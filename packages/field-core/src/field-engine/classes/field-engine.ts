@@ -4,11 +4,12 @@ import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
 import { HintLevelEnum } from '../../step-script/enums/hint-level.enum';
 import { StepScriptStepKindEnum } from '../../step-script/enums/step-script-step-kind.enum';
+import { addFieldCellStates } from '../utils/add-field-cell-states.util';
 import {
     cloneCandidateState,
-    getAutoCellCandidates,
     getCandidateStateWithEliminations,
     getCandidateStateWithoutValue,
+    getCellCandidates,
     getToggledCandidates
 } from '../utils/candidate-mutation.util';
 import { pruneCandidates } from '../utils/prune-candidates.util';
@@ -89,9 +90,7 @@ export class FieldEngine extends FieldStore {
     }
 
     getCellCandidates(cell: CellInterface): number[] {
-        return this.showAutoCandidates
-            ? getAutoCellCandidates(this.grid.Sudoku, this.candidateState.eliminatedCandidates, cell)
-            : (this.candidateState.candidates[getCellKey(cell)] ?? []);
+        return getCellCandidates(this.grid.Sudoku, this.candidateState, this.showAutoCandidates, cell);
     }
 
     inputValue(value: number): FieldMoveResultInterface | null {
@@ -219,8 +218,8 @@ export class FieldEngine extends FieldStore {
         }
     }
 
-    protected override createSnapshot(): FieldSnapshotInterface {
-        return {
+    protected override createSnapshot(previousStates: FieldSnapshotInterface['cellStates']): FieldSnapshotInterface {
+        return addFieldCellStates(this.grid.Sudoku, previousStates, {
             ...this.grid.Snapshot,
             difficulty: this.difficulty,
             ...this.candidateState,
@@ -232,7 +231,7 @@ export class FieldEngine extends FieldStore {
             stepScript: this.stepScript,
             ...this.hintPages.Snapshot,
             hintEliminationStreak: this.hintEliminationStreak
-        };
+        });
     }
 
     private showHintPage(pageIndex: number): number {

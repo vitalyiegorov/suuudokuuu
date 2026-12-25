@@ -9,26 +9,27 @@ import { DigitButtonExhaustedProgressConstant } from '../../../../game/constant/
 import { GameNumpadDigitsConstant } from '../../../../game/constant/game-numpad-digits.constant';
 import { HiddenFromAccessibilityPropsConstant } from '../../../../game/constant/hidden-from-accessibility-props.constant';
 import { GameContext } from '../../../../game/context/game.context';
+import { useGameSnapshot } from '../../../../game/hooks/use-game-snapshot.hook';
 import { gameGetRemainingDigitCounts } from '../../../../game/utils/game-get-remaining-digit-counts.util';
 import { useSettings } from '../../../../settings/query/use-settings.query';
 
 import { GameNumpadStyles as styles } from './game-numpad.styles';
 
 import type { AvailableValuesItemRef } from '../../../../game/components/available-values-item/available-values-item';
-import type { CellInterface } from '@suuudokuuu/generator';
 
 interface Props {
     readonly availableValuesRefsHandler: (value: number) => (ref: AvailableValuesItemRef | null) => void;
     readonly onSelectValue: (value: number) => void;
-    readonly selectedCell: CellInterface | undefined;
 }
 
-export const GameNumpad = ({ availableValuesRefsHandler, onSelectValue, selectedCell }: Props) => {
-    const { engine, snapshot } = use(GameContext);
+export const GameNumpad = ({ availableValuesRefsHandler, onSelectValue }: Props) => {
+    const { engine } = use(GameContext);
+    const snapshot = useGameSnapshot();
     const { keepExhaustedDigits } = useSettings();
 
     const sudoku = engine.Sudoku;
-    const { inputMode } = snapshot;
+    const { inputMode, selectedCell } = snapshot;
+    const correctValue = sudoku.getCorrectValue(selectedCell);
     const canPress = sudoku.isBlankCell(selectedCell);
     const numpadDigits = keepExhaustedDigits ? GameNumpadDigitsConstant : sudoku.PossibleValues;
     const remainingDigitCounts = gameGetRemainingDigitCounts(snapshot.field);
@@ -57,7 +58,7 @@ export const GameNumpad = ({ availableValuesRefsHandler, onSelectValue, selected
                     />
                 ) : (
                     <AvailableValuesItem
-                        correctValue={sudoku.getCorrectValue(selectedCell)}
+                        isCorrect={value === correctValue}
                         key={`possible-value-${value}`}
                         progress={valueProgress}
                         ref={availableValuesRefsHandler(value)}

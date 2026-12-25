@@ -75,8 +75,19 @@ export const getCandidateStateWithEliminations = (
         return eliminatedCandidates === null ? candidateState : { ...candidateState, eliminatedCandidates };
     }, state);
 
-export const getAutoCellCandidates = (sudoku: Sudoku, eliminatedCandidates: FieldCandidatesType, cell: CellInterface): number[] => {
-    const cellEliminations = eliminatedCandidates[getCellKey(cell)] ?? [];
+export const getCellCandidates = (
+    sudoku: Sudoku,
+    state: FieldCandidateStateInterface,
+    showAutoCandidates: boolean,
+    cell: CellInterface
+): number[] => {
+    const cellKey = getCellKey(cell);
+
+    if (!showAutoCandidates) {
+        return state.candidates[cellKey] ?? [];
+    }
+
+    const cellEliminations = state.eliminatedCandidates[cellKey] ?? [];
 
     return sudoku.getCellCandidates(cell).filter(candidate => !cellEliminations.includes(candidate));
 };

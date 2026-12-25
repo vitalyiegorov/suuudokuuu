@@ -11,8 +11,8 @@ import { cs, isDefined } from '@rnw-community/shared';
 import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook';
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { PanelControlHitSlopConstant } from '../../constant/panel-control-size.constant';
-import { GameContext } from '../../context/game.context';
 import { useDigitTextStyle } from '../../hooks/use-digit-text-style.hook';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
 import { DigitButtonStyles } from '../../styles/digit-button.styles';
 
 import { CandidateInputItemSelectors as selectors } from './candidate-input-item.selectors';
@@ -40,7 +40,7 @@ export const CandidateInputItem = (props: Props) => {
 
     const { t } = useLingui();
     const { theme } = use(ThemeContext);
-    const { snapshot } = use(GameContext);
+    const snapshot = useGameSnapshot();
 
     const isMotionReduced = useReduceMotion();
     const digitTextStyle = useDigitTextStyle();

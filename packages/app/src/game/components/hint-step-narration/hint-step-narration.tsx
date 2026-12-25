@@ -7,7 +7,7 @@ import { isDefined } from '@rnw-community/shared';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text';
 import { ThemeContext } from '../../../theme/context/theme.context';
-import { GameContext } from '../../context/game.context';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
 import { gameGetStepNarration } from '../../utils/game-get-step-narration.util';
 import { HintChainBlocks } from '../hint-chain-blocks/hint-chain-blocks';
 import { HintChainSentence } from '../hint-chain-sentence/hint-chain-sentence';
@@ -26,7 +26,7 @@ interface Props {
 export const HintStepNarration = ({ step, revealedImplicationCount, value }: Props) => {
     const { i18n } = useLingui();
     const { theme } = use(ThemeContext);
-    const { snapshot } = use(GameContext);
+    const snapshot = useGameSnapshot();
     const narrationScrollRef = useRef<ScrollViewInstance>(null);
     const narrationText = i18n._(gameGetStepNarration(step, i18n, snapshot.stepScript?.steps));
     const narrationStyles = [styles.narration, { color: theme.colors.surface.raisedText }];

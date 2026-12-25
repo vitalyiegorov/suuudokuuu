@@ -6,6 +6,7 @@ import { AppIconButton } from '../../../@generic/components/app-icon-button/app-
 import { GameScreenSelectors } from '../../../screens/components/game-screen/game-screen.selectors';
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { GameContext } from '../../context/game.context';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
 import { gameToggleAutoCandidates } from '../../utils/game-toggle-auto-candidates.util';
 
 import type { StyleProp, ViewStyle } from 'react-native';
@@ -17,7 +18,8 @@ interface Props {
 export const AutoCandidatesButton = ({ sizeStyle }: Props) => {
     const { t } = useLingui();
     const { theme } = use(ThemeContext);
-    const { engine, snapshot } = use(GameContext);
+    const { engine } = use(GameContext);
+    const snapshot = useGameSnapshot();
 
     const handleCandidates = () => {
         gameToggleAutoCandidates(engine);

@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { defaultSudokuConfig } from '@suuudokuuu/generator';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
 import Animated, { cubicBezier, interpolateColor } from 'react-native-reanimated';
@@ -20,7 +20,6 @@ import { ImportBoardCellStyles as styles } from './import-board-cell.styles';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const conflictTintAlpha = 0.12;
-const boardSudoku = new Sudoku();
 const digitEnterDurationMs = 200;
 const digitEnterRowDelayMs = 25;
 const digitEnterEasing = cubicBezier(...animationEaseOutCurveConstant);
@@ -47,7 +46,7 @@ export const ImportBoardCell = ({ cell, cellSize, cellMargin, isSelected, tone, 
     const { theme } = use(ThemeContext);
     const isMotionReduced = useReduceMotion();
     const fontSize = useCellFontSize(cellSize);
-    const borderStyles = useCellBorderStyles(boardSudoku, cell, cellMargin);
+    const borderStyles = useCellBorderStyles(cell, cellMargin);
 
     const isConflict = tone === ImportCellToneEnum.CONFLICT || tone === ImportCellToneEnum.UNCERTAIN_CONFLICT;
     const isEntry = tone === ImportCellToneEnum.ENTRY || tone === ImportCellToneEnum.UNCERTAIN_ENTRY;

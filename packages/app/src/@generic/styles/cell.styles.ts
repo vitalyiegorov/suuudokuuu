@@ -1,15 +1,14 @@
-import { StyleSheet } from 'react-native-unistyles';
+import type { ViewStyle } from 'react-native';
 
-export const CellStyles = StyleSheet.create({
-    container: (cellSize: number) => ({
+export const CellStyles = {
+    container: (cellSize: number): ViewStyle => ({
         alignItems: 'center',
         borderLeftWidth: 1,
         borderStyle: 'solid',
         borderTopWidth: 1,
-        fontFamily: 'Inter_500Medium',
         height: cellSize,
         justifyContent: 'center',
         position: 'relative',
         width: cellSize
     })
-});
+};

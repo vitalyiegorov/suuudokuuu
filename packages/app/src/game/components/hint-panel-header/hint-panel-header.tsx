@@ -15,6 +15,7 @@ import { i18nIsRightToLeftLocale } from '../../../@generic/utils/i18n-is-right-t
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { HintPanelEnterDurationMillisecondsConstant } from '../../constant/hint-panel-enter-duration.constant';
 import { GameContext } from '../../context/game.context';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
 import { HintPanelSelectors } from '../hint-panel/hint-panel.selectors';
 import { HintPanelStyles as styles } from '../hint-panel/hint-panel.styles';
 import { HintStepNarrationSelectors } from '../hint-step-narration/hint-step-narration.selectors';
@@ -24,7 +25,8 @@ import type { HostInstance } from 'react-native';
 export const HintPanelHeader = () => {
     const { i18n, t } = useLingui();
     const { theme } = use(ThemeContext);
-    const { engine, snapshot } = use(GameContext);
+    const { engine } = use(GameContext);
+    const snapshot = useGameSnapshot();
     const headerRef = useRef<HostInstance>(null);
 
     const { hintLevel, stepIndex, stepScript } = snapshot;

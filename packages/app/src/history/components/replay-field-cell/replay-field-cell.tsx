@@ -28,7 +28,7 @@ export const ReplayFieldCell = ({ sudoku, cell, cellSize, cellMargin, isHighligh
     const containerStyles = [
         cellStyles.container(cellSize),
         { backgroundColor: cellBackgroundColor },
-        ...useCellBorderStyles(sudoku, cell, cellMargin)
+        ...useCellBorderStyles(cell, cellMargin)
     ];
 
     const filledTextColor = isHighlighted ? theme.colors.board.selectedText : theme.colors.ink;

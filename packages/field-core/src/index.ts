@@ -1,3 +1,5 @@
+export type { FieldCellContentInterface } from './field-engine/interfaces/field-cell-content.interface';
+export type { FieldCellStateInterface } from './field-engine/interfaces/field-cell-state.interface';
 export type { FieldMoveResultInterface } from './field-engine/interfaces/field-move-result.interface';
 export type { FieldSnapshotInterface } from './field-engine/interfaces/field-snapshot.interface';
 

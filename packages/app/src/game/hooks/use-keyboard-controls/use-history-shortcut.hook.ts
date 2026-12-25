@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 
 import { emptyFn } from '@rnw-community/shared';
 
-import { useCurrentRun } from '../../query/use-current-run.query';
+import { useCurrentRunValue } from '../../query/use-current-run.query';
 import { gameGetHistoryControls } from '../../utils/game-get-history-controls.util';
 
 import type { FieldEngine } from '@suuudokuuu/field-core';
@@ -12,7 +12,7 @@ const isHistoryShortcut = (event: KeyboardEvent): boolean => event.code === 'Key
 
 export const useHistoryShortcut = (engine: FieldEngine) => {
     const isFocused = useIsFocused();
-    const { isChallengeRun } = useCurrentRun();
+    const isChallengeRun = useCurrentRunValue(currentRun => currentRun.isChallengeRun);
     const { handleUndo, handleRedo } = gameGetHistoryControls(engine);
     const canUseHistoryControls = isFocused && !isChallengeRun;
 

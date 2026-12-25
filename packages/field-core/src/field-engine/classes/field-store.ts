@@ -37,10 +37,10 @@ export abstract class FieldStore {
     }
 
     private refreshSnapshot(): FieldSnapshotInterface {
-        this.snapshot = this.createSnapshot();
+        this.snapshot = this.createSnapshot(this.snapshot?.cellStates ?? []);
 
         return this.snapshot;
     }
 
-    protected abstract createSnapshot(): FieldSnapshotInterface;
+    protected abstract createSnapshot(previousStates: FieldSnapshotInterface['cellStates']): FieldSnapshotInterface;
 }
