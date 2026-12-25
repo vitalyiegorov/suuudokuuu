@@ -1,12 +1,13 @@
-export type { CellInterface } from './@generic/interfaces/cell.interface';
-export type { ScoredCellsInterface } from './@generic/interfaces/scored-cells.interface';
-export type { FieldInterface } from './@generic/interfaces/field.interface';
-export type { SudokuConfigInterface } from './@generic/interfaces/sudoku-config.interface';
+export type { CellInterface } from './sudoku/interface/cell.interface';
+export type { ScoredCellsInterface } from './sudoku/interface/scored-cells.interface';
+export type { FieldInterface } from './sudoku/interface/field.interface';
+export type { SudokuConfigInterface } from './sudoku/interface/sudoku-config.interface';
 
-export { DifficultyEnum } from './@generic/enums/difficulty.enum';
+export { DifficultyEnum } from './sudoku/enum/difficulty.enum';
 
-export { Sudoku } from './sudoku/classes/sudoku';
-export { defaultSudokuConfig } from './@generic/interfaces/sudoku-config.interface';
-export { emptyScoredCells, isEmptyScoredCells } from './@generic/interfaces/scored-cells.interface';
-export { cloneField } from './@generic/utils/clone-field.util';
-export { getCellKey } from './@generic/utils/get-cell-key.util';
+export { Sudoku } from './sudoku/class/sudoku.class';
+export { defaultSudokuConfig } from './sudoku/constant/default-sudoku-config.constant';
+export { emptyScoredCells } from './sudoku/constant/empty-scored-cells.constant';
+export { isEmptyScoredCells } from './sudoku/util/is-empty-scored-cells.util';
+export { cloneField } from './sudoku/util/clone-field.util';
+export { getCellKey } from './sudoku/util/get-cell-key.util';

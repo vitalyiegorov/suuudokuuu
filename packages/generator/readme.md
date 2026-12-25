@@ -4,7 +4,7 @@ Pure TypeScript Sudoku puzzle generator using `@suuudokuuu/solver-bitmask` for s
 
 ## Public API
 
-The package exports `Sudoku`, difficulty/config, field/cell, available-value, and scored-cell APIs. `createEmptyField` is an internal utility.
+The package exports `Sudoku`, difficulty/config, field/cell, and scored-cell APIs. `createEmptyField` is an internal utility.
 
 ## References
 

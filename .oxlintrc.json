@@ -1413,7 +1413,7 @@
             }
         },
         {
-            "files": ["packages/generator/test/@generic/utils/field-to-grid.util.test.ts"],
+            "files": ["packages/generator/test/sudoku/field-to-grid.test.ts"],
             "rules": {
                 "oxc/erasing-op": "off"
             },
@@ -1465,6 +1465,7 @@
                 "packages/hell-corpus/src/corpus/util/decode-corpus-rating.util.ts",
                 "packages/hell-corpus/src/corpus/util/decode-hell-corpus-record.util.ts",
                 "packages/hell-corpus/test/corpus/decode-hell-corpus-record.test.ts",
+                "packages/puzzle-forge/src/daily/util/get-daily-puzzle-seed.util.ts",
                 "packages/solver-bitmask/src/bitmask/class/bitmask-grid-state.class.ts",
                 "packages/solver-bitmask/src/bitmask/class/bitmask-solver.class.ts",
                 "packages/solver-bitmask/src/bitmask/util/bit-for-digit.util.ts",
@@ -1492,12 +1493,10 @@
             "files": [
                 "packages/app/**",
                 "packages/field-core/**",
-                "packages/generator/**",
                 "packages/grid-vision/**",
                 "packages/landing/**",
                 "packages/mcp/**",
                 "packages/progress/**",
-                "packages/puzzle-forge/**",
                 "packages/techniques/**",
                 "packages/ui/**",
                 "tests/test-kit/**",
