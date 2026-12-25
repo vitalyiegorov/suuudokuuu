@@ -136,18 +136,12 @@ tests/
 The repo is moving to the fleet architecture standard, the `repo-architecture` skill, one package at a time (#917). The lint plugin in `packages/lint` enforces it. The last two entries of `.oxlintrc.json` list the paths that have not moved yet. A PR that moves a package deletes its entries there. Never add one, except a single file in the last entry that must import a subpath entry point still open in #921, #925, #929 or #931. `packageDirections` is therefore not enforced yet in `packages/app/src` and `web-tests`, nor in the files the last entry names.
 
 - Every source file is `src/<module>/<kind>/<name>.<kind>.ts(x)`, at exactly that depth. A module is one capability named by a singular noun. Modules never nest, and `@generic` holds what two or more modules share.
-- Kinds are the closed list in `settings.architecture.kinds`. `class` (a stateful engine or codec) and `technique` (one solving technique) are this repo's additions to the standard. `enum` stays until #937 removes enums.
+- Kinds are the closed list in `settings.architecture.kinds`. `class` (a stateful engine or codec), `technique` (one solving technique) and `enum` are this repo's additions to the standard.
 - A file exports one entity, named after the file. Only a package's `src/index.ts` re-exports, by name, never with `export *`.
 - Tests are `test/<module>/<name>.test.ts`, and shared fixtures are `test/@generic/<kind>/<name>.<kind>.ts`.
 - A package imports another by its package name only, and only the ones `settings.architecture.packageDirections` allows. A new dependency goes there and in the manifest.
 
-These parts of the standard are not adopted on purpose. Don't raise them again:
-
-- `app`, `landing` and `mcp` stay in `packages/`. Moving them breaks workflow, fastlane, LFS, EAS and Vercel paths for no gain.
-- The app is not split into `components`, `client` and `features`, because there is only one app.
-- Unistyles, op-sqlite and wa-sqlite stay. Replacing them changes native code, and the database swap would move players' data.
-- The landing site stays a static export with its `(en)` and `[locale]` trees, because its URLs rank.
-- `noUncheckedIndexedAccess` stays off in `solver-*`, `generator`, `techniques` and `grid-vision`, where each check would add a branch to a hot loop.
+Enums, interfaces and their current names stay, and so does Unistyles. Every other difference from the standard needs the owner's yes and is recorded on #917.
 
 ## File Organization
 
@@ -169,7 +163,7 @@ Prefer `@rnw-community/shared` guards before writing manual primitive checks:
 - `isNotEmptyString(value)` for non-empty strings.
 - `isPositiveNumber(value)` for positive numbers.
 
-Use `.filter(isDefined)` only when the mapped array can actually contain nullish values. Use Effect Schema for external data, persisted JSON, deep links, and API boundaries. Zod is a lint error outside the eight files listed in `.oxlintrc.json`, which keep it until #933 and #936; never add one.
+Use `.filter(isDefined)` only when the mapped array can actually contain nullish values. Use Effect Schema for external data, persisted JSON, deep links, and API boundaries. Zod is a lint error outside the eight files listed in `.oxlintrc.json`, which keep it until #939; never add one.
 
 ## React And i18n
 
