@@ -69,7 +69,7 @@ export const AvailableValuesItem = (props: Props) => {
     const digitTextStyle = useDigitTextStyle();
 
     const isCorrect = value === correctValue;
-    const pressAnimatedBgColor = isCorrect ? theme.colors.board.selected : theme.colors.board.error;
+    const pressAnimatedBgColor = isCorrect ? theme.colors.board.sameValue : theme.colors.board.error;
 
     const animated = useSharedValue(0);
     const animatedStyles = useAnimatedStyle(

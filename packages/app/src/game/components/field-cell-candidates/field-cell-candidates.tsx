@@ -59,7 +59,7 @@ export const FieldCellCandidates = ({ cell, cellSize }: Props) => {
             }),
             cs(patternCandidates.includes(candidate), patternCandidateStyle),
             cs(isCandidateEliminated, {
-                color: theme.colors.danger,
+                color: isActive ? theme.colors.board.selectedText : theme.colors.danger,
                 textDecorationLine: 'line-through'
             }),
             resolveUnistyleForAnimated(textCandidatePositionStyle(cellSize))
