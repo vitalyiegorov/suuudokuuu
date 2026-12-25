@@ -1,6 +1,6 @@
 {
     "name": "@suuudokuuu/solver-bitmask",
-    "version": "2.50.8",
+    "version": "2.51.0",
     "private": true,
     "files": [
         "dist/**/*"
