@@ -11,6 +11,7 @@ import { applyColorAlpha } from '../../../../@generic/utils/apply-color-alpha.ut
 import { useCellBorderStyles } from '../../../../game/hooks/use-cell-border-styles.hook';
 import { useCellFontSize } from '../../../../game/hooks/use-cell-font-size.hook';
 import { gameGetCellAccessibilityLabel } from '../../../../game/utils/game-get-cell-accessibility-label.util';
+import { gameGetCellGap } from '../../../../game/utils/game-get-cell-gap.util';
 import { ThemeContext } from '../../../../theme/context/theme.context';
 import { ImportCellToneEnum } from '../enums/import-cell-tone.enum';
 import { ImportScreenSelectors } from '../import-screen.selectors';
@@ -46,7 +47,7 @@ export const ImportBoardCell = ({ cell, cellSize, cellMargin, isSelected, tone, 
     const { theme } = use(ThemeContext);
     const isMotionReduced = useReduceMotion();
     const fontSize = useCellFontSize(cellSize);
-    const borderStyles = useCellBorderStyles(cell, cellMargin);
+    const borderStyles = useCellBorderStyles(cell);
 
     const isConflict = tone === ImportCellToneEnum.CONFLICT || tone === ImportCellToneEnum.UNCERTAIN_CONFLICT;
     const isEntry = tone === ImportCellToneEnum.ENTRY || tone === ImportCellToneEnum.UNCERTAIN_ENTRY;
@@ -57,7 +58,7 @@ export const ImportBoardCell = ({ cell, cellSize, cellMargin, isSelected, tone, 
     const isEmpty = cell.value === defaultSudokuConfig.blankCellValue;
     const valueBackgroundColor = isEmpty || isEntry ? theme.colors.surface.raised : theme.colors.board.filled;
     const backgroundColor = isConflict ? applyColorAlpha(theme.colors.danger, conflictTintAlpha) : valueBackgroundColor;
-    const containerStyles = [cellStyles.container(cellSize), { backgroundColor }, ...borderStyles];
+    const containerStyles = [cellStyles.container(cellSize), { backgroundColor }, borderStyles, gameGetCellGap(cell, cellMargin)];
     const accentColor = interpolateColor(
         accentForegroundBlend,
         [0, 1],

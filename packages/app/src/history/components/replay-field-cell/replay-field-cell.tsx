@@ -4,6 +4,7 @@ import { Text, View } from 'react-native';
 import { CellStyles as cellStyles } from '../../../@generic/styles/cell.styles';
 import { useCellBorderStyles } from '../../../game/hooks/use-cell-border-styles.hook';
 import { useCellFontSize } from '../../../game/hooks/use-cell-font-size.hook';
+import { gameGetCellGap } from '../../../game/utils/game-get-cell-gap.util';
 import { ThemeContext } from '../../../theme/context/theme.context';
 
 import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
@@ -28,7 +29,8 @@ export const ReplayFieldCell = ({ sudoku, cell, cellSize, cellMargin, isHighligh
     const containerStyles = [
         cellStyles.container(cellSize),
         { backgroundColor: cellBackgroundColor },
-        ...useCellBorderStyles(cell, cellMargin)
+        useCellBorderStyles(cell),
+        gameGetCellGap(cell, cellMargin)
     ];
 
     const filledTextColor = isHighlighted ? theme.colors.board.selectedText : theme.colors.ink;

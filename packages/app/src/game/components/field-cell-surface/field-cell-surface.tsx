@@ -29,8 +29,8 @@ export const FieldCellSurface = ({ cellSize, children, comboAnimationGeneration,
 
     const state = useSyncExternalStore(engine.subscribe, () => engine.getSnapshot().cellStates[position.y][position.x]);
     const { showAreas, showFilledNumbers, showIdenticalNumbers } = useSettings();
-    const { cell, isActive, isEmpty, isWrong } = state.content;
-    const borderStyles = useCellBorderStyles(cell, 0);
+    const { isActive, isEmpty, isWrong } = state.content;
+    const borderStyles = useCellBorderStyles(position);
 
     const backgroundColor = fieldCellGetBackgroundColor({
         isActive,
@@ -46,7 +46,7 @@ export const FieldCellSurface = ({ cellSize, children, comboAnimationGeneration,
         theme
     });
     const errorOutlineStyle = theme.hasErrorOutline && isWrong ? { borderColor: theme.colors.ink, borderWidth: ErrorOutlineWidth } : null;
-    const surfaceStyles = [styles.container(cellSize), ...borderStyles, { backgroundColor }, errorOutlineStyle];
+    const surfaceStyles = [styles.container(cellSize), borderStyles, { backgroundColor }, errorOutlineStyle];
 
     return (
         <View style={surfaceStyles}>
