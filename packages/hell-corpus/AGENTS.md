@@ -8,19 +8,20 @@ Read the root `AGENTS.md` first. Every engineering rule there applies here.
 
 One module, `src/corpus`:
 
-- `constant/hell-corpus.constant.ts` and `constant/infinity-corpus.constant.ts` are generated: the packed records of one corpus with its record count and record sizes. Never edit them by hand.
-- `util/get-*` reads one record by index, unchanged. `util/pick-*` draws one at random and returns a disguised copy: rows, columns, bands and digits are permuted and the grid may be transposed, which keeps the solution unique and the rating the same.
+- `constant/hell-corpus.constant.ts` and `constant/infinity-corpus.constant.ts` are generated: the packed records of one corpus and the bytes per record. Never edit them by hand.
+- `constant/*-corpus-size.constant.ts` hold the record counts as plain numbers, so a page that shows a count does not bundle the records. When a rebuild changes a count, update the number; the tests fail until it matches.
+- `util/get-*` reads one record by index, unchanged. `util/pick-*` draws one at random and returns a disguised copy: rows, columns, bands and digits are permuted and the grid may be transposed. The solution stays unique and the copy carries the stored rating.
 - `scripts/` builds the two generated files.
 
 ## Record Format
 
 A record is base64 text of a fixed length per corpus, so record `n` is a slice and only that slice is decoded.
 
-| Bytes          | Content                                                                      |
-| -------------- | ---------------------------------------------------------------------------- |
-| 11             | One bit per cell, set where a digit is given                                 |
-| half per given | The given digits in cell order, two per byte, the first in the low half      |
-| 1              | Rating times ten in the low seven bits, and the ceiling flag in the high bit |
+| Bytes                        | Content                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| 11                           | One bit per cell, set where a digit is given                                                                                   |
+| 14 for Hell, 12 for Infinity | The given digits in cell order, two per byte, the first in the low half; zero where a puzzle has fewer givens than the maximum |
+| 1                            | Rating times ten in the low seven bits, and the ceiling flag in the high bit                                                   |
 
 `scripts/shared/record-packing.mjs` writes this format and `decode-hell-corpus-record.util.ts` reads it. Change both together, and rebuild both corpora.
 

@@ -3,7 +3,6 @@ import { describe, expect, it } from 'bun:test';
 import { getCorpusRecord } from '../../src/corpus/util/get-corpus-record.util';
 
 const RECORD_BYTES = 22;
-const RECORD_BASE64_LENGTH = 32;
 const NEGATIVE_INDEX = -1;
 const NON_INTEGER_INDEX = 1.5;
 const RATING_TEN_POINT_SIX = 10.6;
@@ -15,8 +14,6 @@ const CORPUS_SIZE = 2;
 
 const LOOKUP = {
     corpusBase64: CORPUS_BASE64,
-    corpusSize: CORPUS_SIZE,
-    recordBase64Length: RECORD_BASE64_LENGTH,
     recordBytes: RECORD_BYTES
 };
 

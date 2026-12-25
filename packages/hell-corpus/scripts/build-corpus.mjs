@@ -205,8 +205,7 @@ const main = async () => {
         header: GENERATED_FILE_HEADER,
         constantName: 'HELL_CORPUS',
         records,
-        recordBytes: RECORD_BYTES,
-        recordBase64Length: RECORD_BASE64_LENGTH
+        recordBytes: RECORD_BYTES
     });
 
     const elapsedMs = Date.now() - startTime;

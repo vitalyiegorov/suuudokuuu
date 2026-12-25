@@ -7,7 +7,9 @@ import type { CorpusRecordLookupInterface } from '../interface/corpus-record-loo
 import type { RatedCorpusPuzzleInterface } from '../interface/rated-corpus-puzzle.interface';
 
 export const getCorpusRecord = (lookup: CorpusRecordLookupInterface, index: number): RatedCorpusPuzzleInterface => {
-    const { corpusBase64, corpusSize, recordBase64Length, recordBytes } = lookup;
+    const { corpusBase64, recordBytes } = lookup;
+    const recordBase64Length = Math.ceil(recordBytes / 3) * 4;
+    const corpusSize = corpusBase64.length / recordBase64Length;
     const isValidIndex = Number.isInteger(index) && index >= 0 && index < corpusSize;
     if (!isValidIndex) {
         throw new Error(`Corpus index must be an integer between 0 and ${corpusSize - 1}, received ${index}`);

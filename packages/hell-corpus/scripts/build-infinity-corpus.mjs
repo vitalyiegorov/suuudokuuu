@@ -125,8 +125,7 @@ const main = () => {
         header: GENERATED_FILE_HEADER,
         constantName: 'INFINITY_CORPUS',
         records,
-        recordBytes: RECORD_BYTES,
-        recordBase64Length: RECORD_BASE64_LENGTH
+        recordBytes: RECORD_BYTES
     });
 
     const elapsedMs = Date.now() - startTime;
