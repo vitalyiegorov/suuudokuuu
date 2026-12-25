@@ -163,6 +163,17 @@ test('opens an import link and asks before it replaces a game in progress', asyn
     await quitCurrentGame(page);
 });
 
+test('returns to the play screen it was opened from after quitting an imported puzzle', async ({ context, page }) => {
+    await openImportFromPlay(page);
+    await writeClipboard(context, page, uniquePuzzleLink);
+    await page.keyboard.press('ControlOrMeta+V');
+    await page.getByTestId(ImportScreenSelectors.PlayButton).click();
+    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+
+    await quitCurrentGame(page);
+    await expect(page.getByTestId(HomeScreenSelectors.Root)).toHaveCount(1);
+});
+
 test('rejects a completed grid and lets its one-blank control finish', async ({ page }) => {
     const solution = '534678912672195348198342567859761423426853791713924856961537284287419635345286179';
 

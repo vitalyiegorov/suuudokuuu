@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { PauseScreenSelectors } from '@suuudokuuu/app/src/selectors';
+import { GameScreenSelectors, HomeScreenSelectors, PauseScreenSelectors } from '@suuudokuuu/app/src/selectors';
 
 import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util';
 import { launchHome } from '../src/utils/launch-home.util';
@@ -8,6 +8,7 @@ import { sendAppToBackground } from '../src/utils/send-app-to-background.util';
 import { startNewGame } from '../src/utils/start-new-game.util';
 
 const pauseScreenTimeoutMilliseconds = 10000;
+const gameScreenTimeoutMilliseconds = 15000;
 
 test.use({ locale: 'uk-UA' });
 
@@ -29,4 +30,35 @@ test('quits from the pause screen when the app language translates OK', async ({
 
     await quitCurrentGame(page, PauseScreenSelectors.QuitButton);
     await startNewGame(page);
+});
+
+test('starts another game without a second question when Start is pressed as soon as the play screen appears', async ({ page }) => {
+    const questions: string[] = [];
+
+    await launchHome(page);
+    await startNewGame(page);
+
+    page.on('dialog', dialog => {
+        questions.push(dialog.message());
+
+        return dialog.accept();
+    });
+
+    await Promise.all([
+        page.waitForFunction(startButtonSelector => {
+            const startButton = document.querySelector<HTMLElement>(startButtonSelector);
+
+            if (startButton?.checkVisibility() !== true) {
+                return false;
+            }
+            startButton.click();
+
+            return true;
+        }, `[data-testid="${HomeScreenSelectors.StartButton}"]`),
+        page.getByTestId(GameScreenSelectors.QuitButton).click()
+    ]);
+
+    await expect(page).toHaveURL(/\/game$/u, { timeout: gameScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    expect(questions).toHaveLength(1);
 });
