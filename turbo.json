@@ -32,6 +32,9 @@
         "//#lint:repo": {
             "dependsOn": ["@suuudokuuu/app#build"]
         },
+        "//#test:repo": {
+            "inputs": ["scripts/**", "package.json"]
+        },
         "test": {
             "dependsOn": ["transit", "^build"]
         },

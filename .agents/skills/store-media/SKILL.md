@@ -82,7 +82,8 @@ Store images and videos under `packages/app/fastlane/` are Git LFS objects: inst
 - `.github/workflows/native-publish.yml` - store publish; `fastlane
   store_preflight` gates both jobs; metadata pushes after each `eas submit`;
   screenshots upload only with the `push_screenshots` checkbox. It uploads
-  only: iOS to TestFlight, Android to the Play `internal` track.
+  only: iOS to TestFlight, Android to the Play `internal` track. Start it with
+  `--ref v<version>`: it refuses a commit that is not the release tag.
 - `.github/workflows/store-release.yml` - makes an uploaded build public via
   mobile-ci `store-release.yml`: submits the iOS version in
   `packages/app/package.json` for App Review (released automatically after
@@ -98,7 +99,7 @@ Store images and videos under `packages/app/fastlane/` are Git LFS objects: inst
   (`store-record-packages-app.json`, each platform's runtime version) to the
   `v<version>` release after a successful submit; the OTA job fails unless
   every platform's runtime matches the newest recorded store build. Dry run by
-  default; a real publish runs from `main`, or from a `hotfix/*` branch cut from
+  default; a real publish runs from a release tag, or from a `hotfix/*` branch cut from
   the store build's commit when `main` already has newer native code. Every fix
   on that branch must also be merged to `main`. An update replaces the previous
   bundle, so start a later hotfix from the last published hotfix branch.
@@ -168,8 +169,9 @@ Screenshots, end to end:
   went live on 2.0.0 while the repo kept building 1.74.x - so every metadata push
   created a version _below_ the released one, which Apple will never accept. Before
   publishing, check the repo version against the live one (`itunes.apple.com/lookup?id=6449440933`
-  needs no credentials) and bump `packages/app/package.json` plus `lerna.json` if
-  the store is ahead.
+  needs no credentials) and, if the store is ahead, release a higher
+  version as the `## Releases` section of the root `AGENTS.md`
+  describes.
 - **A wrong version cannot be deleted.** App Store Connect refuses with "Only the
   first version of any platform can be deleted" and "A version cannot be deleted if
   any build has been uploaded for the platform". The only correction is to fix

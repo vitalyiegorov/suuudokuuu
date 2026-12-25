@@ -41,11 +41,16 @@ jobs:
             APP_VARIANT: production
             EXPO_NO_TELEMETRY: '1'
         steps:
-            - name: Require main or a hotfix branch for a real publish
-              if: ${{ !inputs.dry_run && github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/heads/hotfix/') }}
+            - name: Require the checked release or a hotfix branch for a real publish
+              if: ${{ !inputs.dry_run && !startsWith(github.ref, 'refs/heads/hotfix/') }}
+              env:
+                  GH_TOKEN: ${{ github.token }}
               run: |
-                  echo "::error::Publish OTA updates from main or a hotfix/* branch only: dispatch with --ref main, or tick dry_run."
-                  exit 1
+                  latest="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)"
+                  if [[ "$GITHUB_REF" != refs/tags/v* || "$GITHUB_REF_NAME" != "$latest" ]]; then
+                    echo "::error::Publish OTA updates only from a hotfix/* branch or the tag of the release marked as latest (now ${latest}): dispatch with --ref v<version>, or tick dry_run."
+                    exit 1
+                  fi
 
             - name: Checkout repository
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

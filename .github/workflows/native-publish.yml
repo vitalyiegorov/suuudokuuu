@@ -24,42 +24,29 @@ concurrency:
     cancel-in-progress: false
 
 jobs:
-    release-tag:
-        name: Resolve the release tag
+    checked-release:
+        name: Require the checked release
         runs-on: [self-hosted, linux-portable-2x4]
         timeout-minutes: 5
-        outputs:
-            tag: ${{ steps.version.outputs.tag }}
         steps:
-            - name: Checkout the app manifest
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                  persist-credentials: false
-                  sparse-checkout: packages/app/package.json
-                  sparse-checkout-cone-mode: false
-
-            - name: Read the app version
-              id: version
-              run: echo "tag=v$(jq -r .version packages/app/package.json)" >> "$GITHUB_OUTPUT"
-
-            - name: Require the release tag
+            - name: Require the tag of the latest checked release
               env:
                   GH_TOKEN: ${{ github.token }}
-                  TAG: ${{ steps.version.outputs.tag }}
               run: |
-                  if ! gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${TAG}" --silent; then
-                    echo "::error::Tag ${TAG} does not exist, and the store build record is written to its release. Release the version before publishing."
+                  latest="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)"
+                  if [[ "$GITHUB_REF" != refs/tags/v* || "$GITHUB_REF_NAME" != "$latest" ]]; then
+                    echo "::error::Store builds start only from the tag of the release marked as latest (now ${latest}): dispatch with --ref v<version>."
                     exit 1
                   fi
 
     publish:
         name: Build and submit
-        needs: [release-tag]
+        needs: [checked-release]
         permissions:
             contents: write
         uses: rnw-community/mobile-ci/.github/workflows/native-publish.yml@b5c87d443049d8da37f67dec08816b8bea95dfda # v5.1.0
         with:
-            control-runner-labels: '["ubuntu-latest"]'
+            control-runner-labels: '["self-hosted","linux-portable-2x4"]'
             install-command: bun install --frozen-lockfile
             package-manager: bun
             app-dir: packages/app
@@ -72,13 +59,11 @@ jobs:
             # An all-ABI lint run OOMs D8; scope the gate to the shipping variant.
             android-lint-gate-gradle-args: '-PreactNativeArchitectures=arm64-v8a --no-daemon'
             ios-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
-            # The release AAB builds on a 16 GiB hosted runner: the 8 GiB self-hosted pool is too tight for the Gradle, Kotlin and R8 JVMs.
-            android-runner-labels: '["ubuntu-latest"]'
+            android-runner-labels: '["self-hosted","trf-linux-amd64-4x16"]'
             node-version: 26.13.0
             build-profile: production
             submit-profile: production
             write-store-record: true
-            release-tag: ${{ needs.release-tag.outputs.tag }}
             eas-cli-version: '20.5.1'
             required-android-abi: arm64-v8a
             # eas.json submit.production.ios.ascApiKeyPath resolves relative to app-dir.

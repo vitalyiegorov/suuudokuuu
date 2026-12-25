@@ -107,7 +107,7 @@ Both scripts no-op with an explanatory message when `INDEXNOW_KEY` is absent, an
 
 `--dry-run` needs no key at all, which makes it usable as a CI assertion that the submitted list is the sitemap list.
 
-`--daily` narrows the list to the pages a day rollover changes: `/daily-sudoku`, the build date's `/daily-sudoku/<YYYY-MM-DD>` page and its `/daily-sudoku/archive/<YYYY-MM>` month, all filtered out of `buildIndexablePages()`. `--recent` narrows the list to pages whose metadata `updatedAt` falls in the last 7 days and skips the IndexNow call when none does; In `main.yml` push deploys pass `--recent`, the scheduled daily run passes `--daily`, and only a manual `workflow_dispatch` run submits the whole sitemap, so deploys do not make crawlers refetch every page.
+`--daily` narrows the list to the pages a day rollover changes: `/daily-sudoku`, the build date's `/daily-sudoku/<YYYY-MM-DD>` page and its `/daily-sudoku/archive/<YYYY-MM>` month, all filtered out of `buildIndexablePages()`. `--recent` narrows the list to pages whose metadata `updatedAt` falls in the last 30 days and skips the IndexNow call when none does. In `deploy-production.yml` release deploys pass `--recent`, the scheduled daily run passes `--daily`, and only a manual `workflow_dispatch` run submits the whole sitemap, so deploys do not make crawlers refetch every page.
 
 ### 5.3 Deploy order
 
@@ -120,7 +120,7 @@ The key file must already be live when the submission runs, otherwise IndexNow a
 
 ### 5.4 Live check
 
-`scripts/check-live.ts` runs in `main.yml` right after the production deploy, including the nightly daily-puzzle run, and before IndexNow submission. It fetches the live `sitemap.xml`, requests every `<loc>` without following redirects, and fails unless each answers `200` with a `<link rel="canonical">` equal to its `loc` and no `noindex` robots meta; `/robots.txt` and `/llms.txt` must answer `200` too. Requests run eight at a time, and a failing URL is retried once after five seconds so CDN propagation does not fail a deploy. Crawler user-agent checks are unnecessary because a static export serves every user agent the same HTML.
+`scripts/check-live.ts` runs in `deploy-production.yml` right after the production deploy, including the nightly daily-puzzle run, and before IndexNow submission. It fetches the live `sitemap.xml`, requests every `<loc>` without following redirects, and fails unless each answers `200` with a `<link rel="canonical">` equal to its `loc` and no `noindex` robots meta; `/robots.txt` and `/llms.txt` must answer `200` too. Requests run eight at a time, and a failing URL is retried once after five seconds so CDN propagation does not fail a deploy. Crawler user-agent checks are unnecessary because a static export serves every user agent the same HTML.
 
 Run it locally with `bun run --cwd packages/landing check:live`. Pass `--origin <url>` to check a preview deployment: the sitemap and pages are fetched from that origin while canonicals are still compared with the production `loc` values.
 
@@ -201,7 +201,7 @@ Most of that list is answered automatically by the weekly SEO report below; the 
 
 ## 9. Weekly SEO report
 
-`.github/workflows/seo-report.yml` runs `scripts/seo-report.ts` every Monday at 06:00 UTC, and on `workflow_dispatch`. The script pulls the last 28 days of Search Console data against the prior 28 days, the top 20 queries, the top 20 pages, the sitemap submission status, and the CrUX field Core Web Vitals for the origin. It appends a markdown table to the run summary and commits the raw JSON to `reports/seo/<YYYY-MM-DD>.json` on `main` with the `PUSH_TO_PROTECTED_TOKEN` secret, which the `main` ruleset lets bypass the pull-request rule like the release workflow, so the history is greppable from a checkout instead of living in a dashboard.
+`.github/workflows/seo-report.yml` runs `scripts/seo-report.ts` every Monday at 06:00 UTC, and on `workflow_dispatch`. The script pulls the last 28 days of Search Console data against the prior 28 days, the top 20 queries, the top 20 pages, the sitemap submission status, and the CrUX field Core Web Vitals for the origin. It appends a markdown table to the run summary and commits the raw JSON to `reports/seo/<YYYY-MM-DD>.json` on `main` with the `PUSH_TO_PROTECTED_TOKEN` secret, which the `main` ruleset lets bypass the pull-request rule, so the history is greppable from a checkout instead of living in a dashboard.
 
 Run it locally with `bun run --cwd packages/landing seo:report`. Without the secrets it prints which sections it is skipping, writes nothing and exits `0`, exactly like `submit:indexnow`. With secrets present it prints the same markdown to stdout when `GITHUB_STEP_SUMMARY` is unset. When `GITHUB_OUTPUT` is set it also writes `regressed` (28-day clicks or impressions below 70% of the prior window, with at least 20 prior clicks) and `report_path`; the workflow then opens one `SEO weekly report: regression detected` issue, or comments on the open one.
 

@@ -26,7 +26,9 @@
     "ignorePatterns": [
         ".agents/**",
         ".claude/**",
+        ".release-please-manifest.json",
         "**/CHANGELOG.md",
+        "packages/mcp/store/**/plugin.json",
         "packages/{app,landing}/src/i18n/locales/**/messages.ts",
         "packages/grid-vision/src/constants/digit-classifier-weights.constant.ts",
         "packages/hell-corpus/src/constants/hell-corpus-data.constant.ts",
