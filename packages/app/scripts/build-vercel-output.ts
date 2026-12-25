@@ -96,6 +96,33 @@ const deferredScriptPattern = /<script src="([^"]+)" defer><\/script>/gu;
 const unsafeScriptCharacterPattern = /[<>\u2028\u2029]/gu;
 const hexadecimalRadix = 16;
 
+const bootAssetPatterns = [
+    /^_expo\/static\/js\/web\/_layout-[^/]+\.js$/u,
+    /^_expo\/static\/js\/web\/play-[^/]+\.js$/u,
+    /^_expo\/static\/js\/web\/sqlite-opfs-[^/]+\.js$/u,
+    /\/wa-sqlite\.[^/]+\.wasm$/u
+];
+
+const serializeForInlineScript = (value: unknown): string =>
+    JSON.stringify(value).replaceAll(
+        unsafeScriptCharacterPattern,
+        character => `\\u${character.charCodeAt(0).toString(hexadecimalRadix).padStart(4, '0')}`
+    );
+
+const collectBootAssetSources = (): string[] => {
+    const webExportRelativePaths = collectRelativeFilePaths(webExportDirectory, '');
+
+    return bootAssetPatterns.flatMap(pattern => {
+        const matchingPaths = webExportRelativePaths.filter(relativePath => pattern.test(relativePath));
+
+        if (!isNotEmptyArray(matchingPaths)) {
+            throw new Error(`No boot asset matches ${pattern.source} in ${webExportDirectory}`);
+        }
+
+        return matchingPaths.map(relativePath => `/${relativePath}`);
+    });
+};
+
 const createAppShellDocument = () => {
     const exportedDocument = readFileSync(webExportEntryFile, 'utf8');
     const scriptSources = Array.from(exportedDocument.matchAll(deferredScriptPattern), ([, source]) => source);
@@ -104,7 +131,7 @@ const createAppShellDocument = () => {
         throw new Error(`No deferred scripts found in ${webExportEntryFile}`);
     }
 
-    const scriptLoader = `<script>(function(){function load(){${JSON.stringify(scriptSources).replaceAll(unsafeScriptCharacterPattern, character => `\\u${character.charCodeAt(0).toString(hexadecimalRadix).padStart(4, '0')}`)}.forEach(function(source){var script=document.createElement("script");script.src=source;script.async=false;document.body.appendChild(script)})}if(document.visibilityState==="hidden"){load()}else{requestAnimationFrame(function(){setTimeout(load)})}})()</script>`;
+    const scriptLoader = `<script>(function(){function load(){${serializeForInlineScript(scriptSources)}.forEach(function(source){var script=document.createElement("script");script.src=source;script.async=false;document.body.appendChild(script)});${serializeForInlineScript(collectBootAssetSources())}.forEach(function(source){var link=document.createElement("link");link.rel="preload";link.as=/\\.js$/.test(source)?"script":"fetch";if(link.as==="fetch"){link.crossOrigin="anonymous"}link.href=source;document.head.appendChild(link)})}if(document.visibilityState==="hidden"){load()}else{requestAnimationFrame(function(){setTimeout(load)})}})()</script>`;
 
     return exportedDocument
         .replaceAll(stylesheetPreloadPattern, '')
@@ -113,7 +140,7 @@ const createAppShellDocument = () => {
             (_stylesheetLink, href: string) => `<style>${readFileSync(join(webExportDirectory, href), 'utf8')}</style>`
         )
         .replaceAll(deferredScriptPattern, '')
-        .replace('</body>', `${scriptLoader}</body>`);
+        .replace('</body>', () => `${scriptLoader}</body>`);
 };
 
 const assertStaticDestinationsExist = (routes: { dest?: string }[]) => {
