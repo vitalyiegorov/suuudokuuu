@@ -5,8 +5,11 @@ import { AGGREGATE_TRAILER_FORMAT } from '../../../src/@generic/constants/aggreg
 /* oxlint-disable no-magic-numbers */
 import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
-import { readAggregateTrailer, writeAggregateTrailer } from '../../../src/@generic/utils/aggregate-trailer-codec.util';
-import { writeVarint } from '../../../src/@generic/utils/varint.util';
+import { aggregateTrailerCodec } from '../../../src/@generic/utils/aggregate-trailer-codec.util';
+import { varintCodec } from '../../../src/@generic/utils/varint-codec.util';
+
+const { read: readAggregateTrailer, write: writeAggregateTrailer } = aggregateTrailerCodec;
+const { write: writeVarint } = varintCodec;
 
 const {
     countLargeBits: AGGREGATE_COUNT_LARGE_BITS,

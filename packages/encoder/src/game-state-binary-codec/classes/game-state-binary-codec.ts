@@ -5,18 +5,12 @@ import { GAME_STATE_V2_FORMAT } from '../../@generic/constants/game-state-v2-for
 import { GRID_CELL_COUNT } from '../../@generic/constants/grid-cell-count.constant';
 import { GRID_EMPTY_CELL } from '../../@generic/constants/grid-empty-cell.constant';
 import { SOLUTION_STEP_FORMAT } from '../../@generic/constants/solution-step-format.constant';
-import { base64urlToBytes } from '../../@generic/utils/base64url-to-bytes.util';
-import { bytesToBase64url } from '../../@generic/utils/bytes-to-base64url.util';
+import { base64urlCodec } from '../../@generic/utils/base64url-codec.util';
+import { cellPositionsCodec } from '../../@generic/utils/cell-positions-codec.util';
 import { clampToRange } from '../../@generic/utils/clamp-to-range.util';
-import {
-    collectEmptyCells,
-    readCellPositions,
-    writeCellPositions,
-    readGivens,
-    readPackedValues,
-    writeGivens,
-    writePackedValues
-} from '../../@generic/utils/givens-codec.util';
+import { collectEmptyCells } from '../../@generic/utils/collect-empty-cells.util';
+import { givensCodec } from '../../@generic/utils/givens-codec.util';
+import { packedValuesCodec } from '../../@generic/utils/packed-values-codec.util';
 
 import type { SolutionStepInterface } from '../../@generic/interfaces/solution-step.interface';
 
@@ -36,17 +30,17 @@ export class GameStateBinaryCodec {
         out.write(0, GAME_STATE_V2_FORMAT.reservedBits);
         out.write(clampToRange(maxMistakes, CODEC_HEADER.maxMistakesLimit), CODEC_HEADER.maxMistakesBits);
 
-        writeGivens(out, givens);
+        givensCodec.write(out, givens);
 
         if (isChallenge) {
             this.writeSteps(out, givens, steps);
         }
 
-        return CODEC_HEADER.prefix + bytesToBase64url(out.bytes());
+        return CODEC_HEADER.prefix + base64urlCodec.encode(out.bytes());
     }
 
     decode(payload: string): [string, SolutionStepInterface[], number, boolean, number] {
-        const input = new BitInputStream(base64urlToBytes(payload));
+        const input = new BitInputStream(base64urlCodec.decode(payload));
 
         const version = input.read(CODEC_HEADER.versionBits);
         if (version !== GAME_STATE_V2_FORMAT.version) {
@@ -57,7 +51,7 @@ export class GameStateBinaryCodec {
         input.read(GAME_STATE_V2_FORMAT.reservedBits);
 
         const maxMistakes = input.read(CODEC_HEADER.maxMistakesBits);
-        const field = readGivens(input);
+        const field = givensCodec.read(input);
         const steps = isChallenge ? this.readSteps(input, field) : [];
         const elapsedTime = steps.reduce((total, step) => total + step.ts, 0);
 
@@ -82,13 +76,13 @@ export class GameStateBinaryCodec {
 
         out.write(steps.length, GAME_STATE_V2_FORMAT.stepCountBits);
 
-        writeCellPositions(
+        cellPositionsCodec.write(
             out,
             emptyCells,
             steps.map(step => step.cellIndex),
             'Invalid solution step cell'
         );
-        writePackedValues(
+        packedValuesCodec.write(
             out,
             steps.map(step => step.value)
         );
@@ -106,8 +100,8 @@ export class GameStateBinaryCodec {
             throw new Error('Invalid solution step count');
         }
 
-        const cellIndexes = readCellPositions(input, emptyCells, count, 'Invalid solution step position');
-        const values = readPackedValues(input, count);
+        const cellIndexes = cellPositionsCodec.read(input, emptyCells, count, 'Invalid solution step position');
+        const values = packedValuesCodec.read(input, count);
 
         const timestamps: number[] = [];
         for (let stepIndex = 0; stepIndex < count; stepIndex += 1) {

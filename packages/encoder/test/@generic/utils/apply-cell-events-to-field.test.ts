@@ -2,7 +2,8 @@
 import { describe, expect, it } from 'bun:test';
 
 import { TimelineEventKindEnum } from '../../../src/@generic/enums/timeline-event-kind.enum';
-import { applyCellEventsToField, removeCellEventsFromField } from '../../../src/@generic/utils/timeline-event-stream-codec.util';
+import { applyCellEventsToField } from '../../../src/@generic/utils/apply-cell-events-to-field.util';
+import { removeCellEventsFromField } from '../../../src/@generic/utils/remove-cell-events-from-field.util';
 
 import type { TimelineEventInterface } from '../../../src/@generic/interfaces/timeline-event.interface';
 

@@ -4,7 +4,7 @@ import { SOLUTION_STEP_FORMAT } from '../constants/solution-step-format.constant
 import { clampToRange } from './clamp-to-range.util';
 import { isValidCellIndex } from './is-valid-cell-index.util';
 import { isValidCellValue } from './is-valid-cell-value.util';
-import { readVarint, writeVarint } from './varint.util';
+import { varintCodec } from './varint-codec.util';
 
 import type { DecodedGameStateInterface } from '../interfaces/decoded-game-state.interface';
 import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
@@ -15,7 +15,7 @@ const CANDIDATE_COUNT_BITS = 7;
 const CANDIDATE_MASK_BITS = 9;
 const ANCHOR_SECONDS_BITS = 32;
 
-export type HandoffExtrasInterface = Pick<DecodedGameStateInterface, 'anchorSeconds' | 'candidates' | 'score'>;
+type HandoffExtrasInterface = Pick<DecodedGameStateInterface, 'anchorSeconds' | 'candidates' | 'score'>;
 
 const CANDIDATE_BIT_BASE = 2;
 
@@ -47,8 +47,8 @@ const getCandidateValues = (mask: number): number[] => {
     return values;
 };
 
-export const writeHandoffExtras = (out: BitOutputStream, extras: HandoffExtrasInterface, isChallengeRun: boolean): void => {
-    writeVarint(out, extras.score, SCORE_SMALL_BITS, SCORE_LARGE_BITS);
+const write = (out: BitOutputStream, extras: HandoffExtrasInterface, isChallengeRun: boolean): void => {
+    varintCodec.write(out, extras.score, SCORE_SMALL_BITS, SCORE_LARGE_BITS);
 
     const filledEntries = Object.entries(extras.candidates).filter(([, values]) => values.length > 0);
 
@@ -70,8 +70,8 @@ export const writeHandoffExtras = (out: BitOutputStream, extras: HandoffExtrasIn
     }
 };
 
-export const readHandoffExtras = (input: BitInputStream, isChallengeRun: boolean): HandoffExtrasInterface => {
-    const score = readVarint(input, SCORE_SMALL_BITS, SCORE_LARGE_BITS);
+const read = (input: BitInputStream, isChallengeRun: boolean): HandoffExtrasInterface => {
+    const score = varintCodec.read(input, SCORE_SMALL_BITS, SCORE_LARGE_BITS);
     const candidateCount = input.read(CANDIDATE_COUNT_BITS);
     const candidates: Record<number, number[]> = {};
 
@@ -90,4 +90,6 @@ export const readHandoffExtras = (input: BitInputStream, isChallengeRun: boolean
     return { anchorSeconds, candidates, score };
 };
 
-export const emptyHandoffExtras: HandoffExtrasInterface = { anchorSeconds: 0, candidates: {}, score: 0 };
+const empty: HandoffExtrasInterface = { anchorSeconds: 0, candidates: {}, score: 0 };
+
+export const handoffExtrasCodec = { empty, read, write } as const;

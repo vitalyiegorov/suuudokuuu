@@ -13,19 +13,23 @@ import { BitOutputStream } from '@thi.ng/bitstream';
 
 import { emptyFn } from '@rnw-community/shared';
 
-import { BYTE_BITS } from '../../../src/@generic/constants/base64url.constant';
+import { BYTE_BITS } from '../../../src/@generic/constants/byte-bits.constant';
 import { SharedPayloadKindEnum } from '../../../src/@generic/enums/shared-payload-kind.enum';
 import { TimelineEventKindEnum } from '../../../src/@generic/enums/timeline-event-kind.enum';
-import { bytesToBase64url } from '../../../src/@generic/utils/bytes-to-base64url.util';
-import { writeGivens } from '../../../src/@generic/utils/givens-codec.util';
-import { writeMetadataTrailer } from '../../../src/@generic/utils/metadata-trailer-codec.util';
-import { hasNonCellEvents, writeTimelineEvents } from '../../../src/@generic/utils/timeline-event-stream-codec.util';
-import {
-    type EncodableGameStateInterface,
-    GameStateBinaryCodecV3
-} from '../../../src/game-state-binary-codec/classes/game-state-binary-codec-v3';
+import { base64urlCodec } from '../../../src/@generic/utils/base64url-codec.util';
+import { givensCodec } from '../../../src/@generic/utils/givens-codec.util';
+import { hasNonCellEvents } from '../../../src/@generic/utils/has-non-cell-events.util';
+import { metadataTrailerCodec } from '../../../src/@generic/utils/metadata-trailer-codec.util';
+import { timelineEventsCodec } from '../../../src/@generic/utils/timeline-events-codec.util';
+import { GameStateBinaryCodecV3 } from '../../../src/game-state-binary-codec/classes/game-state-binary-codec-v3';
 
+import type { EncodableGameStateInterface } from '../../../src/@generic/interfaces/encodable-game-state.interface';
 import type { TimelineEventInterface } from '../../../src/@generic/interfaces/timeline-event.interface';
+
+const { encode: bytesToBase64url } = base64urlCodec;
+const { write: writeGivens } = givensCodec;
+const { write: writeMetadataTrailer } = metadataTrailerCodec;
+const { write: writeTimelineEvents } = timelineEventsCodec;
 
 const { minBits: AGGREGATE_TRAILER_MIN_BITS } = AGGREGATE_TRAILER_FORMAT;
 const { versionBits: CODEC_VERSION_BITS, maxMistakesBits: MAX_MISTAKES_BITS } = CODEC_HEADER;

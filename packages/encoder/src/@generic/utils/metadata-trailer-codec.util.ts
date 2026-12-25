@@ -9,9 +9,9 @@ import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
 const DIFFICULTY_CODE_UNKNOWN = 2 ** METADATA_TRAILER_FORMAT.difficultyCodeBits - 1;
 
-export type MetadataTrailerInterface = Pick<DecodedGameStateInterface, 'rating' | 'isRatingCeiling' | 'difficulty'>;
+type MetadataTrailerInterface = Pick<DecodedGameStateInterface, 'rating' | 'isRatingCeiling' | 'difficulty'>;
 
-export const emptyMetadataTrailer: MetadataTrailerInterface = { rating: 0, isRatingCeiling: false, difficulty: null };
+const empty: MetadataTrailerInterface = { rating: 0, isRatingCeiling: false, difficulty: null };
 
 const isValidDifficultyCode = (code: number | null): code is number =>
     isNumber(code) && Number.isInteger(code) && code >= 0 && code <= METADATA_TRAILER_FORMAT.difficultyCodeMax;
@@ -22,7 +22,7 @@ const readDifficultyCode = (input: BitInputStream): number | null => {
     return isValidDifficultyCode(code) ? code : null;
 };
 
-export const writeMetadataTrailer = (out: BitOutputStream, rating: number, isRatingCeiling: boolean, difficulty: number | null): void => {
+const write = (out: BitOutputStream, rating: number, isRatingCeiling: boolean, difficulty: number | null): void => {
     const safeRating = clampToRange(rating, METADATA_TRAILER_FORMAT.ratingValueMax);
     const safeDifficulty = isValidDifficultyCode(difficulty) ? difficulty : DIFFICULTY_CODE_UNKNOWN;
 
@@ -32,12 +32,12 @@ export const writeMetadataTrailer = (out: BitOutputStream, rating: number, isRat
     out.write(safeDifficulty, METADATA_TRAILER_FORMAT.difficultyCodeBits);
 };
 
-export const readMetadataTrailer = (input: BitInputStream): MetadataTrailerInterface => {
+const read = (input: BitInputStream): MetadataTrailerInterface => {
     const positionBeforeTrailer = input.position;
     const availableBits = input.length - positionBeforeTrailer;
 
     if (availableBits < METADATA_TRAILER_FORMAT.versionBits) {
-        return emptyMetadataTrailer;
+        return empty;
     }
 
     const version = input.read(METADATA_TRAILER_FORMAT.versionBits);
@@ -45,7 +45,7 @@ export const readMetadataTrailer = (input: BitInputStream): MetadataTrailerInter
     const isCombinedTrailer = version === METADATA_TRAILER_FORMAT.versionV2 && availableBits >= METADATA_TRAILER_FORMAT.v2Bits;
 
     if (isLegacyDifficultyTrailer) {
-        return { ...emptyMetadataTrailer, difficulty: readDifficultyCode(input) };
+        return { ...empty, difficulty: readDifficultyCode(input) };
     }
 
     if (isCombinedTrailer) {
@@ -58,5 +58,7 @@ export const readMetadataTrailer = (input: BitInputStream): MetadataTrailerInter
 
     input.seek(positionBeforeTrailer);
 
-    return emptyMetadataTrailer;
+    return empty;
 };
+
+export const metadataTrailerCodec = { empty, read, write } as const;

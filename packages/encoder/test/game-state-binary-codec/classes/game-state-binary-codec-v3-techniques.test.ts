@@ -4,11 +4,9 @@ import { describe, expect, it } from 'bun:test';
 
 import { SharedPayloadKindEnum } from '../../../src/@generic/enums/shared-payload-kind.enum';
 import { TimelineEventKindEnum } from '../../../src/@generic/enums/timeline-event-kind.enum';
-import {
-    type EncodableGameStateInterface,
-    GameStateBinaryCodecV3
-} from '../../../src/game-state-binary-codec/classes/game-state-binary-codec-v3';
+import { GameStateBinaryCodecV3 } from '../../../src/game-state-binary-codec/classes/game-state-binary-codec-v3';
 
+import type { EncodableGameStateInterface } from '../../../src/@generic/interfaces/encodable-game-state.interface';
 import type { TimelineEventInterface } from '../../../src/@generic/interfaces/timeline-event.interface';
 
 const emptyCellIndexes = [2, 3, 5, 6, 7, 8, 10, 11, 15, 16, 17, 19, 22, 23, 24, 26];

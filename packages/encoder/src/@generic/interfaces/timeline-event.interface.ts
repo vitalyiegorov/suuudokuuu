@@ -1,6 +1,6 @@
 import type { TimelineEventKindEnum } from '../enums/timeline-event-kind.enum';
 
-export interface CellTimelineEventInterface {
+interface CellTimelineEventInterface {
     readonly kind: TimelineEventKindEnum.Cell;
     readonly cellIndex: number;
     readonly value: number;

@@ -10,8 +10,10 @@ import { TIMELINE_EVENTS_FORMAT } from '../../../src/@generic/constants/timeline
 import { BitOutputStream } from '@thi.ng/bitstream';
 
 import { SharedPayloadKindEnum } from '../../../src/@generic/enums/shared-payload-kind.enum';
-import { bytesToBase64url } from '../../../src/@generic/utils/bytes-to-base64url.util';
+import { base64urlCodec } from '../../../src/@generic/utils/base64url-codec.util';
 import { GameStateBinaryCodecV3 } from '../../../src/game-state-binary-codec/classes/game-state-binary-codec-v3';
+
+const { encode: bytesToBase64url } = base64urlCodec;
 
 const { versionBits: CODEC_VERSION_BITS, maxMistakesBits: MAX_MISTAKES_BITS } = CODEC_HEADER;
 const {

@@ -7,11 +7,13 @@ import { GAME_STATE_V2_FORMAT } from '../../../src/@generic/constants/game-state
 import { GRID_CELL_COUNT } from '../../../src/@generic/constants/grid-cell-count.constant';
 import { PACKED_VALUES_FORMAT } from '../../../src/@generic/constants/packed-values-format.constant';
 import { SOLUTION_STEP_FORMAT } from '../../../src/@generic/constants/solution-step-format.constant';
-import { bytesToBase64url } from '../../../src/@generic/utils/bytes-to-base64url.util';
+import { base64urlCodec } from '../../../src/@generic/utils/base64url-codec.util';
 import { GameStateBinaryCodec } from '../../../src/game-state-binary-codec/classes/game-state-binary-codec';
 import { givens as givensMask } from '../../fixtures';
 
 import type { SolutionStepInterface } from '../../../src/@generic/interfaces/solution-step.interface';
+
+const { encode: bytesToBase64url } = base64urlCodec;
 
 const { reservedBits: CODEC_RESERVED_BITS, version: CODEC_VERSION, stepCountBits: STEP_COUNT_BITS } = GAME_STATE_V2_FORMAT;
 const { versionBits: CODEC_VERSION_BITS, maxMistakesBits: MAX_MISTAKES_BITS } = CODEC_HEADER;

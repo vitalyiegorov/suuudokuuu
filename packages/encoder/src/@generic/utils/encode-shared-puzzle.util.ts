@@ -1,7 +1,7 @@
 import { GameStateSerializer } from '../../game-state-serializer/classes/game-state-serializer';
 import { SharedPayloadKindEnum } from '../enums/shared-payload-kind.enum';
 
-import type { EncodableGameStateInterface } from '../../game-state-binary-codec/classes/game-state-binary-codec-v3';
+import type { EncodableGameStateInterface } from '../interfaces/encodable-game-state.interface';
 
 const SHARED_PUZZLE_MAX_MISTAKES = 3;
 const RATING_WIRE_SCALE = 10;

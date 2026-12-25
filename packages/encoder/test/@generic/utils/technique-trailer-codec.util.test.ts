@@ -5,11 +5,9 @@ import { TECHNIQUE_TRAILER_FORMAT } from '../../../src/@generic/constants/techni
 /* oxlint-disable no-magic-numbers */
 import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
-import {
-    getTechniqueTrailerBits,
-    readTechniqueTrailer,
-    writeTechniqueTrailer
-} from '../../../src/@generic/utils/technique-trailer-codec.util';
+import { techniqueTrailerCodec } from '../../../src/@generic/utils/technique-trailer-codec.util';
+
+const { getBits: getTechniqueTrailerBits, read: readTechniqueTrailer, write: writeTechniqueTrailer } = techniqueTrailerCodec;
 
 const {
     codeBits: TECHNIQUE_CODE_BITS,

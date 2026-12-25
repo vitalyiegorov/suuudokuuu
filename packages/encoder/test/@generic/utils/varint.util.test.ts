@@ -3,7 +3,9 @@ import { describe, expect, it } from 'bun:test';
 /* oxlint-disable no-magic-numbers */
 import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
-import { readVarint, writeVarint } from '../../../src/@generic/utils/varint.util';
+import { varintCodec } from '../../../src/@generic/utils/varint-codec.util';
+
+const { read: readVarint, write: writeVarint } = varintCodec;
 
 const roundTrip = (value: number, smallBits: number, largeBits: number): number => {
     const out = new BitOutputStream();

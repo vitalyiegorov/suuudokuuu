@@ -5,7 +5,9 @@ import { METADATA_TRAILER_FORMAT } from '../../../src/@generic/constants/metadat
 /* oxlint-disable no-magic-numbers */
 import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
-import { emptyMetadataTrailer, readMetadataTrailer, writeMetadataTrailer } from '../../../src/@generic/utils/metadata-trailer-codec.util';
+import { metadataTrailerCodec } from '../../../src/@generic/utils/metadata-trailer-codec.util';
+
+const { empty: emptyMetadataTrailer, read: readMetadataTrailer, write: writeMetadataTrailer } = metadataTrailerCodec;
 
 const {
     difficultyCodeBits: DIFFICULTY_CODE_BITS,

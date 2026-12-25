@@ -3,13 +3,13 @@ import lzString from 'lz-string';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { BYTE_BITS } from '../../@generic/constants/base64url.constant';
+import { BYTE_BITS } from '../../@generic/constants/byte-bits.constant';
 import { CODEC_HEADER } from '../../@generic/constants/codec-header.constant';
 import { GAME_STATE_V3_FORMAT } from '../../@generic/constants/game-state-v3-format.constant';
 import { SOLUTION_STEP_FORMAT } from '../../@generic/constants/solution-step-format.constant';
 import { SharedPayloadKindEnum } from '../../@generic/enums/shared-payload-kind.enum';
 import { TimelineEventKindEnum } from '../../@generic/enums/timeline-event-kind.enum';
-import { base64urlToBytes } from '../../@generic/utils/base64url-to-bytes.util';
+import { base64urlCodec } from '../../@generic/utils/base64url-codec.util';
 import { isValidCellIndex } from '../../@generic/utils/is-valid-cell-index.util';
 import { isValidCellValue } from '../../@generic/utils/is-valid-cell-value.util';
 import { stringToUint8Array } from '../../@generic/utils/string-to-uint8array.util';
@@ -18,9 +18,9 @@ import { GameStateBinaryCodecV3 } from '../../game-state-binary-codec/classes/ga
 import { SudokuStringEncoder } from '../../sudoku-string-encoder/classes/sudoku-string-encoder';
 
 import type { DecodedGameStateInterface } from '../../@generic/interfaces/decoded-game-state.interface';
+import type { EncodableGameStateInterface } from '../../@generic/interfaces/encodable-game-state.interface';
 import type { SolutionStepInterface } from '../../@generic/interfaces/solution-step.interface';
 import type { TimelineEventInterface } from '../../@generic/interfaces/timeline-event.interface';
-import type { EncodableGameStateInterface } from '../../game-state-binary-codec/classes/game-state-binary-codec-v3';
 
 type DecodedTupleType = [field: string, steps: SolutionStepInterface[], maxMistakes: number, isChallenge: boolean, elapsedTime: number];
 
@@ -81,7 +81,7 @@ export class GameStateSerializer {
     }
 
     private isVersionThree(body: string): boolean {
-        const [firstByte] = base64urlToBytes(body);
+        const [firstByte] = base64urlCodec.decode(body);
 
         return Math.floor(firstByte / 2 ** (BYTE_BITS - CODEC_HEADER.versionBits)) === GAME_STATE_V3_FORMAT.version;
     }

@@ -1,23 +1,23 @@
 import { AGGREGATE_TRAILER_FORMAT } from '../constants/aggregate-trailer-format.constant';
 
-import { readVarint, writeVarint } from './varint.util';
+import { varintCodec } from './varint-codec.util';
 
 import type { DecodedGameStateInterface } from '../interfaces/decoded-game-state.interface';
 import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
-export type AggregateTrailerInterface = Pick<DecodedGameStateInterface, 'pencilCount' | 'screenshotCount'>;
+type AggregateTrailerInterface = Pick<DecodedGameStateInterface, 'pencilCount' | 'screenshotCount'>;
 
-export const emptyAggregateTrailer: AggregateTrailerInterface = { pencilCount: null, screenshotCount: null };
+const empty: AggregateTrailerInterface = { pencilCount: null, screenshotCount: null };
 
-export const writeAggregateTrailer = (out: BitOutputStream, pencilCount: number, screenshotCount: number): void => {
+const write = (out: BitOutputStream, pencilCount: number, screenshotCount: number): void => {
     out.write(AGGREGATE_TRAILER_FORMAT.versionV1, AGGREGATE_TRAILER_FORMAT.versionBits);
-    writeVarint(out, pencilCount, AGGREGATE_TRAILER_FORMAT.countSmallBits, AGGREGATE_TRAILER_FORMAT.countLargeBits);
-    writeVarint(out, screenshotCount, AGGREGATE_TRAILER_FORMAT.countSmallBits, AGGREGATE_TRAILER_FORMAT.countLargeBits);
+    varintCodec.write(out, pencilCount, AGGREGATE_TRAILER_FORMAT.countSmallBits, AGGREGATE_TRAILER_FORMAT.countLargeBits);
+    varintCodec.write(out, screenshotCount, AGGREGATE_TRAILER_FORMAT.countSmallBits, AGGREGATE_TRAILER_FORMAT.countLargeBits);
 };
 
-export const readAggregateTrailer = (input: BitInputStream): AggregateTrailerInterface => {
+const read = (input: BitInputStream): AggregateTrailerInterface => {
     if (input.length - input.position < AGGREGATE_TRAILER_FORMAT.minBits) {
-        return emptyAggregateTrailer;
+        return empty;
     }
 
     const positionBeforeTrailer = input.position;
@@ -25,11 +25,13 @@ export const readAggregateTrailer = (input: BitInputStream): AggregateTrailerInt
     if (input.read(AGGREGATE_TRAILER_FORMAT.versionBits) !== AGGREGATE_TRAILER_FORMAT.versionV1) {
         input.seek(positionBeforeTrailer);
 
-        return emptyAggregateTrailer;
+        return empty;
     }
 
     return {
-        pencilCount: readVarint(input, AGGREGATE_TRAILER_FORMAT.countSmallBits, AGGREGATE_TRAILER_FORMAT.countLargeBits),
-        screenshotCount: readVarint(input, AGGREGATE_TRAILER_FORMAT.countSmallBits, AGGREGATE_TRAILER_FORMAT.countLargeBits)
+        pencilCount: varintCodec.read(input, AGGREGATE_TRAILER_FORMAT.countSmallBits, AGGREGATE_TRAILER_FORMAT.countLargeBits),
+        screenshotCount: varintCodec.read(input, AGGREGATE_TRAILER_FORMAT.countSmallBits, AGGREGATE_TRAILER_FORMAT.countLargeBits)
     };
 };
+
+export const aggregateTrailerCodec = { empty, read, write } as const;
