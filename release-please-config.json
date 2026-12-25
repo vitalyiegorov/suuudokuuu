@@ -14,7 +14,6 @@
     "packages": {
         ".": {
             "release-type": "node",
-            "exclude-paths": ["packages/lint"],
             "extra-files": [
                 { "type": "json", "path": "packages/*/package.json", "glob": true, "jsonpath": "$.version" },
                 { "type": "json", "path": "packages/mcp/store/chatgpt/plugin.json", "jsonpath": "$.version" },

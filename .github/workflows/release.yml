@@ -15,8 +15,8 @@ jobs:
         runs-on: [self-hosted, linux-portable-2x4]
         timeout-minutes: 10
         concurrency:
-            group: release-${{ github.event_name }}
-            cancel-in-progress: false
+            group: release
+            queue: max
         permissions:
             contents: write
             pull-requests: write
@@ -83,9 +83,9 @@ jobs:
                   GH_TOKEN: ${{ github.token }}
                   TAG: ${{ needs.release.outputs.tag }}
               run: |
-                  latest="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)"
-                  if [ "$(printf '%s\n' "$latest" "$TAG" | sort -V | tail -n 1)" != "$TAG" ]; then
-                    echo "::error::${latest} is newer than ${TAG}, so ${TAG} is not deployed."
+                  newest="v$(gh api "repos/${GITHUB_REPOSITORY}/contents/.release-please-manifest.json?ref=main" -H 'Accept: application/vnd.github.raw' | jq -er '."."')"
+                  if [ "$newest" != "$TAG" ]; then
+                    echo "::error::${newest} replaced ${TAG}, so ${TAG} is not deployed."
                     exit 1
                   fi
                   gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --latest

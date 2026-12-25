@@ -10,8 +10,6 @@ on:
 
 permissions:
     contents: read
-    issues: read
-    pull-requests: read
 
 jobs:
     lint-title:
@@ -42,7 +40,7 @@ jobs:
 
             - name: Use the base branch's checks once it has them
               run: |
-                  if git cat-file -e "$BASE:scripts/validate-pr.mjs" 2>/dev/null; then
+                  if git rev-parse --verify --quiet "$BASE:scripts/validate-pr.mjs"; then
                     git checkout --detach "$BASE"
                   fi
 

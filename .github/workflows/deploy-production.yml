@@ -34,8 +34,6 @@ jobs:
         name: Vercel deploy Web
         runs-on: [self-hosted, linux-portable-2x4]
         timeout-minutes: 20
-        permissions:
-            contents: read
         steps:
             - name: Resolve the latest release
               id: release

@@ -308,14 +308,14 @@ Merging to `main` ships nothing. Only the owner releases; agents never start a r
 
 1. `gh workflow run release.yml` opens or updates the `chore: release v<version>` PR. release-please takes the version and `CHANGELOG.md` from the Conventional Commits since the last tag and writes one version to the root and every `packages/*/package.json`, the two plugin manifests in `packages/mcp/store` and `.release-please-manifest.json`. Never edit those by hand.
    Run it again before merging if `main` moved, or the new commits ship under the old version without a changelog entry. Check that the PR changes only versions and the changelog.
-2. Merging that PR creates the tag and the GitHub release. The code quality checks and web E2E run on that commit. When they pass, the release is marked as latest and `deploy-production.yml` deploys the website from its tag. When they fail, nothing deploys.
+2. Merging that PR creates the tag and the GitHub release. The code quality checks and web E2E run on that commit. When they pass, the release is marked as latest and `deploy-production.yml` deploys the website from its tag. When they fail, nothing deploys, and store builds and production OTAs refuse that tag.
 3. The nightly run of `deploy-production.yml` always deploys the release marked as latest, so it never ships unreleased or unchecked code.
 
-- If a job after `Release PR and tag` fails for a reason outside the code, use "Re-run failed jobs". A fresh run finds no pending release and skips the deploy. If the code is wrong, fix it on `main` and release again.
+- If a job after `Release PR and tag` fails for a reason outside the code, use "Re-run failed jobs". A fresh run finds no pending release and skips the deploy. If the code is wrong, or `Release PR and tag` failed after it created the tag, fix it on `main` and release a new version.
 - Roll the website back with `gh release edit v<older version> --latest`, then `gh workflow run deploy-production.yml`.
 - PRs are squashed, so only the PR title and description reach the changelog. To force a version, for example when the App Store is ahead, end the description of a PR, after its council section, with a `## Version` section that holds only `Release-As: x.y.z`. Merge it before step 1.
 - `GITHUB_TOKEN` opens the release PR, so the required checks `Required CI` and `Lint the PR Title` do not start by themselves. The owner either approves its workflow runs and merges when they pass, or merges with admin rights; the checks in step 2 run in both cases. `validate-pr.mjs` accepts this PR without the sections above.
-- Start store builds with `gh workflow run native-publish.yml --ref v<version>`. Publish production OTAs from a release tag or a `hotfix/*` branch, never from `main`.
+- Start store builds with `gh workflow run native-publish.yml --ref v<version>`. Publish production OTAs from a release tag or a `hotfix/*` branch, never from `main`. Both accept only the tag of the release marked as latest.
 
 ## PR Review
 
