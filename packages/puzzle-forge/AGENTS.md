@@ -26,21 +26,14 @@ bun run test:coverage
 
 ## Structure
 
-```text
-src/
-├── @generic/
-│   ├── constants/       # DIFFICULTY_BANDS, the attempt budget, and the daily challenge scheme
-│   ├── interfaces/      # band, band match, and forged-puzzle contracts
-│   └── enums/           # the corpus discriminator
-├── daily/
-│   └── utils/           # UTC date keys, the daily seed, the tier rotation, and the daily entry point
-└── forge/
-    └── utils/           # ladder solvability, band matching, and the forge entry point
-```
+- `src/band`: what a tier means. `DIFFICULTY_BANDS`, and the matcher that checks a board against its band.
+- `src/forge`: `forgePuzzle`, its serializable form, and the attempt budget.
+- `src/daily`: UTC date keys, the daily seed, the tier rotation, and `forgeDailyPuzzle`.
+- `src/import`: everything for a puzzle that comes from outside: assessing it, repairing a misread photo, and checking a finished one.
 
 ## Domain Rules
 
-1. `DIFFICULTY_BANDS` in `src/@generic/constants/difficulty-band.constant.ts` is the single source of truth for what a tier means. A tier is a blank-cell target plus a required-technique band, never a blank-cell target alone. It is exported from the package index so consumers can state a tier's clue count and band contract without re-deriving either.
+1. `DIFFICULTY_BANDS` in `src/band/constant/difficulty-bands.constant.ts` is the single source of truth for what a tier means. A tier is a blank-cell target plus a required-technique band, never a blank-cell target alone. It is exported from the package index so consumers can state a tier's clue count and band contract without re-deriving either.
 2. A band is expressed as two ladder ceilings. `simplerLadderMaxTechnique` is the previous tier's ceiling and the puzzle must **not** be solvable with it; `bandLadderMaxTechnique` is this tier's ceiling and the puzzle **must** be solvable with it. `null` means the bound is open on that side.
 3. `DifficultyEnum` values are append-only and are serialized into saved games, history, shared links and replays. Adding a tier means adding a band entry; never renumber or drop one.
 4. `defaultSudokuConfig.difficultyBlankCells` in the generator is frozen for every tier that already shipped. It is the legacy blank-count inference table used to label pre-trailer shared links, not a generation target. Blank-cell targets for new puzzles live in `DIFFICULTY_BANDS` and are applied by cloning the config per request. Corpus tiers never reach that cloning path, so their `blankCells` entry only records the tier's place in the table.
@@ -53,7 +46,7 @@ src/
 The daily challenge is reproducible from nothing but a UTC calendar date. No table is stored anywhere, so a client, a build step and a future `/daily/YYYY-MM-DD` archive page all derive the same board independently, and the app never talks to a server for one.
 
 1. **The key is the UTC date string.** `getDailyDateString(timestamp)` is `new Date(timestamp).toISOString().slice(0, 10)`, so the day boundary is UTC midnight everywhere on earth. `getDailyDayNumber(dateString)` is `Math.floor(Date.parse(`${dateString}T00:00:00.000Z`) / 86_400_000)` — whole UTC days since the epoch, and the exact inverse of the date string. Never use a local calendar date here: two players in different time zones must get the same puzzle at the same moment.
-2. **The seed is FNV-1a over a namespaced key.** `getDailyPuzzleSeed(dateString)` hashes `` `suuudokuuu-daily-${dateString}` `` with 32-bit FNV-1a: offset basis `0x811c9dc5`, prime `0x01000193`, `Math.imul` per UTF-16 code unit, `>>> 0` after every step. `2026-08-23` therefore always yields `2317164260`, and `get-daily-puzzle-seed.util.test.ts` pins that value. Changing the namespace string, the hash, or the date format reshuffles every past and future daily, so treat all three as frozen.
+2. **The seed is FNV-1a over a namespaced key.** `getDailyPuzzleSeed(dateString)` hashes `` `suuudokuuu-daily-${dateString}` `` with 32-bit FNV-1a: offset basis `0x811c9dc5`, prime `0x01000193`, `Math.imul` per UTF-16 code unit, `>>> 0` after every step. `2026-08-23` therefore always yields `2317164260`, and `get-daily-puzzle-seed.test.ts` pins that value. Changing the namespace string, the hash, or the date format reshuffles every past and future daily, so treat all three as frozen.
 3. **The tier rotates by day number.** `DAILY_DIFFICULTY_LADDER` is the four generated tiers below `Nightmare` — `Newbie`, `Easy`, `Medium`, `Hard` — and `getDailyDifficulty(dateString)` indexes it with `dayNumber % 4`. A daily is never a corpus tier, so it is always a genuinely generated, band-checked board rather than a corpus pick.
 4. **Every draw in the pipeline comes from that one seed.** `forgeDailyPuzzle(dateString)` calls `forgePuzzle(tier, budget, seed)`. `forgePuzzle` builds one master `createSeededRandom(seed)` stream and draws each rejection-sampling attempt's own PRNG seed from it, so attempt N is a pure function of the daily seed and the attempt index. It is not `seed + attempt`: adjacent seeds would then share attempt streams and two neighbouring days could forge the same board.
 5. **Determinism is a property of mulberry32, not of the test runner.** `createSeededRandom` in `@suuudokuuu/solver-core` is integer and bitwise only, so it produces byte-identical streams on Hermes, JSC and every browser engine. Tests can only prove same-process reproducibility; the cross-engine half follows from the PRNG never touching a host random source or a float intermediate.

@@ -1,0 +1,1 @@
+export const PUZZLE_FORGE_MAX_ATTEMPTS = 64;

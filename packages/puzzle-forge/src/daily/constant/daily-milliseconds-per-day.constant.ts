@@ -1,0 +1,1 @@
+export const DAILY_MILLISECONDS_PER_DAY = 86_400_000;

@@ -79,7 +79,8 @@ tests/
 
 - Read `packages/app/AGENTS.md` before changing Expo Router routes, React Native UI, the app runtime, atoms, persistence wiring, themes, Lingui text, deep links, sharing, or app assets.
 - Read the `## Effect` section below and load the `effect` skill before changing `packages/progress`, `tests/test-kit`, or any service, repository, layer, atom, or SQL migration.
-- Read `packages/generator/AGENTS.md` before changing Sudoku generation, validation, navigation, DLX solving, difficulty config, or puzzle interfaces.
+- Read `packages/solver-core/AGENTS.md` before changing the solver contract, the shared grid constants, the seeded random generator, or the conformance checks, and the `AGENTS.md` of `packages/solver-bitmask` or `packages/solver-dlx` before changing that solver.
+- Read `packages/generator/AGENTS.md` before changing Sudoku generation, validation, navigation, difficulty config, or puzzle interfaces.
 - Read `packages/techniques/AGENTS.md` before changing solving techniques, candidate context, strategy ordering, or move classification.
 - Read `packages/rating/AGENTS.md` before changing the SE value table, the cheapest-first technique order, ceiling reporting, or the `ratePuzzle` API.
 - Read `packages/field-core/AGENTS.md` before changing the headless field engine: snapshots, subscriptions, engine events, candidates and input modes, undo/redo, engine serialization, or the StepScript model, mapper, and player.

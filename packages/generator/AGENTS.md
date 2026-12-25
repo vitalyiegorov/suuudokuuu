@@ -12,14 +12,11 @@ bun run test:coverage
 
 ## Structure
 
-```text
-src/
-├── @generic/                  # Shared enums, interfaces, types, and utilities
-├── serializable-sudoku/       # Base serialization and field state feature
-│   └── classes/
-└── sudoku/                    # Generation, gameplay, navigation, and scoring feature
-    └── classes/
-```
+One module, `src/sudoku`:
+
+- `class/sudoku.class.ts` is `Sudoku`: generation, gameplay, navigation and scoring. It extends `SerializableSudoku`, which holds the fields and reads and writes puzzle strings.
+- `constant/default-sudoku-config.constant.ts` is the config every caller starts from.
+- `interface/`, `enum/` and `util/` hold the cell, field and score shapes and the pure helpers.
 
 ## Domain Rules
 
@@ -37,19 +34,9 @@ src/
 
 1. Treat the generator's clue-removal loop and its solver-backed uniqueness checks as invariant-heavy code. Small readability refactors are fine; broad rewrites need focused tests first.
 2. Keep solver methods deterministic for a given field. Randomness belongs in generation and shuffle steps.
-3. All generation randomness flows through `config.random`, a `SeededRandomType` from `@suuudokuuu/solver-core`. `defaultSudokuConfig.random` is `Math.random`, so every existing caller is unchanged, and passing `createSeededRandom(seed)` in a cloned config makes `create()` fully reproducible. `shuffle` takes the generator as a required argument precisely so a new randomness site cannot silently reach for `Math.random`: never call `Math.random` inside this package. `test/sudoku/classes/sudoku-seeded-generation.test.ts` proves same-seed reproducibility, and the daily challenge's seed derivation is documented in `packages/puzzle-forge/AGENTS.md`.
+3. All generation randomness flows through `config.random`, a `SeededRandomType` from `@suuudokuuu/solver-core`. `defaultSudokuConfig.random` is `Math.random`, so every existing caller is unchanged, and passing `createSeededRandom(seed)` in a cloned config makes `create()` fully reproducible. `shuffle` takes the generator as a required argument precisely so a new randomness site cannot silently reach for `Math.random`: never call `Math.random` inside this package. `test/sudoku/sudoku-seeded-generation.test.ts` proves same-seed reproducibility, and the daily challenge's seed derivation is documented in `packages/puzzle-forge/AGENTS.md`.
 4. Do not replace structured field/cell operations with ad hoc string parsing inside the generator.
 5. Use constants or config values for grid dimensions when touching generic Sudoku logic.
-6. Algorithm-heavy `max-statements` disables must stay local to the narrow method and carry a short justification.
-
-## File Organization
-
-1. Classes live one folder per class.
-2. Interfaces stay in `src/@generic/interfaces` and use the `*Interface` suffix.
-3. Utility functions stay in `src/@generic/utils` and use the `.util.ts` suffix.
-4. Keep one utility per file.
-5. Re-export public API directly from `src/index.ts`.
-6. Tests live in `test/**/*.test.ts` (`bun test`, `it.effect` from `@effect/vitest` for Effect code), not colocated `.spec.ts` files.
 
 ## Testing
 
@@ -62,7 +49,3 @@ bunx --no-install turbo run test ts --filter=@suuudokuuu/generator
 ```
 
 Run the root validation sequence before finishing.
-
-## Exports
-
-The public API is exported from `src/index.ts` and includes `Sudoku`, difficulty/config, field/cell, available-value, and scored-cell APIs. `createEmptyField` remains an internal utility.

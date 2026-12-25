@@ -25,7 +25,7 @@ For multiple agents, distribute by focus area:
 | Area | Scope |
 | --- | --- |
 | App | Expo Router routes, screens, components, Redux, themes, i18n |
-| Generator | Sudoku class, DLX solver, difficulty config, puzzle interfaces |
+| Generator | Sudoku class, difficulty config, puzzle interfaces |
 | Encoder | Binary formats, solution steps, URL-safe game-state serialization |
 | Tests | unit test coverage, e2e tests, selectors, deep-link fixtures |
 
