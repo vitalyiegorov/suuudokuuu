@@ -1,14 +1,21 @@
 {
     "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
     "name": "suuudokuuu",
-    "version": "2.46.1",
+    "version": "2.51.0",
     "description": "Play and solve Sudoku in chat: new puzzles at seven difficulty levels, the daily puzzle, grid checking and solving, and logical hints.",
     "author": {
         "name": "Vitalii Yehorov",
         "url": "https://www.suuudokuuu.com"
     },
     "homepage": "https://www.suuudokuuu.com/sudoku-in-chatgpt-and-claude",
-    "keywords": ["sudoku", "puzzle", "game", "solver", "hints", "daily puzzle"],
+    "keywords": [
+        "sudoku",
+        "puzzle",
+        "game",
+        "solver",
+        "hints",
+        "daily puzzle"
+    ],
     "extensions": {
         "com.openai": {
             "interface": {

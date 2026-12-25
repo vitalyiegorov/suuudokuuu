@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.51.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.50.9...v2.51.0) (2026-12-25)
+
+
+### Bug Fixes
+
+* **app:** ask to stop a run only once when quitting from the board ([#963](https://github.com/vitalyiegorov/suuudokuuu/issues/963)) ([c32e203](https://github.com/vitalyiegorov/suuudokuuu/commit/c32e20341f96a2a2ccbdf509979e3b219a1dd641))
+
+
+### Translations
+
+* **app:** store release notes for 2.51.0 ([#967](https://github.com/vitalyiegorov/suuudokuuu/issues/967)) ([3380a91](https://github.com/vitalyiegorov/suuudokuuu/commit/3380a91ff5b4edba18628111c25f98c190ec2474))
+
 ## [2.50.9](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.50.8...v2.50.9) (2026-12-25)
 
 **Note:** Version bump only for package @suuudokuuu/root
