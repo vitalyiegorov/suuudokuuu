@@ -35,7 +35,7 @@
     },
     "packages/app": {
       "name": "@suuudokuuu/app",
-      "version": "2.50.2",
+      "version": "2.50.4",
       "dependencies": {
         "@effect/atom-react": "4.2.1",
         "@effect/sql-sqlite-react-native": "4.2.1",

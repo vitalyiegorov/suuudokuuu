@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.50.4](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.50.3...v2.50.4) (2026-12-25)
+
+### Bug Fixes
+
+* **app:** keep the board readable at night ([#914](https://github.com/vitalyiegorov/suuudokuuu/issues/914)) ([d860f4d](https://github.com/vitalyiegorov/suuudokuuu/commit/d860f4d23448eeae37a3c7e093b0f12b11d65d9c))
+
+
 ## [2.50.3](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.50.2...v2.50.3) (2026-12-24)
 
 ### Bug Fixes
