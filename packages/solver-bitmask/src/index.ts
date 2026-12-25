@@ -1,1 +1,1 @@
-export { BitmaskSolver } from './classes/bitmask-solver';
+export { BitmaskSolver } from './bitmask/class/bitmask-solver.class';

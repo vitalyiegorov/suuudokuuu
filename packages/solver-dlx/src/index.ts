@@ -1,1 +1,1 @@
-export { DLXSolver } from './classes/dlx-solver';
+export { DLXSolver } from './dlx/class/dlx-solver.class';

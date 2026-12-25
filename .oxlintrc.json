@@ -190,7 +190,7 @@
                 "tests/test-kit/scripts",
                 "tests/web-tests/specs"
             ],
-            "entryFiles": ["packages/app/index.ts", "tests/web-tests/global-setup.ts"],
+            "entryFiles": ["packages/app/index.ts", "packages/solver-core/src/conformance/index.ts", "tests/web-tests/global-setup.ts"],
             "kinds": [
                 "class",
                 "component",
@@ -1452,7 +1452,8 @@
                 "packages/mcp/src/tools/next-hint.ts",
                 "packages/mcp/src/widget/components/hint-panel/hint-panel.tsx",
                 "packages/mcp/src/widget/components/sudoku-game/sudoku-game.tsx",
-                "packages/mcp/src/widget/utils/get-hint-lesson.util.ts"
+                "packages/mcp/src/widget/utils/get-hint-lesson.util.ts",
+                "packages/solver-bitmask/src/bitmask/class/bitmask-grid-state.class.ts"
             ],
             "rules": {
                 "max-statements": "off"
@@ -1463,14 +1464,19 @@
                 "packages/hell-corpus/src/corpus/util/decode-base64-bytes.util.ts",
                 "packages/hell-corpus/src/corpus/util/decode-corpus-rating.util.ts",
                 "packages/hell-corpus/src/corpus/util/decode-hell-corpus-record.util.ts",
-                "packages/hell-corpus/test/corpus/decode-hell-corpus-record.test.ts"
+                "packages/hell-corpus/test/corpus/decode-hell-corpus-record.test.ts",
+                "packages/solver-bitmask/src/bitmask/class/bitmask-grid-state.class.ts",
+                "packages/solver-bitmask/src/bitmask/class/bitmask-solver.class.ts",
+                "packages/solver-bitmask/src/bitmask/util/bit-for-digit.util.ts",
+                "packages/solver-core/src/solver/util/create-seeded-random.util.ts",
+                "packages/solver-core/src/solver/util/is-complete-valid-grid.util.ts"
             ],
             "rules": {
                 "no-bitwise": "off"
             }
         },
         {
-            "files": ["packages/encoder/test/**/*.test.ts"],
+            "files": ["packages/encoder/test/**/*.test.ts", "packages/solver-core/src/solver/util/create-seeded-random.util.ts"],
             "rules": {
                 "no-magic-numbers": "off"
             }
@@ -1492,9 +1498,6 @@
                 "packages/mcp/**",
                 "packages/progress/**",
                 "packages/puzzle-forge/**",
-                "packages/solver-bitmask/**",
-                "packages/solver-core/**",
-                "packages/solver-dlx/**",
                 "packages/techniques/**",
                 "packages/ui/**",
                 "tests/test-kit/**",

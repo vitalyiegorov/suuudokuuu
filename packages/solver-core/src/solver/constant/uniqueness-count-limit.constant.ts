@@ -1,0 +1,1 @@
+export const UNIQUENESS_COUNT_LIMIT = 2;
