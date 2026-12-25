@@ -41,13 +41,14 @@ jobs:
                   passed=false
                   while read -r run_id merge_sha; do
                     api "git/commits/$merge_sha" | jq -e '.tree.sha == env.TREE' > /dev/null || continue
-                    if api "actions/runs/$run_id/jobs?per_page=100" | jq -e --argjson suites "$SUITES" '$suites - [.jobs[] | select(.conclusion == "success") | .name] == []' > /dev/null; then
+                    if api "actions/runs/$run_id/jobs?per_page=100" | jq -e --argjson suites "$SUITES" '$suites != [] and $suites - [.jobs[] | select(.conclusion == "success") | .name] == []' > /dev/null; then
                       passed=true
                       echo "::notice::Pull request run $run_id passed on this exact tree ($TREE), so its suites do not run again: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run_id"
                       break
                     fi
+                    echo "::notice::Pull request run $run_id has this exact tree, but not every suite in $SUITES is confirmed to have passed there."
                   done < <(
                     head_sha=$(api "commits/$GITHUB_SHA/pulls" | jq -er '.[] | select(.merge_commit_sha == env.GITHUB_SHA) | .head.sha') &&
-                      api "actions/workflows/pr.yml/runs?event=pull_request&status=success&head_sha=$head_sha" | jq -r '.workflow_runs[] | "\(.id) \(first(.referenced_workflows[]? | select(.path == "\(env.GITHUB_WORKFLOW_REF | split("@")[0])@\(.sha)" and (.ref // "" | startswith("refs/pull/"))).sha))"'
+                      api "actions/workflows/pr.yml/runs?event=pull_request&status=success&head_sha=$head_sha" | jq -r '.workflow_runs[] | select(any(.referenced_workflows[]?; .path | contains("@refs/pull/")) | not) | "\(.id) \(first(.referenced_workflows[]? | select(.path == "\(env.GITHUB_WORKFLOW_REF | split("@")[0])@\(.sha)" and (.ref // "" | startswith("refs/pull/"))).sha))"'
                   )
                   echo "passed=$passed" >> "$GITHUB_OUTPUT"
