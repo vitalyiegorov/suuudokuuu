@@ -1,5 +1,6 @@
 import { Trans } from '@lingui/react/macro';
 import { DifficultyEnum } from '@suuudokuuu/generator';
+import { getContrastRatio, parseColor } from '@suuudokuuu/ui/theme';
 import { Link } from 'expo-router';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
@@ -9,6 +10,10 @@ import { ThemeContext } from '../../../../theme/context/theme.context';
 import { HomeScreenStartButton } from '../home-screen-start-button/home-screen-start-button';
 import { HomeScreenSelectors } from '../home-screen.selectors';
 import { HomeScreenStyles as styles } from '../home-screen.styles';
+
+import type { ParsedColorInterface } from '@suuudokuuu/ui/theme';
+
+const opaqueBlack: ParsedColorInterface = { red: 0, green: 0, blue: 0, alpha: 1 };
 
 interface Props {
     readonly difficulty: DifficultyEnum;
@@ -28,7 +33,13 @@ export const HomeScreenPlayActions = (props: Props) => {
     const specialButtonVariant = isHellSelected ? 'dangerFilled' : 'boardSelected';
     const variant = isSpecialTierSelected ? specialButtonVariant : startButtonVariant;
     const plainButtonTextColor = startButtonVariant === 'primary' ? theme.colors.inkText : theme.colors.text.primary;
-    const specialButtonTextColor = isHellSelected ? theme.colors.dangerText : theme.colors.board.selectedText;
+    const { board, dangerText, inkText } = theme.colors;
+    const infinityBackground = parseColor(board.selected) ?? opaqueBlack;
+    const isSelectedTextLegible =
+        getContrastRatio(parseColor(board.selectedText) ?? opaqueBlack, infinityBackground) >=
+        getContrastRatio(parseColor(inkText) ?? opaqueBlack, infinityBackground);
+    const infinityTextColor = isSelectedTextLegible ? board.selectedText : inkText;
+    const specialButtonTextColor = isHellSelected ? dangerText : infinityTextColor;
     const startButtonTextColor = isSpecialTierSelected ? specialButtonTextColor : plainButtonTextColor;
     const startButtonTitleStyles = [styles.startButtonTitle, { color: startButtonTextColor }];
     const startButtonSubtitleStyles = [styles.startButtonSubtitle, { color: startButtonTextColor }];

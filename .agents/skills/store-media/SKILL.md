@@ -100,7 +100,8 @@ Store images and videos under `packages/app/fastlane/` are Git LFS objects: inst
   every platform's runtime matches the newest recorded store build. Dry run by
   default; a real publish runs from `main`, or from a `hotfix/*` branch cut from
   the store build's commit when `main` already has newer native code. Every fix
-  on that branch must also be merged to `main`.
+  on that branch must also be merged to `main`. An update replaces the previous
+  bundle, so start a later hotfix from the last published hotfix branch.
 
 ## Workflows
 
