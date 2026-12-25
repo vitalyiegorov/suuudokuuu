@@ -1,5 +1,5 @@
 import { BitmaskSolver } from '@suuudokuuu/solver-bitmask';
-import { GRID_BLANK_VALUE, GRID_SIZE, UNIQUENESS_COUNT_LIMIT } from '@suuudokuuu/solver-core';
+import { GRID_BLANK_VALUE, GRID_SIZE } from '@suuudokuuu/solver-core';
 
 import { isDefined } from '@rnw-community/shared';
 
@@ -276,10 +276,10 @@ export class Sudoku extends SerializableSudoku {
             const cellIndex = y * GRID_SIZE + x;
             const backup = grid[cellIndex];
             grid[cellIndex] = GRID_BLANK_VALUE;
-            if (this.solver.countSolutions(grid, UNIQUENESS_COUNT_LIMIT) === 1) {
-                blankCells += 1;
-            } else {
+            if (this.solver.hasSolutionWithout(grid, cellIndex, backup)) {
                 grid[cellIndex] = backup;
+            } else {
+                blankCells += 1;
             }
             if (blankCells >= targetBlankCells) {
                 break;
