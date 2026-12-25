@@ -345,14 +345,6 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()('@su
         const updateRunWithStats = (statsMove: StatsMoveType) =>
             sql.withTransaction(Effect.andThen(tickClock, applyStatsMove(statsMove))).pipe(Effect.orDie);
         const updateRun = (update: (run: CurrentRunType) => CurrentRunType) => updateRunWithStats((run, counts) => [update(run), counts]);
-        const restartRun = Effect.flatMap(Clock.currentTimeMillis, nowMs =>
-            sql.withTransaction(
-                applyStatsMove((run, counts) => [
-                    run.phase === RunPhaseEnum.FINISHED ? run : restartRunClock(resumeRun(run), nowMs),
-                    counts
-                ])
-            )
-        ).pipe(Effect.orDie);
         const returnToCurrentRun = Effect.flatMap(Clock.currentTimeMillis, nowMs => updateRun(run => returnToRun(run, nowMs)));
         const finishRun = Effect.fn('CurrentRunService.finish')(
             function* (isWon: boolean, isChallenge: boolean) {
@@ -413,7 +405,14 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()('@su
                 sql.withTransaction(Effect.tap(currentRunRepository.get, () => currentRunRepository.remove))
             ).pipe(Effect.orDie),
             pause: (shouldShowPauseScreen = true) => updateRun(run => pauseRun(run, shouldShowPauseScreen)),
-            resume: restartRun,
+            resume: Effect.flatMap(Clock.currentTimeMillis, nowMs =>
+                sql.withTransaction(
+                    applyStatsMove((run, counts) => [
+                        run.phase === RunPhaseEnum.FINISHED ? run : restartRunClock(resumeRun(run), nowMs),
+                        counts
+                    ])
+                )
+            ).pipe(Effect.orDie),
             tick: tickClock,
             stopClock: updateRun(run => (run.isChallengeRun ? run : { ...run, clockCheckpointMs: 0 })),
             focus: Effect.fn('CurrentRunService.focus')(
