@@ -39,8 +39,6 @@ jobs:
             ios-verify-embedded-build-number: true
             publish-env: |
                 EXPO_NO_TELEMETRY=1
-                LANG=en_US.UTF-8
-                LC_ALL=en_US.UTF-8
                 APP_VARIANT=development
                 EXPO_APPLE_TEAM_ID=3R8589YV24
                 EXPO_APPLE_TEAM_TYPE=INDIVIDUAL
