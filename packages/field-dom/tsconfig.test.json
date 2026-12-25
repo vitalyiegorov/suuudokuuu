@@ -13,10 +13,7 @@
             "DOM"
         ],
         "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.test.json",
-        "types": ["node", "bun"],
-        "declaration": false,
-        "declarationMap": false
+        "types": ["node", "bun"]
     },
-    "include": ["./test"],
-    "exclude": ["node_modules", "dist"]
+    "include": ["./test"]
 }

@@ -19,6 +19,5 @@
         "moduleResolution": "bundler",
         "customConditions": ["react-native"]
     },
-    "include": ["./src"],
-    "exclude": ["dist", "node_modules"]
+    "include": ["./src"]
 }

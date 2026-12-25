@@ -228,7 +228,7 @@ The import sheet offers native document scanning, web camera capture, Photos on 
 ## Vercel Web Deploy
 
 1. `vercel-functions/api/beta/*.ts` and `@suuudokuuu/mcp` expose web-standard `{ fetch }` endpoints. `vercel-functions/shared/create-node-handler.util.ts` adapts them to the Vercel launcher’s Node `(request, response)` signature.
-2. `scripts/build-vercel-output.ts` (`bun run build:vercel`) emits a Build Output API v3 tree in `.vercel/output`: `static/` composed from the Expo web export and the `@suuudokuuu/landing` static export, esbuild bundles for `functions/api/beta/<name>.func` and `functions/api/mcp.func`, and `config.json`. It needs both `dist/index.html` (`bun run export:web`) and `packages/landing/out/index.html` (`bun run turbo run build --filter=@suuudokuuu/landing`).
+2. `scripts/build-vercel-output.ts` (`bun run build:vercel`) emits a Build Output API v3 tree in `.vercel/output`: `static/` composed from the Expo web export and the `@suuudokuuu/landing` static export, esbuild bundles for `functions/api/beta/<name>.func` and `functions/api/mcp.func`, and `config.json`. It needs both `dist/index.html` (`bunx --no-install turbo run export:web --filter=@suuudokuuu/app`, which also builds the MCP widget) and `packages/landing/out/index.html` (`bun run turbo run build --filter=@suuudokuuu/landing`).
 3. `vercel.json` stays the single source of truth for routes; the build script reads them from it. Its `hit` rule serves the content-hashed files under `/_expo/static` and `/assets` as `immutable`, so a repeat visit reads them from the browser cache without a round trip per file.
 4. CI deploys the prebuilt tree with `vercel deploy --prebuilt` from `packages/app`, so the functions are never installed or compiled on Vercel.
 

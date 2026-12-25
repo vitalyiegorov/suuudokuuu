@@ -9,8 +9,6 @@
         "moduleDetection": "force",
         "moduleResolution": "bundler",
         "types": ["node"],
-        "declaration": false,
-        "declarationMap": false,
         "plugins": [
             {
                 "name": "next"
