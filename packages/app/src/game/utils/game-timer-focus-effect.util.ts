@@ -14,21 +14,22 @@ export const gameTimerFocusEffect = (openPauseScreen: () => void) =>
         const currentRunService = yield* CurrentRunService;
         const appStates = yield* Queue.unbounded<string>();
 
-        yield* Effect.acquireRelease(
+        const { isActiveAtFocus } = yield* Effect.acquireRelease(
             Effect.sync(() => {
                 const subscription = AppState.addEventListener('change', appState => void Queue.offerUnsafe(appStates, appState));
                 const initialAppState = AppState.currentState;
+                const isActiveAtFocus = !isDefined(initialAppState) || initialAppState === 'active';
 
-                if (isDefined(initialAppState) && initialAppState !== 'active') {
+                if (!isActiveAtFocus) {
                     Queue.offerUnsafe(appStates, initialAppState);
                 }
 
-                return subscription;
+                return { isActiveAtFocus, subscription };
             }),
-            subscription => Effect.sync(() => void subscription.remove())
+            ({ subscription }) => Effect.sync(() => void subscription.remove())
         );
 
-        const { isChallengeRun, shouldRunTimer } = yield* Effect.uninterruptible(currentRunService.focus());
+        const { isChallengeRun, shouldRunTimer } = yield* Effect.uninterruptible(currentRunService.focus(isActiveAtFocus));
 
         if (!shouldRunTimer) {
             return;
@@ -63,5 +64,12 @@ export const gameTimerFocusEffect = (openPauseScreen: () => void) =>
             Effect.andThen(Effect.sync(openPauseScreen))
         );
 
-        yield* isChallengeRun ? runChallengeTimer(true) : pauseOnBackground;
+        const runOrdinaryTimer = isActiveAtFocus
+            ? pauseOnBackground
+            : Effect.repeat(nextAppState, { until: appState => appState === 'active' }).pipe(
+                  Effect.andThen(Effect.uninterruptible(currentRunService.focus(true))),
+                  Effect.flatMap(run => (run.shouldRunTimer ? pauseOnBackground : Effect.void))
+              );
+
+        yield* isChallengeRun ? runChallengeTimer(true) : runOrdinaryTimer;
     }).pipe(Effect.scoped);

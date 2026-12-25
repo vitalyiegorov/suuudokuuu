@@ -16,6 +16,7 @@ import { sendAppToBackground } from '../src/utils/send-app-to-background.util';
 
 const gameScreenTimeoutMilliseconds = 15000;
 const pauseScreenTimeoutMilliseconds = 10000;
+const backgroundedMilliseconds = 3000;
 const infinityOptionTestId = `${DifficultyComplexityOptionSelectors.Option}.Infinity`;
 
 test('starts a curated Infinity puzzle from the home screen with its rating visible on pause', async ({ page }) => {
@@ -62,14 +63,54 @@ test('round-trips a shared Infinity link end to end with its rating carried onto
     await quitCurrentGame(page, PauseScreenSelectors.QuitButton);
 });
 
-test('pauses an Infinity run when the document backgrounds before game initialization', async ({ page }) => {
+test('starts the clock of an Infinity run opened in the background when the document returns, then pauses on the next leave', async ({
+    page
+}) => {
     await launchHome(page);
     await page.getByTestId(infinityOptionTestId).click();
     await sendAppToBackground(page);
     await page.getByTestId(HomeScreenSelectors.StartButton).click();
+
+    const gameTime = page.getByTestId(GameScreenSelectors.Time);
+    await expect(gameTime).toHaveText('00:00', { timeout: gameScreenTimeoutMilliseconds });
+    await page.waitForTimeout(backgroundedMilliseconds);
+    await expect(gameTime).toHaveText('00:00');
+    await expect(page.getByTestId(PauseScreenSelectors.Root)).toBeHidden();
+
+    await bringAppToForeground(page);
+    await expect(gameTime).toHaveText(/^00:0[12]$/u);
+
+    await sendAppToBackground(page);
     await expect(page.getByTestId(PauseScreenSelectors.Root)).toBeVisible({ timeout: pauseScreenTimeoutMilliseconds });
     await bringAppToForeground(page);
 
     await expect(page.getByTestId(PauseScreenSelectors.DetailsValue)).toHaveText(/Infinity · \d+\.\d\+? · /u);
+    await quitCurrentGame(page, PauseScreenSelectors.QuitButton);
+});
+
+test('pauses an Infinity run when the document hides right after the game reads it as active', async ({ page }) => {
+    await launchHome(page);
+    await page.getByTestId(infinityOptionTestId).click();
+    await page.evaluate(gameScreenTestId => {
+        const defineVisibility = (getVisibility: () => DocumentVisibilityState) =>
+            Object.defineProperty(document, 'visibilityState', { configurable: true, get: getVisibility });
+
+        defineVisibility(() => {
+            if (document.querySelector(`[data-testid="${gameScreenTestId}"]`) !== null) {
+                defineVisibility(() => 'visible');
+                queueMicrotask(() => {
+                    defineVisibility(() => 'hidden');
+                    document.dispatchEvent(new Event('visibilitychange'));
+                });
+            }
+
+            return 'visible';
+        });
+    }, GameScreenSelectors.Root);
+    await page.getByTestId(HomeScreenSelectors.StartButton).click();
+    await expect(page.getByTestId(PauseScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+    await bringAppToForeground(page);
+
+    await expect(page.getByTestId(PauseScreenSelectors.TimeValue)).toHaveText('00:00');
     await quitCurrentGame(page, PauseScreenSelectors.QuitButton);
 });

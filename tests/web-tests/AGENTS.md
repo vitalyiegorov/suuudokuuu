@@ -24,9 +24,9 @@ bun run --cwd tests/web-tests lint
 
 1. Wait for the destination screen's strongest identity once via a helper's own
    `expect(...).toBeVisible()`. Do not stack redundant assertions on top of the same wait.
-2. No blanket `waitForTimeout` calls. The only timed waits in this suite are the pause/resume
-   timer-comparison waits in `06.resume-game.spec.ts`, where wall-clock time passing is the
-   behavior under test, not a workaround for flakiness.
+2. No blanket `waitForTimeout` calls. Timed waits belong only where wall-clock time passing is the
+   behavior under test, not a workaround for flakiness: the pause/resume timer comparisons in
+   `06.resume-game.spec.ts` and the hidden page in `09.infinity-difficulty.spec.ts`.
 3. Use exact `data-testid` selectors (via `page.getByTestId`) for stable controls. Use text only
    for user-visible copy that is itself the behavior under test.
 4. Keep specs pinned to English (`locale: 'en-US'` in `playwright.config.ts`). The exceptions are
