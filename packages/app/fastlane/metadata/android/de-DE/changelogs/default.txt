@@ -1,8 +1,6 @@
-Ein klareres Spiel und mehr Platz auf Tablets.
+Neue Rätsel kommen schneller, und das dunkle Brett ist nachts angenehmer für die Augen.
 
-• Die Hinweiskarte erscheint jetzt jedes Mal.
-• Dein offenes Spiel steht auf dem Startbildschirm ganz oben, mit Fortschritt.
-• Pause sitzt in der Spielleiste, und die Zeit stimmt immer.
-• Das Design „Klassisch“ markiert das gewählte Feld in sanfterem Grün, Notizen sind zentriert.
-• Tablets bekommen größere Zifferntasten.
-• Ein Sieg mit Hilfe heißt jetzt „Mit Hinweisen gelöst“.
+• Neue Rätsel sind viel schneller bereit, vor allem auf den schweren Stufen.
+• Hinweise öffnen sich schneller, ebenso ein Rätsel, das du aus einem Foto importierst.
+• Im Dunkelmodus blendet das Brett weniger, und die ausgewählte Zelle und gleiche Zahlen sind gut zu erkennen.
+• Das Brett reagiert schneller, wenn du eine Zelle antippst oder eine Zahl eingibst.

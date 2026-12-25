@@ -1,8 +1,6 @@
-Um jogo mais claro e mais espaço em tablets.
+Novos jogos ficam prontos mais rápido, e o tabuleiro escuro é mais confortável para os olhos à noite.
 
-• O cartão de dica agora aparece sempre.
-• Seu jogo aberto aparece primeiro no Início, com o progresso.
-• Pausar fica na barra do jogo, e o tempo está sempre certo.
-• O tema Clássico marca a célula escolhida com um verde mais suave, e as notas ficam centralizadas.
-• Tablets ganham teclas numéricas maiores.
-• Uma vitória com ajuda agora diz “Resolvido com dicas”.
+• Novos quebra-cabeças ficam prontos bem mais rápido, principalmente nos níveis difíceis.
+• As dicas abrem mais rápido, assim como um quebra-cabeça importado de uma foto.
+• No modo escuro o tabuleiro ofusca menos, e a célula escolhida e os números iguais ficam fáceis de ver.
+• O tabuleiro responde mais rápido quando você toca em uma célula ou insere um número.
