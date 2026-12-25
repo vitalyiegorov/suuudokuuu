@@ -318,6 +318,7 @@ Merging to `main` ships nothing. Only the owner releases; agents never start a r
 - PRs are squashed, so only the PR title and description reach the changelog. To force a version, for example when the App Store is ahead, end the description of a PR, after its council section, with a `## Version` section that holds only `Release-As: x.y.z`. Merge it before step 1.
 - `GITHUB_TOKEN` opens the release PR, so the required checks `Required CI` and `Lint the PR Title` do not start by themselves. The owner either approves its workflow runs and merges when they pass, or merges with admin rights; the checks in step 2 run in both cases. `validate-pr.mjs` accepts this PR without the sections above.
 - Start store builds with `gh workflow run native-publish.yml --ref v<version>`. Publish production OTAs from a release tag or a `hotfix/*` branch, never from `main`. In both workflows a release tag works only while its release is marked as latest.
+- The Android store build runs on the self-hosted 16 GiB pool `trf-linux-amd64-4x16`. The first store build after this change proves it: check that the Android build job ran on a `trf-linux-4x16-*` runner and uploaded the AAB. If the pool cannot build it, set `android-runner-labels` in `native-publish.yml` back to `'["ubuntu-latest"]'` and release a new version, because a store build uses the workflow file of its tag.
 
 ## PR Review
 
