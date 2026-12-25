@@ -29,7 +29,7 @@ export const gameTimerFocusEffect = (openPauseScreen: () => void) =>
             ({ subscription }) => Effect.sync(() => void subscription.remove())
         );
 
-        const { isChallengeRun, shouldRunTimer } = yield* Effect.uninterruptible(currentRunService.focus());
+        const { isChallengeRun, shouldRunTimer } = yield* Effect.uninterruptible(currentRunService.focus(isActiveAtFocus));
 
         if (!shouldRunTimer) {
             return;
@@ -55,9 +55,8 @@ export const gameTimerFocusEffect = (openPauseScreen: () => void) =>
                 yield* runChallengeTimer(appState === 'active');
             });
 
-        const startClockWhenActive = currentRunService.stopClock.pipe(
-            Effect.andThen(Effect.repeat(nextAppState, { until: appState => appState === 'active' })),
-            Effect.andThen(Effect.uninterruptible(currentRunService.resume))
+        const startClockWhenActive = Effect.repeat(nextAppState, { until: appState => appState === 'active' }).pipe(
+            Effect.andThen(Effect.uninterruptible(currentRunService.focus()))
         );
 
         const pauseOnBackground = Effect.raceFirst(

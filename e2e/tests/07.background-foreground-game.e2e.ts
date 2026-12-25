@@ -16,7 +16,7 @@ test('07 background foreground game', async ({ suuudokuuu }) => {
     await core.phase('background pauses the timer', async () => {
         const sampledAt = Date.now();
         const before = await core.seconds(ctx, 'GameScreenSelectors.Time');
-        const backgroundedAt = await core.backgroundFor(ctx, core.WAIT_QUICK);
+        const backgroundedAt = await core.backgroundFor(ctx, core.WAIT_DEFAULT);
         await core.expectId(ctx, 'PauseScreenSelectors.Root');
         await core.expectText(ctx, 'Paused');
         await core.expectNoId(ctx, 'GameScreenSelectors.Root');

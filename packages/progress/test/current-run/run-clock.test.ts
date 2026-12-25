@@ -115,6 +115,22 @@ describe('run clock', () => {
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
+    it.effect('keeps the clock stopped when the run opens before the app is active', () =>
+        Effect.gen(function* () {
+            const currentRunService = yield* startRun(false);
+
+            yield* setTimeAfterStart(closedMs);
+            yield* currentRunService.focus(false);
+            yield* setTimeAfterStart(closedMs * 2);
+            yield* currentRunService.tick;
+            yield* currentRunService.focus();
+            yield* setTimeAfterStart(closedMs * 2 + tickAfterReturnMs);
+            yield* currentRunService.tick;
+
+            assert.strictEqual(yield* getElapsedTime, Math.floor(tickAfterReturnMs / millisecondsPerSecond));
+        }).pipe(Effect.provide(ProgressTestLayer))
+    );
+
     it.effect('keeps a challenge clock running while the player is away', () =>
         Effect.gen(function* () {
             const currentRunService = yield* startRun(true);
