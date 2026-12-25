@@ -6,15 +6,10 @@
         "@expo/fingerprint",
         "babel-plugin-react-compiler",
         "eas-build-cache-provider",
-        "@effect/language-service"
+        "@effect/language-service",
+        "@effect/tsgo"
     ],
     "workspaces": {
-        "packages/field-core": {
-            "entry": ["src/index.ts!", "src/react/use-field-snapshot.hook.ts!"]
-        },
-        "packages/field-dom": {
-            "entry": ["src/index.ts!"]
-        },
         "packages/ui": {
             "entry": ["src/**/*.web.{ts,tsx}!"]
         },
@@ -44,11 +39,8 @@
             "ignoreDependencies": ["@mobile-ci/e2e-simlock", "agent-device"]
         },
         "packages/mcp": {
-            "entry": ["src/index.ts!", "src/widget/board.tsx!"],
+            "entry": ["src/widget/board.tsx!"],
             "project": ["src/**/*.{ts,tsx}", "scripts/**/*.ts", "!src/generated/**"]
-        },
-        "packages/solver-core": {
-            "entry": ["src/index.ts!", "src/testing/index.ts!"]
         },
         ".": {
             "oxlint": {

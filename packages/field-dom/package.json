@@ -3,26 +3,14 @@
     "version": "2.51.0",
     "private": true,
     "description": "React DOM board renderer for the headless sudoku field engine",
-    "files": [
-        "dist/**/*"
-    ],
     "sideEffects": [
         "*.css"
     ],
-    "main": "dist/esm/index.js",
-    "module": "dist/esm/index.js",
-    "types": "dist/esm/index.d.ts",
     "exports": {
-        ".": {
-            "types": "./dist/esm/index.d.ts",
-            "import": "./dist/esm/index.js"
-        },
-        "./styles.css": "./dist/field-dom.css"
+        ".": "./src/index.ts",
+        "./styles.css": "./src/styles/field-dom.css"
     },
     "scripts": {
-        "build": "bun run build:esm && bun run build:styles && find ./dist -name '*.tsbuildinfo' -delete",
-        "build:esm": "effect-tsgo tsrs --pretty -p tsconfig.build-esm.json",
-        "build:styles": "cp src/styles/field-dom.css dist/field-dom.css",
         "test": "bun test --parallel=4 --timeout=60000 ./test",
         "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../../tests/test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts' --exclude 'src/hooks/**'",
         "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"

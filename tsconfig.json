@@ -44,7 +44,7 @@
         "allowSyntheticDefaultImports": true,
         "declarationMap": true,
         "incremental": true,
-        "isolatedModules": true,
+        "verbatimModuleSyntax": true,
         "removeComments": false,
         "resolveJsonModule": true
     }

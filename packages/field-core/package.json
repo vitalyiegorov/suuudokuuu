@@ -3,29 +3,12 @@
     "version": "2.51.0",
     "private": true,
     "description": "Headless sudoku field engine with a technique step-script player",
-    "files": [
-        "dist/**/*"
-    ],
     "sideEffects": false,
-    "main": "dist/cjs/index.js",
-    "module": "dist/esm/index.js",
-    "types": "dist/esm/index.d.ts",
     "exports": {
-        ".": {
-            "node": "./dist/cjs/index.js",
-            "import": "./dist/esm/index.js",
-            "require": "./dist/cjs/index.js"
-        },
-        "./react": {
-            "node": "./dist/cjs/react/use-field-snapshot.hook.js",
-            "import": "./dist/esm/react/use-field-snapshot.hook.js",
-            "require": "./dist/cjs/react/use-field-snapshot.hook.js"
-        }
+        ".": "./src/index.ts",
+        "./react": "./src/react/use-field-snapshot.hook.ts"
     },
     "scripts": {
-        "build": "bun run build:esm && bun run build:cjs && find ./dist -name '*.tsbuildinfo' -delete",
-        "build:cjs": "effect-tsgo tsrs --pretty -p tsconfig.build-cjs.json",
-        "build:esm": "effect-tsgo tsrs --pretty -p tsconfig.build-esm.json",
         "test": "CI=false bun test --parallel=4 --timeout=60000 ./test",
         "test:coverage": "CI=false bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../../tests/test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts' --exclude 'src/react/**'",
         "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
