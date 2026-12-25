@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Suuudokuuu is a source-available Sudoku game built with React Native and Expo. This monorepo has seventeen core packages and one shared test harness: `app` for the game UI and the platform/runtime edge, `ui` for shared React Native components, hooks, and the theme contract, `progress` for the persisted SQL schema, migrations, repositories, reactivity keys, and the player-progress domain services (current run, finishing a run into history and stats, backup), `landing` for the static Next.js content and SEO site, `generator` for Sudoku generation, gameplay state, navigation, and scoring, `solver-core` for the shared solver contract, grid utilities, and conformance helpers, `solver-dlx` for the Dancing Links exact-cover solver, `solver-bitmask` for the typed-array bitmask solver, `techniques` for solving-technique detection and the logical-solve driver, `rating` for Sudoku Explainer difficulty rating, `puzzle-forge` for technique-aware puzzle sourcing per difficulty tier, `field-core` for the headless interactive field engine and technique step-script player, `field-dom` for the React DOM board renderer, `encoder` for compact shareable game-state encoding, `hell-corpus` for the bundled, verified Hell-difficulty and Infinity puzzle corpora, `grid-vision` for on-device recognition of a sudoku grid and its digits from an image, and `mcp` for the public MCP Apps endpoint and playable Sudoku widget. `tests/test-kit` holds the in-memory SQLite test harness and the coverage threshold check.
+Suuudokuuu is a source-available Sudoku game built with React Native and Expo. This monorepo has seventeen core packages and one shared test harness: `app` for the game UI and the platform/runtime edge, `ui` for shared React Native components, hooks, and the theme contract, `progress` for the persisted SQL schema, migrations, repositories, reactivity keys, and the player-progress domain services (current run, finishing a run into history and stats, backup), `landing` for the static Next.js content and SEO site, `generator` for Sudoku generation, gameplay state, navigation, and scoring, `solver-core` for the shared solver contract, grid utilities, and conformance helpers, `solver-dlx` for the Dancing Links exact-cover solver, `solver-bitmask` for the typed-array bitmask solver, `techniques` for solving-technique detection and the logical-solve driver, `rating` for Sudoku Explainer difficulty rating, `puzzle-forge` for technique-aware puzzle sourcing per difficulty tier, `field-core` for the headless interactive field engine and technique step-script player, `field-dom` for the React DOM board renderer, `encoder` for compact shareable game-state encoding, `hell-corpus` for the bundled, verified Hell-difficulty and Infinity puzzle corpora, `grid-vision` for on-device recognition of a sudoku grid and its digits from an image, and `mcp` for the public MCP Apps endpoint and playable Sudoku widget. `lint` holds the vendored architecture lint plugin. `tests/test-kit` holds the in-memory SQLite test harness and the coverage threshold check.
 
 Persistence is Effect v4 services over SQLite (op-sqlite on native, wa-sqlite on web) with `@effect/atom-react` atoms for reads.
 
@@ -66,6 +66,7 @@ packages/
 ├── hell-corpus/        # Bundled, verified Hell (forcing-chain) and Infinity puzzle corpora
 ├── grid-vision/        # Pure TypeScript sudoku photo and screenshot recognition with a bundled int8 digit classifier
 ├── landing/            # Static Next.js App Router content and SEO site for www.suuudokuuu.com
+├── lint/               # Vendored architecture lint plugin of the fleet standard, copied unchanged
 └── mcp/                # Stateless MCP Apps server and Sudoku widget
 e2e/                    # iOS and Android E2E suite: tester-army e2e on simlock devices, a standalone npm project
 tests/
@@ -87,6 +88,7 @@ tests/
 - Read `packages/puzzle-forge/AGENTS.md` before changing what a difficulty tier means: the per-tier technique bands, blank-cell targets, the attempt budget, or how the app asks for a new board.
 - Read `packages/hell-corpus/scripts/build-corpus.mjs` before changing the bundled Hell-difficulty puzzle corpus, its build/verification CLI, or the packed record format.
 - Read `packages/grid-vision/AGENTS.md` before changing grid detection, glyph extraction, the digit classifier or its training script, or the recognition fixtures.
+- Read `packages/lint/AGENTS.md` before changing the layout rules or `settings.architecture` in `.oxlintrc.json`. Its `typecheck` script is `ts` here.
 - Read `packages/mcp/AGENTS.md` before changing the MCP endpoint, tool schemas, or playable widget.
 - Read `packages/landing/AGENTS.md` before changing the landing site: App Router routes, page metadata sidecars, the metadata registry, JSON-LD schema components, `sitemap.ts`, `robots.ts`, `manifest.ts`, or landing copy.
 - Read the `@rnw-community/react-native-screen-chrome` and `@rnw-community/react-native-collapsible-header` readmes before changing screen chrome: the app consumes those published primitives and owns only the thin page wrappers in `packages/app/src/@generic/components`.
@@ -123,24 +125,38 @@ tests/
 23. Component files contain imports, the inline `Props`, and the component. Shared behavior helpers and hooks belong in their owning module folders or in the child component that consumes them. Single-use behavior helpers stay inline in their consumer, as required by Rule 19. `lazy(() => import(...))` wrappers count as components and live in their own file so the dynamic-import boundary is a real split point.
 24. Do not add hooks that only delegate to another hook plus constants, and do not add hooks whose whole body is one `useEffect` calling one side effect. A hook earns its place only when it composes state, refs, effects, or two or more sources with branching; otherwise inline it into the consumer or hoist the call to the provider that owns the service.
 25. A `useEffect` cleanup that must run only on unmount reads its target through a stable ref (updated in a separate effect) with an empty dependency list, never through a function reconstructed each render. After an `await` inside an effect, read downstream values from the awaited result or a fresh ref read, never from the render-time closure.
-26. Repeated JSX rows, list items, and card bodies become named components in their own folders; `renderItem` and `.map()` callbacks only select the component and pass props. A component takes at most 8 props. Prop-relay components and boolean mode props are replaced by `children` composition and explicit variant components.
+26. Repeated JSX rows, list items, and card bodies become named components in their own files; `renderItem` and `.map()` callbacks only select the component and pass props. A component takes at most 8 props. Prop-relay components and boolean mode props are replaced by `children` composition and explicit variant components.
 27. Never change app behavior only to satisfy E2E tests. E2E exercises real product behavior; app code may gain a stable selector or accessibility metadata only when that preserves or improves real UI semantics. Otherwise fix the flow, fixture, or harness.
 28. Never `git add -f` a path that matches `.gitignore`. Keep it untracked unless the ignore rule itself is intentionally changed in review.
 29. Rule 3 applies to every language in the repo, shell, SQL, YAML, and config included. At most one single-line header comment per file; explanations belong in a package doc or the PR description.
 30. Over-engineering red flags to refactor before shipping: a config map that a naming convention would replace, parallel scripts that could share one implementation, a test larger than the code it covers, a single-consumer abstraction, and a wrapper that only renames.
 
+## Layout
+
+The repo is moving to the fleet architecture standard, the `repo-architecture` skill, one package at a time (#917). The lint plugin in `packages/lint` enforces it. The last two entries of `.oxlintrc.json` list the paths that have not moved yet. A PR that moves a package deletes its entries there; never add one. `packageDirections` is therefore not enforced yet in `app` and `web-tests`, nor in the files the last entry names.
+
+- Every source file is `src/<module>/<kind>/<name>.<kind>.ts(x)`, at exactly that depth. A module is one capability named by a singular noun. Modules never nest, and `@generic` holds what two or more modules share.
+- Kinds are the closed list in `settings.architecture.kinds`. `class` (a stateful engine or codec) and `technique` (one solving technique) are this repo's additions to the standard. `enum` stays until #937 removes enums.
+- A file exports one entity, named after the file. Only a package's `src/index.ts` re-exports, by name, never with `export *`.
+- Tests are `test/<module>/<name>.test.ts`, and shared fixtures are `test/@generic/<kind>/<name>.<kind>.ts`.
+- A package imports another by its package name only, and only the ones `settings.architecture.packageDirections` allows. A new dependency goes there and in the manifest.
+
+These parts of the standard are not adopted on purpose. Don't raise them again:
+
+- `app`, `landing` and `mcp` stay in `packages/`. Moving them breaks workflow, fastlane, LFS, EAS and Vercel paths for no gain.
+- The app is not split into `components`, `client` and `features`, because there is only one app.
+- Unistyles, op-sqlite and wa-sqlite stay. Replacing them changes native code, and the database swap would move players' data.
+- The landing site stays a static export with its `(en)` and `[locale]` trees, because its URLs rank.
+- `noUncheckedIndexedAccess` stays off in `solver-*`, `generator`, `techniques` and `grid-vision`, where each check would add a branch to a hot loop.
+
 ## File Organization
 
-- Components live one per folder, with the component file named after the folder.
-- Each component file exports one component (lazy wrappers count). Extract sibling JSX helpers, render functions that return JSX, and local subcomponents into their own component folders.
+- In a package that has not moved to the layout above, follow its existing folders: plural kind folders and one folder per component.
+- Each component file exports one component (lazy wrappers count). Extract sibling JSX helpers, render functions that return JSX, and local subcomponents into their own component files.
 - React component props are named exactly `Props` and declared inline as `interface Props` in the component file. Do not use `type Props` for component props. Use a shared `*PropsInterface` only when the exact same props shape is consumed by multiple components.
 - Use composition and explicit variant components instead of growing boolean prop combinations or opaque object prop bags.
 - Prefer `children` for primary composed content instead of `render*` props or named content props.
-- Reusable utilities live in the owning module's utility folder and use the `.util.ts` suffix, one utility per file. Do not create one-off utilities for a single consumer (see Engineering Rule 19).
-- Constants live in the owning module's constant/constants folder, following the package's existing folder convention.
-- Interfaces and shared types live in the owning module's interface/interfaces or types folder, following the package's existing folder convention.
-- Pure helpers with multiple consumers live in the owning module's utility folder. Inline single-use helpers in their consumer, including component files (Rule 19). Component files may also keep module-level data constants.
-- Domain type guards live in a `type-guard` folder with the `.type-guard.ts` suffix when a package introduces that convention.
+- Pure helpers with multiple consumers are `util` files of the owning module, one per file. Inline single-use helpers in their consumer, including component files (Rule 19). Component files may also keep module-level data constants.
 
 ## Type Guards And Validation
 
@@ -153,7 +169,7 @@ Prefer `@rnw-community/shared` guards before writing manual primitive checks:
 - `isNotEmptyString(value)` for non-empty strings.
 - `isPositiveNumber(value)` for positive numbers.
 
-Use `.filter(isDefined)` only when the mapped array can actually contain nullish values. Use Effect Schema for new complex external-data, persisted-JSON, deep-link, and API boundaries. Existing Zod schemas in the app beta screen, brand schemas, and vercel-functions are a documented runtime-boundary exception; preserve them when making narrow changes, and do not use them as a precedent for new domain validation.
+Use `.filter(isDefined)` only when the mapped array can actually contain nullish values. Use Effect Schema for external data, persisted JSON, deep links, and API boundaries. Zod is a lint error outside the eight files listed in `.oxlintrc.json`, which keep it until #933 and #936; never add one.
 
 ## React And i18n
 
@@ -279,7 +295,7 @@ Never mention AI tools, bots, generated output, co-authors, or automation servic
 ## Workflow
 
 - Commit after every accepted change. Each user-approved fix or feature increment gets its own focused Conventional Commit, validated first, instead of batching unrelated changes or leaving approved work uncommitted.
-- After opening a PR, run simplification passes over its whole diff with this instruction: "Ensure to remove all overengineering, reduce complexity, ensure sota solution with minimal code possible following all repo standards". Give each pass fresh eyes (a new agent where available), validate and commit what it changes, and record the pass and its outcome in a PR comment. Repeat until a pass finds no vital improvement left; only then is the PR ready to merge.
+- A non-trivial PR needs a passing `code-council` review of its whole diff before it merges. The council also looks for overengineering, so there are no separate simplification passes.
 - Never commit agent-written plan, note, or report Markdown unless explicitly requested. Keep session notes untracked and ignored (`docs/plans`, `.scratch`).
 
 ## PR Review

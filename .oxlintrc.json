@@ -19,6 +19,7 @@
             "name": "suuudokuuu",
             "specifier": "./eslint-rules/suuudokuuu.mjs"
         },
+        "./packages/lint/src/index.ts",
         {
             "name": "eslint-react",
             "specifier": "@eslint-react/eslint-plugin"
@@ -63,6 +64,153 @@
         },
         "react": {
             "version": "19.3.0"
+        },
+        "architecture": {
+            "workspaceRoots": ["packages", "tests"],
+            "packageWorkspaces": [
+                "packages/encoder",
+                "packages/field-core",
+                "packages/field-dom",
+                "packages/generator",
+                "packages/grid-vision",
+                "packages/hell-corpus",
+                "packages/mcp",
+                "packages/progress",
+                "packages/puzzle-forge",
+                "packages/rating",
+                "packages/solver-bitmask",
+                "packages/solver-core",
+                "packages/solver-dlx",
+                "packages/techniques",
+                "packages/ui",
+                "tests/test-kit"
+            ],
+            "packageDirections": {
+                "@suuudokuuu/app": [
+                    "@suuudokuuu/encoder",
+                    "@suuudokuuu/field-core",
+                    "@suuudokuuu/generator",
+                    "@suuudokuuu/grid-vision",
+                    "@suuudokuuu/mcp",
+                    "@suuudokuuu/progress",
+                    "@suuudokuuu/puzzle-forge",
+                    "@suuudokuuu/rating",
+                    "@suuudokuuu/techniques",
+                    "@suuudokuuu/ui"
+                ],
+                "@suuudokuuu/app-tests": [
+                    "@suuudokuuu/encoder",
+                    "@suuudokuuu/generator",
+                    "@suuudokuuu/progress",
+                    "@suuudokuuu/techniques",
+                    "@suuudokuuu/test-kit"
+                ],
+                "@suuudokuuu/encoder": [],
+                "@suuudokuuu/field-core": [
+                    "@suuudokuuu/generator",
+                    "@suuudokuuu/hell-corpus",
+                    "@suuudokuuu/rating",
+                    "@suuudokuuu/solver-core",
+                    "@suuudokuuu/techniques"
+                ],
+                "@suuudokuuu/field-dom": ["@suuudokuuu/field-core"],
+                "@suuudokuuu/generator": ["@suuudokuuu/solver-bitmask", "@suuudokuuu/solver-core"],
+                "@suuudokuuu/grid-vision": [],
+                "@suuudokuuu/hell-corpus": [
+                    "@suuudokuuu/rating",
+                    "@suuudokuuu/solver-bitmask",
+                    "@suuudokuuu/solver-core",
+                    "@suuudokuuu/solver-dlx",
+                    "@suuudokuuu/techniques"
+                ],
+                "@suuudokuuu/landing": [
+                    "@suuudokuuu/encoder",
+                    "@suuudokuuu/field-core",
+                    "@suuudokuuu/field-dom",
+                    "@suuudokuuu/generator",
+                    "@suuudokuuu/hell-corpus",
+                    "@suuudokuuu/puzzle-forge",
+                    "@suuudokuuu/rating",
+                    "@suuudokuuu/solver-bitmask",
+                    "@suuudokuuu/solver-core",
+                    "@suuudokuuu/solver-dlx",
+                    "@suuudokuuu/techniques"
+                ],
+                "@suuudokuuu/mcp": [
+                    "@suuudokuuu/encoder",
+                    "@suuudokuuu/field-core",
+                    "@suuudokuuu/field-dom",
+                    "@suuudokuuu/generator",
+                    "@suuudokuuu/puzzle-forge",
+                    "@suuudokuuu/rating",
+                    "@suuudokuuu/solver-bitmask",
+                    "@suuudokuuu/solver-core",
+                    "@suuudokuuu/techniques"
+                ],
+                "@suuudokuuu/progress": [
+                    "@suuudokuuu/encoder",
+                    "@suuudokuuu/field-core",
+                    "@suuudokuuu/generator",
+                    "@suuudokuuu/techniques",
+                    "@suuudokuuu/test-kit"
+                ],
+                "@suuudokuuu/puzzle-forge": [
+                    "@suuudokuuu/generator",
+                    "@suuudokuuu/hell-corpus",
+                    "@suuudokuuu/rating",
+                    "@suuudokuuu/solver-bitmask",
+                    "@suuudokuuu/solver-core",
+                    "@suuudokuuu/techniques"
+                ],
+                "@suuudokuuu/rating": ["@suuudokuuu/generator", "@suuudokuuu/techniques"],
+                "@suuudokuuu/solver-bitmask": ["@suuudokuuu/solver-core", "@suuudokuuu/solver-dlx"],
+                "@suuudokuuu/solver-core": [],
+                "@suuudokuuu/solver-dlx": ["@suuudokuuu/solver-core"],
+                "@suuudokuuu/techniques": ["@suuudokuuu/generator"],
+                "@suuudokuuu/test-kit": ["@suuudokuuu/progress"],
+                "@suuudokuuu/ui": [],
+                "@suuudokuuu/web-tests": ["@suuudokuuu/app", "@suuudokuuu/generator", "@suuudokuuu/landing", "@suuudokuuu/puzzle-forge"]
+            },
+            "frameworkDirs": ["packages/landing/src/app"],
+            "entryDirs": [
+                "packages/app/metro",
+                "packages/app/scripts",
+                "packages/app/src/app",
+                "packages/app/vercel-functions",
+                "packages/grid-vision/scripts",
+                "packages/hell-corpus/scripts",
+                "packages/landing/scripts",
+                "packages/mcp/scripts",
+                "packages/techniques/scripts",
+                "tests/app-tests/scripts",
+                "tests/test-kit/scripts",
+                "tests/web-tests/specs"
+            ],
+            "entryFiles": ["packages/app/index.ts", "packages/landing/src/app/global-not-found.tsx", "tests/web-tests/global-setup.ts"],
+            "kinds": [
+                "class",
+                "component",
+                "constant",
+                "context",
+                "enum",
+                "error",
+                "hook",
+                "interface",
+                "layer",
+                "metadata",
+                "migration",
+                "repository",
+                "runtime",
+                "schema",
+                "screen",
+                "service",
+                "style",
+                "technique",
+                "type",
+                "type-guard",
+                "util",
+                "worker"
+            ]
         }
     },
     "ignorePatterns": [
@@ -72,6 +220,7 @@
         "**/.turbo/**",
         "**/.expo/**",
         "**/node_modules/**",
+        "packages/lint/**",
         "**/dist/**",
         "**/public/**",
         "**/build/**",
@@ -202,7 +351,6 @@
                         "message": "The Hermes engine the app ships has no Atomics."
                     }
                 ],
-                "no-restricted-imports": "error",
                 "no-restricted-properties": [
                     "error",
                     {
@@ -429,7 +577,7 @@
                 "import/no-named-as-default": "off",
                 "import/no-named-as-default-member": "off",
                 "import/no-duplicates": "error",
-                "import/no-cycle": "off",
+                "import/no-cycle": "error",
                 "import/extensions": "off",
                 "camelcase": [
                     "error",
@@ -795,7 +943,8 @@
                         "name": "error"
                     }
                 ],
-                "unicorn/prefer-negative-index": "error"
+                "unicorn/prefer-negative-index": "error",
+                "unicorn/filename-case": ["error", { "case": "kebabCase" }]
             }
         },
         {
@@ -1286,6 +1435,122 @@
             ],
             "rules": {
                 "max-statements": "off"
+            }
+        },
+        {
+            "files": ["**/*.{ts,tsx,mts,cts,js,mjs,cjs}"],
+            "rules": {
+                "no-restricted-imports": [
+                    "error",
+                    {
+                        "paths": [
+                            { "name": "effect", "message": "Import the Effect module by subpath." },
+                            { "name": "zod", "message": "Effect Schema is the only validator." }
+                        ],
+                        "patterns": [{ "group": ["zod/*"], "message": "Effect Schema is the only validator." }]
+                    }
+                ],
+                "architecture/export-matches-file-name": "error",
+                "architecture/file-layout": "error",
+                "architecture/hook-calls-hook": "error",
+                "architecture/module-boundaries": "error",
+                "architecture/no-barrel": "error",
+                "architecture/one-export-per-file": "error"
+            }
+        },
+        {
+            "files": ["packages/app/src/app/history/[[]difficulty[]]/[[]completedAt[]].tsx"],
+            "plugins": ["unicorn"],
+            "rules": {
+                "unicorn/filename-case": "off"
+            }
+        },
+        {
+            "files": [
+                "packages/mcp/src/constants/tool-input.constant.ts",
+                "packages/mcp/src/create-server.ts",
+                "packages/mcp/src/tools/register-puzzle-tools.ts",
+                "packages/app/scripts/build-vercel-output.ts",
+                "packages/app/scripts/generate-store-release-notes.ts",
+                "packages/app/scripts/preflight-development-build.ts",
+                "packages/app/vercel-functions/shared/github-release.schema.ts",
+                "packages/app/vercel-functions/shared/release-metadata.schema.ts"
+            ],
+            "rules": {
+                "no-restricted-imports": [
+                    "error",
+                    {
+                        "paths": [
+                            {
+                                "name": "effect",
+                                "message": "Import the Effect module by subpath."
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "files": [
+                "packages/app/**",
+                "packages/encoder/**",
+                "packages/field-core/**",
+                "packages/field-dom/**",
+                "packages/generator/**",
+                "packages/grid-vision/**",
+                "packages/hell-corpus/**",
+                "packages/landing/**",
+                "packages/mcp/**",
+                "packages/progress/**",
+                "packages/puzzle-forge/**",
+                "packages/rating/**",
+                "packages/solver-bitmask/**",
+                "packages/solver-core/**",
+                "packages/solver-dlx/**",
+                "packages/techniques/**",
+                "packages/ui/**",
+                "tests/test-kit/**",
+                "tests/web-tests/src/**"
+            ],
+            "rules": {
+                "architecture/export-matches-file-name": "off",
+                "architecture/file-layout": "off",
+                "architecture/hook-calls-hook": "off",
+                "architecture/no-barrel": "off",
+                "architecture/one-export-per-file": "off"
+            }
+        },
+        {
+            "files": [
+                "packages/app/**",
+                "packages/encoder/src/@generic/utils/encode-shared-puzzle.util.ts",
+                "packages/field-dom/src/components/field-board/field-board.tsx",
+                "packages/field-dom/src/components/field-game/field-game.tsx",
+                "packages/field-dom/src/components/field-number-pad/field-number-pad.tsx",
+                "packages/field-dom/src/components/field-step-player/field-step-player.tsx",
+                "packages/landing/src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx",
+                "packages/landing/src/learn/components/hint-demo-live-board/hint-demo-live-board.tsx",
+                "packages/landing/src/solver/components/solver-step-preview/solver-step-preview.tsx",
+                "packages/landing/src/techniques/components/technique-live-board/technique-live-board.tsx",
+                "packages/mcp/src/widget/board.tsx",
+                "packages/mcp/src/widget/components/game-actions/game-actions.tsx",
+                "packages/mcp/src/widget/components/game-keypad/game-keypad.tsx",
+                "packages/mcp/src/widget/components/sudoku-game/sudoku-game.tsx",
+                "packages/progress/src/@generic/layer/progress.layer.ts",
+                "packages/progress/src/backup/service/backup.service.ts",
+                "packages/progress/src/current-run/service/current-run.service.ts",
+                "packages/progress/src/store-review/service/store-review.service.ts",
+                "packages/progress/test/repository/migration.test.ts",
+                "packages/solver-bitmask/test/classes/bitmask-solver.differential.test.ts",
+                "packages/solver-bitmask/test/classes/bitmask-solver.test.ts",
+                "packages/solver-dlx/test/classes/dlx-solver.test.ts",
+                "packages/techniques/src/@generic/utils/create-technique-strategies.util.ts",
+                "tests/test-kit/src/layer/make-test-sql-client-layer.util.ts",
+                "tests/test-kit/src/layer/make-test-sql-layer.util.ts",
+                "tests/web-tests/**"
+            ],
+            "rules": {
+                "architecture/module-boundaries": "off"
             }
         }
     ]

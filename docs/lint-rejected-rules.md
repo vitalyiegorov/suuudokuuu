@@ -59,19 +59,26 @@ Hit counts are from 2026-12-23. Each needs a change in behaviour, message source
 | `effecttsgo/missing-concurrency-option` | 19   | Needs an explicit `concurrency` on sequential calls, shipped migrations included |
 | `lingui/consistent-plural-format`       | 16   | Changes message source and the compiled catalogs                                 |
 | `react-effect/no-event-handler`         | 5    | Moving the logic out of the effect changes when it runs                          |
-| `unicorn/filename-case`                 | 1    | Expo Router takes the `completedAt` route parameter from the file name           |
 
 ## Off in one place
 
-| Rule                                  | Where                                  | Hits | Why                                                                                                                                                  |
-| ------------------------------------- | -------------------------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `no-redeclare`                        | `**/*.{ts,tsx,mts,cts}`                | 1    | A const and an interface share one name on purpose                                                                                                   |
-| `unicorn/prefer-response-static-json` | Not enabled outside `packages/landing` | 0    | React Native's `Response` has no static `json`, so the rewrite crashes at runtime                                                                    |
-| `oxc/erasing-op`                      | `field-to-grid.util.test.ts`           | 2    | `0 * GRID_SIZE + 3` documents the row and column                                                                                                     |
-| `max-lines-per-function`              | `**/*.{js,mjs,cjs}`                    | 3    | Expo config and corpus build scripts                                                                                                                 |
-| `no-underscore-dangle`                | `**/*.{js,mjs,cjs}`                    | 1    | Expo registry global in a Metro shim                                                                                                                 |
-| `id-length`                           | `font-size-multipliers.constant.ts`    | 2    | `s` and `m` are persisted setting values                                                                                                             |
-| `max-statements`                      | 21 listed files                        | 21   | Oxlint 1.98 applies `ignoreTopLevelFunctions` only to a file with one top-level function, as ESLint does; splitting these functions is separate work |
+| Rule                                  | Where                                          | Hits | Why                                                                                                                                                  |
+| ------------------------------------- | ---------------------------------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `no-redeclare`                        | `**/*.{ts,tsx,mts,cts}`                        | 1    | A const and an interface share one name on purpose                                                                                                   |
+| `unicorn/prefer-response-static-json` | Not enabled outside `packages/landing`         | 0    | React Native's `Response` has no static `json`, so the rewrite crashes at runtime                                                                    |
+| `oxc/erasing-op`                      | `field-to-grid.util.test.ts`                   | 2    | `0 * GRID_SIZE + 3` documents the row and column                                                                                                     |
+| `unicorn/filename-case`               | `[completedAt].tsx`                            | 1    | Expo Router takes the `completedAt` route parameter from the file name                                                                               |
+| `no-restricted-imports` (`zod`)       | 3 files in `packages/mcp`, 5 in `packages/app` | 8    | Existing Zod schemas, until #933 and #936 replace them                                                                                               |
+| `max-lines-per-function`              | `**/*.{js,mjs,cjs}`                            | 3    | Expo config and corpus build scripts                                                                                                                 |
+| `no-underscore-dangle`                | `**/*.{js,mjs,cjs}`                            | 1    | Expo registry global in a Metro shim                                                                                                                 |
+| `id-length`                           | `font-size-multipliers.constant.ts`            | 2    | `s` and `m` are persisted setting values                                                                                                             |
+| `max-statements`                      | 21 listed files                                | 21   | Oxlint 1.98 applies `ignoreTopLevelFunctions` only to a file with one top-level function, as ESLint does; splitting these functions is separate work |
+
+## Architecture rules
+
+`packages/lint` is the lint plugin of the fleet architecture standard. It is copied unchanged, so the linter and the formatter skip its files and a new version is a plain copy. Its own tests run in `bun run test`.
+
+The last two overrides in `.oxlintrc.json` turn its rules off for the paths that have not moved to the standard layout yet: whole packages for the layout rules, single files for `module-boundaries` except in `packages/app` and `tests/web-tests`. The full run had 3,197 hits on 2026-12-25. The lists only shrink, and #917 ends when both are gone.
 
 ## Warnings
 

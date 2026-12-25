@@ -1,0 +1,51 @@
+# Architecture lint plugin
+
+A `bun lint` JS plugin (ESLint plugin shape) named `architecture` that enforces the layout and naming rules of the `repo-architecture` skill. `bun lint` loads `src/index.ts` directly through `jsPlugins`, and `bun lint` runs TypeScript, so there is no build step. `src/index.ts` only re-exports `PluginConstant` as `default`, because the loader needs a default export. Exempt that file from `import/no-default-export`.
+
+## Adopt it
+
+1. Copy this folder to `packages/lint` in a monorepo, or `tools/lint` in a single-package repo, leaving out `node_modules/`, `bun.lock` and `bunfig.toml` (the repo's own files cover the package). Drop `packageManager`, `engines` and `trustedDependencies` from its `package.json`, because the root owns them. Rename the package to the repo's scope. In a monorepo the workspace globs already include `packages/*`; in a single-package repo add `tools/lint` to `workspaces.packages` in the root `package.json`.
+2. Add the plugin to the root `.oxlintrc.json`: `"jsPlugins": ["./packages/lint/src/index.ts"]` in a monorepo, `./tools/lint/src/index.ts` in a single-package repo, plus the `architecture/*` rules. `template/oxlintrc.json` in the skill is a complete starting point. A single-package repo also sets the roots described in `docs/core.md` §6.
+3. The root `test` script must run this package's tests: `turbo run test` covers it, because the plugin's folder is a workspace in every repo.
+4. Fill in the options below. Run `bun run lint`; it lists every file that breaks the layout. Then plant one misplaced file to prove the rules run, and delete it.
+
+## Options
+
+Set an option once in `settings.architecture` of `.oxlintrc.json` and every rule reads it. A rule's own first option object overrides the shared value key by key, so only deviate where a rule needs a different value. A value of the wrong shape is ignored.
+
+| Option              | Rules                                                            | Default                                                                   | Meaning                                                                                                                                                      |
+| ------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `workspaceRoots`    | all                                                              | `["apps", "packages"]`                                                    | Folders that hold workspaces. `["."]` makes the repo root a workspace; named roots win, so `[".", "tools"]` makes `tools/lint` its own workspace             |
+| `packageWorkspaces` | `file-layout`, `no-barrel`, `module-boundaries`                  | workspaces under `packages/`                                              | Library workspaces, including `"."` when applicable, that may have a `src/index.ts` barrel. Root tooling must import these libraries by package name.        |
+| `rootModules`       | `module-boundaries`                                              | `{}`                                                                      | Workspace → its root module, which nothing may import                                                                                                        |
+| `packageDirections` | `module-boundaries`                                              | `{}` (off)                                                                | Package name → the workspace packages it may import. Once set, any other workspace package is rejected, and a workspace missing from the map may import none |
+| `frameworkDirs`     | `file-layout`, `one-export-per-file`, `export-matches-file-name` | `[]`                                                                      | Framework route directories, such as `apps/web/src/app`                                                                                                      |
+| `frameworkFiles`    | `file-layout`                                                    | Next.js app router names, matched against the whole stem (`+page.server`) | File names allowed inside `frameworkDirs`                                                                                                                    |
+| `frameworkExports`  | `one-export-per-file`, `export-matches-file-name`                | Next.js route exports                                                     | Extra exports a framework file may have                                                                                                                      |
+| `entryDirs`         | `file-layout`, `one-export-per-file`, `export-matches-file-name` | `[]`                                                                      | Repo-relative directories outside `src/` and `test/` that may hold any file                                                                                  |
+| `entryFiles`        | `file-layout`, `one-export-per-file`, `export-matches-file-name` | `[]`                                                                      | Repo-relative single files allowed outside `src/` and `test/`                                                                                                |
+| `kinds`             | `file-layout`                                                    | the 32 kinds of the skill's `docs/core.md` §2                             | Allowed kind folders. List only the kinds the repo uses                                                                                                      |
+| `platforms`         | `file-layout`, `hook-calls-hook`, `export-matches-file-name`     | `web`, `native`, `ios`, `android`                                         | Platform variants allowed before the extension, `x.provider.web.ts`                                                                                          |
+| `privateKinds`      | `module-boundaries`                                              | `["repository"]`                                                          | Kinds another module may not import                                                                                                                          |
+| `suffixKinds`       | `export-matches-file-name`                                       | `schema`, `error`, `service`, `repository`, `layer`                       | Kinds whose export name must end in the kind                                                                                                                 |
+
+Schema variants use the existing `schema` kind. The parser reads `booking.create-schema.ts` as name `booking-create` and kind `schema`, so the default rules require the `schema/` folder and the export `BookingCreateSchema`. The same rule covers `update`, `id`, `dto` and `filter`. Leave `kinds` and `suffixKinds` unchanged when adopting these filenames.
+
+Outside `src/` and `test/`, a workspace may also hold its root JS/TS config files: `*.config.{js,ts,mjs,cjs,mts,cts}`, `env.d.ts` and `<name>-env.d.ts` (`next-env.d.ts`, `vite-env.d.ts`). `bun lint` never passes JSON or Markdown files to the plugin. List a dot-folder that holds JS/TS, such as `.storybook`, in `entryDirs`. List a `src/` entry such as `src/main.tsx` in `entryFiles`.
+
+`module-boundaries` rejects a relative import that leaves its workspace, a deep import of a workspace package (`@scope/pkg/src/x`, any subpath), a leaf `@generic` importing a module, a module importing the root module, a module importing a `privateKinds` file of another module, and, with `packageDirections`, an import of a workspace package the importing workspace may not use. Checks cover imports, re-exports, TypeScript import types and `import X = require(…)`. For dynamic imports and `require()`, string literals and templates without substitutions are checked. Computed specifiers require review. The workspace checks cover every file of a workspace, entry points and config files included, so a repo needs no `no-restricted-imports` pattern for deep imports, and an import of the workspace folder itself (`require('.')`, `'..'` from `scripts/`) stays inside it. Root scripts and tests outside workspaces may import workspace packages by name, but deep package specifiers and relative paths into library files are rejected there too. Root integration harnesses may reach app files by relative path because apps have no package entry. The module checks cover `src/` only. It finds workspace packages by reading `<root>/*/package.json` under `workspaceRoots`, once per run, and fails on a malformed manifest, naming it, instead of skipping it. A workspace without a package name is keyed by its folder (`packages/notes`). A tsconfig path alias inside a workspace escapes it, so do not use aliases there.
+
+Route folders in `frameworkDirs` may be kebab-case, `[dynamic]`, `(group)`, `@slot`, `_private` or intercepting `(.)x`, `(..)x`, `(...)x`. In an export name, a hyphen is required between words (`BookingCard`, `S3Client`, `MAX_RETRIES`) and optional between a letter and a digit, so `S3API` matches `s3-api` and `Canvas3D` matches `canvas-3d`. Hook files must be named `use-<name>.hook.ts`; test files `test/<module>/<name>.test.ts(x)`.
+
+## Change it
+
+- Add a rule as `src/<module>/rule/<name>.rule.ts`, exporting one `Rule` (type-only import from `@oxlint/plugins`) named `<name>Rule`. Register it in `src/plugin/constant/plugin.constant.ts`, and add `test/<module>/<name>.test.ts` with valid and invalid cases. `createRuleTester` runs all cases of a suite in one `bun lint` run, so register the rule first.
+- Path detection is anchored to the lint working directory (`context.cwd`), so a repo checked out under a folder named `apps` or `packages` still resolves correctly. Keep it that way.
+- When a change here is generic, port it back to the `repo-architecture` skill in `vitalyiegorov/agent-config`, so other repos get it too.
+
+## Test
+
+```sh
+bun run test --filter=<package>
+bun run typecheck --filter=<package>
+```
