@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { SITE_PLAY_URL } from '@suuudokuuu/landing/src/seo/constants/site.constant';
 
+import type { Locator } from '@playwright/test';
+
 const staticSudokuCellCount = 81;
 const liveBoardGridCellCount = 81;
 const eliminatedCandidateValue = '2';
@@ -9,6 +11,11 @@ const playableCellLabel = 'r2c7, empty';
 const playableDigitValue = '9';
 const maxStepAdvanceAttempts = 5;
 const xyChainWitnessCandidateCount = 6;
+const viewports = {
+    phone: { width: 412, height: 839 },
+    tablet: { width: 820, height: 1180 },
+    desktop: { width: 1440, height: 900 }
+};
 
 test('serves the full static worked example and prose before any JavaScript executes', async ({ request }) => {
     const response = await request.get('/techniques/x-wing');
@@ -140,3 +147,35 @@ test('keeps different digits in one XY-Chain cell as distinct witness candidates
     await expect(witness.locator('[data-candidate="3-1-9"]')).toHaveCount(1);
     await expect(witness.locator('[data-candidate="3-1-4"]')).toHaveCount(1);
 });
+
+for (const [device, viewport] of Object.entries(viewports)) {
+    for (const technique of ['aic', 'cell-forcing-chain']) {
+        test(`keeps the board width during the ${technique} walkthrough on ${device}`, async ({ page }) => {
+            await page.setViewportSize(viewport);
+            await page.goto(`/techniques/${technique}`);
+            await page.getByRole('tab', { name: 'Try it on a live board' }).click();
+
+            const getRightEdge = (locator: Locator) => locator.evaluate(element => element.getBoundingClientRect().right);
+            const liveGame = page.locator('.field-game');
+            const narration = page.locator('.field-step-player__narration');
+            const nextStepButton = page.getByRole('button', { name: 'Next step' });
+            const initialRightEdge = await getRightEdge(liveGame);
+
+            const expectWalkthroughToFit = async () => {
+                await expect(narration).not.toBeEmpty();
+                expect(await getRightEdge(liveGame)).toBe(initialRightEdge);
+                expect(await getRightEdge(narration)).toBeLessThanOrEqual(initialRightEdge);
+            };
+
+            await page.getByRole('button', { name: 'Show me the technique' }).click();
+            await expectWalkthroughToFit();
+
+            for (let attempt = 0; attempt < maxStepAdvanceAttempts && (await nextStepButton.isEnabled()); attempt += 1) {
+                await nextStepButton.click();
+                await expectWalkthroughToFit();
+            }
+
+            await expect(nextStepButton).toBeDisabled();
+        });
+    }
+}

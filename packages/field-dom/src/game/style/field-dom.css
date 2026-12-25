@@ -53,7 +53,7 @@
         flex-direction: column;
         gap: var(--field-gap);
         align-items: stretch;
-        width: max-content;
+        width: min-content;
         margin-inline: auto;
         font-family: var(--field-font-family);
     }
@@ -222,8 +222,6 @@
         display: flex;
         flex-direction: column;
         gap: calc(var(--field-gap) / 2);
-        width: 0;
-        min-width: 100%;
     }
 
     .field-number-pad__digits {

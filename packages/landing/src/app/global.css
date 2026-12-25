@@ -819,15 +819,15 @@ strong {
         margin-inline: auto;
     }
 
-    .technique-embed__live .field-step-player__control {
-        flex: 1 1 6.5rem;
-        min-width: 0;
-    }
-
     .solver-output {
         width: 100%;
         font-size: 0.8rem;
     }
+}
+
+.technique-embed__live .field-step-player__control {
+    flex: 1 1 6.5rem;
+    min-width: 0;
 }
 
 .technique-embed__live,
