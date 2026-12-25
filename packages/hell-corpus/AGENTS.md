@@ -27,7 +27,7 @@ A record is base64 text of a fixed length per corpus, so record `n` is a slice a
 ## Rules
 
 1. A stored rating is final. Hell ratings come from `@suuudokuuu/rating` at build time, and Infinity ratings are published ones that our rater cannot reproduce.
-2. A Hell puzzle has 17 to 28 givens, one solution, and needs a forcing chain without hitting the rating ceiling. An Infinity puzzle has at most 23 givens, one solution, and a published rating of 10.0 or more. Neither can be solved with singles alone. The build scripts enforce this, and the tests check a spread of the bundled records again.
+2. A Hell puzzle has 17 to 28 givens, one solution, and needs a forcing chain without hitting the rating ceiling. An Infinity puzzle has at most 23 givens, one solution, and a published rating of 10.0 or more. Neither can be solved with singles alone. The build scripts enforce this, and `hell-corpus-integrity.test.ts` checks a sample of the bundled Hell puzzles again.
 3. The Infinity puzzles and their sources live in `scripts/infinity-corpus-source.json`. Add or fix one there, then run the build.
 
 ## Commands
