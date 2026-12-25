@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.50.6](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.50.5...v2.50.6) (2026-12-25)
+
+### Bug Fixes
+
+* **app:** keep a game opened from a link on the board ([#958](https://github.com/vitalyiegorov/suuudokuuu/issues/958)) ([c66d095](https://github.com/vitalyiegorov/suuudokuuu/commit/c66d095bdc928a4638d3da2dcf0c1bd04839b4d2)), closes [#900](https://github.com/vitalyiegorov/suuudokuuu/issues/900) [#558](https://github.com/vitalyiegorov/suuudokuuu/issues/558) [#957](https://github.com/vitalyiegorov/suuudokuuu/issues/957) [#959](https://github.com/vitalyiegorov/suuudokuuu/issues/959)
+
+
 ## [2.50.2](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.50.1...v2.50.2) (2026-12-23)
 
 **Note:** Version bump only for package @suuudokuuu/progress
