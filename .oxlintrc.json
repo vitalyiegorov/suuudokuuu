@@ -186,7 +186,7 @@
                 "tests/test-kit/scripts",
                 "tests/web-tests/specs"
             ],
-            "entryFiles": ["packages/app/index.ts", "packages/landing/src/app/global-not-found.tsx", "tests/web-tests/global-setup.ts"],
+            "entryFiles": ["packages/app/index.ts", "tests/web-tests/global-setup.ts"],
             "kinds": [
                 "class",
                 "component",
