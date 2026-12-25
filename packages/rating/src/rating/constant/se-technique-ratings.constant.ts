@@ -1,6 +1,5 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { SE_BAND_MAXIMUM } from './se-band-maximum.constant';
 import { SE_CHAIN_RATING_MINIMUM } from './se-chain-rating-minimum.constant';
 
 export const seTechniqueRatings: Record<SolutionTechniqueEnum, number> = {
@@ -38,5 +37,5 @@ export const seTechniqueRatings: Record<SolutionTechniqueEnum, number> = {
     [SolutionTechniqueEnum.NishioForcingChain]: 7.5,
     [SolutionTechniqueEnum.CellForcingChain]: 8.0,
     [SolutionTechniqueEnum.RegionForcingChain]: 8.0,
-    [SolutionTechniqueEnum.Guess]: SE_BAND_MAXIMUM.forcingChain
+    [SolutionTechniqueEnum.Guess]: 8.5
 };
