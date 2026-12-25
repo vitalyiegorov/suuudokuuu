@@ -1,7 +1,12 @@
-import { BLANK_CELL_VALUE } from '../constants/field-grid.constant';
+import { BLANK_CELL_VALUE } from '../constants/blank-cell-value.constant';
 
-import type { FieldPadValueInterface } from '../interfaces/field-pad-value.interface';
 import type { FieldSnapshotInterface } from '@suuudokuuu/field-core';
+
+interface FieldPadValueInterface {
+    readonly value: number;
+    readonly remaining: number;
+    readonly isComplete: boolean;
+}
 
 export const buildFieldPadValues = (field: FieldSnapshotInterface['field']): FieldPadValueInterface[] => {
     const fieldSize = field.length;

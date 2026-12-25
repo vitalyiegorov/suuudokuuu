@@ -1,6 +1,6 @@
 'use client';
 
-import { BLANK_CELL_VALUE } from '../../constants/field-grid.constant';
+import { BLANK_CELL_VALUE } from '../../constants/blank-cell-value.constant';
 import { FieldCellCandidates } from '../field-cell-candidates/field-cell-candidates';
 
 import type { FieldCellViewInterface } from '../../interfaces/field-cell-view.interface';

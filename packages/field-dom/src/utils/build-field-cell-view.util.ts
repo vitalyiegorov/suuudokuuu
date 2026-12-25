@@ -2,7 +2,7 @@ import { getCellKey } from '@suuudokuuu/field-core';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { BLANK_CELL_VALUE } from '../constants/field-grid.constant';
+import { BLANK_CELL_VALUE } from '../constants/blank-cell-value.constant';
 
 import type { FieldCellViewContextInterface } from '../interfaces/field-cell-view-context.interface';
 import type { FieldCellViewInterface } from '../interfaces/field-cell-view.interface';

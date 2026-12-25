@@ -1,4 +1,4 @@
-import type { FieldStepDotStateType } from '../types/field-step-dot-state.type';
+type FieldStepDotStateType = 'active' | 'done' | 'pending';
 
 export const getFieldStepDotState = (dotIndex: number, stepIndex: number): FieldStepDotStateType => {
     if (dotIndex === stepIndex) {
