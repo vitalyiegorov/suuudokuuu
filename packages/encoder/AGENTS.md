@@ -16,7 +16,7 @@ The package follows the layout in the root `AGENTS.md`.
 
 ```text
 src/
-├── @generic/       # grid constants, enums, interfaces, cell index and value checks
+├── @generic/       # grid constants, cell bit widths, enums, interfaces, cell index and value checks
 ├── binary-codec/   # v2 tuple codec (legacy) and v3 codec (current), their format constants and field codecs
 ├── game-state/     # root module: public serializer, version dispatch, legacy step parsing, clue encoding, shared puzzle links
 ├── puzzle-text/    # sudoku grid parsing from pasted text
@@ -27,7 +27,7 @@ A codec is one `<name>-codec.util.ts` file that exports one object with its `rea
 
 ## Binary Format Rules
 
-1. Treat the bit widths in `binary-codec/constant` and the private width constants of each codec in `binary-codec/util` as format contracts.
+1. Treat the bit widths in `@generic/constant/bit-encoding.constant.ts`, `binary-codec/constant` and the private width constants of each codec in `binary-codec/util` as format contracts.
 2. Treat the grid constants in `@generic/constant` as app and generator contracts.
 3. Preserve backward compatibility for shared URLs unless the change includes an explicit migration story.
 4. Emit new shareable game-state payloads with `GameStateSerializer.encodeState`, which always writes the `_`-prefixed v3 format.
@@ -51,7 +51,7 @@ A codec is one `<name>-codec.util.ts` file that exports one object with its `rea
 - Header: 4-bit version (`3`), 2-bit `SharedPayloadKindEnum`, 1-bit has-tag-stream flag, 1-bit challenge-run flag, 8-bit max-mistakes.
 - Field: 81-bit givens mask plus base-9 packed values, same scheme as v2 (`givens-codec.util.ts` and `packed-values-codec.util.ts`).
 - `SharedPayloadKindEnum`: `Puzzle = 0` writes only the header, field, and metadata trailer — no timeline events, handoff extras, or aggregate trailer, and always decodes with `elapsedTime: 0` and a null aggregate trailer. `Handoff = 1` and `Challenge = 2` both write timeline events and, when both counts are known, the aggregate trailer; only `Handoff` additionally writes handoff extras between the two.
-- Timeline events (`timeline-events-codec.util.ts`): 10-bit event count, then — only when the has-tag-stream flag is set — a 1-bit cell/tagged flag per event plus a 4-bit subcode (`kind - 1`) for tagged events. Cell events (`TimelineEventKindEnum.Cell`) reuse the adaptive empty-cell-position and base-9 packed-value scheme from step encoding. `Pencil` and `Mistake` events additionally carry an absolute 7-bit cell index and a 4-bit value (`value - 1`). All other kinds (`InputMode`, `AutoCandidates`, `Away`, `Return`, `Pause`, `Resume`, `Screenshot`) carry only a timestamp. Every event's timestamp is a delta encoded as a small/large varint (6-bit/16-bit); `elapsedTime` is derived on decode as the sum of those deltas, never stored directly.
+- Timeline events (`timeline-events-codec.util.ts`): 10-bit event count, then — only when the has-tag-stream flag is set — a 1-bit cell/tagged flag per event plus a 4-bit subcode (`kind - 1`) for tagged events. Cell events (`TimelineEventKindEnum.Cell`) reuse the adaptive empty-cell-position and base-9 packed-value scheme from step encoding. `Pencil` and `Mistake` events additionally carry an absolute 7-bit cell index and a 4-bit value (`value - 1`). All other kinds (`InputMode`, `AutoCandidates`, `Away`, `Return`, `Pause`, `Resume`, `Screenshot`, `Hint`) carry only a timestamp. Every event's timestamp is a delta encoded as a small/large varint (6-bit/16-bit); `elapsedTime` is derived on decode as the sum of those deltas, never stored directly.
 - Handoff extras (`handoff-extras-codec.util.ts`, `Handoff` kind only): `score` as a 12-bit/24-bit varint, a 7-bit count of non-empty candidate cells followed by an absolute 7-bit cell index and a 9-bit per-value candidate bitmask for each, and — only when the run is a challenge run — a 32-bit `anchorSeconds`.
 
 ### Trailers
