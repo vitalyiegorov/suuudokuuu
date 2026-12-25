@@ -30,7 +30,7 @@ The website at [www.suuudokuuu.com](https://www.suuudokuuu.com/) also hosts guid
 Requirements: Node 26 (see [`.nvmrc`](.nvmrc)) and Bun 1.5 (pinned in [`package.json`](package.json) `packageManager`).
 
 ```bash
-bun install                               # also builds the workspace packages
+bun install
 bun run --cwd packages/app web          # the app in a browser
 bun run --cwd packages/app ios          # or android; needs the native toolchain
 bun run --cwd packages/landing start    # the website

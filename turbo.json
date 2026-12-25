@@ -29,7 +29,7 @@
             "outputs": ["out/**", ".next/**", "!.next/cache/**", "!.next/dev/**"]
         },
         "//#lint:repo": {
-            "dependsOn": ["@suuudokuuu/app#build"]
+            "dependsOn": ["@suuudokuuu/mcp#build"]
         },
         "//#test:repo": {
             "inputs": ["scripts/**", "package.json"]

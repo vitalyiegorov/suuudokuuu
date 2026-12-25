@@ -165,7 +165,7 @@ const buildFunction = async (functionPath: string, endpointModule: string) => {
 };
 
 async function main(): Promise<void> {
-    assertExportExists(webExportEntryFile, 'Expo web export', 'bun run export:web');
+    assertExportExists(webExportEntryFile, 'Expo web export', 'bunx --no-install turbo run export:web --filter=@suuudokuuu/app');
     assertExportExists(landingExportEntryFile, 'landing export', 'bun run --filter @suuudokuuu/landing build');
 
     const routes = readVercelRoutes();
