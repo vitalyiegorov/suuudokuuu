@@ -386,7 +386,7 @@ Compare PR implementation against discovered patterns:
 | File naming | `kebab-case.type.ts` | ? | ✅/⚠️ |
 | Interface naming | `*Interface` suffix | ? | ✅/⚠️ |
 | Component structure | Hierarchical folders | ? | ✅/⚠️ |
-| Validation | Zod with translation keys | ? | ✅/⚠️ |
+| Validation | Effect Schema at boundaries | ? | ✅/⚠️ |
 | Translations | Namespaced keys | ? | ✅/⚠️ |
 
 ### 5. Categorize Issues

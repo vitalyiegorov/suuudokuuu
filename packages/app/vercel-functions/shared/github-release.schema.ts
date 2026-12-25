@@ -18,7 +18,5 @@ export const githubReleaseSchema = Schema.Struct({
     tag_name: Schema.String
 });
 
-export const githubReleasesSchema = Schema.Array(Schema.Unknown);
-
 export type GithubRelease = typeof githubReleaseSchema.Type;
 export type GithubReleaseAsset = typeof githubReleaseAssetSchema.Type;

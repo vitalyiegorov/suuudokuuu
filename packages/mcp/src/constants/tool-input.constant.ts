@@ -6,4 +6,4 @@ export const gridText = Schema.String.check(Schema.isMaxLength(GRID_TEXT_MAX_LEN
 
 export const puzzleInput = gridText.annotate({ description: 'Sudoku grid with digits for clues and zeros or dots for blanks.' });
 
-export const playUrlOutput = Schema.String.annotate({ format: 'uri' });
+export const playUrlOutput = Schema.String.annotate({ format: 'uri' }).check(Schema.makeFilter(value => URL.canParse(value)));

@@ -10,7 +10,7 @@ import {
     DevelopmentReleaseTagPattern,
     MaximumChecksumsByteLength
 } from './beta-release.constant.js';
-import { githubReleaseSchema, githubReleasesSchema } from './github-release.schema.js';
+import { githubReleaseSchema } from './github-release.schema.js';
 import { releaseMetadataSchema } from './release-metadata.schema.js';
 
 import type { BetaReleaseCandidate, ParsedReleaseMetadata } from './beta-release.interface.js';
@@ -20,7 +20,6 @@ const MetadataMarkerPattern = /^<!-- suuudokuuu-development-metadata (.+?) -->/u
 
 const decodeMetadataJson = Schema.decodeOption(Schema.fromJsonString(releaseMetadataSchema), { onExcessProperty: 'error' });
 const decodeGithubRelease = Schema.decodeUnknownOption(githubReleaseSchema);
-const isGithubReleaseList = Schema.is(githubReleasesSchema);
 
 const parseReleaseMetadata = (releaseBody: string): ParsedReleaseMetadata | null => {
     const markerOccurrences = releaseBody.split(DevelopmentMetadataMarkerPrefix).length - 1;
@@ -191,4 +190,4 @@ const createCandidates = (releases: readonly unknown[]): readonly BetaReleaseCan
         .map(numberedCandidate => numberedCandidate.candidate);
 
 export const parseBetaReleaseCandidates = (input: unknown): BetaReleaseCandidatesParseResult =>
-    isGithubReleaseList(input) ? { candidates: createCandidates(input), status: 'valid' } : { status: 'invalid' };
+    Array.isArray(input) ? { candidates: createCandidates(input), status: 'valid' } : { status: 'invalid' };

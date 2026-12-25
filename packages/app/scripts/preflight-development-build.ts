@@ -42,8 +42,8 @@ const readDevelopmentBuildNumber = (): string => {
 const readEasConfiguration = () => Schema.decodeSync(easConfigurationSchema)(readFileSync(easConfigurationFile, 'utf8'));
 
 const setLocalAppVersionSource = (): void => {
-    const { cli, ...easConfiguration } = readEasConfiguration();
-    const localEasConfiguration = { cli: { ...cli, appVersionSource: localAppVersionSource }, ...easConfiguration };
+    const easConfiguration = readEasConfiguration();
+    const localEasConfiguration = { ...easConfiguration, cli: { ...easConfiguration.cli, appVersionSource: localAppVersionSource } };
 
     writeFileSync(easConfigurationFile, `${JSON.stringify(localEasConfiguration, null, jsonIndentation)}\n`);
 };
