@@ -1,7 +1,10 @@
-import { HINT_FLAG_BITS, HINT_TRAILER_VERSION_BITS, HINT_TRAILER_VERSION_V1 } from '../constants/binary-codec.constant';
+import { HINT_TRAILER_VERSION_BITS } from '../constants/hint-trailer-version-bits.constant';
 
 import type { DecodedGameStateInterface } from '../interfaces/decoded-game-state.interface';
 import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
+
+const HINT_TRAILER_VERSION_V1 = 1;
+const HINT_FLAG_BITS = 1;
 
 export type HintTrailerInterface = Pick<DecodedGameStateInterface, 'hints'>;
 

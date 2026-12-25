@@ -1,8 +1,8 @@
+import { AGGREGATE_TRAILER_FORMAT } from '../../../src/@generic/constants/aggregate-trailer-format.constant';
 import { givens } from '../../fixtures';
 /* oxlint-disable no-magic-numbers */
 import { describe, expect, it } from 'bun:test';
 
-import { AGGREGATE_COUNT_LARGE_BITS } from '../../../src/@generic/constants/binary-codec.constant';
 import { SharedPayloadKindEnum } from '../../../src/@generic/enums/shared-payload-kind.enum';
 import { TimelineEventKindEnum } from '../../../src/@generic/enums/timeline-event-kind.enum';
 import {
@@ -11,6 +11,8 @@ import {
 } from '../../../src/game-state-binary-codec/classes/game-state-binary-codec-v3';
 
 import type { TimelineEventInterface } from '../../../src/@generic/interfaces/timeline-event.interface';
+
+const { countLargeBits: AGGREGATE_COUNT_LARGE_BITS } = AGGREGATE_TRAILER_FORMAT;
 
 const buildMarkerEvents = (count: number): TimelineEventInterface[] =>
     Array.from({ length: count }, () => ({ kind: TimelineEventKindEnum.AutoCandidates, ts: 3 }));

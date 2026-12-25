@@ -1,0 +1,1 @@
+export const HINT_TRAILER_VERSION_BITS = 4;

@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 
+import { SOLUTION_STEP_FORMAT } from '../../../src/@generic/constants/solution-step-format.constant';
+
 /* oxlint-disable no-magic-numbers */
 import { BitOutputStream } from '@thi.ng/bitstream';
 import { compressToEncodedURIComponent } from 'lz-string';
 
-import { CELL_INDEX_BITS, TIMESTAMP_BITS, VALUE_BITS } from '../../../src/@generic/constants/bit-encoding.constant';
 import { SharedPayloadKindEnum } from '../../../src/@generic/enums/shared-payload-kind.enum';
 import { TimelineEventKindEnum } from '../../../src/@generic/enums/timeline-event-kind.enum';
 import { GameStateSerializer } from '../../../src/game-state-serializer/classes/game-state-serializer';
@@ -13,6 +14,8 @@ import { givens } from '../../fixtures';
 
 import type { SolutionStepInterface } from '../../../src/@generic/interfaces/solution-step.interface';
 import type { TimelineEventInterface } from '../../../src/@generic/interfaces/timeline-event.interface';
+
+const { cellIndexBits: CELL_INDEX_BITS, timestampBits: TIMESTAMP_BITS, valueBits: VALUE_BITS } = SOLUTION_STEP_FORMAT;
 
 describe('GameStateSerializer', () => {
     const serializer = new GameStateSerializer();

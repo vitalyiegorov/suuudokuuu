@@ -1,15 +1,18 @@
+import { GRID_CELL_COUNT } from '../../../src/@generic/constants/grid-cell-count.constant';
+import { GRID_EMPTY_CELL } from '../../../src/@generic/constants/grid-empty-cell.constant';
+import { METADATA_TRAILER_FORMAT } from '../../../src/@generic/constants/metadata-trailer-format.constant';
 import { givens as givensMask, solvedBoard } from '../../fixtures';
 /* oxlint-disable no-magic-numbers */
 import { describe, expect, it } from 'bun:test';
 
-import { DIFFICULTY_CODE_MAX } from '../../../src/@generic/constants/binary-codec.constant';
-import { GRID_CELL_COUNT, GRID_EMPTY_CELL } from '../../../src/@generic/constants/grid.constant';
 import { SharedPayloadKindEnum } from '../../../src/@generic/enums/shared-payload-kind.enum';
 import { TimelineEventKindEnum } from '../../../src/@generic/enums/timeline-event-kind.enum';
 import { GameStateSerializer } from '../../../src/game-state-serializer/classes/game-state-serializer';
 
 import type { SolutionStepInterface } from '../../../src/@generic/interfaces/solution-step.interface';
 import type { TimelineEventInterface } from '../../../src/@generic/interfaces/timeline-event.interface';
+
+const { difficultyCodeMax: DIFFICULTY_CODE_MAX } = METADATA_TRAILER_FORMAT;
 
 const buildStepsForEmptyCells = (): SolutionStepInterface[] => {
     const steps: SolutionStepInterface[] = [];

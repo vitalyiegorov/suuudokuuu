@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 
 import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
-import { HINT_TRAILER_VERSION_BITS } from '../../../src/@generic/constants/binary-codec.constant';
+import { HINT_TRAILER_VERSION_BITS } from '../../../src/@generic/constants/hint-trailer-version-bits.constant';
 import { readHintTrailer, writeHintTrailer } from '../../../src/@generic/utils/hint-trailer-codec.util';
 
 const toInputStream = (out: BitOutputStream): BitInputStream => new BitInputStream(out.bytes());

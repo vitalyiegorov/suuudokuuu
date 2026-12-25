@@ -1,10 +1,4 @@
-import {
-    AGGREGATE_COUNT_LARGE_BITS,
-    AGGREGATE_COUNT_SMALL_BITS,
-    AGGREGATE_TRAILER_MIN_BITS,
-    AGGREGATE_TRAILER_VERSION_BITS,
-    AGGREGATE_TRAILER_VERSION_V1
-} from '../constants/binary-codec.constant';
+import { AGGREGATE_TRAILER_FORMAT } from '../constants/aggregate-trailer-format.constant';
 
 import { readVarint, writeVarint } from './varint.util';
 
@@ -16,26 +10,26 @@ export type AggregateTrailerInterface = Pick<DecodedGameStateInterface, 'pencilC
 export const emptyAggregateTrailer: AggregateTrailerInterface = { pencilCount: null, screenshotCount: null };
 
 export const writeAggregateTrailer = (out: BitOutputStream, pencilCount: number, screenshotCount: number): void => {
-    out.write(AGGREGATE_TRAILER_VERSION_V1, AGGREGATE_TRAILER_VERSION_BITS);
-    writeVarint(out, pencilCount, AGGREGATE_COUNT_SMALL_BITS, AGGREGATE_COUNT_LARGE_BITS);
-    writeVarint(out, screenshotCount, AGGREGATE_COUNT_SMALL_BITS, AGGREGATE_COUNT_LARGE_BITS);
+    out.write(AGGREGATE_TRAILER_FORMAT.versionV1, AGGREGATE_TRAILER_FORMAT.versionBits);
+    writeVarint(out, pencilCount, AGGREGATE_TRAILER_FORMAT.countSmallBits, AGGREGATE_TRAILER_FORMAT.countLargeBits);
+    writeVarint(out, screenshotCount, AGGREGATE_TRAILER_FORMAT.countSmallBits, AGGREGATE_TRAILER_FORMAT.countLargeBits);
 };
 
 export const readAggregateTrailer = (input: BitInputStream): AggregateTrailerInterface => {
-    if (input.length - input.position < AGGREGATE_TRAILER_MIN_BITS) {
+    if (input.length - input.position < AGGREGATE_TRAILER_FORMAT.minBits) {
         return emptyAggregateTrailer;
     }
 
     const positionBeforeTrailer = input.position;
 
-    if (input.read(AGGREGATE_TRAILER_VERSION_BITS) !== AGGREGATE_TRAILER_VERSION_V1) {
+    if (input.read(AGGREGATE_TRAILER_FORMAT.versionBits) !== AGGREGATE_TRAILER_FORMAT.versionV1) {
         input.seek(positionBeforeTrailer);
 
         return emptyAggregateTrailer;
     }
 
     return {
-        pencilCount: readVarint(input, AGGREGATE_COUNT_SMALL_BITS, AGGREGATE_COUNT_LARGE_BITS),
-        screenshotCount: readVarint(input, AGGREGATE_COUNT_SMALL_BITS, AGGREGATE_COUNT_LARGE_BITS)
+        pencilCount: readVarint(input, AGGREGATE_TRAILER_FORMAT.countSmallBits, AGGREGATE_TRAILER_FORMAT.countLargeBits),
+        screenshotCount: readVarint(input, AGGREGATE_TRAILER_FORMAT.countSmallBits, AGGREGATE_TRAILER_FORMAT.countLargeBits)
     };
 };

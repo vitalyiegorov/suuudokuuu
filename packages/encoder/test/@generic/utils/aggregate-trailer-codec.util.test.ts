@@ -1,16 +1,19 @@
 import { describe, expect, it } from 'bun:test';
 
+import { AGGREGATE_TRAILER_FORMAT } from '../../../src/@generic/constants/aggregate-trailer-format.constant';
+
 /* oxlint-disable no-magic-numbers */
 import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
-import {
-    AGGREGATE_COUNT_LARGE_BITS,
-    AGGREGATE_COUNT_SMALL_BITS,
-    AGGREGATE_TRAILER_VERSION_BITS,
-    AGGREGATE_TRAILER_VERSION_V1
-} from '../../../src/@generic/constants/binary-codec.constant';
 import { readAggregateTrailer, writeAggregateTrailer } from '../../../src/@generic/utils/aggregate-trailer-codec.util';
 import { writeVarint } from '../../../src/@generic/utils/varint.util';
+
+const {
+    countLargeBits: AGGREGATE_COUNT_LARGE_BITS,
+    countSmallBits: AGGREGATE_COUNT_SMALL_BITS,
+    versionBits: AGGREGATE_TRAILER_VERSION_BITS,
+    versionV1: AGGREGATE_TRAILER_VERSION_V1
+} = AGGREGATE_TRAILER_FORMAT;
 
 const UNKNOWN_TRAILER_VERSION = AGGREGATE_TRAILER_VERSION_V1 + 1;
 

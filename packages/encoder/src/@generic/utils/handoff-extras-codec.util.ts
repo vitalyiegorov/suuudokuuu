@@ -1,12 +1,5 @@
-import {
-    ANCHOR_SECONDS_BITS,
-    CANDIDATE_COUNT_BITS,
-    CANDIDATE_MASK_BITS,
-    CELL_INDEX_BITS_ABSOLUTE,
-    SCORE_LARGE_BITS,
-    SCORE_SMALL_BITS
-} from '../constants/binary-codec.constant';
-import { GRID_SIZE } from '../constants/grid.constant';
+import { GRID_SIZE } from '../constants/grid-size.constant';
+import { SOLUTION_STEP_FORMAT } from '../constants/solution-step-format.constant';
 
 import { clampToRange } from './clamp-to-range.util';
 import { isValidCellIndex } from './is-valid-cell-index.util';
@@ -15,6 +8,12 @@ import { readVarint, writeVarint } from './varint.util';
 
 import type { DecodedGameStateInterface } from '../interfaces/decoded-game-state.interface';
 import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
+
+const SCORE_SMALL_BITS = 12;
+const SCORE_LARGE_BITS = 24;
+const CANDIDATE_COUNT_BITS = 7;
+const CANDIDATE_MASK_BITS = 9;
+const ANCHOR_SECONDS_BITS = 32;
 
 export type HandoffExtrasInterface = Pick<DecodedGameStateInterface, 'anchorSeconds' | 'candidates' | 'score'>;
 
@@ -62,7 +61,7 @@ export const writeHandoffExtras = (out: BitOutputStream, extras: HandoffExtrasIn
             throw new Error('Invalid candidate cell index');
         }
 
-        out.write(position, CELL_INDEX_BITS_ABSOLUTE);
+        out.write(position, SOLUTION_STEP_FORMAT.cellIndexBits);
         out.write(getCandidateMask(values), CANDIDATE_MASK_BITS);
     }
 
@@ -77,7 +76,7 @@ export const readHandoffExtras = (input: BitInputStream, isChallengeRun: boolean
     const candidates: Record<number, number[]> = {};
 
     for (let entryIndex = 0; entryIndex < candidateCount; entryIndex += 1) {
-        const cellIndex = input.read(CELL_INDEX_BITS_ABSOLUTE);
+        const cellIndex = input.read(SOLUTION_STEP_FORMAT.cellIndexBits);
 
         if (!isValidCellIndex(cellIndex)) {
             throw new Error('Invalid candidate cell index');

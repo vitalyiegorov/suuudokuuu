@@ -1,8 +1,8 @@
+import { METADATA_TRAILER_FORMAT } from '../../../src/@generic/constants/metadata-trailer-format.constant';
 import { givens } from '../../fixtures';
 /* oxlint-disable no-magic-numbers */
 import { describe, expect, it } from 'bun:test';
 
-import { DIFFICULTY_CODE_MAX } from '../../../src/@generic/constants/binary-codec.constant';
 import { SharedPayloadKindEnum } from '../../../src/@generic/enums/shared-payload-kind.enum';
 import { TimelineEventKindEnum } from '../../../src/@generic/enums/timeline-event-kind.enum';
 import {
@@ -11,6 +11,8 @@ import {
 } from '../../../src/game-state-binary-codec/classes/game-state-binary-codec-v3';
 
 import type { TimelineEventInterface } from '../../../src/@generic/interfaces/timeline-event.interface';
+
+const { difficultyCodeMax: DIFFICULTY_CODE_MAX } = METADATA_TRAILER_FORMAT;
 
 const OUT_OF_RANGE_DIFFICULTY_CODE = DIFFICULTY_CODE_MAX + 1;
 

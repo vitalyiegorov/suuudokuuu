@@ -2,22 +2,21 @@ import { describe, expect, it } from 'bun:test';
 
 import { BitOutputStream } from '@thi.ng/bitstream';
 
-import {
-    CODEC_RESERVED_BITS,
-    CODEC_VERSION,
-    CODEC_VERSION_BITS,
-    MAX_MISTAKES_BITS,
-    STEP_COUNT_BITS,
-    VALUE_PAIR_BITS,
-    VALUE_TRIPLET_BITS
-} from '../../../src/@generic/constants/binary-codec.constant';
-import { VALUE_BITS } from '../../../src/@generic/constants/bit-encoding.constant';
-import { GRID_CELL_COUNT } from '../../../src/@generic/constants/grid.constant';
+import { CODEC_HEADER } from '../../../src/@generic/constants/codec-header.constant';
+import { GAME_STATE_V2_FORMAT } from '../../../src/@generic/constants/game-state-v2-format.constant';
+import { GRID_CELL_COUNT } from '../../../src/@generic/constants/grid-cell-count.constant';
+import { PACKED_VALUES_FORMAT } from '../../../src/@generic/constants/packed-values-format.constant';
+import { SOLUTION_STEP_FORMAT } from '../../../src/@generic/constants/solution-step-format.constant';
 import { bytesToBase64url } from '../../../src/@generic/utils/bytes-to-base64url.util';
 import { GameStateBinaryCodec } from '../../../src/game-state-binary-codec/classes/game-state-binary-codec';
 import { givens as givensMask } from '../../fixtures';
 
 import type { SolutionStepInterface } from '../../../src/@generic/interfaces/solution-step.interface';
+
+const { reservedBits: CODEC_RESERVED_BITS, version: CODEC_VERSION, stepCountBits: STEP_COUNT_BITS } = GAME_STATE_V2_FORMAT;
+const { versionBits: CODEC_VERSION_BITS, maxMistakesBits: MAX_MISTAKES_BITS } = CODEC_HEADER;
+const { pairBits: VALUE_PAIR_BITS, tripletBits: VALUE_TRIPLET_BITS } = PACKED_VALUES_FORMAT;
+const { valueBits: VALUE_BITS } = SOLUTION_STEP_FORMAT;
 const emptyCellCount = 51;
 const invalidPackedTriplet = 1023;
 const invalidPackedPair = 127;

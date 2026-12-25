@@ -2,17 +2,10 @@ import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
 import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
-import {
-    CODEC_VERSION_BITS,
-    CODEC_VERSION_V3,
-    EVENT_COUNT_LIMIT,
-    HAS_TAG_STREAM_BITS,
-    IS_CHALLENGE_RUN_BITS,
-    MAX_MISTAKES_BITS,
-    MAX_MISTAKES_LIMIT,
-    PAYLOAD_KIND_BITS
-} from '../../@generic/constants/binary-codec.constant';
-import { GRID_CELL_COUNT } from '../../@generic/constants/grid.constant';
+import { CODEC_HEADER } from '../../@generic/constants/codec-header.constant';
+import { GAME_STATE_V3_FORMAT } from '../../@generic/constants/game-state-v3-format.constant';
+import { GRID_CELL_COUNT } from '../../@generic/constants/grid-cell-count.constant';
+import { TIMELINE_EVENTS_FORMAT } from '../../@generic/constants/timeline-events-format.constant';
 import { SharedPayloadKindEnum } from '../../@generic/enums/shared-payload-kind.enum';
 import {
     type AggregateTrailerInterface,
@@ -48,6 +41,8 @@ import {
 import type { DecodedGameStateInterface } from '../../@generic/interfaces/decoded-game-state.interface';
 import type { TimelineEventInterface } from '../../@generic/interfaces/timeline-event.interface';
 
+const EVENT_COUNT_LIMIT = 2 ** TIMELINE_EVENTS_FORMAT.countBits - 1;
+
 const payloadKindByCode: Record<number, SharedPayloadKindEnum> = {
     [SharedPayloadKindEnum.Puzzle]: SharedPayloadKindEnum.Puzzle,
     [SharedPayloadKindEnum.Handoff]: SharedPayloadKindEnum.Handoff,
@@ -82,15 +77,15 @@ export class GameStateBinaryCodecV3 {
     decode(payload: string): DecodedGameStateInterface {
         const input = new BitInputStream(base64urlToBytes(payload));
 
-        const version = input.read(CODEC_VERSION_BITS);
-        if (version !== CODEC_VERSION_V3) {
+        const version = input.read(CODEC_HEADER.versionBits);
+        if (version !== GAME_STATE_V3_FORMAT.version) {
             throw new Error('Unsupported game state version');
         }
 
         const kind = this.readPayloadKind(input);
-        const hasTagStream = input.read(HAS_TAG_STREAM_BITS) === 1;
-        const isChallengeRun = input.read(IS_CHALLENGE_RUN_BITS) === 1;
-        const maxMistakes = input.read(MAX_MISTAKES_BITS);
+        const hasTagStream = input.read(GAME_STATE_V3_FORMAT.hasTagStreamBits) === 1;
+        const isChallengeRun = input.read(GAME_STATE_V3_FORMAT.isChallengeRunBits) === 1;
+        const maxMistakes = input.read(CODEC_HEADER.maxMistakesBits);
         const field = readGivens(input);
         const timelineEvents = kind === SharedPayloadKindEnum.Puzzle ? [] : readTimelineEvents(input, field, hasTagStream);
         const elapsedTime = timelineEvents.reduce((total, event) => total + event.ts, 0);
@@ -107,11 +102,11 @@ export class GameStateBinaryCodecV3 {
     }
 
     private writeHeader(out: BitOutputStream, state: EncodableGameStateInterface, hasTagStream: boolean): void {
-        out.write(CODEC_VERSION_V3, CODEC_VERSION_BITS);
-        out.write(state.kind, PAYLOAD_KIND_BITS);
-        out.write(hasTagStream ? 1 : 0, HAS_TAG_STREAM_BITS);
-        out.write(state.isChallengeRun ? 1 : 0, IS_CHALLENGE_RUN_BITS);
-        out.write(clampToRange(state.maxMistakes, MAX_MISTAKES_LIMIT), MAX_MISTAKES_BITS);
+        out.write(GAME_STATE_V3_FORMAT.version, CODEC_HEADER.versionBits);
+        out.write(state.kind, GAME_STATE_V3_FORMAT.payloadKindBits);
+        out.write(hasTagStream ? 1 : 0, GAME_STATE_V3_FORMAT.hasTagStreamBits);
+        out.write(state.isChallengeRun ? 1 : 0, GAME_STATE_V3_FORMAT.isChallengeRunBits);
+        out.write(clampToRange(state.maxMistakes, CODEC_HEADER.maxMistakesLimit), CODEC_HEADER.maxMistakesBits);
     }
 
     private writePayloadBody(
@@ -166,7 +161,7 @@ export class GameStateBinaryCodecV3 {
     }
 
     private readPayloadKind(input: BitInputStream): SharedPayloadKindEnum {
-        const kind = payloadKindByCode[input.read(PAYLOAD_KIND_BITS)];
+        const kind = payloadKindByCode[input.read(GAME_STATE_V3_FORMAT.payloadKindBits)];
 
         if (!isDefined(kind)) {
             throw new Error('Unsupported shared payload kind');

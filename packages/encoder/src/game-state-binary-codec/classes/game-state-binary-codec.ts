@@ -1,16 +1,10 @@
 import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
-import {
-    CODEC_PREFIX,
-    CODEC_RESERVED_BITS,
-    CODEC_VERSION,
-    CODEC_VERSION_BITS,
-    MAX_MISTAKES_BITS,
-    MAX_MISTAKES_LIMIT,
-    STEP_COUNT_BITS
-} from '../../@generic/constants/binary-codec.constant';
-import { TIMESTAMP_BITS } from '../../@generic/constants/bit-encoding.constant';
-import { GRID_CELL_COUNT, GRID_EMPTY_CELL } from '../../@generic/constants/grid.constant';
+import { CODEC_HEADER } from '../../@generic/constants/codec-header.constant';
+import { GAME_STATE_V2_FORMAT } from '../../@generic/constants/game-state-v2-format.constant';
+import { GRID_CELL_COUNT } from '../../@generic/constants/grid-cell-count.constant';
+import { GRID_EMPTY_CELL } from '../../@generic/constants/grid-empty-cell.constant';
+import { SOLUTION_STEP_FORMAT } from '../../@generic/constants/solution-step-format.constant';
 import { base64urlToBytes } from '../../@generic/utils/base64url-to-bytes.util';
 import { bytesToBase64url } from '../../@generic/utils/bytes-to-base64url.util';
 import { clampToRange } from '../../@generic/utils/clamp-to-range.util';
@@ -27,7 +21,7 @@ import {
 import type { SolutionStepInterface } from '../../@generic/interfaces/solution-step.interface';
 
 export class GameStateBinaryCodec {
-    private readonly maxTimestamp = 2 ** TIMESTAMP_BITS - 1;
+    private readonly maxTimestamp = 2 ** SOLUTION_STEP_FORMAT.timestampBits - 1;
 
     encode(field: string, steps: SolutionStepInterface[], maxMistakes: number, isChallenge: boolean): string {
         if (field.length !== GRID_CELL_COUNT) {
@@ -37,10 +31,10 @@ export class GameStateBinaryCodec {
         const givens = this.removeStepsFromField(field, steps);
         const out = new BitOutputStream();
 
-        out.write(CODEC_VERSION, CODEC_VERSION_BITS);
+        out.write(GAME_STATE_V2_FORMAT.version, CODEC_HEADER.versionBits);
         out.write(isChallenge ? 1 : 0, 1);
-        out.write(0, CODEC_RESERVED_BITS);
-        out.write(clampToRange(maxMistakes, MAX_MISTAKES_LIMIT), MAX_MISTAKES_BITS);
+        out.write(0, GAME_STATE_V2_FORMAT.reservedBits);
+        out.write(clampToRange(maxMistakes, CODEC_HEADER.maxMistakesLimit), CODEC_HEADER.maxMistakesBits);
 
         writeGivens(out, givens);
 
@@ -48,21 +42,21 @@ export class GameStateBinaryCodec {
             this.writeSteps(out, givens, steps);
         }
 
-        return CODEC_PREFIX + bytesToBase64url(out.bytes());
+        return CODEC_HEADER.prefix + bytesToBase64url(out.bytes());
     }
 
     decode(payload: string): [string, SolutionStepInterface[], number, boolean, number] {
         const input = new BitInputStream(base64urlToBytes(payload));
 
-        const version = input.read(CODEC_VERSION_BITS);
-        if (version !== CODEC_VERSION) {
+        const version = input.read(CODEC_HEADER.versionBits);
+        if (version !== GAME_STATE_V2_FORMAT.version) {
             throw new Error('Unsupported game state version');
         }
 
         const isChallenge = input.read(1) === 1;
-        input.read(CODEC_RESERVED_BITS);
+        input.read(GAME_STATE_V2_FORMAT.reservedBits);
 
-        const maxMistakes = input.read(MAX_MISTAKES_BITS);
+        const maxMistakes = input.read(CODEC_HEADER.maxMistakesBits);
         const field = readGivens(input);
         const steps = isChallenge ? this.readSteps(input, field) : [];
         const elapsedTime = steps.reduce((total, step) => total + step.ts, 0);
@@ -86,7 +80,7 @@ export class GameStateBinaryCodec {
             throw new Error('Too many solution steps');
         }
 
-        out.write(steps.length, STEP_COUNT_BITS);
+        out.write(steps.length, GAME_STATE_V2_FORMAT.stepCountBits);
 
         writeCellPositions(
             out,
@@ -100,14 +94,14 @@ export class GameStateBinaryCodec {
         );
 
         for (const step of steps) {
-            out.write(clampToRange(step.ts, this.maxTimestamp), TIMESTAMP_BITS);
+            out.write(clampToRange(step.ts, this.maxTimestamp), SOLUTION_STEP_FORMAT.timestampBits);
         }
     }
 
     private readSteps(input: BitInputStream, field: string): SolutionStepInterface[] {
         const emptyCells = collectEmptyCells(field);
 
-        const count = input.read(STEP_COUNT_BITS);
+        const count = input.read(GAME_STATE_V2_FORMAT.stepCountBits);
         if (count > emptyCells.length) {
             throw new Error('Invalid solution step count');
         }
@@ -117,7 +111,7 @@ export class GameStateBinaryCodec {
 
         const timestamps: number[] = [];
         for (let stepIndex = 0; stepIndex < count; stepIndex += 1) {
-            timestamps.push(input.read(TIMESTAMP_BITS));
+            timestamps.push(input.read(SOLUTION_STEP_FORMAT.timestampBits));
         }
 
         return cellIndexes.map((cellIndex, stepIndex) => ({

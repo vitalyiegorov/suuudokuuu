@@ -4,8 +4,9 @@ import lzString from 'lz-string';
 import { isNotEmptyString } from '@rnw-community/shared';
 
 import { BYTE_BITS } from '../../@generic/constants/base64url.constant';
-import { CODEC_PREFIX, CODEC_VERSION_BITS, CODEC_VERSION_V3 } from '../../@generic/constants/binary-codec.constant';
-import { CELL_INDEX_BITS, TIMESTAMP_BITS, VALUE_BITS } from '../../@generic/constants/bit-encoding.constant';
+import { CODEC_HEADER } from '../../@generic/constants/codec-header.constant';
+import { GAME_STATE_V3_FORMAT } from '../../@generic/constants/game-state-v3-format.constant';
+import { SOLUTION_STEP_FORMAT } from '../../@generic/constants/solution-step-format.constant';
 import { SharedPayloadKindEnum } from '../../@generic/enums/shared-payload-kind.enum';
 import { TimelineEventKindEnum } from '../../@generic/enums/timeline-event-kind.enum';
 import { base64urlToBytes } from '../../@generic/utils/base64url-to-bytes.util';
@@ -31,12 +32,12 @@ export class GameStateSerializer {
     private readonly binaryCodecV3 = new GameStateBinaryCodecV3();
 
     encodeState(state: EncodableGameStateInterface): string {
-        return CODEC_PREFIX + this.binaryCodecV3.encode(state);
+        return CODEC_HEADER.prefix + this.binaryCodecV3.encode(state);
     }
 
     decodeState(gameStateString: string): DecodedGameStateInterface {
-        if (gameStateString.startsWith(CODEC_PREFIX)) {
-            const body = gameStateString.slice(CODEC_PREFIX.length);
+        if (gameStateString.startsWith(CODEC_HEADER.prefix)) {
+            const body = gameStateString.slice(CODEC_HEADER.prefix.length);
 
             if (this.isVersionThree(body)) {
                 return this.binaryCodecV3.decode(body);
@@ -53,8 +54,8 @@ export class GameStateSerializer {
     decode(
         gameStateString: string
     ): [field: string, steps: SolutionStepInterface[], maxMistakes: number, isChallenge: boolean, elapsedTime: number] {
-        if (gameStateString.startsWith(CODEC_PREFIX)) {
-            return this.binaryCodec.decode(gameStateString.slice(CODEC_PREFIX.length));
+        if (gameStateString.startsWith(CODEC_HEADER.prefix)) {
+            return this.binaryCodec.decode(gameStateString.slice(CODEC_HEADER.prefix.length));
         }
 
         const decompressed = lzString.decompressFromEncodedURIComponent(gameStateString);
@@ -82,7 +83,7 @@ export class GameStateSerializer {
     private isVersionThree(body: string): boolean {
         const [firstByte] = base64urlToBytes(body);
 
-        return Math.floor(firstByte / 2 ** (BYTE_BITS - CODEC_VERSION_BITS)) === CODEC_VERSION_V3;
+        return Math.floor(firstByte / 2 ** (BYTE_BITS - CODEC_HEADER.versionBits)) === GAME_STATE_V3_FORMAT.version;
     }
 
     private fromTuple(tuple: DecodedTupleType): DecodedGameStateInterface {
@@ -121,12 +122,12 @@ export class GameStateSerializer {
 
         const input = new BitInputStream(stringToUint8Array(packed));
         const steps: SolutionStepInterface[] = [];
-        const bitsPerStep = CELL_INDEX_BITS + VALUE_BITS + TIMESTAMP_BITS;
+        const bitsPerStep = SOLUTION_STEP_FORMAT.cellIndexBits + SOLUTION_STEP_FORMAT.valueBits + SOLUTION_STEP_FORMAT.timestampBits;
 
         while (input.position + bitsPerStep <= input.length) {
-            const cellIndex = input.read(CELL_INDEX_BITS);
-            const value = input.read(VALUE_BITS);
-            const ts = input.read(TIMESTAMP_BITS);
+            const cellIndex = input.read(SOLUTION_STEP_FORMAT.cellIndexBits);
+            const value = input.read(SOLUTION_STEP_FORMAT.valueBits);
+            const ts = input.read(SOLUTION_STEP_FORMAT.timestampBits);
 
             if (isValidCellIndex(cellIndex) && isValidCellValue(value)) {
                 steps.push({ cellIndex, value, ts });

@@ -1,8 +1,9 @@
+import { GRID_CELL_COUNT } from '../../../src/@generic/constants/grid-cell-count.constant';
+import { GRID_EMPTY_CELL } from '../../../src/@generic/constants/grid-empty-cell.constant';
 import { givens as givensMask, solvedBoard } from '../../fixtures';
 /* oxlint-disable no-magic-numbers */
 import { describe, expect, it } from 'bun:test';
 
-import { GRID_CELL_COUNT, GRID_EMPTY_CELL } from '../../../src/@generic/constants/grid.constant';
 import { GameStateBinaryCodec } from '../../../src/game-state-binary-codec/classes/game-state-binary-codec';
 
 import type { SolutionStepInterface } from '../../../src/@generic/interfaces/solution-step.interface';

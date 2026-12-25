@@ -1,18 +1,21 @@
 import { describe, expect, it } from 'bun:test';
 
+import { METADATA_TRAILER_FORMAT } from '../../../src/@generic/constants/metadata-trailer-format.constant';
+
 /* oxlint-disable no-magic-numbers */
 import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
-import {
-    DIFFICULTY_CODE_BITS,
-    DIFFICULTY_CODE_MAX,
-    METADATA_TRAILER_VERSION_BITS,
-    METADATA_TRAILER_VERSION_V1,
-    METADATA_TRAILER_VERSION_V2,
-    RATING_VALUE_BITS,
-    RATING_VALUE_MAX
-} from '../../../src/@generic/constants/binary-codec.constant';
 import { emptyMetadataTrailer, readMetadataTrailer, writeMetadataTrailer } from '../../../src/@generic/utils/metadata-trailer-codec.util';
+
+const {
+    difficultyCodeBits: DIFFICULTY_CODE_BITS,
+    difficultyCodeMax: DIFFICULTY_CODE_MAX,
+    versionBits: METADATA_TRAILER_VERSION_BITS,
+    versionV1: METADATA_TRAILER_VERSION_V1,
+    versionV2: METADATA_TRAILER_VERSION_V2,
+    ratingValueBits: RATING_VALUE_BITS,
+    ratingValueMax: RATING_VALUE_MAX
+} = METADATA_TRAILER_FORMAT;
 
 const UNKNOWN_TRAILER_VERSION = METADATA_TRAILER_VERSION_V2 + 1;
 const OUT_OF_RANGE_DIFFICULTY_CODE = DIFFICULTY_CODE_MAX + 1;

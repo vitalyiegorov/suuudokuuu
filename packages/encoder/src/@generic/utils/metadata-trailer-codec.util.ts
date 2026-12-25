@@ -1,58 +1,48 @@
 import { isNumber } from '@rnw-community/shared';
 
-import {
-    DIFFICULTY_CODE_BITS,
-    DIFFICULTY_CODE_MAX,
-    DIFFICULTY_CODE_UNKNOWN,
-    METADATA_TRAILER_V1_BITS,
-    METADATA_TRAILER_V2_BITS,
-    METADATA_TRAILER_VERSION_BITS,
-    METADATA_TRAILER_VERSION_V1,
-    METADATA_TRAILER_VERSION_V2,
-    RATING_CEILING_FLAG_BITS,
-    RATING_VALUE_BITS,
-    RATING_VALUE_MAX
-} from '../constants/binary-codec.constant';
+import { METADATA_TRAILER_FORMAT } from '../constants/metadata-trailer-format.constant';
 
 import { clampToRange } from './clamp-to-range.util';
 
 import type { DecodedGameStateInterface } from '../interfaces/decoded-game-state.interface';
 import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
+const DIFFICULTY_CODE_UNKNOWN = 2 ** METADATA_TRAILER_FORMAT.difficultyCodeBits - 1;
+
 export type MetadataTrailerInterface = Pick<DecodedGameStateInterface, 'rating' | 'isRatingCeiling' | 'difficulty'>;
 
 export const emptyMetadataTrailer: MetadataTrailerInterface = { rating: 0, isRatingCeiling: false, difficulty: null };
 
 const isValidDifficultyCode = (code: number | null): code is number =>
-    isNumber(code) && Number.isInteger(code) && code >= 0 && code <= DIFFICULTY_CODE_MAX;
+    isNumber(code) && Number.isInteger(code) && code >= 0 && code <= METADATA_TRAILER_FORMAT.difficultyCodeMax;
 
 const readDifficultyCode = (input: BitInputStream): number | null => {
-    const code = input.read(DIFFICULTY_CODE_BITS);
+    const code = input.read(METADATA_TRAILER_FORMAT.difficultyCodeBits);
 
     return isValidDifficultyCode(code) ? code : null;
 };
 
 export const writeMetadataTrailer = (out: BitOutputStream, rating: number, isRatingCeiling: boolean, difficulty: number | null): void => {
-    const safeRating = clampToRange(rating, RATING_VALUE_MAX);
+    const safeRating = clampToRange(rating, METADATA_TRAILER_FORMAT.ratingValueMax);
     const safeDifficulty = isValidDifficultyCode(difficulty) ? difficulty : DIFFICULTY_CODE_UNKNOWN;
 
-    out.write(METADATA_TRAILER_VERSION_V2, METADATA_TRAILER_VERSION_BITS);
-    out.write(safeRating, RATING_VALUE_BITS);
-    out.write(isRatingCeiling ? 1 : 0, RATING_CEILING_FLAG_BITS);
-    out.write(safeDifficulty, DIFFICULTY_CODE_BITS);
+    out.write(METADATA_TRAILER_FORMAT.versionV2, METADATA_TRAILER_FORMAT.versionBits);
+    out.write(safeRating, METADATA_TRAILER_FORMAT.ratingValueBits);
+    out.write(isRatingCeiling ? 1 : 0, METADATA_TRAILER_FORMAT.ratingCeilingFlagBits);
+    out.write(safeDifficulty, METADATA_TRAILER_FORMAT.difficultyCodeBits);
 };
 
 export const readMetadataTrailer = (input: BitInputStream): MetadataTrailerInterface => {
     const positionBeforeTrailer = input.position;
     const availableBits = input.length - positionBeforeTrailer;
 
-    if (availableBits < METADATA_TRAILER_VERSION_BITS) {
+    if (availableBits < METADATA_TRAILER_FORMAT.versionBits) {
         return emptyMetadataTrailer;
     }
 
-    const version = input.read(METADATA_TRAILER_VERSION_BITS);
-    const isLegacyDifficultyTrailer = version === METADATA_TRAILER_VERSION_V1 && availableBits >= METADATA_TRAILER_V1_BITS;
-    const isCombinedTrailer = version === METADATA_TRAILER_VERSION_V2 && availableBits >= METADATA_TRAILER_V2_BITS;
+    const version = input.read(METADATA_TRAILER_FORMAT.versionBits);
+    const isLegacyDifficultyTrailer = version === METADATA_TRAILER_FORMAT.versionV1 && availableBits >= METADATA_TRAILER_FORMAT.v1Bits;
+    const isCombinedTrailer = version === METADATA_TRAILER_FORMAT.versionV2 && availableBits >= METADATA_TRAILER_FORMAT.v2Bits;
 
     if (isLegacyDifficultyTrailer) {
         return { ...emptyMetadataTrailer, difficulty: readDifficultyCode(input) };
@@ -60,8 +50,8 @@ export const readMetadataTrailer = (input: BitInputStream): MetadataTrailerInter
 
     if (isCombinedTrailer) {
         return {
-            rating: input.read(RATING_VALUE_BITS),
-            isRatingCeiling: input.read(RATING_CEILING_FLAG_BITS) === 1,
+            rating: input.read(METADATA_TRAILER_FORMAT.ratingValueBits),
+            isRatingCeiling: input.read(METADATA_TRAILER_FORMAT.ratingCeilingFlagBits) === 1,
             difficulty: readDifficultyCode(input)
         };
     }

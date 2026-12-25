@@ -1,3 +1,10 @@
+import { AGGREGATE_TRAILER_FORMAT } from '../../../src/@generic/constants/aggregate-trailer-format.constant';
+import { CODEC_HEADER } from '../../../src/@generic/constants/codec-header.constant';
+import { GAME_STATE_V3_FORMAT } from '../../../src/@generic/constants/game-state-v3-format.constant';
+import { GRID_CELL_COUNT } from '../../../src/@generic/constants/grid-cell-count.constant';
+import { GRID_EMPTY_CELL } from '../../../src/@generic/constants/grid-empty-cell.constant';
+import { METADATA_TRAILER_FORMAT } from '../../../src/@generic/constants/metadata-trailer-format.constant';
+import { TIMELINE_EVENTS_FORMAT } from '../../../src/@generic/constants/timeline-events-format.constant';
 import { givens } from '../../fixtures';
 /* oxlint-disable no-magic-numbers */
 import { describe, expect, it } from 'bun:test';
@@ -7,24 +14,6 @@ import { BitOutputStream } from '@thi.ng/bitstream';
 import { emptyFn } from '@rnw-community/shared';
 
 import { BYTE_BITS } from '../../../src/@generic/constants/base64url.constant';
-import {
-    AGGREGATE_TRAILER_MIN_BITS,
-    CODEC_VERSION_BITS,
-    CODEC_VERSION_V3,
-    DIFFICULTY_CODE_BITS,
-    DIFFICULTY_CODE_MAX,
-    EVENT_COUNT_BITS,
-    HAS_TAG_STREAM_BITS,
-    IS_CHALLENGE_RUN_BITS,
-    MAX_MISTAKES_BITS,
-    METADATA_TRAILER_V1_BITS,
-    METADATA_TRAILER_V2_BITS,
-    METADATA_TRAILER_VERSION_BITS,
-    METADATA_TRAILER_VERSION_V1,
-    PAYLOAD_KIND_BITS,
-    RATING_VALUE_MAX
-} from '../../../src/@generic/constants/binary-codec.constant';
-import { GRID_CELL_COUNT, GRID_EMPTY_CELL } from '../../../src/@generic/constants/grid.constant';
 import { SharedPayloadKindEnum } from '../../../src/@generic/enums/shared-payload-kind.enum';
 import { TimelineEventKindEnum } from '../../../src/@generic/enums/timeline-event-kind.enum';
 import { bytesToBase64url } from '../../../src/@generic/utils/bytes-to-base64url.util';
@@ -37,6 +26,25 @@ import {
 } from '../../../src/game-state-binary-codec/classes/game-state-binary-codec-v3';
 
 import type { TimelineEventInterface } from '../../../src/@generic/interfaces/timeline-event.interface';
+
+const { minBits: AGGREGATE_TRAILER_MIN_BITS } = AGGREGATE_TRAILER_FORMAT;
+const { versionBits: CODEC_VERSION_BITS, maxMistakesBits: MAX_MISTAKES_BITS } = CODEC_HEADER;
+const {
+    version: CODEC_VERSION_V3,
+    hasTagStreamBits: HAS_TAG_STREAM_BITS,
+    isChallengeRunBits: IS_CHALLENGE_RUN_BITS,
+    payloadKindBits: PAYLOAD_KIND_BITS
+} = GAME_STATE_V3_FORMAT;
+const {
+    difficultyCodeBits: DIFFICULTY_CODE_BITS,
+    difficultyCodeMax: DIFFICULTY_CODE_MAX,
+    v1Bits: METADATA_TRAILER_V1_BITS,
+    v2Bits: METADATA_TRAILER_V2_BITS,
+    versionBits: METADATA_TRAILER_VERSION_BITS,
+    versionV1: METADATA_TRAILER_VERSION_V1,
+    ratingValueMax: RATING_VALUE_MAX
+} = METADATA_TRAILER_FORMAT;
+const { countBits: EVENT_COUNT_BITS } = TIMELINE_EVENTS_FORMAT;
 
 const buildMarkerEvents = (count: number): TimelineEventInterface[] =>
     Array.from({ length: count }, () => ({ kind: TimelineEventKindEnum.AutoCandidates, ts: 3 }));

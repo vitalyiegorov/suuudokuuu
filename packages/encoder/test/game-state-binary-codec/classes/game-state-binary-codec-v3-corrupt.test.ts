@@ -1,28 +1,33 @@
 import { describe, expect, it } from 'bun:test';
 
+import { CODEC_HEADER } from '../../../src/@generic/constants/codec-header.constant';
+import { GAME_STATE_V3_FORMAT } from '../../../src/@generic/constants/game-state-v3-format.constant';
+import { GRID_CELL_COUNT } from '../../../src/@generic/constants/grid-cell-count.constant';
+import { METADATA_TRAILER_FORMAT } from '../../../src/@generic/constants/metadata-trailer-format.constant';
+import { TIMELINE_EVENTS_FORMAT } from '../../../src/@generic/constants/timeline-events-format.constant';
+
 /* oxlint-disable no-magic-numbers */
 import { BitOutputStream } from '@thi.ng/bitstream';
 
-import {
-    CODEC_VERSION_BITS,
-    CODEC_VERSION_V3,
-    DIFFICULTY_CODE_BITS,
-    EVENT_COUNT_BITS,
-    HAS_TAG_STREAM_BITS,
-    IS_CHALLENGE_RUN_BITS,
-    MAX_MISTAKES_BITS,
-    METADATA_TRAILER_VERSION_BITS,
-    METADATA_TRAILER_VERSION_V2,
-    PAYLOAD_KIND_BITS,
-    RATING_CEILING_FLAG_BITS,
-    RATING_VALUE_BITS,
-    TAG_CELL_FLAG_BITS,
-    TAG_SUBCODE_BITS
-} from '../../../src/@generic/constants/binary-codec.constant';
-import { GRID_CELL_COUNT } from '../../../src/@generic/constants/grid.constant';
 import { SharedPayloadKindEnum } from '../../../src/@generic/enums/shared-payload-kind.enum';
 import { bytesToBase64url } from '../../../src/@generic/utils/bytes-to-base64url.util';
 import { GameStateBinaryCodecV3 } from '../../../src/game-state-binary-codec/classes/game-state-binary-codec-v3';
+
+const { versionBits: CODEC_VERSION_BITS, maxMistakesBits: MAX_MISTAKES_BITS } = CODEC_HEADER;
+const {
+    version: CODEC_VERSION_V3,
+    hasTagStreamBits: HAS_TAG_STREAM_BITS,
+    isChallengeRunBits: IS_CHALLENGE_RUN_BITS,
+    payloadKindBits: PAYLOAD_KIND_BITS
+} = GAME_STATE_V3_FORMAT;
+const {
+    difficultyCodeBits: DIFFICULTY_CODE_BITS,
+    versionBits: METADATA_TRAILER_VERSION_BITS,
+    versionV2: METADATA_TRAILER_VERSION_V2,
+    ratingCeilingFlagBits: RATING_CEILING_FLAG_BITS,
+    ratingValueBits: RATING_VALUE_BITS
+} = METADATA_TRAILER_FORMAT;
+const { countBits: EVENT_COUNT_BITS, tagCellFlagBits: TAG_CELL_FLAG_BITS, tagSubcodeBits: TAG_SUBCODE_BITS } = TIMELINE_EVENTS_FORMAT;
 
 const unsupportedPayloadKind = 3;
 const unsupportedEventSubcode = 15;
