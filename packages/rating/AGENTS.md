@@ -145,17 +145,17 @@ SE prices chains by the length of the _shortest_ chain that proves the deduction
 rating = min(base + 0.1 x (number of thresholds below the chain length), 7.6)
 ```
 
-The thresholds are SE's own ladder, `[4, 6, 8, 12, 16, 24, 32, 48, 64, 96]`, grown from 4 by alternating factors of 3/2 and 4/3: a chain of at most 4 cells adds nothing, 5–6 cells add 0.1, 7–8 add 0.2, 9–12 add 0.3, and so on. The ladder is exactly long enough to carry the cheapest chain base to the band top, so it is derived from `SE_CHAIN_RATING_MINIMUM`, `SE_CHAIN_RATING_MAXIMUM`, and the increment rather than written out.
+The thresholds are SE's own ladder, `[4, 6, 8, 12, 16, 24, 32, 48, 64, 96]`, grown from 4 by alternating factors of 3/2 and 4/3: a chain of at most 4 cells adds nothing, 5–6 cells add 0.1, 7–8 add 0.2, 9–12 add 0.3, and so on. The ladder is exactly long enough to carry the cheapest chain base to the band top, so it is derived from `SE_CHAIN_RATING_MINIMUM`, `SE_BAND_MAXIMUM.chain`, and the increment rather than written out.
 
 Bases are 6.6 for an X-Chain (SE's forcing X-Chain, and the band minimum) and 7.0 for an XY-Chain (SE's forcing Y-Chain). A chain cannot hold more cells than the board has, so in practice an X-Chain tops out at 7.5 and an XY-Chain reaches the 7.6 clamp from about 25 cells.
 
-`SE_CHAIN_RATING_MAXIMUM` is 7.6 and clamps the shortest-path chain band.
+`SE_BAND_MAXIMUM.chain` is 7.6 and clamps the shortest-path chain band.
 
 AIC keeps a flat 7.2. It is the one chain detector that does not minimise its length, so pricing it by length would be a fiction; sitting above both chain bases and below the band top keeps it last among the shortest-path chains in the cheapest-first order and keeps an exact AIC rating distinguishable from a ceiling result.
 
 ### Forcing chain pricing
 
-The three forcing chains are length-priced from the same ladder, off their own bases and against their own clamp, `SE_FORCING_CHAIN_RATING_MAXIMUM` at 8.5. `seLengthPricedBandMaximums` is what makes a technique length-priced at all: a technique absent from that map is priced flat, whatever length its step reports.
+The three forcing chains are length-priced from the same ladder, off their own bases and against their own clamp, `SE_BAND_MAXIMUM.forcingChain` at 8.5. `seLengthPricedBandMaximums` is what makes a technique length-priced at all: a technique absent from that map is priced flat, whatever length its step reports.
 
 A Nishio forcing chain is SE's contradiction form and takes the band minimum of 7.5. A cell forcing chain and a region forcing chain are both SE's "Multiple Forcing Chains" and share its 8.0 base; they are separate enum members because they are separate arguments and get separate labels, not because SE prices them apart. The ladder is exactly ten increments wide, so 7.5 reaches 8.5 at the top of the ladder and 8.0 clamps from a 24-cell argument up.
 
