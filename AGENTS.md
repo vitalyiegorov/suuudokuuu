@@ -163,7 +163,7 @@ Prefer `@rnw-community/shared` guards before writing manual primitive checks:
 - `isNotEmptyString(value)` for non-empty strings.
 - `isPositiveNumber(value)` for positive numbers.
 
-Use `.filter(isDefined)` only when the mapped array can actually contain nullish values. Use Effect Schema for external data, persisted JSON, deep links, and API boundaries. Zod is a lint error outside the eight files listed in `.oxlintrc.json`, which keep it until #939; never add one.
+Use `.filter(isDefined)` only when the mapped array can actually contain nullish values. Use Effect Schema for external data, persisted JSON, deep links, and API boundaries. Zod is a lint error.
 
 ## React And i18n
 

@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { z } from 'zod';
+import * as Schema from 'effect/Schema';
 
 import { getErrorMessage } from '@rnw-community/shared';
 
@@ -14,13 +14,20 @@ const jsonIndentation = 4;
 const localAppVersionSource = 'local';
 const developmentBuildNumberPattern = /^[1-9]\d{0,3}\.[1-9]\d?$/u;
 
-const easConfigurationSchema = z
-    .object({ cli: z.object({ version: z.string(), appVersionSource: z.string() }).catchall(z.unknown()) })
-    .catchall(z.unknown());
+const otherFields = [Schema.Record(Schema.String, Schema.Unknown)] as const;
 
-const expoConfigurationSchema = z
-    .object({ ios: z.optional(z.object({ buildNumber: z.optional(z.string()) }).catchall(z.unknown())) })
-    .catchall(z.unknown());
+const easConfigurationSchema = Schema.fromJsonString(
+    Schema.StructWithRest(
+        Schema.Struct({
+            cli: Schema.StructWithRest(Schema.Struct({ version: Schema.String, appVersionSource: Schema.String }), otherFields)
+        }),
+        otherFields
+    )
+);
+
+const expoConfigurationSchema = Schema.fromJsonString(
+    Schema.Struct({ ios: Schema.optionalKey(Schema.Struct({ buildNumber: Schema.optionalKey(Schema.String) })) })
+);
 
 const readDevelopmentBuildNumber = (): string => {
     const buildNumber = process.env['DEVELOPMENT_BUILD_NUMBER'];
@@ -32,17 +39,13 @@ const readDevelopmentBuildNumber = (): string => {
     return buildNumber;
 };
 
-const readEasConfiguration = () => {
-    const easConfigurationContents: unknown = JSON.parse(readFileSync(easConfigurationFile, 'utf8'));
-
-    return easConfigurationSchema.parse(easConfigurationContents);
-};
+const readEasConfiguration = () => Schema.decodeSync(easConfigurationSchema)(readFileSync(easConfigurationFile, 'utf8'));
 
 const setLocalAppVersionSource = (): void => {
     const easConfiguration = readEasConfiguration();
+    const localEasConfiguration = { ...easConfiguration, cli: { ...easConfiguration.cli, appVersionSource: localAppVersionSource } };
 
-    easConfiguration.cli.appVersionSource = localAppVersionSource;
-    writeFileSync(easConfigurationFile, `${JSON.stringify(easConfiguration, null, jsonIndentation)}\n`);
+    writeFileSync(easConfigurationFile, `${JSON.stringify(localEasConfiguration, null, jsonIndentation)}\n`);
 };
 
 const readResolvedExpoConfiguration = () => {
@@ -57,9 +60,7 @@ const readResolvedExpoConfiguration = () => {
         throw new Error(`"expo config --type public --json" printed no JSON document:\n${output}`);
     }
 
-    const expoConfigurationContents: unknown = JSON.parse(output.slice(documentStartIndex, documentEndIndex + 1));
-
-    return expoConfigurationSchema.parse(expoConfigurationContents);
+    return Schema.decodeSync(expoConfigurationSchema)(output.slice(documentStartIndex, documentEndIndex + 1));
 };
 
 function main(): void {

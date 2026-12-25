@@ -10,26 +10,31 @@ import {
     getDailyPuzzleSeed
 } from '@suuudokuuu/puzzle-forge';
 import { GRID_CELL_COUNT } from '@suuudokuuu/solver-core';
-import { z } from 'zod';
+import * as Effect from 'effect/Effect';
+import * as Schema from 'effect/Schema';
 
 import { isDefined } from '@rnw-community/shared';
 
 import { BOARD_URI, READ_ONLY_ANNOTATIONS } from '../constants/protocol.constant.js';
-import { puzzleInput } from '../constants/tool-input.constant.js';
+import { playUrlOutput, puzzleInput } from '../constants/tool-input.constant.js';
 import { sharedPuzzleUrl } from '../utils/shared-puzzle-url.util.js';
 import { toolError } from '../utils/tool-error.util.js';
+import { toolSchema } from '../utils/tool-schema.util.js';
 import { toolText } from '../utils/tool-text.util.js';
 
 import type { McpServer } from '@modelcontextprotocol/server';
 import type { SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';
 
-const difficultySchema = z.enum(DifficultyEnum);
-const puzzleOutputSchema = z.object({
+const datePattern =
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|02-(?:0[1-9]|1\d|2[0-8])))$/u;
+const difficultySchema = Schema.Literals(Object.values(DifficultyEnum));
+const puzzleOutput = Schema.Struct({
     difficulty: difficultySchema,
-    puzzle: z.string(),
-    rating: z.number(),
-    playUrl: z.url()
+    puzzle: Schema.String,
+    rating: Schema.Finite,
+    playUrl: playUrlOutput
 });
+const puzzleOutputSchema = toolSchema(puzzleOutput);
 
 const boardToolConfig = (invoking: string) => ({
     annotations: READ_ONLY_ANNOTATIONS,
@@ -97,7 +102,13 @@ export const registerPuzzleTools = (server: McpServer): void => {
             ...boardToolConfig('Preparing a Sudoku'),
             title: 'New Sudoku',
             description: 'Generates a playable Sudoku puzzle at the selected difficulty and opens it on the interactive board.',
-            inputSchema: z.object({ difficulty: difficultySchema.default(DifficultyEnum.Medium) }),
+            inputSchema: toolSchema(
+                Schema.Struct({
+                    difficulty: difficultySchema
+                        .annotate({ default: DifficultyEnum.Medium })
+                        .pipe(Schema.withDecodingDefaultKey(Effect.succeed(DifficultyEnum.Medium)))
+                })
+            ),
             outputSchema: puzzleOutputSchema
         },
         ({ difficulty }) => buildPuzzleResult(forgeSerializablePuzzle(difficulty), difficulty)
@@ -110,8 +121,12 @@ export const registerPuzzleTools = (server: McpServer): void => {
             ...boardToolConfig('Fetching the daily Sudoku'),
             title: 'Daily Sudoku',
             description: 'Opens the Suuudokuuu daily puzzle for the current UTC date on the interactive board.',
-            inputSchema: z.object({}),
-            outputSchema: puzzleOutputSchema.extend({ date: z.iso.date() })
+            outputSchema: toolSchema(
+                Schema.Struct({
+                    ...puzzleOutput.fields,
+                    date: Schema.String.annotate({ format: 'date' }).check(Schema.isPattern(datePattern))
+                })
+            )
         },
         () => {
             const date = getDailyDateString(Date.now());
@@ -129,7 +144,7 @@ export const registerPuzzleTools = (server: McpServer): void => {
             title: 'Play Sudoku',
             description:
                 'Opens a specific Sudoku on the interactive board, such as a grid the user pasted or a puzzle they followed from a Suuudokuuu link. The grid must have exactly one solution.',
-            inputSchema: z.object({ puzzle: puzzleInput, difficulty: difficultySchema.optional() }),
+            inputSchema: toolSchema(Schema.Struct({ puzzle: puzzleInput, difficulty: Schema.optionalKey(difficultySchema) })),
             outputSchema: puzzleOutputSchema
         },
         ({ puzzle, difficulty }) => playPuzzle(puzzle, difficulty)

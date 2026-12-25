@@ -1,0 +1,633 @@
+{
+    "tools": [
+        {
+            "name": "new_sudoku",
+            "title": "New Sudoku",
+            "description": "Generates a playable Sudoku puzzle at the selected difficulty and opens it on the interactive board.",
+            "inputSchema": {
+                "type": "object",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                    "difficulty": {
+                        "type": "string",
+                        "enum": ["Newbie", "Easy", "Medium", "Hard", "Nightmare", "Hell", "Infinity"],
+                        "default": "Medium"
+                    }
+                }
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false,
+                "destructiveHint": false
+            },
+            "_meta": {
+                "ui": {
+                    "resourceUri": "ui://suuudokuuu/board.html"
+                },
+                "openai/toolInvocation/invoking": "Preparing a Sudoku",
+                "openai/toolInvocation/invoked": "Sudoku board ready",
+                "ui/resourceUri": "ui://suuudokuuu/board.html"
+            },
+            "outputSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                    "difficulty": {
+                        "type": "string",
+                        "enum": ["Newbie", "Easy", "Medium", "Hard", "Nightmare", "Hell", "Infinity"]
+                    },
+                    "puzzle": {
+                        "type": "string"
+                    },
+                    "rating": {
+                        "type": "number"
+                    },
+                    "playUrl": {
+                        "type": "string",
+                        "format": "uri"
+                    }
+                },
+                "required": ["difficulty", "puzzle", "rating", "playUrl"],
+                "additionalProperties": false
+            }
+        },
+        {
+            "name": "daily_sudoku",
+            "title": "Daily Sudoku",
+            "description": "Opens the Suuudokuuu daily puzzle for the current UTC date on the interactive board.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {}
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false,
+                "destructiveHint": false
+            },
+            "_meta": {
+                "ui": {
+                    "resourceUri": "ui://suuudokuuu/board.html"
+                },
+                "openai/toolInvocation/invoking": "Fetching the daily Sudoku",
+                "openai/toolInvocation/invoked": "Sudoku board ready",
+                "ui/resourceUri": "ui://suuudokuuu/board.html"
+            },
+            "outputSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                    "difficulty": {
+                        "type": "string",
+                        "enum": ["Newbie", "Easy", "Medium", "Hard", "Nightmare", "Hell", "Infinity"]
+                    },
+                    "puzzle": {
+                        "type": "string"
+                    },
+                    "rating": {
+                        "type": "number"
+                    },
+                    "playUrl": {
+                        "type": "string",
+                        "format": "uri"
+                    },
+                    "date": {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|02-(?:0[1-9]|1\\d|2[0-8])))$"
+                    }
+                },
+                "required": ["difficulty", "puzzle", "rating", "playUrl", "date"],
+                "additionalProperties": false
+            }
+        },
+        {
+            "name": "play_sudoku",
+            "title": "Play Sudoku",
+            "description": "Opens a specific Sudoku on the interactive board, such as a grid the user pasted or a puzzle they followed from a Suuudokuuu link. The grid must have exactly one solution.",
+            "inputSchema": {
+                "type": "object",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                    "puzzle": {
+                        "type": "string",
+                        "maxLength": 2000,
+                        "description": "Sudoku grid with digits for clues and zeros or dots for blanks."
+                    },
+                    "difficulty": {
+                        "type": "string",
+                        "enum": ["Newbie", "Easy", "Medium", "Hard", "Nightmare", "Hell", "Infinity"]
+                    }
+                },
+                "required": ["puzzle"]
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false,
+                "destructiveHint": false
+            },
+            "_meta": {
+                "ui": {
+                    "resourceUri": "ui://suuudokuuu/board.html"
+                },
+                "openai/toolInvocation/invoking": "Opening your Sudoku",
+                "openai/toolInvocation/invoked": "Sudoku board ready",
+                "ui/resourceUri": "ui://suuudokuuu/board.html"
+            },
+            "outputSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                    "difficulty": {
+                        "type": "string",
+                        "enum": ["Newbie", "Easy", "Medium", "Hard", "Nightmare", "Hell", "Infinity"]
+                    },
+                    "puzzle": {
+                        "type": "string"
+                    },
+                    "rating": {
+                        "type": "number"
+                    },
+                    "playUrl": {
+                        "type": "string",
+                        "format": "uri"
+                    }
+                },
+                "required": ["difficulty", "puzzle", "rating", "playUrl"],
+                "additionalProperties": false
+            }
+        },
+        {
+            "name": "solve_sudoku",
+            "title": "Solve Sudoku",
+            "description": "Checks a pasted Sudoku grid for validity and uniqueness, and returns the solution and SE rating for a unique grid.",
+            "inputSchema": {
+                "type": "object",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                    "puzzle": {
+                        "type": "string",
+                        "maxLength": 2000,
+                        "description": "Sudoku grid with digits for clues and zeros or dots for blanks."
+                    }
+                },
+                "required": ["puzzle"]
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false,
+                "destructiveHint": false
+            },
+            "outputSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                    "isValid": {
+                        "type": "boolean"
+                    },
+                    "hasUniqueSolution": {
+                        "type": "boolean"
+                    },
+                    "solution": {
+                        "type": "string"
+                    },
+                    "rating": {
+                        "type": "number"
+                    },
+                    "playUrl": {
+                        "type": "string",
+                        "format": "uri"
+                    }
+                },
+                "required": ["isValid", "hasUniqueSolution"],
+                "additionalProperties": false
+            }
+        },
+        {
+            "name": "next_hint",
+            "title": "Next Sudoku Hint",
+            "description": "Explains the next logical placement on a Sudoku grid, including candidate eliminations along the way.",
+            "inputSchema": {
+                "type": "object",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                    "puzzle": {
+                        "type": "string",
+                        "maxLength": 2000,
+                        "description": "Sudoku grid with digits for clues and zeros or dots for blanks."
+                    },
+                    "progress": {
+                        "type": "string",
+                        "maxLength": 2000,
+                        "description": "The player's current 81-cell grid from the Suuudokuuu board, including the original clues. The board shares it with you after the player's moves; pass the latest one so the hint fits their game."
+                    }
+                },
+                "required": ["puzzle"]
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false,
+                "destructiveHint": false
+            },
+            "outputSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                    "technique": {
+                        "type": "string"
+                    },
+                    "targets": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "cell": {
+                                    "type": "string"
+                                },
+                                "digit": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                }
+                            },
+                            "required": ["cell", "digit"],
+                            "additionalProperties": false
+                        }
+                    },
+                    "steps": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "technique": {
+                                    "type": "string"
+                                },
+                                "kind": {
+                                    "type": "string",
+                                    "enum": ["elimination", "placement"]
+                                },
+                                "targets": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "cell": {
+                                                "type": "string"
+                                            },
+                                            "digit": {
+                                                "type": "integer",
+                                                "minimum": -9007199254740991,
+                                                "maximum": 9007199254740991
+                                            }
+                                        },
+                                        "required": ["cell", "digit"],
+                                        "additionalProperties": false
+                                    }
+                                }
+                            },
+                            "required": ["technique", "kind", "targets"],
+                            "additionalProperties": false
+                        }
+                    },
+                    "explanation": {
+                        "type": "string"
+                    }
+                },
+                "required": ["steps", "explanation"],
+                "additionalProperties": false
+            }
+        }
+    ],
+    "calls": [
+        {
+            "name": "solve_sudoku",
+            "arguments": {
+                "puzzle": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79"
+            },
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "This grid has one solution and an SE rating of 1.5."
+                    }
+                ],
+                "structuredContent": {
+                    "isValid": true,
+                    "hasUniqueSolution": true,
+                    "solution": "534678912672195348198342567859761423426853791713924856961537284287419635345286179",
+                    "rating": 1.5,
+                    "playUrl": "https://www.suuudokuuu.com/shared/_MAPIThhRGUxFDDkJq4zrJuyYhUEGSYmTqQ9w"
+                }
+            }
+        },
+        {
+            "name": "solve_sudoku",
+            "arguments": {
+                "puzzle": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+                "unknown": 1
+            },
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "This grid has one solution and an SE rating of 1.5."
+                    }
+                ],
+                "structuredContent": {
+                    "isValid": true,
+                    "hasUniqueSolution": true,
+                    "solution": "534678912672195348198342567859761423426853791713924856961537284287419635345286179",
+                    "rating": 1.5,
+                    "playUrl": "https://www.suuudokuuu.com/shared/_MAPIThhRGUxFDDkJq4zrJuyYhUEGSYmTqQ9w"
+                }
+            }
+        },
+        {
+            "name": "solve_sudoku",
+            "arguments": {
+                "puzzle": "................................................................................."
+            },
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "This grid has multiple solutions. Add more clues to identify a unique solution."
+                    }
+                ],
+                "structuredContent": {
+                    "isValid": true,
+                    "hasUniqueSolution": false
+                }
+            }
+        },
+        {
+            "name": "solve_sudoku",
+            "arguments": {
+                "puzzle": "55..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79"
+            },
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "This grid has no solution. Check the clues for duplicates or contradictions."
+                    }
+                ],
+                "structuredContent": {
+                    "isValid": false,
+                    "hasUniqueSolution": false
+                }
+            }
+        },
+        {
+            "name": "solve_sudoku",
+            "arguments": {
+                "puzzle": "75 cells"
+            },
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "Expected 81 cells of 1–9, 0 or a dot."
+                    }
+                ],
+                "isError": true
+            }
+        },
+        {
+            "name": "solve_sudoku",
+            "arguments": {},
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "Input validation error: Invalid arguments for tool solve_sudoku: puzzle: Missing key"
+                    }
+                ],
+                "isError": true
+            }
+        },
+        {
+            "name": "solve_sudoku",
+            "arguments": {
+                "puzzle": 5
+            },
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "Input validation error: Invalid arguments for tool solve_sudoku: puzzle: Expected string"
+                    }
+                ],
+                "isError": true
+            }
+        },
+        {
+            "name": "solve_sudoku",
+            "arguments": {
+                "puzzle": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+            },
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "Input validation error: Invalid arguments for tool solve_sudoku: puzzle: Expected a value with a length of at most 2000"
+                    }
+                ],
+                "isError": true
+            }
+        },
+        {
+            "name": "next_hint",
+            "arguments": {
+                "puzzle": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79"
+            },
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "Place 5 at r5c5 using Naked Single. It is the only remaining candidate in that cell."
+                    }
+                ],
+                "structuredContent": {
+                    "technique": "Naked Single",
+                    "targets": [
+                        {
+                            "cell": "r5c5",
+                            "digit": 5
+                        }
+                    ],
+                    "steps": [
+                        {
+                            "technique": "Naked Single",
+                            "targets": [
+                                {
+                                    "cell": "r5c5",
+                                    "digit": 5
+                                }
+                            ],
+                            "kind": "placement"
+                        }
+                    ],
+                    "explanation": "Place 5 at r5c5 using Naked Single. It is the only remaining candidate in that cell."
+                }
+            }
+        },
+        {
+            "name": "next_hint",
+            "arguments": {
+                "puzzle": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+                "progress": null
+            },
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "Input validation error: Invalid arguments for tool next_hint: progress: Expected string"
+                    }
+                ],
+                "isError": true
+            }
+        },
+        {
+            "name": "next_hint",
+            "arguments": {
+                "puzzle": ".3.1.......17..63.5..623..1...2...13..38.1..61..3.48..357986142894512367.1.437.8."
+            },
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "Place 4 at r3c2 using Hidden Single. It is the only cell that can hold 4 in one of its units.\nPointing Pair rules out 2 at r1c1, 2 at r1c3.\nPointing Pair rules out 4 at r1c7, 4 at r3c7."
+                    }
+                ],
+                "structuredContent": {
+                    "technique": "Hidden Single",
+                    "targets": [
+                        {
+                            "cell": "r3c2",
+                            "digit": 4
+                        }
+                    ],
+                    "steps": [
+                        {
+                            "technique": "Pointing Pair",
+                            "kind": "elimination",
+                            "targets": [
+                                {
+                                    "cell": "r1c1",
+                                    "digit": 2
+                                },
+                                {
+                                    "cell": "r1c3",
+                                    "digit": 2
+                                }
+                            ]
+                        },
+                        {
+                            "technique": "Pointing Pair",
+                            "kind": "elimination",
+                            "targets": [
+                                {
+                                    "cell": "r1c7",
+                                    "digit": 4
+                                },
+                                {
+                                    "cell": "r3c7",
+                                    "digit": 4
+                                }
+                            ]
+                        },
+                        {
+                            "technique": "Hidden Single",
+                            "targets": [
+                                {
+                                    "cell": "r3c2",
+                                    "digit": 4
+                                }
+                            ],
+                            "kind": "placement"
+                        }
+                    ],
+                    "explanation": "Place 4 at r3c2 using Hidden Single. It is the only cell that can hold 4 in one of its units.\nPointing Pair rules out 2 at r1c1, 2 at r1c3.\nPointing Pair rules out 4 at r1c7, 4 at r3c7."
+                }
+            }
+        },
+        {
+            "name": "play_sudoku",
+            "arguments": {
+                "puzzle": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79"
+            },
+            "result": {
+                "_meta": {
+                    "solution": "534678912672195348198342567859761423426853791713924856961537284287419635345286179"
+                },
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "When the interactive Suuudokuuu board is shown, do not redraw the grid, list its digits, or add a play link or button; reply briefly and invite the player to ask for a hint. If your client cannot show the board, share this play link instead: https://www.suuudokuuu.com/shared/_MAPIThhRGUxFDDkJq4zrJuyYhUEGSYmTqQ8A When the player asks for help, call next_hint with this puzzle and the latest progress grid the board shared with you."
+                    }
+                ],
+                "structuredContent": {
+                    "difficulty": "Newbie",
+                    "puzzle": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+                    "rating": 1.5,
+                    "playUrl": "https://www.suuudokuuu.com/shared/_MAPIThhRGUxFDDkJq4zrJuyYhUEGSYmTqQ8A"
+                }
+            }
+        },
+        {
+            "name": "play_sudoku",
+            "arguments": {
+                "puzzle": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+                "difficulty": "Hard"
+            },
+            "result": {
+                "_meta": {
+                    "solution": "534678912672195348198342567859761423426853791713924856961537284287419635345286179"
+                },
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "When the interactive Suuudokuuu board is shown, do not redraw the grid, list its digits, or add a play link or button; reply briefly and invite the player to ask for a hint. If your client cannot show the board, share this play link instead: https://www.suuudokuuu.com/shared/_MAPIThhRGUxFDDkJq4zrJuyYhUEGSYmTqQ8w When the player asks for help, call next_hint with this puzzle and the latest progress grid the board shared with you."
+                    }
+                ],
+                "structuredContent": {
+                    "difficulty": "Hard",
+                    "puzzle": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+                    "rating": 1.5,
+                    "playUrl": "https://www.suuudokuuu.com/shared/_MAPIThhRGUxFDDkJq4zrJuyYhUEGSYmTqQ8w"
+                }
+            }
+        },
+        {
+            "name": "play_sudoku",
+            "arguments": {
+                "puzzle": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+                "difficulty": "hard"
+            },
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "Input validation error: Invalid arguments for tool play_sudoku: difficulty: Expected \"Newbie\" | \"Easy\" | \"Medium\" | \"Hard\" | \"Nightmare\" | \"Hell\" | \"Infinity\""
+                    }
+                ],
+                "isError": true
+            }
+        },
+        {
+            "name": "new_sudoku",
+            "arguments": {
+                "difficulty": "Extreme"
+            },
+            "result": {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "Input validation error: Invalid arguments for tool new_sudoku: difficulty: Expected \"Newbie\" | \"Easy\" | \"Medium\" | \"Hard\" | \"Nightmare\" | \"Hell\" | \"Infinity\""
+                    }
+                ],
+                "isError": true
+            }
+        }
+    ]
+}

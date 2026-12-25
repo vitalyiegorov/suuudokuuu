@@ -12,6 +12,8 @@ import { isString } from '@rnw-community/shared';
 
 import { fetch } from '../src/index.js';
 
+import contract from './fixtures/contract.json' with { type: 'json' };
+
 import type { CallToolResult } from '@modelcontextprotocol/server';
 
 const endpoint = 'https://www.suuudokuuu.com/mcp';
@@ -117,6 +119,16 @@ it.effect('lists five read-only tools and links only the board tools to the widg
             if (resourceUri !== undefined) {
                 assert.deepEqual(ui, { resourceUri });
             }
+        }
+    })
+);
+
+it.effect('keeps the published tool schemas and results', () =>
+    Effect.gen(function* () {
+        assert.deepEqual(yield* rpc('tools/list'), { tools: contract.tools });
+
+        for (const { name, arguments: toolArguments, result } of contract.calls) {
+            assert.deepEqual(yield* rpc('tools/call', { name, arguments: toolArguments }), result);
         }
     })
 );

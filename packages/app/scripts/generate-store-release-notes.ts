@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'no
 import { dirname, join } from 'node:path';
 
 import Anthropic from '@anthropic-ai/sdk';
-import { z } from 'zod';
+import * as Schema from 'effect/Schema';
 
 import { getErrorMessage, isNotEmptyString } from '@rnw-community/shared';
 
@@ -93,14 +93,12 @@ function getTagCommit(tag: string): string {
     return runGit(['rev-list', '-n1', tag]);
 }
 
-const releaseNotesVersionSchema = z.string().min(1);
-const appPackageJsonSchema = z.object({ version: releaseNotesVersionSchema });
+const appPackageJsonSchema = Schema.fromJsonString(Schema.Struct({ version: Schema.NonEmptyString }));
 
 function readAppVersion(): string {
     const appPackageJsonPath = join(appDirectory, 'package.json');
-    const appPackageJsonContents: unknown = JSON.parse(readFileSync(appPackageJsonPath, 'utf8'));
 
-    return appPackageJsonSchema.parse(appPackageJsonContents).version;
+    return Schema.decodeSync(appPackageJsonSchema)(readFileSync(appPackageJsonPath, 'utf8')).version;
 }
 
 function getPreviousTag(latestTag: string): string | undefined {
@@ -257,33 +255,6 @@ function trimToCodepointLineBoundary(text: string, codepointLimit: number): stri
     return truncatedText.slice(0, boundaryIndex).trimEnd();
 }
 
-function buildReleaseNotesSchema(): Record<string, unknown> {
-    const localeReleaseNotesSchema = {
-        type: 'object',
-        properties: {
-            appStore: { type: 'string' },
-            play: { type: 'string' }
-        },
-        required: ['appStore', 'play'],
-        additionalProperties: false
-    };
-    const localeProperties = Object.fromEntries(appLocales.map(appLocale => [appLocale, localeReleaseNotesSchema]));
-
-    return {
-        type: 'object',
-        properties: {
-            locales: {
-                type: 'object',
-                properties: localeProperties,
-                required: appLocales,
-                additionalProperties: false
-            }
-        },
-        required: ['locales'],
-        additionalProperties: false
-    };
-}
-
 function buildReleaseNotesUserPrompt(bullets: string[], version: string): string {
     const commitList =
         bullets.length === 0
@@ -326,33 +297,26 @@ function buildShortenRetryPrompt(originalUserPrompt: string, violations: LengthV
     ].join('\n');
 }
 
-function buildLocaleReleaseNotesResponseSchema() {
-    const localeReleaseNotesSchema = z.object({
-        appStore: z.string(),
-        play: z.string()
-    });
+const localeReleaseNotesSchema = Schema.Struct({ appStore: Schema.String, play: Schema.String });
+const releaseNotesSchema = Schema.Struct({
+    locales: Schema.Struct(Object.fromEntries(appLocales.map(appLocale => [appLocale, localeReleaseNotesSchema])))
+});
 
-    return z.object({
-        locales: z.object(Object.fromEntries(appLocales.map(appLocale => [appLocale, localeReleaseNotesSchema])))
-    });
-}
-
-const localeReleaseNotesResponseSchema = buildLocaleReleaseNotesResponseSchema();
-
-type LocaleReleaseNotesResponse = z.infer<typeof localeReleaseNotesResponseSchema>;
-type LocaleReleaseNotesMap = LocaleReleaseNotesResponse['locales'];
+type LocaleReleaseNotesMap = (typeof releaseNotesSchema.Type)['locales'];
 interface LocaleReleaseNotes {
     appStore: string;
     play: string;
 }
 
-const releaseNotesStateSchema = z.object({
-    baseRef: z.string(),
-    generatedAtCommit: z.string(),
-    generatedFor: z.string()
-});
+const releaseNotesStateSchema = Schema.fromJsonString(
+    Schema.Struct({
+        baseRef: Schema.String,
+        generatedAtCommit: Schema.String,
+        generatedFor: Schema.String
+    })
+);
 
-type ReleaseNotesState = z.infer<typeof releaseNotesStateSchema>;
+type ReleaseNotesState = typeof releaseNotesStateSchema.Type;
 
 function getReleaseNotesStatePath(metadataDirectory: string): string {
     return join(metadataDirectory, 'release-notes-state.json');
@@ -376,8 +340,7 @@ function checkReleaseNotesFreshness(metadataDirectory: string): void {
         return;
     }
 
-    const stateFileContents: unknown = JSON.parse(readFileSync(stateFilePath, 'utf8'));
-    const state = releaseNotesStateSchema.parse(stateFileContents);
+    const state = Schema.decodeSync(releaseNotesStateSchema)(readFileSync(stateFilePath, 'utf8'));
 
     let commitSubjectsSinceGeneration: string[];
     try {
@@ -434,10 +397,8 @@ function parseReleaseNotesMessage(message: Anthropic.Beta.BetaMessage): LocaleRe
         .filter(isTextContentBlock)
         .map(block => block.text)
         .join('');
-    const responseJson: unknown = JSON.parse(responseText);
-    const parsedResponse = localeReleaseNotesResponseSchema.parse(responseJson);
 
-    return parsedResponse.locales;
+    return Schema.decodeSync(Schema.fromJsonString(releaseNotesSchema))(responseText).locales;
 }
 
 function findLengthViolations(localeNotes: LocaleReleaseNotesMap): LengthViolation[] {
@@ -481,7 +442,7 @@ function truncateLocaleNotesToLimits(localeNotes: LocaleReleaseNotesMap): Record
 
 async function generateLocalizedReleaseNotesWithClaude(bullets: string[], version: string): Promise<Record<string, LocaleReleaseNotes>> {
     const client = new Anthropic();
-    const schema = buildReleaseNotesSchema();
+    const { schema } = Schema.toJsonSchemaDocument(releaseNotesSchema, { onExcessProperty: 'error' });
     const userPrompt = buildReleaseNotesUserPrompt(bullets, version);
     const message = await requestReleaseNotesCompletion(client, schema, userPrompt);
 
