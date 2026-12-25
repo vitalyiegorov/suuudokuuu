@@ -8,8 +8,9 @@ name: Mobile E2E
 # From mobile-ci v3 the normal outcome of a pull request is that NOTHING
 # compiles native code. The plan job computes the target's native key on the
 # x86_64 Linux pool, fetches the base binary published for that key from GHCR,
-# repacks it with this commit's JavaScript, and hands the result to the test
-# job. Only a key with no published base reaches the macOS builder or Gradle.
+# repacks it with this commit's JavaScript, and runs the suite on it. Only a key
+# with no published base reaches the macOS builder or Gradle, and then its suite
+# runs in the separate test job.
 # seed-native-cache.yml publishes the missing base from main.
 #
 # Both platforms run one tester-army e2e suite (e2e/) from Linux against
@@ -64,7 +65,7 @@ jobs:
             pull-requests: read
         uses: ./.github/workflows/tested-tree.yml
         with:
-            suites: '["mobile-e2e / iOS E2E / E2E suite (e2e)", "mobile-e2e / Android E2E / E2E suite (e2e)"]'
+            suites: '["mobile-e2e / iOS E2E / Plan the build strategy / Plan (e2e)", "mobile-e2e / Android E2E / Plan the build strategy / Plan (e2e)"]'
 
     ios:
         name: iOS E2E
@@ -79,7 +80,7 @@ jobs:
             contents: read
             packages: write
             actions: read
-        uses: rnw-community/mobile-ci/.github/workflows/ios-e2e.yml@b5c87d443049d8da37f67dec08816b8bea95dfda # v5.1.0
+        uses: rnw-community/mobile-ci/.github/workflows/ios-e2e.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
         with:
             control-runner-labels: '["self-hosted","linux-portable-2x4"]'
             install-command: bun install --frozen-lockfile
@@ -134,6 +135,7 @@ jobs:
             e2e-workers: '8'
             e2e-retries: '1'
             e2e-timeout-minutes: 45
+            e2e-in-plan-job: true
             # The public gateway: only one Linux host shares the farm's LAN.
             simlock-url: https://simlock.vitaliiyehorov.dev
         secrets:
@@ -147,7 +149,7 @@ jobs:
             contents: read
             packages: write
             actions: read
-        uses: rnw-community/mobile-ci/.github/workflows/android-e2e.yml@b5c87d443049d8da37f67dec08816b8bea95dfda # v5.1.0
+        uses: rnw-community/mobile-ci/.github/workflows/android-e2e.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
         with:
             control-runner-labels: '["self-hosted","linux-portable-2x4"]'
             install-command: bun install --frozen-lockfile
@@ -190,6 +192,7 @@ jobs:
             e2e-workers: '2'
             e2e-retries: '1'
             e2e-timeout-minutes: 45
+            e2e-in-plan-job: true
             simlock-url: https://simlock.vitaliiyehorov.dev
         secrets:
             simlock-token: ${{ secrets.SIMLOCK_TOKEN }}

@@ -1,6 +1,6 @@
 # E2E Suite
 
-The E2E suite for both platforms: one [tester-army e2e](https://github.com/tester-army/e2e) test per user scenario. CI (`mobile-e2e.yml`, mobile-ci's `ios-e2e.yml` and `android-e2e.yml`) runs it from Linux runners against devices leased from the simlock farm (iPhone 17 Pro simulators, arm64 Pixel 6 emulators) on the repacked E2E app.
+The E2E suite for both platforms: one [tester-army e2e](https://github.com/tester-army/e2e) test per user scenario. CI (`mobile-e2e.yml`, mobile-ci's `ios-e2e.yml` and `android-e2e.yml`) runs it from Linux runners against devices leased from the simlock farm (iPhone 17 Pro simulators, arm64 Pixel 6 emulators) on the repacked E2E app. The suite runs in the plan job when that job repacks a published base (`e2e-in-plan-job`); after a native build it runs in the `E2E suite` job.
 
 It is a standalone npm project, not a Bun workspace member: mobile-ci hashes this directory into its result-cache key and installs it with `npm ci` on jobs that have Node only.
 
@@ -30,15 +30,15 @@ It is a standalone npm project, not a Bun workspace member: mobile-ci hashes thi
 
 ## Reruns
 
-The fleet's artifact store scopes artifacts to one run attempt, so "Re-run failed jobs" cannot work for a suite: its plan job is not rerun, and the new attempt cannot download the app the first attempt uploaded (`Artifact not found for name: android-e2e-app-e2e`). Re-run all jobs instead. `retry-infra-failures.yml` does the same: it retries an infrastructure-only failure with `scope: all`.
+"Re-run failed jobs" works for both kinds of suite. A plan job repacks the app again before its suite, and the `E2E suite` job downloads the app that an earlier attempt of the run uploaded. `retry-infra-failures.yml` still re-runs all jobs (`scope: all`) after an infrastructure-only failure.
 
 ## Running
 
-Use the mobile-ci tag pinned in `.github/workflows/mobile-e2e.yml` (`v5.1.0` below):
+Use the mobile-ci tag pinned in `.github/workflows/mobile-e2e.yml` (`v5.2.0` below):
 
 ```bash
 cd e2e && npm ci
-curl -fsSLO https://raw.githubusercontent.com/rnw-community/mobile-ci/v5.1.0/scripts/fetch-e2e-simlock.sh && bash fetch-e2e-simlock.sh v5.1.0 . && rm fetch-e2e-simlock.sh
+curl -fsSLO https://raw.githubusercontent.com/rnw-community/mobile-ci/v5.2.0/scripts/fetch-e2e-simlock.sh && bash fetch-e2e-simlock.sh v5.2.0 . && rm fetch-e2e-simlock.sh
 SIMLOCK_URL=https://simlock.vitaliiyehorov.dev SIMLOCK_TOKEN=<token> E2E_APP_PATH=<path>/Base.app E2E_WORKERS=4 npx e2e run --target ios
 SIMLOCK_URL=https://simlock.vitaliiyehorov.dev SIMLOCK_TOKEN=<token> E2E_APP_PATH=<path>/app-release.apk E2E_WORKERS=2 npx e2e run --target android
 ```
