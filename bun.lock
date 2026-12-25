@@ -35,7 +35,7 @@
     },
     "packages/app": {
       "name": "@suuudokuuu/app",
-      "version": "2.50.7",
+      "version": "2.50.8",
       "dependencies": {
         "@effect/atom-react": "4.2.1",
         "@effect/sql-sqlite-react-native": "4.2.1",
@@ -128,7 +128,7 @@
     },
     "packages/field-core": {
       "name": "@suuudokuuu/field-core",
-      "version": "2.50.2",
+      "version": "2.50.8",
       "dependencies": {
         "@rnw-community/shared": "2.29.0",
         "@suuudokuuu/generator": "workspace:*",
@@ -154,7 +154,7 @@
     },
     "packages/field-dom": {
       "name": "@suuudokuuu/field-dom",
-      "version": "2.50.2",
+      "version": "2.50.8",
       "dependencies": {
         "@rnw-community/shared": "2.29.0",
         "@suuudokuuu/field-core": "workspace:*",
@@ -169,7 +169,7 @@
     },
     "packages/generator": {
       "name": "@suuudokuuu/generator",
-      "version": "2.50.2",
+      "version": "2.50.8",
       "dependencies": {
         "@rnw-community/shared": "2.29.0",
         "@suuudokuuu/solver-bitmask": "workspace:*",
@@ -178,7 +178,7 @@
     },
     "packages/grid-vision": {
       "name": "@suuudokuuu/grid-vision",
-      "version": "2.50.2",
+      "version": "2.50.8",
       "devDependencies": {
         "@expo-google-fonts/inter": "0.4.3",
         "@napi-rs/canvas": "1.2.1",
@@ -188,7 +188,7 @@
     },
     "packages/hell-corpus": {
       "name": "@suuudokuuu/hell-corpus",
-      "version": "2.50.2",
+      "version": "2.50.8",
       "dependencies": {
         "@rnw-community/shared": "2.29.0",
         "@suuudokuuu/solver-core": "workspace:*",
@@ -202,7 +202,7 @@
     },
     "packages/landing": {
       "name": "@suuudokuuu/landing",
-      "version": "2.50.3",
+      "version": "2.50.8",
       "dependencies": {
         "@lingui/core": "6.13.0",
         "@lingui/react": "6.13.0",
@@ -247,7 +247,7 @@
     },
     "packages/mcp": {
       "name": "@suuudokuuu/mcp",
-      "version": "2.50.7",
+      "version": "2.50.8",
       "dependencies": {
         "@modelcontextprotocol/ext-apps": "2.2.0",
         "@modelcontextprotocol/server": "2.6.0",
@@ -276,7 +276,7 @@
     },
     "packages/progress": {
       "name": "@suuudokuuu/progress",
-      "version": "2.50.6",
+      "version": "2.50.8",
       "dependencies": {
         "@suuudokuuu/encoder": "workspace:*",
         "@suuudokuuu/generator": "workspace:*",
@@ -293,7 +293,7 @@
     },
     "packages/puzzle-forge": {
       "name": "@suuudokuuu/puzzle-forge",
-      "version": "2.50.2",
+      "version": "2.50.8",
       "dependencies": {
         "@rnw-community/shared": "2.29.0",
         "@suuudokuuu/generator": "workspace:*",
@@ -312,7 +312,7 @@
     },
     "packages/rating": {
       "name": "@suuudokuuu/rating",
-      "version": "2.50.2",
+      "version": "2.50.8",
       "dependencies": {
         "@suuudokuuu/generator": "workspace:*",
         "@suuudokuuu/techniques": "workspace:*",
@@ -320,7 +320,7 @@
     },
     "packages/solver-bitmask": {
       "name": "@suuudokuuu/solver-bitmask",
-      "version": "2.50.2",
+      "version": "2.50.8",
       "dependencies": {
         "@suuudokuuu/solver-core": "workspace:*",
       },
@@ -345,7 +345,7 @@
     },
     "packages/techniques": {
       "name": "@suuudokuuu/techniques",
-      "version": "2.50.2",
+      "version": "2.50.8",
       "dependencies": {
         "@rnw-community/shared": "2.29.0",
         "@suuudokuuu/generator": "workspace:*",

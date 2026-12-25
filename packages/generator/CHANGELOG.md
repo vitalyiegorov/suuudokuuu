@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.50.8](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.50.7...v2.50.8) (2026-12-25)
+
+### Performance Improvements
+
+* make new boards, hints, photo import and taps faster ([#953](https://github.com/vitalyiegorov/suuudokuuu/issues/953)) ([5d7f5d2](https://github.com/vitalyiegorov/suuudokuuu/commit/5d7f5d2dd6d441f10a65205681f28217849003ee)), closes [#906](https://github.com/vitalyiegorov/suuudokuuu/issues/906) [#914](https://github.com/vitalyiegorov/suuudokuuu/issues/914) [#958](https://github.com/vitalyiegorov/suuudokuuu/issues/958) [#960](https://github.com/vitalyiegorov/suuudokuuu/issues/960) [#918](https://github.com/vitalyiegorov/suuudokuuu/issues/918) [#950](https://github.com/vitalyiegorov/suuudokuuu/issues/950) [#958](https://github.com/vitalyiegorov/suuudokuuu/issues/958) [#958](https://github.com/vitalyiegorov/suuudokuuu/issues/958) [#918](https://github.com/vitalyiegorov/suuudokuuu/issues/918) [#818](https://github.com/vitalyiegorov/suuudokuuu/issues/818)
+
+
 ## [2.50.2](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.50.1...v2.50.2) (2026-12-23)
 
 **Note:** Version bump only for package @suuudokuuu/generator
