@@ -156,19 +156,19 @@ esac
             }
         });
     assert.equal(run(), title);
-    assert.throws(() => run({ ...issue, pull_request: {} }), /same-repository/);
-    assert.throws(() => run({ ...issue, html_url: 'https://github.com/other/repo/issues/12' }), /same-repository/);
-    assert.throws(() => run({ message: 'Not found' }), /same-repository/);
-    assert.throws(() => run(issue, BASE), /changed/);
+    assert.throws(() => run({ ...issue, pull_request: {} }), /same-repository/u);
+    assert.throws(() => run({ ...issue, html_url: 'https://github.com/other/repo/issues/12' }), /same-repository/u);
+    assert.throws(() => run({ message: 'Not found' }), /same-repository/u);
+    assert.throws(() => run(issue, BASE), /changed/u);
     const tip = git('rev-parse', 'HEAD');
     git('checkout', '-q', '-b', 'side', BASE);
     commit('fix: separate change');
     git('merge', '-q', '--no-ff', tip, '-m', 'chore: integrate changes');
-    assert.throws(() => run(), /merge commit/);
+    assert.throws(() => run(), /merge commit/u);
     git('checkout', '-q', '--detach', tip);
     commit('fix: earlier change\n\nskip-checks: true');
     commit(title);
-    assert.throws(() => run(), /skip directives/);
+    assert.throws(() => run(), /skip directives/u);
     commit('');
-    assert.throws(() => run(), /non-empty/);
+    assert.throws(() => run(), /non-empty/u);
 }, 30_000);

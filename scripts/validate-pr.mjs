@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { marked } from 'marked';
 
 export function rejectSkip(text) {
-    if (/\[(?:skip ci|ci skip|no ci|skip actions|actions skip)\]|^[ \t]*skip-checks[ \t]*:[ \t]*true/im.test(text)) {
+    if (/\[(?:skip ci|ci skip|no ci|skip actions|actions skip)\]|^[ \t]*skip-checks[ \t]*:[ \t]*true/imu.test(text)) {
         throw new Error('Remove CI skip directives from commits, PR title and description');
     }
 }
@@ -74,7 +74,7 @@ function section(lines, name) {
             .join(' ')
             .match(/\p{L}+/gu)
             ?.join(' ') ?? '';
-    if (!words || /^(?:n a|not applicable|to do|none yet|todo|tbd|pending|fill in|not run)$/i.test(words)) {
+    if (!words || /^(?:n a|not applicable|to do|none yet|todo|tbd|pending|fill in|not run)$/iu.test(words)) {
         throw new Error('Fill in ' + heading);
     }
     if ((name === 'Release notes' || name === 'Verification') && !words.includes(' ')) {
@@ -84,14 +84,14 @@ function section(lines, name) {
 }
 
 export function parsePullRequest({ title, body, head, draft }, repository) {
-    if (!title?.trim() || /[\r\n]/.test(title)) {
+    if (!title?.trim() || /[\r\n]/u.test(title)) {
         throw new Error('Expected one PR title');
     }
     rejectSkip(title);
     rejectSkip(body);
     const lines = sections(body ?? '');
     const issues = new Set();
-    const references = /\b(?:close[sd]?|fix(?:es|ed)?|resolve[sd]?|refs):?\s+(?:[\w./-]*#|https?:\/\/github\.com\/)/gi;
+    const references = /\b(?:close[sd]?|fix(?:es|ed)?|resolve[sd]?|refs):?\s+(?:[\w./-]*#|https?:\/\/github\.com\/)/giu;
     let remaining = (title + '\n' + body).match(references)?.length ?? 0;
     let closing = false;
     for (const line of section(lines, 'Linked issues and decisions')) {
@@ -101,7 +101,7 @@ export function parsePullRequest({ title, body, head, draft }, repository) {
         if (!/^refs/i.test(line)) {
             closing = true;
         }
-        const match = /^\w+:?\s+([^# ]+)?#([1-9]\d*)\.?$/i.exec(line);
+        const match = /^\w+:?\s+([^# ]+)?#([1-9]\d*)\.?$/iu.exec(line);
         if (!match || (match[1] && match[1].toLowerCase() !== repository.toLowerCase()) || !Number.isSafeInteger(Number(match[2]))) {
             throw new Error('Use one same-repository closing reference per line, e.g. Closes #123');
         }
@@ -118,7 +118,7 @@ export function parsePullRequest({ title, body, head, draft }, repository) {
     section(lines, 'Verification');
     section(lines, 'Remaining risks and rollout');
     if (!draft) {
-        const verdict = /^Final judge: ship (\d+(?:\.\d+)?)\/10 at ([a-f\d]{7,40})$/i.exec(section(lines, 'Council review').at(-1));
+        const verdict = /^Final judge: ship (\d+(?:\.\d+)?)\/10 at ([a-f\d]{7,40})$/iu.exec(section(lines, 'Council review').at(-1));
         if (!verdict || Number(verdict[1]) <= 9 || Number(verdict[1]) > 10 || !head?.sha?.startsWith(verdict[2].toLowerCase())) {
             throw new Error('End ## Council review with Final judge: ship <score above 9>/10 at <PR head SHA>');
         }
