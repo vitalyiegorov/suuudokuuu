@@ -1,0 +1,24 @@
+{
+    "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+    "include-component-in-tag": false,
+    "make-latest": false,
+    "pull-request-title-pattern": "chore: release v${version}",
+    "changelog-sections": [
+        { "type": "feat", "section": "Features" },
+        { "type": "fix", "section": "Bug Fixes" },
+        { "type": "perf", "section": "Performance Improvements" },
+        { "type": "i18n", "section": "Translations" },
+        { "type": "revert", "section": "Reverts" }
+    ],
+    "packages": {
+        ".": {
+            "release-type": "node",
+            "exclude-paths": ["packages/lint"],
+            "extra-files": [
+                { "type": "json", "path": "packages/*/package.json", "glob": true, "jsonpath": "$.version" },
+                { "type": "json", "path": "packages/mcp/store/chatgpt/plugin.json", "jsonpath": "$.version" },
+                { "type": "json", "path": "packages/mcp/store/claude/plugin/.claude-plugin/plugin.json", "jsonpath": "$.version" }
+            ]
+        }
+    }
+}

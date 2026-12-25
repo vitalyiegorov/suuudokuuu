@@ -86,11 +86,13 @@ Each linked `AGENTS.md` describes that package's rules and structure. The root [
 
 ## Continuous integration and releases
 
-- **Pull requests** ([`pr.yml`](.github/workflows/pr.yml)) run formatting, type checks, lint, dead-code and copy-paste detection, unit tests and a Lingui catalog check. When a change can affect the app, they also run mobile and web E2E and publish a Vercel web preview and an EAS Update preview. The PR title must follow [Conventional Commits](https://www.conventionalcommits.org/) ([`pr-title.yml`](.github/workflows/pr-title.yml)).
-- **Merges to `main`** ([`main.yml`](.github/workflows/main.yml)) sync the Lingui catalogs, run `bun run release` (Lerna bumps versions from the commit history, writes the changelog and creates a GitHub release) and deploy the web app and the website to Vercel.
-- **Store builds** ([`native-publish.yml`](.github/workflows/native-publish.yml), manual) build the released version with EAS and upload it to App Store Connect and the Google Play internal track, together with the store metadata from [`packages/app/fastlane`](packages/app/fastlane).
+- **Pull requests** ([`pr.yml`](.github/workflows/pr.yml)) run formatting, type checks, lint, dead-code and copy-paste detection, unit tests and a Lingui catalog check. When a change can affect the app, they also run mobile and web E2E and publish a Vercel web preview and an EAS Update preview. The PR title and every commit must follow [Conventional Commits](https://www.conventionalcommits.org/), and the description must fill in the [template](.github/pull_request_template.md) ([`pr-title.yml`](.github/workflows/pr-title.yml)).
+- **Merges to `main`** ship nothing: no version, no GitHub release and no website deploy.
+- **Releases** ([`release.yml`](.github/workflows/release.yml), manual) open a pull request with the next version and the changelog. Merging it tags the version, creates the GitHub release, runs the checks on that commit and, when they pass, deploys the web app and the website to Vercel ([`deploy-production.yml`](.github/workflows/deploy-production.yml)).
+- **Every night** the website is rebuilt from the latest release for the new daily puzzle.
+- **Store builds** ([`native-publish.yml`](.github/workflows/native-publish.yml), manual, started from the release tag) build the released version with EAS and upload it to App Store Connect and the Google Play internal track, together with the store metadata from [`packages/app/fastlane`](packages/app/fastlane).
 - **Store release** ([`store-release.yml`](.github/workflows/store-release.yml), manual, dry run by default) submits the iOS build for App Review and promotes the Android build from internal to production.
-- **Over-the-air updates** ([`ota-production.yml`](.github/workflows/ota-production.yml), manual, dry run by default) publish an EAS Update to the production channel only when the last store build has the same runtime version.
+- **Over-the-air updates** ([`ota-production.yml`](.github/workflows/ota-production.yml), manual, dry run by default, started from a release tag or a `hotfix/*` branch) publish an EAS Update to the production channel only when the last store build has the same runtime version.
 
 ## Contributing
 

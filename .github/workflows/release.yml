@@ -1,0 +1,92 @@
+name: Release
+
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    release:
+        name: Release PR and tag
+        if: github.ref == 'refs/heads/main'
+        runs-on: [self-hosted, linux-portable-2x4]
+        timeout-minutes: 10
+        concurrency:
+            group: release
+            cancel-in-progress: false
+        permissions:
+            contents: write
+            issues: write
+            pull-requests: write
+        outputs:
+            created: ${{ steps.release.outputs.release_created }}
+            sha: ${{ steps.release.outputs.sha }}
+            tag: ${{ steps.release.outputs.tag_name }}
+        steps:
+            - name: Open the release PR, or tag the merged one
+              id: release
+              uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+              with:
+                  token: ${{ github.token }}
+                  skip-github-pull-request: ${{ github.event_name != 'workflow_dispatch' }}
+
+    code-quality:
+        name: Code quality
+        needs: [release]
+        if: needs.release.outputs.created == 'true'
+        permissions:
+            contents: read
+        uses: ./.github/workflows/code-quality.yml
+        with:
+            ref: ${{ needs.release.outputs.sha }}
+        secrets:
+            VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+    web-e2e:
+        name: Web E2E
+        needs: [release]
+        if: needs.release.outputs.created == 'true'
+        permissions:
+            contents: read
+            actions: read
+            pull-requests: read
+        uses: ./.github/workflows/web-e2e.yml
+        with:
+            ref: ${{ needs.release.outputs.sha }}
+        secrets:
+            VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+    promote:
+        name: Mark the release as latest
+        needs: [release, code-quality, web-e2e]
+        runs-on: [self-hosted, linux-portable-2x4]
+        timeout-minutes: 5
+        permissions:
+            contents: write
+        steps:
+            - name: Mark the checked release as latest
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  TAG: ${{ needs.release.outputs.tag }}
+              run: |
+                  latest="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)"
+                  if [ "$(printf '%s\n' "$latest" "$TAG" | sort -V | tail -n 1)" != "$TAG" ]; then
+                    echo "::error::${latest} is newer than ${TAG}, so ${TAG} is not deployed."
+                    exit 1
+                  fi
+                  gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --latest
+
+    deploy:
+        name: Deploy
+        needs: [promote]
+        permissions:
+            contents: read
+        uses: ./.github/workflows/deploy-production.yml
+        secrets:
+            INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+            VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+            VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+            VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

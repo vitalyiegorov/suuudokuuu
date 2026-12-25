@@ -292,6 +292,30 @@ Never mention AI tools, bots, generated output, co-authors, or automation servic
 - A non-trivial PR needs a passing `code-council` review of its whole diff before it merges. The council also looks for overengineering, so there are no separate simplification passes.
 - Never commit agent-written plan, note, or report Markdown unless explicitly requested. Keep session notes untracked and ignored (`docs/plans`, `.scratch`).
 
+Fill in every section of `.github/pull_request_template.md`. `scripts/validate-pr.mjs` runs in `pr-title.yml` and fails the PR without them:
+
+- `## Linked issues and decisions`: one `Closes #123` line per finished issue, `Refs #123` for related ones, and the decisions made.
+- `## Release notes`: one publishable line.
+- `## Verification`: the commands run, their outcomes and any gaps.
+- `## Remaining risks and rollout`: what is left, or that nothing is.
+- `## Council review`: ends with `Final judge: ship <score above 9>/10 at <head SHA>`. A draft PR is checked without this line.
+
+The same workflow checks the PR title and every commit in the range against Conventional Commits, and rejects merge commits and CI skip directives.
+
+## Releases
+
+Merging to `main` ships nothing. Only the owner releases; agents never start a release, a deploy, an OTA, a store build or a store submission unasked.
+
+1. `gh workflow run release.yml` opens or updates the `chore: release v<version>` PR. release-please takes the version and `CHANGELOG.md` from the Conventional Commits since the last tag and writes one version to the root and every `packages/*/package.json`, the two plugin manifests in `packages/mcp/store` and `.release-please-manifest.json`. Never edit those by hand.
+2. Merging that PR creates the tag and the GitHub release. The code quality checks and web E2E run on that commit. When they pass, the release is marked as latest and `deploy-production.yml` deploys the website from its tag. When they fail, nothing deploys.
+3. The nightly run of `deploy-production.yml` always deploys the release marked as latest, so it never ships unreleased or unchecked code.
+
+- If a job after `Release PR and tag` fails for a reason outside the code, use "Re-run failed jobs". A fresh run finds no pending release and skips the deploy. If the code is wrong, fix it on `main` and release again.
+- Roll the website back with `gh release edit v<older version> --latest`, then `gh workflow run deploy-production.yml`.
+- To force a version, for example when the App Store is ahead, merge a commit with a `Release-As: x.y.z` footer before step 1.
+- Workflows do not start on the release PR, because `GITHUB_TOKEN` opens it.
+- Start store builds with `gh workflow run native-publish.yml --ref v<version>`. Publish production OTAs from a release tag or a `hotfix/*` branch.
+
 ## PR Review
 
 - Read and analyze every review comment, including those from bots. Fetch all of them: inline comments (`gh api repos/<owner>/<repo>/pulls/<n>/comments`) and nitpicks collapsed inside `<details>` blocks, which `gh pr view` truncates.

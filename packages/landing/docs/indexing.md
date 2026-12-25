@@ -107,7 +107,7 @@ Both scripts no-op with an explanatory message when `INDEXNOW_KEY` is absent, an
 
 `--dry-run` needs no key at all, which makes it usable as a CI assertion that the submitted list is the sitemap list.
 
-`--daily` narrows the list to the pages a day rollover changes: `/daily-sudoku`, the build date's `/daily-sudoku/<YYYY-MM-DD>` page and its `/daily-sudoku/archive/<YYYY-MM>` month, all filtered out of `buildIndexablePages()`. `--recent` narrows the list to pages whose metadata `updatedAt` falls in the last 7 days and skips the IndexNow call when none does; In `main.yml` push deploys pass `--recent`, the scheduled daily run passes `--daily`, and only a manual `workflow_dispatch` run submits the whole sitemap, so deploys do not make crawlers refetch every page.
+`--daily` narrows the list to the pages a day rollover changes: `/daily-sudoku`, the build date's `/daily-sudoku/<YYYY-MM-DD>` page and its `/daily-sudoku/archive/<YYYY-MM>` month, all filtered out of `buildIndexablePages()`. `--recent` narrows the list to pages whose metadata `updatedAt` falls in the last 30 days and skips the IndexNow call when none does. In `deploy-production.yml` release deploys pass `--recent`, the scheduled daily run passes `--daily`, and only a manual `workflow_dispatch` run submits the whole sitemap, so deploys do not make crawlers refetch every page.
 
 ### 5.3 Deploy order
 
@@ -120,7 +120,7 @@ The key file must already be live when the submission runs, otherwise IndexNow a
 
 ### 5.4 Live check
 
-`scripts/check-live.ts` runs in `main.yml` right after the production deploy, including the nightly daily-puzzle run, and before IndexNow submission. It fetches the live `sitemap.xml`, requests every `<loc>` without following redirects, and fails unless each answers `200` with a `<link rel="canonical">` equal to its `loc` and no `noindex` robots meta; `/robots.txt` and `/llms.txt` must answer `200` too. Requests run eight at a time, and a failing URL is retried once after five seconds so CDN propagation does not fail a deploy. Crawler user-agent checks are unnecessary because a static export serves every user agent the same HTML.
+`scripts/check-live.ts` runs in `deploy-production.yml` right after the production deploy, including the nightly daily-puzzle run, and before IndexNow submission. It fetches the live `sitemap.xml`, requests every `<loc>` without following redirects, and fails unless each answers `200` with a `<link rel="canonical">` equal to its `loc` and no `noindex` robots meta; `/robots.txt` and `/llms.txt` must answer `200` too. Requests run eight at a time, and a failing URL is retried once after five seconds so CDN propagation does not fail a deploy. Crawler user-agent checks are unnecessary because a static export serves every user agent the same HTML.
 
 Run it locally with `bun run --cwd packages/landing check:live`. Pass `--origin <url>` to check a preview deployment: the sitemap and pages are fetched from that origin while canonicals are still compared with the production `loc` values.
 

@@ -1,0 +1,124 @@
+name: Deploy production
+
+on:
+    workflow_call:
+        secrets:
+            INDEXNOW_KEY:
+                required: true
+            VERCEL_ORG_ID:
+                required: true
+            VERCEL_PROJECT_ID:
+                required: true
+            VERCEL_TOKEN:
+                required: true
+    workflow_dispatch:
+    schedule:
+        - cron: '10 0 * * *'
+
+permissions:
+    contents: read
+
+concurrency:
+    group: deploy-production
+    cancel-in-progress: false
+
+env:
+    VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+    VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    EXPO_NO_TELEMETRY: '1'
+    TURBO_TEAM: vitalyiegorov
+    TURBO_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+jobs:
+    web-deploy:
+        name: Vercel deploy Web
+        runs-on: [self-hosted, linux-portable-2x4]
+        timeout-minutes: 20
+        permissions:
+            contents: read
+        steps:
+            - name: Resolve the latest release
+              id: release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  tag="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)"
+                  if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+                    echo "::error::The latest release has the tag '$tag', not a version tag."
+                    exit 1
+                  fi
+                  echo "tag=$tag" >> "$GITHUB_OUTPUT"
+                  echo "Deploying $tag" >> "$GITHUB_STEP_SUMMARY"
+
+            - name: Checkout repository
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+                  ref: refs/tags/${{ steps.release.outputs.tag }}
+                  filter: blob:none
+                  sparse-checkout: |
+                      /*
+                      !/packages/app/fastlane/screenshots/variants
+                      !/packages/app/fastlane/metadata/android
+                      !/packages/app/fastlane/creative-assets
+                  sparse-checkout-cone-mode: false
+
+            - name: Setup Bun
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+              with:
+                  bun-version-file: package.json
+                  no-cache: true
+
+            - name: Cache Bun's install cache
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+              with:
+                  path: ~/.bun/install/cache
+                  key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+                  restore-keys: bun-${{ runner.os }}-
+
+            - name: Setup Node
+              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              with:
+                  node-version-file: .nvmrc
+
+            - name: Install dependencies
+              run: bun install --frozen-lockfile
+
+            - name: Build expo web
+              run: bunx --no-install turbo run export:web --filter=@suuudokuuu/app
+
+            - name: Resolve the landing build date
+              run: echo "LANDING_BUILD_DATE=$(date -u +%F)" >> "$GITHUB_ENV"
+
+            - name: Build landing export
+              env:
+                  INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+              run: bunx --no-install turbo run build --filter=@suuudokuuu/landing
+
+            - name: Check landing hreflang clusters
+              run: bun run --cwd packages/landing check:hreflang
+
+            - name: Pull Vercel project settings
+              working-directory: packages/app
+              env:
+                  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+              run: bunx --no-install vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+            - name: Build Vercel output
+              working-directory: packages/app
+              run: bun run build:vercel
+
+            - name: Deploy to Vercel
+              working-directory: packages/app
+              env:
+                  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+              run: bunx --no-install vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+
+            - name: Check the live site
+              run: bun run --cwd packages/landing check:live
+
+            - name: Submit changed pages to IndexNow
+              env:
+                  INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+                  INDEXNOW_MODE: ${{ github.event_name == 'schedule' && '--daily' || github.event_name == 'push' && '--recent' || '' }}
+              run: bun run --cwd packages/landing submit:indexnow ${INDEXNOW_MODE:+"$INDEXNOW_MODE"}

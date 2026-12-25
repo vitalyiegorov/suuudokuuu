@@ -42,13 +42,17 @@ jobs:
               id: version
               run: echo "tag=v$(jq -r .version packages/app/package.json)" >> "$GITHUB_OUTPUT"
 
-            - name: Require the release tag
+            - name: Require the release commit
               env:
                   GH_TOKEN: ${{ github.token }}
                   TAG: ${{ steps.version.outputs.tag }}
               run: |
-                  if ! gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${TAG}" --silent; then
+                  if ! tag_sha="$(gh api "repos/${GITHUB_REPOSITORY}/commits/refs/tags/${TAG}" --jq .sha)"; then
                     echo "::error::Tag ${TAG} does not exist, and the store build record is written to its release. Release the version before publishing."
+                    exit 1
+                  fi
+                  if [ "$tag_sha" != "$GITHUB_SHA" ]; then
+                    echo "::error::This commit is not ${TAG}, so the build would ship unreleased code as ${TAG}. Start the workflow with --ref ${TAG}."
                     exit 1
                   fi
 
