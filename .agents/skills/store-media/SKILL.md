@@ -170,7 +170,8 @@ Screenshots, end to end:
   created a version _below_ the released one, which Apple will never accept. Before
   publishing, check the repo version against the live one (`itunes.apple.com/lookup?id=6449440933`
   needs no credentials) and, if the store is ahead, release a higher
-  version with a `Release-As: x.y.z` commit footer.
+  version as the `## Releases` section of the root `AGENTS.md`
+  describes.
 - **A wrong version cannot be deleted.** App Store Connect refuses with "Only the
   first version of any platform can be deleted" and "A version cannot be deleted if
   any build has been uploaded for the platform". The only correction is to fix

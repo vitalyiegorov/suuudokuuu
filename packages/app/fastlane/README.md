@@ -221,8 +221,8 @@ never be submitted. Check the live version before publishing:
 curl -s "https://itunes.apple.com/lookup?id=6449440933" | grep -o '"version":"[^"]*"'
 ```
 
-If the store is ahead, release a higher version first: merge a commit with a
-`Release-As: x.y.z` footer, then run the Release workflow. A wrong version cannot be cleaned up afterwards: App Store Connect
+If the store is ahead, force a higher version as the `## Releases` section of
+the root `AGENTS.md` describes, and release it first. A wrong version cannot be cleaned up afterwards: App Store Connect
 refuses to delete any version once a build exists for the platform, so the only
 correction is to fix `package.json` and re-run the lane, which makes
 `ensure_version!` rename the editable version in place.
