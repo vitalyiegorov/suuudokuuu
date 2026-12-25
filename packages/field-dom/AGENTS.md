@@ -5,9 +5,6 @@ Lightweight React DOM components that render a `@suuudokuuu/field-core` `FieldEn
 ## Commands
 
 ```bash
-bun run build              # Build ESM + copy the stylesheet
-bun run build:esm         # TypeScript -> /dist/esm
-bun run build:styles      # Copy src/styles/field-dom.css -> dist/field-dom.css
 bun run test              # Unit tests
 bun run test:coverage     # With coverage report
 bun run ts                # TypeScript check

@@ -2,7 +2,7 @@ import { performance } from 'node:perf_hooks';
 
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 
-import { TechniqueManager, interactiveTechniqueOrder } from '../dist/esm/index.js';
+import { TechniqueManager, interactiveTechniqueOrder } from '../src/index.ts';
 
 import { benchmarkBoards } from './benchmark-boards.mjs';
 

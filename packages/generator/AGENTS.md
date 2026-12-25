@@ -5,9 +5,6 @@ Pure TypeScript Sudoku generation, gameplay state, navigation, and scoring engin
 ## Commands
 
 ```bash
-bun run build
-bun run build:esm
-bun run build:cjs
 bun run ts
 bun run test
 bun run test:coverage

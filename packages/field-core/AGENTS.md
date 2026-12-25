@@ -5,9 +5,6 @@ Headless, framework-agnostic sudoku field engine. Owns every piece of interactiv
 ## Commands
 
 ```bash
-bun run build              # Build ESM + CommonJS
-bun run build:esm         # TypeScript -> ESM /dist/esm
-bun run build:cjs         # TypeScript -> CommonJS /dist/cjs
 bun run test              # Unit tests
 bun run test:coverage     # With coverage report
 bun run ts                # TypeScript check

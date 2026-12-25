@@ -39,7 +39,7 @@ bun run --cwd packages/landing start    # the website
 Common root commands:
 
 ```bash
-bun run build          # build all packages (Turborepo)
+bun run build          # build the website and the MCP widget (Turborepo)
 bun run test           # unit tests (bun test)
 bun run format         # bun fmt
 bun run ts             # type check
