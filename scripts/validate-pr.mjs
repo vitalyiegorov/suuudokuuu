@@ -98,7 +98,7 @@ export function parsePullRequest({ title, body, head, draft }, repository) {
         if (line.search(references) !== 0) {
             continue;
         }
-        if (!/^refs/i.test(line)) {
+        if (!/^refs/iu.test(line)) {
             closing = true;
         }
         const match = /^\w+:?\s+([^# ]+)?#([1-9]\d*)\.?$/iu.exec(line);
