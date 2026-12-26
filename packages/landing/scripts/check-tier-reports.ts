@@ -7,6 +7,6 @@ import { buildTierTechniqueReports } from '../src/rating/utils/build-tier-techni
 
 deepStrictEqual(
     TIER_TECHNIQUE_REPORTS,
-    buildTierTechniqueReports(RATED_DIFFICULTY_LADDER.map(difficulty => RATING_SAMPLE_PUZZLES[difficulty]))
+    buildTierTechniqueReports(RATED_DIFFICULTY_LADDER.map(difficulty => [difficulty, RATING_SAMPLE_PUZZLES[difficulty]] as const))
 );
 process.stdout.write('Committed tier technique reports match a fresh computation\n');

@@ -63,7 +63,7 @@ export const SolverEntryBoard = ({ entry, onEnterValue, onSelect, selectedIndex 
                                 key={index}
                                 onSelect={onSelect}
                                 ref={cellRef}
-                                value={entry[index]}
+                                value={entry.charAt(index)}
                             />
                         );
                     })}

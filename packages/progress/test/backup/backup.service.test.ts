@@ -156,7 +156,7 @@ describe('BackupService', () => {
                 const firstSnapshot = yield* readDevice;
                 yield* importBackup(exported.backup);
 
-                return [firstSnapshot, yield* readDevice];
+                return [firstSnapshot, yield* readDevice] as const;
             }).pipe(Effect.provide(ProgressTestLayer));
 
             assert.deepStrictEqual(mergedAgain, merged);
@@ -202,7 +202,10 @@ describe('BackupService', () => {
 
     it.effect('imports a game listed twice in the file only once', () =>
         Effect.gen(function* () {
-            const exported = yield* exportDevice({ ...deviceA, completedGames: [deviceA.completedGames[0], ...deviceA.completedGames] });
+            const exported = yield* exportDevice({
+                ...deviceA,
+                completedGames: [...deviceA.completedGames.slice(0, 1), ...deviceA.completedGames]
+            });
             const restored = yield* importBackup(exported.backup).pipe(Effect.andThen(readDevice), Effect.provide(ProgressTestLayer));
 
             assert.deepStrictEqual(

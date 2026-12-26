@@ -1,8 +1,6 @@
-import { getDailyDifficulty } from '@suuudokuuu/puzzle-forge';
+import { findDailyDifficulty } from '@suuudokuuu/puzzle-forge';
 
 import { DailyWeekDayStateEnum } from '../enums/daily-week-day-state.enum';
-
-import { dailyGetDateString } from './daily-get-date-string.util';
 
 import type { DailyWeekDayInterface } from '../interfaces/daily-week-day.interface';
 
@@ -30,7 +28,7 @@ export const dailyGetWeekDays = (todayDayNumber: number, completedDayNumbers: re
 
         return {
             dayNumber,
-            difficulty: getDailyDifficulty(dailyGetDateString(dayNumber)),
+            difficulty: findDailyDifficulty(dayNumber),
             isLinkedToNext: isDaySolved && isSolved(dayNumber + 1),
             isLinkedToPrevious: isDaySolved && isSolved(dayNumber - 1) && offset > 0,
             state: getDayState(dayNumber, todayDayNumber, isDaySolved)

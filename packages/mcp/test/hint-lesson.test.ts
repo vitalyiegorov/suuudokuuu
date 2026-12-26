@@ -1,9 +1,11 @@
 import { it } from '@effect/vitest';
 import { FieldEngine, HintRegionKindEnum, StepScriptStepKindEnum, findHintStepScript, getCellKey } from '@suuudokuuu/field-core';
-import { DifficultyEnum } from '@suuudokuuu/generator';
+import { DifficultyEnum, getFieldCell } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
+
+import { isDefined } from '@rnw-community/shared';
 
 import { getHintLesson } from '../src/widget/utils/get-hint-lesson.util';
 
@@ -34,6 +36,7 @@ it.effect('shows every ruled-out cell and previews the hidden single', () =>
         });
         const pages = getHintLesson(findHintStepScript(engine.Sudoku), engine.Sudoku, {});
         const [evidence, reveal] = pages;
+        assert(isDefined(evidence) && isDefined(reveal));
 
         assertPageCopy(pages);
         assert.strictEqual(evidence.text, 'The 4s in rows 1, 6 and 7 and boxes 1 and 4 rule out the rest of column 1.');
@@ -63,6 +66,7 @@ it.effect('marks row and column witnesses when each is outside the outlined box'
         });
         const [evidence] = getHintLesson(findHintStepScript(engine.Sudoku), engine.Sudoku, {});
 
+        assert(isDefined(evidence));
         assertPageCopy([evidence]);
         assert.match(evidence.text, /^The 2s in (?:row|column) [1-9] and (?:row|column) [1-9] rule out the rest of box [1-9]\.$/u);
         assert.lengthOf([...evidence.stepState.patternCellKeys], 2);
@@ -79,6 +83,7 @@ it.effect('explains why the 4s in box 6 point into column 7 before showing the e
         assert.strictEqual(script?.technique, SolutionTechniqueEnum.PointingPair);
         const pages = getHintLesson(script, engine.Sudoku, {});
         const [evidence, reveal] = pages;
+        assert(isDefined(evidence) && isDefined(reveal));
 
         assert.lengthOf(pages, 2);
         assertPageCopy(pages);
@@ -106,7 +111,7 @@ it.effect('explains why the 4s in box 6 point into column 7 before showing the e
         assert.isAbove(eliminatedPairs.length, 0);
         assert.lengthOf(eliminatedPairs, script?.eliminations.length ?? 0);
         for (const [, value, row, column] of eliminatedPairs) {
-            const cell = engine.Sudoku.Field[Number(row) - 1][Number(column) - 1];
+            const cell = getFieldCell(engine.Sudoku.Field, { x: Number(column) - 1, y: Number(row) - 1 });
             assert.include(reveal.stepState.eliminatedCandidates.get(getCellKey(cell)) ?? [], Number(value));
         }
     })
@@ -119,6 +124,7 @@ it.effect('shows the struck candidates and the target without extra blocker mark
             difficulty: DifficultyEnum.Hard
         });
         const [, reveal] = getHintLesson(findHintStepScript(engine.Sudoku), engine.Sudoku, {});
+        assert(isDefined(reveal));
         assert.strictEqual(reveal.stepState.targetCellKey, '2-1');
         assert.sameMembers(reveal.stepState.eliminatedCandidates.get('0-6') ?? [], [4]);
         assert.sameMembers(reveal.stepState.eliminatedCandidates.get('2-6') ?? [], [4]);
@@ -164,9 +170,10 @@ it.effect('keeps a forcing-chain witness, crossed candidates and the placement w
 
         assert.strictEqual(script?.technique, SolutionTechniqueEnum.NishioForcingChain);
         assert.lengthOf(pages, 3);
-        assert.isDefined(pages[0].stepState.explanation);
+        assert.isDefined(pages[0]?.stepState.explanation);
+        assert.isDefined(pages[1]);
         assert.isAbove(pages[1].stepState.eliminatedCandidates.size, 0);
-        assert.isDefined(pages[2].target);
+        assert.isDefined(pages[2]?.target);
         assertPageCopy(pages);
         assert.strictEqual(pages[0].text, 'Trying 8 in row 1 column 4 gives row 4 column 7 two digits.');
         assert.strictEqual(pages[1].text, 'The conflict rules out 8 in row 1 column 4.');
@@ -191,10 +198,10 @@ it.effect('shows both forcing witnesses in script order with their own overlays'
             pages.flatMap(page => page.stepState.explanation ?? []),
             witnesses
         );
-        assert.strictEqual(pages[0].text, 'Trying 8 in row 2 column 2 leaves no place for 8 in row 5.');
-        assert.strictEqual(pages[1].text, 'The conflict rules out 8 in row 2 column 2.');
-        assert.strictEqual(pages[4].text, 'Trying 6 in row 6 column 1 gives row 7 column 4 two digits.');
-        assert.strictEqual(pages[5].text, 'The conflict rules out 6 in row 6 column 1.');
+        assert.strictEqual(pages[0]?.text, 'Trying 8 in row 2 column 2 leaves no place for 8 in row 5.');
+        assert.strictEqual(pages[1]?.text, 'The conflict rules out 8 in row 2 column 2.');
+        assert.strictEqual(pages[4]?.text, 'Trying 6 in row 6 column 1 gives row 7 column 4 two digits.');
+        assert.strictEqual(pages[5]?.text, 'The conflict rules out 6 in row 6 column 1.');
     })
 );
 
@@ -206,6 +213,7 @@ it.effect('names a column X-Wing and the struck digit without attributing it to 
         });
         const script = findHintStepScript(engine.Sudoku);
         const [deduction] = getHintLesson(script, engine.Sudoku, {});
+        assert(isDefined(deduction));
 
         assert.strictEqual(script?.technique, SolutionTechniqueEnum.XWing);
         assert.strictEqual(deduction.text, 'X-Wing rules out 7 in the crossed spots.');

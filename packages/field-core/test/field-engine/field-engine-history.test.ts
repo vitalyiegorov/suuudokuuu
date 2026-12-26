@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 
 import { it as effectIt } from '@effect/vitest';
-import { DifficultyEnum } from '@suuudokuuu/generator';
+import { DifficultyEnum, getFieldCell } from '@suuudokuuu/generator';
 import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 
@@ -20,7 +20,8 @@ describe('FieldEngine history invariants', () => {
                 candidates: { '0-2': [4] },
                 eliminatedCandidates: { '2-7': [6] }
             });
-            const [[placed, given]] = engine.getSnapshot().field;
+            const placed = getFieldCell(engine.getSnapshot().field, { x: 0, y: 0 });
+            const given = getFieldCell(engine.getSnapshot().field, { x: 1, y: 0 });
 
             assert.isTrue(engine.canEraseValue(placed));
             assert.isFalse(engine.canEraseValue(given));
@@ -29,13 +30,13 @@ describe('FieldEngine history invariants', () => {
             engine.selectCell(placed);
             engine.eraseValue(placed);
             assert.strictEqual(engine.getSnapshot().sudokuString, sudokuString);
-            const [[cleared]] = engine.getSnapshot().field;
+            const cleared = getFieldCell(engine.getSnapshot().field, { x: 0, y: 0 });
             assert.strictEqual(engine.getSnapshot().selectedCell?.value, 0);
             assert.isFalse(engine.canEraseValue(cleared));
             assert.deepEqual(engine.getSnapshot().candidates, { '0-2': [4] });
             assert.deepEqual(engine.getSnapshot().eliminatedCandidates, {});
             assert.isTrue(engine.undo());
-            const [[restored]] = engine.getSnapshot().field;
+            const restored = getFieldCell(engine.getSnapshot().field, { x: 0, y: 0 });
             assert.isTrue(engine.canEraseValue(restored));
             assert.strictEqual(engine.getSnapshot().selectedCell?.value, 5);
             assert.deepEqual(engine.getSnapshot().eliminatedCandidates, { '2-7': [6] });
@@ -46,7 +47,7 @@ describe('FieldEngine history invariants', () => {
 
     it('ignores missing notes and preserves other notes when toggling with undo', () => {
         const engine = new FieldEngine({ sudokuString, difficulty: DifficultyEnum.Newbie });
-        const [[cell]] = engine.getSnapshot().field;
+        const cell = getFieldCell(engine.getSnapshot().field, { x: 0, y: 0 });
 
         engine.removeCandidate(cell, 5);
         expect(engine.getSnapshot().candidates).toEqual({});
@@ -62,14 +63,14 @@ describe('FieldEngine history invariants', () => {
     it('keeps mistakes when undoing and redoing a correct placement', () => {
         const engine = new FieldEngine({ sudokuString, difficulty: DifficultyEnum.Newbie });
 
-        engine.placeValue(engine.getSnapshot().field[0][0], 4);
-        engine.placeValue(engine.getSnapshot().field[0][0], 5);
+        engine.placeValue(getFieldCell(engine.getSnapshot().field, { x: 0, y: 0 }), 4);
+        engine.placeValue(getFieldCell(engine.getSnapshot().field, { x: 0, y: 0 }), 5);
         expect(engine.undo()).toBe(true);
         expect(engine.getSnapshot().mistakes).toBe(1);
-        expect(engine.getSnapshot().field[0][0].value).toBe(0);
+        expect(getFieldCell(engine.getSnapshot().field, { x: 0, y: 0 }).value).toBe(0);
         expect(engine.redo()).toBe(true);
         expect(engine.getSnapshot().mistakes).toBe(1);
-        expect(engine.getSnapshot().field[0][0].value).toBe(5);
+        expect(getFieldCell(engine.getSnapshot().field, { x: 0, y: 0 }).value).toBe(5);
     });
 
     it('redoes the placement of an applied hint without restarting its player', () => {
@@ -95,14 +96,14 @@ describe('FieldEngine history invariants', () => {
     it('preserves previously published grid and notes across subsequent mutations', () => {
         const engine = new FieldEngine({ sudokuString, difficulty: DifficultyEnum.Newbie });
 
-        engine.toggleCandidate(engine.getSnapshot().field[0][0], 5);
+        engine.toggleCandidate(getFieldCell(engine.getSnapshot().field, { x: 0, y: 0 }), 5);
         const previousSnapshot = engine.getSnapshot();
 
-        engine.placeValue(previousSnapshot.field[0][0], 5);
+        engine.placeValue(getFieldCell(previousSnapshot.field, { x: 0, y: 0 }), 5);
         engine.undo();
-        engine.toggleCandidate(engine.getSnapshot().field[0][0], 4);
+        engine.toggleCandidate(getFieldCell(engine.getSnapshot().field, { x: 0, y: 0 }), 4);
         expect(previousSnapshot.sudokuString).toBe(sudokuString);
-        expect(previousSnapshot.field[0][0].value).toBe(0);
+        expect(getFieldCell(previousSnapshot.field, { x: 0, y: 0 }).value).toBe(0);
         expect(previousSnapshot.candidates['0-0']).toEqual([5]);
         expect(engine.getSnapshot().candidates['0-0']).toEqual([5, 4]);
     });

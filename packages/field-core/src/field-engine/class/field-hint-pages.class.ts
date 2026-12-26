@@ -91,11 +91,13 @@ export class FieldHintPages {
     }
 
     showPage(pageIndex: number): number {
-        if (pageIndex < 0 || pageIndex >= this.pages.length) {
+        const page = this.pages[pageIndex];
+
+        if (!isDefined(page)) {
             return -1;
         }
 
-        const { hintLevel } = this.pages[pageIndex];
+        const { hintLevel } = page;
         const revealedLevelCount = Math.max(hintLevelOrder.indexOf(hintLevel) - hintLevelOrder.indexOf(this.revealedHintLevel), 0);
 
         this.pageIndex = pageIndex;

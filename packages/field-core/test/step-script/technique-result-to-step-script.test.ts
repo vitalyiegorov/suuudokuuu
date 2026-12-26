@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum, TechniqueManager, createTechniqueStrategies } from '@suuudokuuu/techniques';
+import { assert } from 'chai';
 
 import { isDefined } from '@rnw-community/shared';
 
@@ -91,6 +92,7 @@ describe('techniqueResultToStepScript', () => {
         const result = findResult(hiddenSingleBoard, SolutionTechniqueEnum.HiddenSingle);
         const script = techniqueResultToStepScript(result);
         const [revealStep, placeStep] = script.steps;
+        assert(isDefined(revealStep) && isDefined(placeStep));
 
         expect(script.technique).toBe(SolutionTechniqueEnum.HiddenSingle);
         expect(script.steps.map(step => step.kind)).toEqual([StepScriptStepKindEnum.RevealCandidates, StepScriptStepKindEnum.PlaceValue]);
@@ -117,6 +119,7 @@ describe('techniqueResultToStepScript', () => {
 
         const result = findResult(hiddenSingleBoard, SolutionTechniqueEnum.HiddenSingle);
         const [revealStep] = techniqueResultToStepScript(result).steps;
+        assert(isDefined(revealStep));
 
         expect(revealStep.narration).toEqual({
             technique: SolutionTechniqueEnum.HiddenSingle,
@@ -148,6 +151,7 @@ describe('techniqueResultToStepScript', () => {
         const result = findResult(pointingPairBoard, SolutionTechniqueEnum.PointingPair);
         const script = techniqueResultToStepScript(result);
         const [revealStep, strikeStep] = script.steps;
+        assert(isDefined(revealStep) && isDefined(strikeStep));
 
         expect(script.technique).toBe(SolutionTechniqueEnum.PointingPair);
         expect(revealStep).toEqual({
@@ -164,6 +168,7 @@ describe('techniqueResultToStepScript', () => {
 
         const result = findResult(hiddenPairBoard, SolutionTechniqueEnum.HiddenPair);
         const [revealStep] = techniqueResultToStepScript(result).steps;
+        assert(isDefined(revealStep));
         const eliminatedValues = result.eliminations.map(elimination => elimination.value);
 
         expect(revealStep.narration.values).toHaveLength(2);
@@ -176,6 +181,7 @@ describe('techniqueResultToStepScript', () => {
 
         const result = findResult(hiddenTripleBoard, SolutionTechniqueEnum.HiddenTriple);
         const [revealStep] = techniqueResultToStepScript(result).steps;
+        assert(isDefined(revealStep));
         const revealedByCell =
             revealStep.kind === StepScriptStepKindEnum.RevealCandidates
                 ? revealStep.candidates.map(({ cell, value }) => `${cell.y}-${cell.x}=${value}`)
@@ -190,7 +196,7 @@ describe('techniqueResultToStepScript', () => {
 
         const { steps } = new TechniqueManager(Sudoku.fromString(aicLoopBoard, defaultSudokuConfig)).solveLogically();
         const result = steps.find(
-            step => step.technique === SolutionTechniqueEnum.AIC && step.chain?.[0].value !== step.chain?.at(-1)?.value
+            step => step.technique === SolutionTechniqueEnum.AIC && step.chain?.[0]?.value !== step.chain?.at(-1)?.value
         );
         const revealStep = isDefined(result)
             ? techniqueResultToStepScript(result).steps.find(step => step.kind === StepScriptStepKindEnum.RevealCandidates)

@@ -6,7 +6,7 @@ export const COMFORT_SCALE_STORAGE_KEY = 'suuudokuuu-landing-comfort-scale';
 
 export const COMFORT_SCALE_CSS_PROPERTY = '--landing-scale';
 
-export const COMFORT_SCALE_STEPS: readonly ComfortScaleStepInterface[] = [
+export const COMFORT_SCALE_STEPS: readonly [ComfortScaleStepInterface, ...ComfortScaleStepInterface[]] = [
     { id: ComfortScaleStepEnum.DEFAULT, symbol: 'A', scale: 1 },
     { id: ComfortScaleStepEnum.LARGE, symbol: 'A+', scale: 1.15 },
     { id: ComfortScaleStepEnum.LARGEST, symbol: 'A++', scale: 1.3 }

@@ -1,10 +1,12 @@
 import { describe } from 'bun:test';
 
 import { it } from '@effect/vitest';
-import { DifficultyEnum, getCellKey } from '@suuudokuuu/generator';
+import { DifficultyEnum, getCellKey, getFieldCell } from '@suuudokuuu/generator';
 import { CandidateContext, SolutionTechniqueEnum, createTechniqueStrategies } from '@suuudokuuu/techniques';
 import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
+
+import { isDefined } from '@rnw-community/shared';
 
 import { FieldEngine } from '../../src/field-engine/class/field-engine.class';
 import { HintLevelEnum } from '../../src/step-script/enum/hint-level.enum';
@@ -41,7 +43,7 @@ const forcingHintIndex = 12;
 
 const fieldCells = new FieldEngine({ sudokuString: nakedPairBoard, difficulty: DifficultyEnum.Newbie }).Sudoku.Field;
 
-const createCell = (y: number, x: number): CellInterface => fieldCells[y][x];
+const createCell = (y: number, x: number): CellInterface => getFieldCell(fieldCells, { x, y });
 
 const createHintEngine = (): { engine: FieldEngine; script: StepScriptInterface } => {
     const engine = new FieldEngine({ sudokuString: nakedPairBoard, difficulty: DifficultyEnum.Newbie });
@@ -122,10 +124,13 @@ describe('getHintRegion', () => {
 
             assert(script !== null, 'Expected a hidden pair');
 
-            const { cells, values } = script.steps[0].narration;
+            const [firstStep] = script.steps;
+            assert(isDefined(firstStep));
+            const { cells, values } = firstStep.narration;
             const [firstCell] = cells;
-            const rowCandidateCellCount = engine.Sudoku.Field[firstCell.y].filter(cell =>
-                engine.Sudoku.getCellCandidates(cell).some(value => values.includes(value))
+            assert(isDefined(firstCell));
+            const rowCandidateCellCount = engine.Sudoku.Field.flat().filter(
+                cell => cell.y === firstCell.y && engine.Sudoku.getCellCandidates(cell).some(value => values.includes(value))
             ).length;
 
             assert.deepEqual(getHintRegion(cells), { kind: HintRegionKindEnum.ROW, number: 1 });
@@ -154,6 +159,7 @@ describe('getHintRegion', () => {
             const [hiddenSingleStrategy] = createTechniqueStrategies().filter(
                 strategy => strategy.technique === SolutionTechniqueEnum.HiddenSingle
             );
+            assert(isDefined(hiddenSingleStrategy));
             const hiddenSingle = hiddenSingleStrategy
                 .find(CandidateContext.fromSudoku(engine.Sudoku))
                 .find(
@@ -201,6 +207,7 @@ describe('getHintRegion', () => {
             assert(script.placement !== undefined, 'Expected a chain placement');
 
             const [targetElimination] = firstStrike.eliminations;
+            assert(isDefined(targetElimination));
             const techniqueState = buildStepScriptState(script, 0, HintLevelEnum.TECHNIQUE);
 
             assert.deepEqual(techniqueState.hintRegion, getHintRegion(firstReveal.patternCells, targetElimination.cell));
@@ -236,6 +243,7 @@ describe('technique level region highlight', () => {
         const [hiddenSingleStrategy] = createTechniqueStrategies().filter(
             strategy => strategy.technique === SolutionTechniqueEnum.HiddenSingle
         );
+        assert(isDefined(hiddenSingleStrategy));
         const hiddenSingle = hiddenSingleStrategy
             .find(CandidateContext.fromSudoku(engine.Sudoku))
             .find(result => isUnit(result.reasonCells));
@@ -247,9 +255,9 @@ describe('technique level region highlight', () => {
 
     it.effect('highlights every cell of the named row, column, or box', () =>
         Effect.sync(() => {
-            const rowScript = findHiddenSingleScript(nakedPairBoard, cells => cells.every(cell => cell.y === cells[0].y));
-            const columnScript = findHiddenSingleScript(nakedPairBoard, cells => cells.every(cell => cell.x === cells[0].x));
-            const boxScript = findHiddenSingleScript(hiddenSingleBoard, cells => cells.every(cell => cell.group === cells[0].group));
+            const rowScript = findHiddenSingleScript(nakedPairBoard, cells => cells.every(cell => cell.y === cells[0]?.y));
+            const columnScript = findHiddenSingleScript(nakedPairBoard, cells => cells.every(cell => cell.x === cells[0]?.x));
+            const boxScript = findHiddenSingleScript(hiddenSingleBoard, cells => cells.every(cell => cell.group === cells[0]?.group));
             const rowState = buildStepScriptState(rowScript, 0, HintLevelEnum.TECHNIQUE);
             const columnState = buildStepScriptState(columnScript, 0, HintLevelEnum.TECHNIQUE);
             const boxState = buildStepScriptState(boxScript, 0, HintLevelEnum.TECHNIQUE);
@@ -269,12 +277,12 @@ describe('technique level region highlight', () => {
 
     it.effect('marks the cells that block a hidden single at the pattern level instead of its unit again', () =>
         Effect.sync(() => {
-            const boxScript = findHiddenSingleScript(hiddenSingleBoard, cells => cells.every(cell => cell.group === cells[0].group));
+            const boxScript = findHiddenSingleScript(hiddenSingleBoard, cells => cells.every(cell => cell.group === cells[0]?.group));
             const [revealStep] = boxScript.steps;
             const { regionCellKeys } = buildStepScriptState(boxScript, 0, HintLevelEnum.TECHNIQUE);
             const { patternCellKeys } = buildStepScriptState(boxScript, 0, HintLevelEnum.PATTERN);
 
-            assert(revealStep.kind === StepScriptStepKindEnum.RevealCandidates, 'Expected a reveal step');
+            assert(revealStep?.kind === StepScriptStepKindEnum.RevealCandidates, 'Expected a reveal step');
             assert.isAbove(patternCellKeys.size, 0);
             assert.deepEqual(patternCellKeys, new Set(revealStep.patternCells.map(getCellKey)));
             assert.isTrue(

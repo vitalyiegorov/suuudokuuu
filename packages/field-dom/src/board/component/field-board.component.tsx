@@ -80,7 +80,7 @@ export const FieldBoard = ({
         if (isDefined(direction)) {
             isKeyboardDrivenRef.current = true;
             if (!isDefined(selectedCell)) {
-                engine.selectCell(snapshot.field[0][0]);
+                engine.selectCell(snapshot.field[0]?.[0]);
             }
             engine.moveSelection(direction);
         } else if (isDefined(digit)) {

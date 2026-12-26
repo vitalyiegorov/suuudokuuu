@@ -37,7 +37,7 @@ const findMisreadCell = (
             (probabilities[cellIndex] ?? []).map((probability, digitIndex) => ({
                 cellIndex,
                 digit: String(digitIndex + 1),
-                likelihood: probability / confidences[cellIndex]
+                likelihood: probability / (confidences[cellIndex] ?? Infinity)
             }))
         )
         .filter(({ cellIndex, digit, likelihood }) => digit !== clueString[cellIndex] && likelihood >= minimumLikelihood)
@@ -71,14 +71,12 @@ export const repairRecognizedPuzzle = (recognized: RecognizedPuzzleInterface, un
         return isDefined(misread) ? reviewClue(split, misread.cellIndex, misread.digit) : split;
     }
 
-    const misflaggedCellIndex = Array.from(split.entryString, (_, cellIndex) => cellIndex).find(
-        cellIndex =>
-            split.entryString[cellIndex] !== blankCell &&
-            countSolutions(replaceCell(split.clueString, cellIndex, split.entryString[cellIndex])) === 1
+    const misflagged = Array.from(split.entryString, (digit, cellIndex) => ({ cellIndex, digit })).find(
+        ({ cellIndex, digit }) => digit !== blankCell && countSolutions(replaceCell(split.clueString, cellIndex, digit)) === 1
     );
 
-    if (isDefined(misflaggedCellIndex)) {
-        return reviewClue(split, misflaggedCellIndex, split.entryString[misflaggedCellIndex]);
+    if (isDefined(misflagged)) {
+        return reviewClue(split, misflagged.cellIndex, misflagged.digit);
     }
 
     const digitString = Array.from(split.clueString, (digit, cellIndex) =>

@@ -6,6 +6,8 @@ import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 
+import { isDefined } from '@rnw-community/shared';
+
 import { FieldEngine } from '../../src/field-engine/class/field-engine.class';
 import { HintLevelEnum } from '../../src/step-script/enum/hint-level.enum';
 import { HintRegionKindEnum } from '../../src/step-script/enum/hint-region-kind.enum';
@@ -128,12 +130,15 @@ describe('hint pages', () => {
             const cellName = ({ x, y }: { readonly x: number; readonly y: number }): string => `r${y + 1}c${x + 1}`;
             const readPage = (): [HintLevelEnum, StepScriptStepKindEnum, SolutionTechniqueEnum, number] => {
                 const { hintLevel, revealedImplicationCount, stepIndex } = engine.getSnapshot();
-                const { kind, narration } = script.steps[stepIndex];
+                const step = script.steps[stepIndex];
+                assert(isDefined(step));
+                const { kind, narration } = step;
                 const { candidateCellKeys } = buildStepScriptState(script, stepIndex, hintLevel, revealedImplicationCount);
 
                 return [hintLevel, kind, narration.technique, candidateCellKeys.size];
             };
             const [revealStep, strikeStep] = script.steps;
+            assert(isDefined(revealStep) && isDefined(strikeStep));
 
             engine.startStepScript(script, HintLevelEnum.TECHNIQUE);
 
@@ -178,7 +183,9 @@ describe('hint pages', () => {
             const script = requireHint(engine);
             const readPage = (): [HintLevelEnum, StepScriptStepKindEnum, SolutionTechniqueEnum] => {
                 const { hintLevel, stepIndex } = engine.getSnapshot();
-                const { kind, narration } = script.steps[stepIndex];
+                const step = script.steps[stepIndex];
+                assert(isDefined(step));
+                const { kind, narration } = step;
 
                 return [hintLevel, kind, narration.technique];
             };
@@ -205,6 +212,7 @@ describe('hint pages', () => {
         Effect.sync(() => {
             const engine = createEngine(chainBoard);
             const [revealStep, strikeStep, ...laterSteps] = requireHint(engine).steps;
+            assert(isDefined(revealStep) && isDefined(strikeStep));
 
             engine.startStepScript({ ...requireHint(engine), steps: [strikeStep, revealStep, ...laterSteps] }, HintLevelEnum.PATTERN);
             engine.hintNext();
@@ -322,7 +330,7 @@ describe('hint pages', () => {
             const implications = Array.from(
                 { length: longBranchImplicationCount },
                 (_, index) => branch.branch.implications[index % branch.branch.implications.length]
-            );
+            ).filter(isDefined);
             const longBranch = { ...branch, branch: { ...branch.branch, implications } };
             const longScript = { ...script, steps: script.steps.map(step => (step === branch ? longBranch : step)) };
 

@@ -50,7 +50,7 @@ const getIndexedCandidates = (candidates: CurrentRunType['candidates']): Record<
     const indexedCandidates: Record<number, number[]> = {};
 
     for (const [cellKey, values] of Object.entries(candidates)) {
-        const [y, x] = cellKey.split('-').map(part => parseInt(part, 10));
+        const [y = NaN, x = NaN] = cellKey.split('-').map(part => parseInt(part, 10));
 
         indexedCandidates[y * defaultSudokuConfig.fieldSize + x] = [...values];
     }

@@ -14,10 +14,10 @@ export const splitRecognizedPuzzle = (
     const digits = Array.from(puzzleString);
 
     return {
-        clueString: digits.map((digit, index) => (handwritten[index] ? '.' : digit)).join(''),
-        entryString: digits.map((digit, index) => (handwritten[index] ? digit : '.')).join(''),
+        clueString: digits.map((digit, index) => (handwritten[index] === true ? '.' : digit)).join(''),
+        entryString: digits.map((digit, index) => (handwritten[index] === true ? digit : '.')).join(''),
         uncertainCellIndexes: digits.flatMap((digit, index) =>
-            /[1-9]/u.test(digit) && confidences[index] < uncertainConfidence ? [index] : []
+            /[1-9]/u.test(digit) && (confidences[index] ?? 1) < uncertainConfidence ? [index] : []
         )
     };
 };

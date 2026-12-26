@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { DifficultyEnum, Sudoku, defaultSudokuConfig, getCellKey } from '@suuudokuuu/generator';
+import { defaultSudokuConfig, DifficultyEnum, getCellKey, getFieldCell, Sudoku } from '@suuudokuuu/generator';
 import { getHellCorpusRecord, getInfinityCorpusPuzzle, hellCorpusSize } from '@suuudokuuu/hell-corpus';
 import { createSeededRandom } from '@suuudokuuu/solver-core';
 import { findPlacementChain } from '@suuudokuuu/techniques';
@@ -136,7 +136,7 @@ const playHints = (puzzle: string, noteMode: NoteModeType): { outcome: string; p
             placements += 1;
         }
 
-        const placedValue = placement ? engine.Sudoku.Field[placement.cell.y][placement.cell.x].value : 0;
+        const placedValue = placement ? getFieldCell(engine.Sudoku.Field, placement.cell).value : 0;
         const lostSolutionNotes = getBlankCells(engine).filter(
             cell => noteMode !== 'no notes' && !engine.getCellCandidates(cell).includes(engine.Sudoku.getCorrectValue(cell))
         );
@@ -162,7 +162,7 @@ describe('hint progress over puzzle corpora', () => {
     it.each(
         cases.flatMap(([label, puzzle], index): [string, NoteModeType, string][] => [
             [label, 'no notes', puzzle],
-            [label, noteModes[index % noteModes.length], puzzle]
+            [label, noteModes[index % noteModes.length] ?? 'no notes', puzzle]
         ])
     )(
         '%s, %s: each hint makes safe progress until the board is solved',

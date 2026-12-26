@@ -74,7 +74,7 @@ const renderSampleFile = (tiers: string[]): string =>
         ''
     ].join('\n');
 
-const renderReportsFile = (samples: RatedSamplePuzzleInterface[][]): string =>
+const renderReportsFile = (samples: (readonly [RatedDifficultyType, RatedSamplePuzzleInterface[]])[]): string =>
     [
         "import { DifficultyEnum } from '@suuudokuuu/generator';",
         '',
@@ -92,14 +92,10 @@ const generateRatingSample = (): void => {
 
         process.stdout.write(`${DIFFICULTY_NAMES[difficulty]}: ${entries.length} puzzles forged\n`);
 
-        return entries;
+        return [difficulty, entries] as const;
     });
 
-    writeFileSync(
-        SAMPLE_FILE_PATH,
-        renderSampleFile(RATED_DIFFICULTY_LADDER.map((difficulty, index) => renderTier(difficulty, samples[index]))),
-        'utf8'
-    );
+    writeFileSync(SAMPLE_FILE_PATH, renderSampleFile(samples.map(([difficulty, entries]) => renderTier(difficulty, entries))), 'utf8');
     writeFileSync(REPORTS_FILE_PATH, renderReportsFile(samples), 'utf8');
     process.stdout.write(`Wrote ${SAMPLE_FILE_PATH} and ${REPORTS_FILE_PATH}\n`);
 };
