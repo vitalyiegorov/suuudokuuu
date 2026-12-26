@@ -44,72 +44,58 @@ export const useKeyboardControls = (
             return emptyFn;
         }
 
-        // oxlint-disable-next-line max-statements -- Web keyboard handler branches over every pro-player key binding
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (isIgnoredKeyDown(e)) {
-                return;
+        const findDigitAction = ({ code, shiftKey }: KeyboardEvent, selectedCell: CellInterface): OnEventFn<void> | null => {
+            const digitMatch = DIGIT_CODE_PATTERN.exec(code);
+
+            if (!isDefined(digitMatch)) {
+                return null;
             }
 
-            const { key, code, shiftKey } = e;
-            const sudoku = engine.Sudoku;
+            const value = Number(digitMatch[1]);
+
+            if (!shiftKey) {
+                return () => onSelectValue(value);
+            }
+
+            return engine.Sudoku.isBlankCell(selectedCell) ? () => gameToggleCellCandidate(engine, { ...selectedCell, value }) : emptyFn;
+        };
+
+        const findKeyAction = (event: KeyboardEvent): OnEventFn<void> | null => {
+            const { key, code } = event;
             const { selectedCell, stepScript } = engine.getSnapshot();
 
             if (isDefined(stepScript)) {
-                if (key === 'Escape') {
-                    e.preventDefault();
-                    engine.stopStepScript();
-                }
-
-                return;
+                return key === 'Escape' ? () => engine.stopStepScript() : null;
             }
 
             if (ARROW_KEYS.has(key)) {
-                e.preventDefault();
-                onSelectCell(gameGetArrowTargetCell(sudoku, selectedCell ?? getFieldCell(sudoku.Field, { x: 0, y: 0 }), key));
-
-                return;
+                return () =>
+                    onSelectCell(
+                        gameGetArrowTargetCell(engine.Sudoku, selectedCell ?? getFieldCell(engine.Sudoku.Field, { x: 0, y: 0 }), key)
+                    );
             }
 
             if (key === ' ' || code === 'KeyN') {
-                e.preventDefault();
-
-                if (isDefined(selectedCell)) {
-                    gameToggleInputMode(engine);
-                }
-
-                return;
+                return isDefined(selectedCell) ? () => gameToggleInputMode(engine) : emptyFn;
             }
 
             if (code === 'KeyA') {
-                e.preventDefault();
-
-                if (canToggleAutoCandidates) {
-                    gameToggleAutoCandidates(engine);
-                }
-
-                return;
+                return canToggleAutoCandidates ? () => gameToggleAutoCandidates(engine) : emptyFn;
             }
 
             if (key === 'Escape') {
-                e.preventDefault();
-                onExit();
-
-                return;
+                return onExit;
             }
 
-            const digitMatch = DIGIT_CODE_PATTERN.exec(code);
+            return isDefined(selectedCell) ? findDigitAction(event, selectedCell) : null;
+        };
 
-            if (isDefined(selectedCell) && isDefined(digitMatch)) {
-                e.preventDefault();
-                const value = Number(digitMatch[1]);
+        const handleKeyDown = (event: KeyboardEvent) => {
+            const keyAction = isIgnoredKeyDown(event) ? null : findKeyAction(event);
 
-                if (shiftKey) {
-                    if (sudoku.isBlankCell(selectedCell)) {
-                        gameToggleCellCandidate(engine, { ...selectedCell, value });
-                    }
-                } else {
-                    onSelectValue(value);
-                }
+            if (isDefined(keyAction)) {
+                event.preventDefault();
+                keyAction();
             }
         };
 
