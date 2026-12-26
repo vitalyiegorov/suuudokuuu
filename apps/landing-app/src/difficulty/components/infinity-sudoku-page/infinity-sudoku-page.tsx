@@ -27,12 +27,7 @@ import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-boar
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
 import { TechniqueLink } from '../../../techniques/components/technique-link/technique-link';
@@ -67,20 +62,55 @@ export const InfinitySudokuPage = ({ locale }: Props) => {
     const hellSeRatingRange = formatSeRatingRange(hellReport);
     const additionalPuzzleCount = infinityCorpusSize - 4;
 
+    const breadcrumbs = [
+        { label: <Trans>Home</Trans>, path: buildLocalizedPagePath(homePageMetadata) },
+        { label: <Trans>Sudoku difficulties</Trans>, path: buildLocalizedPagePath(sudokuDifficultiesPageMetadata) },
+        { label: <Trans>Infinity</Trans> }
+    ];
+
+    const faqEntries = [
+        {
+            question: <Trans>What is Infinity sudoku?</Trans>,
+            answer: (
+                <Trans>
+                    Suuudokuuu’s hardest tier: {infinityCorpusSize} of the hardest sudoku puzzles ever published, each with a published SE
+                    rating of {minimumRatingLabel} or more, playable for free with no ads.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Can I play AI Escargot and Everest here?</Trans>,
+            answer: (
+                <Trans>
+                    Yes. Both are in the Infinity set, along with Platinum Blonde and Golden Nugget. Each game reshuffles digits, rows and
+                    columns, so the grid looks different every time while the puzzle stays the same.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Is Infinity harder than Hell?</Trans>,
+            answer: (
+                <Trans>
+                    Yes. Our sample measures Hell at SE {hellSeRatingRange}, and every Infinity puzzle carries a published rating between{' '}
+                    {lowestRatingLabel} and {highestRatingLabel}. Hell boards still yield to our technique ladder; Infinity boards do not.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Do Infinity puzzles have a unique solution?</Trans>,
+            answer: (
+                <Trans>
+                    Yes. Every grid is checked by a Dancing Links exact-cover solver and a bitmask solver before it ships, and each has
+                    exactly one solution.
+                </Trans>
+            )
+        }
+    ];
+
     return (
         <main>
             <ArticleSchema metadata={infinitySudokuPageMetadata} />
-            <PageHeader metadata={infinitySudokuPageMetadata}>
-                <BreadcrumbListItem path={buildLocalizedPagePath(homePageMetadata)}>
-                    <Trans>Home</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem path={buildLocalizedPagePath(sudokuDifficultiesPageMetadata)}>
-                    <Trans>Sudoku difficulties</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem>
-                    <Trans>Infinity</Trans>
-                </BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={infinitySudokuPageMetadata} breadcrumbs={breadcrumbs} />
             <DifficultyBoard chatPlayLabels={buildChatPlayLabels(i18n)} difficulty={DifficultyEnum.Infinity}>
                 <Trans>An Infinity record puzzle from the same curated set the app uses, reshuffled. Play it right here.</Trans>
             </DifficultyBoard>
@@ -194,56 +224,7 @@ export const InfinitySudokuPage = ({ locale }: Props) => {
                 </Trans>
             </p>
             <StoreBadges campaign={StoreBadgeCampaignEnum.DIFFICULTY} />
-            <FaqPage>
-                <FaqHeading>
-                    <Trans>Infinity Sudoku FAQ</Trans>
-                </FaqHeading>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>What is Infinity sudoku?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Suuudokuuu’s hardest tier: {infinityCorpusSize} of the hardest sudoku puzzles ever published, each with a
-                            published SE rating of {minimumRatingLabel} or more, playable for free with no ads.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Can I play AI Escargot and Everest here?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Yes. Both are in the Infinity set, along with Platinum Blonde and Golden Nugget. Each game reshuffles digits,
-                            rows and columns, so the grid looks different every time while the puzzle stays the same.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Is Infinity harder than Hell?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Yes. Our sample measures Hell at SE {hellSeRatingRange}, and every Infinity puzzle carries a published rating
-                            between {lowestRatingLabel} and {highestRatingLabel}. Hell boards still yield to our technique ladder; Infinity
-                            boards do not.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Do Infinity puzzles have a unique solution?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Yes. Every grid is checked by a Dancing Links exact-cover solver and a bitmask solver before it ships, and each
-                            has exactly one solution.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-            </FaqPage>
+            <FaqPage heading={<Trans>Infinity Sudoku FAQ</Trans>} entries={faqEntries} />
             <DifficultyNavigation previous={hellSudokuPageMetadata} />
         </main>
     );

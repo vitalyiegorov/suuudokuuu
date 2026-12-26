@@ -2,12 +2,7 @@ import Link from 'next/link';
 
 import { HintDemo } from '../../../../learn/components/hint-demo/hint-demo';
 import { ArticleSchema } from '../../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
 import { PageHeader } from '../../../../seo/components/page-header/page-header';
 import { SITE_NAME, SITE_PLAY_URL } from '../../../../seo/constants/site.constant';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
@@ -24,14 +19,31 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(sudokuHintsDemoPageMetadata);
 
+const BREADCRUMBS = [
+    { label: 'Home', path: homePageMetadata.path },
+    { label: 'Learn sudoku', path: learnSudokuPageMetadata.path },
+    { label: 'Sudoku hints explained' }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Does a hint just fill in the answer?',
+        answer: 'No. It starts with the technique and region, then the pattern, then a walkthrough. You decide how many levels to open.'
+    },
+    {
+        question: 'Does asking for a hint cost points?',
+        answer: 'Yes. In the app each hint level is charged when you reveal it, and closing a hint keeps only the levels you saw.'
+    },
+    {
+        question: 'Are hints available on the hardest puzzles?',
+        answer: 'Yes. A setting called hints on the hardest puzzles offers them on Nightmare, Hell and Infinity as well, and it is on by default.'
+    }
+];
+
 const SudokuHintsDemoPage = () => (
     <main>
         <ArticleSchema metadata={sudokuHintsDemoPageMetadata} />
-        <PageHeader metadata={sudokuHintsDemoPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem path={learnSudokuPageMetadata.path}>Learn sudoku</BreadcrumbListItem>
-            <BreadcrumbListItem>Sudoku hints explained</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={sudokuHintsDemoPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>
             A good hint teaches the move instead of handing it over. The board below runs the same hint stepper as the {SITE_NAME} app, on a
             real puzzle in your browser: ask for a hint, then step through it one level at a time.
@@ -69,28 +81,7 @@ const SudokuHintsDemoPage = () => (
         <a className="hero__cta" href={SITE_PLAY_URL}>
             Play {SITE_NAME} now
         </a>
-        <FaqPage>
-            <FaqHeading>Sudoku hints FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Does a hint just fill in the answer?</FaqQuestion>
-                <FaqAnswer>
-                    No. It starts with the technique and region, then the pattern, then a walkthrough. You decide how many levels to open.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does asking for a hint cost points?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. In the app each hint level is charged when you reveal it, and closing a hint keeps only the levels you saw.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Are hints available on the hardest puzzles?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. A setting called hints on the hardest puzzles offers them on Nightmare, Hell and Infinity as well, and it is on by
-                    default.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Sudoku hints FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

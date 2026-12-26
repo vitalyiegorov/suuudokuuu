@@ -1058,6 +1058,7 @@
                 "react/jsx-curly-brace-presence": "error",
                 "react/jsx-pascal-case": "error",
                 "react/no-clone-element": "error",
+                "react/no-react-children": "error",
                 "react/prefer-function-component": "error",
                 "react/only-export-components": [
                     "error",

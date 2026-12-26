@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(jellyfishPageMetadata);
 
 const EXAMPLE_BOARD = '94.71..32...25..41.12934.87...4.382.42.5..31..6.1.247....64.2.8..4.2.7.325.3..1.4';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Pick a digit and list its candidate cells per row',
+        text: 'For one digit, write down which columns still hold it in each row. Rows where the digit has five or more candidate cells are not useful.'
+    },
+    {
+        name: 'Look for four rows spanning four columns',
+        text: 'Find four rows whose candidate columns for the digit, combined, total exactly four distinct columns. Each row can use two, three or four of them.'
+    },
+    {
+        name: 'Reject a fifth column',
+        text: 'If any of the four rows has a candidate in a column outside the shared set of four, the pattern does not hold. Every candidate cell in the four rows must sit in one of the four columns.'
+    },
+    {
+        name: 'Erase the digit from the rest of the four columns',
+        text: 'Remove the digit from every other cell in the four columns, outside the four base rows, then repeat the search on the column axis.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Is a Jellyfish just a bigger Swordfish?',
+        answer: 'Yes. The reasoning is identical — a digit confined to the same number of columns as rows — the Jellyfish simply runs the pattern at size four instead of size three.'
+    },
+    {
+        question: 'Why does the worked example need eleven cells instead of sixteen?',
+        answer: 'A four-by-four fish only needs each of the four rows to keep the digit inside the four shared columns, not to use every one of them. Rows that have already had some of those cells filled in naturally show fewer candidate cells while the pattern still holds.'
+    },
+    {
+        question: 'Does a fish pattern have to be a perfect square of cells?',
+        answer: 'No. Only the count of base lines and cover lines has to match — four rows and four columns for a Jellyfish. The actual number of candidate cells inside that four-by-four frame can be anywhere from four up to sixteen.'
+    },
+    {
+        question: 'What if a fish pattern has an extra candidate cell outside the frame?',
+        answer: 'That extra cell is called a fin, and it turns the pattern into a finned fish rather than invalidating it outright. The Finned X-Wing page picks up exactly that case.'
+    }
+];
 
 const JellyfishPage = () => (
     <main>
@@ -70,24 +103,7 @@ const JellyfishPage = () => (
             needed eleven cells to prove it.
         </p>
         <h2>How to spot a Jellyfish</h2>
-        <HowTo name="How to spot a Jellyfish in Sudoku">
-            <HowToStep name="Pick a digit and list its candidate cells per row">
-                For one digit, write down which columns still hold it in each row. Rows where the digit has five or more candidate cells are
-                not useful.
-            </HowToStep>
-            <HowToStep name="Look for four rows spanning four columns">
-                Find four rows whose candidate columns for the digit, combined, total exactly four distinct columns. Each row can use two,
-                three or four of them.
-            </HowToStep>
-            <HowToStep name="Reject a fifth column">
-                If any of the four rows has a candidate in a column outside the shared set of four, the pattern does not hold. Every
-                candidate cell in the four rows must sit in one of the four columns.
-            </HowToStep>
-            <HowToStep name="Erase the digit from the rest of the four columns">
-                Remove the digit from every other cell in the four columns, outside the four base rows, then repeat the search on the column
-                axis.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a Jellyfish in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -115,38 +131,7 @@ const JellyfishPage = () => (
             <TechniqueLink technique={SolutionTechniqueEnum.FinnedSwordfish} /> or a chain such as{' '}
             <TechniqueLink technique={SolutionTechniqueEnum.XChain} /> usually solves the same board sooner.
         </p>
-        <FaqPage>
-            <FaqHeading>Jellyfish FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Is a Jellyfish just a bigger Swordfish?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. The reasoning is identical — a digit confined to the same number of columns as rows — the Jellyfish simply runs the
-                    pattern at size four instead of size three.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Why does the worked example need eleven cells instead of sixteen?</FaqQuestion>
-                <FaqAnswer>
-                    A four-by-four fish only needs each of the four rows to keep the digit inside the four shared columns, not to use every
-                    one of them. Rows that have already had some of those cells filled in naturally show fewer candidate cells while the
-                    pattern still holds.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does a fish pattern have to be a perfect square of cells?</FaqQuestion>
-                <FaqAnswer>
-                    No. Only the count of base lines and cover lines has to match — four rows and four columns for a Jellyfish. The actual
-                    number of candidate cells inside that four-by-four frame can be anywhere from four up to sixteen.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>What if a fish pattern has an extra candidate cell outside the frame?</FaqQuestion>
-                <FaqAnswer>
-                    That extra cell is called a fin, and it turns the pattern into a finned fish rather than invalidating it outright. The
-                    Finned X-Wing page picks up exactly that case.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Jellyfish FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.Jellyfish} />
     </main>
 );

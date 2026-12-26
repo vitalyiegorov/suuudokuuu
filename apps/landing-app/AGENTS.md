@@ -4,7 +4,7 @@
 
 Read the root `AGENTS.md` first. Every engineering rule there applies here.
 
-`docs/seo-pages.md` is the long-form content-page architecture guide: page anatomy, the compound-children pattern behind the schema primitives, the concern → primitive reference table, the indexing and submission rules, and the checklist for adding a page. This file stays the rules-of-record summary; read the guide before authoring a new page or a new SEO primitive.
+`docs/seo-pages.md` is the long-form content-page architecture guide: page anatomy, the typed lists behind the schema primitives, the concern → primitive reference table, the indexing and submission rules, and the checklist for adding a page. This file stays the rules-of-record summary; read the guide before authoring a new page or a new SEO primitive.
 
 `docs/indexing.md` is the indexing runbook: what the build publishes, why IndexNow submission is a CLI script rather than an API route, the `INDEXNOW_KEY` environment variable and key rotation, the Search Console and Bing setup, what to monitor, and the weekly SEO report and its `GCP_SA_KEY` / `CRUX_API_KEY` setup. Read it before changing `src/indexing`, `sitemap.ts`, `robots.ts`, or any of the indexing and reporting scripts.
 
@@ -92,12 +92,12 @@ src/
 │   ├── interfaces/          # rated sample entry, logical solve result and per-tier report view models
 │   └── utils/               # solvePuzzleLogically and accessors for the committed tier reports
 ├── seo/
-│   ├── components/          # JsonLd, PageHeader, the compound FAQPage/SoftwareApplication/BreadcrumbList schemas, and the visible Breadcrumbs, UpdatedDate and HowTo renderers
+│   ├── components/          # JsonLd, PageHeader, the FAQPage/SoftwareApplication/BreadcrumbList schemas, and the visible Breadcrumbs, UpdatedDate and HowTo renderers
 │   ├── constants/           # site identity and schema.org constants
-│   ├── interfaces/          # page metadata and shared slot props
+│   ├── interfaces/          # page metadata and breadcrumb
 │   ├── registries/          # metadata-only aggregators consumed by sitemap.ts
-│   ├── types/               # sitemap change frequency, slot component type
-│   └── utils/               # metadata factory, locale URLs, alternates, slot toolkit, node text extraction
+│   ├── types/               # sitemap change frequency
+│   └── utils/               # metadata factory, locale URLs, alternates, node text extraction
 ├── solver/
 │   ├── classes/             # SolvePathBuilder
 │   ├── components/          # entry grid and pad, outcome notices, solution and step list
@@ -200,23 +200,19 @@ The page exports `export const metadata = buildPageMetadata(howToPlayPageMetadat
 
 A shell may own layout, header, footer, breadcrumbs, JSON-LD placement, and spacing. It accepts explicit metadata and JSX `children`. A shell must never branch on slug, look content up from a registry, choose a page variant from a map, or receive a prop bag holding page-specific copy.
 
-### 6. Multi-entry content is compound JSX children
+### 6. Multi-entry content is one typed list
 
-Repeated authored content — FAQ entries, how-to steps, feature lists, breadcrumb items — is expressed as sentinel children the parent walks by type, never as string-array or object-array props.
+Repeated authored content (FAQ entries, how-to steps, feature lists, breadcrumb items) is a `const` list in the route file, passed to the component that renders it:
 
 ```tsx
-<FaqPage>
-    <FaqHeading>Suuudokuuu FAQ</FaqHeading>
-    <Faq>
-        <FaqQuestion>Is Suuudokuuu free?</FaqQuestion>
-        <FaqAnswer>Yes. The game is free, ad-free and works offline.</FaqAnswer>
-    </Faq>
-</FaqPage>
+const FAQ_ENTRIES = [{ question: 'Is Suuudokuuu free?', answer: 'Yes. The game is free, ad-free and works offline.' }];
+
+const HomePage = () => <FaqPage entries={FAQ_ENTRIES} heading="Suuudokuuu FAQ" />;
 ```
 
-Sentinels are created with `createSlot()` and render `null`; the parent picks them up with `findSlot` / `findSlots`. For JSON-LD the parent turns a child's nodes into a plain string with `extractNodeText`; for visible output it renders the child's nodes directly, so the schema and the visible copy share one source of truth.
+For JSON-LD the component turns each node into a plain string with `extractNodeText`; for visible output it renders the node directly, so the schema and the visible copy share one source of truth.
 
-Use compound children for authored content only. Runtime or registry-driven data stays a prop that the component maps over.
+In a page that calls `activateLocale`, keep the list inside the component. Module-level code runs before a locale is active, so localized paths would be English. No component reads or filters its `children`.
 
 ### 7. JSON-LD goes through `<JsonLd />`
 
@@ -268,7 +264,7 @@ English is served from the site root. Every other locale is served under `/<loca
 2. Export `metadata` from the page with `buildPageMetadata(<page>Metadata)`.
 3. Register the sidecar in `src/seo/registries/page-metadata.registry.ts`.
 4. Write the body copy inline in the page.
-5. Add JSON-LD with the compound schema components where it applies.
+5. Add JSON-LD with the schema components where it applies.
 6. Run `bun run --cwd apps/landing-app ts` and `bun run --cwd apps/landing-app lint`, then the root validation sequence.
 
 ## Technique pages and the worked-example pipeline
@@ -293,7 +289,7 @@ To add a technique page:
 
 1. Find a board where the technique fires. Boards from `packages/techniques/test/**/*.test.ts` work, and so does any real solve position.
 2. Create `src/app/(en)/techniques/<slug>/metadata.ts` with `...buildTechniquePageNames(SolutionTechniqueEnum.<Member>)` in place of `title` and `headline` and a keyword-first `metaTitle`, and register it in `page-metadata.registry.ts`.
-3. Copy the structure of an existing technique page: `TechniquePageHeader metadata=`, a definition-first opening sentence, `TechniqueSummary`, prose sections, `TechniqueWorkedExample`, `HowTo` with `HowToStep` children, a mistakes list, `FaqPage` with `Faq`/`FaqQuestion`/`FaqAnswer` children, and `TechniqueNavigation`.
+3. Copy the structure of an existing technique page: `TechniquePageHeader metadata=`, a definition-first opening sentence, `TechniqueSummary`, prose sections, `TechniqueWorkedExample`, `HowTo` with its `steps`, a mistakes list, `FaqPage` with its `entries`, and `TechniqueNavigation`.
 4. Pass the page’s `SolutionTechniqueEnum` member as the `technique` prop to `TechniqueNavigation`. Its previous and next links derive from `TECHNIQUE_PAGE_LADDER`; never hand-wire neighbouring sidecars.
 5. Write 600 to 900 words of copy inline. Use typographic apostrophes; `react/no-unescaped-entities` rejects raw `'` in JSX text.
 6. Keep the `max-lines-per-function` disable on the page component. Long-form copy in a route file is the reason it is there.

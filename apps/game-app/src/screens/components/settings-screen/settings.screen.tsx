@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import { AppSettingsSection } from '@suuudokuuu/ui';
+import { AppSettingsDivider, AppSettingsSection } from '@suuudokuuu/ui';
 import Constants from 'expo-constants';
 import { View } from 'react-native';
 
@@ -32,12 +32,14 @@ export const SettingsScreen = () => {
                         title={t`Language`}
                         value={getLanguageLabel(language)}
                     />
+                    <AppSettingsDivider />
                     <SettingsOptionLink
                         description={t`Adjust the digits on the Sudoku board`}
                         href="/settings/font-size"
                         title={t`Number size`}
                         value={getFontSizeLabel(fontSize)}
                     />
+                    <AppSettingsDivider />
                     <SettingsOptionLink
                         description={t`Space between Sudoku cells`}
                         href="/settings/cell-margin"
@@ -45,6 +47,7 @@ export const SettingsScreen = () => {
                         title={t`Cell spacing`}
                         value={getCellMarginLabel(cellMargin)}
                     />
+                    <AppSettingsDivider />
                     <SettingsSwitch
                         description={t`Dim a completed digit in the numpad instead of removing it`}
                         setting="keepExhaustedDigits"
@@ -59,17 +62,20 @@ export const SettingsScreen = () => {
                         title={t`Theme`}
                         value={getThemeLabel(theme)}
                     />
+                    <AppSettingsDivider />
                     <SettingsSwitch
                         description={t`Use a dark color scheme`}
                         setting="isDarkColorSchema"
                         testID={SettingsScreenSelectors.DarkModeSwitch}
                         title={t`Dark mode`}
                     />
+                    <AppSettingsDivider />
                     <SettingsSwitch
                         description={t`Move the landscape controls panel to the left of the board`}
                         setting="isLeftHanded"
                         title={t`Left-handed layout`}
                     />
+                    <AppSettingsDivider />
                     <SettingsOptionLink
                         description={t`How much the board and screens may move`}
                         href="/settings/motion"

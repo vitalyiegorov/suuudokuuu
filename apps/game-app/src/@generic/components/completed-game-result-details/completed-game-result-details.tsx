@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import { AppMetricStrip, AppMetricStripValueItem } from '@suuudokuuu/ui';
+import { AppMetricStrip, AppMetricStripSeparator, AppMetricStripValueItem } from '@suuudokuuu/ui';
 
 import { UkraineSupportCard } from '../ukraine-support-card/ukraine-support-card';
 
@@ -30,6 +30,7 @@ export const CompletedGameResultDetails = ({
         <>
             <AppMetricStrip style={styles.strip}>
                 <AppMetricStripValueItem label={t`Time`} style={styles.item} testID={timeTestID} value={timeText} />
+                <AppMetricStripSeparator />
                 <AppMetricStripValueItem label={t`Mistakes`} style={styles.item} testID={mistakesTestID} value={String(mistakes)} />
             </AppMetricStrip>
 

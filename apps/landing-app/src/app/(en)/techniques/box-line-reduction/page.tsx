@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(boxLineReductionPageMetadata);
 
 const EXAMPLE_BOARD = '.486.1.23.362...411.2.3486.2.1...63..8435621.36.12..846..8134.241.7623.8823...176';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Work along a line, not a box',
+        text: 'Pick a row or column that still needs a particular digit and list the cells on it where the digit is still possible.'
+    },
+    {
+        name: 'Check whether the survivors share a box',
+        text: 'Two or three survivors that all fall inside the same 3×3 box is the pattern. Survivors spread over two boxes prove nothing.'
+    },
+    {
+        name: 'Erase the digit from the rest of that box',
+        text: 'Remove the candidate from the six box cells that are not on the line. This is the opposite direction from a pointing pair.'
+    },
+    {
+        name: 'Rescan the box for singles',
+        text: 'The cleared cells often collapse to one candidate, and the box frequently gains a hidden single for an unrelated digit.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Is box line reduction the same as a claiming candidate?',
+        answer: 'Yes. “Claiming”, “locked candidate type 2” and “line-box interaction” all describe this deduction. The line claims the digit and the box gives up its other cells.'
+    },
+    {
+        question: 'How is it different from a pointing pair?',
+        answer: 'A pointing pair reasons from the box and eliminates along the line. Box line reduction reasons from the line and eliminates inside the box. They use the same three-cell intersection in opposite directions.'
+    },
+    {
+        question: 'Can it involve three cells rather than two?',
+        answer: 'Yes. If all three cells of the overlap are the only homes for the digit on the line, the same elimination applies. Two or three survivors work identically.'
+    },
+    {
+        question: 'Why do I keep missing this pattern?',
+        answer: 'Because it is defined by what is absent from the rest of the line, and absences are harder to see than clusters. Keeping complete pencil marks, or scanning digit by digit along each line, makes it much easier to catch.'
+    }
+];
 
 const BoxLineReductionPage = () => (
     <main>
@@ -65,20 +98,7 @@ const BoxLineReductionPage = () => (
             the move is the smaller candidate list it leaves behind.
         </p>
         <h2>How to spot box line reduction</h2>
-        <HowTo name="How to spot a box line reduction in Sudoku">
-            <HowToStep name="Work along a line, not a box">
-                Pick a row or column that still needs a particular digit and list the cells on it where the digit is still possible.
-            </HowToStep>
-            <HowToStep name="Check whether the survivors share a box">
-                Two or three survivors that all fall inside the same 3×3 box is the pattern. Survivors spread over two boxes prove nothing.
-            </HowToStep>
-            <HowToStep name="Erase the digit from the rest of that box">
-                Remove the candidate from the six box cells that are not on the line. This is the opposite direction from a pointing pair.
-            </HowToStep>
-            <HowToStep name="Rescan the box for singles">
-                The cleared cells often collapse to one candidate, and the box frequently gains a hidden single for an unrelated digit.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a box line reduction in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -100,37 +120,7 @@ const BoxLineReductionPage = () => (
             confines it to a box along a line. When the grid stalls after all three, the next family to try is{' '}
             <TechniqueLink technique={SolutionTechniqueEnum.NakedPair} />.
         </p>
-        <FaqPage>
-            <FaqHeading>Box line reduction FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Is box line reduction the same as a claiming candidate?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. “Claiming”, “locked candidate type 2” and “line-box interaction” all describe this deduction. The line claims the
-                    digit and the box gives up its other cells.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>How is it different from a pointing pair?</FaqQuestion>
-                <FaqAnswer>
-                    A pointing pair reasons from the box and eliminates along the line. Box line reduction reasons from the line and
-                    eliminates inside the box. They use the same three-cell intersection in opposite directions.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can it involve three cells rather than two?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. If all three cells of the overlap are the only homes for the digit on the line, the same elimination applies. Two
-                    or three survivors work identically.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Why do I keep missing this pattern?</FaqQuestion>
-                <FaqAnswer>
-                    Because it is defined by what is absent from the rest of the line, and absences are harder to see than clusters. Keeping
-                    complete pencil marks, or scanning digit by digit along each line, makes it much easier to catch.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Box line reduction FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.BoxLineReduction} />
     </main>
 );

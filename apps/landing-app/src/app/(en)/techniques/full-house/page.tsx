@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(fullHousePageMetadata);
 
 const EXAMPLE_BOARD = '..1..6..5.....5..18521937647956.21382149386576....1942147..95865238674199..514..3';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Scan for units with one blank',
+        text: 'Run your eye along each row, then each column, then each box, and stop at the first unit that has a single empty cell.'
+    },
+    {
+        name: 'Read the digits already present',
+        text: 'List the eight digits written in that unit. Reading them in board order is faster than trying to hold them in memory.'
+    },
+    {
+        name: 'Name the missing digit',
+        text: 'Compare your list against 1 to 9. Exactly one digit is absent, and that digit is the answer for the empty cell.'
+    },
+    {
+        name: 'Place it and rescan the crossing units',
+        text: 'Writing the digit often reduces the crossing row, column or box to one blank as well, so immediately re-check all three units that pass through the cell you just filled.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Is a full house the same as a naked single?',
+        answer: 'Every full house is also a naked single, but not every naked single is a full house. A full house is recognised from the digits in one unit, while a naked single generally needs candidates from all three units that cross the cell.'
+    },
+    {
+        question: 'Do I need pencil marks to use a full house?',
+        answer: 'No. A full house is the only technique that works purely from the digits printed on the board, which is why it is the first thing to look for when you pick a partly solved grid back up.'
+    },
+    {
+        question: 'Why do solvers rank a full house as the easiest technique?',
+        answer: 'Difficulty ranking in a Sudoku engine reflects how much work a deduction costs. A full house needs one pass over nine cells, so it sits at the top of the order and is tried before naked singles, hidden singles and everything else.'
+    },
+    {
+        question: 'How many full houses does a typical puzzle contain?',
+        answer: 'Very few at the start and many at the end. Hard puzzles usually offer none until the middle of the solve, while gentle puzzles can open with one or two, and almost every puzzle finishes with a run of them.'
+    }
+];
 
 const FullHousePage = () => (
     <main>
@@ -66,21 +99,7 @@ const FullHousePage = () => (
             for this position at build time. If the engine ever stopped reporting a full house here, this page would fail to build.
         </p>
         <h2>How to spot a full house</h2>
-        <HowTo name="How to spot a full house in Sudoku">
-            <HowToStep name="Scan for units with one blank">
-                Run your eye along each row, then each column, then each box, and stop at the first unit that has a single empty cell.
-            </HowToStep>
-            <HowToStep name="Read the digits already present">
-                List the eight digits written in that unit. Reading them in board order is faster than trying to hold them in memory.
-            </HowToStep>
-            <HowToStep name="Name the missing digit">
-                Compare your list against 1 to 9. Exactly one digit is absent, and that digit is the answer for the empty cell.
-            </HowToStep>
-            <HowToStep name="Place it and rescan the crossing units">
-                Writing the digit often reduces the crossing row, column or box to one blank as well, so immediately re-check all three
-                units that pass through the cell you just filled.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a full house in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>Counting empty cells instead of missing digits, which turns a one-second check into a guess.</li>
@@ -98,37 +117,7 @@ const FullHousePage = () => (
             a digit still fits. Reach for those two the moment no unit is down to a single blank, and use{' '}
             <TechniqueLink technique={SolutionTechniqueEnum.PointingPair} /> once they stall.
         </p>
-        <FaqPage>
-            <FaqHeading>Full house FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Is a full house the same as a naked single?</FaqQuestion>
-                <FaqAnswer>
-                    Every full house is also a naked single, but not every naked single is a full house. A full house is recognised from the
-                    digits in one unit, while a naked single generally needs candidates from all three units that cross the cell.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Do I need pencil marks to use a full house?</FaqQuestion>
-                <FaqAnswer>
-                    No. A full house is the only technique that works purely from the digits printed on the board, which is why it is the
-                    first thing to look for when you pick a partly solved grid back up.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Why do solvers rank a full house as the easiest technique?</FaqQuestion>
-                <FaqAnswer>
-                    Difficulty ranking in a Sudoku engine reflects how much work a deduction costs. A full house needs one pass over nine
-                    cells, so it sits at the top of the order and is tried before naked singles, hidden singles and everything else.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>How many full houses does a typical puzzle contain?</FaqQuestion>
-                <FaqAnswer>
-                    Very few at the start and many at the end. Hard puzzles usually offer none until the middle of the solve, while gentle
-                    puzzles can open with one or two, and almost every puzzle finishes with a run of them.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Full house FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.FullHouse} />
     </main>
 );

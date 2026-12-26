@@ -23,12 +23,7 @@ import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
 import { TechniqueLink } from '../../../techniques/components/technique-link/technique-link';
@@ -52,20 +47,50 @@ export const MediumSudokuPage = ({ locale }: Props) => {
     const { sampleSize, singlesOnlyPuzzleCount } = mediumReport;
     const seRatingRange = formatSeRatingRange(mediumReport);
 
+    const breadcrumbs = [
+        { label: <Trans>Home</Trans>, path: buildLocalizedPagePath(homePageMetadata) },
+        { label: <Trans>Sudoku difficulties</Trans>, path: buildLocalizedPagePath(sudokuDifficultiesPageMetadata) },
+        { label: <Trans>Medium</Trans> }
+    ];
+
+    const faqEntries = [
+        {
+            question: <Trans>What techniques do I need for Medium sudoku?</Trans>,
+            answer: (
+                <Trans>
+                    Full houses and singles as a baseline, plus pointing pairs, pointing triples, box line reduction and the naked or hidden
+                    subsets up to quads whenever singles run dry. At least one of those is always required, and nothing harder ever is.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>How many clues does a Medium sudoku have?</Trans>,
+            answer: <Trans>{clueCount} clues out of 81 cells, a third of the grid filled in before you start.</Trans>
+        },
+        {
+            question: <Trans>What is a pointing pair?</Trans>,
+            answer: (
+                <Trans>
+                    A digit confined to two cells of one box that also share a row or column. It can then be erased from the rest of that
+                    row or column, since one of those two cells must hold it.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Is Medium sudoku hard?</Trans>,
+            answer: (
+                <Trans>
+                    It is a real step up from Easy, but every technique it needs still works inside a single box or line at a time — the
+                    longer fish and chain patterns only start at Hard and beyond.
+                </Trans>
+            )
+        }
+    ];
+
     return (
         <main>
             <ArticleSchema metadata={mediumSudokuPageMetadata} />
-            <PageHeader metadata={mediumSudokuPageMetadata}>
-                <BreadcrumbListItem path={buildLocalizedPagePath(homePageMetadata)}>
-                    <Trans>Home</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem path={buildLocalizedPagePath(sudokuDifficultiesPageMetadata)}>
-                    <Trans>Sudoku difficulties</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem>
-                    <Trans>Medium</Trans>
-                </BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={mediumSudokuPageMetadata} breadcrumbs={breadcrumbs} />
             <DifficultyBoard chatPlayLabels={buildChatPlayLabels(i18n)} difficulty={DifficultyEnum.Medium}>
                 <Trans>A Medium board from the same generator the app uses. Play it right here.</Trans>
             </DifficultyBoard>
@@ -154,53 +179,7 @@ export const MediumSudokuPage = ({ locale }: Props) => {
                 </Trans>
             </p>
             <StoreBadges campaign={StoreBadgeCampaignEnum.DIFFICULTY} />
-            <FaqPage>
-                <FaqHeading>
-                    <Trans>Medium Sudoku FAQ</Trans>
-                </FaqHeading>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>What techniques do I need for Medium sudoku?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Full houses and singles as a baseline, plus pointing pairs, pointing triples, box line reduction and the naked
-                            or hidden subsets up to quads whenever singles run dry. At least one of those is always required, and nothing
-                            harder ever is.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>How many clues does a Medium sudoku have?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>{clueCount} clues out of 81 cells, a third of the grid filled in before you start.</Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>What is a pointing pair?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            A digit confined to two cells of one box that also share a row or column. It can then be erased from the rest of
-                            that row or column, since one of those two cells must hold it.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Is Medium sudoku hard?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            It is a real step up from Easy, but every technique it needs still works inside a single box or line at a time —
-                            the longer fish and chain patterns only start at Hard and beyond.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-            </FaqPage>
+            <FaqPage heading={<Trans>Medium Sudoku FAQ</Trans>} entries={faqEntries} />
             <DifficultyNavigation next={hardSudokuPageMetadata} previous={easySudokuPageMetadata} />
         </main>
     );

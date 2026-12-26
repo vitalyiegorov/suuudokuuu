@@ -3,13 +3,7 @@ import Link from 'next/link';
 import { StoreBadges } from '../../../chrome/components/store-badges/store-badges';
 import { StoreBadgeCampaignEnum } from '../../../chrome/enums/store-badge-campaign.enum';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
-import { HowToStep } from '../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../seo/components/how-to/how-to';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { DEFAULT_LOCALE, SITE_NAME } from '../../../seo/constants/site.constant';
@@ -28,13 +22,56 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(sudokuScannerPageMetadata);
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Sudoku scanner' }];
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Open the import screen',
+        text: 'On the Home screen of the app, tap Import a puzzle. In a browser, use the import link at the end of this page.'
+    },
+    {
+        name: 'Bring the puzzle in',
+        text: 'Tap Scan a puzzle to photograph a newspaper, a book or another screen, or choose Photos for a picture you already have. Paste and Type it in are there for puzzles you have as text.'
+    },
+    {
+        name: 'Check the board',
+        text: 'The recognized grid appears with any doubtful digits outlined in dots. Tap a cell to correct it, and the status line under the board updates as you go.'
+    },
+    {
+        name: 'Play',
+        text: 'When the status line says Ready to play, with the difficulty, press Play. Handwritten entries that fit the solution are already on the board.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Can I scan a sudoku from a newspaper or book?',
+        answer: 'Yes. Photograph the puzzle with the scanner or pick a photo you took earlier. Printed digits become the clues, and anything you wrote in becomes your progress.'
+    },
+    { question: 'Is my photo uploaded?', answer: <>No. Recognition runs on your device, and {SITE_NAME} has no account system.</> },
+    {
+        question: 'Can I continue a sudoku I started on paper?',
+        answer: 'Yes. Your handwritten digits are kept as your progress when they agree with the solution. Any that don’t are shown in red on the review board and cleared when you press Play.'
+    },
+    {
+        question: 'How do I check that a sudoku has only one solution?',
+        answer: 'Import it. The review board solves the puzzle before you play and says Ready to play with its difficulty tier when it has exactly one solution, or says what is wrong: a conflict, no solution, or more than one solution.'
+    },
+    {
+        question: 'Can I import a screenshot from another sudoku app?',
+        answer: 'Yes. Pick it from your photos, or in the web app paste the image straight from the clipboard. A link from another site works too when the puzzle digits are part of its address.'
+    },
+    {
+        question: 'Does the scanner read pencil marks?',
+        answer: 'No. Small candidate notes are ignored, and a cell that holds only notes is read as empty.'
+    },
+    { question: 'Does it work with killer, jigsaw or other variants?', answer: 'No. The scanner reads classic 9×9 sudoku only.' }
+];
+
 const SudokuScannerPage = () => (
     <main>
         <ArticleSchema metadata={sudokuScannerPageMetadata} />
-        <PageHeader metadata={sudokuScannerPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem>Sudoku scanner</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={sudokuScannerPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>
             A sudoku scanner reads a puzzle from a picture and turns it into a grid you can play. In {SITE_NAME} you can photograph a
             newspaper or puzzle book, pick a screenshot from your photos, or paste the puzzle as text, then check the board and carry on
@@ -49,23 +86,7 @@ const SudokuScannerPage = () => (
             </ul>
         </TechniqueSummary>
         <h2>How to scan a sudoku</h2>
-        <HowTo name="How to import a sudoku from a photo">
-            <HowToStep name="Open the import screen">
-                On the Home screen of the app, tap Import a puzzle. In a browser, use the import link at the end of this page.
-            </HowToStep>
-            <HowToStep name="Bring the puzzle in">
-                Tap Scan a puzzle to photograph a newspaper, a book or another screen, or choose Photos for a picture you already have.
-                Paste and Type it in are there for puzzles you have as text.
-            </HowToStep>
-            <HowToStep name="Check the board">
-                The recognized grid appears with any doubtful digits outlined in dots. Tap a cell to correct it, and the status line under
-                the board updates as you go.
-            </HowToStep>
-            <HowToStep name="Play">
-                When the status line says Ready to play, with the difficulty, press Play. Handwritten entries that fit the solution are
-                already on the board.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to import a sudoku from a photo" steps={HOW_TO_STEPS} />
         <h2>Four ways to bring a puzzle in</h2>
         <ul>
             <li>
@@ -139,49 +160,7 @@ const SudokuScannerPage = () => (
             Import a puzzle in your browser
         </a>
         <StoreBadges campaign={StoreBadgeCampaignEnum.CONTENT} />
-        <FaqPage>
-            <FaqHeading>Sudoku scanner FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Can I scan a sudoku from a newspaper or book?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. Photograph the puzzle with the scanner or pick a photo you took earlier. Printed digits become the clues, and
-                    anything you wrote in becomes your progress.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is my photo uploaded?</FaqQuestion>
-                <FaqAnswer>No. Recognition runs on your device, and {SITE_NAME} has no account system.</FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can I continue a sudoku I started on paper?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. Your handwritten digits are kept as your progress when they agree with the solution. Any that don’t are shown in
-                    red on the review board and cleared when you press Play.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>How do I check that a sudoku has only one solution?</FaqQuestion>
-                <FaqAnswer>
-                    Import it. The review board solves the puzzle before you play and says Ready to play with its difficulty tier when it
-                    has exactly one solution, or says what is wrong: a conflict, no solution, or more than one solution.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can I import a screenshot from another sudoku app?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. Pick it from your photos, or in the web app paste the image straight from the clipboard. A link from another site
-                    works too when the puzzle digits are part of its address.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does the scanner read pencil marks?</FaqQuestion>
-                <FaqAnswer>No. Small candidate notes are ignored, and a cell that holds only notes is read as empty.</FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does it work with killer, jigsaw or other variants?</FaqQuestion>
-                <FaqAnswer>No. The scanner reads classic 9×9 sudoku only.</FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Sudoku scanner FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

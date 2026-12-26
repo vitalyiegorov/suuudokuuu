@@ -1,11 +1,11 @@
 import { useLingui } from '@lingui/react/macro';
 import { ColorSchemaEnum, CustomThemeService } from '@suuudokuuu/progress';
 import { validateCustomThemeColors } from '@suuudokuuu/theme';
-import { AppButton, AppSettingsSection } from '@suuudokuuu/ui';
+import { AppButton, AppSettingsDivider, AppSettingsSection } from '@suuudokuuu/ui';
 import * as Effect from 'effect/Effect';
 import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import RotateCcw from 'lucide-react-native/icons/rotate-ccw';
-import { use, useState } from 'react';
+import { Fragment, use, useState } from 'react';
 import { TextInput, View } from 'react-native';
 
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
@@ -248,17 +248,15 @@ export const ThemeEditorScreen = () => {
 
             {ThemeEditorSections.map(section => (
                 <AppSettingsSection key={section.key} title={getSectionTitle(section.key)}>
-                    {section.tokens.map(token => {
+                    {section.tokens.map((token, index) => {
                         const handleTokenPress = () => setEditedToken(token);
                         const tokenValue = token.getValue(draftColors);
 
                         return (
-                            <ThemeEditorColorRow
-                                key={token.key}
-                                label={getTokenLabel(token.key)}
-                                onPress={handleTokenPress}
-                                value={tokenValue}
-                            />
+                            <Fragment key={token.key}>
+                                {index > 0 && <AppSettingsDivider />}
+                                <ThemeEditorColorRow label={getTokenLabel(token.key)} onPress={handleTokenPress} value={tokenValue} />
+                            </Fragment>
                         );
                     })}
                 </AppSettingsSection>

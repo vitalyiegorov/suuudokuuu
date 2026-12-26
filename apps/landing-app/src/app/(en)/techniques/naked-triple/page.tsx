@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(nakedTriplePageMetadata);
 
 const EXAMPLE_BOARD = '..5.21.43934567812....34.5....215364342786195561493278.5317.48....64.5374..35..21';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Pick a unit with five or six blanks',
+        text: 'Rows, columns and boxes in that range are where triples live. Write out the candidates before you start looking.'
+    },
+    {
+        name: 'Collect cells with two or three candidates',
+        text: 'Any cell with four or more candidates cannot belong to a triple, so cross those out of consideration immediately.'
+    },
+    {
+        name: 'Test combinations for a three-digit union',
+        text: 'Take three of the surviving cells and merge their candidate lists. If the merged list has exactly three digits, you have a triple.'
+    },
+    {
+        name: 'Erase those digits from the rest of the unit',
+        text: 'Remove all three digits from every other cell in the unit, then rescan for the naked or hidden single the removal usually exposes.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Do all three cells need identical candidates?',
+        answer: 'No. The shapes 3-3-3, 3-3-2, 3-2-2 and 2-2-2 all work. The only requirement is that the union of the three candidate lists contains exactly three digits.'
+    },
+    {
+        question: 'Can a naked triple be made of three cells with two candidates each?',
+        answer: 'Yes, and this is the classic ring shape: 1-2, 2-3 and 1-3. The union is 1, 2 and 3, so the triple is valid even though no cell shows all three digits.'
+    },
+    {
+        question: 'Is a naked triple the same as a hidden triple?',
+        answer: 'No. A naked triple is found by looking at cells and counting digits. A hidden triple is found by looking at digits and counting cells, and it removes candidates from the triple cells rather than from their neighbours.'
+    },
+    {
+        question: 'Why do solvers rank the triple above the pair?',
+        answer: 'Because there are far more three-cell combinations to test than two-cell ones. The reasoning is identical, but the search cost is higher, so Suuudokuuu tries pairs first.'
+    }
+];
 
 const NakedTriplePage = () => (
     <main>
@@ -65,22 +98,7 @@ const NakedTriplePage = () => (
             deduction.
         </p>
         <h2>How to spot a naked triple</h2>
-        <HowTo name="How to spot a naked triple in Sudoku">
-            <HowToStep name="Pick a unit with five or six blanks">
-                Rows, columns and boxes in that range are where triples live. Write out the candidates before you start looking.
-            </HowToStep>
-            <HowToStep name="Collect cells with two or three candidates">
-                Any cell with four or more candidates cannot belong to a triple, so cross those out of consideration immediately.
-            </HowToStep>
-            <HowToStep name="Test combinations for a three-digit union">
-                Take three of the surviving cells and merge their candidate lists. If the merged list has exactly three digits, you have a
-                triple.
-            </HowToStep>
-            <HowToStep name="Erase those digits from the rest of the unit">
-                Remove all three digits from every other cell in the unit, then rescan for the naked or hidden single the removal usually
-                exposes.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a naked triple in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -100,37 +118,7 @@ const NakedTriplePage = () => (
             cell, and see <TechniqueLink technique={SolutionTechniqueEnum.NakedQuad} /> for the four-cell version. The hidden counterpart
             that works on the digits rather than the cells is the <TechniqueLink technique={SolutionTechniqueEnum.HiddenTriple} />.
         </p>
-        <FaqPage>
-            <FaqHeading>Naked triple FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Do all three cells need identical candidates?</FaqQuestion>
-                <FaqAnswer>
-                    No. The shapes 3-3-3, 3-3-2, 3-2-2 and 2-2-2 all work. The only requirement is that the union of the three candidate
-                    lists contains exactly three digits.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can a naked triple be made of three cells with two candidates each?</FaqQuestion>
-                <FaqAnswer>
-                    Yes, and this is the classic ring shape: 1-2, 2-3 and 1-3. The union is 1, 2 and 3, so the triple is valid even though
-                    no cell shows all three digits.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is a naked triple the same as a hidden triple?</FaqQuestion>
-                <FaqAnswer>
-                    No. A naked triple is found by looking at cells and counting digits. A hidden triple is found by looking at digits and
-                    counting cells, and it removes candidates from the triple cells rather than from their neighbours.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Why do solvers rank the triple above the pair?</FaqQuestion>
-                <FaqAnswer>
-                    Because there are far more three-cell combinations to test than two-cell ones. The reasoning is identical, but the
-                    search cost is higher, so Suuudokuuu tries pairs first.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Naked triple FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.NakedTriple} />
     </main>
 );

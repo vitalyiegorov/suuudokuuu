@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(sashimiXWingPageMetadata);
 
 const EXAMPLE_BOARD = '953168742862734951417..28367.6..3.252816453973.527..68.38.2.674.7438.2196294.7.83';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Look for a base line with only one candidate cell',
+        text: 'Find a row or column where a digit’s only remaining candidate inside a would-be pair of cover lines sits at just one of them, not both.'
+    },
+    {
+        name: 'Find the other base line’s corner and fin',
+        text: 'In the second base line, confirm the digit has a candidate at the matching cover line plus exactly one more cell outside the cover lines — the fin.'
+    },
+    {
+        name: 'Check which cells share the fin’s box',
+        text: 'Look at the cells inside the cover lines, outside the two base lines, and keep only the ones that also share a box with the fin.'
+    },
+    {
+        name: 'Eliminate the digit there',
+        text: 'Remove the digit from that narrower set of cells. The missing corner does not widen the elimination; it only changes how the base lines are justified.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Why is it called Sashimi?',
+        answer: 'The name follows a common convention in fish-pattern terminology: a normal fin is a small extra piece attached to the fish, while a sashimi fish has had one of its own corner cells cut away, leaving a thinner shape that still functions.'
+    },
+    {
+        question: 'Does a Sashimi X-Wing eliminate more or less than a Finned X-Wing?',
+        answer: 'Neither, in general. Both restrict eliminations to cells that share the fin’s box. The difference is only in how the base lines are shaped, not in how far the elimination reaches once the fin is found.'
+    },
+    {
+        question: 'Can both base lines be missing a corner at once?',
+        answer: 'No. At least one base line still needs a full corner pair, or the pattern loses the second cover line’s coverage entirely and stops being a fish at all.'
+    },
+    {
+        question: 'How does this relate to a Sashimi Swordfish?',
+        answer: 'A Sashimi Swordfish applies the same missing-corner idea to a three-line fish instead of two. The Sashimi Swordfish page walks through that larger version.'
+    }
+];
 
 const SashimiXWingPage = () => (
     <main>
@@ -67,24 +100,7 @@ const SashimiXWingPage = () => (
             9 behind.
         </p>
         <h2>How to spot a Sashimi X-Wing</h2>
-        <HowTo name="How to spot a Sashimi X-Wing in Sudoku">
-            <HowToStep name="Look for a base line with only one candidate cell">
-                Find a row or column where a digit’s only remaining candidate inside a would-be pair of cover lines sits at just one of
-                them, not both.
-            </HowToStep>
-            <HowToStep name="Find the other base line’s corner and fin">
-                In the second base line, confirm the digit has a candidate at the matching cover line plus exactly one more cell outside the
-                cover lines — the fin.
-            </HowToStep>
-            <HowToStep name="Check which cells share the fin’s box">
-                Look at the cells inside the cover lines, outside the two base lines, and keep only the ones that also share a box with the
-                fin.
-            </HowToStep>
-            <HowToStep name="Eliminate the digit there">
-                Remove the digit from that narrower set of cells. The missing corner does not widen the elimination; it only changes how the
-                base lines are justified.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a Sashimi X-Wing in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -110,37 +126,7 @@ const SashimiXWingPage = () => (
             the plain <TechniqueLink technique={SolutionTechniqueEnum.XWing} />. For the three-line version of the same trick, see{' '}
             <TechniqueLink technique={SolutionTechniqueEnum.SashimiSwordfish} />.
         </p>
-        <FaqPage>
-            <FaqHeading>Sashimi X-Wing FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Why is it called Sashimi?</FaqQuestion>
-                <FaqAnswer>
-                    The name follows a common convention in fish-pattern terminology: a normal fin is a small extra piece attached to the
-                    fish, while a sashimi fish has had one of its own corner cells cut away, leaving a thinner shape that still functions.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does a Sashimi X-Wing eliminate more or less than a Finned X-Wing?</FaqQuestion>
-                <FaqAnswer>
-                    Neither, in general. Both restrict eliminations to cells that share the fin’s box. The difference is only in how the
-                    base lines are shaped, not in how far the elimination reaches once the fin is found.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can both base lines be missing a corner at once?</FaqQuestion>
-                <FaqAnswer>
-                    No. At least one base line still needs a full corner pair, or the pattern loses the second cover line’s coverage
-                    entirely and stops being a fish at all.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>How does this relate to a Sashimi Swordfish?</FaqQuestion>
-                <FaqAnswer>
-                    A Sashimi Swordfish applies the same missing-corner idea to a three-line fish instead of two. The Sashimi Swordfish page
-                    walks through that larger version.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Sashimi X-Wing FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.SashimiXWing} />
     </main>
 );

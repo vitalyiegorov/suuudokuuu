@@ -17,12 +17,7 @@ import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-boar
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
 import { TechniqueLink } from '../../../techniques/components/technique-link/technique-link';
@@ -31,7 +26,6 @@ import { PRINTABLE_BOOKLET_PUZZLES_PER_PAGE } from '../../constants/printable-la
 import { PRINTABLE_BOOKLET_PAGE_COUNT } from '../../constants/printable-page-count.constant';
 import { PRINTABLE_BOOKLET_PUZZLES, PRINTABLE_BOOKLET_SIZE } from '../../constants/printable-sample.constant';
 import { PrintableDownloadCard } from '../printable-download-card/printable-download-card';
-import { PrintableDownloadFact } from '../printable-download-fact/printable-download-fact';
 
 import type { LocaleType } from '../../../seo/types/locale.type';
 
@@ -48,20 +42,52 @@ export const PrintableHellSudokuPage = ({ locale }: Props) => {
     const { sampleSize } = hellReport;
     const seRatingRange = formatSeRatingRange(hellReport);
 
+    const breadcrumbs = [
+        { label: <Trans>Home</Trans>, path: buildLocalizedPagePath(homePageMetadata) },
+        { label: <Trans>Printable sudoku</Trans>, path: buildLocalizedPagePath(printableSudokuPageMetadata) },
+        { label: <Trans>Hell</Trans> }
+    ];
+
+    const faqEntries = [
+        {
+            question: <Trans>Is the printable Hell sudoku PDF free?</Trans>,
+            answer: <Trans>Yes, with no account and no watermark, and every puzzle’s solved grid is included at the back.</Trans>
+        },
+        {
+            question: <Trans>Are these 17-clue puzzles?</Trans>,
+            answer: (
+                <Trans>
+                    Not necessarily. Hell puzzles carry {HELL_CORPUS_MINIMUM_GIVEN_COUNT} to {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} clues, drawn
+                    from a bundled corpus checked by two independent solving algorithms and filtered to boards that need a forcing chain,
+                    rather than generated fresh at print time.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Does a low clue count make these puzzles hard?</Trans>,
+            answer: (
+                <Trans>
+                    No. Clue count and difficulty are separate facts — see the{' '}
+                    <Link href={buildLocalizedPagePath(seventeenClueSudokuPageMetadata)}>17-clue sudoku guide</Link>. These puzzles are hard
+                    because every one needs a forcing chain, not because of how many clues they start with.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>How many puzzles are in the printable Hell sudoku PDF?</Trans>,
+            answer: (
+                <Trans>
+                    {PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages, {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a
+                    page, with the solved grids at the back.
+                </Trans>
+            )
+        }
+    ];
+
     return (
         <main>
             <ArticleSchema metadata={printableHellSudokuPageMetadata} />
-            <PageHeader metadata={printableHellSudokuPageMetadata}>
-                <BreadcrumbListItem path={buildLocalizedPagePath(homePageMetadata)}>
-                    <Trans>Home</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem path={buildLocalizedPagePath(printableSudokuPageMetadata)}>
-                    <Trans>Printable sudoku</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem>
-                    <Trans>Hell</Trans>
-                </BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={printableHellSudokuPageMetadata} breadcrumbs={breadcrumbs} />
             <p>
                 <Trans>
                     Every puzzle in this booklet needs a forcing chain: none can be finished with the techniques Nightmare allows, and each
@@ -101,15 +127,15 @@ export const PrintableHellSudokuPage = ({ locale }: Props) => {
                 <Trans>Puzzle 1 from the Hell booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF.</Trans>
             </PuzzleBoard>
             <PrintableDownloadCard fileName="hell.pdf" title={t`Hell Sudoku`}>
-                <PrintableDownloadFact>
+                <li>
                     <Trans>{PRINTABLE_BOOKLET_SIZE} puzzles</Trans>
-                </PrintableDownloadFact>
-                <PrintableDownloadFact>
+                </li>
+                <li>
                     <Trans>{PRINTABLE_BOOKLET_PAGE_COUNT} pages</Trans>
-                </PrintableDownloadFact>
-                <PrintableDownloadFact>
+                </li>
+                <li>
                     <Trans>Solutions included on the last pages</Trans>
-                </PrintableDownloadFact>
+                </li>
             </PrintableDownloadCard>
             <h2>
                 <Trans>What is inside the booklet</Trans>
@@ -154,54 +180,7 @@ export const PrintableHellSudokuPage = ({ locale }: Props) => {
                     Everest, AI Escargot and other record grids.
                 </Trans>
             </p>
-            <FaqPage>
-                <FaqHeading>
-                    <Trans>Printable Hell Sudoku FAQ</Trans>
-                </FaqHeading>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Is the printable Hell sudoku PDF free?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>Yes, with no account and no watermark, and every puzzle’s solved grid is included at the back.</Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Are these 17-clue puzzles?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Not necessarily. Hell puzzles carry {HELL_CORPUS_MINIMUM_GIVEN_COUNT} to {HELL_CORPUS_MAXIMUM_GIVEN_COUNT}{' '}
-                            clues, drawn from a bundled corpus checked by two independent solving algorithms and filtered to boards that
-                            need a forcing chain, rather than generated fresh at print time.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Does a low clue count make these puzzles hard?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            No. Clue count and difficulty are separate facts — see the{' '}
-                            <Link href={buildLocalizedPagePath(seventeenClueSudokuPageMetadata)}>17-clue sudoku guide</Link>. These puzzles
-                            are hard because every one needs a forcing chain, not because of how many clues they start with.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>How many puzzles are in the printable Hell sudoku PDF?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            {PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages,{' '}
-                            {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with the solved grids at the back.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-            </FaqPage>
+            <FaqPage heading={<Trans>Printable Hell Sudoku FAQ</Trans>} entries={faqEntries} />
             <DifficultyNavigation next={printableInfinitySudokuPageMetadata} previous={printableNightmareSudokuPageMetadata} />
         </main>
     );

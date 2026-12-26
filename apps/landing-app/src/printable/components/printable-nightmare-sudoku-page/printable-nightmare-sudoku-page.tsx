@@ -18,12 +18,7 @@ import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-boar
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
 import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary';
@@ -31,7 +26,6 @@ import { PRINTABLE_BOOKLET_PUZZLES_PER_PAGE } from '../../constants/printable-la
 import { PRINTABLE_BOOKLET_PAGE_COUNT } from '../../constants/printable-page-count.constant';
 import { PRINTABLE_BOOKLET_PUZZLES, PRINTABLE_BOOKLET_SIZE } from '../../constants/printable-sample.constant';
 import { PrintableDownloadCard } from '../printable-download-card/printable-download-card';
-import { PrintableDownloadFact } from '../printable-download-fact/printable-download-fact';
 
 import type { LocaleType } from '../../../seo/types/locale.type';
 
@@ -49,20 +43,51 @@ export const PrintableNightmareSudokuPage = ({ locale }: Props) => {
     const { sampleSize } = nightmareReport;
     const seRatingRange = formatSeRatingRange(nightmareReport);
 
+    const breadcrumbs = [
+        { label: <Trans>Home</Trans>, path: buildLocalizedPagePath(homePageMetadata) },
+        { label: <Trans>Printable sudoku</Trans>, path: buildLocalizedPagePath(printableSudokuPageMetadata) },
+        { label: <Trans>Nightmare</Trans> }
+    ];
+
+    const faqEntries = [
+        {
+            question: <Trans>Is the printable Nightmare sudoku PDF free?</Trans>,
+            answer: <Trans>Yes, with no account and no watermark, and every puzzle’s solved grid is included at the back.</Trans>
+        },
+        {
+            question: <Trans>What techniques does this Nightmare booklet require?</Trans>,
+            answer: (
+                <Trans>
+                    At least one chain or coloring technique — <Link href={buildLocalizedPagePath(swordfishPageMetadata)}>swordfish</Link>
+                    -level fish and <Link href={buildLocalizedPagePath(xyWingPageMetadata)}>XY-Wing</Link>-level wings are not enough on
+                    their own — on top of every fish and wing the Hard tier already needs.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Why is paper recommended for chain-based puzzles?</Trans>,
+            answer: (
+                <Trans>
+                    A chain has no fixed shape and is built link by link, which is far easier to track by writing each strong and weak link
+                    down than by scrolling a small screen.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>How many puzzles are in the printable Nightmare sudoku PDF?</Trans>,
+            answer: (
+                <Trans>
+                    {PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages, {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a
+                    page, with the solved grids at the back.
+                </Trans>
+            )
+        }
+    ];
+
     return (
         <main>
             <ArticleSchema metadata={printableNightmareSudokuPageMetadata} />
-            <PageHeader metadata={printableNightmareSudokuPageMetadata}>
-                <BreadcrumbListItem path={buildLocalizedPagePath(homePageMetadata)}>
-                    <Trans>Home</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem path={buildLocalizedPagePath(printableSudokuPageMetadata)}>
-                    <Trans>Printable sudoku</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem>
-                    <Trans>Nightmare</Trans>
-                </BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={printableNightmareSudokuPageMetadata} breadcrumbs={breadcrumbs} />
             <p>
                 <Trans>
                     Nightmare holds just {clueCount} clues, and it is the booklet where the printed page genuinely earns its keep. Every
@@ -103,15 +128,15 @@ export const PrintableNightmareSudokuPage = ({ locale }: Props) => {
                 <Trans>Puzzle 1 from the Nightmare booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF.</Trans>
             </PuzzleBoard>
             <PrintableDownloadCard fileName="nightmare.pdf" title={t`Nightmare Sudoku`}>
-                <PrintableDownloadFact>
+                <li>
                     <Trans>{PRINTABLE_BOOKLET_SIZE} puzzles</Trans>
-                </PrintableDownloadFact>
-                <PrintableDownloadFact>
+                </li>
+                <li>
                     <Trans>{PRINTABLE_BOOKLET_PAGE_COUNT} pages</Trans>
-                </PrintableDownloadFact>
-                <PrintableDownloadFact>
+                </li>
+                <li>
                     <Trans>Solutions included on the last pages</Trans>
-                </PrintableDownloadFact>
+                </li>
             </PrintableDownloadCard>
             <h2>
                 <Trans>What is inside the booklet</Trans>
@@ -150,54 +175,7 @@ export const PrintableNightmareSudokuPage = ({ locale }: Props) => {
                     <Link href={buildLocalizedPagePath(nightmareSudokuPageMetadata)}>Nightmare sudoku lander</Link>.
                 </Trans>
             </p>
-            <FaqPage>
-                <FaqHeading>
-                    <Trans>Printable Nightmare Sudoku FAQ</Trans>
-                </FaqHeading>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Is the printable Nightmare sudoku PDF free?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>Yes, with no account and no watermark, and every puzzle’s solved grid is included at the back.</Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>What techniques does this Nightmare booklet require?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            At least one chain or coloring technique —{' '}
-                            <Link href={buildLocalizedPagePath(swordfishPageMetadata)}>swordfish</Link>-level fish and{' '}
-                            <Link href={buildLocalizedPagePath(xyWingPageMetadata)}>XY-Wing</Link>-level wings are not enough on their own —
-                            on top of every fish and wing the Hard tier already needs.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Why is paper recommended for chain-based puzzles?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            A chain has no fixed shape and is built link by link, which is far easier to track by writing each strong and
-                            weak link down than by scrolling a small screen.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>How many puzzles are in the printable Nightmare sudoku PDF?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            {PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages,{' '}
-                            {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with the solved grids at the back.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-            </FaqPage>
+            <FaqPage heading={<Trans>Printable Nightmare Sudoku FAQ</Trans>} entries={faqEntries} />
             <DifficultyNavigation next={printableHellSudokuPageMetadata} previous={printableHardSudokuPageMetadata} />
         </main>
     );

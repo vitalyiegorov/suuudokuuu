@@ -2,12 +2,7 @@ import Link from 'next/link';
 
 import { OpenInApp } from '../../../play/components/open-in-app/open-in-app';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { SITE_NAME } from '../../../seo/constants/site.constant';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
@@ -24,13 +19,27 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(relaxingSudokuPageMetadata);
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Relaxing sudoku' }];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'How do I turn off the mistake limit?',
+        answer: 'Choose Relaxed as the mistake setting on the Home screen before you start a puzzle. The limit is set per game.'
+    },
+    {
+        question: 'Can I play without a timer or a score?',
+        answer: 'Yes. Turn the Timer switch off and turn Calm play on in Settings. Calm play hides the score and finishes with a calm summary.'
+    },
+    {
+        question: 'Does it work offline?',
+        answer: 'Yes, in the iOS and Android apps. Puzzles are generated on your device and your progress is stored there too.'
+    }
+];
+
 const RelaxingSudokuPage = () => (
     <main>
         <ArticleSchema metadata={relaxingSudokuPageMetadata} />
-        <PageHeader metadata={relaxingSudokuPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem>Relaxing sudoku</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={relaxingSudokuPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>
             Sudoku is at its best when nothing is chasing you. {SITE_NAME} has a set of options that take the pressure out: a mistake limit
             you can remove, a quiet score, an optional timer, calm themes, and an app that plays the same with no connection and no ads.
@@ -76,28 +85,7 @@ const RelaxingSudokuPage = () => (
             eyesight tend to want.
         </p>
         <OpenInApp />
-        <FaqPage>
-            <FaqHeading>Relaxing sudoku FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>How do I turn off the mistake limit?</FaqQuestion>
-                <FaqAnswer>
-                    Choose Relaxed as the mistake setting on the Home screen before you start a puzzle. The limit is set per game.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can I play without a timer or a score?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. Turn the Timer switch off and turn Calm play on in Settings. Calm play hides the score and finishes with a calm
-                    summary.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does it work offline?</FaqQuestion>
-                <FaqAnswer>
-                    Yes, in the iOS and Android apps. Puzzles are generated on your device and your progress is stored there too.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Relaxing sudoku FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

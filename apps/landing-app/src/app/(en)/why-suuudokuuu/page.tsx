@@ -1,12 +1,7 @@
 import Link from 'next/link';
 
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { SITE_GITHUB_URL, SITE_LICENSE, SITE_LICENSE_URL, SITE_NAME, SITE_PLAY_URL } from '../../../seo/constants/site.constant';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
@@ -23,13 +18,56 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(whySuuudokuuuPageMetadata);
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: <>Why {SITE_NAME}</> }];
+
+const FAQ_ENTRIES = [
+    {
+        question: <>Is {SITE_NAME} really free, with no hidden costs?</>,
+        answer: (
+            <>
+                Yes. There are no subscriptions, no in-app purchases and no difficulty level locked behind a paywall. Every tier from Newbie
+                to <Link href={hellSudokuPageMetadata.path}>Hell</Link> is free to play.
+            </>
+        )
+    },
+    {
+        question: 'Is the source code actually public?',
+        answer: (
+            <>
+                Yes, the full monorepo is public on <a href={SITE_GITHUB_URL}>GitHub</a> under the {SITE_LICENSE} license, including the
+                puzzle generator, both solvers, the technique detector, the app and this website.
+            </>
+        )
+    },
+    {
+        question: <>Does {SITE_NAME} track me or show ads?</>,
+        answer: 'No. There is no advertising SDK and no analytics SDK in the dependency list, on the web or in the mobile apps, and no account is required to play.'
+    },
+    {
+        question: 'Does it work offline?',
+        answer: (
+            <>
+                Yes, in the iOS and Android apps. Once installed, {SITE_NAME} generates and verifies puzzles entirely on your device, so it
+                plays the same with no connection.
+            </>
+        )
+    },
+    {
+        question: <>Is {SITE_NAME} a good sudoku.com alternative?</>,
+        answer: (
+            <>
+                If what you want is ad-free, tracker-free, source-available sudoku with technique-explaining hints instead of a plain answer
+                button, {SITE_NAME} is built specifically for that. It is not a clone of any other site — it is a from-scratch,
+                source-available engine with its own generator, solvers and technique library.
+            </>
+        )
+    }
+];
+
 const WhySuuudokuuuPage = () => (
     <main>
         <ArticleSchema metadata={whySuuudokuuuPageMetadata} />
-        <PageHeader metadata={whySuuudokuuuPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem>Why {SITE_NAME}</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={whySuuudokuuuPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>
             {SITE_NAME} is a free sudoku app and website with no ads and no account, and the game itself carries no tracking of any kind.
             The full source — the puzzle generator, the solvers, the technique detector and the app itself — is published on{' '}
@@ -100,45 +138,7 @@ const WhySuuudokuuuPage = () => (
         <a className="hero__cta" href={SITE_PLAY_URL}>
             Play {SITE_NAME} now
         </a>
-        <FaqPage>
-            <FaqHeading>Why {SITE_NAME} FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Is {SITE_NAME} really free, with no hidden costs?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. There are no subscriptions, no in-app purchases and no difficulty level locked behind a paywall. Every tier from
-                    Newbie to <Link href={hellSudokuPageMetadata.path}>Hell</Link> is free to play.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is the source code actually public?</FaqQuestion>
-                <FaqAnswer>
-                    Yes, the full monorepo is public on <a href={SITE_GITHUB_URL}>GitHub</a> under the {SITE_LICENSE} license, including the
-                    puzzle generator, both solvers, the technique detector, the app and this website.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does {SITE_NAME} track me or show ads?</FaqQuestion>
-                <FaqAnswer>
-                    No. There is no advertising SDK and no analytics SDK in the dependency list, on the web or in the mobile apps, and no
-                    account is required to play.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does it work offline?</FaqQuestion>
-                <FaqAnswer>
-                    Yes, in the iOS and Android apps. Once installed, {SITE_NAME} generates and verifies puzzles entirely on your device, so
-                    it plays the same with no connection.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is {SITE_NAME} a good sudoku.com alternative?</FaqQuestion>
-                <FaqAnswer>
-                    If what you want is ad-free, tracker-free, source-available sudoku with technique-explaining hints instead of a plain
-                    answer button, {SITE_NAME} is built specifically for that. It is not a clone of any other site — it is a from-scratch,
-                    source-available engine with its own generator, solvers and technique library.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading={<>Why {SITE_NAME} FAQ</>} entries={FAQ_ENTRIES} />
     </main>
 );
 

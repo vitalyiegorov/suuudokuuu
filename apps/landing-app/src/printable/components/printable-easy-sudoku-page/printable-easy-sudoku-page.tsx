@@ -17,12 +17,7 @@ import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-boar
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
 import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary';
@@ -30,7 +25,6 @@ import { PRINTABLE_BOOKLET_PUZZLES_PER_PAGE } from '../../constants/printable-la
 import { PRINTABLE_BOOKLET_PAGE_COUNT } from '../../constants/printable-page-count.constant';
 import { PRINTABLE_BOOKLET_PUZZLES, PRINTABLE_BOOKLET_SIZE, PRINTABLE_LARGE_PRINT_SIZE } from '../../constants/printable-sample.constant';
 import { PrintableDownloadCard } from '../printable-download-card/printable-download-card';
-import { PrintableDownloadFact } from '../printable-download-fact/printable-download-fact';
 
 import type { LocaleType } from '../../../seo/types/locale.type';
 
@@ -48,20 +42,50 @@ export const PrintableEasySudokuPage = ({ locale }: Props) => {
     const { sampleSize } = easyReport;
     const seRatingRange = formatSeRatingRange(easyReport);
 
+    const breadcrumbs = [
+        { label: <Trans>Home</Trans>, path: buildLocalizedPagePath(homePageMetadata) },
+        { label: <Trans>Printable sudoku</Trans>, path: buildLocalizedPagePath(printableSudokuPageMetadata) },
+        { label: <Trans>Easy</Trans> }
+    ];
+
+    const faqEntries = [
+        {
+            question: <Trans>Is the printable Easy sudoku PDF free?</Trans>,
+            answer: <Trans>Yes, with no account and no watermark, and every puzzle’s solved grid is included at the back.</Trans>
+        },
+        {
+            question: <Trans>What technique does an Easy sudoku booklet require?</Trans>,
+            answer: (
+                <Trans>
+                    At least one <Link href={buildLocalizedPagePath(hiddenSinglePageMetadata)}>hidden single</Link> per puzzle, on top of
+                    the full houses and naked singles Newbie already uses, and nothing harder.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Does Suuudokuuu offer a large-print version of this booklet?</Trans>,
+            answer: (
+                <Trans>
+                    Yes. Easy is the source tier for the large-print PDF, sampled at {PRINTABLE_LARGE_PRINT_SIZE} puzzles with bigger cells
+                    for readers who want more room to write.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>How many puzzles are in the printable Easy sudoku PDF?</Trans>,
+            answer: (
+                <Trans>
+                    {PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages, {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a
+                    page, with the solved grids at the back.
+                </Trans>
+            )
+        }
+    ];
+
     return (
         <main>
             <ArticleSchema metadata={printableEasySudokuPageMetadata} />
-            <PageHeader metadata={printableEasySudokuPageMetadata}>
-                <BreadcrumbListItem path={buildLocalizedPagePath(homePageMetadata)}>
-                    <Trans>Home</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem path={buildLocalizedPagePath(printableSudokuPageMetadata)}>
-                    <Trans>Printable sudoku</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem>
-                    <Trans>Easy</Trans>
-                </BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={printableEasySudokuPageMetadata} breadcrumbs={breadcrumbs} />
             <p>
                 <Trans>
                     Easy starts at {clueCount} clues, six below Newbie, and adds exactly one technique: every puzzle in this booklet needs
@@ -96,15 +120,15 @@ export const PrintableEasySudokuPage = ({ locale }: Props) => {
                 <Trans>Puzzle 1 from the Easy booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF.</Trans>
             </PuzzleBoard>
             <PrintableDownloadCard fileName="easy.pdf" title={t`Easy Sudoku`}>
-                <PrintableDownloadFact>
+                <li>
                     <Trans>{PRINTABLE_BOOKLET_SIZE} puzzles</Trans>
-                </PrintableDownloadFact>
-                <PrintableDownloadFact>
+                </li>
+                <li>
                     <Trans>{PRINTABLE_BOOKLET_PAGE_COUNT} pages</Trans>
-                </PrintableDownloadFact>
-                <PrintableDownloadFact>
+                </li>
+                <li>
                     <Trans>Solutions included on the last pages</Trans>
-                </PrintableDownloadFact>
+                </li>
             </PrintableDownloadCard>
             <h2>
                 <Trans>What is inside the booklet</Trans>
@@ -145,52 +169,7 @@ export const PrintableEasySudokuPage = ({ locale }: Props) => {
                     <Link href={buildLocalizedPagePath(easySudokuPageMetadata)}>Easy sudoku lander</Link>.
                 </Trans>
             </p>
-            <FaqPage>
-                <FaqHeading>
-                    <Trans>Printable Easy Sudoku FAQ</Trans>
-                </FaqHeading>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Is the printable Easy sudoku PDF free?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>Yes, with no account and no watermark, and every puzzle’s solved grid is included at the back.</Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>What technique does an Easy sudoku booklet require?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            At least one <Link href={buildLocalizedPagePath(hiddenSinglePageMetadata)}>hidden single</Link> per puzzle, on
-                            top of the full houses and naked singles Newbie already uses, and nothing harder.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Does Suuudokuuu offer a large-print version of this booklet?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Yes. Easy is the source tier for the large-print PDF, sampled at {PRINTABLE_LARGE_PRINT_SIZE} puzzles with
-                            bigger cells for readers who want more room to write.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>How many puzzles are in the printable Easy sudoku PDF?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            {PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages,{' '}
-                            {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with the solved grids at the back.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-            </FaqPage>
+            <FaqPage heading={<Trans>Printable Easy Sudoku FAQ</Trans>} entries={faqEntries} />
             <DifficultyNavigation next={printableMediumSudokuPageMetadata} previous={printableNewbieSudokuPageMetadata} />
         </main>
     );

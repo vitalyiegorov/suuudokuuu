@@ -17,12 +17,7 @@ import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-boar
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
 import { TechniqueLink } from '../../../techniques/components/technique-link/technique-link';
@@ -31,7 +26,6 @@ import { PRINTABLE_BOOKLET_PUZZLES_PER_PAGE } from '../../constants/printable-la
 import { PRINTABLE_BOOKLET_PAGE_COUNT } from '../../constants/printable-page-count.constant';
 import { PRINTABLE_BOOKLET_PUZZLES, PRINTABLE_BOOKLET_SIZE } from '../../constants/printable-sample.constant';
 import { PrintableDownloadCard } from '../printable-download-card/printable-download-card';
-import { PrintableDownloadFact } from '../printable-download-fact/printable-download-fact';
 
 import type { LocaleType } from '../../../seo/types/locale.type';
 
@@ -49,20 +43,50 @@ export const PrintableHardSudokuPage = ({ locale }: Props) => {
     const { sampleSize } = hardReport;
     const seRatingRange = formatSeRatingRange(hardReport);
 
+    const breadcrumbs = [
+        { label: <Trans>Home</Trans>, path: buildLocalizedPagePath(homePageMetadata) },
+        { label: <Trans>Printable sudoku</Trans>, path: buildLocalizedPagePath(printableSudokuPageMetadata) },
+        { label: <Trans>Hard</Trans> }
+    ];
+
+    const faqEntries = [
+        {
+            question: <Trans>Is the printable Hard sudoku PDF free?</Trans>,
+            answer: <Trans>Yes, with no account and no watermark, and every puzzle’s solved grid is included at the back.</Trans>
+        },
+        {
+            question: <Trans>What techniques does this Hard booklet require?</Trans>,
+            answer: (
+                <Trans>
+                    At least one fish (<Link href={buildLocalizedPagePath(xWingPageMetadata)}>X-Wing</Link> and its larger and finned
+                    relatives) or one bivalue wing pattern, on top of every intersection and subset the easier booklets already need.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>How is a fish or wing easier to verify on paper?</Trans>,
+            answer: (
+                <Trans>
+                    A fish spans whole rows or columns at once, which is easier to trace by marking a digit’s remaining positions down a
+                    printed column than by scrolling a screen. Wings need the opposite view — a few bivalue cells seen at a glance.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>How many puzzles are in the printable Hard sudoku PDF?</Trans>,
+            answer: (
+                <Trans>
+                    {PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages, {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a
+                    page, with the solved grids at the back.
+                </Trans>
+            )
+        }
+    ];
+
     return (
         <main>
             <ArticleSchema metadata={printableHardSudokuPageMetadata} />
-            <PageHeader metadata={printableHardSudokuPageMetadata}>
-                <BreadcrumbListItem path={buildLocalizedPagePath(homePageMetadata)}>
-                    <Trans>Home</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem path={buildLocalizedPagePath(printableSudokuPageMetadata)}>
-                    <Trans>Printable sudoku</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem>
-                    <Trans>Hard</Trans>
-                </BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={printableHardSudokuPageMetadata} breadcrumbs={breadcrumbs} />
             <p>
                 <Trans>
                     Hard drops to {clueCount} clues, and this is the first printable booklet on the site where subsets alone will not carry
@@ -99,15 +123,15 @@ export const PrintableHardSudokuPage = ({ locale }: Props) => {
                 <Trans>Puzzle 1 from the Hard booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF.</Trans>
             </PuzzleBoard>
             <PrintableDownloadCard fileName="hard.pdf" title={t`Hard Sudoku`}>
-                <PrintableDownloadFact>
+                <li>
                     <Trans>{PRINTABLE_BOOKLET_SIZE} puzzles</Trans>
-                </PrintableDownloadFact>
-                <PrintableDownloadFact>
+                </li>
+                <li>
                     <Trans>{PRINTABLE_BOOKLET_PAGE_COUNT} pages</Trans>
-                </PrintableDownloadFact>
-                <PrintableDownloadFact>
+                </li>
+                <li>
                     <Trans>Solutions included on the last pages</Trans>
-                </PrintableDownloadFact>
+                </li>
             </PrintableDownloadCard>
             <h2>
                 <Trans>What is inside the booklet</Trans>
@@ -148,54 +172,7 @@ export const PrintableHardSudokuPage = ({ locale }: Props) => {
                     <Link href={buildLocalizedPagePath(hardSudokuPageMetadata)}>Hard sudoku lander</Link>.
                 </Trans>
             </p>
-            <FaqPage>
-                <FaqHeading>
-                    <Trans>Printable Hard Sudoku FAQ</Trans>
-                </FaqHeading>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Is the printable Hard sudoku PDF free?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>Yes, with no account and no watermark, and every puzzle’s solved grid is included at the back.</Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>What techniques does this Hard booklet require?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            At least one fish (<Link href={buildLocalizedPagePath(xWingPageMetadata)}>X-Wing</Link> and its larger and
-                            finned relatives) or one bivalue wing pattern, on top of every intersection and subset the easier booklets
-                            already need.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>How is a fish or wing easier to verify on paper?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            A fish spans whole rows or columns at once, which is easier to trace by marking a digit’s remaining positions
-                            down a printed column than by scrolling a screen. Wings need the opposite view — a few bivalue cells seen at a
-                            glance.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>How many puzzles are in the printable Hard sudoku PDF?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            {PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages,{' '}
-                            {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with the solved grids at the back.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-            </FaqPage>
+            <FaqPage heading={<Trans>Printable Hard Sudoku FAQ</Trans>} entries={faqEntries} />
             <DifficultyNavigation next={printableNightmareSudokuPageMetadata} previous={printableMediumSudokuPageMetadata} />
         </main>
     );

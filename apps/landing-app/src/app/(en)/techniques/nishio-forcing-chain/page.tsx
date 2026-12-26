@@ -1,12 +1,7 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -24,6 +19,50 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(nishioForcingChainPageMetadata);
 
 const EXAMPLE_BOARD = '16.........3..15...9.8...716....2.3....75...4....9...82.1.....6..6.......8.5...4.';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Pick a promising candidate',
+        text: 'Choose a candidate in a crowded area, ideally one whose removal would leave its cell with very few options.'
+    },
+    {
+        name: 'Assume it and follow the singles',
+        text: 'Place it on scratch paper or in your head, then apply every naked and hidden single it forces, one at a time.'
+    },
+    {
+        name: 'Watch for a contradiction',
+        text: 'Stop when a cell runs out of candidates or a unit has no place left for a digit it still needs.'
+    },
+    {
+        name: 'Erase the starting candidate',
+        text: 'Undo the scratch placements and remove only the candidate you assumed. If no contradiction appeared, nothing is learned.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Is a Nishio forcing chain the same as guessing?',
+        answer: 'No. A guess keeps the assumed digit and hopes it is right. A Nishio only keeps the proof that the assumption leads to an impossible board, which is true whatever the solution is.'
+    },
+    {
+        question: 'Where does the name Nishio come from?',
+        answer: 'It is named after the Japanese puzzle author Tetsuya Nishio. In its original form it tests the placements of a single digit; solvers now use the name for any single-candidate contradiction test like the one shown here.'
+    },
+    {
+        question: 'How is a Nishio different from a cell forcing chain?',
+        answer: (
+            <>
+                A Nishio tests one candidate and needs a contradiction. A{' '}
+                <Link href={cellForcingChainPageMetadata.path}>cell forcing chain</Link> tests every candidate of a cell and keeps what all
+                of the branches agree on, so it can also place a digit.
+            </>
+        )
+    },
+    {
+        question: 'Which puzzles need a Nishio forcing chain?',
+        answer: 'Puzzles beyond the reach of every fixed pattern. Every board in Suuudokuuu’s Hell tier needs a forcing chain of some kind, and the record puzzles in the Infinity tier lean on them heavily.'
+    }
+];
 
 const NishioForcingChainPage = () => (
     <main>
@@ -72,20 +111,7 @@ const NishioForcingChainPage = () => (
             four highlighted cells are the assumption and the three placements that led to the contradiction.
         </p>
         <h2>How to use a Nishio forcing chain</h2>
-        <HowTo name="How to use a Nishio forcing chain in Sudoku">
-            <HowToStep name="Pick a promising candidate">
-                Choose a candidate in a crowded area, ideally one whose removal would leave its cell with very few options.
-            </HowToStep>
-            <HowToStep name="Assume it and follow the singles">
-                Place it on scratch paper or in your head, then apply every naked and hidden single it forces, one at a time.
-            </HowToStep>
-            <HowToStep name="Watch for a contradiction">
-                Stop when a cell runs out of candidates or a unit has no place left for a digit it still needs.
-            </HowToStep>
-            <HowToStep name="Erase the starting candidate">
-                Undo the scratch placements and remove only the candidate you assumed. If no contradiction appeared, nothing is learned.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to use a Nishio forcing chain in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -107,38 +133,7 @@ const NishioForcingChainPage = () => (
             <TechniqueLink technique={SolutionTechniqueEnum.RegionForcingChain} />. It is worth trying only after cheaper chains such as the{' '}
             <TechniqueLink technique={SolutionTechniqueEnum.AIC} /> have come up empty.
         </p>
-        <FaqPage>
-            <FaqHeading>Nishio forcing chain FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Is a Nishio forcing chain the same as guessing?</FaqQuestion>
-                <FaqAnswer>
-                    No. A guess keeps the assumed digit and hopes it is right. A Nishio only keeps the proof that the assumption leads to an
-                    impossible board, which is true whatever the solution is.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Where does the name Nishio come from?</FaqQuestion>
-                <FaqAnswer>
-                    It is named after the Japanese puzzle author Tetsuya Nishio. In its original form it tests the placements of a single
-                    digit; solvers now use the name for any single-candidate contradiction test like the one shown here.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>How is a Nishio different from a cell forcing chain?</FaqQuestion>
-                <FaqAnswer>
-                    A Nishio tests one candidate and needs a contradiction. A{' '}
-                    <Link href={cellForcingChainPageMetadata.path}>cell forcing chain</Link> tests every candidate of a cell and keeps what
-                    all of the branches agree on, so it can also place a digit.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Which puzzles need a Nishio forcing chain?</FaqQuestion>
-                <FaqAnswer>
-                    Puzzles beyond the reach of every fixed pattern. Every board in Suuudokuuu’s Hell tier needs a forcing chain of some
-                    kind, and the record puzzles in the Infinity tier lean on them heavily.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Nishio forcing chain FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.NishioForcingChain} />
     </main>
 );

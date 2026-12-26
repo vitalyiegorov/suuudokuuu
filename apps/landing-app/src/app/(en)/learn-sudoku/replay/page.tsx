@@ -2,12 +2,7 @@ import Link from 'next/link';
 
 import { OpenInApp } from '../../../../play/components/open-in-app/open-in-app';
 import { ArticleSchema } from '../../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
 import { PageHeader } from '../../../../seo/components/page-header/page-header';
 import { SITE_NAME } from '../../../../seo/constants/site.constant';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
@@ -25,14 +20,31 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(sudokuReplayPageMetadata);
 
+const BREADCRUMBS = [
+    { label: 'Home', path: homePageMetadata.path },
+    { label: 'Learn sudoku', path: learnSudokuPageMetadata.path },
+    { label: 'Review your solve' }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Where do I find the replay?',
+        answer: 'Open the Stats tab, choose a difficulty, then press Replay on a finished game. A game shows the button when its move record was stored.'
+    },
+    {
+        question: 'Does the replay need an internet connection?',
+        answer: 'No. Completed games are stored on your device and replay offline.'
+    },
+    {
+        question: 'Can I see which moves used a hint?',
+        answer: 'Yes. Moves produced by a hint carry a “via hint” badge next to the technique name.'
+    }
+];
+
 const SudokuReplayPage = () => (
     <main>
         <ArticleSchema metadata={sudokuReplayPageMetadata} />
-        <PageHeader metadata={sudokuReplayPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem path={learnSudokuPageMetadata.path}>Learn sudoku</BreadcrumbListItem>
-            <BreadcrumbListItem>Review your solve</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={sudokuReplayPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>
             {SITE_NAME} keeps your 20 most recent finished games for each difficulty in your history, and any of them with a stored move
             record can be replayed move by move. Reviewing a solve is one of the quickest ways to learn: you see where you were fast, where
@@ -82,24 +94,7 @@ const SudokuReplayPage = () => (
             Your wider statistics are on <Link href={trackYourProgressPageMetadata.path}>track your progress</Link>.
         </p>
         <OpenInApp />
-        <FaqPage>
-            <FaqHeading>Replay FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Where do I find the replay?</FaqQuestion>
-                <FaqAnswer>
-                    Open the Stats tab, choose a difficulty, then press Replay on a finished game. A game shows the button when its move
-                    record was stored.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does the replay need an internet connection?</FaqQuestion>
-                <FaqAnswer>No. Completed games are stored on your device and replay offline.</FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can I see which moves used a hint?</FaqQuestion>
-                <FaqAnswer>Yes. Moves produced by a hint carry a “via hint” badge next to the technique name.</FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Replay FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

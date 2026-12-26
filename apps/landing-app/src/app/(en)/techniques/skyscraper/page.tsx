@@ -1,12 +1,7 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniquePageHeader } from '../../../../techniques/components/technique-page-header/technique-page-header';
@@ -25,6 +20,36 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(skyscraperPageMetadata);
 
 const EXAMPLE_BOARD = '.2...9.1....8.4..9.7..23.....536..4..1...5...6....7.3.2.6..14..1.....9.3.5...61..';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Pick a digit and find two-candidate lines',
+        text: 'For one digit, look for rows, or columns, where it has exactly two candidates. Each is a strong link.'
+    },
+    {
+        name: 'Line up the bases',
+        text: 'Find two such rows where one candidate from each sits in the same column. Those two cells are the base of the Skyscraper.'
+    },
+    {
+        name: 'Mark the roofs',
+        text: 'The remaining candidate in each row is a roof. The roofs must not share a column, or the pattern is an X-Wing instead.'
+    },
+    {
+        name: 'Erase the digit where both roofs are seen',
+        text: 'Remove the digit from every cell that sees both roofs, through a row, a column or a box.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Is a Skyscraper an X-Chain?',
+        answer: 'Yes. It is the four-cell X-Chain where both strong links run along parallel rows or columns, which is why Suuudokuuu’s engine reports it as an X-Chain.'
+    },
+    {
+        question: 'What is the difference between a Skyscraper and an X-Wing?',
+        answer: 'In an X-Wing both pairs of candidates line up, forming a rectangle. In a Skyscraper only the bases line up and the roofs are offset, so the elimination falls on the cells that see both roofs.'
+    }
+];
 
 const SkyscraperPage = () => (
     <main>
@@ -64,20 +89,7 @@ const SkyscraperPage = () => (
             r5c3 and r6c3 sit in column 3 with r3c3 and in box 4 with r4c2, so they see both roofs and lose 9.
         </p>
         <h2>How to spot a Skyscraper</h2>
-        <HowTo name="How to spot a Skyscraper in Sudoku">
-            <HowToStep name="Pick a digit and find two-candidate lines">
-                For one digit, look for rows, or columns, where it has exactly two candidates. Each is a strong link.
-            </HowToStep>
-            <HowToStep name="Line up the bases">
-                Find two such rows where one candidate from each sits in the same column. Those two cells are the base of the Skyscraper.
-            </HowToStep>
-            <HowToStep name="Mark the roofs">
-                The remaining candidate in each row is a roof. The roofs must not share a column, or the pattern is an X-Wing instead.
-            </HowToStep>
-            <HowToStep name="Erase the digit where both roofs are seen">
-                Remove the digit from every cell that sees both roofs, through a row, a column or a box.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a Skyscraper in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>Using a row with three candidates for the digit. The pattern needs strong links, so each line must hold exactly two.</li>
@@ -93,23 +105,7 @@ const SkyscraperPage = () => (
             that both are special cases of. Every pattern the engine implements is listed on the{' '}
             <Link href={techniquesPageMetadata.path}>technique index</Link>.
         </p>
-        <FaqPage>
-            <FaqHeading>Skyscraper FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Is a Skyscraper an X-Chain?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. It is the four-cell X-Chain where both strong links run along parallel rows or columns, which is why Suuudokuuu’s
-                    engine reports it as an X-Chain.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>What is the difference between a Skyscraper and an X-Wing?</FaqQuestion>
-                <FaqAnswer>
-                    In an X-Wing both pairs of candidates line up, forming a rectangle. In a Skyscraper only the bases line up and the roofs
-                    are offset, so the elimination falls on the cells that see both roofs.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Skyscraper FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

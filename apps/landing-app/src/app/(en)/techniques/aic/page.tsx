@@ -1,12 +1,7 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -23,6 +18,50 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(aicPageMetadata);
 
 const EXAMPLE_BOARD = '953168742862734..1417..28367.6..3.252.164...73.527..68.38.2.674.7438.2.96294.7..3';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'List strong and weak links freely',
+        text: 'For any digit and any cell, note bivalue cell links and unit strong links the same way as for simpler chains, without restricting to one digit.'
+    },
+    {
+        name: 'Alternate strong and weak links across digits',
+        text: 'Build a path where the link type alternates, allowing the active digit to change from one link to the next as the chain moves through a cell.'
+    },
+    {
+        name: 'Check for a shared peer or a loop',
+        text: 'See whether the chain’s two ends share a peer for the elimination to land on, or whether the chain loops back to contradict its own start.'
+    },
+    {
+        name: 'Apply the matching elimination rule',
+        text: 'Erase the shared candidate from a common peer, or eliminate the starting candidate outright if the chain contradicts itself.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Is an X-Chain a special case of an AIC?',
+        answer: 'Yes. An X-Chain is an AIC restricted to unit links on a single digit, with no cell links switching the active digit along the way.'
+    },
+    {
+        question: 'Is simple coloring a special case of an AIC too?',
+        answer: 'Yes. Coloring is an AIC restricted to strong links only, which is why an AIC can find eliminations a coloring network on its own would miss.'
+    },
+    {
+        question: 'Why does the worked example eliminate a candidate from a cell inside the chain?',
+        answer: 'Because the chain loops back to contradict its own starting assumption rather than reaching an outside peer. That self-contradiction is enough to rule the starting candidate out directly.'
+    },
+    {
+        question: 'Is an AIC the hardest technique on this list?',
+        answer: (
+            <>
+                It is the most general pattern technique. Because it subsumes the fish, wing, and simpler chain patterns, an AIC search can
+                find eliminations that no single one of the earlier named techniques can reach on its own. After it come the uniqueness
+                techniques, starting with the <Link href={uniqueRectanglePageMetadata.path}>Unique Rectangle</Link>, and the forcing chains.
+            </>
+        )
+    }
+];
 
 const AICPage = () => (
     <main>
@@ -72,23 +111,7 @@ const AICPage = () => (
             so r4c7 cannot be 9 after all. The solver removes it and leaves 1 and 4 behind.
         </p>
         <h2>How to spot an AIC</h2>
-        <HowTo name="How to spot an AIC in Sudoku">
-            <HowToStep name="List strong and weak links freely">
-                For any digit and any cell, note bivalue cell links and unit strong links the same way as for simpler chains, without
-                restricting to one digit.
-            </HowToStep>
-            <HowToStep name="Alternate strong and weak links across digits">
-                Build a path where the link type alternates, allowing the active digit to change from one link to the next as the chain
-                moves through a cell.
-            </HowToStep>
-            <HowToStep name="Check for a shared peer or a loop">
-                See whether the chain’s two ends share a peer for the elimination to land on, or whether the chain loops back to contradict
-                its own start.
-            </HowToStep>
-            <HowToStep name="Apply the matching elimination rule">
-                Erase the shared candidate from a common peer, or eliminate the starting candidate outright if the chain contradicts itself.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot an AIC in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -115,39 +138,7 @@ const AICPage = () => (
             <TechniqueLink technique={SolutionTechniqueEnum.SimpleColoring} />. If a chain feels too heavy, a three-cell{' '}
             <TechniqueLink technique={SolutionTechniqueEnum.XYWing} /> often reaches the same elimination faster.
         </p>
-        <FaqPage>
-            <FaqHeading>AIC FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Is an X-Chain a special case of an AIC?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. An X-Chain is an AIC restricted to unit links on a single digit, with no cell links switching the active digit
-                    along the way.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is simple coloring a special case of an AIC too?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. Coloring is an AIC restricted to strong links only, which is why an AIC can find eliminations a coloring network on
-                    its own would miss.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Why does the worked example eliminate a candidate from a cell inside the chain?</FaqQuestion>
-                <FaqAnswer>
-                    Because the chain loops back to contradict its own starting assumption rather than reaching an outside peer. That
-                    self-contradiction is enough to rule the starting candidate out directly.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is an AIC the hardest technique on this list?</FaqQuestion>
-                <FaqAnswer>
-                    It is the most general pattern technique. Because it subsumes the fish, wing, and simpler chain patterns, an AIC search
-                    can find eliminations that no single one of the earlier named techniques can reach on its own. After it come the
-                    uniqueness techniques, starting with the <Link href={uniqueRectanglePageMetadata.path}>Unique Rectangle</Link>, and the
-                    forcing chains.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="AIC FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.AIC} />
     </main>
 );

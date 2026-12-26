@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import { AppMetricStrip, AppMetricStripValueItem } from '@suuudokuuu/ui';
+import { AppMetricStrip, AppMetricStripSeparator, AppMetricStripValueItem } from '@suuudokuuu/ui';
 
 import { useSettings } from '../../../../settings/query/use-settings.query';
 import { PauseScreenSelectors } from '../pause-screen.selectors';
@@ -17,7 +17,7 @@ export const PauseScreenStats = ({ timeText, scoreText, mistakesText }: Props) =
     const isCalmMode = useSettings().calmMode;
 
     return (
-        <AppMetricStrip separatorStyle={styles.separator} style={styles.strip}>
+        <AppMetricStrip style={styles.strip}>
             <AppMetricStripValueItem
                 label={t`Mistakes`}
                 labelStyle={styles.label}
@@ -26,6 +26,7 @@ export const PauseScreenStats = ({ timeText, scoreText, mistakesText }: Props) =
                 value={mistakesText}
                 valueStyle={styles.value}
             />
+            <AppMetricStripSeparator style={styles.separator} />
             <AppMetricStripValueItem
                 label={t`Time`}
                 labelStyle={styles.label}
@@ -35,14 +36,17 @@ export const PauseScreenStats = ({ timeText, scoreText, mistakesText }: Props) =
                 valueStyle={styles.value}
             />
             {!isCalmMode && (
-                <AppMetricStripValueItem
-                    label={t`Score`}
-                    labelStyle={styles.label}
-                    style={styles.item}
-                    testID={PauseScreenSelectors.ScoreValue}
-                    value={scoreText}
-                    valueStyle={styles.value}
-                />
+                <>
+                    <AppMetricStripSeparator style={styles.separator} />
+                    <AppMetricStripValueItem
+                        label={t`Score`}
+                        labelStyle={styles.label}
+                        style={styles.item}
+                        testID={PauseScreenSelectors.ScoreValue}
+                        value={scoreText}
+                        valueStyle={styles.value}
+                    />
+                </>
             )}
         </AppMetricStrip>
     );

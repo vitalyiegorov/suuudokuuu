@@ -7,12 +7,7 @@ import { RATING_SAMPLE_SIZE, RATING_SAMPLE_TOTAL } from '../../../../rating/cons
 import { formatSeRatingRange } from '../../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
 import { PageHeader } from '../../../../seo/components/page-header/page-header';
 import { AUTHOR_PERSON_SCHEMA } from '../../../../seo/constants/schema.constant';
 import { SITE_PLAY_URL } from '../../../../seo/constants/site.constant';
@@ -42,6 +37,8 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(sudokuCluesVsDifficultyPageMetadata);
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Clues versus difficulty' }];
+
 const SudokuCluesVsDifficultyPage = () => {
     const newbieReport = getTierTechniqueReport(DifficultyEnum.Newbie);
     const mediumReport = getTierTechniqueReport(DifficultyEnum.Medium);
@@ -51,13 +48,46 @@ const SudokuCluesVsDifficultyPage = () => {
     const newbieToMediumClueDrop = newbieReport.clueCount - mediumReport.clueCount;
     const newbieToNightmareClueDrop = newbieReport.clueCount - nightmareReport.clueCount;
 
+    const faqEntries = [
+        {
+            question: 'Does a sudoku with fewer clues mean it is harder?',
+            answer: (
+                <>
+                    Not reliably. In our sample, {mediumReport.clueCount}-clue puzzles measure SE {formatSeRatingRange(mediumReport)} and{' '}
+                    {hardReport.clueCount}-clue puzzles measure SE {formatSeRatingRange(hardReport)} — one given apart, an entire technique
+                    band apart. The whole generated ladder spans only {newbieToNightmareClueDrop} givens.
+                </>
+            )
+        },
+        {
+            question: 'How many clues does a hard sudoku have?',
+            answer: 'There is no threshold. Published hard puzzles usually carry between 22 and 30 givens, but AI Escargot has 23 and is vastly harder than most 17-clue puzzles. The technique a puzzle requires decides its difficulty, not the count.'
+        },
+        {
+            question: 'What is the minimum number of clues in a sudoku?',
+            answer: (
+                <>
+                    Seventeen. A 2012 exhaustive computer search proved no 16-clue grid has a unique solution. See the{' '}
+                    <Link href={seventeenClueSudokuPageMetadata.path}>17-clue sudoku guide</Link> for how that proof works.
+                </>
+            )
+        },
+        {
+            question: 'Can two sudokus with the same number of clues have different difficulty?',
+            answer: (
+                <>
+                    Yes, dramatically — which is why we stopped grading by clue count. Our {nightmareReport.clueCount}-clue Nightmare tier
+                    only holds together because every board is checked against a technique ladder before it ships; boards at that clue count
+                    that fall to easier patterns are rejected rather than labelled Nightmare.
+                </>
+            )
+        }
+    ];
+
     return (
         <main>
             <ArticleSchema author={AUTHOR_PERSON_SCHEMA} metadata={sudokuCluesVsDifficultyPageMetadata} />
-            <PageHeader metadata={sudokuCluesVsDifficultyPageMetadata}>
-                <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-                <BreadcrumbListItem>Clues versus difficulty</BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={sudokuCluesVsDifficultyPageMetadata} breadcrumbs={BREADCRUMBS} />
             <p>
                 A sudoku clue, also called a given, is a digit printed on the grid before you start, and the clue count is simply how many
                 of the 81 cells are filled in at the outset. Fewer clues does not reliably mean a harder puzzle. Clue count fixes how much
@@ -165,39 +195,7 @@ const SudokuCluesVsDifficultyPage = () => {
                 scale also come as paper: the <Link href={printableNewbieSudokuPageMetadata.path}>printable Newbie PDF</Link> and the{' '}
                 <Link href={printableHellSudokuPageMetadata.path}>printable Hell PDF</Link>.
             </p>
-            <FaqPage>
-                <FaqHeading>Clues versus difficulty FAQ</FaqHeading>
-                <Faq>
-                    <FaqQuestion>Does a sudoku with fewer clues mean it is harder?</FaqQuestion>
-                    <FaqAnswer>
-                        Not reliably. In our sample, {mediumReport.clueCount}-clue puzzles measure SE {formatSeRatingRange(mediumReport)}{' '}
-                        and {hardReport.clueCount}-clue puzzles measure SE {formatSeRatingRange(hardReport)} — one given apart, an entire
-                        technique band apart. The whole generated ladder spans only {newbieToNightmareClueDrop} givens.
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>How many clues does a hard sudoku have?</FaqQuestion>
-                    <FaqAnswer>
-                        There is no threshold. Published hard puzzles usually carry between 22 and 30 givens, but AI Escargot has 23 and is
-                        vastly harder than most 17-clue puzzles. The technique a puzzle requires decides its difficulty, not the count.
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>What is the minimum number of clues in a sudoku?</FaqQuestion>
-                    <FaqAnswer>
-                        Seventeen. A 2012 exhaustive computer search proved no 16-clue grid has a unique solution. See the{' '}
-                        <Link href={seventeenClueSudokuPageMetadata.path}>17-clue sudoku guide</Link> for how that proof works.
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>Can two sudokus with the same number of clues have different difficulty?</FaqQuestion>
-                    <FaqAnswer>
-                        Yes, dramatically — which is why we stopped grading by clue count. Our {nightmareReport.clueCount}-clue Nightmare
-                        tier only holds together because every board is checked against a technique ladder before it ships; boards at that
-                        clue count that fall to easier patterns are rejected rather than labelled Nightmare.
-                    </FaqAnswer>
-                </Faq>
-            </FaqPage>
+            <FaqPage heading="Clues versus difficulty FAQ" entries={faqEntries} />
         </main>
     );
 };

@@ -2,12 +2,7 @@ import Link from 'next/link';
 
 import { OpenInApp } from '../../../play/components/open-in-app/open-in-app';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { SITE_NAME } from '../../../seo/constants/site.constant';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
@@ -24,13 +19,24 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(trackYourProgressPageMetadata);
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Track your progress' }];
+
+const FAQ_ENTRIES = [
+    { question: 'Where are my stats stored?', answer: 'On your device. There is no account, so there is nothing to sync or sign in to.' },
+    {
+        question: 'What does the SE rating in my stats mean?',
+        answer: 'It is the Sudoku Explainer difficulty of the puzzle: how hard it is to reason through, not how few clues it has. Hardest solve and recent average are taken from the puzzles you finished.'
+    },
+    {
+        question: 'Is there a streak counter?',
+        answer: 'Yes. The Daily tab tracks consecutive days with the daily puzzle solved, and the progress grid also shows a play streak.'
+    }
+];
+
 const TrackYourProgressPage = () => (
     <main>
         <ArticleSchema metadata={trackYourProgressPageMetadata} />
-        <PageHeader metadata={trackYourProgressPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem>Track your progress</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={trackYourProgressPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>
             The Stats tab in {SITE_NAME} answers a harder question than “how many puzzles did I finish”: how good are you really, and what
             have you learned to do? It is built from the ratings and techniques of every solve, and it stays on your device.
@@ -79,26 +85,7 @@ const TrackYourProgressPage = () => (
             <Link href={challengeAFriendPageMetadata.path}>challenge a friend</Link>.
         </p>
         <OpenInApp />
-        <FaqPage>
-            <FaqHeading>Track your progress FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Where are my stats stored?</FaqQuestion>
-                <FaqAnswer>On your device. There is no account, so there is nothing to sync or sign in to.</FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>What does the SE rating in my stats mean?</FaqQuestion>
-                <FaqAnswer>
-                    It is the Sudoku Explainer difficulty of the puzzle: how hard it is to reason through, not how few clues it has. Hardest
-                    solve and recent average are taken from the puzzles you finished.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is there a streak counter?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. The Daily tab tracks consecutive days with the daily puzzle solved, and the progress grid also shows a play streak.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Track your progress FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

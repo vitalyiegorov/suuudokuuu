@@ -1,6 +1,6 @@
 import { Trans } from '@lingui/react';
 import { getI18n } from '@lingui/react/server';
-import { Children, isValidElement } from 'react';
+import { isValidElement } from 'react';
 
 import { isDefined, isNumber, isString } from '@rnw-community/shared';
 
@@ -21,27 +21,22 @@ const extractTransText = ({ id, values }: Pick<TransProps, 'id' | 'values'>): st
     return i18n._(id, values).replaceAll(TransPlaceholderTagPattern, '');
 };
 
-export const extractNodeText = (node: ReactNode): string =>
-    Children.toArray(node)
-        .map(child => {
-            if (isString(child)) {
-                return child;
-            }
+const normalizeWhitespace = (text: string): string => text.replaceAll(WhitespacePattern, ' ').trim();
 
-            if (isNumber(child)) {
-                return String(child);
-            }
+const collectText = (node: ReactNode): string => {
+    if (isString(node) || isNumber(node)) {
+        return String(node);
+    }
 
-            if (isValidElement<TransProps>(child) && child.type === Trans) {
-                return extractTransText(child.props);
-            }
+    if (Array.isArray(node)) {
+        return node.map(collectText).join('');
+    }
 
-            if (isValidElement<{ children?: ReactNode }>(child)) {
-                return extractNodeText(child.props.children);
-            }
+    if (isValidElement<TransProps>(node) && node.type === Trans) {
+        return extractTransText(node.props);
+    }
 
-            return '';
-        })
-        .join('')
-        .replaceAll(WhitespacePattern, ' ')
-        .trim();
+    return isValidElement<{ children?: ReactNode }>(node) ? normalizeWhitespace(collectText(node.props.children)) : '';
+};
+
+export const extractNodeText = (node: ReactNode): string => normalizeWhitespace(collectText(node));

@@ -1,8 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
-import { AppMetricStrip } from '@suuudokuuu/ui';
+import { AppMetricStrip, AppMetricStripSeparator } from '@suuudokuuu/ui';
 import { View } from 'react-native';
-
-import { isDefined } from '@rnw-community/shared';
 
 import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook';
 import { HistoryMissingValueText } from '../../constants/history-missing-value-text.constant';
@@ -43,31 +41,42 @@ export const HistoryGamesSummaryBand = ({ stats }: Props) => {
     const bestTimeValueText = bestTime > 0 ? bestTimeText : HistoryMissingValueText;
     const challengesText = `${challengesWon}/${challengesWon + challengesLost}`;
 
-    const outcomeMetrics = [
-        hasHardcoreWins ? <HistoryMetric key="hardcore" label={t`Hardcore`} value={String(hardcoreWon)} /> : null,
-        hasChallenges ? <HistoryMetric key="challenges" label={t`Challenges`} value={challengesText} /> : null
-    ].filter(isDefined);
-    const hasOutcomeRow = outcomeMetrics.length > 1;
+    const hardcoreMetric = <HistoryMetric label={t`Hardcore`} value={String(hardcoreWon)} />;
+    const challengesMetric = <HistoryMetric label={t`Challenges`} value={challengesText} />;
+    const hasOutcomeRow = hasHardcoreWins && hasChallenges;
+    const separator = <AppMetricStripSeparator style={styles.separator} />;
 
     return (
         <View style={styles.container} testID={HistoryGamesSummaryBandSelectors.Root}>
-            <AppMetricStrip separatorStyle={styles.separator} style={styles.strip}>
+            <AppMetricStrip style={styles.strip}>
                 <HistoryMetric label={t`Win rate`} value={winRateText} />
+                {separator}
                 <HistoryMetric label={t`Best score`} value={bestScoreText} />
+                {separator}
                 <HistoryMetric label={t`Best time`} value={bestTimeValueText} />
+                {separator}
                 <HistoryMetric label={t`Average`} value={averageTimeText} />
             </AppMetricStrip>
 
-            <AppMetricStrip separatorStyle={styles.separator} style={styles.strip}>
+            <AppMetricStrip style={styles.strip}>
                 <HistoryMetric label={t`Won`} value={String(gamesWon)} />
+                {separator}
                 <HistoryMetric label={t`Lost`} value={String(gamesLost)} />
+                {separator}
                 <HistoryMetric label={t`Clean`} value={String(gamesWonWithoutMistakes)} />
-                {hasOutcomeRow ? null : outcomeMetrics}
+                {hasHardcoreWins !== hasChallenges && (
+                    <>
+                        {separator}
+                        {hasHardcoreWins ? hardcoreMetric : challengesMetric}
+                    </>
+                )}
             </AppMetricStrip>
 
             {hasOutcomeRow ? (
-                <AppMetricStrip separatorStyle={styles.separator} style={styles.strip}>
-                    {outcomeMetrics}
+                <AppMetricStrip style={styles.strip}>
+                    {hardcoreMetric}
+                    {separator}
+                    {challengesMetric}
                 </AppMetricStrip>
             ) : null}
         </View>

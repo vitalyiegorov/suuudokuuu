@@ -17,12 +17,7 @@ import { newbieSudokuPageMetadata } from '../../../app/(en)/sudoku/newbie/metada
 import { nightmareSudokuPageMetadata } from '../../../app/(en)/sudoku/nightmare/metadata';
 import { techniquesPageMetadata } from '../../../app/(en)/techniques/metadata';
 import { activateLocale } from '../../../i18n/utils/activate-locale.util';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { ItemListSchema } from '../../../seo/components/item-list-schema/item-list-schema';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { SITE_PLAY_URL } from '../../../seo/constants/site.constant';
@@ -56,16 +51,58 @@ export const SudokuDifficultiesPage = ({ locale }: Props) => {
     const infinityLowestRating = INFINITY_LOWEST_RATING.toFixed(1);
     const infinityHighestRating = INFINITY_HIGHEST_RATING.toFixed(1);
 
+    const breadcrumbs = [
+        { label: <Trans>Home</Trans>, path: buildLocalizedPagePath(homePageMetadata) },
+        { label: <Trans>Sudoku difficulties</Trans> }
+    ];
+
+    const faqEntries = [
+        {
+            question: <Trans>How many sudoku difficulty levels does Suuudokuuu have?</Trans>,
+            answer: (
+                <Trans>
+                    Seven. Newbie, Easy, Medium, Hard, Nightmare and Hell form the technique ladder, each defined by a clue count and a
+                    guaranteed technique band rather than a marketing label. Infinity sits above them, a curated set of record puzzles
+                    chosen by published rating.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Does a lower clue count always mean a harder puzzle?</Trans>,
+            answer: (
+                <Trans>
+                    No. Clue count is only the input that forces a solver toward a wider technique set; the technique band the generator
+                    verifies is what actually defines each tier. The{' '}
+                    <Link href={buildLocalizedPagePath(sudokuCluesVsDifficultyPageMetadata)}>clues versus difficulty guide</Link> measures
+                    the gap directly.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>How does Suuudokuuu guarantee a tier’s technique requirement?</Trans>,
+            answer: (
+                <Trans>
+                    Every candidate board is solved twice: once with the tier below’s technique ladder, which must fail, and once with its
+                    own ladder, which must succeed. Boards that miss either test are discarded and regenerated.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Which sudoku difficulty should I start with?</Trans>,
+            answer: (
+                <Trans>
+                    New solvers should start at Newbie and move up one tier at a time; each step adds exactly one new technique over the
+                    tier before it, all the way up to Hard. See the{' '}
+                    <Link href={buildLocalizedPagePath(howToPlayPageMetadata)}>how to play guide</Link> first if the three core rules are
+                    still unfamiliar.
+                </Trans>
+            )
+        }
+    ];
+
     return (
         <main>
-            <PageHeader metadata={sudokuDifficultiesPageMetadata}>
-                <BreadcrumbListItem path={buildLocalizedPagePath(homePageMetadata)}>
-                    <Trans>Home</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem>
-                    <Trans>Sudoku difficulties</Trans>
-                </BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={sudokuDifficultiesPageMetadata} breadcrumbs={breadcrumbs} />
             <ItemListSchema items={DIFFICULTY_ITEMS} metadata={sudokuDifficultiesPageMetadata} />
             <p>
                 <Trans>
@@ -152,60 +189,7 @@ export const SudokuDifficultiesPage = ({ locale }: Props) => {
                     placements before picking a tier above.
                 </Trans>
             </p>
-            <FaqPage>
-                <FaqHeading>
-                    <Trans>Sudoku difficulty levels FAQ</Trans>
-                </FaqHeading>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>How many sudoku difficulty levels does Suuudokuuu have?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Seven. Newbie, Easy, Medium, Hard, Nightmare and Hell form the technique ladder, each defined by a clue count
-                            and a guaranteed technique band rather than a marketing label. Infinity sits above them, a curated set of record
-                            puzzles chosen by published rating.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Does a lower clue count always mean a harder puzzle?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            No. Clue count is only the input that forces a solver toward a wider technique set; the technique band the
-                            generator verifies is what actually defines each tier. The{' '}
-                            <Link href={buildLocalizedPagePath(sudokuCluesVsDifficultyPageMetadata)}>clues versus difficulty guide</Link>{' '}
-                            measures the gap directly.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>How does Suuudokuuu guarantee a tier’s technique requirement?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Every candidate board is solved twice: once with the tier below’s technique ladder, which must fail, and once
-                            with its own ladder, which must succeed. Boards that miss either test are discarded and regenerated.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Which sudoku difficulty should I start with?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            New solvers should start at Newbie and move up one tier at a time; each step adds exactly one new technique over
-                            the tier before it, all the way up to Hard. See the{' '}
-                            <Link href={buildLocalizedPagePath(howToPlayPageMetadata)}>how to play guide</Link> first if the three core
-                            rules are still unfamiliar.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-            </FaqPage>
+            <FaqPage heading={<Trans>Sudoku difficulty levels FAQ</Trans>} entries={faqEntries} />
         </main>
     );
 };

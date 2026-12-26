@@ -1,6 +1,5 @@
 import Link from 'next/link';
 
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
 import { JsonLd } from '../../../seo/components/json-ld/json-ld';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { AUTHOR_PERSON_SCHEMA, SCHEMA_CONTEXT } from '../../../seo/constants/schema.constant';
@@ -34,13 +33,12 @@ const ABOUT_PAGE_SCHEMA = {
     mainEntity: AUTHOR_PERSON_SCHEMA
 };
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'About' }];
+
 const AboutPage = () => (
     <main>
         <JsonLd data={ABOUT_PAGE_SCHEMA} />
-        <PageHeader metadata={aboutPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem>About</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={aboutPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>
             {SITE_NAME} is a free, ad-free Sudoku game for iOS, Android and the web, built and maintained by {SITE_AUTHOR_NAME}. This page
             says who is behind it, what is open for inspection and how to reach the author.

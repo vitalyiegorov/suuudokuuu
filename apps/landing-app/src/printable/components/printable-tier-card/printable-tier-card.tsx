@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { PRINTABLE_BOOKLET_PAGE_COUNT } from '../../constants/printable-page-count.constant';
 import { PRINTABLE_BOOKLET_SIZE } from '../../constants/printable-sample.constant';
 import { PrintableDownloadCard } from '../printable-download-card/printable-download-card';
-import { PrintableDownloadFact } from '../printable-download-fact/printable-download-fact';
 
 import type { ReactNode } from 'react';
 
@@ -23,15 +22,15 @@ export const PrintableTierCard = ({ children, fileName, href, label, title }: Pr
         </h3>
         <p>{children}</p>
         <PrintableDownloadCard fileName={fileName} title={title}>
-            <PrintableDownloadFact>
+            <li>
                 <Trans>{PRINTABLE_BOOKLET_SIZE} puzzles</Trans>
-            </PrintableDownloadFact>
-            <PrintableDownloadFact>
+            </li>
+            <li>
                 <Trans>{PRINTABLE_BOOKLET_PAGE_COUNT} pages</Trans>
-            </PrintableDownloadFact>
-            <PrintableDownloadFact>
+            </li>
+            <li>
                 <Trans>Solutions included on the last pages</Trans>
-            </PrintableDownloadFact>
+            </li>
         </PrintableDownloadCard>
     </article>
 );

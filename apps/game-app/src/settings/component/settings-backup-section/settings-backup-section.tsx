@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
 import { BackupService } from '@suuudokuuu/progress';
-import { AppSettingsSection } from '@suuudokuuu/ui';
+import { AppSettingsDivider, AppSettingsSection } from '@suuudokuuu/ui';
 import * as Clock from 'effect/Clock';
 import * as Effect from 'effect/Effect';
 import * as Option from 'effect/Option';
@@ -85,6 +85,7 @@ export const SettingsBackupSection = () => {
                 testID={SettingsScreenSelectors.ExportBackupButton}
                 title={t`Export backup`}
             />
+            <AppSettingsDivider />
             <SettingsActionRow
                 description={t`Add games, statistics, and themes from a backup file`}
                 onPress={handleImport}

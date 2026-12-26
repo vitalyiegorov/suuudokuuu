@@ -4,11 +4,7 @@ import { FamousPuzzleBoard } from '../../../../hardest/components/famous-puzzle-
 import { FamousPuzzlePageHeader } from '../../../../hardest/components/famous-puzzle-page-header/famous-puzzle-page-header';
 import { FamousPuzzleWalkthrough } from '../../../../hardest/components/famous-puzzle-walkthrough/famous-puzzle-walkthrough';
 import { PLATINUM_BLONDE } from '../../../../hardest/constants/famous-puzzle.constant';
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { infinitySudokuPageMetadata } from '../../sudoku/infinity/metadata';
 import { hardestSudokuPuzzlesPageMetadata } from '../metadata';
@@ -18,6 +14,22 @@ import { platinumBlondePageMetadata } from './metadata';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(platinumBlondePageMetadata);
+
+const FAQ_ENTRIES = [
+    {
+        question: 'How hard is Platinum Blonde?',
+        answer: 'It is commonly rated around SE 10.9, which puts it among the hardest puzzles ever published, between AI Escargot and Everest.'
+    },
+    {
+        question: 'Can I play Platinum Blonde in the app?',
+        answer: (
+            <>
+                Yes. Use the play-in-app button above, or play the <Link href={infinitySudokuPageMetadata.path}>Infinity tier</Link>, which
+                serves it with the other record puzzles.
+            </>
+        )
+    }
+];
 
 const PlatinumBlondePage = () => (
     <main>
@@ -41,23 +53,7 @@ const PlatinumBlondePage = () => (
         </p>
         <h2>The Platinum Blonde solution, step by step</h2>
         <FamousPuzzleWalkthrough puzzle={PLATINUM_BLONDE} />
-        <FaqPage>
-            <FaqHeading>Platinum Blonde sudoku FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>How hard is Platinum Blonde?</FaqQuestion>
-                <FaqAnswer>
-                    It is commonly rated around SE 10.9, which puts it among the hardest puzzles ever published, between AI Escargot and
-                    Everest.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can I play Platinum Blonde in the app?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. Use the play-in-app button above, or play the <Link href={infinitySudokuPageMetadata.path}>Infinity tier</Link>,
-                    which serves it with the other record puzzles.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Platinum Blonde sudoku FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

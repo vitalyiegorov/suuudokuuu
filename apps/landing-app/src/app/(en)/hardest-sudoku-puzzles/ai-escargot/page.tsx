@@ -4,11 +4,7 @@ import { FamousPuzzleBoard } from '../../../../hardest/components/famous-puzzle-
 import { FamousPuzzlePageHeader } from '../../../../hardest/components/famous-puzzle-page-header/famous-puzzle-page-header';
 import { FamousPuzzleWalkthrough } from '../../../../hardest/components/famous-puzzle-walkthrough/famous-puzzle-walkthrough';
 import { AI_ESCARGOT } from '../../../../hardest/constants/famous-puzzle.constant';
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { solverPageMetadata } from '../../solver/metadata';
 import { infinitySudokuPageMetadata } from '../../sudoku/infinity/metadata';
@@ -21,6 +17,26 @@ import { aiEscargotPageMetadata } from './metadata';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(aiEscargotPageMetadata);
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Can I play AI Escargot online?',
+        answer: (
+            <>
+                Yes. Press Play this puzzle here on the board above to solve it in the browser, or open it in the free Suuudokuuu app, which
+                also serves it in the <Link href={infinitySudokuPageMetadata.path}>Infinity tier</Link>.
+            </>
+        )
+    },
+    {
+        question: 'Is AI Escargot the hardest sudoku in the world?',
+        answer: 'It was presented as the hardest in 2006. Independent raters now place several later puzzles higher on the SE scale, including Everest, Golden Nugget and Platinum Blonde.'
+    },
+    {
+        question: 'Does AI Escargot have a unique solution?',
+        answer: 'Yes. Suuudokuuu checks it with two independent solvers, and both find exactly one completed grid.'
+    }
+];
 
 const AiEscargotPage = () => (
     <main>
@@ -56,27 +72,7 @@ const AiEscargotPage = () => (
             To check any single step yourself, paste the grid into the <Link href={solverPageMetadata.path}>step-by-step solver</Link> and
             replay it on a live board.
         </p>
-        <FaqPage>
-            <FaqHeading>AI Escargot FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Can I play AI Escargot online?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. Press Play this puzzle here on the board above to solve it in the browser, or open it in the free Suuudokuuu app,
-                    which also serves it in the <Link href={infinitySudokuPageMetadata.path}>Infinity tier</Link>.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is AI Escargot the hardest sudoku in the world?</FaqQuestion>
-                <FaqAnswer>
-                    It was presented as the hardest in 2006. Independent raters now place several later puzzles higher on the SE scale,
-                    including Everest, Golden Nugget and Platinum Blonde.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does AI Escargot have a unique solution?</FaqQuestion>
-                <FaqAnswer>Yes. Suuudokuuu checks it with two independent solvers, and both find exactly one completed grid.</FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="AI Escargot FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

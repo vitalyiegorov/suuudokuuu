@@ -6,22 +6,18 @@ import { resolvePageHeadline } from '../../utils/resolve-page-headline.util';
 import { Breadcrumbs } from '../breadcrumbs/breadcrumbs';
 import { UpdatedDate } from '../updated-date/updated-date';
 
+import type { BreadcrumbInterface } from '../../interfaces/breadcrumb.interface';
 import type { PageMetadataInterface } from '../../interfaces/page-metadata.interface';
-import type { ReactNode } from 'react';
 
 interface Props {
     readonly metadata: PageMetadataInterface;
-    readonly children?: ReactNode;
+    readonly breadcrumbs?: readonly BreadcrumbInterface[];
 }
 
-export const PageHeader = ({ children, metadata }: Props) => {
-    const breadcrumbs = isDefined(children) ? <Breadcrumbs>{children}</Breadcrumbs> : null;
-
-    return (
-        <>
-            {breadcrumbs}
-            <h1>{resolvePageHeadline(localizePageMetadata(metadata, getActiveLocale()))}</h1>
-            <UpdatedDate updatedAt={metadata.updatedAt} />
-        </>
-    );
-};
+export const PageHeader = ({ breadcrumbs, metadata }: Props) => (
+    <>
+        {isDefined(breadcrumbs) && <Breadcrumbs items={breadcrumbs} />}
+        <h1>{resolvePageHeadline(localizePageMetadata(metadata, getActiveLocale()))}</h1>
+        <UpdatedDate updatedAt={metadata.updatedAt} />
+    </>
+);

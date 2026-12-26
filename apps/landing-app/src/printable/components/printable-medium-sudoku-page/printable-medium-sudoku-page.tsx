@@ -18,12 +18,7 @@ import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-boar
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
 import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary';
@@ -31,7 +26,6 @@ import { PRINTABLE_BOOKLET_PUZZLES_PER_PAGE } from '../../constants/printable-la
 import { PRINTABLE_BOOKLET_PAGE_COUNT } from '../../constants/printable-page-count.constant';
 import { PRINTABLE_BOOKLET_PUZZLES, PRINTABLE_BOOKLET_SIZE } from '../../constants/printable-sample.constant';
 import { PrintableDownloadCard } from '../printable-download-card/printable-download-card';
-import { PrintableDownloadFact } from '../printable-download-fact/printable-download-fact';
 
 import type { LocaleType } from '../../../seo/types/locale.type';
 
@@ -49,20 +43,51 @@ export const PrintableMediumSudokuPage = ({ locale }: Props) => {
     const { sampleSize } = mediumReport;
     const seRatingRange = formatSeRatingRange(mediumReport);
 
+    const breadcrumbs = [
+        { label: <Trans>Home</Trans>, path: buildLocalizedPagePath(homePageMetadata) },
+        { label: <Trans>Printable sudoku</Trans>, path: buildLocalizedPagePath(printableSudokuPageMetadata) },
+        { label: <Trans>Medium</Trans> }
+    ];
+
+    const faqEntries = [
+        {
+            question: <Trans>Is the printable Medium sudoku PDF free?</Trans>,
+            answer: <Trans>Yes, with no account and no watermark, and every puzzle’s solved grid is included at the back.</Trans>
+        },
+        {
+            question: <Trans>What techniques does this Medium booklet require?</Trans>,
+            answer: (
+                <Trans>
+                    At least one <Link href={buildLocalizedPagePath(pointingPairPageMetadata)}>pointing pair</Link>,{' '}
+                    <Link href={buildLocalizedPagePath(boxLineReductionPageMetadata)}>box-line reduction</Link>, or a naked or hidden pair,
+                    on top of the singles the easier booklets already use. Nothing needs a fish, a wing or a chain.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Why does this booklet leave more room around each digit?</Trans>,
+            answer: (
+                <Trans>
+                    Intersections and pairs are found by marking every remaining candidate in a unit, so the layout leaves space in each
+                    cell specifically for those pencil marks.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>How many puzzles are in the printable Medium sudoku PDF?</Trans>,
+            answer: (
+                <Trans>
+                    {PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages, {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a
+                    page, with the solved grids at the back.
+                </Trans>
+            )
+        }
+    ];
+
     return (
         <main>
             <ArticleSchema metadata={printableMediumSudokuPageMetadata} />
-            <PageHeader metadata={printableMediumSudokuPageMetadata}>
-                <BreadcrumbListItem path={buildLocalizedPagePath(homePageMetadata)}>
-                    <Trans>Home</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem path={buildLocalizedPagePath(printableSudokuPageMetadata)}>
-                    <Trans>Printable sudoku</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem>
-                    <Trans>Medium</Trans>
-                </BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={printableMediumSudokuPageMetadata} breadcrumbs={breadcrumbs} />
             <p>
                 <Trans>
                     At {clueCount} clues out of 81 cells, this booklet is the first one worth solving with a pencil. Singles carry a Medium
@@ -100,15 +125,15 @@ export const PrintableMediumSudokuPage = ({ locale }: Props) => {
                 <Trans>Puzzle 1 from the Medium booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF.</Trans>
             </PuzzleBoard>
             <PrintableDownloadCard fileName="medium.pdf" title={t`Medium Sudoku`}>
-                <PrintableDownloadFact>
+                <li>
                     <Trans>{PRINTABLE_BOOKLET_SIZE} puzzles</Trans>
-                </PrintableDownloadFact>
-                <PrintableDownloadFact>
+                </li>
+                <li>
                     <Trans>{PRINTABLE_BOOKLET_PAGE_COUNT} pages</Trans>
-                </PrintableDownloadFact>
-                <PrintableDownloadFact>
+                </li>
+                <li>
                     <Trans>Solutions included on the last pages</Trans>
-                </PrintableDownloadFact>
+                </li>
             </PrintableDownloadCard>
             <h2>
                 <Trans>What is inside the booklet</Trans>
@@ -150,53 +175,7 @@ export const PrintableMediumSudokuPage = ({ locale }: Props) => {
                     <Link href={buildLocalizedPagePath(mediumSudokuPageMetadata)}>Medium sudoku lander</Link>.
                 </Trans>
             </p>
-            <FaqPage>
-                <FaqHeading>
-                    <Trans>Printable Medium Sudoku FAQ</Trans>
-                </FaqHeading>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Is the printable Medium sudoku PDF free?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>Yes, with no account and no watermark, and every puzzle’s solved grid is included at the back.</Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>What techniques does this Medium booklet require?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            At least one <Link href={buildLocalizedPagePath(pointingPairPageMetadata)}>pointing pair</Link>,{' '}
-                            <Link href={buildLocalizedPagePath(boxLineReductionPageMetadata)}>box-line reduction</Link>, or a naked or
-                            hidden pair, on top of the singles the easier booklets already use. Nothing needs a fish, a wing or a chain.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Why does this booklet leave more room around each digit?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Intersections and pairs are found by marking every remaining candidate in a unit, so the layout leaves space in
-                            each cell specifically for those pencil marks.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>How many puzzles are in the printable Medium sudoku PDF?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            {PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages,{' '}
-                            {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with the solved grids at the back.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-            </FaqPage>
+            <FaqPage heading={<Trans>Printable Medium Sudoku FAQ</Trans>} entries={faqEntries} />
             <DifficultyNavigation next={printableHardSudokuPageMetadata} previous={printableEasySudokuPageMetadata} />
         </main>
     );

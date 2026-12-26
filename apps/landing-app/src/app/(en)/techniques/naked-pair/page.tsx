@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(nakedPairPageMetadata);
 
 const EXAMPLE_BOARD = '.....1.73.....7.61172.63.484.71856.221...6857586.721.4.2..1478.8.17.942.745628319';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Fill in candidates for one unit',
+        text: 'Choose a row, column or box with four to six blanks and write out the candidates. Naked pairs are invisible without marks.'
+    },
+    {
+        name: 'Look for cells with exactly two candidates',
+        text: 'Scan for bi-value cells. A unit needs at least two of them before a pair is possible.'
+    },
+    {
+        name: 'Match the two candidate sets exactly',
+        text: 'The two cells must show the same pair of digits. Overlapping but different pairs, such as 3, 9 and 3, 8, prove nothing on their own.'
+    },
+    {
+        name: 'Erase the pair from the rest of the unit',
+        text: 'Remove both digits from every other cell in that row, column or box, then look for a naked single among the survivors.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Does a naked pair ever solve a cell?',
+        answer: 'Not directly. It is an elimination technique. What it usually produces is a naked single or a hidden single somewhere else in the unit, and that is where the placement comes from.'
+    },
+    {
+        question: 'Can a naked pair clear two units at once?',
+        answer: 'Yes, when both cells sit in the same box as well as the same row or column. Then the digits can be removed from the rest of the line and the rest of the box.'
+    },
+    {
+        question: 'How does a naked pair differ from a hidden pair?',
+        answer: 'A naked pair is found by looking at cells that hold only two digits. A hidden pair is found by looking at two digits that fit in only two cells. The naked version removes candidates from other cells; the hidden version removes candidates from the pair cells themselves.'
+    },
+    {
+        question: 'Are naked pairs enough to finish a hard puzzle?',
+        answer: 'Rarely on their own, but they are usually the move that restarts a stalled solve. Harder grids also need triples, quads and eventually the fish and chain patterns.'
+    }
+];
 
 const NakedPairPage = () => (
     <main>
@@ -64,21 +97,7 @@ const NakedPairPage = () => (
             cascade through a unit.
         </p>
         <h2>How to spot a naked pair</h2>
-        <HowTo name="How to spot a naked pair in Sudoku">
-            <HowToStep name="Fill in candidates for one unit">
-                Choose a row, column or box with four to six blanks and write out the candidates. Naked pairs are invisible without marks.
-            </HowToStep>
-            <HowToStep name="Look for cells with exactly two candidates">
-                Scan for bi-value cells. A unit needs at least two of them before a pair is possible.
-            </HowToStep>
-            <HowToStep name="Match the two candidate sets exactly">
-                The two cells must show the same pair of digits. Overlapping but different pairs, such as 3, 9 and 3, 8, prove nothing on
-                their own.
-            </HowToStep>
-            <HowToStep name="Erase the pair from the rest of the unit">
-                Remove both digits from every other cell in that row, column or box, then look for a naked single among the survivors.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a naked pair in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>Pairing two cells that share only one candidate. Both digits must match for the counting argument to work.</li>
@@ -96,38 +115,7 @@ const NakedPairPage = () => (
             <TechniqueLink technique={SolutionTechniqueEnum.HiddenPair} />. If you only need a single placement rather than an elimination,
             a <TechniqueLink technique={SolutionTechniqueEnum.HiddenSingle} /> is cheaper to check.
         </p>
-        <FaqPage>
-            <FaqHeading>Naked pair FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Does a naked pair ever solve a cell?</FaqQuestion>
-                <FaqAnswer>
-                    Not directly. It is an elimination technique. What it usually produces is a naked single or a hidden single somewhere
-                    else in the unit, and that is where the placement comes from.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can a naked pair clear two units at once?</FaqQuestion>
-                <FaqAnswer>
-                    Yes, when both cells sit in the same box as well as the same row or column. Then the digits can be removed from the rest
-                    of the line and the rest of the box.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>How does a naked pair differ from a hidden pair?</FaqQuestion>
-                <FaqAnswer>
-                    A naked pair is found by looking at cells that hold only two digits. A hidden pair is found by looking at two digits
-                    that fit in only two cells. The naked version removes candidates from other cells; the hidden version removes candidates
-                    from the pair cells themselves.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Are naked pairs enough to finish a hard puzzle?</FaqQuestion>
-                <FaqAnswer>
-                    Rarely on their own, but they are usually the move that restarts a stalled solve. Harder grids also need triples, quads
-                    and eventually the fish and chain patterns.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Naked pair FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.NakedPair} />
     </main>
 );

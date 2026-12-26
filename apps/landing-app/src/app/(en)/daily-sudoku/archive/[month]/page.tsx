@@ -5,7 +5,6 @@ import { isDefined } from '@rnw-community/shared';
 import { DailyArchiveList } from '../../../../../daily/components/daily-archive-list/daily-archive-list';
 import { DAILY_ARCHIVE_DATES, DAILY_ARCHIVE_MONTHS } from '../../../../../daily/constants/daily-archive.constant';
 import { formatDailyMonth } from '../../../../../daily/utils/format-daily-month.util';
-import { BreadcrumbListItem } from '../../../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
 import { PageChain } from '../../../../../seo/components/page-chain/page-chain';
 import { PageHeader } from '../../../../../seo/components/page-header/page-header';
 import { buildPageMetadata } from '../../../../../seo/utils/build-page-metadata.util';
@@ -35,13 +34,15 @@ const DailyArchivePage = async ({ params }: Props) => {
     const olderMonth = DAILY_ARCHIVE_MONTHS.at(monthIndex + 1);
     const monthDates = DAILY_ARCHIVE_DATES.filter(date => date.startsWith(month));
 
+    const breadcrumbs = [
+        { label: 'Home', path: homePageMetadata.path },
+        { label: 'Daily sudoku', path: dailySudokuPageMetadata.path },
+        { label: pageMetadata.title }
+    ];
+
     return (
         <main>
-            <PageHeader metadata={pageMetadata}>
-                <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-                <BreadcrumbListItem path={dailySudokuPageMetadata.path}>Daily sudoku</BreadcrumbListItem>
-                <BreadcrumbListItem>{pageMetadata.title}</BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={pageMetadata} breadcrumbs={breadcrumbs} />
             <p>
                 Every Suuudokuuu daily sudoku from {formatDailyMonth(month)}, newest first. Each day links to its own page with the board,
                 its SE rating, the techniques it needs and a step-by-step solution. The tier rotates through Newbie, Easy, Medium and Hard,

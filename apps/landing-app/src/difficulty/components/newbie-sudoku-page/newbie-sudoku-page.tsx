@@ -20,12 +20,7 @@ import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
 import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary';
@@ -48,20 +43,51 @@ export const NewbieSudokuPage = ({ locale }: Props) => {
     const { sampleSize } = newbieReport;
     const seRatingRange = formatSeRatingRange(newbieReport);
 
+    const breadcrumbs = [
+        { label: <Trans>Home</Trans>, path: buildLocalizedPagePath(homePageMetadata) },
+        { label: <Trans>Sudoku difficulties</Trans>, path: buildLocalizedPagePath(sudokuDifficultiesPageMetadata) },
+        { label: <Trans>Newbie</Trans> }
+    ];
+
+    const faqEntries = [
+        {
+            question: <Trans>How hard is Newbie sudoku?</Trans>,
+            answer: (
+                <Trans>
+                    It is the easiest tier Suuudokuuu offers, and the generator guarantees it: a board only ships as Newbie once a solver
+                    limited to full houses and naked singles has finished it. Our sample measures SE {seRatingRange}, with no candidate
+                    tracking and no risk of a forced guess.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>How many clues does a Newbie puzzle have?</Trans>,
+            answer: <Trans>{clueCount} clues out of 81 cells, and every blank is reachable with a full house or a naked single.</Trans>
+        },
+        {
+            question: <Trans>What is the easiest Sudoku difficulty?</Trans>,
+            answer: (
+                <Trans>
+                    Newbie is the easiest of Suuudokuuu’s seven tiers, followed by Easy, Medium, Hard, Nightmare, Hell and Infinity in
+                    increasing order of difficulty.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Do I need pencil marks for Newbie puzzles?</Trans>,
+            answer: (
+                <Trans>
+                    No. Both techniques a Newbie puzzle requires can be read straight off the board, which is exactly why they are the
+                    fastest deductions in the game.
+                </Trans>
+            )
+        }
+    ];
+
     return (
         <main>
             <ArticleSchema metadata={newbieSudokuPageMetadata} />
-            <PageHeader metadata={newbieSudokuPageMetadata}>
-                <BreadcrumbListItem path={buildLocalizedPagePath(homePageMetadata)}>
-                    <Trans>Home</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem path={buildLocalizedPagePath(sudokuDifficultiesPageMetadata)}>
-                    <Trans>Sudoku difficulties</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem>
-                    <Trans>Newbie</Trans>
-                </BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={newbieSudokuPageMetadata} breadcrumbs={breadcrumbs} />
             <DifficultyBoard chatPlayLabels={buildChatPlayLabels(i18n)} difficulty={DifficultyEnum.Newbie}>
                 <Trans>A Newbie board from the same generator the app uses. Play it right here.</Trans>
             </DifficultyBoard>
@@ -144,53 +170,7 @@ export const NewbieSudokuPage = ({ locale }: Props) => {
                 </Trans>
             </p>
             <StoreBadges campaign={StoreBadgeCampaignEnum.DIFFICULTY} />
-            <FaqPage>
-                <FaqHeading>
-                    <Trans>Newbie Sudoku FAQ</Trans>
-                </FaqHeading>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>How hard is Newbie sudoku?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            It is the easiest tier Suuudokuuu offers, and the generator guarantees it: a board only ships as Newbie once a
-                            solver limited to full houses and naked singles has finished it. Our sample measures SE {seRatingRange}, with no
-                            candidate tracking and no risk of a forced guess.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>How many clues does a Newbie puzzle have?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>{clueCount} clues out of 81 cells, and every blank is reachable with a full house or a naked single.</Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>What is the easiest Sudoku difficulty?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Newbie is the easiest of Suuudokuuu’s seven tiers, followed by Easy, Medium, Hard, Nightmare, Hell and Infinity
-                            in increasing order of difficulty.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Do I need pencil marks for Newbie puzzles?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            No. Both techniques a Newbie puzzle requires can be read straight off the board, which is exactly why they are
-                            the fastest deductions in the game.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-            </FaqPage>
+            <FaqPage heading={<Trans>Newbie Sudoku FAQ</Trans>} entries={faqEntries} />
             <DifficultyNavigation next={easySudokuPageMetadata} />
         </main>
     );

@@ -1,12 +1,7 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniquePageHeader } from '../../../../techniques/components/technique-page-header/technique-page-header';
@@ -24,6 +19,36 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(twoStringKitePageMetadata);
 
 const EXAMPLE_BOARD = '5..73.2....2584.3.37.92..8549385.......3.2549.254.....23.6.5..8.5.14....8412.....';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Find a row and a column with two candidates',
+        text: 'For one digit, look for a row where it has exactly two candidates and a column where it has exactly two.'
+    },
+    {
+        name: 'Check that they meet in a box',
+        text: 'One candidate from the row and one from the column must sit in the same box, without being the same cell.'
+    },
+    {
+        name: 'Find the crossing cell',
+        text: 'Take the free end of the row string and the free end of the column string. The cell in the free row end’s column and the free column end’s row sees both.'
+    },
+    {
+        name: 'Erase the digit there',
+        text: 'Remove the digit from that crossing cell. If the box ends are in the same row or column, it is not a kite.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Is a 2-String Kite an X-Chain?',
+        answer: 'Yes. It is a four-cell X-Chain whose strong links are a row and a column and whose weak link is a shared box, which is why Suuudokuuu’s engine reports it as an X-Chain.'
+    },
+    {
+        question: 'What will the Suuudokuuu hint call a 2-String Kite?',
+        answer: 'X-Chain. The hint names the detector that found the deduction, and the kite is found by the X-Chain detector, so the hint highlights the same four cells under the chain’s name.'
+    }
+];
 
 const TwoStringKitePage = () => (
     <main>
@@ -63,21 +88,7 @@ const TwoStringKitePage = () => (
             r8c1, so it sees both free ends; it was carrying 2, 6, 7 and 9, and the 9 goes.
         </p>
         <h2>How to spot a 2-String Kite</h2>
-        <HowTo name="How to spot a 2-String Kite in Sudoku">
-            <HowToStep name="Find a row and a column with two candidates">
-                For one digit, look for a row where it has exactly two candidates and a column where it has exactly two.
-            </HowToStep>
-            <HowToStep name="Check that they meet in a box">
-                One candidate from the row and one from the column must sit in the same box, without being the same cell.
-            </HowToStep>
-            <HowToStep name="Find the crossing cell">
-                Take the free end of the row string and the free end of the column string. The cell in the free row end’s column and the
-                free column end’s row sees both.
-            </HowToStep>
-            <HowToStep name="Erase the digit there">
-                Remove the digit from that crossing cell. If the box ends are in the same row or column, it is not a kite.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a 2-String Kite in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>Accepting a row or column with three candidates. Each string has to be a strong link with exactly two.</li>
@@ -89,23 +100,7 @@ const TwoStringKitePage = () => (
             <Link href={turbotFishPageMetadata.path}>Turbot Fish</Link> is the general four-cell chain behind both. Every pattern the engine
             implements is on the <Link href={techniquesPageMetadata.path}>technique index</Link>.
         </p>
-        <FaqPage>
-            <FaqHeading>2-String Kite FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Is a 2-String Kite an X-Chain?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. It is a four-cell X-Chain whose strong links are a row and a column and whose weak link is a shared box, which is
-                    why Suuudokuuu’s engine reports it as an X-Chain.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>What will the Suuudokuuu hint call a 2-String Kite?</FaqQuestion>
-                <FaqAnswer>
-                    X-Chain. The hint names the detector that found the deduction, and the kite is found by the X-Chain detector, so the
-                    hint highlights the same four cells under the chain’s name.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="2-String Kite FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

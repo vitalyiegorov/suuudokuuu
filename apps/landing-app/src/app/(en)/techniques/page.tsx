@@ -1,12 +1,7 @@
 import { TECHNIQUE_NAMES, SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { ItemListSchema } from '../../../seo/components/item-list-schema/item-list-schema';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
@@ -34,12 +29,30 @@ const TECHNIQUE_INDEX_ITEMS = [
     remotePairPageMetadata
 ];
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Sudoku techniques' }];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'What order should I learn sudoku techniques in?',
+        answer: 'The order on this page: singles first, then intersections, then subsets, then fish, wings and chains, and finally uniqueness patterns and forcing chains. Each tier only becomes necessary once every cheaper technique has been tried and failed.'
+    },
+    {
+        question: 'Do sudoku techniques ever guess a digit?',
+        answer: 'No. Every technique on this list justifies one placement or one elimination with certainty. Forcing chains do assume a value, but they only keep a conclusion that holds in every case or one that follows from a contradiction, so nothing is ever left resting on a guess.'
+    },
+    {
+        question: 'Which technique should I try first on a stuck puzzle?',
+        answer: 'Whichever sits highest on this list that you have not already checked. Suuudokuuu’s hint feature does the same thing: it applies the techniques in the order above and stops at the first one that fires.'
+    },
+    {
+        question: 'Why does every technique page show a worked example instead of a diagram?',
+        answer: 'Because a hand-drawn diagram can drift from the prose that describes it. Every worked example on this site is produced by running the same solving engine bundled with the app over a real puzzle position.'
+    }
+];
+
 const TechniquesPage = () => (
     <main>
-        <PageHeader metadata={techniquesPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem>Sudoku techniques</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={techniquesPageMetadata} breadcrumbs={BREADCRUMBS} />
         <ItemListSchema items={TECHNIQUE_INDEX_ITEMS} metadata={techniquesPageMetadata} />
         <p>
             A Sudoku technique is a named pattern of candidates that justifies placing a digit or erasing a candidate without guessing. This
@@ -259,39 +272,7 @@ const TechniquesPage = () => (
             The fish patterns, the wings and the chains above follow the same principle as the subsets — reserving digits for cells — but
             they reason across two or more units at once, or across a path of cells, rather than inside a single unit.
         </p>
-        <FaqPage>
-            <FaqHeading>Sudoku techniques FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>What order should I learn sudoku techniques in?</FaqQuestion>
-                <FaqAnswer>
-                    The order on this page: singles first, then intersections, then subsets, then fish, wings and chains, and finally
-                    uniqueness patterns and forcing chains. Each tier only becomes necessary once every cheaper technique has been tried and
-                    failed.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Do sudoku techniques ever guess a digit?</FaqQuestion>
-                <FaqAnswer>
-                    No. Every technique on this list justifies one placement or one elimination with certainty. Forcing chains do assume a
-                    value, but they only keep a conclusion that holds in every case or one that follows from a contradiction, so nothing is
-                    ever left resting on a guess.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Which technique should I try first on a stuck puzzle?</FaqQuestion>
-                <FaqAnswer>
-                    Whichever sits highest on this list that you have not already checked. Suuudokuuu’s hint feature does the same thing: it
-                    applies the techniques in the order above and stops at the first one that fires.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Why does every technique page show a worked example instead of a diagram?</FaqQuestion>
-                <FaqAnswer>
-                    Because a hand-drawn diagram can drift from the prose that describes it. Every worked example on this site is produced
-                    by running the same solving engine bundled with the app over a real puzzle position.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Sudoku techniques FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

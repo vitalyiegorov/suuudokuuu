@@ -2,12 +2,7 @@ import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { SITE_NAME, SITE_PLAY_URL } from '../../../seo/constants/site.constant';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
@@ -48,13 +43,32 @@ const X_WING_BOARD = '953168742862734..1417..28367.6..3.2...1.4...7..5.7..6..38.
 
 const BOARD_CAPTION = 'The highlighted cells are the pattern the solver found on this board.';
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Sudoku tips' }];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'What is the best tip for a sudoku beginner?',
+        answer: 'Scan for singles, by digit and by cell, and repeat the scan after every placement. Newbie puzzles can be finished with those two ideas alone.'
+    },
+    {
+        question: 'Should I write pencil marks from the start?',
+        answer: 'Not usually. Fill in every single you can find first, then add candidates once the scans stall, so you spend effort on notes only when the puzzle needs them.'
+    },
+    {
+        question: 'Is it ever right to guess in sudoku?',
+        answer: (
+            <>
+                No. A well-made puzzle has one solution that logic alone can reach. Every {SITE_NAME} puzzle is checked for a unique
+                solution, and a stuck board means a technique is still waiting to be spotted.
+            </>
+        )
+    }
+];
+
 const SudokuTipsPage = () => (
     <main>
         <ArticleSchema metadata={sudokuTipsPageMetadata} />
-        <PageHeader metadata={sudokuTipsPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem>Sudoku tips</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={sudokuTipsPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>
             Good sudoku play is mostly a handful of habits repeated in the right order. These ten tips take you from a blank first move to
             the pair and fish patterns that open harder puzzles, and every board below is checked by the same solver that powers the hints
@@ -160,30 +174,7 @@ const SudokuTipsPage = () => (
         <a className="hero__cta" href={SITE_PLAY_URL}>
             Play {SITE_NAME} now
         </a>
-        <FaqPage>
-            <FaqHeading>Sudoku tips FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>What is the best tip for a sudoku beginner?</FaqQuestion>
-                <FaqAnswer>
-                    Scan for singles, by digit and by cell, and repeat the scan after every placement. Newbie puzzles can be finished with
-                    those two ideas alone.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Should I write pencil marks from the start?</FaqQuestion>
-                <FaqAnswer>
-                    Not usually. Fill in every single you can find first, then add candidates once the scans stall, so you spend effort on
-                    notes only when the puzzle needs them.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is it ever right to guess in sudoku?</FaqQuestion>
-                <FaqAnswer>
-                    No. A well-made puzzle has one solution that logic alone can reach. Every {SITE_NAME} puzzle is checked for a unique
-                    solution, and a stuck board means a technique is still waiting to be spotted.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Sudoku tips FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

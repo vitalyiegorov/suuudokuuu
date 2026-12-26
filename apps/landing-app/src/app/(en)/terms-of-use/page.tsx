@@ -1,6 +1,5 @@
 import Link from 'next/link';
 
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { SITE_AUTHOR_NAME, SITE_LICENSE, SITE_LICENSE_URL, SITE_NAME } from '../../../seo/constants/site.constant';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
@@ -17,12 +16,11 @@ const CONTACT_EMAIL = 'vitalyiegorov@gmail.com';
 const EFFECTIVE_DATE = '2 December 2026';
 const LAST_UPDATED_DATE = '2 December 2026';
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Terms of use' }];
+
 const TermsOfUsePage = () => (
     <main>
-        <PageHeader metadata={termsOfUsePageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem>Terms of use</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={termsOfUsePageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>Terms of Use Effective Date: {EFFECTIVE_DATE}</p>
         <p>
             These terms apply to the {SITE_NAME} sudoku apps for iOS and Android, to the {SITE_NAME} website and to the {SITE_NAME} app in

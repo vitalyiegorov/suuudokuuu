@@ -1,12 +1,7 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -24,6 +19,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(bugPageMetadata);
 
 const EXAMPLE_BOARD = '3861794527..6549384..328176.6.947315934215867.7.836294643581729...762543..7493681';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Fill in every candidate',
+        text: 'BUG+1 is a whole-board pattern, so it needs complete candidates for every empty cell before you can trust it.'
+    },
+    {
+        name: 'Confirm one cell has three candidates',
+        text: 'Every empty cell must be bivalue except one, which must have exactly three candidates.'
+    },
+    {
+        name: 'Count that cell’s digits in its units',
+        text: 'In the cell’s row, column and box, find the digit that appears three times while the other two appear twice.'
+    },
+    {
+        name: 'Place the digit that appears three times',
+        text: 'Write that digit into the three-candidate cell. The rest of the board usually falls to singles right after.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'What does BUG stand for in sudoku?',
+        answer: 'Bivalue Universal Grave: a position where every empty cell is bivalue and every open digit appears twice in each unit. The “+1” names the single extra candidate that keeps the board out of it.'
+    },
+    {
+        question: 'Does BUG+1 place a digit or eliminate candidates?',
+        answer: 'It places a digit. The three-candidate cell must take the digit that appears three times in its units, which settles the cell outright.'
+    },
+    {
+        question: 'When does BUG+1 usually show up?',
+        answer: 'Late in hard puzzles, when most cells are filled and the remaining ones have been narrowed to pairs. It is a quick finishing move once you know to look for it.'
+    },
+    {
+        question: 'Is BUG+1 safe to use on every puzzle?',
+        answer: 'Only on puzzles with exactly one solution. Every Suuudokuuu puzzle is checked for that, so it is safe on any board the app serves.'
+    }
+];
 
 const BugPage = () => (
     <main>
@@ -75,20 +108,7 @@ const BugPage = () => (
             every page in this guide isolates its own technique.
         </p>
         <h2>How to spot a BUG+1</h2>
-        <HowTo name="How to spot a BUG+1 in Sudoku">
-            <HowToStep name="Fill in every candidate">
-                BUG+1 is a whole-board pattern, so it needs complete candidates for every empty cell before you can trust it.
-            </HowToStep>
-            <HowToStep name="Confirm one cell has three candidates">
-                Every empty cell must be bivalue except one, which must have exactly three candidates.
-            </HowToStep>
-            <HowToStep name="Count that cell’s digits in its units">
-                In the cell’s row, column and box, find the digit that appears three times while the other two appear twice.
-            </HowToStep>
-            <HowToStep name="Place the digit that appears three times">
-                Write that digit into the three-candidate cell. The rest of the board usually falls to singles right after.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a BUG+1 in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -113,37 +133,7 @@ const BugPage = () => (
             count candidates across the grid, check whether a simpler <TechniqueLink technique={SolutionTechniqueEnum.NakedPair} /> or an{' '}
             <TechniqueLink technique={SolutionTechniqueEnum.XYWing} /> has already produced the same placement.
         </p>
-        <FaqPage>
-            <FaqHeading>BUG+1 FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>What does BUG stand for in sudoku?</FaqQuestion>
-                <FaqAnswer>
-                    Bivalue Universal Grave: a position where every empty cell is bivalue and every open digit appears twice in each unit.
-                    The “+1” names the single extra candidate that keeps the board out of it.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does BUG+1 place a digit or eliminate candidates?</FaqQuestion>
-                <FaqAnswer>
-                    It places a digit. The three-candidate cell must take the digit that appears three times in its units, which settles the
-                    cell outright.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>When does BUG+1 usually show up?</FaqQuestion>
-                <FaqAnswer>
-                    Late in hard puzzles, when most cells are filled and the remaining ones have been narrowed to pairs. It is a quick
-                    finishing move once you know to look for it.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is BUG+1 safe to use on every puzzle?</FaqQuestion>
-                <FaqAnswer>
-                    Only on puzzles with exactly one solution. Every Suuudokuuu puzzle is checked for that, so it is safe on any board the
-                    app serves.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="BUG+1 FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.BivalueUniversalGrave} />
     </main>
 );

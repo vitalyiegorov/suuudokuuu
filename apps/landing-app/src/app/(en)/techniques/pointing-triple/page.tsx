@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(pointingTriplePageMetadata);
 
 const EXAMPLE_BOARD = '.91.52.4354.937.122.3..4.59.5...3..443...5..612..49537912378465..5491328384526971';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Find a box with three blanks in one band',
+        text: 'Boxes whose remaining empty cells all sit in one row or one column of the box are the natural home of this pattern.'
+    },
+    {
+        name: 'Pick a digit the box still needs',
+        text: 'Check each missing digit in turn and mark the cells of the box where it is still possible.'
+    },
+    {
+        name: 'Confirm all survivors share one line',
+        text: 'Three survivors in the same row or the same column point. Three survivors spread across different rows and columns do not.'
+    },
+    {
+        name: 'Clear the line outside the box',
+        text: 'Remove the digit from the six cells of that row or column that lie in the other two boxes, then rescan those boxes for new singles.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Is a pointing triple harder than a pointing pair?',
+        answer: 'The reasoning is identical, so most solvers rate them together. Suuudokuuu ranks the triple one step above the pair only because scanning three-cell patterns takes slightly more work than scanning two-cell ones.'
+    },
+    {
+        question: 'Can a pointing triple exist in a box with more than three empty cells?',
+        answer: 'Yes. What matters is where the digit can go, not how many blanks the box has. A box with six blanks still gives a pointing triple if crossing lines block the digit from three of them.'
+    },
+    {
+        question: 'How many candidates does it remove?',
+        answer: 'Up to six, one for each cell of the line outside the box. In practice several of those cells are already solved or never had the candidate, so a typical triple removes one to three marks.'
+    },
+    {
+        question: 'Is there a pointing quad?',
+        answer: 'No. A box row or box column only holds three cells, so a digit confined to a line inside a box can never occupy four cells. Pointing patterns stop at three.'
+    }
+];
 
 const PointingTriplePage = () => (
     <main>
@@ -66,21 +99,7 @@ const PointingTriplePage = () => (
             techniques.
         </p>
         <h2>How to spot a pointing triple</h2>
-        <HowTo name="How to spot a pointing triple in Sudoku">
-            <HowToStep name="Find a box with three blanks in one band">
-                Boxes whose remaining empty cells all sit in one row or one column of the box are the natural home of this pattern.
-            </HowToStep>
-            <HowToStep name="Pick a digit the box still needs">
-                Check each missing digit in turn and mark the cells of the box where it is still possible.
-            </HowToStep>
-            <HowToStep name="Confirm all survivors share one line">
-                Three survivors in the same row or the same column point. Three survivors spread across different rows and columns do not.
-            </HowToStep>
-            <HowToStep name="Clear the line outside the box">
-                Remove the digit from the six cells of that row or column that lie in the other two boxes, then rescan those boxes for new
-                singles.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a pointing triple in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -100,37 +119,7 @@ const PointingTriplePage = () => (
             <TechniqueLink technique={SolutionTechniqueEnum.BoxLineReduction} /> in mind as the same overlap seen from the line side. The
             cells it clears often leave a <TechniqueLink technique={SolutionTechniqueEnum.HiddenSingle} /> behind.
         </p>
-        <FaqPage>
-            <FaqHeading>Pointing triple FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Is a pointing triple harder than a pointing pair?</FaqQuestion>
-                <FaqAnswer>
-                    The reasoning is identical, so most solvers rate them together. Suuudokuuu ranks the triple one step above the pair only
-                    because scanning three-cell patterns takes slightly more work than scanning two-cell ones.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can a pointing triple exist in a box with more than three empty cells?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. What matters is where the digit can go, not how many blanks the box has. A box with six blanks still gives a
-                    pointing triple if crossing lines block the digit from three of them.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>How many candidates does it remove?</FaqQuestion>
-                <FaqAnswer>
-                    Up to six, one for each cell of the line outside the box. In practice several of those cells are already solved or never
-                    had the candidate, so a typical triple removes one to three marks.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is there a pointing quad?</FaqQuestion>
-                <FaqAnswer>
-                    No. A box row or box column only holds three cells, so a digit confined to a line inside a box can never occupy four
-                    cells. Pointing patterns stop at three.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Pointing triple FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.PointingTriple} />
     </main>
 );

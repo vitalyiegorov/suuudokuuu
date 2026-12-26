@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(hiddenTriplePageMetadata);
 
 const EXAMPLE_BOARD = '692...8..457..831218324569784...3...31.....6.72.......571486...934172586268..9471';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Choose a unit and list its missing digits',
+        text: 'Boxes with many blanks are the best hunting ground, because intersections have usually already thinned their candidates.'
+    },
+    {
+        name: 'Note the homes of every missing digit',
+        text: 'Write down, for each digit, the cells in the unit where it can still go. Digits with two or three homes are the interesting ones.'
+    },
+    {
+        name: 'Look for three digits covering three cells',
+        text: 'Combine three of those home lists. If the union is exactly three cells, the triple is confirmed.'
+    },
+    {
+        name: 'Clean the three cells',
+        text: 'Remove every candidate other than the three digits from all three cells, then look for the naked subset or single that appears next.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Do the three digits have to appear in all three cells?',
+        answer: 'No. Each digit needs at least two homes among the three cells, and the union of all three home lists must be exactly those three cells. Any distribution satisfying that is a valid hidden triple.'
+    },
+    {
+        question: 'Where do hidden triples show up most?',
+        answer: 'In units with seven or more empty cells, most often boxes. In tighter units the equivalent naked subset is smaller and a solver will find that first.'
+    },
+    {
+        question: 'Is a hidden triple related to a naked subset?',
+        answer: 'Yes. In a unit with n empty cells, a hidden triple on three of them is the complement of a naked subset on the other n − 3 cells. When that complement is small, the naked version is the easier way in.'
+    },
+    {
+        question: 'Does it ever place a digit directly?',
+        answer: 'Not on its own. It only removes candidates, but the removals routinely expose a hidden single for a digit that was previously spread across the unit.'
+    }
+];
 
 const HiddenTriplePage = () => (
     <main>
@@ -64,22 +97,7 @@ const HiddenTriplePage = () => (
             only homes for 5 outside the triple, which sets up the next deduction.
         </p>
         <h2>How to spot a hidden triple</h2>
-        <HowTo name="How to spot a hidden triple in Sudoku">
-            <HowToStep name="Choose a unit and list its missing digits">
-                Boxes with many blanks are the best hunting ground, because intersections have usually already thinned their candidates.
-            </HowToStep>
-            <HowToStep name="Note the homes of every missing digit">
-                Write down, for each digit, the cells in the unit where it can still go. Digits with two or three homes are the interesting
-                ones.
-            </HowToStep>
-            <HowToStep name="Look for three digits covering three cells">
-                Combine three of those home lists. If the union is exactly three cells, the triple is confirmed.
-            </HowToStep>
-            <HowToStep name="Clean the three cells">
-                Remove every candidate other than the three digits from all three cells, then look for the naked subset or single that
-                appears next.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a hidden triple in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>Requiring each digit to fit in all three cells. Two homes out of the three is fine, and very common.</li>
@@ -99,37 +117,7 @@ const HiddenTriplePage = () => (
             <TechniqueLink technique={SolutionTechniqueEnum.HiddenQuad} />. Their cell-side counterpart, which reads the same unit by
             candidates instead of by digits, is the <TechniqueLink technique={SolutionTechniqueEnum.NakedTriple} />.
         </p>
-        <FaqPage>
-            <FaqHeading>Hidden triple FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Do the three digits have to appear in all three cells?</FaqQuestion>
-                <FaqAnswer>
-                    No. Each digit needs at least two homes among the three cells, and the union of all three home lists must be exactly
-                    those three cells. Any distribution satisfying that is a valid hidden triple.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Where do hidden triples show up most?</FaqQuestion>
-                <FaqAnswer>
-                    In units with seven or more empty cells, most often boxes. In tighter units the equivalent naked subset is smaller and a
-                    solver will find that first.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is a hidden triple related to a naked subset?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. In a unit with n empty cells, a hidden triple on three of them is the complement of a naked subset on the other n −
-                    3 cells. When that complement is small, the naked version is the easier way in.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does it ever place a digit directly?</FaqQuestion>
-                <FaqAnswer>
-                    Not on its own. It only removes candidates, but the removals routinely expose a hidden single for a digit that was
-                    previously spread across the unit.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Hidden triple FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.HiddenTriple} />
     </main>
 );

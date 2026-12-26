@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(nakedSinglePageMetadata);
 
 const EXAMPLE_BOARD = '9.3.68..2862.34.514.7..28367.68.3.252816453973.527..68.38.2.674.7438.2.96294.7..3';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Choose a promising empty cell',
+        text: 'Prefer cells sitting in a crowded row, column or box. The more digits already surround a cell, the fewer candidates it can have.'
+    },
+    {
+        name: 'Eliminate along the row and the column',
+        text: 'Read the row across and the column down, crossing off each digit you meet. Most cells fall apart at this stage.'
+    },
+    {
+        name: 'Eliminate inside the box',
+        text: 'Add the digits in the surrounding 3×3 box. This third pass is the one people skip, and it is often the pass that removes the last competing candidate.'
+    },
+    {
+        name: 'Place the survivor and re-scan its neighbours',
+        text: 'If exactly one digit survives, write it and immediately re-check the twenty cells that can see it, because a naked single very often creates another one.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'What is the difference between a naked single and a hidden single?',
+        answer: 'A naked single has one candidate in the cell. A hidden single may have several candidates in the cell, but one of those digits fits nowhere else in the row, column or box, so it must be placed there anyway.'
+    },
+    {
+        question: 'Is a naked single also called a sole candidate?',
+        answer: 'Yes. “Sole candidate”, “forced cell” and “singleton” all describe the same deduction. Suuudokuuu reports it as Naked Single so that its move log matches the vocabulary used by most solving guides.'
+    },
+    {
+        question: 'Do I have to write pencil marks to find naked singles?',
+        answer: 'Not necessarily. On a busy grid you can often run the three eliminations in your head. Pencil marks become worthwhile once the easy placements dry up and you need to see subsets and intersections.'
+    },
+    {
+        question: 'Can a puzzle be solved with naked singles alone?',
+        answer: 'Some can, and those are the puzzles most apps grade as very easy. Anything harder eventually stalls, and you then need hidden singles, intersections or subsets to create the next naked single.'
+    }
+];
 
 const NakedSinglePage = () => (
     <main>
@@ -66,23 +99,7 @@ const NakedSinglePage = () => (
             singles are cheap to scan for and why a solver tries them immediately after full houses.
         </p>
         <h2>How to spot a naked single</h2>
-        <HowTo name="How to spot a naked single in Sudoku">
-            <HowToStep name="Choose a promising empty cell">
-                Prefer cells sitting in a crowded row, column or box. The more digits already surround a cell, the fewer candidates it can
-                have.
-            </HowToStep>
-            <HowToStep name="Eliminate along the row and the column">
-                Read the row across and the column down, crossing off each digit you meet. Most cells fall apart at this stage.
-            </HowToStep>
-            <HowToStep name="Eliminate inside the box">
-                Add the digits in the surrounding 3×3 box. This third pass is the one people skip, and it is often the pass that removes the
-                last competing candidate.
-            </HowToStep>
-            <HowToStep name="Place the survivor and re-scan its neighbours">
-                If exactly one digit survives, write it and immediately re-check the twenty cells that can see it, because a naked single
-                very often creates another one.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a naked single in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>Checking the row and column but forgetting the box, which leaves a phantom second candidate and stalls the solve.</li>
@@ -103,37 +120,7 @@ const NakedSinglePage = () => (
             <TechniqueLink technique={SolutionTechniqueEnum.HiddenSingle} />, which watches where one digit can go instead of what one cell
             can hold, and the first pattern worth learning after both is <TechniqueLink technique={SolutionTechniqueEnum.PointingPair} />.
         </p>
-        <FaqPage>
-            <FaqHeading>Naked single FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>What is the difference between a naked single and a hidden single?</FaqQuestion>
-                <FaqAnswer>
-                    A naked single has one candidate in the cell. A hidden single may have several candidates in the cell, but one of those
-                    digits fits nowhere else in the row, column or box, so it must be placed there anyway.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is a naked single also called a sole candidate?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. “Sole candidate”, “forced cell” and “singleton” all describe the same deduction. Suuudokuuu reports it as Naked
-                    Single so that its move log matches the vocabulary used by most solving guides.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Do I have to write pencil marks to find naked singles?</FaqQuestion>
-                <FaqAnswer>
-                    Not necessarily. On a busy grid you can often run the three eliminations in your head. Pencil marks become worthwhile
-                    once the easy placements dry up and you need to see subsets and intersections.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can a puzzle be solved with naked singles alone?</FaqQuestion>
-                <FaqAnswer>
-                    Some can, and those are the puzzles most apps grade as very easy. Anything harder eventually stalls, and you then need
-                    hidden singles, intersections or subsets to create the next naked single.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Naked single FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.NakedSingle} />
     </main>
 );

@@ -2,12 +2,7 @@ import { HELL_CORPUS_MAXIMUM_GIVEN_COUNT, HELL_CORPUS_MINIMUM_GIVEN_COUNT } from
 import Link from 'next/link';
 
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { SITE_PLAY_URL } from '../../../seo/constants/site.constant';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
@@ -26,13 +21,45 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(seventeenClueSudokuPageMetadata);
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: '17-clue sudoku' }];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Can a sudoku have 16 clues?',
+        answer: 'No. Gary McGuire, Bastian Tugemann and Gilles Civario proved in 2012, via an exhaustive computer search of unavoidable sets, that no 16-clue sudoku grid has a unique solution. Seventeen is the confirmed minimum.'
+    },
+    {
+        question: 'Are 17-clue sudokus the hardest?',
+        answer: (
+            <>
+                No. Clue count measures how much information a puzzle starts with, not how hard it is to reason through. Many 17-clue
+                puzzles solve with basic techniques, while some puzzles with far more givens, like{' '}
+                <Link href={hardestSudokuPuzzlesPageMetadata.path}>AI Escargot</Link>, are dramatically harder — see the{' '}
+                <Link href={sudokuCluesVsDifficultyPageMetadata.path}>clues versus difficulty data</Link>.
+            </>
+        )
+    },
+    {
+        question: 'What does “minimal” mean for a sudoku puzzle?',
+        answer: 'A minimal puzzle is one where every given is necessary — removing any single clue would create a second valid solution. Seventeen is the smallest clue count found among minimal puzzles, but not every minimal puzzle has only 17 clues; many need more.'
+    },
+    {
+        question: 'Does Suuudokuuu’s Hell tier use 17-clue puzzles?',
+        answer: (
+            <>
+                Some, but not because of their clue count. Hell keeps only boards that need a forcing chain, drawn from the tdoku project’s
+                17-clue catalog and the magictour top1465 list, so its puzzles carry between {HELL_CORPUS_MINIMUM_GIVEN_COUNT} and{' '}
+                {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} clues. Each one is verified for a unique solution by a bitmask solver and cross-checked by
+                an independent Dancing Links solver.
+            </>
+        )
+    }
+];
+
 const SeventeenClueSudokuPage = () => (
     <main>
         <ArticleSchema metadata={seventeenClueSudokuPageMetadata} />
-        <PageHeader metadata={seventeenClueSudokuPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem>17-clue sudoku</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={seventeenClueSudokuPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>
             A 17-clue sudoku is a puzzle that starts with only 17 filled cells out of 81 and still has exactly one valid solution — the
             smallest number of givens mathematically proven possible for a standard 9×9 grid. No 16-clue puzzle with a unique solution has
@@ -99,42 +126,7 @@ const SeventeenClueSudokuPage = () => (
             it ships: a bitmask solver confirms each grid has exactly one solution and a Dancing Links exact-cover solver cross-checks a
             sample of those results independently.
         </p>
-        <FaqPage>
-            <FaqHeading>17-Clue Sudoku FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Can a sudoku have 16 clues?</FaqQuestion>
-                <FaqAnswer>
-                    No. Gary McGuire, Bastian Tugemann and Gilles Civario proved in 2012, via an exhaustive computer search of unavoidable
-                    sets, that no 16-clue sudoku grid has a unique solution. Seventeen is the confirmed minimum.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Are 17-clue sudokus the hardest?</FaqQuestion>
-                <FaqAnswer>
-                    No. Clue count measures how much information a puzzle starts with, not how hard it is to reason through. Many 17-clue
-                    puzzles solve with basic techniques, while some puzzles with far more givens, like{' '}
-                    <Link href={hardestSudokuPuzzlesPageMetadata.path}>AI Escargot</Link>, are dramatically harder — see the{' '}
-                    <Link href={sudokuCluesVsDifficultyPageMetadata.path}>clues versus difficulty data</Link>.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>What does “minimal” mean for a sudoku puzzle?</FaqQuestion>
-                <FaqAnswer>
-                    A minimal puzzle is one where every given is necessary — removing any single clue would create a second valid solution.
-                    Seventeen is the smallest clue count found among minimal puzzles, but not every minimal puzzle has only 17 clues; many
-                    need more.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does Suuudokuuu’s Hell tier use 17-clue puzzles?</FaqQuestion>
-                <FaqAnswer>
-                    Some, but not because of their clue count. Hell keeps only boards that need a forcing chain, drawn from the tdoku
-                    project’s 17-clue catalog and the magictour top1465 list, so its puzzles carry between {HELL_CORPUS_MINIMUM_GIVEN_COUNT}{' '}
-                    and {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} clues. Each one is verified for a unique solution by a bitmask solver and
-                    cross-checked by an independent Dancing Links solver.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="17-Clue Sudoku FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

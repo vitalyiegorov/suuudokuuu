@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(pointingPairPageMetadata);
 
 const EXAMPLE_BOARD = '9.3.....2..2.....1..7..2.36..6..3.2...1.4......5....6..3......4.74.8...962.4.7...';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Choose a box that is missing a digit',
+        text: 'Work box by box and pick a digit the box still needs. Boxes with three or four blanks give the best odds.'
+    },
+    {
+        name: 'Mark every cell in the box that can hold it',
+        text: 'Cross out cells blocked by their row or column. You are looking for exactly two survivors.'
+    },
+    {
+        name: 'Check whether the two survivors share a line',
+        text: 'Both in the same row, or both in the same column, is what makes the pair point. Two cells sitting diagonally prove nothing.'
+    },
+    {
+        name: 'Erase the digit from the rest of that line',
+        text: 'Delete the candidate from the six cells of the line that lie outside the box, then look for a naked or hidden single among them.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Is a pointing pair the same as a locked candidate?',
+        answer: 'Yes. “Locked candidate type 1” and “box-line interaction” are the same deduction. Suuudokuuu names it Pointing Pair when two cells are involved and Pointing Triple when three are.'
+    },
+    {
+        question: 'Does a pointing pair ever place a digit?',
+        answer: 'Not by itself. It only removes candidates. Those removals frequently turn a nearby cell into a naked single or a digit into a hidden single, which is where the placement comes from.'
+    },
+    {
+        question: 'What is the difference from box line reduction?',
+        answer: 'A pointing pair starts in a box and eliminates along a line. Box line reduction starts on a line and eliminates inside a box. Same intersection, opposite direction of reasoning.'
+    },
+    {
+        question: 'Do I need full pencil marks to use it?',
+        answer: 'You need the candidates for one digit in one box, which is easy to work out by cross-hatching. Full pencil marks make the pattern obvious but are not required to find it.'
+    }
+];
 
 const PointingPairPage = () => (
     <main>
@@ -65,21 +98,7 @@ const PointingPairPage = () => (
             for.
         </p>
         <h2>How to spot a pointing pair</h2>
-        <HowTo name="How to spot a pointing pair in Sudoku">
-            <HowToStep name="Choose a box that is missing a digit">
-                Work box by box and pick a digit the box still needs. Boxes with three or four blanks give the best odds.
-            </HowToStep>
-            <HowToStep name="Mark every cell in the box that can hold it">
-                Cross out cells blocked by their row or column. You are looking for exactly two survivors.
-            </HowToStep>
-            <HowToStep name="Check whether the two survivors share a line">
-                Both in the same row, or both in the same column, is what makes the pair point. Two cells sitting diagonally prove nothing.
-            </HowToStep>
-            <HowToStep name="Erase the digit from the rest of that line">
-                Delete the candidate from the six cells of the line that lie outside the box, then look for a naked or hidden single among
-                them.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a pointing pair in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>Erasing the candidate from the wrong direction, that is from the rest of the box instead of the rest of the line.</li>
@@ -99,37 +118,7 @@ const PointingPairPage = () => (
             <TechniqueLink technique={SolutionTechniqueEnum.PointingTriple} />, and the same box and line overlap read in the opposite
             direction is <TechniqueLink technique={SolutionTechniqueEnum.BoxLineReduction} />.
         </p>
-        <FaqPage>
-            <FaqHeading>Pointing pair FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Is a pointing pair the same as a locked candidate?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. “Locked candidate type 1” and “box-line interaction” are the same deduction. Suuudokuuu names it Pointing Pair when
-                    two cells are involved and Pointing Triple when three are.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does a pointing pair ever place a digit?</FaqQuestion>
-                <FaqAnswer>
-                    Not by itself. It only removes candidates. Those removals frequently turn a nearby cell into a naked single or a digit
-                    into a hidden single, which is where the placement comes from.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>What is the difference from box line reduction?</FaqQuestion>
-                <FaqAnswer>
-                    A pointing pair starts in a box and eliminates along a line. Box line reduction starts on a line and eliminates inside a
-                    box. Same intersection, opposite direction of reasoning.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Do I need full pencil marks to use it?</FaqQuestion>
-                <FaqAnswer>
-                    You need the candidates for one digit in one box, which is easy to work out by cross-hatching. Full pencil marks make
-                    the pattern obvious but are not required to find it.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Pointing pair FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.PointingPair} />
     </main>
 );

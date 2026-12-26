@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(xyWingPageMetadata);
 
 const EXAMPLE_BOARD = '953168742862734951417..28367.6..3.252816453973.527..68.38.2.674.7438.2196294.7583';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Find a bivalue pivot',
+        text: 'Look for a cell with exactly two candidates, X and Y. Cells with only two candidates are the only useful pivots.'
+    },
+    {
+        name: 'Find two pincers that each see the pivot',
+        text: 'Each pincer must share a row, column or box with the pivot, hold exactly two candidates, and include one of X or Y.'
+    },
+    {
+        name: 'Check the pincers share a third value',
+        text: 'Both pincers must carry the same third candidate, Z, alongside their shared value with the pivot. If they do not match on Z, the wing does not close.'
+    },
+    {
+        name: 'Erase Z from cells that see both pincers',
+        text: 'Any cell, other than the pivot and pincers themselves, that sees both pincers cannot hold Z and can have it removed.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Does the pivot need to see both pincers through the same kind of unit?',
+        answer: 'No. One pincer might share the pivot’s row and the other its box. What matters is that each pincer individually sees the pivot, not that they see each other the same way.'
+    },
+    {
+        question: 'Can an XY-Wing place a digit directly?',
+        answer: 'No, it only eliminates candidates. As with the fish patterns, the removal often exposes a naked or hidden single on the next pass, as it does in the worked example.'
+    },
+    {
+        question: 'What is the difference between an XY-Wing and an XYZ-Wing?',
+        answer: 'An XYZ-Wing uses a pivot that already carries all three candidates, X, Y and Z, rather than just X and Y. That extra candidate tightens which cells the elimination can reach.'
+    },
+    {
+        question: 'Why is it called a wing rather than a chain?',
+        answer: 'The three cells fan out from the pivot like two wings, and the deduction closes in exactly one step per branch. Chains, covered later in this list, extend the same either/or logic across more than three cells.'
+    }
+];
 
 const XYWingPage = () => (
     <main>
@@ -69,21 +102,7 @@ const XYWingPage = () => (
             removes it, leaving 8 behind as a naked single for the next pass.
         </p>
         <h2>How to spot an XY-Wing</h2>
-        <HowTo name="How to spot an XY-Wing in Sudoku">
-            <HowToStep name="Find a bivalue pivot">
-                Look for a cell with exactly two candidates, X and Y. Cells with only two candidates are the only useful pivots.
-            </HowToStep>
-            <HowToStep name="Find two pincers that each see the pivot">
-                Each pincer must share a row, column or box with the pivot, hold exactly two candidates, and include one of X or Y.
-            </HowToStep>
-            <HowToStep name="Check the pincers share a third value">
-                Both pincers must carry the same third candidate, Z, alongside their shared value with the pivot. If they do not match on Z,
-                the wing does not close.
-            </HowToStep>
-            <HowToStep name="Erase Z from cells that see both pincers">
-                Any cell, other than the pivot and pincers themselves, that sees both pincers cannot hold Z and can have it removed.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot an XY-Wing in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -107,37 +126,7 @@ const XYWingPage = () => (
             <TechniqueLink technique={SolutionTechniqueEnum.XYZWing} />, and a <TechniqueLink technique={SolutionTechniqueEnum.WWing} />{' '}
             reaches a similar elimination from a different shape.
         </p>
-        <FaqPage>
-            <FaqHeading>XY-Wing FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Does the pivot need to see both pincers through the same kind of unit?</FaqQuestion>
-                <FaqAnswer>
-                    No. One pincer might share the pivot’s row and the other its box. What matters is that each pincer individually sees the
-                    pivot, not that they see each other the same way.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can an XY-Wing place a digit directly?</FaqQuestion>
-                <FaqAnswer>
-                    No, it only eliminates candidates. As with the fish patterns, the removal often exposes a naked or hidden single on the
-                    next pass, as it does in the worked example.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>What is the difference between an XY-Wing and an XYZ-Wing?</FaqQuestion>
-                <FaqAnswer>
-                    An XYZ-Wing uses a pivot that already carries all three candidates, X, Y and Z, rather than just X and Y. That extra
-                    candidate tightens which cells the elimination can reach.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Why is it called a wing rather than a chain?</FaqQuestion>
-                <FaqAnswer>
-                    The three cells fan out from the pivot like two wings, and the deduction closes in exactly one step per branch. Chains,
-                    covered later in this list, extend the same either/or logic across more than three cells.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="XY-Wing FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.XYWing} />
     </main>
 );

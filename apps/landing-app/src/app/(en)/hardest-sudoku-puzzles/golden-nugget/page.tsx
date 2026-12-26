@@ -4,11 +4,7 @@ import { FamousPuzzleBoard } from '../../../../hardest/components/famous-puzzle-
 import { FamousPuzzlePageHeader } from '../../../../hardest/components/famous-puzzle-page-header/famous-puzzle-page-header';
 import { FamousPuzzleWalkthrough } from '../../../../hardest/components/famous-puzzle-walkthrough/famous-puzzle-walkthrough';
 import { GOLDEN_NUGGET } from '../../../../hardest/constants/famous-puzzle.constant';
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { infinitySudokuPageMetadata } from '../../sudoku/infinity/metadata';
 import { cellForcingChainPageMetadata } from '../../techniques/cell-forcing-chain/metadata';
@@ -20,6 +16,22 @@ import { goldenNuggetPageMetadata } from './metadata';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(goldenNuggetPageMetadata);
+
+const FAQ_ENTRIES = [
+    {
+        question: 'How hard is the Golden Nugget sudoku?',
+        answer: 'It is commonly rated SE 11.9, at the very top of the Sudoku Explainer scale and well above AI Escargot at about 10.6.'
+    },
+    {
+        question: 'Can I play Golden Nugget in the app?',
+        answer: (
+            <>
+                Yes. Open it with the play-in-app button above, or play the{' '}
+                <Link href={infinitySudokuPageMetadata.path}>Infinity tier</Link>, which serves it among the other record puzzles.
+            </>
+        )
+    }
+];
 
 const GoldenNuggetPage = () => (
     <main>
@@ -51,22 +63,7 @@ const GoldenNuggetPage = () => (
             11.9 grid: the deductions it needs are longer and more nested than a{' '}
             <Link href={cellForcingChainPageMetadata.path}>cell forcing chain</Link> of the kind the engine implements.
         </p>
-        <FaqPage>
-            <FaqHeading>Golden Nugget sudoku FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>How hard is the Golden Nugget sudoku?</FaqQuestion>
-                <FaqAnswer>
-                    It is commonly rated SE 11.9, at the very top of the Sudoku Explainer scale and well above AI Escargot at about 10.6.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can I play Golden Nugget in the app?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. Open it with the play-in-app button above, or play the{' '}
-                    <Link href={infinitySudokuPageMetadata.path}>Infinity tier</Link>, which serves it among the other record puzzles.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Golden Nugget sudoku FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

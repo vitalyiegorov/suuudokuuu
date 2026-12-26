@@ -2,12 +2,7 @@ import Link from 'next/link';
 
 import { OpenInApp } from '../../../play/components/open-in-app/open-in-app';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { SITE_NAME } from '../../../seo/constants/site.constant';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
@@ -23,13 +18,27 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(challengeAFriendPageMetadata);
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Challenge a friend' }];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Does my friend need an account?',
+        answer: <>No. The puzzle and your recorded run are encoded in the link itself, and {SITE_NAME} has no account system.</>
+    },
+    {
+        question: 'Does my friend need the app?',
+        answer: 'The link opens in the app when it is installed. Otherwise it opens the web version, which works in a browser.'
+    },
+    {
+        question: 'Can I pause a challenge run?',
+        answer: 'No. Challenge runs cannot be paused, and the recording notes when you leave the app, which keeps the time to beat honest.'
+    }
+];
+
 const ChallengeAFriendPage = () => (
     <main>
         <ArticleSchema metadata={challengeAFriendPageMetadata} />
-        <PageHeader metadata={challengeAFriendPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem>Challenge a friend</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={challengeAFriendPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>
             In {SITE_NAME} you can send a friend the exact puzzle you solved, with your recorded run attached. They play the same grid and
             race your time move for move, with no account and no server in between: the whole challenge travels inside one share link.
@@ -90,28 +99,7 @@ const ChallengeAFriendPage = () => (
             <Link href={trackYourProgressPageMetadata.path}>your progress</Link>.
         </p>
         <OpenInApp />
-        <FaqPage>
-            <FaqHeading>Challenge a friend FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Does my friend need an account?</FaqQuestion>
-                <FaqAnswer>
-                    No. The puzzle and your recorded run are encoded in the link itself, and {SITE_NAME} has no account system.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does my friend need the app?</FaqQuestion>
-                <FaqAnswer>
-                    The link opens in the app when it is installed. Otherwise it opens the web version, which works in a browser.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can I pause a challenge run?</FaqQuestion>
-                <FaqAnswer>
-                    No. Challenge runs cannot be paused, and the recording notes when you leave the app, which keeps the time to beat
-                    honest.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Challenge a friend FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 
