@@ -17,7 +17,6 @@ export { ColorSchemaEnum } from './custom-theme/enum/color-schema.enum';
 export { ThemeEnum } from './custom-theme/enum/theme.enum';
 export { CustomThemeService } from './custom-theme/service/custom-theme.service';
 export type { CustomThemeType } from './custom-theme/type/custom-theme.type';
-export type { ThemeColorsType } from './custom-theme/type/theme-colors.type';
 
 export { initialCurrentRun } from './current-run/constant/initial-current-run.constant';
 export { RunPhaseEnum } from './current-run/enum/run-phase.enum';

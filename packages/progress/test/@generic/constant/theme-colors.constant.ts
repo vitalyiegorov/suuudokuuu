@@ -1,8 +1,8 @@
-import type { ThemeColorsType } from '../../../src/custom-theme/type/theme-colors.type';
+import type { ThemeColorsSchema } from '../../../src/custom-theme/schema/theme-colors.schema';
 
 const white = '#ffffff';
 
-export const themeColors: ThemeColorsType = {
+export const themeColors: typeof ThemeColorsSchema.Type = {
     background: white,
     ink: white,
     inkText: white,
