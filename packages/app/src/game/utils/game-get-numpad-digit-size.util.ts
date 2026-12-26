@@ -1,4 +1,4 @@
-import { SpacingConstant } from '@suuudokuuu/ui/theme';
+import { SpacingConstant } from '@suuudokuuu/theme';
 
 import { GamePanelHorizontalPaddingConstant } from '../constant/board-cell-size.constant';
 import { GameNumpadDigitsConstant } from '../constant/game-numpad-digits.constant';

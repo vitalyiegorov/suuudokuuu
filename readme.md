@@ -62,7 +62,8 @@ Run `bun run test` as well when you change behaviour, algorithms, serialization,
 | Path                                                       | Purpose                                                                              |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | [`packages/app`](packages/app/AGENTS.md)                   | Expo game app: UI, routes, SQLite platform layers, app runtime                       |
-| [`packages/ui`](packages/ui/AGENTS.md)                     | Shared React Native components, hooks and the theme contract                         |
+| [`packages/ui`](packages/ui/AGENTS.md)                     | Shared React Native components and hooks                                             |
+| [`packages/theme`](packages/theme/AGENTS.md)               | Theme contract, design tokens and colour helpers                                     |
 | [`packages/progress`](packages/progress/AGENTS.md)         | Persisted SQL schema, migrations, repositories and player-progress services (Effect) |
 | [`packages/landing`](packages/landing/AGENTS.md)           | Static Next.js content and SEO site for www.suuudokuuu.com                           |
 | [`packages/generator`](packages/generator/AGENTS.md)       | Sudoku generation, gameplay state, navigation and scoring                            |

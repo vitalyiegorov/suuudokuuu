@@ -1,4 +1,4 @@
-import { SpacingConstant } from '@suuudokuuu/ui/theme';
+import { SpacingConstant } from '@suuudokuuu/theme';
 
 import { GameNumpadDigitsConstant } from '../constant/game-numpad-digits.constant';
 

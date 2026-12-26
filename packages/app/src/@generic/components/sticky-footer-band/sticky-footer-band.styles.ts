@@ -1,4 +1,4 @@
-import { ContentWidthConstant } from '@suuudokuuu/ui/theme';
+import { ContentWidthConstant } from '@suuudokuuu/theme';
 import { StyleSheet } from 'react-native';
 
 export const StickyFooterBandStyles = StyleSheet.create({

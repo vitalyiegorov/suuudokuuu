@@ -1,8 +1,7 @@
+import { MaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { Text, View } from 'react-native';
 
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
-
-import { MaxFontSizeMultiplierConstant } from '../../theme/constant/font-scaling.constant';
 
 import { AppSettingsRowStyles as styles } from './app-settings-row.styles';
 

@@ -1,5 +1,5 @@
-import type { ThemeInterface } from '../../../theme/interface/theme.interface';
 import type { AppButtonVariant } from '../app-button';
+import type { ThemeInterface } from '@suuudokuuu/theme';
 
 export const appButtonGetTextColor = (theme: Pick<ThemeInterface, 'colors'>, variant: AppButtonVariant) => {
     switch (variant) {

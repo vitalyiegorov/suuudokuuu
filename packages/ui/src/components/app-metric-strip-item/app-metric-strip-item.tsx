@@ -1,6 +1,6 @@
+import { CompactMaxFontSizeMultiplierConstant, MetricMinimumFontScaleConstant } from '@suuudokuuu/theme';
 import { type StyleProp, type TextStyle, View, type ViewStyle } from 'react-native';
 
-import { CompactMaxFontSizeMultiplierConstant, MetricMinimumFontScaleConstant } from '../../theme/constant/font-scaling.constant';
 import { FitText } from '../fit-text/fit-text';
 
 import { AppMetricStripItemStyles as styles } from './app-metric-strip-item.styles';

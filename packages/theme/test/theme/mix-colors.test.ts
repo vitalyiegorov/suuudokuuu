@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { mixColors } from '../../../src/theme';
+import { mixColors } from '../../src/theme/util/mix-colors.util';
 
 describe('mixColors', () => {
     it('preserves endpoints and rounds blended RGB channels while interpolating alpha', () => {

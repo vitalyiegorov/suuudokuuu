@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { parseColor } from '../../../src/theme/utils/parse-color.util';
+import { parseColor } from '../../src/theme/util/parse-color.util';
 
 describe('parseColor', () => {
     it('parses hex, RGB and alpha channels without depending on native rendering', () => {

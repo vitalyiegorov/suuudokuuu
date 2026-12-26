@@ -1,7 +1,7 @@
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
+import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
-import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
 import { useRouter } from 'expo-router';
 import Flame from 'lucide-react-native/icons/flame';
 import Leaf from 'lucide-react-native/icons/leaf';

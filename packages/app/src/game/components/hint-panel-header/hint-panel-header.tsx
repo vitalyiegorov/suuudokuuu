@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 import { HintLevelEnum } from '@suuudokuuu/field-core';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
-import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
+import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import LucideX from 'lucide-react-native/icons/x';
 import { use, useEffect, useRef } from 'react';
 import { View } from 'react-native';

@@ -2,7 +2,7 @@ import { Text, View } from 'react-native';
 
 import { ThemePreviewBoardStyles as styles } from './theme-preview-board.styles';
 
-import type { ThemeInterface } from '@suuudokuuu/ui/theme';
+import type { ThemeInterface } from '@suuudokuuu/theme';
 
 interface Props {
     readonly colors: ThemeInterface['colors'];

@@ -1,6 +1,6 @@
 import { Plural, useLingui } from '@lingui/react/macro';
 import { DifficultyEnum } from '@suuudokuuu/generator';
-import { MetricMinimumFontScaleConstant } from '@suuudokuuu/ui/theme';
+import { MetricMinimumFontScaleConstant } from '@suuudokuuu/theme';
 import { useRouter } from 'expo-router';
 import LucideChevronLeft from 'lucide-react-native/icons/chevron-left';
 import LucideChevronRight from 'lucide-react-native/icons/chevron-right';

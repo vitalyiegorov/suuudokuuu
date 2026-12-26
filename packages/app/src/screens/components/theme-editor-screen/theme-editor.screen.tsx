@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 import { ColorSchemaEnum, CustomThemeService } from '@suuudokuuu/progress';
+import { validateCustomThemeColors } from '@suuudokuuu/theme';
 import { AppButton, AppSettingsSection } from '@suuudokuuu/ui';
-import { validateCustomThemeColors } from '@suuudokuuu/ui/theme';
 import * as Effect from 'effect/Effect';
 import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import RotateCcw from 'lucide-react-native/icons/rotate-ccw';

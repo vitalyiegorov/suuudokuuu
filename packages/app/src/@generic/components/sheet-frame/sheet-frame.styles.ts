@@ -1,5 +1,5 @@
 import { ColorSchemaEnum } from '@suuudokuuu/progress';
-import { SpacingConstant } from '@suuudokuuu/ui/theme';
+import { SpacingConstant } from '@suuudokuuu/theme';
 import { StyleSheet } from 'react-native-unistyles';
 
 const SheetPanelMaxWidth = 640;

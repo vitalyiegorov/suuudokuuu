@@ -1,4 +1,4 @@
-import { MaxFontSizeMultiplierConstant, SpacingConstant } from '@suuudokuuu/ui/theme';
+import { MaxFontSizeMultiplierConstant, SpacingConstant } from '@suuudokuuu/theme';
 
 const compactButtonHeight = 44;
 const twoLineLabelHeight = 40;

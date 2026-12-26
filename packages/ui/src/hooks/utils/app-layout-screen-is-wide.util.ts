@@ -1,4 +1,4 @@
-import { Breakpoints } from '../../theme/constant/breakpoints.constant';
+import { Breakpoints } from '@suuudokuuu/theme';
 
 import type { AppLayoutInterface } from '../../interface/app-layout.interface';
 

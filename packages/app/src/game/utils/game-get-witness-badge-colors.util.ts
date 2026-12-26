@@ -1,6 +1,6 @@
-import { compositeColors, getContrastRatio, parseColor } from '@suuudokuuu/ui/theme';
+import { compositeColors, getContrastRatio, parseColor } from '@suuudokuuu/theme';
 
-import type { ParsedColorInterface, ThemeInterface } from '@suuudokuuu/ui/theme';
+import type { ParsedColorInterface, ThemeInterface } from '@suuudokuuu/theme';
 
 const opaqueWhite: ParsedColorInterface = { red: 255, green: 255, blue: 255, alpha: 1 };
 

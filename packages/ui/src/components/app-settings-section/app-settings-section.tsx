@@ -1,6 +1,6 @@
+import { MaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { Text, View } from 'react-native';
 
-import { MaxFontSizeMultiplierConstant } from '../../theme/constant/font-scaling.constant';
 import { interleaveChildren } from '../../utils/interleave-children.util';
 
 import { AppSettingsSectionStyles as styles } from './app-settings-section.styles';

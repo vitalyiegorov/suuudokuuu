@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
+import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { Redirect } from 'expo-router';
 import { use } from 'react';
 import { Text, View } from 'react-native';

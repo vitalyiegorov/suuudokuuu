@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 
+import { Breakpoints } from '@suuudokuuu/theme';
+
 import { appLayoutScreenIsWide } from '../../../src/hooks/utils/app-layout-screen-is-wide.util';
-import { Breakpoints } from '../../../src/theme/constant/breakpoints.constant';
 
 const DesktopViewportWidth = 1800;
 const DesktopViewportHeight = 1200;

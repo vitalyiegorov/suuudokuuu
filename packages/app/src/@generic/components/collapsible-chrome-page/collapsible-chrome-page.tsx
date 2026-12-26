@@ -1,4 +1,4 @@
-import { CompactMaxFontSizeMultiplierConstant, MetricMinimumFontScaleConstant } from '@suuudokuuu/ui/theme';
+import { CompactMaxFontSizeMultiplierConstant, MetricMinimumFontScaleConstant } from '@suuudokuuu/theme';
 import { use } from 'react';
 import { View, useWindowDimensions } from 'react-native';
 

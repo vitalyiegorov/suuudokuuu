@@ -1,4 +1,4 @@
-import type { ThemeInterface } from '@suuudokuuu/ui/theme';
+import type { ThemeInterface } from '@suuudokuuu/theme';
 
 export const homeScreenOptionCardGetColors = (theme: Pick<ThemeInterface, 'colors'>, isSelected: boolean) => {
     if (isSelected) {

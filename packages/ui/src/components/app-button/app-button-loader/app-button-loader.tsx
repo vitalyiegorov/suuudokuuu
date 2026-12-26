@@ -1,7 +1,7 @@
 import { ActivityIndicator, type ActivityIndicatorProps } from 'react-native';
 import { withUnistyles } from 'react-native-unistyles';
 
-import type { UnistylesThemeInterface } from '../../../theme/interface/unistyles-theme.interface';
+import type { UnistylesThemeInterface } from '@suuudokuuu/theme';
 import type { ComponentType } from 'react';
 
 interface Props extends ActivityIndicatorProps {

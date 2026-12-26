@@ -1,6 +1,6 @@
 import { withUnistyles } from 'react-native-unistyles';
 
-import type { UnistylesThemeInterface } from '../../../theme/interface/unistyles-theme.interface';
+import type { UnistylesThemeInterface } from '@suuudokuuu/theme';
 import type { LucideIcon } from 'lucide-react-native';
 import type { ComponentType } from 'react';
 

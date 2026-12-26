@@ -1,4 +1,4 @@
-import { ContentWidthConstant } from '@suuudokuuu/ui/theme';
+import { ContentWidthConstant } from '@suuudokuuu/theme';
 import { useState } from 'react';
 import { View, useWindowDimensions } from 'react-native';
 

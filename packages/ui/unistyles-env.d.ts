@@ -1,4 +1,4 @@
-import type { UnistylesThemeInterface } from './interface/unistyles-theme.interface';
+import type { UnistylesThemeInterface } from '@suuudokuuu/theme';
 
 declare module 'react-native-unistyles' {
     export interface UnistylesThemes {

@@ -1,6 +1,6 @@
 import { Trans, useLingui } from '@lingui/react/macro';
+import { MaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { AppSurfaceCard } from '@suuudokuuu/ui';
-import { MaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 

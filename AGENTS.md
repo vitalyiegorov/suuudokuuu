@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Suuudokuuu is a source-available Sudoku game built with React Native and Expo. This monorepo has seventeen core packages and one shared test harness: `app` for the game UI and the platform/runtime edge, `ui` for shared React Native components, hooks, and the theme contract, `progress` for the persisted SQL schema, migrations, repositories, reactivity keys, and the player-progress domain services (current run, finishing a run into history and stats, backup), `landing` for the static Next.js content and SEO site, `generator` for Sudoku generation, gameplay state, navigation, and scoring, `solver-core` for the shared solver contract, grid utilities, and conformance helpers, `solver-dlx` for the Dancing Links exact-cover solver, `solver-bitmask` for the typed-array bitmask solver, `techniques` for solving-technique detection and the logical-solve driver, `rating` for Sudoku Explainer difficulty rating, `puzzle-forge` for technique-aware puzzle sourcing per difficulty tier, `field-core` for the headless interactive field engine and technique step-script player, `field-dom` for the React DOM board renderer, `encoder` for compact shareable game-state encoding, `hell-corpus` for the bundled, verified Hell-difficulty and Infinity puzzle corpora, `grid-vision` for on-device recognition of a sudoku grid and its digits from an image, and `mcp` for the public MCP Apps endpoint and playable Sudoku widget. `lint` holds the vendored architecture lint plugin. `packages/test-kit` holds the in-memory SQLite test harness and the coverage threshold check.
+Suuudokuuu is a source-available Sudoku game built with React Native and Expo. This monorepo has eighteen core packages and one shared test harness: `app` for the game UI and the platform/runtime edge, `ui` for shared React Native components and hooks, `theme` for the theme contract, design tokens and colour helpers, `progress` for the persisted SQL schema, migrations, repositories, reactivity keys, and the player-progress domain services (current run, finishing a run into history and stats, backup), `landing` for the static Next.js content and SEO site, `generator` for Sudoku generation, gameplay state, navigation, and scoring, `solver-core` for the shared solver contract, grid utilities, and conformance helpers, `solver-dlx` for the Dancing Links exact-cover solver, `solver-bitmask` for the typed-array bitmask solver, `techniques` for solving-technique detection and the logical-solve driver, `rating` for Sudoku Explainer difficulty rating, `puzzle-forge` for technique-aware puzzle sourcing per difficulty tier, `field-core` for the headless interactive field engine and technique step-script player, `field-dom` for the React DOM board renderer, `encoder` for compact shareable game-state encoding, `hell-corpus` for the bundled, verified Hell-difficulty and Infinity puzzle corpora, `grid-vision` for on-device recognition of a sudoku grid and its digits from an image, and `mcp` for the public MCP Apps endpoint and playable Sudoku widget. `lint` holds the vendored architecture lint plugin. `packages/test-kit` holds the in-memory SQLite test harness and the coverage threshold check.
 
 Persistence is Effect v4 services over SQLite (op-sqlite on native, wa-sqlite on web) with `@effect/atom-react` atoms for reads.
 
@@ -51,7 +51,8 @@ Node script entrypoints under `packages/*/scripts` and `tests/app-tests/scripts`
 ```text
 packages/
 ├── app/                # Expo 58, React Native 0.88, React 19.3 game UI, SQL platform layers, app runtime, boot gate
-├── ui/                 # Shared React Native components, hooks, and the theme contract
+├── ui/                 # Shared React Native components and hooks
+├── theme/              # Theme contract, design tokens and colour helpers, without React Native
 ├── progress/           # Effect v4 persisted schemas, SQL migrations, repositories, reactivity keys, domain services, backup
 ├── generator/          # Pure TypeScript Sudoku generation, gameplay state, navigation, and scoring
 ├── solver-core/        # Shared solver contract, grid constants, and conformance-test helpers
@@ -256,7 +257,7 @@ Label taxonomy (`gh label list --repo vitalyiegorov/suuudokuuu` has the exact wo
 - `priority:*`: `P0` blocker | `P1` schedule now | `P2` do when the area is open | `P3` nice to have
 - `needs:*`: `decision` | `repro` | `triage` | `image-generation` (the issue body is a ready-to-use image-generation brief; see the `store-media` skill)
 - `agent:*`: which agent claimed the issue (for example `agent:claude`)
-- `area:*`: one per package (`app`, `ui`, `landing`, `progress`, `generator`, `techniques`, `puzzle-forge`, `rating`, `field-core`, `field-dom`, `encoder`, `hell-corpus`, `grid-vision`) plus cross-cutting `ci`, `e2e`, `app-store`, `google-play`, `aso`, `media`
+- `area:*`: one per package (`app`, `ui`, `theme`, `landing`, `progress`, `generator`, `techniques`, `puzzle-forge`, `rating`, `field-core`, `field-dom`, `encoder`, `hell-corpus`, `grid-vision`) plus cross-cutting `ci`, `e2e`, `app-store`, `google-play`, `aso`, `media`
 
 Claiming an issue: post a comment in this exact format, then set `status:in-progress` and `agent:<model>`.
 
@@ -279,7 +280,7 @@ Use Conventional Commits for commit messages and PR titles:
 type(scope): short description
 ```
 
-Scopes are `app`, `ui`, `progress`, `test-kit`, `landing`, `generator`, `solver-core`, `solver-dlx`, `solver-bitmask`, `techniques`, `rating`, `puzzle-forge`, `encoder`, `hell-corpus`, `grid-vision`, `field-core`, `field-dom`, and `mcp`. Omit the scope for repo-wide docs, tooling, skills, or workspace configuration.
+Scopes are `app`, `ui`, `theme`, `progress`, `test-kit`, `landing`, `generator`, `solver-core`, `solver-dlx`, `solver-bitmask`, `techniques`, `rating`, `puzzle-forge`, `encoder`, `hell-corpus`, `grid-vision`, `field-core`, `field-dom`, and `mcp`. Omit the scope for repo-wide docs, tooling, skills, or workspace configuration.
 
 Use these types: `feat`, `fix`, `refactor`, `chore`, `docs`, `ci`, `test`, `i18n`, `perf`, and `build`.
 

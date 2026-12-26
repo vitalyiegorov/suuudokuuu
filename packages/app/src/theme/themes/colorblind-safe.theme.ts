@@ -1,4 +1,4 @@
-import type { ThemeInterface } from '@suuudokuuu/ui/theme';
+import type { ThemeInterface } from '@suuudokuuu/theme';
 
 export const ColorblindSafeLightTheme: ThemeInterface = {
     hasErrorOutline: true,

@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
+import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
-import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
 import { ImpactFeedbackStyle } from 'expo-haptics';
 import Zap from 'lucide-react-native/icons/zap';
 import { useEffect } from 'react';

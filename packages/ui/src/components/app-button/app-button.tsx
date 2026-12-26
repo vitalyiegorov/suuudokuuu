@@ -1,3 +1,4 @@
+import { MaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import {
     Pressable,
     type PressableProps,
@@ -12,14 +13,12 @@ import {
 
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
-import { MaxFontSizeMultiplierConstant } from '../../theme/constant/font-scaling.constant';
-
 import { AppButtonIcon } from './app-button-icon/app-button-icon';
 import { AppButtonLoader } from './app-button-loader/app-button-loader';
 import { AppButtonStyles as styles } from './app-button.styles';
 import { appButtonGetTextColor } from './utils/app-button-get-text-color.util';
 
-import type { UnistylesThemeInterface } from '../../theme/interface/unistyles-theme.interface';
+import type { UnistylesThemeInterface } from '@suuudokuuu/theme';
 import type { LucideIcon } from 'lucide-react-native';
 import type { ReactNode, Ref } from 'react';
 

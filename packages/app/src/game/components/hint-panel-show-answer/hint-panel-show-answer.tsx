@@ -1,5 +1,5 @@
 import { Trans } from '@lingui/react/macro';
-import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
+import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import * as Effect from 'effect/Effect';
 import { use } from 'react';
 import { Pressable } from 'react-native';
