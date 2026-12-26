@@ -12,8 +12,8 @@ const buildIntegralImage = ({ width, height, data }: GrayImageInterface): Float6
         let rowSum = 0;
 
         for (let x = 0; x < width; x += 1) {
-            rowSum += data[source + x] ?? 0;
-            integral[current + x] = (integral[above + x] ?? 0) + rowSum;
+            rowSum += data[source + x]!;
+            integral[current + x] = integral[above + x]! + rowSum;
         }
     }
 
@@ -39,12 +39,9 @@ export const adaptiveThreshold = (image: GrayImageInterface, radius: number, sen
             const left = x > radius ? x - radius : 0;
             const right = x + radius + 1 < width ? x + radius + 1 : width;
             const windowSum =
-                (integral[bottomRow + right] ?? 0) -
-                (integral[topRow + right] ?? 0) -
-                (integral[bottomRow + left] ?? 0) +
-                (integral[topRow + left] ?? 0);
+                integral[bottomRow + right]! - integral[topRow + right]! - integral[bottomRow + left]! + integral[topRow + left]!;
 
-            if ((source[offset + x] ?? 0) * (right - left) * windowHeight < windowSum * paperRatio) {
+            if (source[offset + x]! * (right - left) * windowHeight < windowSum * paperRatio) {
                 data[offset + x] = 1;
             }
         }

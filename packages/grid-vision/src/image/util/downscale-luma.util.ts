@@ -26,17 +26,17 @@ export const downscaleLuma = (luma: GrayImageInterface, scale: number): GrayImag
     const rows = listSpans(height, scale);
 
     for (let index = 0, y = 0; y < height; y += 1) {
-        const startY = rows[2 * y] ?? 0;
-        const endY = rows[2 * y + 1] ?? 0;
+        const startY = rows[2 * y]!;
+        const endY = rows[2 * y + 1]!;
 
         for (let x = 0; x < width; x += 1, index += 1) {
-            const startX = columns[2 * x] ?? 0;
-            const endX = columns[2 * x + 1] ?? 0;
+            const startX = columns[2 * x]!;
+            const endX = columns[2 * x + 1]!;
             let sum = 0;
 
             for (let row = startY * sourceWidth; row < endY * sourceWidth; row += sourceWidth) {
                 for (let position = row + startX; position < row + endX; position += 1) {
-                    sum += source[position] ?? 0;
+                    sum += source[position]!;
                 }
             }
 

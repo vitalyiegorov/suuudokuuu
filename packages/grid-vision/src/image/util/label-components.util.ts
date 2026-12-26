@@ -88,7 +88,7 @@ export const labelComponents = (mask: BinaryImageInterface) => {
         const start = starts[run] ?? 0;
         const end = ends[run] ?? 0;
         const y = rows[run] ?? 0;
-        const component = (parent === run ? null : componentByRun[parent]) ?? {
+        const component = componentByRun[parent] ?? {
             label: components.length + 1,
             area: 0,
             minX: start,

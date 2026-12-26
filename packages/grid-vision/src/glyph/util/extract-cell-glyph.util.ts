@@ -63,13 +63,13 @@ const cropLightInk = (levels: Float32Array): BinaryImageInterface | null => {
     let brightest = 0;
 
     for (let pixel = 0; pixel < length; pixel += 1) {
-        brightest = (levels[pixel] ?? 0) > brightest ? (levels[pixel] ?? 0) : brightest;
+        brightest = levels[pixel]! > brightest ? levels[pixel]! : brightest;
     }
 
     let paperCount = 0;
 
     for (let pixel = 0; pixel < length; pixel += 1) {
-        paperCount += (levels[pixel] ?? 0) + contrast <= brightest ? 0 : 1;
+        paperCount += levels[pixel]! + contrast <= brightest ? 0 : 1;
 
         if (paperCount >= length - middle) {
             return null;
@@ -81,7 +81,7 @@ const cropLightInk = (levels: Float32Array): BinaryImageInterface | null => {
     let inkArea = 0;
 
     for (let pixel = 0; pixel < length; pixel += 1) {
-        if ((levels[pixel] ?? 0) >= threshold) {
+        if (levels[pixel]! >= threshold) {
             data[pixel] = 1;
             inkArea += 1;
         }
@@ -100,8 +100,8 @@ const eraseGridLines = ({ width, height, data: source }: BinaryImageInterface): 
         let columnInk = 0;
 
         for (let along = 0; along < size; along += 1) {
-            rowInk += source[offset * size + along] ?? 0;
-            columnInk += source[along * size + offset] ?? 0;
+            rowInk += source[offset * size + along]!;
+            columnInk += source[along * size + offset]!;
         }
 
         if (rowInk >= minimumLineInk) {
@@ -157,7 +157,7 @@ const collectInkLevels = (levels: Float32Array, labels: Int32Array, isGlyphLabel
     let glyphArea = 0;
 
     for (let pixel = 0; pixel < length; pixel += 1) {
-        if (isGlyphLabel[labels[pixel] ?? 0] === 1) {
+        if (isGlyphLabel[labels[pixel]!] === 1) {
             glyphMask[pixel] = 1;
             glyphArea += 1;
         }
@@ -168,7 +168,7 @@ const collectInkLevels = (levels: Float32Array, labels: Int32Array, isGlyphLabel
 
     for (let pixel = 0; pixel < length; pixel += 1) {
         if (glyphMask[pixel] === 1) {
-            inkLevels[inkCount] = levels[pixel] ?? 0;
+            inkLevels[inkCount] = levels[pixel]!;
             inkCount += 1;
         }
     }
@@ -185,8 +185,8 @@ const measureDarkness = (levels: Float32Array, labels: Int32Array, isGlyphLabel:
     const darkness = new Float32Array(length);
 
     for (let pixel = 0; pixel < length; pixel += 1) {
-        if (reach[pixel] === 1 && (levels[pixel] ?? 0) < paper) {
-            darkness[pixel] = Math.min(1, (paper - (levels[pixel] ?? 0)) / contrast);
+        if (reach[pixel] === 1 && levels[pixel]! < paper) {
+            darkness[pixel] = Math.min(1, (paper - levels[pixel]!) / contrast);
         }
     }
 
@@ -216,14 +216,14 @@ const sampleGlyphPixel = (darkness: Float32Array, sourceXs: Int32Array, sourceYs
     let inkSum = 0;
 
     for (let sampleY = firstY; sampleY < firstY + sampleCount; sampleY += 1) {
-        const sourceY = sourceYs[sampleY] ?? -1;
+        const sourceY = sourceYs[sampleY]!;
 
         if (sourceY >= 0) {
             for (let sampleX = firstX; sampleX < firstX + sampleCount; sampleX += 1) {
-                const sourceX = sourceXs[sampleX] ?? -1;
+                const sourceX = sourceXs[sampleX]!;
 
                 if (sourceX >= 0) {
-                    inkSum += darkness[sourceY * size + sourceX] ?? 0;
+                    inkSum += darkness[sourceY * size + sourceX]!;
                 }
             }
         }
@@ -281,7 +281,7 @@ export const extractCellGlyph = (
 
     if (visitInk !== null) {
         for (let pixel = 0; pixel < CROP_SIZE * CROP_SIZE; pixel += 1) {
-            if (isGlyphLabel[labels[pixel] ?? 0] === 1) {
+            if (isGlyphLabel[labels[pixel]!] === 1) {
                 visitInk(
                     column * CELL_SIZE + CELL_MARGIN + (pixel % CROP_SIZE),
                     row * CELL_SIZE + CELL_MARGIN + Math.floor(pixel / CROP_SIZE)

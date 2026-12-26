@@ -192,8 +192,7 @@ const visitKernel = (
 };
 
 const trainLayer = (
-    layer: ClassifierLayerInterface,
-    { weights, biases }: LayerWeightsInterface,
+    { layer, weights, biases }: LayerWeightsInterface,
     input: Float32Array,
     outputGradient: Float32Array,
     learningRate: number
@@ -227,7 +226,7 @@ const trainSample = (network: readonly LayerWeightsInterface[], glyph: Float32Ar
 
     steps.reduceRight(
         (outputGradient, { parameters, input }, index) =>
-            trainLayer(parameters.layer, parameters, input, outputGradient, learningRate).map((gradient, pixel) =>
+            trainLayer(parameters, input, outputGradient, learningRate).map((gradient, pixel) =>
                 index > 0 && (input[pixel] ?? 0) <= 0 ? 0 : gradient
             ),
         probabilities.map((probability, digit) => probability - (digit === label ? 1 : 0))

@@ -34,9 +34,13 @@ export class SeededRandom {
     }
 
     pick<T>(items: readonly T[]): T {
-        const index = this.integer({ minimum: 0, maximum: items.length - 1 });
+        const item = items[this.integer({ minimum: 0, maximum: items.length - 1 })];
 
-        return items.reduce((picked, item, position) => (position === index ? item : picked));
+        if (item === undefined) {
+            throw new RangeError('Cannot pick from an empty list');
+        }
+
+        return item;
     }
 
     puzzle(clueProbability: number): string {

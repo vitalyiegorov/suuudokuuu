@@ -63,7 +63,7 @@ const measureProfile = (
         let edgeSum = 0;
 
         for (let index = offset + first * alongStep; index < offset + last * alongStep; index += alongStep) {
-            const kind = ridges[index] ?? 0;
+            const kind = ridges[index]!;
 
             if (kind !== 0) {
                 edgeSum += 1;

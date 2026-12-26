@@ -34,8 +34,12 @@ const markPlacement = (marks: ChallengeTapeMarkInterface[], slot: number, techni
 };
 
 const markAwayRange = (marks: ChallengeTapeMarkInterface[], startSlot: number, endSlot: number): void => {
-    for (const [offset, mark] of marks.slice(startSlot, endSlot + 1).entries()) {
-        marks[startSlot + offset] = { ...mark, isAway: true };
+    for (let slot = startSlot; slot <= endSlot; slot += 1) {
+        const mark = marks[slot];
+
+        if (isDefined(mark)) {
+            marks[slot] = { ...mark, isAway: true };
+        }
     }
 };
 

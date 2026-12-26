@@ -45,10 +45,8 @@ export const warpBoard = ({ width, height, data: source }: GrayImageInterface, h
             const bottomRow = (top < lastRow ? top + 1 : lastRow) * width;
 
             data[index] =
-                ((source[topRow + left] ?? 0) * (1 - horizontalWeight) + (source[topRow + right] ?? 0) * horizontalWeight) *
-                    (1 - verticalWeight) +
-                ((source[bottomRow + left] ?? 0) * (1 - horizontalWeight) + (source[bottomRow + right] ?? 0) * horizontalWeight) *
-                    verticalWeight;
+                (source[topRow + left]! * (1 - horizontalWeight) + source[topRow + right]! * horizontalWeight) * (1 - verticalWeight) +
+                (source[bottomRow + left]! * (1 - horizontalWeight) + source[bottomRow + right]! * horizontalWeight) * verticalWeight;
         }
     }
 

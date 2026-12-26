@@ -176,8 +176,8 @@ const eliminationRevealNarrations: Partial<Record<NarrationFamilyEnum, Eliminati
     [NarrationFamilyEnum.WING]: valueList =>
         msg`Whichever way the highlighted pivot cell is solved, one of its pincer cells becomes ${valueList}.`,
     [NarrationFamilyEnum.CHAIN]: (_valueList, revealed) => {
-        const firstEnd = formatChainCandidate(revealed[0]);
-        const lastEnd = revealed.slice(-1).map(formatChainCandidate).join('');
+        const ends = revealed.map(formatChainCandidate);
+        const [firstEnd = '', lastEnd = firstEnd] = [ends[0], ends.at(-1)];
 
         return msg`A chain links the highlighted ends, so ${firstEnd} or ${lastEnd} is true.`;
     },

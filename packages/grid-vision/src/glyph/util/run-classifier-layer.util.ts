@@ -32,7 +32,7 @@ const collectActiveInputs = (
             const row = (channel * inSize + originY + y) * inSize + originX;
 
             for (let x = firstX; x < lastX; x += 1) {
-                const value = input[row + x] ?? 0;
+                const value = input[row + x]!;
 
                 if (value !== 0) {
                     offsets[count] = (channel * kernel + y) * kernel + x;
@@ -66,16 +66,16 @@ const sumKernels = (layer: ClassifierLayerInterface, weights: ArrayLike<number>,
             let fourth = 0;
 
             for (let entry = 0; entry < count; entry += 1) {
-                const value = values[entry] ?? 0;
-                let weight = firstWeight + (offsets[entry] ?? 0);
+                const value = values[entry]!;
+                let weight = firstWeight + offsets[entry]!;
 
-                first += (weights[weight] ?? 0) * value;
+                first += weights[weight]! * value;
                 weight += channelWeightCount;
-                second += (weights[weight] ?? 0) * value;
+                second += weights[weight]! * value;
                 weight += channelWeightCount;
-                third += (weights[weight] ?? 0) * value;
+                third += weights[weight]! * value;
                 weight += channelWeightCount;
-                fourth += (weights[weight] ?? 0) * value;
+                fourth += weights[weight]! * value;
             }
 
             const sum = channel * outArea + position;
@@ -90,7 +90,7 @@ const sumKernels = (layer: ClassifierLayerInterface, weights: ArrayLike<number>,
             let total = 0;
 
             for (let entry = 0; entry < count; entry += 1) {
-                total += (weights[channel * channelWeightCount + (offsets[entry] ?? 0)] ?? 0) * (values[entry] ?? 0);
+                total += weights[channel * channelWeightCount + offsets[entry]!]! * values[entry]!;
             }
 
             sums[channel * outArea + position] = total;
@@ -113,7 +113,7 @@ export const runClassifierLayer = (
     const { length } = output;
 
     for (let index = 0; index < length; index += 1) {
-        const sum = (biases[Math.floor(index / outArea)] ?? 0) + weightScale * (sums[index] ?? 0);
+        const sum = biases[Math.floor(index / outArea)]! + weightScale * sums[index]!;
 
         output[index] = isRectified && sum < 0 ? 0 : sum;
     }

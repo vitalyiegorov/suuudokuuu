@@ -22,9 +22,9 @@ const BACKGROUND_INSET = 10;
 const locateSourcePixel = (image: RgbaImageInterface, homography: Float64Array, x: number, y: number): number => {
     const warpedX = x + PIXEL_CENTER;
     const warpedY = y + PIXEL_CENTER;
-    const depth = (homography[6] ?? 0) * warpedX + (homography[7] ?? 0) * warpedY + (homography[8] ?? 0);
-    const sourceX = ((homography[0] ?? 0) * warpedX + (homography[1] ?? 0) * warpedY + (homography[2] ?? 0)) / depth;
-    const sourceY = ((homography[3] ?? 0) * warpedX + (homography[4] ?? 0) * warpedY + (homography[5] ?? 0)) / depth;
+    const depth = homography[6]! * warpedX + homography[7]! * warpedY + homography[8]!;
+    const sourceX = (homography[0]! * warpedX + homography[1]! * warpedY + homography[2]!) / depth;
+    const sourceY = (homography[3]! * warpedX + homography[4]! * warpedY + homography[5]!) / depth;
     const lastColumn = image.width - 1;
     const lastRow = image.height - 1;
     let column = 0;
@@ -46,9 +46,9 @@ const locateSourcePixel = (image: RgbaImageInterface, homography: Float64Array, 
 };
 
 const readChroma = (data: Uint8ClampedArray, offset: number): number => {
-    const red = data[offset] ?? 0;
-    const green = data[offset + 1] ?? 0;
-    const blue = data[offset + 2] ?? 0;
+    const red = data[offset]!;
+    const green = data[offset + 1]!;
+    const blue = data[offset + 2]!;
     let highest = red > green ? red : green;
     let lowest = red < green ? red : green;
 
@@ -86,7 +86,7 @@ const measureBackgroundChroma = (image: RgbaImageInterface, board: WarpedBoardIn
             if (data[y * size + x] === 0) {
                 const chroma = readChroma(image.data, locateSourcePixel(image, board.homography, x, y));
 
-                pixelCountByChroma[chroma] = (pixelCountByChroma[chroma] ?? 0) + 1;
+                pixelCountByChroma[chroma] = pixelCountByChroma[chroma]! + 1;
                 pixelCount += 1;
             }
         }
@@ -105,21 +105,21 @@ const readInkColor = (lumas: readonly number[], chromas: Uint8Array, isDarkInk: 
     let tieCount = coreCount;
 
     for (let rank = 0; rank < coreCount; rank += 1) {
-        const luma = sorted[isDarkInk ? rank : length - 1 - rank] ?? 0;
+        const luma = sorted[isDarkInk ? rank : length - 1 - rank]!;
 
         lumaSum += luma;
         tieCount -= luma === threshold ? 0 : 1;
     }
 
     for (let pixel = 0; pixel < lumas.length; pixel += 1) {
-        const luma = lumas[pixel] ?? 0;
+        const luma = lumas[pixel]!;
         const isBeyond = isDarkInk ? luma < threshold : luma > threshold;
         const isTie = luma === threshold && tieCount > 0;
 
         if (isBeyond || isTie) {
-            const chroma = chromas[pixel] ?? 0;
+            const chroma = chromas[pixel]!;
 
-            pixelCountByChroma[chroma] = (pixelCountByChroma[chroma] ?? 0) + 1;
+            pixelCountByChroma[chroma] = pixelCountByChroma[chroma]! + 1;
             tieCount -= isTie ? 1 : 0;
         }
     }
@@ -139,8 +139,7 @@ export const readCellInk = (image: RgbaImageInterface, board: WarpedBoardInterfa
 
     const { data } = image;
     const lumas = offsets.map(
-        offset =>
-            RED_LUMA_WEIGHT * (data[offset] ?? 0) + GREEN_LUMA_WEIGHT * (data[offset + 1] ?? 0) + BLUE_LUMA_WEIGHT * (data[offset + 2] ?? 0)
+        offset => RED_LUMA_WEIGHT * data[offset]! + GREEN_LUMA_WEIGHT * data[offset + 1]! + BLUE_LUMA_WEIGHT * data[offset + 2]!
     );
     const chromas = Uint8Array.from(offsets, offset => readChroma(data, offset));
     const isDarkInk = board.isDarkInk !== extracted.isLightInk;

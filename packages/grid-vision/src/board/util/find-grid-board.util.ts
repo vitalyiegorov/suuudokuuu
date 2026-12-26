@@ -55,7 +55,7 @@ const toLuma = ({ width, height, data: source }: RgbaImageInterface): GrayImageI
     const { length } = data;
 
     for (let index = 0, offset = 0; index < length; index += 1, offset += channelCount) {
-        data[index] = red * (source[offset] ?? 0) + green * (source[offset + 1] ?? 0) + blue * (source[offset + 2] ?? 0);
+        data[index] = red * source[offset]! + green * source[offset + 1]! + blue * source[offset + 2]!;
     }
 
     return { width, height, data };
