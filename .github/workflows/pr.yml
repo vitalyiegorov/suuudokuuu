@@ -192,16 +192,16 @@ jobs:
                   VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
               run: |
                   set -euo pipefail
-                  # Report only fixed messages. CLI output can contain credentials or workflow commands.
                   deploy_log=$(mktemp)
                   trap 'rm -f "$deploy_log"' EXIT
                   preview_url=$(bunx --no-install vercel deploy --prebuilt --token="$VERCEL_TOKEN" 2>"$deploy_log" | tail -n1) || {
                     status=$?
                     case "$(tr '[:upper:]' '[:lower:]' < "$deploy_log")" in
                       *git*author*access*) reason="Git author lacks project access" ;;
-                      *token*|*unauthorized*) reason="invalid or missing Vercel credentials" ;;
-                      *forbidden*|*permission*) reason="project permission denied" ;;
-                      *rate*limit*|*too*many*requests*) reason="rate limit exceeded" ;;
+                      *"invalid token"*|*"token is not valid"*|*"token is invalid"*|*"token has expired"*|*"expired token"*|*"missing token"*|*"no existing credentials"*)
+                        reason="invalid, expired or missing Vercel credentials" ;;
+                      *forbidden*|*"permission denied"*|*"does not have access"*|*"not authorized"*) reason="project permission denied" ;;
+                      *"rate limit"*|*"too many requests"*) reason="rate limit exceeded" ;;
                       *etimedout*|*econnreset*|*enotfound*|*fetch*failed*) reason="network failure" ;;
                       *) reason="unrecognized Vercel error" ;;
                     esac
