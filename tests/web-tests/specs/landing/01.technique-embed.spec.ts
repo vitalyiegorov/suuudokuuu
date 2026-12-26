@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { SITE_PLAY_URL } from '@suuudokuuu/landing/src/seo/constants/site.constant';
+import { SITE_PLAY_URL } from '@suuudokuuu/landing-app/src/seo/constants/site.constant';
 
 import type { Locator } from '@playwright/test';
 

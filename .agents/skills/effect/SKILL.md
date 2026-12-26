@@ -11,13 +11,13 @@ Every effectful line is Effect. No Promise/async logic, `try`/`throw`, `new Prom
 
 1. `node_modules/effect/AGENTS.md` and `node_modules/effect/ai-docs/src/**` (ships with the pinned version), then `node_modules/effect/dist/*.d.ts` and `node_modules/effect/src`.
 2. `https://github.com/Effect-TS/effect/blob/main/LLMS.md`.
-3. The repo's root `AGENTS.md` "## Effect" section and `packages/app/AGENTS.md` "State And Persistence".
+3. The repo's root `AGENTS.md` "## Effect" section and `apps/game-app/AGENTS.md` "State And Persistence".
 4. Migrating leftover v3 code: the `effect-v3-to-v4` skill. Never write v3 APIs (`Effect.Service`, `Context.Tag`, `catchAll`); v4 is `Context.Service`, `Effect.catch`.
 
 ## Repo layout
 
 - `packages/progress` (`@suuudokuuu/progress`): persisted row models (`Model.Class` / `Schema.Struct`), JSON-column schemas, the migration record, reactivity key constants, repositories, tagged errors, and the domain services (current run, finishing a run into history and stats, backup).
-- `packages/app`: platform SQL layers (native op-sqlite, web wa-sqlite), `src/@generic/runtime/app.runtime.ts` (provides progress's `ProgressLayer`), atom helpers, boot gate. No unit tests here.
+- `apps/game-app`: platform SQL layers (native op-sqlite, web wa-sqlite), `src/@generic/runtime/app.runtime.ts` (provides progress's `ProgressLayer`), atom helpers, boot gate. No unit tests here.
 - `packages/test-kit` (`@suuudokuuu/test-kit`): `makeTestSqlLayer()` (in-memory SQLite + progress migrations + Reactivity) and the coverage threshold check.
 
 ## Repo patterns
@@ -30,7 +30,7 @@ Every effectful line is Effect. No Promise/async logic, `try`/`throw`, `new Prom
 - Validation: Effect `Schema` at boundaries (`Schema.decodeUnknownEffect`, `Schema.fromJsonString` for JSON columns). No zod.
 - Concurrency and time: `Schedule`, `Effect.retry`/`repeat`, `Effect.timeout`, `Effect.sleep`, `Semaphore`, `FiberMap`/`FiberSet`, `Effect.acquireRelease`. No `Promise.race`, generation counters or boolean cancel flags.
 - Reactivity: reads are atoms (`appAtomRuntime.factory.withReactivity([keys])(appAtomRuntime.atom(effect))`, families via `Atom.family`) read with `useAtomValue`. Every repository write ends with `sql.afterCommit(reactivity.invalidate([keys]))` (exceptions: `packages/progress/AGENTS.md`) with key constants from progress. The run clock has its own key.
-- Runtime edges (`packages/app/src/@generic/runtime/app.runtime.ts`): `appRuntime` (`ManagedRuntime`) runs commands via `runPromise` / `runFork`; the rejection is the original error, so `getErrorMessage(error)` keeps working. When an effect must start from `useEffect`, `runFork` and interrupt the fiber in cleanup. Never `useEffect` + async + cancelled flag.
+- Runtime edges (`apps/game-app/src/@generic/runtime/app.runtime.ts`): `appRuntime` (`ManagedRuntime`) runs commands via `runPromise` / `runFork`; the rejection is the original error, so `getErrorMessage(error)` keeps working. When an effect must start from `useEffect`, `runFork` and interrupt the fiber in cleanup. Never `useEffect` + async + cancelled flag.
 - Boot: a keep-alive atom runs migrations and seeds the default settings row; the root layout renders nothing until it succeeds.
 - Logging: use `Effect.logDebug`/`logError` and `Effect.tapCause(Effect.logError)` at edges. Never `console.*`.
 - Tests: `bun test` with `@effect/vitest` (`bun:test` for everything else, `assert` from `chai`), `it.effect` (and `it.layer` for shared layers) in `packages/<pkg>/test/**/*.test.ts` and `tests/*`, never `async` test bodies or `runPromise` inside a test. Provide the database with `makeTestSqlLayer()` from `packages/test-kit`. Assert failures with `Effect.flip`/`Effect.exit`; time-dependent tests use `TestClock`. `app` and `landing` host no test files.

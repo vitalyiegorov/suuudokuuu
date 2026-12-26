@@ -3,11 +3,11 @@ node_modules/
 /docs/superpowers/plans/
 /docs/superpowers/specs/
 
-packages/app/.expo/
+apps/game-app/.expo/
 .vercel/
 dist/
-packages/landing/.next/
-packages/landing/out/
+apps/landing-app/.next/
+apps/landing-app/out/
 npm-debug.*
 *.jks
 *.p8
@@ -17,7 +17,7 @@ npm-debug.*
 *.orig.*
 web-build/
 google-service-account.json
-packages/app/fastlane/screenshots/raw/
+apps/game-app/fastlane/screenshots/raw/
 .turbo
 report
 
@@ -44,8 +44,8 @@ tests/web-tests/playwright-report/
 tests/web-tests/test-results/
 
 # Expo prebuild
-packages/app/android
-packages/app/ios
+apps/game-app/android
+apps/game-app/ios
 
 *.mp4
 report.xml

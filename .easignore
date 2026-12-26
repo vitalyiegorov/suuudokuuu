@@ -89,9 +89,9 @@ junit.xml
 
 # expo
 .expo
-packages/app/android
-packages/app/ios
-packages/app/fastlane
+apps/game-app/android
+apps/game-app/ios
+apps/game-app/fastlane
 *.apk
 *.aab
 google-service-account.json

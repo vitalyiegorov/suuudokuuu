@@ -149,8 +149,8 @@
                 "overrides": [
                     {
                         "include": [
-                            "**/packages/app/**/*.ts",
-                            "**/packages/app/**/*.tsx",
+                            "**/apps/game-app/**/*.ts",
+                            "**/apps/game-app/**/*.tsx",
                             "**/packages/progress/**/*.ts",
                             "**/packages/test-kit/**/*.ts"
                         ],

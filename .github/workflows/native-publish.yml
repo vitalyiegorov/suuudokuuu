@@ -49,7 +49,7 @@ jobs:
             control-runner-labels: '["self-hosted","linux-portable-2x4"]'
             install-command: bun install --frozen-lockfile
             package-manager: bun
-            app-dir: packages/app
+            app-dir: apps/game-app
             enable-ios: ${{ contains(inputs.platforms, 'ios') }}
             enable-android: ${{ contains(inputs.platforms, 'android') }}
             ios-background-modes: none
@@ -64,6 +64,8 @@ jobs:
             build-profile: production
             submit-profile: production
             write-store-record: true
+            # The name of the store records on earlier releases, which ota-production.yml reads.
+            record-scope: packages-app
             eas-cli-version: '20.5.1'
             required-android-abi: arm64-v8a
             # eas.json submit.production.ios.ascApiKeyPath resolves relative to app-dir.
@@ -88,7 +90,7 @@ jobs:
                 export PATH="$HOME/.rbenv/shims:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
                 command -v git-lfs >/dev/null || brew install git-lfs
                 git lfs install --local --skip-repo
-                git lfs pull --include='packages/app/fastlane/screenshots/variants,packages/app/fastlane/metadata'
+                git lfs pull --include='apps/game-app/fastlane/screenshots/variants,apps/game-app/fastlane/metadata'
                 fastlane store_preflight
             ios-post-submit-command: |
                 export PATH="$HOME/.rbenv/shims:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
@@ -97,7 +99,7 @@ jobs:
                 if [ "$PUSH_SCREENSHOTS" = 'true' ]; then
                   fastlane ios ios_screenshots
                 fi
-            # fastlane is pinned by packages/app/Gemfile.lock and installed into the job's
+            # fastlane is pinned by apps/game-app/Gemfile.lock and installed into the job's
             # temp dir, outside the EAS build archive; Ruby comes from the runner image,
             # or from apt on an image that predates it.
             android-pre-submit-command: |
@@ -110,7 +112,7 @@ jobs:
                   sudo apt-get -o DPkg::Lock::Timeout=300 install -y -qq --no-install-recommends git-lfs
                 fi
                 git lfs install --local --skip-repo
-                git lfs pull --include='packages/app/fastlane/screenshots/variants,packages/app/fastlane/metadata'
+                git lfs pull --include='apps/game-app/fastlane/screenshots/variants,apps/game-app/fastlane/metadata'
                 export BUNDLE_PATH="$RUNNER_TEMP/bundle"
                 BUNDLE_JOBS=4 bundle install --quiet
                 bundle exec fastlane store_preflight

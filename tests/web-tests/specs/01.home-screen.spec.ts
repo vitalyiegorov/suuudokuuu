@@ -4,7 +4,7 @@ import {
     GameScreenSelectors,
     HomeScreenSelectors,
     PauseScreenSelectors
-} from '@suuudokuuu/app/src/selectors';
+} from '@suuudokuuu/game-app/src/selectors';
 
 import { launchHome } from '../src/utils/launch-home.util';
 import { quitCurrentGame } from '../src/utils/quit-current-game.util';

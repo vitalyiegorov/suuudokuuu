@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { SharedScreenSelectors } from '@suuudokuuu/app/src/selectors';
+import { SharedScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
 import type { Page } from '@playwright/test';
 

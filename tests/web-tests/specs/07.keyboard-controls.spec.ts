@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { CandidateInputItemSelectors, ChallengeResultScreenSelectors, GameScreenSelectors } from '@suuudokuuu/app/src/selectors';
+import { CandidateInputItemSelectors, ChallengeResultScreenSelectors, GameScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
 import {
     losingSharedChallengeEncodedConstant,

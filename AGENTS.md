@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Suuudokuuu is a source-available Sudoku game built with React Native and Expo. This monorepo has eighteen core packages and one shared test harness: `app` for the game UI and the platform/runtime edge, `ui` for shared React Native components and hooks, `theme` for the theme contract, design tokens and colour helpers, `progress` for the persisted SQL schema, migrations, repositories, reactivity keys, and the player-progress domain services (current run, finishing a run into history and stats, backup), `landing` for the static Next.js content and SEO site, `generator` for Sudoku generation, gameplay state, navigation, and scoring, `solver-core` for the shared solver contract, grid utilities, and conformance helpers, `solver-dlx` for the Dancing Links exact-cover solver, `solver-bitmask` for the typed-array bitmask solver, `techniques` for solving-technique detection and the logical-solve driver, `rating` for Sudoku Explainer difficulty rating, `puzzle-forge` for technique-aware puzzle sourcing per difficulty tier, `field-core` for the headless interactive field engine and technique step-script player, `field-dom` for the React DOM board renderer, `encoder` for compact shareable game-state encoding, `hell-corpus` for the bundled, verified Hell-difficulty and Infinity puzzle corpora, `grid-vision` for on-device recognition of a sudoku grid and its digits from an image, and `mcp` for the public MCP Apps endpoint and playable Sudoku widget. `lint` holds the vendored architecture lint plugin. `packages/test-kit` holds the in-memory SQLite test harness and the coverage threshold check.
+Suuudokuuu is a source-available Sudoku game built with React Native and Expo. This monorepo has three apps, fifteen core packages and one shared test harness: `game-app` for the game UI and the platform/runtime edge, `ui` for shared React Native components and hooks, `theme` for the theme contract, design tokens and colour helpers, `progress` for the persisted SQL schema, migrations, repositories, reactivity keys, and the player-progress domain services (current run, finishing a run into history and stats, backup), `landing-app` for the static Next.js content and SEO site, `generator` for Sudoku generation, gameplay state, navigation, and scoring, `solver-core` for the shared solver contract, grid utilities, and conformance helpers, `solver-dlx` for the Dancing Links exact-cover solver, `solver-bitmask` for the typed-array bitmask solver, `techniques` for solving-technique detection and the logical-solve driver, `rating` for Sudoku Explainer difficulty rating, `puzzle-forge` for technique-aware puzzle sourcing per difficulty tier, `field-core` for the headless interactive field engine and technique step-script player, `field-dom` for the React DOM board renderer, `encoder` for compact shareable game-state encoding, `hell-corpus` for the bundled, verified Hell-difficulty and Infinity puzzle corpora, `grid-vision` for on-device recognition of a sudoku grid and its digits from an image, and `mcp-app` for the public MCP Apps endpoint and playable Sudoku widget. `lint` holds the vendored architecture lint plugin. `packages/test-kit` holds the in-memory SQLite test harness and the coverage threshold check.
 
 Persistence is Effect v4 services over SQLite (op-sqlite on native, wa-sqlite on web) with `@effect/atom-react` atoms for reads.
 
@@ -44,13 +44,16 @@ Run `bun run test` when behavior, algorithms, serialization, persistence, scorin
 
 Tooling: Bun 1.5 (`packageManager` and `engines.bun`) installs, runs scripts, tests, lints, type-checks and formats; Node 26 (`.nvmrc`) still runs Expo, Metro, Next.js and the script entrypoints invoked with `node`. Every dependency is pinned exactly except Expo-managed packages, which keep the range `expo install` writes, and `bunfig.toml` delays new releases by one day. `bun run lint` goes through Turborepo, so an unchanged second run comes from the cache, and runs two passes: `bun lint --type-aware` over the whole repo from `.oxlintrc.json`, then `bun run lint:effect`, which type-checks every `tsconfig.json` with `effect-tsgo tsrs --noEmit` and reports the `@effect/tsgo` rules listed in `tsconfig.effect-rules.json`. There is no ESLint or Oxlint package. React and React Compiler rules run natively (write Reanimated shared values with `.set()` so the compiler rules understand them), and rules without a native port run as JS plugins (ESLint plugins, plus local rules in `eslint-rules/`). Type-aware rules cover `.ts`, `.tsx`, `.mts`, and `.cts` files. `void` does not bypass promise rejection checks, and unused suppressions are errors. Deprecated SDK uses remain warnings for a separate migration. `bun run format` runs `bun fmt` from `.oxfmtrc.json`, which also sorts imports and `package.json` files. `bun run ts` type-checks with `bun check`. Workspace packages have no build: `exports` points at `src`, and Metro, Next.js, esbuild and Bun compile it. Rules that are off are recorded in `docs/lint-rejected-rules.md`. The `typescript` package name resolves to `@typescript/typescript6` so tools that load the compiler JS API keep working.
 
-Node script entrypoints under `packages/*/scripts` and `tests/app-tests/scripts` are runtime edges. Their lint override permits Node globals and CLI logging, sequential IO, experimental APIs supported by the minimum Node version, and larger orchestration functions. App-source Hermes checks remain unchanged. The nested script `package.json` files only select ESM, so `n/no-extraneous-import` cannot see the owning workspace dependencies there; Knip remains the dependency check.
+Node script entrypoints under `apps/*/scripts`, `packages/*/scripts` and `tests/app-tests/scripts` are runtime edges. Their lint override permits Node globals and CLI logging, sequential IO, experimental APIs supported by the minimum Node version, and larger orchestration functions. App-source Hermes checks remain unchanged. The nested script `package.json` files only select ESM, so `n/no-extraneous-import` cannot see the owning workspace dependencies there; Knip remains the dependency check.
 
 ## Structure
 
 ```text
+apps/
+├── game-app/           # Expo 58, React Native 0.88, React 19.3 game UI, SQL platform layers, app runtime, boot gate
+├── landing-app/        # Static Next.js App Router content and SEO site for www.suuudokuuu.com
+└── mcp-app/            # Stateless MCP Apps server and Sudoku widget
 packages/
-├── app/                # Expo 58, React Native 0.88, React 19.3 game UI, SQL platform layers, app runtime, boot gate
 ├── ui/                 # Shared React Native components and hooks
 ├── theme/              # Theme contract, design tokens and colour helpers, without React Native
 ├── progress/           # Effect v4 persisted schemas, SQL migrations, repositories, reactivity keys, domain services, backup
@@ -66,10 +69,8 @@ packages/
 ├── encoder/            # Binary/LZ encoding for puzzle sharing and replay
 ├── hell-corpus/        # Bundled, verified Hell (forcing-chain) and Infinity puzzle corpora
 ├── grid-vision/        # Pure TypeScript sudoku photo and screenshot recognition with a bundled int8 digit classifier
-├── landing/            # Static Next.js App Router content and SEO site for www.suuudokuuu.com
 ├── test-kit/           # makeTestSqlLayer() in-memory SQLite harness and coverage threshold check
-├── lint/               # Vendored architecture lint plugin of the fleet standard, copied unchanged
-└── mcp/                # Stateless MCP Apps server and Sudoku widget
+└── lint/               # Vendored architecture lint plugin of the fleet standard, copied unchanged
 e2e/                    # iOS and Android E2E suite: tester-army e2e on simlock devices, a standalone npm project
 tests/
 ├── app-tests/          # Store-screenshot and app-preview capture, and the e2e suite's database fixtures
@@ -78,7 +79,7 @@ tests/
 
 ## Package Instructions
 
-- Read `packages/app/AGENTS.md` before changing Expo Router routes, React Native UI, the app runtime, atoms, persistence wiring, themes, Lingui text, deep links, sharing, or app assets.
+- Read `apps/game-app/AGENTS.md` before changing Expo Router routes, React Native UI, the app runtime, atoms, persistence wiring, themes, Lingui text, deep links, sharing, or app assets.
 - Read `packages/theme/AGENTS.md` before changing the theme contract, design tokens, or the contrast limits of custom themes, and `packages/ui/AGENTS.md` before changing shared components or hooks.
 - Read the `## Effect` section below and load the `effect` skill before changing `packages/progress`, `packages/test-kit`, or any service, repository, layer, atom, or SQL migration.
 - Read `packages/solver-core/AGENTS.md` before changing the solver contract, the shared grid constants, the seeded random generator, or the conformance checks, and the `AGENTS.md` of `packages/solver-bitmask` or `packages/solver-dlx` before changing that solver.
@@ -92,10 +93,10 @@ tests/
 - Read `packages/hell-corpus/AGENTS.md` before changing the bundled Hell and Infinity puzzles, their build scripts, or the packed record format.
 - Read `packages/grid-vision/AGENTS.md` before changing grid detection, glyph extraction, the digit classifier or its training script, or the recognition fixtures.
 - Read `packages/lint/AGENTS.md` before changing the layout rules or `settings.architecture` in `.oxlintrc.json`. Type-check it with `bun run ts --filter=@suuudokuuu/lint`.
-- Read `packages/mcp/AGENTS.md` before changing the MCP endpoint, tool schemas, or playable widget.
-- Read `packages/landing/AGENTS.md` before changing the landing site: App Router routes, page metadata sidecars, the metadata registry, JSON-LD schema components, `sitemap.ts`, `robots.ts`, `manifest.ts`, or landing copy.
-- Read the `@rnw-community/react-native-screen-chrome` and `@rnw-community/react-native-collapsible-header` readmes before changing screen chrome: the app consumes those published primitives and owns only the thin page wrappers in `packages/app/src/@generic/components`.
-- Read `.agents/skills/store-media/SKILL.md` before changing store listing metadata, store screenshots, release-notes generation, or `packages/app/fastlane`. It also records the App Store rules that publishing depends on, including the requirement that `packages/app/package.json` stay ahead of the version already released on the App Store; a lower version produces a listing that can never be submitted and cannot be deleted. Store images under `packages/app/fastlane` are Git LFS objects: install git-lfs and run `git lfs pull` before working with them.
+- Read `apps/mcp-app/AGENTS.md` before changing the MCP endpoint, tool schemas, or playable widget.
+- Read `apps/landing-app/AGENTS.md` before changing the landing site: App Router routes, page metadata sidecars, the metadata registry, JSON-LD schema components, `sitemap.ts`, `robots.ts`, `manifest.ts`, or landing copy.
+- Read the `@rnw-community/react-native-screen-chrome` and `@rnw-community/react-native-collapsible-header` readmes before changing screen chrome: the app consumes those published primitives and owns only the thin page wrappers in `apps/game-app/src/@generic/components`.
+- Read `.agents/skills/store-media/SKILL.md` before changing store listing metadata, store screenshots, release-notes generation, or `apps/game-app/fastlane`. It also records the App Store rules that publishing depends on, including the requirement that `apps/game-app/package.json` stay ahead of the version already released on the App Store; a lower version produces a listing that can never be submitted and cannot be deleted. Store images under `apps/game-app/fastlane` are Git LFS objects: install git-lfs and run `git lfs pull` before working with them.
 - Read `e2e/AGENTS.md` before changing the iOS e2e suite or its CI wiring.
 - Read `tests/app-tests/AGENTS.md` before changing the capture flows, test IDs, or the e2e suite's database fixtures.
 - Read `tests/app-tests/docs/store-screenshot-capture.md` before changing store-screenshot capture, the seed fixture, the compose pipeline, or before capturing any store screenshots. It is the canonical capture reference: seeded-state fast path, per-platform commands, verification checklist, and the hazards that already burned one release cycle.
@@ -136,7 +137,7 @@ tests/
 
 ## Layout
 
-The repo is moving to the fleet architecture standard, the `repo-architecture` skill, one package at a time (#917). The lint plugin in `packages/lint` enforces it. The last two entries of `.oxlintrc.json` list the paths that have not moved yet. A PR that moves a package deletes its entries there. Never add one. `packageDirections` is therefore not enforced yet in `packages/app/src/@generic` and `web-tests`.
+The repo is moving to the fleet architecture standard, the `repo-architecture` skill, one package at a time (#917). The lint plugin in `packages/lint` enforces it. The last two entries of `.oxlintrc.json` list the paths that have not moved yet. A PR that moves a package deletes its entries there. Never add one. `packageDirections` is therefore not enforced yet in `apps/game-app/src/@generic` and `web-tests`.
 
 - Every source file is `src/<module>/<kind>/<name>.<kind>.ts(x)`, at exactly that depth. A module is one capability named by a singular noun. Modules never nest, and `@generic` holds what two or more modules share.
 - Kinds are the closed list in `settings.architecture.kinds`. `class` (a stateful engine or codec) and `technique` (one solving technique) are this repo's additions to the standard.
@@ -179,8 +180,8 @@ Use `.filter(isDefined)` only when the mapped array can actually contain nullish
 - Prefer `<Trans>` in JSX: `<Trans>Score</Trans>` instead of `{t\`Score\`}`.
 - Use `plural(...)` from Lingui macros for count-sensitive user-facing text instead of concatenating counts with fixed singular/plural labels.
 - Do not call `i18n.t()`. Use `t`, `<Trans>`, `msg`, or `plural` macros so extraction stays static.
-- After changing user-facing app text, run `bun run i18n:sync` from the root or `bun run --cwd packages/app i18n:sync` for the app only.
-- Before PRs, run `bun run i18n:check` to prove `messages.po` and generated `messages.ts` files under `packages/app/src/i18n/locales` are current.
+- After changing user-facing app text, run `bun run i18n:sync` from the root or `bun run --cwd apps/game-app i18n:sync` for the app only.
+- Before PRs, run `bun run i18n:check` to prove `messages.po` and generated `messages.ts` files under `apps/game-app/src/i18n/locales` are current.
 
 ## Effect
 
@@ -188,17 +189,17 @@ All effectful logic runs on Effect v4 (`effect`, pinned exactly). API names are 
 
 **Binding.** New logic with IO, state, concurrency, time, or failure is Effect. No `async`/`await`, `try`/`throw`, `new Promise`, `setTimeout` loops, or `useEffect` fetches with cancelled flags except at the runtime edges. Pure code (grid math, parsers, mappers, encoders) stays plain TypeScript with no tag. Existing Promise-based generator, solver, and encoder code is not rewritten.
 
-- **Packages.** `@suuudokuuu/progress` owns persisted schemas, SQL migrations, repositories, reactivity keys, tagged errors, and the domain services built on them. `packages/app` owns the platform SQL layers (native op-sqlite, web wa-sqlite), the app runtime, and the boot gate. Everything above the platform layer depends only on `SqlClient` and `Reactivity`.
+- **Packages.** `@suuudokuuu/progress` owns persisted schemas, SQL migrations, repositories, reactivity keys, tagged errors, and the domain services built on them. `apps/game-app` owns the platform SQL layers (native op-sqlite, web wa-sqlite), the app runtime, and the boot gate. Everything above the platform layer depends only on `SqlClient` and `Reactivity`.
 - **Services.** Every service and repository is `class X extends Context.Service<X>()('@suuudokuuu/<pkg>/X', { make: Effect.gen(function* () { const dependency = yield* Dependency; return { method }; }) }) { static readonly layer = Layer.effect(X, X.make).pipe(Layer.provide(Dependency.layer)); }`. No constructors and no `this`: dependencies resolve once at the top of `make`, helpers and state are `make` locals, and the returned object is the contract. Callers use only the tag (`yield* X`, `Effect.flatMap(X, service => ...)`, never `X.use`). Layers are static values, so each service is built once per runtime. Do not add a service interface file.
 - **Tracing.** Multi-step methods are `Effect.fn('X.method')(function* (...) {...})`. A method whose body is a single call is a plain arrow. Hot-loop helpers use `Effect.fnUntraced`. Never `console.*`.
 - **Errors.** Expected failures are `Schema.TaggedError` classes in the module `error/<name>.error.ts`, created only when a caller branches on them; everything else is a defect (`Effect.orDie`). Wrap foreign Promise, SDK, or native calls at that boundary only: with `Effect.tryPromise`/`Effect.try` and a `catch` that names the error when a caller handles it, otherwise with `Effect.promise`/`Effect.sync`. Recover only at edges (React, boot) with `Effect.catchTag`/`catchTags`/`catch`. Log failures once, at the edge, not inside services.
 - **Schema.** Validate new unknown external input (deep links, persisted JSON, share payloads) with Effect `Schema` at the boundary (`Schema.decodeUnknownEffect`, `Schema.fromJsonString` for JSON columns), then pass typed values inward. Persisted row models are `Model.Class` or `Schema.Struct` in progress. Service signatures encode invariants: narrow the parameter type instead of accepting a wide input and silently dropping fields.
 - **SQL.** Repositories are services over `SqlClient` and return Effects. Schema changes are a new migration added to the migration record in `packages/progress`, never an edit of a shipped migration. Atomic work uses `sql.withTransaction`, never a transaction argument threaded through signatures.
 - **Reactivity.** Reads are atoms built from the app atom runtime with `withReactivity([keys])`, read in components with `useAtomValue` (a refreshing atom keeps its previous value, so no extra hook is needed). Every repository write ends with `sql.afterCommit(reactivity.invalidate([keys]))` (exceptions: `packages/progress/AGENTS.md`) using the key constants exported from progress, so readers refresh after the outermost commit and never after a rollback. High-frequency data such as the run clock has its own key so a tick re-renders only its readers.
-- **Runtime.** One app `ManagedRuntime` and one atom runtime share a memo map (`packages/app/src/@generic/runtime/app.runtime.ts`). Components run commands with `appRuntime.runPromise`; an effect started from `useEffect` uses `runFork` and interrupts the fiber in cleanup. No `Effect.runPromise`/`runSync` inside services.
+- **Runtime.** One app `ManagedRuntime` and one atom runtime share a memo map (`apps/game-app/src/@generic/runtime/app.runtime.ts`). Components run commands with `appRuntime.runPromise`; an effect started from `useEffect` uses `runFork` and interrupts the fiber in cleanup. No `Effect.runPromise`/`runSync` inside services.
 - **Concurrency and time.** `Schedule`, `Effect.retry`/`repeat`, `Effect.timeout`, `Effect.sleep`, `Semaphore`, `FiberMap`, `Effect.acquireRelease`. Never `Promise.race`, generation counters, promise-chain mutexes, or boolean cancel flags.
 - **Imports by subpath.** `import * as Effect from 'effect/Effect'`, never the `effect` barrel. Metro does not tree-shake, and the barrel adds megabytes to the bundle.
-- **Diagnostics.** Effect diagnostics come from the Effect compiler: `tsconfig.effect-rules.json`, extended by the root `tsconfig.json`, holds every rule severity, the per-path overrides and plugin options such as `allowedUnstableApis`. Next.js needs its own `plugins` list, which replaces the inherited one, so the landing app adds the rules back in `packages/landing/tsconfig.effect.json`. `bun run lint` must report no errors.
+- **Diagnostics.** Effect diagnostics come from the Effect compiler: `tsconfig.effect-rules.json`, extended by the root `tsconfig.json`, holds every rule severity, the per-path overrides and plugin options such as `allowedUnstableApis`. Next.js needs its own `plugins` list, which replaces the inherited one, so the landing app adds the rules back in `apps/landing-app/tsconfig.effect.json`. `bun run lint` must report no errors.
 - **Tests.** `bun test` with `@effect/vitest`: every test is `it.effect('...', () => Effect.gen(function* () {...}))`, with `it.layer` for shared layers and `makeTestSqlLayer()` from `packages/test-kit` for an in-memory database. No `async` test bodies, no `runPromise` or `try`/`catch` in tests; assert failures with `Effect.flip`/`Effect.exit`. Time-dependent tests use `TestClock`.
 
 ```ts
@@ -229,7 +230,7 @@ export class RunService extends Context.Service<RunService>()('@suuudokuuu/progr
 ## Testing
 
 - Tests run on `bun test`: `bun run test` from the root, or `bunx --no-install turbo run test --filter=@suuudokuuu/<package>` for one package. Effect tests use `it.effect` from `@effect/vitest`, everything else imports from `bun:test`, and `assert` comes from `chai`. Module mocking and `.only` are lint errors. `test:coverage` also holds each package to its line and function totals; Bun reports no branch coverage. They live in `packages/<package>/test/**/*.test.ts`, not colocated `.spec.ts` files. Cross-package scenarios live in `tests/*`; shared harness code lives in `packages/test-kit`, not in a scenario suite.
-- `packages/app` and `packages/landing` host no unit tests. Pure logic that needs tests belongs in a domain package (`progress`, `generator`, ...); UI behavior is covered by the e2e suite and Playwright.
+- `apps/game-app` and `apps/landing-app` host no unit tests. Pure logic that needs tests belongs in a domain package (`progress`, `generator`, ...); UI behavior is covered by the e2e suite and Playwright.
 - Mobile E2E coverage (iOS and Android CI) lives under `e2e`, one test per user scenario.
 - Web E2E coverage lives under `tests/web-tests` (Playwright against the Expo web export).
 - Add or update tests when changing puzzle generation, solving, serialization, scoring, SQL migrations, repositories, or externally visible behavior.
@@ -281,7 +282,7 @@ Use Conventional Commits for commit messages and PR titles:
 type(scope): short description
 ```
 
-Scopes are `app`, `ui`, `theme`, `progress`, `test-kit`, `landing`, `generator`, `solver-core`, `solver-dlx`, `solver-bitmask`, `techniques`, `rating`, `puzzle-forge`, `encoder`, `hell-corpus`, `grid-vision`, `field-core`, `field-dom`, and `mcp`. Omit the scope for repo-wide docs, tooling, skills, or workspace configuration.
+Scopes are `game-app`, `ui`, `theme`, `progress`, `test-kit`, `landing-app`, `generator`, `solver-core`, `solver-dlx`, `solver-bitmask`, `techniques`, `rating`, `puzzle-forge`, `encoder`, `hell-corpus`, `grid-vision`, `field-core`, `field-dom`, and `mcp-app`. Omit the scope for repo-wide docs, tooling, skills, or workspace configuration.
 
 Use these types: `feat`, `fix`, `refactor`, `chore`, `docs`, `ci`, `test`, `i18n`, `perf`, and `build`.
 
@@ -309,14 +310,14 @@ The same workflow checks the PR title and every commit in the range against Conv
 
 Merging to `main` ships nothing. Only the owner releases; agents never start a release, a deploy, an OTA, a store build or a store submission unasked.
 
-1. `gh workflow run release.yml` opens or updates the `chore: release v<version>` PR. release-please takes the version and `CHANGELOG.md` from the Conventional Commits since the last tag and writes one version to the root and every `packages/*/package.json`, the two plugin manifests in `packages/mcp/store` and `.release-please-manifest.json`. Never edit those by hand.
+1. `gh workflow run release.yml` opens or updates the `chore: release v<version>` PR. release-please takes the version and `CHANGELOG.md` from the Conventional Commits since the last tag and writes one version to the root and every `apps/*/package.json` and `packages/*/package.json`, the two plugin manifests in `apps/mcp-app/store` and `.release-please-manifest.json`. Never edit those by hand.
    Run it again before merging if `main` moved, or the new commits ship under the old version without a changelog entry. Check that the PR changes only versions and the changelog.
 2. Merging that PR creates the tag and the GitHub release. The code quality checks and web E2E run on that commit. When they pass, the release is marked as latest and `deploy-production.yml` deploys the website from its tag. When they fail, nothing deploys, and store builds and production OTAs refuse that tag.
    The nightly run of `deploy-production.yml` always deploys the release marked as latest, so it never ships unreleased or unchecked code.
 3. Store build: `gh workflow run native-publish.yml --ref v<version>`, once the release is marked as latest. It uploads iOS to TestFlight and Android to the Play internal track, and records the runtime version of each build on the release. Nothing reaches users yet. Test both builds.
 4. Stores: a separate step that needs its own yes from the owner. `gh workflow run store-release.yml --ref v<version>` only prints the plan. Adding `-f dry_run=false` submits the iOS build for App Review, which publishes it by itself once approved, and promotes the Play internal release to production.
 
-Before step 1, commit store release notes in every language that cover everything since the last store build (`packages/app/fastlane/README.md`); the script only looks back to the last tag, so add older changes by hand. Check that the version will be higher than the one live on the App Store.
+Before step 1, commit store release notes in every language that cover everything since the last store build (`apps/game-app/fastlane/README.md`); the script only looks back to the last tag, so add older changes by hand. Check that the version will be higher than the one live on the App Store.
 
 - If a job after `Release PR and tag` fails for a reason outside the code, use "Re-run failed jobs". A fresh run finds no pending release and skips the deploy. If the code is wrong, fix it on `main` and release a new version.
 - If `Release PR and tag` failed after it created the tag, re-run it once. It fails again, but clears the `autorelease: pending` label that blocks the next release PR. That version stays undeployed; release a new one.
@@ -354,8 +355,8 @@ Algorithm-heavy techniques/generator exceptions require a short, human-readable 
 ## Important Notes
 
 - Use `bun`, never `npm`, `pnpm` or `yarn`; only the standalone `e2e` project installs with `npm`.
-- The TypeScript `lib` is `ES2022` plus the `ES2024.Object`/`Collection`/`Promise`/`String` and `ESNext.Collection`/`Iterator`/`Promise` entries, plus `types/hermes-runtime.d.ts`, which declares only the newer built-ins the shipped Hermes engine implements. Node runs the tests, so a newer API compiles and passes tests yet throws on device; never raise `lib` or add a declaration without checking the Hermes version in `packages/app` supports it.
-- The root config has no `DOM` lib and no `node` types, so domain packages cannot reach browser or Node globals; only `app`, `ui`, `field-dom`, `landing` and `web-tests` add `DOM`, and only Node-run code (tests, scripts, `test-kit`, `vercel-functions`) adds `node`. Hermes has no `Intl.Segmenter`, `ListFormat`, `RelativeTimeFormat`, `DisplayNames`, `Locale` or `PluralRules` (the app polyfills `PluralRules` for Lingui), no global `crypto`, `SharedArrayBuffer` or `Atomics` (lint forbids them), and its `localeCompare` collates per platform, so sort machine keys by code unit.
+- The TypeScript `lib` is `ES2022` plus the `ES2024.Object`/`Collection`/`Promise`/`String` and `ESNext.Collection`/`Iterator`/`Promise` entries, plus `types/hermes-runtime.d.ts`, which declares only the newer built-ins the shipped Hermes engine implements. Node runs the tests, so a newer API compiles and passes tests yet throws on device; never raise `lib` or add a declaration without checking the Hermes version in `apps/game-app` supports it.
+- The root config has no `DOM` lib and no `node` types, so domain packages cannot reach browser or Node globals; only `game-app`, `ui`, `field-dom`, `landing-app` and `web-tests` add `DOM`, and only Node-run code (tests, scripts, `test-kit`, `vercel-functions`) adds `node`. Hermes has no `Intl.Segmenter`, `ListFormat`, `RelativeTimeFormat`, `DisplayNames`, `Locale` or `PluralRules` (the app polyfills `PluralRules` for Lingui), no global `crypto`, `SharedArrayBuffer` or `Atomics` (lint forbids them), and its `localeCompare` collates per platform, so sort machine keys by code unit.
 - Do not modify `.jscpd.json`; fix duplication in source or restructure narrowly.
 - Do not edit generated Lingui `messages.ts` by hand.
 - Prefer existing package patterns over importing Budgie rules that only made sense for finance, AI services, bank sync, or Next.js landing pages.

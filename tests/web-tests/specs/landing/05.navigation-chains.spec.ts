@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { SITE_ORIGIN } from '@suuudokuuu/landing/src/seo/constants/site.constant';
+import { SITE_ORIGIN } from '@suuudokuuu/landing-app/src/seo/constants/site.constant';
 
 import { fetchPageHtml } from '../../src/utils/fetch-page-html.util';
 import { readJsonLdSchema } from '../../src/utils/json-ld.util';

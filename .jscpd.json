@@ -17,7 +17,7 @@
         "**/node_modules/**",
         "**/ios/**",
         "**/android/**",
-        "**/landing/**",
+        "**/landing-app/**",
         "**/.worktrees/**",
         "**/.claude/**",
         "**/.agents/**",

@@ -32,8 +32,9 @@ on:
         # package in by default - an over-wide filter costs one run, a missed
         # path ships an untested app. Docs, reports and agent files never run it.
         paths:
+            - 'apps/**'
             - 'packages/**'
-            - '!packages/landing/**'
+            - '!apps/landing-app/**'
             - '!packages/field-dom/**'
             - 'tests/app-tests/**'
             - 'e2e/**'
@@ -98,10 +99,10 @@ jobs:
                 patches/**
                 e2e/**
             target-packages: |
-                @suuudokuuu/app
+                @suuudokuuu/game-app
                 @suuudokuuu/app-tests
             targets: >-
-                [{"name":"e2e","appDir":"packages/app","workspace":"suuudokuuuE2E.xcworkspace","scheme":"suuudokuuuE2E","appId":"com.vitalyiegorov.suuudokuuu.e2e","prebuildCommand":"npx expo prebuild -p ios --clean --no-install"}]
+                [{"name":"e2e","appDir":"apps/game-app","workspace":"suuudokuuuE2E.xcworkspace","scheme":"suuudokuuuE2E","appId":"com.vitalyiegorov.suuudokuuu.e2e","prebuildCommand":"npx expo prebuild -p ios --clean --no-install"}]
             xcode-version: '26.4.1'
             xcode-build: '17E202'
             build-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
@@ -163,10 +164,10 @@ jobs:
                 patches/**
                 e2e/**
             target-packages: |
-                @suuudokuuu/app
+                @suuudokuuu/game-app
                 @suuudokuuu/app-tests
             targets: >-
-                [{"name":"e2e","appDir":"packages/app","appId":"com.vitaliiyehorov.suuudokuuu.e2e","prebuildCommand":"npx expo prebuild -p android --clean --no-install"}]
+                [{"name":"e2e","appDir":"apps/game-app","appId":"com.vitaliiyehorov.suuudokuuu.e2e","prebuildCommand":"npx expo prebuild -p android --clean --no-install"}]
             # The APK builds on Linux, and 8 GiB is what keeps D8 from being OOM-killed.
             build-runner-labels: '["self-hosted","trf-linux-amd64-4x8"]'
             gradle-task: ':app:assembleRelease'

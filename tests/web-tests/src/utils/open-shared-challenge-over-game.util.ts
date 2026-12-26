@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { ChallengeAcceptScreenSelectors, GameScreenSelectors } from '@suuudokuuu/app/src/selectors';
+import { ChallengeAcceptScreenSelectors, GameScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
 import { pushStackRoute } from './push-stack-route.util';
 

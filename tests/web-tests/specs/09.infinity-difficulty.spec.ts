@@ -5,7 +5,7 @@ import {
     HomeScreenSelectors,
     PauseScreenSelectors,
     SharedScreenSelectors
-} from '@suuudokuuu/app/src/selectors';
+} from '@suuudokuuu/game-app/src/selectors';
 
 import { infinitySharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant';
 import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util';

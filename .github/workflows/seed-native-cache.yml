@@ -28,13 +28,14 @@ on:
         # app.config.js, brand.config.js, fingerprint.config.js, package.json),
         # every workspace package the app can pull into its dependency set, the
         # lockfile, and the two workflows that define the key's address.
-        # packages/** is deliberately whole rather than an enumerated subset: an
+        # apps/** and packages/** are deliberately whole rather than an enumerated subset: an
         # over-wide filter costs one Linux plan job that finds the base already
         # published, while a missed path leaves a moved native key cold and
         # every pull request pays for a native build until someone notices.
-        # packages/app/ios and packages/app/android are generated and never
+        # apps/game-app/ios and apps/game-app/android are generated and never
         # committed, so there is nothing to filter on for them.
         paths:
+            - 'apps/**'
             - 'packages/**'
             - 'patches/**'
             - 'package.json'
@@ -69,9 +70,9 @@ jobs:
             ios-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
             android-runner-labels: '["self-hosted","trf-linux-amd64-4x8"]'
             ios-targets: >-
-                [{"name":"e2e","appDir":"packages/app","workspace":"suuudokuuuE2E.xcworkspace","scheme":"suuudokuuuE2E","prebuildCommand":"npx expo prebuild -p ios --clean --no-install"}]
+                [{"name":"e2e","appDir":"apps/game-app","workspace":"suuudokuuuE2E.xcworkspace","scheme":"suuudokuuuE2E","prebuildCommand":"npx expo prebuild -p ios --clean --no-install"}]
             android-targets: >-
-                [{"name":"e2e","appDir":"packages/app","prebuildCommand":"npx expo prebuild -p android --clean --no-install"}]
+                [{"name":"e2e","appDir":"apps/game-app","prebuildCommand":"npx expo prebuild -p android --clean --no-install"}]
             xcode-version: '26.4.1'
             xcode-build: '17E202'
             gradle-task: ':app:assembleRelease'

@@ -9,7 +9,7 @@ import {
     PauseScreenSelectors,
     UndoButtonSelectors,
     WinnerScreenSelectors
-} from '@suuudokuuu/app/src/selectors';
+} from '@suuudokuuu/game-app/src/selectors';
 
 import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util';
 import { launchHome } from '../src/utils/launch-home.util';

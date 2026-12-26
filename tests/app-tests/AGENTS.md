@@ -17,6 +17,6 @@ store screenshots. UI scenarios and the capture itself live in `e2e`.
 2. When a test needs a new selector, add it in the app next to the component or screen it targets.
 3. Keep selector names stable and descriptive, such as `GameScreenSelectors.Score`. Prefer selectors that uniquely and stably identify an element over positional `index:` matches — a selection/highlight-dependent id (the board cells expose a stable `CellSelectors.Cell.<y>-<x>`, value buttons `AvailableValueItemSelectors.Button.<value>`) makes index-based selection diverge across platforms.
 4. Do not assert unrounded internal values when the UI renders rounded text.
-5. Export new selector files from `packages/app/src/selectors.ts` so test authors have one discoverable selector surface.
+5. Export new selector files from `apps/game-app/src/selectors.ts` so test authors have one discoverable selector surface.
 6. Use selectors for app-owned pressable controls and screen roots. Text assertions are acceptable for user-visible copy that is itself the behavior under test.
 7. Native sheets and OS surfaces may not expose React wrapper ids. Prefer the strongest visible app-owned selector inside the sheet. If an Expo native sheet is visible in screenshots but absent from the accessibility tree, test the stable app-owned trigger and dismissal path instead of asserting unreachable sheet internals.

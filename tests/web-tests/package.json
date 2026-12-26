@@ -9,10 +9,10 @@
     "devDependencies": {
         "@playwright/test": "1.66.1",
         "@rnw-community/shared": "2.29.0",
-        "@suuudokuuu/app": "workspace:*",
+        "@suuudokuuu/game-app": "workspace:*",
         "@suuudokuuu/generator": "workspace:*",
-        "@suuudokuuu/landing": "workspace:*",
-        "@suuudokuuu/mcp": "workspace:*",
+        "@suuudokuuu/landing-app": "workspace:*",
+        "@suuudokuuu/mcp-app": "workspace:*",
         "@suuudokuuu/puzzle-forge": "workspace:*",
         "effect": "4.2.1",
         "serve": "14.2.8"

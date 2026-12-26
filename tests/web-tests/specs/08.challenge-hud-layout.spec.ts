@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ChallengeRaceHudSelectors, GameScreenSelectors } from '@suuudokuuu/app/src/selectors';
+import { ChallengeRaceHudSelectors, GameScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
 import { losingSharedChallengeEncodedConstant } from '../src/constants/shared-challenge-links.constant';
 import { acceptSharedChallenge } from '../src/utils/accept-shared-challenge.util';

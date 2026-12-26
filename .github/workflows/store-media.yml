@@ -32,7 +32,7 @@ jobs:
                 .github/workflows/store-media.yml
                 e2e/**
             targets: >-
-                [{"name":"e2e","appDir":"packages/app","workspace":"suuudokuuuE2E.xcworkspace","scheme":"suuudokuuuE2E","appId":"com.vitalyiegorov.suuudokuuu.e2e","prebuildCommand":"npx expo prebuild -p ios --clean --no-install"}]
+                [{"name":"e2e","appDir":"apps/game-app","workspace":"suuudokuuuE2E.xcworkspace","scheme":"suuudokuuuE2E","appId":"com.vitalyiegorov.suuudokuuu.e2e","prebuildCommand":"npx expo prebuild -p ios --clean --no-install"}]
             xcode-version: '26.4.1'
             xcode-build: '17E202'
             build-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'

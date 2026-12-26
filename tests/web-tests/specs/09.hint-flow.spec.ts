@@ -16,7 +16,7 @@ import {
     ReplayTechniqueSelectors,
     SharedScreenSelectors,
     WinnerScreenSelectors
-} from '@suuudokuuu/app/src/selectors';
+} from '@suuudokuuu/game-app/src/selectors';
 
 import {
     aicDetourHintSharedPuzzleEncodedConstant,

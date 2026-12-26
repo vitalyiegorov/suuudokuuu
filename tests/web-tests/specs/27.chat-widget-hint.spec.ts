@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { fetch as requestMcp } from '@suuudokuuu/mcp';
+import { fetch as requestMcp } from '@suuudokuuu/mcp-app';
 import * as Schema from 'effect/Schema';
 
 const puzzle = '.4..19.......4.....9758....3..1...4......62.3..42..95...3...5.4.......182.....37.';
