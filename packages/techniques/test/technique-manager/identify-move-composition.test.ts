@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 
-import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
+
+import { isDefined } from '@rnw-community/shared';
 
 import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
 import { TechniqueManager } from '../../src/technique-manager/class/technique-manager.class';
@@ -119,7 +121,7 @@ describe('TechniqueManager.identifyMove composed pass', () => {
         expect.assertions(1);
 
         const sudoku = Sudoku.fromString(board, defaultSudokuConfig);
-        const cell = { ...sudoku.Field[y][x], value };
+        const cell = { ...getFieldCell(sudoku.Field, { x, y }), value };
         const result = new TechniqueManager(sudoku).identifyMove(cell);
 
         expect(result).toEqual({ technique: fullTechnique, value });
@@ -131,7 +133,7 @@ describe('TechniqueManager.identifyMove composed pass', () => {
             expect.assertions(1);
 
             const sudoku = Sudoku.fromString(board, defaultSudokuConfig);
-            const cell = { ...sudoku.Field[y][x], value };
+            const cell = { ...getFieldCell(sudoku.Field, { x, y }), value };
             const result = new TechniqueManager(sudoku).identifyMove(cell);
 
             expect(result).toEqual({ technique: fullTechnique, value });
@@ -144,7 +146,7 @@ describe('TechniqueManager.identifyMove composed pass', () => {
             expect.assertions(1);
 
             const sudoku = Sudoku.fromString(board, defaultSudokuConfig);
-            const cell = { ...sudoku.Field[y][x], value };
+            const cell = { ...getFieldCell(sudoku.Field, { x, y }), value };
             const result = new TechniqueManager(sudoku).identifyMove(cell, interactiveTechniqueOrder);
 
             expect(result).toEqual({ technique: interactiveTechnique, value });
@@ -161,14 +163,14 @@ describe('TechniqueManager.identifyMove composed pass', () => {
         const guessedMoves: string[] = [];
 
         for (const step of placementSteps) {
-            const cell = { ...replaySudoku.Field[step.cell.y][step.cell.x], value: step.value };
+            const cell = { ...getFieldCell(replaySudoku.Field, step.cell), value: step.value };
             const classification = new TechniqueManager(replaySudoku).identifyMove(cell);
 
             if (classification.technique === SolutionTechniqueEnum.Guess) {
                 guessedMoves.push(`r${cell.y + 1}c${cell.x + 1}=${cell.value}`);
             }
 
-            replaySudoku.Field[step.cell.y][step.cell.x] = cell;
+            getFieldCell(replaySudoku.Field, step.cell).value = step.value;
         }
 
         expect(solveResult.outcome).toBe('solved');
@@ -180,11 +182,17 @@ describe('TechniqueManager.identifyMove composed pass', () => {
         () => {
             expect.assertions(1);
 
-            const [{ board, x, y, value }] = composedMoveFixtures.filter(
+            const composedFixture = composedMoveFixtures.find(
                 fixture => fixture.fullTechnique === SolutionTechniqueEnum.NishioForcingChain
             );
+
+            if (!isDefined(composedFixture)) {
+                throw new RangeError('No Nishio forcing chain fixture');
+            }
+
+            const { board, x, y, value } = composedFixture;
             const sudoku = Sudoku.fromString(board, defaultSudokuConfig);
-            const cell = { ...sudoku.Field[y][x], value };
+            const cell = { ...getFieldCell(sudoku.Field, { x, y }), value };
             const startedAt = Date.now();
 
             new TechniqueManager(sudoku).identifyMove(cell);

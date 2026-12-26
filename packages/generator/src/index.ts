@@ -11,3 +11,4 @@ export { emptyScoredCells } from './sudoku/constant/empty-scored-cells.constant'
 export { isEmptyScoredCells } from './sudoku/util/is-empty-scored-cells.util';
 export { cloneField } from './sudoku/util/clone-field.util';
 export { getCellKey } from './sudoku/util/get-cell-key.util';
+export { getFieldCell } from './sudoku/util/get-field-cell.util';

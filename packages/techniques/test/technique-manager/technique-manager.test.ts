@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 
 import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
 import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
@@ -60,7 +60,11 @@ describe('TechniqueManager', () => {
         const manager = new TechniqueManager(sudoku);
 
         expect(manager.findNextStep()).toEqual<unknown>(
-            expect.objectContaining({ technique: SolutionTechniqueEnum.FullHouse, cell: sudoku.Field[0][8], value: 9 })
+            expect.objectContaining({
+                technique: SolutionTechniqueEnum.FullHouse,
+                cell: getFieldCell(sudoku.Field, { x: 8, y: 0 }),
+                value: 9
+            })
         );
     });
 
@@ -80,7 +84,7 @@ describe('TechniqueManager', () => {
             '.........'
         );
         const manager = new TechniqueManager(sudoku);
-        const result = manager.identifyMove({ ...sudoku.Field[0][8], value: 9 });
+        const result = manager.identifyMove({ ...getFieldCell(sudoku.Field, { x: 8, y: 0 }), value: 9 });
 
         expect(result).toEqual({ technique: SolutionTechniqueEnum.FullHouse, value: 9 });
     });
@@ -103,16 +107,22 @@ describe('TechniqueManager', () => {
         const manager = new TechniqueManager(sudoku);
 
         expect(manager.findNextStep()).toEqual<unknown>(
-            expect.objectContaining({ technique: SolutionTechniqueEnum.FullHouse, cell: sudoku.Field[0][8], value: 9 })
+            expect.objectContaining({
+                technique: SolutionTechniqueEnum.FullHouse,
+                cell: getFieldCell(sudoku.Field, { x: 8, y: 0 }),
+                value: 9
+            })
         );
-        expect(manager.identifyMove({ ...sudoku.Field[4][4], value: 9 }).technique).toBe(SolutionTechniqueEnum.NakedSingle);
+        expect(manager.identifyMove({ ...getFieldCell(sudoku.Field, { x: 4, y: 4 }), value: 9 }).technique).toBe(
+            SolutionTechniqueEnum.NakedSingle
+        );
     });
 
     it('should classify a placement enabled by an x-wing elimination', () => {
         expect.assertions(1);
 
         const sudoku = Sudoku.fromStrings(defaultSudokuConfig, ...xWingEnabledBoard);
-        const [[targetCell]] = sudoku.Field.slice(8);
+        const targetCell = getFieldCell(sudoku.Field, { x: 0, y: 8 });
         const result = new TechniqueManager(sudoku).identifyMove({ ...targetCell, value: 2 });
 
         expect(result).toEqual({ technique: SolutionTechniqueEnum.XWing, value: 2 });
@@ -122,7 +132,7 @@ describe('TechniqueManager', () => {
         expect.assertions(2);
 
         const sudoku = Sudoku.fromStrings(defaultSudokuConfig, ...xWingEnabledBoard);
-        const [[targetCell]] = sudoku.Field;
+        const targetCell = getFieldCell(sudoku.Field, { x: 0, y: 0 });
         const result = new TechniqueManager(sudoku).identifyMove({ ...targetCell, value: 3 });
 
         expect(result.technique).not.toBe(SolutionTechniqueEnum.XWing);
@@ -133,7 +143,7 @@ describe('TechniqueManager', () => {
         expect.assertions(1);
 
         const sudoku = Sudoku.fromStrings(defaultSudokuConfig, ...boxLineEnabledBoard);
-        const [targetCell] = sudoku.Field[6].slice(5);
+        const targetCell = getFieldCell(sudoku.Field, { x: 5, y: 6 });
         const result = new TechniqueManager(sudoku).identifyMove({ ...targetCell, value: 3 });
 
         expect(result).toEqual({ technique: SolutionTechniqueEnum.BoxLineReduction, value: 3 });
@@ -201,7 +211,7 @@ describe('TechniqueManager', () => {
 
         const sudoku = Sudoku.fromString(forcingChainBoard, defaultSudokuConfig);
         const manager = new TechniqueManager(sudoku);
-        const move = { ...sudoku.Field[0][2], value: 3 };
+        const move = { ...getFieldCell(sudoku.Field, { x: 2, y: 0 }), value: 3 };
 
         expect(manager.identifyMove(move)).toEqual({ technique: SolutionTechniqueEnum.NishioForcingChain, value: 3 });
         expect(manager.identifyMove(move, interactiveTechniqueOrder)).toEqual({ technique: SolutionTechniqueEnum.Guess, value: 3 });
@@ -223,7 +233,7 @@ describe('TechniqueManager', () => {
             '.........'
         );
         const manager = new TechniqueManager(sudoku);
-        const [[cell]] = sudoku.Field;
+        const cell = getFieldCell(sudoku.Field, { x: 0, y: 0 });
         const result = manager.identifyMove({ ...cell, value: sudoku.getCorrectValue(cell) });
 
         expect(result).toEqual({ technique: SolutionTechniqueEnum.Guess, value: sudoku.getCorrectValue(cell) });
@@ -244,7 +254,7 @@ describe('TechniqueManager', () => {
             '.........',
             '.........'
         );
-        const [[cell]] = sudoku.Field;
+        const cell = getFieldCell(sudoku.Field, { x: 0, y: 0 });
         const suppliedValue = sudoku.getCorrectValue(cell) === 1 ? 2 : 1;
         const result = new TechniqueManager(sudoku).identifyMove({ ...cell, value: suppliedValue });
 
@@ -266,7 +276,7 @@ describe('TechniqueManager', () => {
             '.........',
             '.........'
         );
-        const [targetCell] = sudoku.Field[0].slice(-1);
+        const targetCell = getFieldCell(sudoku.Field, { x: 8, y: 0 });
         let findCalls = 0;
         let receivedTarget: TechniqueSearchTargetInterface | undefined;
         const strategy: TechniqueStrategyInterface = {
@@ -300,7 +310,7 @@ describe('TechniqueManager', () => {
         expect.assertions(2);
 
         const sudoku = Sudoku.fromStrings(defaultSudokuConfig, ...boxLineEnabledBoard);
-        const [targetCell] = sudoku.Field[6].slice(5);
+        const targetCell = getFieldCell(sudoku.Field, { x: 5, y: 6 });
         const receivedTargets: (TechniqueSearchTargetInterface | undefined)[] = [];
         const strategy: TechniqueStrategyInterface = {
             technique: SolutionTechniqueEnum.BoxLineReduction,
@@ -322,7 +332,7 @@ describe('TechniqueManager', () => {
         expect.assertions(1);
 
         const sudoku = Sudoku.fromString('.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize), defaultSudokuConfig);
-        const [[targetCell]] = sudoku.Field;
+        const targetCell = getFieldCell(sudoku.Field, { x: 0, y: 0 });
         const strategy: TechniqueStrategyInterface = {
             technique: SolutionTechniqueEnum.XWing,
             find: () => [
@@ -346,7 +356,7 @@ describe('TechniqueManager', () => {
         expect.assertions(1);
 
         const sudoku = Sudoku.fromString('.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize), defaultSudokuConfig);
-        const [[targetCell]] = sudoku.Field;
+        const targetCell = getFieldCell(sudoku.Field, { x: 0, y: 0 });
         const eliminations = sudoku
             .getCellCandidates(targetCell)
             .filter(value => value !== 1)
@@ -385,8 +395,8 @@ describe('TechniqueManager', () => {
             '.........',
             '.........'
         );
-        const [targetCell] = sudoku.Field[0].slice(-1);
-        const [[otherCell]] = sudoku.Field.slice(1);
+        const targetCell = getFieldCell(sudoku.Field, { x: 8, y: 0 });
+        const otherCell = getFieldCell(sudoku.Field, { x: 0, y: 1 });
         const strategy: TechniqueStrategyInterface = {
             technique: SolutionTechniqueEnum.XWing,
             find: () => [
@@ -422,7 +432,7 @@ describe('TechniqueManager', () => {
             '.........',
             '.........'
         );
-        const [victimCell] = sudoku.Field[0].slice(-1);
+        const victimCell = getFieldCell(sudoku.Field, { x: 8, y: 0 });
         const strategy: TechniqueStrategyInterface = {
             technique: SolutionTechniqueEnum.XWing,
             find: context =>
@@ -440,7 +450,7 @@ describe('TechniqueManager', () => {
                     : []
         };
 
-        const result = new TechniqueManager(sudoku, [strategy]).identifyMove({ ...sudoku.Field[4][4], value: 1 });
+        const result = new TechniqueManager(sudoku, [strategy]).identifyMove({ ...getFieldCell(sudoku.Field, { x: 4, y: 4 }), value: 1 });
 
         expect(result).toEqual({ technique: SolutionTechniqueEnum.Guess, value: 1 });
     });
@@ -463,7 +473,7 @@ describe('TechniqueManager', () => {
         const manager = new TechniqueManager(sudoku, [createEmptyStrategy()]);
         const result = manager.findNextStep();
 
-        const [[cell]] = sudoku.Field;
+        const cell = getFieldCell(sudoku.Field, { x: 0, y: 0 });
 
         expect(result).toEqual({
             technique: SolutionTechniqueEnum.Guess,

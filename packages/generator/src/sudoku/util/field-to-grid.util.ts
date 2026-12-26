@@ -5,11 +5,8 @@ import type { FieldInterface } from '../interface/field.interface';
 export const fieldToGrid = (field: FieldInterface, blankCellValue = GRID_BLANK_VALUE): Uint8Array => {
     const grid = new Uint8Array(GRID_CELL_COUNT);
 
-    for (let y = 0; y < GRID_SIZE; y += 1) {
-        for (let x = 0; x < GRID_SIZE; x += 1) {
-            const { value } = field[y][x];
-            grid[y * GRID_SIZE + x] = value === blankCellValue ? GRID_BLANK_VALUE : value;
-        }
+    for (const { x, y, value } of field.flat()) {
+        grid[y * GRID_SIZE + x] = value === blankCellValue ? GRID_BLANK_VALUE : value;
     }
 
     return grid;

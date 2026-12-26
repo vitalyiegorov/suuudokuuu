@@ -1,11 +1,13 @@
 import { isDefined } from '@rnw-community/shared';
 
 import { ForcingOutcomeKindEnum } from '../../@generic/enum/forcing-outcome-kind.enum';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
 import { getMaskValues } from '../../@generic/util/get-mask-values.util';
 import { getPositionBit } from '../../@generic/util/get-position-bit.util';
 import { getValueBit } from '../../@generic/util/get-value-bit.util';
 import { hasMaskPosition } from '../../@generic/util/has-mask-position.util';
 import { hasMaskValue } from '../../@generic/util/has-mask-value.util';
+import { hasSingleBit } from '../../@generic/util/has-single-bit.util';
 import { HYPOTHESIS_REASON } from '../constant/hypothesis-reason.constant';
 import { getPropagationKey } from '../util/get-propagation-key.util';
 
@@ -46,13 +48,11 @@ export class HypothesisPropagator {
             unitIndexes.reduce((mask, unitIndex) => mask + getPositionBit(unitIndex), 0)
         );
         this.initialUnitPlacedMasks = board.unitCellIndexes.map(cellIndexes =>
-            cellIndexes.reduce(
-                (mask, cellIndex) =>
-                    board.cellValues[cellIndex] === 0 || hasMaskValue(mask, board.cellValues[cellIndex])
-                        ? mask
-                        : mask + getValueBit(board.cellValues[cellIndex]),
-                0
-            )
+            cellIndexes.reduce((mask, cellIndex) => {
+                const value = board.cellValues[cellIndex] ?? 0;
+
+                return value === 0 || hasMaskValue(mask, value) ? mask : mask + getValueBit(value);
+            }, 0)
         );
         this.masks = board.candidateMasks;
         this.unitPlacedMasks = [...this.initialUnitPlacedMasks];
@@ -121,7 +121,11 @@ export class HypothesisPropagator {
         let pendingIndex = 0;
 
         while (pendingIndex < this.pendingCellIndexes.length && !isDefined(this.contradiction)) {
-            this.assign(this.pendingCellIndexes[pendingIndex], this.pendingValues[pendingIndex], this.pendingReasons[pendingIndex]);
+            this.assign(
+                this.pendingCellIndexes[pendingIndex] ?? 0,
+                this.pendingValues[pendingIndex] ?? 0,
+                this.pendingReasons[pendingIndex] ?? HYPOTHESIS_REASON.ASSUMPTION
+            );
             pendingIndex += 1;
         }
 
@@ -137,8 +141,9 @@ export class HypothesisPropagator {
             return;
         }
 
-        if (!hasMaskValue(this.masks[cellIndex], value)) {
-            this.contradiction = { kind: ForcingOutcomeKindEnum.ASSIGNMENT_CONFLICT, cell: this.board.cells[cellIndex], value };
+        if (!hasMaskValue(this.masks[cellIndex] ?? 0, value)) {
+            const cell = getIndexedCell(this.board.cells, cellIndex);
+            this.contradiction = { kind: ForcingOutcomeKindEnum.ASSIGNMENT_CONFLICT, cell, value };
             this.contradictionEliminations = this.getPathTracer().getConflictEliminations(cellIndex, value, reason);
 
             return;
@@ -146,7 +151,7 @@ export class HypothesisPropagator {
 
         this.recordPlacement(cellIndex, value, reason);
 
-        for (const peerIndex of this.board.peerIndexes[cellIndex]) {
+        for (const peerIndex of this.board.peerIndexes[cellIndex] ?? []) {
             if (!this.removePeerCandidate(peerIndex, value)) {
                 return;
             }
@@ -159,33 +164,33 @@ export class HypothesisPropagator {
         this.placementOrders[cellIndex] = this.placedCellIndexes.length;
         this.placementReasons.push(reason);
         this.masks[cellIndex] = 0;
-        this.changedUnitsMask |= this.unitsMaskByCellIndex[cellIndex];
+        this.changedUnitsMask |= this.unitsMaskByCellIndex[cellIndex] ?? 0;
 
-        for (const unitIndex of this.board.cellUnitIndexes[cellIndex]) {
-            this.unitPlacedMasks[unitIndex] |= getValueBit(value);
+        for (const unitIndex of this.board.cellUnitIndexes[cellIndex] ?? []) {
+            this.unitPlacedMasks[unitIndex] = (this.unitPlacedMasks[unitIndex] ?? 0) | getValueBit(value);
         }
     }
 
     private removePeerCandidate(peerIndex: number, value: number): boolean {
-        if (!hasMaskValue(this.masks[peerIndex], value)) {
+        if (!hasMaskValue(this.masks[peerIndex] ?? 0, value)) {
             return true;
         }
 
-        this.masks[peerIndex] -= getValueBit(value);
-        this.changedUnitsMask |= this.unitsMaskByCellIndex[peerIndex];
+        const remainingMask = (this.masks[peerIndex] ?? 0) - getValueBit(value);
 
-        if (this.masks[peerIndex] === 0) {
-            this.contradiction = { kind: ForcingOutcomeKindEnum.EMPTY_CELL, cell: this.board.cells[peerIndex] };
+        this.masks[peerIndex] = remainingMask;
+        this.changedUnitsMask |= this.unitsMaskByCellIndex[peerIndex] ?? 0;
+
+        if (remainingMask === 0) {
+            this.contradiction = { kind: ForcingOutcomeKindEnum.EMPTY_CELL, cell: getIndexedCell(this.board.cells, peerIndex) };
             this.contradictionEliminations = this.getPathTracer().getEmptyCellEliminations(peerIndex);
 
             return false;
         }
 
-        const singleValue = INTEGER_BIT_WIDTH - Math.clz32(this.masks[peerIndex]);
-
-        if (this.masks[peerIndex] === getValueBit(singleValue)) {
+        if (hasSingleBit(remainingMask)) {
             this.pendingCellIndexes.push(peerIndex);
-            this.pendingValues.push(singleValue);
+            this.pendingValues.push(INTEGER_BIT_WIDTH - Math.clz32(remainingMask));
             this.pendingReasons.push(HYPOTHESIS_REASON.NAKED_SINGLE);
         }
 
@@ -202,7 +207,7 @@ export class HypothesisPropagator {
         for (let unitIndex = 0; unitIndex < unitCellIndexes.length; unitIndex += 1) {
             if (hasMaskPosition(changedUnitsMask, unitIndex) && this.scanUnit(unitIndex)) {
                 if (this.missingValuesMask !== 0) {
-                    this.setNoPositionContradiction(unitIndex, getMaskValues(this.missingValuesMask, this.board.valueCount)[0]);
+                    this.setNoPositionContradiction(unitIndex, getMaskValues(this.missingValuesMask, this.board.valueCount)[0] ?? 0);
 
                     return false;
                 }
@@ -217,12 +222,12 @@ export class HypothesisPropagator {
 
     private scanUnit(unitIndex: number): boolean {
         const { masks } = this;
-        const placedMask = this.unitPlacedMasks[unitIndex];
+        const placedMask = this.unitPlacedMasks[unitIndex] ?? 0;
         let repeatedMask = 0;
         let admittedMask = 0;
 
-        for (const cellIndex of this.board.unitCellIndexes[unitIndex]) {
-            const mask = masks[cellIndex];
+        for (const cellIndex of this.board.unitCellIndexes[unitIndex] ?? []) {
+            const mask = masks[cellIndex] ?? 0;
 
             repeatedMask |= admittedMask & mask;
             admittedMask |= mask;
@@ -235,10 +240,10 @@ export class HypothesisPropagator {
     }
 
     private queueUnitHiddenSingles(unitIndex: number): void {
+        const cellIndexes = this.board.unitCellIndexes[unitIndex] ?? [];
+
         for (const value of getMaskValues(this.hiddenSinglesMask, this.board.valueCount)) {
-            this.pendingCellIndexes.push(
-                ...this.board.unitCellIndexes[unitIndex].filter(cellIndex => hasMaskValue(this.masks[cellIndex], value))
-            );
+            this.pendingCellIndexes.push(...cellIndexes.filter(cellIndex => hasMaskValue(this.masks[cellIndex] ?? 0, value)));
             this.pendingValues.push(value);
             this.pendingReasons.push(unitIndex);
         }
@@ -247,20 +252,22 @@ export class HypothesisPropagator {
     private setNoPositionContradiction(unitIndex: number, value: number): void {
         this.contradiction = {
             kind: ForcingOutcomeKindEnum.NO_POSITION,
-            unitCells: this.board.unitCellIndexes[unitIndex].map(cellIndex => this.board.cells[cellIndex]),
+            unitCells: (this.board.unitCellIndexes[unitIndex] ?? []).map(cellIndex => getIndexedCell(this.board.cells, cellIndex)),
             value
         };
         this.contradictionEliminations = this.getPathTracer().getNoPositionEliminations(unitIndex, value);
     }
 
     private createPropagation(): HypothesisPropagationInterface {
-        const eliminatedMasks = new Uint16Array(this.board.cells.length);
+        const { candidateMasks, cells } = this.board;
+        const { masks, placedValues } = this;
+        const eliminatedMasks = new Uint16Array(cells.length);
 
         for (let cellIndex = 0; cellIndex < eliminatedMasks.length; cellIndex += 1) {
-            const placedValue = this.placedValues[cellIndex];
+            const placedValue = placedValues[cellIndex] ?? 0;
 
             eliminatedMasks[cellIndex] =
-                this.board.candidateMasks[cellIndex] - this.masks[cellIndex] - (placedValue > 0 ? getValueBit(placedValue) : 0);
+                (candidateMasks[cellIndex] ?? 0) - (masks[cellIndex] ?? 0) - (placedValue > 0 ? getValueBit(placedValue) : 0);
         }
 
         return {

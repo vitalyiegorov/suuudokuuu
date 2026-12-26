@@ -2,8 +2,8 @@ import { isDefined } from '@rnw-community/shared';
 
 import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
 import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
-import { getCombinations } from '../../@generic/util/get-combinations.util';
 import { getCommonPeerEliminations } from '../../@generic/util/get-common-peer-eliminations.util';
+import { getPairs } from '../../@generic/util/get-pairs.util';
 import { getUniqueValues } from '../../@generic/util/get-unique-values.util';
 import { isBivalueCell } from '../../@generic/util/is-bivalue-cell.util';
 
@@ -24,7 +24,7 @@ export class XYZWingTechnique implements TechniqueStrategyInterface {
                 .filter(cell => isBivalueCell(context, cell))
                 .filter(cell => context.getCandidates(cell).every(candidate => pivotCandidates.includes(candidate)));
 
-            for (const [firstPincer, secondPincer] of getCombinations(pincers, 2)) {
+            for (const [firstPincer, secondPincer] of getPairs(pincers)) {
                 const pincerCandidates = getUniqueValues([...context.getCandidates(firstPincer), ...context.getCandidates(secondPincer)]);
                 const sharedCandidates = context
                     .getCandidates(firstPincer)

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 
 import { isDefined } from '@rnw-community/shared';
 
@@ -87,7 +87,7 @@ const playColumnQuadHintsUntil = (
         if (lastStep?.kind === 'placement') {
             sudoku.setCellValue({ ...lastStep.cell, value: lastStep.value });
         } else {
-            eliminations.push(...chain[0].eliminations);
+            eliminations.push(...chain.slice(0, 1).flatMap(step => step.eliminations));
         }
 
         chain = findHint(sudoku, eliminations, strategies);
@@ -98,6 +98,11 @@ const playColumnQuadHintsUntil = (
 
 const createForcingPlacement = (sudoku: Sudoku, cellIndex: number, implicationCount: number): TechniqueResultInterface => {
     const cell = sudoku.Field.flat().filter(fieldCell => sudoku.isBlankCell(fieldCell))[cellIndex];
+
+    if (!isDefined(cell)) {
+        throw new RangeError(`No blank cell at index=${cellIndex}`);
+    }
+
     const value = sudoku.getCorrectValue(cell);
 
     return {
@@ -162,7 +167,7 @@ describe('findPlacementChain', () => {
         const aic = chain.find(step => step.technique === SolutionTechniqueEnum.AIC);
         const placement = chain.find(step => step.kind === 'placement');
 
-        expect(nishio?.branches?.[0].outcome).toMatchObject({ kind: 'ASSIGNMENT_CONFLICT', cell: { y: 4, x: 4 } });
+        expect(nishio?.branches?.[0]?.outcome).toMatchObject({ kind: 'ASSIGNMENT_CONFLICT', cell: { y: 4, x: 4 } });
         expect(aic?.chain?.length).toBeGreaterThan(3);
         expect(placement && [placement.cell.y, placement.cell.x, placement.value]).toEqual([5, 8, 1]);
     });
@@ -334,7 +339,7 @@ describe('findPlacementChain', () => {
             expect.assertions(2);
 
             const sudoku = createSudoku(board);
-            const eliminations = eliminationTuples.map(([y, x, value]) => ({ cell: sudoku.Field[y][x], value }));
+            const eliminations = eliminationTuples.map(([y, x, value]) => ({ cell: getFieldCell(sudoku.Field, { x, y }), value }));
             const context = CandidateContext.fromSudoku(sudoku).withEliminations(eliminations);
             const registryFirstStrategy = createTechniqueStrategies().find(strategy => strategy.technique === registryFirstTechnique);
 
@@ -353,14 +358,17 @@ describe('findPlacementChain', () => {
         expect.assertions(4);
 
         const sudoku = createSudoku(reportedBoard);
-        const [pointingPair] = findHint(sudoku);
-        const [almostLockedSets] = findHint(sudoku, pointingPair.eliminations);
-        const chain = findHint(sudoku, [...pointingPair.eliminations, ...almostLockedSets.eliminations]);
+        const pointingEliminations = findHint(sudoku)
+            .slice(0, 1)
+            .flatMap(step => step.eliminations);
+        const almostLockedSets = findHint(sudoku, pointingEliminations).slice(0, 1);
+        const almostLockedEliminations = almostLockedSets.flatMap(step => step.eliminations);
+        const chain = findHint(sudoku, [...pointingEliminations, ...almostLockedEliminations]);
 
-        expect(describeChain([almostLockedSets])).toEqual(['ALSXZ elimination 8-6=2']);
-        expect(almostLockedSets.eliminations.every(({ cell, value }) => sudoku.getCorrectValue(cell) !== value)).toBe(true);
+        expect(describeChain(almostLockedSets)).toEqual(['ALSXZ elimination 8-6=2']);
+        expect(almostLockedEliminations.every(({ cell, value }) => sudoku.getCorrectValue(cell) !== value)).toBe(true);
         expect(describeChain(chain)).toEqual(['NishioForcingChain elimination 4-4=8', 'HiddenSingle placement 4-8=8']);
-        expect(chain[1].value).toBe(sudoku.getCorrectValue(chain[1].cell));
+        expect(chain[1]?.value).toBe(sudoku.getCorrectValue(chain[1]?.cell));
     });
 
     it('should prefer the forcing-chain result with the shortest trimmed branches', () => {
@@ -423,12 +431,12 @@ describe('findPlacementChain', () => {
 
         const sudoku = createSudoku(budgetPrunedBoard);
         const calls: SolutionTechniqueEnum[] = [];
-        const [firstGreedyStep] = new TechniqueManager(sudoku, createChainBandStrategies()).solveLogically().steps;
+        const firstGreedySteps = new TechniqueManager(sudoku, createChainBandStrategies()).solveLogically().steps.slice(0, 1);
         const chain = findPlacementChain(sudoku, createCountingStrategies(calls, createChainBandStrategies()));
         const placement = chain.at(-1);
 
         expect(getSpentWork(calls)).toBeGreaterThanOrEqual(PLACEMENT_CHAIN.WORK_BUDGET);
-        expect(describeChain(chain.slice(0, 1))).toEqual(describeChain([firstGreedyStep]));
+        expect(describeChain(chain.slice(0, 1))).toEqual(describeChain(firstGreedySteps));
         expect(placement?.kind).toBe('placement');
         expect(placement?.value).toBe(sudoku.getCorrectValue(placement?.cell));
     });

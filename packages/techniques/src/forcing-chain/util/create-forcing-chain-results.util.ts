@@ -3,6 +3,7 @@ import { isDefined } from '@rnw-community/shared';
 import { ForcingOutcomeKindEnum } from '../../@generic/enum/forcing-outcome-kind.enum';
 import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
 import { createPlacementResult } from '../../@generic/util/create-placement-result.util';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
 import { getMaskValues } from '../../@generic/util/get-mask-values.util';
 import { isSameCell } from '../../@generic/util/is-same-cell.util';
 import { HypothesisPathTracer } from '../class/hypothesis-path-tracer.class';
@@ -35,11 +36,15 @@ const getCommonPlacements = (
     const [firstPropagation, ...otherPropagations] = propagations;
     const placements: IndexedCandidateInterface[] = [];
 
+    if (!isDefined(firstPropagation)) {
+        return placements;
+    }
+
     for (const cellIndex of firstPropagation.placedCellIndexes) {
-        const value = firstPropagation.placedValues[cellIndex];
+        const value = firstPropagation.placedValues[cellIndex] ?? 0;
         const isCommonPlacement = otherPropagations.every(propagation => propagation.placedValues[cellIndex] === value);
 
-        if (isCommonPlacement && isScopedPlacement(board.cells[cellIndex], value, scope)) {
+        if (isCommonPlacement && isScopedPlacement(getIndexedCell(board.cells, cellIndex), value, scope)) {
             placements.push({ cellIndex, value });
         }
     }
@@ -49,8 +54,8 @@ const getCommonPlacements = (
 
 const getCommonEliminationMask = (propagations: HypothesisPropagationInterface[], cellIndex: number): number =>
     propagations.reduce(
-        (commonMask, propagation) => commonMask & propagation.eliminatedMasks[cellIndex],
-        propagations[0].eliminatedMasks[cellIndex]
+        (commonMask, propagation) => (commonMask === 0 ? commonMask : commonMask & (propagation.eliminatedMasks[cellIndex] ?? 0)),
+        -1
     );
 
 const getCommonEliminations = (
@@ -64,7 +69,7 @@ const getCommonEliminations = (
         const commonMask = getCommonEliminationMask(propagations, cellIndex);
 
         for (const value of commonMask === 0 ? [] : getMaskValues(commonMask, board.valueCount)) {
-            if (isScopedElimination(board.cells[cellIndex], value, scope)) {
+            if (isScopedElimination(getIndexedCell(board.cells, cellIndex), value, scope)) {
                 eliminations.push({ cellIndex, value });
             }
         }
@@ -79,7 +84,7 @@ const createForcingPlacementResult = (
     placement: IndexedCandidateInterface,
     reasonCells: CellInterface[]
 ): TechniqueResultInterface => ({
-    ...createPlacementResult(technique, board.cells[placement.cellIndex], placement.value, reasonCells),
+    ...createPlacementResult(technique, getIndexedCell(board.cells, placement.cellIndex), placement.value, reasonCells),
     chainLength: reasonCells.length
 });
 
@@ -127,7 +132,7 @@ export const createForcingChainResults = (
     const eliminations = getCommonEliminations(board, propagations, scope);
     const eliminationResults = createEliminationResults(
         technique,
-        eliminations.map(elimination => ({ cell: board.cells[elimination.cellIndex], value: elimination.value })),
+        eliminations.map(elimination => ({ cell: getIndexedCell(board.cells, elimination.cellIndex), value: elimination.value })),
         reasonCells,
         reasonCells.length
     ).map(result => addBranches(board, propagations, result, tracer => tracer.getEliminationPath(eliminations)));

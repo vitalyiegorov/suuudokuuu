@@ -105,6 +105,10 @@ export class XChainTechnique implements TechniqueStrategyInterface {
     private expandNode(scan: XChainScanStateInterface, search: XChainSearchInterface, nodeIndex: number): void {
         const node = search.nodes[nodeIndex];
 
+        if (!node) {
+            return;
+        }
+
         for (const neighbor of this.getNeighbors(scan, node)) {
             if (!hasTargetResults(scan) && scan.linkVisits < X_CHAIN_MAX_VISITS_PER_ROOT) {
                 this.visitNeighbor(scan, search, nodeIndex, neighbor);
@@ -114,6 +118,11 @@ export class XChainTechnique implements TechniqueStrategyInterface {
 
     private visitNeighbor(scan: XChainScanStateInterface, search: XChainSearchInterface, nodeIndex: number, neighbor: CellInterface): void {
         const node = search.nodes[nodeIndex];
+
+        if (!node) {
+            return;
+        }
+
         const nextRequiresStrongLink = !node.requiresStrongLink;
         const neighborKey = getNodeKey(neighbor, nextRequiresStrongLink);
 
@@ -133,7 +142,7 @@ export class XChainTechnique implements TechniqueStrategyInterface {
     private addEndpointResults(scan: XChainScanStateInterface, search: XChainSearchInterface, nodeIndex: number): void {
         const node = search.nodes[nodeIndex];
 
-        if (node.requiresStrongLink || node.pathLength < X_CHAIN_MIN_CELLS) {
+        if (!node || node.requiresStrongLink || node.pathLength < X_CHAIN_MIN_CELLS) {
             return;
         }
 

@@ -4,9 +4,9 @@ import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.en
 import { canSee } from '../../@generic/util/can-see.util';
 import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
 import { getBivalueCells } from '../../@generic/util/get-bivalue-cells.util';
-import { getCombinations } from '../../@generic/util/get-combinations.util';
 import { getCommonPeerEliminations } from '../../@generic/util/get-common-peer-eliminations.util';
 import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util';
+import { getPairs } from '../../@generic/util/get-pairs.util';
 import { getUniqueCells } from '../../@generic/util/get-unique-cells.util';
 import { hasSameCandidates } from '../../@generic/util/has-same-candidates.util';
 
@@ -22,7 +22,7 @@ export class WWingTechnique implements TechniqueStrategyInterface {
         const results: TechniqueResultInterface[] = [];
         const bivalueCells = getBivalueCells(context);
 
-        for (const [firstCell, secondCell] of getCombinations(bivalueCells, 2)) {
+        for (const [firstCell, secondCell] of getPairs(bivalueCells)) {
             const firstCandidates = context.getCandidates(firstCell);
             const secondCandidates = context.getCandidates(secondCell);
 

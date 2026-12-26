@@ -1,5 +1,6 @@
 import { isDefined, isEmptyArray, isNotEmptyArray } from '@rnw-community/shared';
 
+import { getIndexedCell } from '../util/get-indexed-cell.util';
 import { getMaskValues } from '../util/get-mask-values.util';
 import { isSameCell } from '../util/is-same-cell.util';
 
@@ -12,6 +13,7 @@ import type { CandidateMapType } from '../type/candidate-map.type';
 import type { CellInterface, FieldInterface, Sudoku, SudokuConfigInterface } from '@suuudokuuu/generator';
 
 const emptyCandidates: readonly number[] = Object.freeze([]);
+const emptyCells: readonly CellInterface[] = Object.freeze([]);
 const emptyCandidateMap: CandidateMapType = Object.freeze({});
 
 export class CandidateContext {
@@ -45,9 +47,7 @@ export class CandidateContext {
     }
 
     getCandidates(cell: CellInterface): readonly number[] {
-        const cellIndex = this.geometry.getCellIndex(cell);
-
-        return cellIndex < 0 ? emptyCandidates : this.candidatesByCellIndex[cellIndex];
+        return this.candidatesByCellIndex[this.geometry.getCellIndex(cell)] ?? emptyCandidates;
     }
 
     withEliminations(eliminations: readonly CandidateEliminationInterface[]): CandidateContext {
@@ -60,10 +60,10 @@ export class CandidateContext {
         for (const { cell, value } of eliminations) {
             const cellIndex = this.geometry.getCellIndex(cell);
 
-            if (cellIndex >= 0 && nextCandidatesByCellIndex[cellIndex].includes(value)) {
-                nextCandidatesByCellIndex[cellIndex] = Object.freeze(
-                    nextCandidatesByCellIndex[cellIndex].filter(candidate => candidate !== value)
-                );
+            const candidates = nextCandidatesByCellIndex[cellIndex] ?? emptyCandidates;
+
+            if (cellIndex >= 0 && candidates.includes(value)) {
+                nextCandidatesByCellIndex[cellIndex] = Object.freeze(candidates.filter(candidate => candidate !== value));
             }
         }
 
@@ -78,7 +78,7 @@ export class CandidateContext {
             nextCandidatesByCellIndex[placedCellIndex] = emptyCandidates;
 
             for (const peerCellIndex of this.geometry.getPeerCellIndexes(placedCellIndex)) {
-                const peerCandidates = this.candidatesByCellIndex[peerCellIndex];
+                const peerCandidates = this.candidatesByCellIndex[peerCellIndex] ?? emptyCandidates;
 
                 if (peerCandidates.includes(value)) {
                     nextCandidatesByCellIndex[peerCellIndex] = Object.freeze(peerCandidates.filter(candidate => candidate !== value));
@@ -93,7 +93,11 @@ export class CandidateContext {
         const field = this.field.map(row => [...row]);
 
         for (const { cell, value } of placements) {
-            field[cell.y][cell.x] = { ...cell, value };
+            const row = field[cell.y];
+
+            if (isDefined(row)) {
+                row[cell.x] = { ...cell, value };
+            }
         }
 
         return new CandidateContext(
@@ -131,15 +135,17 @@ export class CandidateContext {
     }
 
     getRowCells(rowIndex: number): readonly CellInterface[] {
-        return this.field[rowIndex];
+        return this.field[rowIndex] ?? emptyCells;
     }
 
     getColumnCells(columnIndex: number): readonly CellInterface[] {
+        const cells = this.getCells();
+
         this.cachedColumnCells ??= Array.from({ length: this.config.fieldSize }, (_, index) =>
-            this.geometry.getColumnCellIndexes(index).map(cellIndex => this.getCells()[cellIndex])
+            this.geometry.getColumnCellIndexes(index).map(cellIndex => getIndexedCell(cells, cellIndex))
         );
 
-        return this.cachedColumnCells[columnIndex];
+        return this.cachedColumnCells[columnIndex] ?? emptyCells;
     }
 
     getGroupCells(cell: Pick<CellInterface, 'group'>): readonly CellInterface[] {
@@ -147,10 +153,12 @@ export class CandidateContext {
     }
 
     getUnits(): readonly CandidateUnitInterface[] {
+        const cells = this.getCells();
+
         this.cachedUnits ??= this.geometry.unitDescriptors.map(unitDescriptor => ({
             type: unitDescriptor.type,
             index: unitDescriptor.index,
-            cells: unitDescriptor.cellIndexes.map(cellIndex => this.getCells()[cellIndex])
+            cells: unitDescriptor.cellIndexes.map(cellIndex => getIndexedCell(cells, cellIndex))
         }));
 
         return this.cachedUnits;
@@ -171,13 +179,14 @@ export class CandidateContext {
 
         const otherCells = cells.slice(1);
 
+        const allCells = this.getCells();
         const firstCellIndex = this.geometry.getCellIndex(firstCell);
         const otherCellIndexes = otherCells.map(cell => this.geometry.getCellIndex(cell));
 
         return this.geometry
             .getPeerCellIndexes(firstCellIndex)
             .filter(peerCellIndex => otherCellIndexes.every(otherCellIndex => this.geometry.arePeers(otherCellIndex, peerCellIndex)))
-            .map(peerCellIndex => this.getCells()[peerCellIndex]);
+            .map(peerCellIndex => getIndexedCell(allCells, peerCellIndex));
     }
 
     private createCandidatesFromMap(candidateMap: CandidateMapType): readonly (readonly number[])[] {
@@ -212,7 +221,7 @@ export class CandidateContext {
             if (unitDescriptor.type === 'group') {
                 groupCells.set(
                     unitDescriptor.index,
-                    unitDescriptor.cellIndexes.map(cellIndex => cells[cellIndex])
+                    unitDescriptor.cellIndexes.map(cellIndex => getIndexedCell(cells, cellIndex))
                 );
             }
         }
@@ -232,7 +241,7 @@ export class CandidateContext {
         }
 
         const cells = this.getCells();
-        const peerCells = this.geometry.getPeerCellIndexes(cellIndex).map(peerCellIndex => cells[peerCellIndex]);
+        const peerCells = this.geometry.getPeerCellIndexes(cellIndex).map(peerCellIndex => getIndexedCell(cells, peerCellIndex));
 
         this.cachedPeerCells[cellIndex] = peerCells;
 

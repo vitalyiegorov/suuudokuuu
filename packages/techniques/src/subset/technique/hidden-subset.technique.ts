@@ -3,6 +3,7 @@ import { countMaskBits } from '../../@generic/util/count-mask-bits.util';
 import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
 import { forEachCombination } from '../../@generic/util/for-each-combination.util';
 import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
 import { getMaskPositions } from '../../@generic/util/get-mask-positions.util';
 
 import type { CandidateContext } from '../../@generic/class/candidate-context.class';
@@ -17,7 +18,7 @@ export class HiddenSubsetTechnique extends AbstractSizedTechnique {
         const index = getContextUnitValueIndex(context);
 
         for (let unitPosition = 0; unitPosition < index.units.length; unitPosition += 1) {
-            const unitCells = index.units[unitPosition].cells;
+            const unitCells = index.units[unitPosition]?.cells ?? [];
             const subsetValues = context.getValues().filter(value => {
                 const positionCount = countMaskBits(index.getPositionMask(unitPosition, value));
 
@@ -28,7 +29,7 @@ export class HiddenSubsetTechnique extends AbstractSizedTechnique {
                 const positionMask = this.getSubsetPositionMask(index, unitPosition, values);
 
                 if (countMaskBits(positionMask) === this.size) {
-                    const cells = getMaskPositions(positionMask).map(position => unitCells[position]);
+                    const cells = getMaskPositions(positionMask).map(position => getIndexedCell(unitCells, position));
                     const eliminations = this.getHiddenEliminations(context, cells, values);
 
                     results.push(

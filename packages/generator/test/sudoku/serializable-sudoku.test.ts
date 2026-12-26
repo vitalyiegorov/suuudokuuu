@@ -18,10 +18,10 @@ describe('SerializableSudoku - Basic Operations', () => {
 
         const sudoku = SerializableSudoku.fromString(testFieldsString, defaultSudokuConfig);
 
-        expect(sudoku.Field[0][0].value).toStrictEqual(defaultSudokuConfig.blankCellValue);
-        expect(sudoku.Field[0][3].value).toBe(4);
-        expect(sudoku.Field[8][8].value).toStrictEqual(defaultSudokuConfig.blankCellValue);
-        expect(sudoku.FullField[8][7].value).toBe(4);
+        expect(sudoku.Field[0]?.[0]?.value).toStrictEqual(defaultSudokuConfig.blankCellValue);
+        expect(sudoku.Field[0]?.[3]?.value).toBe(4);
+        expect(sudoku.Field[8]?.[8]?.value).toStrictEqual(defaultSudokuConfig.blankCellValue);
+        expect(sudoku.FullField[8]?.[7]?.value).toBe(4);
 
         expect(sudoku.toString()).toStrictEqual(testFieldsString);
     });

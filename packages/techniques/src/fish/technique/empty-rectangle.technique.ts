@@ -73,12 +73,18 @@ export class EmptyRectangleTechnique implements TechniqueStrategyInterface {
             const nearCell = linkCells.find(cell => (isColumnLink ? cell.y : cell.x) === crossedLine);
             const farCell = linkCells.find(cell => cell !== nearCell);
 
-            if (linkCells.length === 2 && isDefined(nearCell) && isDefined(farCell) && nearCell.group !== boxCell.group) {
+            if (
+                linkCells.length === 2 &&
+                isDefined(boxCell) &&
+                isDefined(nearCell) &&
+                isDefined(farCell) &&
+                nearCell.group !== boxCell.group
+            ) {
                 const target = isColumnLink
                     ? context.getRowCells(farCell.y)[rectangle.column]
                     : context.getRowCells(rectangle.row)[farCell.x];
                 const eliminations =
-                    target.group !== boxCell.group && context.getCandidates(target).includes(rectangle.value)
+                    isDefined(target) && target.group !== boxCell.group && context.getCandidates(target).includes(rectangle.value)
                         ? [{ cell: target, value: rectangle.value }]
                         : [];
 

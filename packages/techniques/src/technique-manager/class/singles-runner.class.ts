@@ -3,6 +3,7 @@ import { isDefined } from '@rnw-community/shared';
 import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
 import { createPlacementResult } from '../../@generic/util/create-placement-result.util';
 import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
 import { getMaskValues } from '../../@generic/util/get-mask-values.util';
 import { hasSingleBit } from '../../@generic/util/has-single-bit.util';
 
@@ -55,7 +56,7 @@ export class SinglesRunner {
 
     private findFullHouse(): boolean {
         for (let unitPosition = 0; unitPosition < this.blankCounts.length; unitPosition += 1) {
-            if (this.blankCounts[unitPosition] === 1 && this.findNakedSingle(this.unitCellIndexes[unitPosition])) {
+            if (this.blankCounts[unitPosition] === 1 && this.findNakedSingle(this.unitCellIndexes[unitPosition] ?? [])) {
                 return true;
             }
         }
@@ -64,10 +65,14 @@ export class SinglesRunner {
     }
 
     private findNakedSingle(cellIndexes: readonly number[]): boolean {
+        const { candidateMasks } = this;
+
         for (const cellIndex of cellIndexes) {
-            if (hasSingleBit(this.candidateMasks[cellIndex])) {
+            const mask = candidateMasks[cellIndex] ?? 0;
+
+            if (hasSingleBit(mask)) {
                 this.foundCellIndex = cellIndex;
-                this.foundMask = this.candidateMasks[cellIndex];
+                this.foundMask = mask;
 
                 return true;
             }
@@ -84,8 +89,10 @@ export class SinglesRunner {
             let admittedTwice = 0;
 
             for (const cellIndex of cellIndexes) {
-                admittedTwice |= admittedOnce & candidateMasks[cellIndex];
-                admittedOnce |= candidateMasks[cellIndex];
+                const mask = candidateMasks[cellIndex] ?? 0;
+
+                admittedTwice |= admittedOnce & mask;
+                admittedOnce |= mask;
             }
 
             if (this.findHiddenCell(cellIndexes, admittedOnce & ~admittedTwice)) {
@@ -101,7 +108,9 @@ export class SinglesRunner {
             const valueMask = remainingMask & -remainingMask;
 
             for (const cellIndex of cellIndexes) {
-                if ((this.candidateMasks[cellIndex] & valueMask) !== 0 && this.candidateMasks[cellIndex] !== valueMask) {
+                const mask = this.candidateMasks[cellIndex] ?? 0;
+
+                if ((mask & valueMask) !== 0 && mask !== valueMask) {
                     this.foundCellIndex = cellIndex;
                     this.foundMask = valueMask;
 
@@ -115,20 +124,24 @@ export class SinglesRunner {
 
     private place(technique: SolutionTechniqueEnum): void {
         const { candidateMasks, context, foundCellIndex, foundMask } = this;
-        const cell = context.getCells()[foundCellIndex];
-        const [value] = getMaskValues(foundMask, context.getValues().length);
+        const cell = getIndexedCell(context.getCells(), foundCellIndex);
+        const [value = 0] = getMaskValues(foundMask, context.getValues().length);
 
         this.steps.push(createPlacementResult(technique, cell, value, [cell]));
         candidateMasks[foundCellIndex] = 0;
 
-        for (const { unitPosition } of context.geometry.unitPlacesByCellIndex[foundCellIndex]) {
-            this.blankCounts[unitPosition] -= 1;
+        for (const { unitPosition } of context.geometry.unitPlacesByCellIndex[foundCellIndex] ?? []) {
+            this.blankCounts[unitPosition] = (this.blankCounts[unitPosition] ?? 0) - 1;
         }
 
         for (const peerCellIndex of context.geometry.getPeerCellIndexes(foundCellIndex)) {
-            if ((candidateMasks[peerCellIndex] & foundMask) !== 0) {
-                candidateMasks[peerCellIndex] &= ~foundMask;
-                this.hasContradiction ||= candidateMasks[peerCellIndex] === 0;
+            const mask = candidateMasks[peerCellIndex] ?? 0;
+
+            if ((mask & foundMask) !== 0) {
+                const remainingMask = mask & ~foundMask;
+
+                candidateMasks[peerCellIndex] = remainingMask;
+                this.hasContradiction ||= remainingMask === 0;
             }
         }
     }

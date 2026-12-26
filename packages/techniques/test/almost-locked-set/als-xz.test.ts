@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 
 import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
 import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
@@ -15,11 +15,11 @@ const createSolvePathContext = (): CandidateContext => {
     );
 
     return CandidateContext.fromSudoku(sudoku).withEliminations([
-        { cell: sudoku.Field[2][7], value: 1 },
-        { cell: sudoku.Field[7][3], value: 3 },
-        { cell: sudoku.Field[7][5], value: 1 },
-        { cell: sudoku.Field[7][8], value: 1 },
-        { cell: sudoku.Field[8][7], value: 3 }
+        { cell: getFieldCell(sudoku.Field, { x: 7, y: 2 }), value: 1 },
+        { cell: getFieldCell(sudoku.Field, { x: 3, y: 7 }), value: 3 },
+        { cell: getFieldCell(sudoku.Field, { x: 5, y: 7 }), value: 1 },
+        { cell: getFieldCell(sudoku.Field, { x: 8, y: 7 }), value: 1 },
+        { cell: getFieldCell(sudoku.Field, { x: 7, y: 8 }), value: 3 }
     ]);
 };
 
@@ -45,7 +45,7 @@ describe('AlsXzTechnique', () => {
                 ]
             }
         ]);
-        expect(results[0].patternCandidates?.map(({ cell, value }) => [cell.y, cell.x, value])).toEqual([
+        expect(results[0]?.patternCandidates?.map(({ cell, value }) => [cell.y, cell.x, value])).toEqual([
             [4, 1, 7],
             [6, 1, 1],
             [4, 5, 7],

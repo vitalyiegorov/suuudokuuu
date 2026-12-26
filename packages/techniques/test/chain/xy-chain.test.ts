@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 
 import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
 import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
@@ -17,6 +17,11 @@ interface TargetChainFixtureInterface {
     readonly target: [number, number, number];
     readonly reasonCells: [number, number][];
 }
+
+const { Field: blankField } = Sudoku.fromString(
+    '.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize),
+    defaultSudokuConfig
+);
 
 const shortChainCells: CandidateCellSpecType[] = [
     [0, 0, [1, 2]],
@@ -45,9 +50,13 @@ const findTargetChain = (results: TechniqueResultInterface[]): TechniqueResultIn
 describe('XYChainTechnique', () => {
     it('keeps both candidates and their actual incoming links for each bivalue cell', () => {
         const context = createCandidateContextFromMap([0, 0, [1, 2]], [0, 1, [2, 3]], [1, 1, [1, 3]], [2, 2, [1, 4]]);
-        const [result] = new XYChainTechnique().find(context, { cell: context.getRowCells(2)[2], value: 4, intent: 'direct' });
+        const [result] = new XYChainTechnique().find(context, {
+            cell: getFieldCell(blankField, { x: 2, y: 2 }),
+            value: 4,
+            intent: 'direct'
+        });
 
-        expect(result.chain?.map(node => [node.cell.y, node.cell.x, node.value, node.link])).toEqual<unknown>([
+        expect(result?.chain?.map(node => [node.cell.y, node.cell.x, node.value, node.link])).toEqual<unknown>([
             [0, 0, 1, undefined],
             [0, 0, 2, 'STRONG'],
             [0, 1, 2, 'WEAK'],
@@ -101,7 +110,7 @@ describe('XYChainTechnique', () => {
         expect.assertions(1);
 
         const context = createCandidateContextFromMap(...candidateMap);
-        const targetCell = context.getRowCells(target[0])[target[1]];
+        const targetCell = getFieldCell(blankField, { x: target[1], y: target[0] });
 
         expectTechniqueResults(context, new XYChainTechnique().find(context, { cell: targetCell, value: target[2], intent: 'direct' }), [
             {
@@ -182,7 +191,7 @@ describe('XYChainTechnique', () => {
         expect.assertions(1);
 
         const context = createCandidateContextFromMap([0, 0, [1, 2]], [1, 1, [1, 2]], [1, 4, [1, 3]], [1, 7, [1, 3]]);
-        const [, targetCell] = context.getRowCells(1);
+        const targetCell = getFieldCell(blankField, { x: 1, y: 1 });
 
         expectTechniqueResults(context, new XYChainTechnique().find(context, { cell: targetCell, value: 2, intent: 'direct' }), []);
     });
@@ -199,7 +208,7 @@ describe('XYChainTechnique', () => {
             [3, 8, [6, 7]],
             [4, 8, [5, 7]]
         );
-        const [, , , , targetCell] = context.getRowCells(4);
+        const targetCell = getFieldCell(blankField, { x: 4, y: 4 });
 
         expectTechniqueResults(context, new XYChainTechnique().find(context, { cell: targetCell, value: 9, intent: 'direct' }), [
             {

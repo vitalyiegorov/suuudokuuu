@@ -3,8 +3,8 @@ import { isDefined } from '@rnw-community/shared';
 import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
 import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
 import { getBivalueCells } from '../../@generic/util/get-bivalue-cells.util';
-import { getCombinations } from '../../@generic/util/get-combinations.util';
 import { getCommonPeerEliminations } from '../../@generic/util/get-common-peer-eliminations.util';
+import { getPairs } from '../../@generic/util/get-pairs.util';
 import { isBivalueCell } from '../../@generic/util/is-bivalue-cell.util';
 
 import type { CandidateContext } from '../../@generic/class/candidate-context.class';
@@ -21,7 +21,7 @@ export class XYWingTechnique implements TechniqueStrategyInterface {
         for (const pivot of getBivalueCells(context)) {
             const pincers = context.getPeers(pivot).filter(cell => isBivalueCell(context, cell));
 
-            for (const [firstPincer, secondPincer] of getCombinations(pincers, 2)) {
+            for (const [firstPincer, secondPincer] of getPairs(pincers)) {
                 const eliminationValue = this.getEliminationValue(context, pivot, firstPincer, secondPincer);
 
                 if (isDefined(eliminationValue)) {

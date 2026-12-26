@@ -47,9 +47,11 @@ class BranchReplay {
 
         this.values[cellIndex] = candidate.value;
         this.masks[cellIndex] = 0;
-        this.board.peerIndexes[cellIndex].forEach(peerIndex => {
-            if (hasMaskValue(this.masks[peerIndex], candidate.value)) {
-                this.masks[peerIndex] -= getValueBit(candidate.value);
+        this.board.peerIndexes[cellIndex]?.forEach(peerIndex => {
+            const peerMask = this.masks[peerIndex] ?? 0;
+
+            if (hasMaskValue(peerMask, candidate.value)) {
+                this.masks[peerIndex] = peerMask - getValueBit(candidate.value);
             }
         });
 
@@ -59,27 +61,29 @@ class BranchReplay {
     private isForced(cellIndex: number, value: number): boolean {
         return (
             this.masks[cellIndex] === getValueBit(value) ||
-            (hasMaskValue(this.masks[cellIndex], value) &&
-                this.board.cellUnitIndexes[cellIndex].some(unitIndex =>
+            (hasMaskValue(this.masks[cellIndex] ?? 0, value) &&
+                this.board.cellUnitIndexes[cellIndex]?.some(unitIndex =>
                     this.hasNoPosition(this.board.unitCellIndexes[unitIndex], value, cellIndex)
-                ))
+                ) === true)
         );
     }
 
-    private hasNoPosition(unitCellIndexes: readonly number[], value: number, exceptCellIndex = -1): boolean {
-        return unitCellIndexes.every(
-            cellIndex =>
-                cellIndex === exceptCellIndex ||
-                (this.values[cellIndex] !== value &&
-                    this.board.cellValues[cellIndex] !== value &&
-                    !hasMaskValue(this.masks[cellIndex], value))
+    private hasNoPosition(unitCellIndexes: readonly number[] | undefined, value: number, exceptCellIndex = -1): boolean {
+        return (
+            unitCellIndexes?.every(
+                cellIndex =>
+                    cellIndex === exceptCellIndex ||
+                    (this.values[cellIndex] !== value &&
+                        this.board.cellValues[cellIndex] !== value &&
+                        !hasMaskValue(this.masks[cellIndex] ?? 0, value))
+            ) === true
         );
     }
 
     private isEliminated(candidate: CandidateEliminationInterface): boolean {
         const cellIndex = this.getIndex(candidate.cell);
 
-        return this.values[cellIndex] !== candidate.value && !hasMaskValue(this.masks[cellIndex], candidate.value);
+        return this.values[cellIndex] !== candidate.value && !hasMaskValue(this.masks[cellIndex] ?? 0, candidate.value);
     }
 
     private holds(outcome: ForcingBranchInterface['outcome']): boolean {
@@ -94,9 +98,9 @@ class BranchReplay {
             case ForcingOutcomeKindEnum.ASSIGNMENT_CONFLICT:
                 return (
                     this.isEliminated(outcome) &&
-                    this.board.cellUnitIndexes[this.getIndex(outcome.cell)].some(unitIndex =>
+                    this.board.cellUnitIndexes[this.getIndex(outcome.cell)]?.some(unitIndex =>
                         this.hasNoPosition(this.board.unitCellIndexes[unitIndex], outcome.value)
-                    )
+                    ) === true
                 );
             case ForcingOutcomeKindEnum.COMMON_PLACEMENT:
                 return this.values[this.getIndex(outcome.cell)] === outcome.value;
@@ -167,7 +171,7 @@ describe('HypothesisPathTracer', () => {
 
         const [branch] = getBranches(new NishioForcingChainTechnique(), createContext(reportedBoard));
 
-        expect(branch.implications).toBe(branch.implications);
+        expect(branch?.implications).toBe(branch?.implications ?? []);
     });
 
     it('traces nothing beyond the assumption when no placement caused the eliminations', () => {

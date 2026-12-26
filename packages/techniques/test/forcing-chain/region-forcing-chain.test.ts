@@ -1,12 +1,17 @@
 import { describe, expect, it } from 'bun:test';
 
-import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 
 import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
 import { ForcingOutcomeKindEnum } from '../../src/@generic/enum/forcing-outcome-kind.enum';
 import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
 import { FORCING_CHAIN_MIN_CELLS } from '../../src/forcing-chain/constant/forcing-chain-min-cells.constant';
 import { RegionForcingChainTechnique } from '../../src/forcing-chain/technique/region-forcing-chain.technique';
+
+const { Field: blankField } = Sudoku.fromString(
+    '.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize),
+    defaultSudokuConfig
+);
 
 const forcingChainBoard = '000000051000000023004005000000000600000130000007680000429006500370400000810000000';
 const forcingChainSolution = '263748951758961423194325876931257684682134795547689312429816537375492168816573249';
@@ -23,12 +28,12 @@ describe('RegionForcingChainTechnique', () => {
     it('keeps assumptions at distinct unit positions and the result-specific outcome', () => {
         const [result] = new RegionForcingChainTechnique().find(createContext(regionPlacementBoard));
 
-        expect(result.branches?.length).toBeGreaterThan(1);
-        expect(new Set(result.branches?.map(branch => `${branch.assumption.cell.y}-${branch.assumption.cell.x}`)).size).toBe<unknown>(
-            result.branches?.length
+        expect(result?.branches?.length).toBeGreaterThan(1);
+        expect(new Set(result?.branches?.map(branch => `${branch.assumption.cell.y}-${branch.assumption.cell.x}`)).size).toBe<unknown>(
+            result?.branches?.length
         );
         expect(
-            result.branches?.every(
+            result?.branches?.every(
                 branch =>
                     branch.outcome.kind === ForcingOutcomeKindEnum.COMMON_PLACEMENT &&
                     branch.outcome.cell === result.cell &&
@@ -42,11 +47,11 @@ describe('RegionForcingChainTechnique', () => {
         const results = new RegionForcingChainTechnique().find(createContext(regionPlacementBoard));
         const [firstResult] = results;
 
-        expect(firstResult.technique).toBe(SolutionTechniqueEnum.RegionForcingChain);
-        expect(firstResult.kind).toBe('placement');
-        expect([firstResult.cell.y, firstResult.cell.x]).toEqual([3, 7]);
-        expect(firstResult.value).toBe(Number(regionPlacementSolution[3 * defaultSudokuConfig.fieldSize + 7]));
-        expect(firstResult.chainLength).toBe(firstResult.reasonCells.length);
+        expect(firstResult?.technique).toBe(SolutionTechniqueEnum.RegionForcingChain);
+        expect(firstResult?.kind).toBe('placement');
+        expect([firstResult?.cell.y, firstResult?.cell.x]).toEqual([3, 7]);
+        expect(firstResult?.value).toBe(Number(regionPlacementSolution[3 * defaultSudokuConfig.fieldSize + 7]));
+        expect(firstResult?.chainLength).toBe(firstResult?.reasonCells.length);
     });
 
     it('eliminates the candidates every position of one region rules out', () => {
@@ -89,8 +94,8 @@ describe('RegionForcingChainTechnique', () => {
         expect.assertions(2);
 
         const context = createContext(forcingChainBoard);
-        const [targetCell] = context.getRowCells(0).filter(cell => cell.x === 2);
-        const [targetValue] = context.getCandidates(targetCell).filter(candidate => candidate !== 6);
+        const targetCell = getFieldCell(blankField, { x: 2, y: 0 });
+        const targetValue = context.getCandidates(targetCell).find(candidate => candidate !== 6) ?? 0;
         const results = new RegionForcingChainTechnique().find(context, { cell: targetCell, value: targetValue, intent: 'direct' });
 
         expect(results.length).toBeGreaterThan(0);

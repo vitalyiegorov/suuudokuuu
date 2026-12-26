@@ -2,7 +2,8 @@ import { isDefined } from '@rnw-community/shared';
 
 import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
 import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
-import { getCombinations } from '../../@generic/util/get-combinations.util';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
+import { getPairs } from '../../@generic/util/get-pairs.util';
 import { hasSameCandidates } from '../../@generic/util/has-same-candidates.util';
 import { isSameCell } from '../../@generic/util/is-same-cell.util';
 
@@ -11,7 +12,6 @@ import type { TechniqueResultInterface } from '../../@generic/interface/techniqu
 import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface';
 import type { CellInterface } from '@suuudokuuu/generator';
 
-const uniqueRectangleSideCount = 2;
 const uniqueRectangleGroupCount = 2;
 const uniqueRectangleFloorCandidateCount = 2;
 
@@ -24,13 +24,15 @@ export class UniqueRectangleTechnique implements TechniqueStrategyInterface {
         const rows = units.filter(unit => unit.type === 'row').map(unit => unit.cells);
         const columnIndexes = units.filter(unit => unit.type === 'column').map(unit => unit.index);
 
-        for (const [firstRow, secondRow] of getCombinations(rows, uniqueRectangleSideCount)) {
-            for (const [firstColumnIndex, secondColumnIndex] of getCombinations(columnIndexes, uniqueRectangleSideCount)) {
+        const columnPairs = getPairs(columnIndexes);
+
+        for (const [firstRow, secondRow] of getPairs(rows)) {
+            for (const [firstColumnIndex, secondColumnIndex] of columnPairs) {
                 const corners = [
-                    firstRow[firstColumnIndex],
-                    firstRow[secondColumnIndex],
-                    secondRow[firstColumnIndex],
-                    secondRow[secondColumnIndex]
+                    getIndexedCell(firstRow, firstColumnIndex),
+                    getIndexedCell(firstRow, secondColumnIndex),
+                    getIndexedCell(secondRow, firstColumnIndex),
+                    getIndexedCell(secondRow, secondColumnIndex)
                 ];
 
                 results.push(...this.findRectangleResults(context, corners));

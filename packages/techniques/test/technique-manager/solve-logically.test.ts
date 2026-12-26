@@ -2,6 +2,8 @@ import { describe, expect, it } from 'bun:test';
 
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 
+import { isDefined } from '@rnw-community/shared';
+
 import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
 import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
 import { TechniqueManager } from '../../src/technique-manager/class/technique-manager.class';
@@ -132,7 +134,12 @@ describe('TechniqueManager.solveLogically', () => {
         expect.assertions(3);
 
         const sudoku = createSudoku(hellCorpusBoard);
-        const [blankCell] = sudoku.Field.flat().filter(cell => sudoku.isBlankCell(cell));
+        const blankCell = sudoku.Field.flat().find(cell => sudoku.isBlankCell(cell));
+
+        if (!isDefined(blankCell)) {
+            throw new RangeError('No blank cell');
+        }
+
         const eliminations = sudoku.getCellCandidates(blankCell).map(value => ({ cell: blankCell, value }));
         const result = new TechniqueManager(sudoku, [createEliminationStrategy(eliminations, blankCell)]).solveLogically();
 
@@ -145,7 +152,12 @@ describe('TechniqueManager.solveLogically', () => {
         expect.assertions(2);
 
         const sudoku = createSudoku(hellCorpusBoard);
-        const [filledCell] = sudoku.Field.flat().filter(cell => cell.value !== defaultSudokuConfig.blankCellValue);
+        const filledCell = sudoku.Field.flat().find(cell => cell.value !== defaultSudokuConfig.blankCellValue);
+
+        if (!isDefined(filledCell)) {
+            throw new RangeError('No filled cell');
+        }
+
         const eliminations = [{ cell: filledCell, value: filledCell.value }];
         const result = new TechniqueManager(sudoku, [createEliminationStrategy(eliminations, filledCell)]).solveLogically();
 
@@ -157,7 +169,12 @@ describe('TechniqueManager.solveLogically', () => {
         expect.assertions(2);
 
         const sudoku = createSudoku(hellCorpusBoard);
-        const [filledCell] = sudoku.Field.flat().filter(cell => cell.value !== defaultSudokuConfig.blankCellValue);
+        const filledCell = sudoku.Field.flat().find(cell => cell.value !== defaultSudokuConfig.blankCellValue);
+
+        if (!isDefined(filledCell)) {
+            throw new RangeError('No filled cell');
+        }
+
         const strategy: TechniqueStrategyInterface = {
             technique: SolutionTechniqueEnum.NakedSingle,
             find: () => [

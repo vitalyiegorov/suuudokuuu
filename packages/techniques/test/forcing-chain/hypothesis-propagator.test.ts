@@ -49,7 +49,7 @@ describe('HypothesisPropagator', () => {
     it('keeps repeated candidates in a synthetic context as one mask bit', () => {
         const board = HypothesisPropagator.fromContext(createCandidateContextFromMap([0, 0, [1, 1, 2]])).getBoard();
 
-        expect(getMaskValues(board.candidateMasks[0], board.valueCount)).toEqual([1, 2]);
+        expect(getMaskValues(board.candidateMasks[0] ?? 0, board.valueCount)).toEqual([1, 2]);
     });
 
     it.each([
@@ -82,11 +82,13 @@ describe('HypothesisPropagator', () => {
         const cellIndex = board.cells.findIndex(cell => cell.y === 0 && cell.x === 0);
         const value = Number(forcingChainSolution[cellIndex]);
         const propagation = propagator.propagate(cellIndex, value);
-        const affectedPeerIndexes = board.peerIndexes[cellIndex].filter(peerIndex => hasMaskValue(board.candidateMasks[peerIndex], value));
+        const affectedPeerIndexes = board.peerIndexes[cellIndex]?.filter(peerIndex =>
+            hasMaskValue(board.candidateMasks[peerIndex] ?? 0, value)
+        );
 
         expect(propagation.hasContradiction).toBe(false);
         expect(propagation.placedValues[cellIndex]).toBe(value);
-        expect(affectedPeerIndexes.every(peerIndex => hasMaskValue(propagation.eliminatedMasks[peerIndex], value))).toBe(true);
+        expect(affectedPeerIndexes?.every(peerIndex => hasMaskValue(propagation.eliminatedMasks[peerIndex] ?? 0, value))).toBe(true);
     });
 
     it('reports a contradiction when a hypothesis empties a cell or a unit', () => {

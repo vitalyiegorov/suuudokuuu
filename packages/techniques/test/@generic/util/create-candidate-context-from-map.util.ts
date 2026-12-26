@@ -1,4 +1,4 @@
-import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 
 import { CandidateContext } from '../../../src/@generic/class/candidate-context.class';
 
@@ -10,7 +10,7 @@ export const createCandidateContextFromMap = (...candidateSpecs: CandidateCellSp
     const candidateMap: CandidateMapType = {};
 
     for (const [rowIndex, columnIndex, candidates] of candidateSpecs) {
-        candidateMap[CandidateContext.getCellKey(field[rowIndex][columnIndex])] = candidates;
+        candidateMap[CandidateContext.getCellKey(getFieldCell(field, { x: columnIndex, y: rowIndex }))] = candidates;
     }
 
     return new CandidateContext(defaultSudokuConfig, field, candidateMap);

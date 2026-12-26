@@ -3,6 +3,7 @@ import { countMaskBits } from '../../@generic/util/count-mask-bits.util';
 import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
 import { forEachCombination } from '../../@generic/util/for-each-combination.util';
 import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
 import { getMaskValues } from '../../@generic/util/get-mask-values.util';
 import { isSameCell } from '../../@generic/util/is-same-cell.util';
 
@@ -18,9 +19,10 @@ export class NakedSubsetTechnique extends AbstractSizedTechnique {
         const cells = context.getCells();
 
         for (let unitPosition = 0; unitPosition < units.length; unitPosition += 1) {
-            const unitCells = units[unitPosition].cells;
-            const candidateCellIndexes = context.geometry.unitDescriptors[unitPosition].cellIndexes.filter(cellIndex => {
-                const candidateCount = countMaskBits(candidateMasks[cellIndex]);
+            const unitCells = units[unitPosition]?.cells ?? [];
+            const unitCellIndexes = context.geometry.unitDescriptors[unitPosition]?.cellIndexes ?? [];
+            const candidateCellIndexes = unitCellIndexes.filter(cellIndex => {
+                const candidateCount = countMaskBits(candidateMasks[cellIndex] ?? 0);
 
                 return candidateCount > 1 && candidateCount <= this.size;
             });
@@ -29,7 +31,7 @@ export class NakedSubsetTechnique extends AbstractSizedTechnique {
                 const valueMask = this.getSubsetValueMask(candidateMasks, subsetCellIndexes);
 
                 if (countMaskBits(valueMask) === this.size) {
-                    const subsetCells = subsetCellIndexes.map(cellIndex => cells[cellIndex]);
+                    const subsetCells = subsetCellIndexes.map(cellIndex => getIndexedCell(cells, cellIndex));
                     const eliminations = this.getNakedEliminations(
                         context,
                         unitCells,
@@ -55,7 +57,7 @@ export class NakedSubsetTechnique extends AbstractSizedTechnique {
         let valueMask = 0;
 
         for (const cellIndex of subsetCellIndexes) {
-            valueMask |= candidateMasks[cellIndex];
+            valueMask |= candidateMasks[cellIndex] ?? 0;
         }
 
         return valueMask;

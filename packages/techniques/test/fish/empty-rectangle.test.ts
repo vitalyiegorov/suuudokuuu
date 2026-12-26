@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 
 import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
 import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
@@ -15,10 +15,10 @@ const createSolvePathContext = (): CandidateContext => {
     );
 
     return CandidateContext.fromSudoku(sudoku).withEliminations([
-        { cell: sudoku.Field[1][1], value: 9 },
-        { cell: sudoku.Field[3][7], value: 5 },
-        { cell: sudoku.Field[4][8], value: 9 },
-        { cell: sudoku.Field[7][8], value: 3 }
+        { cell: getFieldCell(sudoku.Field, { x: 1, y: 1 }), value: 9 },
+        { cell: getFieldCell(sudoku.Field, { x: 7, y: 3 }), value: 5 },
+        { cell: getFieldCell(sudoku.Field, { x: 8, y: 4 }), value: 9 },
+        { cell: getFieldCell(sudoku.Field, { x: 8, y: 7 }), value: 3 }
     ]);
 };
 

@@ -69,10 +69,12 @@ const checkedStrategies = createTechniqueStrategies().filter(strategy => checked
 const soundnessTimeoutMilliseconds = 120_000;
 
 const getSolvePathContexts = (sudoku: Sudoku): CandidateContext[] => {
-    const contexts = [CandidateContext.fromSudoku(sudoku)];
+    let context = CandidateContext.fromSudoku(sudoku);
+    const contexts = [context];
 
     for (const step of new TechniqueManager(sudoku).solveLogically().steps) {
-        contexts.push(applyTechniqueStep(contexts[contexts.length - 1], step));
+        context = applyTechniqueStep(context, step);
+        contexts.push(context);
     }
 
     return contexts;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 
 import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
 import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
@@ -9,6 +9,11 @@ import { createCandidateContextFromMap } from '../@generic/util/create-candidate
 import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util';
 
 import type { CandidateCellSpecType } from '../@generic/type/candidate-cell-spec.type';
+
+const { Field: blankField } = Sudoku.fromString(
+    '.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize),
+    defaultSudokuConfig
+);
 
 const aicCandidateSpecs: CandidateCellSpecType[] = [
     [0, 0, [1, 2]],
@@ -41,14 +46,14 @@ describe('AICTechnique', () => {
         const result = new AICTechnique().find(context).find(candidate => candidate.cell.y === 1 && candidate.cell.x === 5);
 
         expect(result).toBeDefined();
-        expect(result?.chain?.[1].cell).toBe(result?.chain?.[7].cell);
-        expect(result?.chain?.[7].value).not.toBe(result?.chain?.[1].value);
+        expect(result?.chain?.[1]?.cell).toBe(result?.chain?.[7]?.cell);
+        expect(result?.chain?.[7]?.value).not.toBe(result?.chain?.[1]?.value);
     });
     it('keeps the ordered candidate path before depth-first search pops it', () => {
         const context = createCandidateContextFromMap(...aicCandidateSpecs);
         const [result] = new AICTechnique().find(context);
 
-        expect(result.chain?.map(node => [node.cell.y, node.cell.x, node.value, node.link])).toEqual<unknown>([
+        expect(result?.chain?.map(node => [node.cell.y, node.cell.x, node.value, node.link])).toEqual<unknown>([
             [0, 0, 1, undefined],
             [0, 0, 2, 'STRONG'],
             [0, 3, 2, 'WEAK'],
@@ -83,7 +88,7 @@ describe('AICTechnique', () => {
         expect.assertions(1);
 
         const context = createCandidateContextFromMap([0, 0, [1, 2]], [0, 3, [1, 2]], [0, 4, [1, 6]]);
-        const [targetCell] = context.getRowCells(0).slice(4, 5);
+        const targetCell = getFieldCell(blankField, { x: 4, y: 0 });
 
         expectTechniqueResults(context, new AICTechnique().find(context, { cell: targetCell, value: 6, intent: 'direct' }), [
             {
@@ -103,7 +108,7 @@ describe('AICTechnique', () => {
         expect.assertions(1);
 
         const context = createCandidateContextFromMap([0, 0, [1, 2]], [0, 3, [1, 2]], [0, 4, [1, 5, 6]]);
-        const [targetCell] = context.getRowCells(0).slice(4, 5);
+        const targetCell = getFieldCell(blankField, { x: 4, y: 0 });
 
         expect(new AICTechnique().find(context, { cell: targetCell, value: 6, intent: 'direct' })).toEqual([]);
     });

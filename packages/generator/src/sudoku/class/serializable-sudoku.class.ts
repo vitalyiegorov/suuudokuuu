@@ -1,13 +1,13 @@
 import { BitmaskSolver } from '@suuudokuuu/solver-bitmask';
-import { GRID_CELL_COUNT, GRID_SIZE, isCompleteValidGrid } from '@suuudokuuu/solver-core';
+import { GRID_BLANK_VALUE, GRID_CELL_COUNT, GRID_SIZE, isCompleteValidGrid } from '@suuudokuuu/solver-core';
 
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
 import { defaultSudokuConfig } from '../constant/default-sudoku-config.constant';
 import { DifficultyEnum } from '../enum/difficulty.enum';
-import { cloneField } from '../util/clone-field.util';
 import { createEmptyField } from '../util/create-empty-field.util';
 import { fieldToGrid } from '../util/field-to-grid.util';
+import { getFieldCell } from '../util/get-field-cell.util';
 
 import type { CellInterface } from '../interface/cell.interface';
 import type { FieldInterface } from '../interface/field.interface';
@@ -48,13 +48,13 @@ export class SerializableSudoku {
     }
 
     getValueProgress(value: number): number {
-        return this.availableValues[value].progress;
+        return this.availableValues[value]?.progress ?? 0;
     }
 
     isValueAvailable(cell?: CellInterface): boolean {
-        return (
-            isDefined(cell) && isDefined(this.availableValues[cell.value]) && this.availableValues[cell.value].count < this.config.fieldSize
-        );
+        const { fieldSize } = this.config;
+
+        return isDefined(cell) && (this.availableValues[cell.value]?.count ?? fieldSize) < fieldSize;
     }
 
     toString(): string {
@@ -78,36 +78,33 @@ export class SerializableSudoku {
         // TODO: Can we optimize and not recalculate full object every time?
         for (const row of this.gameField) {
             for (const { value } of row) {
-                if (value !== this.config.blankCellValue) {
-                    this.availableValues[value].count += 1;
-                    this.availableValues[value].progress = getValueProgress(this.availableValues[value].count);
+                const available = this.availableValues[value];
+
+                if (isDefined(available)) {
+                    available.count += 1;
+                    available.progress = getValueProgress(available.count);
                 }
             }
         }
 
-        this.possibleValues = Object.keys(this.availableValues)
-            .map(Number)
-            .filter(key => this.availableValues[key].count < this.config.fieldSize)
-            .map(key => key);
+        this.possibleValues = Object.entries(this.availableValues)
+            .filter(([, { count }]) => count < this.config.fieldSize)
+            .map(([value]) => Number(value));
     }
 
     static convertFieldFromString(fieldString: string, config: SudokuConfigInterface): [field: FieldInterface, difficulty: DifficultyEnum] {
         let blankCellCount = 0;
 
         const field = createEmptyField(config);
-        fieldString.split('').reduce((acc, stringValue, index) => {
-            const x = index % config.fieldSize;
-            const y = Math.floor(index / config.fieldSize);
-            const value = stringValue === SerializableSudoku.emptyStringValue ? config.blankCellValue : parseInt(stringValue, 10);
+        for (const [index, stringValue] of fieldString.split('').entries()) {
+            const cell = getFieldCell(field, { x: index % config.fieldSize, y: Math.floor(index / config.fieldSize) });
 
-            acc[y][x] = { ...acc[y][x], value };
+            cell.value = stringValue === SerializableSudoku.emptyStringValue ? config.blankCellValue : parseInt(stringValue, 10);
 
-            if (value === config.blankCellValue) {
+            if (cell.value === config.blankCellValue) {
                 blankCellCount += 1;
             }
-
-            return acc;
-        }, field);
+        }
 
         let foundDifficulty = DifficultyEnum.Newbie;
         for (const difficulty of Object.values(DifficultyEnum)) {
@@ -190,14 +187,6 @@ export class SerializableSudoku {
     }
 
     private static applySolvedGrid(field: FieldInterface, grid: Uint8Array): FieldInterface {
-        const solvedField = cloneField(field);
-
-        for (let y = 0; y < GRID_SIZE; y += 1) {
-            for (let x = 0; x < GRID_SIZE; x += 1) {
-                solvedField[y][x].value = grid[y * GRID_SIZE + x];
-            }
-        }
-
-        return solvedField;
+        return field.map((row, y) => row.map((cell, x) => ({ ...cell, value: grid[y * GRID_SIZE + x] ?? GRID_BLANK_VALUE })));
     }
 }

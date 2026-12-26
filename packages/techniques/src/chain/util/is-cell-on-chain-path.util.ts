@@ -10,6 +10,10 @@ export const isCellOnChainPath = (nodes: ChainSearchNodeInterface[], nodeIndex: 
     while (currentIndex !== CHAIN_SEARCH_ROOT_PARENT_INDEX) {
         const node = nodes[currentIndex];
 
+        if (!node) {
+            return false;
+        }
+
         if (isSameCell(node.cell, cell)) {
             return true;
         }

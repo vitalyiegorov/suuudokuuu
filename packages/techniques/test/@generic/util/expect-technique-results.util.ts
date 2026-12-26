@@ -11,7 +11,7 @@ import type { CellInterface } from '@suuudokuuu/generator';
 const sortCoordinates = <Coordinate extends number[]>(coordinates: Coordinate[]): Coordinate[] =>
     [...coordinates].sort((firstCoordinate, secondCoordinate) => {
         for (let coordinateIndex = 0; coordinateIndex < firstCoordinate.length; coordinateIndex += 1) {
-            const difference = firstCoordinate[coordinateIndex] - secondCoordinate[coordinateIndex];
+            const difference = (firstCoordinate[coordinateIndex] ?? 0) - (secondCoordinate[coordinateIndex] ?? 0);
 
             if (difference !== 0) {
                 return difference;

@@ -24,7 +24,7 @@ export class RegionForcingChainTechnique extends AbstractForcingChainTechnique {
         const positionIndexes = this.getPositionIndexes(scan, unitCellIndexes, value);
 
         return this.collectBranchResults(scan, positionIndexes.length, branchIndex =>
-            propagateForScan(scan, positionIndexes[branchIndex], value)
+            propagateForScan(scan, positionIndexes[branchIndex] ?? 0, value)
         );
     }
 
@@ -35,6 +35,6 @@ export class RegionForcingChainTechnique extends AbstractForcingChainTechnique {
             return [];
         }
 
-        return unitCellIndexes.filter(cellIndex => hasMaskValue(board.candidateMasks[cellIndex], value));
+        return unitCellIndexes.filter(cellIndex => hasMaskValue(board.candidateMasks[cellIndex] ?? 0, value));
     }
 }

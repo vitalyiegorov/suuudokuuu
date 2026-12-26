@@ -8,6 +8,7 @@ import { defaultSudokuConfig } from '../../src/sudoku/constant/default-sudoku-co
 import { emptyScoredCells } from '../../src/sudoku/constant/empty-scored-cells.constant';
 import { DifficultyEnum } from '../../src/sudoku/enum/difficulty.enum';
 import { getBlankCellCountByConfig } from '../../src/sudoku/util/get-blank-cell-count-by-config.util';
+import { getFieldCell } from '../../src/sudoku/util/get-field-cell.util';
 
 import type { CellInterface } from '../../src/sudoku/interface/cell.interface';
 
@@ -49,10 +50,11 @@ describe('Sudoku - Basic Operations', () => {
         expect.assertions(1);
 
         const sudoku = ExtendedSudoku.fromString(testFieldsString);
-        const cells: (CellInterface | undefined)[] = [sudoku.Field[0][0], undefined];
+        const firstCell = getFieldCell(sudoku.Field, { x: 0, y: 0 });
+        const cells: (CellInterface | undefined)[] = [firstCell, undefined];
         const blankCells: CellInterface[] = cells.filter(cell => sudoku.isBlankCell(cell));
 
-        expect(blankCells).toEqual([sudoku.Field[0][0]]);
+        expect(blankCells).toEqual([firstCell]);
     });
 
     it.each(difficultiesReachableByRandomDigging)('puzzle creation with difficulty "%s"', difficulty => {
@@ -87,7 +89,7 @@ describe('Sudoku - Basic Operations', () => {
 
         expect(blanks).toBe(firstFieldBlankLimit);
         expect(sudoku.Field.flat().filter(cell => cell.value !== defaultSudokuConfig.blankCellValue)).toEqual(
-            sudoku.FullField.flat().filter(cell => sudoku.Field[cell.y][cell.x].value !== defaultSudokuConfig.blankCellValue)
+            sudoku.FullField.flat().filter(cell => getFieldCell(sudoku.Field, cell).value !== defaultSudokuConfig.blankCellValue)
         );
     });
 
@@ -168,9 +170,7 @@ describe('Sudoku - Cell Value Operations', () => {
     describe('Sudoku - Scoring (deterministic)', () => {
         it('returns scoring arrays detached from future candidate calculations', () => {
             const sudoku = Sudoku.fromString('41735268985279613496314827524168539779623485153897142638546791262951374.174829563');
-            const {
-                7: { 8: cell }
-            } = sudoku.Field;
+            const cell = getFieldCell(sudoku.Field, { x: 8, y: 7 });
             const scored = sudoku.setCellValue({ ...cell, value: sudoku.getCorrectValue(cell) });
             expect(scored.values).not.toBe(emptyScoredCells.values);
             const repeated = sudoku.setCellValue({ ...cell, value: sudoku.getCorrectValue(cell) });
@@ -179,9 +179,7 @@ describe('Sudoku - Cell Value Operations', () => {
 
         it('does not share empty scoring values between results', () => {
             const sudoku = Sudoku.fromString('417352.898.27.613..6.14827..416.53..79623.8.15389.142638546.912..9.13...1748.9.6.');
-            const {
-                0: { 6: cell }
-            } = sudoku.Field;
+            const cell = getFieldCell(sudoku.Field, { x: 6, y: 0 });
             const first = sudoku.setCellValue({ ...cell, value: sudoku.getCorrectValue(cell) });
             const second = sudoku.setCellValue({ ...cell, value: sudoku.getCorrectValue(cell) });
             expect(first.values).not.toBe(second.values);
@@ -191,9 +189,7 @@ describe('Sudoku - Cell Value Operations', () => {
         it('complete a row', () => {
             const sudoku = Sudoku.fromString('417352.898.27.613..6.14827..416.53..79623.8.15389.142638546.912..9.13...1748.9.6.');
 
-            const {
-                0: { 6: cell }
-            } = sudoku.Field;
+            const cell = getFieldCell(sudoku.Field, { x: 6, y: 0 });
             const correct = sudoku.getCorrectValue(cell);
             const scored = sudoku.setCellValue({ ...cell, value: correct });
 
@@ -207,9 +203,7 @@ describe('Sudoku - Cell Value Operations', () => {
         it('complete a column', () => {
             const sudoku = Sudoku.fromString('417352.898.27.613..6.14827..416.53..79623.8.15389.142638546.912..9.13...1748.9.6.');
 
-            const {
-                2: { 2: cell }
-            } = sudoku.Field;
+            const cell = getFieldCell(sudoku.Field, { x: 2, y: 2 });
             const correct = sudoku.getCorrectValue(cell);
             const scored = sudoku.setCellValue({ ...cell, value: correct });
 
@@ -223,9 +217,7 @@ describe('Sudoku - Cell Value Operations', () => {
         it('complete a group', () => {
             const sudoku = Sudoku.fromString('417352.898.27.613..6.14827..416.53..79623.8.15389.142638546.912..9.13...1748.9.6.');
 
-            const {
-                3: { 0: cell }
-            } = sudoku.Field;
+            const cell = getFieldCell(sudoku.Field, { x: 0, y: 3 });
             const correct = sudoku.getCorrectValue(cell);
             const scored = sudoku.setCellValue({ ...cell, value: correct });
 
@@ -239,9 +231,7 @@ describe('Sudoku - Cell Value Operations', () => {
         it('complete all values', () => {
             const sudoku = Sudoku.fromString('417352.898.27.613..6.14827.2416.53..79623.8.15389.142638546.912.29.13...1748.9.6.');
 
-            const {
-                8: { 4: cell }
-            } = sudoku.Field;
+            const cell = getFieldCell(sudoku.Field, { x: 4, y: 8 });
             const correct = sudoku.getCorrectValue(cell);
             const scored = sudoku.setCellValue({ ...cell, value: correct });
 
@@ -255,9 +245,7 @@ describe('Sudoku - Cell Value Operations', () => {
         it('complete whole game', () => {
             const sudoku = Sudoku.fromString('41735268985279613496314827524168539779623485153897142638546791262951374.174829563');
 
-            const {
-                7: { 8: cell }
-            } = sudoku.Field;
+            const cell = getFieldCell(sudoku.Field, { x: 8, y: 7 });
             const correct = sudoku.getCorrectValue(cell);
             const scored = sudoku.setCellValue({ ...cell, value: correct });
 
@@ -286,9 +274,7 @@ describe('Sudoku - Candidates', () => {
     it('getCellCandidates should return single possible cell value', () => {
         const sudoku = Sudoku.fromString('27.3459.838.6..75..598.2..45.7986.4.1264378.5498...673.6312.5.784.793.267125.84.9');
 
-        const {
-            2: { 0: cell }
-        } = sudoku.Field;
+        const cell = getFieldCell(sudoku.Field, { x: 0, y: 2 });
         const candidates = sudoku.getCellCandidates(cell);
 
         expect(candidates).toStrictEqual([6]);
@@ -297,9 +283,7 @@ describe('Sudoku - Candidates', () => {
     it('getCellCandidates should return multiple possible cell values', () => {
         const sudoku = Sudoku.fromString('27.3459.838.6..75..598.2..45.7986.4.1264378.5498...673.6312.5.784.793.267125.84.9');
 
-        const {
-            5: { 4: cell }
-        } = sudoku.Field;
+        const cell = getFieldCell(sudoku.Field, { x: 4, y: 5 });
         const candidates = sudoku.getCellCandidates(cell);
 
         expect(candidates).toStrictEqual([1, 5]);

@@ -20,8 +20,8 @@ export class CellForcingChainTechnique extends AbstractForcingChainTechnique {
 
     private collectCellResults(scan: ForcingChainScanInterface, cellIndex: number): boolean {
         const board = scan.propagator.getBoard();
-        const values = getMaskValues(board.candidateMasks[cellIndex], board.valueCount);
+        const values = getMaskValues(board.candidateMasks[cellIndex] ?? 0, board.valueCount);
 
-        return this.collectBranchResults(scan, values.length, branchIndex => propagateForScan(scan, cellIndex, values[branchIndex]));
+        return this.collectBranchResults(scan, values.length, branchIndex => propagateForScan(scan, cellIndex, values[branchIndex] ?? 0));
     }
 }
