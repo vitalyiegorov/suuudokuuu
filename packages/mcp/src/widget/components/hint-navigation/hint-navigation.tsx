@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
+import { flushSync } from 'react-dom';
 
 import { isDefined } from '@rnw-community/shared';
 
@@ -16,19 +17,14 @@ interface Props {
 }
 
 export const HintNavigation = ({ isFirstPage, isLastPage, onBack, onPrimary, placementValue }: Props) => {
-    const backFocusVisibleRef = useRef<boolean | null>(null);
     const primaryRef = useRef<HTMLButtonElement>(null);
 
-    useEffect(() => {
-        if (isFirstPage && isDefined(backFocusVisibleRef.current)) {
-            primaryRef.current?.focus({ preventScroll: true, focusVisible: backFocusVisibleRef.current });
-            backFocusVisibleRef.current = null;
-        }
-    }, [isFirstPage]);
+    const handleBack = ({ currentTarget, detail }: MouseEvent<HTMLButtonElement>) => {
+        flushSync(onBack);
 
-    const handleBack = (event: MouseEvent<HTMLButtonElement>) => {
-        backFocusVisibleRef.current = event.detail === 0;
-        onBack();
+        if (!currentTarget.isConnected) {
+            primaryRef.current?.focus({ preventScroll: true, focusVisible: detail === 0 });
+        }
     };
 
     const finalLabel = isDefined(placementValue) ? `Place ${placementValue}` : 'Apply deductions';

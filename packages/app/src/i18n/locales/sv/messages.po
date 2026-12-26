@@ -47,15 +47,15 @@ msgid "{clueCount, plural, one {# clue · more than one solution} other {# clues
 msgstr "{clueCount, plural, one {# ledtråd · mer än en lösning} other {# ledtrådar · mer än en lösning}}"
 
 #: src/screens/components/import-screen/import-status/import-status.tsx
-msgid "{count, plural, =2 {Two {digit}s in box {box}} other {# {digit}s in box {box}}}"
+msgid "{count, plural, =2 {Two} other {#}} {digit}s in box {box}"
 msgstr "{count, plural, =2 {Två {digit}:or i ruta {box}} other {# st {digit} i ruta {box}}}"
 
 #: src/screens/components/import-screen/import-status/import-status.tsx
-msgid "{count, plural, =2 {Two {digit}s in column {column}} other {# {digit}s in column {column}}}"
+msgid "{count, plural, =2 {Two} other {#}} {digit}s in column {column}"
 msgstr "{count, plural, =2 {Två {digit}:or i kolumn {column}} other {# st {digit} i kolumn {column}}}"
 
 #: src/screens/components/import-screen/import-status/import-status.tsx
-msgid "{count, plural, =2 {Two {digit}s in row {row}} other {# {digit}s in row {row}}}"
+msgid "{count, plural, =2 {Two} other {#}} {digit}s in row {row}"
 msgstr "{count, plural, =2 {Två {digit}:or i rad {row}} other {# st {digit} i rad {row}}}"
 
 #: src/daily/components/daily-week-day/daily-week-day.tsx
@@ -130,14 +130,6 @@ msgstr "{mistakes, plural, one {# misstag} other {# misstag}}"
 msgid "{moveCount, plural, one {# move} other {# moves}}"
 msgstr "{moveCount, plural, one {# drag} other {# drag}}"
 
-#: src/game/components/available-values-item/available-values-item.tsx
-msgid "{remaining, plural, one {Enter {value}, # left to place} other {Enter {value}, # left to place}}"
-msgstr "{remaining, plural, one {Ange {value}, # kvar att placera} other {Ange {value}, # kvar att placera}}"
-
-#: src/game/components/candidate-input-item/candidate-input-item.tsx
-msgid "{remaining, plural, one {Note {value}, # left to place} other {Note {value}, # left to place}}"
-msgstr "{remaining, plural, one {Anteckna {value}, # kvar att placera} other {Anteckna {value}, # kvar att placera}}"
-
 #: src/history/components/completed-game-technique-summary/completed-game-technique-summary.tsx
 msgid "{revealCount, plural, one {# reveal} other {# reveals}}"
 msgstr "{revealCount, plural, one {# avslöjande} other {# avslöjanden}}"
@@ -150,30 +142,6 @@ msgstr "{score, plural, one {# poäng} other {# poäng}}"
 #: src/daily/components/daily-streak-summary/daily-streak-summary.tsx
 msgid "{streak, plural, one {# day streak} other {# day streak}}"
 msgstr "{streak, plural, one {Svit på # dag} other {Svit på # dagar}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at box {regionNumber}: # cells there can hold only the same # digits.}}"
-msgstr "{subsetSize, plural, one {Titta på ruta {regionNumber}: # cell där kan bara innehålla # siffra.} other {Titta på ruta {regionNumber}: # celler där kan bara innehålla samma # siffror.}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at box {regionNumber}: # digits there fit in only # cells.}}"
-msgstr "{subsetSize, plural, one {Titta på ruta {regionNumber}: # siffra får bara plats i # cell.} other {Titta på ruta {regionNumber}: # siffror får bara plats i # celler.}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at column {regionNumber}: # cells there can hold only the same # digits.}}"
-msgstr "{subsetSize, plural, one {Titta på kolumn {regionNumber}: # cell där kan bara innehålla # siffra.} other {Titta på kolumn {regionNumber}: # celler där kan bara innehålla samma # siffror.}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at column {regionNumber}: # digits there fit in only # cells.}}"
-msgstr "{subsetSize, plural, one {Titta på kolumn {regionNumber}: # siffra får bara plats i # cell.} other {Titta på kolumn {regionNumber}: # siffror får bara plats i # celler.}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at row {regionNumber}: # cells there can hold only the same # digits.}}"
-msgstr "{subsetSize, plural, one {Titta på rad {regionNumber}: # cell där kan bara innehålla # siffra.} other {Titta på rad {regionNumber}: # celler där kan bara innehålla samma # siffror.}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at row {regionNumber}: # digits there fit in only # cells.}}"
-msgstr "{subsetSize, plural, one {Titta på rad {regionNumber}: # siffra får bara plats i # cell.} other {Titta på rad {regionNumber}: # siffror får bara plats i # celler.}}"
 
 #: src/screens/components/import-screen/import-status/import-status.tsx
 msgid "{uncertainCellCount, plural, one {Check the dotted digit} other {Check the # dotted digits}}"
@@ -831,6 +799,10 @@ msgstr "Tom rektangel"
 msgid "English"
 msgstr "English"
 
+#: src/game/components/available-values-item/available-values-item.tsx
+msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
+msgstr "{remaining, plural, one {Ange {value}, # kvar att placera} other {Ange {value}, # kvar att placera}}"
+
 #: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
 msgid "Enter a theme name"
 msgstr "Ange ett temanamn"
@@ -1311,13 +1283,37 @@ msgstr "Läser in den senaste utvecklingsversionen…"
 msgid "Look around cell {cellName}."
 msgstr "Titta runt cellen {cellName}."
 
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
+msgstr "{subsetSize, plural, one {Titta på ruta {regionNumber}: # cell där kan bara innehålla # siffra.} other {Titta på ruta {regionNumber}: # celler där kan bara innehålla samma # siffror.}}"
+
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
+msgstr "{subsetSize, plural, one {Titta på ruta {regionNumber}: # siffra får bara plats i # cell.} other {Titta på ruta {regionNumber}: # siffror får bara plats i # celler.}}"
+
 #: src/game/components/hint-level-narration/hint-level-narration.tsx
 msgid "Look at box {regionNumber}."
 msgstr "Titta på ruta {regionNumber}."
 
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
+msgstr "{subsetSize, plural, one {Titta på kolumn {regionNumber}: # cell där kan bara innehålla # siffra.} other {Titta på kolumn {regionNumber}: # celler där kan bara innehålla samma # siffror.}}"
+
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
+msgstr "{subsetSize, plural, one {Titta på kolumn {regionNumber}: # siffra får bara plats i # cell.} other {Titta på kolumn {regionNumber}: # siffror får bara plats i # celler.}}"
+
 #: src/game/components/hint-level-narration/hint-level-narration.tsx
 msgid "Look at column {regionNumber}."
 msgstr "Titta på kolumn {regionNumber}."
+
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
+msgstr "{subsetSize, plural, one {Titta på rad {regionNumber}: # cell där kan bara innehålla # siffra.} other {Titta på rad {regionNumber}: # celler där kan bara innehålla samma # siffror.}}"
+
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
+msgstr "{subsetSize, plural, one {Titta på rad {regionNumber}: # siffra får bara plats i # cell.} other {Titta på rad {regionNumber}: # siffror får bara plats i # celler.}}"
 
 #: src/game/components/hint-level-narration/hint-level-narration.tsx
 msgid "Look at row {regionNumber}."
@@ -1515,6 +1511,10 @@ msgstr "Ingen statistik än"
 #: src/daily/components/daily-week-day/daily-week-day.tsx
 msgid "Not solved"
 msgstr "Inte löst"
+
+#: src/game/components/candidate-input-item/candidate-input-item.tsx
+msgid "Note {value}, {remaining, plural, one {# left to place} other {# left to place}}"
+msgstr "{remaining, plural, one {Anteckna {value}, # kvar att placera} other {Anteckna {value}, # kvar att placera}}"
 
 #: src/game/components/input-mode-button/input-mode-button.tsx
 msgid "Notes mode"

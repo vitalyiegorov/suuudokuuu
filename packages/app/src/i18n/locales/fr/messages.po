@@ -49,15 +49,15 @@ msgid "{clueCount, plural, one {# clue · more than one solution} other {# clues
 msgstr "{clueCount, plural, one {# indice · plusieurs solutions} other {# indices · plusieurs solutions}}"
 
 #: src/screens/components/import-screen/import-status/import-status.tsx
-msgid "{count, plural, =2 {Two {digit}s in box {box}} other {# {digit}s in box {box}}}"
+msgid "{count, plural, =2 {Two} other {#}} {digit}s in box {box}"
 msgstr "{count, plural, =2 {Deux {digit} dans la région {box}} other {# fois {digit} dans la région {box}}}"
 
 #: src/screens/components/import-screen/import-status/import-status.tsx
-msgid "{count, plural, =2 {Two {digit}s in column {column}} other {# {digit}s in column {column}}}"
+msgid "{count, plural, =2 {Two} other {#}} {digit}s in column {column}"
 msgstr "{count, plural, =2 {Deux {digit} dans la colonne {column}} other {# fois {digit} dans la colonne {column}}}"
 
 #: src/screens/components/import-screen/import-status/import-status.tsx
-msgid "{count, plural, =2 {Two {digit}s in row {row}} other {# {digit}s in row {row}}}"
+msgid "{count, plural, =2 {Two} other {#}} {digit}s in row {row}"
 msgstr "{count, plural, =2 {Deux {digit} dans la ligne {row}} other {# fois {digit} dans la ligne {row}}}"
 
 #: src/daily/components/daily-week-day/daily-week-day.tsx
@@ -132,14 +132,6 @@ msgstr "{mistakes, plural, one {# erreur} other {# erreurs}}"
 msgid "{moveCount, plural, one {# move} other {# moves}}"
 msgstr "{moveCount, plural, one {# coup} other {# coups}}"
 
-#: src/game/components/available-values-item/available-values-item.tsx
-msgid "{remaining, plural, one {Enter {value}, # left to place} other {Enter {value}, # left to place}}"
-msgstr "{remaining, plural, one {Saisir {value}, # restant à placer} other {Saisir {value}, # restants à placer}}"
-
-#: src/game/components/candidate-input-item/candidate-input-item.tsx
-msgid "{remaining, plural, one {Note {value}, # left to place} other {Note {value}, # left to place}}"
-msgstr "{remaining, plural, one {Noter {value}, # restant à placer} other {Noter {value}, # restants à placer}}"
-
 #: src/history/components/completed-game-technique-summary/completed-game-technique-summary.tsx
 msgid "{revealCount, plural, one {# reveal} other {# reveals}}"
 msgstr "{revealCount, plural, one {# révélation} many {# révélations} other {# révélations}}"
@@ -152,30 +144,6 @@ msgstr "{score, plural, one {# point} other {# points}}"
 #: src/daily/components/daily-streak-summary/daily-streak-summary.tsx
 msgid "{streak, plural, one {# day streak} other {# day streak}}"
 msgstr "{streak, plural, one {Série de # jour} other {Série de # jours}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at box {regionNumber}: # cells there can hold only the same # digits.}}"
-msgstr "{subsetSize, plural, one {Regardez région {regionNumber} : # case ne peut contenir que # chiffre.} other {Regardez région {regionNumber} : # cases ne peuvent contenir que les mêmes # chiffres.}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at box {regionNumber}: # digits there fit in only # cells.}}"
-msgstr "{subsetSize, plural, one {Regardez région {regionNumber} : # chiffre ne tient que dans # case.} other {Regardez région {regionNumber} : # chiffres ne tiennent que dans # cases.}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at column {regionNumber}: # cells there can hold only the same # digits.}}"
-msgstr "{subsetSize, plural, one {Regardez colonne {regionNumber} : # case ne peut contenir que # chiffre.} other {Regardez colonne {regionNumber} : # cases ne peuvent contenir que les mêmes # chiffres.}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at column {regionNumber}: # digits there fit in only # cells.}}"
-msgstr "{subsetSize, plural, one {Regardez colonne {regionNumber} : # chiffre ne tient que dans # case.} other {Regardez colonne {regionNumber} : # chiffres ne tiennent que dans # cases.}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at row {regionNumber}: # cells there can hold only the same # digits.}}"
-msgstr "{subsetSize, plural, one {Regardez ligne {regionNumber} : # case ne peut contenir que # chiffre.} other {Regardez ligne {regionNumber} : # cases ne peuvent contenir que les mêmes # chiffres.}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at row {regionNumber}: # digits there fit in only # cells.}}"
-msgstr "{subsetSize, plural, one {Regardez ligne {regionNumber} : # chiffre ne tient que dans # case.} other {Regardez ligne {regionNumber} : # chiffres ne tiennent que dans # cases.}}"
 
 #: src/screens/components/import-screen/import-status/import-status.tsx
 msgid "{uncertainCellCount, plural, one {Check the dotted digit} other {Check the # dotted digits}}"
@@ -833,6 +801,10 @@ msgstr "Rectangle vide"
 msgid "English"
 msgstr "English"
 
+#: src/game/components/available-values-item/available-values-item.tsx
+msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
+msgstr "{remaining, plural, one {Saisir {value}, # restant à placer} other {Saisir {value}, # restants à placer}}"
+
 #: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
 msgid "Enter a theme name"
 msgstr "Saisissez un nom de thème"
@@ -1313,13 +1285,37 @@ msgstr "Chargement de la dernière version de développement…"
 msgid "Look around cell {cellName}."
 msgstr "Regardez autour de la case {cellName}."
 
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
+msgstr "{subsetSize, plural, one {Regardez région {regionNumber} : # case ne peut contenir que # chiffre.} other {Regardez région {regionNumber} : # cases ne peuvent contenir que les mêmes # chiffres.}}"
+
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
+msgstr "{subsetSize, plural, one {Regardez région {regionNumber} : # chiffre ne tient que dans # case.} other {Regardez région {regionNumber} : # chiffres ne tiennent que dans # cases.}}"
+
 #: src/game/components/hint-level-narration/hint-level-narration.tsx
 msgid "Look at box {regionNumber}."
 msgstr "Regardez région {regionNumber}."
 
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
+msgstr "{subsetSize, plural, one {Regardez colonne {regionNumber} : # case ne peut contenir que # chiffre.} other {Regardez colonne {regionNumber} : # cases ne peuvent contenir que les mêmes # chiffres.}}"
+
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
+msgstr "{subsetSize, plural, one {Regardez colonne {regionNumber} : # chiffre ne tient que dans # case.} other {Regardez colonne {regionNumber} : # chiffres ne tiennent que dans # cases.}}"
+
 #: src/game/components/hint-level-narration/hint-level-narration.tsx
 msgid "Look at column {regionNumber}."
 msgstr "Regardez colonne {regionNumber}."
+
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
+msgstr "{subsetSize, plural, one {Regardez ligne {regionNumber} : # case ne peut contenir que # chiffre.} other {Regardez ligne {regionNumber} : # cases ne peuvent contenir que les mêmes # chiffres.}}"
+
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
+msgstr "{subsetSize, plural, one {Regardez ligne {regionNumber} : # chiffre ne tient que dans # case.} other {Regardez ligne {regionNumber} : # chiffres ne tiennent que dans # cases.}}"
 
 #: src/game/components/hint-level-narration/hint-level-narration.tsx
 msgid "Look at row {regionNumber}."
@@ -1517,6 +1513,10 @@ msgstr "Pas encore de stats"
 #: src/daily/components/daily-week-day/daily-week-day.tsx
 msgid "Not solved"
 msgstr "Non résolue"
+
+#: src/game/components/candidate-input-item/candidate-input-item.tsx
+msgid "Note {value}, {remaining, plural, one {# left to place} other {# left to place}}"
+msgstr "{remaining, plural, one {Noter {value}, # restant à placer} other {Noter {value}, # restants à placer}}"
 
 #: src/game/components/input-mode-button/input-mode-button.tsx
 msgid "Notes mode"

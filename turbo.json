@@ -8,7 +8,7 @@
             "outputs": ["node_modules/.cache/tsbuildinfo*.json", "**/node_modules/.cache/tsbuildinfo*.json"]
         },
         "@suuudokuuu/web-tests#ts": {
-            "dependsOn": ["^transit", "@suuudokuuu/app#ts", "@suuudokuuu/landing#ts"],
+            "dependsOn": ["^transit", "@suuudokuuu/app#ts", "@suuudokuuu/landing#ts", "@suuudokuuu/mcp#build"],
             "outputs": ["node_modules/.cache/tsbuildinfo*.json", "**/node_modules/.cache/tsbuildinfo*.json"]
         },
         "transit": {

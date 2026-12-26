@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import { memo, use, useEffect, useState, useSyncExternalStore } from 'react';
+import { type Ref, memo, use, useImperativeHandle, useState, useSyncExternalStore } from 'react';
 import { Pressable } from 'react-native';
 import {
     createAnimatedComponent,
@@ -36,17 +36,21 @@ const SUCCESS_POP_DIP = 1 - 0.05;
 const SUCCESS_POP_INPUT = [0, 0.5, 0.8, 1];
 const SUCCESS_POP_OUTPUT = [1, SUCCESS_POP_PEAK, SUCCESS_POP_DIP, 1];
 
+export interface FieldCellRef {
+    triggerSuccess: OnEventFn<void>;
+}
+
 interface Props {
     readonly cellMargin: number;
     readonly cellSize: number;
     readonly comboAnimationGeneration: number;
     readonly onSelect: OnEventFn<CellInterface | undefined>;
     readonly position: Pick<CellInterface, 'x' | 'y'>;
-    readonly successGeneration: number;
+    readonly ref: Ref<FieldCellRef>;
 }
 
 export const FieldCell = memo(function FieldCell(props: Props) {
-    const { cellMargin, cellSize, comboAnimationGeneration, onSelect, position, successGeneration } = props;
+    const { cellMargin, cellSize, comboAnimationGeneration, onSelect, position, ref } = props;
     const { x, y } = position;
 
     const { i18n } = useLingui();
@@ -56,17 +60,8 @@ export const FieldCell = memo(function FieldCell(props: Props) {
     const isMotionReduced = useReduceMotion();
 
     const [isSuccessPulsing, setIsSuccessPulsing] = useState(false);
-    const [seenSuccessGeneration, setSeenSuccessGeneration] = useState(successGeneration);
 
     const successAnimation = useSharedValue(0);
-
-    if (successGeneration !== seenSuccessGeneration) {
-        setSeenSuccessGeneration(successGeneration);
-
-        if (successGeneration > 0) {
-            setIsSuccessPulsing(true);
-        }
-    }
 
     const successPopAnimatedStyles = useAnimatedStyle(() => {
         if (!isSuccessPulsing || isMotionReduced) {
@@ -79,22 +74,21 @@ export const FieldCell = memo(function FieldCell(props: Props) {
         };
     });
 
-    useEffect(() => {
-        if (successGeneration === 0) {
-            return;
+    useImperativeHandle(ref, () => ({
+        triggerSuccess: () => {
+            setIsSuccessPulsing(true);
+            successAnimation.set(
+                withSequence(
+                    withTiming(1, isMotionReduced ? successHoldConfig : successAnimationConfig),
+                    withTiming(0, instantAnimationConfig, finished => {
+                        if (finished === true) {
+                            scheduleOnRN(setIsSuccessPulsing, false);
+                        }
+                    })
+                )
+            );
         }
-
-        successAnimation.set(
-            withSequence(
-                withTiming(1, isMotionReduced ? successHoldConfig : successAnimationConfig),
-                withTiming(0, instantAnimationConfig, finished => {
-                    if (finished === true) {
-                        scheduleOnRN(setIsSuccessPulsing, false);
-                    }
-                })
-            )
-        );
-    }, [successGeneration, isMotionReduced, successAnimation]);
+    }));
 
     if (!isDefined(content)) {
         return null;

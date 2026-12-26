@@ -49,15 +49,15 @@ msgid "{clueCount, plural, one {# clue · more than one solution} other {# clues
 msgstr "{clueCount, plural, one {# підказка · більше одного розв’язку} few {# підказки · більше одного розв’язку} many {# підказок · більше одного розв’язку} other {# підказки · більше одного розв’язку}}"
 
 #: src/screens/components/import-screen/import-status/import-status.tsx
-msgid "{count, plural, =2 {Two {digit}s in box {box}} other {# {digit}s in box {box}}}"
+msgid "{count, plural, =2 {Two} other {#}} {digit}s in box {box}"
 msgstr "{count, plural, =2 {Дві {digit} у блоці {box}} other {{digit} × # у блоці {box}}}"
 
 #: src/screens/components/import-screen/import-status/import-status.tsx
-msgid "{count, plural, =2 {Two {digit}s in column {column}} other {# {digit}s in column {column}}}"
+msgid "{count, plural, =2 {Two} other {#}} {digit}s in column {column}"
 msgstr "{count, plural, =2 {Дві {digit} у стовпці {column}} other {{digit} × # у стовпці {column}}}"
 
 #: src/screens/components/import-screen/import-status/import-status.tsx
-msgid "{count, plural, =2 {Two {digit}s in row {row}} other {# {digit}s in row {row}}}"
+msgid "{count, plural, =2 {Two} other {#}} {digit}s in row {row}"
 msgstr "{count, plural, =2 {Дві {digit} у рядку {row}} other {{digit} × # у рядку {row}}}"
 
 #: src/daily/components/daily-week-day/daily-week-day.tsx
@@ -132,14 +132,6 @@ msgstr "{mistakes, plural, one {# помилка} few {# помилки} many {#
 msgid "{moveCount, plural, one {# move} other {# moves}}"
 msgstr "{moveCount, plural, one {# хід} few {# ходи} many {# ходів} other {# ходу}}"
 
-#: src/game/components/available-values-item/available-values-item.tsx
-msgid "{remaining, plural, one {Enter {value}, # left to place} other {Enter {value}, # left to place}}"
-msgstr "{remaining, plural, one {Ввести {value}, залишилася # клітинка} few {Ввести {value}, залишилося # клітинки} many {Ввести {value}, залишилося # клітинок} other {Ввести {value}, залишилося # клітинки}}"
-
-#: src/game/components/candidate-input-item/candidate-input-item.tsx
-msgid "{remaining, plural, one {Note {value}, # left to place} other {Note {value}, # left to place}}"
-msgstr "{remaining, plural, one {Позначити {value}, залишилася # клітинка} few {Позначити {value}, залишилося # клітинки} many {Позначити {value}, залишилося # клітинок} other {Позначити {value}, залишилося # клітинки}}"
-
 #: src/history/components/completed-game-technique-summary/completed-game-technique-summary.tsx
 msgid "{revealCount, plural, one {# reveal} other {# reveals}}"
 msgstr "{revealCount, plural, one {# розкриття} few {# розкриття} many {# розкриттів} other {# розкриття}}"
@@ -152,30 +144,6 @@ msgstr "{score, plural, one {# бал} few {# бали} many {# балів} othe
 #: src/daily/components/daily-streak-summary/daily-streak-summary.tsx
 msgid "{streak, plural, one {# day streak} other {# day streak}}"
 msgstr "{streak, plural, one {Серія # день} few {Серія # дні} many {Серія # днів} other {Серія # дня}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at box {regionNumber}: # cells there can hold only the same # digits.}}"
-msgstr "{subsetSize, plural, one {Подивіться на блок {regionNumber}: # клітинка там може містити лише ту саму # цифру.} few {Подивіться на блок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.} many {Подивіться на блок {regionNumber}: # клітинок там можуть містити лише ті самі # цифр.} other {Подивіться на блок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at box {regionNumber}: # digits there fit in only # cells.}}"
-msgstr "{subsetSize, plural, one {Подивіться на блок {regionNumber}: # цифра там може стояти лише в # клітинці.} few {Подивіться на блок {regionNumber}: # цифри там можуть стояти лише в # клітинках.} many {Подивіться на блок {regionNumber}: # цифр там можуть стояти лише в # клітинках.} other {Подивіться на блок {regionNumber}: # цифри там можуть стояти лише в # клітинках.}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at column {regionNumber}: # cells there can hold only the same # digits.}}"
-msgstr "{subsetSize, plural, one {Подивіться на стовпець {regionNumber}: # клітинка там може містити лише ту саму # цифру.} few {Подивіться на стовпець {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.} many {Подивіться на стовпець {regionNumber}: # клітинок там можуть містити лише ті самі # цифр.} other {Подивіться на стовпець {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at column {regionNumber}: # digits there fit in only # cells.}}"
-msgstr "{subsetSize, plural, one {Подивіться на стовпець {regionNumber}: # цифра там може стояти лише в # клітинці.} few {Подивіться на стовпець {regionNumber}: # цифри там можуть стояти лише в # клітинках.} many {Подивіться на стовпець {regionNumber}: # цифр там можуть стояти лише в # клітинках.} other {Подивіться на стовпець {regionNumber}: # цифри там можуть стояти лише в # клітинках.}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at row {regionNumber}: # cells there can hold only the same # digits.}}"
-msgstr "{subsetSize, plural, one {Подивіться на рядок {regionNumber}: # клітинка там може містити лише ту саму # цифру.} few {Подивіться на рядок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.} many {Подивіться на рядок {regionNumber}: # клітинок там можуть містити лише ті самі # цифр.} other {Подивіться на рядок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at row {regionNumber}: # digits there fit in only # cells.}}"
-msgstr "{subsetSize, plural, one {Подивіться на рядок {regionNumber}: # цифра там може стояти лише в # клітинці.} few {Подивіться на рядок {regionNumber}: # цифри там можуть стояти лише в # клітинках.} many {Подивіться на рядок {regionNumber}: # цифр там можуть стояти лише в # клітинках.} other {Подивіться на рядок {regionNumber}: # цифри там можуть стояти лише в # клітинках.}}"
 
 #: src/screens/components/import-screen/import-status/import-status.tsx
 msgid "{uncertainCellCount, plural, one {Check the dotted digit} other {Check the # dotted digits}}"
@@ -833,6 +801,10 @@ msgstr "Порожній прямокутник"
 msgid "English"
 msgstr "English"
 
+#: src/game/components/available-values-item/available-values-item.tsx
+msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
+msgstr "{remaining, plural, one {Ввести {value}, залишилася # клітинка} few {Ввести {value}, залишилося # клітинки} many {Ввести {value}, залишилося # клітинок} other {Ввести {value}, залишилося # клітинки}}"
+
 #: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
 msgid "Enter a theme name"
 msgstr "Введи назву теми"
@@ -1313,13 +1285,37 @@ msgstr "Завантаження найновішої збірки для роз
 msgid "Look around cell {cellName}."
 msgstr "Подивіться навколо клітинки {cellName}."
 
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
+msgstr "{subsetSize, plural, one {Подивіться на блок {regionNumber}: # клітинка там може містити лише ту саму # цифру.} few {Подивіться на блок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.} many {Подивіться на блок {regionNumber}: # клітинок там можуть містити лише ті самі # цифр.} other {Подивіться на блок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.}}"
+
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
+msgstr "{subsetSize, plural, one {Подивіться на блок {regionNumber}: # цифра там може стояти лише в # клітинці.} few {Подивіться на блок {regionNumber}: # цифри там можуть стояти лише в # клітинках.} many {Подивіться на блок {regionNumber}: # цифр там можуть стояти лише в # клітинках.} other {Подивіться на блок {regionNumber}: # цифри там можуть стояти лише в # клітинках.}}"
+
 #: src/game/components/hint-level-narration/hint-level-narration.tsx
 msgid "Look at box {regionNumber}."
 msgstr "Подивіться на блок {regionNumber}."
 
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
+msgstr "{subsetSize, plural, one {Подивіться на стовпець {regionNumber}: # клітинка там може містити лише ту саму # цифру.} few {Подивіться на стовпець {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.} many {Подивіться на стовпець {regionNumber}: # клітинок там можуть містити лише ті самі # цифр.} other {Подивіться на стовпець {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.}}"
+
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
+msgstr "{subsetSize, plural, one {Подивіться на стовпець {regionNumber}: # цифра там може стояти лише в # клітинці.} few {Подивіться на стовпець {regionNumber}: # цифри там можуть стояти лише в # клітинках.} many {Подивіться на стовпець {regionNumber}: # цифр там можуть стояти лише в # клітинках.} other {Подивіться на стовпець {regionNumber}: # цифри там можуть стояти лише в # клітинках.}}"
+
 #: src/game/components/hint-level-narration/hint-level-narration.tsx
 msgid "Look at column {regionNumber}."
 msgstr "Подивіться на стовпець {regionNumber}."
+
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
+msgstr "{subsetSize, plural, one {Подивіться на рядок {regionNumber}: # клітинка там може містити лише ту саму # цифру.} few {Подивіться на рядок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.} many {Подивіться на рядок {regionNumber}: # клітинок там можуть містити лише ті самі # цифр.} other {Подивіться на рядок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.}}"
+
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
+msgstr "{subsetSize, plural, one {Подивіться на рядок {regionNumber}: # цифра там може стояти лише в # клітинці.} few {Подивіться на рядок {regionNumber}: # цифри там можуть стояти лише в # клітинках.} many {Подивіться на рядок {regionNumber}: # цифр там можуть стояти лише в # клітинках.} other {Подивіться на рядок {regionNumber}: # цифри там можуть стояти лише в # клітинках.}}"
 
 #: src/game/components/hint-level-narration/hint-level-narration.tsx
 msgid "Look at row {regionNumber}."
@@ -1517,6 +1513,10 @@ msgstr "Статистики ще немає"
 #: src/daily/components/daily-week-day/daily-week-day.tsx
 msgid "Not solved"
 msgstr "Не розв’язано"
+
+#: src/game/components/candidate-input-item/candidate-input-item.tsx
+msgid "Note {value}, {remaining, plural, one {# left to place} other {# left to place}}"
+msgstr "{remaining, plural, one {Позначити {value}, залишилася # клітинка} few {Позначити {value}, залишилося # клітинки} many {Позначити {value}, залишилося # клітинок} other {Позначити {value}, залишилося # клітинки}}"
 
 #: src/game/components/input-mode-button/input-mode-button.tsx
 msgid "Notes mode"

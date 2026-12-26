@@ -9,7 +9,7 @@ export default function globalSetup() {
 
     if (!existsSync(webAppDistEntryPoint)) {
         throw new Error(
-            `Missing ${webAppDistEntryPoint}. Run "bun run --filter @suuudokuuu/app export:web" (or "bunx --no-install expo export --platform=web" inside packages/app) before running the web E2E suite.`
+            `Missing ${webAppDistEntryPoint}. Run "bunx --no-install turbo run export:web --filter=@suuudokuuu/app" before running the web E2E suite.`
         );
     }
 

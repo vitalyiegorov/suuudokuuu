@@ -47,15 +47,15 @@ msgid "{clueCount, plural, one {# clue · more than one solution} other {# clues
 msgstr "{clueCount, plural, one {# संकेत · एक से अधिक हल} other {# संकेत · एक से अधिक हल}}"
 
 #: src/screens/components/import-screen/import-status/import-status.tsx
-msgid "{count, plural, =2 {Two {digit}s in box {box}} other {# {digit}s in box {box}}}"
+msgid "{count, plural, =2 {Two} other {#}} {digit}s in box {box}"
 msgstr "{count, plural, =2 {बॉक्स {box} में दो {digit}} other {बॉक्स {box} में # बार {digit}}}"
 
 #: src/screens/components/import-screen/import-status/import-status.tsx
-msgid "{count, plural, =2 {Two {digit}s in column {column}} other {# {digit}s in column {column}}}"
+msgid "{count, plural, =2 {Two} other {#}} {digit}s in column {column}"
 msgstr "{count, plural, =2 {स्तंभ {column} में दो {digit}} other {स्तंभ {column} में # बार {digit}}}"
 
 #: src/screens/components/import-screen/import-status/import-status.tsx
-msgid "{count, plural, =2 {Two {digit}s in row {row}} other {# {digit}s in row {row}}}"
+msgid "{count, plural, =2 {Two} other {#}} {digit}s in row {row}"
 msgstr "{count, plural, =2 {पंक्ति {row} में दो {digit}} other {पंक्ति {row} में # बार {digit}}}"
 
 #: src/daily/components/daily-week-day/daily-week-day.tsx
@@ -130,14 +130,6 @@ msgstr "{mistakes, plural, one {# गलती} other {# गलतियाँ}}
 msgid "{moveCount, plural, one {# move} other {# moves}}"
 msgstr "{moveCount, plural, one {# चाल} other {# चालें}}"
 
-#: src/game/components/available-values-item/available-values-item.tsx
-msgid "{remaining, plural, one {Enter {value}, # left to place} other {Enter {value}, # left to place}}"
-msgstr "{remaining, plural, one {{value} भरें, # बाकी} other {{value} भरें, # बाकी}}"
-
-#: src/game/components/candidate-input-item/candidate-input-item.tsx
-msgid "{remaining, plural, one {Note {value}, # left to place} other {Note {value}, # left to place}}"
-msgstr "{remaining, plural, one {{value} नोट करें, # बाकी} other {{value} नोट करें, # बाकी}}"
-
 #: src/history/components/completed-game-technique-summary/completed-game-technique-summary.tsx
 msgid "{revealCount, plural, one {# reveal} other {# reveals}}"
 msgstr "{revealCount, plural, one {# प्रकटन} other {# प्रकटन}}"
@@ -150,30 +142,6 @@ msgstr "{score, plural, one {# अंक} other {# अंक}}"
 #: src/daily/components/daily-streak-summary/daily-streak-summary.tsx
 msgid "{streak, plural, one {# day streak} other {# day streak}}"
 msgstr "{streak, plural, one {# दिन का सिलसिला} other {# दिन का सिलसिला}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at box {regionNumber}: # cells there can hold only the same # digits.}}"
-msgstr "{subsetSize, plural, one {बॉक्स {regionNumber} देखें: वहाँ # सेल केवल # अंक रख सकता है।} other {बॉक्स {regionNumber} देखें: वहाँ # सेल केवल उन्हीं # अंकों को रख सकते हैं।}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at box {regionNumber}: # digits there fit in only # cells.}}"
-msgstr "{subsetSize, plural, one {बॉक्स {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकता है।} other {बॉक्स {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकते हैं।}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at column {regionNumber}: # cells there can hold only the same # digits.}}"
-msgstr "{subsetSize, plural, one {स्तंभ {regionNumber} देखें: वहाँ # सेल केवल # अंक रख सकता है।} other {स्तंभ {regionNumber} देखें: वहाँ # सेल केवल उन्हीं # अंकों को रख सकते हैं।}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at column {regionNumber}: # digits there fit in only # cells.}}"
-msgstr "{subsetSize, plural, one {स्तंभ {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकता है।} other {स्तंभ {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकते हैं।}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at row {regionNumber}: # cells there can hold only the same # digits.}}"
-msgstr "{subsetSize, plural, one {पंक्ति {regionNumber} देखें: वहाँ # सेल केवल # अंक रख सकता है।} other {पंक्ति {regionNumber} देखें: वहाँ # सेल केवल उन्हीं # अंकों को रख सकते हैं।}}"
-
-#: src/game/utils/game-get-subset-narration.util.ts
-msgid "{subsetSize, plural, other {Look at row {regionNumber}: # digits there fit in only # cells.}}"
-msgstr "{subsetSize, plural, one {पंक्ति {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकता है।} other {पंक्ति {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकते हैं।}}"
 
 #: src/screens/components/import-screen/import-status/import-status.tsx
 msgid "{uncertainCellCount, plural, one {Check the dotted digit} other {Check the # dotted digits}}"
@@ -831,6 +799,10 @@ msgstr "खाली आयत"
 msgid "English"
 msgstr "English"
 
+#: src/game/components/available-values-item/available-values-item.tsx
+msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
+msgstr "{remaining, plural, one {{value} भरें, # बाकी} other {{value} भरें, # बाकी}}"
+
 #: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
 msgid "Enter a theme name"
 msgstr "थीम का नाम दर्ज करें"
@@ -1311,13 +1283,37 @@ msgstr "नवीनतम डेवलपमेंट बिल्ड लोड
 msgid "Look around cell {cellName}."
 msgstr "सेल {cellName} के आसपास देखें।"
 
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
+msgstr "{subsetSize, plural, one {बॉक्स {regionNumber} देखें: वहाँ # सेल केवल # अंक रख सकता है।} other {बॉक्स {regionNumber} देखें: वहाँ # सेल केवल उन्हीं # अंकों को रख सकते हैं।}}"
+
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
+msgstr "{subsetSize, plural, one {बॉक्स {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकता है।} other {बॉक्स {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकते हैं।}}"
+
 #: src/game/components/hint-level-narration/hint-level-narration.tsx
 msgid "Look at box {regionNumber}."
 msgstr "बॉक्स {regionNumber} देखें।"
 
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
+msgstr "{subsetSize, plural, one {स्तंभ {regionNumber} देखें: वहाँ # सेल केवल # अंक रख सकता है।} other {स्तंभ {regionNumber} देखें: वहाँ # सेल केवल उन्हीं # अंकों को रख सकते हैं।}}"
+
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
+msgstr "{subsetSize, plural, one {स्तंभ {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकता है।} other {स्तंभ {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकते हैं।}}"
+
 #: src/game/components/hint-level-narration/hint-level-narration.tsx
 msgid "Look at column {regionNumber}."
 msgstr "स्तंभ {regionNumber} देखें।"
+
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
+msgstr "{subsetSize, plural, one {पंक्ति {regionNumber} देखें: वहाँ # सेल केवल # अंक रख सकता है।} other {पंक्ति {regionNumber} देखें: वहाँ # सेल केवल उन्हीं # अंकों को रख सकते हैं।}}"
+
+#: src/game/utils/game-get-subset-narration.util.ts
+msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
+msgstr "{subsetSize, plural, one {पंक्ति {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकता है।} other {पंक्ति {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकते हैं।}}"
 
 #: src/game/components/hint-level-narration/hint-level-narration.tsx
 msgid "Look at row {regionNumber}."
@@ -1515,6 +1511,10 @@ msgstr "अभी कोई आँकड़े नहीं"
 #: src/daily/components/daily-week-day/daily-week-day.tsx
 msgid "Not solved"
 msgstr "हल नहीं हुआ"
+
+#: src/game/components/candidate-input-item/candidate-input-item.tsx
+msgid "Note {value}, {remaining, plural, one {# left to place} other {# left to place}}"
+msgstr "{remaining, plural, one {{value} नोट करें, # बाकी} other {{value} नोट करें, # बाकी}}"
 
 #: src/game/components/input-mode-button/input-mode-button.tsx
 msgid "Notes mode"
