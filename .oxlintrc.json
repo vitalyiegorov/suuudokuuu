@@ -1278,7 +1278,7 @@
             "plugins": ["vitest", "promise"]
         },
         {
-            "files": ["packages/{encoder,field-core,grid-vision,progress}/**", "apps/**", "tests/web-tests/**"],
+            "files": ["packages/encoder/**", "apps/**", "tests/web-tests/**"],
             "rules": {
                 "max-params": ["error", 4]
             }
@@ -1436,7 +1436,7 @@
                 "packages/grid-vision/src/board/util/has-dark-ink.util.ts",
                 "packages/grid-vision/src/board/util/warp-board.util.ts",
                 "packages/grid-vision/src/glyph/util/extract-cell-glyph.util.ts",
-                "packages/grid-vision/src/glyph/util/read-cell-ink.util.ts",
+                "packages/grid-vision/src/glyph/util/read-board-ink.util.ts",
                 "packages/grid-vision/src/glyph/util/run-classifier-layer.util.ts",
                 "packages/grid-vision/src/image/util/adaptive-threshold.util.ts",
                 "packages/grid-vision/src/image/util/downscale-luma.util.ts",
@@ -1463,7 +1463,7 @@
         {
             "files": [
                 "packages/grid-vision/src/glyph/util/extract-cell-glyph.util.ts",
-                "packages/grid-vision/src/glyph/util/read-cell-ink.util.ts",
+                "packages/grid-vision/src/glyph/util/read-board-ink.util.ts",
                 "packages/grid-vision/src/glyph/util/run-classifier-layer.util.ts",
                 "packages/grid-vision/src/image/util/label-components.util.ts",
                 "packages/solver-bitmask/src/bitmask/class/bitmask-grid-state.class.ts"

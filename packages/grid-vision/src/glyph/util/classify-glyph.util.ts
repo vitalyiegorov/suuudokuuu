@@ -50,10 +50,7 @@ const layers = DIGIT_CLASSIFIER_WEIGHTS.LAYERS.map((layer, index) => {
 });
 
 export const classifyGlyph = (glyph: Float32Array): Float32Array => {
-    const logits = layers.reduce<Float32Array>(
-        (input, { layer, parameters }, index) => runClassifierLayer(layer, parameters, input, index < layers.length - 1),
-        glyph
-    );
+    const logits = layers.reduce<Float32Array>((input, { layer, parameters }) => runClassifierLayer(layer, parameters, input), glyph);
     const largestLogit = Math.max(...logits);
     const exponents = logits.map(logit => Math.exp((logit - largestLogit) / DIGIT_CLASSIFIER_WEIGHTS.TEMPERATURE));
     const exponentSum = exponents.reduce((total, exponent) => total + exponent, 0);

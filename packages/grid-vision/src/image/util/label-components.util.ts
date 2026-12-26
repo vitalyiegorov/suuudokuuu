@@ -23,18 +23,14 @@ const findRoot = (parents: number[], run: number): number => {
     return root;
 };
 
-const linkRuns = ({ starts, ends, parents }: InkRunsInterface, run: number, first: number, last: number): void => {
-    const end = ends[run] ?? 0;
+const linkRuns = (parents: number[], run: number, above: number): void => {
+    const aboveRoot = findRoot(parents, above);
+    const root = findRoot(parents, run);
 
-    for (let above = first; above < last && (starts[above] ?? 0) <= end; above += 1) {
-        const aboveRoot = findRoot(parents, above);
-        const root = findRoot(parents, run);
-
-        if (aboveRoot < root) {
-            parents[root] = aboveRoot;
-        } else {
-            parents[aboveRoot] = root;
-        }
+    if (aboveRoot < root) {
+        parents[root] = aboveRoot;
+    } else {
+        parents[aboveRoot] = root;
     }
 };
 
@@ -61,11 +57,17 @@ const findRuns = ({ width, height, data }: BinaryImageInterface): InkRunsInterfa
                     above += 1;
                 }
 
+                const end = x + 1;
+
                 starts[count] = start;
-                ends[count] = x + 1;
+                ends[count] = end;
                 rows[count] = y;
                 parents[count] = count;
-                linkRuns(runs, count, above, rowFirst);
+
+                for (let neighbor = above; neighbor < rowFirst && (starts[neighbor] ?? 0) <= end; neighbor += 1) {
+                    linkRuns(parents, count, neighbor);
+                }
+
                 count += 1;
             }
         }

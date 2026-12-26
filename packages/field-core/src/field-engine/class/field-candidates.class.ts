@@ -71,7 +71,11 @@ export class FieldCandidates {
     }
 
     getCellCandidates(sudoku: Sudoku, cell: CellInterface): number[] {
-        return getCellCandidates(sudoku, this.state, this.showAutoCandidates, cell);
+        const cellKey = getCellKey(cell);
+
+        return this.showAutoCandidates
+            ? getCellCandidates(sudoku, cell, this.state.eliminatedCandidates[cellKey] ?? [])
+            : (this.state.candidates[cellKey] ?? []);
     }
 
     toggleValue(cell: CellInterface, value: number): FieldCandidateStateInterface {
