@@ -66,9 +66,7 @@ describe('progressive hint levels', () => {
             expect(engine.hintNext()).toBe(false);
             engine.startStepScript(script, HintLevelEnum.TECHNIQUE);
             engine.stopStepScript();
-            expect(engine.getSnapshot()).toEqual<unknown>(
-                expect.objectContaining({ stepScript: null, hintLevel: HintLevelEnum.WALKTHROUGH })
-            );
+            expect(engine.getSnapshot()).toMatchObject({ stepScript: null, hintLevel: HintLevelEnum.WALKTHROUGH });
         })
     );
 
@@ -79,14 +77,14 @@ describe('progressive hint levels', () => {
             const patternState = buildStepScriptState(script, 0, HintLevelEnum.PATTERN);
             const walkthroughState = buildStepScriptState(script, 0, HintLevelEnum.WALKTHROUGH);
 
-            expect(techniqueState.patternCellKeys.size).toStrictEqual(0);
+            expect(techniqueState.patternCellKeys.size).toBe(0);
             expect(patternState.patternCellKeys.size).toBeGreaterThan(0);
             expect(patternState.patternCellKeys).toStrictEqual(new Set(script.patternCells.map(getCellKey)));
-            expect(patternState.revealedCandidates.size).toStrictEqual(0);
+            expect(patternState.revealedCandidates.size).toBe(0);
             expect(patternState.patternValues).not.toHaveLength(0);
             expect(walkthroughState.revealedCandidates.size).toBeGreaterThan(0);
             expect(walkthroughState.patternCellKeys).toStrictEqual(patternState.patternCellKeys);
-            expect(buildStepScriptState(null, 0, HintLevelEnum.PATTERN).patternCellKeys.size).toStrictEqual(0);
+            expect(buildStepScriptState(null, 0, HintLevelEnum.PATTERN).patternCellKeys.size).toBe(0);
         })
     );
 

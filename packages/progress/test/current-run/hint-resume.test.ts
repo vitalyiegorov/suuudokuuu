@@ -42,10 +42,11 @@ describe('committed hint deductions', () => {
             engine.applyStepScript();
 
             const progressedState = engine.serialize();
-            const nextScript = findHintStepScript(engine.Sudoku, progressedState.eliminatedCandidates);
+            const nextScript =
+                findHintStepScript(engine.Sudoku, progressedState.eliminatedCandidates) ??
+                expect.unreachable('Expected a next hint script');
 
-            expect(nextScript).not.toBeNull();
-            expect(nextScript?.eliminations).not.toStrictEqual(firstScript.eliminations);
+            expect(nextScript.eliminations).not.toStrictEqual(firstScript.eliminations);
             expect(Option.getOrThrow(yield* service.get).eliminatedCandidates).toStrictEqual(progressedState.eliminatedCandidates);
 
             engine.undo();

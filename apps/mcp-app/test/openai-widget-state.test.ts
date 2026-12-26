@@ -45,13 +45,13 @@ it.effect('resumes an elimination-only hint and advances to the next deduction',
             )
         });
         const resumedSnapshot = resumedEngine.getSnapshot();
-        const nextHint = findHintStepScript(resumedEngine.Sudoku, resumedSnapshot.eliminatedCandidates);
+        const nextHint =
+            findHintStepScript(resumedEngine.Sudoku, resumedSnapshot.eliminatedCandidates) ?? expect.unreachable('Expected a next hint');
 
         expect(resumedSnapshot.sudokuString).toBe(puzzle);
         expect(resumedSnapshot.eliminatedCandidates).toStrictEqual({ '0-2': [6], '1-2': [6], '2-2': [6] });
         expect(progress.elapsedSeconds).toBe(savedProgress.elapsedSeconds);
-        expect(nextHint).not.toBeNull();
-        expect(nextHint?.eliminations).not.toStrictEqual(firstHint.eliminations);
+        expect(nextHint.eliminations).not.toStrictEqual(firstHint.eliminations);
     })
 );
 

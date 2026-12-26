@@ -75,13 +75,11 @@ describe('CurrentRunRepository', () => {
 
             yield* currentRunRepository.tick(currentRun.clockCheckpointMs + firstTickMs);
             yield* currentRunRepository.tick(currentRun.clockCheckpointMs + secondTickMs);
-            expect(Option.getOrThrow(yield* currentRunRepository.get)).toEqual<unknown>(
-                expect.objectContaining({
-                    elapsedTime: currentRun.elapsedTime + 3,
-                    elapsedRemainderMs: 100,
-                    clockCheckpointMs: currentRun.clockCheckpointMs + secondTickMs
-                })
-            );
+            expect(Option.getOrThrow(yield* currentRunRepository.get)).toMatchObject({
+                elapsedTime: currentRun.elapsedTime + 3,
+                elapsedRemainderMs: 100,
+                clockCheckpointMs: currentRun.clockCheckpointMs + secondTickMs
+            });
 
             yield* currentRunRepository.save({ ...currentRun, phase: RunPhaseEnum.PAUSED });
             yield* currentRunRepository.tick(currentRun.clockCheckpointMs + pausedTickMs);

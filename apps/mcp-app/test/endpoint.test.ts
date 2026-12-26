@@ -86,9 +86,7 @@ it.effect('initializes without a session', () =>
 
         const result = requireType(isSpecType.InitializeResult, response);
         expect(result.protocolVersion).toBe(protocolVersion);
-        expect(result.serverInfo).toEqual<unknown>(
-            expect.objectContaining({ name: 'suuudokuuu', title: 'Suuudokuuu', websiteUrl: 'https://www.suuudokuuu.com' })
-        );
+        expect(result.serverInfo).toMatchObject({ name: 'suuudokuuu', title: 'Suuudokuuu', websiteUrl: 'https://www.suuudokuuu.com' });
         expect(result.serverInfo.icons?.[0]?.src ?? '').toMatch(/^data:image\/png;base64,/u);
         expect(result.capabilities).toHaveProperty(['tools']);
         expect(result.capabilities).toHaveProperty(['resources']);
@@ -161,10 +159,10 @@ it.effect('opens a given grid on the board with its rating, derived difficulty, 
         const { difficulty } = structuredContent;
 
         assertPuzzleResult(result);
-        expect(structuredContent).toEqual<unknown>(expect.objectContaining({ puzzle }));
-        expect(metadata).toEqual<unknown>(expect.objectContaining({ solution }));
+        expect(structuredContent).toMatchObject({ puzzle });
+        expect(metadata).toMatchObject({ solution });
         expect(Object.values(DifficultyEnum).some(tier => tier === difficulty)).toBe(true);
-        expect(chosen.structuredContent).toEqual<unknown>(expect.objectContaining({ difficulty: DifficultyEnum.Hard }));
+        expect(chosen.structuredContent).toMatchObject({ difficulty: DifficultyEnum.Hard });
         expect(JSON.stringify(result.content)).toContain('do not redraw the grid');
         expect(JSON.stringify(chosen.content)).toContain('invite the player to ask for a hint');
         expect(JSON.stringify(chosen.content)).not.toContain(DifficultyEnum.Hard);
@@ -186,7 +184,7 @@ it.effect('solves a unique grid and links to the original puzzle', () =>
         const { playUrl: rawPlayUrl, rating } = result.structuredContent;
         const playUrl = requireType(isString, rawPlayUrl);
 
-        expect(result.structuredContent).toEqual<unknown>(expect.objectContaining({ isValid: true, hasUniqueSolution: true, solution }));
+        expect(result.structuredContent).toMatchObject({ isValid: true, hasUniqueSolution: true, solution });
         expect(rating).toBeNumber();
         expect(JSON.stringify(result.content)).not.toContain('ask for a hint');
         expect(new GameStateSerializer().decodeState(playUrl.split('/').at(-1) ?? '').field).toBe(puzzle);

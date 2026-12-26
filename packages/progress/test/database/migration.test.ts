@@ -27,7 +27,6 @@ import { SettingsSchema } from '../../src/settings/schema/settings.schema';
 import { initialSettings } from '../@generic/constant/initial-settings.constant';
 import { ProgressTestLayer } from '../@generic/layer/progress-test.layer';
 
-const expectedTables = ['completed_games', 'current_run', 'custom_themes', 'difficulty_stats', 'player_stats', 'settings', 'store_review'];
 const gameFinishedBeforeUpgrade = {
     difficulty: DifficultyEnum.Easy,
     encodedState: 'encoded',
@@ -74,7 +73,15 @@ describe('database migrations', () => {
                 SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'effect_%' ORDER BY name
             `;
 
-            expect(tables.map(table => table.name)).toStrictEqual(expectedTables);
+            expect(tables.map(table => table.name)).toStrictEqual([
+                'completed_games',
+                'current_run',
+                'custom_themes',
+                'difficulty_stats',
+                'player_stats',
+                'settings',
+                'store_review'
+            ]);
             expect(yield* runDatabaseMigrations).toStrictEqual([]);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
@@ -197,9 +204,7 @@ describe('database migrations', () => {
                     yield* sql`INSERT INTO current_run ${sql.insert({ id: 1, ...(yield* encodeRunBeforePhase(isPaused, shouldShowPauseScreen, shouldResumeOnFocus)) })}`;
 
                     expect(yield* runDatabaseMigrations).toStrictEqual([[9, 'current_run_phase']]);
-                    expect(Option.getOrThrow(yield* Effect.flatMap(CurrentRunRepository, repository => repository.get))).toEqual<unknown>(
-                        expect.objectContaining({ phase })
-                    );
+                    expect(Option.getOrThrow(yield* Effect.flatMap(CurrentRunRepository, repository => repository.get)).phase).toBe(phase);
                 }).pipe(Effect.provide(CurrentRunRepository.layer.pipe(Layer.provideMerge(makeTestSqlClientLayer())))),
             { concurrency: 1 }
         )

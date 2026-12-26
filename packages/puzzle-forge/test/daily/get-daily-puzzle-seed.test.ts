@@ -52,16 +52,14 @@ describe('getDailyPuzzleSeed', () => {
 
 describe('getDailyDifficulty', () => {
     it('should rotate through the ladder one tier per day', () => {
-        expect.assertions(DAILY_DIFFICULTY_LADDER.length * 2);
+        expect.assertions(1);
 
         const startIndex = getDailyDayNumber(sampleDateString) % DAILY_DIFFICULTY_LADDER.length;
 
-        for (let dayOffset = 0; dayOffset < DAILY_DIFFICULTY_LADDER.length; dayOffset += 1) {
-            const expected = DAILY_DIFFICULTY_LADDER[(startIndex + dayOffset) % DAILY_DIFFICULTY_LADDER.length];
-
-            expect(expected).toBeDefined();
-            expect(getDailyDifficulty(getDateStringByOffset(dayOffset))).toBe<unknown>(expected);
-        }
+        expect(DAILY_DIFFICULTY_LADDER.map((_, dayOffset) => getDailyDifficulty(getDateStringByOffset(dayOffset)))).toStrictEqual([
+            ...DAILY_DIFFICULTY_LADDER.slice(startIndex),
+            ...DAILY_DIFFICULTY_LADDER.slice(0, startIndex)
+        ]);
     });
 
     it('should reject dates without a daily puzzle', () => {

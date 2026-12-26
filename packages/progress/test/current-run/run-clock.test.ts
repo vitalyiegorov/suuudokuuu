@@ -91,7 +91,7 @@ describe('run clock', () => {
                 elapsedTime: Math.floor((pausedAtMs + placedAfterResumeMs) / millisecondsPerSecond)
             });
 
-            expect(completedGame).toEqual<unknown>(expect.objectContaining({ elapsedTime: finishedElapsedTime, score: placementScore }));
+            expect(completedGame).toMatchObject({ elapsedTime: finishedElapsedTime, score: placementScore });
             expect(yield* getElapsedTime).toBe(finishedElapsedTime);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
@@ -162,9 +162,10 @@ describe('run clock', () => {
 
             yield* Deferred.succeed(pendingWrites, true);
 
-            expect(Option.getOrThrow(yield* Fiber.join(resetFiber))).toEqual<unknown>(
-                expect.objectContaining({ phase: RunPhaseEnum.FINISHED, hasNewPersonalBestScore: false })
-            );
+            expect(Option.getOrThrow(yield* Fiber.join(resetFiber))).toMatchObject({
+                phase: RunPhaseEnum.FINISHED,
+                hasNewPersonalBestScore: false
+            });
             expect(yield* Effect.flatMap(CompletedGameService, service => service.findAll)).toHaveLength(1);
             expect(Option.isNone(yield* Effect.flatMap(CurrentRunService, service => service.get))).toBe(true);
         }).pipe(Effect.provide(ProgressTestLayer))

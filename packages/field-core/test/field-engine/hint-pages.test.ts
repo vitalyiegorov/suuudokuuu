@@ -75,15 +75,13 @@ describe('hint pages', () => {
             expect(engine.hintNext()).toBe(false);
             expect(engine.hintSkipToEnd()).toBe(0);
             engine.hintBack();
-            expect(engine.getSnapshot()).toEqual<unknown>(
-                expect.objectContaining({
-                    hintPageIndex: 0,
-                    hintPageCount: 0,
-                    revealedImplicationCount: 0,
-                    stepIndex: 0,
-                    isNextPageCharged: false
-                })
-            );
+            expect(engine.getSnapshot()).toMatchObject({
+                hintPageIndex: 0,
+                hintPageCount: 0,
+                revealedImplicationCount: 0,
+                stepIndex: 0,
+                isNextPageCharged: false
+            });
         })
     );
 
@@ -99,25 +97,23 @@ describe('hint pages', () => {
                 StepScriptStepKindEnum.StrikeCandidates
             ]);
             expect(script.steps.length).toBeGreaterThan(3);
-            expect(engine.getSnapshot()).toEqual<unknown>(
-                expect.objectContaining({ hintPageIndex: 0, hintPageCount: script.steps.length })
-            );
+            expect(engine.getSnapshot()).toMatchObject({ hintPageIndex: 0, hintPageCount: script.steps.length });
 
             engine.startStepScript(script, HintLevelEnum.PATTERN);
 
-            expect(engine.getSnapshot()).toEqual<unknown>(
-                expect.objectContaining({ hintLevel: HintLevelEnum.PATTERN, hintPageCount: script.steps.length - 1 })
-            );
+            expect(engine.getSnapshot()).toMatchObject({ hintLevel: HintLevelEnum.PATTERN, hintPageCount: script.steps.length - 1 });
 
             engine.hintNext();
 
-            expect(engine.getSnapshot()).toEqual<unknown>(expect.objectContaining({ hintLevel: HintLevelEnum.WALKTHROUGH, stepIndex: 1 }));
+            expect(engine.getSnapshot()).toMatchObject({ hintLevel: HintLevelEnum.WALKTHROUGH, stepIndex: 1 });
 
             engine.startStepScript(script);
 
-            expect(engine.getSnapshot()).toEqual<unknown>(
-                expect.objectContaining({ hintLevel: HintLevelEnum.WALKTHROUGH, hintPageCount: script.steps.length, stepIndex: 0 })
-            );
+            expect(engine.getSnapshot()).toMatchObject({
+                hintLevel: HintLevelEnum.WALKTHROUGH,
+                hintPageCount: script.steps.length,
+                stepIndex: 0
+            });
         })
     );
 
@@ -151,9 +147,10 @@ describe('hint pages', () => {
                 [HintLevelEnum.WALKTHROUGH, StepScriptStepKindEnum.PlaceValue, SolutionTechniqueEnum.NakedSingle]
             ]);
             expect(pages.slice(0, 3).map(([, , , candidateCellCount]) => candidateCellCount)).toStrictEqual([9, 9, 9]);
-            expect(buildStepScriptState(script, 0, HintLevelEnum.TECHNIQUE)).toEqual<unknown>(
-                expect.objectContaining({ hintRegion: { kind: HintRegionKindEnum.ROW, number: 1 } })
-            );
+            expect(buildStepScriptState(script, 0, HintLevelEnum.TECHNIQUE).hintRegion).toStrictEqual({
+                kind: HintRegionKindEnum.ROW,
+                number: 1
+            });
             expect(revealStep.narration.cells.map(cellName).join(' ')).toBe('r1c2 r1c8');
             expect(revealStep.narration.values).toStrictEqual([6, 8]);
             const strike =
@@ -161,7 +158,7 @@ describe('hint pages', () => {
                     ? strikeStep
                     : expect.unreachable('Expected the naked pair strike');
             expect(strike.eliminations.filter(({ cell }) => cellName(cell) === 'r1c7').map(({ value }) => value)).toStrictEqual([6, 8]);
-            expect(script.placement).toEqual<unknown>(expect.objectContaining({ value: 5 }));
+            expect(script.placement?.value).toBe(5);
             expect(cellName(script.placement?.cell ?? { x: -1, y: -1 })).toBe('r1c7');
         })
     );
@@ -203,11 +200,11 @@ describe('hint pages', () => {
             engine.startStepScript({ ...requireHint(engine), steps: [strikeStep, revealStep, ...laterSteps] }, HintLevelEnum.PATTERN);
             engine.hintNext();
 
-            expect(engine.getSnapshot()).toEqual<unknown>(expect.objectContaining({ hintLevel: HintLevelEnum.WALKTHROUGH, stepIndex: 0 }));
+            expect(engine.getSnapshot()).toMatchObject({ hintLevel: HintLevelEnum.WALKTHROUGH, stepIndex: 0 });
             expect(engine.stepScriptNext()).toBe(true);
-            expect(engine.getSnapshot()).toEqual<unknown>(expect.objectContaining({ hintLevel: HintLevelEnum.WALKTHROUGH, stepIndex: 2 }));
+            expect(engine.getSnapshot()).toMatchObject({ hintLevel: HintLevelEnum.WALKTHROUGH, stepIndex: 2 });
             expect(engine.stepScriptBack()).toBe(true);
-            expect(engine.getSnapshot()).toEqual<unknown>(expect.objectContaining({ hintLevel: HintLevelEnum.WALKTHROUGH, stepIndex: 0 }));
+            expect(engine.getSnapshot()).toMatchObject({ hintLevel: HintLevelEnum.WALKTHROUGH, stepIndex: 0 });
         })
     );
 
@@ -220,30 +217,22 @@ describe('hint pages', () => {
 
             expect(engine.getSnapshot().isNextPageCharged).toBe(true);
             expect(engine.hintNext()).toBe(true);
-            expect(engine.getSnapshot()).toEqual<unknown>(
-                expect.objectContaining({ hintLevel: HintLevelEnum.PATTERN, hintPageIndex: 1, isNextPageCharged: true })
-            );
+            expect(engine.getSnapshot()).toMatchObject({ hintLevel: HintLevelEnum.PATTERN, hintPageIndex: 1, isNextPageCharged: true });
             expect(engine.hintNext()).toBe(true);
-            expect(engine.getSnapshot()).toEqual<unknown>(
-                expect.objectContaining({
-                    hintLevel: HintLevelEnum.WALKTHROUGH,
-                    hintPageIndex: 2,
-                    stepIndex: 1,
-                    isNextPageCharged: false
-                })
-            );
+            expect(engine.getSnapshot()).toMatchObject({
+                hintLevel: HintLevelEnum.WALKTHROUGH,
+                hintPageIndex: 2,
+                stepIndex: 1,
+                isNextPageCharged: false
+            });
             expect(engine.hintNext()).toBe(false);
-            expect(engine.getSnapshot()).toEqual<unknown>(
-                expect.objectContaining({ hintLevel: HintLevelEnum.WALKTHROUGH, hintPageIndex: 3, stepIndex: 3 })
-            );
+            expect(engine.getSnapshot()).toMatchObject({ hintLevel: HintLevelEnum.WALKTHROUGH, hintPageIndex: 3, stepIndex: 3 });
 
             engine.hintBack();
             engine.hintBack();
             engine.hintBack();
 
-            expect(engine.getSnapshot()).toEqual<unknown>(
-                expect.objectContaining({ hintLevel: HintLevelEnum.TECHNIQUE, hintPageIndex: 0, isNextPageCharged: false })
-            );
+            expect(engine.getSnapshot()).toMatchObject({ hintLevel: HintLevelEnum.TECHNIQUE, hintPageIndex: 0, isNextPageCharged: false });
 
             engine.hintBack();
 
@@ -251,12 +240,10 @@ describe('hint pages', () => {
             expect(engine.hintNext()).toBe(false);
             expect(engine.hintNext()).toBe(false);
             expect(engine.hintSkipToEnd()).toBe(0);
-            expect(engine.getSnapshot()).toEqual<unknown>(
-                expect.objectContaining({
-                    hintPageIndex: script.steps.length - 1,
-                    stepIndex: script.steps.length - 1
-                })
-            );
+            expect(engine.getSnapshot()).toMatchObject({
+                hintPageIndex: script.steps.length - 1,
+                stepIndex: script.steps.length - 1
+            });
             expect(engine.hintNext()).toBe(false);
             expect(engine.getSnapshot().hintPageIndex).toBe(script.steps.length - 1);
         })
@@ -280,9 +267,7 @@ describe('hint pages', () => {
 
             expect(engine.hintSkipToEnd()).toBe(0);
             engine.stopStepScript();
-            expect(engine.getSnapshot()).toEqual<unknown>(
-                expect.objectContaining({ hintPageIndex: 0, hintPageCount: 0, hintLevel: HintLevelEnum.WALKTHROUGH })
-            );
+            expect(engine.getSnapshot()).toMatchObject({ hintPageIndex: 0, hintPageCount: 0, hintLevel: HintLevelEnum.WALKTHROUGH });
         })
     );
 
@@ -292,9 +277,7 @@ describe('hint pages', () => {
             const revealScript = findRevealStepScript(engine.Sudoku) ?? expect.unreachable('Expected a reveal script');
             engine.startStepScript(revealScript, HintLevelEnum.TECHNIQUE);
 
-            expect(engine.getSnapshot()).toEqual<unknown>(
-                expect.objectContaining({ hintLevel: HintLevelEnum.WALKTHROUGH, hintPageCount: 1, stepIndex: 0 })
-            );
+            expect(engine.getSnapshot()).toMatchObject({ hintLevel: HintLevelEnum.WALKTHROUGH, hintPageCount: 1, stepIndex: 0 });
             expect(engine.hintNext()).toBe(false);
             expect(engine.hintSkipToEnd()).toBe(0);
         })
@@ -363,14 +346,12 @@ describe('hint pages', () => {
 
             engine.stepScriptBack();
 
-            expect(engine.getSnapshot()).toEqual<unknown>(
-                expect.objectContaining({
-                    stepIndex: branchIndex,
-                    revealedImplicationCount: branch.branch.implications.length
-                })
-            );
+            expect(engine.getSnapshot()).toMatchObject({
+                stepIndex: branchIndex,
+                revealedImplicationCount: branch.branch.implications.length
+            });
             expect(engine.stepScriptReset()).toBe(true);
-            expect(engine.getSnapshot()).toEqual<unknown>(expect.objectContaining({ hintPageIndex: 0, stepIndex: 0 }));
+            expect(engine.getSnapshot()).toMatchObject({ hintPageIndex: 0, stepIndex: 0 });
         })
     );
 });

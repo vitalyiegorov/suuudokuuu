@@ -41,7 +41,7 @@ it.effect('shows every ruled-out cell and previews the hidden single', () =>
         expect([...evidence.stepState.eliminatedCandidates]).toStrictEqual(
             ['0-0', '1-0', '2-0', '4-0', '5-0', '6-0'].map(key => [key, [4]])
         );
-        expect([...evidence.stepState.patternCellKeys].sort()).toStrictEqual(['0-1', '5-2', '6-8']);
+        expect(evidence.stepState.patternCellKeys).toStrictEqual(new Set(['0-1', '5-2', '6-8']));
         expect(evidence.previewTarget?.y).toBe(7);
         expect(evidence.target).toBeUndefined();
         expect(reveal.stepState.eliminatedCandidates).toStrictEqual(evidence.stepState.eliminatedCandidates);
@@ -61,7 +61,7 @@ it.effect('marks row and column witnesses when each is outside the outlined box'
 
         assertPageCopy([evidence]);
         expect(evidence.text).toMatch(/^The 2s in (?:row|column) [1-9] and (?:row|column) [1-9] rule out the rest of box [1-9]\.$/u);
-        expect([...evidence.stepState.patternCellKeys]).toHaveLength(2);
+        expect(evidence.stepState.patternCellKeys.size).toBe(2);
     })
 );
 
@@ -87,7 +87,7 @@ it.effect('explains why the 4s in box 6 point into column 7 before showing the e
             ['4-6', [4]]
         ]);
         expect([...evidence.stepState.eliminatedCandidates]).toStrictEqual(['4-7', '5-7', '5-8'].map(key => [key, [4]]));
-        expect([...evidence.stepState.patternCellKeys].sort()).toStrictEqual(['3-6', '4-6', '5-5', '6-7']);
+        expect(evidence.stepState.patternCellKeys).toStrictEqual(new Set(['3-6', '4-6', '5-5', '6-7']));
         expect(reveal.target).toBeDefined();
         expect(reveal.region).toStrictEqual({ kind: HintRegionKindEnum.ROW, number: 3 });
         expect(reveal.text).toBe("So row 3's 4 can't be in column 7. Only this cell is left.");
