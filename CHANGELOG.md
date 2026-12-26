@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.52.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.51.1...v2.52.0) (2026-12-26)
+
+
+### Features
+
+* **landing:** open the home page with a scroll story in 3D ([#981](https://github.com/vitalyiegorov/suuudokuuu/issues/981)) ([38b5243](https://github.com/vitalyiegorov/suuudokuuu/commit/38b524382e5f3157cc2c829d9eda51061a438a58))
+
+
+### Bug Fixes
+
+* **app:** show only the title when a puzzle cannot be opened ([#1017](https://github.com/vitalyiegorov/suuudokuuu/issues/1017)) ([763186a](https://github.com/vitalyiegorov/suuudokuuu/commit/763186a4d652a7aaddc2934193e3c05673d99c83))
+* **field-dom:** keep the walkthrough board inside the page ([#980](https://github.com/vitalyiegorov/suuudokuuu/issues/980)) ([6b6b1e5](https://github.com/vitalyiegorov/suuudokuuu/commit/6b6b1e580d3d93ced236ef4451df82f513158e2a))
+* **progress:** refresh the screens only after a transaction commits ([#987](https://github.com/vitalyiegorov/suuudokuuu/issues/987)) ([b06f50d](https://github.com/vitalyiegorov/suuudokuuu/commit/b06f50d9beeb6fbe14cd6ab9556311eae38a2d35))
+
+
+### Performance Improvements
+
+* retry only the failed jobs after an infrastructure failure ([#1001](https://github.com/vitalyiegorov/suuudokuuu/issues/1001)) ([0670a31](https://github.com/vitalyiegorov/suuudokuuu/commit/0670a313f5c088cff11ad8cf46849cca3e6c6e8d))
+* run each mobile suite in the job that repacks the app ([#974](https://github.com/vitalyiegorov/suuudokuuu/issues/974)) ([2ec045d](https://github.com/vitalyiegorov/suuudokuuu/commit/2ec045d357921f3f38cbad7d66b1472b9cb0919b))
+
 ## [2.51.1](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.51.0...v2.51.1) (2026-12-25)
 
 
