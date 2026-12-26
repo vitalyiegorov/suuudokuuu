@@ -5,7 +5,7 @@ import Constants from 'expo-constants';
 
 import { BrandSchema } from '../schema/brand.schema.ts';
 
-import type { BrandType } from '../type/brand.type.ts';
+type BrandType = typeof BrandSchema.Type;
 
 const fallbackBrand: BrandType = {
     appName: 'suuudokuuu',
