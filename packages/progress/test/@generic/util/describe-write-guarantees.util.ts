@@ -1,5 +1,6 @@
+import { expect } from 'bun:test';
+
 import { describe, it } from '@effect/vitest';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import * as Exit from 'effect/Exit';
 import { identity } from 'effect/Function';
@@ -66,9 +67,8 @@ export const describeWriteGuarantees = (
                     const before = yield* readDatabase;
 
                     yield* planFailure(operation, failingTable, failingCondition);
-
-                    assert.isTrue(Exit.isFailure(yield* Effect.exit(write)));
-                    assert.deepStrictEqual(yield* readDatabase, before);
+                    expect(Exit.isFailure(yield* Effect.exit(write))).toBe(true);
+                    expect(yield* readDatabase).toStrictEqual(before);
 
                     yield* removeFailure;
                     yield* write;
@@ -76,7 +76,7 @@ export const describeWriteGuarantees = (
                     const after = yield* readDatabase;
 
                     for (const table of changedTables) {
-                        assert.notDeepEqual(after[table], before[table], table);
+                        expect(after[table], table).not.toStrictEqual(before[table]);
                     }
                 }).pipe(Effect.provide(ProgressTestLayer))
         );
@@ -92,18 +92,18 @@ export const describeWriteGuarantees = (
 
                     yield* planFailure(operation, failingTable, failingCondition);
 
-                    assert.isTrue(Exit.isFailure(yield* Effect.exit(write)));
-                    assert.isEmpty(readsAtRefresh);
+                    expect(Exit.isFailure(yield* Effect.exit(write))).toBe(true);
+                    expect(readsAtRefresh).toHaveLength(0);
 
                     yield* removeFailure;
                     yield* write;
 
                     const after = Exit.succeed(yield* readDatabase);
 
-                    assert.isNotEmpty(readsAtRefresh);
+                    expect(readsAtRefresh).not.toHaveLength(0);
 
                     for (const read of readsAtRefresh) {
-                        assert.deepStrictEqual(read, after);
+                        expect(read).toStrictEqual(after);
                     }
                 }).pipe(Effect.scoped, Effect.provide(ProgressTestLayer))
         );
@@ -119,11 +119,11 @@ export const describeWriteGuarantees = (
 
                     yield* write.pipe(Effect.andThen(Effect.fail('planned failure')), sql.withTransaction, Effect.flip);
 
-                    assert.isEmpty(invalidatedKeys);
+                    expect(invalidatedKeys).toHaveLength(0);
 
                     yield* write;
 
-                    assert.sameMembers(invalidatedKeys, [...keys]);
+                    expect([...invalidatedKeys].sort()).toStrictEqual([...keys].sort());
                 }).pipe(Effect.scoped, Effect.provide(ProgressTestLayer))
         );
     });

@@ -1,5 +1,6 @@
+import { expect } from 'bun:test';
+
 import { describe, it } from '@effect/vitest';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import { identity } from 'effect/Function';
 import * as Statement from 'effect/sql/Statement';
@@ -21,8 +22,7 @@ describe('SettingsService', () => {
             yield* Effect.all([settingsService.update({ language: 'de' }), settingsService.update({ hasTimer: false })], {
                 concurrency: 'unbounded'
             }).pipe(Effect.provideService(Statement.CurrentTransformer, statement => Effect.as(Effect.yieldNow, statement)));
-
-            assert.deepStrictEqual(yield* settingsService.get, { ...settings, language: 'de', hasTimer: false });
+            expect(yield* settingsService.get).toStrictEqual({ ...settings, language: 'de', hasTimer: false });
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -35,8 +35,8 @@ describe('SettingsService', () => {
             yield* settingsService.initialize({ ...settings, language: 'fr' });
             yield* settingsService.update({ language: 'de' });
 
-            assert.deepStrictEqual(yield* settingsService.get, { ...settings, language: 'de' });
-            assert.deepStrictEqual(invalidatedKeys, [ReactivityKeyEnum.Settings]);
+            expect(yield* settingsService.get).toStrictEqual({ ...settings, language: 'de' });
+            expect(invalidatedKeys).toStrictEqual([ReactivityKeyEnum.Settings]);
         }).pipe(Effect.scoped, Effect.provide(ProgressTestLayer))
     );
 });

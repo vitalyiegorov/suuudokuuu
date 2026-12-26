@@ -1,7 +1,8 @@
+import { expect } from 'bun:test';
+
 import { describe, it } from '@effect/vitest';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { makeTestSqlClientLayer } from '@suuudokuuu/test-kit';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 import * as Option from 'effect/Option';
@@ -26,6 +27,7 @@ import { SettingsSchema } from '../../src/settings/schema/settings.schema';
 import { initialSettings } from '../@generic/constant/initial-settings.constant';
 import { ProgressTestLayer } from '../@generic/layer/progress-test.layer';
 
+const expectedTables = ['completed_games', 'current_run', 'custom_themes', 'difficulty_stats', 'player_stats', 'settings', 'store_review'];
 const gameFinishedBeforeUpgrade = {
     difficulty: DifficultyEnum.Easy,
     encodedState: 'encoded',
@@ -72,11 +74,8 @@ describe('database migrations', () => {
                 SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'effect_%' ORDER BY name
             `;
 
-            assert.deepStrictEqual(
-                tables.map(table => table.name),
-                ['completed_games', 'current_run', 'custom_themes', 'difficulty_stats', 'player_stats', 'settings', 'store_review']
-            );
-            assert.deepStrictEqual(yield* runDatabaseMigrations, []);
+            expect(tables.map(table => table.name)).toStrictEqual(expectedTables);
+            expect(yield* runDatabaseMigrations).toStrictEqual([]);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -87,7 +86,7 @@ describe('database migrations', () => {
             yield* Migrator.make({})({ loader: Migrator.fromRecord({ '0001_initial': initialMigration }) });
             yield* sql`INSERT INTO completed_games ${sql.insert(gameFinishedBeforeUpgrade)}`;
 
-            assert.deepStrictEqual(yield* runDatabaseMigrations, [
+            expect(yield* runDatabaseMigrations).toStrictEqual([
                 [2, 'completed_game_daily_day_number'],
                 [3, 'store_review'],
                 [4, 'current_run_eliminated_candidates'],
@@ -97,7 +96,7 @@ describe('database migrations', () => {
                 [8, 'current_run_wall_clock'],
                 [9, 'current_run_phase']
             ]);
-            assert.deepStrictEqual(yield* sql`SELECT daily_day_number, score FROM completed_games`, [{ dailyDayNumber: null, score: 900 }]);
+            expect(yield* sql`SELECT daily_day_number, score FROM completed_games`).toStrictEqual([{ dailyDayNumber: null, score: 900 }]);
         }).pipe(Effect.provide(makeTestSqlClientLayer()))
     );
     it.effect('preserves an existing run with no committed eliminations when upgrading', () =>
@@ -120,7 +119,7 @@ describe('database migrations', () => {
 
             yield* sql`INSERT INTO current_run ${sql.insert({ id: 1, ...runBeforeUpgrade })}`;
 
-            assert.deepStrictEqual(yield* runDatabaseMigrations, [
+            expect(yield* runDatabaseMigrations).toStrictEqual([
                 [4, 'current_run_eliminated_candidates'],
                 [5, 'technique_campaign'],
                 [6, 'hints_on_hard_difficulties_default'],
@@ -128,10 +127,9 @@ describe('database migrations', () => {
                 [8, 'current_run_wall_clock'],
                 [9, 'current_run_phase']
             ]);
-            assert.deepStrictEqual(
-                yield* sql`SELECT eliminated_candidates, elapsed_remainder_ms, clock_checkpoint_ms, score FROM current_run`,
-                [{ eliminatedCandidates, elapsedRemainderMs, clockCheckpointMs, score: initialCurrentRun.score }]
-            );
+            expect(
+                yield* sql`SELECT eliminated_candidates, elapsed_remainder_ms, clock_checkpoint_ms, score FROM current_run`
+            ).toStrictEqual([{ eliminatedCandidates, elapsedRemainderMs, clockCheckpointMs, score: initialCurrentRun.score }]);
         }).pipe(Effect.provide(makeTestSqlClientLayer()))
     );
 
@@ -150,13 +148,13 @@ describe('database migrations', () => {
             });
             yield* sql`INSERT INTO settings ${sql.insert({ id: 1, ...(yield* Schema.encodeEffect(SettingsSchema)(initialSettings)) })}`;
 
-            assert.deepStrictEqual(yield* runDatabaseMigrations, [
+            expect(yield* runDatabaseMigrations).toStrictEqual([
                 [6, 'hints_on_hard_difficulties_default'],
                 [7, 'drop_technique_campaign'],
                 [8, 'current_run_wall_clock'],
                 [9, 'current_run_phase']
             ]);
-            assert.deepStrictEqual(yield* sql`SELECT allow_hints_on_hard_difficulties, has_timer FROM settings`, [
+            expect(yield* sql`SELECT allow_hints_on_hard_difficulties, has_timer FROM settings`).toStrictEqual([
                 { allowHintsOnHardDifficulties: 1, hasTimer: 1 }
             ]);
         }).pipe(Effect.provide(makeTestSqlClientLayer()))
@@ -179,12 +177,12 @@ describe('database migrations', () => {
             yield* sql`INSERT INTO technique_mastery ${sql.insert({ technique: 1, seenCount: 2, unassistedCount: 1 })}`;
             yield* sql`INSERT INTO campaign_progress ${sql.insert({ technique: 1, teachingSeen: 1 })}`;
 
-            assert.deepStrictEqual(yield* runDatabaseMigrations, [
+            expect(yield* runDatabaseMigrations).toStrictEqual([
                 [7, 'drop_technique_campaign'],
                 [8, 'current_run_wall_clock'],
                 [9, 'current_run_phase']
             ]);
-            assert.deepStrictEqual(yield* sql`SELECT name FROM sqlite_master WHERE name IN ('campaign_progress', 'technique_mastery')`, []);
+            expect(yield* sql`SELECT name FROM sqlite_master WHERE name IN ('campaign_progress', 'technique_mastery')`).toStrictEqual([]);
         }).pipe(Effect.provide(makeTestSqlClientLayer()))
     );
 
@@ -198,10 +196,10 @@ describe('database migrations', () => {
                     yield* Migrator.make({})({ loader: Migrator.fromRecord(migrationsBeforePhase) });
                     yield* sql`INSERT INTO current_run ${sql.insert({ id: 1, ...(yield* encodeRunBeforePhase(isPaused, shouldShowPauseScreen, shouldResumeOnFocus)) })}`;
 
-                    assert.deepStrictEqual(yield* runDatabaseMigrations, [[9, 'current_run_phase']]);
-                    assert.deepInclude(Option.getOrThrow(yield* Effect.flatMap(CurrentRunRepository, repository => repository.get)), {
-                        phase
-                    });
+                    expect(yield* runDatabaseMigrations).toStrictEqual([[9, 'current_run_phase']]);
+                    expect(Option.getOrThrow(yield* Effect.flatMap(CurrentRunRepository, repository => repository.get))).toEqual<unknown>(
+                        expect.objectContaining({ phase })
+                    );
                 }).pipe(Effect.provide(CurrentRunRepository.layer.pipe(Layer.provideMerge(makeTestSqlClientLayer())))),
             { concurrency: 1 }
         )

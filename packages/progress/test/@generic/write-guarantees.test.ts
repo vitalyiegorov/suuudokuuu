@@ -1,5 +1,6 @@
+import { expect } from 'bun:test';
+
 import { DifficultyEnum } from '@suuudokuuu/generator';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 
 import { ReactivityKeyEnum } from '../../src/@generic/enum/reactivity-key.enum';
@@ -70,9 +71,8 @@ const insertGame = Effect.flatMap(CompletedGameService, service => service.inser
 
 const importBackup = Effect.flatMap(BackupService, service => service.importBackup(JSON.stringify(backup))).pipe(Effect.orDie);
 
-const claimAfterWin = Effect.flatMap(StoreReviewService, service => service.claimAfterWin('1.0.0')).pipe(
-    Effect.tap(isClaimed => Effect.sync(() => assert.isTrue(isClaimed)))
-);
+const checkClaim = (claimed: boolean) => expect(claimed).toBe(true);
+const claimAfterWin = Effect.flatMap(StoreReviewService, service => service.claimAfterWin('1.0.0')).pipe(Effect.map(checkClaim));
 
 const initializeSettings = Effect.flatMap(SettingsService, service => service.initialize(initialSettings));
 

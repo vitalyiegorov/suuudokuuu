@@ -200,7 +200,7 @@ All effectful logic runs on Effect v4 (`effect`, pinned exactly). API names are 
 - **Concurrency and time.** `Schedule`, `Effect.retry`/`repeat`, `Effect.timeout`, `Effect.sleep`, `Semaphore`, `FiberMap`, `Effect.acquireRelease`. Never `Promise.race`, generation counters, promise-chain mutexes, or boolean cancel flags.
 - **Imports by subpath.** `import * as Effect from 'effect/Effect'`, never the `effect` barrel. Metro does not tree-shake, and the barrel adds megabytes to the bundle.
 - **Diagnostics.** Effect diagnostics come from the Effect compiler: `tsconfig.effect-rules.json`, extended by the root `tsconfig.json`, holds every rule severity, the per-path overrides and plugin options such as `allowedUnstableApis`. Next.js needs its own `plugins` list, which replaces the inherited one, so the landing app adds the rules back in `apps/landing-app/tsconfig.effect.json`. `bun run lint` must report no errors.
-- **Tests.** `bun test` with `@effect/vitest`: every test is `it.effect('...', () => Effect.gen(function* () {...}))`, with `it.layer` for shared layers and `makeTestSqlLayer()` from `packages/test-kit` for an in-memory database. No `async` test bodies, no `runPromise` or `try`/`catch` in tests; assert failures with `Effect.flip`/`Effect.exit`. Time-dependent tests use `TestClock`.
+- **Tests.** `bun test` with `@effect/vitest`: every test is `it.effect('...', () => Effect.gen(function* () {...}))`, with `it.layer` for shared layers and `makeTestSqlLayer()` from `packages/test-kit` for an in-memory database. No `async` test bodies, no `runPromise` or `try`/`catch` in tests; use `expect` from `bun:test` to check failures with `Effect.flip`/`Effect.exit`. Time-dependent tests use `TestClock`.
 
 ```ts
 import * as Context from 'effect/Context';
@@ -229,7 +229,7 @@ export class RunService extends Context.Service<RunService>()('@suuudokuuu/progr
 
 ## Testing
 
-- Tests run on `bun test`: `bun run test` from the root, or `bunx --no-install turbo run test --filter=@suuudokuuu/<package>` for one package. Effect tests use `it.effect` from `@effect/vitest`, everything else imports from `bun:test`, and `assert` comes from `chai`. Module mocking and `.only` are lint errors. `test:coverage` also holds each package to its line and function totals; Bun reports no branch coverage. They live in `packages/<package>/test/**/*.test.ts`, not colocated `.spec.ts` files. Cross-package scenarios live in `tests/*`; shared harness code lives in `packages/test-kit`, not in a scenario suite.
+- Tests run on `bun test`: `bun run test` from the root, or `bunx --no-install turbo run test --filter=@suuudokuuu/<package>` for one package. Effect tests use `it.effect` from `@effect/vitest`, everything else imports from `bun:test`, including `expect`. Module mocking and `.only` are lint errors. `test:coverage` also holds each package to its line and function totals; Bun reports no branch coverage. They live in `packages/<package>/test/**/*.test.ts`, not colocated `.spec.ts` files. Cross-package scenarios live in `tests/*`; shared harness code lives in `packages/test-kit`, not in a scenario suite.
 - `apps/game-app` and `apps/landing-app` host no unit tests. Pure logic that needs tests belongs in a domain package (`progress`, `generator`, ...); UI behavior is covered by the e2e suite and Playwright.
 - Mobile E2E coverage (iOS and Android CI) lives under `e2e`, one test per user scenario.
 - Web E2E coverage lives under `tests/web-tests` (Playwright against the Expo web export).

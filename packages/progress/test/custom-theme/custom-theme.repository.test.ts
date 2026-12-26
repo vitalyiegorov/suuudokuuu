@@ -1,6 +1,7 @@
+import { expect } from 'bun:test';
+
 import { describe, it } from '@effect/vitest';
 import { makeTestSqlLayer } from '@suuudokuuu/test-kit';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 import * as SqlClient from 'effect/sql/SqlClient';
@@ -35,8 +36,7 @@ describe('CustomThemeRepository', () => {
                 concurrency: 1
             });
             yield* customThemeRepository.remove(secondTheme.id);
-
-            assert.deepStrictEqual(yield* customThemeRepository.findAll, [renamedFirstTheme, thirdTheme]);
+            expect(yield* customThemeRepository.findAll).toStrictEqual([renamedFirstTheme, thirdTheme]);
         }).pipe(Effect.provide(RepositoryTestLayer))
     );
 
@@ -57,7 +57,7 @@ describe('CustomThemeRepository', () => {
                 theme.colors.dark.surface.group
             ]);
 
-            assert.deepStrictEqual(storedGroups, ['rgba(128, 128, 128, 0.12)', 'rgba(128, 128, 128, 0.12)']);
+            expect(storedGroups).toStrictEqual(['rgba(128, 128, 128, 0.12)', 'rgba(128, 128, 128, 0.12)']);
         }).pipe(Effect.provide(RepositoryTestLayer))
     );
 });

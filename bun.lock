@@ -180,10 +180,8 @@
       },
       "devDependencies": {
         "@effect/vitest": "4.2.1",
-        "@types/chai": "5.2.3",
         "@types/react": "19.3.4",
         "@types/react-dom": "19.3.0",
-        "chai": "6.3.0",
       },
     },
     "packages/encoder": {
@@ -208,9 +206,7 @@
         "@suuudokuuu/hell-corpus": "workspace:*",
         "@suuudokuuu/rating": "workspace:*",
         "@suuudokuuu/solver-core": "workspace:*",
-        "@types/chai": "5.2.3",
         "@types/react": "19.3.4",
-        "chai": "6.3.0",
         "effect": "4.2.1",
         "react": "19.3.0",
       },
@@ -289,8 +285,6 @@
         "@effect/vitest": "4.2.1",
         "@suuudokuuu/field-core": "workspace:*",
         "@suuudokuuu/test-kit": "workspace:*",
-        "@types/chai": "5.2.3",
-        "chai": "6.3.0",
       },
     },
     "packages/puzzle-forge": {
@@ -307,8 +301,6 @@
       },
       "devDependencies": {
         "@effect/vitest": "4.2.1",
-        "@types/chai": "5.2.3",
-        "chai": "6.3.0",
         "effect": "4.2.1",
       },
     },

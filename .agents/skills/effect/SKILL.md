@@ -33,7 +33,7 @@ Every effectful line is Effect. No Promise/async logic, `try`/`throw`, `new Prom
 - Runtime edges (`apps/game-app/src/@generic/runtime/app.runtime.ts`): `appRuntime` (`ManagedRuntime`) runs commands via `runPromise` / `runFork`; the rejection is the original error, so `getErrorMessage(error)` keeps working. When an effect must start from `useEffect`, `runFork` and interrupt the fiber in cleanup. Never `useEffect` + async + cancelled flag.
 - Boot: a keep-alive atom runs migrations and seeds the default settings row; the root layout renders nothing until it succeeds.
 - Logging: use `Effect.logDebug`/`logError` and `Effect.tapCause(Effect.logError)` at edges. Never `console.*`.
-- Tests: `bun test` with `@effect/vitest` (`bun:test` for everything else, `assert` from `chai`), `it.effect` (and `it.layer` for shared layers) in `packages/<pkg>/test/**/*.test.ts` and `tests/*`, never `async` test bodies or `runPromise` inside a test. Provide the database with `makeTestSqlLayer()` from `packages/test-kit`. Assert failures with `Effect.flip`/`Effect.exit`; time-dependent tests use `TestClock`. `app` and `landing` host no test files.
+- Tests: `bun test` with `@effect/vitest` (everything else, `expect` included, comes from `bun:test`), `it.effect` (and `it.layer` for shared layers) in `packages/<pkg>/test/**/*.test.ts` and `tests/*`, never `async` test bodies or `runPromise` inside a test. Provide the database with `makeTestSqlLayer()` from `packages/test-kit`. Assert failures with `Effect.flip`/`Effect.exit`; time-dependent tests use `TestClock`. `app` and `landing` host no test files.
 
 ## Before finishing
 

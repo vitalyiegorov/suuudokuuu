@@ -1,7 +1,8 @@
+import { expect } from 'bun:test';
+
 import { describe, it } from '@effect/vitest';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import { makeTestSqlLayer } from '@suuudokuuu/test-kit';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 
@@ -24,8 +25,7 @@ describe('PlayerStatsRepository', () => {
     it.effect('start player stats empty and round-trip them', () =>
         Effect.gen(function* () {
             const playerStatsRepository = yield* PlayerStatsRepository;
-
-            assert.deepStrictEqual(yield* playerStatsRepository.get, {
+            expect(yield* playerStatsRepository.get).toStrictEqual({
                 techniqueUsageCounts: {},
                 dailyBestStreak: 0,
                 playedDayNumbers: [],
@@ -34,7 +34,7 @@ describe('PlayerStatsRepository', () => {
 
             yield* playerStatsRepository.save(playerStats);
 
-            assert.deepStrictEqual(yield* playerStatsRepository.get, playerStats);
+            expect(yield* playerStatsRepository.get).toStrictEqual(playerStats);
         }).pipe(Effect.provide(RepositoryTestLayer))
     );
 });

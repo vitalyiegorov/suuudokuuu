@@ -1,7 +1,8 @@
+import { expect } from 'bun:test';
+
 import { describe, it } from '@effect/vitest';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import * as Schema from 'effect/Schema';
 
@@ -143,7 +144,7 @@ describe('BackupService', () => {
             const exported = yield* exportDevice(deviceA);
             const restored = yield* importBackup(exported.backup).pipe(Effect.andThen(readDevice), Effect.provide(ProgressTestLayer));
 
-            assert.deepStrictEqual(restored, exported.snapshot);
+            expect(restored).toStrictEqual(exported.snapshot);
         })
     );
 
@@ -159,14 +160,12 @@ describe('BackupService', () => {
                 return [firstSnapshot, yield* readDevice] as const;
             }).pipe(Effect.provide(ProgressTestLayer));
 
-            assert.deepStrictEqual(mergedAgain, merged);
+            expect(mergedAgain).toStrictEqual(merged);
 
-            assert.deepStrictEqual(
-                merged.completedGames.map(game => game.encodedState),
+            expect(merged.completedGames.map(game => game.encodedState)).toStrictEqual(
                 [makeGame(DifficultyEnum.Medium, mediumCompletedAt), ...deviceA.completedGames.toReversed()].map(game => game.encodedState)
             );
-            assert.deepStrictEqual(
-                merged.difficultyStats.find(stats => stats.difficulty === DifficultyEnum.Hard),
+            expect(merged.difficultyStats.find(stats => stats.difficulty === DifficultyEnum.Hard)).toStrictEqual(
                 makeStats({
                     gamesCompleted: 7,
                     gamesWon: 4,
@@ -180,7 +179,7 @@ describe('BackupService', () => {
                     hardcoreWon: 1
                 })
             );
-            assert.deepStrictEqual(merged.playerStats, {
+            expect(merged.playerStats).toStrictEqual({
                 techniqueUsageCounts: {
                     [SolutionTechniqueEnum.NakedSingle]: 20,
                     [SolutionTechniqueEnum.HiddenSingle]: 5,
@@ -190,7 +189,7 @@ describe('BackupService', () => {
                 playedDayNumbers: [firstDay - 1, firstDay, firstDay + 1],
                 dailyCompletedDayNumbers: [firstDay + 1]
             });
-            assert.deepStrictEqual(merged.customThemes, [
+            expect(merged.customThemes).toStrictEqual([
                 makeTheme('custom-shared', 1000),
                 makeTheme('custom-b', 700),
                 makeTheme('custom-a', 1000)
@@ -206,8 +205,7 @@ describe('BackupService', () => {
             });
             const restored = yield* importBackup(exported.backup).pipe(Effect.andThen(readDevice), Effect.provide(ProgressTestLayer));
 
-            assert.deepStrictEqual(
-                restored.completedGames.map(game => game.encodedState),
+            expect(restored.completedGames.map(game => game.encodedState)).toStrictEqual(
                 deviceA.completedGames.toReversed().map(game => game.encodedState)
             );
         })
@@ -221,7 +219,7 @@ describe('BackupService', () => {
                 concurrency: 1
             }).pipe(Effect.provide(ProgressTestLayer));
 
-            assert.isTrue(errors.every(Schema.isSchemaError));
+            expect(errors.every(Schema.isSchemaError)).toBe(true);
         })
     );
 });

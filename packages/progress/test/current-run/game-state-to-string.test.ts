@@ -3,7 +3,6 @@ import { describe, expect, it } from 'bun:test';
 import { GameStateSerializer, SharedPayloadKindEnum, TimelineEventKindEnum } from '@suuudokuuu/encoder';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
-import { assert } from 'chai';
 
 import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant';
 import { gameStateToString } from '../../src/current-run/util/game-state-to-string.util';
@@ -85,8 +84,7 @@ describe('gameStateToString', () => {
     it('should drop the local only event kinds from the payload while keeping their elapsed time', () => {
         expect.assertions(2);
 
-        const [cellEvent] = buildCellEvents(1);
-        assert.isDefined(cellEvent);
+        const [cellEvent = expect.unreachable()] = buildCellEvents(1);
         const events: TimelineEventType[] = [
             cellEvent,
             { kind: TimelineEventKindEnum.Pencil, cellIndex: 3, value: 7, ts: 1 },
@@ -103,9 +101,7 @@ describe('gameStateToString', () => {
     it('should preserve the full elapsed time when pencil events sit between shared events', () => {
         expect.assertions(2);
 
-        const [firstCellEvent, secondCellEvent] = buildCellEvents(2);
-        assert.isDefined(firstCellEvent);
-        assert.isDefined(secondCellEvent);
+        const [firstCellEvent = expect.unreachable(), secondCellEvent = expect.unreachable()] = buildCellEvents(2);
         const events: TimelineEventType[] = [
             { kind: TimelineEventKindEnum.Pencil, cellIndex: 3, value: 7, ts: 60 },
             firstCellEvent,

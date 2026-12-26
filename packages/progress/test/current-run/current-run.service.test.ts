@@ -1,8 +1,9 @@
+import { expect } from 'bun:test';
+
 import { describe, it } from '@effect/vitest';
 import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
 import { DifficultyEnum, emptyScoredCells } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import * as Exit from 'effect/Exit';
 import * as Option from 'effect/Option';
@@ -44,6 +45,8 @@ const saveRun = (run: Partial<CurrentRunType> = {}) =>
 
 const getRun = Effect.flatMap(CurrentRunService, currentRunService => currentRunService.get).pipe(Effect.map(Option.getOrThrow));
 
+const getMediumStats = Effect.flatMap(DifficultyStatsService, service => service.findByDifficulty(DifficultyEnum.Medium));
+const getCompletedGames = Effect.flatMap(CompletedGameService, service => service.findAll);
 const getPlayerStats = Effect.flatMap(PlayerStatsService, playerStatsService => playerStatsService.get);
 
 const finishRun = (run: Partial<CurrentRunType>, isWon: boolean, isChallenge: boolean) =>
@@ -78,20 +81,18 @@ describe('CurrentRunService', () => {
 
             yield* saveRun();
             yield* currentRunService.pause(false);
-
-            assert.deepInclude(yield* getRun, { phase: RunPhaseEnum.AWAY });
-            assert.deepStrictEqual(yield* currentRunService.focus(true), { isChallengeRun: false, shouldRunTimer: true });
-            assert.deepInclude(yield* getRun, { phase: RunPhaseEnum.PLAYING });
+            expect(yield* getRun).toEqual<unknown>(expect.objectContaining({ phase: RunPhaseEnum.AWAY }));
+            expect(yield* currentRunService.focus(true)).toStrictEqual({ isChallengeRun: false, shouldRunTimer: true });
+            expect(yield* getRun).toEqual<unknown>(expect.objectContaining({ phase: RunPhaseEnum.PLAYING }));
 
             yield* currentRunService.pause();
-
-            assert.deepInclude(yield* getRun, { phase: RunPhaseEnum.PAUSED });
-            assert.deepStrictEqual(yield* currentRunService.focus(true), { isChallengeRun: false, shouldRunTimer: false });
+            expect(yield* getRun).toEqual<unknown>(expect.objectContaining({ phase: RunPhaseEnum.PAUSED }));
+            expect(yield* currentRunService.focus(true)).toStrictEqual({ isChallengeRun: false, shouldRunTimer: false });
 
             yield* saveRun({ isChallengeRun: true });
             yield* currentRunService.pause();
 
-            assert.strictEqual((yield* getRun).phase, RunPhaseEnum.PLAYING);
+            expect((yield* getRun).phase).toBe(RunPhaseEnum.PLAYING);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -106,15 +107,15 @@ describe('CurrentRunService', () => {
             );
             const finishedChallengeRun = yield* getRun;
 
-            assert.deepStrictEqual(yield* currentRunService.focus(true), { isChallengeRun: true, shouldRunTimer: false });
-            assert.deepStrictEqual(yield* getRun, finishedChallengeRun);
+            expect(yield* currentRunService.focus(true)).toStrictEqual({ isChallengeRun: true, shouldRunTimer: false });
+            expect(yield* getRun).toStrictEqual(finishedChallengeRun);
 
             yield* finishRun({}, false, false);
             yield* currentRunService.pause(false);
             yield* currentRunService.resume;
 
-            assert.deepStrictEqual(yield* currentRunService.focus(true), { isChallengeRun: false, shouldRunTimer: false });
-            assert.strictEqual((yield* getRun).phase, RunPhaseEnum.FINISHED);
+            expect(yield* currentRunService.focus(true)).toStrictEqual({ isChallengeRun: false, shouldRunTimer: false });
+            expect((yield* getRun).phase).toBe(RunPhaseEnum.FINISHED);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -126,7 +127,7 @@ describe('CurrentRunService', () => {
             yield* saveRun({ isChallengeRun: true, elapsedTime: anchoredElapsedTime });
             yield* currentRunService.focus(true);
 
-            assert.strictEqual((yield* getRun).wallClockStartMs, wallClockStartMs);
+            expect((yield* getRun).wallClockStartMs).toBe(wallClockStartMs);
 
             yield* currentRunService.leaveRun;
             yield* currentRunService.leaveRun;
@@ -135,8 +136,8 @@ describe('CurrentRunService', () => {
 
             const { elapsedTime, timelineEvents } = yield* getRun;
 
-            assert.strictEqual(elapsedTime, returnedElapsedTime);
-            assert.deepStrictEqual(timelineEvents, [
+            expect(elapsedTime).toBe(returnedElapsedTime);
+            expect(timelineEvents).toStrictEqual([
                 { kind: TimelineEventKindEnum.Away, ts: anchoredElapsedTime },
                 { kind: TimelineEventKindEnum.Return, ts: returnedElapsedTime - anchoredElapsedTime }
             ]);
@@ -151,14 +152,14 @@ describe('CurrentRunService', () => {
             yield* currentRunService.leaveRun;
             yield* currentRunService.screenshot;
 
-            assert.deepStrictEqual((yield* getRun).timelineEvents, []);
+            expect((yield* getRun).timelineEvents).toStrictEqual([]);
 
             yield* saveRun({ isChallengeRun: true, wallClockStartMs: 1 });
             yield* currentRunService.leaveRun;
             yield* currentRunService.returnToRun;
             yield* currentRunService.screenshot;
 
-            assert.deepStrictEqual((yield* getRun).timelineEvents, [{ kind: TimelineEventKindEnum.Screenshot, ts: 0 }]);
+            expect((yield* getRun).timelineEvents).toStrictEqual([{ kind: TimelineEventKindEnum.Screenshot, ts: 0 }]);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -170,11 +171,11 @@ describe('CurrentRunService', () => {
             yield* saveRun({ phase: RunPhaseEnum.PAUSED, challengeState: 'rival' });
             yield* currentRunService.load(yield* getRun);
 
-            assert.deepInclude(yield* getRun, { phase: RunPhaseEnum.PLAYING, wallClockStartMs });
+            expect(yield* getRun).toEqual<unknown>(expect.objectContaining({ phase: RunPhaseEnum.PLAYING, wallClockStartMs }));
 
             yield* currentRunService.reset;
 
-            assert.isTrue(Exit.isFailure(yield* Effect.exit(getRun)));
+            expect(Exit.isFailure(yield* Effect.exit(getRun))).toBe(true);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -182,23 +183,25 @@ describe('CurrentRunService', () => {
         Effect.gen(function* () {
             yield* placeClassifiedCell;
 
-            assert.deepInclude(yield* getRun, {
-                sudokuString: placedSudokuString,
-                candidates: placedCandidates,
-                score: placementScore,
-                undoneMoves: [],
-                timelineEvents: [
-                    {
-                        kind: TimelineEventKindEnum.Cell,
-                        cellIndex: 2,
-                        value: 4,
-                        ts: thinkTime,
-                        score: placementScore,
-                        technique: SolutionTechniqueEnum.NakedSingle
-                    }
-                ]
-            });
-            assert.deepStrictEqual((yield* getPlayerStats).techniqueUsageCounts, { [SolutionTechniqueEnum.NakedSingle]: 1 });
+            expect(yield* getRun).toEqual<unknown>(
+                expect.objectContaining({
+                    sudokuString: placedSudokuString,
+                    candidates: placedCandidates,
+                    score: placementScore,
+                    undoneMoves: [],
+                    timelineEvents: [
+                        {
+                            kind: TimelineEventKindEnum.Cell,
+                            cellIndex: 2,
+                            value: 4,
+                            ts: thinkTime,
+                            score: placementScore,
+                            technique: SolutionTechniqueEnum.NakedSingle
+                        }
+                    ]
+                })
+            );
+            expect((yield* getPlayerStats).techniqueUsageCounts).toStrictEqual({ [SolutionTechniqueEnum.NakedSingle]: 1 });
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -211,21 +214,20 @@ describe('CurrentRunService', () => {
 
             const undoneRun = yield* getRun;
 
-            assert.deepInclude(undoneRun, { sudokuString: startedSudokuString, score: 0, timelineEvents: [] });
-            assert.strictEqual(undoneRun.undoneMoves.length, 1);
-            assert.deepStrictEqual((yield* getPlayerStats).techniqueUsageCounts, {});
+            expect(undoneRun).toEqual<unknown>(
+                expect.objectContaining({ sudokuString: startedSudokuString, score: 0, timelineEvents: [] })
+            );
+            expect(undoneRun.undoneMoves.length).toBe(1);
+            expect((yield* getPlayerStats).techniqueUsageCounts).toStrictEqual({});
 
             yield* currentRunService.undo(fieldState);
             yield* currentRunService.redo({ sudokuString: placedSudokuString, candidates: placedCandidates, eliminatedCandidates: {} });
 
             const redoneRun = yield* getRun;
 
-            assert.deepInclude(redoneRun, { score: placementScore, undoneMoves: [] });
-            assert.deepStrictEqual(
-                redoneRun.timelineEvents.map(event => event.ts),
-                [thinkTime]
-            );
-            assert.deepStrictEqual((yield* getPlayerStats).techniqueUsageCounts, { [SolutionTechniqueEnum.NakedSingle]: 1 });
+            expect(redoneRun).toEqual<unknown>(expect.objectContaining({ score: placementScore, undoneMoves: [] }));
+            expect(redoneRun.timelineEvents.map(event => event.ts)).toStrictEqual([thinkTime]);
+            expect((yield* getPlayerStats).techniqueUsageCounts).toStrictEqual({ [SolutionTechniqueEnum.NakedSingle]: 1 });
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -245,17 +247,17 @@ describe('CurrentRunService', () => {
             });
             yield* currentRunService.classifyMove({ cell: placedCell, technique: SolutionTechniqueEnum.NakedSingle });
 
-            assert.deepInclude((yield* getRun).timelineEvents.at(-1), {
-                kind: TimelineEventKindEnum.Cell,
-                technique: SolutionTechniqueEnum.Guess,
-                hinted: true
-            });
+            expect((yield* getRun).timelineEvents.at(-1)).toEqual<unknown>(
+                expect.objectContaining({ kind: TimelineEventKindEnum.Cell, technique: SolutionTechniqueEnum.Guess, hinted: true })
+            );
 
             yield* currentRunService.undo({ ...fieldState, sudokuString: startedSudokuString });
             yield* currentRunService.redo(fieldState);
 
-            assert.deepInclude((yield* getRun).timelineEvents.at(-1), { technique: SolutionTechniqueEnum.Guess, hinted: true });
-            assert.deepStrictEqual((yield* getPlayerStats).techniqueUsageCounts, {});
+            expect((yield* getRun).timelineEvents.at(-1)).toEqual<unknown>(
+                expect.objectContaining({ technique: SolutionTechniqueEnum.Guess, hinted: true })
+            );
+            expect((yield* getPlayerStats).techniqueUsageCounts).toStrictEqual({});
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -275,13 +277,15 @@ describe('CurrentRunService', () => {
             ]);
             yield* currentRunService.hint([]);
 
-            assert.deepInclude(yield* getRun, {
-                score: 0,
-                candidates: { '1-1': [2] },
-                eliminatedCandidates: { '1-1': [7], '5-5': [7] },
-                undoneMoves: [],
-                timelineEvents: []
-            });
+            expect(yield* getRun).toEqual<unknown>(
+                expect.objectContaining({
+                    score: 0,
+                    candidates: { '1-1': [2] },
+                    eliminatedCandidates: { '1-1': [7], '5-5': [7] },
+                    undoneMoves: [],
+                    timelineEvents: []
+                })
+            );
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -296,16 +300,18 @@ describe('CurrentRunService', () => {
             yield* currentRunService.toggleAutoCandidates(inputState);
             yield* currentRunService.toggleAutoCandidates(inputState);
 
-            assert.deepInclude(yield* getRun, {
-                ...inputState,
-                mistakes: 1,
-                candidates: placedCandidates,
-                timelineEvents: [
-                    { kind: TimelineEventKindEnum.Mistake, cellIndex: 2, value: 4, ts: 0 },
-                    { kind: TimelineEventKindEnum.Pencil, cellIndex: 2, value: 4, ts: 0 },
-                    { kind: TimelineEventKindEnum.AutoCandidates, ts: 0 }
-                ]
-            });
+            expect(yield* getRun).toEqual<unknown>(
+                expect.objectContaining({
+                    ...inputState,
+                    mistakes: 1,
+                    candidates: placedCandidates,
+                    timelineEvents: [
+                        { kind: TimelineEventKindEnum.Mistake, cellIndex: 2, value: 4, ts: 0 },
+                        { kind: TimelineEventKindEnum.Pencil, cellIndex: 2, value: 4, ts: 0 },
+                        { kind: TimelineEventKindEnum.AutoCandidates, ts: 0 }
+                    ]
+                })
+            );
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -314,7 +320,9 @@ describe('CurrentRunService', () => {
             yield* TestClock.setTime(firstDayMs);
             yield* finishRun({ score: 500, elapsedTime: 100, rating: 3.4, dailyDayNumber: firstDay }, true, false);
 
-            assert.deepInclude(yield* getRun, { hasNewPersonalBestScore: true, phase: RunPhaseEnum.FINISHED });
+            expect(yield* getRun).toEqual<unknown>(
+                expect.objectContaining({ hasNewPersonalBestScore: true, phase: RunPhaseEnum.FINISHED })
+            );
 
             yield* TestClock.setTime(firstDayMs + dayInMilliseconds);
             yield* finishRun(
@@ -323,27 +331,28 @@ describe('CurrentRunService', () => {
                 true
             );
 
-            assert.isFalse((yield* getRun).hasNewPersonalBestScore);
-            assert.deepInclude(yield* Effect.flatMap(DifficultyStatsService, service => service.findByDifficulty(DifficultyEnum.Medium)), {
-                gamesCompleted: 2,
-                gamesWon: 2,
-                gamesWonWithoutMistakes: 1,
-                hardcoreWon: 1,
-                challengesWon: 1,
-                bestScore: 500,
-                bestTime: 50,
-                averageTime: 75,
-                bestRating: 3.4
-            });
-            assert.deepStrictEqual(
-                (yield* Effect.flatMap(CompletedGameService, service => service.findAll)).map(game => game.score),
-                [300, 500]
+            expect((yield* getRun).hasNewPersonalBestScore).toBe(false);
+            expect(yield* getMediumStats).toEqual<unknown>(
+                expect.objectContaining({
+                    gamesCompleted: 2,
+                    gamesWon: 2,
+                    gamesWonWithoutMistakes: 1,
+                    hardcoreWon: 1,
+                    challengesWon: 1,
+                    bestScore: 500,
+                    bestTime: 50,
+                    averageTime: 75,
+                    bestRating: 3.4
+                })
             );
-            assert.deepInclude(yield* getPlayerStats, {
-                playedDayNumbers: [firstDay, firstDay + 1],
-                dailyCompletedDayNumbers: [firstDay, firstDay + 1],
-                dailyBestStreak: 2
-            });
+            expect((yield* getCompletedGames).map(game => game.score)).toStrictEqual([300, 500]);
+            expect(yield* getPlayerStats).toEqual<unknown>(
+                expect.objectContaining({
+                    playedDayNumbers: [firstDay, firstDay + 1],
+                    dailyCompletedDayNumbers: [firstDay, firstDay + 1],
+                    dailyBestStreak: 2
+                })
+            );
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -362,17 +371,19 @@ describe('CurrentRunService', () => {
                 false
             );
 
-            assert.isFalse((yield* getRun).hasNewPersonalBestScore);
-            assert.deepInclude(yield* Effect.flatMap(DifficultyStatsService, service => service.findByDifficulty(DifficultyEnum.Medium)), {
-                gamesCompleted: 2,
-                gamesWon: 2,
-                gamesWonWithoutMistakes: 1,
-                bestRating: 3.4,
-                bestScore: 500,
-                bestTime: 100,
-                averageTime: 70,
-                isBestRatingCeiling: false
-            });
+            expect((yield* getRun).hasNewPersonalBestScore).toBe(false);
+            expect(yield* getMediumStats).toEqual<unknown>(
+                expect.objectContaining({
+                    gamesCompleted: 2,
+                    gamesWon: 2,
+                    gamesWonWithoutMistakes: 1,
+                    bestRating: 3.4,
+                    bestScore: 500,
+                    bestTime: 100,
+                    averageTime: 70,
+                    isBestRatingCeiling: false
+                })
+            );
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -385,14 +396,10 @@ describe('CurrentRunService', () => {
 
             const completedGameService = yield* CompletedGameService;
 
-            assert.deepStrictEqual(
-                (yield* completedGameService.findAll).map(game => game.dailyDayNumber),
-                [null, firstDay]
-            );
-            assert.deepStrictEqual(
-                (yield* completedGameService.findDailyResults).map(({ encodedState: _encodedState, ...result }) => result),
-                [{ dailyDayNumber: firstDay, elapsedTime: 420, score: 700, mistakes: 2 }]
-            );
+            expect((yield* completedGameService.findAll).map(game => game.dailyDayNumber)).toStrictEqual([null, firstDay]);
+            expect(
+                (yield* completedGameService.findDailyResults).map(({ encodedState: _encodedState, ...result }) => result)
+            ).toStrictEqual([{ dailyDayNumber: firstDay, elapsedTime: 420, score: 700, mistakes: 2 }]);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -401,19 +408,14 @@ describe('CurrentRunService', () => {
             yield* TestClock.setTime(firstDayMs);
             yield* finishRun({ score: 900, dailyDayNumber: firstDay }, false, true);
 
-            assert.isFalse((yield* getRun).hasNewPersonalBestScore);
-            assert.deepInclude(yield* Effect.flatMap(DifficultyStatsService, service => service.findByDifficulty(DifficultyEnum.Medium)), {
-                gamesCompleted: 1,
-                gamesLost: 1,
-                challengesLost: 1,
-                averageTime: 0,
-                bestScore: 0
-            });
-            assert.deepStrictEqual(yield* Effect.flatMap(CompletedGameService, service => service.findAll), []);
-            assert.deepInclude(yield* getPlayerStats, {
-                playedDayNumbers: [firstDay],
-                dailyCompletedDayNumbers: []
-            });
+            expect((yield* getRun).hasNewPersonalBestScore).toBe(false);
+            expect(yield* getMediumStats).toEqual<unknown>(
+                expect.objectContaining({ gamesCompleted: 1, gamesLost: 1, challengesLost: 1, averageTime: 0, bestScore: 0 })
+            );
+            expect(yield* getCompletedGames).toStrictEqual([]);
+            expect(yield* getPlayerStats).toEqual<unknown>(
+                expect.objectContaining({ playedDayNumbers: [firstDay], dailyCompletedDayNumbers: [] })
+            );
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -425,12 +427,8 @@ describe('CurrentRunService', () => {
             yield* finishRun({ score: 900 }, false, false);
             yield* currentRunService.finish(true, false);
 
-            assert.deepInclude(yield* Effect.flatMap(DifficultyStatsService, service => service.findByDifficulty(DifficultyEnum.Medium)), {
-                gamesCompleted: 1,
-                gamesLost: 1,
-                gamesWon: 0
-            });
-            assert.deepStrictEqual(yield* Effect.flatMap(CompletedGameService, service => service.findAll), []);
+            expect(yield* getMediumStats).toEqual<unknown>(expect.objectContaining({ gamesCompleted: 1, gamesLost: 1, gamesWon: 0 }));
+            expect(yield* getCompletedGames).toStrictEqual([]);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -442,17 +440,19 @@ describe('CurrentRunService', () => {
             yield* saveRun({ score: hintPenalty + 1 });
             yield* currentRunService.openHint(SolutionTechniqueEnum.Guess);
 
-            assert.strictEqual((yield* getRun).score, hintPenalty + 1);
+            expect((yield* getRun).score).toBe(hintPenalty + 1);
 
             yield* currentRunService.openHint(SolutionTechniqueEnum.NakedSingle);
 
-            assert.deepInclude(yield* getRun, {
-                score: 1,
-                timelineEvents: [
-                    { kind: TimelineEventKindEnum.Hint, ts: 0 },
-                    { kind: TimelineEventKindEnum.Hint, ts: 0 }
-                ]
-            });
+            expect(yield* getRun).toEqual<unknown>(
+                expect.objectContaining({
+                    score: 1,
+                    timelineEvents: [
+                        { kind: TimelineEventKindEnum.Hint, ts: 0 },
+                        { kind: TimelineEventKindEnum.Hint, ts: 0 }
+                    ]
+                })
+            );
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -465,11 +465,11 @@ describe('CurrentRunService', () => {
             yield* currentRunService.revealHintLevel;
             yield* currentRunService.revealHintLevel;
 
-            assert.deepInclude(yield* getRun, { score: 1, timelineEvents: [] });
+            expect(yield* getRun).toEqual<unknown>(expect.objectContaining({ score: 1, timelineEvents: [] }));
 
             yield* currentRunService.revealHintLevel;
 
-            assert.strictEqual((yield* getRun).score, 0);
+            expect((yield* getRun).score).toBe(0);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 });

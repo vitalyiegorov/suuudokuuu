@@ -1,9 +1,8 @@
-import { afterEach, vi } from 'bun:test';
+import { expect, afterEach, vi } from 'bun:test';
 
 import { it } from '@effect/vitest';
 import { FieldEngine, findHintStepScript } from '@suuudokuuu/field-core';
 import { DifficultyEnum } from '@suuudokuuu/generator';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 
 import { OpenAiWidgetState } from '../src/widget/classes/openai-widget-state';
@@ -23,23 +22,21 @@ it.effect('loads an older save with no candidate eliminations', () =>
     Effect.sync(() => {
         vi.stubGlobal('window', { openai: { widgetState: savedProgress } });
 
-        assert.deepEqual(new OpenAiWidgetState().restoreGame(null)?.progress, { ...savedProgress, eliminatedCandidates: {} });
+        expect(new OpenAiWidgetState().restoreGame(null)?.progress).toStrictEqual({ ...savedProgress, eliminatedCandidates: {} });
     })
 );
 
 it.effect('resumes an elimination-only hint and advances to the next deduction', () =>
     Effect.sync(() => {
         const engine = new FieldEngine({ sudokuString: puzzle, difficulty: savedProgress.puzzle.difficulty });
-        const firstHint = findHintStepScript(engine.Sudoku);
-        assert.isNotNull(firstHint);
-        assert.isUndefined(firstHint.placement);
+        const firstHint = findHintStepScript(engine.Sudoku) ?? expect.unreachable('Expected a first hint');
+        expect(firstHint.placement).toBeUndefined();
         engine.startStepScript(firstHint);
         engine.applyStepScript();
         const { eliminatedCandidates, sudokuString } = engine.getSnapshot();
 
         vi.stubGlobal('window', { openai: { widgetState: { ...savedProgress, progress: sudokuString, eliminatedCandidates } } });
-        const progress = new OpenAiWidgetState().restoreGame(null)?.progress;
-        assert.isDefined(progress);
+        const progress = new OpenAiWidgetState().restoreGame(null)?.progress ?? expect.unreachable('Expected progress');
         const resumedEngine = new FieldEngine({
             sudokuString: progress.progress,
             difficulty: progress.puzzle.difficulty,
@@ -50,11 +47,11 @@ it.effect('resumes an elimination-only hint and advances to the next deduction',
         const resumedSnapshot = resumedEngine.getSnapshot();
         const nextHint = findHintStepScript(resumedEngine.Sudoku, resumedSnapshot.eliminatedCandidates);
 
-        assert.strictEqual(resumedSnapshot.sudokuString, puzzle);
-        assert.deepEqual(resumedSnapshot.eliminatedCandidates, { '0-2': [6], '1-2': [6], '2-2': [6] });
-        assert.strictEqual(progress.elapsedSeconds, savedProgress.elapsedSeconds);
-        assert.isNotNull(nextHint);
-        assert.notDeepEqual(nextHint.eliminations, firstHint.eliminations);
+        expect(resumedSnapshot.sudokuString).toBe(puzzle);
+        expect(resumedSnapshot.eliminatedCandidates).toStrictEqual({ '0-2': [6], '1-2': [6], '2-2': [6] });
+        expect(progress.elapsedSeconds).toBe(savedProgress.elapsedSeconds);
+        expect(nextHint).not.toBeNull();
+        expect(nextHint?.eliminations).not.toStrictEqual(firstHint.eliminations);
     })
 );
 
@@ -70,6 +67,6 @@ it.effect.each([
         vi.stubGlobal('window', { openai: { widgetState } });
         const toolPuzzle = { ...savedProgress.puzzle, playUrl: 'https://www.suuudokuuu.com/shared/_tool-puzzle' };
 
-        assert.deepEqual(new OpenAiWidgetState().restoreGame(toolPuzzle), { puzzle: toolPuzzle, key: 0 });
+        expect(new OpenAiWidgetState().restoreGame(toolPuzzle)).toStrictEqual({ puzzle: toolPuzzle, key: 0 });
     })
 );

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
 import { DifficultyEnum, getCellKey, getFieldCell } from '@suuudokuuu/generator';
 import { getInfinityCorpusPuzzle } from '@suuudokuuu/hell-corpus';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
-import { assert } from 'chai';
+import * as Option from 'effect/Option';
 
 import { isDefined } from '@rnw-community/shared';
 
@@ -239,10 +239,10 @@ describe('findHintStepScript', () => {
             const engine = createEngine(guessBoard);
             const blankCells = engine.Sudoku.Field.flat().filter(cell => engine.Sudoku.isBlankCell(cell));
             const fewestCandidates = Math.min(...blankCells.map(cell => engine.Sudoku.getCellCandidates(cell).length));
-            const revealCell = blankCells.find(cell => engine.Sudoku.getCellCandidates(cell).length === fewestCandidates);
-            assert(isDefined(revealCell));
+            const revealCell = Option.getOrThrow(
+                Option.fromNullishOr(blankCells.find(cell => engine.Sudoku.getCellCandidates(cell).length === fewestCandidates))
+            );
             const script = requireScript(engine);
-
             engine.startStepScript(script);
             engine.applyStepScript();
 

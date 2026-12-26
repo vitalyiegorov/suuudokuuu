@@ -1,6 +1,7 @@
+import { expect } from 'bun:test';
+
 import { describe, it } from '@effect/vitest';
 import { DifficultyEnum, emptyScoredCells } from '@suuudokuuu/generator';
-import { assert } from 'chai';
 import * as Deferred from 'effect/Deferred';
 import * as Effect from 'effect/Effect';
 import * as Fiber from 'effect/Fiber';
@@ -90,8 +91,8 @@ describe('run clock', () => {
                 elapsedTime: Math.floor((pausedAtMs + placedAfterResumeMs) / millisecondsPerSecond)
             });
 
-            assert.deepInclude(completedGame, { elapsedTime: finishedElapsedTime, score: placementScore });
-            assert.strictEqual(yield* getElapsedTime, finishedElapsedTime);
+            expect(completedGame).toEqual<unknown>(expect.objectContaining({ elapsedTime: finishedElapsedTime, score: placementScore }));
+            expect(yield* getElapsedTime).toBe(finishedElapsedTime);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -111,7 +112,7 @@ describe('run clock', () => {
             yield* setTimeAfterStart(closedMs * 2 + tickAfterReturnMs);
             yield* currentRunService.tick;
 
-            assert.strictEqual(yield* getElapsedTime, Math.floor((stoppedAtMs + tickAfterReturnMs * 2) / millisecondsPerSecond));
+            expect(yield* getElapsedTime).toBe(Math.floor((stoppedAtMs + tickAfterReturnMs * 2) / millisecondsPerSecond));
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -127,7 +128,7 @@ describe('run clock', () => {
             yield* setTimeAfterStart(closedMs * 2 + tickAfterReturnMs);
             yield* currentRunService.tick;
 
-            assert.strictEqual(yield* getElapsedTime, Math.floor(tickAfterReturnMs / millisecondsPerSecond));
+            expect(yield* getElapsedTime).toBe(Math.floor(tickAfterReturnMs / millisecondsPerSecond));
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -140,7 +141,7 @@ describe('run clock', () => {
             yield* setTimeAfterStart(challengeAwayMs);
             yield* currentRunService.focus(true);
 
-            assert.strictEqual(yield* getElapsedTime, challengeAwayMs / millisecondsPerSecond);
+            expect(yield* getElapsedTime).toBe(challengeAwayMs / millisecondsPerSecond);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -157,16 +158,15 @@ describe('run clock', () => {
 
             yield* Effect.yieldNow;
 
-            assert.isUndefined(resetFiber.pollUnsafe());
+            expect(resetFiber.pollUnsafe()).toBeUndefined();
 
             yield* Deferred.succeed(pendingWrites, true);
 
-            assert.deepInclude(Option.getOrThrow(yield* Fiber.join(resetFiber)), {
-                phase: RunPhaseEnum.FINISHED,
-                hasNewPersonalBestScore: false
-            });
-            assert.lengthOf(yield* Effect.flatMap(CompletedGameService, service => service.findAll), 1);
-            assert.isTrue(Option.isNone(yield* Effect.flatMap(CurrentRunService, service => service.get)));
+            expect(Option.getOrThrow(yield* Fiber.join(resetFiber))).toEqual<unknown>(
+                expect.objectContaining({ phase: RunPhaseEnum.FINISHED, hasNewPersonalBestScore: false })
+            );
+            expect(yield* Effect.flatMap(CompletedGameService, service => service.findAll)).toHaveLength(1);
+            expect(Option.isNone(yield* Effect.flatMap(CurrentRunService, service => service.get))).toBe(true);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 });

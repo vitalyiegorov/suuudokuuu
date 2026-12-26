@@ -1,8 +1,9 @@
+import { expect } from 'bun:test';
+
 import { it } from '@effect/vitest';
 import { App } from '@modelcontextprotocol/ext-apps';
 import { FieldEngine, findHintStepScript } from '@suuudokuuu/field-core';
 import { DifficultyEnum, getFieldCell } from '@suuudokuuu/generator';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -21,10 +22,9 @@ it.effect('labels a hint placement with the digit it displays', () =>
         const engine = new FieldEngine({ sudokuString: puzzle, difficulty: DifficultyEnum.Hard });
         const hintPages = getHintLesson(findHintStepScript(engine.Sudoku), engine.Sudoku, {});
         const boardProps = { engine, originalPuzzle: puzzle, hintPages, onDigit: emptyFn };
-
-        assert.include(renderToStaticMarkup(createElement(GameBoard, { ...boardProps, hintPageIndex: 0 })), 'aria-label="R8C1, empty"');
-        assert.include(renderToStaticMarkup(createElement(GameBoard, { ...boardProps, hintPageIndex: 1 })), 'aria-label="R8C1, 4"');
-        assert.strictEqual(engine.getSnapshot().sudokuString, puzzle);
+        expect(renderToStaticMarkup(createElement(GameBoard, { ...boardProps, hintPageIndex: 0 }))).toContain('aria-label="R8C1, empty"');
+        expect(renderToStaticMarkup(createElement(GameBoard, { ...boardProps, hintPageIndex: 1 }))).toContain('aria-label="R8C1, 4"');
+        expect(engine.getSnapshot().sudokuString).toBe(puzzle);
     })
 );
 
@@ -38,13 +38,13 @@ it.effect('exposes pressed states for notes and omits them for digit entry', () 
         const keypad = createElement(GameKeypad, { engine, onDigit: emptyFn });
         const notes = renderToStaticMarkup(keypad);
 
-        assert.match(notes, /<button[^>]*aria-label="Note 1"[^>]*aria-pressed="true"/u);
-        assert.match(notes, /<button[^>]*aria-label="Note 2"[^>]*aria-pressed="false"/u);
+        expect(notes).toMatch(/<button[^>]*aria-label="Note 1"[^>]*aria-pressed="true"/u);
+        expect(notes).toMatch(/<button[^>]*aria-label="Note 2"[^>]*aria-pressed="false"/u);
 
         engine.toggleInputMode();
         const digits = renderToStaticMarkup(keypad);
-        assert.include(digits, 'aria-label="Enter 1"');
-        assert.notInclude(digits, 'aria-pressed');
+        expect(digits).toContain('aria-label="Enter 1"');
+        expect(digits).not.toContain('aria-pressed');
     })
 );
 
@@ -60,9 +60,9 @@ it.effect('disables the solved panel’s New puzzle action during a load', () =>
         const pending = renderToStaticMarkup(createElement(SolvedPanel, { ...panelProps, isPending: true }));
         const ready = renderToStaticMarkup(createElement(SolvedPanel, { ...panelProps, isPending: false }));
 
-        assert.match(pending, /<button[^>]*disabled=""[^>]*>New puzzle<\/button>/u);
-        assert.match(ready, /<button[^>]*>New puzzle<\/button>/u);
-        assert.notInclude(ready, 'disabled');
-        assert.include(ready, '<p aria-live="polite" class="solved-panel__share-error"></p>');
+        expect(pending).toMatch(/<button[^>]*disabled=""[^>]*>New puzzle<\/button>/u);
+        expect(ready).toMatch(/<button[^>]*>New puzzle<\/button>/u);
+        expect(ready).not.toContain('disabled');
+        expect(ready).toContain('<p aria-live="polite" class="solved-panel__share-error"></p>');
     })
 );
