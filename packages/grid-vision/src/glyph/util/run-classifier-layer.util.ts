@@ -31,7 +31,7 @@ const sumKernels = (layer: ClassifierLayerInterface, weights: ArrayLike<number>,
                 for (let x = firstX; x < lastX; x += 1) {
                     const value = input[row + x]!;
 
-                    if (value !== 0) {
+                    if (value > 0) {
                         offsets[count] = (channel * kernel + y) * kernel + x;
                         values[count] = value;
                         count += 1;
@@ -90,9 +90,9 @@ const sumKernels = (layer: ClassifierLayerInterface, weights: ArrayLike<number>,
 };
 
 export const runClassifierLayer = (
-    { layer, weights, weightScale, biases }: ClassifierParametersInterface,
-    input: Float32Array,
-    isRectified: boolean
+    layer: ClassifierLayerInterface,
+    { weights, weightScale, biases }: ClassifierParametersInterface,
+    input: Float32Array
 ): Float32Array => {
     const outArea = measureLayerOutputSize(layer) ** 2;
     const sums = sumKernels(layer, weights, input);
@@ -101,9 +101,7 @@ export const runClassifierLayer = (
     const { length } = output;
 
     for (let index = 0; index < length; index += 1) {
-        const sum = biases[Math.floor(index / outArea)]! + weightScale * sums[index]!;
-
-        output[index] = isRectified && sum < 0 ? 0 : sum;
+        output[index] = biases[Math.floor(index / outArea)]! + weightScale * sums[index]!;
     }
 
     return output;

@@ -37,21 +37,20 @@ const layers = DIGIT_CLASSIFIER_WEIGHTS.LAYERS.map((layer, index) => {
 
     return {
         layer,
-        weightScale: floats[floatOffset] ?? 0,
-        biases: floats.subarray(floatOffset + 1, floatOffset + 1 + layer.outChannels),
-        weights: new Int8Array(
-            weightBytes.buffer,
-            floatCount * FLOAT_BYTE_COUNT + weightOffset,
-            layer.outChannels * layer.inChannels * layer.kernel ** 2
-        )
+        parameters: {
+            weightScale: floats[floatOffset] ?? 0,
+            biases: floats.subarray(floatOffset + 1, floatOffset + 1 + layer.outChannels),
+            weights: new Int8Array(
+                weightBytes.buffer,
+                floatCount * FLOAT_BYTE_COUNT + weightOffset,
+                layer.outChannels * layer.inChannels * layer.kernel ** 2
+            )
+        }
     };
 });
 
 export const classifyGlyph = (glyph: Float32Array): Float32Array => {
-    const logits = layers.reduce<Float32Array>(
-        (input, parameters, index) => runClassifierLayer(parameters, input, index < layers.length - 1),
-        glyph
-    );
+    const logits = layers.reduce<Float32Array>((input, { layer, parameters }) => runClassifierLayer(layer, parameters, input), glyph);
     const largestLogit = Math.max(...logits);
     const exponents = logits.map(logit => Math.exp((logit - largestLogit) / DIGIT_CLASSIFIER_WEIGHTS.TEMPERATURE));
     const exponentSum = exponents.reduce((total, exponent) => total + exponent, 0);

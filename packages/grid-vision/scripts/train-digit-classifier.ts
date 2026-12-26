@@ -33,6 +33,7 @@ const MINIMUM_PROBABILITY = 1e-9;
 const OUTPUT_FILE = new URL('../src/glyph/constant/digit-classifier-weights.constant.ts', import.meta.url);
 
 interface LayerWeightsInterface extends ClassifierParametersInterface {
+    readonly layer: ClassifierLayerInterface;
     readonly weights: Float32Array;
     readonly biases: Float32Array;
 }
@@ -65,9 +66,9 @@ const runNetwork = (network: readonly LayerWeightsInterface[], glyph: Float32Arr
     const steps: { readonly parameters: LayerWeightsInterface; readonly input: Float32Array }[] = [];
     let logits = glyph;
 
-    for (const [index, parameters] of network.entries()) {
+    for (const parameters of network) {
         steps.push({ parameters, input: logits });
-        logits = runClassifierLayer(parameters, logits, index < network.length - 1);
+        logits = runClassifierLayer(parameters.layer, parameters, logits);
     }
 
     return { steps, logits };
@@ -119,7 +120,7 @@ const createSampleTrainer = (network: readonly LayerWeightsInterface[], learning
         outputGradient.forEach((gradient, outputIndex) => {
             if (gradient !== 0) {
                 visitKernel(layer, outputIndex, (weightIndex, inputIndex) => {
-                    weights[weightIndex] = (weights[weightIndex] ?? 0) - learningRate * gradient * (input[inputIndex] ?? 0);
+                    weights[weightIndex] = (weights[weightIndex] ?? 0) - learningRate * gradient * Math.max(0, input[inputIndex] ?? 0);
                 });
                 const { channel } = locateKernel(layer, outputIndex);
 
