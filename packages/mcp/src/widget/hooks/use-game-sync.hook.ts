@@ -70,7 +70,7 @@ export const useGameSync = (app: App, puzzle: WidgetPuzzleInterface, snapshot: F
 
         const text = describeProgress(puzzle, { isWon, mistakes, sudokuString });
         const fiber = Effect.runFork(
-            Effect.tryPromise(() =>
+            Effect.promise(() =>
                 app.updateModelContext({
                     content: [{ type: 'text', text }],
                     structuredContent: {
@@ -82,7 +82,7 @@ export const useGameSync = (app: App, puzzle: WidgetPuzzleInterface, snapshot: F
                         isSolved: isWon
                     }
                 })
-            ).pipe(Effect.delay(MODEL_CONTEXT_DELAY), Effect.ignore)
+            ).pipe(Effect.delay(MODEL_CONTEXT_DELAY), Effect.ignoreCause)
         );
 
         return () => void Effect.runFork(Fiber.interrupt(fiber));

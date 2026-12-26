@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { isDefined } from '@rnw-community/shared';
 
 import { WidgetIconEnum } from '../../enums/widget-icon.enum';
+import { HostRequestError } from '../../errors/host-request.error';
 import { formatDuration } from '../../utils/format-duration.util';
 import { WidgetIcon } from '../widget-icon/widget-icon';
 
@@ -35,12 +36,14 @@ export const SolvedPanel = ({ app, elapsedSeconds, isPending, mistakes, onNewPuz
         setIsSharing(true);
         setHasShareFailed(false);
         Effect.runFork(
-            Effect.tryPromise(() =>
-                app.sendMessage({
-                    role: 'user',
-                    content: [{ type: 'text', text: `I solved ${puzzleName} on Suuudokuuu in ${duration} with ${mistakesText}.` }]
-                })
-            ).pipe(
+            Effect.tryPromise({
+                try: () =>
+                    app.sendMessage({
+                        role: 'user',
+                        content: [{ type: 'text', text: `I solved ${puzzleName} on Suuudokuuu in ${duration} with ${mistakesText}.` }]
+                    }),
+                catch: cause => HostRequestError.make({ cause })
+            }).pipe(
                 Effect.match({
                     onFailure: () => true,
                     onSuccess: result => result.isError === true

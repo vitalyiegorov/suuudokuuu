@@ -8,6 +8,7 @@ import { Share } from 'react-native';
 import { Alert } from '../../../@generic/components/alert/alert';
 import { appRuntime } from '../../../@generic/runtime/app.runtime';
 import { logErrorCause } from '../../../@generic/utils/log-error-cause.util';
+import { ShareLinkError } from '../../error/share-link.error';
 
 import type { SharedPayloadKindEnum } from '@suuudokuuu/encoder';
 import type { CurrentRunType } from '@suuudokuuu/progress';
@@ -17,18 +18,18 @@ export const useShareGameState = (kind: SharedPayloadKindEnum, gameState: Curren
 
     return () => {
         const url = `${window.location.origin}/shared/${gameStateToString(gameState, kind)}`;
-        const shareLink = Effect.tryPromise(() => Share.share({ url })).pipe(
+        const shareLink = Effect.tryPromise({ try: () => Share.share({ url }), catch: cause => ShareLinkError.make({ cause }) }).pipe(
             Effect.catchIf(
                 error => error.cause instanceof DOMException && error.cause.name === 'AbortError',
                 () => Effect.void
             )
         );
-        const copyLink = Effect.tryPromise(() => Clipboard.setStringAsync(url)).pipe(
+        const copyLink = Effect.promise(() => Clipboard.setStringAsync(url)).pipe(
             Effect.andThen(Effect.sync(() => Alert(t`Link copied`, url)))
         );
 
         appRuntime.runFork(
-            Effect.tryPromise(() => Sharing.isAvailableAsync()).pipe(
+            Effect.promise(() => Sharing.isAvailableAsync()).pipe(
                 Effect.flatMap(isAvailable => (isAvailable ? shareLink : copyLink)),
                 Effect.tapCause(logErrorCause)
             )

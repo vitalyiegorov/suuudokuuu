@@ -4,6 +4,7 @@ import * as Effect from 'effect/Effect';
 import { isDefined } from '@rnw-community/shared';
 
 import { WidgetIconEnum } from '../../enums/widget-icon.enum';
+import { HostRequestError } from '../../errors/host-request.error';
 import { WidgetIcon } from '../widget-icon/widget-icon';
 
 import type { WidgetPuzzleInterface } from '../../interfaces/widget-puzzle.interface';
@@ -43,7 +44,7 @@ export const GameMenuList = ({
 
         event.preventDefault();
         Effect.runFork(
-            Effect.tryPromise(() => app.openLink({ url: playUrl })).pipe(
+            Effect.tryPromise({ try: () => app.openLink({ url: playUrl }), catch: cause => HostRequestError.make({ cause }) }).pipe(
                 Effect.flatMap(result => (result.isError === true ? Effect.fail(result) : Effect.void)),
                 Effect.catch(() => Effect.sync(() => void window.open(playUrl, '_blank', 'noopener')))
             )

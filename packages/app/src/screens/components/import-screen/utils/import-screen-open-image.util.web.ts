@@ -10,7 +10,7 @@ export const importScreenOpenImage = Effect.fn('importScreenOpenImage')(function
 
     const image = new Image();
     image.src = uri;
-    yield* Effect.tryPromise(() => image.decode());
+    yield* Effect.promise(() => image.decode());
 
     const read = (crop: ActionCrop['crop'], scale: number): Effect.Effect<RgbaImageInterface> =>
         Effect.sync(() => {

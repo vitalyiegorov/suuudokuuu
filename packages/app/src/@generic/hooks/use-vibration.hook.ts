@@ -11,13 +11,13 @@ export const useVibration = (): [notification: (type: NotificationFeedbackType) 
 
     const hapticNotification = (type: NotificationFeedbackType = NotificationFeedbackType.Success) => {
         if (hasVibration) {
-            appRuntime.runFork(Effect.tryPromise(() => Haptics.notificationAsync(type)).pipe(Effect.catchCause(logErrorCause)));
+            appRuntime.runFork(Effect.promise(() => Haptics.notificationAsync(type)).pipe(Effect.catchCause(logErrorCause)));
         }
     };
 
     const hapticImpact = (style: ImpactFeedbackStyle = ImpactFeedbackStyle.Medium) => {
         if (hasVibration) {
-            appRuntime.runFork(Effect.tryPromise(() => Haptics.impactAsync(style)).pipe(Effect.catchCause(logErrorCause)));
+            appRuntime.runFork(Effect.promise(() => Haptics.impactAsync(style)).pipe(Effect.catchCause(logErrorCause)));
         }
     };
 

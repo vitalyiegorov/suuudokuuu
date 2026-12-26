@@ -9,7 +9,6 @@ import { messages as enMessages } from '../../i18n/locales/en/messages';
 import { applyPluralRulesPolyfill } from './i18n-plural-rules.polyfill';
 
 import type { SettingsType } from '@suuudokuuu/progress';
-import type * as Cause from 'effect/Cause';
 
 applyPluralRulesPolyfill();
 
@@ -32,16 +31,14 @@ const catalogLoaders: Record<SettingsType['language'], () => Promise<{ messages:
 i18n.load({ en: enMessages });
 i18n.activate('en');
 
-const activationHandle = Effect.runSync(
-    FiberHandle.make<unknown, Cause.UnknownError>().pipe(Effect.provideService(Scope.Scope, Scope.makeUnsafe()))
-);
+const activationHandle = Effect.runSync(FiberHandle.make().pipe(Effect.provideService(Scope.Scope, Scope.makeUnsafe())));
 
 export const i18nActivateLanguage = Effect.fn('i18nActivateLanguage')(function* (language: SettingsType['language']) {
     const fiber = yield* FiberHandle.run(
         activationHandle,
         Effect.gen(function* () {
             if (language !== i18n.locale) {
-                const { messages } = yield* Effect.tryPromise(catalogLoaders[language]);
+                const { messages } = yield* Effect.promise(catalogLoaders[language]);
                 yield* Effect.sync(() => i18n.loadAndActivate({ locale: language, locales: `${language}-u-nu-latn`, messages }));
             }
         })

@@ -19,7 +19,7 @@ export const useShareGameState = (kind: SharedPayloadKindEnum, gameState: Curren
 
     return () => {
         appRuntime.runFork(
-            Effect.tryPromise(() =>
+            Effect.promise(() =>
                 Share.open({
                     title,
                     message,

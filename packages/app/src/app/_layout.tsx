@@ -25,7 +25,7 @@ if (Platform.OS !== 'web') {
 applyGameControlsInteractions();
 preloadAppScreens();
 
-Effect.runFork(Effect.tryPromise(() => SplashScreen.preventAutoHideAsync()).pipe(Effect.catchCause(logErrorCause)));
+Effect.runFork(Effect.promise(() => SplashScreen.preventAutoHideAsync()).pipe(Effect.catchCause(logErrorCause)));
 
 const stackOptions = { headerShown: false, gestureEnabled: true };
 const gameOptions = { gestureEnabled: false };

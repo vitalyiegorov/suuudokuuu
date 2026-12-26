@@ -130,7 +130,7 @@ export const ImportScreen = ({ initialText }: Props) => {
     };
     const handlePaste = () =>
         void appRuntime.runFork(
-            Effect.tryPromise(() => Clipboard.getStringAsync()).pipe(Effect.map(handleLoadText), Effect.catchCause(logErrorCause))
+            Effect.promise(() => Clipboard.getStringAsync()).pipe(Effect.map(handleLoadText), Effect.catchCause(logErrorCause))
         );
     const readImage = (uri: string) =>
         Effect.sync(() => update({ isRecognizing: true, isGridMissed: false, isPasteMissed: false, selectedCellIndex: null })).pipe(
@@ -161,9 +161,8 @@ export const ImportScreen = ({ initialText }: Props) => {
     };
     const handlePhotos = () =>
         handleImageSource(
-            Effect.tryPromise(() => launchImageLibraryAsync({ mediaTypes: ['images'] })).pipe(
-                Effect.map(result => (result.canceled ? null : (result.assets[0]?.uri ?? null))),
-                Effect.orDie
+            Effect.promise(() => launchImageLibraryAsync({ mediaTypes: ['images'] })).pipe(
+                Effect.map(result => (result.canceled ? null : (result.assets[0]?.uri ?? null)))
             )
         );
     const droppedCellIndexes = isDefined(uniqueAssessment)

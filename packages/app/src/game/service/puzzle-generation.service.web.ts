@@ -8,8 +8,8 @@ import type { DifficultyEnum } from '@suuudokuuu/generator';
 export class PuzzleGenerationService extends Context.Service<PuzzleGenerationService>()('@suuudokuuu/app/PuzzleGenerationService', {
     make: Effect.succeed({
         warm: Effect.void,
-        generate: (difficulty: DifficultyEnum, seed?: number) => Effect.try(() => forgeSerializablePuzzle(difficulty, seed)),
-        assess: (puzzleString: string) => Effect.try(() => assessImportedPuzzle(puzzleString))
+        generate: (difficulty: DifficultyEnum, seed?: number) => Effect.sync(() => forgeSerializablePuzzle(difficulty, seed)),
+        assess: (puzzleString: string) => Effect.sync(() => assessImportedPuzzle(puzzleString))
     })
 }) {
     static readonly layer = Layer.effect(PuzzleGenerationService, PuzzleGenerationService.make);
