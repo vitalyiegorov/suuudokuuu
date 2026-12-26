@@ -197,16 +197,15 @@ jobs:
                   preview_url=$(bunx --no-install vercel deploy --prebuilt --token="$VERCEL_TOKEN" 2>"$deploy_log" | tail -n1) || {
                     status=$?
                     case "$(tr '[:upper:]' '[:lower:]' < "$deploy_log")" in
-                      *eacces*|*"permission denied while accessing"*) reason="local file permission denied" ;;
+                      *eacces*) reason="local file permission denied" ;;
                       *"git author"*"access"*) reason="Git author lacks project access" ;;
                       *"could not retrieve project settings"*) reason="cannot access project settings" ;;
-                      *"provide valid credentials"*|*missing-token-value*|*invalid-token-value*|*"token provided via"*"is not valid"*|\
-                      *"invalid token"*|*"token is not valid"*|*"token is invalid"*|*"token has expired"*|*"expired token"*|*"missing token"*)
+                      *"provide valid credentials"*|*missing-token-value*|*invalid-token-value*|*"token provided via"*"is not valid"*)
                         reason="invalid, expired or missing Vercel credentials" ;;
-                      *forbidden*|*"access denied"*|*"not have access"*|*"don't have access"*|\
+                      *forbidden*|*"not have access"*|*"don't have access"*|\
                       *"don't have permission"*|*"not have permission"*|*"grant the required access"*|*"not authorized"*)
                         reason="Vercel permission denied" ;;
-                      *"rate limit"*|*rate_limited*|*"too many requests"*|*"creating deployments at a very fast pace"*|\
+                      *"rate limit"*|*rate_limited*|*"too many requests"*|\
                       *"increase your builds limit"*|*"request limit was reached"*|*"retried with the current limit"*) reason="rate limit exceeded" ;;
                       *etimedout*|*econnreset*|*enotfound*|*"fetch failed"*|*"verify your internet connectivity"*) reason="network failure" ;;
                       *) reason="unrecognized Vercel error" ;;
