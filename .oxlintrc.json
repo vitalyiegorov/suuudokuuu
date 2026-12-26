@@ -571,12 +571,11 @@
                     }
                 ],
                 "import/export": "error",
-                "import/extensions": ["error", "ignorePackages", { "ignorePackages": true, "checkTypeImports": true }],
                 "no-restricted-syntax": [
                     "error",
                     {
-                        "selector": "ImportExpression[source.value=/^\\.(?!.*\\.(tsx?|m?js|json)$)/]",
-                        "message": "Name the file with its ending."
+                        "selector": ":matches(ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression, TSImportType)[source.value=/^\\.(?!.*\\.([cm]?[jt]sx?|json|css|ttf)$)/], ImportExpression > TemplateLiteral, NewExpression[callee.name='Worker'] Literal[value=/^\\.(?!.*\\.([cm]?[jt]sx?|json|css|ttf)$)/]",
+                        "message": "Name the file with its ending, in a plain string."
                     }
                 ],
                 "import/no-duplicates": "error",
@@ -1144,8 +1143,8 @@
                         "message": "Runs before a locale is active. Call it inside the component."
                     },
                     {
-                        "selector": "ImportExpression[source.value=/^\\.(?!.*\\.(tsx?|m?js|json)$)/]",
-                        "message": "Name the file with its ending."
+                        "selector": ":matches(ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression, TSImportType)[source.value=/^\\.(?!.*\\.([cm]?[jt]sx?|json|css|ttf)$)/], ImportExpression > TemplateLiteral, NewExpression[callee.name='Worker'] Literal[value=/^\\.(?!.*\\.([cm]?[jt]sx?|json|css|ttf)$)/]",
+                        "message": "Name the file with its ending, in a plain string."
                     }
                 ],
                 "nextjs/no-img-element": "off",

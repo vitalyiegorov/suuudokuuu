@@ -20,7 +20,9 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
         return { type: SourceFileResolution, filePath: WaSqliteFactoryShimPath };
     }
 
-    const resolution = context.resolveRequest(context, moduleName.replace(RelativeTypeScriptModule, '$<path>'), platform);
+    const isOwnModule = !context.originModulePath.includes('/node_modules/');
+    const modulePath = isOwnModule ? moduleName.replace(RelativeTypeScriptModule, '$<path>') : moduleName;
+    const resolution = context.resolveRequest(context, modulePath, platform);
 
     if (platform !== WebPlatform || resolution.type !== SourceFileResolution) {
         return resolution;

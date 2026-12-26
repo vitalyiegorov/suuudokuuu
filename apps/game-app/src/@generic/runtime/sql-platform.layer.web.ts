@@ -37,7 +37,7 @@ const sqliteWorker = Effect.gen(function* () {
     });
 
     return yield* Effect.acquireRelease(
-        Effect.sync(() => new Worker(new URL('./sqlite-opfs.worker', window.location.href))),
+        Effect.sync(() => new Worker(new URL('./sqlite-opfs.worker.ts', window.location.href))),
         worker =>
             Effect.sync(() => {
                 worker.terminate();
