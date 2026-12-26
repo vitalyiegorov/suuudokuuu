@@ -31,7 +31,9 @@ describe('CustomThemeRepository', () => {
             const customThemeRepository = yield* CustomThemeRepository;
             const renamedFirstTheme = { ...firstTheme, name: 'Renamed' };
 
-            yield* Effect.forEach([firstTheme, secondTheme, thirdTheme, renamedFirstTheme], customThemeRepository.upsert);
+            yield* Effect.forEach([firstTheme, secondTheme, thirdTheme, renamedFirstTheme], customThemeRepository.upsert, {
+                concurrency: 1
+            });
             yield* customThemeRepository.remove(secondTheme.id);
 
             assert.deepStrictEqual(yield* customThemeRepository.findAll, [renamedFirstTheme, thirdTheme]);

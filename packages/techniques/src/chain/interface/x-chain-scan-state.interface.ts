@@ -8,7 +8,7 @@ export interface XChainScanStateInterface {
     readonly strongNeighborsByCellKey: Record<string, CellInterface[]>;
     readonly value: number;
     readonly results: TechniqueResultInterface[];
-    readonly target?: TechniqueSearchTargetInterface;
+    readonly target: TechniqueSearchTargetInterface | undefined;
     linkVisits: number;
     resultsAtStart: number;
 }

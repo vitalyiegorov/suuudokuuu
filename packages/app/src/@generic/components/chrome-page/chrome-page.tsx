@@ -15,7 +15,7 @@ interface Props {
     readonly children: ReactNode;
     readonly contentStyle?: StyleProp<ViewStyle>;
     readonly footer?: ReactNode;
-    readonly testID?: string;
+    readonly testID?: string | undefined;
     readonly topEdgeFadeProps?: Omit<EdgeFadePropsInterface, 'position'>;
 }
 

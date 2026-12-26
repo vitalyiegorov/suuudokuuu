@@ -5,7 +5,7 @@ import { isNotEmptyString } from '@rnw-community/shared';
 import type { ReactNode } from 'react';
 
 interface Props {
-    path?: string;
+    path?: string | undefined;
     children: ReactNode;
 }
 

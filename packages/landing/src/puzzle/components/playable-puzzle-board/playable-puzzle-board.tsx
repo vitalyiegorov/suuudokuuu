@@ -9,7 +9,7 @@ import type { SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';
 import type { ReactNode } from 'react';
 
 interface Props {
-    readonly chatPlayLabels?: ChatPlayLabelsInterface;
+    readonly chatPlayLabels?: ChatPlayLabelsInterface | undefined;
     puzzle: Pick<SerializedPuzzleInterface, 'solutionString' | 'sudokuString'>;
     difficulty: DifficultyEnum;
     children: ReactNode;

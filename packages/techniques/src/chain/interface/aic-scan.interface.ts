@@ -8,7 +8,7 @@ export interface AICScanInterface {
     readonly context: CandidateContext;
     readonly graph: CandidateLinkGraphInterface;
     readonly results: TechniqueResultInterface[];
-    readonly target?: TechniqueSearchTargetInterface;
+    readonly target: TechniqueSearchTargetInterface | undefined;
     readonly targetCellNodes: readonly CandidateNodeInterface[];
     readonly sortedStrongNeighborsByIndex: CandidateNodeInterface[][];
     readonly sortedWeakNeighborsByIndex: CandidateNodeInterface[][];

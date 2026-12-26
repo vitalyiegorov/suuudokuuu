@@ -114,8 +114,10 @@ const claimAfterWin = Effect.flatMap(StoreReviewService, service => service.clai
 const onRun = (write: (service: CurrentRunService['Service']) => ProgressEffectType) => Effect.flatMap(CurrentRunService, write);
 
 const readDatabase = Effect.flatMap(SqlClient.SqlClient, sql =>
-    Effect.forEach(['current_run', 'difficulty_stats', 'player_stats', 'completed_games', 'custom_themes', 'settings'], table =>
-        Effect.map(sql.unsafe(`SELECT * FROM ${table}`), rows => [table, rows] as const)
+    Effect.forEach(
+        ['current_run', 'difficulty_stats', 'player_stats', 'completed_games', 'custom_themes', 'settings'],
+        table => Effect.map(sql.unsafe(`SELECT * FROM ${table}`), rows => [table, rows] as const),
+        { concurrency: 1 }
     )
 ).pipe(
     Effect.map(entries => Object.fromEntries(entries)),
@@ -145,7 +147,7 @@ const atomicWrites: readonly {
         operation: 'DELETE',
         failingTable: 'completed_games',
         changedTables: ['current_run', 'player_stats', 'difficulty_stats', 'completed_games'],
-        setup: Effect.all([TestClock.setTime(finishedAtMs), fillHistory, saveRun()]),
+        setup: Effect.all([TestClock.setTime(finishedAtMs), fillHistory, saveRun()], { concurrency: 1 }),
         write: onRun(service => service.finish(true, false))
     },
     {

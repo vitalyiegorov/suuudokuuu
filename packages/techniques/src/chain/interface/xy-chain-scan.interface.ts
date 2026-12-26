@@ -6,7 +6,7 @@ export interface XYChainScanInterface {
     readonly context: CandidateContext;
     readonly eliminationValue: number;
     readonly results: TechniqueResultInterface[];
-    readonly target?: TechniqueSearchTargetInterface;
+    readonly target: TechniqueSearchTargetInterface | undefined;
     linkVisits: number;
     resultsAtStart: number;
 }

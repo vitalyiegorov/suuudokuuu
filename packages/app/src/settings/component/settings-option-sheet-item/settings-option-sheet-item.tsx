@@ -3,12 +3,12 @@ import { SettingsOptionSheetStyles as styles } from '../settings-option-sheet/se
 import { SettingsRowFrame } from '../settings-row-frame/settings-row-frame';
 
 interface Props {
-    readonly description?: string;
+    readonly description?: string | undefined;
     readonly hasDivider: boolean;
     readonly isSelected: boolean;
     readonly label: string;
     readonly onPress: () => void;
-    readonly testID?: string;
+    readonly testID?: string | undefined;
 }
 
 export const SettingsOptionSheetItem = ({ description, hasDivider, isSelected, label, onPress, testID }: Props) => (

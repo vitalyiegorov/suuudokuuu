@@ -138,6 +138,7 @@
                     "strictEffectProvide": "error",
                     "anyUnknownInErrorContext": "error",
                     "missingEffectServiceDependency": "error",
+                    "missingConcurrencyOption": "error",
                     "unsafeEffectTypeAssertion": "error",
                     "serviceNotAsClass": "error",
                     "deterministicKeys": "off",
@@ -196,6 +197,17 @@
                                 "globalJsonInEffect": "off",
                                 "globalDateInEffect": "off",
                                 "unstableApiUsage": "off"
+                            }
+                        }
+                    },
+                    {
+                        "include": [
+                            "**/packages/progress/src/database/migration/0001-initial.migration.ts",
+                            "**/packages/progress/src/database/migration/0002-completed-game-daily-day-number.migration.ts"
+                        ],
+                        "options": {
+                            "diagnosticSeverity": {
+                                "missingConcurrencyOption": "off"
                             }
                         }
                     },

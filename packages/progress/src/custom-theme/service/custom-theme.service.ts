@@ -23,7 +23,7 @@ export class CustomThemeService extends Context.Service<CustomThemeService>()('@
                     yield* Effect.forEach(
                         themes.filter(theme => theme.updatedAt > (localThemes.get(theme.id)?.updatedAt ?? -1)),
                         theme => customThemeRepository.upsert(theme),
-                        { discard: true }
+                        { concurrency: 1, discard: true }
                     );
                 },
                 atomically,

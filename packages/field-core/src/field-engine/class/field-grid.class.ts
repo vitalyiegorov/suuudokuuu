@@ -24,7 +24,7 @@ const getNeighbourCell = (sudoku: Sudoku, direction: FieldDirectionType, selecte
 export class FieldGrid {
     private readonly originalPuzzleString: string;
     private sudoku: Sudoku;
-    private selectedCell?: CellInterface;
+    private selectedCell: CellInterface | undefined;
 
     constructor({ sudokuString, originalPuzzleString, solutionString }: FieldEngineOptionsInterface) {
         this.originalPuzzleString = originalPuzzleString ?? sudokuString;

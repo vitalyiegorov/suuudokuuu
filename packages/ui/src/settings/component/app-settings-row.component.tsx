@@ -8,7 +8,7 @@ import { AppSettingsRowStyles as styles } from '../style/app-settings-row.style'
 import type { ReactNode } from 'react';
 
 interface Props {
-    readonly description?: string;
+    readonly description?: string | undefined;
     readonly title: string;
     readonly trailing?: ReactNode;
 }

@@ -52,7 +52,6 @@ export const GameNumpad = ({ availableValuesRefsHandler, onSelectValue }: Props)
                         isExhausted={isExhausted}
                         key={`candidate-value-${value}`}
                         remaining={remaining}
-                        selectedCell={selectedCell}
                         value={value}
                         {...(canPress && { onSelect: onSelectValue })}
                     />

@@ -8,8 +8,8 @@ interface Props {
     ariaLabel: string;
     previousLabel: string;
     nextLabel: string;
-    previous?: Pick<PageMetadataInterface, 'path' | 'title' | 'translations'>;
-    next?: Pick<PageMetadataInterface, 'path' | 'title' | 'translations'>;
+    previous?: Pick<PageMetadataInterface, 'path' | 'title' | 'translations'> | undefined;
+    next?: Pick<PageMetadataInterface, 'path' | 'title' | 'translations'> | undefined;
 }
 
 export const PageChain = ({ ariaLabel, next, nextLabel, previous, previousLabel }: Props) => {

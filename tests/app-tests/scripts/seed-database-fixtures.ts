@@ -172,7 +172,7 @@ const writeFixtures = (directory: string) =>
                 Effect.andThen(writeFixture(join(directory, `${name}.db`))),
                 Effect.provide([ProgressLayer.pipe(Layer.provideMerge(makeTestSqlLayer())), TestClock.layer()])
             ),
-        { discard: true }
+        { concurrency: 1, discard: true }
     );
 
 const readContent = Effect.fn('readContent')(function* (databasePath: string) {
@@ -184,7 +184,9 @@ const readContent = Effect.fn('readContent')(function* (databasePath: string) {
     const tableNames = yield* sql.unsafe<{ readonly name: string }>(
         "SELECT name FROM inspected.sqlite_master WHERE type = 'table' ORDER BY name"
     );
-    const tables = yield* Effect.forEach(tableNames, ({ name }) => sql.unsafe(`SELECT * FROM inspected."${name}" ORDER BY rowid`));
+    const tables = yield* Effect.forEach(tableNames, ({ name }) => sql.unsafe(`SELECT * FROM inspected."${name}" ORDER BY rowid`), {
+        concurrency: 1
+    });
 
     return JSON.stringify([schema, tables]);
 }, Effect.provide(makeTestSqlLayer()));
@@ -199,7 +201,9 @@ const checkFixtures = Effect.gen(function* () {
 
     const staleFixtures = yield* Effect.filter([...fixtures.keys()], name =>
         Effect.map(
-            Effect.all([readContent(join(directory, `${name}.db`)), readContent(join(databasesDirectory, `${name}.db`))]),
+            Effect.all([readContent(join(directory, `${name}.db`)), readContent(join(databasesDirectory, `${name}.db`))], {
+                concurrency: 1
+            }),
             ([generated, committed]) => generated !== committed
         )
     );

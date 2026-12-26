@@ -18,7 +18,7 @@ interface Props {
     readonly isFocused: boolean;
     readonly label: string;
     readonly onPress: () => void;
-    readonly testID?: string;
+    readonly testID?: string | undefined;
 }
 
 const RovingTabIndexProps = Platform.OS === 'web' ? { tabIndex: -1 as const } : {};

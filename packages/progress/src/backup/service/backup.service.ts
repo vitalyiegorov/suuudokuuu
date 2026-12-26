@@ -34,12 +34,10 @@ export class BackupService extends Context.Service<BackupService>()('@suuudokuuu
         return {
             exportBackup: Effect.fn('BackupService.exportBackup')(
                 function* () {
-                    const [completedGames, difficultyStats, playerStats, customThemes] = yield* Effect.all([
-                        completedGameService.findAll,
-                        difficultyStatsService.findAll,
-                        playerStatsService.get,
-                        customThemeService.findAll
-                    ]);
+                    const [completedGames, difficultyStats, playerStats, customThemes] = yield* Effect.all(
+                        [completedGameService.findAll, difficultyStatsService.findAll, playerStatsService.get, customThemeService.findAll],
+                        { concurrency: 1 }
+                    );
 
                     return yield* Schema.encodeEffect(BackupSchema)({
                         version: 1,
