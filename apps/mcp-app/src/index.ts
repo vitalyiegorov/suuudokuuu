@@ -1,6 +1,6 @@
 import { INTERNAL_ERROR, JSONRPC_VERSION, WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/server';
 
-import { createServer } from './create-server.ts';
+import { createServer } from './sudoku-server/util/create-server.util.ts';
 
 const CORS_HEADERS = {
     'Access-Control-Allow-Origin': '*',

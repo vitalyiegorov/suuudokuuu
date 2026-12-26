@@ -184,7 +184,13 @@
                 "packages/test-kit/scripts",
                 "tests/web-tests/specs"
             ],
-            "entryFiles": ["apps/game-app/index.ts", "packages/solver-core/src/conformance/index.ts", "tests/web-tests/global-setup.ts"],
+            "entryFiles": [
+                "apps/game-app/index.ts",
+                "apps/mcp-app/src/index.ts",
+                "apps/mcp-app/src/widget/board.tsx",
+                "packages/solver-core/src/conformance/index.ts",
+                "tests/web-tests/global-setup.ts"
+            ],
             "kinds": [
                 "class",
                 "component",
@@ -1537,7 +1543,7 @@
             }
         },
         {
-            "files": ["apps/game-app/**", "apps/landing-app/**", "apps/mcp-app/**", "tests/web-tests/src/**"],
+            "files": ["apps/game-app/**", "apps/landing-app/**", "tests/web-tests/src/**"],
             "rules": {
                 "architecture/export-matches-file-name": "off",
                 "architecture/file-layout": "off",
