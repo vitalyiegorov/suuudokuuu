@@ -1,17 +1,18 @@
 import { describe, expect, it } from 'bun:test';
 
-import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
+import { getFieldCell } from '@suuudokuuu/generator';
 
 import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
 import { createPlacementResult } from '../../src/@generic/util/create-placement-result.util';
 import { getCanonicalTechniqueResults } from '../../src/@generic/util/get-canonical-technique-results.util';
 
+import { BLANK_FIELD } from './constant/blank-field.constant';
+
 import type { TechniqueResultInterface } from '../../src/@generic/interface/technique-result.interface';
 
-const field = Sudoku.fromString('.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize), defaultSudokuConfig).Field;
-const firstCell = getFieldCell(field, { x: 0, y: 0 });
-const secondCell = getFieldCell(field, { x: 1, y: 0 });
-const thirdCell = getFieldCell(field, { x: 2, y: 0 });
+const firstCell = getFieldCell(BLANK_FIELD, { x: 0, y: 0 });
+const secondCell = getFieldCell(BLANK_FIELD, { x: 1, y: 0 });
+const thirdCell = getFieldCell(BLANK_FIELD, { x: 2, y: 0 });
 
 const createResult = (reasonCells: TechniqueResultInterface['reasonCells']): TechniqueResultInterface => ({
     technique: SolutionTechniqueEnum.AIC,

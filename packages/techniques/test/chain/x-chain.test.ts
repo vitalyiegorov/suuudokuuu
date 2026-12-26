@@ -5,6 +5,7 @@ import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator
 import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
 import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
 import { XChainTechnique } from '../../src/chain/technique/x-chain.technique';
+import { BLANK_FIELD } from '../@generic/constant/blank-field.constant';
 import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util';
 import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util';
 
@@ -17,11 +18,6 @@ interface TargetChainFixtureInterface {
     readonly target: [number, number, number];
     readonly reasonCells: [number, number][];
 }
-
-const { Field: blankField } = Sudoku.fromString(
-    '.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize),
-    defaultSudokuConfig
-);
 
 const shortChainCells: CandidateCellSpecType[] = [
     [0, 0, [5, 1]],
@@ -53,7 +49,7 @@ const findTargetChain = (results: TechniqueResultInterface[]): TechniqueResultIn
 describe('XChainTechnique', () => {
     it('exposes an ordered candidate witness with actual strong and weak links', () => {
         const context = createCandidateContextFromMap([0, 0, [5, 6]], [0, 4, [5, 7]], [1, 4, [5, 8]], [1, 1, [5, 9]], [2, 2, [5, 4]]);
-        const target = getFieldCell(blankField, { x: 2, y: 2 });
+        const target = getFieldCell(BLANK_FIELD, { x: 2, y: 2 });
         const [result] = new XChainTechnique().find(context, { cell: target, value: 4, intent: 'direct' });
 
         expect(result?.chain?.map(node => [node.cell.y, node.cell.x, node.value, node.link])).toEqual<unknown>([
@@ -221,7 +217,7 @@ describe('XChainTechnique', () => {
         expect.assertions(1);
 
         const context = createCandidateContextFromMap(...candidateMap);
-        const targetCell = getFieldCell(blankField, { x: target[1], y: target[0] });
+        const targetCell = getFieldCell(BLANK_FIELD, { x: target[1], y: target[0] });
 
         expectTechniqueResults(context, new XChainTechnique().find(context, { cell: targetCell, value: target[2], intent: 'direct' }), [
             {
@@ -275,7 +271,7 @@ describe('XChainTechnique', () => {
         expect.assertions(1);
 
         const context = createCandidateContextFromMap([0, 0, [5, 6]], [0, 1, [5, 7]], [1, 1, [5, 4]], [1, 4, [5, 8]]);
-        const targetCell = getFieldCell(blankField, { x: 1, y: 1 });
+        const targetCell = getFieldCell(BLANK_FIELD, { x: 1, y: 1 });
 
         expectTechniqueResults(context, new XChainTechnique().find(context, { cell: targetCell, value: 4, intent: 'direct' }), []);
     });
@@ -294,7 +290,7 @@ describe('XChainTechnique', () => {
             [0, 5, [5, 4]],
             [3, 5, [5, 6]]
         );
-        const targetCell = getFieldCell(blankField, { x: 4, y: 4 });
+        const targetCell = getFieldCell(BLANK_FIELD, { x: 4, y: 4 });
 
         expectTechniqueResults(context, new XChainTechnique().find(context, { cell: targetCell, value: 9, intent: 'direct' }), [
             {

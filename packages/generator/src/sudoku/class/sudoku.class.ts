@@ -121,7 +121,7 @@ export class Sudoku extends SerializableSudoku {
     }
 
     getCellCandidates(cell: CellInterface): number[] {
-        const unavailableValues = this.getUnavailableValues(this.gameField, cell);
+        const unavailableValues = this.getUnavailableValues(this.gameField, getFieldCell(this.gameField, cell));
 
         return this.fieldFillingValues.filter(value => unavailableValues[value] === 0);
     }

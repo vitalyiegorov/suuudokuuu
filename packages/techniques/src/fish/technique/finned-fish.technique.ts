@@ -2,7 +2,7 @@ import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
 import { countMaskBits } from '../../@generic/util/count-mask-bits.util';
 import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
-import { getCombinations } from '../../@generic/util/get-combinations.util';
+import { forEachCombination } from '../../@generic/util/for-each-combination.util';
 import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
 import { getMaskPositions } from '../../@generic/util/get-mask-positions.util';
 import { getPositionBit } from '../../@generic/util/get-position-bit.util';
@@ -30,9 +30,13 @@ const getFinMasks = (possibleFinMask: number, finCount: number): readonly number
         return possibleFinCount === finCount ? [possibleFinMask] : [];
     }
 
-    return getCombinations(getMaskPositions(possibleFinMask).map(getPositionBit), finCount)
-        .map(positionBits => positionBits.reduce((mask, positionBit) => mask + positionBit, 0))
-        .reverse();
+    const finMasks: number[] = [];
+
+    forEachCombination(getMaskPositions(possibleFinMask).map(getPositionBit), finCount, positionBits => {
+        finMasks.unshift(positionBits.reduce((mask, positionBit) => mask + positionBit, 0));
+    });
+
+    return finMasks;
 };
 
 export class FinnedFishTechnique extends AbstractFishTechnique<FinnedFishTechniqueDescriptorInterface> {

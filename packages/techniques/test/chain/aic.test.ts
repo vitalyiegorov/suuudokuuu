@@ -5,15 +5,11 @@ import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator
 import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
 import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
 import { AICTechnique } from '../../src/chain/technique/aic.technique';
+import { BLANK_FIELD } from '../@generic/constant/blank-field.constant';
 import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util';
 import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util';
 
 import type { CandidateCellSpecType } from '../@generic/type/candidate-cell-spec.type';
-
-const { Field: blankField } = Sudoku.fromString(
-    '.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize),
-    defaultSudokuConfig
-);
 
 const aicCandidateSpecs: CandidateCellSpecType[] = [
     [0, 0, [1, 2]],
@@ -88,7 +84,7 @@ describe('AICTechnique', () => {
         expect.assertions(1);
 
         const context = createCandidateContextFromMap([0, 0, [1, 2]], [0, 3, [1, 2]], [0, 4, [1, 6]]);
-        const targetCell = getFieldCell(blankField, { x: 4, y: 0 });
+        const targetCell = getFieldCell(BLANK_FIELD, { x: 4, y: 0 });
 
         expectTechniqueResults(context, new AICTechnique().find(context, { cell: targetCell, value: 6, intent: 'direct' }), [
             {
@@ -108,7 +104,7 @@ describe('AICTechnique', () => {
         expect.assertions(1);
 
         const context = createCandidateContextFromMap([0, 0, [1, 2]], [0, 3, [1, 2]], [0, 4, [1, 5, 6]]);
-        const targetCell = getFieldCell(blankField, { x: 4, y: 0 });
+        const targetCell = getFieldCell(BLANK_FIELD, { x: 4, y: 0 });
 
         expect(new AICTechnique().find(context, { cell: targetCell, value: 6, intent: 'direct' })).toEqual([]);
     });

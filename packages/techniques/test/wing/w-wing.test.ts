@@ -5,13 +5,9 @@ import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator
 import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
 import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
 import { WWingTechnique } from '../../src/wing/technique/w-wing.technique';
+import { BLANK_FIELD } from '../@generic/constant/blank-field.constant';
 import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util';
 import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util';
-
-const { Field: blankField } = Sudoku.fromString(
-    '.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize),
-    defaultSudokuConfig
-);
 
 describe('WWingTechnique', () => {
     it('finds matching bivalue cells connected by a strong link', () => {
@@ -51,8 +47,8 @@ describe('WWingTechnique', () => {
             )
         );
 
-        expect(context.getCandidates(getFieldCell(blankField, { x: 0, y: 6 }))).toEqual([3, 9]);
-        expect(context.getCandidates(getFieldCell(blankField, { x: 0, y: 8 }))).toEqual([3, 9]);
+        expect(context.getCandidates(getFieldCell(BLANK_FIELD, { x: 0, y: 6 }))).toEqual([3, 9]);
+        expect(context.getCandidates(getFieldCell(BLANK_FIELD, { x: 0, y: 8 }))).toEqual([3, 9]);
         expect(new WWingTechnique().find(context)).toEqual([]);
     });
 

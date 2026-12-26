@@ -48,7 +48,7 @@ export class SerializableSudoku {
     }
 
     getValueProgress(value: number): number {
-        return this.availableValues[value]?.progress ?? 0;
+        return this.getAvailableValue(value).progress;
     }
 
     isValueAvailable(cell?: CellInterface): boolean {
@@ -78,9 +78,9 @@ export class SerializableSudoku {
         // TODO: Can we optimize and not recalculate full object every time?
         for (const row of this.gameField) {
             for (const { value } of row) {
-                const available = this.availableValues[value];
+                if (value !== this.config.blankCellValue) {
+                    const available = this.getAvailableValue(value);
 
-                if (isDefined(available)) {
                     available.count += 1;
                     available.progress = getValueProgress(available.count);
                 }
@@ -90,6 +90,16 @@ export class SerializableSudoku {
         this.possibleValues = Object.entries(this.availableValues)
             .filter(([, { count }]) => count < this.config.fieldSize)
             .map(([value]) => Number(value));
+    }
+
+    private getAvailableValue(value: number): { count: number; progress: number } {
+        const available = this.availableValues[value];
+
+        if (!isDefined(available)) {
+            throw new RangeError(`${value} is not a digit of this field`);
+        }
+
+        return available;
     }
 
     static convertFieldFromString(fieldString: string, config: SudokuConfigInterface): [field: FieldInterface, difficulty: DifficultyEnum] {

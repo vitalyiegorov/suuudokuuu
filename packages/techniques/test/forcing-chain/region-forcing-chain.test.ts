@@ -7,11 +7,7 @@ import { ForcingOutcomeKindEnum } from '../../src/@generic/enum/forcing-outcome-
 import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
 import { FORCING_CHAIN_MIN_CELLS } from '../../src/forcing-chain/constant/forcing-chain-min-cells.constant';
 import { RegionForcingChainTechnique } from '../../src/forcing-chain/technique/region-forcing-chain.technique';
-
-const { Field: blankField } = Sudoku.fromString(
-    '.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize),
-    defaultSudokuConfig
-);
+import { BLANK_FIELD } from '../@generic/constant/blank-field.constant';
 
 const forcingChainBoard = '000000051000000023004005000000000600000130000007680000429006500370400000810000000';
 const forcingChainSolution = '263748951758961423194325876931257684682134795547689312429816537375492168816573249';
@@ -94,7 +90,7 @@ describe('RegionForcingChainTechnique', () => {
         expect.assertions(2);
 
         const context = createContext(forcingChainBoard);
-        const targetCell = getFieldCell(blankField, { x: 2, y: 0 });
+        const targetCell = getFieldCell(BLANK_FIELD, { x: 2, y: 0 });
         const targetValue = context.getCandidates(targetCell).find(candidate => candidate !== 6) ?? 0;
         const results = new RegionForcingChainTechnique().find(context, { cell: targetCell, value: targetValue, intent: 'direct' });
 

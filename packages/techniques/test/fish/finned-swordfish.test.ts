@@ -1,16 +1,12 @@
 import { describe, expect, it } from 'bun:test';
 
-import { getFieldCell, Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { getFieldCell } from '@suuudokuuu/generator';
 
 import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
 import { FinnedFishTechnique } from '../../src/fish/technique/finned-fish.technique';
+import { BLANK_FIELD } from '../@generic/constant/blank-field.constant';
 import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util';
 import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util';
-
-const { Field: blankField } = Sudoku.fromString(
-    '.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize),
-    defaultSudokuConfig
-);
 
 describe('FinnedSwordfishTechnique', () => {
     it('finds a Swordfish with a same-box fin', () => {
@@ -90,7 +86,7 @@ describe('FinnedSwordfishTechnique', () => {
             [3, 7, [5, 9]],
             [4, 6, [5, 8]]
         );
-        const targetCell = getFieldCell(blankField, { x: 6, y: 4 });
+        const targetCell = getFieldCell(BLANK_FIELD, { x: 6, y: 4 });
 
         expectTechniqueResults(
             context,

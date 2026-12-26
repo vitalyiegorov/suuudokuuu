@@ -288,4 +288,10 @@ describe('Sudoku - Candidates', () => {
 
         expect(candidates).toStrictEqual([1, 5]);
     });
+
+    it('getCellCandidates should reject a cell outside the field', () => {
+        const sudoku = Sudoku.fromString('27.3459.838.6..75..598.2..45.7986.4.1264378.5498...673.6312.5.784.793.267125.84.9');
+
+        expect(() => sudoku.getCellCandidates({ group: 0, value: 0, x: 9, y: 0 })).toThrow(RangeError);
+    });
 });

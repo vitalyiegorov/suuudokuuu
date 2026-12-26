@@ -1,8 +1,8 @@
 import { isDefined } from '@rnw-community/shared';
 
 import { CandidateContext } from '../../@generic/class/candidate-context.class';
-import { getCombinations } from '../../@generic/util/get-combinations.util';
 import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util';
+import { getPairs } from '../../@generic/util/get-pairs.util';
 
 import type { CandidateLinkGraphInterface } from '../interface/candidate-link-graph.interface';
 import type { CandidateNodeInterface } from '../interface/candidate-node.interface';
@@ -44,10 +44,8 @@ const addLink = (neighborsByKey: Map<string, Set<string>>, firstNode: CandidateN
 };
 
 const addGroupLinks = (builder: CandidateLinkGraphBuilderInterface, groupNodes: CandidateNodeInterface[]): void => {
-    for (const [firstCombinationNode, secondCombinationNode] of getCombinations(groupNodes, 2)) {
-        if (isDefined(firstCombinationNode) && isDefined(secondCombinationNode)) {
-            addLink(builder.weakNeighborsByKey, firstCombinationNode, secondCombinationNode);
-        }
+    for (const nodePair of getPairs(groupNodes)) {
+        addLink(builder.weakNeighborsByKey, ...nodePair);
     }
 
     const [firstNode, secondNode] = groupNodes;
