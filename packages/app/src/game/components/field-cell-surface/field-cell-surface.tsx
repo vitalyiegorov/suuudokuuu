@@ -1,5 +1,6 @@
 import { use, useSyncExternalStore } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
+import Reanimated, { type AnimatedStyle } from 'react-native-reanimated';
 
 import { isDefined } from '@rnw-community/shared';
 
@@ -7,7 +8,7 @@ import { CellStyles as styles } from '../../../@generic/styles/cell.styles';
 import { useSettings } from '../../../settings/query/use-settings.query';
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { GameContext } from '../../context/game.context';
-import { useCellBorderStyles } from '../../hooks/use-cell-border-styles.hook';
+import { gameGetCellCornerRadius } from '../../utils/game-get-cell-corner-radius.util';
 import { FieldCellCandidates } from '../field-cell-candidates/field-cell-candidates';
 import { FieldCellText } from '../field-cell-text/field-cell-text';
 
@@ -16,22 +17,24 @@ import { fieldCellGetBackgroundColor } from './utils/field-cell-get-background-c
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { ReactNode } from 'react';
 
+const candidatesClipStyle: ViewStyle = { ...StyleSheet.absoluteFill, overflow: 'hidden' };
 const ErrorOutlineWidth = 3;
 
 interface Props {
+    readonly cellMargin: number;
     readonly cellSize: number;
     readonly children: ReactNode;
     readonly comboAnimationGeneration: number;
+    readonly digitPopStyle: AnimatedStyle<ViewStyle>;
     readonly position: Pick<CellInterface, 'x' | 'y'>;
 }
 
-export const FieldCellSurface = ({ cellSize, children, comboAnimationGeneration, position }: Props) => {
+export const FieldCellSurface = ({ cellMargin, cellSize, children, comboAnimationGeneration, digitPopStyle, position }: Props) => {
     const { engine } = use(GameContext);
     const { theme } = use(ThemeContext);
 
     const state = useSyncExternalStore(engine.subscribe, () => engine.getSnapshot().cellStates[position.y]?.[position.x]);
     const { showAreas, showFilledNumbers, showIdenticalNumbers } = useSettings();
-    const borderStyles = useCellBorderStyles(position);
 
     if (!isDefined(state)) {
         return null;
@@ -52,13 +55,21 @@ export const FieldCellSurface = ({ cellSize, children, comboAnimationGeneration,
         theme
     });
     const errorOutlineStyle = theme.hasErrorOutline && isWrong ? { borderColor: theme.colors.ink, borderWidth: ErrorOutlineWidth } : null;
-    const surfaceStyles = [styles.container(cellSize), borderStyles, { backgroundColor }, errorOutlineStyle];
+    const cornerStyle = gameGetCellCornerRadius(position, cellMargin);
+    const surfaceStyles = [styles.container(cellSize), cornerStyle, { backgroundColor }, errorOutlineStyle];
+    const candidatesStyles = [candidatesClipStyle, cornerStyle];
 
     return (
         <View style={surfaceStyles}>
             {children}
-            {state.shouldShowCandidates ? <FieldCellCandidates cellSize={cellSize} state={state} /> : null}
-            <FieldCellText cellSize={cellSize} comboAnimationGeneration={comboAnimationGeneration} state={state} />
+            {state.shouldShowCandidates ? (
+                <View style={candidatesStyles}>
+                    <FieldCellCandidates cellSize={cellSize} state={state} />
+                </View>
+            ) : null}
+            <Reanimated.View style={digitPopStyle}>
+                <FieldCellText cellSize={cellSize} comboAnimationGeneration={comboAnimationGeneration} state={state} />
+            </Reanimated.View>
         </View>
     );
 };

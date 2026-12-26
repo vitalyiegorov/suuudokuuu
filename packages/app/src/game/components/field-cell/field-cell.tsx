@@ -1,15 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 import { type Ref, memo, use, useImperativeHandle, useState, useSyncExternalStore } from 'react';
 import { Pressable } from 'react-native';
-import {
-    createAnimatedComponent,
-    Easing,
-    interpolate,
-    useAnimatedStyle,
-    useSharedValue,
-    withSequence,
-    withTiming
-} from 'react-native-reanimated';
+import { Easing, interpolate, useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { type OnEventFn, isDefined } from '@rnw-community/shared';
@@ -26,15 +18,12 @@ import { FieldCellSurface } from '../field-cell-surface/field-cell-surface';
 
 import type { CellInterface } from '@suuudokuuu/generator';
 
-const ReanimatedPressable = createAnimatedComponent(Pressable);
-
 const instantAnimationConfig = { duration: 0 };
 const successAnimationConfig = { duration: 3 * animationDurationConstant, easing: Easing.out(Easing.cubic) };
 const successHoldConfig = { duration: 3 * animationDurationConstant };
-const SUCCESS_POP_PEAK = 1 + 0.1;
-const SUCCESS_POP_DIP = 1 - 0.05;
-const SUCCESS_POP_INPUT = [0, 0.5, 0.8, 1];
-const SUCCESS_POP_OUTPUT = [1, SUCCESS_POP_PEAK, SUCCESS_POP_DIP, 1];
+const SUCCESS_POP_PEAK = 1.25;
+const SUCCESS_POP_INPUT = [0, 0.5, 1];
+const SUCCESS_POP_OUTPUT = [1, SUCCESS_POP_PEAK, 1];
 
 export interface FieldCellRef {
     triggerSuccess: OnEventFn<void>;
@@ -63,16 +52,9 @@ export const FieldCell = memo(function FieldCell(props: Props) {
 
     const successAnimation = useSharedValue(0);
 
-    const successPopAnimatedStyles = useAnimatedStyle(() => {
-        if (!isSuccessPulsing || isMotionReduced) {
-            return { transform: [{ scale: 1 }], zIndex: isSuccessPulsing ? 2 : 0 };
-        }
-
-        return {
-            transform: [{ scale: interpolate(successAnimation.value, SUCCESS_POP_INPUT, SUCCESS_POP_OUTPUT) }],
-            zIndex: 2
-        };
-    });
+    const digitPopStyle = useAnimatedStyle(() => ({
+        transform: [{ scale: isMotionReduced ? 1 : interpolate(successAnimation.value, SUCCESS_POP_INPUT, SUCCESS_POP_OUTPUT) }]
+    }));
 
     useImperativeHandle(ref, () => ({
         triggerSuccess: () => {
@@ -99,12 +81,17 @@ export const FieldCell = memo(function FieldCell(props: Props) {
         onSelect(content.isActive ? undefined : content.cell);
     };
 
-    const cellStyles = [{ height: cellSize, width: cellSize, ...gameGetCellGap(position, cellMargin) }, successPopAnimatedStyles];
+    const cellStyles = {
+        height: cellSize,
+        width: cellSize,
+        zIndex: isSuccessPulsing ? 2 : 0,
+        ...gameGetCellGap(position, cellMargin)
+    };
     const successMarker = isMotionReduced ? <FieldCellSuccessOutline /> : <FieldCellSuccessRing animation={successAnimation} />;
     const cellAccessibilityState = { selected: content.isActive };
 
     return (
-        <ReanimatedPressable
+        <Pressable
             accessibilityLabel={i18n._(gameGetCellAccessibilityLabel(content))}
             accessibilityRole="button"
             accessibilityState={cellAccessibilityState}
@@ -114,9 +101,15 @@ export const FieldCell = memo(function FieldCell(props: Props) {
             tabIndex={-1}
             testID={`CellSelectors.Cell.${y}-${x}`}
         >
-            <FieldCellSurface cellSize={cellSize} comboAnimationGeneration={comboAnimationGeneration} position={position}>
+            <FieldCellSurface
+                cellMargin={cellMargin}
+                cellSize={cellSize}
+                comboAnimationGeneration={comboAnimationGeneration}
+                digitPopStyle={digitPopStyle}
+                position={position}
+            >
                 {isSuccessPulsing ? successMarker : null}
             </FieldCellSurface>
-        </ReanimatedPressable>
+        </Pressable>
     );
 });
