@@ -56,8 +56,8 @@ export class CompletedGameRepository extends Context.Service<CompletedGameReposi
             insert: (game: CompletedGameType) =>
                 insertGame(game).pipe(
                     Effect.andThen(trimGames(game.difficulty)),
-                    sql.withTransaction,
                     Effect.andThen(refreshGames),
+                    sql.withTransaction,
                     Effect.orDie
                 ),
             insertMany: Effect.fn('CompletedGameRepository.insertMany')(function* (games: readonly CompletedGameType[]) {
@@ -69,8 +69,8 @@ export class CompletedGameRepository extends Context.Service<CompletedGameReposi
                     Effect.andThen(
                         Effect.forEach(new Set(games.map(game => game.difficulty)), difficulty => trimGames(difficulty), { discard: true })
                     ),
-                    sql.withTransaction,
-                    Effect.andThen(refreshGames)
+                    Effect.andThen(refreshGames),
+                    sql.withTransaction
                 );
             }, Effect.orDie)
         };

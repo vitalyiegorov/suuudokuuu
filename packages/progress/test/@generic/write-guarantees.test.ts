@@ -87,7 +87,7 @@ const backup = {
     completedGames: [makeGame(fullHistoryCount + 1)],
     difficultyStats: [mediumStats],
     playerStats: { techniqueUsageCounts: {}, dailyBestStreak: 4, playedDayNumbers: [], dailyCompletedDayNumbers: [] },
-    customThemes: [theme]
+    customThemes: [theme, { ...theme, id: 'custom-second' }]
 };
 
 const saveRun = (run: Partial<CurrentRunType> = {}) =>
@@ -113,12 +113,14 @@ const claimAfterWin = Effect.flatMap(StoreReviewService, service => service.clai
 
 const onRun = (write: (service: CurrentRunService['Service']) => ProgressEffectType) => Effect.flatMap(CurrentRunService, write);
 
-const readRows = (table: string) => Effect.flatMap(SqlClient.SqlClient, sql => sql.unsafe(`SELECT * FROM ${table}`)).pipe(Effect.orDie);
-
-const readDatabase = Effect.forEach(
-    ['current_run', 'difficulty_stats', 'player_stats', 'completed_games', 'custom_themes', 'settings'],
-    table => Effect.map(readRows(table), rows => [table, rows] as const)
-).pipe(Effect.map(entries => Object.fromEntries(entries)));
+const readDatabase = Effect.flatMap(SqlClient.SqlClient, sql =>
+    Effect.forEach(['current_run', 'difficulty_stats', 'player_stats', 'completed_games', 'custom_themes', 'settings'], table =>
+        Effect.map(sql.unsafe(`SELECT * FROM ${table}`), rows => [table, rows] as const)
+    )
+).pipe(
+    Effect.map(entries => Object.fromEntries(entries)),
+    Effect.orDie
+);
 
 const planFailure = (operation: 'DELETE' | 'INSERT', table: string, condition = 'TRUE') =>
     Effect.flatMap(SqlClient.SqlClient, sql =>
@@ -208,7 +210,7 @@ const atomicWrites: readonly {
     }
 ];
 
-const { CompletedGames, CurrentRun, CustomThemes, DifficultyStats, PlayerStats, RunClock } = ReactivityKeyEnum;
+const { CompletedGames, CurrentRun, CustomThemes, DifficultyStats, PlayerStats, RunClock, Settings } = ReactivityKeyEnum;
 const runKeys = [CurrentRun, RunClock];
 
 const challengeRun = { isChallengeRun: true, wallClockStartMs: 1 };
@@ -312,6 +314,23 @@ const refreshedKeys: readonly {
         write: Effect.flatMap(CustomThemeService, service => service.remove(theme.id))
     },
     { name: 'BackupService.importBackup', keys: [CompletedGames, DifficultyStats, PlayerStats, CustomThemes], write: importBackup },
+    {
+        name: 'CustomThemeService.merge of two themes',
+        keys: [CustomThemes],
+        write: Effect.flatMap(CustomThemeService, service => service.merge([theme, { ...theme, id: 'custom-second' }]))
+    },
+    {
+        name: 'DifficultyStatsService.merge of two difficulties',
+        keys: [DifficultyStats],
+        write: Effect.flatMap(DifficultyStatsService, service =>
+            service.merge([mediumStats, { ...mediumStats, difficulty: DifficultyEnum.Hard }])
+        )
+    },
+    {
+        name: 'SettingsService.update',
+        keys: [Settings],
+        write: Effect.flatMap(SettingsService, service => service.update({ language: 'de' }))
+    },
     { name: 'StoreReviewService.claimAfterWin', keys: [], write: claimAfterWin }
 ];
 
@@ -365,15 +384,24 @@ describe('write guarantees', () => {
         }).pipe(Effect.scoped, Effect.provide(ProgressTestLayer))
     );
 
-    it.effect.each(refreshedKeys)('$name refreshes its keys', ({ keys, run, write }) =>
-        Effect.gen(function* () {
-            yield* saveRun({ timelineEvents: [cellEvent], ...run });
-            yield* winThreeGames;
+    it.effect.each(refreshedKeys)(
+        '$name refreshes each of its keys once, but not when an outer transaction rolls back',
+        ({ keys, run, write }) =>
+            Effect.gen(function* () {
+                yield* Effect.flatMap(SettingsService, service => service.initialize(initialSettings));
+                yield* saveRun({ timelineEvents: [cellEvent], ...run });
+                yield* winThreeGames;
 
-            const invalidatedKeys = yield* trackInvalidations(identity);
-            yield* write;
+                const invalidatedKeys = yield* trackInvalidations(identity);
+                const sql = yield* SqlClient.SqlClient;
 
-            assert.sameMembers([...new Set(invalidatedKeys)], [...keys]);
-        }).pipe(Effect.scoped, Effect.provide(ProgressTestLayer))
+                yield* write.pipe(Effect.andThen(Effect.fail('planned failure')), sql.withTransaction, Effect.flip);
+
+                assert.isEmpty(invalidatedKeys);
+
+                yield* write;
+
+                assert.sameMembers(invalidatedKeys, [...keys]);
+            }).pipe(Effect.scoped, Effect.provide(ProgressTestLayer))
     );
 });

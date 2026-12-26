@@ -1,15 +1,15 @@
 import * as Context from 'effect/Context';
 import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
-import * as SqlClient from 'effect/sql/SqlClient';
 
+import { makeAtomically } from '../../@generic/util/make-atomically.util';
 import { CustomThemeRepository } from '../repository/custom-theme.repository';
 
 import type { CustomThemeType } from '../type/custom-theme.type';
 
 export class CustomThemeService extends Context.Service<CustomThemeService>()('@suuudokuuu/progress/CustomThemeService', {
     make: Effect.gen(function* () {
-        const sql = yield* SqlClient.SqlClient;
+        const atomically = yield* makeAtomically;
         const customThemeRepository = yield* CustomThemeRepository;
 
         return {
@@ -26,7 +26,7 @@ export class CustomThemeService extends Context.Service<CustomThemeService>()('@
                         { discard: true }
                     );
                 },
-                sql.withTransaction,
+                atomically,
                 Effect.orDie
             )
         };

@@ -2,8 +2,8 @@ import * as Context from 'effect/Context';
 import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 import * as Schema from 'effect/Schema';
-import * as SqlClient from 'effect/sql/SqlClient';
 
+import { makeAtomically } from '../../@generic/util/make-atomically.util';
 import { CompletedGameSchema } from '../../completed-game/schema/completed-game.schema';
 import { CompletedGameService } from '../../completed-game/service/completed-game.service';
 import { CustomThemeSchema } from '../../custom-theme/schema/custom-theme.schema';
@@ -25,7 +25,7 @@ const BackupSchema = Schema.fromJsonString(
 
 export class BackupService extends Context.Service<BackupService>()('@suuudokuuu/progress/BackupService', {
     make: Effect.gen(function* () {
-        const sql = yield* SqlClient.SqlClient;
+        const atomically = yield* makeAtomically;
         const completedGameService = yield* CompletedGameService;
         const difficultyStatsService = yield* DifficultyStatsService;
         const playerStatsService = yield* PlayerStatsService;
@@ -49,7 +49,7 @@ export class BackupService extends Context.Service<BackupService>()('@suuudokuuu
                         customThemes
                     });
                 },
-                sql.withTransaction,
+                atomically,
                 Effect.orDie
             ),
             importBackup: Effect.fn('BackupService.importBackup')(function* (backupJson: string) {
@@ -60,7 +60,7 @@ export class BackupService extends Context.Service<BackupService>()('@suuudokuuu
                     yield* difficultyStatsService.merge(backup.difficultyStats);
                     yield* playerStatsService.merge(backup.playerStats);
                     yield* customThemeService.merge(backup.customThemes);
-                }).pipe(sql.withTransaction, Effect.orDie);
+                }).pipe(atomically, Effect.orDie);
             })
         };
     })
