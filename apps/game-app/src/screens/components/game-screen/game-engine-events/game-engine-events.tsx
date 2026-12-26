@@ -1,3 +1,14 @@
+import { useLingui } from '@lingui/react/macro';
+import { useRouter } from 'expo-router';
+import { use } from 'react';
+
+import { isNotEmptyString } from '@rnw-community/shared';
+
+import { useVibration } from '../../../../@generic/hooks/use-vibration.hook';
+import { WinConfettiContext } from '../../../../confetti/context/win-confetti.context';
+import { GameContext } from '../../../../game/context/game.context';
+import { useCurrentRun } from '../../../../game/query/use-current-run.query';
+import { useElapsedTime } from '../../../../game/query/use-elapsed-time.query';
 import { useGameEngineEvents } from '../hooks/use-game-engine-events.hook';
 
 import type { FieldRef } from '../../../../game/components/field/field';
@@ -8,7 +19,24 @@ interface Props {
 }
 
 export const GameEngineEvents = ({ fieldRef }: Props) => {
-    useGameEngineEvents(fieldRef);
+    const router = useRouter();
+    const { t } = useLingui();
+    const { engine } = use(GameContext);
+    const startWinConfetti = use(WinConfettiContext);
+    const haptics = useVibration();
+    const { challengeState, challengeTime, maxMistakes } = useCurrentRun();
+    const elapsedTime = useElapsedTime();
+
+    useGameEngineEvents(engine, fieldRef, {
+        challengeTime,
+        elapsedTime,
+        hasRival: isNotEmptyString(challengeState),
+        haptics,
+        maxMistakes,
+        router,
+        startWinConfetti,
+        t
+    });
 
     return null;
 };

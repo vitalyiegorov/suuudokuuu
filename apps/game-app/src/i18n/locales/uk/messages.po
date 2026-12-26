@@ -1762,7 +1762,7 @@ msgstr "Опубліковано:"
 msgid "Puzzle complete"
 msgstr "Судоку завершено"
 
-#: src/game/utils/subscribe-game-results.util.ts
+#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
 msgid "Puzzle solved."
 msgstr "Судоку розв’язано."
 
@@ -2648,11 +2648,11 @@ msgstr "Перемоги"
 msgid "World-record puzzles"
 msgstr "Світові рекорди"
 
-#: src/game/utils/subscribe-game-results.util.ts
+#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
 msgid "Wrong value. Mistake {mistakeCount} of {maxMistakes}."
 msgstr "Неправильне значення. Помилка {mistakeCount} з {maxMistakes}."
 
-#: src/game/utils/subscribe-game-results.util.ts
+#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
 msgid "Wrong value. Too many mistakes, the run is over."
 msgstr "Неправильне значення. Забагато помилок — партію завершено."
 

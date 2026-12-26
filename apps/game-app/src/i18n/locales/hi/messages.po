@@ -1760,7 +1760,7 @@ msgstr "प्रकाशित:"
 msgid "Puzzle complete"
 msgstr "सुडोकू पूरा"
 
-#: src/game/utils/subscribe-game-results.util.ts
+#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
 msgid "Puzzle solved."
 msgstr "सुडोकू हल हो गया।"
 
@@ -2646,11 +2646,11 @@ msgstr "जीते"
 msgid "World-record puzzles"
 msgstr "विश्व रिकॉर्ड सुडोकू"
 
-#: src/game/utils/subscribe-game-results.util.ts
+#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
 msgid "Wrong value. Mistake {mistakeCount} of {maxMistakes}."
 msgstr "गलत मान। {maxMistakes} में से {mistakeCount} गलती।"
 
-#: src/game/utils/subscribe-game-results.util.ts
+#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
 msgid "Wrong value. Too many mistakes, the run is over."
 msgstr "गलत मान। बहुत ज़्यादा गलतियाँ, गेम खत्म।"
 

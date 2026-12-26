@@ -1760,7 +1760,7 @@ msgstr "شائع شدہ:"
 msgid "Puzzle complete"
 msgstr "سوڈوکو مکمل"
 
-#: src/game/utils/subscribe-game-results.util.ts
+#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
 msgid "Puzzle solved."
 msgstr "سوڈوکو حل ہو گیا۔"
 
@@ -2646,11 +2646,11 @@ msgstr "جیتے"
 msgid "World-record puzzles"
 msgstr "عالمی ریکارڈ سوڈوکو"
 
-#: src/game/utils/subscribe-game-results.util.ts
+#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
 msgid "Wrong value. Mistake {mistakeCount} of {maxMistakes}."
 msgstr "غلط قدر۔ {maxMistakes} میں سے {mistakeCount} غلطی۔"
 
-#: src/game/utils/subscribe-game-results.util.ts
+#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
 msgid "Wrong value. Too many mistakes, the run is over."
 msgstr "غلط قدر۔ بہت زیادہ غلطیاں، گیم ختم۔"
 

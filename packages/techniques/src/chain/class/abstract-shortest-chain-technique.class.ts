@@ -72,10 +72,6 @@ export abstract class AbstractShortestChainTechnique<
             }
         }
 
-        if (isDefined(target)) {
-            return results;
-        }
-
         const canonicalResults = getCanonicalTechniqueResults(results);
 
         canonicalResults.sort(compareChainLengths);

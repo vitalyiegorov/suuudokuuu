@@ -1760,7 +1760,7 @@ msgstr "Publicerad:"
 msgid "Puzzle complete"
 msgstr "Sudoku klart"
 
-#: src/game/utils/subscribe-game-results.util.ts
+#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
 msgid "Puzzle solved."
 msgstr "Sudokut är löst."
 
@@ -2646,11 +2646,11 @@ msgstr "Vunna"
 msgid "World-record puzzles"
 msgstr "Världsrekord"
 
-#: src/game/utils/subscribe-game-results.util.ts
+#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
 msgid "Wrong value. Mistake {mistakeCount} of {maxMistakes}."
 msgstr "Fel värde. Misstag {mistakeCount} av {maxMistakes}."
 
-#: src/game/utils/subscribe-game-results.util.ts
+#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
 msgid "Wrong value. Too many mistakes, the run is over."
 msgstr "Fel värde. För många misstag, omgången är slut."
 

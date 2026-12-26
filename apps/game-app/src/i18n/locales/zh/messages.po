@@ -1760,7 +1760,7 @@ msgstr "发布于："
 msgid "Puzzle complete"
 msgstr "数独完成"
 
-#: src/game/utils/subscribe-game-results.util.ts
+#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
 msgid "Puzzle solved."
 msgstr "数独已解开。"
 
@@ -2646,11 +2646,11 @@ msgstr "胜利"
 msgid "World-record puzzles"
 msgstr "世界纪录数独"
 
-#: src/game/utils/subscribe-game-results.util.ts
+#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
 msgid "Wrong value. Mistake {mistakeCount} of {maxMistakes}."
 msgstr "数值错误。第 {mistakeCount} 次错误，共 {maxMistakes} 次。"
 
-#: src/game/utils/subscribe-game-results.util.ts
+#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
 msgid "Wrong value. Too many mistakes, the run is over."
 msgstr "数值错误。错误次数过多，本局结束。"
 
