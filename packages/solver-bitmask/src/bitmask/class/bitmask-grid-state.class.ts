@@ -14,9 +14,15 @@ import { digitForBit } from '../util/digit-for-bit.util';
 
 const NO_CANDIDATES = 0;
 const UNIT_COUNT = GRID_SIZE * 3;
-const ROW_UNIT_BY_CELL = Uint8Array.from(ROW_BY_CELL);
-const COLUMN_UNIT_BY_CELL = Uint8Array.from(COLUMN_BY_CELL, column => GRID_SIZE + column);
-const BOX_UNIT_BY_CELL = Uint8Array.from(BOX_BY_CELL, box => GRID_SIZE * 2 + box);
+const UNIT_INDEX_BITS = 5;
+const UNIT_INDEX_MASK = 0x1f;
+const PACKED_UNITS_BY_CELL = Uint16Array.from(
+    ROW_BY_CELL,
+    (row, cell) =>
+        row |
+        ((GRID_SIZE + (COLUMN_BY_CELL[cell] ?? 0)) << UNIT_INDEX_BITS) |
+        ((GRID_SIZE * 2 + (BOX_BY_CELL[cell] ?? 0)) << (UNIT_INDEX_BITS * 2))
+);
 
 export class BitmaskGridState {
     private assignmentCount = 0;
@@ -24,8 +30,7 @@ export class BitmaskGridState {
     private readonly unitMasks = new Uint16Array(UNIT_COUNT);
     private readonly cells = new Uint8Array(GRID_CELL_COUNT);
     private readonly assignmentTrail = new Uint8Array(GRID_CELL_COUNT);
-    private readonly admittedOnce = new Uint16Array(UNIT_COUNT);
-    private readonly admittedTwice = new Uint16Array(UNIT_COUNT);
+    private readonly admittedOnceAndTwice = new Uint32Array(UNIT_COUNT);
 
     get trailLength(): number {
         return this.assignmentCount;
@@ -37,35 +42,53 @@ export class BitmaskGridState {
         this.assignmentCount = 0;
     }
 
-    valueAt(cell: number): number {
-        return this.cells[cell];
+    isBlank(cell: number): boolean {
+        return this.cells[cell] === GRID_BLANK_VALUE;
     }
 
     candidatesFor(cell: number): number {
         const { unitMasks } = this;
+        const units = PACKED_UNITS_BY_CELL[cell] ?? 0;
+        const rowMask = unitMasks[units & UNIT_INDEX_MASK] ?? 0;
+        const columnMask = unitMasks[(units >> UNIT_INDEX_BITS) & UNIT_INDEX_MASK] ?? 0;
+        const boxMask = unitMasks[units >> (UNIT_INDEX_BITS * 2)] ?? 0;
 
-        return (
-            ~(unitMasks[ROW_UNIT_BY_CELL[cell]] | unitMasks[COLUMN_UNIT_BY_CELL[cell]] | unitMasks[BOX_UNIT_BY_CELL[cell]]) &
-            GRID_DIGIT_MASK
-        );
+        return ~(rowMask | columnMask | boxMask) & GRID_DIGIT_MASK;
     }
 
-    place(cell: number, bit: number): void {
+    place(cell: number, bit: number): boolean {
         const { unitMasks } = this;
+        const units = PACKED_UNITS_BY_CELL[cell] ?? 0;
+        const row = units & UNIT_INDEX_MASK;
+        const column = (units >> UNIT_INDEX_BITS) & UNIT_INDEX_MASK;
+        const box = units >> (UNIT_INDEX_BITS * 2);
+        const rowMask = unitMasks[row] ?? 0;
+        const columnMask = unitMasks[column] ?? 0;
+        const boxMask = unitMasks[box] ?? 0;
+
+        if ((~(rowMask | columnMask | boxMask) & GRID_DIGIT_MASK & bit) === NO_CANDIDATES) {
+            return false;
+        }
 
         this.cells[cell] = digitForBit(bit);
-        unitMasks[ROW_UNIT_BY_CELL[cell]] |= bit;
-        unitMasks[COLUMN_UNIT_BY_CELL[cell]] |= bit;
-        unitMasks[BOX_UNIT_BY_CELL[cell]] |= bit;
+        unitMasks[row] = rowMask | bit;
+        unitMasks[column] = columnMask | bit;
+        unitMasks[box] = boxMask | bit;
+
+        return true;
     }
 
     remove(cell: number, bit: number): void {
         const { unitMasks } = this;
+        const units = PACKED_UNITS_BY_CELL[cell] ?? 0;
+        const row = units & UNIT_INDEX_MASK;
+        const column = (units >> UNIT_INDEX_BITS) & UNIT_INDEX_MASK;
+        const box = units >> (UNIT_INDEX_BITS * 2);
 
         this.cells[cell] = GRID_BLANK_VALUE;
-        unitMasks[ROW_UNIT_BY_CELL[cell]] &= ~bit;
-        unitMasks[COLUMN_UNIT_BY_CELL[cell]] &= ~bit;
-        unitMasks[BOX_UNIT_BY_CELL[cell]] &= ~bit;
+        unitMasks[row] = (unitMasks[row] ?? 0) & ~bit;
+        unitMasks[column] = (unitMasks[column] ?? 0) & ~bit;
+        unitMasks[box] = (unitMasks[box] ?? 0) & ~bit;
     }
 
     assignSingles(): boolean {
@@ -85,9 +108,9 @@ export class BitmaskGridState {
     undoTo(mark: number): void {
         while (this.assignmentCount > mark) {
             this.assignmentCount -= 1;
-            const cell = this.assignmentTrail[this.assignmentCount];
+            const cell = this.assignmentTrail[this.assignmentCount] ?? 0;
 
-            this.remove(cell, bitForDigit(this.cells[cell]));
+            this.remove(cell, bitForDigit(this.cells[cell] ?? GRID_BLANK_VALUE));
         }
     }
 
@@ -102,17 +125,17 @@ export class BitmaskGridState {
     }
 
     private assignNakedSingles(): boolean {
-        const { admittedOnce, admittedTwice, cells, unitMasks } = this;
+        const { admittedOnceAndTwice, cells, unitMasks } = this;
 
-        admittedOnce.fill(NO_CANDIDATES);
-        admittedTwice.fill(NO_CANDIDATES);
+        admittedOnceAndTwice.fill(NO_CANDIDATES);
 
         for (let cell = 0; cell < GRID_CELL_COUNT; cell += 1) {
             if (cells[cell] === GRID_BLANK_VALUE) {
-                const row = ROW_UNIT_BY_CELL[cell];
-                const column = COLUMN_UNIT_BY_CELL[cell];
-                const box = BOX_UNIT_BY_CELL[cell];
-                const candidates = ~(unitMasks[row] | unitMasks[column] | unitMasks[box]) & GRID_DIGIT_MASK;
+                const units = PACKED_UNITS_BY_CELL[cell] ?? 0;
+                const row = units & UNIT_INDEX_MASK;
+                const column = (units >> UNIT_INDEX_BITS) & UNIT_INDEX_MASK;
+                const box = units >> (UNIT_INDEX_BITS * 2);
+                const candidates = ~((unitMasks[row] ?? 0) | (unitMasks[column] ?? 0) | (unitMasks[box] ?? 0)) & GRID_DIGIT_MASK;
 
                 if (candidates === NO_CANDIDATES) {
                     return false;
@@ -121,12 +144,13 @@ export class BitmaskGridState {
                 if ((candidates & (candidates - 1)) === NO_CANDIDATES) {
                     this.assign(cell, candidates);
                 } else {
-                    admittedTwice[row] |= admittedOnce[row] & candidates;
-                    admittedOnce[row] |= candidates;
-                    admittedTwice[column] |= admittedOnce[column] & candidates;
-                    admittedOnce[column] |= candidates;
-                    admittedTwice[box] |= admittedOnce[box] & candidates;
-                    admittedOnce[box] |= candidates;
+                    const rowAdmitted = admittedOnceAndTwice[row] ?? 0;
+                    const columnAdmitted = admittedOnceAndTwice[column] ?? 0;
+                    const boxAdmitted = admittedOnceAndTwice[box] ?? 0;
+
+                    admittedOnceAndTwice[row] = rowAdmitted | candidates | ((rowAdmitted & candidates) << GRID_SIZE);
+                    admittedOnceAndTwice[column] = columnAdmitted | candidates | ((columnAdmitted & candidates) << GRID_SIZE);
+                    admittedOnceAndTwice[box] = boxAdmitted | candidates | ((boxAdmitted & candidates) << GRID_SIZE);
                 }
             }
         }
@@ -135,19 +159,22 @@ export class BitmaskGridState {
     }
 
     private assignHiddenSingles(): boolean {
-        const { admittedOnce, admittedTwice, unitMasks } = this;
+        const { admittedOnceAndTwice, unitMasks } = this;
 
         for (let unit = 0; unit < UNIT_COUNT; unit += 1) {
-            if ((admittedOnce[unit] | unitMasks[unit]) !== GRID_DIGIT_MASK) {
+            const admitted = admittedOnceAndTwice[unit] ?? 0;
+            const placed = unitMasks[unit] ?? 0;
+
+            if (((admitted & GRID_DIGIT_MASK) | placed) !== GRID_DIGIT_MASK) {
                 return false;
             }
 
-            let singles = admittedOnce[unit] & ~admittedTwice[unit] & ~unitMasks[unit];
+            let singles = admitted & ~(admitted >> GRID_SIZE) & ~placed & GRID_DIGIT_MASK;
 
             while (singles !== NO_CANDIDATES) {
                 const bit = singles & -singles;
 
-                if (!this.assignHiddenSingle(ALL_UNIT_CELLS[unit], bit)) {
+                if (!this.assignHiddenSingle(unit, bit)) {
                     return false;
                 }
 
@@ -158,9 +185,11 @@ export class BitmaskGridState {
         return true;
     }
 
-    private assignHiddenSingle(unitCells: Uint8Array, bit: number): boolean {
-        for (let position = 0; position < GRID_SIZE; position += 1) {
-            const cell = unitCells[position];
+    private assignHiddenSingle(unit: number, bit: number): boolean {
+        const unitEnd = (unit + 1) * GRID_SIZE;
+
+        for (let position = unit * GRID_SIZE; position < unitEnd; position += 1) {
+            const cell = ALL_UNIT_CELLS[position] ?? 0;
 
             if (this.cells[cell] === GRID_BLANK_VALUE && (this.candidatesFor(cell) & bit) !== NO_CANDIDATES) {
                 this.assign(cell, bit);

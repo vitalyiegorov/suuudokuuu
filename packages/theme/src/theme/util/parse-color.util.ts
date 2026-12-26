@@ -51,11 +51,9 @@ const parseRgbColor = (trimmedColor: string): ParsedColorInterface | null => {
 
 export const parseColor = (color: string): ParsedColorInterface | null => {
     const trimmedColor = color.trim();
-    const hexMatch = HexPattern.exec(trimmedColor);
+    const hex = HexPattern.exec(trimmedColor)?.[1];
 
-    if (hexMatch !== null) {
-        const [, hex] = hexMatch;
-
+    if (isDefined(hex)) {
         return parseHexColor(hex);
     }
 

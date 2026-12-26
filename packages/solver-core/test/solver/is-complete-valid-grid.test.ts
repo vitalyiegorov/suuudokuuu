@@ -19,8 +19,7 @@ describe('isCompleteValidGrid', () => {
 
     it('rejects a duplicate in a row', () => {
         const grid = parseGridString(VALID_GRID);
-        const [firstCellValue] = grid;
-        grid[1] = firstCellValue;
+        grid.copyWithin(1, 0, 1);
         expect(isCompleteValidGrid(grid)).toBe(false);
     });
 

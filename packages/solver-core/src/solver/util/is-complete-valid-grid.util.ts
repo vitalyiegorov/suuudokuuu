@@ -15,30 +15,30 @@ export const isCompleteValidGrid = (grid: Uint8Array): boolean => {
     const boxMasks = new Uint16Array(GRID_SIZE);
 
     for (let cell = 0; cell < GRID_CELL_COUNT; cell += 1) {
-        const value = grid[cell];
-        if (value === GRID_BLANK_VALUE) {
-            return false;
-        }
-
+        const value = grid[cell] ?? GRID_BLANK_VALUE;
         const isOutOfDigitRange = value < 1 || value > GRID_SIZE;
         if (isOutOfDigitRange) {
             return false;
         }
 
-        const row = ROW_BY_CELL[cell];
-        const column = COLUMN_BY_CELL[cell];
-        const box = BOX_BY_CELL[cell];
+        const row = ROW_BY_CELL[cell] ?? 0;
+        const column = COLUMN_BY_CELL[cell] ?? 0;
+        const box = BOX_BY_CELL[cell] ?? 0;
 
         const bit = 1 << (value - 1);
 
-        const hasDuplicate = (rowMasks[row] & bit) !== 0 || (columnMasks[column] & bit) !== 0 || (boxMasks[box] & bit) !== 0;
+        const rowMask = rowMasks[row] ?? 0;
+        const columnMask = columnMasks[column] ?? 0;
+        const boxMask = boxMasks[box] ?? 0;
+
+        const hasDuplicate = ((rowMask | columnMask | boxMask) & bit) !== 0;
         if (hasDuplicate) {
             return false;
         }
 
-        rowMasks[row] |= bit;
-        columnMasks[column] |= bit;
-        boxMasks[box] |= bit;
+        rowMasks[row] = rowMask | bit;
+        columnMasks[column] = columnMask | bit;
+        boxMasks[box] = boxMask | bit;
     }
 
     return true;

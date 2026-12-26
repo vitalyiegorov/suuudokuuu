@@ -4,6 +4,8 @@ import { BitmaskSolver } from '@suuudokuuu/solver-bitmask';
 import { GRID_CELL_COUNT, UNIQUENESS_COUNT_LIMIT, parseGridString } from '@suuudokuuu/solver-core';
 import { DLXSolver } from '@suuudokuuu/solver-dlx';
 
+import { isDefined } from '@rnw-community/shared';
+
 import { HELL_CORPUS_MAXIMUM_GIVEN_COUNT } from '../../src/corpus/constant/hell-corpus-maximum-given-count.constant';
 import { HELL_CORPUS_MINIMUM_GIVEN_COUNT } from '../../src/corpus/constant/hell-corpus-minimum-given-count.constant';
 import { HELL_CORPUS_SIZE } from '../../src/corpus/constant/hell-corpus-size.constant';
@@ -55,9 +57,9 @@ const collectCandidates = (grid: number[], cell: number): number[] => {
     for (let offset = 0; offset < GRID_SIZE; offset += 1) {
         const boxCell = (boxRow + Math.floor(offset / BOX_SIZE)) * GRID_SIZE + boxColumn + (offset % BOX_SIZE);
 
-        usedValues.add(grid[row * GRID_SIZE + offset]);
-        usedValues.add(grid[offset * GRID_SIZE + column]);
-        usedValues.add(grid[boxCell]);
+        usedValues.add(grid[row * GRID_SIZE + offset] ?? 0);
+        usedValues.add(grid[offset * GRID_SIZE + column] ?? 0);
+        usedValues.add(grid[boxCell] ?? 0);
     }
 
     return DIGITS.filter(digit => !usedValues.has(digit));
@@ -70,9 +72,9 @@ const placeNakedSingles = (grid: number[]): boolean => {
         if (grid[cell] === 0) {
             const candidates = collectCandidates(grid, cell);
 
-            if (candidates.length === 1) {
-                const [candidate] = candidates;
+            const [candidate] = candidates;
 
+            if (candidates.length === 1 && isDefined(candidate)) {
                 grid[cell] = candidate;
                 hasPlaced = true;
             }
@@ -87,8 +89,10 @@ const placeHiddenSingle = (grid: number[]): boolean => {
         for (const digit of DIGITS) {
             const matchingCells = unitCells.filter(cell => grid[cell] === 0 && collectCandidates(grid, cell).includes(digit));
 
-            if (matchingCells.length === 1) {
-                grid[matchingCells[0]] = digit;
+            const [matchingCell] = matchingCells;
+
+            if (matchingCells.length === 1 && isDefined(matchingCell)) {
+                grid[matchingCell] = digit;
 
                 return true;
             }

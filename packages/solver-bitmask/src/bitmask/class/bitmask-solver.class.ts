@@ -10,6 +10,7 @@ import type { SolverInterface } from '@suuudokuuu/solver-core';
 const NO_CANDIDATES = 0;
 const MRV_EARLY_BREAK_CANDIDATE_COUNT = 2;
 const NO_BLANK_CELL = -1;
+const MISSING_CELL_VALUE = GRID_SIZE + 1;
 
 export class BitmaskSolver implements SolverInterface {
     private readonly gridState = new BitmaskGridState();
@@ -47,9 +48,9 @@ export class BitmaskSolver implements SolverInterface {
         this.solutionFound = false;
 
         for (let cell = 0; cell < GRID_CELL_COUNT; cell += 1) {
-            const isGiven = grid[cell] !== GRID_BLANK_VALUE;
+            const value = grid[cell] ?? MISSING_CELL_VALUE;
 
-            if (isGiven && !this.placeGiven(cell, grid[cell])) {
+            if (value !== GRID_BLANK_VALUE && !this.gridState.place(cell, bitForDigit(value))) {
                 return false;
             }
         }
@@ -57,23 +58,12 @@ export class BitmaskSolver implements SolverInterface {
         return true;
     }
 
-    private placeGiven(cell: number, value: number): boolean {
-        const bit = bitForDigit(value);
-        const canPlaceGiven = (this.gridState.candidatesFor(cell) & bit) !== NO_CANDIDATES;
-
-        if (canPlaceGiven) {
-            this.gridState.place(cell, bit);
-        }
-
-        return canPlaceGiven;
-    }
-
     private pickMostConstrainedCell(): number {
         let bestCell = NO_BLANK_CELL;
         let bestCandidateCount = GRID_SIZE + 1;
 
         for (let cell = 0; cell < GRID_CELL_COUNT; cell += 1) {
-            if (this.gridState.valueAt(cell) === GRID_BLANK_VALUE) {
+            if (this.gridState.isBlank(cell)) {
                 const candidateCount = countMaskBits(this.gridState.candidatesFor(cell));
 
                 if (candidateCount < bestCandidateCount) {
@@ -119,8 +109,11 @@ export class BitmaskSolver implements SolverInterface {
         const cell = this.pickMostConstrainedCell();
 
         if (cell === NO_BLANK_CELL) {
-            this.gridState.writeSolutionInto(this.solution);
-            this.solutionFound = true;
+            if (!this.solutionFound) {
+                this.gridState.writeSolutionInto(this.solution);
+                this.solutionFound = true;
+            }
+
             this.gridState.undoTo(mark);
 
             return 1;

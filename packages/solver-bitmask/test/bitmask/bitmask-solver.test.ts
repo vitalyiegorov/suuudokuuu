@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { GRID_CELL_COUNT, parseGridString } from '@suuudokuuu/solver-core';
+import { GRID_CELL_COUNT, GRID_SIZE, parseGridString } from '@suuudokuuu/solver-core';
 import { collectSolverConformanceFailures } from '@suuudokuuu/solver-core/testing';
 
 import { BitmaskSolver } from '../../src/bitmask/class/bitmask-solver.class';
@@ -22,6 +22,23 @@ describe('BitmaskSolver', () => {
 
         expect(solver.countSolutions(grid, 2)).toBe(0);
         expect(solver.solve(grid)).toBeNull();
+    });
+
+    it.each([GRID_SIZE + 1, GRID_SIZE * 2])('rejects a grid that holds the value %d', value => {
+        const solver = new BitmaskSolver();
+        const grid = new Uint8Array(GRID_CELL_COUNT);
+        grid[0] = value;
+
+        expect(solver.countSolutions(grid, 2)).toBe(0);
+        expect(solver.solve(grid)).toBeNull();
+        expect(solver.hasSolutionWithout(grid, 0, 1)).toBe(false);
+    });
+
+    it('rejects a grid without all cells', () => {
+        const solver = new BitmaskSolver();
+
+        expect(solver.countSolutions(new Uint8Array(0), 2)).toBe(0);
+        expect(solver.solve(parseGridString(UNIQUE_PUZZLE).slice(0, -1))).toBeNull();
     });
 
     it('finds two solutions for a grid with only its final 22 cells given', () => {
