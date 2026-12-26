@@ -70,7 +70,7 @@ msgstr "Partidas: {difficultyLabel}"
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "Os dígitos {digitList} têm de ir para as células {cellList}: essas células só podem ser {digitChoice}."
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "{draftThemeName} copy"
 msgstr "{draftThemeName} (cópia)"
 
@@ -90,7 +90,7 @@ msgstr "{durationText} mais lento"
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} preenchidas"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-contrast-warnings.component.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{foregroundLabel} sobre {backgroundLabel}: {contrastRatioText} — mínimo {minimumRatio}"
 
@@ -440,6 +440,7 @@ msgstr "Jogo tranquilo"
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/screens/components/shared-screen/shared-screen.tsx
 #: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
@@ -671,7 +672,7 @@ msgstr "Desafio diário"
 msgid "Danger accent"
 msgstr "Destaque de perigo"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Dark"
 msgstr "Escuro"
 
@@ -691,11 +692,11 @@ msgstr "Empate total"
 msgid "Deep focus"
 msgstr "Foco profundo"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete"
 msgstr "Excluir"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete theme"
 msgstr "Excluir tema"
 
@@ -754,7 +755,7 @@ msgstr "Baixar a build de desenvolvimento para Android"
 msgid "Downloads the Android development APK"
 msgstr "Baixa o APK de desenvolvimento para Android"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Duplicate"
 msgstr "Duplicar"
 
@@ -803,7 +804,7 @@ msgstr "English"
 msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, one {Inserir {value}, falta # para colocar} other {Inserir {value}, faltam # para colocar}}"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Enter a theme name"
 msgstr "Digite um nome para o tema"
 
@@ -1251,7 +1252,7 @@ msgstr "Dígitos maiores para facilitar a leitura"
 msgid "Left-handed layout"
 msgstr "Layout para canhotos"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Light"
 msgstr "Claro"
 
@@ -1842,7 +1843,7 @@ msgstr "Progresso da repetição"
 msgid "Report a bug"
 msgstr "Informar um erro"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Reset"
 msgstr "Redefinir"
 
@@ -1939,7 +1940,7 @@ msgstr "Sashimi Swordfish"
 msgid "Sashimi X-Wing"
 msgstr "Sashimi X-Wing"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Save"
 msgstr "Salvar"
 
@@ -2373,7 +2374,7 @@ msgstr "Tema"
 msgid "Theme editor"
 msgstr "Editor de tema"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Theme name"
 msgstr "Nome do tema"
 
@@ -2401,7 +2402,7 @@ msgstr "Este sudoku já está completo"
 msgid "This reveals the marked cell's digit from the solution."
 msgstr "Isto revela o número da célula marcada a partir da solução."
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "This theme will be removed permanently."
 msgstr "Este tema será removido permanentemente."
 

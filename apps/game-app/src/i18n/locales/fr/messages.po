@@ -72,7 +72,7 @@ msgstr "Parties : {difficultyLabel}"
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "Les chiffres {digitList} doivent aller dans les cases {cellList} : ces cases ne peuvent contenir que {digitChoice}."
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "{draftThemeName} copy"
 msgstr "{draftThemeName} (copie)"
 
@@ -92,7 +92,7 @@ msgstr "{durationText} plus lent"
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} remplies"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-contrast-warnings.component.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{foregroundLabel} sur {backgroundLabel} : {contrastRatioText} — minimum {minimumRatio}"
 
@@ -442,6 +442,7 @@ msgstr "Jeu apaisé"
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/screens/components/shared-screen/shared-screen.tsx
 #: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
@@ -673,7 +674,7 @@ msgstr "Défi du jour"
 msgid "Danger accent"
 msgstr "Accent de danger"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Dark"
 msgstr "Sombre"
 
@@ -693,11 +694,11 @@ msgstr "Égalité parfaite"
 msgid "Deep focus"
 msgstr "Concentration intense"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete"
 msgstr "Supprimer"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete theme"
 msgstr "Supprimer le thème"
 
@@ -756,7 +757,7 @@ msgstr "Télécharger la version de développement Android"
 msgid "Downloads the Android development APK"
 msgstr "Télécharge l’APK de développement Android"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Duplicate"
 msgstr "Dupliquer"
 
@@ -805,7 +806,7 @@ msgstr "English"
 msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, one {Saisir {value}, # restant à placer} other {Saisir {value}, # restants à placer}}"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Enter a theme name"
 msgstr "Saisissez un nom de thème"
 
@@ -1253,7 +1254,7 @@ msgstr "Chiffres plus grands pour une lecture plus facile"
 msgid "Left-handed layout"
 msgstr "Disposition pour gaucher"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Light"
 msgstr "Clair"
 
@@ -1844,7 +1845,7 @@ msgstr "Progression de la relecture"
 msgid "Report a bug"
 msgstr "Signaler un problème"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Reset"
 msgstr "Réinitialiser"
 
@@ -1941,7 +1942,7 @@ msgstr "Sashimi Swordfish"
 msgid "Sashimi X-Wing"
 msgstr "Sashimi X-Wing"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -2375,7 +2376,7 @@ msgstr "Thème"
 msgid "Theme editor"
 msgstr "Éditeur de thème"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Theme name"
 msgstr "Nom du thème"
 
@@ -2403,7 +2404,7 @@ msgstr "Cette grille est déjà complète"
 msgid "This reveals the marked cell's digit from the solution."
 msgstr "Cela révèle le chiffre de la case marquée à partir de la solution."
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "This theme will be removed permanently."
 msgstr "Ce thème sera supprimé définitivement."
 

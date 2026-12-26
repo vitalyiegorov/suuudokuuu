@@ -70,7 +70,7 @@ msgstr "{difficultyLabel}对局"
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "数字 {digitList} 必须填入单元格 {cellList}：这些单元格只能是 {digitChoice}。"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "{draftThemeName} copy"
 msgstr "{draftThemeName}副本"
 
@@ -90,7 +90,7 @@ msgstr "慢 {durationText}"
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} 已填"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-contrast-warnings.component.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{backgroundLabel}上的{foregroundLabel}：{contrastRatioText} — 最低 {minimumRatio}"
 
@@ -440,6 +440,7 @@ msgstr "平静游戏"
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/screens/components/shared-screen/shared-screen.tsx
 #: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
@@ -671,7 +672,7 @@ msgstr "每日挑战"
 msgid "Danger accent"
 msgstr "危险强调色"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Dark"
 msgstr "深色"
 
@@ -691,11 +692,11 @@ msgstr "完全平局"
 msgid "Deep focus"
 msgstr "深度专注"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete"
 msgstr "删除"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete theme"
 msgstr "删除主题"
 
@@ -754,7 +755,7 @@ msgstr "下载 Android 开发版本"
 msgid "Downloads the Android development APK"
 msgstr "下载 Android 开发版 APK"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Duplicate"
 msgstr "复制"
 
@@ -803,7 +804,7 @@ msgstr "English"
 msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, other {填入 {value}，还剩 # 个}}"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Enter a theme name"
 msgstr "请输入主题名称"
 
@@ -1251,7 +1252,7 @@ msgstr "更大的数字，更易阅读"
 msgid "Left-handed layout"
 msgstr "左手布局"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Light"
 msgstr "浅色"
 
@@ -1842,7 +1843,7 @@ msgstr "回放进度"
 msgid "Report a bug"
 msgstr "报告问题"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Reset"
 msgstr "重置"
 
@@ -1939,7 +1940,7 @@ msgstr "Sashimi Swordfish"
 msgid "Sashimi X-Wing"
 msgstr "Sashimi X-Wing"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Save"
 msgstr "保存"
 
@@ -2373,7 +2374,7 @@ msgstr "主题"
 msgid "Theme editor"
 msgstr "主题编辑器"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Theme name"
 msgstr "主题名称"
 
@@ -2401,7 +2402,7 @@ msgstr "此数独已完成"
 msgid "This reveals the marked cell's digit from the solution."
 msgstr "这会显示答案中标记单元格的数字。"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "This theme will be removed permanently."
 msgstr "此主题将被永久删除。"
 

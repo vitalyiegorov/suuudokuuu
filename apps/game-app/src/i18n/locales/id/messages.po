@@ -70,7 +70,7 @@ msgstr "Permainan: {difficultyLabel}"
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "Angka {digitList} harus ada di sel {cellList}: sel-sel itu hanya bisa berisi {digitChoice}."
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "{draftThemeName} copy"
 msgstr "{draftThemeName} (salinan)"
 
@@ -90,7 +90,7 @@ msgstr "{durationText} lebih lambat"
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} terisi"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-contrast-warnings.component.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{foregroundLabel} pada {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 
@@ -440,6 +440,7 @@ msgstr "Permainan tenang"
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/screens/components/shared-screen/shared-screen.tsx
 #: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
@@ -671,7 +672,7 @@ msgstr "Tantangan harian"
 msgid "Danger accent"
 msgstr "Aksen bahaya"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Dark"
 msgstr "Gelap"
 
@@ -691,11 +692,11 @@ msgstr "Sama persis"
 msgid "Deep focus"
 msgstr "Fokus mendalam"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete"
 msgstr "Hapus"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete theme"
 msgstr "Hapus tema"
 
@@ -754,7 +755,7 @@ msgstr "Unduh build pengembangan Android"
 msgid "Downloads the Android development APK"
 msgstr "Mengunduh APK pengembangan Android"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Duplicate"
 msgstr "Duplikat"
 
@@ -803,7 +804,7 @@ msgstr "English"
 msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, one {Isi {value}, # tersisa} other {Isi {value}, # tersisa}}"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Enter a theme name"
 msgstr "Masukkan nama tema"
 
@@ -1251,7 +1252,7 @@ msgstr "Angka lebih besar agar mudah dibaca"
 msgid "Left-handed layout"
 msgstr "Tata letak kidal"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Light"
 msgstr "Terang"
 
@@ -1842,7 +1843,7 @@ msgstr "Kemajuan putar ulang"
 msgid "Report a bug"
 msgstr "Laporkan bug"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Reset"
 msgstr "Atur ulang"
 
@@ -1939,7 +1940,7 @@ msgstr "Sashimi Swordfish"
 msgid "Sashimi X-Wing"
 msgstr "Sashimi X-Wing"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Save"
 msgstr "Simpan"
 
@@ -2373,7 +2374,7 @@ msgstr "Tema"
 msgid "Theme editor"
 msgstr "Editor tema"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Theme name"
 msgstr "Nama tema"
 
@@ -2401,7 +2402,7 @@ msgstr "Teka-teki ini sudah lengkap"
 msgid "This reveals the marked cell's digit from the solution."
 msgstr "Ini menampilkan angka pada sel yang ditandai dari solusi."
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "This theme will be removed permanently."
 msgstr "Tema ini akan dihapus secara permanen."
 

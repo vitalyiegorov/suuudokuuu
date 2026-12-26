@@ -72,7 +72,7 @@ msgstr "Партії: {difficultyLabel}"
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "Цифри {digitList} мають стояти в клітинках {cellList}: ці клітинки можуть містити лише {digitChoice}."
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "{draftThemeName} copy"
 msgstr "{draftThemeName} (копія)"
 
@@ -92,7 +92,7 @@ msgstr "{durationText} повільніше"
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} заповнено"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-contrast-warnings.component.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{foregroundLabel} на {backgroundLabel}: {contrastRatioText} — мінімум {minimumRatio}"
 
@@ -442,6 +442,7 @@ msgstr "Спокійна гра"
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/screens/components/shared-screen/shared-screen.tsx
 #: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
@@ -673,7 +674,7 @@ msgstr "Щоденний виклик"
 msgid "Danger accent"
 msgstr "Акцент небезпеки"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Dark"
 msgstr "Темна"
 
@@ -693,11 +694,11 @@ msgstr "Нічия"
 msgid "Deep focus"
 msgstr "Глибока концентрація"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete"
 msgstr "Видалити"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete theme"
 msgstr "Видалити тему"
 
@@ -756,7 +757,7 @@ msgstr "Завантажити збірку для розробки на Android
 msgid "Downloads the Android development APK"
 msgstr "Завантажує APK збірки для розробки на Android"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Duplicate"
 msgstr "Дублювати"
 
@@ -805,7 +806,7 @@ msgstr "English"
 msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, one {Ввести {value}, залишилася # клітинка} few {Ввести {value}, залишилося # клітинки} many {Ввести {value}, залишилося # клітинок} other {Ввести {value}, залишилося # клітинки}}"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Enter a theme name"
 msgstr "Введи назву теми"
 
@@ -1253,7 +1254,7 @@ msgstr "Більші цифри для легшого читання"
 msgid "Left-handed layout"
 msgstr "Розкладка для шульги"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Light"
 msgstr "Світла"
 
@@ -1844,7 +1845,7 @@ msgstr "Прогрес повтору"
 msgid "Report a bug"
 msgstr "Повідомити про помилку"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Reset"
 msgstr "Скинути"
 
@@ -1941,7 +1942,7 @@ msgstr "Sashimi Swordfish"
 msgid "Sashimi X-Wing"
 msgstr "Sashimi X-Wing"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Save"
 msgstr "Зберегти"
 
@@ -2375,7 +2376,7 @@ msgstr "Тема"
 msgid "Theme editor"
 msgstr "Редактор теми"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Theme name"
 msgstr "Назва теми"
 
@@ -2403,7 +2404,7 @@ msgstr "Цю головоломку вже завершено"
 msgid "This reveals the marked cell's digit from the solution."
 msgstr "Це відкриває цифру позначеної клітинки з розв’язку."
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "This theme will be removed permanently."
 msgstr "Цю тему буде видалено назавжди."
 

@@ -70,7 +70,7 @@ msgstr "{difficultyLabel} খেলা"
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "অঙ্ক {digitList} ঘর {cellList}-এই বসবে: ওই ঘরগুলোতে শুধু {digitChoice} বসতে পারে।"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "{draftThemeName} copy"
 msgstr "{draftThemeName} (কপি)"
 
@@ -90,7 +90,7 @@ msgstr "{durationText} ধীর"
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} পূরণ"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-contrast-warnings.component.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{backgroundLabel}-এর উপর {foregroundLabel}: {contrastRatioText} — সর্বনিম্ন {minimumRatio}"
 
@@ -440,6 +440,7 @@ msgstr "শান্ত খেলা"
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/screens/components/shared-screen/shared-screen.tsx
 #: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
@@ -671,7 +672,7 @@ msgstr "দৈনিক চ্যালেঞ্জ"
 msgid "Danger accent"
 msgstr "বিপদের অ্যাকসেন্ট রং"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Dark"
 msgstr "ডার্ক"
 
@@ -691,11 +692,11 @@ msgstr "পুরো সমতা"
 msgid "Deep focus"
 msgstr "গভীর মনোযোগ"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete"
 msgstr "মুছুন"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete theme"
 msgstr "থিম মুছুন"
 
@@ -754,7 +755,7 @@ msgstr "Android ডেভেলপমেন্ট বিল্ড ডাউন�
 msgid "Downloads the Android development APK"
 msgstr "Android ডেভেলপমেন্ট APK ডাউনলোড করে"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Duplicate"
 msgstr "ডুপ্লিকেট করুন"
 
@@ -803,7 +804,7 @@ msgstr "English"
 msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, one {{value} বসান, আর # বাকি} other {{value} বসান, আর # বাকি}}"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Enter a theme name"
 msgstr "থিমের নাম লিখুন"
 
@@ -1251,7 +1252,7 @@ msgstr "সহজে পড়ার জন্য বড় সংখ্যা"
 msgid "Left-handed layout"
 msgstr "বাঁ-হাতি বিন্যাস"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Light"
 msgstr "লাইট"
 
@@ -1842,7 +1843,7 @@ msgstr "রিপ্লে অগ্রগতি"
 msgid "Report a bug"
 msgstr "বাগ রিপোর্ট করুন"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Reset"
 msgstr "রিসেট"
 
@@ -1939,7 +1940,7 @@ msgstr "Sashimi Swordfish"
 msgid "Sashimi X-Wing"
 msgstr "Sashimi X-Wing"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Save"
 msgstr "সংরক্ষণ"
 
@@ -2373,7 +2374,7 @@ msgstr "থিম"
 msgid "Theme editor"
 msgstr "থিম এডিটর"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Theme name"
 msgstr "থিমের নাম"
 
@@ -2401,7 +2402,7 @@ msgstr "এই ধাঁধাটি ইতিমধ্যেই সম্পূ
 msgid "This reveals the marked cell's digit from the solution."
 msgstr "এটি সমাধান থেকে চিহ্নিত ঘরের সংখ্যাটি দেখায়।"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "This theme will be removed permanently."
 msgstr "এই থিমটি স্থায়ীভাবে সরিয়ে দেওয়া হবে।"
 

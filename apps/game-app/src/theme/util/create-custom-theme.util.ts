@@ -5,7 +5,7 @@ import { isDefined } from '@rnw-community/shared';
 import { isCustomThemeId } from '../type-guard/is-custom-theme-id.type-guard.ts';
 
 import { cloneThemeColors } from './clone-theme-colors.util.ts';
-import { getTheme } from './get-theme.util.ts';
+import { getPresetThemeColors } from './get-preset-theme-colors.util.ts';
 
 import type { CustomThemeIdType } from '../type/custom-theme-id.type.ts';
 import type { ThemeIdType } from '../type/theme-id.type.ts';
@@ -24,10 +24,7 @@ const createFromPreset = (name: string, presetTheme: ThemeEnum, createdAt: numbe
     name,
     schemaVersion: CustomThemeSchemaVersion,
     sourceTheme: presetTheme,
-    colors: {
-        [ColorSchemaEnum.Light]: cloneThemeColors(getTheme(presetTheme, ColorSchemaEnum.Light).colors),
-        [ColorSchemaEnum.Dark]: cloneThemeColors(getTheme(presetTheme, ColorSchemaEnum.Dark).colors)
-    },
+    colors: getPresetThemeColors(presetTheme),
     createdAt,
     updatedAt: createdAt
 });

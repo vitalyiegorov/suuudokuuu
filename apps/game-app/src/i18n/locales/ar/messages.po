@@ -70,7 +70,7 @@ msgstr "ألعاب: {difficultyLabel}"
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "يجب أن توضع الأرقام {digitList} في الخلايا {cellList}: هذه الخلايا لا يمكن أن تكون إلا {digitChoice}."
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "{draftThemeName} copy"
 msgstr "{draftThemeName} (نسخة)"
 
@@ -90,7 +90,7 @@ msgstr "{durationText} أبطأ"
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} ممتلئة"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-contrast-warnings.component.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{foregroundLabel} على {backgroundLabel}: {contrastRatioText} — الحد الأدنى {minimumRatio}"
 
@@ -440,6 +440,7 @@ msgstr "لعب هادئ"
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/screens/components/shared-screen/shared-screen.tsx
 #: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
@@ -671,7 +672,7 @@ msgstr "التحدي اليومي"
 msgid "Danger accent"
 msgstr "لون تمييز الخطر"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Dark"
 msgstr "داكن"
 
@@ -691,11 +692,11 @@ msgstr "تعادل تام"
 msgid "Deep focus"
 msgstr "تركيز عميق"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete"
 msgstr "حذف"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete theme"
 msgstr "حذف السمة"
 
@@ -754,7 +755,7 @@ msgstr "تنزيل إصدار التطوير لنظام Android"
 msgid "Downloads the Android development APK"
 msgstr "ينزّل ملف APK لإصدار التطوير على Android"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Duplicate"
 msgstr "تكرار"
 
@@ -803,7 +804,7 @@ msgstr "English"
 msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, zero {أدخل {value}، المتبقي #} one {أدخل {value}، المتبقي #} two {أدخل {value}، المتبقي #} few {أدخل {value}، المتبقي #} many {أدخل {value}، المتبقي #} other {أدخل {value}، المتبقي #}}"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Enter a theme name"
 msgstr "أدخل اسم السمة"
 
@@ -1251,7 +1252,7 @@ msgstr "أرقام أكبر لقراءة أسهل"
 msgid "Left-handed layout"
 msgstr "تخطيط لليد اليسرى"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Light"
 msgstr "فاتح"
 
@@ -1842,7 +1843,7 @@ msgstr "تقدم الإعادة"
 msgid "Report a bug"
 msgstr "الإبلاغ عن خطأ"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Reset"
 msgstr "إعادة تعيين"
 
@@ -1939,7 +1940,7 @@ msgstr "Sashimi Swordfish"
 msgid "Sashimi X-Wing"
 msgstr "Sashimi X-Wing"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Save"
 msgstr "حفظ"
 
@@ -2373,7 +2374,7 @@ msgstr "السمة"
 msgid "Theme editor"
 msgstr "محرر السمة"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Theme name"
 msgstr "اسم السمة"
 
@@ -2401,7 +2402,7 @@ msgstr "هذا اللغز مكتمل بالفعل"
 msgid "This reveals the marked cell's digit from the solution."
 msgstr "يعرض هذا رقم الخلية المحددة من الحل."
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "This theme will be removed permanently."
 msgstr "ستتم إزالة هذه السمة نهائيًا."
 

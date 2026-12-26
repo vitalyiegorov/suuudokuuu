@@ -1,65 +1,48 @@
 import { useLingui } from '@lingui/react/macro';
 import { ColorSchemaEnum, CustomThemeService } from '@suuudokuuu/progress';
 import { validateCustomThemeColors } from '@suuudokuuu/theme';
-import { AppButton, AppSettingsDivider, AppSettingsSection } from '@suuudokuuu/ui';
 import * as Effect from 'effect/Effect';
 import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
-import RotateCcw from 'lucide-react-native/icons/rotate-ccw';
-import { Fragment, use, useState } from 'react';
-import { TextInput, View } from 'react-native';
+import { use, useState } from 'react';
 
-import { isDefined, isNotEmptyString } from '@rnw-community/shared';
+import { isDefined, isNotEmptyArray, isNotEmptyString } from '@rnw-community/shared';
 
 import { Alert } from '../../@generic/util/alert.util.ts';
 import { logErrorCause } from '../../@generic/util/log-error-cause.util.ts';
-import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { CollapsibleChromePage } from '../../chrome/component/collapsible-chrome-page.component.tsx';
-import { GlassIconButton } from '../../chrome/component/glass-icon-button.component.tsx';
-import { StickyFooterBand } from '../../chrome/component/sticky-footer-band.component.tsx';
 import { useSettings } from '../../preference/hook/use-settings.hook.ts';
 import { appRuntime } from '../../storage/runtime/app.runtime.ts';
-import { ThemeEditorSections } from '../../theme/constant/theme-editor-sections.constant.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { useCustomThemes } from '../../theme/hook/use-custom-themes.hook.ts';
 import { isCustomThemeId } from '../../theme/type-guard/is-custom-theme-id.type-guard.ts';
 import { isPresetThemeId } from '../../theme/type-guard/is-preset-theme-id.type-guard.ts';
-import { cloneThemeColors } from '../../theme/util/clone-theme-colors.util.ts';
 import { createCustomTheme } from '../../theme/util/create-custom-theme.util.ts';
-import { getTheme } from '../../theme/util/get-theme.util.ts';
-import { ThemeEditorColorRow } from '../component/theme-editor-color-row.component.tsx';
-import { ThemeEditorColorSheet } from '../component/theme-editor-color-sheet.component.tsx';
+import { getPresetThemeColors } from '../../theme/util/get-preset-theme-colors.util.ts';
+import { ThemeEditorActions } from '../component/theme-editor-actions.component.tsx';
+import { ThemeEditorColorSections } from '../component/theme-editor-color-sections.component.tsx';
+import { ThemeEditorContrastWarnings } from '../component/theme-editor-contrast-warnings.component.tsx';
+import { ThemeEditorFooter } from '../component/theme-editor-footer.component.tsx';
+import { ThemeEditorNameInput } from '../component/theme-editor-name-input.component.tsx';
+import { ThemeEditorVariantSwitch } from '../component/theme-editor-variant-switch.component.tsx';
 import { ThemePreviewBoard } from '../component/theme-preview-board.component.tsx';
 import { ThemeEditorScreenSelectorsEnum } from '../enum/theme-editor-screen-selectors.enum.ts';
-import { useThemeTokenLabels } from '../hook/use-theme-token-labels.hook.ts';
 import { ThemeEditorScreenStyles as styles } from '../style/theme-editor-screen.style.ts';
 
-import type { ThemeEditorTokenInterface } from '../../theme/interface/theme-editor-token.interface.ts';
-import type { ThemeIdType } from '../../theme/type/theme-id.type.ts';
-
-const CustomThemeNameMaxLength = 24;
-
-// oxlint-disable-next-line max-lines-per-function -- Layout/form component requires many lines
 export const ThemeEditorScreen = () => {
     const { t } = useLingui();
-    const { customThemeId, sourceThemeId } = useLocalSearchParams<{ customThemeId?: string; sourceThemeId?: string }>();
-    const { changeTheme, theme } = use(ThemeContext);
-    const customThemes = useCustomThemes();
     const { isDarkColorSchema, theme: activeThemeId } = useSettings();
-    const { getSectionTitle, getTokenLabel } = useThemeTokenLabels();
+    const { customThemeId, sourceThemeId = activeThemeId } = useLocalSearchParams<{ customThemeId?: string; sourceThemeId?: string }>();
+    const { changeTheme } = use(ThemeContext);
+    const customThemes = useCustomThemes();
 
     const existingTheme = customThemes.find(customTheme => customTheme.id === customThemeId);
-    const isExistingTheme = isDefined(existingTheme);
-    const initialVariant = isDarkColorSchema ? ColorSchemaEnum.Dark : ColorSchemaEnum.Light;
-    const resolvedSourceThemeId: ThemeIdType =
-        isNotEmptyString(sourceThemeId) && (isCustomThemeId(sourceThemeId) || isPresetThemeId(sourceThemeId))
-            ? sourceThemeId
-            : activeThemeId;
+    const resolvedSourceThemeId = isCustomThemeId(sourceThemeId) || isPresetThemeId(sourceThemeId) ? sourceThemeId : activeThemeId;
 
     const [savedTheme] = useState(() => existingTheme ?? createCustomTheme(t`My theme`, resolvedSourceThemeId, customThemes));
     const [draftTheme, setDraftTheme] = useState(savedTheme);
-    const [variant, setVariant] = useState<ColorSchemaEnum>(initialVariant);
-    const [editedToken, setEditedToken] = useState<ThemeEditorTokenInterface | null>(null);
+    const [variant, setVariant] = useState<ColorSchemaEnum>(isDarkColorSchema ? ColorSchemaEnum.Dark : ColorSchemaEnum.Light);
     const [hasNameError, setHasNameError] = useState(false);
+    const draftColors = draftTheme.colors[variant];
 
     const disablePrevention = usePreventRemove(draftTheme !== savedTheme, ({ repeat }) => {
         Alert(t`Discard changes?`, t`All progress will be lost`, [
@@ -72,22 +55,12 @@ export const ThemeEditorScreen = () => {
         disablePrevention();
         router.back();
     };
-
-    const draftColors = draftTheme.colors[variant];
-    const contrastIssues = validateCustomThemeColors(draftColors);
-
     const handleNameChange = (name: string) => {
         setHasNameError(false);
         setDraftTheme(currentDraft => ({ ...currentDraft, name }));
     };
-    const handleTokenConfirm = (value: string) => {
-        if (isDefined(editedToken)) {
-            setDraftTheme(currentDraft => ({
-                ...currentDraft,
-                colors: { ...currentDraft.colors, [variant]: editedToken.setValue(currentDraft.colors[variant], value) }
-            }));
-        }
-        setEditedToken(null);
+    const handleColorsChange = (colors: typeof draftColors) => {
+        setDraftTheme(currentDraft => ({ ...currentDraft, colors: { ...currentDraft.colors, [variant]: colors } }));
     };
     const persistDraft = () => {
         appRuntime.runFork(
@@ -111,186 +84,37 @@ export const ThemeEditorScreen = () => {
             return;
         }
 
-        if (contrastIssues.length > 0) {
+        if (isNotEmptyArray(validateCustomThemeColors(draftColors))) {
             Alert(t`Low contrast`, t`Some color combinations are hard to read. Save anyway?`, [
                 { text: t`Cancel`, style: 'cancel' },
                 { text: t`Save anyway`, onPress: persistDraft }
             ]);
-
-            return;
+        } else {
+            persistDraft();
         }
-
-        persistDraft();
-    };
-    const handleDelete = () => {
-        Alert(t`Delete theme`, t`This theme will be removed permanently.`, [
-            { text: t`Cancel`, style: 'cancel' },
-            {
-                text: t`Delete`,
-                style: 'destructive',
-                onPress: () => {
-                    appRuntime.runFork(
-                        Effect.flatMap(CustomThemeService, customThemeService => customThemeService.remove(draftTheme.id)).pipe(
-                            Effect.tap(() =>
-                                Effect.sync(() => {
-                                    if (activeThemeId === draftTheme.id) {
-                                        changeTheme(draftTheme.sourceTheme);
-                                    }
-                                    leaveEditor();
-                                })
-                            ),
-                            Effect.tapCause(logErrorCause)
-                        )
-                    );
-                }
-            }
-        ]);
     };
     const handleReset = () => {
-        setDraftTheme(currentDraft => ({
-            ...currentDraft,
-            colors: {
-                [ColorSchemaEnum.Light]: cloneThemeColors(getTheme(currentDraft.sourceTheme, ColorSchemaEnum.Light).colors),
-                [ColorSchemaEnum.Dark]: cloneThemeColors(getTheme(currentDraft.sourceTheme, ColorSchemaEnum.Dark).colors)
-            }
-        }));
+        setDraftTheme(currentDraft => ({ ...currentDraft, colors: getPresetThemeColors(currentDraft.sourceTheme) }));
     };
-    const handleDuplicate = () => {
-        const draftThemeName = draftTheme.name;
-        const duplicateName = t`${draftThemeName} copy`;
-
-        appRuntime.runFork(
-            Effect.flatMap(CustomThemeService, customThemeService =>
-                customThemeService.upsert(createCustomTheme(duplicateName, draftTheme.id, customThemes))
-            ).pipe(
-                Effect.tap(() => Effect.sync(leaveEditor)),
-                Effect.tapCause(logErrorCause)
-            )
-        );
-    };
-    const handleSelectLightVariant = () => setVariant(ColorSchemaEnum.Light);
-    const handleSelectDarkVariant = () => setVariant(ColorSchemaEnum.Dark);
-    const handleColorSheetCancel = () => setEditedToken(null);
-
-    const nameInputStyles = [
-        styles.nameInput,
-        {
-            backgroundColor: theme.colors.surface.raised,
-            borderColor: hasNameError ? theme.colors.danger : theme.colors.surface.border,
-            color: theme.colors.surface.raisedText
-        }
-    ];
-    const warningTextStyles = [styles.warning, { color: theme.colors.danger }];
-    const editedTokenValue = isDefined(editedToken) ? editedToken.getValue(draftColors) : '';
-    const editedTokenLabel = isDefined(editedToken) ? getTokenLabel(editedToken.key) : '';
-    const lightVariantButtonVariant = variant === ColorSchemaEnum.Light ? 'primary' : 'secondary';
-    const darkVariantButtonVariant = variant === ColorSchemaEnum.Dark ? 'primary' : 'secondary';
-    const footer = (
-        <StickyFooterBand contentStyle={styles.footer}>
-            <GlassIconButton accessibilityLabel={t`Reset`} onPress={handleReset}>
-                <RotateCcw color={theme.colors.surface.raisedText} />
-            </GlassIconButton>
-            <View style={styles.saveButton}>
-                <AppButton onPress={handleSave} size="large" testID={ThemeEditorScreenSelectorsEnum.SaveButton} text={t`Save`} />
-            </View>
-        </StickyFooterBand>
-    );
 
     return (
         <CollapsibleChromePage
             contentContainerStyle={styles.scrollContent}
-            footer={footer}
+            footer={<ThemeEditorFooter onReset={handleReset} onSave={handleSave} />}
             testID={ThemeEditorScreenSelectorsEnum.Root}
             title={t`Theme editor`}
         >
-            <TextInput
-                maxLength={CustomThemeNameMaxLength}
-                onChangeText={handleNameChange}
-                placeholder={t`Theme name`}
-                placeholderTextColor={theme.colors.text.hint}
-                style={nameInputStyles}
-                testID={ThemeEditorScreenSelectorsEnum.NameInput}
-                value={draftTheme.name}
-            />
-            {hasNameError && <BlackText style={warningTextStyles}>{t`Enter a theme name`}</BlackText>}
+            <ThemeEditorNameInput hasError={hasNameError} name={draftTheme.name} onChange={handleNameChange} />
 
-            <View style={styles.variantRow}>
-                <AppButton
-                    onPress={handleSelectLightVariant}
-                    size="compact"
-                    style={styles.variantButton}
-                    text={t`Light`}
-                    variant={lightVariantButtonVariant}
-                />
-                <AppButton
-                    onPress={handleSelectDarkVariant}
-                    size="compact"
-                    style={styles.variantButton}
-                    text={t`Dark`}
-                    variant={darkVariantButtonVariant}
-                />
-            </View>
+            <ThemeEditorVariantSwitch onChange={setVariant} variant={variant} />
 
             <ThemePreviewBoard colors={draftColors} />
 
-            {contrastIssues.map(issue => {
-                const foregroundLabel = getTokenLabel(issue.foregroundKey);
-                const backgroundLabel = getTokenLabel(issue.backgroundKey);
-                const contrastRatioText = issue.contrastRatio.toFixed(1);
-                const { minimumRatio } = issue;
+            <ThemeEditorContrastWarnings colors={draftColors} />
 
-                return (
-                    <BlackText key={`${issue.foregroundKey}-${issue.backgroundKey}`} style={warningTextStyles}>
-                        {t`${foregroundLabel} on ${backgroundLabel}: ${contrastRatioText} — minimum ${minimumRatio}`}
-                    </BlackText>
-                );
-            })}
+            <ThemeEditorColorSections colors={draftColors} onChange={handleColorsChange} />
 
-            {ThemeEditorSections.map(section => (
-                <AppSettingsSection key={section.key} title={getSectionTitle(section.key)}>
-                    {section.tokens.map((token, index) => {
-                        const handleTokenPress = () => setEditedToken(token);
-                        const tokenValue = token.getValue(draftColors);
-
-                        return (
-                            <Fragment key={token.key}>
-                                {index > 0 && <AppSettingsDivider />}
-                                <ThemeEditorColorRow label={getTokenLabel(token.key)} onPress={handleTokenPress} value={tokenValue} />
-                            </Fragment>
-                        );
-                    })}
-                </AppSettingsSection>
-            ))}
-
-            {isExistingTheme && (
-                <View style={styles.actionsRow}>
-                    <AppButton
-                        onPress={handleDuplicate}
-                        size="compact"
-                        style={styles.actionButton}
-                        text={t`Duplicate`}
-                        variant="secondary"
-                    />
-                    <AppButton
-                        onPress={handleDelete}
-                        size="compact"
-                        style={styles.actionButton}
-                        testID={ThemeEditorScreenSelectorsEnum.DeleteButton}
-                        text={t`Delete`}
-                        variant="secondary"
-                    />
-                </View>
-            )}
-
-            {isDefined(editedToken) && (
-                <ThemeEditorColorSheet
-                    initialValue={editedTokenValue}
-                    isVisible
-                    label={editedTokenLabel}
-                    onCancel={handleColorSheetCancel}
-                    onConfirm={handleTokenConfirm}
-                />
-            )}
+            {isDefined(existingTheme) && <ThemeEditorActions draftTheme={draftTheme} onLeave={leaveEditor} />}
         </CollapsibleChromePage>
     );
 };

@@ -72,7 +72,7 @@ msgstr "Spiele: {difficultyLabel}"
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "Die Ziffern {digitList} müssen in die Zellen {cellList}: Diese Zellen können nur {digitChoice} sein."
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "{draftThemeName} copy"
 msgstr "{draftThemeName} (Kopie)"
 
@@ -92,7 +92,7 @@ msgstr "{durationText} langsamer"
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} gefüllt"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-contrast-warnings.component.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{foregroundLabel} auf {backgroundLabel}: {contrastRatioText} — Minimum {minimumRatio}"
 
@@ -442,6 +442,7 @@ msgstr "Ruhiges Spiel"
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/screens/components/shared-screen/shared-screen.tsx
 #: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
@@ -673,7 +674,7 @@ msgstr "Tägliche Herausforderung"
 msgid "Danger accent"
 msgstr "Gefahrenakzent"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Dark"
 msgstr "Dunkel"
 
@@ -693,11 +694,11 @@ msgstr "Gleichstand"
 msgid "Deep focus"
 msgstr "Tiefe Konzentration"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete"
 msgstr "Löschen"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete theme"
 msgstr "Thema löschen"
 
@@ -756,7 +757,7 @@ msgstr "Android-Entwicklungs-Build herunterladen"
 msgid "Downloads the Android development APK"
 msgstr "Lädt die Android-Entwicklungs-APK herunter"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Duplicate"
 msgstr "Duplizieren"
 
@@ -805,7 +806,7 @@ msgstr "English"
 msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, one {{value} eintragen, noch # zu setzen} other {{value} eintragen, noch # zu setzen}}"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Enter a theme name"
 msgstr "Gib einen Themennamen ein"
 
@@ -1253,7 +1254,7 @@ msgstr "Größere Zahlen für bessere Lesbarkeit"
 msgid "Left-handed layout"
 msgstr "Linkshänder-Layout"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Light"
 msgstr "Hell"
 
@@ -1844,7 +1845,7 @@ msgstr "Wiedergabefortschritt"
 msgid "Report a bug"
 msgstr "Fehler melden"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Reset"
 msgstr "Zurücksetzen"
 
@@ -1941,7 +1942,7 @@ msgstr "Sashimi Swordfish"
 msgid "Sashimi X-Wing"
 msgstr "Sashimi X-Wing"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Save"
 msgstr "Speichern"
 
@@ -2375,7 +2376,7 @@ msgstr "Thema"
 msgid "Theme editor"
 msgstr "Themeneditor"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Theme name"
 msgstr "Themenname"
 
@@ -2403,7 +2404,7 @@ msgstr "Dieses Rätsel ist bereits vollständig ausgefüllt"
 msgid "This reveals the marked cell's digit from the solution."
 msgstr "Dies zeigt die Ziffer der markierten Zelle aus der Lösung."
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "This theme will be removed permanently."
 msgstr "Dieses Thema wird endgültig gelöscht."
 

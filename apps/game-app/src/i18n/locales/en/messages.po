@@ -72,7 +72,7 @@ msgstr "{difficultyLabel} games"
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "{draftThemeName} copy"
 msgstr "{draftThemeName} copy"
 
@@ -92,7 +92,7 @@ msgstr "{durationText} slower"
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} filled"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-contrast-warnings.component.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 
@@ -442,6 +442,7 @@ msgstr "Calm play"
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/screens/components/shared-screen/shared-screen.tsx
 #: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
@@ -673,7 +674,7 @@ msgstr "Daily challenge"
 msgid "Danger accent"
 msgstr "Danger accent"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Dark"
 msgstr "Dark"
 
@@ -693,11 +694,11 @@ msgstr "Dead even"
 msgid "Deep focus"
 msgstr "Deep focus"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete"
 msgstr "Delete"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete theme"
 msgstr "Delete theme"
 
@@ -756,7 +757,7 @@ msgstr "Download the Android development build"
 msgid "Downloads the Android development APK"
 msgstr "Downloads the Android development APK"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Duplicate"
 msgstr "Duplicate"
 
@@ -805,7 +806,7 @@ msgstr "English"
 msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Enter a theme name"
 msgstr "Enter a theme name"
 
@@ -1253,7 +1254,7 @@ msgstr "Larger digits for easier reading"
 msgid "Left-handed layout"
 msgstr "Left-handed layout"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Light"
 msgstr "Light"
 
@@ -1844,7 +1845,7 @@ msgstr "Replay progress"
 msgid "Report a bug"
 msgstr "Report a bug"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Reset"
 msgstr "Reset"
 
@@ -1941,7 +1942,7 @@ msgstr "Sashimi Swordfish"
 msgid "Sashimi X-Wing"
 msgstr "Sashimi X-Wing"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Save"
 msgstr "Save"
 
@@ -2375,7 +2376,7 @@ msgstr "Theme"
 msgid "Theme editor"
 msgstr "Theme editor"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Theme name"
 msgstr "Theme name"
 
@@ -2403,7 +2404,7 @@ msgstr "This puzzle is already complete"
 msgid "This reveals the marked cell's digit from the solution."
 msgstr "This reveals the marked cell's digit from the solution."
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "This theme will be removed permanently."
 msgstr "This theme will be removed permanently."
 

@@ -70,7 +70,7 @@ msgstr "Partier: {difficultyLabel}"
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "Siffrorna {digitList} måste stå i cellerna {cellList}: de cellerna kan bara vara {digitChoice}."
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "{draftThemeName} copy"
 msgstr "{draftThemeName} (kopia)"
 
@@ -90,7 +90,7 @@ msgstr "{durationText} långsammare"
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} ifyllda"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-contrast-warnings.component.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{foregroundLabel} på {backgroundLabel}: {contrastRatioText} — minst {minimumRatio}"
 
@@ -440,6 +440,7 @@ msgstr "Lugnt spel"
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/screens/components/shared-screen/shared-screen.tsx
 #: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
@@ -671,7 +672,7 @@ msgstr "Dagens utmaning"
 msgid "Danger accent"
 msgstr "Faroaccent"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Dark"
 msgstr "Mörk"
 
@@ -691,11 +692,11 @@ msgstr "Helt jämnt"
 msgid "Deep focus"
 msgstr "Djupt fokus"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete"
 msgstr "Ta bort"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete theme"
 msgstr "Ta bort tema"
 
@@ -754,7 +755,7 @@ msgstr "Ladda ned utvecklingsversionen för Android"
 msgid "Downloads the Android development APK"
 msgstr "Laddar ned APK-filen för Android-utvecklingsversionen"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Duplicate"
 msgstr "Duplicera"
 
@@ -803,7 +804,7 @@ msgstr "English"
 msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, one {Ange {value}, # kvar att placera} other {Ange {value}, # kvar att placera}}"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Enter a theme name"
 msgstr "Ange ett temanamn"
 
@@ -1251,7 +1252,7 @@ msgstr "Större siffror för enklare läsning"
 msgid "Left-handed layout"
 msgstr "Vänsterhänt layout"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Light"
 msgstr "Ljus"
 
@@ -1842,7 +1843,7 @@ msgstr "Reprisförlopp"
 msgid "Report a bug"
 msgstr "Rapportera ett fel"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Reset"
 msgstr "Återställ"
 
@@ -1939,7 +1940,7 @@ msgstr "Sashimi Swordfish"
 msgid "Sashimi X-Wing"
 msgstr "Sashimi X-Wing"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Save"
 msgstr "Spara"
 
@@ -2373,7 +2374,7 @@ msgstr "Tema"
 msgid "Theme editor"
 msgstr "Temaredigerare"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Theme name"
 msgstr "Temanamn"
 
@@ -2401,7 +2402,7 @@ msgstr "Det här pusslet är redan färdigt"
 msgid "This reveals the marked cell's digit from the solution."
 msgstr "Detta visar siffran i den markerade rutan från lösningen."
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "This theme will be removed permanently."
 msgstr "Det här temat tas bort permanent."
 

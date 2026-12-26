@@ -72,7 +72,7 @@ msgstr "Partidas: {difficultyLabel}"
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "Los dígitos {digitList} deben ir en las celdas {cellList}: esas celdas solo pueden ser {digitChoice}."
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "{draftThemeName} copy"
 msgstr "{draftThemeName} (copia)"
 
@@ -92,7 +92,7 @@ msgstr "{durationText} más lento"
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} completadas"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-contrast-warnings.component.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{foregroundLabel} sobre {backgroundLabel}: {contrastRatioText} — mínimo {minimumRatio}"
 
@@ -442,6 +442,7 @@ msgstr "Juego tranquilo"
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/screens/components/shared-screen/shared-screen.tsx
 #: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
@@ -673,7 +674,7 @@ msgstr "Reto diario"
 msgid "Danger accent"
 msgstr "Acento de peligro"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Dark"
 msgstr "Oscuro"
 
@@ -693,11 +694,11 @@ msgstr "Empate total"
 msgid "Deep focus"
 msgstr "Concentración intensa"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete"
 msgstr "Eliminar"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Delete theme"
 msgstr "Eliminar tema"
 
@@ -756,7 +757,7 @@ msgstr "Descargar la compilación de desarrollo para Android"
 msgid "Downloads the Android development APK"
 msgstr "Descarga el APK de desarrollo para Android"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "Duplicate"
 msgstr "Duplicar"
 
@@ -805,7 +806,7 @@ msgstr "English"
 msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, one {Escribir {value}, queda # por colocar} other {Escribir {value}, quedan # por colocar}}"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Enter a theme name"
 msgstr "Introduce un nombre de tema"
 
@@ -1253,7 +1254,7 @@ msgstr "Dígitos más grandes para leer mejor"
 msgid "Left-handed layout"
 msgstr "Diseño para zurdos"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 msgid "Light"
 msgstr "Claro"
 
@@ -1844,7 +1845,7 @@ msgstr "Progreso de la repetición"
 msgid "Report a bug"
 msgstr "Informar de un error"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Reset"
 msgstr "Restablecer"
 
@@ -1941,7 +1942,7 @@ msgstr "Sashimi Swordfish"
 msgid "Sashimi X-Wing"
 msgstr "Sashimi X-Wing"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-footer.component.tsx
 msgid "Save"
 msgstr "Guardar"
 
@@ -2375,7 +2376,7 @@ msgstr "Tema"
 msgid "Theme editor"
 msgstr "Editor de tema"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Theme name"
 msgstr "Nombre del tema"
 
@@ -2403,7 +2404,7 @@ msgstr "Este sudoku ya está completo"
 msgid "This reveals the marked cell's digit from the solution."
 msgstr "Esto revela el número de la casilla marcada según la solución."
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/component/theme-editor-actions.component.tsx
 msgid "This theme will be removed permanently."
 msgstr "Este tema se eliminará de forma permanente."
 
