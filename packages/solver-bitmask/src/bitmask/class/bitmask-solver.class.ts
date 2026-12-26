@@ -47,9 +47,9 @@ export class BitmaskSolver implements SolverInterface {
         this.solutionFound = false;
 
         for (let cell = 0; cell < GRID_CELL_COUNT; cell += 1) {
-            const isGiven = grid[cell] !== GRID_BLANK_VALUE;
+            const value = grid[cell] ?? GRID_BLANK_VALUE;
 
-            if (isGiven && !this.placeGiven(cell, grid[cell])) {
+            if (value !== GRID_BLANK_VALUE && !this.gridState.place(cell, bitForDigit(value))) {
                 return false;
             }
         }
@@ -57,23 +57,12 @@ export class BitmaskSolver implements SolverInterface {
         return true;
     }
 
-    private placeGiven(cell: number, value: number): boolean {
-        const bit = bitForDigit(value);
-        const canPlaceGiven = (this.gridState.candidatesFor(cell) & bit) !== NO_CANDIDATES;
-
-        if (canPlaceGiven) {
-            this.gridState.place(cell, bit);
-        }
-
-        return canPlaceGiven;
-    }
-
     private pickMostConstrainedCell(): number {
         let bestCell = NO_BLANK_CELL;
         let bestCandidateCount = GRID_SIZE + 1;
 
         for (let cell = 0; cell < GRID_CELL_COUNT; cell += 1) {
-            if (this.gridState.valueAt(cell) === GRID_BLANK_VALUE) {
+            if (this.gridState.isBlank(cell)) {
                 const candidateCount = countMaskBits(this.gridState.candidatesFor(cell));
 
                 if (candidateCount < bestCandidateCount) {

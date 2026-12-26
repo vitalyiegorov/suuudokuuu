@@ -37,7 +37,9 @@ const packPuzzleForTest = (puzzle: string): Uint8Array => {
 
     for (let cell = 0; cell < puzzle.length; cell += 1) {
         if (puzzle[cell] !== '0') {
-            record[Math.floor(cell / BITS_PER_BYTE)] |= 1 << (cell % BITS_PER_BYTE);
+            const maskByteIndex = Math.floor(cell / BITS_PER_BYTE);
+
+            record[maskByteIndex] = (record[maskByteIndex] ?? 0) | (1 << (cell % BITS_PER_BYTE));
             givenCells.push(cell);
         }
     }
@@ -46,7 +48,8 @@ const packPuzzleForTest = (puzzle: string): Uint8Array => {
         const value = Number(puzzle[cell]);
         const byteIndex = POSITION_MASK_BYTE_COUNT + Math.floor(givenIndex / 2);
 
-        record[byteIndex] |= givenIndex % 2 === 0 ? value & NIBBLE_MASK : (value & NIBBLE_MASK) << NIBBLE_BIT_WIDTH;
+        record[byteIndex] =
+            (record[byteIndex] ?? 0) | (givenIndex % 2 === 0 ? value & NIBBLE_MASK : (value & NIBBLE_MASK) << NIBBLE_BIT_WIDTH);
     });
 
     return record;

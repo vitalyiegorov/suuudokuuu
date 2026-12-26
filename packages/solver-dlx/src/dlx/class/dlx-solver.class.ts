@@ -64,19 +64,23 @@ export class DLXSolver implements SolverInterface {
     }
 
     private buildRow(columns: DLXColumnNode[], cell: number, digit: number): void {
-        const rowNodes: DLXNode[] = [];
-        const rowConstraint = GRID_CELL_COUNT + ROW_BY_CELL[cell] * GRID_SIZE + digit - 1;
-        const columnConstraint = 2 * GRID_CELL_COUNT + COLUMN_BY_CELL[cell] * GRID_SIZE + digit - 1;
-        const boxConstraint = 3 * GRID_CELL_COUNT + BOX_BY_CELL[cell] * GRID_SIZE + digit - 1;
+        const rowConstraint = GRID_CELL_COUNT + (ROW_BY_CELL[cell] ?? 0) * GRID_SIZE + digit - 1;
+        const columnConstraint = 2 * GRID_CELL_COUNT + (COLUMN_BY_CELL[cell] ?? 0) * GRID_SIZE + digit - 1;
+        const boxConstraint = 3 * GRID_CELL_COUNT + (BOX_BY_CELL[cell] ?? 0) * GRID_SIZE + digit - 1;
 
-        for (const columnIndex of [cell, rowConstraint, columnConstraint, boxConstraint]) {
-            rowNodes.push(this.appendNode(columns[columnIndex], cell * GRID_SIZE + digit - 1));
-        }
+        const rowNodes = [cell, rowConstraint, columnConstraint, boxConstraint]
+            .map(columnIndex => columns[columnIndex])
+            .filter(isDefined)
+            .map(column => this.appendNode(column, cell * GRID_SIZE + digit - 1));
 
-        for (let nodeIndex = 0; nodeIndex < rowNodes.length; nodeIndex += 1) {
-            rowNodes[nodeIndex].right = rowNodes[(nodeIndex + 1) % rowNodes.length];
-            rowNodes[nodeIndex].left = rowNodes[(nodeIndex + rowNodes.length - 1) % rowNodes.length];
-        }
+        rowNodes.reduce((previousNode, node) => {
+            node.left = previousNode;
+            node.right = previousNode.right;
+            previousNode.right.left = node;
+            previousNode.right = node;
+
+            return node;
+        });
     }
 
     private appendNode(column: DLXColumnNode, rowIndex: number): DLXNode {

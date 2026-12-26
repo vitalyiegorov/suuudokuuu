@@ -6,10 +6,10 @@ import { ALL_UNIT_CELLS } from '../../src/bitmask/constant/all-unit-cells.consta
 
 describe('unit-cells constant', () => {
     it('lists all 27 row, column, and box units in that order', () => {
-        expect(ALL_UNIT_CELLS).toHaveLength(GRID_SIZE * 3);
+        expect(ALL_UNIT_CELLS).toHaveLength(GRID_SIZE * GRID_SIZE * 3);
 
-        for (let unit = 0; unit < ALL_UNIT_CELLS.length; unit += 1) {
-            const cells = ALL_UNIT_CELLS[unit];
+        for (let unit = 0; unit < GRID_SIZE * 3; unit += 1) {
+            const cells = ALL_UNIT_CELLS.slice(unit * GRID_SIZE, (unit + 1) * GRID_SIZE);
             const unitIndex = unit % GRID_SIZE;
             const unitType = Math.floor(unit / GRID_SIZE);
 

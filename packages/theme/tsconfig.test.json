@@ -1,6 +1,7 @@
 {
     "extends": "../../tsconfig.json",
     "compilerOptions": {
+        "noUncheckedIndexedAccess": true,
         "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.test.json",
         "types": ["node", "bun"]
     },

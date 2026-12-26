@@ -1,19 +1,9 @@
-import { BOX_BY_CELL, COLUMN_BY_CELL, GRID_BOX_SIZE, GRID_CELL_COUNT, GRID_SIZE, ROW_BY_CELL } from '@suuudokuuu/solver-core';
+import { BOX_BY_CELL, COLUMN_BY_CELL, GRID_CELL_COUNT, GRID_SIZE, ROW_BY_CELL } from '@suuudokuuu/solver-core';
 
-const createAllUnitCells = (): Uint8Array[] => {
-    const units = Array.from({ length: GRID_SIZE * 3 }, () => new Uint8Array(GRID_SIZE));
+const ALL_CELLS = Array.from({ length: GRID_CELL_COUNT }, (_, cell) => cell);
 
-    for (let cell = 0; cell < GRID_CELL_COUNT; cell += 1) {
-        const row = ROW_BY_CELL[cell];
-        const column = COLUMN_BY_CELL[cell];
-        const box = BOX_BY_CELL[cell];
-
-        units[row][column] = cell;
-        units[GRID_SIZE + column][row] = cell;
-        units[GRID_SIZE * 2 + box][(row % GRID_BOX_SIZE) * GRID_BOX_SIZE + (column % GRID_BOX_SIZE)] = cell;
-    }
-
-    return units;
-};
-
-export const ALL_UNIT_CELLS = createAllUnitCells();
+export const ALL_UNIT_CELLS = Uint8Array.from(
+    [ROW_BY_CELL, COLUMN_BY_CELL, BOX_BY_CELL].flatMap(unitByCell =>
+        Array.from({ length: GRID_SIZE }, (_, unit) => ALL_CELLS.filter(cell => unitByCell[cell] === unit)).flat()
+    )
+);
