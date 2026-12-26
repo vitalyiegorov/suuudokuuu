@@ -212,7 +212,7 @@ const HomePage = () => <FaqPage entries={FAQ_ENTRIES} heading="Suuudokuuu FAQ" /
 
 For JSON-LD the component turns each node into a plain string with `extractNodeText`; for visible output it renders the node directly, so the schema and the visible copy share one source of truth.
 
-In a page that calls `activateLocale`, keep the list inside the component. Module-level code runs before a locale is active, so localized paths would be English. No component reads or filters its `children`.
+A list whose entries use `buildLocalizedPagePath`, `t`, `<Trans>`, a prop or a local value goes inside the component. Module-level code runs before a locale is active, so a localized path would be the English one; lint rejects it. No component reads or filters its `children`.
 
 ### 7. JSON-LD goes through `<JsonLd />`
 
@@ -330,7 +330,7 @@ Clue counts come from `DIFFICULTY_BANDS` in `@suuudokuuu/puzzle-forge` via `getD
 
 `solvePuzzleLogically` is a thin adapter over `TechniqueManager.solveLogically()` from `@suuudokuuu/techniques`, which threads one `CandidateContext` through the whole solve. The shared driver reports `solved`, `stuck` or `contradiction` and stops; the landing wraps it so it can enumerate every technique a board uses: it applies the placements the shared driver found, and when the outcome is not `solved` it fills one cell from the solution and runs the shared driver again from there. Anything that needed such a fill is reported as past the technique ladder. Guides must never present that outcome as proof a puzzle needs guessing — it means the required technique is not implemented yet.
 
-Prose on these pages reads its numbers from `getTierTechniqueReport(difficulty)` rather than repeating literals, so copy cannot drift from the tables. `formatSeRatingRange(report)` returns a report’s measured SE spread as plain text; call it directly in JSX so FAQ JSON-LD can extract its numbers. `TierBandRequirement` renders the band contract the forge enforces; use them instead of writing a rating or a band into copy by hand. `HowTo` renders the visible step list. Pass `withSchema` to publish HowTo JSON-LD from the same `HowToStep` children.
+Prose on these pages reads its numbers from `getTierTechniqueReport(difficulty)` rather than repeating literals, so copy cannot drift from the tables. `formatSeRatingRange(report)` returns a report’s measured SE spread as plain text; call it directly in JSX so FAQ JSON-LD can extract its numbers. `TierBandRequirement` renders the band contract the forge enforces; use them instead of writing a rating or a band into copy by hand. `HowTo` renders the visible step list. Pass `withSchema` to publish HowTo JSON-LD from the same `steps`.
 
 ## Knip
 

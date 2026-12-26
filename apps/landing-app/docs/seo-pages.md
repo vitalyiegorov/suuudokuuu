@@ -104,7 +104,7 @@ Values that must not drift from generated output are the exception that proves t
 
 ### 2.5 Typed entries: one source for the schema and the visible copy
 
-Multi-entry authored content (FAQ entries, how-to steps, feature bullets, breadcrumb items) is a typed list the parent component reads. The list is a `const` in the route file, above the page component. In a page that calls `activateLocale`, or when an entry needs `t` or a prop, it is a `const` inside the component: code at module level runs before a locale is active, so `buildLocalizedPagePath` would return the English path there.
+Multi-entry authored content (FAQ entries, how-to steps, feature bullets, breadcrumb items) is a typed list the parent component reads. The list is a `const` in the route file, above the page component. A list whose entries use `buildLocalizedPagePath`, `t`, `<Trans>`, a prop or a local value goes inside the component: code at module level runs before a locale is active, so a localized path would be the English one there. Lint rejects `buildLocalizedPagePath` and `getActiveLocale` outside a function.
 
 ```tsx
 const FAQ_ENTRIES = [
@@ -206,7 +206,7 @@ Check this table before writing a new component. Most concerns already have one.
 | Absolute URL for a path                  | `buildLocaleUrl(locale, path)`                                                  | the only way to build a site URL; never concatenate `SITE_ORIGIN` by hand                                      |
 | Any JSON-LD payload                      | `JsonLd data=`                                                                  | escapes angle brackets; every schema primitive renders through it                                              |
 | FAQ, schema and visible together         | `FaqPage heading= entries=`                                                     | emits `FAQPage` JSON-LD and an `<h2>` plus a `<details>` accordion from one list                               |
-| Visible how-to steps                     | `HowTo name= steps=`                                                            | renders an ordered list only; no HowTo JSON-LD                                                                 |
+| Visible how-to steps                     | `HowTo name= steps=`                                                            | renders an ordered list; `withSchema` adds the HowTo JSON-LD                                                   |
 | Breadcrumbs, schema and visible together | `Breadcrumbs items=`                                                            | omit `path` on the last item; it renders as the current page                                                   |
 | Breadcrumbs, schema only                 | `BreadcrumbListSchema items=`                                                   | used internally by `Breadcrumbs`                                                                               |
 | Page header                              | `PageHeader metadata= breadcrumbs=`                                             | breadcrumbs, the `<h1>` and the visible updated date; no Article schema                                        |
@@ -287,7 +287,7 @@ Treat a rejected submission as a configuration question, not a retry loop: reche
 3. Register the sidecar in `src/seo/registries/page-metadata.registry.ts`, placed in the reading order of the site, not alphabetically.
 4. Open with `PageHeader metadata= breadcrumbs=` — it renders the trail, the `<h1>` and the visible updated date — then a definition-first opening paragraph that answers the query in the first sentence. The home route alone renders a plain `<h1>` through `resolvePageHeadline`.
 5. Write the body copy inline. Reach for the concern → primitive table before writing any new component.
-6. Add the extra schema the page earns: `ArticleSchema` explicitly on article routes, `SoftwareApplicationSchema` for product surfaces and `FaqPage` for questions. Use `HowTo` for visible procedures without HowTo JSON-LD. Feed each one an entry list or sidecar fields — never a duplicated string.
+6. Add the extra schema the page earns: `ArticleSchema` explicitly on article routes, `SoftwareApplicationSchema` for product surfaces and `FaqPage` for questions. Use `HowTo` for visible procedures, and `withSchema` only where the page should publish HowTo JSON-LD. Feed each one an entry list or sidecar fields — never a duplicated string.
 7. Link outward through neighbouring sidecars, and add the inbound link from at least one hub page so the new URL is reachable.
 8. Add prev / next navigation if the page belongs to a chain.
 9. Run `bun run --cwd apps/landing-app ts` and `bun run --cwd apps/landing-app lint`, then the root validation sequence: `bun run format && bun run ts && bun run lint && bun run deadcode && bun run cpd`.

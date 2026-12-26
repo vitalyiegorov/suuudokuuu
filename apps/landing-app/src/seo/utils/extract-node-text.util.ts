@@ -21,8 +21,6 @@ const extractTransText = ({ id, values }: Pick<TransProps, 'id' | 'values'>): st
     return i18n._(id, values).replaceAll(TransPlaceholderTagPattern, '');
 };
 
-const normalizeWhitespace = (text: string): string => text.replaceAll(WhitespacePattern, ' ').trim();
-
 const collectText = (node: ReactNode): string => {
     if (isString(node) || isNumber(node)) {
         return String(node);
@@ -36,7 +34,7 @@ const collectText = (node: ReactNode): string => {
         return extractTransText(node.props);
     }
 
-    return isValidElement<{ children?: ReactNode }>(node) ? normalizeWhitespace(collectText(node.props.children)) : '';
+    return isValidElement<{ children?: ReactNode }>(node) ? collectText(node.props.children) : '';
 };
 
-export const extractNodeText = (node: ReactNode): string => normalizeWhitespace(collectText(node));
+export const extractNodeText = (node: ReactNode): string => collectText(node).replaceAll(WhitespacePattern, ' ').trim();
