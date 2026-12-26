@@ -7,7 +7,7 @@ import * as Option from 'effect/Option';
 import * as SqlClient from 'effect/sql/SqlClient';
 
 import { CurrentRunService } from '../../current-run/service/current-run.service';
-import { isHintFreeRun } from '../../current-run/utils/is-hint-free-run.util';
+import { isHintFreeRun } from '../../current-run/util/is-hint-free-run.util';
 import { DifficultyStatsService } from '../../difficulty-stats/service/difficulty-stats.service';
 import { StoreReviewRepository } from '../repository/store-review.repository';
 

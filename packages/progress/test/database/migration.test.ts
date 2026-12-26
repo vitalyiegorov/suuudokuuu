@@ -1,6 +1,6 @@
 import { describe, it } from '@effect/vitest';
 import { DifficultyEnum } from '@suuudokuuu/generator';
-import { makeTestSqlClientLayer } from '@suuudokuuu/test-kit/client';
+import { makeTestSqlClientLayer } from '@suuudokuuu/test-kit';
 import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
@@ -13,18 +13,18 @@ import { initialCurrentRun } from '../../src/current-run/constant/initial-curren
 import { RunPhaseEnum } from '../../src/current-run/enum/run-phase.enum';
 import { CurrentRunRepository } from '../../src/current-run/repository/current-run.repository';
 import { CurrentRunSchema } from '../../src/current-run/schema/current-run.schema';
-import { initialMigration } from '../../src/migration/0001-initial.migration';
-import { completedGameDailyDayNumberMigration } from '../../src/migration/0002-completed-game-daily-day-number.migration';
-import { storeReviewMigration } from '../../src/migration/0003-store-review.migration';
-import { currentRunEliminatedCandidatesMigration } from '../../src/migration/0004-current-run-eliminated-candidates.migration';
-import { techniqueCampaignMigration } from '../../src/migration/0005-technique-campaign.migration';
-import { hintsOnHardDifficultiesDefaultMigration } from '../../src/migration/0006-hints-on-hard-difficulties-default.migration';
-import { dropTechniqueCampaignMigration } from '../../src/migration/0007-drop-technique-campaign.migration';
-import { currentRunWallClockMigration } from '../../src/migration/0008-current-run-wall-clock.migration';
-import { runDatabaseMigrations } from '../../src/migration/run-database-migrations.util';
+import { initialMigration } from '../../src/database/migration/0001-initial.migration';
+import { completedGameDailyDayNumberMigration } from '../../src/database/migration/0002-completed-game-daily-day-number.migration';
+import { storeReviewMigration } from '../../src/database/migration/0003-store-review.migration';
+import { currentRunEliminatedCandidatesMigration } from '../../src/database/migration/0004-current-run-eliminated-candidates.migration';
+import { techniqueCampaignMigration } from '../../src/database/migration/0005-technique-campaign.migration';
+import { hintsOnHardDifficultiesDefaultMigration } from '../../src/database/migration/0006-hints-on-hard-difficulties-default.migration';
+import { dropTechniqueCampaignMigration } from '../../src/database/migration/0007-drop-technique-campaign.migration';
+import { currentRunWallClockMigration } from '../../src/database/migration/0008-current-run-wall-clock.migration';
+import { runDatabaseMigrations } from '../../src/database/util/run-database-migrations.util';
 import { SettingsSchema } from '../../src/settings/schema/settings.schema';
-import { initialSettings } from '../progress-fixtures';
-import { ProgressTestLayer } from '../progress-test.layer';
+import { initialSettings } from '../@generic/constant/initial-settings.constant';
+import { ProgressTestLayer } from '../@generic/layer/progress-test.layer';
 
 const gameFinishedBeforeUpgrade = {
     difficulty: DifficultyEnum.Easy,

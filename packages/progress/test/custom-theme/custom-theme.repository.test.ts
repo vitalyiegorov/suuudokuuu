@@ -7,7 +7,7 @@ import * as SqlClient from 'effect/sql/SqlClient';
 
 import { ThemeEnum } from '../../src/custom-theme/enum/theme.enum';
 import { CustomThemeRepository } from '../../src/custom-theme/repository/custom-theme.repository';
-import { themeColors } from '../progress-fixtures';
+import { themeColors } from '../@generic/constant/theme-colors.constant';
 
 import type { CustomThemeType } from '../../src/custom-theme/type/custom-theme.type';
 

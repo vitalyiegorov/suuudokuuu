@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 
 import { DifficultyEnum, emptyScoredCells } from '@suuudokuuu/generator';
 
-import { SudokuScoring } from '../../src/scoring/class/sudoku-scoring';
+import { SudokuScoring } from '../../src/scoring/class/sudoku-scoring.class';
 import { defaultScoringConfig } from '../../src/scoring/constant/default-scoring-config.constant';
 
 import type { ScoringConfigInterface } from '../../src/scoring/interface/scoring-config.interface';

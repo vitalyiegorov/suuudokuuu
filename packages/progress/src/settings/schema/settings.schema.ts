@@ -1,7 +1,8 @@
 import * as Schema from 'effect/Schema';
 
 import { DifficultySchema } from '../../@generic/schema/difficulty.schema';
-import { CustomThemeIdSchema, PresetThemeIdSchema } from '../../custom-theme/schema/theme-id.schema';
+import { CustomThemeIdSchema } from '../../custom-theme/schema/custom-theme-id.schema';
+import { PresetThemeIdSchema } from '../../custom-theme/schema/preset-theme-id.schema';
 import { CellMargin } from '../constant/cell-margin.constant';
 import { FontSizes } from '../constant/font-sizes.constant';
 import { Languages } from '../constant/languages.constant';

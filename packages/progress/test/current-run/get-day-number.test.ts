@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { getDayNumber } from '../../src/@generic/utils/get-day-number.util';
+import { getDayNumber } from '../../src/current-run/util/get-day-number.util';
 
 const TestYear = 2026;
 const TestMonth = 5;

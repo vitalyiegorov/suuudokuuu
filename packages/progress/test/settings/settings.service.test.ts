@@ -5,9 +5,9 @@ import * as Statement from 'effect/sql/Statement';
 
 import { ReactivityKeyEnum } from '../../src/@generic/enum/reactivity-key.enum';
 import { SettingsService } from '../../src/settings/service/settings.service';
-import { initialSettings } from '../progress-fixtures';
-import { ProgressTestLayer } from '../progress-test.layer';
-import { trackInvalidations } from '../track-invalidations.util';
+import { initialSettings } from '../@generic/constant/initial-settings.constant';
+import { ProgressTestLayer } from '../@generic/layer/progress-test.layer';
+import { trackInvalidations } from '../@generic/util/track-invalidations.util';
 
 const settings = { ...initialSettings, theme: 'custom-abc' as const, language: 'uk' as const };
 

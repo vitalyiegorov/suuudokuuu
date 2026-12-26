@@ -7,8 +7,8 @@ import * as SqlClient from 'effect/sql/SqlClient';
 import * as SqlSchema from 'effect/sql/SqlSchema';
 
 import { ReactivityKeyEnum } from '../../@generic/enum/reactivity-key.enum';
+import { CustomThemeIdSchema } from '../schema/custom-theme-id.schema';
 import { CustomThemeSchema } from '../schema/custom-theme.schema';
-import { CustomThemeIdSchema } from '../schema/theme-id.schema';
 
 import type { CustomThemeType } from '../type/custom-theme.type';
 

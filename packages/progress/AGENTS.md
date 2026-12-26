@@ -1,5 +1,16 @@
 # Progress
 
+## Structure
+
+- `src/progress` is the root module: `ProgressLayer` merges the layer of every service. No other module in `src` may import it.
+- Each stored table has one module that owns its schema, repository and service: `settings`, `custom-theme`, `completed-game`, `difficulty-stats`, `player-stats`, `current-run` and `store-review`. Only a module's own service reads and writes its table. Other modules and the app call that service, and `src/index.ts` never exports a repository.
+- `src/backup` has no table. `BackupService` reads and merges through the services of the modules it exports.
+- `src/scoring` is the pure score calculation, `src/database` the migrations and the column name transforms.
+- `src/@generic` holds only the reactivity keys and the difficulty schema.
+- A new migration is `src/database/migration/<number>-<name>.migration.ts`. The nine shipped ones keep the export names they were released with, so the lint rule for export names skips exactly those files.
+
+## Storage Contracts
+
 Persisted settings literals in `src/settings/schema/settings.schema.ts` are a storage compatibility contract. Removing a font size, language, motion preference, cell margin, theme, or difficulty value requires a new SQL migration that rewrites existing rows before the narrowed schema decodes them. Additions preserve existing values.
 
 The backup file written by `BackupService` is a storage compatibility contract too. It carries completed games, difficulty stats, player stats and custom themes in their decoded shapes under `version: 1`; settings, the current run and store review claims are device-local and never exported. Import merges in one transaction and must stay idempotent: games are unioned by difficulty, completion time and encoded state, stat counters and records take the larger or better value (stats are aggregates of games that are trimmed, so they cannot be summed or recomputed without double counting), day numbers are unioned, and a custom theme is replaced only by a copy with a newer `updatedAt`. Narrowing an exported schema requires a new version that still decodes the older ones.

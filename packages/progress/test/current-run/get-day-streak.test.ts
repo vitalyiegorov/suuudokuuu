@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { getDayStreak } from '../../src/@generic/utils/get-day-streak.util';
+import { getDayStreak } from '../../src/current-run/util/get-day-streak.util';
 
 const TodayDayNumber = 20688;
 

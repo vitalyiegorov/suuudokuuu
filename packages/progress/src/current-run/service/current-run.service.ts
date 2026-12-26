@@ -12,23 +12,24 @@ import { isNotUndefined, isUndefined } from 'effect/Predicate';
 import * as SqlClient from 'effect/sql/SqlClient';
 import * as Struct from 'effect/Struct';
 
-import { getDayNumber } from '../../@generic/utils/get-day-number.util';
-import { getDayStreak } from '../../@generic/utils/get-day-streak.util';
 import { CompletedGameService } from '../../completed-game/service/completed-game.service';
 import { DifficultyStatsService } from '../../difficulty-stats/service/difficulty-stats.service';
 import { PlayerStatsService } from '../../player-stats/service/player-stats.service';
-import { SudokuScoring } from '../../scoring/class/sudoku-scoring';
+import { SudokuScoring } from '../../scoring/class/sudoku-scoring.class';
 import { defaultScoringConfig } from '../../scoring/constant/default-scoring-config.constant';
 import { initialCurrentRun } from '../constant/initial-current-run.constant';
 import { RunPhaseEnum } from '../enum/run-phase.enum';
 import { CurrentRunRepository } from '../repository/current-run.repository';
-import { gameStateToString } from '../utils/game-state-to-string.util';
-import { isHintFreeRun } from '../utils/is-hint-free-run.util';
+import { gameStateToString } from '../util/game-state-to-string.util';
+import { getDayNumber } from '../util/get-day-number.util';
+import { getDayStreak } from '../util/get-day-streak.util';
+import { isHintFreeRun } from '../util/is-hint-free-run.util';
 
 import type { DifficultyStatsType } from '../../difficulty-stats/type/difficulty-stats.type';
 import type { PlayerStatsType } from '../../player-stats/type/player-stats.type';
+import type { CellTimelineEventType } from '../type/cell-timeline-event.type';
 import type { CurrentRunType } from '../type/current-run.type';
-import type { CellTimelineEventType, TimelineEventType } from '../type/timeline-event.type';
+import type { TimelineEventType } from '../type/timeline-event.type';
 import type { CellInterface, ScoredCellsInterface } from '@suuudokuuu/generator';
 
 type TechniqueUsageCountsType = PlayerStatsType['techniqueUsageCounts'];

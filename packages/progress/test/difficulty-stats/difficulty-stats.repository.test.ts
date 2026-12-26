@@ -1,6 +1,5 @@
 import { describe, it } from '@effect/vitest';
 import { DifficultyEnum } from '@suuudokuuu/generator';
-import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import { makeTestSqlLayer } from '@suuudokuuu/test-kit';
 import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
@@ -8,12 +7,7 @@ import * as Layer from 'effect/Layer';
 import * as SqlClient from 'effect/sql/SqlClient';
 
 import { DifficultyStatsRepository } from '../../src/difficulty-stats/repository/difficulty-stats.repository';
-import { PlayerStatsRepository } from '../../src/player-stats/repository/player-stats.repository';
 
-import type { PlayerStatsType } from '../../src/player-stats/type/player-stats.type';
-
-const firstDay = 20_400;
-const secondDay = 20_401;
 const hardStats = {
     difficulty: DifficultyEnum.Hard,
     gamesCompleted: 12,
@@ -29,18 +23,10 @@ const hardStats = {
     challengesWon: 1,
     challengesLost: 1
 };
-const playerStats: PlayerStatsType = {
-    techniqueUsageCounts: { [SolutionTechniqueEnum.NakedSingle]: 14, [SolutionTechniqueEnum.XWing]: 2 },
-    dailyBestStreak: 6,
-    playedDayNumbers: [firstDay, secondDay],
-    dailyCompletedDayNumbers: [secondDay]
-};
 
-const RepositoryTestLayer = Layer.mergeAll(DifficultyStatsRepository.layer, PlayerStatsRepository.layer).pipe(
-    Layer.provideMerge(makeTestSqlLayer())
-);
+const RepositoryTestLayer = DifficultyStatsRepository.layer.pipe(Layer.provideMerge(makeTestSqlLayer()));
 
-describe('stats repositories', () => {
+describe('DifficultyStatsRepository', () => {
     it.effect('restores empty stats when a difficulty row is missing', () =>
         Effect.gen(function* () {
             const difficultyStatsRepository = yield* DifficultyStatsRepository;
@@ -66,23 +52,6 @@ describe('stats repositories', () => {
             assert.strictEqual((yield* difficultyStatsRepository.findAll).length, Object.values(DifficultyEnum).length);
             assert.deepStrictEqual(yield* difficultyStatsRepository.findByDifficulty(DifficultyEnum.Hard), hardStats);
             assert.strictEqual((yield* difficultyStatsRepository.findByDifficulty(DifficultyEnum.Easy)).gamesCompleted, 0);
-        }).pipe(Effect.provide(RepositoryTestLayer))
-    );
-
-    it.effect('start player stats empty and round-trip them', () =>
-        Effect.gen(function* () {
-            const playerStatsRepository = yield* PlayerStatsRepository;
-
-            assert.deepStrictEqual(yield* playerStatsRepository.get, {
-                techniqueUsageCounts: {},
-                dailyBestStreak: 0,
-                playedDayNumbers: [],
-                dailyCompletedDayNumbers: []
-            });
-
-            yield* playerStatsRepository.save(playerStats);
-
-            assert.deepStrictEqual(yield* playerStatsRepository.get, playerStats);
         }).pipe(Effect.provide(RepositoryTestLayer))
     );
 });

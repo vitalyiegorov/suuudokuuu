@@ -1,6 +1,6 @@
 import { makeTestSqlLayer } from '@suuudokuuu/test-kit';
 import * as Layer from 'effect/Layer';
 
-import { ProgressLayer } from '../src/@generic/layer/progress.layer';
+import { ProgressLayer } from '../../../src/progress/layer/progress.layer';
 
 export const ProgressTestLayer = ProgressLayer.pipe(Layer.provideMerge(makeTestSqlLayer()));

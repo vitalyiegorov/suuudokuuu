@@ -11,7 +11,7 @@ import * as Option from 'effect/Option';
 import { ReactivityKeyEnum } from '../../src/@generic/enum/reactivity-key.enum';
 import { RunPhaseEnum } from '../../src/current-run/enum/run-phase.enum';
 import { CurrentRunRepository } from '../../src/current-run/repository/current-run.repository';
-import { trackInvalidations } from '../track-invalidations.util';
+import { trackInvalidations } from '../@generic/util/track-invalidations.util';
 
 import type { CurrentRunType } from '../../src/current-run/type/current-run.type';
 

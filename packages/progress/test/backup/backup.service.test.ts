@@ -11,8 +11,8 @@ import { ThemeEnum } from '../../src/custom-theme/enum/theme.enum';
 import { CustomThemeService } from '../../src/custom-theme/service/custom-theme.service';
 import { DifficultyStatsService } from '../../src/difficulty-stats/service/difficulty-stats.service';
 import { PlayerStatsService } from '../../src/player-stats/service/player-stats.service';
-import { themeColors } from '../progress-fixtures';
-import { ProgressTestLayer } from '../progress-test.layer';
+import { themeColors } from '../@generic/constant/theme-colors.constant';
+import { ProgressTestLayer } from '../@generic/layer/progress-test.layer';
 
 import type { CompletedGameType } from '../../src/completed-game/type/completed-game.type';
 import type { CustomThemeType } from '../../src/custom-theme/type/custom-theme.type';

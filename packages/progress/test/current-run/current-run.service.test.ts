@@ -8,16 +8,16 @@ import * as Exit from 'effect/Exit';
 import * as Option from 'effect/Option';
 import * as TestClock from 'effect/testing/TestClock';
 
-import { getDayNumber } from '../../src/@generic/utils/get-day-number.util';
 import { CompletedGameService } from '../../src/completed-game/service/completed-game.service';
 import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant';
 import { RunPhaseEnum } from '../../src/current-run/enum/run-phase.enum';
 import { CurrentRunService } from '../../src/current-run/service/current-run.service';
+import { getDayNumber } from '../../src/current-run/util/get-day-number.util';
 import { DifficultyStatsService } from '../../src/difficulty-stats/service/difficulty-stats.service';
 import { PlayerStatsService } from '../../src/player-stats/service/player-stats.service';
-import { SudokuScoring } from '../../src/scoring/class/sudoku-scoring';
+import { SudokuScoring } from '../../src/scoring/class/sudoku-scoring.class';
 import { defaultScoringConfig } from '../../src/scoring/constant/default-scoring-config.constant';
-import { ProgressTestLayer } from '../progress-test.layer';
+import { ProgressTestLayer } from '../@generic/layer/progress-test.layer';
 
 import type { CurrentRunType } from '../../src/current-run/type/current-run.type';
 

@@ -8,7 +8,7 @@ import * as Struct from 'effect/Struct';
 
 import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant';
 import { CurrentRunService } from '../../src/current-run/service/current-run.service';
-import { ProgressTestLayer } from '../progress-test.layer';
+import { ProgressTestLayer } from '../@generic/layer/progress-test.layer';
 
 const board = '000070940070090005300005070087400100463080000000007080800700000700000028050268000';
 

@@ -82,14 +82,15 @@
                 "packages/solver-core",
                 "packages/solver-dlx",
                 "packages/techniques",
-                "packages/ui",
-                "tests/test-kit"
+                "packages/test-kit",
+                "packages/ui"
             ],
             "rootModules": {
                 "packages/encoder": "game-state",
                 "packages/field-core": "field-engine",
                 "packages/field-dom": "game",
                 "packages/grid-vision": "grid-recognition",
+                "packages/progress": "progress",
                 "packages/techniques": "technique-manager"
             },
             "packageDirections": {
@@ -190,7 +191,7 @@
                 "packages/mcp/scripts",
                 "packages/techniques/scripts",
                 "tests/app-tests/scripts",
-                "tests/test-kit/scripts",
+                "packages/test-kit/scripts",
                 "tests/web-tests/specs"
             ],
             "entryFiles": ["packages/app/index.ts", "packages/solver-core/src/conformance/index.ts", "tests/web-tests/global-setup.ts"],
@@ -1494,7 +1495,11 @@
             }
         },
         {
-            "files": ["packages/encoder/test/**/*.test.ts", "packages/solver-core/src/solver/util/create-seeded-random.util.ts"],
+            "files": [
+                "packages/encoder/test/**/*.test.ts",
+                "packages/progress/test/current-run/game-state-to-string.test.ts",
+                "packages/solver-core/src/solver/util/create-seeded-random.util.ts"
+            ],
             "rules": {
                 "no-magic-numbers": "off"
             }
@@ -1507,15 +1512,13 @@
             }
         },
         {
-            "files": [
-                "packages/app/**",
-                "packages/landing/**",
-                "packages/mcp/**",
-                "packages/progress/**",
-                "packages/ui/**",
-                "tests/test-kit/**",
-                "tests/web-tests/src/**"
-            ],
+            "files": ["packages/progress/src/database/migration/000[1-9]-*.migration.ts"],
+            "rules": {
+                "architecture/export-matches-file-name": "off"
+            }
+        },
+        {
+            "files": ["packages/app/**", "packages/landing/**", "packages/mcp/**", "packages/ui/**", "tests/web-tests/src/**"],
             "rules": {
                 "architecture/export-matches-file-name": "off",
                 "architecture/file-layout": "off",
@@ -1525,16 +1528,7 @@
             }
         },
         {
-            "files": [
-                "packages/app/src/@generic/**",
-                "packages/progress/src/@generic/layer/progress.layer.ts",
-                "packages/progress/src/backup/service/backup.service.ts",
-                "packages/progress/src/current-run/service/current-run.service.ts",
-                "packages/progress/src/store-review/service/store-review.service.ts",
-                "tests/test-kit/src/layer/make-test-sql-client-layer.util.ts",
-                "tests/test-kit/src/layer/make-test-sql-layer.util.ts",
-                "tests/web-tests/**"
-            ],
+            "files": ["packages/app/src/@generic/**", "tests/web-tests/**"],
             "rules": {
                 "architecture/module-boundaries": "off"
             }

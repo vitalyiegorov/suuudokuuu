@@ -20,9 +20,11 @@ import { DifficultyStatsService } from '../../src/difficulty-stats/service/diffi
 import { PlayerStatsService } from '../../src/player-stats/service/player-stats.service';
 import { SettingsService } from '../../src/settings/service/settings.service';
 import { StoreReviewService } from '../../src/store-review/service/store-review.service';
-import { initialSettings, themeColors } from '../progress-fixtures';
-import { ProgressTestLayer } from '../progress-test.layer';
-import { trackInvalidations } from '../track-invalidations.util';
+
+import { initialSettings } from './constant/initial-settings.constant';
+import { themeColors } from './constant/theme-colors.constant';
+import { ProgressTestLayer } from './layer/progress-test.layer';
+import { trackInvalidations } from './util/track-invalidations.util';
 
 import type { CompletedGameType } from '../../src/completed-game/type/completed-game.type';
 import type { CurrentRunType } from '../../src/current-run/type/current-run.type';
