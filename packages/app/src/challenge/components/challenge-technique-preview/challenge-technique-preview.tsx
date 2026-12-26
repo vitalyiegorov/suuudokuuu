@@ -44,7 +44,7 @@ export const ChallengeTechniquePreview = ({ awayRanges, events, totalTime }: Pro
     const marks = getChallengeTimelineMarks(events, TICK_COUNT, totalTime);
     const captionText = t`Taller marks = sharper techniques`;
 
-    const sharpestMark = marks.reduce((sharpest, mark) => (mark.complexity > sharpest.complexity ? mark : sharpest), marks[0]);
+    const sharpestMark = marks.reduce((sharpest, mark) => (mark.complexity > sharpest.complexity ? mark : sharpest));
     const markerColor = sharpestMark.tier === null ? theme.colors.text.hint : getTechniqueTierColor(sharpestMark.tier, theme, 'default');
 
     const trackStyle = [styles.track, { backgroundColor: theme.colors.ink }];

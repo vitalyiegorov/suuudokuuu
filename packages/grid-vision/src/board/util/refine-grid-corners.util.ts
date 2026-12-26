@@ -32,7 +32,7 @@ const UNIT_CORNERS = [
 
 const sightFrameEdge = (profile: Float32Array, start: number, step: number): number | null => {
     for (let offset = 0; offset <= SEARCH_RADIUS; offset += 1) {
-        if (profile[start + step * offset] >= LINE_STRIP_LENGTH / 2) {
+        if ((profile[start + step * offset] ?? 0) >= LINE_STRIP_LENGTH / 2) {
             return start + step * offset + (step < 0 ? 1 : 0);
         }
     }
@@ -49,8 +49,10 @@ const sightLine = (profile: Float32Array, line: number): number | null => {
     let moment = 0;
 
     for (let position = line * CELL_SIZE - SEARCH_RADIUS; position <= line * CELL_SIZE + SEARCH_RADIUS; position += 1) {
-        weight += profile[position];
-        moment += profile[position] * position;
+        const ink = profile[position] ?? 0;
+
+        weight += ink;
+        moment += ink * position;
     }
 
     return weight >= LINE_STRIP_LENGTH ? moment / weight + PIXEL_CENTER : null;
@@ -71,7 +73,7 @@ const sightLines = (mask: BinaryImageInterface, isVertical: boolean): LineSighti
 
 const buildEquation = ({ isVertical, line, across, along }: LineSightingInterface): number[] => {
     const target = line / GRID_SIZE;
-    const point = isVertical ? [across, along] : [along, across];
+    const point = isVertical ? ([across, along] as const) : ([along, across] as const);
     const depth = [-target * point[0], -target * point[1], target];
 
     return isVertical ? [...point, 1, 0, 0, 0, ...depth] : [0, 0, 0, ...point, 1, ...depth];
@@ -83,7 +85,7 @@ const fitProjection = (sightings: readonly LineSightingInterface[]): number[] | 
     return solveLinearSystem(
         Array.from({ length: UNKNOWN_COUNT }, (_, row) =>
             Array.from({ length: UNKNOWN_COUNT + 1 }, (__, column) =>
-                equations.reduce((total, equation) => total + equation[row] * equation[column], 0)
+                equations.reduce((total, equation) => total + (equation[row] ?? 0) * (equation[column] ?? 0), 0)
             )
         )
     );
@@ -93,7 +95,8 @@ const measureResidual = (projection: readonly number[], sighting: LineSightingIn
     const equation = buildEquation(sighting);
 
     return Math.abs(
-        equation.slice(0, UNKNOWN_COUNT).reduce((total, factor, index) => total + factor * projection[index], 0) - equation[UNKNOWN_COUNT]
+        equation.slice(0, UNKNOWN_COUNT).reduce((total, factor, index) => total + factor * (projection[index] ?? 0), 0) -
+            (equation[UNKNOWN_COUNT] ?? 0)
     );
 };
 
@@ -114,7 +117,8 @@ export const refineGridCorners = (mask: BinaryImageInterface): PointInterface[] 
         return null;
     }
 
-    const [xToAcross, yToAcross, acrossOffset, xToDown, yToDown, downOffset, xToDepth, yToDepth] = projection;
+    const [xToAcross = 0, yToAcross = 0, acrossOffset = 0, xToDown = 0, yToDown = 0, downOffset = 0, xToDepth = 0, yToDepth = 0] =
+        projection;
     const corners = UNIT_CORNERS.map(target =>
         solveLinearSystem([
             [xToAcross - target.x * xToDepth, yToAcross - target.x * yToDepth, target.x - acrossOffset],
@@ -122,10 +126,11 @@ export const refineGridCorners = (mask: BinaryImageInterface): PointInterface[] 
         ])
     ).filter(corner => corner !== null);
     const isNearby = corners.every(
-        ([x, y], index) => Math.hypot(x - UNIT_CORNERS[index].x, y - UNIT_CORNERS[index].y) * WARPED_GRID_SIZE <= SEARCH_RADIUS
+        ([x = 0, y = 0], index) =>
+            Math.hypot(x - (UNIT_CORNERS[index]?.x ?? 0), y - (UNIT_CORNERS[index]?.y ?? 0)) * WARPED_GRID_SIZE <= SEARCH_RADIUS
     );
 
     return corners.length === UNIT_CORNERS.length && isNearby
-        ? corners.map(([x, y]) => ({ x: x * WARPED_GRID_SIZE, y: y * WARPED_GRID_SIZE }))
+        ? corners.map(([x = 0, y = 0]) => ({ x: x * WARPED_GRID_SIZE, y: y * WARPED_GRID_SIZE }))
         : null;
 };

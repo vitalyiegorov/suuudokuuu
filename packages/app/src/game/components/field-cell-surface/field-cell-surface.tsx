@@ -1,6 +1,8 @@
 import { use, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 
+import { isDefined } from '@rnw-community/shared';
+
 import { CellStyles as styles } from '../../../@generic/styles/cell.styles';
 import { useSettings } from '../../../settings/query/use-settings.query';
 import { ThemeContext } from '../../../theme/context/theme.context';
@@ -27,11 +29,15 @@ export const FieldCellSurface = ({ cellSize, children, comboAnimationGeneration,
     const { engine } = use(GameContext);
     const { theme } = use(ThemeContext);
 
-    const state = useSyncExternalStore(engine.subscribe, () => engine.getSnapshot().cellStates[position.y][position.x]);
+    const state = useSyncExternalStore(engine.subscribe, () => engine.getSnapshot().cellStates[position.y]?.[position.x]);
     const { showAreas, showFilledNumbers, showIdenticalNumbers } = useSettings();
-    const { isActive, isEmpty, isWrong } = state.content;
     const borderStyles = useCellBorderStyles(position);
 
+    if (!isDefined(state)) {
+        return null;
+    }
+
+    const { isActive, isEmpty, isWrong } = state.content;
     const backgroundColor = fieldCellGetBackgroundColor({
         isActive,
         isActiveValue: state.isActiveValue,

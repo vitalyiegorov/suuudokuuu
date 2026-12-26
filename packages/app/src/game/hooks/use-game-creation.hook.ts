@@ -1,5 +1,5 @@
 import { FieldEngine } from '@suuudokuuu/field-core';
-import { defaultSudokuConfig } from '@suuudokuuu/generator';
+import { defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 import { CurrentRunService, SettingsService } from '@suuudokuuu/progress';
 import {
     getMatchingEntryCellIndexes,
@@ -40,7 +40,10 @@ const replayEntries = (
         index =>
             Effect.sync(() =>
                 nextEngine.placeValue(
-                    nextEngine.Sudoku.Field[Math.floor(index / defaultSudokuConfig.fieldSize)][index % defaultSudokuConfig.fieldSize],
+                    getFieldCell(nextEngine.Sudoku.Field, {
+                        x: index % defaultSudokuConfig.fieldSize,
+                        y: Math.floor(index / defaultSudokuConfig.fieldSize)
+                    }),
                     Number(entryString[index])
                 )
             ).pipe(

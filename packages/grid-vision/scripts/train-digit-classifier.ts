@@ -54,6 +54,7 @@ interface GlyphSetInterface {
 }
 
 interface LayerWeightsInterface extends ClassifierParametersInterface {
+    readonly layer: ClassifierLayerInterface;
     readonly weights: Float32Array;
     readonly biases: Float32Array;
 }
@@ -143,20 +144,23 @@ const createNetwork = (random: SeededRandom): LayerWeightsInterface[] =>
         const fanIn = layer.inChannels * layer.kernel ** 2;
 
         return {
+            layer,
             weights: Float32Array.from({ length: layer.outChannels * fanIn }, () => (random.next() * 2 - 1) * Math.sqrt(6 / fanIn)),
             weightScale: 1,
             biases: new Float32Array(layer.outChannels)
         };
     });
 
-const runNetwork = (network: readonly LayerWeightsInterface[], glyph: Float32Array): Float32Array[] => {
-    const activations = [glyph];
+const runNetwork = (network: readonly LayerWeightsInterface[], glyph: Float32Array) => {
+    const steps: { readonly parameters: LayerWeightsInterface; readonly input: Float32Array }[] = [];
+    let logits = glyph;
 
-    for (const [index, layer] of LAYERS.entries()) {
-        activations.push(runClassifierLayer(layer, network[index], activations[index], index < LAYERS.length - 1));
+    for (const [index, parameters] of network.entries()) {
+        steps.push({ parameters, input: logits });
+        logits = runClassifierLayer(parameters.layer, parameters, logits, index < network.length - 1);
     }
 
-    return activations;
+    return { steps, logits };
 };
 
 const toProbabilities = (logits: Float32Array, temperature: number): Float32Array => {
@@ -188,8 +192,7 @@ const visitKernel = (
 };
 
 const trainLayer = (
-    layer: ClassifierLayerInterface,
-    { weights, biases }: LayerWeightsInterface,
+    { layer, weights, biases }: LayerWeightsInterface,
     input: Float32Array,
     outputGradient: Float32Array,
     learningRate: number
@@ -199,16 +202,18 @@ const trainLayer = (
     outputGradient.forEach((gradient, outputIndex) => {
         if (gradient !== 0) {
             visitKernel(layer, outputIndex, (weightIndex, inputIndex) => {
-                inputGradient[inputIndex] += gradient * weights[weightIndex];
+                inputGradient[inputIndex] = (inputGradient[inputIndex] ?? 0) + gradient * (weights[weightIndex] ?? 0);
             });
         }
     });
     outputGradient.forEach((gradient, outputIndex) => {
         if (gradient !== 0) {
             visitKernel(layer, outputIndex, (weightIndex, inputIndex) => {
-                weights[weightIndex] -= learningRate * gradient * input[inputIndex];
+                weights[weightIndex] = (weights[weightIndex] ?? 0) - learningRate * gradient * (input[inputIndex] ?? 0);
             });
-            biases[locateKernel(layer, outputIndex).channel] -= learningRate * gradient;
+            const { channel } = locateKernel(layer, outputIndex);
+
+            biases[channel] = (biases[channel] ?? 0) - learningRate * gradient;
         }
     });
 
@@ -216,13 +221,13 @@ const trainLayer = (
 };
 
 const trainSample = (network: readonly LayerWeightsInterface[], glyph: Float32Array, label: number, learningRate: number): void => {
-    const activations = runNetwork(network, glyph);
-    const probabilities = toProbabilities(activations[LAYERS.length], 1);
+    const { steps, logits } = runNetwork(network, glyph);
+    const probabilities = toProbabilities(logits, 1);
 
-    LAYERS.reduceRight(
-        (outputGradient, layer, index) =>
-            trainLayer(layer, network[index], activations[index], outputGradient, learningRate).map((gradient, pixel) =>
-                index > 0 && activations[index][pixel] <= 0 ? 0 : gradient
+    steps.reduceRight(
+        (outputGradient, { parameters, input }, index) =>
+            trainLayer(parameters, input, outputGradient, learningRate).map((gradient, pixel) =>
+                index > 0 && (input[pixel] ?? 0) <= 0 ? 0 : gradient
             ),
         probabilities.map((probability, digit) => probability - (digit === label ? 1 : 0))
     );
@@ -234,7 +239,8 @@ const augmentGlyph = (random: SeededRandom, glyph: Float32Array): Float32Array =
     const shiftY = random.between(AUGMENTATION.shift);
     const gamma = random.between(AUGMENTATION.gamma);
     const center = (GLYPH_SIZE - 1) / 2;
-    const sample = (x: number, y: number): number => (x >= 0 && x < GLYPH_SIZE && y >= 0 && y < GLYPH_SIZE ? glyph[y * GLYPH_SIZE + x] : 0);
+    const sample = (x: number, y: number): number =>
+        x >= 0 && x < GLYPH_SIZE && y >= 0 && y < GLYPH_SIZE ? (glyph[y * GLYPH_SIZE + x] ?? 0) : 0;
 
     return glyph.map((_, pixel) => {
         const sourceX = ((pixel % GLYPH_SIZE) - center) / scale + center - shiftX;
@@ -253,7 +259,7 @@ const augmentGlyph = (random: SeededRandom, glyph: Float32Array): Float32Array =
 };
 
 const readLogits = (network: readonly LayerWeightsInterface[], set: GlyphSetInterface): Float32Array[] =>
-    set.glyphs.map(glyph => runNetwork(network, glyph)[LAYERS.length]);
+    set.glyphs.map(glyph => runNetwork(network, glyph).logits);
 
 const measure = (logits: readonly Float32Array[], labels: readonly number[], temperature: number) => {
     const results = logits.map((cellLogits, index) => {
@@ -263,7 +269,7 @@ const measure = (logits: readonly Float32Array[], labels: readonly number[], tem
         return {
             isCorrect: probabilities.indexOf(confidence) === labels[index],
             isConfident: confidence >= CONFIDENT,
-            loss: -Math.log(Math.max(MINIMUM_PROBABILITY, probabilities[labels[index]]))
+            loss: -Math.log(Math.max(MINIMUM_PROBABILITY, probabilities[labels[index] ?? 0] ?? 0))
         };
     });
 
@@ -277,10 +283,10 @@ const measure = (logits: readonly Float32Array[], labels: readonly number[], tem
 const formatPercent = (ratio: number): string => `${(ratio * 100).toFixed(2)}%`;
 
 const quantize = (network: readonly LayerWeightsInterface[]) =>
-    network.map(({ weights, biases }) => {
+    network.map(({ layer, weights, biases }) => {
         const weightScale = Math.max(...weights.map(Math.abs)) / INT8_LIMIT;
 
-        return { weightScale, biases, values: Int8Array.from(weights, weight => Math.round(weight / weightScale)) };
+        return { layer, weightScale, biases, values: Int8Array.from(weights, weight => Math.round(weight / weightScale)) };
     });
 
 const writeWeightsModule = (quantized: ReturnType<typeof quantize>, temperature: number): void => {
@@ -323,11 +329,15 @@ for (let epoch = 0; epoch < EPOCH_COUNT; epoch += 1) {
     for (let index = order.length - 1; index > 0; index -= 1) {
         const swapIndex = random.integer({ minimum: 0, maximum: index });
 
-        [order[index], order[swapIndex]] = [order[swapIndex], order[index]];
+        [order[index], order[swapIndex]] = [order[swapIndex] ?? 0, order[index] ?? 0];
     }
 
     for (const sample of order) {
-        trainSample(network, augmentGlyph(random, trainingSet.glyphs[sample]), trainingSet.labels[sample], learningRate);
+        const glyph = trainingSet.glyphs[sample];
+
+        if (glyph) {
+            trainSample(network, augmentGlyph(random, glyph), trainingSet.labels[sample] ?? 0, learningRate);
+        }
     }
 
     console.log(
@@ -339,7 +349,8 @@ console.log(`Training accuracy ${formatPercent(measure(readLogits(network, train
 
 const quantized = quantize(network);
 const heldOutLogits = readLogits(
-    quantized.map(({ weightScale, biases, values }) => ({
+    quantized.map(({ layer, weightScale, biases, values }) => ({
+        layer,
         biases,
         weightScale: 1,
         weights: Float32Array.from(values, value => value * weightScale)

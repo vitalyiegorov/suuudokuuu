@@ -8,7 +8,7 @@ export const invertLevels = (levels: Float32Array): Float32Array => {
     const white = MAXIMUM_GRAY;
 
     for (let pixel = 0; pixel < length; pixel += 1) {
-        inverted[pixel] = white - levels[pixel];
+        inverted[pixel] = white - levels[pixel]!;
     }
 
     return inverted;

@@ -22,9 +22,9 @@ const BACKGROUND_INSET = 10;
 const locateSourcePixel = (image: RgbaImageInterface, homography: Float64Array, x: number, y: number): number => {
     const warpedX = x + PIXEL_CENTER;
     const warpedY = y + PIXEL_CENTER;
-    const depth = homography[6] * warpedX + homography[7] * warpedY + homography[8];
-    const sourceX = (homography[0] * warpedX + homography[1] * warpedY + homography[2]) / depth;
-    const sourceY = (homography[3] * warpedX + homography[4] * warpedY + homography[5]) / depth;
+    const depth = homography[6]! * warpedX + homography[7]! * warpedY + homography[8]!;
+    const sourceX = (homography[0]! * warpedX + homography[1]! * warpedY + homography[2]!) / depth;
+    const sourceY = (homography[3]! * warpedX + homography[4]! * warpedY + homography[5]!) / depth;
     const lastColumn = image.width - 1;
     const lastRow = image.height - 1;
     let column = 0;
@@ -46,9 +46,9 @@ const locateSourcePixel = (image: RgbaImageInterface, homography: Float64Array, 
 };
 
 const readChroma = (data: Uint8ClampedArray, offset: number): number => {
-    const red = data[offset];
-    const green = data[offset + 1];
-    const blue = data[offset + 2];
+    const red = data[offset]!;
+    const green = data[offset + 1]!;
+    const blue = data[offset + 2]!;
     let highest = red > green ? red : green;
     let lowest = red < green ? red : green;
 
@@ -62,7 +62,7 @@ const findChroma = (pixelCountByChroma: Uint16Array, rank: number): number => {
     let countedPixelCount = 0;
 
     for (let chroma = 0; chroma <= MAXIMUM_GRAY; chroma += 1) {
-        countedPixelCount += pixelCountByChroma[chroma];
+        countedPixelCount += pixelCountByChroma[chroma] ?? 0;
 
         if (countedPixelCount > rank) {
             return chroma;
@@ -84,7 +84,9 @@ const measureBackgroundChroma = (image: RgbaImageInterface, board: WarpedBoardIn
     for (let y = originY; y < originY + side; y += 1) {
         for (let x = originX; x < originX + side; x += 1) {
             if (data[y * size + x] === 0) {
-                pixelCountByChroma[readChroma(image.data, locateSourcePixel(image, board.homography, x, y))] += 1;
+                const chroma = readChroma(image.data, locateSourcePixel(image, board.homography, x, y));
+
+                pixelCountByChroma[chroma] = pixelCountByChroma[chroma]! + 1;
                 pixelCount += 1;
             }
         }
@@ -97,24 +99,27 @@ const readInkColor = (lumas: readonly number[], chromas: Uint8Array, isDarkInk: 
     const sorted = Float64Array.from(lumas).sort();
     const { length } = sorted;
     const coreCount = Math.ceil(CORE_INK_RATIO * length);
-    const threshold = sorted[isDarkInk ? coreCount - 1 : length - coreCount];
+    const threshold = sorted[isDarkInk ? coreCount - 1 : length - coreCount] ?? 0;
     const pixelCountByChroma = new Uint16Array(MAXIMUM_GRAY + 1);
     let lumaSum = 0;
     let tieCount = coreCount;
 
     for (let rank = 0; rank < coreCount; rank += 1) {
-        const luma = sorted[isDarkInk ? rank : length - 1 - rank];
+        const luma = sorted[isDarkInk ? rank : length - 1 - rank]!;
 
         lumaSum += luma;
         tieCount -= luma === threshold ? 0 : 1;
     }
 
     for (let pixel = 0; pixel < lumas.length; pixel += 1) {
-        const isBeyond = isDarkInk ? lumas[pixel] < threshold : lumas[pixel] > threshold;
-        const isTie = lumas[pixel] === threshold && tieCount > 0;
+        const luma = lumas[pixel]!;
+        const isBeyond = isDarkInk ? luma < threshold : luma > threshold;
+        const isTie = luma === threshold && tieCount > 0;
 
         if (isBeyond || isTie) {
-            pixelCountByChroma[chromas[pixel]] += 1;
+            const chroma = chromas[pixel]!;
+
+            pixelCountByChroma[chroma] = pixelCountByChroma[chroma]! + 1;
             tieCount -= isTie ? 1 : 0;
         }
     }
@@ -134,7 +139,7 @@ export const readCellInk = (image: RgbaImageInterface, board: WarpedBoardInterfa
 
     const { data } = image;
     const lumas = offsets.map(
-        offset => RED_LUMA_WEIGHT * data[offset] + GREEN_LUMA_WEIGHT * data[offset + 1] + BLUE_LUMA_WEIGHT * data[offset + 2]
+        offset => RED_LUMA_WEIGHT * data[offset]! + GREEN_LUMA_WEIGHT * data[offset + 1]! + BLUE_LUMA_WEIGHT * data[offset + 2]!
     );
     const chromas = Uint8Array.from(offsets, offset => readChroma(data, offset));
     const isDarkInk = board.isDarkInk !== extracted.isLightInk;

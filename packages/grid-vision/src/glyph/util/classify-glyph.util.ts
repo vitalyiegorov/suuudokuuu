@@ -16,7 +16,7 @@ const decodeBase64 = (base64: string): Uint8Array => {
         let value = 0;
 
         for (let index = group * BASE64_GROUP_LENGTH; index < (group + 1) * BASE64_GROUP_LENGTH; index += 1) {
-            value = value * BASE64_RADIX + BASE64_ALPHABET.indexOf(base64[index]);
+            value = value * BASE64_RADIX + BASE64_ALPHABET.indexOf(base64[index] ?? '');
         }
 
         bytes[group * BYTES_PER_GROUP] = Math.floor(value / (BYTE_RADIX * BYTE_RADIX));
@@ -38,7 +38,7 @@ const layers = DIGIT_CLASSIFIER_WEIGHTS.LAYERS.map((layer, index) => {
     return {
         layer,
         parameters: {
-            weightScale: floats[floatOffset],
+            weightScale: floats[floatOffset] ?? 0,
             biases: floats.subarray(floatOffset + 1, floatOffset + 1 + layer.outChannels),
             weights: new Int8Array(
                 weightBytes.buffer,

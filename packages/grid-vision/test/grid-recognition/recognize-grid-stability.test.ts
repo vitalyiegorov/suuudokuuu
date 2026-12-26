@@ -18,7 +18,7 @@ const DISTORTIONS = [
 ];
 
 const readings = [...readFixtureManifest()]
-    .map(([file, expected]) => ({ file, puzzle: expected.split(' ')[0] }))
+    .map(([file, expected]) => ({ file, puzzle: expected.split(' ')[0] ?? '' }))
     .filter(({ puzzle }) => puzzle.length === CELL_COUNT)
     .flatMap(({ file, puzzle }) => {
         const decoded = jpeg.decode(readFileSync(new URL(file, FIXTURE_DIRECTORY)), { useTArray: true, formatAsRGBA: true });

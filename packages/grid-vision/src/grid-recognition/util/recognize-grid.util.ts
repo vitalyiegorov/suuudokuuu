@@ -20,8 +20,10 @@ const findEntryThreshold = (values: readonly number[], minimumDifference: number
     let best = { spread: 0, difference: 0, deviation: 0, threshold: Infinity };
 
     for (let lowCount = 1; lowCount < sorted.length; lowCount += 1) {
-        lowSum += sorted[lowCount - 1];
-        lowSquares += sorted[lowCount - 1] ** 2;
+        const below = sorted[lowCount - 1] ?? 0;
+
+        lowSum += below;
+        lowSquares += below ** 2;
 
         const highCount = sorted.length - lowCount;
         const difference = (total - lowSum) / highCount - lowSum / lowCount;
@@ -35,7 +37,7 @@ const findEntryThreshold = (values: readonly number[], minimumDifference: number
                     Math.max(0, lowSquares - lowSum ** 2 / lowCount + totalSquares - lowSquares - (total - lowSum) ** 2 / highCount) /
                         sorted.length
                 ),
-                threshold: (sorted[lowCount] + sorted[lowCount - 1]) / 2
+                threshold: ((sorted[lowCount] ?? 0) + below) / 2
             };
         }
     }
@@ -71,7 +73,7 @@ export const recognizeGrid = (image: RgbaImageInterface, sourceScale = 1): GridR
         kind: GridRecognitionKindEnum.RECOGNIZED,
         handwritten: cells.map(ink => filled.length >= 3 && ink !== null && (ink.luma > lumaThreshold || ink.chroma > chromaThreshold)),
         puzzleString: probabilities
-            .map((digits, cell) => (digits === null ? EMPTY_CELL : (digits.indexOf(confidences[cell]) + 1).toString()))
+            .map((digits, cell) => (digits === null ? EMPTY_CELL : (digits.indexOf(confidences[cell] ?? 0) + 1).toString()))
             .join(''),
         confidences,
         probabilities

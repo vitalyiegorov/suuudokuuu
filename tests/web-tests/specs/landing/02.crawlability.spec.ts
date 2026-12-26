@@ -37,7 +37,7 @@ const stripMarkupTags = (text: string): string => {
     return strippedText;
 };
 
-const readHeadings = (html: string): string[] => Array.from(html.matchAll(HeadingPattern), match => stripMarkupTags(match[1]));
+const readHeadings = (html: string): string[] => Array.from(html.matchAll(HeadingPattern), match => stripMarkupTags(match[1] ?? ''));
 
 test('serves the whole technique worked example as static markup before any JavaScript executes', async ({ request }) => {
     const html = await fetchPageHtml(request, techniquePagePath);
@@ -65,7 +65,7 @@ for (const path of sampledPagePaths) {
     test(`declares exactly one heading, one canonical and one exported Open Graph image on ${path}`, async ({ request }) => {
         const html = await fetchPageHtml(request, path);
         const [canonicalUrl] = CanonicalPattern.exec(html)?.slice(1) ?? [];
-        const [ogImageUrl] = OgImagePattern.exec(html)?.slice(1) ?? [];
+        const [ogImageUrl = ''] = OgImagePattern.exec(html)?.slice(1) ?? [];
 
         expect(readHeadings(html)).toHaveLength(singleHeadingCount);
         expect(canonicalUrl).toContain(SITE_ORIGIN);

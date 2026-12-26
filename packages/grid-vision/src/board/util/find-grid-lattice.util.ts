@@ -63,7 +63,7 @@ const measureProfile = (
         let edgeSum = 0;
 
         for (let index = offset + first * alongStep; index < offset + last * alongStep; index += alongStep) {
-            const kind = ridges[index];
+            const kind = ridges[index]!;
 
             if (kind !== 0) {
                 edgeSum += 1;
@@ -109,14 +109,14 @@ const scoreComb = ({ lines, frame }: ProfileInterface, start: number, pitch: num
     for (let line = 0; line <= GRID_SIZE; line += 1) {
         const linePosition = round(start + line * pitch) + LINE_REACH;
         const profile = line === 0 || line === GRID_SIZE ? frame : lines;
-        const strength = linePosition >= 0 && linePosition < length ? profile[linePosition] : 0;
+        const strength = linePosition >= 0 && linePosition < length ? (profile[linePosition] ?? 0) : 0;
 
         score += (line % BOX_SIZE === 0 ? BOX_LINE_WEIGHT : CELL_LINE_WEIGHT) * strength;
 
         if (line < GRID_SIZE) {
             const cellPosition = round(start + (line + PIXEL_CENTER) * pitch) + LINE_REACH;
 
-            score -= CELL_CENTER_WEIGHT * (cellPosition >= 0 && cellPosition < length ? lines[cellPosition] : 0);
+            score -= CELL_CENTER_WEIGHT * (cellPosition >= 0 && cellPosition < length ? (lines[cellPosition] ?? 0) : 0);
         }
     }
 
@@ -126,13 +126,16 @@ const scoreComb = ({ lines, frame }: ProfileInterface, start: number, pitch: num
 const findSimilarComb = (combs: readonly CombInterface[], start: number, pitch: number): number => {
     for (let index = 0; index < combs.length; index += 1) {
         const comb = combs[index];
-        const startGap = comb.start - start;
-        const pitchGap = comb.pitch - pitch;
-        const halfPitch = comb.pitch / 2;
-        const pitchSlack = comb.pitch * PITCH_TOLERANCE;
 
-        if (startGap <= halfPitch && -startGap <= halfPitch && pitchGap <= pitchSlack && -pitchGap <= pitchSlack) {
-            return index;
+        if (comb) {
+            const startGap = comb.start - start;
+            const pitchGap = comb.pitch - pitch;
+            const halfPitch = comb.pitch / 2;
+            const pitchSlack = comb.pitch * PITCH_TOLERANCE;
+
+            if (startGap <= halfPitch && -startGap <= halfPitch && pitchGap <= pitchSlack && -pitchGap <= pitchSlack) {
+                return index;
+            }
         }
     }
 
@@ -149,7 +152,8 @@ const findCombs = (profile: ProfileInterface, minimumPitch: number, maximumPitch
             const score = scoreComb(banded, start, pitch);
             const similar = findSimilarComb(combs, start, pitch);
             const weakest = similar === -1 && combs.length === CANDIDATE_COUNT ? combs.length - 1 : similar;
-            const isBetter = weakest === -1 || score > combs[weakest].score + SMALLER_PITCH_MARGIN * Math.abs(combs[weakest].score);
+            const isBetter =
+                weakest === -1 || score > (combs[weakest]?.score ?? 0) + SMALLER_PITCH_MARGIN * Math.abs(combs[weakest]?.score ?? 0);
 
             if (isBetter) {
                 combs.splice(weakest === -1 ? combs.length : weakest, weakest === -1 ? 0 : 1, { start, pitch, score });
@@ -218,7 +222,7 @@ const measureContrast = (profile: ProfileInterface, comb: CombInterface): number
 const measureLineVisibility = ({ lines: profile }: ProfileInterface, across: CombInterface): number =>
     Array.from({ length: LINE_COUNT }, (_, line) => readBand(profile, across.start + line * across.pitch)).sort(
         (first, second) => first - second
-    )[Math.floor(VISIBLE_LINE_QUANTILE * LINE_COUNT)];
+    )[Math.floor(VISIBLE_LINE_QUANTILE * LINE_COUNT)] ?? 0;
 
 const findOuterCells = (along: CombInterface) =>
     [0, GRID_SIZE - 1].map(cell => ({ start: along.start + cell * along.pitch, pitch: along.pitch / GRID_SIZE }));
@@ -263,8 +267,8 @@ export const findGridLattice = (gray: GrayImageInterface) => {
     }
 
     const { columns, rows } = best;
-    const [left, right] = [columns.start, columns.start + GRID_SIZE * columns.pitch].map(position => position + PIXEL_CENTER);
-    const [top, bottom] = [rows.start, rows.start + GRID_SIZE * rows.pitch].map(position => position + PIXEL_CENTER);
+    const [left, right] = [columns.start + PIXEL_CENTER, columns.start + GRID_SIZE * columns.pitch + PIXEL_CENTER] as const;
+    const [top, bottom] = [rows.start + PIXEL_CENTER, rows.start + GRID_SIZE * rows.pitch + PIXEL_CENTER] as const;
     const corners: PointInterface[] = [
         { x: left, y: top },
         { x: right, y: top },

@@ -1,4 +1,4 @@
-import { isPositiveNumber } from '@rnw-community/shared';
+import { isDefined, isPositiveNumber } from '@rnw-community/shared';
 
 import { techniqueComplexityConstant } from '../constants/technique-complexity.constant';
 import { ChallengeTechniqueTierEnum } from '../enums/challenge-technique-tier.enum';
@@ -25,7 +25,7 @@ export const getChallengeTimelineMarks = (
         const complexity = isSharp ? techniqueComplexityConstant[event.technique] : 0;
         const existingMark = marks[slot];
 
-        if (existingMark.tier === null || complexity > existingMark.complexity) {
+        if (isDefined(existingMark) && (existingMark.tier === null || complexity > existingMark.complexity)) {
             marks[slot] = { complexity, isAway: false, tier: event.tier };
         }
     }

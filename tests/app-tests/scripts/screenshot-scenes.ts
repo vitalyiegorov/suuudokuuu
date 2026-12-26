@@ -60,8 +60,7 @@ const LocaleIdentifiers: Record<string, string> = {
 
 export const AllLocales = Object.keys(LocaleIdentifiers);
 
-export const localeIdentifierFor = (locale: string): string =>
-    Object.hasOwn(LocaleIdentifiers, locale) ? LocaleIdentifiers[locale] : DefaultLocaleIdentifier;
+export const localeIdentifierFor = (locale: string): string => LocaleIdentifiers[locale] ?? DefaultLocaleIdentifier;
 
 export const sceneScreenshotBaseName = (scene: Scene): string => {
     const sceneNumberPrefix = String(AllScenes.indexOf(scene) + 1).padStart(2, '0');

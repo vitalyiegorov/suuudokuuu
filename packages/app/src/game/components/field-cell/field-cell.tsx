@@ -12,7 +12,7 @@ import {
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { type OnEventFn } from '@rnw-community/shared';
+import { type OnEventFn, isDefined } from '@rnw-community/shared';
 
 import { animationDurationConstant } from '../../../@generic/constants/animation.constant';
 import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook';
@@ -52,7 +52,7 @@ export const FieldCell = memo(function FieldCell(props: Props) {
     const { i18n } = useLingui();
     const { engine } = use(GameContext);
 
-    const content = useSyncExternalStore(engine.subscribe, () => engine.getSnapshot().cellStates[y][x].content);
+    const content = useSyncExternalStore(engine.subscribe, () => engine.getSnapshot().cellStates[y]?.[x]?.content);
     const isMotionReduced = useReduceMotion();
 
     const [isSuccessPulsing, setIsSuccessPulsing] = useState(false);
@@ -95,6 +95,10 @@ export const FieldCell = memo(function FieldCell(props: Props) {
             )
         );
     }, [successGeneration, isMotionReduced, successAnimation]);
+
+    if (!isDefined(content)) {
+        return null;
+    }
 
     const handlePress = () => {
         // oxlint-disable-next-line no-undefined

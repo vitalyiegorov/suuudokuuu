@@ -48,6 +48,11 @@ const measureEdgeContact = (labels: Int32Array, label: number, edge: number, siz
 
 const eraseCrossingChord = (data: Uint8Array, labels: Int32Array, component: ConnectedComponentInterface, size: number): void => {
     const [first, second] = findCrossedEdges(component, size).map(edge => measureEdgeContact(labels, component.label, edge, size));
+
+    if (!first || !second) {
+        return;
+    }
+
     const length = Math.max(1, Math.hypot(second.x - first.x, second.y - first.y));
 
     const pixelCount = data.length;
@@ -57,7 +62,9 @@ const eraseCrossingChord = (data: Uint8Array, labels: Int32Array, component: Con
         const y = Math.floor(pixel / size);
         const distance = Math.abs((second.x - first.x) * (first.y - y) - (first.x - x) * (second.y - first.y)) / length;
 
-        data[pixel] = labels[pixel] === component.label && distance <= STROKE_HALF_WIDTH ? 0 : data[pixel];
+        if (labels[pixel] === component.label && distance <= STROKE_HALF_WIDTH) {
+            data[pixel] = 0;
+        }
     }
 };
 
@@ -88,7 +95,9 @@ export const stripCrossingStrokes = (crop: BinaryImageInterface) => {
     const pixelCount = data.length;
 
     for (let pixel = 0; pixel < pixelCount; pixel += 1) {
-        data[pixel] = isCrossingLabel[labels[pixel]] === 1 && isRemainder[stripped.labels[pixel]] ? 0 : data[pixel];
+        if (isCrossingLabel[labels[pixel] ?? 0] === 1 && isRemainder[stripped.labels[pixel] ?? 0] === true) {
+            data[pixel] = 0;
+        }
     }
 
     return labelComponents({ ...crop, data });

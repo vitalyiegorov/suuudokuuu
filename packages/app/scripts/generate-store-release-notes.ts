@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
 import * as Schema from 'effect/Schema';
 
-import { getErrorMessage, isNotEmptyString } from '@rnw-community/shared';
+import { getErrorMessage, isDefined, isNotEmptyString } from '@rnw-community/shared';
 
 const scriptDirectory = import.meta.dirname;
 const appDirectory = dirname(scriptDirectory);
@@ -160,9 +160,9 @@ function getReleaseNoteBullets(commitSubjects: string[]): string[] {
         }
 
         const commitGroups: ConventionalCommitGroups = {
-            type: commitMatch.groups['type'],
+            type: commitMatch.groups['type'] ?? '',
             scope: commitMatch.groups['scope'],
-            subject: commitMatch.groups['subject']
+            subject: commitMatch.groups['subject'] ?? ''
         };
 
         if (!isUserFacingCommit(commitGroups)) {
@@ -402,11 +402,21 @@ function parseReleaseNotesMessage(message: Anthropic.Beta.BetaMessage): LocaleRe
     return Schema.decodeSync(Schema.fromJsonString(releaseNotesSchema))(responseText).locales;
 }
 
+function getLocaleNotes(localeNotes: Record<string, LocaleReleaseNotes>, appLocale: string): LocaleReleaseNotes {
+    const notes = localeNotes[appLocale];
+
+    if (!isDefined(notes)) {
+        throw new Error(`No release notes for locale ${appLocale}`);
+    }
+
+    return notes;
+}
+
 function findLengthViolations(localeNotes: LocaleReleaseNotesMap): LengthViolation[] {
     const violations: LengthViolation[] = [];
 
     for (const appLocale of appLocales) {
-        const notes = localeNotes[appLocale];
+        const notes = getLocaleNotes(localeNotes, appLocale);
         const appStoreLength = getCodepointLength(notes.appStore);
         const playLength = getCodepointLength(notes.play);
 
@@ -430,7 +440,7 @@ function findLengthViolations(localeNotes: LocaleReleaseNotesMap): LengthViolati
 function truncateLocaleNotesToLimits(localeNotes: LocaleReleaseNotesMap): Record<string, LocaleReleaseNotes> {
     return Object.fromEntries(
         appLocales.map(appLocale => {
-            const notes = localeNotes[appLocale];
+            const notes = getLocaleNotes(localeNotes, appLocale);
             const truncatedNotes = {
                 appStore: trimToCodepointLineBoundary(notes.appStore, appStoreNotesCodepointLimit),
                 play: trimToCodepointLineBoundary(notes.play, playChangelogCodepointLimit)
@@ -475,7 +485,7 @@ function writeLocalizedReleaseNotesFiles(localeNotes: Record<string, LocaleRelea
     const writtenFilePaths: string[] = [];
 
     for (const { appLocale, iosLocale, androidLocale } of localeStoreFolders) {
-        const notes = localeNotes[appLocale];
+        const notes = getLocaleNotes(localeNotes, appLocale);
 
         if (iosLocale !== undefined) {
             const iosReleaseNotesPath = join(metadataDirectory, 'ios', iosLocale, 'release_notes.txt');

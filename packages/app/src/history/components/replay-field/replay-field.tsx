@@ -15,8 +15,8 @@ interface Props {
 
 export const ReplayField = ({ sudoku, cellSize, cellMargin, highlightedCellKey }: Props) => (
     <View style={styles.wrapper}>
-        {sudoku.Field.map(row => (
-            <View key={`row-${row[0].y}`} style={styles.row}>
+        {sudoku.Field.map((row, y) => (
+            <View key={`row-${y}`} style={styles.row}>
                 {row.map(cell => {
                     const cellKey = getCellKey(cell);
                     const isHighlighted = cellKey === highlightedCellKey;

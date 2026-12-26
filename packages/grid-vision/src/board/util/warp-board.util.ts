@@ -5,7 +5,7 @@ import type { GrayImageInterface } from '../../image/interface/gray-image.interf
 const { PIXEL_CENTER, WARPED_GRID_SIZE } = GRID_VISION;
 
 export const warpBoard = ({ width, height, data: source }: GrayImageInterface, homography: Float64Array): GrayImageInterface => {
-    const [h00, h01, h02, h10, h11, h12, h20, h21, h22] = homography;
+    const [h00 = 0, h01 = 0, h02 = 0, h10 = 0, h11 = 0, h12 = 0, h20 = 0, h21 = 0, h22 = 0] = homography;
     const size = WARPED_GRID_SIZE;
     const center = PIXEL_CENTER;
     const lastColumn = width - 1;
@@ -45,8 +45,8 @@ export const warpBoard = ({ width, height, data: source }: GrayImageInterface, h
             const bottomRow = (top < lastRow ? top + 1 : lastRow) * width;
 
             data[index] =
-                (source[topRow + left] * (1 - horizontalWeight) + source[topRow + right] * horizontalWeight) * (1 - verticalWeight) +
-                (source[bottomRow + left] * (1 - horizontalWeight) + source[bottomRow + right] * horizontalWeight) * verticalWeight;
+                (source[topRow + left]! * (1 - horizontalWeight) + source[topRow + right]! * horizontalWeight) * (1 - verticalWeight) +
+                (source[bottomRow + left]! * (1 - horizontalWeight) + source[bottomRow + right]! * horizontalWeight) * verticalWeight;
         }
     }
 

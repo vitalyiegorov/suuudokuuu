@@ -60,7 +60,7 @@ const drawChainLines = (context: SKRSContext2D): void => {
     context.lineWidth = 3;
     context.beginPath();
     for (const line of CHAIN_LINES_IN_CELLS) {
-        const [fromX, fromY, toX, toY] = line.split(' ').map(position => Number(position) * CELL_SIZE);
+        const [fromX = 0, fromY = 0, toX = 0, toY = 0] = line.split(' ').map(position => Number(position) * CELL_SIZE);
 
         context.moveTo(BOARD_X + fromX, BOARD_Y + fromY);
         context.lineTo(BOARD_X + toX, BOARD_Y + toY);
@@ -140,7 +140,7 @@ const drawCell = (context: SKRSContext2D, scene: SceneInterface, cell: number): 
     if (PUZZLE[cell] !== '.') {
         context.fillStyle = ink;
         context.font = `${Math.round(CELL_SIZE * DIGIT_SIZE_RATIO)}px sans-serif`;
-        context.fillText(PUZZLE[cell], left + CELL_SIZE / 2, top + CELL_SIZE / 2 + 1);
+        context.fillText(PUZZLE.charAt(cell), left + CELL_SIZE / 2, top + CELL_SIZE / 2 + 1);
     } else if (scene.pencil !== null) {
         context.fillStyle = scene.pencil;
         context.font = `${Math.round(CELL_SIZE * PENCIL_SIZE_RATIO)}px sans-serif`;

@@ -61,7 +61,7 @@ const buildFilterGraph = (taps: readonly TapEvent[], videoOffsetSeconds: number)
     const pieceFilters: string[] = [];
     const overlayFilters: string[] = [];
     let outputCursorSeconds = HoldBeforeFirstTapSeconds;
-    const firstResponseSeconds = taps[0].endSeconds + videoOffsetSeconds;
+    const firstResponseSeconds = (taps[0]?.endSeconds ?? 0) + videoOffsetSeconds;
 
     pieceFilters.push(
         `[source0]trim=start=${firstResponseSeconds - LeadInSeconds - HoldBeforeFirstTapSeconds}:end=${firstResponseSeconds - LeadInSeconds},setpts=PTS-STARTPTS[piece0]`
@@ -70,9 +70,10 @@ const buildFilterGraph = (taps: readonly TapEvent[], videoOffsetSeconds: number)
     taps.forEach((tap, index) => {
         const responseSeconds = tap.endSeconds + videoOffsetSeconds;
         const pieceStartSeconds = responseSeconds - LeadInSeconds;
+        const gapSeconds = HumanGapsSeconds[index] ?? 0;
 
         pieceFilters.push(
-            `[source${index + 1}]trim=start=${pieceStartSeconds}:end=${pieceStartSeconds + HumanGapsSeconds[index]},setpts=PTS-STARTPTS[piece${index + 1}]`
+            `[source${index + 1}]trim=start=${pieceStartSeconds}:end=${pieceStartSeconds + gapSeconds},setpts=PTS-STARTPTS[piece${index + 1}]`
         );
 
         const responseOutputSeconds = outputCursorSeconds + LeadInSeconds;
@@ -84,7 +85,7 @@ const buildFilterGraph = (taps: readonly TapEvent[], videoOffsetSeconds: number)
         overlayFilters.push(
             `${previousLabel}[ring${index}]overlay=x=${ringX}:y=${ringY}:enable='between(t,${responseOutputSeconds - RingLeadSeconds},${responseOutputSeconds + RingTrailSeconds})':eof_action=pass[overlaid${index}]`
         );
-        outputCursorSeconds += HumanGapsSeconds[index];
+        outputCursorSeconds += gapSeconds;
     });
 
     const concatInputs = Array.from({ length: pieceCount }, (_, index) => `[piece${index}]`).join('');
@@ -119,7 +120,7 @@ const main = (): void => {
         throw new Error(`Expected ${HumanGapsSeconds.length} taps in the tap log, found ${taps.length}`);
     }
 
-    const videoOffsetSeconds = detectFirstSceneChangeSeconds(recordingPath) - taps[0].endSeconds;
+    const videoOffsetSeconds = detectFirstSceneChangeSeconds(recordingPath) - (taps[0]?.endSeconds ?? 0);
     const totalSeconds = HoldBeforeFirstTapSeconds + HumanGapsSeconds.reduce((sum, gap) => sum + gap, 0);
     const lastOverlay = `[overlaid${taps.length - 1}]`;
     const result = spawnSync(

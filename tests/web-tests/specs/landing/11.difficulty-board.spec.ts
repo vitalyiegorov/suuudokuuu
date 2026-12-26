@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { DifficultyEnum, Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { DifficultyEnum, Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 import { buildDifficultyPlayUrl } from '@suuudokuuu/landing/src/difficulty/utils/build-difficulty-play-url.util';
 
 const sudokuCellCount = 81;
@@ -26,14 +26,15 @@ test('accepts a digit on the first keyboard-focused cell without activation', as
         .map(text => text.trim() || '.')
         .join('');
     const solution = Sudoku.fromString(givens, defaultSudokuConfig).FullField;
+    const firstValue = String(getFieldCell(solution, { x: 0, y: 0 }).value);
     await page.getByRole('button', { name: 'Play this puzzle here' }).press('Enter');
 
     const firstCell = page.getByRole('gridcell', { name: /^r1c1,/u });
     await expect(firstCell).toHaveAccessibleName('r1c1, empty');
     await firstCell.focus();
     await expect(firstCell).toHaveAttribute('aria-selected', 'true');
-    await page.keyboard.press(String(solution[0][0].value));
-    await expect(firstCell.locator('.field-cell__value')).toHaveText(String(solution[0][0].value));
+    await page.keyboard.press(firstValue);
+    await expect(firstCell.locator('.field-cell__value')).toHaveText(firstValue);
 });
 
 test('plays the Hard board in place after the reader asks for it', async ({ page }) => {

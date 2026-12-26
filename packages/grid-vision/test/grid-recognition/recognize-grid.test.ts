@@ -30,12 +30,17 @@ const fixtures = readFileSync(new URL('manifest.txt', FIXTURE_DIRECTORY), 'utf8'
     .trim()
     .split('\n')
     .map(line => {
-        const [file, expected, handwritten = ''] = line.split(' ');
+        const [file = '', expected = '', handwritten = ''] = line.split(' ');
 
         return { file, expected, handwritten };
     });
 const gridFixtures = fixtures.filter(fixture => fixture.expected !== NO_GRID);
 const noGridFixtures = fixtures.filter(fixture => fixture.expected === NO_GRID);
+const [firstGridFixture] = gridFixtures;
+
+if (!firstGridFixture) {
+    throw new Error('The manifest lists no grid fixture');
+}
 
 const recognizeFixture = (file: string, sourceScale = 1): GridRecognitionType => {
     const decoded = jpeg.decode(readFileSync(new URL(file, FIXTURE_DIRECTORY)), { useTArray: true });
@@ -53,7 +58,7 @@ const renderPrintedGrid = (puzzle: string) => {
     const canvas = renderFlatGrid(new SeededRandom(FLAT_GRID_SEED), puzzle, 'sans-serif');
     const context = canvas.getContext('2d');
     const middleRow = context.getImageData(0, canvas.height / 2, canvas.width, 1).data;
-    const margin = middleRow.findIndex((value, index) => index % 4 === 0 && Math.abs(value - middleRow[0]) > 40) / 4;
+    const margin = middleRow.findIndex((value, index) => index % 4 === 0 && Math.abs(value - (middleRow[0] ?? 0)) > 40) / 4;
 
     return { canvas, context, margin, cellSize: (canvas.width - 2 * margin) / GRID_SIZE };
 };
@@ -82,7 +87,7 @@ describe('recognizeGrid', () => {
 
     it('should recognize at least 99.5% of cells and 90% of fixtures exactly', () => {
         const matchingCellCount = gridFixtures.reduce(
-            (total, fixture, index) => total + countMatchingCells(puzzleStrings[index], fixture.expected),
+            (total, fixture, index) => total + countMatchingCells(puzzleStrings[index] ?? '', fixture.expected),
             0
         );
         const exactFixtureCount = gridFixtures.filter((fixture, index) => puzzleStrings[index] === fixture.expected).length;
@@ -95,14 +100,14 @@ describe('recognizeGrid', () => {
     it('should read a dark board with shaded cells and pencil marks exactly', () => {
         const index = gridFixtures.findIndex(fixture => fixture.file === 'app-ios-pencil-marks-dark.jpg');
 
-        expect(puzzleStrings[index]).toBe(gridFixtures[index].expected);
+        expect(puzzleStrings[index]).toBe(gridFixtures[index]?.expected ?? '');
     });
 
     it('should identify at least 95% of filled-cell handwriting masks without false flags on other fixtures', () => {
         const cells = gridFixtures.flatMap((fixture, index) => {
             const recognition = recognitions[index];
 
-            return recognition.kind === GridRecognitionKindEnum.RECOGNIZED
+            return recognition?.kind === GridRecognitionKindEnum.RECOGNIZED
                 ? Array.from(fixture.expected, (digit, cell) => ({
                       filled: digit !== '.',
                       handwritingFixture: fixture.handwritten.length > 0,
@@ -120,7 +125,7 @@ describe('recognizeGrid', () => {
         expect(
             gridFixtures.filter(fixture => fixture.handwritten.length > 0).map(fixture => /^[h.]{81}$/u.test(fixture.handwritten))
         ).toEqual(Array.from({ length: 6 }, () => true));
-        expect(cells.filter(cell => !cell.handwritingFixture || !cell.filled).some(cell => cell.actual)).toBe(false);
+        expect(cells.filter(cell => !cell.handwritingFixture || !cell.filled).some(cell => cell.actual === true)).toBe(false);
         expect(handwritingCells.filter(cell => cell.actual === cell.expected).length / handwritingCells.length).toBeGreaterThanOrEqual(
             MINIMUM_HANDWRITTEN_ACCURACY
         );
@@ -167,16 +172,16 @@ describe('recognizeGrid', () => {
         [0, 1],
         [0, -1]
     ])('should read a board cut off by the surrounding page at (%i, %i)', (directionX, directionY) => {
-        const { canvas, margin, cellSize } = renderPrintedGrid(gridFixtures[0].expected);
+        const { canvas, margin, cellSize } = renderPrintedGrid(firstGridFixture.expected);
         const hidden = Math.round(margin + HIDDEN_CELL_RATIO * cellSize);
 
         expect(readInnerCells(recognizeOnDarkPage(canvas, directionX * hidden, directionY * hidden))).toBe(
-            readInnerCells(gridFixtures[0].expected)
+            readInnerCells(firstGridFixture.expected)
         );
     });
 
     it.each([1, 2])('should leave cells that hold only pencil marks empty with every %i. clue printed', clueStep => {
-        const puzzle = Array.from(gridFixtures[0].expected, (digit, cell) => (cell % clueStep === 0 ? digit : '.')).join('');
+        const puzzle = Array.from(firstGridFixture.expected, (digit, cell) => (cell % clueStep === 0 ? digit : '.')).join('');
         const { canvas, context, margin, cellSize } = renderPrintedGrid(puzzle);
 
         context.resetTransform();
@@ -199,7 +204,7 @@ describe('recognizeGrid', () => {
     });
 
     it('should flag colored handwriting on tinted paper', () => {
-        const puzzle = gridFixtures[0].expected;
+        const puzzle = firstGridFixture.expected;
         const cell = puzzle.indexOf('.');
         const { canvas, context, margin, cellSize } = renderPrintedGrid(puzzle);
 
@@ -253,7 +258,7 @@ describe('recognizeGrid', () => {
     });
 
     it('should return a confidence for every cell and the digit probabilities of every filled cell', () => {
-        const recognition = recognizeFixture(gridFixtures[0].file);
+        const recognition = recognizeFixture(firstGridFixture.file);
 
         expect(recognition).toSatisfy(
             (result: GridRecognitionType) =>

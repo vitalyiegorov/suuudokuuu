@@ -1427,6 +1427,25 @@
             }
         },
         {
+            "files": [
+                "packages/grid-vision/src/board/util/find-grid-board.util.ts",
+                "packages/grid-vision/src/board/util/find-grid-lattice.util.ts",
+                "packages/grid-vision/src/board/util/find-ridges.util.ts",
+                "packages/grid-vision/src/board/util/has-dark-ink.util.ts",
+                "packages/grid-vision/src/board/util/warp-board.util.ts",
+                "packages/grid-vision/src/glyph/util/extract-cell-glyph.util.ts",
+                "packages/grid-vision/src/glyph/util/read-cell-ink.util.ts",
+                "packages/grid-vision/src/glyph/util/run-classifier-layer.util.ts",
+                "packages/grid-vision/src/image/util/adaptive-threshold.util.ts",
+                "packages/grid-vision/src/image/util/downscale-luma.util.ts",
+                "packages/grid-vision/src/image/util/invert-levels.util.ts"
+            ],
+            "plugins": ["typescript"],
+            "rules": {
+                "typescript/no-non-null-assertion": "off"
+            }
+        },
+        {
             "files": ["packages/techniques/src/chain/technique/aic.technique.ts"],
             "plugins": ["unicorn"],
             "rules": {

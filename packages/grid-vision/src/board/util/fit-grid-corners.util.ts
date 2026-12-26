@@ -22,7 +22,7 @@ const sumLineBand = (profile: Float32Array, center: number, weigh: (position: nu
     let sum = 0;
 
     for (let position = Math.max(0, center - LINE_BAND); position <= Math.min(WARPED_GRID_SIZE - 1, center + LINE_BAND); position += 1) {
-        sum += profile[position] * weigh(position);
+        sum += (profile[position] ?? 0) * weigh(position);
     }
 
     return sum;
@@ -47,7 +47,7 @@ const findLineComb = (profile: Float32Array) => {
                 const rounding = start + line * pitch + pixelCenter;
 
                 if (rounding >= 0 && rounding < size) {
-                    score += smoothed[rounding - (rounding % 1)] * (line % boxSize === 0 ? boxWeight : 1);
+                    score += (smoothed[rounding - (rounding % 1)] ?? 0) * (line % boxSize === 0 ? boxWeight : 1);
                 }
             }
 
@@ -84,30 +84,31 @@ const fitGridEdges = (mask: BinaryImageInterface, isVertical: boolean, stripCent
     return { start: start + PIXEL_CENTER, end: start + GRID_SIZE * pitch + PIXEL_CENTER };
 };
 
+const fitSide = (firstPosition: number, lastPosition: number) => {
+    const slope = (lastPosition - firstPosition) / (LAST_STRIP_CENTER - FIRST_STRIP_CENTER);
+
+    return { slope, intercept: firstPosition - slope * FIRST_STRIP_CENTER };
+};
+
 const fitGridSides = (mask: BinaryImageInterface, isVertical: boolean) => {
     const first = fitGridEdges(mask, isVertical, FIRST_STRIP_CENTER);
     const last = fitGridEdges(mask, isVertical, LAST_STRIP_CENTER);
 
-    return [
-        { first: first.start, last: last.start },
-        { first: first.end, last: last.end }
-    ].map(({ first: firstPosition, last: lastPosition }) => {
-        const slope = (lastPosition - firstPosition) / (LAST_STRIP_CENTER - FIRST_STRIP_CENTER);
-
-        return { slope, intercept: firstPosition - slope * FIRST_STRIP_CENTER };
-    });
+    return [fitSide(first.start, last.start), fitSide(first.end, last.end)] as const;
 };
 
 export const fitGridCorners = (mask: BinaryImageInterface): PointInterface[] => {
     const [top, bottom] = fitGridSides(mask, false);
     const [left, right] = fitGridSides(mask, true);
 
-    return [
-        [top, left],
-        [top, right],
-        [bottom, right],
-        [bottom, left]
-    ].map(([horizontal, vertical]) => {
+    return (
+        [
+            [top, left],
+            [top, right],
+            [bottom, right],
+            [bottom, left]
+        ] as const
+    ).map(([horizontal, vertical]) => {
         const y = (horizontal.intercept + horizontal.slope * vertical.intercept) / (1 - horizontal.slope * vertical.slope);
 
         return { x: vertical.intercept + vertical.slope * y, y };
