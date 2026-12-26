@@ -197,15 +197,17 @@ jobs:
                   preview_url=$(bunx --no-install vercel deploy --prebuilt --token="$VERCEL_TOKEN" 2>"$deploy_log" | tail -n1) || {
                     status=$?
                     case "$(tr '[:upper:]' '[:lower:]' < "$deploy_log")" in
+                      *eacces*|*"permission denied while accessing"*) reason="local file permission denied" ;;
                       *"git author"*"access"*) reason="Git author lacks project access" ;;
                       *cannot-load-project-settings*|*project_unauthorized*|*team_unauthorized*|*"could not retrieve project settings"*) reason="cannot access project settings" ;;
-                      *missing-token-value*|*invalid-token-value*|*"token provided via"*"is not valid"*|*"could not authenticate"*|\
+                      *"provide valid credentials"*|*missing-token-value*|*invalid-token-value*|*"token provided via"*"is not valid"*|*"could not authenticate"*|\
                       *"invalid token"*|*"token is not valid"*|*"token is invalid"*|*"token has expired"*|*"expired token"*|*"missing token"*|*"no existing credentials"*)
                         reason="invalid, expired or missing Vercel credentials" ;;
                       *forbidden*|*"denied access"*|*"access denied"*|*"not have access"*|*"don't have access"*|\
-                      *"don't have permissions"*|*"grant the required access"*|*"permission denied"*|*"not authorized"*)
+                      *"don't have permission"*|*"not have permission"*|*"grant the required access"*|*"not authorized"*)
                         reason="Vercel permission denied" ;;
-                      *"rate limit"*|*rate_limited*|*"too many requests"*) reason="rate limit exceeded" ;;
+                      *"rate limit"*|*rate_limited*|*"too many requests"*|*"creating deployments at a very fast pace"*|\
+                      *"request limit was reached"*|*"retried with the current limit"*) reason="rate limit exceeded" ;;
                       *etimedout*|*econnreset*|*enotfound*|*"fetch failed"*|*"verify your internet connectivity"*) reason="network failure" ;;
                       *) reason="unrecognized Vercel error" ;;
                     esac
