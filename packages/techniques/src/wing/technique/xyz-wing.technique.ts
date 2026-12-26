@@ -2,7 +2,6 @@ import { isDefined } from '@rnw-community/shared';
 
 import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
 import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
-import { getCommonPeerEliminations } from '../../@generic/util/get-common-peer-eliminations.util';
 import { getPairs } from '../../@generic/util/get-pairs.util';
 import { getUniqueValues } from '../../@generic/util/get-unique-values.util';
 import { isBivalueCell } from '../../@generic/util/is-bivalue-cell.util';
@@ -33,7 +32,7 @@ export class XYZWingTechnique implements TechniqueStrategyInterface {
 
                 if (pincerCandidates.length === 3 && sharedCandidates.length === 1 && isDefined(eliminationValue)) {
                     const reasonCells = [pivot, firstPincer, secondPincer];
-                    const eliminations = getCommonPeerEliminations(context, reasonCells, eliminationValue, reasonCells);
+                    const eliminations = context.getCommonPeerEliminations(reasonCells, eliminationValue);
 
                     results.push(...createEliminationResults(this.technique, eliminations, reasonCells));
                 }

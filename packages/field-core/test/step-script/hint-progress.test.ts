@@ -3,7 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import { defaultSudokuConfig, DifficultyEnum, getCellKey, getFieldCell, Sudoku } from '@suuudokuuu/generator';
 import { getHellCorpusRecord, getInfinityCorpusPuzzle, hellCorpusSize } from '@suuudokuuu/hell-corpus';
 import { createSeededRandom } from '@suuudokuuu/solver-core';
-import { findPlacementChain } from '@suuudokuuu/techniques';
+import { CandidateContext, findPlacementChain } from '@suuudokuuu/techniques';
 
 import { FieldEngine } from '../../src/field-engine/class/field-engine.class';
 import { StepScriptStepKindEnum } from '../../src/step-script/enum/step-script-step-kind.enum';
@@ -106,10 +106,10 @@ const playHints = (puzzle: string, noteMode: NoteModeType): { outcome: string; p
         const wrongEliminations = script.eliminations.filter(({ cell, value }) => engine.Sudoku.getCorrectValue(cell) === value);
         const candidatesBefore = getRemainingCandidateCount(engine);
         const chain = findPlacementChain(
-            engine.Sudoku,
-            undefined,
-            getBlankCells(engine).flatMap(cell =>
-                (engine.getSnapshot().eliminatedCandidates[getCellKey(cell)] ?? []).map(value => ({ cell, value }))
+            CandidateContext.fromSudoku(engine.Sudoku).withEliminations(
+                getBlankCells(engine).flatMap(cell =>
+                    (engine.getSnapshot().eliminatedCandidates[getCellKey(cell)] ?? []).map(value => ({ cell, value }))
+                )
             )
         );
         const chainPlacement = chain.at(-1);

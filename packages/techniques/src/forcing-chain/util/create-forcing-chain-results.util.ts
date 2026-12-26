@@ -10,13 +10,12 @@ import { HypothesisPathTracer } from '../class/hypothesis-path-tracer.class';
 import { FORCING_CHAIN_MIN_BRANCHES } from '../constant/forcing-chain-min-branches.constant';
 import { FORCING_CHAIN_MIN_CELLS } from '../constant/forcing-chain-min-cells.constant';
 
-import { createForcingBranch } from './create-forcing-branch.util';
 import { getHypothesisReasonCells } from './get-hypothesis-reason-cells.util';
 
 import type { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
 import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
 import type { TechniqueSearchScopeInterface } from '../../@generic/interface/technique-search-scope.interface';
-import type { ForcingOutcomeType } from '../../@generic/type/forcing-outcome.type';
+import type { ForcingChainScanInterface } from '../interface/forcing-chain-scan.interface';
 import type { HypothesisBoardInterface } from '../interface/hypothesis-board.interface';
 import type { HypothesisPropagationInterface } from '../interface/hypothesis-propagation.interface';
 import type { IndexedCandidateInterface } from '../interface/indexed-candidate.interface';
@@ -80,39 +79,12 @@ const getCommonEliminations = (
     return eliminations;
 };
 
-const createForcingPlacementResult = (
-    technique: SolutionTechniqueEnum,
-    board: HypothesisBoardInterface,
-    placement: IndexedCandidateInterface,
-    reasonCells: CellInterface[]
-): TechniqueResultInterface => ({
-    ...createPlacementResult(technique, getIndexedCell(board.cells, placement.cellIndex), placement.value, reasonCells),
-    chainLength: reasonCells.length
-});
-
-const getBranchOutcome = (result: TechniqueResultInterface): ForcingOutcomeType =>
-    result.kind === 'placement'
-        ? { kind: ForcingOutcomeKindEnum.COMMON_PLACEMENT, cell: result.cell, value: result.value }
-        : { kind: ForcingOutcomeKindEnum.COMMON_ELIMINATIONS, eliminations: result.eliminations };
-
-const addBranches = (
-    board: HypothesisBoardInterface,
-    propagations: HypothesisPropagationInterface[],
-    result: TechniqueResultInterface,
-    getPath: (tracer: HypothesisPathTracer) => number[]
-): TechniqueResultInterface => ({
-    ...result,
-    branches: propagations.map(propagation =>
-        createForcingBranch(board, propagation, getBranchOutcome(result), () => getPath(new HypothesisPathTracer(board, propagation)))
-    )
-});
-
 export const createForcingChainResults = (
     technique: SolutionTechniqueEnum,
-    board: HypothesisBoardInterface,
-    propagations: HypothesisPropagationInterface[],
-    scope: TechniqueSearchScopeInterface
+    { propagator, scope }: ForcingChainScanInterface,
+    propagations: HypothesisPropagationInterface[]
 ): TechniqueResultInterface[] => {
+    const board = propagator.getBoard();
     const hasUsableBranches =
         propagations.length >= FORCING_CHAIN_MIN_BRANCHES && !propagations.some(propagation => propagation.hasContradiction);
 
@@ -126,18 +98,36 @@ export const createForcingChainResults = (
         return [];
     }
 
-    const placementResults = getCommonPlacements(board, propagations, scope).map(placement =>
-        addBranches(board, propagations, createForcingPlacementResult(technique, board, placement, reasonCells), tracer =>
-            tracer.getPlacementPath(placement.cellIndex)
-        )
-    );
+    const placementResults = getCommonPlacements(board, propagations, scope).map(({ cellIndex, value }) => {
+        const cell = getIndexedCell(board.cells, cellIndex);
+
+        return {
+            ...createPlacementResult(technique, cell, value),
+            reasonCells: [...reasonCells],
+            chainLength: reasonCells.length,
+            branches: propagations.map(propagation =>
+                propagator.createForcingBranch(propagation, { kind: ForcingOutcomeKindEnum.COMMON_PLACEMENT, cell, value }, () =>
+                    new HypothesisPathTracer(board, propagation).getPlacementPath(cellIndex)
+                )
+            )
+        };
+    });
     const eliminations = getCommonEliminations(board, propagations, scope);
     const eliminationResults = createEliminationResults(
         technique,
         eliminations.map(elimination => ({ cell: getIndexedCell(board.cells, elimination.cellIndex), value: elimination.value })),
-        reasonCells,
-        reasonCells.length
-    ).map(result => addBranches(board, propagations, result, tracer => tracer.getEliminationPath(eliminations)));
+        reasonCells
+    ).map(result => ({
+        ...result,
+        chainLength: reasonCells.length,
+        branches: propagations.map(propagation =>
+            propagator.createForcingBranch(
+                propagation,
+                { kind: ForcingOutcomeKindEnum.COMMON_ELIMINATIONS, eliminations: result.eliminations },
+                () => new HypothesisPathTracer(board, propagation).getEliminationPath(eliminations)
+            )
+        )
+    }));
 
     return [...placementResults, ...eliminationResults];
 };

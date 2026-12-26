@@ -29,7 +29,7 @@ export class NakedSingleTechnique implements TechniqueStrategyInterface {
 
     private createResult(context: CandidateContext, cell: CellInterface, value: number): TechniqueResultInterface {
         return {
-            ...createPlacementResult(this.technique, cell, value, []),
+            ...createPlacementResult(this.technique, cell, value),
             get reasonCells() {
                 const filledPeers = context.getPeers(cell).filter(peer => !context.isBlankCell(peer));
 

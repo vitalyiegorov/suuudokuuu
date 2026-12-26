@@ -1,5 +1,5 @@
 import { getCellKey } from '@suuudokuuu/generator';
-import { createTechniqueStrategies, findPlacementChain } from '@suuudokuuu/techniques';
+import { CandidateContext, createTechniqueStrategies, findPlacementChain } from '@suuudokuuu/techniques';
 
 import { isDefined } from '@rnw-community/shared';
 
@@ -25,7 +25,11 @@ export const findHintStepScript = (
                 .filter(value => value !== sudoku.getCorrectValue(cell))
                 .map(value => ({ cell, value }))
         );
-    const chain = findPlacementChain(sudoku, createTechniqueStrategies(), previousEliminations, true);
+    const chain = findPlacementChain(
+        CandidateContext.fromSudoku(sudoku).withEliminations(previousEliminations),
+        createTechniqueStrategies(),
+        true
+    );
 
     const [firstResult] = chain;
 

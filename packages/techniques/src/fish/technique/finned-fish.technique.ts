@@ -76,7 +76,7 @@ export class FinnedFishTechnique extends AbstractFishTechnique<FinnedFishTechniq
             return [];
         }
 
-        if (isDefined(targetCell) && !this.canReachTarget(base, coverMask, finGroup, targetCell)) {
+        if (isDefined(targetCell) && (finGroup !== targetCell.group || !this.coversTarget(base, coverMask, targetCell))) {
             return [];
         }
 
@@ -99,10 +99,10 @@ export class FinnedFishTechnique extends AbstractFishTechnique<FinnedFishTechniq
             : [];
     }
 
-    private canReachTarget(base: FishBaseInterface, coverMask: number, finGroup: number, targetCell: CellInterface): boolean {
+    private coversTarget(base: FishBaseInterface, coverMask: number, targetCell: CellInterface): boolean {
         const targetCoverIndex = this.getCellIndexByLineType(targetCell, base.coverType);
 
-        return finGroup === targetCell.group && (coverMask & getPositionBit(targetCoverIndex)) !== 0;
+        return (coverMask & getPositionBit(targetCoverIndex)) !== 0;
     }
 
     private getLargestGroupCellCount(entry: UnitValueEntryInterface): number {

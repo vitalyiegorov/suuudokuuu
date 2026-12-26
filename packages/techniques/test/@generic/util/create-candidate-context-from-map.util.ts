@@ -13,5 +13,5 @@ export const createCandidateContextFromMap = (...candidateSpecs: CandidateCellSp
         candidateMap[CandidateContext.getCellKey(getFieldCell(field, { x: columnIndex, y: rowIndex }))] = candidates;
     }
 
-    return new CandidateContext(defaultSudokuConfig, field, candidateMap);
+    return CandidateContext.fromCandidateMap(defaultSudokuConfig, field, candidateMap);
 };

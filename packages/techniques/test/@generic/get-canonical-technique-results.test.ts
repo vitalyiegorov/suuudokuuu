@@ -27,9 +27,9 @@ describe('getCanonicalTechniqueResults', () => {
     it('preserves distinct placement cells and values while deduplicating equivalent placements', () => {
         expect.assertions(1);
 
-        const firstPlacement = createPlacementResult(SolutionTechniqueEnum.CellForcingChain, firstCell, 1, [firstCell]);
-        const secondPlacement = createPlacementResult(SolutionTechniqueEnum.CellForcingChain, secondCell, 1, [secondCell]);
-        const otherValuePlacement = createPlacementResult(SolutionTechniqueEnum.CellForcingChain, firstCell, 2, [firstCell]);
+        const firstPlacement = createPlacementResult(SolutionTechniqueEnum.CellForcingChain, firstCell, 1);
+        const secondPlacement = createPlacementResult(SolutionTechniqueEnum.CellForcingChain, secondCell, 1);
+        const otherValuePlacement = createPlacementResult(SolutionTechniqueEnum.CellForcingChain, firstCell, 2);
         const elimination = { ...createResult([firstCell]), technique: SolutionTechniqueEnum.CellForcingChain };
 
         expect(getCanonicalTechniqueResults([elimination, secondPlacement, otherValuePlacement, firstPlacement, firstPlacement])).toEqual([

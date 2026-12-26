@@ -30,7 +30,9 @@ export class BivalueUniversalGraveTechnique implements TechniqueStrategyInterfac
             return [];
         }
 
-        return [createPlacementResult(this.technique, extraCell, value, this.getReasonCells(context, extraCell, value))];
+        return [
+            { ...createPlacementResult(this.technique, extraCell, value), reasonCells: this.getReasonCells(context, extraCell, value) }
+        ];
     }
 
     private getExtraCell(context: CandidateContext): CellInterface | null {
@@ -46,20 +48,17 @@ export class BivalueUniversalGraveTechnique implements TechniqueStrategyInterfac
     }
 
     private escapesGrave(context: CandidateContext, extraCell: CellInterface, value: number): boolean {
-        return context.getUnits().every(unit => this.hasGraveCandidateCounts(context, unit, extraCell, value));
+        return context
+            .getUnits()
+            .every(unit =>
+                this.hasGraveCandidateCounts(context, unit, unit.cells.some(cell => isSameCell(cell, extraCell)) ? value : null)
+            );
     }
 
-    private hasGraveCandidateCounts(
-        context: CandidateContext,
-        unit: CandidateUnitInterface,
-        extraCell: CellInterface,
-        value: number
-    ): boolean {
-        const holdsExtraCell = unit.cells.some(cell => isSameCell(cell, extraCell));
-
+    private hasGraveCandidateCounts(context: CandidateContext, unit: CandidateUnitInterface, extraValue: number | null): boolean {
         return context.getValues().every(candidate => {
             const candidateCount = unit.cells.filter(cell => context.getCandidates(cell).includes(candidate)).length;
-            const graveCount = holdsExtraCell && candidate === value ? extraCellCandidateCount : graveCandidateCount;
+            const graveCount = candidate === extraValue ? extraCellCandidateCount : graveCandidateCount;
 
             return candidateCount === 0 || candidateCount === graveCount;
         });

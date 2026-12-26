@@ -299,12 +299,7 @@
                         "skipComments": true
                     }
                 ],
-                "max-params": [
-                    "error",
-                    {
-                        "max": 4
-                    }
-                ],
+                "max-params": ["error", 3],
                 "max-statements": [
                     "error",
                     {
@@ -1281,6 +1276,12 @@
                 ]
             },
             "plugins": ["vitest", "promise"]
+        },
+        {
+            "files": ["packages/{encoder,field-core,grid-vision,progress}/**", "apps/**", "tests/web-tests/**"],
+            "rules": {
+                "max-params": ["error", 4]
+            }
         },
         {
             "files": [

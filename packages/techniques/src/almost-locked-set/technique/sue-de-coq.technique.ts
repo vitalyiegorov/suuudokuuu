@@ -19,12 +19,6 @@ interface CellSubsetInterface {
     readonly valueMask: number;
 }
 
-interface IntersectionInterface {
-    readonly lineCells: readonly CellInterface[];
-    readonly boxCells: readonly CellInterface[];
-    readonly core: CellSubsetInterface;
-}
-
 const minimumCoreSize = 2;
 const minimumCoreExtraValues = 2;
 
@@ -71,17 +65,14 @@ const getCellSubsets = (context: CandidateContext, cells: readonly CellInterface
 const getRemainingEliminations = (
     context: CandidateContext,
     unitCells: readonly CellInterface[],
-    patternCells: readonly CellInterface[],
     values: readonly number[]
 ): CandidateEliminationInterface[] =>
-    unitCells
-        .filter(cell => !patternCells.includes(cell))
-        .flatMap(cell =>
-            context
-                .getCandidates(cell)
-                .filter(value => values.includes(value))
-                .map(value => ({ cell, value }))
-        );
+    unitCells.flatMap(cell =>
+        context
+            .getCandidates(cell)
+            .filter(value => values.includes(value))
+            .map(value => ({ cell, value }))
+    );
 
 const getUniqueEliminations = (eliminations: readonly CandidateEliminationInterface[]): CandidateEliminationInterface[] =>
     eliminations.filter(
@@ -133,58 +124,45 @@ export class SueDeCoqTechnique implements TechniqueStrategyInterface {
             1
         );
 
-        return cores.flatMap(core =>
-            this.findCoreResults(context, { lineCells: line.cells, boxCells: box.cells, core }, lineArms, boxArms)
-        );
-    }
+        return cores.flatMap(core => {
+            const getSlack = (arm: CellSubsetInterface): number => arm.cells.length - countOtherValues(arm.valueMask, core.valueMask);
+            const isConnectedArm = (arm: CellSubsetInterface): boolean => sharesValue(arm.valueMask, core.valueMask);
+            const boxArmsBySlack = Map.groupBy(boxArms.filter(isConnectedArm), getSlack);
+            const results: TechniqueResultInterface[] = [];
 
-    private findCoreResults(
-        context: CandidateContext,
-        intersection: IntersectionInterface,
-        lineArms: readonly CellSubsetInterface[],
-        boxArms: readonly CellSubsetInterface[]
-    ): TechniqueResultInterface[] {
-        const { core } = intersection;
-        const getSlack = (arm: CellSubsetInterface): number => arm.cells.length - countOtherValues(arm.valueMask, core.valueMask);
-        const isConnectedArm = (arm: CellSubsetInterface): boolean => sharesValue(arm.valueMask, core.valueMask);
-        const boxArmsBySlack = Map.groupBy(boxArms.filter(isConnectedArm), getSlack);
-        const results: TechniqueResultInterface[] = [];
+            for (const lineArm of lineArms.filter(isConnectedArm)) {
+                const requiredBoxSlack = countMaskBits(core.valueMask) - core.cells.length - getSlack(lineArm);
 
-        for (const lineArm of lineArms.filter(isConnectedArm)) {
-            const requiredBoxSlack = countMaskBits(core.valueMask) - core.cells.length - getSlack(lineArm);
+                for (const boxArm of boxArmsBySlack.get(requiredBoxSlack) ?? []) {
+                    if (!sharesValue(lineArm.valueMask, boxArm.valueMask)) {
+                        const patternCells = [...core.cells, ...lineArm.cells, ...boxArm.cells];
+                        const eliminations = getUniqueEliminations([
+                            ...getRemainingEliminations(
+                                context,
+                                line.cells.filter(cell => !patternCells.includes(cell)),
+                                [...getValues(lineArm.valueMask), ...getValues(core.valueMask, boxArm.valueMask)]
+                            ),
+                            ...getRemainingEliminations(
+                                context,
+                                box.cells.filter(cell => !patternCells.includes(cell)),
+                                [...getValues(boxArm.valueMask), ...getValues(core.valueMask, lineArm.valueMask)]
+                            )
+                        ]);
 
-            for (const boxArm of boxArmsBySlack.get(requiredBoxSlack) ?? []) {
-                if (!sharesValue(lineArm.valueMask, boxArm.valueMask)) {
-                    results.push(...this.createResults(context, intersection, lineArm, boxArm));
+                        results.push(...this.createResults(context, patternCells, eliminations));
+                    }
                 }
             }
-        }
 
-        return results;
+            return results;
+        });
     }
 
     private createResults(
         context: CandidateContext,
-        { boxCells, core, lineCells }: IntersectionInterface,
-        lineArm: CellSubsetInterface,
-        boxArm: CellSubsetInterface
+        patternCells: readonly CellInterface[],
+        eliminations: CandidateEliminationInterface[]
     ): TechniqueResultInterface[] {
-        const patternCells = [...core.cells, ...lineArm.cells, ...boxArm.cells];
-        const eliminations = getUniqueEliminations([
-            ...getRemainingEliminations(
-                context,
-                lineCells,
-                [...core.cells, ...lineArm.cells],
-                [...getValues(lineArm.valueMask), ...getValues(core.valueMask, boxArm.valueMask)]
-            ),
-            ...getRemainingEliminations(
-                context,
-                boxCells,
-                [...core.cells, ...boxArm.cells],
-                [...getValues(boxArm.valueMask), ...getValues(core.valueMask, lineArm.valueMask)]
-            )
-        ]);
-
         return createEliminationResults(this.technique, eliminations, patternCells).map(result => ({
             ...result,
             patternCandidates: patternCells.flatMap(cell => context.getCandidates(cell).map(value => ({ cell, value })))

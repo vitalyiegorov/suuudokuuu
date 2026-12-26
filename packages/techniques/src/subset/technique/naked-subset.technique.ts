@@ -10,7 +10,6 @@ import { isSameCell } from '../../@generic/util/is-same-cell.util';
 import type { CandidateContext } from '../../@generic/class/candidate-context.class';
 import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface';
 import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { CellInterface } from '@suuudokuuu/generator';
 
 export class NakedSubsetTechnique extends AbstractSizedTechnique {
     find(context: CandidateContext): TechniqueResultInterface[] {
@@ -30,23 +29,33 @@ export class NakedSubsetTechnique extends AbstractSizedTechnique {
             forEachCombination(candidateCellIndexes, this.size, subsetCellIndexes => {
                 const valueMask = this.getSubsetValueMask(candidateMasks, subsetCellIndexes);
 
-                if (countMaskBits(valueMask) === this.size) {
-                    const subsetCells = subsetCellIndexes.map(cellIndex => getIndexedCell(cells, cellIndex));
-                    const eliminations = this.getNakedEliminations(
-                        context,
-                        unitCells,
-                        subsetCells,
-                        getMaskValues(valueMask, context.getValues().length)
-                    );
-
-                    results.push(
-                        ...createEliminationResults(this.technique, eliminations, subsetCells).map(result => ({
-                            ...result,
-                            patternCandidates: subsetCells.flatMap(cell => context.getCandidates(cell).map(value => ({ cell, value }))),
-                            unitCells
-                        }))
-                    );
+                if (countMaskBits(valueMask) !== this.size) {
+                    return;
                 }
+
+                const subsetCells = subsetCellIndexes.map(cellIndex => getIndexedCell(cells, cellIndex));
+                const values = getMaskValues(valueMask, context.getValues().length);
+                const eliminations: CandidateEliminationInterface[] = [];
+
+                for (const cell of unitCells) {
+                    if (!subsetCells.some(subsetCell => isSameCell(subsetCell, cell))) {
+                        const candidates = context.getCandidates(cell);
+
+                        for (const value of values) {
+                            if (candidates.includes(value)) {
+                                eliminations.push({ cell, value });
+                            }
+                        }
+                    }
+                }
+
+                results.push(
+                    ...createEliminationResults(this.technique, eliminations, subsetCells).map(result => ({
+                        ...result,
+                        patternCandidates: subsetCells.flatMap(cell => context.getCandidates(cell).map(value => ({ cell, value }))),
+                        unitCells
+                    }))
+                );
             });
         }
 
@@ -61,28 +70,5 @@ export class NakedSubsetTechnique extends AbstractSizedTechnique {
         }
 
         return valueMask;
-    }
-
-    private getNakedEliminations(
-        context: CandidateContext,
-        unitCells: readonly CellInterface[],
-        subsetCells: readonly CellInterface[],
-        values: number[]
-    ): CandidateEliminationInterface[] {
-        const eliminations: CandidateEliminationInterface[] = [];
-
-        for (const cell of unitCells) {
-            const isSubsetCell = subsetCells.some(subsetCell => isSameCell(subsetCell, cell));
-
-            if (!isSubsetCell) {
-                for (const value of values) {
-                    if (context.getCandidates(cell).includes(value)) {
-                        eliminations.push({ cell, value });
-                    }
-                }
-            }
-        }
-
-        return eliminations;
     }
 }

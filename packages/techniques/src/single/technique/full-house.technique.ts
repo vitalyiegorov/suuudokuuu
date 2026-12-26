@@ -22,7 +22,7 @@ export class FullHouseTechnique implements TechniqueStrategyInterface {
                 const [value] = candidates;
 
                 if (candidates.length === 1 && isDefined(value)) {
-                    results.push(createPlacementResult(this.technique, targetCell, value, unit.cells));
+                    results.push({ ...createPlacementResult(this.technique, targetCell, value), reasonCells: [...unit.cells] });
                 }
             }
         }

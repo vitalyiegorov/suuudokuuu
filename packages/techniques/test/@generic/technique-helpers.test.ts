@@ -8,7 +8,6 @@ import { createEliminationResults } from '../../src/@generic/util/create-elimina
 import { createPlacementResult } from '../../src/@generic/util/create-placement-result.util';
 import { forEachCombination } from '../../src/@generic/util/for-each-combination.util';
 import { getBivalueCells } from '../../src/@generic/util/get-bivalue-cells.util';
-import { getCommonPeerEliminations } from '../../src/@generic/util/get-common-peer-eliminations.util';
 import { getIndexedCell } from '../../src/@generic/util/get-indexed-cell.util';
 import { getSearchEliminationValues } from '../../src/@generic/util/get-search-elimination-values.util';
 import { getSearchScope } from '../../src/@generic/util/get-search-scope.util';
@@ -27,7 +26,7 @@ describe('technique helpers', () => {
 
         const cell = getFieldCell(BLANK_FIELD, { x: 0, y: 0 });
 
-        expect(createPlacementResult(SolutionTechniqueEnum.NakedSingle, cell, 1, [cell])).toEqual({
+        expect(createPlacementResult(SolutionTechniqueEnum.NakedSingle, cell, 1)).toEqual({
             technique: SolutionTechniqueEnum.NakedSingle,
             cell,
             value: 1,
@@ -121,8 +120,6 @@ describe('technique helpers', () => {
         const eliminationCell = getFieldCell(BLANK_FIELD, { x: 1, y: 0 });
         const secondCell = getFieldCell(BLANK_FIELD, { x: 1, y: 1 });
 
-        expect(getCommonPeerEliminations(context, [firstCell, secondCell], 1, [firstCell, secondCell])).toEqual([
-            { cell: eliminationCell, value: 1 }
-        ]);
+        expect(context.getCommonPeerEliminations([firstCell, secondCell], 1)).toEqual([{ cell: eliminationCell, value: 1 }]);
     });
 });

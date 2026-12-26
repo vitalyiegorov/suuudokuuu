@@ -96,12 +96,11 @@ export class TechniqueManager {
     identifyMove(cell: CellInterface, techniqueOrder?: readonly SolutionTechniqueEnum[]): MoveClassificationInterface {
         const context = CandidateContext.fromSudoku(this.sudoku);
         const orderedStrategies = this.getOrderedStrategies(techniqueOrder);
-        const targetValue = this.getTargetValue(cell);
+        const target: TechniqueSearchTargetInterface = { cell, value: this.getTargetValue(cell), intent: 'direct' };
         const technique =
-            this.findTechnique(context, orderedStrategies, { cell, value: targetValue, intent: 'direct' }) ??
-            this.findIndirectTechnique(context, orderedStrategies, cell, targetValue);
+            this.findTechnique(context, orderedStrategies, target) ?? this.findIndirectTechnique(context, orderedStrategies, target);
 
-        return { technique: technique ?? SolutionTechniqueEnum.Guess, value: targetValue };
+        return { technique: technique ?? SolutionTechniqueEnum.Guess, value: target.value };
     }
 
     private playSingles(
@@ -159,8 +158,8 @@ export class TechniqueManager {
                 .find(context, target)
                 .find(candidate =>
                     target.intent === 'direct'
-                        ? this.isDirectResult(context, candidate, target.cell, target.value)
-                        : this.isEnablingResult(context, candidate, target.cell, target.value)
+                        ? this.isDirectResult(context, candidate, target)
+                        : this.isEnablingResult(context, candidate, target)
                 );
 
             if (isDefined(result)) {
@@ -174,20 +173,23 @@ export class TechniqueManager {
     private findIndirectTechnique(
         context: CandidateContext,
         strategies: TechniqueStrategyInterface[],
-        cell: CellInterface,
-        value: number
+        target: TechniqueSearchTargetInterface
     ): SolutionTechniqueEnum | null {
-        if (isForcedPlacement(context, cell, value)) {
+        if (isForcedPlacement(context, target.cell, target.value)) {
             return null;
         }
 
         return (
-            this.findTechnique(context, strategies, { cell, value, intent: 'enabling' }) ??
-            this.findComposedTechnique(context, strategies, cell, value)
+            this.findTechnique(context, strategies, { ...target, intent: 'enabling' }) ??
+            this.findComposedTechnique(context, strategies, target)
         );
     }
 
-    private isEnablingResult(context: CandidateContext, result: TechniqueResultInterface, cell: CellInterface, value: number): boolean {
+    private isEnablingResult(
+        context: CandidateContext,
+        result: TechniqueResultInterface,
+        { cell, value }: TechniqueSearchTargetInterface
+    ): boolean {
         const clearsPeerCandidate = result.eliminations.some(elimination => elimination.value === value && canSee(elimination.cell, cell));
 
         return clearsPeerCandidate && isForcedPlacement(context.withEliminations(result.eliminations), cell, value);
@@ -196,8 +198,7 @@ export class TechniqueManager {
     private findComposedTechnique(
         context: CandidateContext,
         orderedStrategies: TechniqueStrategyInterface[],
-        cell: CellInterface,
-        value: number
+        { cell, value }: TechniqueSearchTargetInterface
     ): SolutionTechniqueEnum | null {
         let composedContext = context;
         let hardestStrategyIndex = -1;
@@ -229,7 +230,11 @@ export class TechniqueManager {
         return cell.value === this.sudoku.Config.blankCellValue ? this.sudoku.getCorrectValue(cell) : cell.value;
     }
 
-    private isDirectResult(context: CandidateContext, result: TechniqueResultInterface, cell: CellInterface, value: number): boolean {
+    private isDirectResult(
+        context: CandidateContext,
+        result: TechniqueResultInterface,
+        { cell, value }: TechniqueSearchTargetInterface
+    ): boolean {
         if (result.kind === 'placement') {
             return isSameCell(result.cell, cell) && result.value === value;
         }

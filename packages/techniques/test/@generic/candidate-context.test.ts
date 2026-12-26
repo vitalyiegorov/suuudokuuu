@@ -21,7 +21,7 @@ describe('CandidateContext', () => {
             [getCellKey(getFieldCell(field, { x: 0, y: 0 }))]: [1, 2],
             [getCellKey(getFieldCell(field, { x: 1, y: 0 }))]: [3]
         };
-        const context = new CandidateContext(defaultSudokuConfig, field, candidateMap);
+        const context = CandidateContext.fromCandidateMap(defaultSudokuConfig, field, candidateMap);
 
         expect(context.getCandidates(getFieldCell(field, { x: 0, y: 0 }))).toEqual([1, 2]);
         expect(context.getCandidates(getFieldCell(field, { x: 1, y: 1 }))).toEqual([]);
@@ -38,7 +38,7 @@ describe('CandidateContext', () => {
         const candidateMap: CandidateMapType = {
             [getCellKey(getFieldCell(field, { x: 0, y: 0 }))]: candidates
         };
-        const context = new CandidateContext(defaultSudokuConfig, field, candidateMap);
+        const context = CandidateContext.fromCandidateMap(defaultSudokuConfig, field, candidateMap);
 
         candidates.pop();
 
@@ -52,7 +52,9 @@ describe('CandidateContext', () => {
             '.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize),
             defaultSudokuConfig
         ).Field;
-        const context = new CandidateContext(defaultSudokuConfig, field, { [getCellKey(getFieldCell(field, { x: 0, y: 0 }))]: [1, 2] });
+        const context = CandidateContext.fromCandidateMap(defaultSudokuConfig, field, {
+            [getCellKey(getFieldCell(field, { x: 0, y: 0 }))]: [1, 2]
+        });
 
         expect(() => Object.defineProperty(context.getCandidates(getFieldCell(field, { x: 0, y: 0 })), '0', { value: 9 })).toThrow();
         expect(context.getCandidates(getFieldCell(field, { x: 0, y: 0 }))).toEqual([1, 2]);
@@ -65,7 +67,7 @@ describe('CandidateContext', () => {
             '.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize),
             defaultSudokuConfig
         ).Field;
-        const context = new CandidateContext(defaultSudokuConfig, field, {
+        const context = CandidateContext.fromCandidateMap(defaultSudokuConfig, field, {
             [getCellKey(getFieldCell(field, { x: 0, y: 0 }))]: [1, 2, 3],
             [getCellKey(getFieldCell(field, { x: 1, y: 0 }))]: [1, 2]
         });
@@ -96,7 +98,7 @@ describe('CandidateContext', () => {
             '.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize),
             defaultSudokuConfig
         ).Field;
-        const context = new CandidateContext(defaultSudokuConfig, field, {
+        const context = CandidateContext.fromCandidateMap(defaultSudokuConfig, field, {
             [getCellKey(getFieldCell(field, { x: 0, y: 0 }))]: [1, 2, 3],
             [getCellKey(getFieldCell(field, { x: 1, y: 0 }))]: [1, 2],
             [getCellKey(getFieldCell(field, { x: 4, y: 4 }))]: [1, 5]
@@ -116,7 +118,7 @@ describe('CandidateContext', () => {
         const { fieldSize } = defaultSudokuConfig;
         const field = Sudoku.fromString('.'.repeat(fieldSize * fieldSize), defaultSudokuConfig).Field;
         const cell = { ...getFieldCell(field, { x: 2, y: 0 }), y: -1 };
-        const context = new CandidateContext(defaultSudokuConfig, field, {});
+        const context = CandidateContext.fromCandidateMap(defaultSudokuConfig, field, {});
 
         expect(context.withPlacements([{ cell, value: 5 }], new Uint16Array(fieldSize * fieldSize)).getCells()).toEqual(field.flat());
     });
@@ -143,7 +145,7 @@ describe('CandidateContext', () => {
         expect(context.hasContradiction()).toBe(false);
         expect(context.isSolved()).toBe(false);
         expect(emptiedContext.hasContradiction()).toBe(true);
-        expect(new CandidateContext(defaultSudokuConfig, sudoku.FullField).isSolved()).toBe(true);
+        expect(CandidateContext.fromCandidateMap(defaultSudokuConfig, sudoku.FullField).isSolved()).toBe(true);
     });
 
     it('should return row column and group cells', () => {
@@ -153,7 +155,7 @@ describe('CandidateContext', () => {
             '.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize),
             defaultSudokuConfig
         ).Field;
-        const context = new CandidateContext(defaultSudokuConfig, field);
+        const context = CandidateContext.fromCandidateMap(defaultSudokuConfig, field);
 
         expect(context.getRowCells(1).map(getCellKey)).toEqual(['1:0', '1:1', '1:2', '1:3', '1:4', '1:5', '1:6', '1:7', '1:8']);
         expect(context.getColumnCells(2).map(getCellKey)).toEqual(['0:2', '1:2', '2:2', '3:2', '4:2', '5:2', '6:2', '7:2', '8:2']);
@@ -177,7 +179,7 @@ describe('CandidateContext', () => {
             '.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize),
             defaultSudokuConfig
         ).Field;
-        const context = new CandidateContext(defaultSudokuConfig, field);
+        const context = CandidateContext.fromCandidateMap(defaultSudokuConfig, field);
         const peers = context.getPeers(getFieldCell(field, { x: 0, y: 0 }));
         const peerKeys = peers.map(getCellKey);
 
@@ -193,7 +195,7 @@ describe('CandidateContext', () => {
             '.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize),
             defaultSudokuConfig
         ).Field;
-        const context = new CandidateContext(defaultSudokuConfig, field);
+        const context = CandidateContext.fromCandidateMap(defaultSudokuConfig, field);
         const commonPeers = context.getCommonPeers([getFieldCell(field, { x: 0, y: 0 }), getFieldCell(field, { x: 1, y: 1 })]);
         const commonPeerKeys = commonPeers.map(getCellKey);
 
@@ -209,7 +211,7 @@ describe('CandidateContext', () => {
             '.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize),
             defaultSudokuConfig
         ).Field;
-        const context = new CandidateContext(defaultSudokuConfig, field);
+        const context = CandidateContext.fromCandidateMap(defaultSudokuConfig, field);
         const unknownCell = { ...getFieldCell(field, { x: 0, y: 0 }), x: 99, y: 99, group: 99 };
 
         expect(context.getGroupCells(unknownCell)).toEqual([]);

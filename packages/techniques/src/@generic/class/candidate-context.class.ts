@@ -14,13 +14,11 @@ import type { CellInterface, FieldInterface, Sudoku, SudokuConfigInterface } fro
 
 const emptyCandidates: readonly number[] = Object.freeze([]);
 const emptyCells: readonly CellInterface[] = Object.freeze([]);
-const emptyCandidateMap: CandidateMapType = Object.freeze({});
 
 export class CandidateContext {
     readonly geometry: BoardGeometry;
 
     private hasCappedSearch = false;
-    private readonly candidatesByCellIndex: readonly (readonly number[])[];
 
     private cachedCells: readonly CellInterface[] | null = null;
     private cachedColumnCells: readonly (readonly CellInterface[])[] | null = null;
@@ -28,14 +26,12 @@ export class CandidateContext {
     private cachedUnits: readonly CandidateUnitInterface[] | null = null;
     private cachedPeerCells: (readonly CellInterface[] | null)[] | null = null;
 
-    constructor(
+    private constructor(
         private readonly config: SudokuConfigInterface,
         private readonly field: FieldInterface,
-        candidateMap: CandidateMapType = {},
-        candidatesByCellIndex?: readonly (readonly number[])[]
+        private readonly candidatesByCellIndex: readonly (readonly number[])[]
     ) {
         this.geometry = BoardGeometry.forBoard(config, field);
-        this.candidatesByCellIndex = isDefined(candidatesByCellIndex) ? candidatesByCellIndex : this.createCandidatesFromMap(candidateMap);
     }
 
     get isSearchCapped(): boolean {
@@ -86,7 +82,7 @@ export class CandidateContext {
             }
         }
 
-        return new CandidateContext(this.config, this.createFieldWithValue(cell, value), emptyCandidateMap, nextCandidatesByCellIndex);
+        return new CandidateContext(this.config, this.createFieldWithValue(cell, value), nextCandidatesByCellIndex);
     }
 
     withPlacements(placements: readonly Pick<TechniqueResultInterface, 'cell' | 'value'>[], candidateMasks: Uint16Array): CandidateContext {
@@ -103,7 +99,6 @@ export class CandidateContext {
         return new CandidateContext(
             this.config,
             field,
-            emptyCandidateMap,
             Array.from(candidateMasks, mask => (mask === 0 ? emptyCandidates : Object.freeze(getMaskValues(mask, this.config.fieldSize))))
         );
     }
@@ -189,24 +184,15 @@ export class CandidateContext {
             .map(peerCellIndex => getIndexedCell(allCells, peerCellIndex));
     }
 
-    private createCandidatesFromMap(candidateMap: CandidateMapType): readonly (readonly number[])[] {
-        const candidatesByCellIndex: (readonly number[])[] = [];
-
-        for (let cellIndex = 0; cellIndex < this.geometry.cellCount; cellIndex += 1) {
-            candidatesByCellIndex.push(emptyCandidates);
-        }
-
-        for (const row of this.field) {
-            for (const cell of row) {
-                const candidates = candidateMap[CandidateContext.getCellKey(cell)];
-
-                if (isDefined(candidates)) {
-                    candidatesByCellIndex[this.geometry.getCellIndex(cell)] = Object.freeze([...candidates]);
-                }
-            }
-        }
-
-        return candidatesByCellIndex;
+    getCommonPeerEliminations(
+        cells: readonly CellInterface[],
+        value: number,
+        reasonCells: readonly CellInterface[] = cells
+    ): CandidateEliminationInterface[] {
+        return this.getCommonPeers(cells)
+            .filter(cell => !reasonCells.some(reasonCell => isSameCell(reasonCell, cell)))
+            .filter(cell => this.getCandidates(cell).includes(value))
+            .map(cell => ({ cell, value }));
     }
 
     private getCachedGroupCells(): ReadonlyMap<number, readonly CellInterface[]> {
@@ -249,7 +235,7 @@ export class CandidateContext {
     }
 
     private createContextWithSameField(candidatesByCellIndex: readonly (readonly number[])[]): CandidateContext {
-        const context = new CandidateContext(this.config, this.field, emptyCandidateMap, candidatesByCellIndex);
+        const context = new CandidateContext(this.config, this.field, candidatesByCellIndex);
 
         context.cachedCells = this.cachedCells;
         context.cachedColumnCells = this.cachedColumnCells;
@@ -268,22 +254,32 @@ export class CandidateContext {
 
     static fromSudoku(sudoku: Sudoku): CandidateContext {
         const field = sudoku.Field.map(row => row.map(cell => ({ ...cell })));
-        const geometry = BoardGeometry.forBoard(sudoku.Config, field);
-        const candidatesByCellIndex: (readonly number[])[] = [];
 
-        for (let cellIndex = 0; cellIndex < geometry.cellCount; cellIndex += 1) {
-            candidatesByCellIndex.push(emptyCandidates);
-        }
+        return new CandidateContext(
+            sudoku.Config,
+            field,
+            field.flatMap(row =>
+                row.map(cell => (sudoku.isBlankCell(cell) ? Object.freeze(sudoku.getCellCandidates(cell)) : emptyCandidates))
+            )
+        );
+    }
 
-        for (const row of field) {
-            for (const cell of row) {
-                if (sudoku.isBlankCell(cell)) {
-                    candidatesByCellIndex[geometry.getCellIndex(cell)] = Object.freeze(sudoku.getCellCandidates(cell));
-                }
-            }
-        }
+    static fromCandidateMap(
+        config: SudokuConfigInterface,
+        field: FieldInterface,
+        candidateMap: Readonly<CandidateMapType> = {}
+    ): CandidateContext {
+        return new CandidateContext(
+            config,
+            field,
+            field.flatMap(row =>
+                row.map(cell => {
+                    const candidates = candidateMap[CandidateContext.getCellKey(cell)];
 
-        return new CandidateContext(sudoku.Config, field, emptyCandidateMap, candidatesByCellIndex);
+                    return isDefined(candidates) ? Object.freeze([...candidates]) : emptyCandidates;
+                })
+            )
+        );
     }
 
     static getCellKey(cell: CellInterface): string {

@@ -10,7 +10,6 @@ import { createTechniqueStrategies } from './create-technique-strategies.util';
 import { findProgressingStep } from './find-progressing-step.util';
 import { isProgressingResult } from './is-progressing-result.util';
 
-import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface';
 import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
 import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface';
 import type { Sudoku } from '@suuudokuuu/generator';
@@ -171,52 +170,43 @@ const findShortPlacementRoute = (
     return [];
 };
 
-const findGreedyPlacementChain = (
+const extendGreedyPlacementChain = (
     strategies: TechniqueStrategyInterface[],
     startContext: CandidateContext,
-    firstStep: TechniqueResultInterface,
-    contexts: CandidateContext[]
-): TechniqueResultInterface[] => {
-    const steps: TechniqueResultInterface[] = [];
-
+    firstStep: TechniqueResultInterface
+): { readonly steps: TechniqueResultInterface[]; readonly contexts: CandidateContext[] } => {
+    const steps = [firstStep];
+    const contexts: CandidateContext[] = [];
     let context = startContext;
     let step: TechniqueResultInterface | null = firstStep;
 
-    while (isDefined(step)) {
-        steps.push(step);
+    while (isDefined(step) && step.kind !== 'placement') {
         contexts.push(context);
-
-        if (step.kind === 'placement') {
-            return pruneChain(strategies, steps, contexts);
-        }
-
         context = applyTechniqueStep(context, step);
 
         if (steps.length >= PLACEMENT_CHAIN.MAX_STEPS) {
-            contexts.push(context);
-
-            return steps;
+            break;
         }
 
         step = findProgressingStep(context, strategies);
+
+        if (!isDefined(step)) {
+            return { steps, contexts };
+        }
+
+        steps.push(step);
     }
 
-    return steps;
+    contexts.push(context);
+
+    return { steps, contexts };
 };
 
 const findPlacementRoute = (
     unbudgetedStrategies: TechniqueStrategyInterface[],
-    strategies: TechniqueStrategyInterface[],
-    startContext: CandidateContext,
-    firstStep: TechniqueResultInterface
+    steps: TechniqueResultInterface[],
+    contexts: CandidateContext[]
 ): TechniqueResultInterface[] => {
-    const contexts: CandidateContext[] = [];
-    const steps = findGreedyPlacementChain(strategies, startContext, firstStep, contexts);
-
-    if (steps.at(-1)?.kind === 'placement') {
-        return steps;
-    }
-
     const shortRouteStrategies = createBudgetedStrategies(unbudgetedStrategies);
     const singleStrategies = unbudgetedStrategies.filter(strategy => singleTechniques.has(strategy.technique));
 
@@ -232,9 +222,8 @@ const findPlacementRoute = (
 };
 
 export const findPlacementChain = (
-    sudoku: Sudoku,
+    start: Sudoku | CandidateContext,
     registryStrategies = createTechniqueStrategies(),
-    previousEliminations: CandidateEliminationInterface[] = [],
     includeFirstStepOnExhaustion = false
 ): TechniqueResultInterface[] => {
     const unbudgetedStrategies = [...registryStrategies]
@@ -244,8 +233,7 @@ export const findPlacementChain = (
         )
         .map(memoizeStrategy);
     const strategies = createBudgetedStrategies(unbudgetedStrategies);
-    const sudokuContext = CandidateContext.fromSudoku(sudoku);
-    const context = previousEliminations.length > 0 ? sudokuContext.withEliminations(previousEliminations) : sudokuContext;
+    const context = start instanceof CandidateContext ? start : CandidateContext.fromSudoku(start);
     const firstStep = findProgressingStep(context, strategies);
 
     if (!isDefined(firstStep)) {
@@ -256,16 +244,13 @@ export const findPlacementChain = (
     const isWithinDifficulty = (strategy: TechniqueStrategyInterface): boolean =>
         PLACEMENT_CHAIN.DIFFICULTIES[strategy.technique] <= difficultyLimit &&
         getChainFamilyRank(strategy.technique) <= getChainFamilyRank(firstStep.technique);
-    const route = findPlacementRoute(
-        unbudgetedStrategies.filter(isWithinDifficulty),
-        strategies.filter(isWithinDifficulty),
-        context,
-        firstStep
-    );
+    const greedyStrategies = strategies.filter(isWithinDifficulty);
+    const { steps, contexts } = extendGreedyPlacementChain(greedyStrategies, context, firstStep);
 
-    if (isNotEmptyArray(route) || !includeFirstStepOnExhaustion) {
-        return route;
-    }
+    const route =
+        steps.at(-1)?.kind === 'placement'
+            ? pruneChain(greedyStrategies, steps, contexts)
+            : findPlacementRoute(unbudgetedStrategies.filter(isWithinDifficulty), steps, contexts);
 
-    return [firstStep];
+    return isNotEmptyArray(route) || !includeFirstStepOnExhaustion ? route : [firstStep];
 };

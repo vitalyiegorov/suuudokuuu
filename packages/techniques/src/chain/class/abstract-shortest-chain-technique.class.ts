@@ -5,7 +5,6 @@ import { compareCells } from '../../@generic/util/compare-cells.util';
 import { compareChainLengths } from '../../@generic/util/compare-chain-lengths.util';
 import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
 import { getCanonicalTechniqueResults } from '../../@generic/util/get-canonical-technique-results.util';
-import { getCommonPeerEliminations } from '../../@generic/util/get-common-peer-eliminations.util';
 import { getSearchScope } from '../../@generic/util/get-search-scope.util';
 import { isSameCell } from '../../@generic/util/is-same-cell.util';
 
@@ -45,7 +44,7 @@ const getEndpointEliminations = (
     lastCell: CellInterface
 ): CandidateEliminationInterface[] => {
     if (!isDefined(target)) {
-        return getCommonPeerEliminations(context, [path[0] ?? lastCell, lastCell], value, path);
+        return context.getCommonPeerEliminations([path[0] ?? lastCell, lastCell], value, path);
     }
 
     return canSee(lastCell, target.cell) && !path.some(cell => isSameCell(cell, target.cell)) ? [{ cell: target.cell, value }] : [];
@@ -123,7 +122,11 @@ export abstract class AbstractShortestChainTechnique<
             const chain = this.getChain(nodes, scan.value);
 
             scan.results.push(
-                ...createEliminationResults(this.technique, eliminations, path, path.length).map(result => ({ ...result, chain }))
+                ...createEliminationResults(this.technique, eliminations, path).map(result => ({
+                    ...result,
+                    chainLength: path.length,
+                    chain
+                }))
             );
         }
     }
