@@ -34,8 +34,10 @@ describe('CompletedGameRepository', () => {
         Effect.gen(function* () {
             const completedGameRepository = yield* CompletedGameRepository;
 
-            yield* Effect.forEach(completedAtValues, completedAt =>
-                completedGameRepository.insert(makeGame(DifficultyEnum.Medium, completedAt))
+            yield* Effect.forEach(
+                completedAtValues,
+                completedAt => completedGameRepository.insert(makeGame(DifficultyEnum.Medium, completedAt)),
+                { concurrency: 1 }
             );
             yield* completedGameRepository.insert(makeGame(DifficultyEnum.Hell, 0));
 
@@ -59,8 +61,10 @@ describe('CompletedGameRepository', () => {
             const dailyGame = makeGame(DifficultyEnum.Medium, 0, firstDailyDayNumber);
 
             yield* completedGameRepository.insert(dailyGame);
-            yield* Effect.forEach(completedAtValues, completedAt =>
-                completedGameRepository.insert(makeGame(DifficultyEnum.Medium, completedAt))
+            yield* Effect.forEach(
+                completedAtValues,
+                completedAt => completedGameRepository.insert(makeGame(DifficultyEnum.Medium, completedAt)),
+                { concurrency: 1 }
             );
 
             const allGames = yield* completedGameRepository.findAll;
@@ -104,7 +108,8 @@ describe('CompletedGameRepository', () => {
                     makeGame(DifficultyEnum.Hard, 3, firstDailyDayNumber + 1),
                     makeGame(DifficultyEnum.Hard, 4, firstDailyDayNumber + 1)
                 ],
-                game => completedGameRepository.insert(game)
+                game => completedGameRepository.insert(game),
+                { concurrency: 1 }
             );
 
             assert.deepStrictEqual(yield* completedGameRepository.findDailyResults, [

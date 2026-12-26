@@ -67,7 +67,10 @@ export class CompletedGameRepository extends Context.Service<CompletedGameReposi
 
                 yield* insertGames(games).pipe(
                     Effect.andThen(
-                        Effect.forEach(new Set(games.map(game => game.difficulty)), difficulty => trimGames(difficulty), { discard: true })
+                        Effect.forEach(new Set(games.map(game => game.difficulty)), difficulty => trimGames(difficulty), {
+                            concurrency: 1,
+                            discard: true
+                        })
                     ),
                     Effect.andThen(refreshGames),
                     sql.withTransaction

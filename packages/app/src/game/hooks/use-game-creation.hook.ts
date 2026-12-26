@@ -54,7 +54,7 @@ const replayEntries = (
                         : Effect.void
                 )
             ),
-        { discard: true }
+        { concurrency: 1, discard: true }
     );
 
 const savedGameSetup = Effect.map(

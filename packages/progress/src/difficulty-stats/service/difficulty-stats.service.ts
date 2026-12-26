@@ -59,7 +59,7 @@ export class DifficultyStatsService extends Context.Service<DifficultyStatsServi
                             Effect.flatMap(difficultyStatsRepository.findByDifficulty(importedStats.difficulty), localStats =>
                                 difficultyStatsRepository.save(mergeDifficultyStats(localStats, importedStats))
                             ),
-                        { discard: true }
+                        { concurrency: 1, discard: true }
                     );
                 },
                 atomically,

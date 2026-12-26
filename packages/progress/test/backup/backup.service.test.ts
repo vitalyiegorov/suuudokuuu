@@ -113,10 +113,10 @@ const seedDevice = (progress: DeviceProgress) =>
         const playerStatsService = yield* PlayerStatsService;
         const customThemeService = yield* CustomThemeService;
 
-        yield* Effect.forEach(progress.completedGames, game => completedGameService.insert(game), { discard: true });
-        yield* Effect.forEach(progress.difficultyStats, stats => difficultyStatsService.save(stats), { discard: true });
+        yield* Effect.forEach(progress.completedGames, game => completedGameService.insert(game), { concurrency: 1, discard: true });
+        yield* Effect.forEach(progress.difficultyStats, stats => difficultyStatsService.save(stats), { concurrency: 1, discard: true });
         yield* playerStatsService.save(progress.playerStats);
-        yield* Effect.forEach(progress.customThemes, theme => customThemeService.upsert(theme), { discard: true });
+        yield* Effect.forEach(progress.customThemes, theme => customThemeService.upsert(theme), { concurrency: 1, discard: true });
     });
 
 const readDevice = Effect.gen(function* () {
@@ -219,9 +219,9 @@ describe('BackupService', () => {
         Effect.gen(function* () {
             const exported = yield* exportDevice(deviceA);
             const futureVersion = exported.backup.replace('"version":1', '"version":2');
-            const errors = yield* Effect.forEach(['not a backup', '{}', futureVersion], backup => Effect.flip(importBackup(backup))).pipe(
-                Effect.provide(ProgressTestLayer)
-            );
+            const errors = yield* Effect.forEach(['not a backup', '{}', futureVersion], backup => Effect.flip(importBackup(backup)), {
+                concurrency: 1
+            }).pipe(Effect.provide(ProgressTestLayer));
 
             assert.isTrue(errors.every(Schema.isSchemaError));
         })

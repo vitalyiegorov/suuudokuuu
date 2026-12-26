@@ -189,16 +189,21 @@ describe('database migrations', () => {
     );
 
     it.effect('folds the pause flags of a run saved before the upgrade into its phase', () =>
-        Effect.forEach(pauseFlagPhases, ([isPaused, shouldShowPauseScreen, shouldResumeOnFocus, phase]) =>
-            Effect.gen(function* () {
-                const sql = yield* SqlClient.SqlClient;
+        Effect.forEach(
+            pauseFlagPhases,
+            ([isPaused, shouldShowPauseScreen, shouldResumeOnFocus, phase]) =>
+                Effect.gen(function* () {
+                    const sql = yield* SqlClient.SqlClient;
 
-                yield* Migrator.make({})({ loader: Migrator.fromRecord(migrationsBeforePhase) });
-                yield* sql`INSERT INTO current_run ${sql.insert({ id: 1, ...(yield* encodeRunBeforePhase(isPaused, shouldShowPauseScreen, shouldResumeOnFocus)) })}`;
+                    yield* Migrator.make({})({ loader: Migrator.fromRecord(migrationsBeforePhase) });
+                    yield* sql`INSERT INTO current_run ${sql.insert({ id: 1, ...(yield* encodeRunBeforePhase(isPaused, shouldShowPauseScreen, shouldResumeOnFocus)) })}`;
 
-                assert.deepStrictEqual(yield* runDatabaseMigrations, [[9, 'current_run_phase']]);
-                assert.deepInclude(Option.getOrThrow(yield* Effect.flatMap(CurrentRunRepository, repository => repository.get)), { phase });
-            }).pipe(Effect.provide(CurrentRunRepository.layer.pipe(Layer.provideMerge(makeTestSqlClientLayer()))))
+                    assert.deepStrictEqual(yield* runDatabaseMigrations, [[9, 'current_run_phase']]);
+                    assert.deepInclude(Option.getOrThrow(yield* Effect.flatMap(CurrentRunRepository, repository => repository.get)), {
+                        phase
+                    });
+                }).pipe(Effect.provide(CurrentRunRepository.layer.pipe(Layer.provideMerge(makeTestSqlClientLayer())))),
+            { concurrency: 1 }
         )
     );
 });
