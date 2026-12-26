@@ -71,8 +71,8 @@ const savedGameSetup = Effect.map(
 );
 
 export const useGameCreation = () => {
-    const { isCreatingGame, router, runGameCreation, showAlert } = useGameCreationRunner();
-    const [engine, setEngine] = useGameEngineState(showAlert);
+    const { isCreatingGame, router, runGameCreation, handleInvalidGame } = useGameCreationRunner();
+    const [engine, setEngine] = useGameEngineState(handleInvalidGame);
 
     const enterRun = <E>(
         createEngine: () => FieldEngine,

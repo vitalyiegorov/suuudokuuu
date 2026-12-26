@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
-import { emptyFn, getErrorMessage, isDefined } from '@rnw-community/shared';
+import { emptyFn, isDefined } from '@rnw-community/shared';
 
 import { Alert } from '../../@generic/components/alert/alert';
 import { HomeHrefConstant } from '../../@generic/constants/home-href.constant';
@@ -30,14 +30,11 @@ export const useGameCreationRunner = () => {
         router.replace(HomeHrefConstant);
     };
 
-    const showAlert = (error: unknown) => {
-        Alert(t`Invalid Sudoku`, getErrorMessage(error), [
-            {
-                onPress: handleInvalidGameDismiss,
-                text: t`OK`
-            }
-        ]);
-    };
+    const reportInvalidGame = (error: unknown) =>
+        Effect.logError('game-creation-failed', error).pipe(
+            Effect.andThen(Effect.sync(() => Alert(t`Invalid Sudoku`, '', [{ onPress: handleInvalidGameDismiss, text: t`OK` }])))
+        );
+    const handleInvalidGame = (error: unknown) => void appRuntime.runFork(reportInvalidGame(error));
 
     const runGameCreation = <E>(operation: Effect.Effect<void, E, AppServices>) => {
         if (isDefined(creationFiberRef.current)) {
@@ -49,15 +46,7 @@ export const useGameCreationRunner = () => {
         creationFiberRef.current = appRuntime.runFork(
             Effect.sleep(LoaderPaintDelayMillisecondsConstant).pipe(
                 Effect.andThen(operation),
-                Effect.catchCause(cause => {
-                    if (Cause.hasInterruptsOnly(cause)) {
-                        return Effect.interrupt;
-                    }
-
-                    return Effect.logError('game-creation-failed', cause).pipe(
-                        Effect.andThen(Effect.sync(() => showAlert(Cause.squash(cause))))
-                    );
-                }),
+                Effect.catchCause(cause => (Cause.hasInterruptsOnly(cause) ? Effect.interrupt : reportInvalidGame(cause))),
                 Effect.ensuring(
                     Effect.sync(() => {
                         creationFiberRef.current = null;
@@ -93,5 +82,5 @@ export const useGameCreationRunner = () => {
         };
     }, []);
 
-    return { isCreatingGame, router, runGameCreation, showAlert };
+    return { isCreatingGame, router, runGameCreation, handleInvalidGame };
 };

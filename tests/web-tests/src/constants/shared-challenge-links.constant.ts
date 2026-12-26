@@ -8,3 +8,4 @@ export const revealHintSharedPuzzleEncodedConstant = '_MAOAGBKIgOCIhmJCSdF6-r0U8
 export const hardcoreHintSharedPuzzleEncodedConstant = '_MAAmUPFRQXQlGLCYBEVy1nihqvpCcyuBAQAg';
 export const eliminationHintSharedPuzzleEncodedConstant = '_MAMLJGFOToAqQQNcRjGRmTgEBzz4-ypOQAg';
 export const aicDetourHintSharedPuzzleEncodedConstant = '_MAAxIjQyZIAEEpSRFMjqmmYIlUD7YpUC';
+export const unsolvableSharedPuzzleEncodedConstant = '_MAPAGBKIgOCIhmJCTw6Y9o6CTtqYZVaA';
