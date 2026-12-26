@@ -13,9 +13,8 @@ The site is a fully static Next.js App Router export (`output: 'export'`). Every
 A content page is always the same five parts. Nothing else is a page.
 
 ```text
-src/app/(en)/<route>/
-  metadata.ts   the sidecar: path, titles, dates, changeFrequency, priority
-  page.tsx      the route: metadata export, JSON-LD, breadcrumbs, all body copy
+src/<module>/metadata/<page>.metadata.ts   the sidecar: path, titles, dates, changeFrequency, priority
+src/app/(en)/<route>/page.tsx              the route: metadata export, JSON-LD, breadcrumbs, all body copy
 ```
 
 1. **Route file** — `src/app/(en)/<route>/page.tsx`, one per URL, exporting `metadata` and a default component.
@@ -79,7 +78,7 @@ export const metadata: Metadata = buildPageMetadata(xWingPageMetadata);
 Rules that follow from this:
 
 - A page never hand-assembles a `Metadata` object. `buildPageMetadata` owns canonical, hreflang, Open Graph, Twitter, and the date tags, so a new metadata field is added once instead of 49 times.
-- A page never rediscovers itself with `PAGE_METADATA_REGISTRY.find(...)`. It imports `./metadata`.
+- A page never rediscovers itself with `PAGE_METADATA_REGISTRY.find(...)`. It imports its own sidecar directly.
 - A page links to its neighbours through their sidecars, so a path rename is a one-line change that TypeScript propagates.
 
 ### 2.3 Registries hold metadata only
@@ -158,7 +157,7 @@ The same rule applies one level down, to every primitive:
 
 ### 2.7 Primitives own their own context; pages never thread configuration
 
-A page never passes site identity down. Site name, origin, description and theme colors live once in `src/@generic/constant/site-*.constant.ts`, the locales in `src/i18n/constant`, and every primitive that needs them imports them itself.
+A page never passes site identity down. Site name, origin, description and theme color live once in `src/@generic/constant/site-*.constant.ts`, the locales in `src/i18n/constant`, and every primitive that needs them imports them itself.
 
 - `ArticleSchema` and `SoftwareApplicationSchema` resolve their `url` through `buildLocaleUrl` and their publisher through `SITE_NAME` internally. `ArticleSchema` also resolves its `image` through `buildOgImageUrl`, the same helper `buildPageMetadata` uses for the Open Graph image. Callers pass a sidecar, not an origin.
 - `buildPageMetadata` resolves canonical and hreflang through `buildAlternates` internally. Callers pass a sidecar, not a canonical URL.
@@ -185,9 +184,8 @@ Interactive widgets are client islands mounted inside server primitives, gated o
 
 These are the root `AGENTS.md` rules, restated where they bite hardest on content pages:
 
-- One component per folder, the file named after the folder.
 - Props are declared inline as `interface Props` in the component file. Never `type Props`. A shared `*PropsInterface` is only for a shape several components genuinely share.
-- Utilities carry the `.util.ts` suffix and live in the owning module’s `utils` folder. Constants live in `constants`, interfaces in `interfaces`, types in `types`.
+- Every file is `src/<module>/<kind>/<name>.<kind>.ts(x)` with one export named after the file, as the "Layout" section of the root `AGENTS.md` says.
 - No explanatory code comments. Name things so the comment is unnecessary. The only comments in this package are lint disables with a stated reason.
 - Typographic apostrophes (`’`) in prose. `react/no-unescaped-entities` rejects a raw `'` in JSX text.
 - Keep page files under 300 lines and JSX nesting at six levels or shallower. A page past either limit is usually one that should have split a section into a primitive, or one that is carrying copy that belongs in a sibling page.
@@ -231,13 +229,13 @@ Check this table before writing a new component. Most concerns already have one.
 | Link to a technique page                 | `TechniqueLink technique=`                                                     | resolves `TECHNIQUE_PAGE_PATHS` and `TECHNIQUE_NAMES` for a `SolutionTechniqueEnum`                            |
 | Ordered links to several techniques      | `TechniqueLinkList techniques=`                                                | comma-and-"and" joined `TechniqueLink`s over computed technique order, e.g. `TECHNIQUE_PAGE_LADDER`            |
 | Clue count for a tier                    | `getDifficultyClueCount(difficulty)`                                           | the number every difficulty and printable page quotes                                                          |
-| Measured tier facts                      | `getTierTechniqueReport(difficulty)`, `getTierTechniqueReports()`              | reads committed generated reports; prose must read numbers from here, not repeat literals                      |
-| Generated difficulty tables              | `TierLadderTable`, `TechniqueFrequencyTable` + caption children                | render `getTierTechniqueReports()`; caption is `children`                                                      |
+| Measured tier facts                      | `getTierTechniqueReport(difficulty)`, `TIER_TECHNIQUE_REPORTS`                 | reads committed generated reports; prose must read numbers from here, not repeat literals                      |
+| Generated difficulty tables              | `TierLadderTable`, `TechniqueFrequencyTable` + caption children                | render `TIER_TECHNIQUE_REPORTS`; caption is `children`                                                         |
 | Printable download block                 | `PrintableDownloadCard title= fileName=` + `<li>` children                     | the page passes the facts as `<li>`; the card adds the file size                                               |
 | Printable page counts                    | `getPrintableBookletPageCount(...)`, `PrintableDownloadCard`                   | page counts are derived; the download card reads PDF bytes and renders the file size                           |
 | Solver workbench                         | `SolverWorkbench`                                                              | the client island for the step-by-step solver page                                                             |
 | Site chrome                              | `SiteHeader`, `SiteFooter`                                                     | rendered by the root layout; no props, links resolved through sidecars                                         |
-| Brand constants                          | `src/@generic/constant/site-*.constant.ts`                                     | `SITE_NAME`, `SITE_ORIGIN`, `SITE_PLAY_URL`, `SITE_DESCRIPTION`, theme colors; locales in `src/i18n/constant`  |
+| Brand constants                          | `src/@generic/constant/site-*.constant.ts`                                     | `SITE_NAME`, `SITE_ORIGIN`, `SITE_PLAY_URL`, `SITE_DESCRIPTION`, theme color; locales in `src/i18n/constant`   |
 | Text of a node                           | `extractNodeText`                                                              | the plain text the schema primitives publish                                                                   |
 
 ---
@@ -295,7 +293,7 @@ Treat a rejected submission as a configuration question, not a retry loop: reche
 
 ## 6. Generated guide data
 
-`generate:rating-sample` writes both the fixed `rating-sample-puzzles.constant.ts` puzzles and their derived `tier-technique-reports.constant.ts` reports. Five tiers use in-band forge results; Hell samples evenly spaced corpus records. The guides read the committed reports through `getTierTechniqueReports()`, so static builds do not rerun the logical solves. Run `check:tier-reports` to verify the reports still match the sample after changing solver or rating behavior. Regeneration changes published guide figures and printable booklets and must be reviewed as a data change.
+`generate:rating-sample` writes both the fixed `rating-sample-puzzles.constant.ts` puzzles and their derived `tier-technique-reports.constant.ts` reports. Five tiers use in-band forge results; Hell samples evenly spaced corpus records. The guides read the committed reports from `TIER_TECHNIQUE_REPORTS`, so static builds do not rerun the logical solves. Run `check:tier-reports` to verify the reports still match the sample after changing solver or rating behavior. Regeneration changes published guide figures and printable booklets and must be reviewed as a data change.
 
 ## 7. Lighthouse budgets
 

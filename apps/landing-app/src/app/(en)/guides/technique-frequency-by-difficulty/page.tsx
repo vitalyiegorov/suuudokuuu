@@ -9,13 +9,13 @@ import { TierLadderTable } from '../../../../rating/component/tier-ladder-table.
 import { RATING_SAMPLE_SIZE } from '../../../../rating/constant/rating-sample-size.constant.ts';
 import { RATING_SAMPLE_TOTAL } from '../../../../rating/constant/rating-sample-total.constant.ts';
 import { TECHNIQUE_LADDER } from '../../../../rating/constant/technique-ladder.constant.ts';
+import { TIER_TECHNIQUE_REPORTS } from '../../../../rating/constant/tier-technique-reports.constant.ts';
 import { sudokuCluesVsDifficultyPageMetadata } from '../../../../rating/metadata/sudoku-clues-vs-difficulty-page.metadata.ts';
 import { sudokuDifficultyRatingPageMetadata } from '../../../../rating/metadata/sudoku-difficulty-rating-page.metadata.ts';
 import { techniqueFrequencyByDifficultyPageMetadata } from '../../../../rating/metadata/technique-frequency-by-difficulty-page.metadata.ts';
 import { formatSeRatingRange } from '../../../../rating/util/format-se-rating-range.util.ts';
 import { getTechniqueUsage } from '../../../../rating/util/get-technique-usage.util.ts';
 import { getTierTechniqueReport } from '../../../../rating/util/get-tier-technique-report.util.ts';
-import { getTierTechniqueReports } from '../../../../rating/util/get-tier-technique-reports.util.ts';
 import { ArticleSchema } from '../../../../seo/component/article-schema.component.tsx';
 import { FaqPage } from '../../../../seo/component/faq-page.component.tsx';
 import { PageHeader } from '../../../../seo/component/page-header.component.tsx';
@@ -51,9 +51,8 @@ const FAQ_ENTRIES = [
 ];
 
 const TechniqueFrequencyByDifficultyPage = () => {
-    const reports = getTierTechniqueReports();
     const observedTechniqueCount = TECHNIQUE_LADDER.filter(technique =>
-        reports.some(report => getTechniqueUsage(report, technique) > 0)
+        TIER_TECHNIQUE_REPORTS.some(report => getTechniqueUsage(report, technique) > 0)
     ).length;
     const newbieReport = getTierTechniqueReport(DifficultyEnum.Newbie);
     const nightmareReport = getTierTechniqueReport(DifficultyEnum.Nightmare);

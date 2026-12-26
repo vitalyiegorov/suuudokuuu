@@ -1,6 +1,7 @@
+import { DAILY_ARCHIVE_DATES } from '../../daily/constant/daily-archive-dates.constant.ts';
 import { DAILY_ARCHIVE_PAGES_METADATA } from '../../daily/constant/daily-archive-pages-metadata.constant.ts';
-import { DAILY_PUZZLE_PAGES_METADATA } from '../../daily/constant/daily-puzzle-pages-metadata.constant.ts';
 import { dailySudokuPageMetadata } from '../../daily/metadata/daily-sudoku-page.metadata.ts';
+import { buildDailyPuzzlePageMetadata } from '../../daily/util/build-daily-puzzle-page-metadata.util.ts';
 import { easySudokuPageMetadata } from '../../difficulty/metadata/easy-sudoku-page.metadata.ts';
 import { hardSudokuPageMetadata } from '../../difficulty/metadata/hard-sudoku-page.metadata.ts';
 import { hellSudokuPageMetadata } from '../../difficulty/metadata/hell-sudoku-page.metadata.ts';
@@ -97,7 +98,7 @@ export const PAGE_METADATA_REGISTRY: readonly PageMetadataInterface[] = [
     sudokuForSeniorsPageMetadata,
     solverPageMetadata,
     dailySudokuPageMetadata,
-    ...DAILY_PUZZLE_PAGES_METADATA,
+    ...DAILY_ARCHIVE_DATES.map(buildDailyPuzzlePageMetadata),
     ...DAILY_ARCHIVE_PAGES_METADATA,
     glossaryPageMetadata,
     sudokuDifficultiesPageMetadata,

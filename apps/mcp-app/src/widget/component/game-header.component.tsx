@@ -1,13 +1,16 @@
 import { isDefined } from '@rnw-community/shared';
 
 import { WidgetIconEnum } from '../enum/widget-icon.enum.ts';
-import { formatDailyDate } from '../util/format-daily-date.util.ts';
 import { formatDuration } from '../util/format-duration.util.ts';
 
 import { WidgetIcon } from './widget-icon.component.tsx';
 
 import type { WidgetPuzzleInterface } from '../interface/widget-puzzle.interface.ts';
 import type { ReactNode } from 'react';
+
+const dailyDateFormat = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+const formatDailyDate = (date: string): string => dailyDateFormat.format(new Date(`${date}T00:00:00Z`));
 
 interface Props {
     readonly puzzle: Pick<WidgetPuzzleInterface, 'date' | 'difficulty'>;

@@ -1,0 +1,1 @@
+export const PRINTABLE_COVER_PAGE_COUNT = 1;

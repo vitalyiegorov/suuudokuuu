@@ -1,4 +1,4 @@
-import { getTierTechniqueReports } from '../util/get-tier-technique-reports.util.ts';
+import { TIER_TECHNIQUE_REPORTS } from '../constant/tier-technique-reports.constant.ts';
 
 import { TierLadderRow } from './tier-ladder-row.component.tsx';
 
@@ -25,7 +25,7 @@ export const TierLadderTable = ({ children }: Props) => (
                 </tr>
             </thead>
             <tbody>
-                {getTierTechniqueReports().map(report => (
+                {TIER_TECHNIQUE_REPORTS.map(report => (
                     <TierLadderRow key={report.difficulty} report={report} />
                 ))}
             </tbody>
