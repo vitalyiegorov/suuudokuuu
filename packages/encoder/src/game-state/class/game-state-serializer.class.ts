@@ -9,11 +9,11 @@ import { TimelineEventKindEnum } from '../../@generic/enum/timeline-event-kind.e
 import { isValidCellIndex } from '../../@generic/util/is-valid-cell-index.util';
 import { isValidCellValue } from '../../@generic/util/is-valid-cell-value.util';
 import { GameStateBinaryCodecV3 } from '../../binary-codec/class/game-state-binary-codec-v3.class';
-import { GameStateBinaryCodec } from '../../binary-codec/class/game-state-binary-codec.class';
 import { BYTE_BITS } from '../../binary-codec/constant/byte-bits.constant';
 import { CODEC_HEADER } from '../../binary-codec/constant/codec-header.constant';
 import { GAME_STATE_V3_FORMAT } from '../../binary-codec/constant/game-state-v3-format.constant';
 import { base64urlCodec } from '../../binary-codec/util/base64url-codec.util';
+import { decodeGameStateV2 } from '../../binary-codec/util/decode-game-state-v2.util';
 import { stringToUint8Array } from '../util/string-to-uint8-array.util';
 
 import { SudokuStringEncoder } from './sudoku-string-encoder.class';
@@ -27,8 +27,6 @@ type DecodedTupleType = [field: string, steps: SolutionStepInterface[], maxMista
 
 export class GameStateSerializer {
     private readonly sudokuEncoder = new SudokuStringEncoder();
-
-    private readonly binaryCodec = new GameStateBinaryCodec();
 
     private readonly binaryCodecV3 = new GameStateBinaryCodecV3();
 
@@ -48,15 +46,11 @@ export class GameStateSerializer {
         return this.fromTuple(this.decode(gameStateString));
     }
 
-    encode(field: string, steps: SolutionStepInterface[], maxMistakes: number, isChallenge: boolean): string {
-        return this.binaryCodec.encode(field, steps, maxMistakes, isChallenge);
-    }
-
     decode(
         gameStateString: string
     ): [field: string, steps: SolutionStepInterface[], maxMistakes: number, isChallenge: boolean, elapsedTime: number] {
         if (gameStateString.startsWith(CODEC_HEADER.prefix)) {
-            return this.binaryCodec.decode(gameStateString.slice(CODEC_HEADER.prefix.length));
+            return decodeGameStateV2(gameStateString.slice(CODEC_HEADER.prefix.length));
         }
 
         const decompressed = lzString.decompressFromEncodedURIComponent(gameStateString);

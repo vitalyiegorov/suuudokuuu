@@ -69,7 +69,8 @@ const measureRemainingBitsAtAggregateTrailerStart = (givenCount: number, writeTr
     return out.bytes().length * BYTE_BITS - positionBeforeAggregateTrailer;
 };
 
-const writeCombinedTrailer = (out: BitOutputStream): void => writeMetadataTrailer(out, 87, true, 5);
+const writeCombinedTrailer = (out: BitOutputStream): void =>
+    writeMetadataTrailer(out, { rating: 87, isRatingCeiling: true, difficulty: 5 });
 
 const findGivenCountForRemainingBits = (targetRemainingBits: number): number => {
     for (let givenCount = 0; givenCount <= GRID_CELL_COUNT; givenCount += 1) {
@@ -87,7 +88,7 @@ const buildChallengePayload = (timelineEvents: TimelineEventInterface[], writeTr
 
     headerCodec.write(out, { kind: SharedPayloadKindEnum.Challenge, isChallengeRun: false, maxMistakes: 3 }, hasTagStream);
     writeGivens(out, givens);
-    writeTimelineEvents(out, givens, timelineEvents, hasTagStream);
+    writeTimelineEvents(out, givens, timelineEvents);
     writeTrailer?.(out);
 
     return bytesToBase64url(out.bytes());

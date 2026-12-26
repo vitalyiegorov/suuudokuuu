@@ -4,10 +4,9 @@ import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
 import { AGGREGATE_TRAILER_FORMAT } from '../../src/binary-codec/constant/aggregate-trailer-format.constant';
 import { aggregateTrailerCodec } from '../../src/binary-codec/util/aggregate-trailer-codec.util';
-import { varintCodec } from '../../src/binary-codec/util/varint-codec.util';
+import { createVarintCodec } from '../../src/binary-codec/util/create-varint-codec.util';
 
 const { read: readAggregateTrailer, write: writeAggregateTrailer } = aggregateTrailerCodec;
-const { write: writeVarint } = varintCodec;
 
 const {
     countLargeBits: AGGREGATE_COUNT_LARGE_BITS,
@@ -16,6 +15,7 @@ const {
     versionV1: AGGREGATE_TRAILER_VERSION_V1
 } = AGGREGATE_TRAILER_FORMAT;
 
+const countCodec = createVarintCodec(AGGREGATE_COUNT_SMALL_BITS, AGGREGATE_COUNT_LARGE_BITS);
 const UNKNOWN_TRAILER_VERSION = AGGREGATE_TRAILER_VERSION_V1 + 1;
 
 const toInputStream = (out: BitOutputStream): BitInputStream => new BitInputStream(out.bytes());
@@ -47,8 +47,8 @@ describe('aggregate trailer codec', () => {
         const out = new BitOutputStream();
 
         out.write(UNKNOWN_TRAILER_VERSION, AGGREGATE_TRAILER_VERSION_BITS);
-        writeVarint(out, 7, AGGREGATE_COUNT_SMALL_BITS, AGGREGATE_COUNT_LARGE_BITS);
-        writeVarint(out, 2, AGGREGATE_COUNT_SMALL_BITS, AGGREGATE_COUNT_LARGE_BITS);
+        countCodec.write(out, 7);
+        countCodec.write(out, 2);
 
         expect(readAggregateTrailer(toInputStream(out))).toStrictEqual({ pencilCount: null, screenshotCount: null });
     });

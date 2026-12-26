@@ -239,7 +239,13 @@ describe('GameStateBinaryCodecV3 challenge payloads', () => {
             { kind: TimelineEventKindEnum.Cell, cellIndex: 2, value: 4, ts: 1 }
         ];
 
-        expect(() => encodeChallenge(codec, duplicated)).toThrow('Invalid timeline cell event');
+        expect(() => encodeChallenge(codec, duplicated)).toThrow('Invalid cell position');
+    });
+
+    it('should reject an invalid digit in a cell event', () => {
+        const invalidDigit: TimelineEventInterface = { kind: TimelineEventKindEnum.Cell, cellIndex: 2, value: 12, ts: 1 };
+
+        expect(() => encodeChallenge(codec, [invalidDigit])).toThrow('Invalid sudoku cell value');
     });
 
     it('should round-trip the is challenge run flag', () => {

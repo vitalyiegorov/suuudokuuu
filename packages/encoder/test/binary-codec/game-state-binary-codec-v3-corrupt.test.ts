@@ -114,7 +114,7 @@ describe('GameStateBinaryCodecV3 corrupt payloads', () => {
             out.write(127, 7);
         });
 
-        expect(() => codec.decode(payload)).toThrow('Invalid timeline cell event position');
+        expect(() => codec.decode(payload)).toThrow('Invalid cell position');
     });
 
     it('should throw for a base64url payload with an invalid character', () => {

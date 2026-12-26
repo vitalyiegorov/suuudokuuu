@@ -33,7 +33,7 @@ describe('metadata trailer codec', () => {
 
         const out = new BitOutputStream();
 
-        writeMetadataTrailer(out, 32, false, 3);
+        writeMetadataTrailer(out, { rating: 32, isRatingCeiling: false, difficulty: 3 });
 
         expect(readMetadataTrailer(toInputStream(out))).toStrictEqual({ rating: 32, isRatingCeiling: false, difficulty: 3 });
     });
@@ -43,7 +43,7 @@ describe('metadata trailer codec', () => {
 
         const out = new BitOutputStream();
 
-        writeMetadataTrailer(out, 0, false, null);
+        writeMetadataTrailer(out, { rating: 0, isRatingCeiling: false, difficulty: null });
 
         expect(readMetadataTrailer(toInputStream(out))).toStrictEqual(emptyMetadataTrailer);
     });
@@ -53,7 +53,7 @@ describe('metadata trailer codec', () => {
 
         const out = new BitOutputStream();
 
-        writeMetadataTrailer(out, 76, true, DIFFICULTY_CODE_MAX);
+        writeMetadataTrailer(out, { rating: 76, isRatingCeiling: true, difficulty: DIFFICULTY_CODE_MAX });
 
         expect(readMetadataTrailer(toInputStream(out))).toStrictEqual({
             rating: 76,
@@ -67,7 +67,7 @@ describe('metadata trailer codec', () => {
 
         const out = new BitOutputStream();
 
-        writeMetadataTrailer(out, 0, false, difficulty);
+        writeMetadataTrailer(out, { rating: 0, isRatingCeiling: false, difficulty });
 
         expect(readMetadataTrailer(toInputStream(out)).difficulty).toBe(difficulty);
     });
@@ -77,7 +77,7 @@ describe('metadata trailer codec', () => {
 
         const out = new BitOutputStream();
 
-        writeMetadataTrailer(out, RATING_VALUE_MAX + 1, false, null);
+        writeMetadataTrailer(out, { rating: RATING_VALUE_MAX + 1, isRatingCeiling: false, difficulty: null });
 
         expect(readMetadataTrailer(toInputStream(out)).rating).toBe(RATING_VALUE_MAX);
     });
@@ -87,7 +87,7 @@ describe('metadata trailer codec', () => {
 
         const out = new BitOutputStream();
 
-        writeMetadataTrailer(out, 0, false, OUT_OF_RANGE_DIFFICULTY_CODE);
+        writeMetadataTrailer(out, { rating: 0, isRatingCeiling: false, difficulty: OUT_OF_RANGE_DIFFICULTY_CODE });
 
         expect(readMetadataTrailer(toInputStream(out)).difficulty).toBeNull();
     });
@@ -97,7 +97,7 @@ describe('metadata trailer codec', () => {
 
         const out = new BitOutputStream();
 
-        writeMetadataTrailer(out, 0, false, -1);
+        writeMetadataTrailer(out, { rating: 0, isRatingCeiling: false, difficulty: -1 });
 
         expect(readMetadataTrailer(toInputStream(out)).difficulty).toBeNull();
     });
