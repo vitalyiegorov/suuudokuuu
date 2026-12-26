@@ -64,7 +64,7 @@ export const ComfortControl = ({ label, stepLabels }: Props) => {
     };
 
     return (
-        <div aria-label={label} className="comfort-control" role="group">
+        <div aria-label={label} className="comfort-control" dir="ltr" role="group">
             {COMFORT_SCALE_STEPS.map(step => (
                 <button
                     aria-label={stepLabels[step.id]}

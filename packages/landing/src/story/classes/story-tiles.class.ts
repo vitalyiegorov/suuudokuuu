@@ -1,0 +1,184 @@
+import { Vector3 } from 'three';
+
+import { STORY_SCENES } from '../constants/story-timeline.constant';
+import { BOARD_CELLS, OPENING_LAYER, TILE_COUNT, TILE_SLOT, TILE_STRIDE } from '../constants/tile-layout.constant';
+import { TILES } from '../constants/tiles.constant';
+import { StoryFlightEnum } from '../enums/story-flight.enum';
+import { StorySceneEnum } from '../enums/story-scene.enum';
+import { addAt } from '../utils/add-at.util';
+import { blendTiles } from '../utils/blend-tiles.util';
+import { readAt } from '../utils/read-at.util';
+import { readLevel } from '../utils/read-level.util';
+import { bell, clampUnit, smoothBetween } from '../utils/story-math.util';
+import { writeBoard } from '../utils/write-board.util';
+import { writeCube } from '../utils/write-cube.util';
+import { writeField } from '../utils/write-field.util';
+import { writeHint } from '../utils/write-hint.util';
+import { writeLevels } from '../utils/write-levels.util';
+
+import type { StoryDataInterface } from '../interfaces/story-data.interface';
+import type { StoryInputInterface } from '../interfaces/story-input.interface';
+import type { StoryMomentInterface } from '../interfaces/story-moment.interface';
+import type { StoryPositionInterface } from '../interfaces/story-position.interface';
+import type { Matrix4 } from 'three';
+
+const FRAME_LENGTH = TILE_COUNT * TILE_STRIDE;
+const FLIGHTS = {
+    [StorySceneEnum.FIELD]: StoryFlightEnum.STACK,
+    [StorySceneEnum.CUBE]: StoryFlightEnum.DRAWER,
+    [StorySceneEnum.BOARD]: StoryFlightEnum.FLIP,
+    [StorySceneEnum.HINT]: StoryFlightEnum.FLIP,
+    [StorySceneEnum.LEVELS]: StoryFlightEnum.SPREAD,
+    [StorySceneEnum.DUSK]: StoryFlightEnum.SPREAD
+} as const;
+const PULSE = { SPEED: 1.5, LIFE: 1.6, WIDTH: 0.016, STRENGTH: 0.9 } as const;
+const HEAT = {
+    COOLING: 1.9,
+    HEATING: 16,
+    VISIBLE: 0.003,
+    PUSH: 0.9,
+    LIFT: 0.75,
+    GLOW: 0.6,
+    BLUE: 0.05,
+    GREEN: 0.04,
+    RED: 0.03
+} as const;
+const TOUCH_WIDTH = 0.05;
+const SUNRISE = 0.82;
+const TOUCH_INK = 2.5;
+const BOARD_SCENE = STORY_SCENES.findIndex(({ scene }) => scene === StorySceneEnum.BOARD);
+
+const readTouch = (screenX: number, screenY: number, aspect: number, input: StoryInputInterface): number => {
+    const touch = bell(Math.hypot((screenX - input.pointerX) * aspect, screenY - input.pointerY), TOUCH_WIDTH) * input.pointerForce;
+    const pulseDistance = Math.hypot((screenX - input.pulseX) * aspect, screenY - input.pulseY);
+    const pulse =
+        input.pulseAge < PULSE.LIFE
+            ? bell(pulseDistance - input.pulseAge * PULSE.SPEED, PULSE.WIDTH) * PULSE.STRENGTH * clampUnit(1 - input.pulseAge / PULSE.LIFE)
+            : 0;
+
+    return Math.max(touch, pulse);
+};
+
+const readMoment = (hold: number, input: StoryInputInterface): StoryMomentInterface => ({
+    time: input.time,
+    hold,
+    level: readLevel(hold),
+    placed: input.placed,
+    lean: input.pointerX,
+    nod: -input.pointerY,
+    spin: input.spin
+});
+
+export class StoryTiles {
+    readonly frame = new Float32Array(FRAME_LENGTH);
+
+    private readonly from = new Float32Array(FRAME_LENGTH);
+    private readonly to = new Float32Array(FRAME_LENGTH);
+    private readonly heat = new Float32Array(TILE_COUNT);
+
+    private readonly screen = new Vector3();
+
+    private isOpenField = true;
+    private lift = 1;
+
+    constructor(private readonly data: StoryDataInterface) {}
+
+    pose(position: StoryPositionInterface, input: StoryInputInterface): void {
+        const { hold, index, next, scene, transit } = position;
+
+        this.lift = Math.min(1, Math.abs(index + transit - BOARD_SCENE));
+        this.isOpenField = transit === 0 && scene === StorySceneEnum.FIELD;
+
+        if (transit === 0) {
+            this.write(this.frame, scene, readMoment(hold, input));
+
+            return;
+        }
+
+        this.write(this.from, scene, readMoment(1, input));
+        this.write(this.to, next, readMoment(0, input), transit);
+        blendTiles(this.frame, {
+            from: this.from,
+            to: this.to,
+            amount: transit,
+            flight: FLIGHTS[scene]
+        });
+    }
+
+    warm(viewProjection: Matrix4, aspect: number, input: StoryInputInterface): void {
+        const cooling = Math.exp(-input.delta * HEAT.COOLING);
+        const heating = 1 - Math.exp(-input.delta * HEAT.HEATING);
+
+        for (const { index, offset } of TILES) {
+            const screen = this.project(viewProjection, offset);
+            const target = readTouch(screen.x, screen.y, aspect, input);
+            const last = readAt(this.heat, index);
+
+            const heat = target > last ? last + (target - last) * heating : last * cooling;
+
+            this.heat[index] = heat;
+            this.applyHeat(offset, heat);
+
+            if (this.isOpenField) {
+                this.frame[offset + TILE_SLOT.INK] = Math.max(readAt(this.frame, offset + TILE_SLOT.INK), clampUnit(heat * TOUCH_INK));
+            }
+        }
+    }
+
+    findCell(viewProjection: Matrix4, x: number, y: number, aspect: number): number {
+        let best = 0;
+        let bestDistance = Infinity;
+
+        for (let cell = 0; cell < BOARD_CELLS; cell += 1) {
+            const screen = this.project(viewProjection, (OPENING_LAYER * BOARD_CELLS + cell) * TILE_STRIDE);
+            const distance = Math.hypot((screen.x - x) * aspect, screen.y - y);
+
+            if (distance < bestDistance) {
+                best = cell;
+                bestDistance = distance;
+            }
+        }
+
+        return best;
+    }
+
+    private project(viewProjection: Matrix4, offset: number): Vector3 {
+        return this.screen.fromArray(this.frame, offset + TILE_SLOT.PLACE_X).applyMatrix4(viewProjection);
+    }
+
+    private applyHeat(offset: number, heat: number): void {
+        if (heat > HEAT.VISIBLE) {
+            addAt(this.frame, offset + TILE_SLOT.PLACE_Z, heat * HEAT.PUSH);
+            addAt(this.frame, offset + TILE_SLOT.PLACE_Y, heat * HEAT.LIFT * this.lift);
+            addAt(this.frame, offset + TILE_SLOT.GLOW, heat * HEAT.GLOW);
+            addAt(this.frame, offset + TILE_SLOT.BLUE, heat * HEAT.BLUE);
+            addAt(this.frame, offset + TILE_SLOT.GREEN, heat * HEAT.GREEN);
+            addAt(this.frame, offset + TILE_SLOT.RED, heat * HEAT.RED);
+        }
+    }
+
+    private write(frame: Float32Array, scene: StorySceneEnum, moment: StoryMomentInterface, arrival = 1): void {
+        switch (scene) {
+            case StorySceneEnum.CUBE:
+                writeCube(frame, moment);
+                break;
+            case StorySceneEnum.BOARD:
+                writeBoard(frame, moment, this.data.opening);
+                break;
+            case StorySceneEnum.HINT:
+                writeHint(frame, moment, this.data.hint);
+                break;
+            case StorySceneEnum.LEVELS:
+                writeLevels(frame, moment, this.data.levels);
+                break;
+            case StorySceneEnum.FIELD:
+            case StorySceneEnum.DUSK:
+            default:
+                writeField(frame, {
+                    time: moment.time,
+                    dusk: Number(scene === StorySceneEnum.DUSK),
+                    sun: smoothBetween(SUNRISE, 1, arrival)
+                });
+        }
+    }
+}

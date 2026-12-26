@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: uk\n"
 
+#. placeholder {0}: countClues(readAt(levels, index))
+#: src/story/components/story-levels/story-levels.tsx
+msgid "{0, plural, one {# clue} other {# clues}}"
+msgstr "{0, plural, one {# підказка} few {# підказки} many {# підказок} other {# підказки}}"
+
 #: src/difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx
 msgid "{clueCount} clues out of 81 cells — only one fewer than Medium, which is exactly why the tier is defined by the techniques it requires rather than by its clue count."
 msgstr "{clueCount} підказок із 81 клітинки — лише на одну менше, ніж у рівні «Середній», тож цей рівень визначається не кількістю підказок, а технікою, яку він вимагає."
@@ -160,6 +165,10 @@ msgid "<0>Easy</0> — {easyClueCount} clues, guaranteed to need at least one hi
 msgstr "<0>Легкий</0> — {easyClueCount} підказок; гарантовано потрібен принаймні один прихований одинак і не більше."
 
 #: src/home/components/home-page/home-page.tsx
+msgid "<0>Every puzzle guaranteed</0> to have exactly one solution, and every tier below Infinity solvable without guessing"
+msgstr "<0>Кожна головоломка гарантовано</0> має рівно один розв’язок, а кожен рівень нижче «Нескінченності» розв’язується без вгадування"
+
+#: src/home/components/home-page/home-page.tsx
 msgid "<0>Full House</0> — the simplest possible move, filling the last empty cell in a unit."
 msgstr "<0>Остання клітинка</0> — найпростіший хід: заповнити останню порожню клітинку в рядку, стовпці чи блоці."
 
@@ -219,9 +228,29 @@ msgstr "<0>Кошмар.</0> Завжди заходить у глухий ку�
 msgid "<0>Nightmare</0> — {nightmareClueCount} clues, guaranteed to stall on wings and to yield to chains and coloring."
 msgstr "<0>Кошмар</0> — {nightmareClueCount} підказок; гарантовано зайдете в глухий кут на крилах і подолаєте його ланцюгами та розфарбуванням."
 
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>No ads, no account and no tracking</0> inside the game, on the web or in the app"
+msgstr "<0>Без реклами, облікового запису чи стеження</0> в грі, ні в інтернеті, ні в застосунку"
+
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "<0>Row rule.</0> Each of the nine rows must contain the digits 1 to 9 exactly once each."
 msgstr "<0>Правило рядка.</0> У кожному з дев’яти рядків цифри від 1 до 9 мають зустрічатися рівно по одному разу."
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Seven difficulty levels</0> from Newbie through Hell to Infinity, the top tier serving record puzzles such as Everest and AI Escargot"
+msgstr "<0>Сім рівнів складності</0> від «Новачка» через «Пекло» до «Нескінченності», найвищий рівень пропонує рекордні головоломки, як-от Everest і AI Escargot"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Shareable puzzle links and move-by-move replays</0> of your recent games, the last 20 per difficulty"
+msgstr "<0>Посилання на головоломки для обміну та покрокові відтворення</0> ваших останніх ігор, до 20 на кожен рівень складності"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Technique-aware hints</0> that name the exact solving pattern, not just the next digit"
+msgstr "<0>Підказки з урахуванням техніки</0>: називають точний візерунок розв’язування, а не просто наступну цифру"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Works fully offline</0> once installed on iOS or Android"
+msgstr "<0>Повністю працює без інтернету</0> після встановлення на iOS або Android"
 
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 msgid "A board that a full-house-and-naked-single solver can finish is rejected as too easy for the tier."
@@ -330,10 +359,6 @@ msgstr "Майже риба: рядки чи стовпці вишиковуют
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 msgid "An Easy board from the same generator the app uses. Play it right here."
 msgstr "Дошка рівня «Легкий» з того самого генератора, що й у застосунку. Грайте просто тут."
-
-#: src/home/components/home-page/home-page.tsx
-msgid "An Easy board to start with. Play it right here, or pick any of seven difficulty levels in the app."
-msgstr "Для початку — дошка рівня «Легкий». Грайте просто тут або оберіть у застосунку будь-який із семи рівнів складності."
 
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 msgid "An Infinity record puzzle from the same curated set the app uses, reshuffled. Play it right here."
@@ -531,9 +556,21 @@ msgstr "Завантажити в App Store"
 msgid "Download the PDF and open it in any PDF reader, then print at 100% scale on US Letter paper. Every grid is drawn with vector lines and standard PDF fonts, so there is nothing to rasterize and no quality loss at any print size."
 msgstr "Завантажте PDF і відкрийте його в будь-якій програмі для перегляду PDF, а потім друкуйте в масштабі 100% на папері US Letter. Кожну сітку намальовано векторними лініями та вбудованими шрифтами PDF, тож нічого не потрібно растеризувати, і якість не втрачається за жодного розміру друку."
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Drag to spin"
+msgstr "Потягніть, щоб обертати"
+
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 msgid "Each game reshuffles the grid, so a familiar record puzzle never looks the same twice."
 msgstr "Кожна гра перетасовує сітку, тому знайома рекордна головоломка щоразу виглядає по-новому."
+
+#: src/story/components/home-story/home-story.tsx
+msgid "Each row, column and box holds every digit exactly once. So the glowing {digit}s leave this box only one place for its own."
+msgstr "У кожному рядку, стовпці та блоці кожна цифра стоїть рівно один раз. Тож підсвічені {digit}-ки залишають у цьому блоці лише одне місце для його власної."
+
+#: src/story/components/story-hint/story-hint.tsx
+msgid "Each small {hintDigit} marks a cell where an {hintDigit} could still go. Two rows have only two of them, in the same columns."
+msgstr "Кожна маленька {hintDigit} позначає клітинку, де ще може стояти {hintDigit}. У двох рядках їх лише по дві, в тих самих стовпцях."
 
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Each tier links to a full page with a live puzzle preview and the honest difficulty facts from our <0>sudoku difficulty rating guide</0>. The PDF itself only ever needs a printer."
@@ -546,6 +583,7 @@ msgstr "Легший рівень"
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Easy"
 msgstr "Легкий"
 
@@ -610,13 +648,13 @@ msgstr "Кожна названа техніка — це швидший спо�
 msgid "Every Newbie board is rated on the SE (Sudoku Explainer) scale the moment it is created. Our published sample of {sampleSize} Newbie boards measures SE {seRatingRange} — the very bottom of a scale that runs to 12, and below what most SE-based charts even bother to name. Newbie exists to teach the row-column-box overlap that every later technique builds on, not to test it. The measured range for this tier and every other is published in our <0>sudoku difficulty rating guide</0>. Treat a fast, mistake-free Newbie solve as confirmation you’re ready for Easy, not as a benchmark worth chasing for its own sake."
 msgstr "Кожна дошка «Новачок» оцінюється за шкалою SE (Sudoku Explainer) у момент створення. Наша опублікована вибірка з {sampleSize} дощок «Новачок» вимірюється як SE {seRatingRange} — самий низ шкали, що сягає 12, і нижче за те, що більшість діаграм на основі SE взагалі зважується називати. «Новачок» існує, щоб навчити перетину рядка, стовпця й блока, на якому будується кожна наступна техніка, а не щоб його перевіряти. Виміряний діапазон для цього й кожного іншого рівня опубліковано в нашому <0>посібнику з рейтингу складності судоку</0>. Швидке розв’язання «Новачка» без помилок — це підтвердження, що ви готові до «Легкого», а не позначка, за якою варто ганятися заради неї самої."
 
+#: src/story/components/story-hint/story-hint.tsx
+msgid "Every other {hintDigit} in those columns can go."
+msgstr "Усі інші {hintDigit}-ки в цих стовпцях можна прибрати."
+
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Every PDF is set to US Letter and drawn with vector lines and text, so it prints crisply at any size. Open the file, print at 100% scale (not “fit to page”, which can distort the grid on some printers), and print single-sided if you want to keep the solutions on separate sheets from the puzzles."
 msgstr "Кожен PDF має формат US Letter і намальований векторними лініями та текстом, тож чітко друкується в будь-якому розмірі. Відкрийте файл і друкуйте в масштабі 100% (не «вмістити на сторінці», бо на деяких принтерах це може спотворити сітку); друкуйте односторонньо, якщо хочете тримати відповіді окремо від головоломок."
-
-#: src/home/components/home-page/home-page.tsx
-msgid "Every puzzle guaranteed to have exactly one solution, and every tier below Infinity solvable without guessing"
-msgstr "Кожна головоломка гарантовано має рівно один розв’язок, а кожен рівень нижче «Нескінченності» розв’язується без вгадування"
 
 #: src/printable/components/printable-hell-sudoku-page/printable-hell-sudoku-page.tsx
 msgid "Every puzzle in this booklet comes from a bundled corpus that Suuudokuuu checks with two independent solving algorithms — a Dancing Links exact-cover solver and a typed-array bitmask solver — before it ships, so each grid is confirmed to have exactly one solution. The corpus draws from the tdoku project’s 17-clue catalog and the magictour top1465 hard-puzzle list, and each puzzle is also solved logically and rated on the SE scale as the corpus is packed. Only boards whose hardest step is a forcing chain survive; anything that falls to a chain, coloring or AIC is dropped, because neither the clue count nor the source list alone would be enough to promise a Hell puzzle. Every survivor still solves on our technique ladder without guessing, so every puzzle here is guaranteed solvable by logic before you ever pick up a pencil."
@@ -633,6 +671,10 @@ msgstr "Кожна головоломка потребує примусовог�
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Every puzzle needs a forcing chain, drawn from our bundled, verified Hell corpus. See the <0>Hell sudoku lander</0> to play it digitally."
 msgstr "Кожна головоломка потребує примусового ланцюга й узята з нашого вбудованого перевіреного корпусу «Пекла». Щоб зіграти онлайн, перейдіть на <0>сторінку судоку «Пекло»</0>."
+
+#: src/story/components/home-story/home-story.tsx
+msgid "Every slice of this cube is a solved sudoku. Every puzzle has exactly one solution."
+msgstr "Кожен зріз цього куба — розв’язане судоку. Кожна головоломка має рівно один розв’язок."
 
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Every Sudoku rule is really the same constraint applied to three different kinds of unit. Learn the constraint once and you already know all three rules."
@@ -682,6 +724,10 @@ msgstr "Для кожної групи з кількома порожніми к
 msgid "Free and source-available under the {SITE_LICENSE} license. No ads, no account, no tracking in the game — read <0>why</0> or browse the <1>full source on GitHub</1>. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC."
 msgstr "Безкоштовно, з доступним вихідним кодом за ліцензією {SITE_LICENSE}. Без реклами, без облікового запису, без стеження в грі — прочитайте, <0>чому</0>, або перегляньте <1>повний вихідний код на GitHub</1>. Apple і логотип Apple є товарними знаками Apple Inc., зареєстрованими в США та інших країнах. App Store є знаком обслуговування Apple Inc. Google Play і логотип Google Play є товарними знаками Google LLC."
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Free in your browser. Fully offline in the apps."
+msgstr "Безкоштовно в браузері. Без інтернету в застосунках."
+
 #: src/home/components/home-page/home-page.tsx
 msgid "Free online sudoku means playing the classic 9×9 number puzzle in a browser or app with no purchase, install limit or paywall, and {SITE_NAME} is a free, source-available implementation of it — seven difficulty levels from Newbie to Infinity, technique-explaining guides, no ads and no tracking in the game. Solve in the browser or install the app; your progress, streaks and stats stay on the device you play on. See <0>why {SITE_NAME} is built this way</0> for the full, verifiable case."
 msgstr "Безкоштовне судоку онлайн означає класичну числову головоломку 9×9 у браузері чи застосунку без покупки, обмежень на встановлення чи платного доступу, а {SITE_NAME} — її безкоштовна реалізація з доступним вихідним кодом: сім рівнів складності від «Новачка» до «Нескінченності», посібники з поясненням технік, без реклами та стеження в грі. Розв’язуйте в браузері або встановіть застосунок; ваш прогрес, серії та статистика зберігаються на пристрої, на якому ви граєте. Повне, перевірюване обґрунтування — у матеріалі <0>чому {SITE_NAME} побудовано саме так</0>."
@@ -729,6 +775,7 @@ msgstr "Добре для спокійного розв’язування"
 #: src/difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx
 #: src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Hard"
 msgstr "Важкий"
 
@@ -773,6 +820,7 @@ msgstr "Складність тут зумовлена технікою, яку 
 #: src/difficulty/components/hell-sudoku-page/hell-sudoku-page.tsx
 #: src/printable/components/printable-hell-sudoku-page/printable-hell-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Hell"
 msgstr "Пекло"
 
@@ -911,6 +959,10 @@ msgstr "Як побудовано сходи"
 msgid "How the puzzles are verified"
 msgstr "Як перевіряють головоломки"
 
+#: src/story/components/story-hint/story-hint.tsx
+msgid "How the X-Wing works"
+msgstr "Як працює X-Wing"
+
 #: src/chrome/components/site-footer/site-footer.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
@@ -940,6 +992,7 @@ msgstr "Містить Everest (SE 11.9), Platinum Blonde (SE 10.9) і AI Escarg
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 #: src/printable/components/printable-infinity-sudoku-page/printable-infinity-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Infinity"
 msgstr "Нескінченність"
 
@@ -1087,6 +1140,7 @@ msgstr "Шукайте приховані одинаки"
 #: src/difficulty/components/medium-sudoku-page/medium-sudoku-page.tsx
 #: src/printable/components/printable-medium-sudoku-page/printable-medium-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Medium"
 msgstr "Середній"
 
@@ -1122,6 +1176,7 @@ msgstr "Нова для вас сама сітка? Почніть із <0>по�
 #: src/difficulty/components/newbie-sudoku-page/newbie-sudoku-page.tsx
 #: src/printable/components/printable-newbie-sudoku-page/printable-newbie-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Newbie"
 msgstr "Новачок"
 
@@ -1149,6 +1204,7 @@ msgstr "Судоку «Новачок»: поширені запитання"
 #: src/difficulty/components/nightmare-sudoku-page/nightmare-sudoku-page.tsx
 #: src/printable/components/printable-nightmare-sudoku-page/printable-nightmare-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Nightmare"
 msgstr "Кошмар"
 
@@ -1177,9 +1233,17 @@ msgstr "Судоку «Кошмар»"
 msgid "Nightmare Sudoku FAQ"
 msgstr "Судоку «Кошмар»: поширені запитання"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "No ads, no account and no tracking inside the game, on the web or in the app"
-msgstr "Без реклами, облікового запису чи стеження в грі, ні в інтернеті, ні в застосунку"
+#: src/story/components/home-story/home-story.tsx
+msgid "Nine by nine. One answer."
+msgstr "Дев’ять на дев’ять. Одна відповідь."
+
+#: src/story/components/home-story/home-story.tsx
+msgid "Nine digits. One rule."
+msgstr "Дев’ять цифр. Одне правило."
+
+#: src/story/components/home-story/home-story.tsx
+msgid "No ads. No account. No tracking."
+msgstr "Без реклами. Без акаунта. Без стеження."
 
 #: src/difficulty/components/newbie-sudoku-page/newbie-sudoku-page.tsx
 msgid "No pencil marks, no elimination logic and no guessing are ever required."
@@ -1314,12 +1378,21 @@ msgstr "Наша вибірка з {sampleSize} дощок «Кошмару» в
 msgid "Our technique engine agrees that these boards sit past its reach. It knows every pattern on the <0>technique index</0>, up to the <1/> and the <2/>, and it still cannot finish a single Infinity puzzle on its own. That does not mean they need guessing; it means they need longer forcing nets than the engine implements. Hints are off by default on Nightmare, Hell and Infinity, and a setting turns them back on if you want the engine’s help for as far as it goes."
 msgstr "Наш рушій технік погоджується, що ці дошки лежать за межами його можливостей. Він знає кожен візерунок із <0>індексу технік</0>, аж до <1/> і <2/>, і все одно не здатен самотужки завершити жодну головоломку «Нескінченності». Це не означає, що потрібне вгадування; це означає, що потрібні довші примусові сітки, ніж реалізує рушій. Підказки типово вимкнені в «Кошмарі», «Пеклі» та «Нескінченності», а налаштування вмикає їх назад, якщо хочете допомоги рушія настільки, наскільки він сягає."
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Pause motion"
+msgstr "Зупинити рух"
+
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Pencil in every remaining candidate for the blank cells that are left, then work through the technique index in difficulty order to keep clearing them."
 msgstr "Позначте олівцем усі варіанти для порожніх клітинок, що лишилися, а потім проходьте індекс технік у порядку складності, щоб і далі їх очищати."
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Place the {digit}"
+msgstr "Поставити {digit}"
+
 #: src/chrome/components/site-footer/site-footer.tsx
 #: src/chrome/components/site-header/site-header.tsx
+#: src/story/components/home-story/home-story.tsx
 msgid "Play"
 msgstr "Грати"
 
@@ -1360,7 +1433,7 @@ msgid "Play Nightmare Sudoku now"
 msgstr "Грати в судоку «Кошмар» зараз"
 
 #: src/difficulty/components/sudoku-difficulties-page/sudoku-difficulties-page.tsx
-#: src/home/components/home-page/home-page.tsx
+#: src/story/components/home-story/home-story.tsx
 msgid "Play now"
 msgstr "Грати зараз"
 
@@ -1496,6 +1569,10 @@ msgstr "Готові поєднувати виключення в ланцюги
 msgid "Record puzzles such as Everest and AI Escargot, printed as originally published. See the <0>Infinity sudoku lander</0> to play them digitally."
 msgstr "Рекордні головоломки, як-от Everest і AI Escargot, надруковані так, як їх було опубліковано. Щоб зіграти онлайн, перейдіть на <0>сторінку судоку «Нескінченність»</0>."
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Resume motion"
+msgstr "Відновити рух"
+
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Scan for missing units"
 msgstr "Шукайте групи, де не вистачає однієї цифри"
@@ -1512,9 +1589,9 @@ msgstr "Спочатку налаштувати в ChatGPT"
 msgid "Set up in Claude"
 msgstr "Налаштувати в Claude"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Seven difficulty levels from Newbie through Hell to Infinity, the top tier serving record puzzles such as Everest and AI Escargot"
-msgstr "Сім рівнів складності від «Новачка» через «Пекло» до «Нескінченності», найвищий рівень пропонує рекордні головоломки, як-от Everest і AI Escargot"
+#: src/story/components/home-story/home-story.tsx
+msgid "Seven levels"
+msgstr "Сім рівнів"
 
 #: src/home/components/home-page/home-page.tsx
 msgid "Seven: Newbie, Easy, Medium, Hard, Nightmare, Hell and Infinity. Hell puzzles come from a bundled, verified corpus of boards that each need a forcing chain, beyond anything Nightmare asks for, and <0>Infinity</0> serves record puzzles such as Everest and AI Escargot."
@@ -1524,13 +1601,13 @@ msgstr "Сім: «Новачок», «Легкий», «Середній», «В
 msgid "Seven. Newbie, Easy, Medium, Hard, Nightmare and Hell form the technique ladder, each defined by a clue count and a guaranteed technique band rather than a marketing label. Infinity sits above them, a curated set of record puzzles chosen by published rating."
 msgstr "Сім. «Новачок», «Легкий», «Середній», «Важкий», «Кошмар» і «Пекло» утворюють сходи технік, кожен рівень визначений кількістю підказок і гарантованим діапазоном технік, а не маркетинговою назвою. Над ними — «Нескінченність», добірний набір рекордних головоломок, дібраних за опублікованим рейтингом."
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Shareable puzzle links and move-by-move replays of your recent games, the last 20 per difficulty"
-msgstr "Посилання на головоломки для обміну та покрокові відтворення ваших останніх ігор, до 20 на кожен рівень складності"
-
 #: src/difficulty/components/nightmare-sudoku-page/nightmare-sudoku-page.tsx
 msgid "Size and shape. A wing is a fixed pattern of three or four cells you learn to recognise at a glance; a chain is built link by link and can run to any length, which is why chains sit a full band above wings on the SE scale."
 msgstr "За розміром і формою. Крило — це фіксований візерунок із трьох або чотирьох клітинок, який вчаться розпізнавати з першого погляду; ланцюг будують ланка за ланкою, і він може бути будь-якої довжини, тому на шкалі SE ланцюги стоять на ціле покоління вище за крила."
+
+#: src/story/components/story-hint/story-hint.tsx
+msgid "So those four corners hold both {hintDigit}s. That is an <0>X-Wing</0>."
+msgstr "Отже, в цих чотирьох кутах стоять обидві {hintDigit}-ки. Це <0>X-Wing</0>."
 
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 #: src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx
@@ -1575,6 +1652,10 @@ msgstr "Впевнено бачите риби й крила? Перейдіть
 #: src/home/components/home-page/home-page.tsx
 msgid "Stuck on a puzzle?"
 msgstr "Застрягли на головоломці?"
+
+#: src/story/components/story-hint/story-hint.tsx
+msgid "Stuck? See why."
+msgstr "Застрягли? Дізнайтеся чому."
 
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 #: src/difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx
@@ -1639,10 +1720,6 @@ msgstr "У Suuudokuuu сім рівнів складності: шість, ко
 msgid "Suuudokuuu’s hardest tier: {infinityCorpusSize} of the hardest sudoku puzzles ever published, each with a published SE rating of {minimumRatingLabel} or more, playable for free with no ads."
 msgstr "Найскладніший рівень Suuudokuuu: {infinityCorpusSize} найскладніших судоку з будь-коли опублікованих, кожне з опублікованим рейтингом SE від {minimumRatingLabel}, — грайте безкоштовно й без реклами."
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Technique-aware hints that name the exact solving pattern, not just the next digit"
-msgstr "Підказки з урахуванням техніки: називають точний візерунок розв’язування, а не просто наступну цифру"
-
 #: src/chrome/components/site-header/site-header.tsx
 msgid "Techniques"
 msgstr "Техніки"
@@ -1654,6 +1731,10 @@ msgstr "Умови використання"
 #: src/chrome/components/site-header/site-header.tsx
 msgid "Text size"
 msgstr "Розмір тексту"
+
+#: src/story/components/home-story/home-story.tsx
+msgid "That move is a Hidden Single"
+msgstr "Цей хід — прихований одинак"
 
 #: src/printable/components/printable-nightmare-sudoku-page/printable-nightmare-sudoku-page.tsx
 msgid "The {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, sized so a chain crossing the whole grid still fits comfortably on one sheet. Full solved grids close the booklet, which matters more here than at the easier tiers — a single missed elimination partway along a chain compounds quickly, and a printed answer key catches it. The measured spread behind these claims lives in the <0>sudoku difficulty rating guide</0>."
@@ -1825,6 +1906,10 @@ msgstr "Що робить головоломку «Новачком»"
 msgid "What makes a puzzle Nightmare"
 msgstr "Що робить головоломку «Кошмаром»"
 
+#: src/story/components/home-story/home-story.tsx
+msgid "What sudoku looks like here"
+msgstr "Який вигляд тут має судоку"
+
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 msgid "What technique does an Easy sudoku booklet require?"
 msgstr "Яка техніка потрібна для збірки легкого судоку?"
@@ -1910,10 +1995,6 @@ msgstr "Чому папір допомагає з ланцюгами"
 msgid "Why players stay"
 msgstr "Чому гравці лишаються"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Works fully offline once installed on iOS or Android"
-msgstr "Повністю працює без інтернету після встановлення на iOS або Android"
-
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Write candidates into a cell only once scanning stops producing placements."
 msgstr "Вписуйте варіанти в клітинку лише тоді, коли перегляд більше не дає розміщень."
@@ -1978,3 +2059,11 @@ msgstr "Так. PDF завантажується безкоштовно, без 
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Yes. This site places no restriction on printing or redistributing the PDFs — including handing them out in a classroom, a tutoring session or a worksheet packet."
 msgstr "Так. Цей сайт не обмежує друк чи поширення PDF — зокрема роздавання на уроці, репетиторському занятті чи в пачці робочих аркушів."
+
+#: src/home/components/home-page/home-page.tsx
+msgid "Your {digit} is already in. Play on right here, or pick any of seven difficulty levels in the app."
+msgstr "Ваша {digit}-ка вже на місці. Грайте далі просто тут або оберіть у застосунку будь-який із семи рівнів складності."
+
+#: src/home/components/home-page/home-page.tsx
+msgid "Your turn"
+msgstr "Ваш хід"

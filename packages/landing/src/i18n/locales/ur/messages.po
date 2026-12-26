@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ur\n"
 
+#. placeholder {0}: countClues(readAt(levels, index))
+#: src/story/components/story-levels/story-levels.tsx
+msgid "{0, plural, one {# clue} other {# clues}}"
+msgstr "{0, plural, one {# کلیو} other {# کلیوز}}"
+
 #: src/difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx
 msgid "{clueCount} clues out of 81 cells — only one fewer than Medium, which is exactly why the tier is defined by the techniques it requires rather than by its clue count."
 msgstr "81 خانوں میں سے {clueCount} کلیوز — درمیانہ سے صرف ایک کم، اور یہی وجہ ہے کہ اس درجے کی تعریف کلیوز کی تعداد سے نہیں بلکہ مطلوبہ تکنیکوں سے ہوتی ہے۔"
@@ -160,6 +165,10 @@ msgid "<0>Easy</0> — {easyClueCount} clues, guaranteed to need at least one hi
 msgstr "<0>آسان</0> — {easyClueCount} کلیوز، جن میں کم از کم ایک پوشیدہ اکہرا لازمی ہے اور اس سے زیادہ کبھی نہیں۔"
 
 #: src/home/components/home-page/home-page.tsx
+msgid "<0>Every puzzle guaranteed</0> to have exactly one solution, and every tier below Infinity solvable without guessing"
+msgstr "<0>ہر پزل کا ٹھیک ایک حل یقینی</0>، اور لامحدود سے نیچے ہر درجہ اندازے کے بغیر حل ہوتا ہے"
+
+#: src/home/components/home-page/home-page.tsx
 msgid "<0>Full House</0> — the simplest possible move, filling the last empty cell in a unit."
 msgstr "<0>آخری خالی خانہ</0> — سب سے سادہ چال، یعنی کسی اکائی کا آخری خالی خانہ بھرنا۔"
 
@@ -219,9 +228,29 @@ msgstr "<0>ڈراؤنا خواب۔</0> ہمیشہ فش اور ونگز پر رک
 msgid "<0>Nightmare</0> — {nightmareClueCount} clues, guaranteed to stall on wings and to yield to chains and coloring."
 msgstr "<0>ڈراؤنا خواب</0> — {nightmareClueCount} کلیوز، جو ونگز پر رک جاتے ہیں اور زنجیروں اور رنگ کاری سے حل ہوتے ہیں۔"
 
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>No ads, no account and no tracking</0> inside the game, on the web or in the app"
+msgstr "کھیل کے اندر <0>کوئی اشتہار، کوئی اکاؤنٹ اور کوئی ٹریکنگ نہیں</0>، ویب پر ہو یا ایپ میں"
+
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "<0>Row rule.</0> Each of the nine rows must contain the digits 1 to 9 exactly once each."
 msgstr "<0>قطار کا اصول۔</0> نو کی نو قطاروں میں سے ہر ایک میں 1 سے 9 تک کا ہر ہندسہ ٹھیک ایک بار آنا چاہیے۔"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Seven difficulty levels</0> from Newbie through Hell to Infinity, the top tier serving record puzzles such as Everest and AI Escargot"
+msgstr "نیا کھلاڑی سے جہنم تک <0>سات مشکل درجے</0> اور لامحدود، جس کا اعلیٰ ترین درجہ Everest اور AI Escargot جیسے ریکارڈ پزلز پیش کرتا ہے"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Shareable puzzle links and move-by-move replays</0> of your recent games, the last 20 per difficulty"
+msgstr "<0>شیئر کیے جانے والے پزل لنکس اور آپ کے حالیہ کھیلوں کے چال بہ چال ری پلے</0>، ہر مشکل درجے کے آخری 20"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Technique-aware hints</0> that name the exact solving pattern, not just the next digit"
+msgstr "<0>تکنیک سے باخبر ہنٹس</0> جو صرف اگلا ہندسہ نہیں بلکہ حل کے ٹھیک پیٹرن کا نام بتاتے ہیں"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Works fully offline</0> once installed on iOS or Android"
+msgstr "iOS یا Android پر انسٹال ہونے کے بعد <0>مکمل طور پر آف لائن کام کرتا ہے</0>"
 
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 msgid "A board that a full-house-and-naked-single solver can finish is rejected as too easy for the tier."
@@ -330,10 +359,6 @@ msgstr "تقریباً فش: قطاریں یا کالم X-Wing یا <0>Swordfish
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 msgid "An Easy board from the same generator the app uses. Play it right here."
 msgstr "اسی جنریٹر سے ایک آسان بورڈ جو ایپ استعمال کرتی ہے۔ اسے یہیں کھیلیں۔"
-
-#: src/home/components/home-page/home-page.tsx
-msgid "An Easy board to start with. Play it right here, or pick any of seven difficulty levels in the app."
-msgstr "شروع کرنے کے لیے ایک آسان بورڈ۔ اسے یہیں کھیلیں، یا ایپ میں سات مشکل درجوں میں سے کوئی بھی چنیں۔"
 
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 msgid "An Infinity record puzzle from the same curated set the app uses, reshuffled. Play it right here."
@@ -531,9 +556,21 @@ msgstr "App Store سے ڈاؤن لوڈ کریں"
 msgid "Download the PDF and open it in any PDF reader, then print at 100% scale on US Letter paper. Every grid is drawn with vector lines and standard PDF fonts, so there is nothing to rasterize and no quality loss at any print size."
 msgstr "PDF ڈاؤن لوڈ کریں اور کسی بھی PDF ریڈر میں کھول کر US Letter کاغذ پر 100% اسکیل پر پرنٹ کریں۔ ہر گرڈ ویکٹر لائنوں اور معیاری PDF فونٹس سے بنا ہے، اس لیے کچھ ریسٹرائز کرنے کی ضرورت نہیں اور کسی بھی پرنٹ سائز پر معیار میں کوئی کمی نہیں آتی۔"
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Drag to spin"
+msgstr "گھمانے کے لیے گھسیٹیں"
+
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 msgid "Each game reshuffles the grid, so a familiar record puzzle never looks the same twice."
 msgstr "ہر کھیل گرڈ کو ازسرِنو ملا دیتا ہے، اس لیے جانا پہچانا ریکارڈ پزل کبھی دو بار ایک جیسا نظر نہیں آتا۔"
+
+#: src/story/components/home-story/home-story.tsx
+msgid "Each row, column and box holds every digit exactly once. So the glowing {digit}s leave this box only one place for its own."
+msgstr "ہر قطار، کالم اور باکس میں ہر ہندسہ ٹھیک ایک بار آتا ہے۔ اس لیے روشن {digit} اس باکس میں اس کے اپنے اسی ہندسے کے لیے صرف ایک جگہ چھوڑتے ہیں۔"
+
+#: src/story/components/story-hint/story-hint.tsx
+msgid "Each small {hintDigit} marks a cell where an {hintDigit} could still go. Two rows have only two of them, in the same columns."
+msgstr "ہر چھوٹا {hintDigit} ایسا خانہ دکھاتا ہے جہاں {hintDigit} اب بھی آ سکتا ہے۔ دو قطاروں میں ایسے صرف دو دو ہیں، ایک ہی کالموں میں۔"
 
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Each tier links to a full page with a live puzzle preview and the honest difficulty facts from our <0>sudoku difficulty rating guide</0>. The PDF itself only ever needs a printer."
@@ -546,6 +583,7 @@ msgstr "آسان درجہ"
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Easy"
 msgstr "آسان"
 
@@ -610,13 +648,13 @@ msgstr "ہر نامزد تکنیک ایک ہی قطار، کالم اور باک
 msgid "Every Newbie board is rated on the SE (Sudoku Explainer) scale the moment it is created. Our published sample of {sampleSize} Newbie boards measures SE {seRatingRange} — the very bottom of a scale that runs to 12, and below what most SE-based charts even bother to name. Newbie exists to teach the row-column-box overlap that every later technique builds on, not to test it. The measured range for this tier and every other is published in our <0>sudoku difficulty rating guide</0>. Treat a fast, mistake-free Newbie solve as confirmation you’re ready for Easy, not as a benchmark worth chasing for its own sake."
 msgstr "نیا کھلاڑی کا ہر بورڈ بننے کے لمحے ہی SE (Sudoku Explainer) پیمانے پر ریٹ کیا جاتا ہے۔ نیا کھلاڑی کے {sampleSize} بورڈز کا ہمارا شائع شدہ نمونہ SE {seRatingRange} ناپتا ہے — اس پیمانے کی بالکل نچلی سطح جو 12 تک جاتا ہے، اور اس سے بھی نیچے جسے زیادہ تر SE پر مبنی چارٹ نام دینے کی زحمت بھی نہیں کرتے۔ نیا کھلاڑی قطار، کالم اور باکس کے اس باہمی تعلق کو سکھانے کے لیے ہے جس پر ہر بعد کی تکنیک قائم ہے، اسے آزمانے کے لیے نہیں۔ اس درجے اور باقی ہر درجے کی ناپی گئی حد ہماری <0>سوڈوکو مشکل ریٹنگ گائیڈ</0> میں شائع ہے۔ نیا کھلاڑی کا تیز اور بغیر غلطی حل اس بات کی تصدیق سمجھیں کہ آپ آسان کے لیے تیار ہیں، نہ کہ ایسا معیار جس کے پیچھے اپنی خاطر دوڑا جائے۔"
 
+#: src/story/components/story-hint/story-hint.tsx
+msgid "Every other {hintDigit} in those columns can go."
+msgstr "ان کالموں سے باقی ہر {hintDigit} ہٹایا جا سکتا ہے۔"
+
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Every PDF is set to US Letter and drawn with vector lines and text, so it prints crisply at any size. Open the file, print at 100% scale (not “fit to page”, which can distort the grid on some printers), and print single-sided if you want to keep the solutions on separate sheets from the puzzles."
 msgstr "ہر PDF US Letter پر سیٹ ہے اور ویکٹر لائنوں اور متن سے بنا ہے، اس لیے کسی بھی سائز پر صاف چھپتا ہے۔ فائل کھولیں، 100% اسکیل پر پرنٹ کریں (“فٹ ٹو پیج” پر نہیں، جو بعض پرنٹرز پر گرڈ کو بگاڑ سکتا ہے)، اور اگر حل کو پزلز سے الگ ورقوں پر رکھنا چاہتے ہیں تو ایک طرفہ پرنٹ کریں۔"
-
-#: src/home/components/home-page/home-page.tsx
-msgid "Every puzzle guaranteed to have exactly one solution, and every tier below Infinity solvable without guessing"
-msgstr "ہر پزل کا ٹھیک ایک حل یقینی، اور لامحدود سے نیچے ہر درجہ اندازے کے بغیر حل ہوتا ہے"
 
 #: src/printable/components/printable-hell-sudoku-page/printable-hell-sudoku-page.tsx
 msgid "Every puzzle in this booklet comes from a bundled corpus that Suuudokuuu checks with two independent solving algorithms — a Dancing Links exact-cover solver and a typed-array bitmask solver — before it ships, so each grid is confirmed to have exactly one solution. The corpus draws from the tdoku project’s 17-clue catalog and the magictour top1465 hard-puzzle list, and each puzzle is also solved logically and rated on the SE scale as the corpus is packed. Only boards whose hardest step is a forcing chain survive; anything that falls to a chain, coloring or AIC is dropped, because neither the clue count nor the source list alone would be enough to promise a Hell puzzle. Every survivor still solves on our technique ladder without guessing, so every puzzle here is guaranteed solvable by logic before you ever pick up a pencil."
@@ -633,6 +671,10 @@ msgstr "ہر پزل کو جبری زنجیر کی ضرورت ہے، اور وہ 
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Every puzzle needs a forcing chain, drawn from our bundled, verified Hell corpus. See the <0>Hell sudoku lander</0> to play it digitally."
 msgstr "ہر پزل کو جبری زنجیر کی ضرورت ہے، اور وہ ہمارے شامل شدہ، تصدیق شدہ جہنم مجموعے سے لیا گیا ہے۔ اسے ڈیجیٹل طور پر کھیلنے کے لیے <0>جہنم سوڈوکو کا صفحہ</0> دیکھیں۔"
+
+#: src/story/components/home-story/home-story.tsx
+msgid "Every slice of this cube is a solved sudoku. Every puzzle has exactly one solution."
+msgstr "اس مکعب کی ہر پرت ایک حل شدہ سوڈوکو ہے۔ ہر پزل کا ٹھیک ایک حل ہوتا ہے۔"
 
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Every Sudoku rule is really the same constraint applied to three different kinds of unit. Learn the constraint once and you already know all three rules."
@@ -682,6 +724,10 @@ msgstr "کئی خالی خانوں والی ہر اکائی کے لیے دیکھ
 msgid "Free and source-available under the {SITE_LICENSE} license. No ads, no account, no tracking in the game — read <0>why</0> or browse the <1>full source on GitHub</1>. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC."
 msgstr "مفت، اور سورس کوڈ {SITE_LICENSE} لائسنس کے تحت دستیاب۔ کھیل میں کوئی اشتہار، کوئی اکاؤنٹ اور کوئی ٹریکنگ نہیں — <0>وجہ</0> پڑھیں یا <1>GitHub پر مکمل سورس</1> دیکھیں۔ Apple اور Apple کا لوگو Apple Inc. کے ٹریڈ مارک ہیں، جو امریکہ اور دوسرے ممالک میں رجسٹرڈ ہیں۔ App Store Apple Inc. کا سروس مارک ہے۔ Google Play اور Google Play کا لوگو Google LLC کے ٹریڈ مارک ہیں۔"
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Free in your browser. Fully offline in the apps."
+msgstr "براؤزر میں مفت۔ ایپس میں مکمل طور پر آف لائن۔"
+
 #: src/home/components/home-page/home-page.tsx
 msgid "Free online sudoku means playing the classic 9×9 number puzzle in a browser or app with no purchase, install limit or paywall, and {SITE_NAME} is a free, source-available implementation of it — seven difficulty levels from Newbie to Infinity, technique-explaining guides, no ads and no tracking in the game. Solve in the browser or install the app; your progress, streaks and stats stay on the device you play on. See <0>why {SITE_NAME} is built this way</0> for the full, verifiable case."
 msgstr "مفت آن لائن سوڈوکو کا مطلب ہے کلاسک 9×9 نمبر پزل کو براؤزر یا ایپ میں بغیر خریداری، انسٹال کی حد یا پے وال کے کھیلنا، اور {SITE_NAME} اس کا ایک مفت نفاذ ہے جس کا سورس کوڈ دستیاب ہے — نیا کھلاڑی سے لامحدود تک سات مشکل درجے، تکنیکیں سمجھانے والی گائیڈز، کھیل میں نہ اشتہارات اور نہ ٹریکنگ۔ براؤزر میں حل کریں یا ایپ انسٹال کریں؛ آپ کی پیش رفت، اسٹریکس اور اعداد و شمار اسی آلے پر رہتے ہیں جس پر آپ کھیلتے ہیں۔ مکمل اور قابلِ تصدیق وضاحت کے لیے <0>{SITE_NAME} ایسے کیوں بنایا گیا</0> دیکھیں۔"
@@ -729,6 +775,7 @@ msgstr "سکون سے حل کرنے کے لیے اچھا"
 #: src/difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx
 #: src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Hard"
 msgstr "مشکل"
 
@@ -773,6 +820,7 @@ msgstr "یہاں مشکل کلیوز کی تعداد سے نہیں بلکہ ہر
 #: src/difficulty/components/hell-sudoku-page/hell-sudoku-page.tsx
 #: src/printable/components/printable-hell-sudoku-page/printable-hell-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Hell"
 msgstr "جہنم"
 
@@ -911,6 +959,10 @@ msgstr "سیڑھی کیسے بنائی گئی ہے"
 msgid "How the puzzles are verified"
 msgstr "پزلز کی تصدیق کیسے ہوتی ہے"
 
+#: src/story/components/story-hint/story-hint.tsx
+msgid "How the X-Wing works"
+msgstr "X-Wing کیسے کام کرتی ہے"
+
 #: src/chrome/components/site-footer/site-footer.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
@@ -940,6 +992,7 @@ msgstr "اس میں Everest (SE 11.9)، Platinum Blonde (SE 10.9) اور AI Esca
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 #: src/printable/components/printable-infinity-sudoku-page/printable-infinity-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Infinity"
 msgstr "لامحدود"
 
@@ -1087,6 +1140,7 @@ msgstr "پوشیدہ اکہرے تلاش کریں"
 #: src/difficulty/components/medium-sudoku-page/medium-sudoku-page.tsx
 #: src/printable/components/printable-medium-sudoku-page/printable-medium-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Medium"
 msgstr "درمیانہ"
 
@@ -1122,6 +1176,7 @@ msgstr "گرڈ ہی آپ کے لیے نیا ہے؟ اوپر کوئی درجہ چ
 #: src/difficulty/components/newbie-sudoku-page/newbie-sudoku-page.tsx
 #: src/printable/components/printable-newbie-sudoku-page/printable-newbie-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Newbie"
 msgstr "نیا کھلاڑی"
 
@@ -1149,6 +1204,7 @@ msgstr "نیا کھلاڑی سوڈوکو کے عمومی سوالات"
 #: src/difficulty/components/nightmare-sudoku-page/nightmare-sudoku-page.tsx
 #: src/printable/components/printable-nightmare-sudoku-page/printable-nightmare-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Nightmare"
 msgstr "ڈراؤنا خواب"
 
@@ -1177,9 +1233,17 @@ msgstr "ڈراؤنا خواب سوڈوکو"
 msgid "Nightmare Sudoku FAQ"
 msgstr "ڈراؤنا خواب سوڈوکو کے عمومی سوالات"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "No ads, no account and no tracking inside the game, on the web or in the app"
-msgstr "کھیل کے اندر کوئی اشتہار، کوئی اکاؤنٹ اور کوئی ٹریکنگ نہیں، ویب پر ہو یا ایپ میں"
+#: src/story/components/home-story/home-story.tsx
+msgid "Nine by nine. One answer."
+msgstr "نو ضرب نو۔ ایک جواب۔"
+
+#: src/story/components/home-story/home-story.tsx
+msgid "Nine digits. One rule."
+msgstr "نو ہندسے۔ ایک اصول۔"
+
+#: src/story/components/home-story/home-story.tsx
+msgid "No ads. No account. No tracking."
+msgstr "نہ اشتہار۔ نہ اکاؤنٹ۔ نہ ٹریکنگ۔"
 
 #: src/difficulty/components/newbie-sudoku-page/newbie-sudoku-page.tsx
 msgid "No pencil marks, no elimination logic and no guessing are ever required."
@@ -1314,12 +1378,21 @@ msgstr "ڈراؤنا خواب کے {sampleSize} بورڈز کا ہمارا نم�
 msgid "Our technique engine agrees that these boards sit past its reach. It knows every pattern on the <0>technique index</0>, up to the <1/> and the <2/>, and it still cannot finish a single Infinity puzzle on its own. That does not mean they need guessing; it means they need longer forcing nets than the engine implements. Hints are off by default on Nightmare, Hell and Infinity, and a setting turns them back on if you want the engine’s help for as far as it goes."
 msgstr "ہمارا تکنیکی انجن بھی اتفاق کرتا ہے کہ یہ بورڈز اس کی پہنچ سے باہر ہیں۔ وہ <0>تکنیکوں کے اشاریے</0> کا ہر پیٹرن، <1/> اور <2/> تک، جانتا ہے، اور پھر بھی لامحدود کا ایک بھی پزل اکیلے مکمل نہیں کر سکتا۔ اس کا مطلب یہ نہیں کہ انہیں اندازے کی ضرورت ہے؛ مطلب یہ ہے کہ انہیں انجن کے نفاذ سے لمبے جبری نیٹس کی ضرورت ہے۔ ڈراؤنا خواب، جہنم اور لامحدود میں ہنٹس ڈیفالٹ طور پر بند ہیں، اور اگر آپ انجن کی مدد جہاں تک وہ جاتی ہے چاہتے ہیں تو ایک سیٹنگ انہیں دوبارہ آن کر دیتی ہے۔"
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Pause motion"
+msgstr "حرکت روکیں"
+
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Pencil in every remaining candidate for the blank cells that are left, then work through the technique index in difficulty order to keep clearing them."
 msgstr "باقی خالی خانوں کے ہر باقی امکان کو پنسل سے لکھ دیں، پھر انہیں مسلسل صاف کرنے کے لیے تکنیکوں کے اشاریے میں مشکل کی ترتیب سے آگے بڑھتے جائیں۔"
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Place the {digit}"
+msgstr "{digit} رکھیں"
+
 #: src/chrome/components/site-footer/site-footer.tsx
 #: src/chrome/components/site-header/site-header.tsx
+#: src/story/components/home-story/home-story.tsx
 msgid "Play"
 msgstr "کھیلیں"
 
@@ -1360,7 +1433,7 @@ msgid "Play Nightmare Sudoku now"
 msgstr "ڈراؤنا خواب سوڈوکو ابھی کھیلیں"
 
 #: src/difficulty/components/sudoku-difficulties-page/sudoku-difficulties-page.tsx
-#: src/home/components/home-page/home-page.tsx
+#: src/story/components/home-story/home-story.tsx
 msgid "Play now"
 msgstr "ابھی کھیلیں"
 
@@ -1496,6 +1569,10 @@ msgstr "شکلیں پہچاننے کے بجائے خاتمے زنجیر کی ص�
 msgid "Record puzzles such as Everest and AI Escargot, printed as originally published. See the <0>Infinity sudoku lander</0> to play them digitally."
 msgstr "Everest اور AI Escargot جیسے ریکارڈ پزلز، جیسے اصل میں شائع ہوئے تھے ویسے ہی چھپے ہوئے۔ انہیں ڈیجیٹل طور پر کھیلنے کے لیے <0>لامحدود سوڈوکو کا صفحہ</0> دیکھیں۔"
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Resume motion"
+msgstr "حرکت جاری کریں"
+
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Scan for missing units"
 msgstr "غائب اکائیاں تلاش کریں"
@@ -1512,9 +1589,9 @@ msgstr "پہلے ChatGPT میں سیٹ اپ کریں"
 msgid "Set up in Claude"
 msgstr "Claude میں سیٹ اپ کریں"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Seven difficulty levels from Newbie through Hell to Infinity, the top tier serving record puzzles such as Everest and AI Escargot"
-msgstr "نیا کھلاڑی سے جہنم تک سات مشکل درجے اور لامحدود، جس کا اعلیٰ ترین درجہ Everest اور AI Escargot جیسے ریکارڈ پزلز پیش کرتا ہے"
+#: src/story/components/home-story/home-story.tsx
+msgid "Seven levels"
+msgstr "سات درجے"
 
 #: src/home/components/home-page/home-page.tsx
 msgid "Seven: Newbie, Easy, Medium, Hard, Nightmare, Hell and Infinity. Hell puzzles come from a bundled, verified corpus of boards that each need a forcing chain, beyond anything Nightmare asks for, and <0>Infinity</0> serves record puzzles such as Everest and AI Escargot."
@@ -1524,13 +1601,13 @@ msgstr "سات: نیا کھلاڑی، آسان، درمیانہ، مشکل، ڈ�
 msgid "Seven. Newbie, Easy, Medium, Hard, Nightmare and Hell form the technique ladder, each defined by a clue count and a guaranteed technique band rather than a marketing label. Infinity sits above them, a curated set of record puzzles chosen by published rating."
 msgstr "سات۔ نیا کھلاڑی، آسان، درمیانہ، مشکل، ڈراؤنا خواب اور جہنم تکنیکی سیڑھی بناتے ہیں، جن میں سے ہر ایک کی تعریف کلیوز کی تعداد اور ضمانت شدہ تکنیکی بینڈ سے ہوتی ہے، کسی مارکیٹنگ لیبل سے نہیں۔ لامحدود ان سب کے اوپر ہے، شائع شدہ ریٹنگ کی بنیاد پر چنے گئے ریکارڈ پزلز کا ایک منتخب مجموعہ۔"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Shareable puzzle links and move-by-move replays of your recent games, the last 20 per difficulty"
-msgstr "شیئر کیے جانے والے پزل لنکس اور آپ کے حالیہ کھیلوں کے چال بہ چال ری پلے، ہر مشکل درجے کے آخری 20"
-
 #: src/difficulty/components/nightmare-sudoku-page/nightmare-sudoku-page.tsx
 msgid "Size and shape. A wing is a fixed pattern of three or four cells you learn to recognise at a glance; a chain is built link by link and can run to any length, which is why chains sit a full band above wings on the SE scale."
 msgstr "سائز اور شکل۔ ونگ تین یا چار خانوں کا ایک مقررہ پیٹرن ہے جسے آپ ایک نظر میں پہچاننا سیکھتے ہیں؛ زنجیر کڑی در کڑی بنتی ہے اور کسی بھی لمبائی تک جا سکتی ہے، اسی لیے SE پیمانے پر زنجیریں ونگز سے پورا ایک بینڈ اوپر ہیں۔"
+
+#: src/story/components/story-hint/story-hint.tsx
+msgid "So those four corners hold both {hintDigit}s. That is an <0>X-Wing</0>."
+msgstr "لہٰذا ان چار کونوں میں دونوں {hintDigit} آتے ہیں۔ یہی <0>X-Wing</0> ہے۔"
 
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 #: src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx
@@ -1575,6 +1652,10 @@ msgstr "فش اور ونگز قابلِ بھروسہ طور پر پہچان لی
 #: src/home/components/home-page/home-page.tsx
 msgid "Stuck on a puzzle?"
 msgstr "پزل میں پھنس گئے؟"
+
+#: src/story/components/story-hint/story-hint.tsx
+msgid "Stuck? See why."
+msgstr "اٹک گئے؟ وجہ دیکھیں۔"
 
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 #: src/difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx
@@ -1639,10 +1720,6 @@ msgstr "Suuudokuuu کے سات مشکل درجے ہیں: چھ جن میں سے �
 msgid "Suuudokuuu’s hardest tier: {infinityCorpusSize} of the hardest sudoku puzzles ever published, each with a published SE rating of {minimumRatingLabel} or more, playable for free with no ads."
 msgstr "Suuudokuuu کا سب سے مشکل درجہ: اب تک شائع ہونے والے {infinityCorpusSize} سب سے مشکل سوڈوکو پزلز، ہر ایک کی شائع شدہ SE ریٹنگ {minimumRatingLabel} یا اس سے زیادہ، بغیر اشتہارات کے مفت کھیلنے کے لیے۔"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Technique-aware hints that name the exact solving pattern, not just the next digit"
-msgstr "تکنیک سے باخبر ہنٹس جو صرف اگلا ہندسہ نہیں بلکہ حل کے ٹھیک پیٹرن کا نام بتاتے ہیں"
-
 #: src/chrome/components/site-header/site-header.tsx
 msgid "Techniques"
 msgstr "تکنیکیں"
@@ -1654,6 +1731,10 @@ msgstr "استعمال کی شرائط"
 #: src/chrome/components/site-header/site-header.tsx
 msgid "Text size"
 msgstr "متن کا سائز"
+
+#: src/story/components/home-story/home-story.tsx
+msgid "That move is a Hidden Single"
+msgstr "یہ چال پوشیدہ اکہرا ہے"
 
 #: src/printable/components/printable-nightmare-sudoku-page/printable-nightmare-sudoku-page.tsx
 msgid "The {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, sized so a chain crossing the whole grid still fits comfortably on one sheet. Full solved grids close the booklet, which matters more here than at the easier tiers — a single missed elimination partway along a chain compounds quickly, and a printed answer key catches it. The measured spread behind these claims lives in the <0>sudoku difficulty rating guide</0>."
@@ -1825,6 +1906,10 @@ msgstr "نیا کھلاڑی پزل کو کیا چیز نیا کھلاڑی بنا
 msgid "What makes a puzzle Nightmare"
 msgstr "ڈراؤنا خواب پزل کو کیا چیز ڈراؤنا خواب بناتی ہے"
 
+#: src/story/components/home-story/home-story.tsx
+msgid "What sudoku looks like here"
+msgstr "یہاں سوڈوکو کیسا دکھتا ہے"
+
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 msgid "What technique does an Easy sudoku booklet require?"
 msgstr "آسان سوڈوکو کتابچے کے لیے کون سی تکنیک ضروری ہے؟"
@@ -1910,10 +1995,6 @@ msgstr "زنجیروں میں کاغذ کیوں مدد کرتا ہے"
 msgid "Why players stay"
 msgstr "کھلاڑی کیوں ٹکے رہتے ہیں"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Works fully offline once installed on iOS or Android"
-msgstr "iOS یا Android پر انسٹال ہونے کے بعد مکمل طور پر آف لائن کام کرتا ہے"
-
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Write candidates into a cell only once scanning stops producing placements."
 msgstr "امکانات کو خانے میں تبھی لکھیں جب اسکین کرنے سے جگہیں ملنا بند ہو جائیں۔"
@@ -1978,3 +2059,11 @@ msgstr "جی ہاں۔ PDF بغیر اکاؤنٹ اور بغیر واٹرمارک
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Yes. This site places no restriction on printing or redistributing the PDFs — including handing them out in a classroom, a tutoring session or a worksheet packet."
 msgstr "جی ہاں۔ یہ سائٹ PDFs کو پرنٹ کرنے یا دوبارہ تقسیم کرنے پر کوئی پابندی نہیں لگاتی — بشمول انہیں کلاس روم، ٹیوشن سیشن یا ورک شیٹ پیکٹ میں بانٹنا۔"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "Your {digit} is already in. Play on right here, or pick any of seven difficulty levels in the app."
+msgstr "آپ کا {digit} لگ چکا ہے۔ یہیں کھیلتے رہیں، یا ایپ میں سات مشکل درجوں میں سے کوئی بھی چنیں۔"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "Your turn"
+msgstr "آپ کی باری"
