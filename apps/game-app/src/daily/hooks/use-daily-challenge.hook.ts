@@ -11,7 +11,7 @@ import { isNotEmptyString } from '@rnw-community/shared';
 
 import { GameContext } from '../../game/context/game.context.tsx';
 import { useCurrentRun } from '../../game/hook/use-current-run.hook.ts';
-import { usePlayerStats } from '../../history/query/use-player-stats.query.ts';
+import { usePlayerStats } from '../../history/hook/use-player-stats.hook.ts';
 import { useSettings } from '../../preference/hook/use-settings.hook.ts';
 import { appRuntime } from '../../storage/runtime/app.runtime.ts';
 import { dailyGetStatus } from '../utils/daily-get-status.util.ts';

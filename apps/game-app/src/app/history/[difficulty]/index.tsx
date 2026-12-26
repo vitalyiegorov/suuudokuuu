@@ -5,7 +5,7 @@ import { isDifficulty } from '../../../@generic/type-guard/is-difficulty.type-gu
 import { PageHeader } from '../../../chrome/component/page-header.component.tsx';
 import { Page } from '../../../chrome/component/page.component.tsx';
 import { PageHorizontalSafeAreaEdges } from '../../../chrome/constant/page-horizontal-safe-area-edges.constant.ts';
-import { HistoryGamesScreen } from '../../../screens/components/history-games-screen/history-games.screen.tsx';
+import { HistoryGamesScreen } from '../../../history/screen/history-games.screen.tsx';
 
 export default function HistoryGamesPage() {
     const { difficulty } = useLocalSearchParams<{ difficulty: string | string[] }>();

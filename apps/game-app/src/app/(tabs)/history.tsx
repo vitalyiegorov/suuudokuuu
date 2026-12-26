@@ -4,7 +4,7 @@ import { PageHead } from '../../chrome/component/page-head.component.tsx';
 import { PageHeader } from '../../chrome/component/page-header.component.tsx';
 import { Page } from '../../chrome/component/page.component.tsx';
 import { PageHorizontalSafeAreaEdges } from '../../chrome/constant/page-horizontal-safe-area-edges.constant.ts';
-import { HistoryScreen } from '../../screens/components/history-screen/history.screen.tsx';
+import { HistoryScreen } from '../../history/screen/history.screen.tsx';
 
 export default function HistoryPage() {
     const { t } = useLingui();

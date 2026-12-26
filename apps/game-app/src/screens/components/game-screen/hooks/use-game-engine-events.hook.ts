@@ -13,8 +13,8 @@ import { AccessibilityInfo } from 'react-native';
 import { isDefined } from '@rnw-community/shared';
 
 import { logErrorCause } from '../../../../@generic/util/log-error-cause.util.ts';
-import { ChallengeLossReason } from '../../../../challenge/enums/challenge-loss-reason.enum.ts';
-import { classifyTimelineMove } from '../../../../challenge/utils/classify-timeline-move.util.ts';
+import { ChallengeLossReason } from '../../../../challenge/enum/challenge-loss-reason.enum.ts';
+import { classifyTimelineMove } from '../../../../challenge/util/classify-timeline-move.util.ts';
 import { finishGameOnce } from '../../../../game/util/finish-game-once.util.ts';
 import { gameGetFieldStatePayload } from '../../../../game/util/game-get-field-state-payload.util.ts';
 import { appRuntime } from '../../../../storage/runtime/app.runtime.ts';

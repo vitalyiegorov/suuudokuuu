@@ -10,9 +10,9 @@ import { emptyFn, isDefined, isNotEmptyString, isPositiveNumber } from '@rnw-com
 import { HomeHrefConstant } from '../../../@generic/constant/home-href.constant.ts';
 import { Alert } from '../../../@generic/util/alert.util.ts';
 import { i18nIsRightToLeftLocale } from '../../../@generic/util/i18n-is-right-to-left-locale.util.ts';
-import { ChallengeRaceHud } from '../../../challenge/components/challenge-race-hud/challenge-race-hud.tsx';
-import { ChallengeRecordHud } from '../../../challenge/components/challenge-record-hud/challenge-record-hud.tsx';
-import { ChallengeScreenshotRecorder } from '../../../challenge/components/challenge-screenshot-recorder/challenge-screenshot-recorder.tsx';
+import { ChallengeRaceHud } from '../../../challenge/component/challenge-race-hud.component.tsx';
+import { ChallengeRecordHud } from '../../../challenge/component/challenge-record-hud.component.tsx';
+import { ChallengeScreenshotRecorder } from '../../../challenge/component/challenge-screenshot-recorder.component.tsx';
 import { Field } from '../../../game/component/field.component.tsx';
 import { GameTimerController } from '../../../game/component/game-timer-controller.component.tsx';
 import { HintPanel } from '../../../game/component/hint-panel.component.tsx';

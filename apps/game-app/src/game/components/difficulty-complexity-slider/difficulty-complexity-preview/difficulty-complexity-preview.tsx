@@ -1,7 +1,7 @@
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { ChallengeConditionsRow } from '../../../../challenge/components/challenge-conditions-row/challenge-conditions-row.tsx';
+import { ChallengeConditionsRow } from '../../../../challenge/component/challenge-conditions-row.component.tsx';
 import { BlackText } from '../../../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import {

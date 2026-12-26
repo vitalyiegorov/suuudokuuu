@@ -14,7 +14,7 @@ import { RelaxedMaxMistakesConstant } from '../../../@generic/constant/relaxed-m
 import { useTimerText } from '../../../@generic/hook/use-timer-text.hook.ts';
 import { getBrand } from '../../../@generic/util/get-brand.util.ts';
 import { getDifficultyMessage } from '../../../@generic/util/get-difficulty-message.util.ts';
-import { ChallengeModeSwitch } from '../../../challenge/components/challenge-mode-switch/challenge-mode-switch.tsx';
+import { ChallengeModeSwitch } from '../../../challenge/component/challenge-mode-switch.component.tsx';
 import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 import { CollapsibleChromePage } from '../../../chrome/component/collapsible-chrome-page.component.tsx';
 import { ScreenChromeWashAlphaContext } from '../../../chrome/context/screen-chrome-wash-alpha.context.ts';
@@ -25,7 +25,7 @@ import { GameContext } from '../../../game/context/game.context.tsx';
 import { useConfirmRunReplacement } from '../../../game/hook/use-confirm-run-replacement.hook.ts';
 import { useCurrentRun } from '../../../game/hook/use-current-run.hook.ts';
 import { useElapsedTime } from '../../../game/hook/use-elapsed-time.hook.ts';
-import { useDifficultyStats } from '../../../history/query/use-difficulty-stats.query.ts';
+import { useDifficultyStats } from '../../../history/hook/use-difficulty-stats.hook.ts';
 import { useSettings } from '../../../preference/hook/use-settings.hook.ts';
 import { updateSettings } from '../../../preference/util/update-settings.util.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';

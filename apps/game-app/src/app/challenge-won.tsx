@@ -1,3 +1,3 @@
-import { ChallengeWonScreen } from '../screens/components/challenge-won-screen/challenge-won.screen.tsx';
+import { ChallengeWonScreen } from '../challenge/screen/challenge-won.screen.tsx';
 
 export default ChallengeWonScreen;

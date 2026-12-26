@@ -4,7 +4,7 @@ import { PageHead } from '../chrome/component/page-head.component.tsx';
 import { PageHeader } from '../chrome/component/page-header.component.tsx';
 import { Page } from '../chrome/component/page.component.tsx';
 import { PageHorizontalSafeAreaEdges } from '../chrome/constant/page-horizontal-safe-area-edges.constant.ts';
-import { ScoringScreen } from '../scoring/components/scoring.screen.tsx';
+import { ScoringScreen } from '../history/screen/scoring.screen.tsx';
 
 export default function ScoringPage() {
     const { t } = useLingui();

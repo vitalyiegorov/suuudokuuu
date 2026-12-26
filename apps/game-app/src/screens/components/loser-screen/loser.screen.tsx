@@ -8,7 +8,7 @@ import { GameResultPage } from '../../../@generic/components/game-result-page/ga
 import { HomeHrefConstant } from '../../../@generic/constant/home-href.constant.ts';
 import { useCompletedGameResult } from '../../../@generic/hooks/use-completed-game-result.hook.ts';
 import { getLevelRatingText } from '../../../@generic/util/get-level-rating-text.util.ts';
-import { CompletedGameTechniqueSummary } from '../../../history/components/completed-game-technique-summary/completed-game-technique-summary.tsx';
+import { CompletedGameTechniqueSummary } from '../../../history/component/completed-game-technique-summary.component.tsx';
 
 import { LoserScreenActions } from './loser-screen-actions/loser-screen-actions.tsx';
 import { LoserScreenResultHero } from './loser-screen-result-hero/loser-screen-result-hero.tsx';

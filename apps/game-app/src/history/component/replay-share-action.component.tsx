@@ -1,0 +1,42 @@
+import { useLingui } from '@lingui/react/macro';
+import { SharedPayloadKindEnum } from '@suuudokuuu/encoder';
+import LucideSwords from 'lucide-react-native/icons/swords';
+import { use } from 'react';
+
+import { ShareIconConstant } from '../../@generic/constant/share-icon.constant.ts';
+import { AppIconButton } from '../../chrome/component/app-icon-button.component.tsx';
+import { useShareGameState } from '../../game/hook/use-share-game-state.hook.ts';
+import { ThemeContext } from '../../theme/context/theme.context.ts';
+import { ReplayShareActionSelectors } from '../enum/replay-share-action-selectors.enum.ts';
+import { ReplayShareActionStyles as styles } from '../style/replay-share-action.style.ts';
+
+import type { CurrentRunType } from '@suuudokuuu/progress';
+
+const ShareIconSize = 22;
+
+interface Props {
+    readonly gameState: CurrentRunType;
+}
+
+export const ReplayShareAction = ({ gameState }: Props) => {
+    const { t } = useLingui();
+    const { theme } = use(ThemeContext);
+    const { isChallengeRun } = gameState;
+    const handlePress = useShareGameState(isChallengeRun ? SharedPayloadKindEnum.Challenge : SharedPayloadKindEnum.Puzzle, gameState);
+    const accessibilityLabel = isChallengeRun ? t`Challenge` : t`Share puzzle`;
+    const ShareIcon = isChallengeRun ? LucideSwords : ShareIconConstant;
+    const iconColor = theme.colors.surface.raisedText;
+
+    return (
+        <AppIconButton
+            accessibilityLabel={accessibilityLabel}
+            onPress={handlePress}
+            size="compact"
+            style={styles.button}
+            testID={ReplayShareActionSelectors.Button}
+            variant="inverted"
+        >
+            <ShareIcon color={iconColor} size={ShareIconSize} />
+        </AppIconButton>
+    );
+};

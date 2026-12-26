@@ -5,8 +5,8 @@ import { use } from 'react';
 import { isNotEmptyString } from '@rnw-community/shared';
 
 import { PlayAgainButton } from '../../../../@generic/components/play-again-button/play-again-button.tsx';
-import { ChallengeShareButton } from '../../../../challenge/components/challenge-share-button/challenge-share-button.tsx';
-import { isChallengeRecording } from '../../../../challenge/utils/is-challenge-recording.util.ts';
+import { ChallengeShareButton } from '../../../../challenge/component/challenge-share-button.component.tsx';
+import { isChallengeRecording } from '../../../../challenge/util/is-challenge-recording.util.ts';
 import { GameResultHomeButton } from '../../../../chrome/component/game-result-home-button.component.tsx';
 import { GlassIconButton } from '../../../../chrome/component/glass-icon-button.component.tsx';
 import { ScreenActionBar } from '../../../../chrome/component/screen-action-bar.component.tsx';

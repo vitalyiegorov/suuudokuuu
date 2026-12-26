@@ -10,13 +10,13 @@ import { GameResultPage } from '../../../@generic/components/game-result-page/ga
 import { HomeHrefConstant } from '../../../@generic/constant/home-href.constant.ts';
 import { useCompletedGameResult } from '../../../@generic/hooks/use-completed-game-result.hook.ts';
 import { getLevelRatingText } from '../../../@generic/util/get-level-rating-text.util.ts';
-import { ChallengeRunSummary } from '../../../challenge/components/challenge-run-summary/challenge-run-summary.tsx';
-import { getChallengeRecordingSummary } from '../../../challenge/utils/get-challenge-recording-summary.util.ts';
-import { isChallengeRecording } from '../../../challenge/utils/is-challenge-recording.util.ts';
+import { ChallengeRunSummary } from '../../../challenge/component/challenge-run-summary.component.tsx';
+import { getChallengeRecordingSummary } from '../../../challenge/util/get-challenge-recording-summary.util.ts';
+import { isChallengeRecording } from '../../../challenge/util/is-challenge-recording.util.ts';
 import { DailyStreakSummary } from '../../../daily/components/daily-streak-summary/daily-streak-summary.tsx';
 import { getTimelineCellSteps } from '../../../game/util/get-timeline-cell-steps.util.ts';
-import { CompletedGameTechniqueSummary } from '../../../history/components/completed-game-technique-summary/completed-game-technique-summary.tsx';
-import { usePlayerStats } from '../../../history/query/use-player-stats.query.ts';
+import { CompletedGameTechniqueSummary } from '../../../history/component/completed-game-technique-summary.component.tsx';
+import { usePlayerStats } from '../../../history/hook/use-player-stats.hook.ts';
 
 import { WinnerCalmResultHero } from './winner-calm-result-hero/winner-calm-result-hero.tsx';
 import { WinnerResultHero } from './winner-result-hero/winner-result-hero.tsx';
