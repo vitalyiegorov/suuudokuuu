@@ -14,13 +14,12 @@ import { FieldWitnessOverlay } from './field-witness-overlay.component.tsx';
 
 import type { FieldCellRefInterface } from '../interface/field-cell-ref.interface.ts';
 import type { FieldRefInterface } from '../interface/field-ref.interface.ts';
-import type { OnEventFn } from '@rnw-community/shared';
 import type { CellInterface, ScoredCellsInterface } from '@suuudokuuu/generator';
 
 interface Props {
     readonly cellSize: number;
     readonly cellMargin: number;
-    readonly onSelect: OnEventFn<CellInterface | undefined>;
+    readonly onSelect: (cell?: CellInterface) => void;
     readonly ref: Ref<FieldRefInterface>;
 }
 

@@ -12,7 +12,7 @@ import {
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { type OnEventFn, isDefined } from '@rnw-community/shared';
+import { isDefined } from '@rnw-community/shared';
 
 import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
 import { animationDurationConstant } from '../constant/animation-duration.constant.ts';
@@ -41,7 +41,7 @@ interface Props {
     readonly cellMargin: number;
     readonly cellSize: number;
     readonly comboAnimationGeneration: number;
-    readonly onSelect: OnEventFn<CellInterface | undefined>;
+    readonly onSelect: (cell?: CellInterface) => void;
     readonly position: Pick<CellInterface, 'x' | 'y'>;
     readonly ref: Ref<FieldCellRefInterface>;
 }
@@ -86,8 +86,11 @@ export const FieldCell = memo(function FieldCell(props: Props) {
     }
 
     const handlePress = () => {
-        // oxlint-disable-next-line no-undefined
-        onSelect(content.isActive ? undefined : content.cell);
+        if (content.isActive) {
+            onSelect();
+        } else {
+            onSelect(content.cell);
+        }
     };
 
     const cellStyles = [{ height: cellSize, width: cellSize, ...gameGetCellGap(position, cellMargin) }, raisedCellStyle];
