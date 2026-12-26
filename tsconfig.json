@@ -31,7 +31,7 @@
         "exactOptionalPropertyTypes": true,
         "noImplicitOverride": true,
         "noPropertyAccessFromIndexSignature": true,
-        "noUncheckedIndexedAccess": false,
+        "noUncheckedIndexedAccess": true,
         "allowSyntheticDefaultImports": true,
         "incremental": true,
         "isolatedModules": true,

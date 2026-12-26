@@ -1,7 +1,6 @@
 {
     "extends": "../../tsconfig.json",
     "compilerOptions": {
-        "noUncheckedIndexedAccess": true,
         "lib": ["ESNext", "DOM", "DOM.Iterable"],
         "types": ["node"],
         "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.json"

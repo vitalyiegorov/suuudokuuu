@@ -1,8 +1,7 @@
 {
     "extends": "../../tsconfig.json",
     "compilerOptions": {
-        "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.json",
-        "noUncheckedIndexedAccess": true
+        "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.json"
     },
     "include": ["./src"]
 }

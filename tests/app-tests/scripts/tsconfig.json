@@ -1,7 +1,6 @@
 {
     "extends": "../../../tsconfig.json",
     "compilerOptions": {
-        "noUncheckedIndexedAccess": true,
         "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.json",
         "target": "es2022",
         "types": ["node"],

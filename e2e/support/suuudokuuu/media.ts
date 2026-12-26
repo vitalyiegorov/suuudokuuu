@@ -276,6 +276,9 @@ const prepared = new Set<string>();
 class Media extends Suuudokuuu {
     async capture(cell: Cell): Promise<void> {
         const scene = SCENES[cell.test];
+        if (scene === undefined) {
+            fail(`no scene for ${cell.test}`);
+        }
         const lease = await this.lease();
         if (!prepared.has(lease)) {
             await this.start();
