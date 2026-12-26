@@ -8,20 +8,24 @@ export const validatePuzzleFormat = (line, label) => {
     return null;
 };
 
-export const validateUniquePuzzle = (line, label, seenPuzzles, bitmaskSolver) => {
-    if (seenPuzzles.has(line)) {
-        return `${label}: duplicate puzzle`;
-    }
+export const createUniquePuzzleValidator = bitmaskSolver => {
+    const seenPuzzles = new Set();
 
-    seenPuzzles.add(line);
+    return (line, label) => {
+        if (seenPuzzles.has(line)) {
+            return `${label}: duplicate puzzle`;
+        }
 
-    const solutionCount = bitmaskSolver.countSolutions(parseGridString(line), UNIQUENESS_COUNT_LIMIT);
+        seenPuzzles.add(line);
 
-    if (solutionCount !== 1) {
-        return `${label}: expected exactly one solution, BitmaskSolver found ${solutionCount}`;
-    }
+        const solutionCount = bitmaskSolver.countSolutions(parseGridString(line), UNIQUENESS_COUNT_LIMIT);
 
-    return null;
+        if (solutionCount !== 1) {
+            return `${label}: expected exactly one solution, BitmaskSolver found ${solutionCount}`;
+        }
+
+        return null;
+    };
 };
 
 export const crossCheckPuzzleLine = (line, label, dlxSolver) => {

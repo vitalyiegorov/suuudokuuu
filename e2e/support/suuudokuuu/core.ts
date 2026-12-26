@@ -57,10 +57,8 @@ export async function expectText(ctx: Ctx, text: string | RegExp, timeout?: numb
     await expect(byText(ctx.screen, text)).toBeVisible(timeout === undefined ? undefined : { timeout });
 }
 
-export async function expectIdText(ctx: Ctx, testId: string, text: string | RegExp, timeout?: number): Promise<void> {
-    await expect(ctx.screen.getByTestId(testId).filter({ hasText: text }).first()).toBeVisible(
-        timeout === undefined ? undefined : { timeout }
-    );
+export async function expectIdText(ctx: Ctx, testId: string, text: string | RegExp): Promise<void> {
+    await expect(ctx.screen.getByTestId(testId).filter({ hasText: text }).first()).toBeVisible();
 }
 
 export async function scrollToId(ctx: Ctx, testId: string, direction: 'up' | 'down' = 'down'): Promise<void> {
@@ -111,7 +109,8 @@ export async function seconds(ctx: Ctx, testId: string): Promise<number> {
 }
 
 interface DeviceState {
-    readonly importPhoto: (ctx: Ctx, api: SimlockApi, lease: string, photo: Buffer) => Promise<boolean>;
+    readonly addPhoto: (api: SimlockApi, lease: string, photo: Buffer) => Promise<boolean>;
+    readonly photoThumbnailId: string;
     readonly prepare: (api: SimlockApi, lease: string) => Promise<void>;
     readonly seed: (api: SimlockApi, lease: string, database?: Buffer) => Promise<void>;
     readonly terminate: (api: SimlockApi, lease: string) => Promise<unknown>;
@@ -119,7 +118,7 @@ interface DeviceState {
 
 const DEVICE_STATES: Record<Platform, DeviceState> = {
     ios: {
-        importPhoto: async (ctx, api, lease, photo) => {
+        addPhoto: async (api, lease, photo) => {
             const path = `${(await mustExec(api, lease, ['get_app_container', bundleId('ios'), 'data'])).trim()}/tmp/import-puzzle.jpg`;
             await writeFile(api, lease, path, photo);
             if ((await exec(api, lease, ['addmedia', path])).exitCode !== 0) {
@@ -127,11 +126,10 @@ const DEVICE_STATES: Record<Platform, DeviceState> = {
 
                 return false;
             }
-            await tapId(ctx, 'ImportScreenSelectors.PhotosButton');
-            await ctx.screen.getByTestId('PXGGridLayout-Info').first().tap();
 
             return true;
         },
+        photoThumbnailId: 'PXGGridLayout-Info',
         prepare: async (api, lease) => {
             for (const setting of [
                 ['.GlobalPreferences', 'AppleLanguages', '-array', 'en-US'],
@@ -154,7 +152,7 @@ const DEVICE_STATES: Record<Platform, DeviceState> = {
         terminate: (api, lease) => exec(api, lease, ['terminate', bundleId('ios')])
     },
     android: {
-        importPhoto: async (ctx, api, lease, photo) => {
+        addPhoto: async (api, lease, photo) => {
             const path = '/sdcard/Pictures/import-puzzle.jpg';
             await mustExec(api, lease, ['shell', `mkdir -p /sdcard/Pictures && base64 -d > ${path}`], photo.toString('base64'));
             await mustExec(api, lease, [
@@ -166,11 +164,10 @@ const DEVICE_STATES: Record<Platform, DeviceState> = {
                 '-d',
                 `file://${path}`
             ]);
-            await tapId(ctx, 'ImportScreenSelectors.PhotosButton');
-            await ctx.screen.getByTestId('com.google.android.providers.media.module:id/icon_thumbnail').first().tap();
 
             return true;
         },
+        photoThumbnailId: 'com.google.android.providers.media.module:id/icon_thumbnail',
         prepare: async (api, lease) => {
             await mustExec(api, lease, ['root']);
         },
@@ -232,7 +229,14 @@ export class Suuudokuuu {
     }
 
     async importPhoto(file: URL): Promise<boolean> {
-        return DEVICE_STATES[this.ctx.device.unstable_raw.platform].importPhoto(this.ctx, this.api, await this.lease(), readFileSync(file));
+        const state = DEVICE_STATES[this.ctx.device.unstable_raw.platform];
+        if (!(await state.addPhoto(this.api, await this.lease(), readFileSync(file)))) {
+            return false;
+        }
+        await tapId(this.ctx, 'ImportScreenSelectors.PhotosButton');
+        await this.ctx.screen.getByTestId(state.photoThumbnailId).first().tap();
+
+        return true;
     }
 
     async #prepare(state: DeviceState, lease: string): Promise<void> {
@@ -246,8 +250,6 @@ export class Suuudokuuu {
     }
 }
 
-export async function expectNoIdText(ctx: Ctx, testId: string, text: string | RegExp, timeout?: number): Promise<void> {
-    await expect(ctx.screen.getByTestId(testId).filter({ hasText: text }).first()).toBeHidden(
-        timeout === undefined ? undefined : { timeout }
-    );
+export async function expectNoIdText(ctx: Ctx, testId: string, text: string | RegExp): Promise<void> {
+    await expect(ctx.screen.getByTestId(testId).filter({ hasText: text }).first()).toBeHidden();
 }

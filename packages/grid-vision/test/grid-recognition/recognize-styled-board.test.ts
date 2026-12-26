@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 
 import { createCanvas } from '@napi-rs/canvas';
 
-import { WHOLE_IMAGE_REGION, readCanvasRegion } from '../../scripts/shared/read-canvas-region';
+import { WHOLE_IMAGE_REGION, drawCanvasRegion, readCanvasImage } from '../../scripts/shared/read-canvas-region';
 import { GridRecognitionKindEnum, recognizeGrid } from '../../src/index';
 
 import type { SKRSContext2D } from '@napi-rs/canvas';
@@ -186,7 +186,7 @@ describe('recognizeGrid on styled and annotated boards', () => {
         const canvas = renderScene(scene);
 
         it.each(READS)('should read every cell without flagging a clue at %o', ({ isSmooth, quality }) => {
-            expect(recognizeGrid(readCanvasRegion(canvas, WHOLE_IMAGE_REGION, isSmooth, quality))).toMatchObject({
+            expect(recognizeGrid(readCanvasImage(drawCanvasRegion(canvas, WHOLE_IMAGE_REGION, isSmooth), quality))).toMatchObject({
                 kind: GridRecognitionKindEnum.RECOGNIZED,
                 puzzleString: PUZZLE,
                 handwritten: Array.from(PUZZLE, () => false)

@@ -100,7 +100,7 @@ one is driven; a new scene needs an entry in both.
 The App Store preview comes from `store-media.yml`: the e2e capture records the
 scripted game and logs each tap, and `scripts/compose-app-preview.ts` cuts the
 recording to human pacing with tap indicators, into the `app-store-preview`
-artifact. Put its `01_IPHONE_67.mp4` at `fastlane/app-previews/en-US/` for the
+artifact. The recorded taps are listed in `e2e/support/suuudokuuu/preview.ts`. Put its `01_IPHONE_67.mp4` at `fastlane/app-previews/en-US/` for the
 `ios_app_previews` lane.
 
 The capture does not produce the iPad landscape raws (`raw/ios/ipad-landscape`)

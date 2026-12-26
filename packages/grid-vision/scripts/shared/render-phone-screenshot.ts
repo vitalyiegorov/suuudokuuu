@@ -17,6 +17,7 @@ const DIGIT_SIZE_RATIO = 0.62;
 const MARK_SIZE_RATIO = 0.2;
 const MARK_COUNT = { minimum: 2, maximum: 3 };
 const MARK_DIGITS = { minimum: 1, maximum: 9 };
+const CELL_SIZE = BOARD.size / GRID_SIZE;
 const CAMERA = {
     tiltDegrees: { minimum: -0.6, maximum: 0.6 },
     shear: { minimum: -0.012, maximum: 0.012 },
@@ -63,66 +64,68 @@ const pickCellFill = (digits: string, cell: number, selectedCell: number): strin
     return isPeer ? COLORS.peer : COLORS.cell;
 };
 
-const drawPencilMarks = (context: SKRSContext2D, random: SeededRandom, left: number, top: number, cellSize: number): void => {
+const getCellLeft = (cell: number): number => BOARD.left + (cell % GRID_SIZE) * CELL_SIZE;
+
+const getCellTop = (cell: number): number => BOARD.top + Math.floor(cell / GRID_SIZE) * CELL_SIZE;
+
+const drawPencilMarks = (context: SKRSContext2D, random: SeededRandom, cell: number): void => {
     context.fillStyle = COLORS.mark;
-    context.font = `${Math.round(MARK_SIZE_RATIO * cellSize)}px sans-serif`;
+    context.font = `${Math.round(MARK_SIZE_RATIO * CELL_SIZE)}px sans-serif`;
 
     for (let mark = 0; mark < random.integer(MARK_COUNT); mark += 1) {
         const digit = random.integer(MARK_DIGITS);
 
         context.fillText(
             digit.toString(),
-            left + ((((digit - 1) % BOX_SIZE) + 0.5) * cellSize) / BOX_SIZE,
-            top + ((Math.floor((digit - 1) / BOX_SIZE) + 0.5) * cellSize) / BOX_SIZE
+            getCellLeft(cell) + ((((digit - 1) % BOX_SIZE) + 0.5) * CELL_SIZE) / BOX_SIZE,
+            getCellTop(cell) + ((Math.floor((digit - 1) / BOX_SIZE) + 0.5) * CELL_SIZE) / BOX_SIZE
         );
     }
 };
 
-const drawAppScreen = (random: SeededRandom, digits: string, entryMask: string, fontFamily: string): Canvas => {
-    const canvas = createCanvas(PHOTO.width, PHOTO.height);
-    const context = canvas.getContext('2d');
-    const cellSize = BOARD.size / GRID_SIZE;
-    const selectedCell = random.pick(Array.from(entryMask, (_, cell) => cell).filter(cell => entryMask[cell] === 'h'));
+const createAppScreenPainter =
+    (random: SeededRandom, fontFamily: string) =>
+    (digits: string, entryMask: string): Canvas => {
+        const canvas = createCanvas(PHOTO.width, PHOTO.height);
+        const context = canvas.getContext('2d');
+        const selectedCell = random.pick(Array.from(entryMask, (_, cell) => cell).filter(cell => entryMask[cell] === 'h'));
 
-    context.fillStyle = COLORS.screen;
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.fillStyle = COLORS.given;
-    context.font = 'bold 64px sans-serif';
-    context.fillText('Sudoku board', BOARD.left, SCREEN_TEXT.titleBaseline);
-    context.font = '34px sans-serif';
-    context.fillText('Difficulty:  Easy  Medium  Hard  Expert  Master', BOARD.left, SCREEN_TEXT.difficultyBaseline);
-    context.textAlign = 'center';
-    context.textBaseline = 'middle';
+        context.fillStyle = COLORS.screen;
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.fillStyle = COLORS.given;
+        context.font = 'bold 64px sans-serif';
+        context.fillText('Sudoku board', BOARD.left, SCREEN_TEXT.titleBaseline);
+        context.font = '34px sans-serif';
+        context.fillText('Difficulty:  Easy  Medium  Hard  Expert  Master', BOARD.left, SCREEN_TEXT.difficultyBaseline);
+        context.textAlign = 'center';
+        context.textBaseline = 'middle';
 
-    for (let cell = 0; cell < digits.length; cell += 1) {
-        const left = BOARD.left + (cell % GRID_SIZE) * cellSize;
-        const top = BOARD.top + Math.floor(cell / GRID_SIZE) * cellSize;
+        for (let cell = 0; cell < digits.length; cell += 1) {
+            context.fillStyle = pickCellFill(digits, cell, selectedCell);
+            context.fillRect(getCellLeft(cell), getCellTop(cell), CELL_SIZE, CELL_SIZE);
 
-        context.fillStyle = pickCellFill(digits, cell, selectedCell);
-        context.fillRect(left, top, cellSize, cellSize);
-
-        if (digits[cell] === '.') {
-            drawPencilMarks(context, random, left, top, cellSize);
-        } else {
-            context.fillStyle = entryMask[cell] === 'h' ? COLORS.entry : COLORS.given;
-            context.font = `${Math.round(DIGIT_SIZE_RATIO * cellSize)}px "${fontFamily}"`;
-            context.fillText(digits.charAt(cell), left + cellSize / 2, top + cellSize / 2);
+            if (digits[cell] === '.') {
+                drawPencilMarks(context, random, cell);
+            } else {
+                context.fillStyle = entryMask[cell] === 'h' ? COLORS.entry : COLORS.given;
+                context.font = `${Math.round(DIGIT_SIZE_RATIO * CELL_SIZE)}px "${fontFamily}"`;
+                context.fillText(digits.charAt(cell), getCellLeft(cell) + CELL_SIZE / 2, getCellTop(cell) + CELL_SIZE / 2);
+            }
         }
-    }
 
-    for (let line = 0; line <= GRID_SIZE; line += 1) {
-        context.strokeStyle = line % BOX_SIZE === 0 ? COLORS.boxLine : COLORS.thinLine;
-        context.lineWidth = line % BOX_SIZE === 0 ? BOARD.boxLineWidth : BOARD.thinLineWidth;
-        context.beginPath();
-        context.moveTo(BOARD.left + line * cellSize, BOARD.top);
-        context.lineTo(BOARD.left + line * cellSize, BOARD.top + BOARD.size);
-        context.moveTo(BOARD.left, BOARD.top + line * cellSize);
-        context.lineTo(BOARD.left + BOARD.size, BOARD.top + line * cellSize);
-        context.stroke();
-    }
+        for (let line = 0; line <= GRID_SIZE; line += 1) {
+            context.strokeStyle = line % BOX_SIZE === 0 ? COLORS.boxLine : COLORS.thinLine;
+            context.lineWidth = line % BOX_SIZE === 0 ? BOARD.boxLineWidth : BOARD.thinLineWidth;
+            context.beginPath();
+            context.moveTo(BOARD.left + line * CELL_SIZE, BOARD.top);
+            context.lineTo(BOARD.left + line * CELL_SIZE, BOARD.top + BOARD.size);
+            context.moveTo(BOARD.left, BOARD.top + line * CELL_SIZE);
+            context.lineTo(BOARD.left + BOARD.size, BOARD.top + line * CELL_SIZE);
+            context.stroke();
+        }
 
-    return canvas;
-};
+        return canvas;
+    };
 
 const photographScreen = (random: SeededRandom, screen: Canvas): Canvas => {
     const tilted = createCanvas(screen.width, screen.height);
@@ -166,21 +169,25 @@ const photographScreen = (random: SeededRandom, screen: Canvas): Canvas => {
     return photo;
 };
 
-export const renderPhoneScreenshot = (random: SeededRandom, digits: string, entryMask: string, fontFamily: string): Canvas => {
-    const canvas = createCanvas(SCREENSHOT.width, SCREENSHOT.height);
-    const context = canvas.getContext('2d');
+export const createPhoneScreenshotRenderer = (random: SeededRandom, fontFamily: string) => {
+    const paintAppScreen = createAppScreenPainter(random, fontFamily);
 
-    context.fillStyle = COLORS.page;
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.fillStyle = COLORS.pageText;
-    context.font = '54px sans-serif';
-    context.fillText('Often find myself stuck here, what is', PHOTO.left, PAGE_TEXT.firstBaseline);
-    context.fillText('your strategy?', PHOTO.left, PAGE_TEXT.secondBaseline);
-    context.fillText('52 votes   32 comments', PHOTO.left, PHOTO.top + PHOTO.height + PAGE_TEXT.footerOffset);
-    context.beginPath();
-    context.roundRect(PHOTO.left, PHOTO.top, PHOTO.width, PHOTO.height, PHOTO.radius);
-    context.clip();
-    context.drawImage(photographScreen(random, drawAppScreen(random, digits, entryMask, fontFamily)), PHOTO.left, PHOTO.top);
+    return (digits: string, entryMask: string): Canvas => {
+        const canvas = createCanvas(SCREENSHOT.width, SCREENSHOT.height);
+        const context = canvas.getContext('2d');
 
-    return canvas;
+        context.fillStyle = COLORS.page;
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.fillStyle = COLORS.pageText;
+        context.font = '54px sans-serif';
+        context.fillText('Often find myself stuck here, what is', PHOTO.left, PAGE_TEXT.firstBaseline);
+        context.fillText('your strategy?', PHOTO.left, PAGE_TEXT.secondBaseline);
+        context.fillText('52 votes   32 comments', PHOTO.left, PHOTO.top + PHOTO.height + PAGE_TEXT.footerOffset);
+        context.beginPath();
+        context.roundRect(PHOTO.left, PHOTO.top, PHOTO.width, PHOTO.height, PHOTO.radius);
+        context.clip();
+        context.drawImage(photographScreen(random, paintAppScreen(digits, entryMask)), PHOTO.left, PHOTO.top);
+
+        return canvas;
+    };
 };

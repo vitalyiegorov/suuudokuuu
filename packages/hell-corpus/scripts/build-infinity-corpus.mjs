@@ -7,7 +7,7 @@ import { parseGridString } from '@suuudokuuu/solver-core';
 import { DLXSolver } from '@suuudokuuu/solver-dlx';
 
 import { writeGeneratedCorpusModule } from './shared/generated-module-writer.mjs';
-import { crossCheckPuzzleLine, validatePuzzleFormat, validateUniquePuzzle } from './shared/puzzle-verification.mjs';
+import { createUniquePuzzleValidator, crossCheckPuzzleLine, validatePuzzleFormat } from './shared/puzzle-verification.mjs';
 import { encodeRatingByte, getCorpusRecordBytes, packPuzzleRecord } from './shared/record-packing.mjs';
 import { isSinglesSolvable } from './shared/singles-solvability.mjs';
 
@@ -37,7 +37,7 @@ const readSourcePuzzles = () => {
 
 const describeEntry = (entry, entryIndex) => `entry ${entryIndex}${entry?.name ? ` (${entry.name})` : ''}`;
 
-const validateInfinitySourceEntry = (entry, entryIndex, seenPuzzles, bitmaskSolver) => {
+const validateInfinitySourceEntry = (entry, entryIndex, validateUniquePuzzle) => {
     const entryLabel = describeEntry(entry, entryIndex);
 
     if (typeof entry.name !== 'string' || entry.name.length === 0) {
@@ -72,22 +72,21 @@ const validateInfinitySourceEntry = (entry, entryIndex, seenPuzzles, bitmaskSolv
         return `${entryLabel}: has ${givenCount} givens, exceeding the packed record capacity of ${MAXIMUM_GIVEN_COUNT}`;
     }
 
-    return validateUniquePuzzle(entry.grid, entryLabel, seenPuzzles, bitmaskSolver);
+    return validateUniquePuzzle(entry.grid, entryLabel);
 };
 
 const main = () => {
     const startTime = Date.now();
     const sourcePuzzles = readSourcePuzzles();
 
-    const bitmaskSolver = new BitmaskSolver();
+    const validateUniquePuzzle = createUniquePuzzleValidator(new BitmaskSolver());
     const dlxSolver = new DLXSolver();
-    const seenPuzzles = new Set();
     const failures = [];
     const records = [];
 
     sourcePuzzles.forEach((entry, entryIndex) => {
         const entryLabel = describeEntry(entry, entryIndex);
-        const failure = validateInfinitySourceEntry(entry, entryIndex, seenPuzzles, bitmaskSolver);
+        const failure = validateInfinitySourceEntry(entry, entryIndex, validateUniquePuzzle);
 
         if (failure) {
             failures.push(failure);

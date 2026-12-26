@@ -9,7 +9,7 @@ import { DLXSolver } from '@suuudokuuu/solver-dlx';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 import { writeGeneratedCorpusModule } from './shared/generated-module-writer.mjs';
-import { crossCheckPuzzleLine, validatePuzzleFormat, validateUniquePuzzle } from './shared/puzzle-verification.mjs';
+import { createUniquePuzzleValidator, crossCheckPuzzleLine, validatePuzzleFormat } from './shared/puzzle-verification.mjs';
 import { ratePuzzlesInParallel } from './shared/rate-puzzles-in-parallel.mjs';
 import { encodeRatingByte, getCorpusRecordBytes, packPuzzleRecord } from './shared/record-packing.mjs';
 import { isSinglesSolvable } from './shared/singles-solvability.mjs';
@@ -89,7 +89,7 @@ const parseCatalogLines = text =>
         .filter(line => line.length > 0 && !line.startsWith('#'))
         .map(line => line.replace(/\./gu, '0'));
 
-const validateHellPuzzleLine = (line, lineIndex, seenPuzzles, bitmaskSolver) => {
+const validateHellPuzzleLine = (line, lineIndex, validateUniquePuzzle) => {
     const label = `line ${lineIndex}`;
     const formatFailure = validatePuzzleFormat(line, label);
 
@@ -103,7 +103,7 @@ const validateHellPuzzleLine = (line, lineIndex, seenPuzzles, bitmaskSolver) => 
         return `${label}: expected at most ${MAXIMUM_GIVEN_COUNT} givens, received ${givenCount}`;
     }
 
-    return validateUniquePuzzle(line, label, seenPuzzles, bitmaskSolver);
+    return validateUniquePuzzle(line, label);
 };
 
 const getRatingBandLabel = (rating, isCeiling) => {
@@ -134,15 +134,14 @@ const main = async () => {
     const options = parseArguments(process.argv.slice(2));
     const lines = [...new Set(options.sourcePaths.flatMap(sourcePath => parseCatalogLines(loadCatalogText(sourcePath))))];
 
-    const bitmaskSolver = new BitmaskSolver();
+    const validateUniquePuzzle = createUniquePuzzleValidator(new BitmaskSolver());
     const dlxSolver = new DLXSolver();
-    const seenPuzzles = new Set();
     const failures = [];
     const candidateLines = [];
     let singlesSolvableCount = 0;
 
     lines.forEach((line, lineIndex) => {
-        const failure = validateHellPuzzleLine(line, lineIndex, seenPuzzles, bitmaskSolver);
+        const failure = validateHellPuzzleLine(line, lineIndex, validateUniquePuzzle);
 
         if (failure) {
             failures.push(failure);
