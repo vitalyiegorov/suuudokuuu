@@ -175,8 +175,11 @@ const collectInkLevels = (levels: Float32Array, labels: Int32Array, isGlyphLabel
 const measureDarkness = (levels: Float32Array, labels: Int32Array, isGlyphLabel: Uint8Array): Float32Array => {
     const { glyphMask, inkLevels } = collectInkLevels(levels, labels, isGlyphLabel);
     const { length } = levels;
+
+    inkLevels.sort();
+
     const paper = sortLevels(levels)[Math.floor(length / 2)] ?? 0;
-    const contrast = Math.max(1, paper - (sortLevels(inkLevels)[Math.floor(INK_LEVEL_QUANTILE * inkLevels.length)] ?? 0));
+    const contrast = Math.max(1, paper - (inkLevels[Math.floor(INK_LEVEL_QUANTILE * inkLevels.length)] ?? 0));
     const reach = dilateMask({ width: CROP_SIZE, height: CROP_SIZE, data: glyphMask }, GLYPH_REACH).data;
     const darkness = new Float32Array(length);
 
