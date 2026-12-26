@@ -3,13 +3,13 @@ import { Circle, Rect } from 'react-native-svg';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { HintVisibleLinkCountConstant } from '../../constant/hint-visible-link-count.constant';
-import { gameGetCellCenter } from '../../utils/game-get-cell-center.util';
-import { gameGetWitnessBadgeColors } from '../../utils/game-get-witness-badge-colors.util';
-import { gameGetWitnessBadges } from '../../utils/game-get-witness-badges.util';
-import { FieldWitnessCandidate } from '../field-witness-candidate/field-witness-candidate';
-import { FieldWitnessOverlaySelectors } from '../field-witness-overlay/field-witness-overlay.selectors';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { HintVisibleLinkCountConstant } from '../../constant/hint-visible-link-count.constant.ts';
+import { gameGetCellCenter } from '../../utils/game-get-cell-center.util.ts';
+import { gameGetWitnessBadgeColors } from '../../utils/game-get-witness-badge-colors.util.ts';
+import { gameGetWitnessBadges } from '../../utils/game-get-witness-badges.util.ts';
+import { FieldWitnessCandidate } from '../field-witness-candidate/field-witness-candidate.tsx';
+import { FieldWitnessOverlaySelectors } from '../field-witness-overlay/field-witness-overlay.selectors.ts';
 
 import type { StepScriptBranchStepInterface } from '@suuudokuuu/field-core';
 

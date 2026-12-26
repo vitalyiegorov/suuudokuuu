@@ -1,4 +1,4 @@
-import type { ScoredCellsInterface } from '../interface/scored-cells.interface';
+import type { ScoredCellsInterface } from '../interface/scored-cells.interface.ts';
 
 export const emptyScoredCells: ScoredCellsInterface = {
     x: -1,

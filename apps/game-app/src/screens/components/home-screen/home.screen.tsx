@@ -8,42 +8,42 @@ import { View } from 'react-native';
 
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page';
-import { ScreenChromeWashAlphaContext } from '../../../@generic/components/screen-chrome-theme-provider/context/screen-chrome-wash-alpha.context';
-import { SupportUkrainePill } from '../../../@generic/components/support-ukraine-pill/support-ukraine-pill';
-import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook';
-import { getBrand } from '../../../@generic/utils/get-brand.util';
-import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util';
-import { ChallengeModeSwitch } from '../../../challenge/components/challenge-mode-switch/challenge-mode-switch';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page.tsx';
+import { ScreenChromeWashAlphaContext } from '../../../@generic/components/screen-chrome-theme-provider/context/screen-chrome-wash-alpha.context.ts';
+import { SupportUkrainePill } from '../../../@generic/components/support-ukraine-pill/support-ukraine-pill.tsx';
+import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook.ts';
+import { getBrand } from '../../../@generic/utils/get-brand.util.ts';
+import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util.ts';
+import { ChallengeModeSwitch } from '../../../challenge/components/challenge-mode-switch/challenge-mode-switch.tsx';
 import {
     DifficultyComplexitySliderDifficulties,
     DifficultyComplexitySliderInitialIndex
-} from '../../../game/components/difficulty-complexity-slider/constant/difficulty-complexity-slider.constant';
-import { DifficultyComplexityPreview } from '../../../game/components/difficulty-complexity-slider/difficulty-complexity-preview/difficulty-complexity-preview';
-import { DifficultyComplexitySlider } from '../../../game/components/difficulty-complexity-slider/difficulty-complexity-slider';
-import { GameContext } from '../../../game/context/game.context';
-import { useConfirmRunReplacement } from '../../../game/hooks/use-confirm-run-replacement.hook';
-import { useCurrentRun } from '../../../game/query/use-current-run.query';
-import { useElapsedTime } from '../../../game/query/use-elapsed-time.query';
-import { useDifficultyStats } from '../../../history/query/use-difficulty-stats.query';
-import { RelaxedMaxMistakesConstant } from '../../../settings/constant/max-mistakes.constant';
-import { useSettings } from '../../../settings/query/use-settings.query';
-import { updateSettings } from '../../../settings/utils/update-settings.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { StoreIntentSchema } from '../../schema/store-intent.schema';
+} from '../../../game/components/difficulty-complexity-slider/constant/difficulty-complexity-slider.constant.ts';
+import { DifficultyComplexityPreview } from '../../../game/components/difficulty-complexity-slider/difficulty-complexity-preview/difficulty-complexity-preview.tsx';
+import { DifficultyComplexitySlider } from '../../../game/components/difficulty-complexity-slider/difficulty-complexity-slider.tsx';
+import { GameContext } from '../../../game/context/game.context.tsx';
+import { useConfirmRunReplacement } from '../../../game/hooks/use-confirm-run-replacement.hook.ts';
+import { useCurrentRun } from '../../../game/query/use-current-run.query.ts';
+import { useElapsedTime } from '../../../game/query/use-elapsed-time.query.ts';
+import { useDifficultyStats } from '../../../history/query/use-difficulty-stats.query.ts';
+import { RelaxedMaxMistakesConstant } from '../../../settings/constant/max-mistakes.constant.ts';
+import { useSettings } from '../../../settings/query/use-settings.query.ts';
+import { updateSettings } from '../../../settings/utils/update-settings.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { StoreIntentSchema } from '../../schema/store-intent.schema.ts';
 
-import { HomeScreenBestRun } from './home-screen-best-run/home-screen-best-run';
-import { HomeScreenContinueRow } from './home-screen-continue-row/home-screen-continue-row';
-import { HomeScreenIntentSpotlight } from './home-screen-intent-spotlight/home-screen-intent-spotlight';
-import { HomeScreenOptionCard } from './home-screen-option-card/home-screen-option-card';
-import { homeScreenOptionCardGetColors } from './home-screen-option-card/utils/home-screen-option-card-get-colors.util';
-import { HomeScreenPlayActions } from './home-screen-play-actions/home-screen-play-actions';
-import { HomeScreenSectionHeader } from './home-screen-section-header/home-screen-section-header';
-import { HomeScreenSelectors } from './home-screen.selectors';
-import { HomeScreenStyles as styles } from './home-screen.styles';
-import { type HomeScreenOptionCardInterface } from './interface/home-screen-option-card.interface';
-import { homeScreenGetDifficultyDescription } from './utils/home-screen-get-difficulty-description.util';
+import { HomeScreenBestRun } from './home-screen-best-run/home-screen-best-run.tsx';
+import { HomeScreenContinueRow } from './home-screen-continue-row/home-screen-continue-row.tsx';
+import { HomeScreenIntentSpotlight } from './home-screen-intent-spotlight/home-screen-intent-spotlight.tsx';
+import { HomeScreenOptionCard } from './home-screen-option-card/home-screen-option-card.tsx';
+import { homeScreenOptionCardGetColors } from './home-screen-option-card/utils/home-screen-option-card-get-colors.util.ts';
+import { HomeScreenPlayActions } from './home-screen-play-actions/home-screen-play-actions.tsx';
+import { HomeScreenSectionHeader } from './home-screen-section-header/home-screen-section-header.tsx';
+import { HomeScreenSelectors } from './home-screen.selectors.ts';
+import { HomeScreenStyles as styles } from './home-screen.styles.ts';
+import { type HomeScreenOptionCardInterface } from './interface/home-screen-option-card.interface.ts';
+import { homeScreenGetDifficultyDescription } from './utils/home-screen-get-difficulty-description.util.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 

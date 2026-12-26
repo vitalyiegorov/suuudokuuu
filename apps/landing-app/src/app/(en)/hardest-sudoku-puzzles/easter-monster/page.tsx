@@ -1,15 +1,15 @@
 import Link from 'next/link';
 
-import { FamousPuzzleBoard } from '../../../../hardest/components/famous-puzzle-board/famous-puzzle-board';
-import { FamousPuzzlePageHeader } from '../../../../hardest/components/famous-puzzle-page-header/famous-puzzle-page-header';
-import { FamousPuzzleWalkthrough } from '../../../../hardest/components/famous-puzzle-walkthrough/famous-puzzle-walkthrough';
-import { EASTER_MONSTER } from '../../../../hardest/constants/famous-puzzle.constant';
-import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
-import { solverPageMetadata } from '../../solver/metadata';
-import { hardestSudokuPuzzlesPageMetadata } from '../metadata';
+import { FamousPuzzleBoard } from '../../../../hardest/components/famous-puzzle-board/famous-puzzle-board.tsx';
+import { FamousPuzzlePageHeader } from '../../../../hardest/components/famous-puzzle-page-header/famous-puzzle-page-header.tsx';
+import { FamousPuzzleWalkthrough } from '../../../../hardest/components/famous-puzzle-walkthrough/famous-puzzle-walkthrough.tsx';
+import { EASTER_MONSTER } from '../../../../hardest/constants/famous-puzzle.constant.ts';
+import { FaqPage } from '../../../../seo/components/faq-page/faq-page.tsx';
+import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
+import { solverPageMetadata } from '../../solver/metadata.ts';
+import { hardestSudokuPuzzlesPageMetadata } from '../metadata.ts';
 
-import { easterMonsterPageMetadata } from './metadata';
+import { easterMonsterPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

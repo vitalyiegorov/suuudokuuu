@@ -8,17 +8,17 @@ import * as Option from 'effect/Option';
 
 import { getErrorMessage, isEmptyArray, isNotEmptyArray, isNotEmptyString } from '@rnw-community/shared';
 
-import { buildDailyPuzzlePageMetadata } from '../src/app/(en)/daily-sudoku/[date]/metadata';
-import { buildDailyArchivePageMetadata } from '../src/app/(en)/daily-sudoku/archive/[month]/metadata';
-import { dailySudokuPageMetadata } from '../src/app/(en)/daily-sudoku/metadata';
-import { DAILY_BUILD_DATE, DAILY_MONTH_KEY_LENGTH } from '../src/daily/constants/daily-archive.constant';
-import { INDEXNOW_ENDPOINT, INDEXNOW_KEY_ENVIRONMENT_VARIABLE } from '../src/indexing/constants/indexnow.constant';
-import { buildIndexablePages } from '../src/indexing/utils/build-indexable-pages.util';
-import { buildIndexNowKeyFileName } from '../src/indexing/utils/build-indexnow-key-file-name.util';
-import { resolveIndexNowKey } from '../src/indexing/utils/resolve-indexnow-key.util';
-import { SITE_ORIGIN } from '../src/seo/constants/site.constant';
+import { buildDailyPuzzlePageMetadata } from '../src/app/(en)/daily-sudoku/[date]/metadata.ts';
+import { buildDailyArchivePageMetadata } from '../src/app/(en)/daily-sudoku/archive/[month]/metadata.ts';
+import { dailySudokuPageMetadata } from '../src/app/(en)/daily-sudoku/metadata.ts';
+import { DAILY_BUILD_DATE, DAILY_MONTH_KEY_LENGTH } from '../src/daily/constants/daily-archive.constant.ts';
+import { INDEXNOW_ENDPOINT, INDEXNOW_KEY_ENVIRONMENT_VARIABLE } from '../src/indexing/constants/indexnow.constant.ts';
+import { buildIndexablePages } from '../src/indexing/utils/build-indexable-pages.util.ts';
+import { buildIndexNowKeyFileName } from '../src/indexing/utils/build-indexnow-key-file-name.util.ts';
+import { resolveIndexNowKey } from '../src/indexing/utils/resolve-indexnow-key.util.ts';
+import { SITE_ORIGIN } from '../src/seo/constants/site.constant.ts';
 
-import { runHttpScript } from './utils/run-http-script.util';
+import { runHttpScript } from './utils/run-http-script.util.ts';
 
 const HTTP_OK = 200;
 const HTTP_ACCEPTED = 202;

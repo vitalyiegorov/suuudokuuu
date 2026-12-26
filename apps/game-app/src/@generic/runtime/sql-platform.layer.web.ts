@@ -9,7 +9,7 @@ import * as SqlClient from 'effect/sql/SqlClient';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { DatabaseInUseError } from '../error/database-in-use.error';
+import { DatabaseInUseError } from '../error/database-in-use.error.ts';
 
 const databaseInitializationTimeoutMilliseconds = 15000;
 

@@ -6,10 +6,10 @@ import * as Schema from 'effect/Schema';
 import * as SqlClient from 'effect/sql/SqlClient';
 import * as SqlSchema from 'effect/sql/SqlSchema';
 
-import { ReactivityKeyEnum } from '../../@generic/enum/reactivity-key.enum';
-import { SettingsSchema } from '../schema/settings.schema';
+import { ReactivityKeyEnum } from '../../@generic/enum/reactivity-key.enum.ts';
+import { SettingsSchema } from '../schema/settings.schema.ts';
 
-import type { SettingsType } from '../type/settings.type';
+import type { SettingsType } from '../type/settings.type.ts';
 
 export class SettingsRepository extends Context.Service<SettingsRepository>()('@suuudokuuu/progress/SettingsRepository', {
     make: Effect.gen(function* () {

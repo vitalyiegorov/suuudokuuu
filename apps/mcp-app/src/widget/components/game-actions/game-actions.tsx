@@ -2,8 +2,8 @@ import { useFieldSnapshot } from '@suuudokuuu/field-core/react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { WidgetIconEnum } from '../../enums/widget-icon.enum';
-import { ActionButton } from '../action-button/action-button';
+import { WidgetIconEnum } from '../../enums/widget-icon.enum.ts';
+import { ActionButton } from '../action-button/action-button.tsx';
 
 import type { FieldEngine } from '@suuudokuuu/field-core';
 import type { MouseEventHandler } from 'react';

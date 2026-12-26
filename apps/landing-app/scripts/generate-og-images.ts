@@ -14,14 +14,14 @@ import {
     OG_IMAGE_MUTED_COLOR,
     OG_IMAGE_TEXT_COLOR,
     OG_IMAGE_WIDTH
-} from '../src/seo/constants/og-image.constant';
-import { SITE_NAME, SITE_TAGLINE } from '../src/seo/constants/site.constant';
-import { PAGE_METADATA_REGISTRY } from '../src/seo/registries/page-metadata.registry';
-import { getOgImageSlug, hasSharedOgImage } from '../src/seo/utils/get-og-image-path.util';
+} from '../src/seo/constants/og-image.constant.ts';
+import { SITE_NAME, SITE_TAGLINE } from '../src/seo/constants/site.constant.ts';
+import { PAGE_METADATA_REGISTRY } from '../src/seo/registries/page-metadata.registry.ts';
+import { getOgImageSlug, hasSharedOgImage } from '../src/seo/utils/get-og-image-path.util.ts';
 
-import { createPublicDirectory } from './utils/create-public-directory.util';
-import { handleGeneratorError } from './utils/handle-generator-error.util';
-import { writePublicArtifact } from './utils/write-public-artifact.util';
+import { createPublicDirectory } from './utils/create-public-directory.util.ts';
+import { handleGeneratorError } from './utils/handle-generator-error.util.ts';
+import { writePublicArtifact } from './utils/write-public-artifact.util.ts';
 
 import type { ReactElement } from 'react';
 

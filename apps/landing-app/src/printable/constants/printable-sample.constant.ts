@@ -2,10 +2,10 @@ import { DifficultyEnum, Sudoku, defaultSudokuConfig } from '@suuudokuuu/generat
 
 import { isDefined } from '@rnw-community/shared';
 
-import { INFINITY_CORPUS_PUZZLES } from '../../difficulty/constants/infinity-corpus.constant';
-import { RATING_SAMPLE_PUZZLES } from '../../rating/constants/rating-sample.constant';
+import { INFINITY_CORPUS_PUZZLES } from '../../difficulty/constants/infinity-corpus.constant.ts';
+import { RATING_SAMPLE_PUZZLES } from '../../rating/constants/rating-sample.constant.ts';
 
-import type { RatedSamplePuzzleInterface } from '../../rating/interfaces/rated-sample-puzzle.interface';
+import type { RatedSamplePuzzleInterface } from '../../rating/interfaces/rated-sample-puzzle.interface.ts';
 
 export const PRINTABLE_BOOKLET_SIZE = 16;
 

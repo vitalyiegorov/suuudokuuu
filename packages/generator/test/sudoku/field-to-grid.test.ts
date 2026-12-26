@@ -2,11 +2,11 @@ import { describe, expect, it } from 'bun:test';
 
 import { GRID_BLANK_VALUE, GRID_SIZE } from '@suuudokuuu/solver-core';
 
-import { SerializableSudoku } from '../../src/sudoku/class/serializable-sudoku.class';
-import { defaultSudokuConfig } from '../../src/sudoku/constant/default-sudoku-config.constant';
-import { createEmptyField } from '../../src/sudoku/util/create-empty-field.util';
-import { fieldToGrid } from '../../src/sudoku/util/field-to-grid.util';
-import { getFieldCell } from '../../src/sudoku/util/get-field-cell.util';
+import { SerializableSudoku } from '../../src/sudoku/class/serializable-sudoku.class.ts';
+import { defaultSudokuConfig } from '../../src/sudoku/constant/default-sudoku-config.constant.ts';
+import { createEmptyField } from '../../src/sudoku/util/create-empty-field.util.ts';
+import { fieldToGrid } from '../../src/sudoku/util/field-to-grid.util.ts';
+import { getFieldCell } from '../../src/sudoku/util/get-field-cell.util.ts';
 
 describe('fieldToGrid', () => {
     it('normalizes a configured blank marker to the solver blank value', () => {

@@ -1,12 +1,12 @@
-import { getActiveLocale } from '../../../i18n/utils/get-active-locale.util';
-import { ORGANIZATION_SCHEMA, SCHEMA_CONTEXT } from '../../constants/schema.constant';
-import { buildLocaleUrl } from '../../utils/build-locale-url.util';
-import { buildOgImageUrl } from '../../utils/build-og-image-url.util';
-import { localizePageMetadata } from '../../utils/localize-page-metadata.util';
-import { resolvePageHeadline } from '../../utils/resolve-page-headline.util';
-import { JsonLd } from '../json-ld/json-ld';
+import { getActiveLocale } from '../../../i18n/utils/get-active-locale.util.ts';
+import { ORGANIZATION_SCHEMA, SCHEMA_CONTEXT } from '../../constants/schema.constant.ts';
+import { buildLocaleUrl } from '../../utils/build-locale-url.util.ts';
+import { buildOgImageUrl } from '../../utils/build-og-image-url.util.ts';
+import { localizePageMetadata } from '../../utils/localize-page-metadata.util.ts';
+import { resolvePageHeadline } from '../../utils/resolve-page-headline.util.ts';
+import { JsonLd } from '../json-ld/json-ld.tsx';
 
-import type { PageMetadataInterface } from '../../interfaces/page-metadata.interface';
+import type { PageMetadataInterface } from '../../interfaces/page-metadata.interface.ts';
 
 interface Props {
     metadata: PageMetadataInterface;

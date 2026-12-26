@@ -6,11 +6,11 @@ import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 import * as SqlClient from 'effect/sql/SqlClient';
 
-import { ThemeEnum } from '../../src/custom-theme/enum/theme.enum';
-import { CustomThemeRepository } from '../../src/custom-theme/repository/custom-theme.repository';
-import { themeColors } from '../@generic/constant/theme-colors.constant';
+import { ThemeEnum } from '../../src/custom-theme/enum/theme.enum.ts';
+import { CustomThemeRepository } from '../../src/custom-theme/repository/custom-theme.repository.ts';
+import { themeColors } from '../@generic/constant/theme-colors.constant.ts';
 
-import type { CustomThemeType } from '../../src/custom-theme/type/custom-theme.type';
+import type { CustomThemeType } from '../../src/custom-theme/type/custom-theme.type.ts';
 
 const firstTheme: CustomThemeType = {
     id: 'custom-first',

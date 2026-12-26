@@ -4,7 +4,7 @@ import { dirname } from 'node:path';
 export const writeGeneratedCorpusModule = ({ outputFile, header, constantName, records, recordBytes }) => {
     const fileContents = [
         header,
-        "import type { CorpusRecordLookupInterface } from '../interface/corpus-record-lookup.interface';",
+        "import type { CorpusRecordLookupInterface } from '../interface/corpus-record-lookup.interface.ts';",
         '',
         `export const ${constantName}: CorpusRecordLookupInterface = {`,
         `    corpusBase64: '${records.join('')}',`,

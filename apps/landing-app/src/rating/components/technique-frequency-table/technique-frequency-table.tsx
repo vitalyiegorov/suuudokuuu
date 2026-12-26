@@ -1,7 +1,7 @@
-import { DIFFICULTY_NAMES } from '../../../difficulty/constants/difficulty-name.constant';
-import { TECHNIQUE_LADDER } from '../../constants/technique-ladder.constant';
-import { getTechniqueUsage, getTierTechniqueReports } from '../../utils/get-tier-technique-reports.util';
-import { TechniqueFrequencyRow } from '../technique-frequency-row/technique-frequency-row';
+import { DIFFICULTY_NAMES } from '../../../difficulty/constants/difficulty-name.constant.ts';
+import { TECHNIQUE_LADDER } from '../../constants/technique-ladder.constant.ts';
+import { getTechniqueUsage, getTierTechniqueReports } from '../../utils/get-tier-technique-reports.util.ts';
+import { TechniqueFrequencyRow } from '../technique-frequency-row/technique-frequency-row.tsx';
 
 import type { ReactNode } from 'react';
 

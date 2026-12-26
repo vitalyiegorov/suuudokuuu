@@ -1,11 +1,11 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { STORY_SCENES } from '../constants/story-timeline.constant';
-import { StorySceneEnum } from '../enums/story-scene.enum';
+import { STORY_SCENES } from '../constants/story-timeline.constant.ts';
+import { StorySceneEnum } from '../enums/story-scene.enum.ts';
 
-import { clampUnit } from './story-math.util';
+import { clampUnit } from './story-math.util.ts';
 
-import type { StoryPositionInterface } from '../interfaces/story-position.interface';
+import type { StoryPositionInterface } from '../interfaces/story-position.interface.ts';
 
 export const readStoryPosition = (windows: number): StoryPositionInterface => {
     let start = 0;

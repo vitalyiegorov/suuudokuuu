@@ -4,21 +4,21 @@ import { useState } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { useGameControls } from '../../hooks/use-game-controls.hook';
-import { useGameProgress } from '../../hooks/use-game-progress.hook';
-import { useModelContext } from '../../hooks/use-model-context.hook';
-import { getHintLesson } from '../../utils/get-hint-lesson.util';
-import { GameActions } from '../game-actions/game-actions';
-import { GameBoard } from '../game-board/game-board';
-import { GameHeader } from '../game-header/game-header';
-import { GameKeypad } from '../game-keypad/game-keypad';
-import { GameMenu } from '../game-menu/game-menu';
-import { GamePlayfield } from '../game-playfield/game-playfield';
-import { HintPanel } from '../hint-panel/hint-panel';
-import { SolvedPanel } from '../solved-panel/solved-panel';
+import { useGameControls } from '../../hooks/use-game-controls.hook.ts';
+import { useGameProgress } from '../../hooks/use-game-progress.hook.ts';
+import { useModelContext } from '../../hooks/use-model-context.hook.ts';
+import { getHintLesson } from '../../utils/get-hint-lesson.util.ts';
+import { GameActions } from '../game-actions/game-actions.tsx';
+import { GameBoard } from '../game-board/game-board.tsx';
+import { GameHeader } from '../game-header/game-header.tsx';
+import { GameKeypad } from '../game-keypad/game-keypad.tsx';
+import { GameMenu } from '../game-menu/game-menu.tsx';
+import { GamePlayfield } from '../game-playfield/game-playfield.tsx';
+import { HintPanel } from '../hint-panel/hint-panel.tsx';
+import { SolvedPanel } from '../solved-panel/solved-panel.tsx';
 
-import type { WidgetGameInterface } from '../../interfaces/widget-game.interface';
-import type { WidgetProgressInterface } from '../../interfaces/widget-progress.interface';
+import type { WidgetGameInterface } from '../../interfaces/widget-game.interface.ts';
+import type { WidgetProgressInterface } from '../../interfaces/widget-progress.interface.ts';
 import type { App } from '@modelcontextprotocol/ext-apps';
 import type { FieldSnapshotInterface } from '@suuudokuuu/field-core';
 import type { DifficultyEnum } from '@suuudokuuu/generator';

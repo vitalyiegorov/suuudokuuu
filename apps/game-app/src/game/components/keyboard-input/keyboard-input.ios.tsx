@@ -1,7 +1,7 @@
 import { requireNativeView } from 'expo';
 import { useIsFocused } from 'expo-router';
 
-import { KeyboardInputStyles as styles } from './keyboard-input.styles';
+import { KeyboardInputStyles as styles } from './keyboard-input.styles.ts';
 
 import type { OnEventFn } from '@rnw-community/shared';
 import type { NativeSyntheticEvent, ViewProps } from 'react-native';

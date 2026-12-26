@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-import { PageHorizontalPaddingConstant } from '../../../@generic/constants/page-horizontal-padding.constant';
+import { PageHorizontalPaddingConstant } from '../../../@generic/constants/page-horizontal-padding.constant.ts';
 
 export const PauseScreenStyles = StyleSheet.create((theme, rt) => ({
     asideColumn: {

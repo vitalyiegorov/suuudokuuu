@@ -4,20 +4,20 @@ import { use } from 'react';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { GameResultHomeButton } from '../../../../@generic/components/game-result-home-button/game-result-home-button';
-import { GlassIconButton } from '../../../../@generic/components/glass-icon-button/glass-icon-button';
-import { PlayAgainButton } from '../../../../@generic/components/play-again-button/play-again-button';
-import { ScreenActionBar } from '../../../../@generic/components/screen-action-bar/screen-action-bar';
-import { ChallengeShareButton } from '../../../../challenge/components/challenge-share-button/challenge-share-button';
-import { isChallengeRecording } from '../../../../challenge/utils/is-challenge-recording.util';
-import { PuzzleShareButton } from '../../../../game/components/puzzle-share-button/puzzle-share-button';
-import { GameContext } from '../../../../game/context/game.context';
-import { ThemeContext } from '../../../../theme/context/theme.context';
-import { WinnerScreenSelectors } from '../winner-screen.selectors';
+import { GameResultHomeButton } from '../../../../@generic/components/game-result-home-button/game-result-home-button.tsx';
+import { GlassIconButton } from '../../../../@generic/components/glass-icon-button/glass-icon-button.tsx';
+import { PlayAgainButton } from '../../../../@generic/components/play-again-button/play-again-button.tsx';
+import { ScreenActionBar } from '../../../../@generic/components/screen-action-bar/screen-action-bar.tsx';
+import { ChallengeShareButton } from '../../../../challenge/components/challenge-share-button/challenge-share-button.tsx';
+import { isChallengeRecording } from '../../../../challenge/utils/is-challenge-recording.util.ts';
+import { PuzzleShareButton } from '../../../../game/components/puzzle-share-button/puzzle-share-button.tsx';
+import { GameContext } from '../../../../game/context/game.context.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { WinnerScreenSelectors } from '../winner-screen.selectors.ts';
 
-import { WinnerScreenActionsStyles as styles } from './winner-screen-actions.styles';
+import { WinnerScreenActionsStyles as styles } from './winner-screen-actions.styles.ts';
 
-import type { GameSetupInterface } from '../../../../game/interface/game-setup.interface';
+import type { GameSetupInterface } from '../../../../game/interface/game-setup.interface.ts';
 import type { CurrentRunType } from '@suuudokuuu/progress';
 
 interface Props {

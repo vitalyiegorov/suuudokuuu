@@ -5,10 +5,10 @@ import { useReducer } from 'react';
 
 import { getErrorMessage, isDefined } from '@rnw-community/shared';
 
-import { SolverEntryPanel } from '../solver-entry-panel/solver-entry-panel';
-import { SolverOutcome } from '../solver-outcome/solver-outcome';
+import { SolverEntryPanel } from '../solver-entry-panel/solver-entry-panel.tsx';
+import { SolverOutcome } from '../solver-outcome/solver-outcome.tsx';
 
-import type { SolverOutcomeType } from '../../types/solver-outcome.type';
+import type { SolverOutcomeType } from '../../types/solver-outcome.type.ts';
 
 interface SolverWorkbenchState {
     readonly outcome: SolverOutcomeType | null;
@@ -75,7 +75,7 @@ export const SolverWorkbench = () => {
 
     const handleSolve = (entry: string) => {
         dispatch({ type: SolverWorkbenchActionTypeEnum.SOLVE_STARTED });
-        import('../../utils/solve-puzzle.util')
+        import('../../utils/solve-puzzle.util.ts')
             .then(module => handleOutcome(module.solvePuzzle(entry)), handleLoadFailure)
             .catch(handleSolveFailure);
     };

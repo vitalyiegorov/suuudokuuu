@@ -1,6 +1,6 @@
-import { TechniqueExampleCell } from '../technique-example-cell/technique-example-cell';
+import { TechniqueExampleCell } from '../technique-example-cell/technique-example-cell.tsx';
 
-import type { TechniqueExampleRowInterface } from '../../interfaces/technique-example-row.interface';
+import type { TechniqueExampleRowInterface } from '../../interfaces/technique-example-row.interface.ts';
 
 interface Props {
     row: TechniqueExampleRowInterface;

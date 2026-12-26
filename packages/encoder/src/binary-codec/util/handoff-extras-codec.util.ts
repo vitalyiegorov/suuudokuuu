@@ -1,12 +1,12 @@
-import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant';
-import { GRID_SIZE } from '../../@generic/constant/grid-size.constant';
-import { isValidCellIndex } from '../../@generic/util/is-valid-cell-index.util';
-import { isValidCellValue } from '../../@generic/util/is-valid-cell-value.util';
+import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant.ts';
+import { GRID_SIZE } from '../../@generic/constant/grid-size.constant.ts';
+import { isValidCellIndex } from '../../@generic/util/is-valid-cell-index.util.ts';
+import { isValidCellValue } from '../../@generic/util/is-valid-cell-value.util.ts';
 
-import { clampToRange } from './clamp-to-range.util';
-import { createVarintCodec } from './create-varint-codec.util';
+import { clampToRange } from './clamp-to-range.util.ts';
+import { createVarintCodec } from './create-varint-codec.util.ts';
 
-import type { DecodedGameStateInterface } from '../../@generic/interface/decoded-game-state.interface';
+import type { DecodedGameStateInterface } from '../../@generic/interface/decoded-game-state.interface.ts';
 import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
 const SCORE_SMALL_BITS = 12;

@@ -1,6 +1,6 @@
-import { SITE_DESCRIPTION, SITE_NAME } from '../../seo/constants/site.constant';
+import { SITE_DESCRIPTION, SITE_NAME } from '../../seo/constants/site.constant.ts';
 
-import type { PageMetadataInterface } from '../../seo/interfaces/page-metadata.interface';
+import type { PageMetadataInterface } from '../../seo/interfaces/page-metadata.interface.ts';
 
 export const homePageMetadata: PageMetadataInterface = {
     path: '/',

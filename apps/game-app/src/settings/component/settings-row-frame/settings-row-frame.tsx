@@ -1,7 +1,7 @@
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';

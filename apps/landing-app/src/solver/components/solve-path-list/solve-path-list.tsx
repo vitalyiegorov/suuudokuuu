@@ -1,6 +1,6 @@
-import { SolvePathStep } from '../solve-path-step/solve-path-step';
+import { SolvePathStep } from '../solve-path-step/solve-path-step.tsx';
 
-import type { SolverStepInterface } from '../../interfaces/solver-step.interface';
+import type { SolverStepInterface } from '../../interfaces/solver-step.interface.ts';
 
 interface Props {
     steps: readonly SolverStepInterface[];

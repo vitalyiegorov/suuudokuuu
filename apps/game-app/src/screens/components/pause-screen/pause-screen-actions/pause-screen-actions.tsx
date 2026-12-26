@@ -3,13 +3,13 @@ import LucidePlay from 'lucide-react-native/icons/play';
 import { use } from 'react';
 import { type PressableProps } from 'react-native';
 
-import { AppLinkButton } from '../../../../@generic/components/app-link-button/app-link-button';
-import { ExitIcon } from '../../../../@generic/components/exit-icon/exit-icon';
-import { GlassIconButton } from '../../../../@generic/components/glass-icon-button/glass-icon-button';
-import { ScreenActionBar } from '../../../../@generic/components/screen-action-bar/screen-action-bar';
-import { ShareIconConstant } from '../../../../@generic/constants/share-icon.constant';
-import { ThemeContext } from '../../../../theme/context/theme.context';
-import { PauseScreenSelectors } from '../pause-screen.selectors';
+import { AppLinkButton } from '../../../../@generic/components/app-link-button/app-link-button.tsx';
+import { ExitIcon } from '../../../../@generic/components/exit-icon/exit-icon.tsx';
+import { GlassIconButton } from '../../../../@generic/components/glass-icon-button/glass-icon-button.tsx';
+import { ScreenActionBar } from '../../../../@generic/components/screen-action-bar/screen-action-bar.tsx';
+import { ShareIconConstant } from '../../../../@generic/constants/share-icon.constant.ts';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { PauseScreenSelectors } from '../pause-screen.selectors.ts';
 
 interface Props {
     readonly onQuit: NonNullable<PressableProps['onPress']>;

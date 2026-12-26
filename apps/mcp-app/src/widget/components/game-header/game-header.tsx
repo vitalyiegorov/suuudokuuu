@@ -1,11 +1,11 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { WidgetIconEnum } from '../../enums/widget-icon.enum';
-import { formatDailyDate } from '../../utils/format-daily-date.util';
-import { formatDuration } from '../../utils/format-duration.util';
-import { WidgetIcon } from '../widget-icon/widget-icon';
+import { WidgetIconEnum } from '../../enums/widget-icon.enum.ts';
+import { formatDailyDate } from '../../utils/format-daily-date.util.ts';
+import { formatDuration } from '../../utils/format-duration.util.ts';
+import { WidgetIcon } from '../widget-icon/widget-icon.tsx';
 
-import type { WidgetPuzzleInterface } from '../../interfaces/widget-puzzle.interface';
+import type { WidgetPuzzleInterface } from '../../interfaces/widget-puzzle.interface.ts';
 import type { ReactNode } from 'react';
 
 interface Props {

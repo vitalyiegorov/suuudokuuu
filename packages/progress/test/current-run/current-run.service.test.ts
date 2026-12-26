@@ -9,18 +9,18 @@ import * as Exit from 'effect/Exit';
 import * as Option from 'effect/Option';
 import * as TestClock from 'effect/testing/TestClock';
 
-import { CompletedGameService } from '../../src/completed-game/service/completed-game.service';
-import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant';
-import { RunPhaseEnum } from '../../src/current-run/enum/run-phase.enum';
-import { CurrentRunService } from '../../src/current-run/service/current-run.service';
-import { getDayNumber } from '../../src/current-run/util/get-day-number.util';
-import { DifficultyStatsService } from '../../src/difficulty-stats/service/difficulty-stats.service';
-import { PlayerStatsService } from '../../src/player-stats/service/player-stats.service';
-import { SudokuScoring } from '../../src/scoring/class/sudoku-scoring.class';
-import { defaultScoringConfig } from '../../src/scoring/constant/default-scoring-config.constant';
-import { ProgressTestLayer } from '../@generic/layer/progress-test.layer';
+import { CompletedGameService } from '../../src/completed-game/service/completed-game.service.ts';
+import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant.ts';
+import { RunPhaseEnum } from '../../src/current-run/enum/run-phase.enum.ts';
+import { CurrentRunService } from '../../src/current-run/service/current-run.service.ts';
+import { getDayNumber } from '../../src/current-run/util/get-day-number.util.ts';
+import { DifficultyStatsService } from '../../src/difficulty-stats/service/difficulty-stats.service.ts';
+import { PlayerStatsService } from '../../src/player-stats/service/player-stats.service.ts';
+import { SudokuScoring } from '../../src/scoring/class/sudoku-scoring.class.ts';
+import { defaultScoringConfig } from '../../src/scoring/constant/default-scoring-config.constant.ts';
+import { ProgressTestLayer } from '../@generic/layer/progress-test.layer.ts';
 
-import type { CurrentRunType } from '../../src/current-run/type/current-run.type';
+import type { CurrentRunType } from '../../src/current-run/type/current-run.type.ts';
 
 const startedSudokuString = '530070000600195000098000060800060003400803001700020006060000280000419005000080079';
 const millisecondsPerSecond = 1000;

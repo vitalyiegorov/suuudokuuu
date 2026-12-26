@@ -2,13 +2,13 @@ import { SettingsService, runDatabaseMigrations } from '@suuudokuuu/progress';
 import * as Effect from 'effect/Effect';
 import * as Atom from 'effect/reactivity/Atom';
 
-import { getDefaultSettings } from '../../settings/utils/get-default-settings.util';
-import { appAtomRuntime } from '../runtime/app.runtime';
+import { getDefaultSettings } from '../../settings/utils/get-default-settings.util.ts';
+import { appAtomRuntime } from '../runtime/app.runtime.ts';
 
-import { i18nActivateLanguage } from './i18n-catalogs';
-import { logErrorCause } from './log-error-cause.util';
+import { i18nActivateLanguage } from './i18n-catalogs.ts';
+import { logErrorCause } from './log-error-cause.util.ts';
 
-import type { AppServices } from '../runtime/app.runtime';
+import type { AppServices } from '../runtime/app.runtime.ts';
 import type { ReactivityKeyEnum } from '@suuudokuuu/progress';
 
 export const databaseBootAtom = appAtomRuntime

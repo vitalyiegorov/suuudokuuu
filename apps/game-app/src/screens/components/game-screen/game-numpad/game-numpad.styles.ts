@@ -1,9 +1,9 @@
 import { appLayoutScreenIsWide } from '@suuudokuuu/ui';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { GamePanelWideRowWidthConstant } from '../../../../game/constant/board-cell-size.constant';
-import { GameNumpadWideGapConstant } from '../../../../game/constant/game-numpad-digits.constant';
-import { gameGetNumpadRowWidth } from '../../../../game/utils/game-get-numpad-row-width.util';
+import { GamePanelWideRowWidthConstant } from '../../../../game/constant/board-cell-size.constant.ts';
+import { GameNumpadWideGapConstant } from '../../../../game/constant/game-numpad-digits.constant.ts';
+import { gameGetNumpadRowWidth } from '../../../../game/utils/game-get-numpad-row-width.util.ts';
 
 export const GameNumpadStyles = StyleSheet.create((theme, rt) => ({
     scroll: {

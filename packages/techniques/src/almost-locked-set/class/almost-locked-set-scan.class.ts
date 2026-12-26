@@ -1,20 +1,20 @@
 import { isEmptyArray } from '@rnw-community/shared';
 
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import { countMaskBits } from '../../@generic/util/count-mask-bits.util';
-import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
-import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util';
-import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
-import { getMaskPositions } from '../../@generic/util/get-mask-positions.util';
-import { getMaskValues } from '../../@generic/util/get-mask-values.util';
-import { getPositionBit } from '../../@generic/util/get-position-bit.util';
-import { hasMaskValue } from '../../@generic/util/has-mask-value.util';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import { countMaskBits } from '../../@generic/util/count-mask-bits.util.ts';
+import { createEliminationResults } from '../../@generic/util/create-elimination-results.util.ts';
+import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util.ts';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util.ts';
+import { getMaskPositions } from '../../@generic/util/get-mask-positions.util.ts';
+import { getMaskValues } from '../../@generic/util/get-mask-values.util.ts';
+import { getPositionBit } from '../../@generic/util/get-position-bit.util.ts';
+import { hasMaskValue } from '../../@generic/util/has-mask-value.util.ts';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { UnitValueIndex } from '../../@generic/class/unit-value-index.class';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { AlmostLockedSetInterface } from '../interface/almost-locked-set.interface';
-import type { ValueGroupInterface } from '../interface/value-group.interface';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { UnitValueIndex } from '../../@generic/class/unit-value-index.class.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { AlmostLockedSetInterface } from '../interface/almost-locked-set.interface.ts';
+import type { ValueGroupInterface } from '../interface/value-group.interface.ts';
 
 const noCellIndex = -1;
 

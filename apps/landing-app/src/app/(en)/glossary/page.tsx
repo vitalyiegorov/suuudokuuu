@@ -1,19 +1,19 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { PageHeader } from '../../../seo/components/page-header/page-header';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
-import { TechniqueGlossaryEntry } from '../../../techniques/components/technique-glossary-entry/technique-glossary-entry';
-import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary';
-import { TECHNIQUE_PAGE_LADDER } from '../../../techniques/constants/technique-page-ladder.constant';
-import { howToPlayPageMetadata } from '../how-to-play/metadata';
-import { homePageMetadata } from '../metadata';
-import { aicPageMetadata } from '../techniques/aic/metadata';
-import { techniquesPageMetadata } from '../techniques/metadata';
+import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
+import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
+import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
+import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
+import { TechniqueGlossaryEntry } from '../../../techniques/components/technique-glossary-entry/technique-glossary-entry.tsx';
+import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary.tsx';
+import { TECHNIQUE_PAGE_LADDER } from '../../../techniques/constants/technique-page-ladder.constant.ts';
+import { howToPlayPageMetadata } from '../how-to-play/metadata.ts';
+import { homePageMetadata } from '../metadata.ts';
+import { aicPageMetadata } from '../techniques/aic/metadata.ts';
+import { techniquesPageMetadata } from '../techniques/metadata.ts';
 
-import { glossaryPageMetadata } from './metadata';
+import { glossaryPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

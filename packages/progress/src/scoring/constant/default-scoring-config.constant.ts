@@ -1,6 +1,6 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 
-import type { ScoringConfigInterface } from '../interface/scoring-config.interface';
+import type { ScoringConfigInterface } from '../interface/scoring-config.interface.ts';
 
 export const defaultScoringConfig: ScoringConfigInterface = {
     correctMinValue: 5,

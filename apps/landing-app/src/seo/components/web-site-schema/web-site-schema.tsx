@@ -1,10 +1,10 @@
-import { ORGANIZATION_SCHEMA, SCHEMA_CONTEXT } from '../../constants/schema.constant';
-import { SITE_NAME, SITE_ORIGIN } from '../../constants/site.constant';
-import { buildLocaleUrl } from '../../utils/build-locale-url.util';
-import { JsonLd } from '../json-ld/json-ld';
+import { ORGANIZATION_SCHEMA, SCHEMA_CONTEXT } from '../../constants/schema.constant.ts';
+import { SITE_NAME, SITE_ORIGIN } from '../../constants/site.constant.ts';
+import { buildLocaleUrl } from '../../utils/build-locale-url.util.ts';
+import { JsonLd } from '../json-ld/json-ld.tsx';
 
-import type { PageMetadataInterface } from '../../interfaces/page-metadata.interface';
-import type { LocaleType } from '../../types/locale.type';
+import type { PageMetadataInterface } from '../../interfaces/page-metadata.interface.ts';
+import type { LocaleType } from '../../types/locale.type.ts';
 
 interface Props {
     locale: LocaleType;

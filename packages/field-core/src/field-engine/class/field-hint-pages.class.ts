@@ -2,14 +2,14 @@ import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
-import { HintLevelEnum } from '../../step-script/enum/hint-level.enum';
-import { StepScriptStepKindEnum } from '../../step-script/enum/step-script-step-kind.enum';
-import { getStepLinkCount } from '../../step-script/util/get-step-link-count.util';
+import { HintLevelEnum } from '../../step-script/enum/hint-level.enum.ts';
+import { StepScriptStepKindEnum } from '../../step-script/enum/step-script-step-kind.enum.ts';
+import { getStepLinkCount } from '../../step-script/util/get-step-link-count.util.ts';
 
-import type { StepScriptInterface } from '../../step-script/interface/step-script.interface';
-import type { StepScriptStepType } from '../../step-script/type/step-script-step.type';
-import type { FieldSnapshotInterface } from '../interface/field-snapshot.interface';
-import type { HintPageInterface } from '../interface/hint-page.interface';
+import type { StepScriptInterface } from '../../step-script/interface/step-script.interface.ts';
+import type { StepScriptStepType } from '../../step-script/type/step-script-step.type.ts';
+import type { FieldSnapshotInterface } from '../interface/field-snapshot.interface.ts';
+import type { HintPageInterface } from '../interface/hint-page.interface.ts';
 
 const singleLinkPageLimit = 6;
 const linkGroupSize = 4;

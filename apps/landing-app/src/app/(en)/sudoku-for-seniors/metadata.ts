@@ -1,4 +1,4 @@
-import type { PageMetadataInterface } from '../../../seo/interfaces/page-metadata.interface';
+import type { PageMetadataInterface } from '../../../seo/interfaces/page-metadata.interface.ts';
 
 export const sudokuForSeniorsPageMetadata: PageMetadataInterface = {
     path: '/sudoku-for-seniors',

@@ -6,10 +6,10 @@ import * as Layer from 'effect/Layer';
 import * as Option from 'effect/Option';
 import * as SqlClient from 'effect/sql/SqlClient';
 
-import { CurrentRunService } from '../../current-run/service/current-run.service';
-import { isHintFreeRun } from '../../current-run/util/is-hint-free-run.util';
-import { DifficultyStatsService } from '../../difficulty-stats/service/difficulty-stats.service';
-import { StoreReviewRepository } from '../repository/store-review.repository';
+import { CurrentRunService } from '../../current-run/service/current-run.service.ts';
+import { isHintFreeRun } from '../../current-run/util/is-hint-free-run.util.ts';
+import { DifficultyStatsService } from '../../difficulty-stats/service/difficulty-stats.service.ts';
+import { StoreReviewRepository } from '../repository/store-review.repository.ts';
 
 const minimumGamesWon = 3;
 const requestIntervalMs = Duration.toMillis('120 days');

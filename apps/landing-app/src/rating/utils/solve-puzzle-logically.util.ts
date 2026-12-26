@@ -3,9 +3,9 @@ import { SolutionTechniqueEnum, TechniqueManager } from '@suuudokuuu/techniques'
 
 import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
-import { TECHNIQUE_LADDER } from '../constants/technique-ladder.constant';
+import { TECHNIQUE_LADDER } from '../constants/technique-ladder.constant.ts';
 
-import type { LogicalSolveResultInterface } from '../interfaces/logical-solve-result.interface';
+import type { LogicalSolveResultInterface } from '../interfaces/logical-solve-result.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { TechniqueResultInterface } from '@suuudokuuu/techniques';
 

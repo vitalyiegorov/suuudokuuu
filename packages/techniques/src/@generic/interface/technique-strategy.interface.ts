@@ -1,7 +1,7 @@
-import type { CandidateContext } from '../class/candidate-context.class';
-import type { SolutionTechniqueEnum } from '../enum/solution-technique.enum';
-import type { TechniqueResultInterface } from './technique-result.interface';
-import type { TechniqueSearchTargetInterface } from './technique-search-target.interface';
+import type { CandidateContext } from '../class/candidate-context.class.ts';
+import type { SolutionTechniqueEnum } from '../enum/solution-technique.enum.ts';
+import type { TechniqueResultInterface } from './technique-result.interface.ts';
+import type { TechniqueSearchTargetInterface } from './technique-search-target.interface.ts';
 
 export interface TechniqueStrategyInterface {
     readonly technique: SolutionTechniqueEnum;

@@ -1,4 +1,4 @@
-import { ENTRY_BLANK_CHARACTER, ENTRY_DIGIT_PATTERN } from '../constants/puzzle-entry.constant';
+import { ENTRY_BLANK_CHARACTER, ENTRY_DIGIT_PATTERN } from '../constants/puzzle-entry.constant.ts';
 
 const CLEAR_KEYS = new Set(['0', 'Backspace', 'Delete']);
 

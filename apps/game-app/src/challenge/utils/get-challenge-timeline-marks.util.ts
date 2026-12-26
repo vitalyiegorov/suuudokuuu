@@ -1,12 +1,12 @@
 import { isDefined, isPositiveNumber } from '@rnw-community/shared';
 
-import { techniqueComplexityConstant } from '../constants/technique-complexity.constant';
-import { ChallengeTechniqueTierEnum } from '../enums/challenge-technique-tier.enum';
+import { techniqueComplexityConstant } from '../constants/technique-complexity.constant.ts';
+import { ChallengeTechniqueTierEnum } from '../enums/challenge-technique-tier.enum.ts';
 
-import { getChallengeTimelineSlot } from './get-challenge-timeline-slot.util';
+import { getChallengeTimelineSlot } from './get-challenge-timeline-slot.util.ts';
 
-import type { ChallengeTechniqueEventInterface } from '../interfaces/challenge-technique-event.interface';
-import type { ChallengeTapeMarkInterface } from './get-challenge-tape-marks.util';
+import type { ChallengeTechniqueEventInterface } from '../interfaces/challenge-technique-event.interface.ts';
+import type { ChallengeTapeMarkInterface } from './get-challenge-tape-marks.util.ts';
 
 export const getChallengeTimelineMarks = (
     events: ChallengeTechniqueEventInterface[],

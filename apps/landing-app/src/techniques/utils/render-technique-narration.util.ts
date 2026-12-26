@@ -3,7 +3,7 @@ import { TECHNIQUE_NAMES, ChainLinkEnum, ForcingOutcomeKindEnum, SolutionTechniq
 
 import { isDefined } from '@rnw-community/shared';
 
-import { formatCellLabel } from './format-cell-label.util';
+import { formatCellLabel } from './format-cell-label.util.ts';
 
 import type { StepScriptBranchStepInterface, StepScriptCandidateInterface, StepScriptStepType } from '@suuudokuuu/field-core';
 import type { ChainCandidateInterface } from '@suuudokuuu/techniques';

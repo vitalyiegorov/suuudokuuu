@@ -1,6 +1,6 @@
-import { TECHNIQUE_PAGE_LADDER } from '../../techniques/constants/technique-page-ladder.constant';
+import { TECHNIQUE_PAGE_LADDER } from '../../techniques/constants/technique-page-ladder.constant.ts';
 
-import type { SolverStepInterface } from '../interfaces/solver-step.interface';
+import type { SolverStepInterface } from '../interfaces/solver-step.interface.ts';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 export const getSolvePathTechniques = (steps: readonly SolverStepInterface[]): SolutionTechniqueEnum[] => {

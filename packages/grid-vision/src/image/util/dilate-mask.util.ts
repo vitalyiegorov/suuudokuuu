@@ -1,4 +1,4 @@
-import type { BinaryImageInterface } from '../interface/binary-image.interface';
+import type { BinaryImageInterface } from '../interface/binary-image.interface.ts';
 
 export const dilateMask = ({ width, height, data: mask }: BinaryImageInterface, radius: number, spreadValue = 1): BinaryImageInterface => {
     let source = mask;

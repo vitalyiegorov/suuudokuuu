@@ -1,6 +1,6 @@
 import { type StyleProp, View, type ViewStyle } from 'react-native';
 
-import { AppProgressBarStyles as styles } from '../style/app-progress-bar.style';
+import { AppProgressBarStyles as styles } from '../style/app-progress-bar.style.ts';
 
 interface Props {
     readonly percent: number;

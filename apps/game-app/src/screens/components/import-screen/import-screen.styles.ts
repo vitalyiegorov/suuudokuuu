@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-import { ShortScreenHeightConstant } from '../../../@generic/constants/short-screen-height.constant';
+import { ShortScreenHeightConstant } from '../../../@generic/constants/short-screen-height.constant.ts';
 
 export const ImportScreenStyles = StyleSheet.create((theme, rt) => ({
     content: {

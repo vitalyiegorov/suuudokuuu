@@ -1,4 +1,4 @@
-import type { ThemeInterface } from './theme.interface';
+import type { ThemeInterface } from './theme.interface.ts';
 
 export interface UnistylesThemeInterface {
     readonly colors: ThemeInterface['colors'];

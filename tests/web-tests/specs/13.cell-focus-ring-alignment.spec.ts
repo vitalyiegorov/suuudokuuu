@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-import { launchHome } from '../src/utils/launch-home.util';
-import { startNewGame } from '../src/utils/start-new-game.util';
-import { cellTestId } from '../src/utils/test-id.util';
+import { launchHome } from '../src/utils/launch-home.util.ts';
+import { startNewGame } from '../src/utils/start-new-game.util.ts';
+import { cellTestId } from '../src/utils/test-id.util.ts';
 
 test('keeps board cells out of the tab order so the green selection stays the only cell indicator', async ({ page }) => {
     await launchHome(page);

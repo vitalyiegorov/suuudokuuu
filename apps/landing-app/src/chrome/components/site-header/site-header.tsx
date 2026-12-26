@@ -3,23 +3,23 @@ import Link from 'next/link';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { howToPlayPageMetadata } from '../../../app/(en)/how-to-play/metadata';
-import { homePageMetadata } from '../../../app/(en)/metadata';
-import { printableSudokuPageMetadata } from '../../../app/(en)/printable/metadata';
-import { solverPageMetadata } from '../../../app/(en)/solver/metadata';
-import { sudokuDifficultiesPageMetadata } from '../../../app/(en)/sudoku/metadata';
-import { techniquesPageMetadata } from '../../../app/(en)/techniques/metadata';
-import { SITE_NAME, SITE_PLAY_URL } from '../../../seo/constants/site.constant';
-import { PAGE_METADATA_REGISTRY } from '../../../seo/registries/page-metadata.registry';
-import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
-import { getPageLocales } from '../../../seo/utils/get-page-locales.util';
-import { ComfortScaleStepEnum } from '../../enums/comfort-scale-step.enum';
-import { ComfortControl } from '../comfort-control/comfort-control';
-import { LanguageSwitcher } from '../language-switcher/language-switcher';
+import { howToPlayPageMetadata } from '../../../app/(en)/how-to-play/metadata.ts';
+import { homePageMetadata } from '../../../app/(en)/metadata.ts';
+import { printableSudokuPageMetadata } from '../../../app/(en)/printable/metadata.ts';
+import { solverPageMetadata } from '../../../app/(en)/solver/metadata.ts';
+import { sudokuDifficultiesPageMetadata } from '../../../app/(en)/sudoku/metadata.ts';
+import { techniquesPageMetadata } from '../../../app/(en)/techniques/metadata.ts';
+import { SITE_NAME, SITE_PLAY_URL } from '../../../seo/constants/site.constant.ts';
+import { PAGE_METADATA_REGISTRY } from '../../../seo/registries/page-metadata.registry.ts';
+import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util.ts';
+import { getPageLocales } from '../../../seo/utils/get-page-locales.util.ts';
+import { ComfortScaleStepEnum } from '../../enums/comfort-scale-step.enum.ts';
+import { ComfortControl } from '../comfort-control/comfort-control.tsx';
+import { LanguageSwitcher } from '../language-switcher/language-switcher.tsx';
 
-import type { PageMetadataInterface } from '../../../seo/interfaces/page-metadata.interface';
-import type { LocaleType } from '../../../seo/types/locale.type';
-import type { TranslatedPageGroupInterface } from '../../interfaces/translated-page-group.interface';
+import type { PageMetadataInterface } from '../../../seo/interfaces/page-metadata.interface.ts';
+import type { LocaleType } from '../../../seo/types/locale.type.ts';
+import type { TranslatedPageGroupInterface } from '../../interfaces/translated-page-group.interface.ts';
 
 const TRANSLATED_PAGES = PAGE_METADATA_REGISTRY.filter(({ translations }) => isDefined(translations));
 

@@ -1,4 +1,4 @@
-import type { ComfortScaleStepEnum } from '../enums/comfort-scale-step.enum';
+import type { ComfortScaleStepEnum } from '../enums/comfort-scale-step.enum.ts';
 
 export interface ComfortScaleStepInterface {
     id: ComfortScaleStepEnum;

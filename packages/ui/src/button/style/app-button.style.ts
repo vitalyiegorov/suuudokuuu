@@ -1,7 +1,7 @@
 import { Platform } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { appButtonGetTextColor } from '../util/app-button-get-text-color.util';
+import { appButtonGetTextColor } from '../util/app-button-get-text-color.util.ts';
 
 export const AppButtonStyles = StyleSheet.create(theme => ({
     button: {

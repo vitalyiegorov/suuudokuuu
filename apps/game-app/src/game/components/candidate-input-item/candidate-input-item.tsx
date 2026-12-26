@@ -8,15 +8,15 @@ import { createAnimatedComponent, interpolateColor, useAnimatedStyle, useDerived
 
 import { cs, isDefined } from '@rnw-community/shared';
 
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { PanelControlHitSlopConstant } from '../../constant/panel-control-size.constant';
-import { useDigitTextStyle } from '../../hooks/use-digit-text-style.hook';
-import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
-import { DigitButtonStyles } from '../../styles/digit-button.styles';
+import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { PanelControlHitSlopConstant } from '../../constant/panel-control-size.constant.ts';
+import { useDigitTextStyle } from '../../hooks/use-digit-text-style.hook.ts';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook.ts';
+import { DigitButtonStyles } from '../../styles/digit-button.styles.ts';
 
-import { CandidateInputItemSelectors as selectors } from './candidate-input-item.selectors';
-import { CandidateInputItemStyles as styles } from './candidate-input-item.styles';
+import { CandidateInputItemSelectors as selectors } from './candidate-input-item.selectors.ts';
+import { CandidateInputItemStyles as styles } from './candidate-input-item.styles.ts';
 
 import type { OnEventFn } from '@rnw-community/shared';
 

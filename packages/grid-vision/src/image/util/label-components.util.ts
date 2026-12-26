@@ -1,5 +1,5 @@
-import type { BinaryImageInterface } from '../interface/binary-image.interface';
-import type { ConnectedComponentInterface } from '../interface/connected-component.interface';
+import type { BinaryImageInterface } from '../interface/binary-image.interface.ts';
+import type { ConnectedComponentInterface } from '../interface/connected-component.interface.ts';
 
 interface InkRunsInterface {
     readonly starts: number[];

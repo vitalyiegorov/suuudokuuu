@@ -1,7 +1,7 @@
 import { AppSettingsRow } from '@suuudokuuu/ui';
 import { Pressable } from 'react-native';
 
-import { SettingsActionRowStyles as styles } from './settings-action-row.styles';
+import { SettingsActionRowStyles as styles } from './settings-action-row.styles.ts';
 
 interface Props {
     readonly description: string;

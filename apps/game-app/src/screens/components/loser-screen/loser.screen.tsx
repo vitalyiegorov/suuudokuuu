@@ -3,16 +3,16 @@ import { SharedPayloadKindEnum } from '@suuudokuuu/encoder';
 import { gameStateToString, getSudokuProgress } from '@suuudokuuu/progress';
 import { Redirect } from 'expo-router';
 
-import { CompletedGameResultDetails } from '../../../@generic/components/completed-game-result-details/completed-game-result-details';
-import { GameResultPage } from '../../../@generic/components/game-result-page/game-result-page';
-import { HomeHrefConstant } from '../../../@generic/constants/home-href.constant';
-import { useCompletedGameResult } from '../../../@generic/hooks/use-completed-game-result.hook';
-import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util';
-import { CompletedGameTechniqueSummary } from '../../../history/components/completed-game-technique-summary/completed-game-technique-summary';
+import { CompletedGameResultDetails } from '../../../@generic/components/completed-game-result-details/completed-game-result-details.tsx';
+import { GameResultPage } from '../../../@generic/components/game-result-page/game-result-page.tsx';
+import { HomeHrefConstant } from '../../../@generic/constants/home-href.constant.ts';
+import { useCompletedGameResult } from '../../../@generic/hooks/use-completed-game-result.hook.ts';
+import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util.ts';
+import { CompletedGameTechniqueSummary } from '../../../history/components/completed-game-technique-summary/completed-game-technique-summary.tsx';
 
-import { LoserScreenActions } from './loser-screen-actions/loser-screen-actions';
-import { LoserScreenResultHero } from './loser-screen-result-hero/loser-screen-result-hero';
-import { LoserScreenSelectors } from './loser-screen.selectors';
+import { LoserScreenActions } from './loser-screen-actions/loser-screen-actions.tsx';
+import { LoserScreenResultHero } from './loser-screen-result-hero/loser-screen-result-hero.tsx';
+import { LoserScreenSelectors } from './loser-screen.selectors.ts';
 
 export const LoserScreen = () => {
     const { t } = useLingui();

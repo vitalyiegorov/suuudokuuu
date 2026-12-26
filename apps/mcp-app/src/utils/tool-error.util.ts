@@ -1,4 +1,4 @@
-import { toolText } from './tool-text.util.js';
+import { toolText } from './tool-text.util.ts';
 
 import type { CallToolResult } from '@modelcontextprotocol/server';
 

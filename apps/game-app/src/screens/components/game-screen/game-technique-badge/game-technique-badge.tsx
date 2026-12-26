@@ -1,11 +1,11 @@
 import { View } from 'react-native';
 
-import { ChallengeRaceBadge } from '../../../../challenge/components/challenge-race-badge/challenge-race-badge';
-import { getTapeTechniqueEvents } from '../../../../challenge/utils/get-tape-technique-events.util';
-import { useCurrentRun } from '../../../../game/query/use-current-run.query';
-import { useElapsedTime } from '../../../../game/query/use-elapsed-time.query';
+import { ChallengeRaceBadge } from '../../../../challenge/components/challenge-race-badge/challenge-race-badge.tsx';
+import { getTapeTechniqueEvents } from '../../../../challenge/utils/get-tape-technique-events.util.ts';
+import { useCurrentRun } from '../../../../game/query/use-current-run.query.ts';
+import { useElapsedTime } from '../../../../game/query/use-elapsed-time.query.ts';
 
-import { GameTechniqueBadgeStyles as styles } from './game-technique-badge.styles';
+import { GameTechniqueBadgeStyles as styles } from './game-technique-badge.styles.ts';
 
 const BadgeLookaheadSeconds = 1;
 

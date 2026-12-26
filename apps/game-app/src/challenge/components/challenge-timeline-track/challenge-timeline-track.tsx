@@ -1,11 +1,11 @@
 import { type ReactNode, use } from 'react';
 import { View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { ChallengeTimelineTrackStyles as styles } from './challenge-timeline-track.styles';
+import { ChallengeTimelineTrackStyles as styles } from './challenge-timeline-track.styles.ts';
 
-import type { ChallengeTapeMarkInterface } from '../../utils/get-challenge-tape-marks.util';
+import type { ChallengeTapeMarkInterface } from '../../utils/get-challenge-tape-marks.util.ts';
 import type { ViewStyle } from 'react-native';
 
 const MarkBaseHeight = 7;

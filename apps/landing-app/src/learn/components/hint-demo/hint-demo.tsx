@@ -1,8 +1,8 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { forgeSerializablePuzzle } from '@suuudokuuu/puzzle-forge';
 
-import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board';
-import { HintDemoPlayableBoard } from '../hint-demo-playable-board/hint-demo-playable-board';
+import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board.tsx';
+import { HintDemoPlayableBoard } from '../hint-demo-playable-board/hint-demo-playable-board.tsx';
 
 import type { ReactNode } from 'react';
 

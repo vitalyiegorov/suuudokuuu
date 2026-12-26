@@ -3,7 +3,7 @@ import { DifficultyEnum } from '@suuudokuuu/generator';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { isDifficulty } from '../type-guard/is-difficulty.type-guard';
+import { isDifficulty } from '../type-guard/is-difficulty.type-guard.ts';
 
 import type { MessageDescriptor } from '@lingui/core';
 

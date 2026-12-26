@@ -1,7 +1,7 @@
 import * as OpfsWorker from '@effect/sql-sqlite-wasm/OpfsWorker';
 import * as Effect from 'effect/Effect';
 
-import { DatabaseFileName } from '../constants/database-file-name.constant';
+import { DatabaseFileName } from '../constants/database-file-name.constant.ts';
 
 const workerPort = {
     addEventListener: self.addEventListener.bind(self),

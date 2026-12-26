@@ -1,6 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { SE_CHAIN_RATING_MINIMUM } from './se-chain-rating-minimum.constant';
+import { SE_CHAIN_RATING_MINIMUM } from './se-chain-rating-minimum.constant.ts';
 
 export const seTechniqueRatings: Record<SolutionTechniqueEnum, number> = {
     [SolutionTechniqueEnum.FullHouse]: 1.0,

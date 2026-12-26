@@ -1,4 +1,4 @@
-import type { StoryInputInterface } from '../interfaces/story-input.interface';
+import type { StoryInputInterface } from '../interfaces/story-input.interface.ts';
 
 const FOLLOW_RATE = 9;
 const FADE_RATE = 2.2;

@@ -1,4 +1,4 @@
-import type { ParsedColorInterface } from '../interface/parsed-color.interface';
+import type { ParsedColorInterface } from '../interface/parsed-color.interface.ts';
 
 export const compositeColors = (foreground: ParsedColorInterface, background: ParsedColorInterface): ParsedColorInterface => {
     if (foreground.alpha >= 1) {

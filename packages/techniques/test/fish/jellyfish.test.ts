@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { BasicFishTechnique } from '../../src/fish/technique/basic-fish.technique';
-import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util';
-import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { BasicFishTechnique } from '../../src/fish/technique/basic-fish.technique.ts';
+import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util.ts';
+import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util.ts';
 
-import type { CandidateCellSpecType } from '../@generic/type/candidate-cell-spec.type';
+import type { CandidateCellSpecType } from '../@generic/type/candidate-cell-spec.type.ts';
 
 describe('JellyfishTechnique', () => {
     it('finds four fish lines with four cover lines', () => {

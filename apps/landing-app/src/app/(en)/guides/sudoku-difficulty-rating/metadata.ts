@@ -1,6 +1,6 @@
-import { RATING_SAMPLE_TOTAL } from '../../../../rating/constants/rating-sample.constant';
+import { RATING_SAMPLE_TOTAL } from '../../../../rating/constants/rating-sample.constant.ts';
 
-import type { PageMetadataInterface } from '../../../../seo/interfaces/page-metadata.interface';
+import type { PageMetadataInterface } from '../../../../seo/interfaces/page-metadata.interface.ts';
 
 export const sudokuDifficultyRatingPageMetadata: PageMetadataInterface = {
     path: '/guides/sudoku-difficulty-rating',

@@ -1,8 +1,8 @@
-import { PrintableInfinitySudokuPage } from '../../../../printable/components/printable-infinity-sudoku-page/printable-infinity-sudoku-page';
-import { DEFAULT_LOCALE } from '../../../../seo/constants/site.constant';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
+import { PrintableInfinitySudokuPage } from '../../../../printable/components/printable-infinity-sudoku-page/printable-infinity-sudoku-page.tsx';
+import { DEFAULT_LOCALE } from '../../../../seo/constants/site.constant.ts';
+import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
 
-import { printableInfinitySudokuPageMetadata } from './metadata';
+import { printableInfinitySudokuPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

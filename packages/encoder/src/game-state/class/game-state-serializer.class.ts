@@ -3,25 +3,25 @@ import lzString from 'lz-string';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant';
-import { SharedPayloadKindEnum } from '../../@generic/enum/shared-payload-kind.enum';
-import { TimelineEventKindEnum } from '../../@generic/enum/timeline-event-kind.enum';
-import { isValidCellIndex } from '../../@generic/util/is-valid-cell-index.util';
-import { isValidCellValue } from '../../@generic/util/is-valid-cell-value.util';
-import { GameStateBinaryCodecV3 } from '../../binary-codec/class/game-state-binary-codec-v3.class';
-import { BYTE_BITS } from '../../binary-codec/constant/byte-bits.constant';
-import { CODEC_HEADER } from '../../binary-codec/constant/codec-header.constant';
-import { GAME_STATE_V3_FORMAT } from '../../binary-codec/constant/game-state-v3-format.constant';
-import { base64urlCodec } from '../../binary-codec/util/base64url-codec.util';
-import { decodeGameStateV2 } from '../../binary-codec/util/decode-game-state-v2.util';
-import { stringToUint8Array } from '../util/string-to-uint8-array.util';
+import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant.ts';
+import { SharedPayloadKindEnum } from '../../@generic/enum/shared-payload-kind.enum.ts';
+import { TimelineEventKindEnum } from '../../@generic/enum/timeline-event-kind.enum.ts';
+import { isValidCellIndex } from '../../@generic/util/is-valid-cell-index.util.ts';
+import { isValidCellValue } from '../../@generic/util/is-valid-cell-value.util.ts';
+import { GameStateBinaryCodecV3 } from '../../binary-codec/class/game-state-binary-codec-v3.class.ts';
+import { BYTE_BITS } from '../../binary-codec/constant/byte-bits.constant.ts';
+import { CODEC_HEADER } from '../../binary-codec/constant/codec-header.constant.ts';
+import { GAME_STATE_V3_FORMAT } from '../../binary-codec/constant/game-state-v3-format.constant.ts';
+import { base64urlCodec } from '../../binary-codec/util/base64url-codec.util.ts';
+import { decodeGameStateV2 } from '../../binary-codec/util/decode-game-state-v2.util.ts';
+import { stringToUint8Array } from '../util/string-to-uint8-array.util.ts';
 
-import { SudokuStringEncoder } from './sudoku-string-encoder.class';
+import { SudokuStringEncoder } from './sudoku-string-encoder.class.ts';
 
-import type { DecodedGameStateInterface } from '../../@generic/interface/decoded-game-state.interface';
-import type { EncodableGameStateInterface } from '../../@generic/interface/encodable-game-state.interface';
-import type { SolutionStepInterface } from '../../@generic/interface/solution-step.interface';
-import type { TimelineEventInterface } from '../../@generic/interface/timeline-event.interface';
+import type { DecodedGameStateInterface } from '../../@generic/interface/decoded-game-state.interface.ts';
+import type { EncodableGameStateInterface } from '../../@generic/interface/encodable-game-state.interface.ts';
+import type { SolutionStepInterface } from '../../@generic/interface/solution-step.interface.ts';
+import type { TimelineEventInterface } from '../../@generic/interface/timeline-event.interface.ts';
 
 type DecodedTupleType = [field: string, steps: SolutionStepInterface[], maxMistakes: number, isChallenge: boolean, elapsedTime: number];
 

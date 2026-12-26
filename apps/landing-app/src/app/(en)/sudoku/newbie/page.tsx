@@ -1,8 +1,8 @@
-import { NewbieSudokuPage } from '../../../../difficulty/components/newbie-sudoku-page/newbie-sudoku-page';
-import { DEFAULT_LOCALE } from '../../../../seo/constants/site.constant';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
+import { NewbieSudokuPage } from '../../../../difficulty/components/newbie-sudoku-page/newbie-sudoku-page.tsx';
+import { DEFAULT_LOCALE } from '../../../../seo/constants/site.constant.ts';
+import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
 
-import { newbieSudokuPageMetadata } from './metadata';
+import { newbieSudokuPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

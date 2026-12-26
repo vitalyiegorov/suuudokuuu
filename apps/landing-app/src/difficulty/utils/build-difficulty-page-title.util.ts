@@ -1,4 +1,4 @@
-import { DIFFICULTY_NAMES } from '../constants/difficulty-name.constant';
+import { DIFFICULTY_NAMES } from '../constants/difficulty-name.constant.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 

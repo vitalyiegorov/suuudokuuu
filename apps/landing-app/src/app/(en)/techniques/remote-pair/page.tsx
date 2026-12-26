@@ -1,18 +1,18 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { HowTo } from '../../../../seo/components/how-to/how-to';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
-import { TechniquePageHeader } from '../../../../techniques/components/technique-page-header/technique-page-header';
-import { TechniqueSummary } from '../../../../techniques/components/technique-summary/technique-summary';
-import { TechniqueWorkedExample } from '../../../../techniques/components/technique-worked-example/technique-worked-example';
-import { techniquesPageMetadata } from '../metadata';
-import { nakedPairPageMetadata } from '../naked-pair/metadata';
-import { xyChainPageMetadata } from '../xy-chain/metadata';
-import { xyWingPageMetadata } from '../xy-wing/metadata';
+import { FaqPage } from '../../../../seo/components/faq-page/faq-page.tsx';
+import { HowTo } from '../../../../seo/components/how-to/how-to.tsx';
+import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
+import { TechniquePageHeader } from '../../../../techniques/components/technique-page-header/technique-page-header.tsx';
+import { TechniqueSummary } from '../../../../techniques/components/technique-summary/technique-summary.tsx';
+import { TechniqueWorkedExample } from '../../../../techniques/components/technique-worked-example/technique-worked-example.tsx';
+import { techniquesPageMetadata } from '../metadata.ts';
+import { nakedPairPageMetadata } from '../naked-pair/metadata.ts';
+import { xyChainPageMetadata } from '../xy-chain/metadata.ts';
+import { xyWingPageMetadata } from '../xy-wing/metadata.ts';
 
-import { remotePairPageMetadata } from './metadata';
+import { remotePairPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

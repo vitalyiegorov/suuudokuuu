@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { interactiveTechniqueOrder } from '../../src/technique-manager/constant/interactive-technique-order.constant';
-import { createTechniqueStrategies } from '../../src/technique-manager/util/create-technique-strategies.util';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { interactiveTechniqueOrder } from '../../src/technique-manager/constant/interactive-technique-order.constant.ts';
+import { createTechniqueStrategies } from '../../src/technique-manager/util/create-technique-strategies.util.ts';
 
 const registryTechniqueOrder = createTechniqueStrategies().map(strategy => strategy.technique);
 

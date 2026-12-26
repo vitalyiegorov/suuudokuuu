@@ -3,10 +3,10 @@ import * as Fiber from 'effect/Fiber';
 import { useEffect, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
-import { appRuntime } from '../../runtime/app.runtime';
-import { logErrorCause } from '../../utils/log-error-cause.util';
+import { appRuntime } from '../../runtime/app.runtime.ts';
+import { logErrorCause } from '../../utils/log-error-cause.util.ts';
 
-import { SystemMotionContext } from './context/system-motion.context';
+import { SystemMotionContext } from './context/system-motion.context.ts';
 
 import type { ReactNode } from 'react';
 

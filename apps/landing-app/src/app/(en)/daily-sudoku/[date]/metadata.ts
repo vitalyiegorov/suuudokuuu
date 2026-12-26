@@ -1,10 +1,10 @@
 import { getDailyDifficulty } from '@suuudokuuu/puzzle-forge';
 
-import { DAILY_ARCHIVE_DATES } from '../../../../daily/constants/daily-archive.constant';
-import { formatDailyDate } from '../../../../daily/utils/format-daily-date.util';
-import { DIFFICULTY_NAMES } from '../../../../difficulty/constants/difficulty-name.constant';
+import { DAILY_ARCHIVE_DATES } from '../../../../daily/constants/daily-archive.constant.ts';
+import { formatDailyDate } from '../../../../daily/utils/format-daily-date.util.ts';
+import { DIFFICULTY_NAMES } from '../../../../difficulty/constants/difficulty-name.constant.ts';
 
-import type { PageMetadataInterface } from '../../../../seo/interfaces/page-metadata.interface';
+import type { PageMetadataInterface } from '../../../../seo/interfaces/page-metadata.interface.ts';
 
 export const buildDailyPuzzlePageMetadata = (date: string): PageMetadataInterface => {
     const formattedDate = formatDailyDate(date);

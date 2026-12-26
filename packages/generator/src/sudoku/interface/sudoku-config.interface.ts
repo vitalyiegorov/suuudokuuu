@@ -1,4 +1,4 @@
-import type { DifficultyEnum } from '../enum/difficulty.enum';
+import type { DifficultyEnum } from '../enum/difficulty.enum.ts';
 import type { SeededRandomType } from '@suuudokuuu/solver-core';
 
 export interface SudokuConfigInterface {

@@ -2,31 +2,35 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import Link from 'next/link';
 
-import { sudokuDifficultyRatingPageMetadata } from '../../../app/(en)/guides/sudoku-difficulty-rating/metadata';
-import { homePageMetadata } from '../../../app/(en)/metadata';
-import { printableEasySudokuPageMetadata } from '../../../app/(en)/printable/easy/metadata';
-import { printableMediumSudokuPageMetadata } from '../../../app/(en)/printable/medium/metadata';
-import { printableSudokuPageMetadata } from '../../../app/(en)/printable/metadata';
-import { printableNewbieSudokuPageMetadata } from '../../../app/(en)/printable/newbie/metadata';
-import { easySudokuPageMetadata } from '../../../app/(en)/sudoku/easy/metadata';
-import { hiddenSinglePageMetadata } from '../../../app/(en)/techniques/hidden-single/metadata';
-import { DifficultyNavigation } from '../../../difficulty/components/difficulty-navigation/difficulty-navigation';
-import { getDifficultyClueCount } from '../../../difficulty/utils/get-difficulty-clue-count.util';
-import { activateLocale } from '../../../i18n/utils/activate-locale.util';
-import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board';
-import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
-import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { PageHeader } from '../../../seo/components/page-header/page-header';
-import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
-import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary';
-import { PRINTABLE_BOOKLET_PUZZLES_PER_PAGE } from '../../constants/printable-layout.constant';
-import { PRINTABLE_BOOKLET_PAGE_COUNT } from '../../constants/printable-page-count.constant';
-import { PRINTABLE_BOOKLET_PUZZLES, PRINTABLE_BOOKLET_SIZE, PRINTABLE_LARGE_PRINT_SIZE } from '../../constants/printable-sample.constant';
-import { PrintableDownloadCard } from '../printable-download-card/printable-download-card';
+import { sudokuDifficultyRatingPageMetadata } from '../../../app/(en)/guides/sudoku-difficulty-rating/metadata.ts';
+import { homePageMetadata } from '../../../app/(en)/metadata.ts';
+import { printableEasySudokuPageMetadata } from '../../../app/(en)/printable/easy/metadata.ts';
+import { printableMediumSudokuPageMetadata } from '../../../app/(en)/printable/medium/metadata.ts';
+import { printableSudokuPageMetadata } from '../../../app/(en)/printable/metadata.ts';
+import { printableNewbieSudokuPageMetadata } from '../../../app/(en)/printable/newbie/metadata.ts';
+import { easySudokuPageMetadata } from '../../../app/(en)/sudoku/easy/metadata.ts';
+import { hiddenSinglePageMetadata } from '../../../app/(en)/techniques/hidden-single/metadata.ts';
+import { DifficultyNavigation } from '../../../difficulty/components/difficulty-navigation/difficulty-navigation.tsx';
+import { getDifficultyClueCount } from '../../../difficulty/utils/get-difficulty-clue-count.util.ts';
+import { activateLocale } from '../../../i18n/utils/activate-locale.util.ts';
+import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board.tsx';
+import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util.ts';
+import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util.ts';
+import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
+import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
+import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
+import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util.ts';
+import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary.tsx';
+import { PRINTABLE_BOOKLET_PUZZLES_PER_PAGE } from '../../constants/printable-layout.constant.ts';
+import { PRINTABLE_BOOKLET_PAGE_COUNT } from '../../constants/printable-page-count.constant.ts';
+import {
+    PRINTABLE_BOOKLET_PUZZLES,
+    PRINTABLE_BOOKLET_SIZE,
+    PRINTABLE_LARGE_PRINT_SIZE
+} from '../../constants/printable-sample.constant.ts';
+import { PrintableDownloadCard } from '../printable-download-card/printable-download-card.tsx';
 
-import type { LocaleType } from '../../../seo/types/locale.type';
+import type { LocaleType } from '../../../seo/types/locale.type.ts';
 
 interface Props {
     locale: LocaleType;

@@ -15,17 +15,17 @@ import * as AtomRegistry from 'effect/reactivity/AtomRegistry';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { appAtomRegistry } from '../../@generic/constants/app-atom-registry.constant';
-import { currentRunAtom } from '../query/use-current-run.query';
-import { PuzzleGenerationService } from '../service/puzzle-generation.service';
-import { gameCreateEngine } from '../utils/game-create-engine.util';
-import { gameGetFieldStatePayload } from '../utils/game-get-field-state-payload.util';
+import { appAtomRegistry } from '../../@generic/constants/app-atom-registry.constant.ts';
+import { currentRunAtom } from '../query/use-current-run.query.ts';
+import { PuzzleGenerationService } from '../service/puzzle-generation.service.ts';
+import { gameCreateEngine } from '../utils/game-create-engine.util.ts';
+import { gameGetFieldStatePayload } from '../utils/game-get-field-state-payload.util.ts';
 
-import { useGameCreationRunner } from './use-game-creation-runner.hook';
-import { useGameEngineState } from './use-game-engine-state.hook';
+import { useGameCreationRunner } from './use-game-creation-runner.hook.ts';
+import { useGameEngineState } from './use-game-engine-state.hook.ts';
 
-import type { GameContextValueInterface } from '../interface/game-context-value.interface';
-import type { GameSetupInterface } from '../interface/game-setup.interface';
+import type { GameContextValueInterface } from '../interface/game-context-value.interface.ts';
+import type { GameSetupInterface } from '../interface/game-setup.interface.ts';
 import type { CurrentRunType } from '@suuudokuuu/progress';
 import type { SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';
 

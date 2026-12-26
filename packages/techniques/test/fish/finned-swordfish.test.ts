@@ -2,11 +2,11 @@ import { describe, expect, it } from 'bun:test';
 
 import { getFieldCell } from '@suuudokuuu/generator';
 
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { FinnedFishTechnique } from '../../src/fish/technique/finned-fish.technique';
-import { BLANK_FIELD } from '../@generic/constant/blank-field.constant';
-import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util';
-import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { FinnedFishTechnique } from '../../src/fish/technique/finned-fish.technique.ts';
+import { BLANK_FIELD } from '../@generic/constant/blank-field.constant.ts';
+import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util.ts';
+import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util.ts';
 
 describe('FinnedSwordfishTechnique', () => {
     it('finds a Swordfish with a same-box fin', () => {

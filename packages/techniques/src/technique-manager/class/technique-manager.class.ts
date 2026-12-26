@@ -1,22 +1,22 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { CandidateContext } from '../../@generic/class/candidate-context.class';
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import { canSee } from '../../@generic/util/can-see.util';
-import { isSameCell } from '../../@generic/util/is-same-cell.util';
-import { applyTechniqueStep } from '../util/apply-technique-step.util';
-import { createTechniqueStrategies } from '../util/create-technique-strategies.util';
-import { findProgressingStep } from '../util/find-progressing-step.util';
-import { isForcedPlacement } from '../util/is-forced-placement.util';
+import { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import { canSee } from '../../@generic/util/can-see.util.ts';
+import { isSameCell } from '../../@generic/util/is-same-cell.util.ts';
+import { applyTechniqueStep } from '../util/apply-technique-step.util.ts';
+import { createTechniqueStrategies } from '../util/create-technique-strategies.util.ts';
+import { findProgressingStep } from '../util/find-progressing-step.util.ts';
+import { isForcedPlacement } from '../util/is-forced-placement.util.ts';
 
-import { SinglesRunner } from './singles-runner.class';
+import { SinglesRunner } from './singles-runner.class.ts';
 
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { TechniqueSearchTargetInterface } from '../../@generic/interface/technique-search-target.interface';
-import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface';
-import type { LogicalSolveResultInterface } from '../interface/logical-solve-result.interface';
-import type { MoveClassificationInterface } from '../interface/move-classification.interface';
-import type { LogicalSolveOutcomeType } from '../type/logical-solve-outcome.type';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { TechniqueSearchTargetInterface } from '../../@generic/interface/technique-search-target.interface.ts';
+import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface.ts';
+import type { LogicalSolveResultInterface } from '../interface/logical-solve-result.interface.ts';
+import type { MoveClassificationInterface } from '../interface/move-classification.interface.ts';
+import type { LogicalSolveOutcomeType } from '../type/logical-solve-outcome.type.ts';
 import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
 
 const getLeadingSingles = (strategies: readonly TechniqueStrategyInterface[]): SolutionTechniqueEnum[] => {

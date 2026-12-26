@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 
-import { WHOLE_IMAGE_REGION, drawCanvasRegion, readCanvasImage } from '../../scripts/shared/read-canvas-region';
-import { createPhoneScreenshotRenderer } from '../../scripts/shared/render-phone-screenshot';
-import { SeededRandom } from '../../scripts/shared/seeded-random';
-import { GridRecognitionKindEnum, recognizeGrid } from '../../src/index';
+import { WHOLE_IMAGE_REGION, drawCanvasRegion, readCanvasImage } from '../../scripts/shared/read-canvas-region.ts';
+import { createPhoneScreenshotRenderer } from '../../scripts/shared/render-phone-screenshot.ts';
+import { SeededRandom } from '../../scripts/shared/seeded-random.ts';
+import { GridRecognitionKindEnum, recognizeGrid } from '../../src/index.ts';
 
-import type { GridRecognitionType } from '../../src/index';
+import type { GridRecognitionType } from '../../src/index.ts';
 import type { Canvas } from '@napi-rs/canvas';
 
 const PRINTED = '5...794.......8..7.7.3542.8..4..3579.3.4.1..2...7..3..9...4..6..5..8...3.68......';

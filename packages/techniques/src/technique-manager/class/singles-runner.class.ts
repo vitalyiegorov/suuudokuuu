@@ -1,14 +1,14 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import { createPlacementResult } from '../../@generic/util/create-placement-result.util';
-import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util';
-import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
-import { getMaskValues } from '../../@generic/util/get-mask-values.util';
-import { hasSingleBit } from '../../@generic/util/has-single-bit.util';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import { createPlacementResult } from '../../@generic/util/create-placement-result.util.ts';
+import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util.ts';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util.ts';
+import { getMaskValues } from '../../@generic/util/get-mask-values.util.ts';
+import { hasSingleBit } from '../../@generic/util/has-single-bit.util.ts';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
 
 export class SinglesRunner {
     private static readonly finders: ReadonlyMap<SolutionTechniqueEnum, (runner: SinglesRunner) => boolean> = new Map([

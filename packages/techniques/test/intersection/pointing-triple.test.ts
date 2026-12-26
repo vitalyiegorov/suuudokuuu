@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { PointingTechnique } from '../../src/intersection/technique/pointing.technique';
-import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util';
-import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { PointingTechnique } from '../../src/intersection/technique/pointing.technique.ts';
+import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util.ts';
+import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util.ts';
 
 describe('PointingTripleTechnique', () => {
     it('finds a box candidate triple confined to one line', () => {

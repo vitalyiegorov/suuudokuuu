@@ -1,15 +1,15 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '../constants/og-image.constant';
-import { DEFAULT_LOCALE, SITE_NAME } from '../constants/site.constant';
+import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '../constants/og-image.constant.ts';
+import { DEFAULT_LOCALE, SITE_NAME } from '../constants/site.constant.ts';
 
-import { buildAlternates } from './build-alternates.util';
-import { buildLocaleUrl } from './build-locale-url.util';
-import { buildOgImageUrl } from './build-og-image-url.util';
-import { localizePageMetadata } from './localize-page-metadata.util';
+import { buildAlternates } from './build-alternates.util.ts';
+import { buildLocaleUrl } from './build-locale-url.util.ts';
+import { buildOgImageUrl } from './build-og-image-url.util.ts';
+import { localizePageMetadata } from './localize-page-metadata.util.ts';
 
-import type { PageMetadataInterface } from '../interfaces/page-metadata.interface';
-import type { LocaleType } from '../types/locale.type';
+import type { PageMetadataInterface } from '../interfaces/page-metadata.interface.ts';
+import type { LocaleType } from '../types/locale.type.ts';
 import type { Metadata } from 'next';
 
 const OPEN_GRAPH_LOCALES: Readonly<Record<LocaleType, string>> = {

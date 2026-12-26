@@ -2,10 +2,10 @@ import * as Context from 'effect/Context';
 import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 
-import { makeAtomically } from '../../@generic/util/make-atomically.util';
-import { CustomThemeRepository } from '../repository/custom-theme.repository';
+import { makeAtomically } from '../../@generic/util/make-atomically.util.ts';
+import { CustomThemeRepository } from '../repository/custom-theme.repository.ts';
 
-import type { CustomThemeType } from '../type/custom-theme.type';
+import type { CustomThemeType } from '../type/custom-theme.type.ts';
 
 export class CustomThemeService extends Context.Service<CustomThemeService>()('@suuudokuuu/progress/CustomThemeService', {
     make: Effect.gen(function* () {

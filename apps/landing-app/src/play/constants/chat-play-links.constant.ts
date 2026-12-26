@@ -1,4 +1,4 @@
-import { ChatHostEnum } from '../enums/chat-host.enum';
+import { ChatHostEnum } from '../enums/chat-host.enum.ts';
 
 interface ChatPlayLink {
     readonly setupAnchor: string;

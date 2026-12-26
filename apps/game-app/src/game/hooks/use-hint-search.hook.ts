@@ -4,11 +4,11 @@ import { use, useEffect, useRef, useState } from 'react';
 
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
-import { appRuntime } from '../../@generic/runtime/app.runtime';
-import { logErrorCause } from '../../@generic/utils/log-error-cause.util';
-import { LoaderPaintDelayMillisecondsConstant } from '../constant/loader-paint-delay.constant';
-import { GameContext } from '../context/game.context';
-import { gameStartHintStepScript } from '../utils/game-start-hint-step-script.util';
+import { appRuntime } from '../../@generic/runtime/app.runtime.ts';
+import { logErrorCause } from '../../@generic/utils/log-error-cause.util.ts';
+import { LoaderPaintDelayMillisecondsConstant } from '../constant/loader-paint-delay.constant.ts';
+import { GameContext } from '../context/game.context.tsx';
+import { gameStartHintStepScript } from '../utils/game-start-hint-step-script.util.ts';
 
 import type * as Fiber from 'effect/Fiber';
 

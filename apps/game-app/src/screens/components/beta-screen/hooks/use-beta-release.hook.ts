@@ -6,11 +6,11 @@ import * as AsyncResult from 'effect/reactivity/AsyncResult';
 import * as Atom from 'effect/reactivity/Atom';
 import * as Schema from 'effect/Schema';
 
-import { logErrorCause } from '../../../../@generic/utils/log-error-cause.util';
-import { BetaReleaseApiUrl } from '../constant/beta-url.constant';
-import { BetaReleaseSchema } from '../schema/beta-release.schema';
+import { logErrorCause } from '../../../../@generic/utils/log-error-cause.util.ts';
+import { BetaReleaseApiUrl } from '../constant/beta-url.constant.ts';
+import { BetaReleaseSchema } from '../schema/beta-release.schema.ts';
 
-import type { BetaReleaseState } from '../types/beta-release-state.type';
+import type { BetaReleaseState } from '../types/beta-release-state.type.ts';
 
 const HttpOkStatus = 200;
 const HttpNotFoundStatus = 404;

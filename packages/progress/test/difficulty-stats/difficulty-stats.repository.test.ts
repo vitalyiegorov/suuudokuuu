@@ -7,7 +7,7 @@ import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 import * as SqlClient from 'effect/sql/SqlClient';
 
-import { DifficultyStatsRepository } from '../../src/difficulty-stats/repository/difficulty-stats.repository';
+import { DifficultyStatsRepository } from '../../src/difficulty-stats/repository/difficulty-stats.repository.ts';
 
 const hardStats = {
     difficulty: DifficultyEnum.Hard,

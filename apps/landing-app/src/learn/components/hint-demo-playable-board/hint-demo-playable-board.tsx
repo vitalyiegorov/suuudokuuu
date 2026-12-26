@@ -5,7 +5,7 @@ import { useState } from 'react';
 
 import type { ReactNode } from 'react';
 
-const HintDemoLiveBoard = dynamic(async () => (await import('../hint-demo-live-board/hint-demo-live-board')).HintDemoLiveBoard, {
+const HintDemoLiveBoard = dynamic(async () => (await import('../hint-demo-live-board/hint-demo-live-board.tsx')).HintDemoLiveBoard, {
     ssr: false
 });
 

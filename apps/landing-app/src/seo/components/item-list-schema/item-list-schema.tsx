@@ -1,12 +1,12 @@
-import { getActiveLocale } from '../../../i18n/utils/get-active-locale.util';
-import { SCHEMA_CONTEXT } from '../../constants/schema.constant';
-import { DEFAULT_LOCALE } from '../../constants/site.constant';
-import { buildLocaleUrl } from '../../utils/build-locale-url.util';
-import { buildLocalizedPagePath } from '../../utils/build-localized-page-path.util';
-import { localizePageMetadata } from '../../utils/localize-page-metadata.util';
-import { JsonLd } from '../json-ld/json-ld';
+import { getActiveLocale } from '../../../i18n/utils/get-active-locale.util.ts';
+import { SCHEMA_CONTEXT } from '../../constants/schema.constant.ts';
+import { DEFAULT_LOCALE } from '../../constants/site.constant.ts';
+import { buildLocaleUrl } from '../../utils/build-locale-url.util.ts';
+import { buildLocalizedPagePath } from '../../utils/build-localized-page-path.util.ts';
+import { localizePageMetadata } from '../../utils/localize-page-metadata.util.ts';
+import { JsonLd } from '../json-ld/json-ld.tsx';
 
-import type { PageMetadataInterface } from '../../interfaces/page-metadata.interface';
+import type { PageMetadataInterface } from '../../interfaces/page-metadata.interface.ts';
 
 interface Props {
     metadata: Pick<PageMetadataInterface, 'path' | 'title' | 'translations'>;

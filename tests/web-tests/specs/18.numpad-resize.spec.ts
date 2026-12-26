@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { UndoButtonSelectors } from '@suuudokuuu/game-app/src/selectors';
 
-import { launchHome } from '../src/utils/launch-home.util';
-import { startNewGame } from '../src/utils/start-new-game.util';
-import { valueButtonTestId } from '../src/utils/test-id.util';
+import { launchHome } from '../src/utils/launch-home.util.ts';
+import { startNewGame } from '../src/utils/start-new-game.util.ts';
+import { valueButtonTestId } from '../src/utils/test-id.util.ts';
 
 for (const { digitSize, ...portrait } of [
     { digitSize: '56px', width: 375, height: 667 },

@@ -7,13 +7,13 @@ import { TECHNIQUE_NAMES } from '@suuudokuuu/techniques';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { TECHNIQUE_PAGE_PATHS } from '../../techniques/constants/technique-page-path.constant';
-import { SolvePathBuilder } from '../classes/solve-path-builder';
-import { ENTRY_BLANK_CHARACTER, ENTRY_GRID_BLANK_CHARACTER, ENTRY_GRID_SIZE } from '../constants/puzzle-entry.constant';
+import { TECHNIQUE_PAGE_PATHS } from '../../techniques/constants/technique-page-path.constant.ts';
+import { SolvePathBuilder } from '../classes/solve-path-builder.ts';
+import { ENTRY_BLANK_CHARACTER, ENTRY_GRID_BLANK_CHARACTER, ENTRY_GRID_SIZE } from '../constants/puzzle-entry.constant.ts';
 
-import type { SolverConflictInterface } from '../interfaces/solver-conflict.interface';
-import type { SolverSolutionInterface } from '../interfaces/solver-solution.interface';
-import type { SolverOutcomeType } from '../types/solver-outcome.type';
+import type { SolverConflictInterface } from '../interfaces/solver-conflict.interface.ts';
+import type { SolverSolutionInterface } from '../interfaces/solver-solution.interface.ts';
+import type { SolverOutcomeType } from '../types/solver-outcome.type.ts';
 
 const NO_SOLUTION_COUNT = 0;
 const UNIQUE_SOLUTION_COUNT = 1;

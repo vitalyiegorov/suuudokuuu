@@ -1,12 +1,12 @@
 import dynamic from 'next/dynamic';
 
-import { SolverStepControls } from '../solver-step-controls/solver-step-controls';
-import { SolverStepItem } from '../solver-step-item/solver-step-item';
+import { SolverStepControls } from '../solver-step-controls/solver-step-controls.tsx';
+import { SolverStepItem } from '../solver-step-item/solver-step-item.tsx';
 
-import type { SolverStepInterface } from '../../interfaces/solver-step.interface';
+import type { SolverStepInterface } from '../../interfaces/solver-step.interface.ts';
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 
-const SolverStepPreview = dynamic(async () => (await import('../solver-step-preview/solver-step-preview')).SolverStepPreview, {
+const SolverStepPreview = dynamic(async () => (await import('../solver-step-preview/solver-step-preview.tsx')).SolverStepPreview, {
     ssr: false
 });
 

@@ -2,17 +2,17 @@ import Link from 'next/link';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { DailyPuzzle } from '../../../../daily/components/daily-puzzle/daily-puzzle';
-import { DAILY_ARCHIVE_DATES, DAILY_MONTH_KEY_LENGTH } from '../../../../daily/constants/daily-archive.constant';
-import { ArticleSchema } from '../../../../seo/components/article-schema/article-schema';
-import { PageChain } from '../../../../seo/components/page-chain/page-chain';
-import { PageHeader } from '../../../../seo/components/page-header/page-header';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
-import { homePageMetadata } from '../../metadata';
-import { buildDailyArchivePageMetadata } from '../archive/[month]/metadata';
-import { dailySudokuPageMetadata } from '../metadata';
+import { DailyPuzzle } from '../../../../daily/components/daily-puzzle/daily-puzzle.tsx';
+import { DAILY_ARCHIVE_DATES, DAILY_MONTH_KEY_LENGTH } from '../../../../daily/constants/daily-archive.constant.ts';
+import { ArticleSchema } from '../../../../seo/components/article-schema/article-schema.tsx';
+import { PageChain } from '../../../../seo/components/page-chain/page-chain.tsx';
+import { PageHeader } from '../../../../seo/components/page-header/page-header.tsx';
+import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
+import { homePageMetadata } from '../../metadata.ts';
+import { buildDailyArchivePageMetadata } from '../archive/[month]/metadata.ts';
+import { dailySudokuPageMetadata } from '../metadata.ts';
 
-import { buildDailyPuzzlePageMetadata } from './metadata';
+import { buildDailyPuzzlePageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

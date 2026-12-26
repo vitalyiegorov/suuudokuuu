@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-import { ShortScreenHeightConstant } from '../../../@generic/constants/short-screen-height.constant';
+import { ShortScreenHeightConstant } from '../../../@generic/constants/short-screen-height.constant.ts';
 
 const HomeScreenContentStackCompactGap = 28;
 const HomeScreenSetupSectionGap = 15;

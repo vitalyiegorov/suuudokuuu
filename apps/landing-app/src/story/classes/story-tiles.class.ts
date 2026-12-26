@@ -1,26 +1,26 @@
 import { Vector3 } from 'three';
 
-import { STORY_SCENES } from '../constants/story-timeline.constant';
-import { BOARD_CELLS, OPENING_LAYER, TILE_COUNT, TILE_SLOT, TILE_STRIDE } from '../constants/tile-layout.constant';
-import { TILES } from '../constants/tiles.constant';
-import { StoryFlightEnum } from '../enums/story-flight.enum';
-import { StorySceneEnum } from '../enums/story-scene.enum';
-import { addAt } from '../utils/add-at.util';
-import { readAt } from '../utils/read-at.util';
-import { readLevel } from '../utils/read-level.util';
-import { bell, clampUnit, smoothBetween } from '../utils/story-math.util';
-import { writeBoard } from '../utils/write-board.util';
-import { writeCube } from '../utils/write-cube.util';
-import { writeField } from '../utils/write-field.util';
-import { writeHint } from '../utils/write-hint.util';
-import { writeLevels } from '../utils/write-levels.util';
+import { STORY_SCENES } from '../constants/story-timeline.constant.ts';
+import { BOARD_CELLS, OPENING_LAYER, TILE_COUNT, TILE_SLOT, TILE_STRIDE } from '../constants/tile-layout.constant.ts';
+import { TILES } from '../constants/tiles.constant.ts';
+import { StoryFlightEnum } from '../enums/story-flight.enum.ts';
+import { StorySceneEnum } from '../enums/story-scene.enum.ts';
+import { addAt } from '../utils/add-at.util.ts';
+import { readAt } from '../utils/read-at.util.ts';
+import { readLevel } from '../utils/read-level.util.ts';
+import { bell, clampUnit, smoothBetween } from '../utils/story-math.util.ts';
+import { writeBoard } from '../utils/write-board.util.ts';
+import { writeCube } from '../utils/write-cube.util.ts';
+import { writeField } from '../utils/write-field.util.ts';
+import { writeHint } from '../utils/write-hint.util.ts';
+import { writeLevels } from '../utils/write-levels.util.ts';
 
-import { TileBlend } from './tile-blend.class';
+import { TileBlend } from './tile-blend.class.ts';
 
-import type { StoryDataInterface } from '../interfaces/story-data.interface';
-import type { StoryInputInterface } from '../interfaces/story-input.interface';
-import type { StoryMomentInterface } from '../interfaces/story-moment.interface';
-import type { StoryPositionInterface } from '../interfaces/story-position.interface';
+import type { StoryDataInterface } from '../interfaces/story-data.interface.ts';
+import type { StoryInputInterface } from '../interfaces/story-input.interface.ts';
+import type { StoryMomentInterface } from '../interfaces/story-moment.interface.ts';
+import type { StoryPositionInterface } from '../interfaces/story-position.interface.ts';
 import type { Matrix4, Vector2Like } from 'three';
 
 const FRAME_LENGTH = TILE_COUNT * TILE_STRIDE;

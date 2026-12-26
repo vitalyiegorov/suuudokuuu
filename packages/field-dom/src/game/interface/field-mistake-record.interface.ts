@@ -1,4 +1,4 @@
-import type { FieldCellType } from '../../board/type/field-cell.type';
+import type { FieldCellType } from '../../board/type/field-cell.type.ts';
 
 export interface FieldMistakeRecordInterface {
     readonly cell: FieldCellType;

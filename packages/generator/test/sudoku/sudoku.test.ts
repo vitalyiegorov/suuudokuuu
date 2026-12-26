@@ -3,14 +3,14 @@ import { describe, expect, it, vi } from 'bun:test';
 import { BitmaskSolver } from '@suuudokuuu/solver-bitmask';
 import { createSeededRandom } from '@suuudokuuu/solver-core';
 
-import { Sudoku } from '../../src/sudoku/class/sudoku.class';
-import { defaultSudokuConfig } from '../../src/sudoku/constant/default-sudoku-config.constant';
-import { emptyScoredCells } from '../../src/sudoku/constant/empty-scored-cells.constant';
-import { DifficultyEnum } from '../../src/sudoku/enum/difficulty.enum';
-import { getBlankCellCountByConfig } from '../../src/sudoku/util/get-blank-cell-count-by-config.util';
-import { getFieldCell } from '../../src/sudoku/util/get-field-cell.util';
+import { Sudoku } from '../../src/sudoku/class/sudoku.class.ts';
+import { defaultSudokuConfig } from '../../src/sudoku/constant/default-sudoku-config.constant.ts';
+import { emptyScoredCells } from '../../src/sudoku/constant/empty-scored-cells.constant.ts';
+import { DifficultyEnum } from '../../src/sudoku/enum/difficulty.enum.ts';
+import { getBlankCellCountByConfig } from '../../src/sudoku/util/get-blank-cell-count-by-config.util.ts';
+import { getFieldCell } from '../../src/sudoku/util/get-field-cell.util.ts';
 
-import type { CellInterface } from '../../src/sudoku/interface/cell.interface';
+import type { CellInterface } from '../../src/sudoku/interface/cell.interface.ts';
 
 class ExtendedSudoku extends Sudoku {
     get marker(): string {

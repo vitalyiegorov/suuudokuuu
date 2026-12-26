@@ -1,4 +1,4 @@
-import { ENTRY_CELL_COUNT } from '../constants/puzzle-entry.constant';
+import { ENTRY_CELL_COUNT } from '../constants/puzzle-entry.constant.ts';
 
 export const replaceEntryValue = (entry: string, index: number, character: string): string => {
     if (index < 0 || index >= ENTRY_CELL_COUNT) {

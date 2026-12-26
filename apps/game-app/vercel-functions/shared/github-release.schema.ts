@@ -1,6 +1,6 @@
 import * as Schema from 'effect/Schema';
 
-import { utcDateTimeSchema } from './utc-date-time.schema.js';
+import { utcDateTimeSchema } from './utc-date-time.schema.ts';
 
 const githubReleaseAssetSchema = Schema.Struct({
     browser_download_url: Schema.String,

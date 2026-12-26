@@ -1,5 +1,5 @@
-import type { SharedPayloadKindEnum } from '../enum/shared-payload-kind.enum';
-import type { TimelineEventInterface } from './timeline-event.interface';
+import type { SharedPayloadKindEnum } from '../enum/shared-payload-kind.enum.ts';
+import type { TimelineEventInterface } from './timeline-event.interface.ts';
 
 export interface DecodedGameStateInterface {
     readonly field: string;

@@ -1,12 +1,12 @@
 import { View } from 'react-native';
 
-import { ChallengeRunStats } from '../challenge-run-stats/challenge-run-stats';
-import { ChallengeRunTape } from '../challenge-run-tape/challenge-run-tape';
+import { ChallengeRunStats } from '../challenge-run-stats/challenge-run-stats.tsx';
+import { ChallengeRunTape } from '../challenge-run-tape/challenge-run-tape.tsx';
 
-import { ChallengeRunSummarySelectors } from './challenge-run-summary.selectors';
-import { ChallengeRunSummaryStyles as styles } from './challenge-run-summary.styles';
+import { ChallengeRunSummarySelectors } from './challenge-run-summary.selectors.ts';
+import { ChallengeRunSummaryStyles as styles } from './challenge-run-summary.styles.ts';
 
-import type { ChallengeRunSummaryInterface } from '../../interfaces/challenge-run-summary.interface';
+import type { ChallengeRunSummaryInterface } from '../../interfaces/challenge-run-summary.interface.ts';
 
 interface Props {
     readonly label: string;

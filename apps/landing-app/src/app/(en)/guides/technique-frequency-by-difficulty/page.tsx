@@ -1,30 +1,30 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import Link from 'next/link';
 
-import { TechniqueFrequencyTable } from '../../../../rating/components/technique-frequency-table/technique-frequency-table';
-import { TierLadderTable } from '../../../../rating/components/tier-ladder-table/tier-ladder-table';
-import { RATING_SAMPLE_SIZE, RATING_SAMPLE_TOTAL } from '../../../../rating/constants/rating-sample.constant';
-import { TECHNIQUE_LADDER } from '../../../../rating/constants/technique-ladder.constant';
-import { formatSeRatingRange } from '../../../../rating/utils/format-se-rating-range.util';
+import { TechniqueFrequencyTable } from '../../../../rating/components/technique-frequency-table/technique-frequency-table.tsx';
+import { TierLadderTable } from '../../../../rating/components/tier-ladder-table/tier-ladder-table.tsx';
+import { RATING_SAMPLE_SIZE, RATING_SAMPLE_TOTAL } from '../../../../rating/constants/rating-sample.constant.ts';
+import { TECHNIQUE_LADDER } from '../../../../rating/constants/technique-ladder.constant.ts';
+import { formatSeRatingRange } from '../../../../rating/utils/format-se-rating-range.util.ts';
 import {
     getTechniqueUsage,
     getTierTechniqueReport,
     getTierTechniqueReports
-} from '../../../../rating/utils/get-tier-technique-reports.util';
-import { ArticleSchema } from '../../../../seo/components/article-schema/article-schema';
-import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { PageHeader } from '../../../../seo/components/page-header/page-header';
-import { AUTHOR_PERSON_SCHEMA } from '../../../../seo/constants/schema.constant';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
-import { TechniqueSummary } from '../../../../techniques/components/technique-summary/technique-summary';
-import { homePageMetadata } from '../../metadata';
-import { sudokuTipsPageMetadata } from '../../sudoku-tips/metadata';
-import { sudokuDifficultiesPageMetadata } from '../../sudoku/metadata';
-import { techniquesPageMetadata } from '../../techniques/metadata';
-import { sudokuCluesVsDifficultyPageMetadata } from '../sudoku-clues-vs-difficulty/metadata';
-import { sudokuDifficultyRatingPageMetadata } from '../sudoku-difficulty-rating/metadata';
+} from '../../../../rating/utils/get-tier-technique-reports.util.ts';
+import { ArticleSchema } from '../../../../seo/components/article-schema/article-schema.tsx';
+import { FaqPage } from '../../../../seo/components/faq-page/faq-page.tsx';
+import { PageHeader } from '../../../../seo/components/page-header/page-header.tsx';
+import { AUTHOR_PERSON_SCHEMA } from '../../../../seo/constants/schema.constant.ts';
+import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
+import { TechniqueSummary } from '../../../../techniques/components/technique-summary/technique-summary.tsx';
+import { homePageMetadata } from '../../metadata.ts';
+import { sudokuTipsPageMetadata } from '../../sudoku-tips/metadata.ts';
+import { sudokuDifficultiesPageMetadata } from '../../sudoku/metadata.ts';
+import { techniquesPageMetadata } from '../../techniques/metadata.ts';
+import { sudokuCluesVsDifficultyPageMetadata } from '../sudoku-clues-vs-difficulty/metadata.ts';
+import { sudokuDifficultyRatingPageMetadata } from '../sudoku-difficulty-rating/metadata.ts';
 
-import { techniqueFrequencyByDifficultyPageMetadata } from './metadata';
+import { techniqueFrequencyByDifficultyPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

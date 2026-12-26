@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'bun:test';
 
-import { parsePuzzleText } from '../../src/puzzle-text/util/parse-puzzle-text.util';
+import { parsePuzzleText } from '../../src/puzzle-text/util/parse-puzzle-text.util.ts';
 
 const trailingTokenCount = 1_000_000;
 const strayNumberCount = 20_000;

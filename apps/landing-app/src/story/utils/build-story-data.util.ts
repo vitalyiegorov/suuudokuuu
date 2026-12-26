@@ -4,16 +4,16 @@ import { SolutionTechniqueEnum, TechniqueManager, createTechniqueStrategies } fr
 
 import { isNotEmptyArray } from '@rnw-community/shared';
 
-import { DIFFICULTY_LADDER } from '../../difficulty/constants/difficulty-name.constant';
-import { buildTechniqueExample } from '../../techniques/utils/build-technique-example.util';
-import { BOARD_CELLS, OPENING_LAYER } from '../constants/tile-layout.constant';
+import { DIFFICULTY_LADDER } from '../../difficulty/constants/difficulty-name.constant.ts';
+import { buildTechniqueExample } from '../../techniques/utils/build-technique-example.util.ts';
+import { BOARD_CELLS, OPENING_LAYER } from '../constants/tile-layout.constant.ts';
 
-import { readAt } from './read-at.util';
-import { readBand } from './read-band.util';
-import { readCubeDigit } from './read-cube-digit.util';
+import { readAt } from './read-at.util.ts';
+import { readBand } from './read-band.util.ts';
+import { readCubeDigit } from './read-cube-digit.util.ts';
 
-import type { TechniqueExampleCellInterface } from '../../techniques/interfaces/technique-example-cell.interface';
-import type { StoryDataInterface } from '../interfaces/story-data.interface';
+import type { TechniqueExampleCellInterface } from '../../techniques/interfaces/technique-example-cell.interface.ts';
+import type { StoryDataInterface } from '../interfaces/story-data.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const PUZZLE_SEED = 1;

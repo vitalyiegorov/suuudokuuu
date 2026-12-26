@@ -3,9 +3,9 @@ import { Text } from 'react-native';
 
 import { cs } from '@rnw-community/shared';
 
-import { useSettings } from '../../../settings/query/use-settings.query';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { useCandidateFontSize } from '../../hooks/use-candidate-font-size.hook';
+import { useSettings } from '../../../settings/query/use-settings.query.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { useCandidateFontSize } from '../../hooks/use-candidate-font-size.hook.ts';
 
 import type { FieldCellStateInterface } from '@suuudokuuu/field-core';
 import type { TextStyle } from 'react-native';

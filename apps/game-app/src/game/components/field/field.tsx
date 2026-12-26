@@ -4,13 +4,13 @@ import { defaultSudokuConfig, isEmptyScoredCells } from '@suuudokuuu/generator';
 import { type Ref, createRef, use, useImperativeHandle, useState } from 'react';
 import { View } from 'react-native';
 
-import { GameContext } from '../../context/game.context';
-import { gameGetCellKeysToAnimate } from '../../utils/game-get-cell-keys-to-animate.util';
-import { BoardLines } from '../board-lines/board-lines';
-import { FieldCell, type FieldCellRef } from '../field-cell/field-cell';
-import { FieldWitnessOverlay } from '../field-witness-overlay/field-witness-overlay';
+import { GameContext } from '../../context/game.context.tsx';
+import { gameGetCellKeysToAnimate } from '../../utils/game-get-cell-keys-to-animate.util.ts';
+import { BoardLines } from '../board-lines/board-lines.tsx';
+import { FieldCell, type FieldCellRef } from '../field-cell/field-cell.tsx';
+import { FieldWitnessOverlay } from '../field-witness-overlay/field-witness-overlay.tsx';
 
-import { FieldStyles as styles } from './field.styles';
+import { FieldStyles as styles } from './field.styles.ts';
 
 import type { OnEventFn } from '@rnw-community/shared';
 import type { CellInterface, ScoredCellsInterface } from '@suuudokuuu/generator';

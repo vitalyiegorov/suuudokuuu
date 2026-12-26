@@ -5,7 +5,7 @@ import { Appearance } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { getBrand } from '../../@generic/utils/get-brand.util';
+import { getBrand } from '../../@generic/utils/get-brand.util.ts';
 
 import type { SettingsType } from '@suuudokuuu/progress';
 

@@ -20,7 +20,7 @@ import {
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
-import { LEVEL_COLORS } from '../constants/level-colors.constant';
+import { LEVEL_COLORS } from '../constants/level-colors.constant.ts';
 import {
     BACKDROP_FRAGMENT_SHADER,
     BACKDROP_VERTEX_SHADER,
@@ -28,24 +28,24 @@ import {
     DUST_VERTEX_SHADER,
     GLOW_FRAGMENT_SHADER,
     GLOW_VERTEX_SHADER
-} from '../constants/light-shader.constant';
-import { TILE_COUNT, TILE_SLOT, TILE_STRIDE } from '../constants/tile-layout.constant';
-import { TILE_FRAGMENT_SHADER, TILE_VERTEX_SHADER } from '../constants/tile-shader.constant';
-import { TILES } from '../constants/tiles.constant';
-import { StorySceneEnum } from '../enums/story-scene.enum';
-import { createDigitTexture } from '../utils/create-digit-texture.util';
-import { readAt } from '../utils/read-at.util';
-import { readLevel } from '../utils/read-level.util';
-import { readStoryPosition } from '../utils/read-story-position.util';
+} from '../constants/light-shader.constant.ts';
+import { TILE_COUNT, TILE_SLOT, TILE_STRIDE } from '../constants/tile-layout.constant.ts';
+import { TILE_FRAGMENT_SHADER, TILE_VERTEX_SHADER } from '../constants/tile-shader.constant.ts';
+import { TILES } from '../constants/tiles.constant.ts';
+import { StorySceneEnum } from '../enums/story-scene.enum.ts';
+import { createDigitTexture } from '../utils/create-digit-texture.util.ts';
+import { readAt } from '../utils/read-at.util.ts';
+import { readLevel } from '../utils/read-level.util.ts';
+import { readStoryPosition } from '../utils/read-story-position.util.ts';
 
-import { StoryCamera } from './story-camera.class';
-import { StoryTiles } from './story-tiles.class';
+import { StoryCamera } from './story-camera.class.ts';
+import { StoryTiles } from './story-tiles.class.ts';
 
-import type { StoryColorInterface } from '../interfaces/story-color.interface';
-import type { StoryDataInterface } from '../interfaces/story-data.interface';
-import type { StoryInputInterface } from '../interfaces/story-input.interface';
-import type { StoryPositionInterface } from '../interfaces/story-position.interface';
-import type { StorySizeInterface } from '../interfaces/story-size.interface';
+import type { StoryColorInterface } from '../interfaces/story-color.interface.ts';
+import type { StoryDataInterface } from '../interfaces/story-data.interface.ts';
+import type { StoryInputInterface } from '../interfaces/story-input.interface.ts';
+import type { StoryPositionInterface } from '../interfaces/story-position.interface.ts';
+import type { StorySizeInterface } from '../interfaces/story-size.interface.ts';
 import type { Vector2Like } from 'three';
 
 interface StoryMoodInterface {

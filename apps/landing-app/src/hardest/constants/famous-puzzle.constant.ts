@@ -1,4 +1,4 @@
-import type { FamousPuzzleInterface } from '../interfaces/famous-puzzle.interface';
+import type { FamousPuzzleInterface } from '../interfaces/famous-puzzle.interface.ts';
 
 export const AI_ESCARGOT: FamousPuzzleInterface = {
     name: 'AI Escargot',

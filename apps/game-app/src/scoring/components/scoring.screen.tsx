@@ -4,12 +4,12 @@ import { defaultScoringConfig } from '@suuudokuuu/progress';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { CollapsibleChromePage } from '../../@generic/components/collapsible-chrome-page/collapsible-chrome-page';
-import { ThemeContext } from '../../theme/context/theme.context';
+import { CollapsibleChromePage } from '../../@generic/components/collapsible-chrome-page/collapsible-chrome-page.tsx';
+import { ThemeContext } from '../../theme/context/theme.context.tsx';
 
-import { ListItem } from './list-item';
-import { ScoringScreenSelectors } from './scoring-screen.selectors';
-import { ScoringScreenStyles as styles } from './scoring-screen.styles';
+import { ListItem } from './list-item.tsx';
+import { ScoringScreenSelectors } from './scoring-screen.selectors.ts';
+import { ScoringScreenStyles as styles } from './scoring-screen.styles.ts';
 
 // oxlint-disable-next-line max-lines-per-function
 export const ScoringScreen = () => {

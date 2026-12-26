@@ -2,11 +2,11 @@ import { useLingui } from '@lingui/react/macro';
 import LucideRotateCcw from 'lucide-react-native/icons/rotate-ccw';
 import { use } from 'react';
 
-import { AppLinkButton } from '../../../@generic/components/app-link-button/app-link-button';
-import { GameContext } from '../../../game/context/game.context';
-import { decodeSharedGameState } from '../../../game/utils/decode-shared-game-state.util';
+import { AppLinkButton } from '../../../@generic/components/app-link-button/app-link-button.tsx';
+import { GameContext } from '../../../game/context/game.context.tsx';
+import { decodeSharedGameState } from '../../../game/utils/decode-shared-game-state.util.ts';
 
-import { ChallengeTryAgainButtonSelectors } from './challenge-try-again-button.selectors';
+import { ChallengeTryAgainButtonSelectors } from './challenge-try-again-button.selectors.ts';
 
 import type { CurrentRunType } from '@suuudokuuu/progress';
 

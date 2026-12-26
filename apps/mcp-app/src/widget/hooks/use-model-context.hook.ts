@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
-import type { WidgetPuzzleInterface } from '../interfaces/widget-puzzle.interface';
+import type { WidgetPuzzleInterface } from '../interfaces/widget-puzzle.interface.ts';
 import type { App } from '@modelcontextprotocol/ext-apps';
 import type { FieldSnapshotInterface } from '@suuudokuuu/field-core';
 

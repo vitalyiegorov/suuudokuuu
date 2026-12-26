@@ -2,12 +2,12 @@ import { describe, expect, it } from 'bun:test';
 
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 
-import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
-import { ForcingOutcomeKindEnum } from '../../src/@generic/enum/forcing-outcome-kind.enum';
-import { getMaskValues } from '../../src/@generic/util/get-mask-values.util';
-import { hasMaskValue } from '../../src/@generic/util/has-mask-value.util';
-import { HypothesisPropagator } from '../../src/forcing-chain/class/hypothesis-propagator.class';
-import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util';
+import { CandidateContext } from '../../src/@generic/class/candidate-context.class.ts';
+import { ForcingOutcomeKindEnum } from '../../src/@generic/enum/forcing-outcome-kind.enum.ts';
+import { getMaskValues } from '../../src/@generic/util/get-mask-values.util.ts';
+import { hasMaskValue } from '../../src/@generic/util/has-mask-value.util.ts';
+import { HypothesisPropagator } from '../../src/forcing-chain/class/hypothesis-propagator.class.ts';
+import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util.ts';
 
 const forcingChainBoard = '000000051000000023004005000000000600000130000007680000429006500370400000810000000';
 const forcingChainSolution = '263748951758961423194325876931257684682134795547689312429816537375492168816573249';

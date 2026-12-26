@@ -1,7 +1,7 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import type { TierTechniqueReportInterface } from '../interfaces/tier-technique-report.interface';
+import type { TierTechniqueReportInterface } from '../interfaces/tier-technique-report.interface.ts';
 
 export const TIER_TECHNIQUE_REPORTS: TierTechniqueReportInterface[] = [
     {

@@ -5,8 +5,8 @@ import { SolutionTechniqueEnum, TechniqueManager, createTechniqueStrategies } fr
 
 import { isDefined } from '@rnw-community/shared';
 
-import { StepScriptStepKindEnum } from '../../src/step-script/enum/step-script-step-kind.enum';
-import { techniqueResultToStepScript } from '../../src/step-script/util/technique-result-to-step-script.util';
+import { StepScriptStepKindEnum } from '../../src/step-script/enum/step-script-step-kind.enum.ts';
+import { techniqueResultToStepScript } from '../../src/step-script/util/technique-result-to-step-script.util.ts';
 
 import type { TechniqueResultInterface } from '@suuudokuuu/techniques';
 

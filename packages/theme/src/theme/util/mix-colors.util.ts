@@ -1,6 +1,6 @@
-import { parseColor } from './parse-color.util';
+import { parseColor } from './parse-color.util.ts';
 
-import type { ParsedColorInterface } from '../interface/parsed-color.interface';
+import type { ParsedColorInterface } from '../interface/parsed-color.interface.ts';
 
 const OpaqueBlack: ParsedColorInterface = { red: 0, green: 0, blue: 0, alpha: 1 };
 

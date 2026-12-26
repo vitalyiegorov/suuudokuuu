@@ -11,12 +11,12 @@ import {
     ReplayScrubberSelectors
 } from '@suuudokuuu/game-app/src/selectors';
 
-import { winningSharedChallengeEncodedConstant } from '../src/constants/shared-challenge-links.constant';
-import { acceptSharedChallenge } from '../src/utils/accept-shared-challenge.util';
-import { launchHome } from '../src/utils/launch-home.util';
-import { openSharedChallengeOverGame } from '../src/utils/open-shared-challenge-over-game.util';
-import { startNewGame } from '../src/utils/start-new-game.util';
-import { cellTestId, valueButtonTestId } from '../src/utils/test-id.util';
+import { winningSharedChallengeEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
+import { acceptSharedChallenge } from '../src/utils/accept-shared-challenge.util.ts';
+import { launchHome } from '../src/utils/launch-home.util.ts';
+import { openSharedChallengeOverGame } from '../src/utils/open-shared-challenge-over-game.util.ts';
+import { startNewGame } from '../src/utils/start-new-game.util.ts';
+import { cellTestId, valueButtonTestId } from '../src/utils/test-id.util.ts';
 
 test('records a challenge accepted over a live game once, with its techniques and a working replay', async ({ page }) => {
     await launchHome(page);

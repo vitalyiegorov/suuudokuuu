@@ -1,9 +1,9 @@
-import { BOX_BY_CELL } from '../constant/box-by-cell.constant';
-import { COLUMN_BY_CELL } from '../constant/column-by-cell.constant';
-import { GRID_BLANK_VALUE } from '../constant/grid-blank-value.constant';
-import { GRID_CELL_COUNT } from '../constant/grid-cell-count.constant';
-import { GRID_SIZE } from '../constant/grid-size.constant';
-import { ROW_BY_CELL } from '../constant/row-by-cell.constant';
+import { BOX_BY_CELL } from '../constant/box-by-cell.constant.ts';
+import { COLUMN_BY_CELL } from '../constant/column-by-cell.constant.ts';
+import { GRID_BLANK_VALUE } from '../constant/grid-blank-value.constant.ts';
+import { GRID_CELL_COUNT } from '../constant/grid-cell-count.constant.ts';
+import { GRID_SIZE } from '../constant/grid-size.constant.ts';
+import { ROW_BY_CELL } from '../constant/row-by-cell.constant.ts';
 
 export const isCompleteValidGrid = (grid: Uint8Array): boolean => {
     if (grid.length !== GRID_CELL_COUNT) {

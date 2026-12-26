@@ -8,11 +8,11 @@ import { Pressable, View } from 'react-native';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { i18nIsRightToLeftLocale } from '../../../@generic/utils/i18n-is-right-to-left-locale.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { i18nIsRightToLeftLocale } from '../../../@generic/utils/i18n-is-right-to-left-locale.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { SettingsOptionLinkStyles as styles } from './settings-option-link.styles';
+import { SettingsOptionLinkStyles as styles } from './settings-option-link.styles.ts';
 
 import type { ComponentProps } from 'react';
 

@@ -3,9 +3,9 @@ import { ImpactFeedbackStyle } from 'expo-haptics';
 
 import { emptyFn } from '@rnw-community/shared';
 
-import { useVibration } from '../../../@generic/hooks/use-vibration.hook';
-import { useSettings } from '../../query/use-settings.query';
-import { updateSettings } from '../../utils/update-settings.util';
+import { useVibration } from '../../../@generic/hooks/use-vibration.hook.ts';
+import { useSettings } from '../../query/use-settings.query.ts';
+import { updateSettings } from '../../utils/update-settings.util.ts';
 
 import type { SettingsType } from '@suuudokuuu/progress';
 

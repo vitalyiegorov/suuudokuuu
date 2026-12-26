@@ -2,10 +2,10 @@ import { useLingui } from '@lingui/react/macro';
 import { AppButton } from '@suuudokuuu/ui';
 import { use } from 'react';
 
-import { GameContext } from '../../context/game.context';
-import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
-import { HintPanelSelectors } from '../hint-panel/hint-panel.selectors';
-import { HintPanelStyles as styles } from '../hint-panel/hint-panel.styles';
+import { GameContext } from '../../context/game.context.tsx';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook.ts';
+import { HintPanelSelectors } from '../hint-panel/hint-panel.selectors.ts';
+import { HintPanelStyles as styles } from '../hint-panel/hint-panel.styles.ts';
 
 export const HintStepperBack = () => {
     const { t } = useLingui();

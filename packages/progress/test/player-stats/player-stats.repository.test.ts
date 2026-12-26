@@ -6,9 +6,9 @@ import { makeTestSqlLayer } from '@suuudokuuu/test-kit';
 import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 
-import { PlayerStatsRepository } from '../../src/player-stats/repository/player-stats.repository';
+import { PlayerStatsRepository } from '../../src/player-stats/repository/player-stats.repository.ts';
 
-import type { PlayerStatsType } from '../../src/player-stats/type/player-stats.type';
+import type { PlayerStatsType } from '../../src/player-stats/type/player-stats.type.ts';
 
 const firstDay = 20_400;
 const secondDay = 20_401;

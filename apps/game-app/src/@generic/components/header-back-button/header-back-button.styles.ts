@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-import { HeaderBackButtonGlyphOpticalInset, HeaderBackButtonSize } from './constant/header-back-button.constant';
+import { HeaderBackButtonGlyphOpticalInset, HeaderBackButtonSize } from './constant/header-back-button.constant.ts';
 
 export const HeaderBackButtonStyles = StyleSheet.create(() => ({
     container: {

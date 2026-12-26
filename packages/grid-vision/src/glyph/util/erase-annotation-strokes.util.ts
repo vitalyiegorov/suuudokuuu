@@ -1,6 +1,6 @@
-import { GRID_VISION } from '../../@generic/constant/grid-vision.constant';
+import { GRID_VISION } from '../../@generic/constant/grid-vision.constant.ts';
 
-import type { BinaryImageInterface } from '../../image/interface/binary-image.interface';
+import type { BinaryImageInterface } from '../../image/interface/binary-image.interface.ts';
 
 const { CELL_SIZE, LINE_BAND, WARPED_GRID_SIZE } = GRID_VISION;
 const MINIMUM_STROKE_LENGTH = 1.2 * CELL_SIZE;

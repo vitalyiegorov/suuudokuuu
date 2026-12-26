@@ -4,12 +4,12 @@ import { use } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { GameContext } from '../../context/game.context';
-import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
-import { gameGetHistoryControls } from '../../utils/game-get-history-controls.util';
-import { GameHistoryButton } from '../game-history-button/game-history-button';
+import { GameContext } from '../../context/game.context.tsx';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook.ts';
+import { gameGetHistoryControls } from '../../utils/game-get-history-controls.util.ts';
+import { GameHistoryButton } from '../game-history-button/game-history-button.tsx';
 
-import { RedoButtonSelectors } from './redo-button.selectors';
+import { RedoButtonSelectors } from './redo-button.selectors.ts';
 
 import type { StyleProp, ViewStyle } from 'react-native';
 

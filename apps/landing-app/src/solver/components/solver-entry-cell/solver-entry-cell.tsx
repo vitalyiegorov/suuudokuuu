@@ -1,5 +1,5 @@
-import { formatCellLabel } from '../../../techniques/utils/format-cell-label.util';
-import { ENTRY_BLANK_CHARACTER, ENTRY_GRID_SIZE } from '../../constants/puzzle-entry.constant';
+import { formatCellLabel } from '../../../techniques/utils/format-cell-label.util.ts';
+import { ENTRY_BLANK_CHARACTER, ENTRY_GRID_SIZE } from '../../constants/puzzle-entry.constant.ts';
 
 import type { Ref } from 'react';
 

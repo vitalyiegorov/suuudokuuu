@@ -1,18 +1,18 @@
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text';
-import { ChallengeConditionsRow } from '../../../../challenge/components/challenge-conditions-row/challenge-conditions-row';
-import { ThemeContext } from '../../../../theme/context/theme.context';
+import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { ChallengeConditionsRow } from '../../../../challenge/components/challenge-conditions-row/challenge-conditions-row.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
 import {
     DifficultyComplexitySliderActiveCellBaseCount,
     DifficultyComplexitySliderActiveCellStep,
     DifficultyComplexitySliderGridCells,
     DifficultyComplexitySliderPreviewCellBaseOpacity,
     DifficultyComplexitySliderPreviewCellOpacityStep
-} from '../constant/difficulty-complexity-slider.constant';
-import { DifficultyComplexityPreviewCell } from '../difficulty-complexity-preview-cell/difficulty-complexity-preview-cell';
-import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles';
+} from '../constant/difficulty-complexity-slider.constant.ts';
+import { DifficultyComplexityPreviewCell } from '../difficulty-complexity-preview-cell/difficulty-complexity-preview-cell.tsx';
+import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles.ts';
 
 interface Props {
     readonly isChallengeMode: boolean;

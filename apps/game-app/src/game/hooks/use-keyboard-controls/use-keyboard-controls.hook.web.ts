@@ -4,14 +4,14 @@ import { use, useEffect } from 'react';
 
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
-import { GameContext } from '../../context/game.context';
-import { useCurrentRunValue } from '../../query/use-current-run.query';
-import { gameGetArrowTargetCell } from '../../utils/game-get-arrow-target-cell.util';
-import { gameToggleAutoCandidates } from '../../utils/game-toggle-auto-candidates.util';
-import { gameToggleCellCandidate } from '../../utils/game-toggle-cell-candidate.util';
-import { gameToggleInputMode } from '../../utils/game-toggle-input-mode.util';
+import { GameContext } from '../../context/game.context.tsx';
+import { useCurrentRunValue } from '../../query/use-current-run.query.ts';
+import { gameGetArrowTargetCell } from '../../utils/game-get-arrow-target-cell.util.ts';
+import { gameToggleAutoCandidates } from '../../utils/game-toggle-auto-candidates.util.ts';
+import { gameToggleCellCandidate } from '../../utils/game-toggle-cell-candidate.util.ts';
+import { gameToggleInputMode } from '../../utils/game-toggle-input-mode.util.ts';
 
-import { useHistoryShortcut } from './use-history-shortcut.hook';
+import { useHistoryShortcut } from './use-history-shortcut.hook.ts';
 
 import type { OnEventFn } from '@rnw-community/shared';
 import type { CellInterface } from '@suuudokuuu/generator';

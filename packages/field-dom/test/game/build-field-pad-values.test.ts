@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { buildFieldPadValues } from '../../src/game/util/build-field-pad-values.util';
+import { buildFieldPadValues } from '../../src/game/util/build-field-pad-values.util.ts';
 
 import type { FieldSnapshotInterface } from '@suuudokuuu/field-core';
 

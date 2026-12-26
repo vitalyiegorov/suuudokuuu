@@ -1,8 +1,8 @@
 import { Pressable } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text';
+import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
 
-import type { HomeScreenOptionCardInterface } from '../interface/home-screen-option-card.interface';
+import type { HomeScreenOptionCardInterface } from '../interface/home-screen-option-card.interface.ts';
 
 interface Props {
     readonly option: HomeScreenOptionCardInterface;

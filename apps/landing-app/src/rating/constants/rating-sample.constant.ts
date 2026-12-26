@@ -1,7 +1,7 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 
-import type { RatedDifficultyType } from '../../difficulty/types/rated-difficulty.type';
-import type { RatedSamplePuzzleInterface } from '../interfaces/rated-sample-puzzle.interface';
+import type { RatedDifficultyType } from '../../difficulty/types/rated-difficulty.type.ts';
+import type { RatedSamplePuzzleInterface } from '../interfaces/rated-sample-puzzle.interface.ts';
 
 export const RATING_SAMPLE_SIZE = 40;
 

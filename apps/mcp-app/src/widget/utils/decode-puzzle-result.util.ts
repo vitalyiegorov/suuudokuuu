@@ -3,10 +3,10 @@ import { isCompleteValidGrid } from '@suuudokuuu/solver-core';
 import * as Option from 'effect/Option';
 import * as Schema from 'effect/Schema';
 
-import { isTrustedPlayUrl } from './is-trusted-play-url.util.js';
-import { preservesGivens } from './preserves-givens.util.js';
+import { isTrustedPlayUrl } from './is-trusted-play-url.util.ts';
+import { preservesGivens } from './preserves-givens.util.ts';
 
-import type { WidgetPuzzleInterface } from '../interfaces/widget-puzzle.interface';
+import type { WidgetPuzzleInterface } from '../interfaces/widget-puzzle.interface.ts';
 
 const decodeResult = Schema.decodeUnknownOption(
     Schema.Struct({

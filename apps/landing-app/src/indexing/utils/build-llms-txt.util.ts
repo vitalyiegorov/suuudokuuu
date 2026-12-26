@@ -1,8 +1,8 @@
 import { isNotEmptyArray } from '@rnw-community/shared';
 
-import { DEFAULT_LOCALE, SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN, SUPPORTED_LOCALES } from '../../seo/constants/site.constant';
+import { DEFAULT_LOCALE, SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN, SUPPORTED_LOCALES } from '../../seo/constants/site.constant.ts';
 
-import { buildIndexablePages } from './build-indexable-pages.util';
+import { buildIndexablePages } from './build-indexable-pages.util.ts';
 
 enum LlmsSectionEnum {
     START_HERE = 'Start here',

@@ -1,4 +1,4 @@
-import type { PuzzleCorpusEnum } from '../enum/puzzle-corpus.enum';
+import type { PuzzleCorpusEnum } from '../enum/puzzle-corpus.enum.ts';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 export interface DifficultyBandInterface {

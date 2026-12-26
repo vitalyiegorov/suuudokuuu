@@ -1,15 +1,15 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
-import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
-import { getPairs } from '../../@generic/util/get-pairs.util';
-import { hasSameCandidates } from '../../@generic/util/has-same-candidates.util';
-import { isSameCell } from '../../@generic/util/is-same-cell.util';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import { createEliminationResults } from '../../@generic/util/create-elimination-results.util.ts';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util.ts';
+import { getPairs } from '../../@generic/util/get-pairs.util.ts';
+import { hasSameCandidates } from '../../@generic/util/has-same-candidates.util.ts';
+import { isSameCell } from '../../@generic/util/is-same-cell.util.ts';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const uniqueRectangleGroupCount = 2;

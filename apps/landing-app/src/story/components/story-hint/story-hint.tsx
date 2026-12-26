@@ -1,11 +1,11 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import Link from 'next/link';
 
-import { xWingPageMetadata } from '../../../app/(en)/techniques/x-wing/metadata';
-import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
-import { StorySceneEnum } from '../../enums/story-scene.enum';
-import { StoryHeadline } from '../story-headline/story-headline';
-import { StoryScene } from '../story-scene/story-scene';
+import { xWingPageMetadata } from '../../../app/(en)/techniques/x-wing/metadata.ts';
+import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util.ts';
+import { StorySceneEnum } from '../../enums/story-scene.enum.ts';
+import { StoryHeadline } from '../story-headline/story-headline.tsx';
+import { StoryScene } from '../story-scene/story-scene.tsx';
 
 interface Props {
     readonly hintDigit: number;

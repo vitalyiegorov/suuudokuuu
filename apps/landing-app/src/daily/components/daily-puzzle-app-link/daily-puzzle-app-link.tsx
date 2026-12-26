@@ -1,6 +1,6 @@
-import { buildSharedPuzzleUrl } from '../../../puzzle/utils/build-shared-puzzle-url.util';
-import { SITE_ORIGIN } from '../../../seo/constants/site.constant';
-import { DAILY_BUILD_DATE } from '../../constants/daily-archive.constant';
+import { buildSharedPuzzleUrl } from '../../../puzzle/utils/build-shared-puzzle-url.util.ts';
+import { SITE_ORIGIN } from '../../../seo/constants/site.constant.ts';
+import { DAILY_BUILD_DATE } from '../../constants/daily-archive.constant.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 import type { SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';

@@ -3,9 +3,9 @@ import { defaultSudokuConfig } from '@suuudokuuu/generator';
 
 import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
-import { HintRegionOutline } from '../hint-region-outline/hint-region-outline';
+import { HintRegionOutline } from '../hint-region-outline/hint-region-outline.tsx';
 
-import type { HintPageInterface } from '../../interfaces/hint-page.interface';
+import type { HintPageInterface } from '../../interfaces/hint-page.interface.ts';
 import type { FieldEngine } from '@suuudokuuu/field-core';
 import type { FieldCellViewInterface } from '@suuudokuuu/field-dom';
 import type { CellInterface } from '@suuudokuuu/generator';

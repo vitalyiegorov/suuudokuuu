@@ -8,17 +8,17 @@ import { View } from 'react-native';
 
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
-import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button';
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { techniqueLabelsConstant } from '../../../@generic/constants/technique-labels.constant';
-import { i18nIsRightToLeftLocale } from '../../../@generic/utils/i18n-is-right-to-left-locale.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { HintPanelEnterDurationMillisecondsConstant } from '../../constant/hint-panel-enter-duration.constant';
-import { GameContext } from '../../context/game.context';
-import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
-import { HintPanelSelectors } from '../hint-panel/hint-panel.selectors';
-import { HintPanelStyles as styles } from '../hint-panel/hint-panel.styles';
-import { HintStepNarrationSelectors } from '../hint-step-narration/hint-step-narration.selectors';
+import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button.tsx';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { techniqueLabelsConstant } from '../../../@generic/constants/technique-labels.constant.ts';
+import { i18nIsRightToLeftLocale } from '../../../@generic/utils/i18n-is-right-to-left-locale.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { HintPanelEnterDurationMillisecondsConstant } from '../../constant/hint-panel-enter-duration.constant.ts';
+import { GameContext } from '../../context/game.context.tsx';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook.ts';
+import { HintPanelSelectors } from '../hint-panel/hint-panel.selectors.ts';
+import { HintPanelStyles as styles } from '../hint-panel/hint-panel.styles.ts';
+import { HintStepNarrationSelectors } from '../hint-step-narration/hint-step-narration.selectors.ts';
 
 import type { HostInstance } from 'react-native';
 

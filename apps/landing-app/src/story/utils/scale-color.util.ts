@@ -1,4 +1,4 @@
-import type { StoryColorInterface } from '../interfaces/story-color.interface';
+import type { StoryColorInterface } from '../interfaces/story-color.interface.ts';
 
 export const scaleColor = ({ blue, green, red }: StoryColorInterface, weight: number): StoryColorInterface => ({
     red: red * weight,

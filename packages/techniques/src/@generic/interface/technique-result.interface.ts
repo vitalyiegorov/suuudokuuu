@@ -1,7 +1,7 @@
-import type { SolutionTechniqueEnum } from '../enum/solution-technique.enum';
-import type { CandidateEliminationInterface } from './candidate-elimination.interface';
-import type { ChainCandidateInterface } from './chain-candidate.interface';
-import type { ForcingBranchInterface } from './forcing-branch.interface';
+import type { SolutionTechniqueEnum } from '../enum/solution-technique.enum.ts';
+import type { CandidateEliminationInterface } from './candidate-elimination.interface.ts';
+import type { ChainCandidateInterface } from './chain-candidate.interface.ts';
+import type { ForcingBranchInterface } from './forcing-branch.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 type TechniqueResultKindType = 'placement' | 'elimination' | 'guess';

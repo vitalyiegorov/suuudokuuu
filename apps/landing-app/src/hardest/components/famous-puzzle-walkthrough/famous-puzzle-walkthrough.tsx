@@ -1,11 +1,11 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { SolvePathBuilder } from '../../../solver/classes/solve-path-builder';
-import { SolvePathList } from '../../../solver/components/solve-path-list/solve-path-list';
-import { getSolvePathTechniques } from '../../../solver/utils/get-solve-path-techniques.util';
-import { TechniqueLinkList } from '../../../techniques/components/technique-link-list/technique-link-list';
+import { SolvePathBuilder } from '../../../solver/classes/solve-path-builder.ts';
+import { SolvePathList } from '../../../solver/components/solve-path-list/solve-path-list.tsx';
+import { getSolvePathTechniques } from '../../../solver/utils/get-solve-path-techniques.util.ts';
+import { TechniqueLinkList } from '../../../techniques/components/technique-link-list/technique-link-list.tsx';
 
-import type { FamousPuzzleInterface } from '../../interfaces/famous-puzzle.interface';
+import type { FamousPuzzleInterface } from '../../interfaces/famous-puzzle.interface.ts';
 
 const FORCING_CHAIN_TECHNIQUES = new Set([
     SolutionTechniqueEnum.NishioForcingChain,

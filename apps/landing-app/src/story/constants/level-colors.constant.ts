@@ -1,4 +1,4 @@
-import type { StoryColorInterface } from '../interfaces/story-color.interface';
+import type { StoryColorInterface } from '../interfaces/story-color.interface.ts';
 
 export const LEVEL_COLORS: readonly StoryColorInterface[] = [
     { red: 0.12, green: 0.62, blue: 1 },

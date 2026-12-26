@@ -5,13 +5,13 @@ import { ChainLinkEnum, ForcingOutcomeKindEnum, SolutionTechniqueEnum } from '@s
 
 import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
-import { techniqueNarrationFamilyConstant } from '../constant/technique-narration-family.constant';
-import { ListConjunctionEnum } from '../enums/list-conjunction.enum';
-import { NarrationFamilyEnum } from '../enums/narration-family.enum';
+import { techniqueNarrationFamilyConstant } from '../constant/technique-narration-family.constant.ts';
+import { ListConjunctionEnum } from '../enums/list-conjunction.enum.ts';
+import { NarrationFamilyEnum } from '../enums/narration-family.enum.ts';
 
-import { gameFindSubset } from './game-find-subset.util';
-import { gameFormatList } from './game-format-list.util';
-import { gameGetCellName } from './game-get-cell-name.util';
+import { gameFindSubset } from './game-find-subset.util.ts';
+import { gameFormatList } from './game-format-list.util.ts';
+import { gameGetCellName } from './game-get-cell-name.util.ts';
 
 import type { I18n, MessageDescriptor } from '@lingui/core';
 import type {

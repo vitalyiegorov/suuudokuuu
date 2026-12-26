@@ -2,8 +2,8 @@ import { StepScriptStepKindEnum, getDeductionRegion } from '@suuudokuuu/field-co
 
 import { isDefined } from '@rnw-community/shared';
 
-import { techniqueNarrationFamilyConstant } from '../constant/technique-narration-family.constant';
-import { NarrationFamilyEnum } from '../enums/narration-family.enum';
+import { techniqueNarrationFamilyConstant } from '../constant/technique-narration-family.constant.ts';
+import { NarrationFamilyEnum } from '../enums/narration-family.enum.ts';
 
 import type { StepScriptStepType } from '@suuudokuuu/field-core';
 

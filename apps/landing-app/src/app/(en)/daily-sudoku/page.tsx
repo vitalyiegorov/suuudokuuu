@@ -1,21 +1,21 @@
 import Link from 'next/link';
 
-import { DailyArchiveList } from '../../../daily/components/daily-archive-list/daily-archive-list';
-import { DailyArchiveMonth } from '../../../daily/components/daily-archive-month/daily-archive-month';
-import { DailyPuzzle } from '../../../daily/components/daily-puzzle/daily-puzzle';
-import { DAILY_ARCHIVE_DATES, DAILY_BUILD_DATE } from '../../../daily/constants/daily-archive.constant';
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { PageHeader } from '../../../seo/components/page-header/page-header';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
-import { sudokuDifficultyRatingPageMetadata } from '../guides/sudoku-difficulty-rating/metadata';
-import { homePageMetadata } from '../metadata';
-import { printableSudokuPageMetadata } from '../printable/metadata';
-import { solverPageMetadata } from '../solver/metadata';
-import { sudokuDifficultiesPageMetadata } from '../sudoku/metadata';
+import { DailyArchiveList } from '../../../daily/components/daily-archive-list/daily-archive-list.tsx';
+import { DailyArchiveMonth } from '../../../daily/components/daily-archive-month/daily-archive-month.tsx';
+import { DailyPuzzle } from '../../../daily/components/daily-puzzle/daily-puzzle.tsx';
+import { DAILY_ARCHIVE_DATES, DAILY_BUILD_DATE } from '../../../daily/constants/daily-archive.constant.ts';
+import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
+import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
+import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
+import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
+import { sudokuDifficultyRatingPageMetadata } from '../guides/sudoku-difficulty-rating/metadata.ts';
+import { homePageMetadata } from '../metadata.ts';
+import { printableSudokuPageMetadata } from '../printable/metadata.ts';
+import { solverPageMetadata } from '../solver/metadata.ts';
+import { sudokuDifficultiesPageMetadata } from '../sudoku/metadata.ts';
 
-import { DAILY_ARCHIVE_PAGES_METADATA } from './archive/[month]/metadata';
-import { dailySudokuPageMetadata } from './metadata';
+import { DAILY_ARCHIVE_PAGES_METADATA } from './archive/[month]/metadata.ts';
+import { dailySudokuPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

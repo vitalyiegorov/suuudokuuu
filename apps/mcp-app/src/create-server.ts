@@ -2,14 +2,14 @@ import { RESOURCE_MIME_TYPE, registerAppResource } from '@modelcontextprotocol/e
 import { McpServer } from '@modelcontextprotocol/server';
 import * as Schema from 'effect/Schema';
 
-import { BOARD_URI, READ_ONLY_ANNOTATIONS } from './constants/protocol.constant.js';
-import { SITE_ORIGIN } from './constants/site.constant.js';
-import { gridText, playUrlOutput, puzzleInput } from './constants/tool-input.constant.js';
-import { appIconDataUri, boardHtml, version } from './generated/board.js';
-import { nextHint } from './tools/next-hint.js';
-import { registerPuzzleTools } from './tools/register-puzzle-tools.js';
-import { solveSudoku } from './tools/solve-sudoku.js';
-import { toolSchema } from './utils/tool-schema.util.js';
+import { BOARD_URI, READ_ONLY_ANNOTATIONS } from './constants/protocol.constant.ts';
+import { SITE_ORIGIN } from './constants/site.constant.ts';
+import { gridText, playUrlOutput, puzzleInput } from './constants/tool-input.constant.ts';
+import { appIconDataUri, boardHtml, version } from './generated/board.ts';
+import { nextHint } from './tools/next-hint.ts';
+import { registerPuzzleTools } from './tools/register-puzzle-tools.ts';
+import { solveSudoku } from './tools/solve-sudoku.ts';
+import { toolSchema } from './utils/tool-schema.util.ts';
 
 const hintTargets = Schema.Array(Schema.Struct({ cell: Schema.String, digit: Schema.Int }));
 const hintOutput = toolSchema(

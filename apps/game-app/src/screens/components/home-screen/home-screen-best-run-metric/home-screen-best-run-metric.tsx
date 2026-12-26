@@ -1,9 +1,9 @@
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text';
-import { ThemeContext } from '../../../../theme/context/theme.context';
-import { HomeScreenStyles as styles } from '../home-screen.styles';
+import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { HomeScreenStyles as styles } from '../home-screen.styles.ts';
 
 interface Props {
     readonly label: string;

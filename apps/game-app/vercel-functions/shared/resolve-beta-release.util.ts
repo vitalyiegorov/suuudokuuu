@@ -4,10 +4,10 @@ import {
     MaximumChecksumsByteLength,
     MaximumGithubReleasesByteLength,
     UpstreamRequestTimeoutMilliseconds
-} from './beta-release.constant.js';
-import { cancelResponseBody } from './cancel-response-body.util.js';
-import { readBoundedResponseText } from './read-bounded-response-text.util.js';
-import { parseBetaReleaseCandidates } from './select-beta-release.util.js';
+} from './beta-release.constant.ts';
+import { cancelResponseBody } from './cancel-response-body.util.ts';
+import { readBoundedResponseText } from './read-bounded-response-text.util.ts';
+import { parseBetaReleaseCandidates } from './select-beta-release.util.ts';
 
 import type {
     BetaRelease,
@@ -15,7 +15,7 @@ import type {
     ReleaseChecksums,
     ResolveBetaReleaseDependencies,
     ResolveBetaReleaseResult
-} from './beta-release.interface.js';
+} from './beta-release.interface.ts';
 
 const ChecksumsPattern = /^([a-f0-9]{64}) {2}suuudokuuu-development\.ipa\n([a-f0-9]{64}) {2}suuudokuuu-development\.apk\n$/u;
 

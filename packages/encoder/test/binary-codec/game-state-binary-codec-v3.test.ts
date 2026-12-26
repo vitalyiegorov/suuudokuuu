@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'bun:test';
 
-import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum';
-import { TimelineEventKindEnum } from '../../src/@generic/enum/timeline-event-kind.enum';
-import { GameStateBinaryCodecV3 } from '../../src/binary-codec/class/game-state-binary-codec-v3.class';
-import { givens } from '../@generic/constant/givens.constant';
-import { solvedBoard } from '../@generic/constant/solved-board.constant';
+import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum.ts';
+import { TimelineEventKindEnum } from '../../src/@generic/enum/timeline-event-kind.enum.ts';
+import { GameStateBinaryCodecV3 } from '../../src/binary-codec/class/game-state-binary-codec-v3.class.ts';
+import { givens } from '../@generic/constant/givens.constant.ts';
+import { solvedBoard } from '../@generic/constant/solved-board.constant.ts';
 
-import type { EncodableGameStateInterface } from '../../src/@generic/interface/encodable-game-state.interface';
-import type { TimelineEventInterface } from '../../src/@generic/interface/timeline-event.interface';
+import type { EncodableGameStateInterface } from '../../src/@generic/interface/encodable-game-state.interface.ts';
+import type { TimelineEventInterface } from '../../src/@generic/interface/timeline-event.interface.ts';
 
 const encodePuzzle = (codec: GameStateBinaryCodecV3, maxMistakes: number, timelineEvents: TimelineEventInterface[] = []): string =>
     codec.encode({

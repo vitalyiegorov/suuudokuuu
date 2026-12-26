@@ -1,8 +1,8 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 
-import { buildDifficultyPageTitle } from '../../../../difficulty/utils/build-difficulty-page-title.util';
+import { buildDifficultyPageTitle } from '../../../../difficulty/utils/build-difficulty-page-title.util.ts';
 
-import type { PageMetadataInterface } from '../../../../seo/interfaces/page-metadata.interface';
+import type { PageMetadataInterface } from '../../../../seo/interfaces/page-metadata.interface.ts';
 
 export const hardSudokuPageMetadata: PageMetadataInterface = {
     path: '/sudoku/hard',

@@ -1,6 +1,6 @@
 import { chromium } from '@playwright/test';
 
-import { writeFixture } from './shared/write-fixture';
+import { writeFixture } from './shared/write-fixture.ts';
 
 import type { Browser, Page } from '@playwright/test';
 

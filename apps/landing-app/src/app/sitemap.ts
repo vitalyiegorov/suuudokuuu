@@ -1,5 +1,5 @@
-import { buildIndexablePages } from '../indexing/utils/build-indexable-pages.util';
-import { buildLanguageAlternates } from '../seo/utils/build-language-alternates.util';
+import { buildIndexablePages } from '../indexing/utils/build-indexable-pages.util.ts';
+import { buildLanguageAlternates } from '../seo/utils/build-language-alternates.util.ts';
 
 import type { MetadataRoute } from 'next';
 

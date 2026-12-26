@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import type { PageMetadataInterface } from '../../../seo/interfaces/page-metadata.interface';
+import type { PageMetadataInterface } from '../../../seo/interfaces/page-metadata.interface.ts';
 
 interface Props {
     metadata: Pick<PageMetadataInterface, 'path' | 'title'>;

@@ -7,7 +7,7 @@ import { useState } from 'react';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import type { ReactNode } from 'react';
 
-const TechniqueLiveBoard = dynamic(async () => (await import('../technique-live-board/technique-live-board')).TechniqueLiveBoard, {
+const TechniqueLiveBoard = dynamic(async () => (await import('../technique-live-board/technique-live-board.tsx')).TechniqueLiveBoard, {
     ssr: false
 });
 

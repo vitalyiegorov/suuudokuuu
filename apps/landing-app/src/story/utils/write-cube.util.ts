@@ -1,20 +1,20 @@
 import { Euler } from 'three';
 
-import { BOARD_CENTER, BOARD_SIZE, BOX_SIZE, OPENING_LAYER, TILE_COUNT, TILE_SLOT } from '../constants/tile-layout.constant';
-import { TILES } from '../constants/tiles.constant';
+import { BOARD_CENTER, BOARD_SIZE, BOX_SIZE, OPENING_LAYER, TILE_COUNT, TILE_SLOT } from '../constants/tile-layout.constant.ts';
+import { TILES } from '../constants/tiles.constant.ts';
 
-import { lightTile } from './light-tile.util';
-import { markTile } from './mark-tile.util';
-import { pitchTile } from './pitch-tile.util';
-import { placeTile } from './place-tile.util';
-import { readAt } from './read-at.util';
-import { readBand } from './read-band.util';
-import { readCubeDigit } from './read-cube-digit.util';
-import { scaleColor } from './scale-color.util';
-import { bell, smoothBetween } from './story-math.util';
-import { turnTiles } from './turn-tiles.util';
+import { lightTile } from './light-tile.util.ts';
+import { markTile } from './mark-tile.util.ts';
+import { pitchTile } from './pitch-tile.util.ts';
+import { placeTile } from './place-tile.util.ts';
+import { readAt } from './read-at.util.ts';
+import { readBand } from './read-band.util.ts';
+import { readCubeDigit } from './read-cube-digit.util.ts';
+import { scaleColor } from './scale-color.util.ts';
+import { bell, smoothBetween } from './story-math.util.ts';
+import { turnTiles } from './turn-tiles.util.ts';
 
-import type { StoryMomentInterface } from '../interfaces/story-moment.interface';
+import type { StoryMomentInterface } from '../interfaces/story-moment.interface.ts';
 
 const CUBE_PITCH = 1.02;
 const CUBE_TILT = 0.5;

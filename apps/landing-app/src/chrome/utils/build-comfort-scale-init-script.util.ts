@@ -1,4 +1,4 @@
-import { COMFORT_SCALE_CSS_PROPERTY, COMFORT_SCALE_STEPS, COMFORT_SCALE_STORAGE_KEY } from '../constants/comfort-scale.constant';
+import { COMFORT_SCALE_CSS_PROPERTY, COMFORT_SCALE_STEPS, COMFORT_SCALE_STORAGE_KEY } from '../constants/comfort-scale.constant.ts';
 
 export const buildComfortScaleInitScript = (): string => {
     const scaleByStepId = JSON.stringify(Object.fromEntries(COMFORT_SCALE_STEPS.map(step => [step.id, step.scale])));

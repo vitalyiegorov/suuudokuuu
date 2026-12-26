@@ -4,10 +4,10 @@ import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { TechniqueManager } from '../../src/technique-manager/class/technique-manager.class';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { TechniqueManager } from '../../src/technique-manager/class/technique-manager.class.ts';
 
-import type { TechniqueResultInterface } from '../../src/@generic/interface/technique-result.interface';
+import type { TechniqueResultInterface } from '../../src/@generic/interface/technique-result.interface.ts';
 
 const singlesPuzzle = '53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79';
 const xWingBoard = '...6.......6......57.3.1.86125973648698.1.732437268.5.86..5..1..5182649..4.13.865';

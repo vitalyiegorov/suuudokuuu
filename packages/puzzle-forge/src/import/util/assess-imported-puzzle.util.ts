@@ -5,13 +5,13 @@ import { GRID_BLANK_VALUE, UNIQUENESS_COUNT_LIMIT, formatGridString, parseGridSt
 
 import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
-import { DIFFICULTY_BANDS } from '../../band/constant/difficulty-bands.constant';
-import { createPuzzleBandMatcher } from '../../band/util/create-puzzle-band-matcher.util';
-import { ImportedPuzzleAssessmentKindEnum } from '../enum/imported-puzzle-assessment-kind.enum';
+import { DIFFICULTY_BANDS } from '../../band/constant/difficulty-bands.constant.ts';
+import { createPuzzleBandMatcher } from '../../band/util/create-puzzle-band-matcher.util.ts';
+import { ImportedPuzzleAssessmentKindEnum } from '../enum/imported-puzzle-assessment-kind.enum.ts';
 
-import { getConflictingCellIndexes } from './get-conflicting-cell-indexes.util';
+import { getConflictingCellIndexes } from './get-conflicting-cell-indexes.util.ts';
 
-import type { ImportedPuzzleAssessmentType } from '../type/imported-puzzle-assessment.type';
+import type { ImportedPuzzleAssessmentType } from '../type/imported-puzzle-assessment.type.ts';
 
 const getDifficulty = (puzzleString: string, isRatingCeiling: boolean): DifficultyEnum => {
     if (isRatingCeiling) {

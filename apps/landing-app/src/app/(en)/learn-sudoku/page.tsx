@@ -1,24 +1,24 @@
 import Link from 'next/link';
 
-import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { PageHeader } from '../../../seo/components/page-header/page-header';
-import { SITE_NAME, SITE_PLAY_URL } from '../../../seo/constants/site.constant';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
-import { glossaryPageMetadata } from '../glossary/metadata';
-import { techniqueFrequencyByDifficultyPageMetadata } from '../guides/technique-frequency-by-difficulty/metadata';
-import { howToPlayPageMetadata } from '../how-to-play/metadata';
-import { homePageMetadata } from '../metadata';
-import { solverPageMetadata } from '../solver/metadata';
-import { sudokuScannerPageMetadata } from '../sudoku-scanner/metadata';
-import { sudokuTipsPageMetadata } from '../sudoku-tips/metadata';
-import { easySudokuPageMetadata } from '../sudoku/easy/metadata';
-import { newbieSudokuPageMetadata } from '../sudoku/newbie/metadata';
-import { techniquesPageMetadata } from '../techniques/metadata';
-import { trackYourProgressPageMetadata } from '../track-your-progress/metadata';
+import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
+import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
+import { SITE_NAME, SITE_PLAY_URL } from '../../../seo/constants/site.constant.ts';
+import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
+import { glossaryPageMetadata } from '../glossary/metadata.ts';
+import { techniqueFrequencyByDifficultyPageMetadata } from '../guides/technique-frequency-by-difficulty/metadata.ts';
+import { howToPlayPageMetadata } from '../how-to-play/metadata.ts';
+import { homePageMetadata } from '../metadata.ts';
+import { solverPageMetadata } from '../solver/metadata.ts';
+import { sudokuScannerPageMetadata } from '../sudoku-scanner/metadata.ts';
+import { sudokuTipsPageMetadata } from '../sudoku-tips/metadata.ts';
+import { easySudokuPageMetadata } from '../sudoku/easy/metadata.ts';
+import { newbieSudokuPageMetadata } from '../sudoku/newbie/metadata.ts';
+import { techniquesPageMetadata } from '../techniques/metadata.ts';
+import { trackYourProgressPageMetadata } from '../track-your-progress/metadata.ts';
 
-import { sudokuHintsDemoPageMetadata } from './hints/metadata';
-import { learnSudokuPageMetadata } from './metadata';
-import { sudokuReplayPageMetadata } from './replay/metadata';
+import { sudokuHintsDemoPageMetadata } from './hints/metadata.ts';
+import { learnSudokuPageMetadata } from './metadata.ts';
+import { sudokuReplayPageMetadata } from './replay/metadata.ts';
 
 import type { Metadata } from 'next';
 

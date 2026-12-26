@@ -6,11 +6,11 @@ import * as Schema from 'effect/Schema';
 import * as SqlClient from 'effect/sql/SqlClient';
 import * as SqlSchema from 'effect/sql/SqlSchema';
 
-import { ReactivityKeyEnum } from '../../@generic/enum/reactivity-key.enum';
-import { RunPhaseEnum } from '../enum/run-phase.enum';
-import { CurrentRunSchema } from '../schema/current-run.schema';
+import { ReactivityKeyEnum } from '../../@generic/enum/reactivity-key.enum.ts';
+import { RunPhaseEnum } from '../enum/run-phase.enum.ts';
+import { CurrentRunSchema } from '../schema/current-run.schema.ts';
 
-import type { CurrentRunType } from '../type/current-run.type';
+import type { CurrentRunType } from '../type/current-run.type.ts';
 
 export class CurrentRunRepository extends Context.Service<CurrentRunRepository>()('@suuudokuuu/progress/CurrentRunRepository', {
     make: Effect.gen(function* () {

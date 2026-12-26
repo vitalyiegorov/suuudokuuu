@@ -4,21 +4,21 @@ import Link from 'next/link';
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { sudokuDifficultyRatingPageMetadata } from '../../../app/(en)/guides/sudoku-difficulty-rating/metadata';
-import { solverPageMetadata } from '../../../app/(en)/solver/metadata';
-import { DIFFICULTY_NAMES } from '../../../difficulty/constants/difficulty-name.constant';
-import { DIFFICULTY_PAGE_PATHS } from '../../../difficulty/constants/difficulty-page-path.constant';
-import { ChatPlayButtons } from '../../../play/components/chat-play-buttons/chat-play-buttons';
-import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.util';
-import { PlayablePuzzleBoard } from '../../../puzzle/components/playable-puzzle-board/playable-puzzle-board';
-import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board';
-import { countClues } from '../../../puzzle/utils/count-clues.util';
-import { SolvePathBuilder } from '../../../solver/classes/solve-path-builder';
-import { SolvePathList } from '../../../solver/components/solve-path-list/solve-path-list';
-import { getSolvePathTechniques } from '../../../solver/utils/get-solve-path-techniques.util';
-import { TechniqueLinkList } from '../../../techniques/components/technique-link-list/technique-link-list';
-import { formatDailyDate } from '../../utils/format-daily-date.util';
-import { DailyPuzzleAppLink } from '../daily-puzzle-app-link/daily-puzzle-app-link';
+import { sudokuDifficultyRatingPageMetadata } from '../../../app/(en)/guides/sudoku-difficulty-rating/metadata.ts';
+import { solverPageMetadata } from '../../../app/(en)/solver/metadata.ts';
+import { DIFFICULTY_NAMES } from '../../../difficulty/constants/difficulty-name.constant.ts';
+import { DIFFICULTY_PAGE_PATHS } from '../../../difficulty/constants/difficulty-page-path.constant.ts';
+import { ChatPlayButtons } from '../../../play/components/chat-play-buttons/chat-play-buttons.tsx';
+import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.util.ts';
+import { PlayablePuzzleBoard } from '../../../puzzle/components/playable-puzzle-board/playable-puzzle-board.tsx';
+import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board.tsx';
+import { countClues } from '../../../puzzle/utils/count-clues.util.ts';
+import { SolvePathBuilder } from '../../../solver/classes/solve-path-builder.ts';
+import { SolvePathList } from '../../../solver/components/solve-path-list/solve-path-list.tsx';
+import { getSolvePathTechniques } from '../../../solver/utils/get-solve-path-techniques.util.ts';
+import { TechniqueLinkList } from '../../../techniques/components/technique-link-list/technique-link-list.tsx';
+import { formatDailyDate } from '../../utils/format-daily-date.util.ts';
+import { DailyPuzzleAppLink } from '../daily-puzzle-app-link/daily-puzzle-app-link.tsx';
 
 interface Props {
     date: string;

@@ -1,5 +1,5 @@
-import type { FieldMistakeInterface } from './field-mistake.interface';
-import type { FieldMoveResultInterface } from './field-move-result.interface';
+import type { FieldMistakeInterface } from './field-mistake.interface.ts';
+import type { FieldMoveResultInterface } from './field-move-result.interface.ts';
 import type { ScoredCellsInterface } from '@suuudokuuu/generator';
 
 export interface FieldEventMapInterface {

@@ -5,11 +5,11 @@ import { useId } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { getWitnessPoint } from '../util/get-witness-point.util';
+import { getWitnessPoint } from '../util/get-witness-point.util.ts';
 
-import { FieldWitnessCandidate } from './field-witness-candidate.component';
+import { FieldWitnessCandidate } from './field-witness-candidate.component.tsx';
 
-import type { FieldCellType } from '../type/field-cell.type';
+import type { FieldCellType } from '../type/field-cell.type.ts';
 import type { StepScriptChainStepInterface } from '@suuudokuuu/field-core';
 
 const cellUnitSize = 3;

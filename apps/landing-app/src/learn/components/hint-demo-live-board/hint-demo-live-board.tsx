@@ -11,11 +11,11 @@ import { useState } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { CLIENT_MESSAGES } from '../../../i18n/constants/client-messages.constant';
-import { SITE_PLAY_URL } from '../../../seo/constants/site.constant';
-import { buildFieldLabels } from '../../../techniques/utils/build-field-labels.util';
-import { formatCellLabel } from '../../../techniques/utils/format-cell-label.util';
-import { renderTechniqueNarration } from '../../../techniques/utils/render-technique-narration.util';
+import { CLIENT_MESSAGES } from '../../../i18n/constants/client-messages.constant.ts';
+import { SITE_PLAY_URL } from '../../../seo/constants/site.constant.ts';
+import { buildFieldLabels } from '../../../techniques/utils/build-field-labels.util.ts';
+import { formatCellLabel } from '../../../techniques/utils/format-cell-label.util.ts';
+import { renderTechniqueNarration } from '../../../techniques/utils/render-technique-narration.util.ts';
 
 import type { HintRegionInterface } from '@suuudokuuu/field-core';
 

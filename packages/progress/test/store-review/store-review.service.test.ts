@@ -6,13 +6,13 @@ import { DifficultyEnum } from '@suuudokuuu/generator';
 import * as Effect from 'effect/Effect';
 import * as TestClock from 'effect/testing/TestClock';
 
-import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant';
-import { CurrentRunService } from '../../src/current-run/service/current-run.service';
-import { StoreReviewService } from '../../src/store-review/service/store-review.service';
-import { ProgressTestLayer } from '../@generic/layer/progress-test.layer';
+import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant.ts';
+import { CurrentRunService } from '../../src/current-run/service/current-run.service.ts';
+import { StoreReviewService } from '../../src/store-review/service/store-review.service.ts';
+import { ProgressTestLayer } from '../@generic/layer/progress-test.layer.ts';
 
-import type { CurrentRunType } from '../../src/current-run/type/current-run.type';
-import type { TimelineEventType } from '../../src/current-run/type/timeline-event.type';
+import type { CurrentRunType } from '../../src/current-run/type/current-run.type.ts';
+import type { TimelineEventType } from '../../src/current-run/type/timeline-event.type.ts';
 
 const hintEvent = { kind: TimelineEventKindEnum.Hint, ts: 1 } as const;
 

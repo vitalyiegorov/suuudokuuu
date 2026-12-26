@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 
-import { TechniqueLink } from '../technique-link/technique-link';
+import { TechniqueLink } from '../technique-link/technique-link.tsx';
 
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 

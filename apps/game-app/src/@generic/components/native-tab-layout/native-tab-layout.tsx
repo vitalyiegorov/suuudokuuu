@@ -2,9 +2,9 @@ import { useLingui } from '@lingui/react/macro';
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
 import { use } from 'react';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { TabBarInsetContext } from '../main-tab-layout/context/tab-bar-inset.context';
-import { MainTabSelectors } from '../main-tab-layout/main-tab-layout.selectors';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { TabBarInsetContext } from '../main-tab-layout/context/tab-bar-inset.context.ts';
+import { MainTabSelectors } from '../main-tab-layout/main-tab-layout.selectors.ts';
 
 const PlayIcon = { default: 'play', selected: 'play.fill' } as const;
 const DailyIcon = { default: 'calendar', selected: 'calendar.circle.fill' } as const;

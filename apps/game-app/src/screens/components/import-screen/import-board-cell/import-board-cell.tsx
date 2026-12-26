@@ -4,19 +4,19 @@ import { use } from 'react';
 import { Pressable, View } from 'react-native';
 import Animated, { cubicBezier, interpolateColor } from 'react-native-reanimated';
 
-import { animationEaseOutCurveConstant } from '../../../../@generic/constants/animation.constant';
-import { useReduceMotion } from '../../../../@generic/hooks/use-reduce-motion.hook';
-import { CellStyles as cellStyles } from '../../../../@generic/styles/cell.styles';
-import { applyColorAlpha } from '../../../../@generic/utils/apply-color-alpha.util';
-import { useCellFontSize } from '../../../../game/hooks/use-cell-font-size.hook';
-import { gameGetCellAccessibilityLabel } from '../../../../game/utils/game-get-cell-accessibility-label.util';
-import { gameGetCellCornerRadius } from '../../../../game/utils/game-get-cell-corner-radius.util';
-import { gameGetCellGap } from '../../../../game/utils/game-get-cell-gap.util';
-import { ThemeContext } from '../../../../theme/context/theme.context';
-import { ImportCellToneEnum } from '../enums/import-cell-tone.enum';
-import { ImportScreenSelectors } from '../import-screen.selectors';
+import { animationEaseOutCurveConstant } from '../../../../@generic/constants/animation.constant.ts';
+import { useReduceMotion } from '../../../../@generic/hooks/use-reduce-motion.hook.ts';
+import { CellStyles as cellStyles } from '../../../../@generic/styles/cell.styles.ts';
+import { applyColorAlpha } from '../../../../@generic/utils/apply-color-alpha.util.ts';
+import { useCellFontSize } from '../../../../game/hooks/use-cell-font-size.hook.ts';
+import { gameGetCellAccessibilityLabel } from '../../../../game/utils/game-get-cell-accessibility-label.util.ts';
+import { gameGetCellCornerRadius } from '../../../../game/utils/game-get-cell-corner-radius.util.ts';
+import { gameGetCellGap } from '../../../../game/utils/game-get-cell-gap.util.ts';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { ImportCellToneEnum } from '../enums/import-cell-tone.enum.ts';
+import { ImportScreenSelectors } from '../import-screen.selectors.ts';
 
-import { ImportBoardCellStyles as styles } from './import-board-cell.styles';
+import { ImportBoardCellStyles as styles } from './import-board-cell.styles.ts';
 
 import type { CellInterface } from '@suuudokuuu/generator';
 

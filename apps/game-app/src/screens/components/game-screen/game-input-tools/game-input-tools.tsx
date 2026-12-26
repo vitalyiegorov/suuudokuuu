@@ -2,16 +2,16 @@ import { View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { AutoCandidatesButton } from '../../../../game/components/auto-candidates-button/auto-candidates-button';
-import { HintButton } from '../../../../game/components/hint-button/hint-button';
-import { InputModeButton } from '../../../../game/components/input-mode-button/input-mode-button';
-import { RedoButton } from '../../../../game/components/redo-button/redo-button';
-import { UndoButton } from '../../../../game/components/undo-button/undo-button';
-import { HiddenFromAccessibilityPropsConstant } from '../../../../game/constant/hidden-from-accessibility-props.constant';
-import { useGameSnapshot } from '../../../../game/hooks/use-game-snapshot.hook';
-import { useCurrentRunValue } from '../../../../game/query/use-current-run.query';
+import { AutoCandidatesButton } from '../../../../game/components/auto-candidates-button/auto-candidates-button.tsx';
+import { HintButton } from '../../../../game/components/hint-button/hint-button.tsx';
+import { InputModeButton } from '../../../../game/components/input-mode-button/input-mode-button.tsx';
+import { RedoButton } from '../../../../game/components/redo-button/redo-button.tsx';
+import { UndoButton } from '../../../../game/components/undo-button/undo-button.tsx';
+import { HiddenFromAccessibilityPropsConstant } from '../../../../game/constant/hidden-from-accessibility-props.constant.ts';
+import { useGameSnapshot } from '../../../../game/hooks/use-game-snapshot.hook.ts';
+import { useCurrentRunValue } from '../../../../game/query/use-current-run.query.ts';
 
-import { GameInputToolsStyles as styles } from './game-input-tools.styles';
+import { GameInputToolsStyles as styles } from './game-input-tools.styles.ts';
 
 interface Props {
     readonly hideAutoCandidates: boolean;

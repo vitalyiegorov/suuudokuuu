@@ -7,8 +7,8 @@ import {
     SettingsScreenSelectors
 } from '@suuudokuuu/game-app/src/selectors';
 
-import { launchHome } from '../src/utils/launch-home.util';
-import { startNewGame } from '../src/utils/start-new-game.util';
+import { launchHome } from '../src/utils/launch-home.util.ts';
+import { startNewGame } from '../src/utils/start-new-game.util.ts';
 
 const settingsStayMilliseconds = 4000;
 const timerAdvanceWaitMilliseconds = 2500;

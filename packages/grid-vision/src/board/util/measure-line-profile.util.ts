@@ -1,7 +1,7 @@
-import { GRID_VISION } from '../../@generic/constant/grid-vision.constant';
-import { LINE_STRIP_LENGTH } from '../constant/line-strip-length.constant';
+import { GRID_VISION } from '../../@generic/constant/grid-vision.constant.ts';
+import { LINE_STRIP_LENGTH } from '../constant/line-strip-length.constant.ts';
 
-import type { BinaryImageInterface } from '../../image/interface/binary-image.interface';
+import type { BinaryImageInterface } from '../../image/interface/binary-image.interface.ts';
 
 const { CELL_SIZE, WARPED_GRID_SIZE } = GRID_VISION;
 

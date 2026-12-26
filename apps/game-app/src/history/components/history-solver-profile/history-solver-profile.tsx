@@ -5,20 +5,20 @@ import { Pressable, View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { formatSeRatingValue } from '../../../@generic/utils/format-se-rating-value.util';
-import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util';
-import { getRatingExplainerHref } from '../../../@generic/utils/get-rating-explainer-href.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { HistoryMissingValueText } from '../../constants/history-missing-value-text.constant';
-import { seRatingBands } from '../../constants/se-rating-band.constant';
-import { historyGetRatingBandCounts } from '../../utils/history-get-rating-band-counts.util';
-import { HistoryRatingBandSegment } from '../history-rating-band-segment/history-rating-band-segment';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { formatSeRatingValue } from '../../../@generic/utils/format-se-rating-value.util.ts';
+import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util.ts';
+import { getRatingExplainerHref } from '../../../@generic/utils/get-rating-explainer-href.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { HistoryMissingValueText } from '../../constants/history-missing-value-text.constant.ts';
+import { seRatingBands } from '../../constants/se-rating-band.constant.ts';
+import { historyGetRatingBandCounts } from '../../utils/history-get-rating-band-counts.util.ts';
+import { HistoryRatingBandSegment } from '../history-rating-band-segment/history-rating-band-segment.tsx';
 
-import { HistorySolverProfileSelectors } from './history-solver-profile.selectors';
-import { HistorySolverProfileStyles as styles } from './history-solver-profile.styles';
+import { HistorySolverProfileSelectors } from './history-solver-profile.selectors.ts';
+import { HistorySolverProfileStyles as styles } from './history-solver-profile.styles.ts';
 
-import type { HistorySeProfileInterface } from '../../interfaces/history-se-profile.interface';
+import type { HistorySeProfileInterface } from '../../interfaces/history-se-profile.interface.ts';
 import type { CompletedGameType } from '@suuudokuuu/progress';
 
 interface Props {

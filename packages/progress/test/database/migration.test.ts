@@ -10,22 +10,22 @@ import * as Schema from 'effect/Schema';
 import * as Migrator from 'effect/sql/Migrator';
 import * as SqlClient from 'effect/sql/SqlClient';
 
-import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant';
-import { RunPhaseEnum } from '../../src/current-run/enum/run-phase.enum';
-import { CurrentRunRepository } from '../../src/current-run/repository/current-run.repository';
-import { CurrentRunSchema } from '../../src/current-run/schema/current-run.schema';
-import { initialMigration } from '../../src/database/migration/0001-initial.migration';
-import { completedGameDailyDayNumberMigration } from '../../src/database/migration/0002-completed-game-daily-day-number.migration';
-import { storeReviewMigration } from '../../src/database/migration/0003-store-review.migration';
-import { currentRunEliminatedCandidatesMigration } from '../../src/database/migration/0004-current-run-eliminated-candidates.migration';
-import { techniqueCampaignMigration } from '../../src/database/migration/0005-technique-campaign.migration';
-import { hintsOnHardDifficultiesDefaultMigration } from '../../src/database/migration/0006-hints-on-hard-difficulties-default.migration';
-import { dropTechniqueCampaignMigration } from '../../src/database/migration/0007-drop-technique-campaign.migration';
-import { currentRunWallClockMigration } from '../../src/database/migration/0008-current-run-wall-clock.migration';
-import { runDatabaseMigrations } from '../../src/database/util/run-database-migrations.util';
-import { SettingsSchema } from '../../src/settings/schema/settings.schema';
-import { initialSettings } from '../@generic/constant/initial-settings.constant';
-import { ProgressTestLayer } from '../@generic/layer/progress-test.layer';
+import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant.ts';
+import { RunPhaseEnum } from '../../src/current-run/enum/run-phase.enum.ts';
+import { CurrentRunRepository } from '../../src/current-run/repository/current-run.repository.ts';
+import { CurrentRunSchema } from '../../src/current-run/schema/current-run.schema.ts';
+import { initialMigration } from '../../src/database/migration/0001-initial.migration.ts';
+import { completedGameDailyDayNumberMigration } from '../../src/database/migration/0002-completed-game-daily-day-number.migration.ts';
+import { storeReviewMigration } from '../../src/database/migration/0003-store-review.migration.ts';
+import { currentRunEliminatedCandidatesMigration } from '../../src/database/migration/0004-current-run-eliminated-candidates.migration.ts';
+import { techniqueCampaignMigration } from '../../src/database/migration/0005-technique-campaign.migration.ts';
+import { hintsOnHardDifficultiesDefaultMigration } from '../../src/database/migration/0006-hints-on-hard-difficulties-default.migration.ts';
+import { dropTechniqueCampaignMigration } from '../../src/database/migration/0007-drop-technique-campaign.migration.ts';
+import { currentRunWallClockMigration } from '../../src/database/migration/0008-current-run-wall-clock.migration.ts';
+import { runDatabaseMigrations } from '../../src/database/util/run-database-migrations.util.ts';
+import { SettingsSchema } from '../../src/settings/schema/settings.schema.ts';
+import { initialSettings } from '../@generic/constant/initial-settings.constant.ts';
+import { ProgressTestLayer } from '../@generic/layer/progress-test.layer.ts';
 
 const gameFinishedBeforeUpgrade = {
     difficulty: DifficultyEnum.Easy,

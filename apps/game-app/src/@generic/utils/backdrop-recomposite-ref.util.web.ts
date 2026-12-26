@@ -1,6 +1,6 @@
 import { emptyFn } from '@rnw-community/shared';
 
-import { recompositeBackdropLayers } from './recomposite-backdrop-layers.util.web';
+import { recompositeBackdropLayers } from './recomposite-backdrop-layers.util.web.ts';
 
 export const backdropRecompositeRef = (node: unknown) => {
     if (!(node instanceof HTMLElement)) {

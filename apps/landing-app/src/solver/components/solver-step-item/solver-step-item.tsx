@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import type { SolverStepInterface } from '../../interfaces/solver-step.interface';
+import type { SolverStepInterface } from '../../interfaces/solver-step.interface.ts';
 import type { ReactNode } from 'react';
 
 interface Props {

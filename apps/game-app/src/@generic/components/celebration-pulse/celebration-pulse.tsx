@@ -13,14 +13,14 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useUnistyles } from 'react-native-unistyles';
 
-import { useIridescentColor } from '../../hooks/use-iridescent-color.hook';
-import { useReduceMotion } from '../../hooks/use-reduce-motion.hook';
+import { useIridescentColor } from '../../hooks/use-iridescent-color.hook.ts';
+import { useReduceMotion } from '../../hooks/use-reduce-motion.hook.ts';
 
-import { CelebrationPulseRing } from './celebration-pulse-ring/celebration-pulse-ring';
-import { CelebrationPulseStyles as styles } from './celebration-pulse.styles';
-import { CelebrationPulseExtraRingsByVariant, CelebrationPulseRepeatCount } from './constant/celebration-pulse.constant';
+import { CelebrationPulseRing } from './celebration-pulse-ring/celebration-pulse-ring.tsx';
+import { CelebrationPulseStyles as styles } from './celebration-pulse.styles.ts';
+import { CelebrationPulseExtraRingsByVariant, CelebrationPulseRepeatCount } from './constant/celebration-pulse.constant.ts';
 
-import type { CelebrationPulseVariant } from './constant/celebration-pulse.constant';
+import type { CelebrationPulseVariant } from './constant/celebration-pulse.constant.ts';
 import type { ReactNode } from 'react';
 
 const PulseDurationMs = 1500;

@@ -4,7 +4,7 @@ import {
     BetaXmlContentType,
     HttpFoundStatus,
     HttpOkStatus
-} from './beta-release.constant.js';
+} from './beta-release.constant.ts';
 
 const NoStoreCacheControl = 'no-store';
 const SuccessCacheControl = 'no-cache';

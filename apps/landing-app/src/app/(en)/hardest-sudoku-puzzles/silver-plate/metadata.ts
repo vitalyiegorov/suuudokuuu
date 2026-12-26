@@ -1,4 +1,4 @@
-import type { PageMetadataInterface } from '../../../../seo/interfaces/page-metadata.interface';
+import type { PageMetadataInterface } from '../../../../seo/interfaces/page-metadata.interface.ts';
 
 export const silverPlatePageMetadata: PageMetadataInterface = {
     path: '/hardest-sudoku-puzzles/silver-plate',

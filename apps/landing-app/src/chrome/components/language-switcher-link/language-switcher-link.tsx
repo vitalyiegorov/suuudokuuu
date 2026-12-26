@@ -1,6 +1,6 @@
-import { LOCALE_NAMES } from '../../../seo/constants/site.constant';
+import { LOCALE_NAMES } from '../../../seo/constants/site.constant.ts';
 
-import type { LocaleType } from '../../../seo/types/locale.type';
+import type { LocaleType } from '../../../seo/types/locale.type.ts';
 
 interface Props {
     locale: LocaleType;

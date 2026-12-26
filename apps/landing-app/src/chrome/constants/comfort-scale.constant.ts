@@ -1,6 +1,6 @@
-import { ComfortScaleStepEnum } from '../enums/comfort-scale-step.enum';
+import { ComfortScaleStepEnum } from '../enums/comfort-scale-step.enum.ts';
 
-import type { ComfortScaleStepInterface } from '../interfaces/comfort-scale-step.interface';
+import type { ComfortScaleStepInterface } from '../interfaces/comfort-scale-step.interface.ts';
 
 export const COMFORT_SCALE_STORAGE_KEY = 'suuudokuuu-landing-comfort-scale';
 

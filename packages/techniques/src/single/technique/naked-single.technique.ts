@@ -1,12 +1,12 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import { compareCells } from '../../@generic/util/compare-cells.util';
-import { createPlacementResult } from '../../@generic/util/create-placement-result.util';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import { compareCells } from '../../@generic/util/compare-cells.util.ts';
+import { createPlacementResult } from '../../@generic/util/create-placement-result.util.ts';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 export class NakedSingleTechnique implements TechniqueStrategyInterface {

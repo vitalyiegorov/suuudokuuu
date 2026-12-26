@@ -1,9 +1,9 @@
 import { ColorSchemaEnum, ThemeEnum } from '@suuudokuuu/progress';
 
-import { isCustomThemeId } from '../type-guard/is-custom-theme-id.type-guard';
+import { isCustomThemeId } from '../type-guard/is-custom-theme-id.type-guard.ts';
 
-import type { UnistylesThemeNameType } from '../constant/unistyles-themes.constant';
-import type { ThemeIdType } from '../types/theme-id.type';
+import type { UnistylesThemeNameType } from '../constant/unistyles-themes.constant.ts';
+import type { ThemeIdType } from '../types/theme-id.type.ts';
 
 const unistylesThemeNamesByThemeAndSchema: Record<ThemeEnum, Record<ColorSchemaEnum, UnistylesThemeNameType>> = {
     [ThemeEnum.BlackAndWhite]: {

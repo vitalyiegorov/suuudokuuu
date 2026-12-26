@@ -1,24 +1,24 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 
-import { aboutPageMetadata } from '../../../app/(en)/about/metadata';
-import { dailySudokuPageMetadata } from '../../../app/(en)/daily-sudoku/metadata';
-import { glossaryPageMetadata } from '../../../app/(en)/glossary/metadata';
-import { sudokuCluesVsDifficultyPageMetadata } from '../../../app/(en)/guides/sudoku-clues-vs-difficulty/metadata';
-import { sudokuDifficultyRatingPageMetadata } from '../../../app/(en)/guides/sudoku-difficulty-rating/metadata';
-import { howToPlayPageMetadata } from '../../../app/(en)/how-to-play/metadata';
-import { largePrintSudokuPageMetadata } from '../../../app/(en)/large-print-sudoku/metadata';
-import { learnSudokuPageMetadata } from '../../../app/(en)/learn-sudoku/metadata';
-import { printableSudokuPageMetadata } from '../../../app/(en)/printable/metadata';
-import { solverPageMetadata } from '../../../app/(en)/solver/metadata';
-import { sudokuForSeniorsPageMetadata } from '../../../app/(en)/sudoku-for-seniors/metadata';
-import { sudokuTipsPageMetadata } from '../../../app/(en)/sudoku-tips/metadata';
-import { sudokuDifficultiesPageMetadata } from '../../../app/(en)/sudoku/metadata';
-import { techniquesPageMetadata } from '../../../app/(en)/techniques/metadata';
-import { termsOfUsePageMetadata } from '../../../app/(en)/terms-of-use/metadata';
-import { whySuuudokuuuPageMetadata } from '../../../app/(en)/why-suuudokuuu/metadata';
-import { SITE_GITHUB_URL, SITE_NAME, SITE_PLAY_URL, SITE_PRIVACY_URL } from '../../../seo/constants/site.constant';
-import { SiteFooterGroup } from '../site-footer-group/site-footer-group';
-import { SiteFooterLink } from '../site-footer-link/site-footer-link';
+import { aboutPageMetadata } from '../../../app/(en)/about/metadata.ts';
+import { dailySudokuPageMetadata } from '../../../app/(en)/daily-sudoku/metadata.ts';
+import { glossaryPageMetadata } from '../../../app/(en)/glossary/metadata.ts';
+import { sudokuCluesVsDifficultyPageMetadata } from '../../../app/(en)/guides/sudoku-clues-vs-difficulty/metadata.ts';
+import { sudokuDifficultyRatingPageMetadata } from '../../../app/(en)/guides/sudoku-difficulty-rating/metadata.ts';
+import { howToPlayPageMetadata } from '../../../app/(en)/how-to-play/metadata.ts';
+import { largePrintSudokuPageMetadata } from '../../../app/(en)/large-print-sudoku/metadata.ts';
+import { learnSudokuPageMetadata } from '../../../app/(en)/learn-sudoku/metadata.ts';
+import { printableSudokuPageMetadata } from '../../../app/(en)/printable/metadata.ts';
+import { solverPageMetadata } from '../../../app/(en)/solver/metadata.ts';
+import { sudokuForSeniorsPageMetadata } from '../../../app/(en)/sudoku-for-seniors/metadata.ts';
+import { sudokuTipsPageMetadata } from '../../../app/(en)/sudoku-tips/metadata.ts';
+import { sudokuDifficultiesPageMetadata } from '../../../app/(en)/sudoku/metadata.ts';
+import { techniquesPageMetadata } from '../../../app/(en)/techniques/metadata.ts';
+import { termsOfUsePageMetadata } from '../../../app/(en)/terms-of-use/metadata.ts';
+import { whySuuudokuuuPageMetadata } from '../../../app/(en)/why-suuudokuuu/metadata.ts';
+import { SITE_GITHUB_URL, SITE_NAME, SITE_PLAY_URL, SITE_PRIVACY_URL } from '../../../seo/constants/site.constant.ts';
+import { SiteFooterGroup } from '../site-footer-group/site-footer-group.tsx';
+import { SiteFooterLink } from '../site-footer-link/site-footer-link.tsx';
 
 export const SiteFooterNav = () => {
     const { t } = useLingui();

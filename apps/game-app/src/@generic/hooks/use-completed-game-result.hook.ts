@@ -3,14 +3,14 @@ import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
-import { useSettings } from '../../settings/query/use-settings.query';
-import { getDifficultyMessage } from '../utils/get-difficulty-message.util';
-import { getMistakesTypeText } from '../utils/get-mistakes-type-text.util';
+import { useSettings } from '../../settings/query/use-settings.query.ts';
+import { getDifficultyMessage } from '../utils/get-difficulty-message.util.ts';
+import { getMistakesTypeText } from '../utils/get-mistakes-type-text.util.ts';
 
-import { useResetGame } from './use-reset-game.hook';
-import { useTimerText } from './use-timer-text.hook';
+import { useResetGame } from './use-reset-game.hook.ts';
+import { useTimerText } from './use-timer-text.hook.ts';
 
-import type { GameSetupInterface } from '../../game/interface/game-setup.interface';
+import type { GameSetupInterface } from '../../game/interface/game-setup.interface.ts';
 import type { CurrentRunType } from '@suuudokuuu/progress';
 
 interface CompletedGameResultPending {

@@ -1,22 +1,22 @@
 import Link from 'next/link';
 
-import { StoreBadges } from '../../../chrome/components/store-badges/store-badges';
-import { StoreBadgeCampaignEnum } from '../../../chrome/enums/store-badge-campaign.enum';
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { HowTo } from '../../../seo/components/how-to/how-to';
-import { PageHeader } from '../../../seo/components/page-header/page-header';
-import { DEFAULT_LOCALE, SITE_NAME } from '../../../seo/constants/site.constant';
-import { buildLocaleUrl } from '../../../seo/utils/build-locale-url.util';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
-import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary';
-import { sudokuDifficultyRatingPageMetadata } from '../guides/sudoku-difficulty-rating/metadata';
-import { homePageMetadata } from '../metadata';
-import { privacyPolicyPageMetadata } from '../privacy-policy/metadata';
-import { solverPageMetadata } from '../solver/metadata';
-import { sudokuDifficultiesPageMetadata } from '../sudoku/metadata';
+import { StoreBadges } from '../../../chrome/components/store-badges/store-badges.tsx';
+import { StoreBadgeCampaignEnum } from '../../../chrome/enums/store-badge-campaign.enum.ts';
+import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
+import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
+import { HowTo } from '../../../seo/components/how-to/how-to.tsx';
+import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
+import { DEFAULT_LOCALE, SITE_NAME } from '../../../seo/constants/site.constant.ts';
+import { buildLocaleUrl } from '../../../seo/utils/build-locale-url.util.ts';
+import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
+import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary.tsx';
+import { sudokuDifficultyRatingPageMetadata } from '../guides/sudoku-difficulty-rating/metadata.ts';
+import { homePageMetadata } from '../metadata.ts';
+import { privacyPolicyPageMetadata } from '../privacy-policy/metadata.ts';
+import { solverPageMetadata } from '../solver/metadata.ts';
+import { sudokuDifficultiesPageMetadata } from '../sudoku/metadata.ts';
 
-import { sudokuScannerPageMetadata } from './metadata';
+import { sudokuScannerPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

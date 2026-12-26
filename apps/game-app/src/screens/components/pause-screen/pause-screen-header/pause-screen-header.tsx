@@ -4,11 +4,11 @@ import LucidePause from 'lucide-react-native/icons/pause';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text';
-import { Header } from '../../../../@generic/components/header/header';
-import { ThemeContext } from '../../../../theme/context/theme.context';
+import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { Header } from '../../../../@generic/components/header/header.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
 
-import { PauseScreenHeaderStyles as styles } from './pause-screen-header.styles';
+import { PauseScreenHeaderStyles as styles } from './pause-screen-header.styles.ts';
 
 const MEDALLION_ICON_SIZE = 34;
 

@@ -1,5 +1,5 @@
-import type { StepScriptStepKindEnum } from '../enum/step-script-step-kind.enum';
-import type { StepScriptNarrationInterface } from './step-script-narration.interface';
+import type { StepScriptStepKindEnum } from '../enum/step-script-step-kind.enum.ts';
+import type { StepScriptNarrationInterface } from './step-script-narration.interface.ts';
 import type { ChainCandidateInterface } from '@suuudokuuu/techniques';
 
 export interface StepScriptChainStepInterface {

@@ -1,4 +1,4 @@
-import { isSameCell } from './is-same-cell.util';
+import { isSameCell } from './is-same-cell.util.ts';
 
 import type { CellInterface } from '@suuudokuuu/generator';
 

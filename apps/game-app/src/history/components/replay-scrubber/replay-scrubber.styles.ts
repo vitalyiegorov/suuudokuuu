@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-import { ReplayScrubberThumbSizeConstant } from './constant/replay-scrubber-thumb-size.constant';
+import { ReplayScrubberThumbSizeConstant } from './constant/replay-scrubber-thumb-size.constant.ts';
 
 const ScrubberTrackHeight = 10;
 const ScrubberHitAreaMinHeight = 44;

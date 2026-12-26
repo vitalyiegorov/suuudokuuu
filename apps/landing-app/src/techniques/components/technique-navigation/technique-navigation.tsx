@@ -2,9 +2,9 @@ import { TECHNIQUE_NAMES } from '@suuudokuuu/techniques';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { PageChain } from '../../../seo/components/page-chain/page-chain';
-import { TECHNIQUE_PAGE_LADDER } from '../../constants/technique-page-ladder.constant';
-import { TECHNIQUE_PAGE_PATHS } from '../../constants/technique-page-path.constant';
+import { PageChain } from '../../../seo/components/page-chain/page-chain.tsx';
+import { TECHNIQUE_PAGE_LADDER } from '../../constants/technique-page-ladder.constant.ts';
+import { TECHNIQUE_PAGE_PATHS } from '../../constants/technique-page-path.constant.ts';
 
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 

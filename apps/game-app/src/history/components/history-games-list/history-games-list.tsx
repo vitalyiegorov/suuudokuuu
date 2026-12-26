@@ -1,11 +1,11 @@
 import { useLingui } from '@lingui/react/macro';
 import { View } from 'react-native';
 
-import { CompletedGameItem } from '../completed-games-list/completed-game-item';
-import { HistoryDifficultyFilter } from '../history-difficulty-filter/history-difficulty-filter';
-import { HistoryEmptyState } from '../history-empty-state/history-empty-state';
+import { CompletedGameItem } from '../completed-games-list/completed-game-item.tsx';
+import { HistoryDifficultyFilter } from '../history-difficulty-filter/history-difficulty-filter.tsx';
+import { HistoryEmptyState } from '../history-empty-state/history-empty-state.tsx';
 
-import { HistoryGamesListStyles as styles } from './history-games-list.styles';
+import { HistoryGamesListStyles as styles } from './history-games-list.styles.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 import type { CompletedGameType } from '@suuudokuuu/progress';

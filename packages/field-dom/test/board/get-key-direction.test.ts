@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { getKeyDirection } from '../../src/board/util/get-key-direction.util';
+import { getKeyDirection } from '../../src/board/util/get-key-direction.util.ts';
 
 describe('getKeyDirection', () => {
     it.each([

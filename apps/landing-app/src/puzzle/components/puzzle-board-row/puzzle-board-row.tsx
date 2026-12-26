@@ -1,6 +1,6 @@
-import { PuzzleBoardCell } from '../puzzle-board-cell/puzzle-board-cell';
+import { PuzzleBoardCell } from '../puzzle-board-cell/puzzle-board-cell.tsx';
 
-import type { PuzzleBoardRowInterface } from '../../interfaces/puzzle-board-row.interface';
+import type { PuzzleBoardRowInterface } from '../../interfaces/puzzle-board-row.interface.ts';
 
 interface Props {
     row: PuzzleBoardRowInterface;

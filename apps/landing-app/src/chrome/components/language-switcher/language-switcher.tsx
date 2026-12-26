@@ -4,12 +4,12 @@ import { usePathname } from 'next/navigation';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { LOCALE_NAMES, SUPPORTED_LOCALES } from '../../../seo/constants/site.constant';
-import { buildLocalePath } from '../../../seo/utils/build-locale-path.util';
-import { LanguageSwitcherLink } from '../language-switcher-link/language-switcher-link';
+import { LOCALE_NAMES, SUPPORTED_LOCALES } from '../../../seo/constants/site.constant.ts';
+import { buildLocalePath } from '../../../seo/utils/build-locale-path.util.ts';
+import { LanguageSwitcherLink } from '../language-switcher-link/language-switcher-link.tsx';
 
-import type { LocaleType } from '../../../seo/types/locale.type';
-import type { TranslatedPageGroupInterface } from '../../interfaces/translated-page-group.interface';
+import type { LocaleType } from '../../../seo/types/locale.type.ts';
+import type { TranslatedPageGroupInterface } from '../../interfaces/translated-page-group.interface.ts';
 
 interface Props {
     label: string;

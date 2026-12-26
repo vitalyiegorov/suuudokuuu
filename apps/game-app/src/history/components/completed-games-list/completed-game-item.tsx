@@ -6,18 +6,18 @@ import { Text, View } from 'react-native';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { AppLinkButton } from '../../../@generic/components/app-link-button/app-link-button';
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook';
-import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util';
-import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util';
-import { getMistakesValueText } from '../../../@generic/utils/get-mistakes-value-text.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { CompletedGameTechniqueSummary } from '../completed-game-technique-summary/completed-game-technique-summary';
-import { HistoryMetric } from '../history-metric/history-metric';
+import { AppLinkButton } from '../../../@generic/components/app-link-button/app-link-button.tsx';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook.ts';
+import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util.ts';
+import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util.ts';
+import { getMistakesValueText } from '../../../@generic/utils/get-mistakes-value-text.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { CompletedGameTechniqueSummary } from '../completed-game-technique-summary/completed-game-technique-summary.tsx';
+import { HistoryMetric } from '../history-metric/history-metric.tsx';
 
-import { CompletedGameItemSelectors } from './completed-game-item.selectors';
-import { CompletedGameItemStyles as styles } from './completed-game-item.styles';
+import { CompletedGameItemSelectors } from './completed-game-item.selectors.ts';
+import { CompletedGameItemStyles as styles } from './completed-game-item.styles.ts';
 
 import type { CompletedGameType } from '@suuudokuuu/progress';
 

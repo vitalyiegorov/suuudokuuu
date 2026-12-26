@@ -1,13 +1,13 @@
 import { MathUtils, PerspectiveCamera, Vector3 } from 'three';
 
-import { LEVEL_COUNT } from '../constants/tile-layout.constant';
-import { StorySceneEnum } from '../enums/story-scene.enum';
-import { readLevel } from '../utils/read-level.util';
-import { clampUnit } from '../utils/story-math.util';
+import { LEVEL_COUNT } from '../constants/tile-layout.constant.ts';
+import { StorySceneEnum } from '../enums/story-scene.enum.ts';
+import { readLevel } from '../utils/read-level.util.ts';
+import { clampUnit } from '../utils/story-math.util.ts';
 
-import type { StoryInputInterface } from '../interfaces/story-input.interface';
-import type { StoryPositionInterface } from '../interfaces/story-position.interface';
-import type { StorySizeInterface } from '../interfaces/story-size.interface';
+import type { StoryInputInterface } from '../interfaces/story-input.interface.ts';
+import type { StoryPositionInterface } from '../interfaces/story-position.interface.ts';
+import type { StorySizeInterface } from '../interfaces/story-size.interface.ts';
 
 interface StoryShotInterface {
     readonly look: { readonly x: number; readonly y: number; readonly z: number };

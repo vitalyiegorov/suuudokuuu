@@ -6,10 +6,10 @@ import { FieldEngine } from '@suuudokuuu/field-core';
 import { FieldBoard, FieldStepPlayer, getGivenCellKeys } from '@suuudokuuu/field-dom';
 import { useState } from 'react';
 
-import { buildFieldLabels } from '../../../techniques/utils/build-field-labels.util';
-import { renderTechniqueNarration } from '../../../techniques/utils/render-technique-narration.util';
+import { buildFieldLabels } from '../../../techniques/utils/build-field-labels.util.ts';
+import { renderTechniqueNarration } from '../../../techniques/utils/render-technique-narration.util.ts';
 
-import type { SolverStepInterface } from '../../interfaces/solver-step.interface';
+import type { SolverStepInterface } from '../../interfaces/solver-step.interface.ts';
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 
 interface Props {

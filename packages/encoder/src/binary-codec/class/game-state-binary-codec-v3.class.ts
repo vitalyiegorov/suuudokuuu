@@ -2,24 +2,24 @@ import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
 import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
-import { GRID_CELL_COUNT } from '../../@generic/constant/grid-cell-count.constant';
-import { SharedPayloadKindEnum } from '../../@generic/enum/shared-payload-kind.enum';
-import { TimelineEventKindEnum } from '../../@generic/enum/timeline-event-kind.enum';
-import { TIMELINE_EVENTS_FORMAT } from '../constant/timeline-events-format.constant';
-import { aggregateTrailerCodec } from '../util/aggregate-trailer-codec.util';
-import { base64urlCodec } from '../util/base64url-codec.util';
-import { givensCodec } from '../util/givens-codec.util';
-import { handoffExtrasCodec } from '../util/handoff-extras-codec.util';
-import { headerCodec } from '../util/header-codec.util';
-import { hintTrailerCodec } from '../util/hint-trailer-codec.util';
-import { metadataTrailerCodec } from '../util/metadata-trailer-codec.util';
-import { removeCellEventsFromField } from '../util/remove-cell-events-from-field.util';
-import { techniqueTrailerCodec } from '../util/technique-trailer-codec.util';
-import { timelineEventsCodec } from '../util/timeline-events-codec.util';
+import { GRID_CELL_COUNT } from '../../@generic/constant/grid-cell-count.constant.ts';
+import { SharedPayloadKindEnum } from '../../@generic/enum/shared-payload-kind.enum.ts';
+import { TimelineEventKindEnum } from '../../@generic/enum/timeline-event-kind.enum.ts';
+import { TIMELINE_EVENTS_FORMAT } from '../constant/timeline-events-format.constant.ts';
+import { aggregateTrailerCodec } from '../util/aggregate-trailer-codec.util.ts';
+import { base64urlCodec } from '../util/base64url-codec.util.ts';
+import { givensCodec } from '../util/givens-codec.util.ts';
+import { handoffExtrasCodec } from '../util/handoff-extras-codec.util.ts';
+import { headerCodec } from '../util/header-codec.util.ts';
+import { hintTrailerCodec } from '../util/hint-trailer-codec.util.ts';
+import { metadataTrailerCodec } from '../util/metadata-trailer-codec.util.ts';
+import { removeCellEventsFromField } from '../util/remove-cell-events-from-field.util.ts';
+import { techniqueTrailerCodec } from '../util/technique-trailer-codec.util.ts';
+import { timelineEventsCodec } from '../util/timeline-events-codec.util.ts';
 
-import type { DecodedGameStateInterface } from '../../@generic/interface/decoded-game-state.interface';
-import type { EncodableGameStateInterface } from '../../@generic/interface/encodable-game-state.interface';
-import type { TimelineEventInterface } from '../../@generic/interface/timeline-event.interface';
+import type { DecodedGameStateInterface } from '../../@generic/interface/decoded-game-state.interface.ts';
+import type { EncodableGameStateInterface } from '../../@generic/interface/encodable-game-state.interface.ts';
+import type { TimelineEventInterface } from '../../@generic/interface/timeline-event.interface.ts';
 
 const EVENT_COUNT_LIMIT = 2 ** TIMELINE_EVENTS_FORMAT.countBits - 1;
 

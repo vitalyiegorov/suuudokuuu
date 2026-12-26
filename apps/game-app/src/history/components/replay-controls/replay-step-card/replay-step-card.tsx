@@ -1,12 +1,12 @@
 import { Trans } from '@lingui/react/macro';
 import { Text, View } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text';
-import { useTimerText } from '../../../../@generic/hooks/use-timer-text.hook';
-import { ReplayScrubber } from '../../replay-scrubber/replay-scrubber';
-import { ReplayControlsStyles as styles } from '../replay-controls.styles';
+import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { useTimerText } from '../../../../@generic/hooks/use-timer-text.hook.ts';
+import { ReplayScrubber } from '../../replay-scrubber/replay-scrubber.tsx';
+import { ReplayControlsStyles as styles } from '../replay-controls.styles.ts';
 
-import type { ChallengeAwayRangeInterface } from '../../../../challenge/interfaces/challenge-away-range.interface';
+import type { ChallengeAwayRangeInterface } from '../../../../challenge/interfaces/challenge-away-range.interface.ts';
 import type { ReactNode } from 'react';
 
 interface Props {

@@ -1,9 +1,9 @@
-import { hardestSudokuPuzzlesPageMetadata } from '../../../app/(en)/hardest-sudoku-puzzles/metadata';
-import { homePageMetadata } from '../../../app/(en)/metadata';
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { PageHeader } from '../../../seo/components/page-header/page-header';
+import { hardestSudokuPuzzlesPageMetadata } from '../../../app/(en)/hardest-sudoku-puzzles/metadata.ts';
+import { homePageMetadata } from '../../../app/(en)/metadata.ts';
+import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
+import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
 
-import type { PageMetadataInterface } from '../../../seo/interfaces/page-metadata.interface';
+import type { PageMetadataInterface } from '../../../seo/interfaces/page-metadata.interface.ts';
 
 interface Props {
     metadata: PageMetadataInterface;

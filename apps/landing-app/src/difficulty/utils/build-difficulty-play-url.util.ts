@@ -1,4 +1,4 @@
-import { SITE_PLAY_URL } from '../../seo/constants/site.constant';
+import { SITE_PLAY_URL } from '../../seo/constants/site.constant.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 

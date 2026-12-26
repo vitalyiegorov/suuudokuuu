@@ -1,15 +1,15 @@
 import Link from 'next/link';
 
-import { FamousPuzzleBoard } from '../../../../hardest/components/famous-puzzle-board/famous-puzzle-board';
-import { FamousPuzzlePageHeader } from '../../../../hardest/components/famous-puzzle-page-header/famous-puzzle-page-header';
-import { FamousPuzzleWalkthrough } from '../../../../hardest/components/famous-puzzle-walkthrough/famous-puzzle-walkthrough';
-import { SILVER_PLATE } from '../../../../hardest/constants/famous-puzzle.constant';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
-import { infinitySudokuPageMetadata } from '../../sudoku/infinity/metadata';
-import { kolkPageMetadata } from '../kolk/metadata';
-import { hardestSudokuPuzzlesPageMetadata } from '../metadata';
+import { FamousPuzzleBoard } from '../../../../hardest/components/famous-puzzle-board/famous-puzzle-board.tsx';
+import { FamousPuzzlePageHeader } from '../../../../hardest/components/famous-puzzle-page-header/famous-puzzle-page-header.tsx';
+import { FamousPuzzleWalkthrough } from '../../../../hardest/components/famous-puzzle-walkthrough/famous-puzzle-walkthrough.tsx';
+import { SILVER_PLATE } from '../../../../hardest/constants/famous-puzzle.constant.ts';
+import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
+import { infinitySudokuPageMetadata } from '../../sudoku/infinity/metadata.ts';
+import { kolkPageMetadata } from '../kolk/metadata.ts';
+import { hardestSudokuPuzzlesPageMetadata } from '../metadata.ts';
 
-import { silverPlatePageMetadata } from './metadata';
+import { silverPlatePageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

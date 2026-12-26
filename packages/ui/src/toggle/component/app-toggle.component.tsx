@@ -11,10 +11,10 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useUnistyles } from 'react-native-unistyles';
 
-import { APP_TOGGLE_SIZE } from '../constant/app-toggle-size.constant';
-import { ReduceMotionContext } from '../context/reduce-motion.context';
-import { AppToggleStyles as styles } from '../style/app-toggle.style';
-import { resolveUnistyleForAnimated } from '../util/resolve-unistyle-for-animated.util';
+import { APP_TOGGLE_SIZE } from '../constant/app-toggle-size.constant.ts';
+import { ReduceMotionContext } from '../context/reduce-motion.context.ts';
+import { AppToggleStyles as styles } from '../style/app-toggle.style.ts';
+import { resolveUnistyleForAnimated } from '../util/resolve-unistyle-for-animated.util.ts';
 
 const AppToggleOffKnobScale = 20 / APP_TOGGLE_SIZE.KNOB;
 const AppToggleKnobTravel = APP_TOGGLE_SIZE.TRACK_WIDTH - APP_TOGGLE_SIZE.KNOB - APP_TOGGLE_SIZE.KNOB_INSET * 2;

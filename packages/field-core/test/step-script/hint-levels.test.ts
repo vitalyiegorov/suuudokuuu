@@ -5,17 +5,17 @@ import { DifficultyEnum, getCellKey, getFieldCell } from '@suuudokuuu/generator'
 import { CandidateContext, SolutionTechniqueEnum, createTechniqueStrategies } from '@suuudokuuu/techniques';
 import * as Effect from 'effect/Effect';
 
-import { FieldEngine } from '../../src/field-engine/class/field-engine.class';
-import { HintLevelEnum } from '../../src/step-script/enum/hint-level.enum';
-import { HintRegionKindEnum } from '../../src/step-script/enum/hint-region-kind.enum';
-import { StepScriptStepKindEnum } from '../../src/step-script/enum/step-script-step-kind.enum';
-import { buildStepScriptState } from '../../src/step-script/util/build-step-script-state.util';
-import { findHintStepScript } from '../../src/step-script/util/find-hint-step-script.util';
-import { findStepScript } from '../../src/step-script/util/find-step-script.util';
-import { getHintRegion } from '../../src/step-script/util/get-hint-region.util';
-import { techniqueResultToStepScript } from '../../src/step-script/util/technique-result-to-step-script.util';
+import { FieldEngine } from '../../src/field-engine/class/field-engine.class.ts';
+import { HintLevelEnum } from '../../src/step-script/enum/hint-level.enum.ts';
+import { HintRegionKindEnum } from '../../src/step-script/enum/hint-region-kind.enum.ts';
+import { StepScriptStepKindEnum } from '../../src/step-script/enum/step-script-step-kind.enum.ts';
+import { buildStepScriptState } from '../../src/step-script/util/build-step-script-state.util.ts';
+import { findHintStepScript } from '../../src/step-script/util/find-hint-step-script.util.ts';
+import { findStepScript } from '../../src/step-script/util/find-step-script.util.ts';
+import { getHintRegion } from '../../src/step-script/util/get-hint-region.util.ts';
+import { techniqueResultToStepScript } from '../../src/step-script/util/technique-result-to-step-script.util.ts';
 
-import type { StepScriptInterface } from '../../src/step-script/interface/step-script.interface';
+import type { StepScriptInterface } from '../../src/step-script/interface/step-script.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const nakedPairBoard = '.34.7.91.672195348.9.34.567859761423426.5379.713924856961537284287419635345286179';

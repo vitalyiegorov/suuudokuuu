@@ -1,9 +1,9 @@
 import { use } from 'react';
 
-import { TechniqueGlyph } from '../../../challenge/components/technique-glyph/technique-glyph';
-import { getTechniqueTierColor } from '../../../challenge/utils/get-technique-tier-color.util';
-import { getTechniqueTier } from '../../../challenge/utils/get-technique-tier.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { TechniqueGlyph } from '../../../challenge/components/technique-glyph/technique-glyph.tsx';
+import { getTechniqueTierColor } from '../../../challenge/utils/get-technique-tier-color.util.ts';
+import { getTechniqueTier } from '../../../challenge/utils/get-technique-tier.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 

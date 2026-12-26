@@ -1,11 +1,11 @@
 import { Trans } from '@lingui/react/macro';
 import Link from 'next/link';
 
-import { whySuuudokuuuPageMetadata } from '../../../app/(en)/why-suuudokuuu/metadata';
-import { SITE_CHATGPT_PLUGIN_URL, SITE_GITHUB_URL, SITE_LICENSE, SITE_NAME } from '../../../seo/constants/site.constant';
-import { StoreBadgeCampaignEnum } from '../../enums/store-badge-campaign.enum';
-import { SiteFooterNav } from '../site-footer-nav/site-footer-nav';
-import { StoreBadges } from '../store-badges/store-badges';
+import { whySuuudokuuuPageMetadata } from '../../../app/(en)/why-suuudokuuu/metadata.ts';
+import { SITE_CHATGPT_PLUGIN_URL, SITE_GITHUB_URL, SITE_LICENSE, SITE_NAME } from '../../../seo/constants/site.constant.ts';
+import { StoreBadgeCampaignEnum } from '../../enums/store-badge-campaign.enum.ts';
+import { SiteFooterNav } from '../site-footer-nav/site-footer-nav.tsx';
+import { StoreBadges } from '../store-badges/store-badges.tsx';
 
 export const SiteFooter = () => (
     <footer className="site-footer">

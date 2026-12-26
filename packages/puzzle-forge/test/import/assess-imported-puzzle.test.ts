@@ -6,8 +6,8 @@ import { SE_RATING_CEILING } from '@suuudokuuu/rating';
 import { isCompleteValidGrid, parseGridString } from '@suuudokuuu/solver-core';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { ImportedPuzzleAssessmentKindEnum } from '../../src/import/enum/imported-puzzle-assessment-kind.enum';
-import { assessImportedPuzzle } from '../../src/import/util/assess-imported-puzzle.util';
+import { ImportedPuzzleAssessmentKindEnum } from '../../src/import/enum/imported-puzzle-assessment-kind.enum.ts';
+import { assessImportedPuzzle } from '../../src/import/util/assess-imported-puzzle.util.ts';
 
 const emptyRow = '.........';
 const easyPuzzle = '2.846.9.5.75.....2.9.32.4.896.1438.75......6.7....82..32..1.54......41....9532...';

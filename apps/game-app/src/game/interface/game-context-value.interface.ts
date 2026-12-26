@@ -1,4 +1,4 @@
-import type { GameSetupInterface } from './game-setup.interface';
+import type { GameSetupInterface } from './game-setup.interface.ts';
 import type { FieldEngine } from '@suuudokuuu/field-core';
 import type { CurrentRunType } from '@suuudokuuu/progress';
 import type { ImportedPuzzleAssessmentKindEnum, ImportedPuzzleAssessmentType } from '@suuudokuuu/puzzle-forge';

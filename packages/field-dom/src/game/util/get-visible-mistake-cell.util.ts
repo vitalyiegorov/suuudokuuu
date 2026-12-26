@@ -2,8 +2,8 @@ import { getCellKey } from '@suuudokuuu/field-core';
 
 import { isDefined } from '@rnw-community/shared';
 
-import type { FieldCellType } from '../../board/type/field-cell.type';
-import type { FieldMistakeRecordInterface } from '../interface/field-mistake-record.interface';
+import type { FieldCellType } from '../../board/type/field-cell.type.ts';
+import type { FieldMistakeRecordInterface } from '../interface/field-mistake-record.interface.ts';
 import type { FieldSnapshotInterface } from '@suuudokuuu/field-core';
 
 export const getVisibleMistakeCell = (

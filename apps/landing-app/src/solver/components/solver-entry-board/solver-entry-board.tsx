@@ -2,10 +2,10 @@ import { useEffect, useRef } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { ENTRY_FIRST_CELL_INDEX, ENTRY_GRID_INDEXES, ENTRY_GRID_SIZE } from '../../constants/puzzle-entry.constant';
-import { moveEntrySelection } from '../../utils/move-entry-selection.util';
-import { readEntryKey } from '../../utils/read-entry-key.util';
-import { SolverEntryCell } from '../solver-entry-cell/solver-entry-cell';
+import { ENTRY_FIRST_CELL_INDEX, ENTRY_GRID_INDEXES, ENTRY_GRID_SIZE } from '../../constants/puzzle-entry.constant.ts';
+import { moveEntrySelection } from '../../utils/move-entry-selection.util.ts';
+import { readEntryKey } from '../../utils/read-entry-key.util.ts';
+import { SolverEntryCell } from '../solver-entry-cell/solver-entry-cell.tsx';
 
 import type { KeyboardEvent } from 'react';
 

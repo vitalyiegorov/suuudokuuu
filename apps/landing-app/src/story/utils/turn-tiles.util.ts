@@ -1,6 +1,6 @@
 import { Quaternion, Vector3 } from 'three';
 
-import { TILE_SLOT, TILE_STRIDE } from '../constants/tile-layout.constant';
+import { TILE_SLOT, TILE_STRIDE } from '../constants/tile-layout.constant.ts';
 
 import type { Euler } from 'three';
 

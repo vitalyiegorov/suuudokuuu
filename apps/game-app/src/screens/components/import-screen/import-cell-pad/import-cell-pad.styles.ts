@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-import { ShortScreenHeightConstant } from '../../../../@generic/constants/short-screen-height.constant';
-import { ImportCompactPressHeightConstant } from '../constants/import-compact-press-height.constant';
-import { ImportRegularPressHeightConstant } from '../constants/import-regular-press-height.constant';
+import { ShortScreenHeightConstant } from '../../../../@generic/constants/short-screen-height.constant.ts';
+import { ImportCompactPressHeightConstant } from '../constants/import-compact-press-height.constant.ts';
+import { ImportRegularPressHeightConstant } from '../constants/import-regular-press-height.constant.ts';
 
 export const ImportCellPadStyles = StyleSheet.create((theme, rt) => ({
     label: { textAlign: 'center', color: theme.colors.surface.subtleText, fontSize: theme.typography.size.md, fontWeight: '700' },

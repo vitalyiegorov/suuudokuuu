@@ -2,10 +2,10 @@ import { View } from 'react-native';
 
 import { EdgeFade, ScreenChromeFrame } from '@rnw-community/react-native-screen-chrome';
 
-import { useBackdropRecompositeRef } from '../../hooks/use-backdrop-recomposite-ref.hook';
-import { ScreenChromeThemeProvider } from '../screen-chrome-theme-provider/screen-chrome-theme-provider';
+import { useBackdropRecompositeRef } from '../../hooks/use-backdrop-recomposite-ref.hook.ts';
+import { ScreenChromeThemeProvider } from '../screen-chrome-theme-provider/screen-chrome-theme-provider.tsx';
 
-import { ChromePageStyles as styles } from './chrome-page.styles';
+import { ChromePageStyles as styles } from './chrome-page.styles.ts';
 
 import type { EdgeFadePropsInterface } from '@rnw-community/react-native-screen-chrome';
 import type { ReactNode } from 'react';

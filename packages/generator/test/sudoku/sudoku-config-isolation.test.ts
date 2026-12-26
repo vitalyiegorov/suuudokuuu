@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from 'bun:test';
 
-import { Sudoku } from '../../src/sudoku/class/sudoku.class';
-import { defaultSudokuConfig } from '../../src/sudoku/constant/default-sudoku-config.constant';
-import { DifficultyEnum } from '../../src/sudoku/enum/difficulty.enum';
+import { Sudoku } from '../../src/sudoku/class/sudoku.class.ts';
+import { defaultSudokuConfig } from '../../src/sudoku/constant/default-sudoku-config.constant.ts';
+import { DifficultyEnum } from '../../src/sudoku/enum/difficulty.enum.ts';
 
 const originalDifficulty = defaultSudokuConfig.difficulty;
 const puzzle = '53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79';

@@ -4,8 +4,8 @@ import { useCompetingGestures, usePanGesture, useTapGesture } from 'react-native
 import { useSharedValue, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { useReduceMotion } from '../../../../../@generic/hooks/use-reduce-motion.hook';
-import { DifficultyComplexitySliderProgressAnimationDurationMs } from '../../constant/difficulty-complexity-slider.constant';
+import { useReduceMotion } from '../../../../../@generic/hooks/use-reduce-motion.hook.ts';
+import { DifficultyComplexitySliderProgressAnimationDurationMs } from '../../constant/difficulty-complexity-slider.constant.ts';
 
 import type { LayoutChangeEvent } from 'react-native';
 

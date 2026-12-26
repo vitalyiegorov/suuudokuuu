@@ -1,6 +1,6 @@
-import type { ForcingContradictionType } from '../../@generic/type/forcing-contradiction.type';
-import type { HypothesisPlacementsInterface } from './hypothesis-placements.interface';
-import type { IndexedCandidateInterface } from './indexed-candidate.interface';
+import type { ForcingContradictionType } from '../../@generic/type/forcing-contradiction.type.ts';
+import type { HypothesisPlacementsInterface } from './hypothesis-placements.interface.ts';
+import type { IndexedCandidateInterface } from './indexed-candidate.interface.ts';
 
 export interface HypothesisPropagationInterface extends HypothesisPlacementsInterface {
     readonly hasContradiction: boolean;

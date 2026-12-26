@@ -3,12 +3,12 @@ import { CandidateContext, createTechniqueStrategies, findPlacementChain } from 
 
 import { isDefined } from '@rnw-community/shared';
 
-import { findRevealStepScript } from './find-reveal-step-script.util';
-import { techniqueResultToStepScript } from './technique-result-to-step-script.util';
+import { findRevealStepScript } from './find-reveal-step-script.util.ts';
+import { techniqueResultToStepScript } from './technique-result-to-step-script.util.ts';
 
-import type { FieldCandidatesType } from '../../@generic/type/field-candidates.type';
-import type { StepScriptCandidateInterface } from '../interface/step-script-candidate.interface';
-import type { StepScriptInterface } from '../interface/step-script.interface';
+import type { FieldCandidatesType } from '../../@generic/type/field-candidates.type.ts';
+import type { StepScriptCandidateInterface } from '../interface/step-script-candidate.interface.ts';
+import type { StepScriptInterface } from '../interface/step-script.interface.ts';
 import type { Sudoku } from '@suuudokuuu/generator';
 
 const hintEliminationStreakLimit = 6;

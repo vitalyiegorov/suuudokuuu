@@ -10,10 +10,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 import { emptyFn } from '@rnw-community/shared';
 
-import { GameBoard } from '../src/widget/components/game-board/game-board';
-import { GameKeypad } from '../src/widget/components/game-keypad/game-keypad';
-import { SolvedPanel } from '../src/widget/components/solved-panel/solved-panel';
-import { getHintLesson } from '../src/widget/utils/get-hint-lesson.util';
+import { GameBoard } from '../src/widget/components/game-board/game-board.tsx';
+import { GameKeypad } from '../src/widget/components/game-keypad/game-keypad.tsx';
+import { SolvedPanel } from '../src/widget/components/solved-panel/solved-panel.tsx';
+import { getHintLesson } from '../src/widget/utils/get-hint-lesson.util.ts';
 
 const puzzle = '.4..19.......4.....9758....3..1...4......62.3..42..95...3...5.4.......182.....37.';
 

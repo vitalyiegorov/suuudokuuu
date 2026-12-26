@@ -7,16 +7,16 @@ import LucideChevronRight from 'lucide-react-native/icons/chevron-right';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util';
-import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util';
-import { i18nIsRightToLeftLocale } from '../../../@generic/utils/i18n-is-right-to-left-locale.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { historyGetWinRate } from '../../utils/history-get-win-rate.util';
-import { HistoryDifficultyMeter } from '../history-difficulty-meter/history-difficulty-meter';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util.ts';
+import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util.ts';
+import { i18nIsRightToLeftLocale } from '../../../@generic/utils/i18n-is-right-to-left-locale.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { historyGetWinRate } from '../../utils/history-get-win-rate.util.ts';
+import { HistoryDifficultyMeter } from '../history-difficulty-meter/history-difficulty-meter.tsx';
 
-import { HistoryDifficultySelectors } from './history-difficulty.selectors';
-import { HistoryDifficultyStyles as styles } from './history-difficulty.styles';
+import { HistoryDifficultySelectors } from './history-difficulty.selectors.ts';
+import { HistoryDifficultyStyles as styles } from './history-difficulty.styles.ts';
 
 import type { DifficultyStatsType } from '@suuudokuuu/progress';
 

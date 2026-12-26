@@ -4,9 +4,9 @@ import { ChallengeResultFooterSelectors, ChallengeResultScreenSelectors, HomeScr
 import {
     ratedWinningSharedChallengeEncodedConstant,
     winningSharedChallengeEncodedConstant
-} from '../src/constants/shared-challenge-links.constant';
-import { completeWinningSharedChallenge } from '../src/utils/complete-winning-shared-challenge.util';
-import { launchHome } from '../src/utils/launch-home.util';
+} from '../src/constants/shared-challenge-links.constant.ts';
+import { completeWinningSharedChallenge } from '../src/utils/complete-winning-shared-challenge.util.ts';
+import { launchHome } from '../src/utils/launch-home.util.ts';
 
 test('wins a shared challenge and returns home from the result screen', async ({ page }) => {
     await launchHome(page);

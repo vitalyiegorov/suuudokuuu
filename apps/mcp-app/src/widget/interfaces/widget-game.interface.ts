@@ -1,5 +1,5 @@
-import type { WidgetProgressInterface } from './widget-progress.interface';
-import type { WidgetPuzzleInterface } from './widget-puzzle.interface';
+import type { WidgetProgressInterface } from './widget-progress.interface.ts';
+import type { WidgetPuzzleInterface } from './widget-puzzle.interface.ts';
 
 export interface WidgetGameInterface {
     readonly puzzle: WidgetPuzzleInterface;

@@ -1,4 +1,4 @@
-import { clampToRange } from './clamp-to-range.util';
+import { clampToRange } from './clamp-to-range.util.ts';
 
 import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 

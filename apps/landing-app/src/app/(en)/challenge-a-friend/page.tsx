@@ -1,18 +1,18 @@
 import Link from 'next/link';
 
-import { OpenInApp } from '../../../play/components/open-in-app/open-in-app';
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { PageHeader } from '../../../seo/components/page-header/page-header';
-import { SITE_NAME } from '../../../seo/constants/site.constant';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
-import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary';
-import { sudokuDifficultyRatingPageMetadata } from '../guides/sudoku-difficulty-rating/metadata';
-import { sudokuReplayPageMetadata } from '../learn-sudoku/replay/metadata';
-import { homePageMetadata } from '../metadata';
-import { trackYourProgressPageMetadata } from '../track-your-progress/metadata';
+import { OpenInApp } from '../../../play/components/open-in-app/open-in-app.tsx';
+import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
+import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
+import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
+import { SITE_NAME } from '../../../seo/constants/site.constant.ts';
+import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
+import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary.tsx';
+import { sudokuDifficultyRatingPageMetadata } from '../guides/sudoku-difficulty-rating/metadata.ts';
+import { sudokuReplayPageMetadata } from '../learn-sudoku/replay/metadata.ts';
+import { homePageMetadata } from '../metadata.ts';
+import { trackYourProgressPageMetadata } from '../track-your-progress/metadata.ts';
 
-import { challengeAFriendPageMetadata } from './metadata';
+import { challengeAFriendPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

@@ -4,21 +4,21 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { MicrosoftClarity } from '../../../analytics/components/microsoft-clarity/microsoft-clarity';
+import { MicrosoftClarity } from '../../../analytics/components/microsoft-clarity/microsoft-clarity.tsx';
 import {
     CLARITY_PROJECT_ID_ENVIRONMENT_VARIABLE,
     VERCEL_DEPLOYMENT_FLAG,
     VERCEL_ENVIRONMENT_NAME_VARIABLE,
     VERCEL_ENVIRONMENT_VARIABLE,
     VERCEL_PRODUCTION_ENVIRONMENT_NAME
-} from '../../../analytics/constants/analytics.constant';
-import { activateLocale } from '../../../i18n/utils/activate-locale.util';
-import { RIGHT_TO_LEFT_LOCALES } from '../../../seo/constants/site.constant';
-import { buildComfortScaleInitScript } from '../../utils/build-comfort-scale-init-script.util';
-import { SiteFooter } from '../site-footer/site-footer';
-import { SiteHeader } from '../site-header/site-header';
+} from '../../../analytics/constants/analytics.constant.ts';
+import { activateLocale } from '../../../i18n/utils/activate-locale.util.ts';
+import { RIGHT_TO_LEFT_LOCALES } from '../../../seo/constants/site.constant.ts';
+import { buildComfortScaleInitScript } from '../../utils/build-comfort-scale-init-script.util.ts';
+import { SiteFooter } from '../site-footer/site-footer.tsx';
+import { SiteHeader } from '../site-header/site-header.tsx';
 
-import type { LocaleType } from '../../../seo/types/locale.type';
+import type { LocaleType } from '../../../seo/types/locale.type.ts';
 import type { ReactNode } from 'react';
 
 interface Props {

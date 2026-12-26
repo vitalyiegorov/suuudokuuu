@@ -1,10 +1,10 @@
 import { useLingui } from '@lingui/react/macro';
 
-import { extractNodeText } from '../../utils/extract-node-text.util';
-import { BreadcrumbListSchema } from '../breadcrumb-list-schema/breadcrumb-list-schema';
-import { BreadcrumbsItem } from '../breadcrumbs-item/breadcrumbs-item';
+import { extractNodeText } from '../../utils/extract-node-text.util.ts';
+import { BreadcrumbListSchema } from '../breadcrumb-list-schema/breadcrumb-list-schema.tsx';
+import { BreadcrumbsItem } from '../breadcrumbs-item/breadcrumbs-item.tsx';
 
-import type { BreadcrumbInterface } from '../../interfaces/breadcrumb.interface';
+import type { BreadcrumbInterface } from '../../interfaces/breadcrumb.interface.ts';
 
 interface Props {
     readonly items: readonly BreadcrumbInterface[];

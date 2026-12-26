@@ -1,6 +1,6 @@
 import { TECHNIQUE_NAMES } from '@suuudokuuu/techniques';
 
-import type { PageMetadataInterface } from '../../seo/interfaces/page-metadata.interface';
+import type { PageMetadataInterface } from '../../seo/interfaces/page-metadata.interface.ts';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 export const buildTechniquePageNames = (technique: SolutionTechniqueEnum): Pick<PageMetadataInterface, 'headline' | 'title'> => ({

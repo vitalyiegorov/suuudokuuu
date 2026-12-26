@@ -2,9 +2,9 @@ import { describe, expect, it } from 'bun:test';
 
 import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 
-import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
+import { CandidateContext } from '../../src/@generic/class/candidate-context.class.ts';
 
-import type { CandidateMapType } from '../../src/@generic/type/candidate-map.type';
+import type { CandidateMapType } from '../../src/@generic/type/candidate-map.type.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const getCellKey = (cell: CellInterface): string => `${cell.y}:${cell.x}`;

@@ -1,8 +1,8 @@
 import { getCellKey } from '@suuudokuuu/field-core';
 
-import { gameGetCellCenter } from './game-get-cell-center.util';
+import { gameGetCellCenter } from './game-get-cell-center.util.ts';
 
-import type { WitnessBadgeInterface } from '../interface/witness-badge.interface';
+import type { WitnessBadgeInterface } from '../interface/witness-badge.interface.ts';
 import type { ChainCandidateInterface } from '@suuudokuuu/techniques';
 
 const witnessSpreadRatio = 0.22;

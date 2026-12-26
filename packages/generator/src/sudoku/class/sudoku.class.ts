@@ -3,21 +3,21 @@ import { GRID_BLANK_VALUE, GRID_SIZE } from '@suuudokuuu/solver-core';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { defaultSudokuConfig } from '../constant/default-sudoku-config.constant';
-import { emptyScoredCells } from '../constant/empty-scored-cells.constant';
-import { cloneField } from '../util/clone-field.util';
-import { fieldToGrid } from '../util/field-to-grid.util';
-import { getBlankCellCountByConfig } from '../util/get-blank-cell-count-by-config.util';
-import { getFieldCell } from '../util/get-field-cell.util';
-import { shuffle } from '../util/shuffle.util';
+import { defaultSudokuConfig } from '../constant/default-sudoku-config.constant.ts';
+import { emptyScoredCells } from '../constant/empty-scored-cells.constant.ts';
+import { cloneField } from '../util/clone-field.util.ts';
+import { fieldToGrid } from '../util/field-to-grid.util.ts';
+import { getBlankCellCountByConfig } from '../util/get-blank-cell-count-by-config.util.ts';
+import { getFieldCell } from '../util/get-field-cell.util.ts';
+import { shuffle } from '../util/shuffle.util.ts';
 
-import { SerializableSudoku } from './serializable-sudoku.class';
+import { SerializableSudoku } from './serializable-sudoku.class.ts';
 
-import type { DifficultyEnum } from '../enum/difficulty.enum';
-import type { CellInterface } from '../interface/cell.interface';
-import type { FieldInterface } from '../interface/field.interface';
-import type { ScoredCellsInterface } from '../interface/scored-cells.interface';
-import type { SudokuConfigInterface } from '../interface/sudoku-config.interface';
+import type { DifficultyEnum } from '../enum/difficulty.enum.ts';
+import type { CellInterface } from '../interface/cell.interface.ts';
+import type { FieldInterface } from '../interface/field.interface.ts';
+import type { ScoredCellsInterface } from '../interface/scored-cells.interface.ts';
+import type { SudokuConfigInterface } from '../interface/sudoku-config.interface.ts';
 
 const maxFieldAttempts = 10;
 const maxClueRemovalAttempts = 50;

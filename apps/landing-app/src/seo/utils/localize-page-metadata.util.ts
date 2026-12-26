@@ -1,7 +1,7 @@
-import { DEFAULT_LOCALE } from '../constants/site.constant';
+import { DEFAULT_LOCALE } from '../constants/site.constant.ts';
 
-import type { PageMetadataInterface } from '../interfaces/page-metadata.interface';
-import type { LocaleType } from '../types/locale.type';
+import type { PageMetadataInterface } from '../interfaces/page-metadata.interface.ts';
+import type { LocaleType } from '../types/locale.type.ts';
 
 export const localizePageMetadata = <PageMetadata extends Pick<PageMetadataInterface, 'translations'>>(
     pageMetadata: PageMetadata,

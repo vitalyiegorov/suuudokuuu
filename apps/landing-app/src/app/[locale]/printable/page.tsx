@@ -1,8 +1,8 @@
-import { printableSudokuPageMetadata } from '../../(en)/printable/metadata';
-import { PrintableSudokuPage } from '../../../printable/components/printable-sudoku-page/printable-sudoku-page';
-import { buildLocaleStaticParams } from '../../../seo/utils/build-locale-static-params.util';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
-import { resolveLocaleSegment } from '../../../seo/utils/resolve-locale-segment.util';
+import { printableSudokuPageMetadata } from '../../(en)/printable/metadata.ts';
+import { PrintableSudokuPage } from '../../../printable/components/printable-sudoku-page/printable-sudoku-page.tsx';
+import { buildLocaleStaticParams } from '../../../seo/utils/build-locale-static-params.util.ts';
+import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
+import { resolveLocaleSegment } from '../../../seo/utils/resolve-locale-segment.util.ts';
 
 import type { Metadata } from 'next';
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { getFieldStepDotState } from '../../src/step-player/util/get-field-step-dot-state.util';
+import { getFieldStepDotState } from '../../src/step-player/util/get-field-step-dot-state.util.ts';
 
 describe('getFieldStepDotState', () => {
     it('marks the current dot as active', () => {

@@ -1,5 +1,5 @@
-import { TECHNIQUE_PAGE_PATHS } from '../../constants/technique-page-path.constant';
-import { TechniqueLink } from '../technique-link/technique-link';
+import { TECHNIQUE_PAGE_PATHS } from '../../constants/technique-page-path.constant.ts';
+import { TechniqueLink } from '../technique-link/technique-link.tsx';
 
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import type { ReactNode } from 'react';

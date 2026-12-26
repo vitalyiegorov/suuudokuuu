@@ -1,21 +1,21 @@
 import { Euler, MathUtils } from 'three';
 
-import { BOARD_CELLS, BOARD_SIZE, OPENING_LAYER, TILE_STRIDE, TILE_SLOT } from '../constants/tile-layout.constant';
+import { BOARD_CELLS, BOARD_SIZE, OPENING_LAYER, TILE_STRIDE, TILE_SLOT } from '../constants/tile-layout.constant.ts';
 
-import { addColors } from './add-colors.util';
-import { getBoardPoint } from './get-board-point.util';
-import { lightTile } from './light-tile.util';
-import { markTile } from './mark-tile.util';
-import { parkTiles } from './park-tiles.util';
-import { pitchTile } from './pitch-tile.util';
-import { placeTile } from './place-tile.util';
-import { scaleColor } from './scale-color.util';
-import { bell, smoothBetween } from './story-math.util';
-import { turnTiles } from './turn-tiles.util';
+import { addColors } from './add-colors.util.ts';
+import { getBoardPoint } from './get-board-point.util.ts';
+import { lightTile } from './light-tile.util.ts';
+import { markTile } from './mark-tile.util.ts';
+import { parkTiles } from './park-tiles.util.ts';
+import { pitchTile } from './pitch-tile.util.ts';
+import { placeTile } from './place-tile.util.ts';
+import { scaleColor } from './scale-color.util.ts';
+import { bell, smoothBetween } from './story-math.util.ts';
+import { turnTiles } from './turn-tiles.util.ts';
 
-import type { StoryColorInterface } from '../interfaces/story-color.interface';
-import type { StoryDataInterface } from '../interfaces/story-data.interface';
-import type { StoryMomentInterface } from '../interfaces/story-moment.interface';
+import type { StoryColorInterface } from '../interfaces/story-color.interface.ts';
+import type { StoryDataInterface } from '../interfaces/story-data.interface.ts';
+import type { StoryMomentInterface } from '../interfaces/story-moment.interface.ts';
 
 const BLANK = { red: 0.012, green: 0.032, blue: 0.095 } as const;
 const GIVEN = { red: 0.035, green: 0.075, blue: 0.22 } as const;

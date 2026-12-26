@@ -2,10 +2,10 @@ import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { ChallengeRivalChipStyles as styles } from './challenge-rival-chip.styles';
+import { ChallengeRivalChipStyles as styles } from './challenge-rival-chip.styles.ts';
 
 const RivalInitial = 'R';
 

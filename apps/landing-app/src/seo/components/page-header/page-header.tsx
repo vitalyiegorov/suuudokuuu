@@ -1,11 +1,11 @@
-import { getActiveLocale } from '../../../i18n/utils/get-active-locale.util';
-import { localizePageMetadata } from '../../utils/localize-page-metadata.util';
-import { resolvePageHeadline } from '../../utils/resolve-page-headline.util';
-import { Breadcrumbs } from '../breadcrumbs/breadcrumbs';
-import { UpdatedDate } from '../updated-date/updated-date';
+import { getActiveLocale } from '../../../i18n/utils/get-active-locale.util.ts';
+import { localizePageMetadata } from '../../utils/localize-page-metadata.util.ts';
+import { resolvePageHeadline } from '../../utils/resolve-page-headline.util.ts';
+import { Breadcrumbs } from '../breadcrumbs/breadcrumbs.tsx';
+import { UpdatedDate } from '../updated-date/updated-date.tsx';
 
-import type { BreadcrumbInterface } from '../../interfaces/breadcrumb.interface';
-import type { PageMetadataInterface } from '../../interfaces/page-metadata.interface';
+import type { BreadcrumbInterface } from '../../interfaces/breadcrumb.interface.ts';
+import type { PageMetadataInterface } from '../../interfaces/page-metadata.interface.ts';
 
 interface Props {
     readonly metadata: PageMetadataInterface;

@@ -1,4 +1,4 @@
-import { TILE_SLOT } from '../constants/tile-layout.constant';
+import { TILE_SLOT } from '../constants/tile-layout.constant.ts';
 
 interface TileMarkInterface {
     readonly digit: number;

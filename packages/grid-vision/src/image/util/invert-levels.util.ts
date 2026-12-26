@@ -1,4 +1,4 @@
-import { GRID_VISION } from '../../@generic/constant/grid-vision.constant';
+import { GRID_VISION } from '../../@generic/constant/grid-vision.constant.ts';
 
 const { MAXIMUM_GRAY } = GRID_VISION;
 

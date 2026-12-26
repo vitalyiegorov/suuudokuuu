@@ -7,7 +7,7 @@ import {
 
 import { isDefined } from '@rnw-community/shared';
 
-import { fetchPageHtml } from '../../src/utils/fetch-page-html.util';
+import { fetchPageHtml } from '../../src/utils/fetch-page-html.util.ts';
 
 import type { Page } from '@playwright/test';
 

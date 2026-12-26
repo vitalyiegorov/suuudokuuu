@@ -2,8 +2,8 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { use } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 
-import { ThemeContext } from '../../../../../theme/context/theme.context';
-import { BetaStatusStyles as styles } from '../beta-status/beta-status.styles';
+import { ThemeContext } from '../../../../../theme/context/theme.context.tsx';
+import { BetaStatusStyles as styles } from '../beta-status/beta-status.styles.ts';
 
 export const BetaLoadingStatus = () => {
     const { t } = useLingui();

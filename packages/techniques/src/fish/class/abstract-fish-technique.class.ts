@@ -1,20 +1,20 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { AbstractSizedTechnique } from '../../@generic/class/abstract-sized-technique.class';
-import { forEachCombination } from '../../@generic/util/for-each-combination.util';
-import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util';
-import { getSearchScope } from '../../@generic/util/get-search-scope.util';
-import { isSameCell } from '../../@generic/util/is-same-cell.util';
+import { AbstractSizedTechnique } from '../../@generic/class/abstract-sized-technique.class.ts';
+import { forEachCombination } from '../../@generic/util/for-each-combination.util.ts';
+import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util.ts';
+import { getSearchScope } from '../../@generic/util/get-search-scope.util.ts';
+import { isSameCell } from '../../@generic/util/is-same-cell.util.ts';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { UnitValueIndex } from '../../@generic/class/unit-value-index.class';
-import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface';
-import type { SizedTechniqueDescriptorInterface } from '../../@generic/interface/sized-technique-descriptor.interface';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { TechniqueSearchTargetInterface } from '../../@generic/interface/technique-search-target.interface';
-import type { UnitValueEntryInterface } from '../../@generic/interface/unit-value-entry.interface';
-import type { LineType } from '../../@generic/type/line.type';
-import type { FishBaseInterface } from '../interface/fish-base.interface';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { UnitValueIndex } from '../../@generic/class/unit-value-index.class.ts';
+import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface.ts';
+import type { SizedTechniqueDescriptorInterface } from '../../@generic/interface/sized-technique-descriptor.interface.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { TechniqueSearchTargetInterface } from '../../@generic/interface/technique-search-target.interface.ts';
+import type { UnitValueEntryInterface } from '../../@generic/interface/unit-value-entry.interface.ts';
+import type { LineType } from '../../@generic/type/line.type.ts';
+import type { FishBaseInterface } from '../interface/fish-base.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const noLineIndex = -1;

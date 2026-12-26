@@ -1,7 +1,7 @@
 import { useFieldSnapshot } from '@suuudokuuu/field-core/react';
 import { use } from 'react';
 
-import { GameContext } from '../context/game.context';
+import { GameContext } from '../context/game.context.tsx';
 
 import type { FieldSnapshotInterface } from '@suuudokuuu/field-core';
 

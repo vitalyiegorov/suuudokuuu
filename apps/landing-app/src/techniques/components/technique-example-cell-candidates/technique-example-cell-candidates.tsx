@@ -1,4 +1,4 @@
-import type { TechniqueExampleCellInterface } from '../../interfaces/technique-example-cell.interface';
+import type { TechniqueExampleCellInterface } from '../../interfaces/technique-example-cell.interface.ts';
 
 const CANDIDATE_VALUES = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 

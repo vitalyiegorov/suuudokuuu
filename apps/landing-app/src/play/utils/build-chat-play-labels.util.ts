@@ -1,6 +1,6 @@
 import { msg } from '@lingui/core/macro';
 
-import type { ChatPlayLabelsInterface } from '../interfaces/chat-play-labels.interface';
+import type { ChatPlayLabelsInterface } from '../interfaces/chat-play-labels.interface.ts';
 import type { I18n } from '@lingui/core';
 
 export const buildChatPlayLabels = (i18n: I18n): ChatPlayLabelsInterface => ({

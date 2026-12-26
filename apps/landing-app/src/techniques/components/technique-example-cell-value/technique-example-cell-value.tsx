@@ -1,4 +1,4 @@
-import type { TechniqueExampleCellInterface } from '../../interfaces/technique-example-cell.interface';
+import type { TechniqueExampleCellInterface } from '../../interfaces/technique-example-cell.interface.ts';
 
 interface Props {
     cell: TechniqueExampleCellInterface;

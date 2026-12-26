@@ -1,8 +1,8 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { buildTechniquePageNames } from '../../../../techniques/utils/build-technique-page-names.util';
+import { buildTechniquePageNames } from '../../../../techniques/utils/build-technique-page-names.util.ts';
 
-import type { PageMetadataInterface } from '../../../../seo/interfaces/page-metadata.interface';
+import type { PageMetadataInterface } from '../../../../seo/interfaces/page-metadata.interface.ts';
 
 export const finnedSwordfishPageMetadata: PageMetadataInterface = {
     path: '/techniques/finned-swordfish',

@@ -5,7 +5,7 @@ import { FieldEngine, findHintStepScript } from '@suuudokuuu/field-core';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import * as Effect from 'effect/Effect';
 
-import { OpenAiWidgetState } from '../src/widget/classes/openai-widget-state';
+import { OpenAiWidgetState } from '../src/widget/classes/openai-widget-state.ts';
 
 const puzzle = '....7.94..7..9...53....5.7..874..1..463.8.........7.8.8..7.....7......28.5.268...';
 const savedProgress = {

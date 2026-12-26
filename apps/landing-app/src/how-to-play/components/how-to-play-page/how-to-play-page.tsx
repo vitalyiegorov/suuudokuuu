@@ -1,25 +1,25 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import Link from 'next/link';
 
-import { glossaryPageMetadata } from '../../../app/(en)/glossary/metadata';
-import { howToPlayPageMetadata } from '../../../app/(en)/how-to-play/metadata';
-import { homePageMetadata } from '../../../app/(en)/metadata';
-import { printableNewbieSudokuPageMetadata } from '../../../app/(en)/printable/newbie/metadata';
-import { infinitySudokuPageMetadata } from '../../../app/(en)/sudoku/infinity/metadata';
-import { sudokuDifficultiesPageMetadata } from '../../../app/(en)/sudoku/metadata';
-import { hiddenSinglePageMetadata } from '../../../app/(en)/techniques/hidden-single/metadata';
-import { techniquesPageMetadata } from '../../../app/(en)/techniques/metadata';
-import { nakedSinglePageMetadata } from '../../../app/(en)/techniques/naked-single/metadata';
-import { activateLocale } from '../../../i18n/utils/activate-locale.util';
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { HowTo } from '../../../seo/components/how-to/how-to';
-import { PageHeader } from '../../../seo/components/page-header/page-header';
-import { SITE_PLAY_URL } from '../../../seo/constants/site.constant';
-import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
-import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary';
-import { HowToPlayFaq } from '../how-to-play-faq/how-to-play-faq';
+import { glossaryPageMetadata } from '../../../app/(en)/glossary/metadata.ts';
+import { howToPlayPageMetadata } from '../../../app/(en)/how-to-play/metadata.ts';
+import { homePageMetadata } from '../../../app/(en)/metadata.ts';
+import { printableNewbieSudokuPageMetadata } from '../../../app/(en)/printable/newbie/metadata.ts';
+import { infinitySudokuPageMetadata } from '../../../app/(en)/sudoku/infinity/metadata.ts';
+import { sudokuDifficultiesPageMetadata } from '../../../app/(en)/sudoku/metadata.ts';
+import { hiddenSinglePageMetadata } from '../../../app/(en)/techniques/hidden-single/metadata.ts';
+import { techniquesPageMetadata } from '../../../app/(en)/techniques/metadata.ts';
+import { nakedSinglePageMetadata } from '../../../app/(en)/techniques/naked-single/metadata.ts';
+import { activateLocale } from '../../../i18n/utils/activate-locale.util.ts';
+import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
+import { HowTo } from '../../../seo/components/how-to/how-to.tsx';
+import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
+import { SITE_PLAY_URL } from '../../../seo/constants/site.constant.ts';
+import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util.ts';
+import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary.tsx';
+import { HowToPlayFaq } from '../how-to-play-faq/how-to-play-faq.tsx';
 
-import type { LocaleType } from '../../../seo/types/locale.type';
+import type { LocaleType } from '../../../seo/types/locale.type.ts';
 
 interface Props {
     locale: LocaleType;

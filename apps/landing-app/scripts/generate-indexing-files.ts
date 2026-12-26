@@ -3,13 +3,13 @@ import { join } from 'node:path';
 
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
-import { INDEXNOW_KEY_ENVIRONMENT_VARIABLE, LLMS_FILE_NAME } from '../src/indexing/constants/indexnow.constant';
-import { buildIndexNowKeyFileName } from '../src/indexing/utils/build-indexnow-key-file-name.util';
-import { buildLlmsTxt } from '../src/indexing/utils/build-llms-txt.util';
-import { resolveIndexNowKey } from '../src/indexing/utils/resolve-indexnow-key.util';
+import { INDEXNOW_KEY_ENVIRONMENT_VARIABLE, LLMS_FILE_NAME } from '../src/indexing/constants/indexnow.constant.ts';
+import { buildIndexNowKeyFileName } from '../src/indexing/utils/build-indexnow-key-file-name.util.ts';
+import { buildLlmsTxt } from '../src/indexing/utils/build-llms-txt.util.ts';
+import { resolveIndexNowKey } from '../src/indexing/utils/resolve-indexnow-key.util.ts';
 
-import { createPublicDirectory } from './utils/create-public-directory.util';
-import { writePublicArtifact } from './utils/write-public-artifact.util';
+import { createPublicDirectory } from './utils/create-public-directory.util.ts';
+import { writePublicArtifact } from './utils/write-public-artifact.util.ts';
 
 const PUBLIC_DIRECTORY = createPublicDirectory();
 

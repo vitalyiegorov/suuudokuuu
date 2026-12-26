@@ -2,14 +2,14 @@ import { describe, expect, it } from 'bun:test';
 
 import { getFieldCell } from '@suuudokuuu/generator';
 
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
 
-import { BLANK_FIELD } from './constant/blank-field.constant';
-import { createCandidateContextFromMap } from './util/create-candidate-context-from-map.util';
-import { expectTechniqueResults } from './util/expect-technique-results.util';
+import { BLANK_FIELD } from './constant/blank-field.constant.ts';
+import { createCandidateContextFromMap } from './util/create-candidate-context-from-map.util.ts';
+import { expectTechniqueResults } from './util/expect-technique-results.util.ts';
 
-import type { TechniqueResultInterface } from '../../src/@generic/interface/technique-result.interface';
-import type { TechniqueResultExpectationInterface } from './interface/technique-result-expectation.interface';
+import type { TechniqueResultInterface } from '../../src/@generic/interface/technique-result.interface.ts';
+import type { TechniqueResultExpectationInterface } from './interface/technique-result-expectation.interface.ts';
 
 const context = createCandidateContextFromMap([1, 3, [4, 7]], [2, 3, [4, 5]], [2, 4, [4, 6]]);
 const cell = getFieldCell(BLANK_FIELD, { x: 3, y: 2 });

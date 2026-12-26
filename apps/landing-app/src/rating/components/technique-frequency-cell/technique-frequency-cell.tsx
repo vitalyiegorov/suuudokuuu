@@ -1,6 +1,6 @@
-import { getTechniqueUsage } from '../../utils/get-tier-technique-reports.util';
+import { getTechniqueUsage } from '../../utils/get-tier-technique-reports.util.ts';
 
-import type { TierTechniqueReportInterface } from '../../interfaces/tier-technique-report.interface';
+import type { TierTechniqueReportInterface } from '../../interfaces/tier-technique-report.interface.ts';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 interface Props {

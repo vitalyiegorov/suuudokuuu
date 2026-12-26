@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { AppIconButtonSize } from '../app-icon-button/constant/app-icon-button-size.constant';
+import { AppIconButtonSize } from '../app-icon-button/constant/app-icon-button-size.constant.ts';
 
 export const ScreenActionBarStyles = StyleSheet.create({
     container: {

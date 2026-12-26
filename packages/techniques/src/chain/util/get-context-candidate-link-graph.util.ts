@@ -1,11 +1,11 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { CandidateContext } from '../../@generic/class/candidate-context.class';
-import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util';
-import { getPairs } from '../../@generic/util/get-pairs.util';
+import { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util.ts';
+import { getPairs } from '../../@generic/util/get-pairs.util.ts';
 
-import type { CandidateLinkGraphInterface } from '../interface/candidate-link-graph.interface';
-import type { CandidateNodeInterface } from '../interface/candidate-node.interface';
+import type { CandidateLinkGraphInterface } from '../interface/candidate-link-graph.interface.ts';
+import type { CandidateNodeInterface } from '../interface/candidate-node.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 interface CandidateLinkGraphBuilderInterface {

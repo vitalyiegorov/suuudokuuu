@@ -4,9 +4,9 @@ import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator
 
 import { isDefined } from '@rnw-community/shared';
 
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { TechniqueManager } from '../../src/technique-manager/class/technique-manager.class';
-import { interactiveTechniqueOrder } from '../../src/technique-manager/constant/interactive-technique-order.constant';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { TechniqueManager } from '../../src/technique-manager/class/technique-manager.class.ts';
+import { interactiveTechniqueOrder } from '../../src/technique-manager/constant/interactive-technique-order.constant.ts';
 
 const composedMoveFixtures = [
     {

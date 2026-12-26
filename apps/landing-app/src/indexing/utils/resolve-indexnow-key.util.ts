@@ -1,6 +1,6 @@
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { INDEXNOW_KEY_ENVIRONMENT_VARIABLE, INDEXNOW_KEY_PATTERN } from '../constants/indexnow.constant';
+import { INDEXNOW_KEY_ENVIRONMENT_VARIABLE, INDEXNOW_KEY_PATTERN } from '../constants/indexnow.constant.ts';
 
 export const resolveIndexNowKey = (): string => {
     const rawKey = process.env[INDEXNOW_KEY_ENVIRONMENT_VARIABLE];

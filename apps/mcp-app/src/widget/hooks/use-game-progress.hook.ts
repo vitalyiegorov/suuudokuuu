@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { OpenAiWidgetState } from '../classes/openai-widget-state';
+import { OpenAiWidgetState } from '../classes/openai-widget-state.ts';
 
-import { useElapsedSeconds } from './use-elapsed-seconds.hook';
+import { useElapsedSeconds } from './use-elapsed-seconds.hook.ts';
 
-import type { WidgetGameInterface } from '../interfaces/widget-game.interface';
+import type { WidgetGameInterface } from '../interfaces/widget-game.interface.ts';
 import type { FieldSnapshotInterface } from '@suuudokuuu/field-core';
 
 const ELAPSED_SAVE_INTERVAL_SECONDS = 15;

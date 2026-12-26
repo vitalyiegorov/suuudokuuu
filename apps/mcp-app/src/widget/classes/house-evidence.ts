@@ -2,10 +2,10 @@ import { HintRegionKindEnum, getCellKey } from '@suuudokuuu/field-core';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { houseKinds } from '../constants/house-kinds.constant';
-import { joinNumbers } from '../utils/join-numbers.util';
-import { unitName } from '../utils/unit-name.util';
-import { unitNumber } from '../utils/unit-number.util';
+import { houseKinds } from '../constants/house-kinds.constant.ts';
+import { joinNumbers } from '../utils/join-numbers.util.ts';
+import { unitName } from '../utils/unit-name.util.ts';
+import { unitNumber } from '../utils/unit-number.util.ts';
 
 import type { HintRegionInterface } from '@suuudokuuu/field-core';
 import type { CellInterface } from '@suuudokuuu/generator';

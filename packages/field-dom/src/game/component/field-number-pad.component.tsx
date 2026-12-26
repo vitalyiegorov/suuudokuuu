@@ -2,9 +2,9 @@
 
 import { useFieldSnapshot } from '@suuudokuuu/field-core/react';
 
-import { buildFieldPadValues } from '../util/build-field-pad-values.util';
+import { buildFieldPadValues } from '../util/build-field-pad-values.util.ts';
 
-import type { FieldNumberPadLabelsInterface } from '../interface/field-number-pad-labels.interface';
+import type { FieldNumberPadLabelsInterface } from '../interface/field-number-pad-labels.interface.ts';
 import type { FieldEngine } from '@suuudokuuu/field-core';
 
 interface Props {

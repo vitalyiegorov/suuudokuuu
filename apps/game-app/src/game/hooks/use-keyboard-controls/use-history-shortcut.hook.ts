@@ -3,8 +3,8 @@ import { useEffect } from 'react';
 
 import { emptyFn } from '@rnw-community/shared';
 
-import { useCurrentRunValue } from '../../query/use-current-run.query';
-import { gameGetHistoryControls } from '../../utils/game-get-history-controls.util';
+import { useCurrentRunValue } from '../../query/use-current-run.query.ts';
+import { gameGetHistoryControls } from '../../utils/game-get-history-controls.util.ts';
 
 import type { FieldEngine } from '@suuudokuuu/field-core';
 

@@ -3,16 +3,16 @@ import { TECHNIQUE_NAMES, ForcingOutcomeKindEnum, SolutionTechniqueEnum } from '
 
 import { isDefined } from '@rnw-community/shared';
 
-import { HouseEvidence } from '../classes/house-evidence';
-import { PlacementLesson } from '../classes/placement-lesson';
-import { emptyStepState } from '../constants/empty-step-state.constant';
+import { HouseEvidence } from '../classes/house-evidence.ts';
+import { PlacementLesson } from '../classes/placement-lesson.ts';
+import { emptyStepState } from '../constants/empty-step-state.constant.ts';
 
-import { cellName } from './cell-name.util';
-import { joinNumbers } from './join-numbers.util';
-import { unitName } from './unit-name.util';
-import { unitNumber } from './unit-number.util';
+import { cellName } from './cell-name.util.ts';
+import { joinNumbers } from './join-numbers.util.ts';
+import { unitName } from './unit-name.util.ts';
+import { unitNumber } from './unit-number.util.ts';
 
-import type { HintPageInterface } from '../interfaces/hint-page.interface';
+import type { HintPageInterface } from '../interfaces/hint-page.interface.ts';
 import type {
     FieldSnapshotInterface,
     StepScriptCandidateInterface,

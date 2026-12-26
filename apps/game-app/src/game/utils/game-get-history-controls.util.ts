@@ -1,7 +1,7 @@
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
-import { gameGetFieldStatePayload } from './game-get-field-state-payload.util';
-import { runCurrentRunCommand } from './run-current-run-command.util';
+import { gameGetFieldStatePayload } from './game-get-field-state-payload.util.ts';
+import { runCurrentRunCommand } from './run-current-run-command.util.ts';
 
 import type { FieldEngine } from '@suuudokuuu/field-core';
 

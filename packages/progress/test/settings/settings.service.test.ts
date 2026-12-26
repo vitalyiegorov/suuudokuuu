@@ -5,11 +5,11 @@ import * as Effect from 'effect/Effect';
 import { identity } from 'effect/Function';
 import * as Statement from 'effect/sql/Statement';
 
-import { ReactivityKeyEnum } from '../../src/@generic/enum/reactivity-key.enum';
-import { SettingsService } from '../../src/settings/service/settings.service';
-import { initialSettings } from '../@generic/constant/initial-settings.constant';
-import { ProgressTestLayer } from '../@generic/layer/progress-test.layer';
-import { trackInvalidations } from '../@generic/util/track-invalidations.util';
+import { ReactivityKeyEnum } from '../../src/@generic/enum/reactivity-key.enum.ts';
+import { SettingsService } from '../../src/settings/service/settings.service.ts';
+import { initialSettings } from '../@generic/constant/initial-settings.constant.ts';
+import { ProgressTestLayer } from '../@generic/layer/progress-test.layer.ts';
+import { trackInvalidations } from '../@generic/util/track-invalidations.util.ts';
 
 const settings = { ...initialSettings, theme: 'custom-abc' as const, language: 'uk' as const };
 

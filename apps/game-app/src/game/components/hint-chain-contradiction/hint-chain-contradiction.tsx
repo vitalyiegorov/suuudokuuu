@@ -2,10 +2,10 @@ import { useLingui } from '@lingui/react/macro';
 import { ForcingOutcomeKindEnum } from '@suuudokuuu/techniques';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { gameGetCellName } from '../../utils/game-get-cell-name.util';
-import { HintChainBlocksStyles as styles } from '../hint-chain-blocks/hint-chain-blocks.styles';
-import { HintStepNarrationSelectors } from '../hint-step-narration/hint-step-narration.selectors';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { gameGetCellName } from '../../utils/game-get-cell-name.util.ts';
+import { HintChainBlocksStyles as styles } from '../hint-chain-blocks/hint-chain-blocks.styles.ts';
+import { HintStepNarrationSelectors } from '../hint-step-narration/hint-step-narration.selectors.ts';
 
 import type { ForcingContradictionType } from '@suuudokuuu/techniques';
 

@@ -2,11 +2,11 @@ import Link from 'next/link';
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { ChatPlayButtons } from '../../../play/components/chat-play-buttons/chat-play-buttons';
-import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board';
-import { SolverStepList } from '../solver-step-list/solver-step-list';
+import { ChatPlayButtons } from '../../../play/components/chat-play-buttons/chat-play-buttons.tsx';
+import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board.tsx';
+import { SolverStepList } from '../solver-step-list/solver-step-list.tsx';
 
-import type { SolverSolutionInterface } from '../../interfaces/solver-solution.interface';
+import type { SolverSolutionInterface } from '../../interfaces/solver-solution.interface.ts';
 
 const FIRST_STEP_INDEX = 0;
 

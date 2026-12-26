@@ -1,11 +1,11 @@
-import { getIndexedCell } from '../util/get-indexed-cell.util';
-import { getMaskPositions } from '../util/get-mask-positions.util';
-import { getValueBit } from '../util/get-value-bit.util';
+import { getIndexedCell } from '../util/get-indexed-cell.util.ts';
+import { getMaskPositions } from '../util/get-mask-positions.util.ts';
+import { getValueBit } from '../util/get-value-bit.util.ts';
 
-import type { CandidateUnitInterface } from '../interface/candidate-unit.interface';
-import type { UnitValueEntryInterface } from '../interface/unit-value-entry.interface';
-import type { BoardGeometry } from './board-geometry.class';
-import type { CandidateContext } from './candidate-context.class';
+import type { CandidateUnitInterface } from '../interface/candidate-unit.interface.ts';
+import type { UnitValueEntryInterface } from '../interface/unit-value-entry.interface.ts';
+import type { BoardGeometry } from './board-geometry.class.ts';
+import type { CandidateContext } from './candidate-context.class.ts';
 
 export class UnitValueIndex {
     readonly units: readonly CandidateUnitInterface[];

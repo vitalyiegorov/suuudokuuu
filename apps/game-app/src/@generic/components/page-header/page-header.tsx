@@ -6,8 +6,8 @@ import { use } from 'react';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { useHtmlThemeColor } from '../../hooks/use-html-theme-color.hook';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { useHtmlThemeColor } from '../../hooks/use-html-theme-color.hook.ts';
 
 interface Props {
     readonly title?: string;

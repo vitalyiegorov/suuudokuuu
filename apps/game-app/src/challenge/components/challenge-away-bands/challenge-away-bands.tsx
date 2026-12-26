@@ -3,12 +3,12 @@ import { View } from 'react-native';
 
 import { isEmptyArray } from '@rnw-community/shared';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { ChallengeAwayBandsSelectors } from './challenge-away-bands.selectors';
-import { ChallengeAwayBandsStyles as styles } from './challenge-away-bands.styles';
+import { ChallengeAwayBandsSelectors } from './challenge-away-bands.selectors.ts';
+import { ChallengeAwayBandsStyles as styles } from './challenge-away-bands.styles.ts';
 
-import type { ChallengeAwayRangeInterface } from '../../interfaces/challenge-away-range.interface';
+import type { ChallengeAwayRangeInterface } from '../../interfaces/challenge-away-range.interface.ts';
 
 const BandOpacity = 0.22;
 const MinimumBandPercent = 1.2;

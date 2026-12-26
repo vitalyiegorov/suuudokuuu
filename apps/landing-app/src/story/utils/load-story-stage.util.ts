@@ -1,7 +1,7 @@
 import { isDefined } from '@rnw-community/shared';
 
-import type { StoryStage } from '../classes/story-stage.class';
-import type { StoryDataInterface } from '../interfaces/story-data.interface';
+import type { StoryStage } from '../classes/story-stage.class.ts';
+import type { StoryDataInterface } from '../interfaces/story-data.interface.ts';
 
 const CALM_DELAY = 200;
 const DISPLAY_FONT_PROPERTY = '--landing-font-display';
@@ -41,7 +41,7 @@ const waitForCalm = (signal: AbortSignal): Promise<void> =>
     });
 
 const createStage = (picture: HTMLElement, data: StoryDataInterface, signal: AbortSignal): Promise<StoryStage | null> =>
-    import('../classes/story-stage.class').then(module => {
+    import('../classes/story-stage.class.ts').then(module => {
         if (signal.aborted) {
             return null;
         }

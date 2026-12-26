@@ -1,9 +1,9 @@
 import { useLingui } from '@lingui/react/macro';
 
-import { DifficultyPlayableBoard } from '../../../difficulty/components/difficulty-playable-board/difficulty-playable-board';
-import { PuzzleBoard } from '../puzzle-board/puzzle-board';
+import { DifficultyPlayableBoard } from '../../../difficulty/components/difficulty-playable-board/difficulty-playable-board.tsx';
+import { PuzzleBoard } from '../puzzle-board/puzzle-board.tsx';
 
-import type { ChatPlayLabelsInterface } from '../../../play/interfaces/chat-play-labels.interface';
+import type { ChatPlayLabelsInterface } from '../../../play/interfaces/chat-play-labels.interface.ts';
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 import type { SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';
 import type { ReactNode } from 'react';

@@ -571,6 +571,14 @@
                     }
                 ],
                 "import/export": "error",
+                "import/extensions": ["error", "ignorePackages", { "ignorePackages": true, "checkTypeImports": true }],
+                "no-restricted-syntax": [
+                    "error",
+                    {
+                        "selector": "ImportExpression[source.value=/^\\.(?!.*\\.(tsx?|m?js|json)$)/]",
+                        "message": "Name the file with its ending."
+                    }
+                ],
                 "import/no-duplicates": "error",
                 "import/no-cycle": "error",
                 "camelcase": [
@@ -1134,6 +1142,10 @@
                     {
                         "selector": "CallExpression[callee.name=/^(buildLocalizedPagePath|getActiveLocale)$/]:not(:function *)",
                         "message": "Runs before a locale is active. Call it inside the component."
+                    },
+                    {
+                        "selector": "ImportExpression[source.value=/^\\.(?!.*\\.(tsx?|m?js|json)$)/]",
+                        "message": "Name the file with its ending."
                     }
                 ],
                 "nextjs/no-img-element": "off",

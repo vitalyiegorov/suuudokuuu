@@ -6,12 +6,12 @@ import LucideScanLine from 'lucide-react-native/icons/scan-line';
 import { use } from 'react';
 import { Pressable, View, useWindowDimensions } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text';
-import { ThemeContext } from '../../../../theme/context/theme.context';
-import { ImportScreenSelectors } from '../import-screen.selectors';
-import { ImportSourceChip } from '../import-source-chip/import-source-chip';
+import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { ImportScreenSelectors } from '../import-screen.selectors.ts';
+import { ImportSourceChip } from '../import-source-chip/import-source-chip.tsx';
 
-import { ImportSourcesStyles as styles } from './import-sources.styles';
+import { ImportSourcesStyles as styles } from './import-sources.styles.ts';
 
 import type { ReactNode } from 'react';
 

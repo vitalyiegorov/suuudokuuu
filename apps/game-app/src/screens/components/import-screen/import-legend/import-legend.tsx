@@ -3,13 +3,13 @@ import { View } from 'react-native';
 
 import { isNotEmptyArray } from '@rnw-community/shared';
 
-import { ImportCellToneEnum } from '../enums/import-cell-tone.enum';
-import { ImportLegendSample } from '../import-legend-sample/import-legend-sample';
-import { ImportScreenSelectors } from '../import-screen.selectors';
+import { ImportCellToneEnum } from '../enums/import-cell-tone.enum.ts';
+import { ImportLegendSample } from '../import-legend-sample/import-legend-sample.tsx';
+import { ImportScreenSelectors } from '../import-screen.selectors.ts';
 
-import { ImportLegendStyles as styles } from './import-legend.styles';
+import { ImportLegendStyles as styles } from './import-legend.styles.ts';
 
-import type { ImportReviewStateInterface } from '../interface/import-review-state.interface';
+import type { ImportReviewStateInterface } from '../interface/import-review-state.interface.ts';
 
 const digitPattern = /[1-9]/u;
 

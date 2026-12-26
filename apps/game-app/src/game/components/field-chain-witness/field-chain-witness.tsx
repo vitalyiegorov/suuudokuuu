@@ -2,11 +2,11 @@ import { ChainLinkEnum } from '@suuudokuuu/techniques';
 import { use } from 'react';
 import { Line } from 'react-native-svg';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { gameGetWitnessBadgeColors } from '../../utils/game-get-witness-badge-colors.util';
-import { gameGetWitnessBadges } from '../../utils/game-get-witness-badges.util';
-import { FieldWitnessCandidate } from '../field-witness-candidate/field-witness-candidate';
-import { FieldWitnessLinkMask } from '../field-witness-link-mask/field-witness-link-mask';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { gameGetWitnessBadgeColors } from '../../utils/game-get-witness-badge-colors.util.ts';
+import { gameGetWitnessBadges } from '../../utils/game-get-witness-badges.util.ts';
+import { FieldWitnessCandidate } from '../field-witness-candidate/field-witness-candidate.tsx';
+import { FieldWitnessLinkMask } from '../field-witness-link-mask/field-witness-link-mask.tsx';
 
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { ChainCandidateInterface } from '@suuudokuuu/techniques';

@@ -2,10 +2,10 @@ import { describe, expect, it } from 'bun:test';
 
 import { DifficultyEnum, getFieldCell } from '@suuudokuuu/generator';
 
-import { FieldEngine } from '../../src/field-engine/class/field-engine.class';
-import { findStepScript } from '../../src/step-script/util/find-step-script.util';
+import { FieldEngine } from '../../src/field-engine/class/field-engine.class.ts';
+import { findStepScript } from '../../src/step-script/util/find-step-script.util.ts';
 
-import type { FieldCellStateInterface } from '../../src/field-engine/interface/field-cell-state.interface';
+import type { FieldCellStateInterface } from '../../src/field-engine/interface/field-cell-state.interface.ts';
 
 const sudokuString = '53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79';
 

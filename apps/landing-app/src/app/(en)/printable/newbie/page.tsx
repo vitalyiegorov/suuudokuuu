@@ -1,8 +1,8 @@
-import { PrintableNewbieSudokuPage } from '../../../../printable/components/printable-newbie-sudoku-page/printable-newbie-sudoku-page';
-import { DEFAULT_LOCALE } from '../../../../seo/constants/site.constant';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
+import { PrintableNewbieSudokuPage } from '../../../../printable/components/printable-newbie-sudoku-page/printable-newbie-sudoku-page.tsx';
+import { DEFAULT_LOCALE } from '../../../../seo/constants/site.constant.ts';
+import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
 
-import { printableNewbieSudokuPageMetadata } from './metadata';
+import { printableNewbieSudokuPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

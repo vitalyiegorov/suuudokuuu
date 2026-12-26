@@ -1,8 +1,8 @@
 import { isDefined } from '@rnw-community/shared';
 
-import type { SolutionTechniqueEnum } from '../enum/solution-technique.enum';
-import type { CandidateEliminationInterface } from '../interface/candidate-elimination.interface';
-import type { TechniqueResultInterface } from '../interface/technique-result.interface';
+import type { SolutionTechniqueEnum } from '../enum/solution-technique.enum.ts';
+import type { CandidateEliminationInterface } from '../interface/candidate-elimination.interface.ts';
+import type { TechniqueResultInterface } from '../interface/technique-result.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 export const createEliminationResults = (

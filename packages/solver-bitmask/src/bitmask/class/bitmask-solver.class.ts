@@ -1,9 +1,9 @@
 import { GRID_BLANK_VALUE, GRID_CELL_COUNT, GRID_SIZE } from '@suuudokuuu/solver-core';
 
-import { bitForDigit } from '../util/bit-for-digit.util';
-import { countMaskBits } from '../util/count-mask-bits.util';
+import { bitForDigit } from '../util/bit-for-digit.util.ts';
+import { countMaskBits } from '../util/count-mask-bits.util.ts';
 
-import { BitmaskGridState } from './bitmask-grid-state.class';
+import { BitmaskGridState } from './bitmask-grid-state.class.ts';
 
 import type { SolverInterface } from '@suuudokuuu/solver-core';
 

@@ -1,4 +1,4 @@
-import type { TechniqueUsageInterface } from './technique-usage.interface';
+import type { TechniqueUsageInterface } from './technique-usage.interface.ts';
 
 export interface CompletedGameSummaryInterface {
     readonly techniqueUsageList: readonly TechniqueUsageInterface[];

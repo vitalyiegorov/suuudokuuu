@@ -1,8 +1,8 @@
-import { buildLanguageAlternates } from './build-language-alternates.util';
-import { buildLocaleUrl } from './build-locale-url.util';
+import { buildLanguageAlternates } from './build-language-alternates.util.ts';
+import { buildLocaleUrl } from './build-locale-url.util.ts';
 
-import type { PageMetadataInterface } from '../interfaces/page-metadata.interface';
-import type { LocaleType } from '../types/locale.type';
+import type { PageMetadataInterface } from '../interfaces/page-metadata.interface.ts';
+import type { LocaleType } from '../types/locale.type.ts';
 
 interface PageAlternatesInterface {
     readonly canonical: string;

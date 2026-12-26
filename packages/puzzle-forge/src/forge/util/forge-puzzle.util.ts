@@ -5,14 +5,14 @@ import { createSeededRandom } from '@suuudokuuu/solver-core';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { DIFFICULTY_BANDS } from '../../band/constant/difficulty-bands.constant';
-import { PuzzleCorpusEnum } from '../../band/enum/puzzle-corpus.enum';
-import { createPuzzleBandMatcher } from '../../band/util/create-puzzle-band-matcher.util';
-import { PUZZLE_FORGE_MAX_ATTEMPTS } from '../constant/puzzle-forge-max-attempts.constant';
+import { DIFFICULTY_BANDS } from '../../band/constant/difficulty-bands.constant.ts';
+import { PuzzleCorpusEnum } from '../../band/enum/puzzle-corpus.enum.ts';
+import { createPuzzleBandMatcher } from '../../band/util/create-puzzle-band-matcher.util.ts';
+import { PUZZLE_FORGE_MAX_ATTEMPTS } from '../constant/puzzle-forge-max-attempts.constant.ts';
 
-import type { DifficultyBandInterface } from '../../band/interface/difficulty-band.interface';
-import type { PuzzleBandMatchInterface } from '../../band/interface/puzzle-band-match.interface';
-import type { ForgedPuzzleInterface } from '../interface/forged-puzzle.interface';
+import type { DifficultyBandInterface } from '../../band/interface/difficulty-band.interface.ts';
+import type { PuzzleBandMatchInterface } from '../../band/interface/puzzle-band-match.interface.ts';
+import type { ForgedPuzzleInterface } from '../interface/forged-puzzle.interface.ts';
 import type { DifficultyEnum, SudokuConfigInterface } from '@suuudokuuu/generator';
 import type { RatedCorpusPuzzleInterface } from '@suuudokuuu/hell-corpus';
 import type { SeededRandomType } from '@suuudokuuu/solver-core';

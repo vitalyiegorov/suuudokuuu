@@ -1,4 +1,4 @@
-import type { StorySceneEnum } from '../enums/story-scene.enum';
+import type { StorySceneEnum } from '../enums/story-scene.enum.ts';
 
 export interface StoryPositionInterface {
     readonly index: number;

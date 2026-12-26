@@ -1,14 +1,14 @@
 import { MathUtils, Quaternion, Vector3 } from 'three';
 
-import { ECHO_LAYERS } from '../constants/level-colors.constant';
-import { BOARD_CELLS, BOX_SIZE, OPENING_LAYER, TILE_SLOT, TILE_STRIDE } from '../constants/tile-layout.constant';
-import { TILES } from '../constants/tiles.constant';
-import { StoryFlightEnum } from '../enums/story-flight.enum';
-import { addAt } from '../utils/add-at.util';
-import { readAt } from '../utils/read-at.util';
-import { clampUnit, smoothBetween } from '../utils/story-math.util';
+import { ECHO_LAYERS } from '../constants/level-colors.constant.ts';
+import { BOARD_CELLS, BOX_SIZE, OPENING_LAYER, TILE_SLOT, TILE_STRIDE } from '../constants/tile-layout.constant.ts';
+import { TILES } from '../constants/tiles.constant.ts';
+import { StoryFlightEnum } from '../enums/story-flight.enum.ts';
+import { addAt } from '../utils/add-at.util.ts';
+import { readAt } from '../utils/read-at.util.ts';
+import { clampUnit, smoothBetween } from '../utils/story-math.util.ts';
 
-import type { TileInterface } from '../interfaces/tile.interface';
+import type { TileInterface } from '../interfaces/tile.interface.ts';
 
 const LAST_LAYER = 8;
 const DRAWER_START = 12;

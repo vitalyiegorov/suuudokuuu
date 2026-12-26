@@ -1,8 +1,8 @@
 import { TECHNIQUE_NAMES } from '@suuudokuuu/techniques';
 
-import { buildTechniqueExample } from '../../utils/build-technique-example.util';
-import { TechniqueExampleBoard } from '../technique-example-board/technique-example-board';
-import { TechniquePlayableBoard } from '../technique-playable-board/technique-playable-board';
+import { buildTechniqueExample } from '../../utils/build-technique-example.util.ts';
+import { TechniqueExampleBoard } from '../technique-example-board/technique-example-board.tsx';
+import { TechniquePlayableBoard } from '../technique-playable-board/technique-playable-board.tsx';
 
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import type { ReactNode } from 'react';

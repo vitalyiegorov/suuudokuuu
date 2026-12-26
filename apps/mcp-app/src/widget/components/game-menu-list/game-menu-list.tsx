@@ -3,11 +3,11 @@ import * as Effect from 'effect/Effect';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { WidgetIconEnum } from '../../enums/widget-icon.enum';
-import { HostRequestError } from '../../errors/host-request.error';
-import { WidgetIcon } from '../widget-icon/widget-icon';
+import { WidgetIconEnum } from '../../enums/widget-icon.enum.ts';
+import { HostRequestError } from '../../errors/host-request.error.ts';
+import { WidgetIcon } from '../widget-icon/widget-icon.tsx';
 
-import type { WidgetPuzzleInterface } from '../../interfaces/widget-puzzle.interface';
+import type { WidgetPuzzleInterface } from '../../interfaces/widget-puzzle.interface.ts';
 import type { App } from '@modelcontextprotocol/ext-apps';
 import type { MouseEvent } from 'react';
 

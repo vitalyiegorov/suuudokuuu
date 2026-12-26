@@ -4,12 +4,12 @@ import { track } from '@vercel/analytics';
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
 
-import type { ChatPlayLabelsInterface } from '../../../play/interfaces/chat-play-labels.interface';
+import type { ChatPlayLabelsInterface } from '../../../play/interfaces/chat-play-labels.interface.ts';
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 import type { SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';
 import type { ReactNode } from 'react';
 
-const DifficultyLiveBoard = dynamic(async () => (await import('../difficulty-live-board/difficulty-live-board')).DifficultyLiveBoard, {
+const DifficultyLiveBoard = dynamic(async () => (await import('../difficulty-live-board/difficulty-live-board.tsx')).DifficultyLiveBoard, {
     ssr: false
 });
 

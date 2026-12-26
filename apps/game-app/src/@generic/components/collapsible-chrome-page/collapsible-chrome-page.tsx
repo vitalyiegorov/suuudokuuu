@@ -13,14 +13,14 @@ import {
 } from '@rnw-community/react-native-screen-chrome';
 import { isDefined } from '@rnw-community/shared';
 
-import { AppScreenChromeConfig, AppScreenChromeHeaderBackdropScrollAnimation } from '../../constants/screen-chrome-config.constant';
-import { useBackdropRecompositeRef } from '../../hooks/use-backdrop-recomposite-ref.hook';
-import { HeaderBackButton } from '../header-back-button/header-back-button';
-import { Header } from '../header/header';
-import { TabBarInsetContext } from '../main-tab-layout/context/tab-bar-inset.context';
-import { ScreenChromeThemeProvider } from '../screen-chrome-theme-provider/screen-chrome-theme-provider';
+import { AppScreenChromeConfig, AppScreenChromeHeaderBackdropScrollAnimation } from '../../constants/screen-chrome-config.constant.ts';
+import { useBackdropRecompositeRef } from '../../hooks/use-backdrop-recomposite-ref.hook.ts';
+import { HeaderBackButton } from '../header-back-button/header-back-button.tsx';
+import { Header } from '../header/header.tsx';
+import { TabBarInsetContext } from '../main-tab-layout/context/tab-bar-inset.context.ts';
+import { ScreenChromeThemeProvider } from '../screen-chrome-theme-provider/screen-chrome-theme-provider.tsx';
 
-import { CollapsibleChromePageCapWidth, CollapsibleChromePageStyles as styles } from './collapsible-chrome-page.styles';
+import { CollapsibleChromePageCapWidth, CollapsibleChromePageStyles as styles } from './collapsible-chrome-page.styles.ts';
 
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';

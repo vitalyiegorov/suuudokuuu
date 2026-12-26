@@ -1,7 +1,7 @@
 import { defineConfig } from '@lingui/cli';
 import { formatter } from '@lingui/format-po';
 
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from './src/seo/constants/site.constant';
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from './src/seo/constants/site.constant.ts';
 
 const CLIENT_MESSAGE_SOURCES = [
     '<rootDir>/src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx',

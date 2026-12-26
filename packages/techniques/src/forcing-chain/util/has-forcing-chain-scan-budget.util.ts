@@ -1,4 +1,4 @@
-import type { ForcingChainScanInterface } from '../interface/forcing-chain-scan.interface';
+import type { ForcingChainScanInterface } from '../interface/forcing-chain-scan.interface.ts';
 
 const FORCING_CHAIN_MAX_HYPOTHESES_PER_SCAN = 320;
 

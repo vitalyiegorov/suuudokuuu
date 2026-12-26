@@ -1,6 +1,6 @@
-import type { ForcingOutcomeKindEnum } from '../enum/forcing-outcome-kind.enum';
-import type { CandidateEliminationInterface } from '../interface/candidate-elimination.interface';
-import type { ForcingContradictionType } from './forcing-contradiction.type';
+import type { ForcingOutcomeKindEnum } from '../enum/forcing-outcome-kind.enum.ts';
+import type { CandidateEliminationInterface } from '../interface/candidate-elimination.interface.ts';
+import type { ForcingContradictionType } from './forcing-contradiction.type.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 export type ForcingOutcomeType =

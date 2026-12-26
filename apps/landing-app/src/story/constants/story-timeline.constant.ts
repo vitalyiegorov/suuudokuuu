@@ -1,4 +1,4 @@
-import { StorySceneEnum } from '../enums/story-scene.enum';
+import { StorySceneEnum } from '../enums/story-scene.enum.ts';
 
 export const STORY_SCENES = [
     { scene: StorySceneEnum.FIELD, hold: 0.3, transit: 0.75 },

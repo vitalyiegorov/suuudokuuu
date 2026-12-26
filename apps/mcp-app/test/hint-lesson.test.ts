@@ -6,9 +6,9 @@ import { DifficultyEnum, getFieldCell } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import * as Effect from 'effect/Effect';
 
-import { getHintLesson } from '../src/widget/utils/get-hint-lesson.util';
+import { getHintLesson } from '../src/widget/utils/get-hint-lesson.util.ts';
 
-import type { HintPageInterface } from '../src/widget/interfaces/hint-page.interface';
+import type { HintPageInterface } from '../src/widget/interfaces/hint-page.interface.ts';
 
 const pointingPairPuzzle = '.3.1.......17..63.5..623..1...2...13..38.1..61..3.48..357986142894512367.1.437.8.';
 const forbiddenCopy = ['blockers'];

@@ -1,9 +1,9 @@
 import { createCanvas } from '@napi-rs/canvas';
 
-import { solveHomography } from '../../src/board/util/solve-homography.util';
+import { solveHomography } from '../../src/board/util/solve-homography.util.ts';
 
-import type { PointInterface } from '../../src/board/interface/point.interface';
-import type { SeededRandom } from './seeded-random';
+import type { PointInterface } from '../../src/board/interface/point.interface.ts';
+import type { SeededRandom } from './seeded-random.ts';
 import type { Canvas, ImageData, SKRSContext2D } from '@napi-rs/canvas';
 
 const GRID_SIZE = 9;

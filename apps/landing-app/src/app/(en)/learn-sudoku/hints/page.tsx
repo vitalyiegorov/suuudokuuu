@@ -1,19 +1,19 @@
 import Link from 'next/link';
 
-import { HintDemo } from '../../../../learn/components/hint-demo/hint-demo';
-import { ArticleSchema } from '../../../../seo/components/article-schema/article-schema';
-import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { PageHeader } from '../../../../seo/components/page-header/page-header';
-import { SITE_NAME, SITE_PLAY_URL } from '../../../../seo/constants/site.constant';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
-import { TechniqueSummary } from '../../../../techniques/components/technique-summary/technique-summary';
-import { homePageMetadata } from '../../metadata';
-import { solverPageMetadata } from '../../solver/metadata';
-import { techniquesPageMetadata } from '../../techniques/metadata';
-import { learnSudokuPageMetadata } from '../metadata';
-import { sudokuReplayPageMetadata } from '../replay/metadata';
+import { HintDemo } from '../../../../learn/components/hint-demo/hint-demo.tsx';
+import { ArticleSchema } from '../../../../seo/components/article-schema/article-schema.tsx';
+import { FaqPage } from '../../../../seo/components/faq-page/faq-page.tsx';
+import { PageHeader } from '../../../../seo/components/page-header/page-header.tsx';
+import { SITE_NAME, SITE_PLAY_URL } from '../../../../seo/constants/site.constant.ts';
+import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
+import { TechniqueSummary } from '../../../../techniques/components/technique-summary/technique-summary.tsx';
+import { homePageMetadata } from '../../metadata.ts';
+import { solverPageMetadata } from '../../solver/metadata.ts';
+import { techniquesPageMetadata } from '../../techniques/metadata.ts';
+import { learnSudokuPageMetadata } from '../metadata.ts';
+import { sudokuReplayPageMetadata } from '../replay/metadata.ts';
 
-import { sudokuHintsDemoPageMetadata } from './metadata';
+import { sudokuHintsDemoPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

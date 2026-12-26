@@ -1,7 +1,7 @@
-import { StorySceneEnum } from '../enums/story-scene.enum';
+import { StorySceneEnum } from '../enums/story-scene.enum.ts';
 
-import { readLevel } from './read-level.util';
-import { readStoryPosition } from './read-story-position.util';
+import { readLevel } from './read-level.util.ts';
+import { readStoryPosition } from './read-story-position.util.ts';
 
 const WORDS_LEAVE = 0.12;
 const WORDS_ARRIVE = 0.8;

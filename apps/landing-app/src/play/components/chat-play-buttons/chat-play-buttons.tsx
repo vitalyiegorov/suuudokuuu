@@ -1,11 +1,11 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { sudokuInChatGptAndClaudePageMetadata } from '../../../app/(en)/sudoku-in-chatgpt-and-claude/metadata';
-import { DIFFICULTY_NAMES } from '../../../difficulty/constants/difficulty-name.constant';
-import { SITE_CHATGPT_PLUGIN_URL } from '../../../seo/constants/site.constant';
-import { CHAT_PLAY_LINKS } from '../../constants/chat-play-links.constant';
+import { sudokuInChatGptAndClaudePageMetadata } from '../../../app/(en)/sudoku-in-chatgpt-and-claude/metadata.ts';
+import { DIFFICULTY_NAMES } from '../../../difficulty/constants/difficulty-name.constant.ts';
+import { SITE_CHATGPT_PLUGIN_URL } from '../../../seo/constants/site.constant.ts';
+import { CHAT_PLAY_LINKS } from '../../constants/chat-play-links.constant.ts';
 
-import type { ChatPlayLabelsInterface } from '../../interfaces/chat-play-labels.interface';
+import type { ChatPlayLabelsInterface } from '../../interfaces/chat-play-labels.interface.ts';
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 
 const englishLabels: ChatPlayLabelsInterface = {

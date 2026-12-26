@@ -1,4 +1,4 @@
-import type { ForcingOutcomeKindEnum } from '../enum/forcing-outcome-kind.enum';
+import type { ForcingOutcomeKindEnum } from '../enum/forcing-outcome-kind.enum.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 export type ForcingContradictionType =

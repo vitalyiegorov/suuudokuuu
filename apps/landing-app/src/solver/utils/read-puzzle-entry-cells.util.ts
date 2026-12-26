@@ -1,4 +1,4 @@
-import { ENTRY_BLANK_CHARACTER, ENTRY_DIGIT_PATTERN, ENTRY_GRID_SIZE } from '../constants/puzzle-entry.constant';
+import { ENTRY_BLANK_CHARACTER, ENTRY_DIGIT_PATTERN, ENTRY_GRID_SIZE } from '../constants/puzzle-entry.constant.ts';
 
 const BLANK_MARKERS = new Set(['.', '0', '-', 'x', 'X', '*', '_']);
 const LINE_BREAK_PATTERN = /\r?\n/u;

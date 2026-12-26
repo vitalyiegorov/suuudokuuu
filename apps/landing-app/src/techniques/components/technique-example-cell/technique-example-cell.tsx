@@ -1,7 +1,7 @@
-import { TechniqueExampleCellCandidates } from '../technique-example-cell-candidates/technique-example-cell-candidates';
-import { TechniqueExampleCellValue } from '../technique-example-cell-value/technique-example-cell-value';
+import { TechniqueExampleCellCandidates } from '../technique-example-cell-candidates/technique-example-cell-candidates.tsx';
+import { TechniqueExampleCellValue } from '../technique-example-cell-value/technique-example-cell-value.tsx';
 
-import type { TechniqueExampleCellInterface } from '../../interfaces/technique-example-cell.interface';
+import type { TechniqueExampleCellInterface } from '../../interfaces/technique-example-cell.interface.ts';
 
 interface Props {
     cell: TechniqueExampleCellInterface;

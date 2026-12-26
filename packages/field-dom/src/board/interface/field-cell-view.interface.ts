@@ -1,4 +1,4 @@
-import type { FieldCellType } from '../type/field-cell.type';
+import type { FieldCellType } from '../type/field-cell.type.ts';
 
 export interface FieldCellViewInterface {
     readonly cell: FieldCellType;

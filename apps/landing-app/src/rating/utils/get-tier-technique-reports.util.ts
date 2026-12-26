@@ -1,9 +1,9 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { TIER_TECHNIQUE_REPORTS } from '../constants/tier-technique-reports.constant';
+import { TIER_TECHNIQUE_REPORTS } from '../constants/tier-technique-reports.constant.ts';
 
-import type { RatedDifficultyType } from '../../difficulty/types/rated-difficulty.type';
-import type { TierTechniqueReportInterface } from '../interfaces/tier-technique-report.interface';
+import type { RatedDifficultyType } from '../../difficulty/types/rated-difficulty.type.ts';
+import type { TierTechniqueReportInterface } from '../interfaces/tier-technique-report.interface.ts';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 export const getTierTechniqueReports = (): TierTechniqueReportInterface[] => TIER_TECHNIQUE_REPORTS;

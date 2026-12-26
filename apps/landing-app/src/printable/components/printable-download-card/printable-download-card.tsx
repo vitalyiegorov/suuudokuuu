@@ -3,9 +3,9 @@ import { join } from 'node:path';
 
 import { Trans } from '@lingui/react/macro';
 
-import { printableSudokuPageMetadata } from '../../../app/(en)/printable/metadata';
-import { getActiveLocale } from '../../../i18n/utils/get-active-locale.util';
-import { buildLocalePath } from '../../../seo/utils/build-locale-path.util';
+import { printableSudokuPageMetadata } from '../../../app/(en)/printable/metadata.ts';
+import { getActiveLocale } from '../../../i18n/utils/get-active-locale.util.ts';
+import { buildLocalePath } from '../../../seo/utils/build-locale-path.util.ts';
 
 import type { ReactNode } from 'react';
 

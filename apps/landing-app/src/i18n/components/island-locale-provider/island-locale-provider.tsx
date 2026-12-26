@@ -1,6 +1,6 @@
-import { CLIENT_MESSAGES } from '../../constants/client-messages.constant';
-import { getActiveLocale } from '../../utils/get-active-locale.util';
-import { LocaleProvider } from '../locale-provider/locale-provider';
+import { CLIENT_MESSAGES } from '../../constants/client-messages.constant.ts';
+import { getActiveLocale } from '../../utils/get-active-locale.util.ts';
+import { LocaleProvider } from '../locale-provider/locale-provider.tsx';
 
 import type { ReactNode } from 'react';
 

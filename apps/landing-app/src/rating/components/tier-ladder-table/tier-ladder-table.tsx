@@ -1,5 +1,5 @@
-import { getTierTechniqueReports } from '../../utils/get-tier-technique-reports.util';
-import { TierLadderRow } from '../tier-ladder-row/tier-ladder-row';
+import { getTierTechniqueReports } from '../../utils/get-tier-technique-reports.util.ts';
+import { TierLadderRow } from '../tier-ladder-row/tier-ladder-row.tsx';
 
 import type { ReactNode } from 'react';
 

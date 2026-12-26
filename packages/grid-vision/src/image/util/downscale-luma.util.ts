@@ -1,4 +1,4 @@
-import type { GrayImageInterface } from '../interface/gray-image.interface';
+import type { GrayImageInterface } from '../interface/gray-image.interface.ts';
 
 const listSpans = (count: number, scale: number): Int32Array => {
     const spans = new Int32Array(2 * count);

@@ -1,4 +1,4 @@
-import type { DailyWeekDayStateEnum } from '../enums/daily-week-day-state.enum';
+import type { DailyWeekDayStateEnum } from '../enums/daily-week-day-state.enum.ts';
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 
 export interface DailyWeekDayInterface {

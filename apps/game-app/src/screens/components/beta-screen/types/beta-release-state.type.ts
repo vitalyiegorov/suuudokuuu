@@ -1,4 +1,4 @@
-import type { BetaRelease } from '../schema/beta-release.schema';
+import type { BetaRelease } from '../schema/beta-release.schema.ts';
 
 export type BetaReleaseState =
     | { readonly status: 'loading' }

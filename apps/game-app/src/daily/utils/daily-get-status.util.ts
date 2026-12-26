@@ -1,4 +1,4 @@
-import type { DailyStatusType } from '../types/daily-status.type';
+import type { DailyStatusType } from '../types/daily-status.type.ts';
 
 export const dailyGetStatus = (todayDayNumber: number, completedDayNumbers: readonly number[], runDayNumber: number): DailyStatusType => {
     if (completedDayNumbers.includes(todayDayNumber)) {

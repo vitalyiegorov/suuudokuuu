@@ -1,6 +1,6 @@
-import { LEVEL_COUNT } from '../constants/tile-layout.constant';
+import { LEVEL_COUNT } from '../constants/tile-layout.constant.ts';
 
-import { smoothBetween } from './story-math.util';
+import { smoothBetween } from './story-math.util.ts';
 
 export const readLevel = (hold: number): number => {
     const reached = hold * LEVEL_COUNT;

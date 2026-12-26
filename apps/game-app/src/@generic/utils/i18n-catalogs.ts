@@ -4,28 +4,28 @@ import * as Fiber from 'effect/Fiber';
 import * as FiberHandle from 'effect/FiberHandle';
 import * as Scope from 'effect/Scope';
 
-import { messages as enMessages } from '../../i18n/locales/en/messages';
+import { messages as enMessages } from '../../i18n/locales/en/messages.ts';
 
-import { applyPluralRulesPolyfill } from './i18n-plural-rules.polyfill';
+import { applyPluralRulesPolyfill } from './i18n-plural-rules.polyfill.ts';
 
 import type { SettingsType } from '@suuudokuuu/progress';
 
 applyPluralRulesPolyfill();
 
 const catalogLoaders: Record<SettingsType['language'], () => Promise<{ messages: typeof enMessages }>> = {
-    ar: () => import('../../i18n/locales/ar/messages'),
-    bn: () => import('../../i18n/locales/bn/messages'),
-    de: () => import('../../i18n/locales/de/messages'),
+    ar: () => import('../../i18n/locales/ar/messages.ts'),
+    bn: () => import('../../i18n/locales/bn/messages.ts'),
+    de: () => import('../../i18n/locales/de/messages.ts'),
     en: () => Promise.resolve({ messages: enMessages }),
-    es: () => import('../../i18n/locales/es/messages'),
-    fr: () => import('../../i18n/locales/fr/messages'),
-    hi: () => import('../../i18n/locales/hi/messages'),
-    id: () => import('../../i18n/locales/id/messages'),
-    pt: () => import('../../i18n/locales/pt/messages'),
-    sv: () => import('../../i18n/locales/sv/messages'),
-    uk: () => import('../../i18n/locales/uk/messages'),
-    ur: () => import('../../i18n/locales/ur/messages'),
-    zh: () => import('../../i18n/locales/zh/messages')
+    es: () => import('../../i18n/locales/es/messages.ts'),
+    fr: () => import('../../i18n/locales/fr/messages.ts'),
+    hi: () => import('../../i18n/locales/hi/messages.ts'),
+    id: () => import('../../i18n/locales/id/messages.ts'),
+    pt: () => import('../../i18n/locales/pt/messages.ts'),
+    sv: () => import('../../i18n/locales/sv/messages.ts'),
+    uk: () => import('../../i18n/locales/uk/messages.ts'),
+    ur: () => import('../../i18n/locales/ur/messages.ts'),
+    zh: () => import('../../i18n/locales/zh/messages.ts')
 };
 
 i18n.load({ en: enMessages });

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 
 import { GRID_DIGIT_MASK, GRID_SIZE } from '@suuudokuuu/solver-core';
 
-import { countMaskBits } from '../../src/bitmask/util/count-mask-bits.util';
+import { countMaskBits } from '../../src/bitmask/util/count-mask-bits.util.ts';
 
 describe('countMaskBits', () => {
     it('returns zero for an empty mask', () => {

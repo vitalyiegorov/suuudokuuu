@@ -1,8 +1,8 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { TechniqueLink } from '../../../techniques/components/technique-link/technique-link';
+import { TechniqueLink } from '../../../techniques/components/technique-link/technique-link.tsx';
 
-import type { TierTechniqueReportInterface } from '../../interfaces/tier-technique-report.interface';
+import type { TierTechniqueReportInterface } from '../../interfaces/tier-technique-report.interface.ts';
 
 interface Props {
     report: TierTechniqueReportInterface;

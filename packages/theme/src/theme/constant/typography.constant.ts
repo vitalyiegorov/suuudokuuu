@@ -1,4 +1,4 @@
-import type { UnistylesThemeInterface } from '../interface/unistyles-theme.interface';
+import type { UnistylesThemeInterface } from '../interface/unistyles-theme.interface.ts';
 
 export const TypographyConstant: UnistylesThemeInterface['typography'] = {
     fontFamily: 'Inter_500Medium',

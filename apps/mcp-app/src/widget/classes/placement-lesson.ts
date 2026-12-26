@@ -3,15 +3,15 @@ import { CandidateContext, SolutionTechniqueEnum } from '@suuudokuuu/techniques'
 
 import { isDefined } from '@rnw-community/shared';
 
-import { emptyStepState } from '../constants/empty-step-state.constant';
-import { houseKinds } from '../constants/house-kinds.constant';
-import { cellName } from '../utils/cell-name.util';
-import { unitName } from '../utils/unit-name.util';
-import { unitNumber } from '../utils/unit-number.util';
+import { emptyStepState } from '../constants/empty-step-state.constant.ts';
+import { houseKinds } from '../constants/house-kinds.constant.ts';
+import { cellName } from '../utils/cell-name.util.ts';
+import { unitName } from '../utils/unit-name.util.ts';
+import { unitNumber } from '../utils/unit-number.util.ts';
 
-import { HouseEvidence } from './house-evidence';
+import { HouseEvidence } from './house-evidence.ts';
 
-import type { HintPageInterface } from '../interfaces/hint-page.interface';
+import type { HintPageInterface } from '../interfaces/hint-page.interface.ts';
 import type {
     FieldSnapshotInterface,
     HintRegionInterface,

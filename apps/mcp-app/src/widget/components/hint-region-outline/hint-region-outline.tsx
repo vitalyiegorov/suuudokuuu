@@ -2,7 +2,7 @@ import { HintRegionKindEnum } from '@suuudokuuu/field-core';
 
 import { isDefined } from '@rnw-community/shared';
 
-import type { HintPageInterface } from '../../interfaces/hint-page.interface';
+import type { HintPageInterface } from '../../interfaces/hint-page.interface.ts';
 import type { HintRegionInterface } from '@suuudokuuu/field-core';
 import type { CellInterface } from '@suuudokuuu/generator';
 

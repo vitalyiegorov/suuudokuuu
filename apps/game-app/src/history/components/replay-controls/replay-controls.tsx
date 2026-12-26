@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
-import { ReplayControlsSelectors } from './replay-controls.selectors';
-import { ReplayControlsStyles as styles } from './replay-controls.styles';
+import { ReplayControlsSelectors } from './replay-controls.selectors.ts';
+import { ReplayControlsStyles as styles } from './replay-controls.styles.ts';
 
 import type { ReactNode } from 'react';
 

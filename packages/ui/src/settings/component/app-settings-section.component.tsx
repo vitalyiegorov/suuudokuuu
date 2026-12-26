@@ -1,7 +1,7 @@
 import { MaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { Text, View } from 'react-native';
 
-import { AppSettingsSectionStyles as styles } from '../style/app-settings-section.style';
+import { AppSettingsSectionStyles as styles } from '../style/app-settings-section.style.ts';
 
 import type { ReactNode } from 'react';
 

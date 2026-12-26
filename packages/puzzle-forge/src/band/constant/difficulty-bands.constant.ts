@@ -1,9 +1,9 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { PuzzleCorpusEnum } from '../enum/puzzle-corpus.enum';
+import { PuzzleCorpusEnum } from '../enum/puzzle-corpus.enum.ts';
 
-import type { DifficultyBandInterface } from '../interface/difficulty-band.interface';
+import type { DifficultyBandInterface } from '../interface/difficulty-band.interface.ts';
 
 export const DIFFICULTY_BANDS: Record<DifficultyEnum, DifficultyBandInterface> = {
     [DifficultyEnum.Newbie]: {

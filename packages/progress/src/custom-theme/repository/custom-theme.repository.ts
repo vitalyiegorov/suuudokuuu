@@ -6,11 +6,11 @@ import * as Schema from 'effect/Schema';
 import * as SqlClient from 'effect/sql/SqlClient';
 import * as SqlSchema from 'effect/sql/SqlSchema';
 
-import { ReactivityKeyEnum } from '../../@generic/enum/reactivity-key.enum';
-import { CustomThemeIdSchema } from '../schema/custom-theme-id.schema';
-import { CustomThemeSchema } from '../schema/custom-theme.schema';
+import { ReactivityKeyEnum } from '../../@generic/enum/reactivity-key.enum.ts';
+import { CustomThemeIdSchema } from '../schema/custom-theme-id.schema.ts';
+import { CustomThemeSchema } from '../schema/custom-theme.schema.ts';
 
-import type { CustomThemeType } from '../type/custom-theme.type';
+import type { CustomThemeType } from '../type/custom-theme.type.ts';
 
 export class CustomThemeRepository extends Context.Service<CustomThemeRepository>()('@suuudokuuu/progress/CustomThemeRepository', {
     make: Effect.gen(function* () {

@@ -1,9 +1,9 @@
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { FloatingTabBarSurfaceStyles as styles } from './floating-tab-bar-surface.styles';
+import { FloatingTabBarSurfaceStyles as styles } from './floating-tab-bar-surface.styles.ts';
 
 import type { ReactNode } from 'react';
 

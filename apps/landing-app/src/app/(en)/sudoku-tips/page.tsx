@@ -1,32 +1,32 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { PageHeader } from '../../../seo/components/page-header/page-header';
-import { SITE_NAME, SITE_PLAY_URL } from '../../../seo/constants/site.constant';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
-import { TechniqueExampleBoard } from '../../../techniques/components/technique-example-board/technique-example-board';
-import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary';
-import { buildTechniqueExample } from '../../../techniques/utils/build-technique-example.util';
-import { blankSudokuGridPageMetadata } from '../blank-sudoku-grid/metadata';
-import { techniqueFrequencyByDifficultyPageMetadata } from '../guides/technique-frequency-by-difficulty/metadata';
-import { howToPlayPageMetadata } from '../how-to-play/metadata';
-import { learnSudokuPageMetadata } from '../learn-sudoku/metadata';
-import { homePageMetadata } from '../metadata';
-import { solverPageMetadata } from '../solver/metadata';
-import { newbieSudokuPageMetadata } from '../sudoku/newbie/metadata';
-import { boxLineReductionPageMetadata } from '../techniques/box-line-reduction/metadata';
-import { fullHousePageMetadata } from '../techniques/full-house/metadata';
-import { hiddenPairPageMetadata } from '../techniques/hidden-pair/metadata';
-import { hiddenSinglePageMetadata } from '../techniques/hidden-single/metadata';
-import { techniquesPageMetadata } from '../techniques/metadata';
-import { nakedPairPageMetadata } from '../techniques/naked-pair/metadata';
-import { nakedSinglePageMetadata } from '../techniques/naked-single/metadata';
-import { pointingPairPageMetadata } from '../techniques/pointing-pair/metadata';
-import { xWingPageMetadata } from '../techniques/x-wing/metadata';
+import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
+import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
+import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
+import { SITE_NAME, SITE_PLAY_URL } from '../../../seo/constants/site.constant.ts';
+import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
+import { TechniqueExampleBoard } from '../../../techniques/components/technique-example-board/technique-example-board.tsx';
+import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary.tsx';
+import { buildTechniqueExample } from '../../../techniques/utils/build-technique-example.util.ts';
+import { blankSudokuGridPageMetadata } from '../blank-sudoku-grid/metadata.ts';
+import { techniqueFrequencyByDifficultyPageMetadata } from '../guides/technique-frequency-by-difficulty/metadata.ts';
+import { howToPlayPageMetadata } from '../how-to-play/metadata.ts';
+import { learnSudokuPageMetadata } from '../learn-sudoku/metadata.ts';
+import { homePageMetadata } from '../metadata.ts';
+import { solverPageMetadata } from '../solver/metadata.ts';
+import { newbieSudokuPageMetadata } from '../sudoku/newbie/metadata.ts';
+import { boxLineReductionPageMetadata } from '../techniques/box-line-reduction/metadata.ts';
+import { fullHousePageMetadata } from '../techniques/full-house/metadata.ts';
+import { hiddenPairPageMetadata } from '../techniques/hidden-pair/metadata.ts';
+import { hiddenSinglePageMetadata } from '../techniques/hidden-single/metadata.ts';
+import { techniquesPageMetadata } from '../techniques/metadata.ts';
+import { nakedPairPageMetadata } from '../techniques/naked-pair/metadata.ts';
+import { nakedSinglePageMetadata } from '../techniques/naked-single/metadata.ts';
+import { pointingPairPageMetadata } from '../techniques/pointing-pair/metadata.ts';
+import { xWingPageMetadata } from '../techniques/x-wing/metadata.ts';
 
-import { sudokuTipsPageMetadata } from './metadata';
+import { sudokuTipsPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

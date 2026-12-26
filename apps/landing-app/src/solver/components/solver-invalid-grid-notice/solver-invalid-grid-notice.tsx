@@ -1,4 +1,4 @@
-import type { SolverConflictInterface } from '../../interfaces/solver-conflict.interface';
+import type { SolverConflictInterface } from '../../interfaces/solver-conflict.interface.ts';
 
 interface Props {
     conflict: SolverConflictInterface;

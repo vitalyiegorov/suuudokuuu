@@ -1,4 +1,4 @@
-import { PanelControlSizeConstant } from '../../../constant/panel-control-size.constant';
+import { PanelControlSizeConstant } from '../../../constant/panel-control-size.constant.ts';
 
 const AvailableValueProgressViewBoxSize = PanelControlSizeConstant;
 export const AvailableValueProgressStrokeWidth = 3;

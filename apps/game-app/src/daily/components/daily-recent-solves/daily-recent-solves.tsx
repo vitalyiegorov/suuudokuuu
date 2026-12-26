@@ -2,14 +2,14 @@ import { Trans } from '@lingui/react/macro';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { DailyRecentSolveRow } from '../daily-recent-solve-row/daily-recent-solve-row';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { DailyRecentSolveRow } from '../daily-recent-solve-row/daily-recent-solve-row.tsx';
 
-import { DailyRecentSolvesSelectors } from './daily-recent-solves.selectors';
-import { DailyRecentSolvesStyles as styles } from './daily-recent-solves.styles';
+import { DailyRecentSolvesSelectors } from './daily-recent-solves.selectors.ts';
+import { DailyRecentSolvesStyles as styles } from './daily-recent-solves.styles.ts';
 
-import type { DailyCompletedDayInterface } from '../../utils/daily-get-completed-days.util';
+import type { DailyCompletedDayInterface } from '../../utils/daily-get-completed-days.util.ts';
 
 interface Props {
     readonly days: readonly DailyCompletedDayInterface[];

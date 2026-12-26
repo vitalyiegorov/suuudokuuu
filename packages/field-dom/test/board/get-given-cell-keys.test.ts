@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { getGivenCellKeys } from '../../src/board/util/get-given-cell-keys.util';
+import { getGivenCellKeys } from '../../src/board/util/get-given-cell-keys.util.ts';
 
 const boardRows = ['.3.678912', '672.95348', '1983425.7', '8597.142.', '.268537.1', '7.3924856', '961537284', '287419635', '34.286179'];
 

@@ -4,11 +4,11 @@ import Play from 'lucide-react-native/icons/play';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text';
-import { useResumeGame } from '../../../../game/hooks/use-resume-game.hook';
-import { ThemeContext } from '../../../../theme/context/theme.context';
-import { HomeScreenSelectors } from '../home-screen.selectors';
-import { HomeScreenStyles as styles } from '../home-screen.styles';
+import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { useResumeGame } from '../../../../game/hooks/use-resume-game.hook.ts';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { HomeScreenSelectors } from '../home-screen.selectors.ts';
+import { HomeScreenStyles as styles } from '../home-screen.styles.ts';
 
 const ContinueIconSize = 18;
 

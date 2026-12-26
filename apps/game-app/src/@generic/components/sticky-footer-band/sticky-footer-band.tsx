@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EdgeFade } from '@rnw-community/react-native-screen-chrome';
 
-import { StickyFooterBandStyles as styles } from './sticky-footer-band.styles';
+import { StickyFooterBandStyles as styles } from './sticky-footer-band.styles.ts';
 
 import type { EdgeFadePropsInterface } from '@rnw-community/react-native-screen-chrome';
 import type { ReactNode } from 'react';

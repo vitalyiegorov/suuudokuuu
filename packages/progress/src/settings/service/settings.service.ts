@@ -2,7 +2,7 @@ import * as Context from 'effect/Context';
 import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 
-import { SettingsRepository } from '../repository/settings.repository';
+import { SettingsRepository } from '../repository/settings.repository.ts';
 
 export class SettingsService extends Context.Service<SettingsService>()('@suuudokuuu/progress/SettingsService', {
     make: Effect.gen(function* () {

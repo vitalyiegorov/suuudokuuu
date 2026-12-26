@@ -1,12 +1,12 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { use } from 'react';
 
-import { ThemeContext } from '../../../../theme/context/theme.context';
-import { DifficultyComplexityOption } from '../difficulty-complexity-option/difficulty-complexity-option';
-import { DifficultyComplexityRailInfinityOption } from '../difficulty-complexity-rail-infinity-option/difficulty-complexity-rail-infinity-option';
-import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { DifficultyComplexityOption } from '../difficulty-complexity-option/difficulty-complexity-option.tsx';
+import { DifficultyComplexityRailInfinityOption } from '../difficulty-complexity-rail-infinity-option/difficulty-complexity-rail-infinity-option.tsx';
+import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles.ts';
 
-import { difficultyComplexityRailOptionGetColor } from './utils/difficulty-complexity-rail-option-get-color.util';
+import { difficultyComplexityRailOptionGetColor } from './utils/difficulty-complexity-rail-option-get-color.util.ts';
 
 import type { StyleProp, ViewStyle } from 'react-native';
 

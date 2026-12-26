@@ -1,4 +1,4 @@
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
 
 export const TECHNIQUE_NAMES: Readonly<Record<SolutionTechniqueEnum, string>> = {
     [SolutionTechniqueEnum.Guess]: 'Guess',

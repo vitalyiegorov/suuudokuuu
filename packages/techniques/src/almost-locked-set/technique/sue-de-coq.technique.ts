@@ -1,17 +1,17 @@
 import { isNotEmptyArray } from '@rnw-community/shared';
 
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import { countMaskBits } from '../../@generic/util/count-mask-bits.util';
-import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
-import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
-import { getValueBit } from '../../@generic/util/get-value-bit.util';
-import { hasMaskValue } from '../../@generic/util/has-mask-value.util';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import { countMaskBits } from '../../@generic/util/count-mask-bits.util.ts';
+import { createEliminationResults } from '../../@generic/util/create-elimination-results.util.ts';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util.ts';
+import { getValueBit } from '../../@generic/util/get-value-bit.util.ts';
+import { hasMaskValue } from '../../@generic/util/has-mask-value.util.ts';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface';
-import type { CandidateUnitInterface } from '../../@generic/interface/candidate-unit.interface';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface.ts';
+import type { CandidateUnitInterface } from '../../@generic/interface/candidate-unit.interface.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 interface CellSubsetInterface {

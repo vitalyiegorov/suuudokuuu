@@ -2,9 +2,9 @@ import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
 import { use } from 'react';
 import Reanimated, { interpolate, useAnimatedStyle } from 'react-native-reanimated';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { FieldCellSuccessRingStyles as styles } from './field-cell-success-ring.styles';
+import { FieldCellSuccessRingStyles as styles } from './field-cell-success-ring.styles.ts';
 
 import type { SharedValue } from 'react-native-reanimated';
 

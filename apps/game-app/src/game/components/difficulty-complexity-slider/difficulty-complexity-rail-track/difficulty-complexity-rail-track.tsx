@@ -3,9 +3,9 @@ import { use } from 'react';
 import { View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
-import { ThemeContext } from '../../../../theme/context/theme.context';
-import { DifficultyComplexitySliderThumbRadius } from '../constant/difficulty-complexity-slider.constant';
-import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { DifficultyComplexitySliderThumbRadius } from '../constant/difficulty-complexity-slider.constant.ts';
+import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles.ts';
 
 import type { SharedValue } from 'react-native-reanimated';
 

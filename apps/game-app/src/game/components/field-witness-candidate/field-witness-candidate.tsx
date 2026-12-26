@@ -1,10 +1,10 @@
 import { use } from 'react';
 import { Circle, Text } from 'react-native-svg';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { gameGetWitnessBadgeColors } from '../../utils/game-get-witness-badge-colors.util';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { gameGetWitnessBadgeColors } from '../../utils/game-get-witness-badge-colors.util.ts';
 
-import type { WitnessBadgeInterface } from '../../interface/witness-badge.interface';
+import type { WitnessBadgeInterface } from '../../interface/witness-badge.interface.ts';
 
 const badgeStrokeRatio = 0.05;
 const badgeStrokeMinimumWidth = 1.5;

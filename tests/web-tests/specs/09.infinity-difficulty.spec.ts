@@ -7,12 +7,12 @@ import {
     SharedScreenSelectors
 } from '@suuudokuuu/game-app/src/selectors';
 
-import { infinitySharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant';
-import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util';
-import { launchHome } from '../src/utils/launch-home.util';
-import { openSharedPuzzle } from '../src/utils/open-shared-puzzle.util';
-import { quitCurrentGame } from '../src/utils/quit-current-game.util';
-import { sendAppToBackground } from '../src/utils/send-app-to-background.util';
+import { infinitySharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
+import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util.ts';
+import { launchHome } from '../src/utils/launch-home.util.ts';
+import { openSharedPuzzle } from '../src/utils/open-shared-puzzle.util.ts';
+import { quitCurrentGame } from '../src/utils/quit-current-game.util.ts';
+import { sendAppToBackground } from '../src/utils/send-app-to-background.util.ts';
 
 const gameScreenTimeoutMilliseconds = 15000;
 const pauseScreenTimeoutMilliseconds = 10000;

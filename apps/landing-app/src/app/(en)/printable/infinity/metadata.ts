@@ -1,6 +1,6 @@
-import { PRINTABLE_BOOKLET_SIZE } from '../../../../printable/constants/printable-sample.constant';
+import { PRINTABLE_BOOKLET_SIZE } from '../../../../printable/constants/printable-sample.constant.ts';
 
-import type { PageMetadataInterface } from '../../../../seo/interfaces/page-metadata.interface';
+import type { PageMetadataInterface } from '../../../../seo/interfaces/page-metadata.interface.ts';
 
 export const printableInfinitySudokuPageMetadata: PageMetadataInterface = {
     path: '/printable/infinity',

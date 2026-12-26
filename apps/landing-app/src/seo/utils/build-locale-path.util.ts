@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE } from '../constants/site.constant';
+import { DEFAULT_LOCALE } from '../constants/site.constant.ts';
 
 export const buildLocalePath = (locale: string, path: string): string => {
     if (locale === DEFAULT_LOCALE) {

@@ -1,9 +1,9 @@
 import { MetricMinimumFontScaleConstant } from '@suuudokuuu/theme';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
 
-import { HistoryProgressBoxCellStyles as styles } from './history-progress-box-cell.styles';
+import { HistoryProgressBoxCellStyles as styles } from './history-progress-box-cell.styles.ts';
 
 const BoxSize = 3;
 const LastRowStartIndex = BoxSize * (BoxSize - 1);

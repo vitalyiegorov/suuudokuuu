@@ -1,4 +1,4 @@
-import type { StoryColorInterface } from '../interfaces/story-color.interface';
+import type { StoryColorInterface } from '../interfaces/story-color.interface.ts';
 
 export const addColors = (first: StoryColorInterface, second: StoryColorInterface): StoryColorInterface => ({
     red: first.red + second.red,

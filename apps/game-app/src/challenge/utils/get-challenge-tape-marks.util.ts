@@ -2,11 +2,11 @@ import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { techniqueComplexityConstant } from '../constants/technique-complexity.constant';
-import { ChallengeTechniqueTierEnum } from '../enums/challenge-technique-tier.enum';
+import { techniqueComplexityConstant } from '../constants/technique-complexity.constant.ts';
+import { ChallengeTechniqueTierEnum } from '../enums/challenge-technique-tier.enum.ts';
 
-import { getChallengeTimelineSlot } from './get-challenge-timeline-slot.util';
-import { getTechniqueTier } from './get-technique-tier.util';
+import { getChallengeTimelineSlot } from './get-challenge-timeline-slot.util.ts';
+import { getTechniqueTier } from './get-technique-tier.util.ts';
 
 import type { TimelineEventType } from '@suuudokuuu/progress';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';

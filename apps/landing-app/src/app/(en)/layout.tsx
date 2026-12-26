@@ -1,6 +1,6 @@
-import { SiteDocument } from '../../chrome/components/site-document/site-document';
-import { DEFAULT_LOCALE, SITE_VIEWPORT } from '../../seo/constants/site.constant';
-import { buildRootMetadata } from '../../seo/utils/build-root-metadata.util';
+import { SiteDocument } from '../../chrome/components/site-document/site-document.tsx';
+import { DEFAULT_LOCALE, SITE_VIEWPORT } from '../../seo/constants/site.constant.ts';
+import { buildRootMetadata } from '../../seo/utils/build-root-metadata.util.ts';
 
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';

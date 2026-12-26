@@ -2,16 +2,16 @@ import Link from 'next/link';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { DailyArchiveList } from '../../../../../daily/components/daily-archive-list/daily-archive-list';
-import { DAILY_ARCHIVE_DATES, DAILY_ARCHIVE_MONTHS } from '../../../../../daily/constants/daily-archive.constant';
-import { formatDailyMonth } from '../../../../../daily/utils/format-daily-month.util';
-import { PageChain } from '../../../../../seo/components/page-chain/page-chain';
-import { PageHeader } from '../../../../../seo/components/page-header/page-header';
-import { buildPageMetadata } from '../../../../../seo/utils/build-page-metadata.util';
-import { homePageMetadata } from '../../../metadata';
-import { dailySudokuPageMetadata } from '../../metadata';
+import { DailyArchiveList } from '../../../../../daily/components/daily-archive-list/daily-archive-list.tsx';
+import { DAILY_ARCHIVE_DATES, DAILY_ARCHIVE_MONTHS } from '../../../../../daily/constants/daily-archive.constant.ts';
+import { formatDailyMonth } from '../../../../../daily/utils/format-daily-month.util.ts';
+import { PageChain } from '../../../../../seo/components/page-chain/page-chain.tsx';
+import { PageHeader } from '../../../../../seo/components/page-header/page-header.tsx';
+import { buildPageMetadata } from '../../../../../seo/utils/build-page-metadata.util.ts';
+import { homePageMetadata } from '../../../metadata.ts';
+import { dailySudokuPageMetadata } from '../../metadata.ts';
 
-import { buildDailyArchivePageMetadata } from './metadata';
+import { buildDailyArchivePageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

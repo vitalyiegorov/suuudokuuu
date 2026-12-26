@@ -1,7 +1,7 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { findDailyDifficulty } from './find-daily-difficulty.util';
-import { getDailyDayNumber } from './get-daily-day-number.util';
+import { findDailyDifficulty } from './find-daily-difficulty.util.ts';
+import { getDailyDayNumber } from './get-daily-day-number.util.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 

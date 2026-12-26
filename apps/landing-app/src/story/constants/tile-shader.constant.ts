@@ -1,4 +1,4 @@
-import { BACKDROP_GLSL } from './light-shader.constant';
+import { BACKDROP_GLSL } from './light-shader.constant.ts';
 
 export const TILE_VERTEX_SHADER = `
 precision highp float;

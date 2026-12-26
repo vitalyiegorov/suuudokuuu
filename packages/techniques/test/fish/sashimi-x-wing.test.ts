@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { FinnedFishTechnique } from '../../src/fish/technique/finned-fish.technique';
-import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util';
-import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { FinnedFishTechnique } from '../../src/fish/technique/finned-fish.technique.ts';
+import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util.ts';
+import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util.ts';
 
 describe('SashimiXWingTechnique', () => {
     it('finds an X-Wing where one base line has one body candidate', () => {

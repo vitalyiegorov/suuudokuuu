@@ -2,13 +2,13 @@
 
 import { isDefined } from '@rnw-community/shared';
 
-import { buildFieldCellView } from '../util/build-field-cell-view.util';
+import { buildFieldCellView } from '../util/build-field-cell-view.util.ts';
 
-import { FieldCell } from './field-cell.component';
+import { FieldCell } from './field-cell.component.tsx';
 
-import type { FieldBoardLabelsInterface } from '../interface/field-board-labels.interface';
-import type { FieldCellViewContextInterface } from '../interface/field-cell-view-context.interface';
-import type { FieldCellType } from '../type/field-cell.type';
+import type { FieldBoardLabelsInterface } from '../interface/field-board-labels.interface.ts';
+import type { FieldCellViewContextInterface } from '../interface/field-cell-view-context.interface.ts';
+import type { FieldCellType } from '../type/field-cell.type.ts';
 import type { FieldEngine, FieldSnapshotInterface } from '@suuudokuuu/field-core';
 import type { Ref } from 'react';
 

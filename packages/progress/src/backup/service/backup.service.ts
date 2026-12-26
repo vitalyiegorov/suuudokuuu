@@ -3,15 +3,15 @@ import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 import * as Schema from 'effect/Schema';
 
-import { makeAtomically } from '../../@generic/util/make-atomically.util';
-import { CompletedGameSchema } from '../../completed-game/schema/completed-game.schema';
-import { CompletedGameService } from '../../completed-game/service/completed-game.service';
-import { CustomThemeSchema } from '../../custom-theme/schema/custom-theme.schema';
-import { CustomThemeService } from '../../custom-theme/service/custom-theme.service';
-import { DifficultyStatsSchema } from '../../difficulty-stats/schema/difficulty-stats.schema';
-import { DifficultyStatsService } from '../../difficulty-stats/service/difficulty-stats.service';
-import { PlayerStatsSchema } from '../../player-stats/schema/player-stats.schema';
-import { PlayerStatsService } from '../../player-stats/service/player-stats.service';
+import { makeAtomically } from '../../@generic/util/make-atomically.util.ts';
+import { CompletedGameSchema } from '../../completed-game/schema/completed-game.schema.ts';
+import { CompletedGameService } from '../../completed-game/service/completed-game.service.ts';
+import { CustomThemeSchema } from '../../custom-theme/schema/custom-theme.schema.ts';
+import { CustomThemeService } from '../../custom-theme/service/custom-theme.service.ts';
+import { DifficultyStatsSchema } from '../../difficulty-stats/schema/difficulty-stats.schema.ts';
+import { DifficultyStatsService } from '../../difficulty-stats/service/difficulty-stats.service.ts';
+import { PlayerStatsSchema } from '../../player-stats/schema/player-stats.schema.ts';
+import { PlayerStatsService } from '../../player-stats/service/player-stats.service.ts';
 
 const BackupSchema = Schema.fromJsonString(
     Schema.Struct({

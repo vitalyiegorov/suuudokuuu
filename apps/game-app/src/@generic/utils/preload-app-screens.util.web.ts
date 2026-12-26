@@ -7,15 +7,15 @@ export const preloadAppScreens = () => {
             Effect.andThen(
                 Effect.promise(() =>
                     Promise.all([
-                        import('../../app/game'),
-                        import('../../app/pause'),
-                        import('../../app/winner'),
-                        import('../../app/loser'),
-                        import('../../app/challenge-won'),
-                        import('../../app/challenge-lost'),
-                        import('../../app/(tabs)/daily'),
-                        import('../../app/(tabs)/history'),
-                        import('../../app/(tabs)/settings/index')
+                        import('../../app/game.tsx'),
+                        import('../../app/pause.tsx'),
+                        import('../../app/winner.tsx'),
+                        import('../../app/loser.tsx'),
+                        import('../../app/challenge-won.tsx'),
+                        import('../../app/challenge-lost.tsx'),
+                        import('../../app/(tabs)/daily.tsx'),
+                        import('../../app/(tabs)/history.tsx'),
+                        import('../../app/(tabs)/settings/index.tsx')
                     ])
                 )
             ),

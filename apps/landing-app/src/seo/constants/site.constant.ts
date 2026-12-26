@@ -1,4 +1,4 @@
-import type { LocaleType } from '../types/locale.type';
+import type { LocaleType } from '../types/locale.type.ts';
 import type { Viewport } from 'next';
 
 export const SITE_NAME = 'Suuudokuuu';

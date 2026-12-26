@@ -6,19 +6,19 @@ import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import * as Effect from 'effect/Effect';
 import * as Schema from 'effect/Schema';
 
-import { BackupService } from '../../src/backup/service/backup.service';
-import { CompletedGameService } from '../../src/completed-game/service/completed-game.service';
-import { ThemeEnum } from '../../src/custom-theme/enum/theme.enum';
-import { CustomThemeService } from '../../src/custom-theme/service/custom-theme.service';
-import { DifficultyStatsService } from '../../src/difficulty-stats/service/difficulty-stats.service';
-import { PlayerStatsService } from '../../src/player-stats/service/player-stats.service';
-import { themeColors } from '../@generic/constant/theme-colors.constant';
-import { ProgressTestLayer } from '../@generic/layer/progress-test.layer';
+import { BackupService } from '../../src/backup/service/backup.service.ts';
+import { CompletedGameService } from '../../src/completed-game/service/completed-game.service.ts';
+import { ThemeEnum } from '../../src/custom-theme/enum/theme.enum.ts';
+import { CustomThemeService } from '../../src/custom-theme/service/custom-theme.service.ts';
+import { DifficultyStatsService } from '../../src/difficulty-stats/service/difficulty-stats.service.ts';
+import { PlayerStatsService } from '../../src/player-stats/service/player-stats.service.ts';
+import { themeColors } from '../@generic/constant/theme-colors.constant.ts';
+import { ProgressTestLayer } from '../@generic/layer/progress-test.layer.ts';
 
-import type { CompletedGameType } from '../../src/completed-game/type/completed-game.type';
-import type { CustomThemeType } from '../../src/custom-theme/type/custom-theme.type';
-import type { DifficultyStatsType } from '../../src/difficulty-stats/type/difficulty-stats.type';
-import type { PlayerStatsType } from '../../src/player-stats/type/player-stats.type';
+import type { CompletedGameType } from '../../src/completed-game/type/completed-game.type.ts';
+import type { CustomThemeType } from '../../src/custom-theme/type/custom-theme.type.ts';
+import type { DifficultyStatsType } from '../../src/difficulty-stats/type/difficulty-stats.type.ts';
+import type { PlayerStatsType } from '../../src/player-stats/type/player-stats.type.ts';
 
 interface DeviceProgress {
     readonly completedGames: readonly CompletedGameType[];

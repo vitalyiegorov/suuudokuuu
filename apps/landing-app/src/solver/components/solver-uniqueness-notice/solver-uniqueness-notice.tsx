@@ -1,4 +1,4 @@
-import type { SolverUniquenessFailureInterface } from '../../interfaces/solver-uniqueness-failure.interface';
+import type { SolverUniquenessFailureInterface } from '../../interfaces/solver-uniqueness-failure.interface.ts';
 
 interface Props {
     failure: SolverUniquenessFailureInterface;

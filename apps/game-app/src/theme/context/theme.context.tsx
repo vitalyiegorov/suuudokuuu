@@ -3,9 +3,9 @@ import { createContext } from 'react';
 
 import { emptyFn } from '@rnw-community/shared';
 
-import { BWLightTheme } from '../themes/bw.theme';
+import { BWLightTheme } from '../themes/bw.theme.ts';
 
-import type { ThemeContextValueInterface } from '../interface/theme-context-value.interface';
+import type { ThemeContextValueInterface } from '../interface/theme-context-value.interface.ts';
 
 export const ThemeContext = createContext<ThemeContextValueInterface>({
     changeTheme: emptyFn,

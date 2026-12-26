@@ -2,9 +2,9 @@ import * as Effect from 'effect/Effect';
 import * as Haptics from 'expo-haptics';
 import { ImpactFeedbackStyle, NotificationFeedbackType } from 'expo-haptics';
 
-import { useSettings } from '../../settings/query/use-settings.query';
-import { appRuntime } from '../runtime/app.runtime';
-import { logErrorCause } from '../utils/log-error-cause.util';
+import { useSettings } from '../../settings/query/use-settings.query.ts';
+import { appRuntime } from '../runtime/app.runtime.ts';
+import { logErrorCause } from '../utils/log-error-cause.util.ts';
 
 export const useVibration = (): [notification: (type: NotificationFeedbackType) => void, impact: (style: ImpactFeedbackStyle) => void] => {
     const { hasVibration } = useSettings();

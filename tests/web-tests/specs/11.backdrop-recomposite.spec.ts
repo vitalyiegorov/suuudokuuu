@@ -1,9 +1,9 @@
 import { type Page, expect, test } from '@playwright/test';
 import { HomeScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
-import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util';
-import { launchHome } from '../src/utils/launch-home.util';
-import { sendAppToBackground } from '../src/utils/send-app-to-background.util';
+import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util.ts';
+import { launchHome } from '../src/utils/launch-home.util.ts';
+import { sendAppToBackground } from '../src/utils/send-app-to-background.util.ts';
 
 declare global {
     interface Window {

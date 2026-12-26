@@ -1,5 +1,5 @@
-import { getPositionBit } from './get-position-bit.util';
-import { hasMaskPosition } from './has-mask-position.util';
+import { getPositionBit } from './get-position-bit.util.ts';
+import { hasMaskPosition } from './has-mask-position.util.ts';
 
 export const getMaskPositions = (mask: number): number[] => {
     const positions: number[] = [];

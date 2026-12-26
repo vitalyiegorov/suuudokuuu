@@ -1,4 +1,4 @@
-import { ChallengeTechniqueTierEnum } from '../enums/challenge-technique-tier.enum';
+import { ChallengeTechniqueTierEnum } from '../enums/challenge-technique-tier.enum.ts';
 
 import type { ThemeInterface } from '@suuudokuuu/theme';
 

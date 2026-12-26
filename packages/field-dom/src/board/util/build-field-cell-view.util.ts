@@ -2,11 +2,11 @@ import { getCellKey } from '@suuudokuuu/field-core';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { BLANK_CELL_VALUE } from '../constant/blank-cell-value.constant';
+import { BLANK_CELL_VALUE } from '../constant/blank-cell-value.constant.ts';
 
-import type { FieldCellViewContextInterface } from '../interface/field-cell-view-context.interface';
-import type { FieldCellViewInterface } from '../interface/field-cell-view.interface';
-import type { FieldCellType } from '../type/field-cell.type';
+import type { FieldCellViewContextInterface } from '../interface/field-cell-view-context.interface.ts';
+import type { FieldCellViewInterface } from '../interface/field-cell-view.interface.ts';
+import type { FieldCellType } from '../type/field-cell.type.ts';
 
 export const buildFieldCellView = (
     cell: FieldCellType,

@@ -1,6 +1,6 @@
-import { StoreBadges } from '../../../chrome/components/store-badges/store-badges';
-import { StoreBadgeCampaignEnum } from '../../../chrome/enums/store-badge-campaign.enum';
-import { SITE_NAME, SITE_PLAY_URL } from '../../../seo/constants/site.constant';
+import { StoreBadges } from '../../../chrome/components/store-badges/store-badges.tsx';
+import { StoreBadgeCampaignEnum } from '../../../chrome/enums/store-badge-campaign.enum.ts';
+import { SITE_NAME, SITE_PLAY_URL } from '../../../seo/constants/site.constant.ts';
 
 export const OpenInApp = () => (
     <>

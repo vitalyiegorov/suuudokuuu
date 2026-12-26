@@ -5,11 +5,11 @@ import { TECHNIQUE_NAMES, CandidateContext, TechniqueManager } from '@suuudokuuu
 
 import { isDefined } from '@rnw-community/shared';
 
-import { TECHNIQUE_PAGE_PATHS } from '../../techniques/constants/technique-page-path.constant';
-import { renderTechniqueNarration } from '../../techniques/utils/render-technique-narration.util';
+import { TECHNIQUE_PAGE_PATHS } from '../../techniques/constants/technique-page-path.constant.ts';
+import { renderTechniqueNarration } from '../../techniques/utils/render-technique-narration.util.ts';
 
-import type { SolvePathInterface } from '../interfaces/solve-path.interface';
-import type { SolverStepInterface } from '../interfaces/solver-step.interface';
+import type { SolvePathInterface } from '../interfaces/solve-path.interface.ts';
+import type { SolverStepInterface } from '../interfaces/solver-step.interface.ts';
 import type { StepScriptInterface } from '@suuudokuuu/field-core';
 import type { TechniqueResultInterface } from '@suuudokuuu/techniques';
 

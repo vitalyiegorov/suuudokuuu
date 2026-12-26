@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { getCorpusRecord } from '../../src/corpus/util/get-corpus-record.util';
+import { getCorpusRecord } from '../../src/corpus/util/get-corpus-record.util.ts';
 
 const RECORD_BYTES = 22;
 const NEGATIVE_INDEX = -1;

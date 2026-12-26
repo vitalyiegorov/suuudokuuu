@@ -2,9 +2,9 @@ import { describe, expect, it } from 'bun:test';
 
 import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
-import { AGGREGATE_TRAILER_FORMAT } from '../../src/binary-codec/constant/aggregate-trailer-format.constant';
-import { aggregateTrailerCodec } from '../../src/binary-codec/util/aggregate-trailer-codec.util';
-import { createVarintCodec } from '../../src/binary-codec/util/create-varint-codec.util';
+import { AGGREGATE_TRAILER_FORMAT } from '../../src/binary-codec/constant/aggregate-trailer-format.constant.ts';
+import { aggregateTrailerCodec } from '../../src/binary-codec/util/aggregate-trailer-codec.util.ts';
+import { createVarintCodec } from '../../src/binary-codec/util/create-varint-codec.util.ts';
 
 const { read: readAggregateTrailer, write: writeAggregateTrailer } = aggregateTrailerCodec;
 

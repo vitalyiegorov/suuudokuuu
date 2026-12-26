@@ -3,10 +3,10 @@ import { describe, expect, it } from 'bun:test';
 import { BitmaskSolver } from '@suuudokuuu/solver-bitmask';
 import { createSeededRandom, UNIQUENESS_COUNT_LIMIT } from '@suuudokuuu/solver-core';
 
-import { Sudoku } from '../../src/sudoku/class/sudoku.class';
-import { defaultSudokuConfig } from '../../src/sudoku/constant/default-sudoku-config.constant';
-import { DifficultyEnum } from '../../src/sudoku/enum/difficulty.enum';
-import { fieldToGrid } from '../../src/sudoku/util/field-to-grid.util';
+import { Sudoku } from '../../src/sudoku/class/sudoku.class.ts';
+import { defaultSudokuConfig } from '../../src/sudoku/constant/default-sudoku-config.constant.ts';
+import { DifficultyEnum } from '../../src/sudoku/enum/difficulty.enum.ts';
+import { fieldToGrid } from '../../src/sudoku/util/field-to-grid.util.ts';
 
 const seed = 20260823;
 

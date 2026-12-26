@@ -1,6 +1,6 @@
 import { isDefined } from '@rnw-community/shared';
 
-import type { TechniqueExampleInterface } from '../../interfaces/technique-example.interface';
+import type { TechniqueExampleInterface } from '../../interfaces/technique-example.interface.ts';
 
 interface Props {
     example: TechniqueExampleInterface;

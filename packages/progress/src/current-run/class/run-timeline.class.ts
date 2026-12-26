@@ -3,12 +3,12 @@ import { defaultSudokuConfig, getCellKey } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import { isNotUndefined, isUndefined } from 'effect/Predicate';
 
-import { SudokuScoring } from '../../scoring/class/sudoku-scoring.class';
-import { defaultScoringConfig } from '../../scoring/constant/default-scoring-config.constant';
+import { SudokuScoring } from '../../scoring/class/sudoku-scoring.class.ts';
+import { defaultScoringConfig } from '../../scoring/constant/default-scoring-config.constant.ts';
 
-import type { PlayerStatsType } from '../../player-stats/type/player-stats.type';
-import type { CurrentRunType } from '../type/current-run.type';
-import type { TimelineEventType } from '../type/timeline-event.type';
+import type { PlayerStatsType } from '../../player-stats/type/player-stats.type.ts';
+import type { CurrentRunType } from '../type/current-run.type.ts';
+import type { TimelineEventType } from '../type/timeline-event.type.ts';
 import type { CellInterface, ScoredCellsInterface } from '@suuudokuuu/generator';
 
 type TechniqueUsageCountsType = PlayerStatsType['techniqueUsageCounts'];

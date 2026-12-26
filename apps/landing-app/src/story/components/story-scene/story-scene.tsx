@@ -1,4 +1,4 @@
-import { StorySceneEnum } from '../../enums/story-scene.enum';
+import { StorySceneEnum } from '../../enums/story-scene.enum.ts';
 
 import type { ReactNode } from 'react';
 

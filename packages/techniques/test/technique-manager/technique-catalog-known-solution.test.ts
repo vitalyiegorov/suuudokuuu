@@ -2,8 +2,8 @@ import { describe, expect, it } from 'bun:test';
 
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 
-import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
-import { createTechniqueStrategies } from '../../src/technique-manager/util/create-technique-strategies.util';
+import { CandidateContext } from '../../src/@generic/class/candidate-context.class.ts';
+import { createTechniqueStrategies } from '../../src/technique-manager/util/create-technique-strategies.util.ts';
 
 interface KnownSolutionBoardInterface {
     board: string[];

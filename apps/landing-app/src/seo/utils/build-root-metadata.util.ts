@@ -1,4 +1,4 @@
-import { SITE_APP_STORE_ID, SITE_NAME, SITE_ORIGIN } from '../constants/site.constant';
+import { SITE_APP_STORE_ID, SITE_NAME, SITE_ORIGIN } from '../constants/site.constant.ts';
 
 import type { Metadata } from 'next';
 

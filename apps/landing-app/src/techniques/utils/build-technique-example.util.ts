@@ -3,11 +3,11 @@ import { TechniqueManager, createTechniqueStrategies } from '@suuudokuuu/techniq
 
 import { isDefined } from '@rnw-community/shared';
 
-import { formatCellLabel } from './format-cell-label.util';
+import { formatCellLabel } from './format-cell-label.util.ts';
 
-import type { TechniqueExampleCandidateInterface } from '../interfaces/technique-example-candidate.interface';
-import type { TechniqueExampleCellInterface } from '../interfaces/technique-example-cell.interface';
-import type { TechniqueExampleInterface } from '../interfaces/technique-example.interface';
+import type { TechniqueExampleCandidateInterface } from '../interfaces/technique-example-candidate.interface.ts';
+import type { TechniqueExampleCellInterface } from '../interfaces/technique-example-cell.interface.ts';
+import type { TechniqueExampleInterface } from '../interfaces/technique-example.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { SolutionTechniqueEnum, TechniqueResultInterface } from '@suuudokuuu/techniques';
 

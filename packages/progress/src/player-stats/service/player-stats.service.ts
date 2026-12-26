@@ -3,9 +3,9 @@ import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 import * as SqlClient from 'effect/sql/SqlClient';
 
-import { PlayerStatsRepository } from '../repository/player-stats.repository';
+import { PlayerStatsRepository } from '../repository/player-stats.repository.ts';
 
-import type { PlayerStatsType } from '../type/player-stats.type';
+import type { PlayerStatsType } from '../type/player-stats.type.ts';
 
 const mergeDayNumbers = (local: readonly number[], imported: readonly number[]) =>
     [...new Set([...local, ...imported])].sort((first, second) => first - second);

@@ -1,4 +1,4 @@
-import { DailyArchiveDay } from '../daily-archive-day/daily-archive-day';
+import { DailyArchiveDay } from '../daily-archive-day/daily-archive-day.tsx';
 
 interface Props {
     dates: readonly string[];

@@ -7,11 +7,11 @@ import * as Schedule from 'effect/Schedule';
 
 import { getErrorMessage } from '@rnw-community/shared';
 
-import { SITE_ORIGIN } from '../src/seo/constants/site.constant';
+import { SITE_ORIGIN } from '../src/seo/constants/site.constant.ts';
 
-import { handleGeneratorError } from './utils/handle-generator-error.util';
-import { readCanonical } from './utils/read-canonical.util';
-import { runHttpScript, unwrapHttpError } from './utils/run-http-script.util';
+import { handleGeneratorError } from './utils/handle-generator-error.util.ts';
+import { readCanonical } from './utils/read-canonical.util.ts';
+import { runHttpScript, unwrapHttpError } from './utils/run-http-script.util.ts';
 
 const HTTP_OK = 200;
 const CONCURRENCY = 8;

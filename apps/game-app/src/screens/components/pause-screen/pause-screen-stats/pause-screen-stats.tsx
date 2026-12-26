@@ -1,10 +1,10 @@
 import { useLingui } from '@lingui/react/macro';
 import { AppMetricStrip, AppMetricStripSeparator, AppMetricStripValueItem } from '@suuudokuuu/ui';
 
-import { useSettings } from '../../../../settings/query/use-settings.query';
-import { PauseScreenSelectors } from '../pause-screen.selectors';
+import { useSettings } from '../../../../settings/query/use-settings.query.ts';
+import { PauseScreenSelectors } from '../pause-screen.selectors.ts';
 
-import { PauseScreenStatsStyles as styles } from './pause-screen-stats.styles';
+import { PauseScreenStatsStyles as styles } from './pause-screen-stats.styles.ts';
 
 interface Props {
     readonly timeText: string;

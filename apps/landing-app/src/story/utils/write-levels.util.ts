@@ -1,21 +1,21 @@
 import { Euler } from 'three';
 
-import { ECHO_LAYERS, LEVEL_COLORS } from '../constants/level-colors.constant';
-import { BOARD_CELLS, LEVEL_COUNT, TILE_COUNT, TILE_SLOT } from '../constants/tile-layout.constant';
-import { TILES } from '../constants/tiles.constant';
+import { ECHO_LAYERS, LEVEL_COLORS } from '../constants/level-colors.constant.ts';
+import { BOARD_CELLS, LEVEL_COUNT, TILE_COUNT, TILE_SLOT } from '../constants/tile-layout.constant.ts';
+import { TILES } from '../constants/tiles.constant.ts';
 
-import { addColors } from './add-colors.util';
-import { getBoardPoint } from './get-board-point.util';
-import { lightTile } from './light-tile.util';
-import { markTile } from './mark-tile.util';
-import { pitchTile } from './pitch-tile.util';
-import { placeTile } from './place-tile.util';
-import { readAt } from './read-at.util';
-import { scaleColor } from './scale-color.util';
-import { bell, smoothBetween } from './story-math.util';
-import { turnTiles } from './turn-tiles.util';
+import { addColors } from './add-colors.util.ts';
+import { getBoardPoint } from './get-board-point.util.ts';
+import { lightTile } from './light-tile.util.ts';
+import { markTile } from './mark-tile.util.ts';
+import { pitchTile } from './pitch-tile.util.ts';
+import { placeTile } from './place-tile.util.ts';
+import { readAt } from './read-at.util.ts';
+import { scaleColor } from './scale-color.util.ts';
+import { bell, smoothBetween } from './story-math.util.ts';
+import { turnTiles } from './turn-tiles.util.ts';
 
-import type { StoryMomentInterface } from '../interfaces/story-moment.interface';
+import type { StoryMomentInterface } from '../interfaces/story-moment.interface.ts';
 
 const LEVEL_DROP = 10.5;
 const LEVEL_LAYERS: readonly number[] = [4, 0, 1, 3, 5, 2, 7];

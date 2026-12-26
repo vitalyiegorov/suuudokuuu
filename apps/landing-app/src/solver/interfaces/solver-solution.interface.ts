@@ -1,4 +1,4 @@
-import type { SolvePathInterface } from './solve-path.interface';
+import type { SolvePathInterface } from './solve-path.interface.ts';
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 
 export interface SolverSolutionInterface extends SolvePathInterface {

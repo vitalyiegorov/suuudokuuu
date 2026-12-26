@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
-import { JsonLd } from '../../../seo/components/json-ld/json-ld';
-import { PageHeader } from '../../../seo/components/page-header/page-header';
-import { AUTHOR_PERSON_SCHEMA, SCHEMA_CONTEXT } from '../../../seo/constants/schema.constant';
+import { JsonLd } from '../../../seo/components/json-ld/json-ld.tsx';
+import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
+import { AUTHOR_PERSON_SCHEMA, SCHEMA_CONTEXT } from '../../../seo/constants/schema.constant.ts';
 import {
     DEFAULT_LOCALE,
     SITE_AUTHOR_NAME,
@@ -10,15 +10,15 @@ import {
     SITE_GITHUB_URL,
     SITE_LICENSE,
     SITE_NAME
-} from '../../../seo/constants/site.constant';
-import { buildLocaleUrl } from '../../../seo/utils/build-locale-url.util';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
-import { sudokuDifficultyRatingPageMetadata } from '../guides/sudoku-difficulty-rating/metadata';
-import { homePageMetadata } from '../metadata';
-import { techniquesPageMetadata } from '../techniques/metadata';
-import { whySuuudokuuuPageMetadata } from '../why-suuudokuuu/metadata';
+} from '../../../seo/constants/site.constant.ts';
+import { buildLocaleUrl } from '../../../seo/utils/build-locale-url.util.ts';
+import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
+import { sudokuDifficultyRatingPageMetadata } from '../guides/sudoku-difficulty-rating/metadata.ts';
+import { homePageMetadata } from '../metadata.ts';
+import { techniquesPageMetadata } from '../techniques/metadata.ts';
+import { whySuuudokuuuPageMetadata } from '../why-suuudokuuu/metadata.ts';
 
-import { aboutPageMetadata } from './metadata';
+import { aboutPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

@@ -4,12 +4,12 @@ import LucideX from 'lucide-react-native/icons/x';
 import { use, useEffect, useRef } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { HomeHrefConstant } from '../../constants/home-href.constant';
-import { getSheetBackgroundColor } from '../../utils/get-sheet-background-color.util';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { HomeHrefConstant } from '../../constants/home-href.constant.ts';
+import { getSheetBackgroundColor } from '../../utils/get-sheet-background-color.util.ts';
 
-import { SheetFrameSelectors } from './sheet-frame.selectors';
-import { SheetFrameStyles as styles } from './sheet-frame.styles';
+import { SheetFrameSelectors } from './sheet-frame.selectors.ts';
+import { SheetFrameStyles as styles } from './sheet-frame.styles.ts';
 
 import type { KeyboardEvent, ReactNode, SyntheticEvent } from 'react';
 

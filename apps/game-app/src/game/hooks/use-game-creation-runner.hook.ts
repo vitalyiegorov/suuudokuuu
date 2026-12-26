@@ -7,14 +7,14 @@ import { AppState } from 'react-native';
 
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
-import { Alert } from '../../@generic/components/alert/alert';
-import { HomeHrefConstant } from '../../@generic/constants/home-href.constant';
-import { appRuntime } from '../../@generic/runtime/app.runtime';
-import { LoaderPaintDelayMillisecondsConstant } from '../constant/loader-paint-delay.constant';
-import { PuzzleGenerationService } from '../service/puzzle-generation.service';
-import { runCurrentRunCommand } from '../utils/run-current-run-command.util';
+import { Alert } from '../../@generic/components/alert/alert.ts';
+import { HomeHrefConstant } from '../../@generic/constants/home-href.constant.ts';
+import { appRuntime } from '../../@generic/runtime/app.runtime.ts';
+import { LoaderPaintDelayMillisecondsConstant } from '../constant/loader-paint-delay.constant.ts';
+import { PuzzleGenerationService } from '../service/puzzle-generation.service.ts';
+import { runCurrentRunCommand } from '../utils/run-current-run-command.util.ts';
 
-import type { AppServices } from '../../@generic/runtime/app.runtime';
+import type { AppServices } from '../../@generic/runtime/app.runtime.ts';
 import type * as Fiber from 'effect/Fiber';
 
 export const useGameCreationRunner = () => {

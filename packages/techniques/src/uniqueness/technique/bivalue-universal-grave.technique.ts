@@ -1,14 +1,14 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import { createPlacementResult } from '../../@generic/util/create-placement-result.util';
-import { getUniqueCells } from '../../@generic/util/get-unique-cells.util';
-import { isSameCell } from '../../@generic/util/is-same-cell.util';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import { createPlacementResult } from '../../@generic/util/create-placement-result.util.ts';
+import { getUniqueCells } from '../../@generic/util/get-unique-cells.util.ts';
+import { isSameCell } from '../../@generic/util/is-same-cell.util.ts';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { CandidateUnitInterface } from '../../@generic/interface/candidate-unit.interface';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { CandidateUnitInterface } from '../../@generic/interface/candidate-unit.interface.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const graveCandidateCount = 2;

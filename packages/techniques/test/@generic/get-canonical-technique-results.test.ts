@@ -2,13 +2,13 @@ import { describe, expect, it } from 'bun:test';
 
 import { getFieldCell } from '@suuudokuuu/generator';
 
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { createPlacementResult } from '../../src/@generic/util/create-placement-result.util';
-import { getCanonicalTechniqueResults } from '../../src/@generic/util/get-canonical-technique-results.util';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { createPlacementResult } from '../../src/@generic/util/create-placement-result.util.ts';
+import { getCanonicalTechniqueResults } from '../../src/@generic/util/get-canonical-technique-results.util.ts';
 
-import { BLANK_FIELD } from './constant/blank-field.constant';
+import { BLANK_FIELD } from './constant/blank-field.constant.ts';
 
-import type { TechniqueResultInterface } from '../../src/@generic/interface/technique-result.interface';
+import type { TechniqueResultInterface } from '../../src/@generic/interface/technique-result.interface.ts';
 
 const firstCell = getFieldCell(BLANK_FIELD, { x: 0, y: 0 });
 const secondCell = getFieldCell(BLANK_FIELD, { x: 1, y: 0 });

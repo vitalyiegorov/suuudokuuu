@@ -1,4 +1,4 @@
-import { DLXNode } from './dlx-node.class';
+import { DLXNode } from './dlx-node.class.ts';
 
 export class DLXColumnNode extends DLXNode {
     size = 0;

@@ -1,22 +1,22 @@
 import { Euler, MathUtils } from 'three';
 
-import { BOARD_CELLS, BOARD_SIZE, BOX_SIZE, OPENING_LAYER, TILE_STRIDE, TILE_SLOT } from '../constants/tile-layout.constant';
+import { BOARD_CELLS, BOARD_SIZE, BOX_SIZE, OPENING_LAYER, TILE_STRIDE, TILE_SLOT } from '../constants/tile-layout.constant.ts';
 
-import { addColors } from './add-colors.util';
-import { getBoardPoint } from './get-board-point.util';
-import { lightTile } from './light-tile.util';
-import { markTile } from './mark-tile.util';
-import { parkTiles } from './park-tiles.util';
-import { pitchTile } from './pitch-tile.util';
-import { placeTile } from './place-tile.util';
-import { readBand } from './read-band.util';
-import { scaleColor } from './scale-color.util';
-import { bell, clampUnit, smoothBetween } from './story-math.util';
-import { turnTiles } from './turn-tiles.util';
+import { addColors } from './add-colors.util.ts';
+import { getBoardPoint } from './get-board-point.util.ts';
+import { lightTile } from './light-tile.util.ts';
+import { markTile } from './mark-tile.util.ts';
+import { parkTiles } from './park-tiles.util.ts';
+import { pitchTile } from './pitch-tile.util.ts';
+import { placeTile } from './place-tile.util.ts';
+import { readBand } from './read-band.util.ts';
+import { scaleColor } from './scale-color.util.ts';
+import { bell, clampUnit, smoothBetween } from './story-math.util.ts';
+import { turnTiles } from './turn-tiles.util.ts';
 
-import type { StoryColorInterface } from '../interfaces/story-color.interface';
-import type { StoryDataInterface } from '../interfaces/story-data.interface';
-import type { StoryMomentInterface } from '../interfaces/story-moment.interface';
+import type { StoryColorInterface } from '../interfaces/story-color.interface.ts';
+import type { StoryDataInterface } from '../interfaces/story-data.interface.ts';
+import type { StoryMomentInterface } from '../interfaces/story-moment.interface.ts';
 
 const BLANK = { red: 0.028, green: 0.045, blue: 0.09 } as const;
 const GIVEN = { red: 0.05, green: 0.12, blue: 0.34 } as const;

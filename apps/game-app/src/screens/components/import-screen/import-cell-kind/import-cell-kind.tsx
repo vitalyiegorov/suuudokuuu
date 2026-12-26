@@ -1,9 +1,9 @@
 import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
-import { ImportEntryKind } from '../import-entry-kind/import-entry-kind';
-import { ImportLegend } from '../import-legend/import-legend';
+import { ImportEntryKind } from '../import-entry-kind/import-entry-kind.tsx';
+import { ImportLegend } from '../import-legend/import-legend.tsx';
 
-import type { ImportReviewStateInterface } from '../interface/import-review-state.interface';
+import type { ImportReviewStateInterface } from '../interface/import-review-state.interface.ts';
 
 const digitPattern = /[1-9]/u;
 

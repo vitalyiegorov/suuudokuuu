@@ -1,10 +1,10 @@
-import { ORGANIZATION_SCHEMA, SCHEMA_CONTEXT } from '../../constants/schema.constant';
-import { SITE_APP_STORE_URL, SITE_GITHUB_URL, SITE_GOOGLE_PLAY_URL, SITE_LICENSE_URL, SITE_ORIGIN } from '../../constants/site.constant';
-import { buildLocaleUrl } from '../../utils/build-locale-url.util';
-import { extractNodeText } from '../../utils/extract-node-text.util';
-import { JsonLd } from '../json-ld/json-ld';
+import { ORGANIZATION_SCHEMA, SCHEMA_CONTEXT } from '../../constants/schema.constant.ts';
+import { SITE_APP_STORE_URL, SITE_GITHUB_URL, SITE_GOOGLE_PLAY_URL, SITE_LICENSE_URL, SITE_ORIGIN } from '../../constants/site.constant.ts';
+import { buildLocaleUrl } from '../../utils/build-locale-url.util.ts';
+import { extractNodeText } from '../../utils/extract-node-text.util.ts';
+import { JsonLd } from '../json-ld/json-ld.tsx';
 
-import type { LocaleType } from '../../types/locale.type';
+import type { LocaleType } from '../../types/locale.type.ts';
 import type { ReactNode } from 'react';
 
 const APPLICATION_CATEGORY = 'GameApplication';

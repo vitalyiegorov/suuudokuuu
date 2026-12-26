@@ -2,9 +2,9 @@ import { describe, expect, it } from 'bun:test';
 
 import { createSeededRandom } from '@suuudokuuu/solver-core';
 
-import { pickRatedCorpusPuzzle } from '../../src/corpus/util/pick-rated-corpus-puzzle.util';
+import { pickRatedCorpusPuzzle } from '../../src/corpus/util/pick-rated-corpus-puzzle.util.ts';
 
-import type { RatedCorpusPuzzleInterface } from '../../src/corpus/interface/rated-corpus-puzzle.interface';
+import type { RatedCorpusPuzzleInterface } from '../../src/corpus/interface/rated-corpus-puzzle.interface.ts';
 
 const SAMPLE_SEED = 31;
 const CORPUS_SIZE = 3;

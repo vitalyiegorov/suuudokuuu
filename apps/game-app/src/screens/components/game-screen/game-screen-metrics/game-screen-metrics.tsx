@@ -1,12 +1,12 @@
 import { useLingui } from '@lingui/react/macro';
 import { AppMetricStrip, AppMetricStripItem, AppMetricStripSeparator, AppMetricStripValueItem } from '@suuudokuuu/ui';
 
-import { useTimerText } from '../../../../@generic/hooks/use-timer-text.hook';
-import { useSettings } from '../../../../settings/query/use-settings.query';
-import { GameScreenMistakesValue } from '../game-screen-mistakes-value/game-screen-mistakes-value';
-import { GameScreenSelectors } from '../game-screen.selectors';
+import { useTimerText } from '../../../../@generic/hooks/use-timer-text.hook.ts';
+import { useSettings } from '../../../../settings/query/use-settings.query.ts';
+import { GameScreenMistakesValue } from '../game-screen-mistakes-value/game-screen-mistakes-value.tsx';
+import { GameScreenSelectors } from '../game-screen.selectors.ts';
 
-import { GameScreenMetricsStyles as styles } from './game-screen-metrics.styles';
+import { GameScreenMetricsStyles as styles } from './game-screen-metrics.styles.ts';
 
 interface Props {
     readonly elapsedTime: number;

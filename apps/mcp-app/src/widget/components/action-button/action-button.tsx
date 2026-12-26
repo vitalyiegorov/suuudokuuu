@@ -1,6 +1,6 @@
-import { WidgetIcon } from '../widget-icon/widget-icon';
+import { WidgetIcon } from '../widget-icon/widget-icon.tsx';
 
-import type { WidgetIconEnum } from '../../enums/widget-icon.enum';
+import type { WidgetIconEnum } from '../../enums/widget-icon.enum.ts';
 import type { MouseEventHandler } from 'react';
 
 interface Props {

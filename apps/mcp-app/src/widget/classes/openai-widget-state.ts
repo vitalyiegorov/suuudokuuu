@@ -7,12 +7,12 @@ import * as Schema from 'effect/Schema';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { isTrustedPlayUrl } from '../utils/is-trusted-play-url.util';
-import { preservesGivens } from '../utils/preserves-givens.util';
+import { isTrustedPlayUrl } from '../utils/is-trusted-play-url.util.ts';
+import { preservesGivens } from '../utils/preserves-givens.util.ts';
 
-import type { WidgetGameInterface } from '../interfaces/widget-game.interface';
-import type { WidgetProgressInterface } from '../interfaces/widget-progress.interface';
-import type { WidgetPuzzleInterface } from '../interfaces/widget-puzzle.interface';
+import type { WidgetGameInterface } from '../interfaces/widget-game.interface.ts';
+import type { WidgetProgressInterface } from '../interfaces/widget-progress.interface.ts';
+import type { WidgetPuzzleInterface } from '../interfaces/widget-puzzle.interface.ts';
 
 const gridPattern = /^[1-9.]{81}$/u;
 const decodeProgress = Schema.decodeUnknownOption(

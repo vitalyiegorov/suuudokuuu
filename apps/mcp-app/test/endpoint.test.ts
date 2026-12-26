@@ -11,7 +11,7 @@ import * as Schema from 'effect/Schema';
 
 import { isString } from '@rnw-community/shared';
 
-import { fetch } from '../src/index.js';
+import { fetch } from '../src/index.ts';
 
 import contract from './fixtures/contract.json' with { type: 'json' };
 

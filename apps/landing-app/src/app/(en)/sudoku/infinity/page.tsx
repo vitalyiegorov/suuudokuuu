@@ -1,8 +1,8 @@
-import { InfinitySudokuPage } from '../../../../difficulty/components/infinity-sudoku-page/infinity-sudoku-page';
-import { DEFAULT_LOCALE } from '../../../../seo/constants/site.constant';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
+import { InfinitySudokuPage } from '../../../../difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx';
+import { DEFAULT_LOCALE } from '../../../../seo/constants/site.constant.ts';
+import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
 
-import { infinitySudokuPageMetadata } from './metadata';
+import { infinitySudokuPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

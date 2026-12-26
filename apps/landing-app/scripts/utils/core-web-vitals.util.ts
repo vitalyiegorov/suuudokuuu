@@ -4,9 +4,9 @@ import * as HttpClient from 'effect/http/HttpClient';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { SITE_ORIGIN } from '../../src/seo/constants/site.constant';
+import { SITE_ORIGIN } from '../../src/seo/constants/site.constant.ts';
 
-import { isJsonRecord, isOk, readArray, readJsonResponse, readNumber, readRecord, readString } from './read-json.util';
+import { isJsonRecord, isOk, readArray, readJsonResponse, readNumber, readRecord, readString } from './read-json.util.ts';
 
 const CRUX_NO_DATA_STATUS = 404;
 const CRUX_ENDPOINT = 'https://chromeuxreport.googleapis.com/v1/records:queryRecord';

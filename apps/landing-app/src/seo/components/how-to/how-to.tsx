@@ -1,8 +1,8 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { SCHEMA_CONTEXT } from '../../constants/schema.constant';
-import { extractNodeText } from '../../utils/extract-node-text.util';
-import { JsonLd } from '../json-ld/json-ld';
+import { SCHEMA_CONTEXT } from '../../constants/schema.constant.ts';
+import { extractNodeText } from '../../utils/extract-node-text.util.ts';
+import { JsonLd } from '../json-ld/json-ld.tsx';
 
 import type { ReactNode } from 'react';
 

@@ -1,4 +1,4 @@
-import { SITE_ORIGIN } from '../../constants/site.constant.js';
+import { SITE_ORIGIN } from '../../constants/site.constant.ts';
 
 const sharedUrlPrefix = `${SITE_ORIGIN}/shared/`;
 

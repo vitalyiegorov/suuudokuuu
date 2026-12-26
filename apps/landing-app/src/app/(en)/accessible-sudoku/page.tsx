@@ -1,19 +1,19 @@
 import Link from 'next/link';
 
-import { OpenInApp } from '../../../play/components/open-in-app/open-in-app';
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { PageHeader } from '../../../seo/components/page-header/page-header';
-import { SITE_NAME } from '../../../seo/constants/site.constant';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
-import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary';
-import { largePrintSudokuPageMetadata } from '../large-print-sudoku/metadata';
-import { homePageMetadata } from '../metadata';
-import { relaxingSudokuPageMetadata } from '../relaxing-sudoku/metadata';
-import { sudokuForSeniorsPageMetadata } from '../sudoku-for-seniors/metadata';
-import { sudokuKeyboardShortcutsPageMetadata } from '../sudoku-keyboard-shortcuts/metadata';
+import { OpenInApp } from '../../../play/components/open-in-app/open-in-app.tsx';
+import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
+import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
+import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
+import { SITE_NAME } from '../../../seo/constants/site.constant.ts';
+import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
+import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary.tsx';
+import { largePrintSudokuPageMetadata } from '../large-print-sudoku/metadata.ts';
+import { homePageMetadata } from '../metadata.ts';
+import { relaxingSudokuPageMetadata } from '../relaxing-sudoku/metadata.ts';
+import { sudokuForSeniorsPageMetadata } from '../sudoku-for-seniors/metadata.ts';
+import { sudokuKeyboardShortcutsPageMetadata } from '../sudoku-keyboard-shortcuts/metadata.ts';
 
-import { accessibleSudokuPageMetadata } from './metadata';
+import { accessibleSudokuPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

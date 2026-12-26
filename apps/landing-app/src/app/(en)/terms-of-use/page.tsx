@@ -1,12 +1,12 @@
 import Link from 'next/link';
 
-import { PageHeader } from '../../../seo/components/page-header/page-header';
-import { SITE_AUTHOR_NAME, SITE_LICENSE, SITE_LICENSE_URL, SITE_NAME } from '../../../seo/constants/site.constant';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
-import { homePageMetadata } from '../metadata';
-import { privacyPolicyPageMetadata } from '../privacy-policy/metadata';
+import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
+import { SITE_AUTHOR_NAME, SITE_LICENSE, SITE_LICENSE_URL, SITE_NAME } from '../../../seo/constants/site.constant.ts';
+import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
+import { homePageMetadata } from '../metadata.ts';
+import { privacyPolicyPageMetadata } from '../privacy-policy/metadata.ts';
 
-import { termsOfUsePageMetadata } from './metadata';
+import { termsOfUsePageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

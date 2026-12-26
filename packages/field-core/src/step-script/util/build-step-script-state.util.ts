@@ -2,19 +2,19 @@ import { defaultSudokuConfig, getCellKey } from '@suuudokuuu/generator';
 
 import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
-import { HintLevelEnum } from '../enum/hint-level.enum';
-import { HintRegionKindEnum } from '../enum/hint-region-kind.enum';
-import { StepScriptStepKindEnum } from '../enum/step-script-step-kind.enum';
+import { HintLevelEnum } from '../enum/hint-level.enum.ts';
+import { HintRegionKindEnum } from '../enum/hint-region-kind.enum.ts';
+import { StepScriptStepKindEnum } from '../enum/step-script-step-kind.enum.ts';
 
-import { getDeductionRegion } from './get-deduction-region.util';
-import { getWitnessCells } from './get-witness-cells.util';
-import { revealStepLinks } from './reveal-step-links.util';
+import { getDeductionRegion } from './get-deduction-region.util.ts';
+import { getWitnessCells } from './get-witness-cells.util.ts';
+import { revealStepLinks } from './reveal-step-links.util.ts';
 
-import type { HintRegionInterface } from '../interface/hint-region.interface';
-import type { StepScriptRevealCandidatesStepInterface } from '../interface/step-script-reveal-candidates-step.interface';
-import type { StepScriptStateInterface } from '../interface/step-script-state.interface';
-import type { StepScriptInterface } from '../interface/step-script.interface';
-import type { StepScriptStepType } from '../type/step-script-step.type';
+import type { HintRegionInterface } from '../interface/hint-region.interface.ts';
+import type { StepScriptRevealCandidatesStepInterface } from '../interface/step-script-reveal-candidates-step.interface.ts';
+import type { StepScriptStateInterface } from '../interface/step-script-state.interface.ts';
+import type { StepScriptInterface } from '../interface/step-script.interface.ts';
+import type { StepScriptStepType } from '../type/step-script-step.type.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const addCandidateValues = (target: Map<string, number[]>, cellKey: string, values: number[]): void => {

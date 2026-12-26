@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { useVibration } from '../../hooks/use-vibration.hook';
+import { useVibration } from '../../hooks/use-vibration.hook.ts';
 
 import type { Link } from 'expo-router';
 import type { ComponentProps } from 'react';

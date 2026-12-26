@@ -12,15 +12,15 @@ import { AccessibilityInfo } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { appRuntime } from '../../../../@generic/runtime/app.runtime';
-import { logErrorCause } from '../../../../@generic/utils/log-error-cause.util';
-import { ChallengeLossReason } from '../../../../challenge/enums/challenge-loss-reason.enum';
-import { classifyTimelineMove } from '../../../../challenge/utils/classify-timeline-move.util';
-import { finishGameOnce } from '../../../../game/utils/finish-game-once.util';
-import { gameGetFieldStatePayload } from '../../../../game/utils/game-get-field-state-payload.util';
+import { appRuntime } from '../../../../@generic/runtime/app.runtime.ts';
+import { logErrorCause } from '../../../../@generic/utils/log-error-cause.util.ts';
+import { ChallengeLossReason } from '../../../../challenge/enums/challenge-loss-reason.enum.ts';
+import { classifyTimelineMove } from '../../../../challenge/utils/classify-timeline-move.util.ts';
+import { finishGameOnce } from '../../../../game/utils/finish-game-once.util.ts';
+import { gameGetFieldStatePayload } from '../../../../game/utils/game-get-field-state-payload.util.ts';
 
-import type { FieldRef } from '../../../../game/components/field/field';
-import type { GameEventStateInterface } from '../../../../game/interface/game-event-state.interface';
+import type { FieldRef } from '../../../../game/components/field/field.tsx';
+import type { GameEventStateInterface } from '../../../../game/interface/game-event-state.interface.ts';
 import type { FieldEngine } from '@suuudokuuu/field-core';
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { RefObject } from 'react';

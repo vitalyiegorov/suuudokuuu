@@ -1,8 +1,8 @@
 import { isNotEmptyArray, isPositiveNumber } from '@rnw-community/shared';
 
-import { historyGetBestRating } from './history-get-best-rating.util';
+import { historyGetBestRating } from './history-get-best-rating.util.ts';
 
-import type { HistorySeProfileInterface } from '../interfaces/history-se-profile.interface';
+import type { HistorySeProfileInterface } from '../interfaces/history-se-profile.interface.ts';
 import type { CompletedGameType, DifficultyStatsType } from '@suuudokuuu/progress';
 
 const HistorySeProfileRecentWinsSampleSize = 20;

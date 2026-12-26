@@ -4,9 +4,9 @@ import { readFileSync } from 'node:fs';
 import { createCanvas } from '@napi-rs/canvas';
 import jpeg from 'jpeg-js';
 
-import { WHOLE_IMAGE_REGION, drawCanvasRegion, readCanvasImage } from '../../scripts/shared/read-canvas-region';
-import { FIXTURE_DIRECTORY, readFixtureManifest } from '../../scripts/shared/write-fixture';
-import { GridRecognitionKindEnum, recognizeGrid } from '../../src/index';
+import { WHOLE_IMAGE_REGION, drawCanvasRegion, readCanvasImage } from '../../scripts/shared/read-canvas-region.ts';
+import { FIXTURE_DIRECTORY, readFixtureManifest } from '../../scripts/shared/write-fixture.ts';
+import { GridRecognitionKindEnum, recognizeGrid } from '../../src/index.ts';
 
 const CELL_COUNT = 81;
 const MINIMUM_PHOTO_CELL_ACCURACY = 0.995;

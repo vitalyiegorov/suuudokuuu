@@ -1,8 +1,8 @@
 import { useLingui } from '@lingui/react/macro';
 
-import { PageChain } from '../../../seo/components/page-chain/page-chain';
+import { PageChain } from '../../../seo/components/page-chain/page-chain.tsx';
 
-import type { PageMetadataInterface } from '../../../seo/interfaces/page-metadata.interface';
+import type { PageMetadataInterface } from '../../../seo/interfaces/page-metadata.interface.ts';
 
 interface Props {
     previous?: PageMetadataInterface;

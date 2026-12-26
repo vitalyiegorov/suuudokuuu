@@ -1,9 +1,9 @@
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { SecondsPerDay, SecondsPerHour, SecondsPerMinute } from '../../@generic/constants/time.constant';
-import { ChallengeDurationUnit } from '../enums/challenge-duration-unit.enum';
+import { SecondsPerDay, SecondsPerHour, SecondsPerMinute } from '../../@generic/constants/time.constant.ts';
+import { ChallengeDurationUnit } from '../enums/challenge-duration-unit.enum.ts';
 
-import type { ChallengeDurationPartsInterface } from '../interfaces/challenge-duration.interface';
+import type { ChallengeDurationPartsInterface } from '../interfaces/challenge-duration.interface.ts';
 
 const getSecondaryPart = (unit: ChallengeDurationUnit, value: number): Pick<ChallengeDurationPartsInterface, 'secondary'> =>
     isPositiveNumber(value) ? { secondary: { unit, value } } : {};

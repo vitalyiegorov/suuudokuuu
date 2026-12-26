@@ -3,15 +3,15 @@ import { use } from 'react';
 import { View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 
-import { ChallengeAwayBands } from '../../../challenge/components/challenge-away-bands/challenge-away-bands';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { replayGetStepProgress } from '../../utils/replay-get-step-progress.util';
+import { ChallengeAwayBands } from '../../../challenge/components/challenge-away-bands/challenge-away-bands.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { replayGetStepProgress } from '../../utils/replay-get-step-progress.util.ts';
 
-import { useReplayScrubberGesture } from './hooks/use-replay-scrubber-gesture.hook';
-import { ReplayScrubberSelectors } from './replay-scrubber.selectors';
-import { ReplayScrubberStyles as styles } from './replay-scrubber.styles';
+import { useReplayScrubberGesture } from './hooks/use-replay-scrubber-gesture.hook.ts';
+import { ReplayScrubberSelectors } from './replay-scrubber.selectors.ts';
+import { ReplayScrubberStyles as styles } from './replay-scrubber.styles.ts';
 
-import type { ChallengeAwayRangeInterface } from '../../../challenge/interfaces/challenge-away-range.interface';
+import type { ChallengeAwayRangeInterface } from '../../../challenge/interfaces/challenge-away-range.interface.ts';
 import type { AccessibilityActionEvent } from 'react-native';
 
 interface Props {

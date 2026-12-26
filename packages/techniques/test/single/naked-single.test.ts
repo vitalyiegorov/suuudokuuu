@@ -4,10 +4,10 @@ import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { NakedSingleTechnique } from '../../src/single/technique/naked-single.technique';
-import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util';
+import { CandidateContext } from '../../src/@generic/class/candidate-context.class.ts';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { NakedSingleTechnique } from '../../src/single/technique/naked-single.technique.ts';
+import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util.ts';
 
 import type { CellInterface } from '@suuudokuuu/generator';
 

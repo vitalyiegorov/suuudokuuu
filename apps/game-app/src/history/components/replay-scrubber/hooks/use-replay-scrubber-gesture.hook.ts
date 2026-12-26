@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useCompetingGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
 
-import { replayGetStepFromPosition } from '../../../utils/replay-get-step-from-position.util';
-import { ReplayScrubberThumbSizeConstant } from '../constant/replay-scrubber-thumb-size.constant';
+import { replayGetStepFromPosition } from '../../../utils/replay-get-step-from-position.util.ts';
+import { ReplayScrubberThumbSizeConstant } from '../constant/replay-scrubber-thumb-size.constant.ts';
 
 import type { LayoutChangeEvent } from 'react-native';
 

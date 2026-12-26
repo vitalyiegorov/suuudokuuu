@@ -2,9 +2,9 @@ import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { ChallengeStatCountBadgeStyles as styles } from './challenge-stat-count-badge.styles';
+import { ChallengeStatCountBadgeStyles as styles } from './challenge-stat-count-badge.styles.ts';
 
 interface Props {
     readonly count: number;

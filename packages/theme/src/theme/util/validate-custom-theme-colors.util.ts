@@ -1,11 +1,11 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { compositeColors } from './composite-colors.util';
-import { getContrastRatio } from './get-contrast-ratio.util';
-import { parseColor } from './parse-color.util';
+import { compositeColors } from './composite-colors.util.ts';
+import { getContrastRatio } from './get-contrast-ratio.util.ts';
+import { parseColor } from './parse-color.util.ts';
 
-import type { ThemeContrastIssueInterface } from '../interface/theme-contrast-issue.interface';
-import type { ThemeInterface } from '../interface/theme.interface';
+import type { ThemeContrastIssueInterface } from '../interface/theme-contrast-issue.interface.ts';
+import type { ThemeInterface } from '../interface/theme.interface.ts';
 
 type ThemeColorsType = ThemeInterface['colors'];
 

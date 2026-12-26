@@ -1,18 +1,18 @@
 import Link from 'next/link';
 
-import { PrintableDownloadCard } from '../../../printable/components/printable-download-card/printable-download-card';
-import { PRINTABLE_BLANK_GRID_PAGE_COUNT } from '../../../printable/constants/printable-page-count.constant';
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { PageHeader } from '../../../seo/components/page-header/page-header';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
-import { largePrintSudokuPageMetadata } from '../large-print-sudoku/metadata';
-import { homePageMetadata } from '../metadata';
-import { printableSudokuPageMetadata } from '../printable/metadata';
-import { solverPageMetadata } from '../solver/metadata';
-import { sudokuTipsPageMetadata } from '../sudoku-tips/metadata';
+import { PrintableDownloadCard } from '../../../printable/components/printable-download-card/printable-download-card.tsx';
+import { PRINTABLE_BLANK_GRID_PAGE_COUNT } from '../../../printable/constants/printable-page-count.constant.ts';
+import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
+import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
+import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
+import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
+import { largePrintSudokuPageMetadata } from '../large-print-sudoku/metadata.ts';
+import { homePageMetadata } from '../metadata.ts';
+import { printableSudokuPageMetadata } from '../printable/metadata.ts';
+import { solverPageMetadata } from '../solver/metadata.ts';
+import { sudokuTipsPageMetadata } from '../sudoku-tips/metadata.ts';
 
-import { blankSudokuGridPageMetadata } from './metadata';
+import { blankSudokuGridPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

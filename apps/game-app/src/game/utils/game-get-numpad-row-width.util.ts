@@ -1,9 +1,9 @@
 import { SpacingConstant } from '@suuudokuuu/theme';
 
-import { GamePanelHorizontalPaddingConstant } from '../constant/board-cell-size.constant';
-import { GameNumpadDigitsConstant } from '../constant/game-numpad-digits.constant';
+import { GamePanelHorizontalPaddingConstant } from '../constant/board-cell-size.constant.ts';
+import { GameNumpadDigitsConstant } from '../constant/game-numpad-digits.constant.ts';
 
-import { gameGetNumpadDigitSize } from './game-get-numpad-digit-size.util';
+import { gameGetNumpadDigitSize } from './game-get-numpad-digit-size.util.ts';
 
 export const gameGetNumpadRowWidth = (screenWidth: number): number => {
     const availableWidth = screenWidth - GamePanelHorizontalPaddingConstant * 2;

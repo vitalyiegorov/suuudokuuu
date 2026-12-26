@@ -12,8 +12,8 @@ import {
 
 import { isDefined } from '@rnw-community/shared';
 
-import { toolError } from '../utils/tool-error.util.js';
-import { toolText } from '../utils/tool-text.util.js';
+import { toolError } from '../utils/tool-error.util.ts';
+import { toolText } from '../utils/tool-text.util.ts';
 
 import type { CallToolResult } from '@modelcontextprotocol/server';
 import type { CellInterface } from '@suuudokuuu/generator';

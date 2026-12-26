@@ -1,7 +1,7 @@
-import { TechniqueLink } from '../../../techniques/components/technique-link/technique-link';
-import { TechniqueFrequencyCell } from '../technique-frequency-cell/technique-frequency-cell';
+import { TechniqueLink } from '../../../techniques/components/technique-link/technique-link.tsx';
+import { TechniqueFrequencyCell } from '../technique-frequency-cell/technique-frequency-cell.tsx';
 
-import type { TierTechniqueReportInterface } from '../../interfaces/tier-technique-report.interface';
+import type { TierTechniqueReportInterface } from '../../interfaces/tier-technique-report.interface.ts';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 interface Props {

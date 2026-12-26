@@ -1,6 +1,6 @@
-import { dilateMask } from './dilate-mask.util';
+import { dilateMask } from './dilate-mask.util.ts';
 
-import type { BinaryImageInterface } from '../interface/binary-image.interface';
+import type { BinaryImageInterface } from '../interface/binary-image.interface.ts';
 
 export const keepThinInk = (mask: BinaryImageInterface, radius: number): BinaryImageInterface => {
     const solid = dilateMask(dilateMask(mask, radius, 0), radius).data;

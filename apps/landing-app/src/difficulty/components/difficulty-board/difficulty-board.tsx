@@ -1,8 +1,8 @@
 import { forgeSerializablePuzzle } from '@suuudokuuu/puzzle-forge';
 
-import { PlayablePuzzleBoard } from '../../../puzzle/components/playable-puzzle-board/playable-puzzle-board';
+import { PlayablePuzzleBoard } from '../../../puzzle/components/playable-puzzle-board/playable-puzzle-board.tsx';
 
-import type { ChatPlayLabelsInterface } from '../../../play/interfaces/chat-play-labels.interface';
+import type { ChatPlayLabelsInterface } from '../../../play/interfaces/chat-play-labels.interface.ts';
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 import type { ReactNode } from 'react';
 

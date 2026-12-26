@@ -1,8 +1,13 @@
 import { useLingui } from '@lingui/react/macro';
 
-import { SITE_APP_STORE_PROVIDER_TOKEN, SITE_APP_STORE_URL, SITE_GOOGLE_PLAY_URL, SITE_ORIGIN } from '../../../seo/constants/site.constant';
+import {
+    SITE_APP_STORE_PROVIDER_TOKEN,
+    SITE_APP_STORE_URL,
+    SITE_GOOGLE_PLAY_URL,
+    SITE_ORIGIN
+} from '../../../seo/constants/site.constant.ts';
 
-import type { StoreBadgeCampaignEnum } from '../../enums/store-badge-campaign.enum';
+import type { StoreBadgeCampaignEnum } from '../../enums/store-badge-campaign.enum.ts';
 
 const CAMPAIGN_SOURCE = new URL(SITE_ORIGIN).hostname;
 

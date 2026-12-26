@@ -1,15 +1,15 @@
 import { isDefined, isEmptyArray, isNotEmptyArray } from '@rnw-community/shared';
 
-import { getIndexedCell } from '../util/get-indexed-cell.util';
-import { getMaskValues } from '../util/get-mask-values.util';
-import { isSameCell } from '../util/is-same-cell.util';
+import { getIndexedCell } from '../util/get-indexed-cell.util.ts';
+import { getMaskValues } from '../util/get-mask-values.util.ts';
+import { isSameCell } from '../util/is-same-cell.util.ts';
 
-import { BoardGeometry } from './board-geometry.class';
+import { BoardGeometry } from './board-geometry.class.ts';
 
-import type { CandidateEliminationInterface } from '../interface/candidate-elimination.interface';
-import type { CandidateUnitInterface } from '../interface/candidate-unit.interface';
-import type { TechniqueResultInterface } from '../interface/technique-result.interface';
-import type { CandidateMapType } from '../type/candidate-map.type';
+import type { CandidateEliminationInterface } from '../interface/candidate-elimination.interface.ts';
+import type { CandidateUnitInterface } from '../interface/candidate-unit.interface.ts';
+import type { TechniqueResultInterface } from '../interface/technique-result.interface.ts';
+import type { CandidateMapType } from '../type/candidate-map.type.ts';
 import type { CellInterface, FieldInterface, Sudoku, SudokuConfigInterface } from '@suuudokuuu/generator';
 
 const emptyCandidates: readonly number[] = Object.freeze([]);

@@ -1,8 +1,8 @@
 import { View } from 'react-native';
 
-import { ChromeScrollPage } from '../chrome-scroll-page/chrome-scroll-page';
+import { ChromeScrollPage } from '../chrome-scroll-page/chrome-scroll-page.tsx';
 
-import { GameResultPageStyles as styles } from './game-result-page.styles';
+import { GameResultPageStyles as styles } from './game-result-page.styles.ts';
 
 import type { ReactNode } from 'react';
 

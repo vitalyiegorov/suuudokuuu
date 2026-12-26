@@ -1,4 +1,4 @@
-import type { LocaleType } from '../../seo/types/locale.type';
+import type { LocaleType } from '../../seo/types/locale.type.ts';
 
 export interface TranslatedPageGroupInterface {
     readonly locales: readonly LocaleType[];

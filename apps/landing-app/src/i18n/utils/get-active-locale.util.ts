@@ -1,8 +1,8 @@
 import { getI18n } from '@lingui/react/server';
 
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../../seo/constants/site.constant';
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../../seo/constants/site.constant.ts';
 
-import type { LocaleType } from '../../seo/types/locale.type';
+import type { LocaleType } from '../../seo/types/locale.type.ts';
 
 export const getActiveLocale = (): LocaleType => {
     const activeLocale = getI18n()?.i18n.locale;

@@ -1,4 +1,4 @@
-import { BOARD_CENTER, BOARD_SIZE, BOX_SIZE } from '../constants/tile-layout.constant';
+import { BOARD_CENTER, BOARD_SIZE, BOX_SIZE } from '../constants/tile-layout.constant.ts';
 
 const BOARD_PITCH = 1.03;
 const BOX_GAP = 0.25;

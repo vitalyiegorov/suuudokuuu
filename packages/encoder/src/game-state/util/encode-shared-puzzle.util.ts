@@ -1,7 +1,7 @@
-import { SharedPayloadKindEnum } from '../../@generic/enum/shared-payload-kind.enum';
-import { GameStateSerializer } from '../class/game-state-serializer.class';
+import { SharedPayloadKindEnum } from '../../@generic/enum/shared-payload-kind.enum.ts';
+import { GameStateSerializer } from '../class/game-state-serializer.class.ts';
 
-import type { EncodableGameStateInterface } from '../../@generic/interface/encodable-game-state.interface';
+import type { EncodableGameStateInterface } from '../../@generic/interface/encodable-game-state.interface.ts';
 
 const SHARED_PUZZLE_MAX_MISTAKES = 3;
 const RATING_WIRE_SCALE = 10;

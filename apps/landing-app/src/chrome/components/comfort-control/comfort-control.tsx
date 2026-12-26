@@ -10,10 +10,10 @@ import {
     COMFORT_SCALE_STEPS,
     COMFORT_SCALE_STORAGE_KEY,
     DEFAULT_COMFORT_SCALE_STEP
-} from '../../constants/comfort-scale.constant';
+} from '../../constants/comfort-scale.constant.ts';
 
-import type { ComfortScaleStepEnum } from '../../enums/comfort-scale-step.enum';
-import type { ComfortScaleStepInterface } from '../../interfaces/comfort-scale-step.interface';
+import type { ComfortScaleStepEnum } from '../../enums/comfort-scale-step.enum.ts';
+import type { ComfortScaleStepInterface } from '../../interfaces/comfort-scale-step.interface.ts';
 
 const activeStepListeners = new Set<() => void>();
 

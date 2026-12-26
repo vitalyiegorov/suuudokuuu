@@ -1,15 +1,15 @@
 import { use } from 'react';
 import { ScrollView, View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { Header } from '../../../@generic/components/header/header';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { SettingsOptionSheetItem } from '../settings-option-sheet-item/settings-option-sheet-item';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { Header } from '../../../@generic/components/header/header.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { SettingsOptionSheetItem } from '../settings-option-sheet-item/settings-option-sheet-item.tsx';
 
-import { SettingsOptionSheetSelectors } from './settings-option-sheet.selectors';
-import { SettingsOptionSheetStyles as styles } from './settings-option-sheet.styles';
+import { SettingsOptionSheetSelectors } from './settings-option-sheet.selectors.ts';
+import { SettingsOptionSheetStyles as styles } from './settings-option-sheet.styles.ts';
 
-import type { SettingsOptionSheetItemInterface } from '../../interface/settings-option-sheet-item.interface';
+import type { SettingsOptionSheetItemInterface } from '../../interface/settings-option-sheet-item.interface.ts';
 
 interface Props {
     readonly description: string;

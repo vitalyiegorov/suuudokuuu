@@ -1,4 +1,4 @@
-import { ENTRY_BLANK_CHARACTER, ENTRY_DIGITS } from '../../constants/puzzle-entry.constant';
+import { ENTRY_BLANK_CHARACTER, ENTRY_DIGITS } from '../../constants/puzzle-entry.constant.ts';
 
 interface Props {
     onEnterValue: (character: string) => void;

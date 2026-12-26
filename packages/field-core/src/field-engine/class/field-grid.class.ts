@@ -2,9 +2,9 @@ import { Sudoku, cloneField, getFieldCell } from '@suuudokuuu/generator';
 
 import { isDefined } from '@rnw-community/shared';
 
-import type { FieldEngineOptionsInterface } from '../interface/field-engine-options.interface';
-import type { FieldSnapshotInterface } from '../interface/field-snapshot.interface';
-import type { FieldDirectionType } from '../type/field-direction.type';
+import type { FieldEngineOptionsInterface } from '../interface/field-engine-options.interface.ts';
+import type { FieldSnapshotInterface } from '../interface/field-snapshot.interface.ts';
+import type { FieldDirectionType } from '../type/field-direction.type.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const getNeighbourCell = (sudoku: Sudoku, direction: FieldDirectionType, selectedCell?: CellInterface): CellInterface | undefined => {

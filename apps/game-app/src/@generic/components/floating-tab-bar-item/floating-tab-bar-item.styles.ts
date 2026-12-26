@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-import { FloatingTabBarItemHeight, FloatingTabBarPillRadius } from '../floating-tab-bar/constant/floating-tab-bar.constant';
+import { FloatingTabBarItemHeight, FloatingTabBarPillRadius } from '../floating-tab-bar/constant/floating-tab-bar.constant.ts';
 
 export const FloatingTabBarItemStyles = StyleSheet.create(theme => ({
     segment: {

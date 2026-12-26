@@ -1,8 +1,8 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { ChallengeTechniqueTierEnum } from '../enums/challenge-technique-tier.enum';
+import { ChallengeTechniqueTierEnum } from '../enums/challenge-technique-tier.enum.ts';
 
-import type { ChallengeTechniqueEventInterface } from '../interfaces/challenge-technique-event.interface';
+import type { ChallengeTechniqueEventInterface } from '../interfaces/challenge-technique-event.interface.ts';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 export interface ChallengeTechniqueSummaryItemInterface {

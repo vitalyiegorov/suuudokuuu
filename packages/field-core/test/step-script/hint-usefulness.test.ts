@@ -7,13 +7,13 @@ import { seTechniqueRatings } from '@suuudokuuu/rating';
 import { CandidateContext, SolutionTechniqueEnum, createTechniqueStrategies } from '@suuudokuuu/techniques';
 import * as Effect from 'effect/Effect';
 
-import { FieldEngine } from '../../src/field-engine/class/field-engine.class';
-import { HintLevelEnum } from '../../src/step-script/enum/hint-level.enum';
-import { StepScriptStepKindEnum } from '../../src/step-script/enum/step-script-step-kind.enum';
-import { buildStepScriptState } from '../../src/step-script/util/build-step-script-state.util';
-import { findHintStepScript } from '../../src/step-script/util/find-hint-step-script.util';
+import { FieldEngine } from '../../src/field-engine/class/field-engine.class.ts';
+import { HintLevelEnum } from '../../src/step-script/enum/hint-level.enum.ts';
+import { StepScriptStepKindEnum } from '../../src/step-script/enum/step-script-step-kind.enum.ts';
+import { buildStepScriptState } from '../../src/step-script/util/build-step-script-state.util.ts';
+import { findHintStepScript } from '../../src/step-script/util/find-hint-step-script.util.ts';
 
-import type { StepScriptInterface } from '../../src/step-script/interface/step-script.interface';
+import type { StepScriptInterface } from '../../src/step-script/interface/step-script.interface.ts';
 import type { TechniqueResultInterface } from '@suuudokuuu/techniques';
 
 const hellCorpusStride = 20;

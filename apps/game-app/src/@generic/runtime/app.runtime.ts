@@ -4,9 +4,9 @@ import * as ManagedRuntime from 'effect/ManagedRuntime';
 import * as Atom from 'effect/reactivity/Atom';
 import * as Reactivity from 'effect/reactivity/Reactivity';
 
-import { PuzzleGenerationService } from '../../game/service/puzzle-generation.service';
+import { PuzzleGenerationService } from '../../game/service/puzzle-generation.service.ts';
 
-import { sqlPlatformLayer } from './sql-platform.layer';
+import { sqlPlatformLayer } from './sql-platform.layer.ts';
 
 const appMemoMap = Layer.makeMemoMapUnsafe();
 

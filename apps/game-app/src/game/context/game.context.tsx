@@ -4,9 +4,9 @@ import { createContext } from 'react';
 
 import { emptyFn } from '@rnw-community/shared';
 
-import { GameEmptySudokuOptionsConstant } from '../constant/empty-sudoku-string.constant';
+import { GameEmptySudokuOptionsConstant } from '../constant/empty-sudoku-string.constant.ts';
 
-import type { GameContextValueInterface } from '../interface/game-context-value.interface';
+import type { GameContextValueInterface } from '../interface/game-context-value.interface.ts';
 
 export const GameContext = createContext<GameContextValueInterface>({
     create: emptyFn,

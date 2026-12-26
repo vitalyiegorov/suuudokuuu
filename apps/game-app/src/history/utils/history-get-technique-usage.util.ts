@@ -3,7 +3,7 @@ import { SolutionTechniqueEnum, isSolutionTechnique } from '@suuudokuuu/techniqu
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import type { TechniqueUsageInterface } from '../interfaces/technique-usage.interface';
+import type { TechniqueUsageInterface } from '../interfaces/technique-usage.interface.ts';
 
 export const historyGetTechniqueUsageList = (
     techniqueUsageCounts: Partial<Record<SolutionTechniqueEnum, number>>

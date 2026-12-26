@@ -1,10 +1,10 @@
-import { OPENING_LAYER, TILE_SLOT } from '../constants/tile-layout.constant';
-import { TILES } from '../constants/tiles.constant';
+import { OPENING_LAYER, TILE_SLOT } from '../constants/tile-layout.constant.ts';
+import { TILES } from '../constants/tiles.constant.ts';
 
-import { lightTile } from './light-tile.util';
-import { markTile } from './mark-tile.util';
-import { pitchTile } from './pitch-tile.util';
-import { placeTile } from './place-tile.util';
+import { lightTile } from './light-tile.util.ts';
+import { markTile } from './mark-tile.util.ts';
+import { pitchTile } from './pitch-tile.util.ts';
+import { placeTile } from './place-tile.util.ts';
 
 const NOWHERE = [0, 0, 0] as const;
 const NO_LIGHT = { red: 0, green: 0, blue: 0 } as const;

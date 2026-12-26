@@ -2,24 +2,24 @@ import { emptyScoredCells } from '@suuudokuuu/generator';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { HintLevelEnum } from '../../step-script/enum/hint-level.enum';
-import { StepScriptStepKindEnum } from '../../step-script/enum/step-script-step-kind.enum';
-import { addFieldCellStates } from '../util/add-field-cell-states.util';
+import { HintLevelEnum } from '../../step-script/enum/hint-level.enum.ts';
+import { StepScriptStepKindEnum } from '../../step-script/enum/step-script-step-kind.enum.ts';
+import { addFieldCellStates } from '../util/add-field-cell-states.util.ts';
 
-import { FieldCandidates } from './field-candidates.class';
-import { FieldGrid } from './field-grid.class';
-import { FieldHintPages } from './field-hint-pages.class';
-import { FieldHistory } from './field-history.class';
-import { FieldStore } from './field-store.class';
+import { FieldCandidates } from './field-candidates.class.ts';
+import { FieldGrid } from './field-grid.class.ts';
+import { FieldHintPages } from './field-hint-pages.class.ts';
+import { FieldHistory } from './field-history.class.ts';
+import { FieldStore } from './field-store.class.ts';
 
-import type { StepScriptInterface } from '../../step-script/interface/step-script.interface';
-import type { FieldCandidateStateInterface } from '../interface/field-candidate-state.interface';
-import type { FieldEngineOptionsInterface } from '../interface/field-engine-options.interface';
-import type { FieldHistoryStateInterface } from '../interface/field-history-state.interface';
-import type { FieldMoveResultInterface } from '../interface/field-move-result.interface';
-import type { FieldSnapshotInterface } from '../interface/field-snapshot.interface';
-import type { SerializedFieldStateInterface } from '../interface/serialized-field-state.interface';
-import type { FieldDirectionType } from '../type/field-direction.type';
+import type { StepScriptInterface } from '../../step-script/interface/step-script.interface.ts';
+import type { FieldCandidateStateInterface } from '../interface/field-candidate-state.interface.ts';
+import type { FieldEngineOptionsInterface } from '../interface/field-engine-options.interface.ts';
+import type { FieldHistoryStateInterface } from '../interface/field-history-state.interface.ts';
+import type { FieldMoveResultInterface } from '../interface/field-move-result.interface.ts';
+import type { FieldSnapshotInterface } from '../interface/field-snapshot.interface.ts';
+import type { SerializedFieldStateInterface } from '../interface/serialized-field-state.interface.ts';
+import type { FieldDirectionType } from '../type/field-direction.type.ts';
 import type { CellInterface, DifficultyEnum, Sudoku } from '@suuudokuuu/generator';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 

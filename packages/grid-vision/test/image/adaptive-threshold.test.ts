@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { adaptiveThreshold } from '../../src/image/util/adaptive-threshold.util';
+import { adaptiveThreshold } from '../../src/image/util/adaptive-threshold.util.ts';
 
 const PAPER = 200;
 const INK = 40;

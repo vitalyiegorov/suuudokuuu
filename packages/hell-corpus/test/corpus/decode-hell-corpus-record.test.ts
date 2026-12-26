@@ -2,9 +2,9 @@ import { describe, expect, it } from 'bun:test';
 
 import { GRID_CELL_COUNT } from '@suuudokuuu/solver-core';
 
-import { HELL_CORPUS_MINIMUM_GIVEN_COUNT } from '../../src/corpus/constant/hell-corpus-minimum-given-count.constant';
-import { HELL_CORPUS } from '../../src/corpus/constant/hell-corpus.constant';
-import { decodeHellCorpusRecord } from '../../src/corpus/util/decode-hell-corpus-record.util';
+import { HELL_CORPUS_MINIMUM_GIVEN_COUNT } from '../../src/corpus/constant/hell-corpus-minimum-given-count.constant.ts';
+import { HELL_CORPUS } from '../../src/corpus/constant/hell-corpus.constant.ts';
+import { decodeHellCorpusRecord } from '../../src/corpus/util/decode-hell-corpus-record.util.ts';
 
 const ROYLE_17 = '000000010400000000020000000000050407008000300001090000300400200050100000000806000';
 

@@ -15,12 +15,12 @@ import * as Schema from 'effect/Schema';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { BOARD_URI, READ_ONLY_ANNOTATIONS } from '../constants/protocol.constant.js';
-import { playUrlOutput, puzzleInput } from '../constants/tool-input.constant.js';
-import { sharedPuzzleUrl } from '../utils/shared-puzzle-url.util.js';
-import { toolError } from '../utils/tool-error.util.js';
-import { toolSchema } from '../utils/tool-schema.util.js';
-import { toolText } from '../utils/tool-text.util.js';
+import { BOARD_URI, READ_ONLY_ANNOTATIONS } from '../constants/protocol.constant.ts';
+import { playUrlOutput, puzzleInput } from '../constants/tool-input.constant.ts';
+import { sharedPuzzleUrl } from '../utils/shared-puzzle-url.util.ts';
+import { toolError } from '../utils/tool-error.util.ts';
+import { toolSchema } from '../utils/tool-schema.util.ts';
+import { toolText } from '../utils/tool-text.util.ts';
 
 import type { McpServer } from '@modelcontextprotocol/server';
 import type { SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';

@@ -1,6 +1,6 @@
 import { getInfinityCorpusPuzzle, infinityCorpusSize } from '@suuudokuuu/hell-corpus';
 
-import { countClues } from '../../puzzle/utils/count-clues.util';
+import { countClues } from '../../puzzle/utils/count-clues.util.ts';
 
 import type { InfinityPuzzleInterface } from '@suuudokuuu/hell-corpus';
 

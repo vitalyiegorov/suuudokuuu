@@ -3,7 +3,7 @@ import { Text, View } from 'react-native';
 
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
-import { AppSettingsRowStyles as styles } from '../style/app-settings-row.style';
+import { AppSettingsRowStyles as styles } from '../style/app-settings-row.style.ts';
 
 import type { ReactNode } from 'react';
 

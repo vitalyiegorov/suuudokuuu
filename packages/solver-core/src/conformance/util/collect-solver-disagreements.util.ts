@@ -1,11 +1,11 @@
-import { GRID_CELL_COUNT } from '../../solver/constant/grid-cell-count.constant';
-import { GRID_SIZE } from '../../solver/constant/grid-size.constant';
-import { UNIQUENESS_COUNT_LIMIT } from '../../solver/constant/uniqueness-count-limit.constant';
-import { createSeededRandom } from '../../solver/util/create-seeded-random.util';
-import { formatGridString } from '../../solver/util/format-grid-string.util';
+import { GRID_CELL_COUNT } from '../../solver/constant/grid-cell-count.constant.ts';
+import { GRID_SIZE } from '../../solver/constant/grid-size.constant.ts';
+import { UNIQUENESS_COUNT_LIMIT } from '../../solver/constant/uniqueness-count-limit.constant.ts';
+import { createSeededRandom } from '../../solver/util/create-seeded-random.util.ts';
+import { formatGridString } from '../../solver/util/format-grid-string.util.ts';
 
-import type { SolverInterface } from '../../solver/interface/solver.interface';
-import type { SolverDisagreementOptionsInterface } from '../interface/solver-disagreement-options.interface';
+import type { SolverInterface } from '../../solver/interface/solver.interface.ts';
+import type { SolverDisagreementOptionsInterface } from '../interface/solver-disagreement-options.interface.ts';
 
 const MIN_RANDOM_GIVENS = 15;
 const RANDOM_GIVENS_SPAN = 16;

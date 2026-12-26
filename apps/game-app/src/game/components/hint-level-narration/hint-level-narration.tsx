@@ -5,13 +5,13 @@ import { AccessibilityInfo, ScrollView, type ScrollViewInstance } from 'react-na
 
 import { isDefined } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { gameGetCellName } from '../../utils/game-get-cell-name.util';
-import { gameGetPatternNarration } from '../../utils/game-get-pattern-narration.util';
-import { gameGetSubsetNudge } from '../../utils/game-get-subset-nudge.util';
-import { HintStepNarrationSelectors } from '../hint-step-narration/hint-step-narration.selectors';
-import { HintStepNarrationStyles as styles } from '../hint-step-narration/hint-step-narration.styles';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { gameGetCellName } from '../../utils/game-get-cell-name.util.ts';
+import { gameGetPatternNarration } from '../../utils/game-get-pattern-narration.util.ts';
+import { gameGetSubsetNudge } from '../../utils/game-get-subset-nudge.util.ts';
+import { HintStepNarrationSelectors } from '../hint-step-narration/hint-step-narration.selectors.ts';
+import { HintStepNarrationStyles as styles } from '../hint-step-narration/hint-step-narration.styles.ts';
 
 import type { HintRegionInterface, StepScriptInterface } from '@suuudokuuu/field-core';
 

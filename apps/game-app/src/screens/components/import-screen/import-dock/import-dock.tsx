@@ -3,10 +3,10 @@ import { AppButton } from '@suuudokuuu/ui';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { GameContext } from '../../../../game/context/game.context';
-import { ImportScreenSelectors } from '../import-screen.selectors';
+import { GameContext } from '../../../../game/context/game.context.tsx';
+import { ImportScreenSelectors } from '../import-screen.selectors.ts';
 
-import { ImportDockStyles as styles } from './import-dock.styles';
+import { ImportDockStyles as styles } from './import-dock.styles.ts';
 
 import type { ReactNode } from 'react';
 

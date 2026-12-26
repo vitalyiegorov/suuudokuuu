@@ -4,8 +4,8 @@ import { SITE_ORIGIN } from '@suuudokuuu/landing-app/src/seo/constants/site.cons
 
 import { isRecord, isString } from '@rnw-community/shared';
 
-import { fetchPageHtml } from '../../src/utils/fetch-page-html.util';
-import { readJsonLdSchema, readJsonLdSchemas } from '../../src/utils/json-ld.util';
+import { fetchPageHtml } from '../../src/utils/fetch-page-html.util.ts';
+import { readJsonLdSchema, readJsonLdSchemas } from '../../src/utils/json-ld.util.ts';
 
 const pagePaths = [
     '/',

@@ -4,12 +4,12 @@ import { CandidateInputItemSelectors, ChallengeResultScreenSelectors, GameScreen
 import {
     losingSharedChallengeEncodedConstant,
     winningSharedChallengeEncodedConstant
-} from '../src/constants/shared-challenge-links.constant';
-import { acceptSharedChallenge } from '../src/utils/accept-shared-challenge.util';
-import { launchHome } from '../src/utils/launch-home.util';
-import { openSharedChallenge } from '../src/utils/open-shared-challenge.util';
-import { startNewGame } from '../src/utils/start-new-game.util';
-import { cellTestId, valueButtonTestId } from '../src/utils/test-id.util';
+} from '../src/constants/shared-challenge-links.constant.ts';
+import { acceptSharedChallenge } from '../src/utils/accept-shared-challenge.util.ts';
+import { launchHome } from '../src/utils/launch-home.util.ts';
+import { openSharedChallenge } from '../src/utils/open-shared-challenge.util.ts';
+import { startNewGame } from '../src/utils/start-new-game.util.ts';
+import { cellTestId, valueButtonTestId } from '../src/utils/test-id.util.ts';
 
 const winningChallengeResultTimeoutMilliseconds = 5000;
 const wrongCellY = 0;

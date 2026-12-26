@@ -1,16 +1,16 @@
 import { BitInputStream } from '@thi.ng/bitstream';
 
-import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant';
-import { CODEC_HEADER } from '../constant/codec-header.constant';
-import { GAME_STATE_V2_FORMAT } from '../constant/game-state-v2-format.constant';
+import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant.ts';
+import { CODEC_HEADER } from '../constant/codec-header.constant.ts';
+import { GAME_STATE_V2_FORMAT } from '../constant/game-state-v2-format.constant.ts';
 
-import { base64urlCodec } from './base64url-codec.util';
-import { cellPositionsCodec } from './cell-positions-codec.util';
-import { collectEmptyCells } from './collect-empty-cells.util';
-import { givensCodec } from './givens-codec.util';
-import { packedValuesCodec } from './packed-values-codec.util';
+import { base64urlCodec } from './base64url-codec.util.ts';
+import { cellPositionsCodec } from './cell-positions-codec.util.ts';
+import { collectEmptyCells } from './collect-empty-cells.util.ts';
+import { givensCodec } from './givens-codec.util.ts';
+import { packedValuesCodec } from './packed-values-codec.util.ts';
 
-import type { SolutionStepInterface } from '../../@generic/interface/solution-step.interface';
+import type { SolutionStepInterface } from '../../@generic/interface/solution-step.interface.ts';
 
 const readSteps = (input: BitInputStream, field: string): SolutionStepInterface[] => {
     const emptyCells = collectEmptyCells(field);

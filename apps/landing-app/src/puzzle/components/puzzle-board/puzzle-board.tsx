@@ -1,5 +1,5 @@
-import { parsePuzzleGivens } from '../../utils/parse-puzzle-givens.util';
-import { PuzzleBoardRow } from '../puzzle-board-row/puzzle-board-row';
+import { parsePuzzleGivens } from '../../utils/parse-puzzle-givens.util.ts';
+import { PuzzleBoardRow } from '../puzzle-board-row/puzzle-board-row.tsx';
 
 import type { ReactNode } from 'react';
 

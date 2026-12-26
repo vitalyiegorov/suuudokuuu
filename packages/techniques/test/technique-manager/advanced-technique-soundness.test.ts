@@ -2,11 +2,11 @@ import { describe, expect, it } from 'bun:test';
 
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 
-import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { TechniqueManager } from '../../src/technique-manager/class/technique-manager.class';
-import { applyTechniqueStep } from '../../src/technique-manager/util/apply-technique-step.util';
-import { createTechniqueStrategies } from '../../src/technique-manager/util/create-technique-strategies.util';
+import { CandidateContext } from '../../src/@generic/class/candidate-context.class.ts';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { TechniqueManager } from '../../src/technique-manager/class/technique-manager.class.ts';
+import { applyTechniqueStep } from '../../src/technique-manager/util/apply-technique-step.util.ts';
+import { createTechniqueStrategies } from '../../src/technique-manager/util/create-technique-strategies.util.ts';
 
 const hellCorpusSample = [
     '.................1..2..3.4......5.2..6...7...81...........1.3.6....8......96..2..',

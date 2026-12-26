@@ -1,6 +1,6 @@
-import type { HintRegionInterface } from './hint-region.interface';
-import type { StepScriptBranchStepInterface } from './step-script-branch-step.interface';
-import type { StepScriptChainStepInterface } from './step-script-chain-step.interface';
+import type { HintRegionInterface } from './hint-region.interface.ts';
+import type { StepScriptBranchStepInterface } from './step-script-branch-step.interface.ts';
+import type { StepScriptChainStepInterface } from './step-script-chain-step.interface.ts';
 
 export interface StepScriptStateInterface {
     readonly explanation?: StepScriptChainStepInterface | StepScriptBranchStepInterface;

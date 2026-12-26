@@ -2,23 +2,23 @@ import { describe, expect, it } from 'bun:test';
 
 import { getFieldCell } from '@suuudokuuu/generator';
 
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { canSee } from '../../src/@generic/util/can-see.util';
-import { createEliminationResults } from '../../src/@generic/util/create-elimination-results.util';
-import { createPlacementResult } from '../../src/@generic/util/create-placement-result.util';
-import { forEachCombination } from '../../src/@generic/util/for-each-combination.util';
-import { getBivalueCells } from '../../src/@generic/util/get-bivalue-cells.util';
-import { getIndexedCell } from '../../src/@generic/util/get-indexed-cell.util';
-import { getSearchEliminationValues } from '../../src/@generic/util/get-search-elimination-values.util';
-import { getSearchScope } from '../../src/@generic/util/get-search-scope.util';
-import { getUniqueCells } from '../../src/@generic/util/get-unique-cells.util';
-import { getUniqueValues } from '../../src/@generic/util/get-unique-values.util';
-import { hasSameCandidates } from '../../src/@generic/util/has-same-candidates.util';
-import { isSameCell } from '../../src/@generic/util/is-same-cell.util';
-import { isForcedPlacement } from '../../src/technique-manager/util/is-forced-placement.util';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { canSee } from '../../src/@generic/util/can-see.util.ts';
+import { createEliminationResults } from '../../src/@generic/util/create-elimination-results.util.ts';
+import { createPlacementResult } from '../../src/@generic/util/create-placement-result.util.ts';
+import { forEachCombination } from '../../src/@generic/util/for-each-combination.util.ts';
+import { getBivalueCells } from '../../src/@generic/util/get-bivalue-cells.util.ts';
+import { getIndexedCell } from '../../src/@generic/util/get-indexed-cell.util.ts';
+import { getSearchEliminationValues } from '../../src/@generic/util/get-search-elimination-values.util.ts';
+import { getSearchScope } from '../../src/@generic/util/get-search-scope.util.ts';
+import { getUniqueCells } from '../../src/@generic/util/get-unique-cells.util.ts';
+import { getUniqueValues } from '../../src/@generic/util/get-unique-values.util.ts';
+import { hasSameCandidates } from '../../src/@generic/util/has-same-candidates.util.ts';
+import { isSameCell } from '../../src/@generic/util/is-same-cell.util.ts';
+import { isForcedPlacement } from '../../src/technique-manager/util/is-forced-placement.util.ts';
 
-import { BLANK_FIELD } from './constant/blank-field.constant';
-import { createCandidateContextFromMap } from './util/create-candidate-context-from-map.util';
+import { BLANK_FIELD } from './constant/blank-field.constant.ts';
+import { createCandidateContextFromMap } from './util/create-candidate-context-from-map.util.ts';
 
 describe('technique helpers', () => {
     it('creates placement and elimination results', () => {

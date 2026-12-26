@@ -1,9 +1,9 @@
 import { getDailyDifficulty } from '@suuudokuuu/puzzle-forge';
 import Link from 'next/link';
 
-import { buildDailyPuzzlePageMetadata } from '../../../app/(en)/daily-sudoku/[date]/metadata';
-import { DIFFICULTY_NAMES } from '../../../difficulty/constants/difficulty-name.constant';
-import { formatDailyDate } from '../../utils/format-daily-date.util';
+import { buildDailyPuzzlePageMetadata } from '../../../app/(en)/daily-sudoku/[date]/metadata.ts';
+import { DIFFICULTY_NAMES } from '../../../difficulty/constants/difficulty-name.constant.ts';
+import { formatDailyDate } from '../../utils/format-daily-date.util.ts';
 
 interface Props {
     date: string;

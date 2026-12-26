@@ -1,9 +1,9 @@
 import { msg } from '@lingui/core/macro';
 import { SE_CHAIN_LENGTH_INCREMENT, SE_CHAIN_RATING_MINIMUM, SE_RATING_CEILING } from '@suuudokuuu/rating';
 
-import { formatSeRatingValue } from '../../@generic/utils/format-se-rating-value.util';
+import { formatSeRatingValue } from '../../@generic/utils/format-se-rating-value.util.ts';
 
-import type { SeRatingBandInterface } from '../interfaces/se-rating-band.interface';
+import type { SeRatingBandInterface } from '../interfaces/se-rating-band.interface.ts';
 
 const ExpertBandMaximum = SE_RATING_CEILING - SE_CHAIN_LENGTH_INCREMENT;
 const ExpertBandLabel = `${formatSeRatingValue(SE_CHAIN_RATING_MINIMUM, false)}–${formatSeRatingValue(ExpertBandMaximum, false)}`;

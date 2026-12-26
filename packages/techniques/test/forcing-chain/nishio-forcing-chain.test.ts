@@ -2,11 +2,11 @@ import { describe, expect, it } from 'bun:test';
 
 import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 
-import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { FORCING_CHAIN_MIN_CELLS } from '../../src/forcing-chain/constant/forcing-chain-min-cells.constant';
-import { NishioForcingChainTechnique } from '../../src/forcing-chain/technique/nishio-forcing-chain.technique';
-import { BLANK_FIELD } from '../@generic/constant/blank-field.constant';
+import { CandidateContext } from '../../src/@generic/class/candidate-context.class.ts';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { FORCING_CHAIN_MIN_CELLS } from '../../src/forcing-chain/constant/forcing-chain-min-cells.constant.ts';
+import { NishioForcingChainTechnique } from '../../src/forcing-chain/technique/nishio-forcing-chain.technique.ts';
+import { BLANK_FIELD } from '../@generic/constant/blank-field.constant.ts';
 
 const forcingChainBoard = '000000051000000023004005000000000600000130000007680000429006500370400000810000000';
 const forcingChainSolution = '263748951758961423194325876931257684682134795547689312429816537375492168816573249';

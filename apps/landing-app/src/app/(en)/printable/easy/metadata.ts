@@ -1,7 +1,7 @@
-import { PRINTABLE_BOOKLET_PAGE_COUNT } from '../../../../printable/constants/printable-page-count.constant';
-import { PRINTABLE_BOOKLET_SIZE } from '../../../../printable/constants/printable-sample.constant';
+import { PRINTABLE_BOOKLET_PAGE_COUNT } from '../../../../printable/constants/printable-page-count.constant.ts';
+import { PRINTABLE_BOOKLET_SIZE } from '../../../../printable/constants/printable-sample.constant.ts';
 
-import type { PageMetadataInterface } from '../../../../seo/interfaces/page-metadata.interface';
+import type { PageMetadataInterface } from '../../../../seo/interfaces/page-metadata.interface.ts';
 
 export const printableEasySudokuPageMetadata: PageMetadataInterface = {
     path: '/printable/easy',

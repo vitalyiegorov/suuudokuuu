@@ -1,8 +1,8 @@
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
-import { GRID_CELL_COUNT } from '../../@generic/constant/grid-cell-count.constant';
-import { GRID_EMPTY_CELL } from '../../@generic/constant/grid-empty-cell.constant';
-import { GRID_SIZE } from '../../@generic/constant/grid-size.constant';
+import { GRID_CELL_COUNT } from '../../@generic/constant/grid-cell-count.constant.ts';
+import { GRID_EMPTY_CELL } from '../../@generic/constant/grid-empty-cell.constant.ts';
+import { GRID_SIZE } from '../../@generic/constant/grid-size.constant.ts';
 
 const DASHED_ROW = '-'.repeat(GRID_SIZE);
 const TOKEN_DELIMITER_PATTERN = /[\s?&#=/,;()[\]{}"'`]+/gu;

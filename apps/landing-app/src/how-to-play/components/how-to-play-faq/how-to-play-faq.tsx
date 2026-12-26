@@ -1,9 +1,9 @@
 import { Trans } from '@lingui/react/macro';
 import Link from 'next/link';
 
-import { techniquesPageMetadata } from '../../../app/(en)/techniques/metadata';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
+import { techniquesPageMetadata } from '../../../app/(en)/techniques/metadata.ts';
+import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
+import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util.ts';
 
 export const HowToPlayFaq = () => {
     const faqEntries = [

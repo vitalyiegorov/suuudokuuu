@@ -2,8 +2,8 @@ import { describe, expect, it } from 'bun:test';
 
 import { createCanvas } from '@napi-rs/canvas';
 
-import { WHOLE_IMAGE_REGION, drawCanvasRegion, readCanvasImage } from '../../scripts/shared/read-canvas-region';
-import { GridRecognitionKindEnum, recognizeGrid } from '../../src/index';
+import { WHOLE_IMAGE_REGION, drawCanvasRegion, readCanvasImage } from '../../scripts/shared/read-canvas-region.ts';
+import { GridRecognitionKindEnum, recognizeGrid } from '../../src/index.ts';
 
 import type { SKRSContext2D } from '@napi-rs/canvas';
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 
 import { createSeededRandom } from '@suuudokuuu/solver-core';
 
-import { shuffle } from '../../src/sudoku/util/shuffle.util';
+import { shuffle } from '../../src/sudoku/util/shuffle.util.ts';
 
 const source = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 const seed = 20260823;

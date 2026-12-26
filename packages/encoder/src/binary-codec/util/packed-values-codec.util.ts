@@ -1,8 +1,8 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant';
-import { isValidCellValue } from '../../@generic/util/is-valid-cell-value.util';
-import { PACKED_VALUES_FORMAT } from '../constant/packed-values-format.constant';
+import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant.ts';
+import { isValidCellValue } from '../../@generic/util/is-valid-cell-value.util.ts';
+import { PACKED_VALUES_FORMAT } from '../constant/packed-values-format.constant.ts';
 
 import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 

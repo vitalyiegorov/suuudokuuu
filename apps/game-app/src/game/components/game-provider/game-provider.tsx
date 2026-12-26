@@ -1,5 +1,5 @@
-import { GameContext } from '../../context/game.context';
-import { useGameCreation } from '../../hooks/use-game-creation.hook';
+import { GameContext } from '../../context/game.context.tsx';
+import { useGameCreation } from '../../hooks/use-game-creation.hook.ts';
 
 import type { ReactNode } from 'react';
 

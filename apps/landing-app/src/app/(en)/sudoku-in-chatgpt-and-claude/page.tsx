@@ -1,21 +1,21 @@
 import Link from 'next/link';
 
-import { CHAT_PLAY_LINKS } from '../../../play/constants/chat-play-links.constant';
-import { ChatHostEnum } from '../../../play/enums/chat-host.enum';
-import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board';
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { HowTo } from '../../../seo/components/how-to/how-to';
-import { PageHeader } from '../../../seo/components/page-header/page-header';
-import { SITE_CHATGPT_PLUGIN_URL, SITE_GITHUB_URL, SITE_NAME, SITE_ORIGIN } from '../../../seo/constants/site.constant';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
-import { dailySudokuPageMetadata } from '../daily-sudoku/metadata';
-import { homePageMetadata } from '../metadata';
-import { privacyPolicyPageMetadata } from '../privacy-policy/metadata';
-import { solverPageMetadata } from '../solver/metadata';
-import { sudokuDifficultiesPageMetadata } from '../sudoku/metadata';
+import { CHAT_PLAY_LINKS } from '../../../play/constants/chat-play-links.constant.ts';
+import { ChatHostEnum } from '../../../play/enums/chat-host.enum.ts';
+import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board.tsx';
+import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
+import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
+import { HowTo } from '../../../seo/components/how-to/how-to.tsx';
+import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
+import { SITE_CHATGPT_PLUGIN_URL, SITE_GITHUB_URL, SITE_NAME, SITE_ORIGIN } from '../../../seo/constants/site.constant.ts';
+import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
+import { dailySudokuPageMetadata } from '../daily-sudoku/metadata.ts';
+import { homePageMetadata } from '../metadata.ts';
+import { privacyPolicyPageMetadata } from '../privacy-policy/metadata.ts';
+import { solverPageMetadata } from '../solver/metadata.ts';
+import { sudokuDifficultiesPageMetadata } from '../sudoku/metadata.ts';
 
-import { sudokuInChatGptAndClaudePageMetadata } from './metadata';
+import { sudokuInChatGptAndClaudePageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

@@ -1,8 +1,8 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { PageChainLink } from '../page-chain-link/page-chain-link';
+import { PageChainLink } from '../page-chain-link/page-chain-link.tsx';
 
-import type { PageMetadataInterface } from '../../interfaces/page-metadata.interface';
+import type { PageMetadataInterface } from '../../interfaces/page-metadata.interface.ts';
 
 interface Props {
     ariaLabel: string;

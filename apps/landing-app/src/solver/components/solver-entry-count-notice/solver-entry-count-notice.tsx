@@ -1,4 +1,4 @@
-import { ENTRY_CELL_COUNT } from '../../constants/puzzle-entry.constant';
+import { ENTRY_CELL_COUNT } from '../../constants/puzzle-entry.constant.ts';
 
 interface Props {
     cellCount: number;

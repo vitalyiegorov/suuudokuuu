@@ -12,10 +12,10 @@ import { useState } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { CLIENT_MESSAGES } from '../../../i18n/constants/client-messages.constant';
-import { SITE_PLAY_URL } from '../../../seo/constants/site.constant';
-import { buildFieldLabels } from '../../utils/build-field-labels.util';
-import { renderTechniqueNarration } from '../../utils/render-technique-narration.util';
+import { CLIENT_MESSAGES } from '../../../i18n/constants/client-messages.constant.ts';
+import { SITE_PLAY_URL } from '../../../seo/constants/site.constant.ts';
+import { buildFieldLabels } from '../../utils/build-field-labels.util.ts';
+import { renderTechniqueNarration } from '../../utils/render-technique-narration.util.ts';
 
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 

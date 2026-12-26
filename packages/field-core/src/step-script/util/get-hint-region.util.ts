@@ -1,10 +1,10 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { HintRegionKindEnum } from '../enum/hint-region-kind.enum';
+import { HintRegionKindEnum } from '../enum/hint-region-kind.enum.ts';
 
-import { getBoxNumber } from './get-box-number.util';
+import { getBoxNumber } from './get-box-number.util.ts';
 
-import type { HintRegionInterface } from '../interface/hint-region.interface';
+import type { HintRegionInterface } from '../interface/hint-region.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const getTargetRegion = (targetCell?: CellInterface): HintRegionInterface | null =>

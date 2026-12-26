@@ -1,5 +1,5 @@
-import type { SolutionTechniqueEnum } from '../../../src/@generic/enum/solution-technique.enum';
-import type { CandidateCoordinateSpecType } from '../type/candidate-coordinate-spec.type';
+import type { SolutionTechniqueEnum } from '../../../src/@generic/enum/solution-technique.enum.ts';
+import type { CandidateCoordinateSpecType } from '../type/candidate-coordinate-spec.type.ts';
 
 export interface TechniqueResultExpectationInterface {
     technique: SolutionTechniqueEnum;

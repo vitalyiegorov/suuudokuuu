@@ -8,13 +8,13 @@ import { FieldGame, getGivenCellKeys } from '@suuudokuuu/field-dom';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { useReducer, useState } from 'react';
 
-import { CLIENT_MESSAGES } from '../../../i18n/constants/client-messages.constant';
-import { ChatPlayButtons } from '../../../play/components/chat-play-buttons/chat-play-buttons';
-import { buildFieldLabels } from '../../../techniques/utils/build-field-labels.util';
-import { renderTechniqueNarration } from '../../../techniques/utils/render-technique-narration.util';
-import { buildDifficultyPlayUrl } from '../../utils/build-difficulty-play-url.util';
+import { CLIENT_MESSAGES } from '../../../i18n/constants/client-messages.constant.ts';
+import { ChatPlayButtons } from '../../../play/components/chat-play-buttons/chat-play-buttons.tsx';
+import { buildFieldLabels } from '../../../techniques/utils/build-field-labels.util.ts';
+import { renderTechniqueNarration } from '../../../techniques/utils/render-technique-narration.util.ts';
+import { buildDifficultyPlayUrl } from '../../utils/build-difficulty-play-url.util.ts';
 
-import type { ChatPlayLabelsInterface } from '../../../play/interfaces/chat-play-labels.interface';
+import type { ChatPlayLabelsInterface } from '../../../play/interfaces/chat-play-labels.interface.ts';
 import type { MessageDescriptor } from '@lingui/core';
 import type { SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';
 

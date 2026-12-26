@@ -1,6 +1,6 @@
-import type { DEFAULT_LOCALE } from '../constants/site.constant';
-import type { LocaleType } from '../types/locale.type';
-import type { SitemapChangeFrequencyType } from '../types/sitemap-change-frequency.type';
+import type { DEFAULT_LOCALE } from '../constants/site.constant.ts';
+import type { LocaleType } from '../types/locale.type.ts';
+import type { SitemapChangeFrequencyType } from '../types/sitemap-change-frequency.type.ts';
 
 export interface PageMetadataInterface {
     readonly path: string;

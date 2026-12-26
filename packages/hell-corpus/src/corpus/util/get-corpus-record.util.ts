@@ -1,10 +1,10 @@
 import { isNumber } from '@rnw-community/shared';
 
-import { decodeBase64Bytes } from './decode-base64-bytes.util';
-import { decodeHellCorpusRecord } from './decode-hell-corpus-record.util';
+import { decodeBase64Bytes } from './decode-base64-bytes.util.ts';
+import { decodeHellCorpusRecord } from './decode-hell-corpus-record.util.ts';
 
-import type { CorpusRecordLookupInterface } from '../interface/corpus-record-lookup.interface';
-import type { RatedCorpusPuzzleInterface } from '../interface/rated-corpus-puzzle.interface';
+import type { CorpusRecordLookupInterface } from '../interface/corpus-record-lookup.interface.ts';
+import type { RatedCorpusPuzzleInterface } from '../interface/rated-corpus-puzzle.interface.ts';
 
 export const getCorpusRecord = (lookup: CorpusRecordLookupInterface, index: number): RatedCorpusPuzzleInterface => {
     const { corpusBase64, recordBytes } = lookup;

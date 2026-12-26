@@ -1,7 +1,7 @@
 import { msg } from '@lingui/core/macro';
 import { defaultSudokuConfig } from '@suuudokuuu/generator';
 
-import { formatCellLabel } from './format-cell-label.util';
+import { formatCellLabel } from './format-cell-label.util.ts';
 
 import type { I18n } from '@lingui/core';
 import type { FieldGameLabelsInterface } from '@suuudokuuu/field-dom';

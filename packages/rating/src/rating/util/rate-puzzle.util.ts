@@ -1,13 +1,13 @@
 import { Sudoku } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum, TechniqueManager } from '@suuudokuuu/techniques';
 
-import { SE_RATING_CEILING } from '../constant/se-rating-ceiling.constant';
-import { seTechniqueOrder } from '../constant/se-technique-order.constant';
-import { seTechniqueRatings } from '../constant/se-technique-ratings.constant';
+import { SE_RATING_CEILING } from '../constant/se-rating-ceiling.constant.ts';
+import { seTechniqueOrder } from '../constant/se-technique-order.constant.ts';
+import { seTechniqueRatings } from '../constant/se-technique-ratings.constant.ts';
 
-import { getStepRating } from './get-step-rating.util';
+import { getStepRating } from './get-step-rating.util.ts';
 
-import type { PuzzleRatingInterface } from '../interface/puzzle-rating.interface';
+import type { PuzzleRatingInterface } from '../interface/puzzle-rating.interface.ts';
 import type { TechniqueResultInterface } from '@suuudokuuu/techniques';
 
 const takeHardestRating = (hardest: PuzzleRatingInterface, step: TechniqueResultInterface): PuzzleRatingInterface => {

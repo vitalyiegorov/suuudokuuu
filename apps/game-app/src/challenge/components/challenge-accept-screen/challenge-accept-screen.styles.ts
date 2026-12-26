@@ -1,7 +1,7 @@
 import { ContentWidthConstant } from '@suuudokuuu/theme';
 import { StyleSheet } from 'react-native';
 
-import { PageHorizontalPaddingConstant } from '../../../@generic/constants/page-horizontal-padding.constant';
+import { PageHorizontalPaddingConstant } from '../../../@generic/constants/page-horizontal-padding.constant.ts';
 
 export const ChallengeAcceptScreenStyles = StyleSheet.create({
     arsenalHeader: {

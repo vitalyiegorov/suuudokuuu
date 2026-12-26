@@ -2,14 +2,14 @@ import { useLingui } from '@lingui/react/macro';
 import { SharedPayloadKindEnum } from '@suuudokuuu/encoder';
 import { use } from 'react';
 
-import { AppLinkButton } from '../../../@generic/components/app-link-button/app-link-button';
-import { ShareIconConstant } from '../../../@generic/constants/share-icon.constant';
-import { useShareGameState } from '../../../game/hooks/use-share-game-state/use-share-game-state.hook';
-import { decodeSharedGameState } from '../../../game/utils/decode-shared-game-state.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { AppLinkButton } from '../../../@generic/components/app-link-button/app-link-button.tsx';
+import { ShareIconConstant } from '../../../@generic/constants/share-icon.constant.ts';
+import { useShareGameState } from '../../../game/hooks/use-share-game-state/use-share-game-state.hook.ts';
+import { decodeSharedGameState } from '../../../game/utils/decode-shared-game-state.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { DailyShareButtonSelectors } from './daily-share-button.selectors';
-import { DailyShareButtonStyles as styles } from './daily-share-button.styles';
+import { DailyShareButtonSelectors } from './daily-share-button.selectors.ts';
+import { DailyShareButtonStyles as styles } from './daily-share-button.styles.ts';
 
 const ShareIconSize = 18;
 

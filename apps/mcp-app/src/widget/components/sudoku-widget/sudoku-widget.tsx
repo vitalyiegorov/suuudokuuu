@@ -5,16 +5,16 @@ import { useEffect, useRef, useState } from 'react';
 
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
-import { OpenAiWidgetState } from '../../classes/openai-widget-state';
-import { WidgetStatusEnum } from '../../enums/widget-status.enum';
-import { HostRequestError } from '../../errors/host-request.error';
-import { decodePuzzleResult } from '../../utils/decode-puzzle-result.util';
-import { DisplayModeButton } from '../display-mode-button/display-mode-button';
-import { GameSkeleton } from '../game-skeleton/game-skeleton';
-import { SudokuGame } from '../sudoku-game/sudoku-game';
-import { WidgetMessage } from '../widget-message/widget-message';
+import { OpenAiWidgetState } from '../../classes/openai-widget-state.ts';
+import { WidgetStatusEnum } from '../../enums/widget-status.enum.ts';
+import { HostRequestError } from '../../errors/host-request.error.ts';
+import { decodePuzzleResult } from '../../utils/decode-puzzle-result.util.ts';
+import { DisplayModeButton } from '../display-mode-button/display-mode-button.tsx';
+import { GameSkeleton } from '../game-skeleton/game-skeleton.tsx';
+import { SudokuGame } from '../sudoku-game/sudoku-game.tsx';
+import { WidgetMessage } from '../widget-message/widget-message.tsx';
 
-import type { WidgetPuzzleInterface } from '../../interfaces/widget-puzzle.interface';
+import type { WidgetPuzzleInterface } from '../../interfaces/widget-puzzle.interface.ts';
 import type { App, McpUiHostContext } from '@modelcontextprotocol/ext-apps';
 
 interface Props {

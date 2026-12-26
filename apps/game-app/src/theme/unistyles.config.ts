@@ -3,8 +3,8 @@ import { Breakpoints } from '@suuudokuuu/theme';
 import { Appearance } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { UnistylesThemesConstant } from './constant/unistyles-themes.constant';
-import { getUnistylesThemeName } from './utils/get-unistyles-theme-name.util';
+import { UnistylesThemesConstant } from './constant/unistyles-themes.constant.ts';
+import { getUnistylesThemeName } from './utils/get-unistyles-theme-name.util.ts';
 
 import type { ColorSchemeName } from 'react-native';
 

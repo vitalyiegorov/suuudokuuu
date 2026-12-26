@@ -1,18 +1,18 @@
 import Link from 'next/link';
 
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { PageHeader } from '../../../seo/components/page-header/page-header';
-import { SITE_GITHUB_URL, SITE_LICENSE, SITE_LICENSE_URL, SITE_NAME, SITE_PLAY_URL } from '../../../seo/constants/site.constant';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
-import { homePageMetadata } from '../metadata';
-import { solverPageMetadata } from '../solver/metadata';
-import { sudokuForSeniorsPageMetadata } from '../sudoku-for-seniors/metadata';
-import { sudokuScannerPageMetadata } from '../sudoku-scanner/metadata';
-import { hellSudokuPageMetadata } from '../sudoku/hell/metadata';
-import { techniquesPageMetadata } from '../techniques/metadata';
+import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
+import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
+import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
+import { SITE_GITHUB_URL, SITE_LICENSE, SITE_LICENSE_URL, SITE_NAME, SITE_PLAY_URL } from '../../../seo/constants/site.constant.ts';
+import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
+import { homePageMetadata } from '../metadata.ts';
+import { solverPageMetadata } from '../solver/metadata.ts';
+import { sudokuForSeniorsPageMetadata } from '../sudoku-for-seniors/metadata.ts';
+import { sudokuScannerPageMetadata } from '../sudoku-scanner/metadata.ts';
+import { hellSudokuPageMetadata } from '../sudoku/hell/metadata.ts';
+import { techniquesPageMetadata } from '../techniques/metadata.ts';
 
-import { whySuuudokuuuPageMetadata } from './metadata';
+import { whySuuudokuuuPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

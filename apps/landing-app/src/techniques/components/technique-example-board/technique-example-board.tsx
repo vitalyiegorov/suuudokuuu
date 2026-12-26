@@ -1,7 +1,7 @@
-import { TechniqueExampleRow } from '../technique-example-row/technique-example-row';
-import { TechniqueExampleSolverOutput } from '../technique-example-solver-output/technique-example-solver-output';
+import { TechniqueExampleRow } from '../technique-example-row/technique-example-row.tsx';
+import { TechniqueExampleSolverOutput } from '../technique-example-solver-output/technique-example-solver-output.tsx';
 
-import type { TechniqueExampleInterface } from '../../interfaces/technique-example.interface';
+import type { TechniqueExampleInterface } from '../../interfaces/technique-example.interface.ts';
 import type { ReactNode } from 'react';
 
 const COLUMN_LABELS = Array.from({ length: 9 }, (_, index) => `c${index + 1}`);

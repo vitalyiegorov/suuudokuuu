@@ -1,8 +1,8 @@
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { TechniqueSearchTargetInterface } from '../../@generic/interface/technique-search-target.interface';
-import type { CandidateLinkGraphInterface } from './candidate-link-graph.interface';
-import type { CandidateNodeInterface } from './candidate-node.interface';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { TechniqueSearchTargetInterface } from '../../@generic/interface/technique-search-target.interface.ts';
+import type { CandidateLinkGraphInterface } from './candidate-link-graph.interface.ts';
+import type { CandidateNodeInterface } from './candidate-node.interface.ts';
 
 export interface AICScanInterface {
     readonly context: CandidateContext;

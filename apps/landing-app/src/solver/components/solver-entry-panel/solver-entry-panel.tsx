@@ -1,12 +1,17 @@
 import { useReducer } from 'react';
 
-import { EMPTY_PUZZLE_ENTRY, ENTRY_CELL_COUNT, ENTRY_FIRST_CELL_INDEX, SAMPLE_PUZZLE_ENTRY } from '../../constants/puzzle-entry.constant';
-import { readPuzzleEntryCells } from '../../utils/read-puzzle-entry-cells.util';
-import { replaceEntryValue } from '../../utils/replace-entry-value.util';
-import { SolverEntryBoard } from '../solver-entry-board/solver-entry-board';
-import { SolverEntryCountNotice } from '../solver-entry-count-notice/solver-entry-count-notice';
-import { SolverEntryLinkNotice } from '../solver-entry-link-notice/solver-entry-link-notice';
-import { SolverEntryPad } from '../solver-entry-pad/solver-entry-pad';
+import {
+    EMPTY_PUZZLE_ENTRY,
+    ENTRY_CELL_COUNT,
+    ENTRY_FIRST_CELL_INDEX,
+    SAMPLE_PUZZLE_ENTRY
+} from '../../constants/puzzle-entry.constant.ts';
+import { readPuzzleEntryCells } from '../../utils/read-puzzle-entry-cells.util.ts';
+import { replaceEntryValue } from '../../utils/replace-entry-value.util.ts';
+import { SolverEntryBoard } from '../solver-entry-board/solver-entry-board.tsx';
+import { SolverEntryCountNotice } from '../solver-entry-count-notice/solver-entry-count-notice.tsx';
+import { SolverEntryLinkNotice } from '../solver-entry-link-notice/solver-entry-link-notice.tsx';
+import { SolverEntryPad } from '../solver-entry-pad/solver-entry-pad.tsx';
 
 import type { ChangeEvent } from 'react';
 
@@ -120,7 +125,7 @@ export const SolverEntryPanel = ({ isSolving, onEntryChange, onSolve }: Props) =
         onEntryChange();
 
         if (value.includes(SHARED_LINK_MARKER)) {
-            import('../../utils/decode-shared-puzzle.util')
+            import('../../utils/decode-shared-puzzle.util.ts')
                 .then(module => applySharedEntry(module.decodeSharedPuzzle(value)))
                 .catch(handleUnreadableLink);
         }

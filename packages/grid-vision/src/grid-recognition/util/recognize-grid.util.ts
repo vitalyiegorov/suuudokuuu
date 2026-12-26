@@ -1,10 +1,10 @@
-import { findGridBoard } from '../../board/util/find-grid-board.util';
-import { classifyGlyph } from '../../glyph/util/classify-glyph.util';
-import { readGridGlyphs } from '../../glyph/util/read-grid-glyphs.util';
-import { GridRecognitionKindEnum } from '../enum/grid-recognition-kind.enum';
+import { findGridBoard } from '../../board/util/find-grid-board.util.ts';
+import { classifyGlyph } from '../../glyph/util/classify-glyph.util.ts';
+import { readGridGlyphs } from '../../glyph/util/read-grid-glyphs.util.ts';
+import { GridRecognitionKindEnum } from '../enum/grid-recognition-kind.enum.ts';
 
-import type { RgbaImageInterface } from '../../image/interface/rgba-image.interface';
-import type { GridRecognitionType } from '../type/grid-recognition.type';
+import type { RgbaImageInterface } from '../../image/interface/rgba-image.interface.ts';
+import type { GridRecognitionType } from '../type/grid-recognition.type.ts';
 
 const HANDWRITTEN_CHROMA_DIFFERENCE = 20;
 const HANDWRITTEN_LUMA_DIFFERENCE = 45;

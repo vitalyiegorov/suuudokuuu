@@ -6,9 +6,9 @@ import { TechniqueManager, interactiveTechniqueOrder } from '@suuudokuuu/techniq
 
 import { isDefined } from '@rnw-community/shared';
 
-import { getTimelineCellSteps } from '../../game/utils/get-timeline-cell-steps.util';
+import { getTimelineCellSteps } from '../../game/utils/get-timeline-cell-steps.util.ts';
 
-import { getReplayTimeline } from './get-replay-timeline.util';
+import { getReplayTimeline } from './get-replay-timeline.util.ts';
 
 import type { SolutionStepInterface } from '@suuudokuuu/encoder';
 import type { CurrentRunType } from '@suuudokuuu/progress';

@@ -5,16 +5,16 @@ import { Text, View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { techniqueLabelsConstant } from '../../../@generic/constants/technique-labels.constant';
-import { formatSeRatingValue } from '../../../@generic/utils/format-se-rating-value.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { historyGetTechniqueUsageList } from '../../utils/history-get-technique-usage.util';
-import { HistorySectionTitle } from '../history-section-title/history-section-title';
-import { HistoryTechniqueTile } from '../history-technique-tile/history-technique-tile';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { techniqueLabelsConstant } from '../../../@generic/constants/technique-labels.constant.ts';
+import { formatSeRatingValue } from '../../../@generic/utils/format-se-rating-value.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { historyGetTechniqueUsageList } from '../../utils/history-get-technique-usage.util.ts';
+import { HistorySectionTitle } from '../history-section-title/history-section-title.tsx';
+import { HistoryTechniqueTile } from '../history-technique-tile/history-technique-tile.tsx';
 
-import { HistoryTechniquesSelectors } from './history-techniques.selectors';
-import { HistoryTechniquesStyles as styles } from './history-techniques.styles';
+import { HistoryTechniquesSelectors } from './history-techniques.selectors.ts';
+import { HistoryTechniquesStyles as styles } from './history-techniques.styles.ts';
 
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import type { ReactNode } from 'react';

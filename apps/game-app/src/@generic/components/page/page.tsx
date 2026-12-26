@@ -1,9 +1,9 @@
 import { use } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { PageSafeAreaEdges } from './constant/page-safe-area-edges.constant';
+import { PageSafeAreaEdges } from './constant/page-safe-area-edges.constant.ts';
 
 import type { ComponentProps } from 'react';
 

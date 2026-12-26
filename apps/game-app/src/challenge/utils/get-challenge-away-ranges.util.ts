@@ -2,7 +2,7 @@ import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
 
 import { isDefined, isPositiveNumber } from '@rnw-community/shared';
 
-import type { ChallengeAwayRangeInterface } from '../interfaces/challenge-away-range.interface';
+import type { ChallengeAwayRangeInterface } from '../interfaces/challenge-away-range.interface.ts';
 import type { TimelineEventType } from '@suuudokuuu/progress';
 
 const FullPercent = 100;

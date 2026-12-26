@@ -1,6 +1,6 @@
 import * as Schema from 'effect/Schema';
 
-import { utcDateTimeSchema } from './utc-date-time.schema.js';
+import { utcDateTimeSchema } from './utc-date-time.schema.ts';
 
 const BranchPattern = /^[A-Za-z0-9][\w./-]*$/u;
 const MaximumBranchLength = 255;

@@ -1,8 +1,8 @@
 import { GameStateSerializer } from '@suuudokuuu/encoder';
 
-import { ENTRY_CELL_COUNT } from '../constants/puzzle-entry.constant';
+import { ENTRY_CELL_COUNT } from '../constants/puzzle-entry.constant.ts';
 
-import { readPuzzleEntryCells } from './read-puzzle-entry-cells.util';
+import { readPuzzleEntryCells } from './read-puzzle-entry-cells.util.ts';
 
 const SHARED_PATH_SEGMENT = '/shared/';
 const PAYLOAD_TERMINATOR_PATTERN = /[?#\s]/u;

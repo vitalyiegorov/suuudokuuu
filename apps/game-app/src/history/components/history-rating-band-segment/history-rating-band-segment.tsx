@@ -3,12 +3,12 @@ import { Text, View } from 'react-native';
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { HistoryRatingBandSegmentStyles as styles } from './history-rating-band-segment.styles';
+import { HistoryRatingBandSegmentStyles as styles } from './history-rating-band-segment.styles.ts';
 
-import type { SeRatingBandInterface } from '../../interfaces/se-rating-band.interface';
+import type { SeRatingBandInterface } from '../../interfaces/se-rating-band.interface.ts';
 
 const MaxBarHeight = 48;
 const ThinTrackHeight = 4;

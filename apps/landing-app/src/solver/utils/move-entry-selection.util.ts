@@ -1,6 +1,6 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { ENTRY_GRID_SIZE } from '../constants/puzzle-entry.constant';
+import { ENTRY_GRID_SIZE } from '../constants/puzzle-entry.constant.ts';
 
 const NO_OFFSET = 0;
 const COLUMN_OFFSETS: Record<string, number | undefined> = { ArrowLeft: -1, ArrowRight: 1 };

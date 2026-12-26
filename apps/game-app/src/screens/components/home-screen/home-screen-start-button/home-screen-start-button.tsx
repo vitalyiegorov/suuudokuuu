@@ -1,6 +1,6 @@
 import { AppButton, type AppButtonVariantType } from '@suuudokuuu/ui';
 
-import { HomeScreenStartButtonEmber } from '../home-screen-start-button-ember/home-screen-start-button-ember';
+import { HomeScreenStartButtonEmber } from '../home-screen-start-button-ember/home-screen-start-button-ember.tsx';
 
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';

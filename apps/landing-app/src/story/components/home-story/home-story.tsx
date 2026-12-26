@@ -1,18 +1,18 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import Link from 'next/link';
 
-import { hiddenSinglePageMetadata } from '../../../app/(en)/techniques/hidden-single/metadata';
-import { StoreBadges } from '../../../chrome/components/store-badges/store-badges';
-import { StoreBadgeCampaignEnum } from '../../../chrome/enums/store-badge-campaign.enum';
-import { SITE_PLAY_URL } from '../../../seo/constants/site.constant';
-import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
-import { StorySceneEnum } from '../../enums/story-scene.enum';
-import { buildStoryData } from '../../utils/build-story-data.util';
-import { StoryHeadline } from '../story-headline/story-headline';
-import { StoryHint } from '../story-hint/story-hint';
-import { StoryLevels } from '../story-levels/story-levels';
-import { StoryScene } from '../story-scene/story-scene';
-import { StoryShell } from '../story-shell/story-shell';
+import { hiddenSinglePageMetadata } from '../../../app/(en)/techniques/hidden-single/metadata.ts';
+import { StoreBadges } from '../../../chrome/components/store-badges/store-badges.tsx';
+import { StoreBadgeCampaignEnum } from '../../../chrome/enums/store-badge-campaign.enum.ts';
+import { SITE_PLAY_URL } from '../../../seo/constants/site.constant.ts';
+import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util.ts';
+import { StorySceneEnum } from '../../enums/story-scene.enum.ts';
+import { buildStoryData } from '../../utils/build-story-data.util.ts';
+import { StoryHeadline } from '../story-headline/story-headline.tsx';
+import { StoryHint } from '../story-hint/story-hint.tsx';
+import { StoryLevels } from '../story-levels/story-levels.tsx';
+import { StoryScene } from '../story-scene/story-scene.tsx';
+import { StoryShell } from '../story-shell/story-shell.tsx';
 
 import type { ReactNode } from 'react';
 

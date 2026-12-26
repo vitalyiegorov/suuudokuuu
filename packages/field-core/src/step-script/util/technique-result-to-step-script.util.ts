@@ -2,12 +2,12 @@ import { ForcingOutcomeKindEnum, SolutionTechniqueEnum } from '@suuudokuuu/techn
 
 import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
-import { StepScriptStepKindEnum } from '../enum/step-script-step-kind.enum';
+import { StepScriptStepKindEnum } from '../enum/step-script-step-kind.enum.ts';
 
-import type { StepScriptCandidateInterface } from '../interface/step-script-candidate.interface';
-import type { StepScriptNarrationInterface } from '../interface/step-script-narration.interface';
-import type { StepScriptInterface } from '../interface/step-script.interface';
-import type { StepScriptStepType } from '../type/step-script-step.type';
+import type { StepScriptCandidateInterface } from '../interface/step-script-candidate.interface.ts';
+import type { StepScriptNarrationInterface } from '../interface/step-script-narration.interface.ts';
+import type { StepScriptInterface } from '../interface/step-script.interface.ts';
+import type { StepScriptStepType } from '../type/step-script-step.type.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { ChainCandidateInterface, ForcingOutcomeType, TechniqueResultInterface } from '@suuudokuuu/techniques';
 

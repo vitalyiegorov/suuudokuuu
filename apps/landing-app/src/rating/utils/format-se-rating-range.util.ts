@@ -2,7 +2,7 @@ import { i18n } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { getI18n } from '@lingui/react/server';
 
-import type { TierTechniqueReportInterface } from '../interfaces/tier-technique-report.interface';
+import type { TierTechniqueReportInterface } from '../interfaces/tier-technique-report.interface.ts';
 
 const SE_RATING_DECIMALS = 1;
 

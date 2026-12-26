@@ -1,6 +1,6 @@
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import type { PuzzleBoardCellInterface } from '../../interfaces/puzzle-board-cell.interface';
+import type { PuzzleBoardCellInterface } from '../../interfaces/puzzle-board-cell.interface.ts';
 
 interface Props {
     cell: PuzzleBoardCellInterface;

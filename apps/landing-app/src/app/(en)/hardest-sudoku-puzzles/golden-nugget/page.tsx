@@ -1,17 +1,17 @@
 import Link from 'next/link';
 
-import { FamousPuzzleBoard } from '../../../../hardest/components/famous-puzzle-board/famous-puzzle-board';
-import { FamousPuzzlePageHeader } from '../../../../hardest/components/famous-puzzle-page-header/famous-puzzle-page-header';
-import { FamousPuzzleWalkthrough } from '../../../../hardest/components/famous-puzzle-walkthrough/famous-puzzle-walkthrough';
-import { GOLDEN_NUGGET } from '../../../../hardest/constants/famous-puzzle.constant';
-import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
-import { infinitySudokuPageMetadata } from '../../sudoku/infinity/metadata';
-import { cellForcingChainPageMetadata } from '../../techniques/cell-forcing-chain/metadata';
-import { everestPageMetadata } from '../everest/metadata';
-import { hardestSudokuPuzzlesPageMetadata } from '../metadata';
+import { FamousPuzzleBoard } from '../../../../hardest/components/famous-puzzle-board/famous-puzzle-board.tsx';
+import { FamousPuzzlePageHeader } from '../../../../hardest/components/famous-puzzle-page-header/famous-puzzle-page-header.tsx';
+import { FamousPuzzleWalkthrough } from '../../../../hardest/components/famous-puzzle-walkthrough/famous-puzzle-walkthrough.tsx';
+import { GOLDEN_NUGGET } from '../../../../hardest/constants/famous-puzzle.constant.ts';
+import { FaqPage } from '../../../../seo/components/faq-page/faq-page.tsx';
+import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
+import { infinitySudokuPageMetadata } from '../../sudoku/infinity/metadata.ts';
+import { cellForcingChainPageMetadata } from '../../techniques/cell-forcing-chain/metadata.ts';
+import { everestPageMetadata } from '../everest/metadata.ts';
+import { hardestSudokuPuzzlesPageMetadata } from '../metadata.ts';
 
-import { goldenNuggetPageMetadata } from './metadata';
+import { goldenNuggetPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

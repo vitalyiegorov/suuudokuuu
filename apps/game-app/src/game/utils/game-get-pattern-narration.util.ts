@@ -4,8 +4,8 @@ import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { gameGetCellName } from './game-get-cell-name.util';
-import { gameGetStepNarration } from './game-get-step-narration.util';
+import { gameGetCellName } from './game-get-cell-name.util.ts';
+import { gameGetStepNarration } from './game-get-step-narration.util.ts';
 
 import type { I18n, MessageDescriptor } from '@lingui/core';
 import type { HintRegionInterface, StepScriptCandidateInterface, StepScriptInterface } from '@suuudokuuu/field-core';

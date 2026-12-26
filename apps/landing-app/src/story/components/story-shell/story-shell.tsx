@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { StoryFollower } from '../../classes/story-follower.class';
-import { STORY_SCENES, STORY_WINDOWS } from '../../constants/story-timeline.constant';
+import { StoryFollower } from '../../classes/story-follower.class.ts';
+import { STORY_SCENES, STORY_WINDOWS } from '../../constants/story-timeline.constant.ts';
 
-import type { StoryDataInterface } from '../../interfaces/story-data.interface';
+import type { StoryDataInterface } from '../../interfaces/story-data.interface.ts';
 import type { CSSProperties, ReactNode } from 'react';
 
 const LIVE_QUERY = '(scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 30rem)';

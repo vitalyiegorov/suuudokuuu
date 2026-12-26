@@ -1,7 +1,7 @@
-import { DAILY_ARCHIVE_DATES, DAILY_ARCHIVE_MONTHS } from '../../../../../daily/constants/daily-archive.constant';
-import { formatDailyMonth } from '../../../../../daily/utils/format-daily-month.util';
+import { DAILY_ARCHIVE_DATES, DAILY_ARCHIVE_MONTHS } from '../../../../../daily/constants/daily-archive.constant.ts';
+import { formatDailyMonth } from '../../../../../daily/utils/format-daily-month.util.ts';
 
-import type { PageMetadataInterface } from '../../../../../seo/interfaces/page-metadata.interface';
+import type { PageMetadataInterface } from '../../../../../seo/interfaces/page-metadata.interface.ts';
 
 const getMonthDates = (month: string): string[] => DAILY_ARCHIVE_DATES.filter(date => date.startsWith(month));
 

@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 
-import { HistoryDifficultyMeterBarStyles as styles } from './history-difficulty-meter-bar.styles';
+import { HistoryDifficultyMeterBarStyles as styles } from './history-difficulty-meter-bar.styles.ts';
 
 const BaseHeight = 4;
 const HeightStep = 2;

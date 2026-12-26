@@ -9,14 +9,14 @@ import { use, useCallback, useState } from 'react';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { appRuntime } from '../../@generic/runtime/app.runtime';
-import { GameContext } from '../../game/context/game.context';
-import { useCurrentRun } from '../../game/query/use-current-run.query';
-import { usePlayerStats } from '../../history/query/use-player-stats.query';
-import { useSettings } from '../../settings/query/use-settings.query';
-import { dailyGetStatus } from '../utils/daily-get-status.util';
+import { appRuntime } from '../../@generic/runtime/app.runtime.ts';
+import { GameContext } from '../../game/context/game.context.tsx';
+import { useCurrentRun } from '../../game/query/use-current-run.query.ts';
+import { usePlayerStats } from '../../history/query/use-player-stats.query.ts';
+import { useSettings } from '../../settings/query/use-settings.query.ts';
+import { dailyGetStatus } from '../utils/daily-get-status.util.ts';
 
-import type { DailyStatusType } from '../types/daily-status.type';
+import type { DailyStatusType } from '../types/daily-status.type.ts';
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 
 interface DailyChallengeInterface {

@@ -6,11 +6,11 @@ import * as Exit from 'effect/Exit';
 import { identity } from 'effect/Function';
 import * as SqlClient from 'effect/sql/SqlClient';
 
-import { ProgressTestLayer } from '../layer/progress-test.layer';
+import { ProgressTestLayer } from '../layer/progress-test.layer.ts';
 
-import { trackInvalidations } from './track-invalidations.util';
+import { trackInvalidations } from './track-invalidations.util.ts';
 
-import type { ReactivityKeyEnum } from '../../../src/@generic/enum/reactivity-key.enum';
+import type { ReactivityKeyEnum } from '../../../src/@generic/enum/reactivity-key.enum.ts';
 import type * as Layer from 'effect/Layer';
 
 type ProgressEffectType = Effect.Effect<unknown, never, Layer.Success<typeof ProgressTestLayer>>;

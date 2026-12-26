@@ -1,6 +1,6 @@
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { OG_IMAGE_DIRECTORY } from '../constants/og-image.constant';
+import { OG_IMAGE_DIRECTORY } from '../constants/og-image.constant.ts';
 
 const HOME_OG_IMAGE_SLUG = 'home';
 const DAILY_OG_IMAGE_SLUG = 'daily-sudoku';

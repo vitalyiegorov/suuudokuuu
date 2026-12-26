@@ -5,44 +5,44 @@ import { SE_RATING_CEILING } from '@suuudokuuu/rating';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { sudokuDifficultyRatingPageMetadata } from '../../../app/(en)/guides/sudoku-difficulty-rating/metadata';
-import { aiEscargotPageMetadata } from '../../../app/(en)/hardest-sudoku-puzzles/ai-escargot/metadata';
-import { everestPageMetadata } from '../../../app/(en)/hardest-sudoku-puzzles/everest/metadata';
-import { goldenNuggetPageMetadata } from '../../../app/(en)/hardest-sudoku-puzzles/golden-nugget/metadata';
-import { kolkPageMetadata } from '../../../app/(en)/hardest-sudoku-puzzles/kolk/metadata';
-import { hardestSudokuPuzzlesPageMetadata } from '../../../app/(en)/hardest-sudoku-puzzles/metadata';
-import { platinumBlondePageMetadata } from '../../../app/(en)/hardest-sudoku-puzzles/platinum-blonde/metadata';
-import { silverPlatePageMetadata } from '../../../app/(en)/hardest-sudoku-puzzles/silver-plate/metadata';
-import { homePageMetadata } from '../../../app/(en)/metadata';
-import { printableInfinitySudokuPageMetadata } from '../../../app/(en)/printable/infinity/metadata';
-import { hellSudokuPageMetadata } from '../../../app/(en)/sudoku/hell/metadata';
-import { infinitySudokuPageMetadata } from '../../../app/(en)/sudoku/infinity/metadata';
-import { sudokuDifficultiesPageMetadata } from '../../../app/(en)/sudoku/metadata';
-import { techniquesPageMetadata } from '../../../app/(en)/techniques/metadata';
-import { StoreBadges } from '../../../chrome/components/store-badges/store-badges';
-import { StoreBadgeCampaignEnum } from '../../../chrome/enums/store-badge-campaign.enum';
-import { activateLocale } from '../../../i18n/utils/activate-locale.util';
-import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.util';
-import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board';
-import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
-import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { PageHeader } from '../../../seo/components/page-header/page-header';
-import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
-import { TechniqueLink } from '../../../techniques/components/technique-link/technique-link';
-import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary';
+import { sudokuDifficultyRatingPageMetadata } from '../../../app/(en)/guides/sudoku-difficulty-rating/metadata.ts';
+import { aiEscargotPageMetadata } from '../../../app/(en)/hardest-sudoku-puzzles/ai-escargot/metadata.ts';
+import { everestPageMetadata } from '../../../app/(en)/hardest-sudoku-puzzles/everest/metadata.ts';
+import { goldenNuggetPageMetadata } from '../../../app/(en)/hardest-sudoku-puzzles/golden-nugget/metadata.ts';
+import { kolkPageMetadata } from '../../../app/(en)/hardest-sudoku-puzzles/kolk/metadata.ts';
+import { hardestSudokuPuzzlesPageMetadata } from '../../../app/(en)/hardest-sudoku-puzzles/metadata.ts';
+import { platinumBlondePageMetadata } from '../../../app/(en)/hardest-sudoku-puzzles/platinum-blonde/metadata.ts';
+import { silverPlatePageMetadata } from '../../../app/(en)/hardest-sudoku-puzzles/silver-plate/metadata.ts';
+import { homePageMetadata } from '../../../app/(en)/metadata.ts';
+import { printableInfinitySudokuPageMetadata } from '../../../app/(en)/printable/infinity/metadata.ts';
+import { hellSudokuPageMetadata } from '../../../app/(en)/sudoku/hell/metadata.ts';
+import { infinitySudokuPageMetadata } from '../../../app/(en)/sudoku/infinity/metadata.ts';
+import { sudokuDifficultiesPageMetadata } from '../../../app/(en)/sudoku/metadata.ts';
+import { techniquesPageMetadata } from '../../../app/(en)/techniques/metadata.ts';
+import { StoreBadges } from '../../../chrome/components/store-badges/store-badges.tsx';
+import { StoreBadgeCampaignEnum } from '../../../chrome/enums/store-badge-campaign.enum.ts';
+import { activateLocale } from '../../../i18n/utils/activate-locale.util.ts';
+import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.util.ts';
+import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board.tsx';
+import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util.ts';
+import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util.ts';
+import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
+import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
+import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
+import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util.ts';
+import { TechniqueLink } from '../../../techniques/components/technique-link/technique-link.tsx';
+import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary.tsx';
 import {
     INFINITY_HIGHEST_RATING,
     INFINITY_LOWEST_RATING,
     INFINITY_MAXIMUM_GIVEN_COUNT,
     INFINITY_MINIMUM_GIVEN_COUNT
-} from '../../constants/infinity-corpus.constant';
-import { buildDifficultyPlayUrl } from '../../utils/build-difficulty-play-url.util';
-import { DifficultyBoard } from '../difficulty-board/difficulty-board';
-import { DifficultyNavigation } from '../difficulty-navigation/difficulty-navigation';
+} from '../../constants/infinity-corpus.constant.ts';
+import { buildDifficultyPlayUrl } from '../../utils/build-difficulty-play-url.util.ts';
+import { DifficultyBoard } from '../difficulty-board/difficulty-board.tsx';
+import { DifficultyNavigation } from '../difficulty-navigation/difficulty-navigation.tsx';
 
-import type { LocaleType } from '../../../seo/types/locale.type';
+import type { LocaleType } from '../../../seo/types/locale.type.ts';
 
 interface Props {
     locale: LocaleType;

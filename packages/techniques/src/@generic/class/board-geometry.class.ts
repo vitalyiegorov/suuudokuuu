@@ -1,11 +1,11 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { getPositionBit } from '../util/get-position-bit.util';
+import { getPositionBit } from '../util/get-position-bit.util.ts';
 
-import type { BoardUnitDescriptorInterface } from '../interface/board-unit-descriptor.interface';
-import type { UnitPlaceInterface } from '../interface/unit-place.interface';
-import type { CandidateUnitTypeType } from '../type/candidate-unit-type.type';
-import type { LineType } from '../type/line.type';
+import type { BoardUnitDescriptorInterface } from '../interface/board-unit-descriptor.interface.ts';
+import type { UnitPlaceInterface } from '../interface/unit-place.interface.ts';
+import type { CandidateUnitTypeType } from '../type/candidate-unit-type.type.ts';
+import type { LineType } from '../type/line.type.ts';
 import type { CellInterface, FieldInterface, SudokuConfigInterface } from '@suuudokuuu/generator';
 
 const emptyCellIndexes: readonly number[] = Object.freeze([]);

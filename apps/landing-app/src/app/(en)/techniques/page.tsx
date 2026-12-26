@@ -1,21 +1,21 @@
 import { TECHNIQUE_NAMES, SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { ItemListSchema } from '../../../seo/components/item-list-schema/item-list-schema';
-import { PageHeader } from '../../../seo/components/page-header/page-header';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
-import { TechniqueLink } from '../../../techniques/components/technique-link/technique-link';
-import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary';
-import { TECHNIQUE_PAGE_LADDER } from '../../../techniques/constants/technique-page-ladder.constant';
-import { TECHNIQUE_PAGE_PATHS } from '../../../techniques/constants/technique-page-path.constant';
-import { homePageMetadata } from '../metadata';
+import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
+import { ItemListSchema } from '../../../seo/components/item-list-schema/item-list-schema.tsx';
+import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
+import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
+import { TechniqueLink } from '../../../techniques/components/technique-link/technique-link.tsx';
+import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary.tsx';
+import { TECHNIQUE_PAGE_LADDER } from '../../../techniques/constants/technique-page-ladder.constant.ts';
+import { TECHNIQUE_PAGE_PATHS } from '../../../techniques/constants/technique-page-path.constant.ts';
+import { homePageMetadata } from '../metadata.ts';
 
-import { techniquesPageMetadata } from './metadata';
-import { remotePairPageMetadata } from './remote-pair/metadata';
-import { skyscraperPageMetadata } from './skyscraper/metadata';
-import { turbotFishPageMetadata } from './turbot-fish/metadata';
-import { twoStringKitePageMetadata } from './two-string-kite/metadata';
+import { techniquesPageMetadata } from './metadata.ts';
+import { remotePairPageMetadata } from './remote-pair/metadata.ts';
+import { skyscraperPageMetadata } from './skyscraper/metadata.ts';
+import { turbotFishPageMetadata } from './turbot-fish/metadata.ts';
+import { twoStringKitePageMetadata } from './two-string-kite/metadata.ts';
 
 import type { Metadata } from 'next';
 

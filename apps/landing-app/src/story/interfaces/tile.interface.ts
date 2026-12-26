@@ -1,4 +1,4 @@
-import type { StoryColorInterface } from './story-color.interface';
+import type { StoryColorInterface } from './story-color.interface.ts';
 
 export interface TileInterface {
     readonly offset: number;

@@ -17,15 +17,15 @@ import Svg, { Circle } from 'react-native-svg';
 
 import { cs, isDefined } from '@rnw-community/shared';
 
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { DigitButtonExhaustedProgressConstant } from '../../constant/digit-button-exhausted-progress.constant';
-import { PanelControlHitSlopConstant } from '../../constant/panel-control-size.constant';
-import { useDigitTextStyle } from '../../hooks/use-digit-text-style.hook';
-import { DigitButtonStyles } from '../../styles/digit-button.styles';
+import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { DigitButtonExhaustedProgressConstant } from '../../constant/digit-button-exhausted-progress.constant.ts';
+import { PanelControlHitSlopConstant } from '../../constant/panel-control-size.constant.ts';
+import { useDigitTextStyle } from '../../hooks/use-digit-text-style.hook.ts';
+import { DigitButtonStyles } from '../../styles/digit-button.styles.ts';
 
-import { AvailableValueItemSelectors as selectors } from './available-value-item.selectors';
-import { AvailableValuesItemStyles as styles } from './available-values-item.styles';
+import { AvailableValueItemSelectors as selectors } from './available-value-item.selectors.ts';
+import { AvailableValuesItemStyles as styles } from './available-values-item.styles.ts';
 import {
     AvailableValueProgressCenter,
     AvailableValueProgressCircumference,
@@ -33,7 +33,7 @@ import {
     AvailableValueProgressRingTransform,
     AvailableValueProgressStrokeWidth,
     AvailableValueProgressViewBox
-} from './constant/available-value-button.constant';
+} from './constant/available-value-button.constant.ts';
 
 import type { OnEventFn } from '@rnw-community/shared';
 import type { Ref } from 'react';

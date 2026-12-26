@@ -1,6 +1,6 @@
 import { INTERNAL_ERROR, JSONRPC_VERSION, WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/server';
 
-import { createServer } from './create-server.js';
+import { createServer } from './create-server.ts';
 
 const CORS_HEADERS = {
     'Access-Control-Allow-Origin': '*',

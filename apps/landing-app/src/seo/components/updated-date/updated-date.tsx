@@ -1,7 +1,7 @@
 import { Trans } from '@lingui/react/macro';
 
-import { getActiveLocale } from '../../../i18n/utils/get-active-locale.util';
-import { formatPageDate } from '../../utils/format-page-date.util';
+import { getActiveLocale } from '../../../i18n/utils/get-active-locale.util.ts';
+import { formatPageDate } from '../../utils/format-page-date.util.ts';
 
 interface Props {
     updatedAt: string;

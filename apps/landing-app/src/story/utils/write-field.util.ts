@@ -1,17 +1,17 @@
 import { MathUtils } from 'three';
 
-import { FIELD_CENTER, TILE_SLOT } from '../constants/tile-layout.constant';
-import { TILES } from '../constants/tiles.constant';
+import { FIELD_CENTER, TILE_SLOT } from '../constants/tile-layout.constant.ts';
+import { TILES } from '../constants/tiles.constant.ts';
 
-import { lightTile } from './light-tile.util';
-import { markTile } from './mark-tile.util';
-import { pitchTile } from './pitch-tile.util';
-import { placeTile } from './place-tile.util';
-import { readCubeDigit } from './read-cube-digit.util';
-import { bell, clampUnit, smoothBetween } from './story-math.util';
+import { lightTile } from './light-tile.util.ts';
+import { markTile } from './mark-tile.util.ts';
+import { pitchTile } from './pitch-tile.util.ts';
+import { placeTile } from './place-tile.util.ts';
+import { readCubeDigit } from './read-cube-digit.util.ts';
+import { bell, clampUnit, smoothBetween } from './story-math.util.ts';
 
-import type { StoryColorInterface } from '../interfaces/story-color.interface';
-import type { TileInterface } from '../interfaces/tile.interface';
+import type { StoryColorInterface } from '../interfaces/story-color.interface.ts';
+import type { TileInterface } from '../interfaces/tile.interface.ts';
 
 const HORIZON = 12.5;
 const BEND_RADIUS = 3.6;

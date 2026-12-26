@@ -1,4 +1,4 @@
-import type { PuzzleBoardRowInterface } from '../interfaces/puzzle-board-row.interface';
+import type { PuzzleBoardRowInterface } from '../interfaces/puzzle-board-row.interface.ts';
 
 const GRID_SIZE = 9;
 const BLANK_CHARACTERS = new Set(['0', '.']);

@@ -5,13 +5,13 @@ import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { use } from 'react';
 import { Pressable } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { HomeHrefConstant } from '../../constants/home-href.constant';
-import { i18nIsRightToLeftLocale } from '../../utils/i18n-is-right-to-left-locale.util';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { HomeHrefConstant } from '../../constants/home-href.constant.ts';
+import { i18nIsRightToLeftLocale } from '../../utils/i18n-is-right-to-left-locale.util.ts';
 
-import { HeaderBackButtonGlyphSize } from './constant/header-back-button.constant';
-import { HeaderBackButtonSelectors } from './header-back-button.selectors';
-import { HeaderBackButtonStyles as styles } from './header-back-button.styles';
+import { HeaderBackButtonGlyphSize } from './constant/header-back-button.constant.ts';
+import { HeaderBackButtonSelectors } from './header-back-button.selectors.ts';
+import { HeaderBackButtonStyles as styles } from './header-back-button.styles.ts';
 
 export const HeaderBackButton = () => {
     const { i18n, t } = useLingui();

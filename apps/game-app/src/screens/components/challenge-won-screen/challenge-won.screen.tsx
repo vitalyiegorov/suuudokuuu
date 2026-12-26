@@ -2,14 +2,14 @@ import { useLingui } from '@lingui/react/macro';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { PageHead } from '../../../@generic/components/page-head/page-head';
-import { PageHeader } from '../../../@generic/components/page-header/page-header';
-import { PageHorizontalSafeAreaEdges } from '../../../@generic/components/page/constant/page-safe-area-edges.constant';
-import { Page } from '../../../@generic/components/page/page';
-import { useResetGame } from '../../../@generic/hooks/use-reset-game.hook';
-import { ChallengeResultScreen } from '../../../challenge/components/challenge-result-screen/challenge-result-screen';
-import { ChallengeShareButton } from '../../../challenge/components/challenge-share-button/challenge-share-button';
-import { ChallengeResultEnum } from '../../../challenge/enums/challenge-result.enum';
+import { PageHead } from '../../../@generic/components/page-head/page-head.tsx';
+import { PageHeader } from '../../../@generic/components/page-header/page-header.tsx';
+import { PageHorizontalSafeAreaEdges } from '../../../@generic/components/page/constant/page-safe-area-edges.constant.ts';
+import { Page } from '../../../@generic/components/page/page.tsx';
+import { useResetGame } from '../../../@generic/hooks/use-reset-game.hook.ts';
+import { ChallengeResultScreen } from '../../../challenge/components/challenge-result-screen/challenge-result-screen.tsx';
+import { ChallengeShareButton } from '../../../challenge/components/challenge-share-button/challenge-share-button.tsx';
+import { ChallengeResultEnum } from '../../../challenge/enums/challenge-result.enum.ts';
 
 export const ChallengeWonScreen = () => {
     const { t } = useLingui();

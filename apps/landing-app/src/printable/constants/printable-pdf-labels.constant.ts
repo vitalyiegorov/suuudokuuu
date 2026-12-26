@@ -1,11 +1,11 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 
-import { buildDifficultyPageTitle } from '../../difficulty/utils/build-difficulty-page-title.util';
-import { SITE_ORIGIN } from '../../seo/constants/site.constant';
+import { buildDifficultyPageTitle } from '../../difficulty/utils/build-difficulty-page-title.util.ts';
+import { SITE_ORIGIN } from '../../seo/constants/site.constant.ts';
 
-import type { DEFAULT_LOCALE } from '../../seo/constants/site.constant';
-import type { LocaleType } from '../../seo/types/locale.type';
-import type { PrintablePdfLabelsInterface } from '../interfaces/printable-pdf-labels.interface';
+import type { DEFAULT_LOCALE } from '../../seo/constants/site.constant.ts';
+import type { LocaleType } from '../../seo/types/locale.type.ts';
+import type { PrintablePdfLabelsInterface } from '../interfaces/printable-pdf-labels.interface.ts';
 
 export const PRINTABLE_PDF_LABELS: Readonly<
     Record<typeof DEFAULT_LOCALE, PrintablePdfLabelsInterface> & Partial<Record<LocaleType, PrintablePdfLabelsInterface>>

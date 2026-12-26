@@ -2,17 +2,17 @@ import { useLingui } from '@lingui/react/macro';
 import { View } from 'react-native';
 import { useUnistyles } from 'react-native-unistyles';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { useCurrentRun } from '../../../game/query/use-current-run.query';
-import { useElapsedTime } from '../../../game/query/use-elapsed-time.query';
-import { ChallengeTimelineTickCount } from '../../constants/challenge-timeline-tick-count.constant';
-import { getChallengeTapeMarks } from '../../utils/get-challenge-tape-marks.util';
-import { getTapeTechniqueEvents } from '../../utils/get-tape-technique-events.util';
-import { ChallengeRaceBadge } from '../challenge-race-badge/challenge-race-badge';
-import { ChallengeTimelineTrack } from '../challenge-timeline-track/challenge-timeline-track';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { useCurrentRun } from '../../../game/query/use-current-run.query.ts';
+import { useElapsedTime } from '../../../game/query/use-elapsed-time.query.ts';
+import { ChallengeTimelineTickCount } from '../../constants/challenge-timeline-tick-count.constant.ts';
+import { getChallengeTapeMarks } from '../../utils/get-challenge-tape-marks.util.ts';
+import { getTapeTechniqueEvents } from '../../utils/get-tape-technique-events.util.ts';
+import { ChallengeRaceBadge } from '../challenge-race-badge/challenge-race-badge.tsx';
+import { ChallengeTimelineTrack } from '../challenge-timeline-track/challenge-timeline-track.tsx';
 
-import { ChallengeRecordHudSelectors } from './challenge-record-hud.selectors';
-import { ChallengeRecordHudStyles as styles } from './challenge-record-hud.styles';
+import { ChallengeRecordHudSelectors } from './challenge-record-hud.selectors.ts';
+import { ChallengeRecordHudStyles as styles } from './challenge-record-hud.styles.ts';
 
 const FullProgress = 1;
 const BadgeLookaheadSeconds = 1;

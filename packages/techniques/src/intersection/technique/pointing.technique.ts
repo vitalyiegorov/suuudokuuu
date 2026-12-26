@@ -1,15 +1,15 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { AbstractSizedTechnique } from '../../@generic/class/abstract-sized-technique.class';
-import { countMaskBits } from '../../@generic/util/count-mask-bits.util';
-import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
-import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util';
-import { getUniqueValues } from '../../@generic/util/get-unique-values.util';
+import { AbstractSizedTechnique } from '../../@generic/class/abstract-sized-technique.class.ts';
+import { countMaskBits } from '../../@generic/util/count-mask-bits.util.ts';
+import { createEliminationResults } from '../../@generic/util/create-elimination-results.util.ts';
+import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util.ts';
+import { getUniqueValues } from '../../@generic/util/get-unique-values.util.ts';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { LineType } from '../../@generic/type/line.type';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { LineType } from '../../@generic/type/line.type.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 export class PointingTechnique extends AbstractSizedTechnique {

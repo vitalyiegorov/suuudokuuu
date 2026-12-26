@@ -19,8 +19,8 @@ import { forgeDailyPuzzle, getDailyDayNumber } from '@suuudokuuu/puzzle-forge';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { launchHome } from '../src/utils/launch-home.util';
-import { cellTestId } from '../src/utils/test-id.util';
+import { launchHome } from '../src/utils/launch-home.util.ts';
+import { cellTestId } from '../src/utils/test-id.util.ts';
 
 import type { Page } from '@playwright/test';
 

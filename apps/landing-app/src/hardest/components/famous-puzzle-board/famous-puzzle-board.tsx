@@ -3,12 +3,12 @@ import { ratePuzzle } from '@suuudokuuu/rating';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { INFINITY_CORPUS_PUZZLES } from '../../../difficulty/constants/infinity-corpus.constant';
-import { PlayablePuzzleBoard } from '../../../puzzle/components/playable-puzzle-board/playable-puzzle-board';
-import { buildSharedPuzzleUrl } from '../../../puzzle/utils/build-shared-puzzle-url.util';
-import { countClues } from '../../../puzzle/utils/count-clues.util';
+import { INFINITY_CORPUS_PUZZLES } from '../../../difficulty/constants/infinity-corpus.constant.ts';
+import { PlayablePuzzleBoard } from '../../../puzzle/components/playable-puzzle-board/playable-puzzle-board.tsx';
+import { buildSharedPuzzleUrl } from '../../../puzzle/utils/build-shared-puzzle-url.util.ts';
+import { countClues } from '../../../puzzle/utils/count-clues.util.ts';
 
-import type { FamousPuzzleInterface } from '../../interfaces/famous-puzzle.interface';
+import type { FamousPuzzleInterface } from '../../interfaces/famous-puzzle.interface.ts';
 import type { ReactNode } from 'react';
 
 interface Props {

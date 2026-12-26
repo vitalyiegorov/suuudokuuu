@@ -1,4 +1,4 @@
-import type { PageMetadataInterface } from '../../../../seo/interfaces/page-metadata.interface';
+import type { PageMetadataInterface } from '../../../../seo/interfaces/page-metadata.interface.ts';
 
 export const kolkPageMetadata: PageMetadataInterface = {
     path: '/hardest-sudoku-puzzles/kolk',

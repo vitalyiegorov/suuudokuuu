@@ -1,17 +1,17 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { STORY_SCENES, STORY_WINDOWS } from '../constants/story-timeline.constant';
-import { StorySceneEnum } from '../enums/story-scene.enum';
-import { loadStoryStage } from '../utils/load-story-stage.util';
-import { readStoryPosition } from '../utils/read-story-position.util';
-import { clampUnit } from '../utils/story-math.util';
-import { writeStoryState } from '../utils/write-story-state.util';
+import { STORY_SCENES, STORY_WINDOWS } from '../constants/story-timeline.constant.ts';
+import { StorySceneEnum } from '../enums/story-scene.enum.ts';
+import { loadStoryStage } from '../utils/load-story-stage.util.ts';
+import { readStoryPosition } from '../utils/read-story-position.util.ts';
+import { clampUnit } from '../utils/story-math.util.ts';
+import { writeStoryState } from '../utils/write-story-state.util.ts';
 
-import { StoryPace } from './story-pace.class';
-import { StoryTouch } from './story-touch.class';
+import { StoryPace } from './story-pace.class.ts';
+import { StoryTouch } from './story-touch.class.ts';
 
-import type { StoryDataInterface } from '../interfaces/story-data.interface';
-import type { StoryStage } from './story-stage.class';
+import type { StoryDataInterface } from '../interfaces/story-data.interface.ts';
+import type { StoryStage } from './story-stage.class.ts';
 
 const STILL_TIME = 7;
 const LONGEST_STEP = 0.05;

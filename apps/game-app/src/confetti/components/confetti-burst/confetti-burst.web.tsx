@@ -3,14 +3,14 @@ import { StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
-import { getConfettiAverageFrameDuration, isConfettiFrameBudgetExceeded } from '../../utils/confetti-frame-budget.util';
-import { createConfettiBurst } from '../../utils/create-confetti-burst.util';
-import { drawConfettiFrame } from '../../utils/draw-confetti-frame.util.web';
-import { getConfettiParticleAmount } from '../../utils/get-confetti-particle-amount.util';
-import { observeConfettiCanvasSize } from '../../utils/observe-confetti-canvas-size.util.web';
+import { getConfettiAverageFrameDuration, isConfettiFrameBudgetExceeded } from '../../utils/confetti-frame-budget.util.ts';
+import { createConfettiBurst } from '../../utils/create-confetti-burst.util.ts';
+import { drawConfettiFrame } from '../../utils/draw-confetti-frame.util.web.ts';
+import { getConfettiParticleAmount } from '../../utils/get-confetti-particle-amount.util.ts';
+import { observeConfettiCanvasSize } from '../../utils/observe-confetti-canvas-size.util.web.ts';
 
-import { ConfettiBurstSelectors } from './confetti-burst.selectors';
-import { ConfettiBurstStyles as styles } from './confetti-burst.styles';
+import { ConfettiBurstSelectors } from './confetti-burst.selectors.ts';
+import { ConfettiBurstStyles as styles } from './confetti-burst.styles.ts';
 
 const canvasElementStyle = { display: 'block', height: '100%', width: '100%' } as const;
 

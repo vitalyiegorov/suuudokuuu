@@ -3,7 +3,7 @@ import { CustomThemeService, ReactivityKeyEnum } from '@suuudokuuu/progress';
 import * as Effect from 'effect/Effect';
 import * as AsyncResult from 'effect/reactivity/AsyncResult';
 
-import { databaseQueryAtom } from '../../@generic/utils/database-query-atom.util';
+import { databaseQueryAtom } from '../../@generic/utils/database-query-atom.util.ts';
 
 const customThemesAtom = databaseQueryAtom(
     [ReactivityKeyEnum.CustomThemes],

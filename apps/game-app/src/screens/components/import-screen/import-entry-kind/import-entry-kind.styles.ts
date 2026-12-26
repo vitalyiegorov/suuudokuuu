@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-import { ImportCompactPressHeightConstant } from '../constants/import-compact-press-height.constant';
+import { ImportCompactPressHeightConstant } from '../constants/import-compact-press-height.constant.ts';
 
 export const ImportEntryKindStyles = StyleSheet.create(theme => ({
     container: {

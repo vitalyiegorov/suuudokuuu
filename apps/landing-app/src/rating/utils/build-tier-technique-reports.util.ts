@@ -1,16 +1,16 @@
 import { DIFFICULTY_BANDS } from '@suuudokuuu/puzzle-forge';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { getDifficultyClueCount } from '../../difficulty/utils/get-difficulty-clue-count.util';
-import { countClues } from '../../puzzle/utils/count-clues.util';
-import { TECHNIQUE_LADDER } from '../constants/technique-ladder.constant';
+import { getDifficultyClueCount } from '../../difficulty/utils/get-difficulty-clue-count.util.ts';
+import { countClues } from '../../puzzle/utils/count-clues.util.ts';
+import { TECHNIQUE_LADDER } from '../constants/technique-ladder.constant.ts';
 
-import { solvePuzzleLogically } from './solve-puzzle-logically.util';
+import { solvePuzzleLogically } from './solve-puzzle-logically.util.ts';
 
-import type { RatedDifficultyType } from '../../difficulty/types/rated-difficulty.type';
-import type { LogicalSolveResultInterface } from '../interfaces/logical-solve-result.interface';
-import type { RatedSamplePuzzleInterface } from '../interfaces/rated-sample-puzzle.interface';
-import type { TierTechniqueReportInterface } from '../interfaces/tier-technique-report.interface';
+import type { RatedDifficultyType } from '../../difficulty/types/rated-difficulty.type.ts';
+import type { LogicalSolveResultInterface } from '../interfaces/logical-solve-result.interface.ts';
+import type { RatedSamplePuzzleInterface } from '../interfaces/rated-sample-puzzle.interface.ts';
+import type { TierTechniqueReportInterface } from '../interfaces/tier-technique-report.interface.ts';
 
 const SINGLES_CEILING = SolutionTechniqueEnum.HiddenSingle;
 

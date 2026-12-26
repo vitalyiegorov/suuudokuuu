@@ -3,12 +3,12 @@ import { Link } from 'expo-router';
 import { use } from 'react';
 import { Pressable } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { donationLinkConstant } from '../../constants/donation.constant';
-import { BlackText } from '../black-text/black-text';
-import { UkraineFlagIcon } from '../ukraine-flag-icon/ukraine-flag-icon';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { donationLinkConstant } from '../../constants/donation.constant.ts';
+import { BlackText } from '../black-text/black-text.tsx';
+import { UkraineFlagIcon } from '../ukraine-flag-icon/ukraine-flag-icon.tsx';
 
-import { SupportUkrainePillStyles as styles } from './support-ukraine-pill.styles';
+import { SupportUkrainePillStyles as styles } from './support-ukraine-pill.styles.ts';
 
 export const SupportUkrainePill = () => {
     const { theme } = use(ThemeContext);

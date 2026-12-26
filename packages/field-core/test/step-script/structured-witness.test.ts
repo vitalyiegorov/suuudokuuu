@@ -3,15 +3,15 @@ import { describe, expect, it } from 'bun:test';
 import { DifficultyEnum, Sudoku, defaultSudokuConfig, getCellKey } from '@suuudokuuu/generator';
 import { ForcingOutcomeKindEnum, SolutionTechniqueEnum, TechniqueManager, createTechniqueStrategies } from '@suuudokuuu/techniques';
 
-import { FieldEngine } from '../../src/field-engine/class/field-engine.class';
-import { HintLevelEnum } from '../../src/step-script/enum/hint-level.enum';
-import { StepScriptStepKindEnum } from '../../src/step-script/enum/step-script-step-kind.enum';
-import { buildStepScriptState } from '../../src/step-script/util/build-step-script-state.util';
-import { findHintStepScript } from '../../src/step-script/util/find-hint-step-script.util';
-import { techniqueResultToStepScript } from '../../src/step-script/util/technique-result-to-step-script.util';
+import { FieldEngine } from '../../src/field-engine/class/field-engine.class.ts';
+import { HintLevelEnum } from '../../src/step-script/enum/hint-level.enum.ts';
+import { StepScriptStepKindEnum } from '../../src/step-script/enum/step-script-step-kind.enum.ts';
+import { buildStepScriptState } from '../../src/step-script/util/build-step-script-state.util.ts';
+import { findHintStepScript } from '../../src/step-script/util/find-hint-step-script.util.ts';
+import { techniqueResultToStepScript } from '../../src/step-script/util/technique-result-to-step-script.util.ts';
 
-import type { StepScriptInterface } from '../../src/step-script/interface/step-script.interface';
-import type { StepScriptStepType } from '../../src/step-script/type/step-script-step.type';
+import type { StepScriptInterface } from '../../src/step-script/interface/step-script.interface.ts';
+import type { StepScriptStepType } from '../../src/step-script/type/step-script-step.type.ts';
 import type { TechniqueResultInterface } from '@suuudokuuu/techniques';
 
 const board = '000000051000000023004005000000000600000130000007680000429006500370400000810000000';

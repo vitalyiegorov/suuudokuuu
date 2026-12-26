@@ -4,10 +4,10 @@ import { useFieldSnapshot } from '@suuudokuuu/field-core/react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { getFieldStepDotState } from '../util/get-field-step-dot-state.util';
+import { getFieldStepDotState } from '../util/get-field-step-dot-state.util.ts';
 
-import type { FieldStepPlayerLabelsInterface } from '../interface/field-step-player-labels.interface';
-import type { FieldNarrationRendererType } from '../type/field-narration-renderer.type';
+import type { FieldStepPlayerLabelsInterface } from '../interface/field-step-player-labels.interface.ts';
+import type { FieldNarrationRendererType } from '../type/field-narration-renderer.type.ts';
 import type { FieldEngine } from '@suuudokuuu/field-core';
 
 const maxProgressDots = 9;

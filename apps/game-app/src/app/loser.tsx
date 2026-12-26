@@ -1,10 +1,10 @@
 import { useLingui } from '@lingui/react/macro';
 
-import { PageHead } from '../@generic/components/page-head/page-head';
-import { PageHeader } from '../@generic/components/page-header/page-header';
-import { PageHorizontalSafeAreaEdges } from '../@generic/components/page/constant/page-safe-area-edges.constant';
-import { Page } from '../@generic/components/page/page';
-import { LoserScreen } from '../screens/components/loser-screen/loser.screen';
+import { PageHead } from '../@generic/components/page-head/page-head.tsx';
+import { PageHeader } from '../@generic/components/page-header/page-header.tsx';
+import { PageHorizontalSafeAreaEdges } from '../@generic/components/page/constant/page-safe-area-edges.constant.ts';
+import { Page } from '../@generic/components/page/page.tsx';
+import { LoserScreen } from '../screens/components/loser-screen/loser.screen.tsx';
 
 export default function LoserPage() {
     const { t } = useLingui();

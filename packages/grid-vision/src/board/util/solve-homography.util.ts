@@ -1,6 +1,6 @@
-import { solveLinearSystem } from './solve-linear-system.util';
+import { solveLinearSystem } from './solve-linear-system.util.ts';
 
-import type { PointInterface } from '../interface/point.interface';
+import type { PointInterface } from '../interface/point.interface.ts';
 
 export const solveHomography = (source: readonly PointInterface[], target: readonly PointInterface[]): Float64Array | null => {
     const solution = solveLinearSystem(

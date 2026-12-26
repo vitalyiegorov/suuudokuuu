@@ -5,11 +5,11 @@ import { Link } from 'expo-router';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text';
-import { ThemeContext } from '../../../../theme/context/theme.context';
-import { HomeScreenStartButton } from '../home-screen-start-button/home-screen-start-button';
-import { HomeScreenSelectors } from '../home-screen.selectors';
-import { HomeScreenStyles as styles } from '../home-screen.styles';
+import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { HomeScreenStartButton } from '../home-screen-start-button/home-screen-start-button.tsx';
+import { HomeScreenSelectors } from '../home-screen.selectors.ts';
+import { HomeScreenStyles as styles } from '../home-screen.styles.ts';
 
 import type { ParsedColorInterface } from '@suuudokuuu/theme';
 

@@ -3,10 +3,10 @@ import { DisplayMaxFontSizeMultiplierConstant, MaxFontSizeMultiplierConstant } f
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { ChallengeAcceptScreenSelectors } from '../challenge-accept-screen/challenge-accept-screen.selectors';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ChallengeAcceptScreenSelectors } from '../challenge-accept-screen/challenge-accept-screen.selectors.ts';
 
-import { ChallengeAcceptTimeBlockStyles as styles } from './challenge-accept-time-block.styles';
+import { ChallengeAcceptTimeBlockStyles as styles } from './challenge-accept-time-block.styles.ts';
 
 interface Props {
     readonly opponentTotalTimeText: string;

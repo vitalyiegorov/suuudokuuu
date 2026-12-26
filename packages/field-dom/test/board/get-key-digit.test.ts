@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { getKeyDigit } from '../../src/board/util/get-key-digit.util';
+import { getKeyDigit } from '../../src/board/util/get-key-digit.util.ts';
 
 describe('getKeyDigit', () => {
     it.each([

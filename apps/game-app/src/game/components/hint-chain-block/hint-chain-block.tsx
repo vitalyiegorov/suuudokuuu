@@ -2,9 +2,9 @@ import { View } from 'react-native';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { gameGetCellName } from '../../utils/game-get-cell-name.util';
-import { HintChainBlocksStyles as styles } from '../hint-chain-blocks/hint-chain-blocks.styles';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { gameGetCellName } from '../../utils/game-get-cell-name.util.ts';
+import { HintChainBlocksStyles as styles } from '../hint-chain-blocks/hint-chain-blocks.styles.ts';
 
 import type { ChainCandidateInterface } from '@suuudokuuu/techniques';
 import type { StyleProp, ViewStyle } from 'react-native';

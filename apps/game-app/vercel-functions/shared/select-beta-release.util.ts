@@ -9,12 +9,12 @@ import {
     DevelopmentMetadataMarkerPrefix,
     DevelopmentReleaseTagPattern,
     MaximumChecksumsByteLength
-} from './beta-release.constant.js';
-import { githubReleaseSchema } from './github-release.schema.js';
-import { releaseMetadataSchema } from './release-metadata.schema.js';
+} from './beta-release.constant.ts';
+import { githubReleaseSchema } from './github-release.schema.ts';
+import { releaseMetadataSchema } from './release-metadata.schema.ts';
 
-import type { BetaReleaseCandidate, ParsedReleaseMetadata } from './beta-release.interface.js';
-import type { GithubRelease, GithubReleaseAsset } from './github-release.schema.js';
+import type { BetaReleaseCandidate, ParsedReleaseMetadata } from './beta-release.interface.ts';
+import type { GithubRelease, GithubReleaseAsset } from './github-release.schema.ts';
 
 const MetadataMarkerPattern = /^<!-- suuudokuuu-development-metadata (.+?) -->/u;
 

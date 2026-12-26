@@ -2,9 +2,9 @@ import { describe, expect, it } from 'bun:test';
 
 import { createSeededRandom } from '@suuudokuuu/solver-core';
 
-import { Sudoku } from '../../src/sudoku/class/sudoku.class';
-import { defaultSudokuConfig } from '../../src/sudoku/constant/default-sudoku-config.constant';
-import { DifficultyEnum } from '../../src/sudoku/enum/difficulty.enum';
+import { Sudoku } from '../../src/sudoku/class/sudoku.class.ts';
+import { defaultSudokuConfig } from '../../src/sudoku/constant/default-sudoku-config.constant.ts';
+import { DifficultyEnum } from '../../src/sudoku/enum/difficulty.enum.ts';
 
 const seed = 20260823;
 const otherSeed = 20260824;

@@ -1,7 +1,7 @@
 import { emptyFn } from '@rnw-community/shared';
 
-import { WidgetIconEnum } from '../../enums/widget-icon.enum';
-import { WidgetIcon } from '../widget-icon/widget-icon';
+import { WidgetIconEnum } from '../../enums/widget-icon.enum.ts';
+import { WidgetIcon } from '../widget-icon/widget-icon.tsx';
 
 import type { App, McpUiDisplayMode } from '@modelcontextprotocol/ext-apps';
 

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 
-import { emptyScoredCells } from '../../src/sudoku/constant/empty-scored-cells.constant';
-import { isEmptyScoredCells } from '../../src/sudoku/util/is-empty-scored-cells.util';
+import { emptyScoredCells } from '../../src/sudoku/constant/empty-scored-cells.constant.ts';
+import { isEmptyScoredCells } from '../../src/sudoku/util/is-empty-scored-cells.util.ts';
 
-import type { ScoredCellsInterface } from '../../src/sudoku/interface/scored-cells.interface';
+import type { ScoredCellsInterface } from '../../src/sudoku/interface/scored-cells.interface.ts';
 
 describe('isEmptyScoredCells utility', () => {
     describe('isEmptyScoredCells', () => {

@@ -8,11 +8,11 @@ import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 import { isNumber } from '@rnw-community/shared';
 
-import { DIFFICULTY_NAMES, RATED_DIFFICULTY_LADDER } from '../src/difficulty/constants/difficulty-name.constant';
-import { buildTierTechniqueReports } from '../src/rating/utils/build-tier-technique-reports.util';
+import { DIFFICULTY_NAMES, RATED_DIFFICULTY_LADDER } from '../src/difficulty/constants/difficulty-name.constant.ts';
+import { buildTierTechniqueReports } from '../src/rating/utils/build-tier-technique-reports.util.ts';
 
-import type { RatedDifficultyType } from '../src/difficulty/types/rated-difficulty.type';
-import type { RatedSamplePuzzleInterface } from '../src/rating/interfaces/rated-sample-puzzle.interface';
+import type { RatedDifficultyType } from '../src/difficulty/types/rated-difficulty.type.ts';
+import type { RatedSamplePuzzleInterface } from '../src/rating/interfaces/rated-sample-puzzle.interface.ts';
 
 const RATING_SAMPLE_SIZE = 40;
 const SAMPLE_FILE_PATH = fileURLToPath(new URL('../src/rating/constants/rating-sample.constant.ts', import.meta.url));
@@ -60,8 +60,8 @@ const renderSampleFile = (tiers: string[]): string =>
     [
         "import { DifficultyEnum } from '@suuudokuuu/generator';",
         '',
-        "import type { RatedDifficultyType } from '../../difficulty/types/rated-difficulty.type';",
-        "import type { RatedSamplePuzzleInterface } from '../interfaces/rated-sample-puzzle.interface';",
+        "import type { RatedDifficultyType } from '../../difficulty/types/rated-difficulty.type.ts';",
+        "import type { RatedSamplePuzzleInterface } from '../interfaces/rated-sample-puzzle.interface.ts';",
         '',
         `export const RATING_SAMPLE_SIZE = ${RATING_SAMPLE_SIZE};`,
         '',
@@ -85,7 +85,7 @@ const renderReportsFile = (samples: (readonly [RatedDifficultyType, RatedSampleP
         "import { DifficultyEnum } from '@suuudokuuu/generator';",
         "import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';",
         '',
-        "import type { TierTechniqueReportInterface } from '../interfaces/tier-technique-report.interface';",
+        "import type { TierTechniqueReportInterface } from '../interfaces/tier-technique-report.interface.ts';",
         '',
         `export const TIER_TECHNIQUE_REPORTS: TierTechniqueReportInterface[] = ${JSON.stringify(
             buildTierTechniqueReports(samples),

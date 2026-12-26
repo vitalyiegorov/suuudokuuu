@@ -3,11 +3,11 @@ import { useLayoutEffect, useRef } from 'react';
 
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
-import { WidgetIconEnum } from '../../enums/widget-icon.enum';
-import { HintNavigation } from '../hint-navigation/hint-navigation';
-import { WidgetIcon } from '../widget-icon/widget-icon';
+import { WidgetIconEnum } from '../../enums/widget-icon.enum.ts';
+import { HintNavigation } from '../hint-navigation/hint-navigation.tsx';
+import { WidgetIcon } from '../widget-icon/widget-icon.tsx';
 
-import type { HintPageInterface } from '../../interfaces/hint-page.interface';
+import type { HintPageInterface } from '../../interfaces/hint-page.interface.ts';
 import type { StepScriptInterface } from '@suuudokuuu/field-core';
 import type { MouseEventHandler } from 'react';
 

@@ -1,6 +1,6 @@
 import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
 
-import type { TimelineEventType } from '../type/timeline-event.type';
+import type { TimelineEventType } from '../type/timeline-event.type.ts';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 export const getTimelineCellTechniques = (events: readonly TimelineEventType[]): (SolutionTechniqueEnum | null)[] => {

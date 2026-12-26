@@ -1,6 +1,6 @@
 import { isDefined } from '@rnw-community/shared';
 
-import type { UnsubscribeType } from '../type/unsubscribe.type';
+import type { UnsubscribeType } from '../type/unsubscribe.type.ts';
 
 type EventHandlersType<TEventMap> = {
     [TEventKey in keyof TEventMap]?: Set<(payload: TEventMap[TEventKey]) => void>;

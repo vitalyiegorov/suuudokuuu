@@ -1,6 +1,6 @@
 import Script from 'next/script';
 
-import { buildMicrosoftClarityScript } from '../../utils/build-microsoft-clarity-script.util';
+import { buildMicrosoftClarityScript } from '../../utils/build-microsoft-clarity-script.util.ts';
 
 interface Props {
     projectId: string;

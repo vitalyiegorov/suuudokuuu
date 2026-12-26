@@ -2,9 +2,9 @@ import { ForcingOutcomeKindEnum } from '@suuudokuuu/techniques';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { StepScriptStepKindEnum } from '../enum/step-script-step-kind.enum';
+import { StepScriptStepKindEnum } from '../enum/step-script-step-kind.enum.ts';
 
-import type { StepScriptStepType } from '../type/step-script-step.type';
+import type { StepScriptStepType } from '../type/step-script-step.type.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 export const getWitnessCells = (step: StepScriptStepType): CellInterface[] => {

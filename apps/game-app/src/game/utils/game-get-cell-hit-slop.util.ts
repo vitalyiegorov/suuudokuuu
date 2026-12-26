@@ -1,4 +1,4 @@
-import { gameGetCellGap } from './game-get-cell-gap.util';
+import { gameGetCellGap } from './game-get-cell-gap.util.ts';
 
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { Insets } from 'react-native';

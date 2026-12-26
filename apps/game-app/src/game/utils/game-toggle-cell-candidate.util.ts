@@ -1,6 +1,6 @@
 import { emptyFn } from '@rnw-community/shared';
 
-import { runCurrentRunCommand } from './run-current-run-command.util';
+import { runCurrentRunCommand } from './run-current-run-command.util.ts';
 
 import type { FieldEngine } from '@suuudokuuu/field-core';
 import type { CellInterface } from '@suuudokuuu/generator';

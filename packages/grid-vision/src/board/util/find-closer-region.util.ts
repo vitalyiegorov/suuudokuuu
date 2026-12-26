@@ -1,8 +1,8 @@
-import { GRID_VISION } from '../../@generic/constant/grid-vision.constant';
+import { GRID_VISION } from '../../@generic/constant/grid-vision.constant.ts';
 
-import type { RgbaImageInterface } from '../../image/interface/rgba-image.interface';
-import type { GridRegionInterface } from '../interface/grid-region.interface';
-import type { PointInterface } from '../interface/point.interface';
+import type { RgbaImageInterface } from '../../image/interface/rgba-image.interface.ts';
+import type { GridRegionInterface } from '../interface/grid-region.interface.ts';
+import type { PointInterface } from '../interface/point.interface.ts';
 
 const { WARPED_GRID_SIZE } = GRID_VISION;
 const CLOSER_BOARD_SIDE = 1.2 * WARPED_GRID_SIZE;

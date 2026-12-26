@@ -1,8 +1,8 @@
-import { nightmareSudokuPageMetadata } from '../../../(en)/sudoku/nightmare/metadata';
-import { NightmareSudokuPage } from '../../../../difficulty/components/nightmare-sudoku-page/nightmare-sudoku-page';
-import { buildLocaleStaticParams } from '../../../../seo/utils/build-locale-static-params.util';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
-import { resolveLocaleSegment } from '../../../../seo/utils/resolve-locale-segment.util';
+import { nightmareSudokuPageMetadata } from '../../../(en)/sudoku/nightmare/metadata.ts';
+import { NightmareSudokuPage } from '../../../../difficulty/components/nightmare-sudoku-page/nightmare-sudoku-page.tsx';
+import { buildLocaleStaticParams } from '../../../../seo/utils/build-locale-static-params.util.ts';
+import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
+import { resolveLocaleSegment } from '../../../../seo/utils/resolve-locale-segment.util.ts';
 
 import type { Metadata } from 'next';
 

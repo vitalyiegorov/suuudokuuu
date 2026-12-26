@@ -4,7 +4,7 @@ import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 import * as SqlClient from 'effect/sql/SqlClient';
 
-import { DatabaseFileName } from '../constants/database-file-name.constant';
+import { DatabaseFileName } from '../constants/database-file-name.constant.ts';
 
 const sqlitePragmasLayer = Layer.effectDiscard(
     Effect.gen(function* () {

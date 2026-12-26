@@ -3,9 +3,9 @@ import { describe, expect, it } from 'bun:test';
 import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { getTimelineCellTechniques } from '../../src/current-run/util/get-timeline-cell-techniques.util';
+import { getTimelineCellTechniques } from '../../src/current-run/util/get-timeline-cell-techniques.util.ts';
 
-import type { TimelineEventType } from '../../src/current-run/type/timeline-event.type';
+import type { TimelineEventType } from '../../src/current-run/type/timeline-event.type.ts';
 
 const events: TimelineEventType[] = [
     { kind: TimelineEventKindEnum.Cell, cellIndex: 1, value: 4, ts: 2, technique: SolutionTechniqueEnum.NakedSingle },

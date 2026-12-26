@@ -1,9 +1,9 @@
 import { Trans } from '@lingui/react/macro';
 import Link from 'next/link';
 
-import { PRINTABLE_BOOKLET_PAGE_COUNT } from '../../constants/printable-page-count.constant';
-import { PRINTABLE_BOOKLET_SIZE } from '../../constants/printable-sample.constant';
-import { PrintableDownloadCard } from '../printable-download-card/printable-download-card';
+import { PRINTABLE_BOOKLET_PAGE_COUNT } from '../../constants/printable-page-count.constant.ts';
+import { PRINTABLE_BOOKLET_SIZE } from '../../constants/printable-sample.constant.ts';
+import { PrintableDownloadCard } from '../printable-download-card/printable-download-card.tsx';
 
 import type { ReactNode } from 'react';
 

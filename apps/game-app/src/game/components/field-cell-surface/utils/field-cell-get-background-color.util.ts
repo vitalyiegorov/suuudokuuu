@@ -1,6 +1,6 @@
 import { mixColors } from '@suuudokuuu/theme';
 
-import type { FieldCellBackgroundColorParamsInterface } from '../interface/field-cell-background-color-params.interface';
+import type { FieldCellBackgroundColorParamsInterface } from '../interface/field-cell-background-color-params.interface.ts';
 
 const hintTintProgress = 0.36;
 

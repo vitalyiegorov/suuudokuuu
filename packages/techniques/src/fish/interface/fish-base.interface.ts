@@ -1,4 +1,4 @@
-import type { LineType } from '../../@generic/type/line.type';
+import type { LineType } from '../../@generic/type/line.type.ts';
 
 export interface FishBaseInterface {
     readonly unitPositions: readonly number[];

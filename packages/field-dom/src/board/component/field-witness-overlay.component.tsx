@@ -2,10 +2,10 @@
 
 import { StepScriptStepKindEnum, type StepScriptStateInterface } from '@suuudokuuu/field-core';
 
-import { FieldBranchWitness } from './field-branch-witness.component';
-import { FieldChainWitness } from './field-chain-witness.component';
+import { FieldBranchWitness } from './field-branch-witness.component.tsx';
+import { FieldChainWitness } from './field-chain-witness.component.tsx';
 
-import type { FieldCellType } from '../type/field-cell.type';
+import type { FieldCellType } from '../type/field-cell.type.ts';
 
 interface Props {
     explanation: NonNullable<StepScriptStateInterface['explanation']>;

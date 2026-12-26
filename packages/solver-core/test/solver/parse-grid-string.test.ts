@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 
-import { GRID_CELL_COUNT } from '../../src/solver/constant/grid-cell-count.constant';
-import { parseGridString } from '../../src/solver/util/parse-grid-string.util';
+import { GRID_CELL_COUNT } from '../../src/solver/constant/grid-cell-count.constant.ts';
+import { parseGridString } from '../../src/solver/util/parse-grid-string.util.ts';
 
 describe('parseGridString', () => {
     it('parses 81 digits into a Uint8Array', () => {

@@ -1,6 +1,6 @@
-import { TILE_SLOT } from '../constants/tile-layout.constant';
+import { TILE_SLOT } from '../constants/tile-layout.constant.ts';
 
-import type { StoryColorInterface } from '../interfaces/story-color.interface';
+import type { StoryColorInterface } from '../interfaces/story-color.interface.ts';
 
 export const lightTile = (frame: Float32Array, offset: number, { blue, green, red }: StoryColorInterface): void => {
     frame[offset + TILE_SLOT.RED] = red;

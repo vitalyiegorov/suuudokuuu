@@ -7,7 +7,7 @@ import { AppState } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { awaitCurrentRunRefresh } from './await-current-run-refresh.util';
+import { awaitCurrentRunRefresh } from './await-current-run-refresh.util.ts';
 
 export const gameTimerFocusEffect = (openPauseScreen: () => void) =>
     Effect.gen(function* () {

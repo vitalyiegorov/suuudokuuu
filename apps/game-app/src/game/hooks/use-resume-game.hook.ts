@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 
 import { emptyFn } from '@rnw-community/shared';
 
-import { runCurrentRunCommand } from '../utils/run-current-run-command.util';
+import { runCurrentRunCommand } from '../utils/run-current-run-command.util.ts';
 
 import type { OnEventFn } from '@rnw-community/shared';
 

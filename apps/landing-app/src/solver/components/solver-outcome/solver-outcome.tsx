@@ -1,8 +1,8 @@
-import { SolverInvalidGridNotice } from '../solver-invalid-grid-notice/solver-invalid-grid-notice';
-import { SolverSolution } from '../solver-solution/solver-solution';
-import { SolverUniquenessNotice } from '../solver-uniqueness-notice/solver-uniqueness-notice';
+import { SolverInvalidGridNotice } from '../solver-invalid-grid-notice/solver-invalid-grid-notice.tsx';
+import { SolverSolution } from '../solver-solution/solver-solution.tsx';
+import { SolverUniquenessNotice } from '../solver-uniqueness-notice/solver-uniqueness-notice.tsx';
 
-import type { SolverOutcomeType } from '../../types/solver-outcome.type';
+import type { SolverOutcomeType } from '../../types/solver-outcome.type.ts';
 
 interface Props {
     outcome: SolverOutcomeType;

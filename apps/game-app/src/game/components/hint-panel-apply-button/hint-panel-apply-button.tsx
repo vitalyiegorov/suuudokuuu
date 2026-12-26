@@ -5,12 +5,12 @@ import { use } from 'react';
 
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
-import { useVibration } from '../../../@generic/hooks/use-vibration.hook';
-import { GameContext } from '../../context/game.context';
-import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
-import { useHintSearch } from '../../hooks/use-hint-search.hook';
-import { runCurrentRunCommand } from '../../utils/run-current-run-command.util';
-import { HintPanelSelectors } from '../hint-panel/hint-panel.selectors';
+import { useVibration } from '../../../@generic/hooks/use-vibration.hook.ts';
+import { GameContext } from '../../context/game.context.tsx';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook.ts';
+import { useHintSearch } from '../../hooks/use-hint-search.hook.ts';
+import { runCurrentRunCommand } from '../../utils/run-current-run-command.util.ts';
+import { HintPanelSelectors } from '../hint-panel/hint-panel.selectors.ts';
 
 import type { StyleProp, ViewStyle } from 'react-native';
 

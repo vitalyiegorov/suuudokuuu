@@ -1,4 +1,4 @@
-import type { ImportedPuzzleAssessmentKindEnum } from '../enum/imported-puzzle-assessment-kind.enum';
+import type { ImportedPuzzleAssessmentKindEnum } from '../enum/imported-puzzle-assessment-kind.enum.ts';
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 

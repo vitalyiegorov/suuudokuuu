@@ -1,6 +1,6 @@
-import { RIDGE } from '../constant/ridge.constant';
+import { RIDGE } from '../constant/ridge.constant.ts';
 
-import type { GrayImageInterface } from '../../image/interface/gray-image.interface';
+import type { GrayImageInterface } from '../../image/interface/gray-image.interface.ts';
 
 const RIDGE_CONTRAST = 6;
 const RIDGE_REACH = 3;

@@ -1,7 +1,7 @@
 import { isNotEmptyArray } from '@rnw-community/shared';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
 
 export const isProgressingResult = (context: CandidateContext, result: TechniqueResultInterface): boolean => {
     if (result.kind === 'placement') {

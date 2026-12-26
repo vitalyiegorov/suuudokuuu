@@ -3,7 +3,7 @@ import { File } from 'expo-file-system';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import { decode } from 'jpeg-js';
 
-import { ImageReadError } from '../error/image-read.error';
+import { ImageReadError } from '../error/image-read.error.ts';
 
 import type { RgbaImageInterface } from '@suuudokuuu/grid-vision';
 import type { ActionCrop } from 'expo-image-manipulator';

@@ -1,17 +1,17 @@
 import Link from 'next/link';
 
-import { FamousPuzzleBoard } from '../../../../hardest/components/famous-puzzle-board/famous-puzzle-board';
-import { FamousPuzzlePageHeader } from '../../../../hardest/components/famous-puzzle-page-header/famous-puzzle-page-header';
-import { FamousPuzzleWalkthrough } from '../../../../hardest/components/famous-puzzle-walkthrough/famous-puzzle-walkthrough';
-import { EVEREST } from '../../../../hardest/constants/famous-puzzle.constant';
-import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
-import { sudokuDifficultyRatingPageMetadata } from '../../guides/sudoku-difficulty-rating/metadata';
-import { infinitySudokuPageMetadata } from '../../sudoku/infinity/metadata';
-import { aiEscargotPageMetadata } from '../ai-escargot/metadata';
-import { hardestSudokuPuzzlesPageMetadata } from '../metadata';
+import { FamousPuzzleBoard } from '../../../../hardest/components/famous-puzzle-board/famous-puzzle-board.tsx';
+import { FamousPuzzlePageHeader } from '../../../../hardest/components/famous-puzzle-page-header/famous-puzzle-page-header.tsx';
+import { FamousPuzzleWalkthrough } from '../../../../hardest/components/famous-puzzle-walkthrough/famous-puzzle-walkthrough.tsx';
+import { EVEREST } from '../../../../hardest/constants/famous-puzzle.constant.ts';
+import { FaqPage } from '../../../../seo/components/faq-page/faq-page.tsx';
+import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
+import { sudokuDifficultyRatingPageMetadata } from '../../guides/sudoku-difficulty-rating/metadata.ts';
+import { infinitySudokuPageMetadata } from '../../sudoku/infinity/metadata.ts';
+import { aiEscargotPageMetadata } from '../ai-escargot/metadata.ts';
+import { hardestSudokuPuzzlesPageMetadata } from '../metadata.ts';
 
-import { everestPageMetadata } from './metadata';
+import { everestPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

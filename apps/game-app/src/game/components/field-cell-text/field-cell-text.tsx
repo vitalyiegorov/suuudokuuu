@@ -3,11 +3,11 @@ import { Text } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook';
-import { useSettings } from '../../../settings/query/use-settings.query';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { useCellFontSize } from '../../hooks/use-cell-font-size.hook';
-import { FieldCellComboText } from '../field-cell-combo-text/field-cell-combo-text';
+import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
+import { useSettings } from '../../../settings/query/use-settings.query.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { useCellFontSize } from '../../hooks/use-cell-font-size.hook.ts';
+import { FieldCellComboText } from '../field-cell-combo-text/field-cell-combo-text.tsx';
 
 import type { FieldCellStateInterface } from '@suuudokuuu/field-core';
 import type { TextStyle } from 'react-native';

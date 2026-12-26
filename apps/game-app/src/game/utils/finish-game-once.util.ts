@@ -1,9 +1,9 @@
 import * as Effect from 'effect/Effect';
 
-import { appRuntime } from '../../@generic/runtime/app.runtime';
-import { logErrorCause } from '../../@generic/utils/log-error-cause.util';
+import { appRuntime } from '../../@generic/runtime/app.runtime.ts';
+import { logErrorCause } from '../../@generic/utils/log-error-cause.util.ts';
 
-import type { AppServices } from '../../@generic/runtime/app.runtime';
+import type { AppServices } from '../../@generic/runtime/app.runtime.ts';
 import type { FieldEngine } from '@suuudokuuu/field-core';
 
 const finishingEngines = new WeakSet<FieldEngine>();

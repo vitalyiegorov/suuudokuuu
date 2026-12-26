@@ -5,9 +5,9 @@ import { getHellCorpusRecord, getInfinityCorpusPuzzle, hellCorpusSize } from '@s
 import { createSeededRandom } from '@suuudokuuu/solver-core';
 import { CandidateContext, findPlacementChain } from '@suuudokuuu/techniques';
 
-import { FieldEngine } from '../../src/field-engine/class/field-engine.class';
-import { StepScriptStepKindEnum } from '../../src/step-script/enum/step-script-step-kind.enum';
-import { findHintStepScript } from '../../src/step-script/util/find-hint-step-script.util';
+import { FieldEngine } from '../../src/field-engine/class/field-engine.class.ts';
+import { StepScriptStepKindEnum } from '../../src/step-script/enum/step-script-step-kind.enum.ts';
+import { findHintStepScript } from '../../src/step-script/util/find-hint-step-script.util.ts';
 
 import type { CellInterface } from '@suuudokuuu/generator';
 

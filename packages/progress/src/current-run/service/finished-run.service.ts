@@ -6,20 +6,20 @@ import * as Layer from 'effect/Layer';
 import * as Option from 'effect/Option';
 import * as Struct from 'effect/Struct';
 
-import { makeAtomically } from '../../@generic/util/make-atomically.util';
-import { CompletedGameService } from '../../completed-game/service/completed-game.service';
-import { DifficultyStatsService } from '../../difficulty-stats/service/difficulty-stats.service';
-import { PlayerStatsService } from '../../player-stats/service/player-stats.service';
-import { RunPhaseEnum } from '../enum/run-phase.enum';
-import { CurrentRunRepository } from '../repository/current-run.repository';
-import { gameStateToString } from '../util/game-state-to-string.util';
-import { getDayNumber } from '../util/get-day-number.util';
-import { getDayStreak } from '../util/get-day-streak.util';
-import { isHintFreeRun } from '../util/is-hint-free-run.util';
+import { makeAtomically } from '../../@generic/util/make-atomically.util.ts';
+import { CompletedGameService } from '../../completed-game/service/completed-game.service.ts';
+import { DifficultyStatsService } from '../../difficulty-stats/service/difficulty-stats.service.ts';
+import { PlayerStatsService } from '../../player-stats/service/player-stats.service.ts';
+import { RunPhaseEnum } from '../enum/run-phase.enum.ts';
+import { CurrentRunRepository } from '../repository/current-run.repository.ts';
+import { gameStateToString } from '../util/game-state-to-string.util.ts';
+import { getDayNumber } from '../util/get-day-number.util.ts';
+import { getDayStreak } from '../util/get-day-streak.util.ts';
+import { isHintFreeRun } from '../util/is-hint-free-run.util.ts';
 
-import type { DifficultyStatsType } from '../../difficulty-stats/type/difficulty-stats.type';
-import type { PlayerStatsType } from '../../player-stats/type/player-stats.type';
-import type { CurrentRunType } from '../type/current-run.type';
+import type { DifficultyStatsType } from '../../difficulty-stats/type/difficulty-stats.type.ts';
+import type { PlayerStatsType } from '../../player-stats/type/player-stats.type.ts';
+import type { CurrentRunType } from '../type/current-run.type.ts';
 
 const addDayNumber = (dayNumbers: readonly number[], dayNumber: number): number[] => {
     if (dayNumbers.includes(dayNumber)) {

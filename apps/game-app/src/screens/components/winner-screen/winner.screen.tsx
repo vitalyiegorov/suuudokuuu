@@ -5,23 +5,23 @@ import { Redirect } from 'expo-router';
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { CompletedGameResultDetails } from '../../../@generic/components/completed-game-result-details/completed-game-result-details';
-import { GameResultPage } from '../../../@generic/components/game-result-page/game-result-page';
-import { HomeHrefConstant } from '../../../@generic/constants/home-href.constant';
-import { useCompletedGameResult } from '../../../@generic/hooks/use-completed-game-result.hook';
-import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util';
-import { ChallengeRunSummary } from '../../../challenge/components/challenge-run-summary/challenge-run-summary';
-import { getChallengeRecordingSummary } from '../../../challenge/utils/get-challenge-recording-summary.util';
-import { isChallengeRecording } from '../../../challenge/utils/is-challenge-recording.util';
-import { DailyStreakSummary } from '../../../daily/components/daily-streak-summary/daily-streak-summary';
-import { getTimelineCellSteps } from '../../../game/utils/get-timeline-cell-steps.util';
-import { CompletedGameTechniqueSummary } from '../../../history/components/completed-game-technique-summary/completed-game-technique-summary';
-import { usePlayerStats } from '../../../history/query/use-player-stats.query';
+import { CompletedGameResultDetails } from '../../../@generic/components/completed-game-result-details/completed-game-result-details.tsx';
+import { GameResultPage } from '../../../@generic/components/game-result-page/game-result-page.tsx';
+import { HomeHrefConstant } from '../../../@generic/constants/home-href.constant.ts';
+import { useCompletedGameResult } from '../../../@generic/hooks/use-completed-game-result.hook.ts';
+import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util.ts';
+import { ChallengeRunSummary } from '../../../challenge/components/challenge-run-summary/challenge-run-summary.tsx';
+import { getChallengeRecordingSummary } from '../../../challenge/utils/get-challenge-recording-summary.util.ts';
+import { isChallengeRecording } from '../../../challenge/utils/is-challenge-recording.util.ts';
+import { DailyStreakSummary } from '../../../daily/components/daily-streak-summary/daily-streak-summary.tsx';
+import { getTimelineCellSteps } from '../../../game/utils/get-timeline-cell-steps.util.ts';
+import { CompletedGameTechniqueSummary } from '../../../history/components/completed-game-technique-summary/completed-game-technique-summary.tsx';
+import { usePlayerStats } from '../../../history/query/use-player-stats.query.ts';
 
-import { WinnerCalmResultHero } from './winner-calm-result-hero/winner-calm-result-hero';
-import { WinnerResultHero } from './winner-result-hero/winner-result-hero';
-import { WinnerScreenActions } from './winner-screen-actions/winner-screen-actions';
-import { WinnerScreenSelectors } from './winner-screen.selectors';
+import { WinnerCalmResultHero } from './winner-calm-result-hero/winner-calm-result-hero.tsx';
+import { WinnerResultHero } from './winner-result-hero/winner-result-hero.tsx';
+import { WinnerScreenActions } from './winner-screen-actions/winner-screen-actions.tsx';
+import { WinnerScreenSelectors } from './winner-screen.selectors.ts';
 
 export const WinnerScreen = () => {
     const { i18n, t } = useLingui();

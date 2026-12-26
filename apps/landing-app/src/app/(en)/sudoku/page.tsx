@@ -1,8 +1,8 @@
-import { SudokuDifficultiesPage } from '../../../difficulty/components/sudoku-difficulties-page/sudoku-difficulties-page';
-import { DEFAULT_LOCALE } from '../../../seo/constants/site.constant';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
+import { SudokuDifficultiesPage } from '../../../difficulty/components/sudoku-difficulties-page/sudoku-difficulties-page.tsx';
+import { DEFAULT_LOCALE } from '../../../seo/constants/site.constant.ts';
+import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
 
-import { sudokuDifficultiesPageMetadata } from './metadata';
+import { sudokuDifficultiesPageMetadata } from './metadata.ts';
 
 import type { Metadata } from 'next';
 

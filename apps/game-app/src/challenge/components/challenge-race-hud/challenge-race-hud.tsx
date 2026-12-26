@@ -5,20 +5,20 @@ import { router } from 'expo-router';
 import { use, useEffect } from 'react';
 import { View } from 'react-native';
 
-import { GameContext } from '../../../game/context/game.context';
-import { useCurrentRun } from '../../../game/query/use-current-run.query';
-import { useElapsedTime } from '../../../game/query/use-elapsed-time.query';
-import { finishGameOnce } from '../../../game/utils/finish-game-once.util';
-import { getTimelineCellSteps } from '../../../game/utils/get-timeline-cell-steps.util';
-import { ChallengeLossReason } from '../../enums/challenge-loss-reason.enum';
-import { useChallengeTechniqueEvents } from '../../hooks/use-challenge-technique-events.hook';
-import { getChallengeAwayRanges } from '../../utils/get-challenge-away-ranges.util';
-import { ChallengeRaceBadge } from '../challenge-race-badge/challenge-race-badge';
-import { ChallengeRaceStatus } from '../challenge-race-status/challenge-race-status';
-import { ChallengeRaceTimeline } from '../challenge-race-timeline/challenge-race-timeline';
+import { GameContext } from '../../../game/context/game.context.tsx';
+import { useCurrentRun } from '../../../game/query/use-current-run.query.ts';
+import { useElapsedTime } from '../../../game/query/use-elapsed-time.query.ts';
+import { finishGameOnce } from '../../../game/utils/finish-game-once.util.ts';
+import { getTimelineCellSteps } from '../../../game/utils/get-timeline-cell-steps.util.ts';
+import { ChallengeLossReason } from '../../enums/challenge-loss-reason.enum.ts';
+import { useChallengeTechniqueEvents } from '../../hooks/use-challenge-technique-events.hook.ts';
+import { getChallengeAwayRanges } from '../../utils/get-challenge-away-ranges.util.ts';
+import { ChallengeRaceBadge } from '../challenge-race-badge/challenge-race-badge.tsx';
+import { ChallengeRaceStatus } from '../challenge-race-status/challenge-race-status.tsx';
+import { ChallengeRaceTimeline } from '../challenge-race-timeline/challenge-race-timeline.tsx';
 
-import { ChallengeRaceHudSelectors } from './challenge-race-hud.selectors';
-import { ChallengeRaceHudStyles as styles } from './challenge-race-hud.styles';
+import { ChallengeRaceHudSelectors } from './challenge-race-hud.selectors.ts';
+import { ChallengeRaceHudStyles as styles } from './challenge-race-hud.styles.ts';
 
 export const ChallengeRaceHud = () => {
     const { engine } = use(GameContext);

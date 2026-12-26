@@ -1,4 +1,4 @@
-import type { DLXColumnNode } from './dlx-column-node.class';
+import type { DLXColumnNode } from './dlx-column-node.class.ts';
 
 export class DLXNode {
     left: DLXNode;

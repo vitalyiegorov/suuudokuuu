@@ -1,14 +1,14 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
-import { getPairs } from '../../@generic/util/get-pairs.util';
-import { getUniqueValues } from '../../@generic/util/get-unique-values.util';
-import { isBivalueCell } from '../../@generic/util/is-bivalue-cell.util';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import { createEliminationResults } from '../../@generic/util/create-elimination-results.util.ts';
+import { getPairs } from '../../@generic/util/get-pairs.util.ts';
+import { getUniqueValues } from '../../@generic/util/get-unique-values.util.ts';
+import { isBivalueCell } from '../../@generic/util/is-bivalue-cell.util.ts';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface.ts';
 
 export class XYZWingTechnique implements TechniqueStrategyInterface {
     readonly technique = SolutionTechniqueEnum.XYZWing;

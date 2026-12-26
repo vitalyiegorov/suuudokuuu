@@ -6,11 +6,20 @@ import * as HttpClient from 'effect/http/HttpClient';
 
 import { getErrorMessage, isDefined, isNotEmptyString } from '@rnw-community/shared';
 
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../../src/seo/constants/site.constant';
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../../src/seo/constants/site.constant.ts';
 
-import { isJsonRecord, isOk, readArray, readJsonResponse, readNumber, readRecord, readRequiredString, readString } from './read-json.util';
+import {
+    isJsonRecord,
+    isOk,
+    readArray,
+    readJsonResponse,
+    readNumber,
+    readRecord,
+    readRequiredString,
+    readString
+} from './read-json.util.ts';
 
-import type { DateRangeInterface } from './report-date.util';
+import type { DateRangeInterface } from './report-date.util.ts';
 
 export const SERVICE_ACCOUNT_ENVIRONMENT_VARIABLE = 'GCP_SA_KEY';
 const GOOGLE_TOKEN_ENDPOINT = 'https://oauth2.googleapis.com/token';

@@ -2,10 +2,10 @@ import { Trans } from '@lingui/react/macro';
 import { type ReactNode, use } from 'react';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text';
-import { ThemeContext } from '../../../../theme/context/theme.context';
+import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
 
-import { HomeScreenSectionHeaderStyles as styles } from './home-screen-section-header.styles';
+import { HomeScreenSectionHeaderStyles as styles } from './home-screen-section-header.styles.ts';
 
 interface Props {
     readonly children?: ReactNode;

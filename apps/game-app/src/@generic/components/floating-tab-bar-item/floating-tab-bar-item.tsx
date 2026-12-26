@@ -4,11 +4,14 @@ import { Platform, Pressable, Text } from 'react-native';
 
 import { cs } from '@rnw-community/shared';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { applyColorAlpha } from '../../utils/apply-color-alpha.util';
-import { FloatingTabBarFocusedSegmentAlpha, FloatingTabBarLabelMinimumScale } from '../floating-tab-bar/constant/floating-tab-bar.constant';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { applyColorAlpha } from '../../utils/apply-color-alpha.util.ts';
+import {
+    FloatingTabBarFocusedSegmentAlpha,
+    FloatingTabBarLabelMinimumScale
+} from '../floating-tab-bar/constant/floating-tab-bar.constant.ts';
 
-import { FloatingTabBarItemStyles as styles } from './floating-tab-bar-item.styles';
+import { FloatingTabBarItemStyles as styles } from './floating-tab-bar-item.styles.ts';
 
 import type { ReactNode } from 'react';
 

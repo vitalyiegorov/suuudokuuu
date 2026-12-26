@@ -1,9 +1,9 @@
-import { GRID_VISION } from '../../@generic/constant/grid-vision.constant';
+import { GRID_VISION } from '../../@generic/constant/grid-vision.constant.ts';
 
-import { extractCellGlyph } from './extract-cell-glyph.util';
+import { extractCellGlyph } from './extract-cell-glyph.util.ts';
 
-import type { WarpedBoardInterface } from '../../board/interface/warped-board.interface';
-import type { RgbaImageInterface } from '../../image/interface/rgba-image.interface';
+import type { WarpedBoardInterface } from '../../board/interface/warped-board.interface.ts';
+import type { RgbaImageInterface } from '../../image/interface/rgba-image.interface.ts';
 
 const {
     BLUE_LUMA_WEIGHT,

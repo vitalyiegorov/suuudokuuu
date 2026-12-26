@@ -1,8 +1,8 @@
-import type { FieldCandidatesType } from '../../@generic/type/field-candidates.type';
-import type { HintLevelEnum } from '../../step-script/enum/hint-level.enum';
-import type { StepScriptInterface } from '../../step-script/interface/step-script.interface';
-import type { FieldInputModeType } from '../type/field-input-mode.type';
-import type { FieldCellStateInterface } from './field-cell-state.interface';
+import type { FieldCandidatesType } from '../../@generic/type/field-candidates.type.ts';
+import type { HintLevelEnum } from '../../step-script/enum/hint-level.enum.ts';
+import type { StepScriptInterface } from '../../step-script/interface/step-script.interface.ts';
+import type { FieldInputModeType } from '../type/field-input-mode.type.ts';
+import type { FieldCellStateInterface } from './field-cell-state.interface.ts';
 import type { CellInterface, DifficultyEnum, FieldInterface } from '@suuudokuuu/generator';
 
 export interface FieldSnapshotInterface {

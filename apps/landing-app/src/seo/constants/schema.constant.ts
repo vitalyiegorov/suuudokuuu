@@ -6,7 +6,7 @@ import {
     SITE_GOOGLE_PLAY_URL,
     SITE_NAME,
     SITE_ORIGIN
-} from './site.constant';
+} from './site.constant.ts';
 
 export const SCHEMA_CONTEXT = 'https://schema.org';
 

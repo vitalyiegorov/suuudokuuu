@@ -1,6 +1,6 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 
-import type { RatedDifficultyType } from '../types/rated-difficulty.type';
+import type { RatedDifficultyType } from '../types/rated-difficulty.type.ts';
 
 export const DIFFICULTY_NAMES: Record<DifficultyEnum, string> = {
     [DifficultyEnum.Newbie]: 'Newbie',

@@ -1,7 +1,7 @@
 import { encodeSharedPuzzle } from '@suuudokuuu/encoder';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 
-import { SITE_ORIGIN } from '../../seo/constants/site.constant';
+import { SITE_ORIGIN } from '../../seo/constants/site.constant.ts';
 
 import type { SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';
 

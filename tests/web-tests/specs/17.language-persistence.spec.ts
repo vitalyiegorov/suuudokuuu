@@ -6,8 +6,8 @@ import {
     SettingsScreenSelectors
 } from '@suuudokuuu/game-app/src/selectors';
 
-import { launchHome } from '../src/utils/launch-home.util';
-import { startNewGame } from '../src/utils/start-new-game.util';
+import { launchHome } from '../src/utils/launch-home.util.ts';
+import { startNewGame } from '../src/utils/start-new-game.util.ts';
 
 test('persists cold and loaded languages when reloading immediately after picker dismissal', async ({ page }) => {
     await page.goto('/settings');

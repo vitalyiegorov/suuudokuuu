@@ -5,16 +5,16 @@ import LucideClock from 'lucide-react-native/icons/clock';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { MillisecondsPerSecond, SecondsPerDay, SecondsPerHour, SecondsPerMinute } from '../../../@generic/constants/time.constant';
-import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util';
-import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant';
-import { DailyDifficultyBars } from '../daily-difficulty-bars/daily-difficulty-bars';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { MillisecondsPerSecond, SecondsPerDay, SecondsPerHour, SecondsPerMinute } from '../../../@generic/constants/time.constant.ts';
+import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util.ts';
+import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant.ts';
+import { DailyDifficultyBars } from '../daily-difficulty-bars/daily-difficulty-bars.tsx';
 
-import { DailyNextPuzzleBarSelectors } from './daily-next-puzzle-bar.selectors';
-import { DailyNextPuzzleBarStyles as styles } from './daily-next-puzzle-bar.styles';
+import { DailyNextPuzzleBarSelectors } from './daily-next-puzzle-bar.selectors.ts';
+import { DailyNextPuzzleBarStyles as styles } from './daily-next-puzzle-bar.styles.ts';
 
 import type { ReactNode } from 'react';
 

@@ -1,9 +1,9 @@
 import { View } from 'react-native';
 
-import { DifficultyComplexitySliderDifficulties } from '../../../game/components/difficulty-complexity-slider/constant/difficulty-complexity-slider.constant';
-import { HistoryDifficultyMeterBar } from '../history-difficulty-meter-bar/history-difficulty-meter-bar';
+import { DifficultyComplexitySliderDifficulties } from '../../../game/components/difficulty-complexity-slider/constant/difficulty-complexity-slider.constant.ts';
+import { HistoryDifficultyMeterBar } from '../history-difficulty-meter-bar/history-difficulty-meter-bar.tsx';
 
-import { HistoryDifficultyMeterStyles as styles } from './history-difficulty-meter.styles';
+import { HistoryDifficultyMeterStyles as styles } from './history-difficulty-meter.styles.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 

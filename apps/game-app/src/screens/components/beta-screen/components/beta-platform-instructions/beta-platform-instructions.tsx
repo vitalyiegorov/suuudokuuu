@@ -3,9 +3,9 @@ import { AppSurfaceCard } from '@suuudokuuu/ui';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { ThemeContext } from '../../../../../theme/context/theme.context';
+import { ThemeContext } from '../../../../../theme/context/theme.context.tsx';
 
-import { BetaPlatformInstructionsStyles as styles } from './beta-platform-instructions.styles';
+import { BetaPlatformInstructionsStyles as styles } from './beta-platform-instructions.styles.ts';
 
 export const BetaPlatformInstructions = () => {
     const { theme } = use(ThemeContext);

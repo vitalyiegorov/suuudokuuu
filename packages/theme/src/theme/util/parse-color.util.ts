@@ -1,6 +1,6 @@
 import { isDefined } from '@rnw-community/shared';
 
-import type { ParsedColorInterface } from '../interface/parsed-color.interface';
+import type { ParsedColorInterface } from '../interface/parsed-color.interface.ts';
 
 const MaxColorChannelValue = 255;
 

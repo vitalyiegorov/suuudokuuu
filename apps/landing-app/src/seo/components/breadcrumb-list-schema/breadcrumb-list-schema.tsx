@@ -1,12 +1,12 @@
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { SCHEMA_CONTEXT } from '../../constants/schema.constant';
-import { DEFAULT_LOCALE } from '../../constants/site.constant';
-import { buildLocaleUrl } from '../../utils/build-locale-url.util';
-import { extractNodeText } from '../../utils/extract-node-text.util';
-import { JsonLd } from '../json-ld/json-ld';
+import { SCHEMA_CONTEXT } from '../../constants/schema.constant.ts';
+import { DEFAULT_LOCALE } from '../../constants/site.constant.ts';
+import { buildLocaleUrl } from '../../utils/build-locale-url.util.ts';
+import { extractNodeText } from '../../utils/extract-node-text.util.ts';
+import { JsonLd } from '../json-ld/json-ld.tsx';
 
-import type { BreadcrumbInterface } from '../../interfaces/breadcrumb.interface';
+import type { BreadcrumbInterface } from '../../interfaces/breadcrumb.interface.ts';
 
 interface Props {
     readonly items: readonly BreadcrumbInterface[];

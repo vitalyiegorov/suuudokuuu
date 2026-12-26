@@ -1,9 +1,9 @@
 import { useWindowDimensions } from 'react-native';
 
-import { fontSizeMultipliers } from '../../settings/constant/font-size-multipliers.constant';
-import { useSettings } from '../../settings/query/use-settings.query';
-import { CandidateFontSizeCapDivider, CandidateFontSizeDivider } from '../constant/font-size.constant';
-import { getFittedFontSize } from '../utils/get-fitted-font-size.util';
+import { fontSizeMultipliers } from '../../settings/constant/font-size-multipliers.constant.ts';
+import { useSettings } from '../../settings/query/use-settings.query.ts';
+import { CandidateFontSizeCapDivider, CandidateFontSizeDivider } from '../constant/font-size.constant.ts';
+import { getFittedFontSize } from '../utils/get-fitted-font-size.util.ts';
 
 export const useCandidateFontSize = (boardCellSize: number) => {
     const fontSizeMultiplier = fontSizeMultipliers[useSettings().fontSize];

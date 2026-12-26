@@ -3,8 +3,8 @@ import {
     PRINTABLE_BOOKLET_SOLUTIONS_PER_PAGE,
     PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE,
     PRINTABLE_LARGE_PRINT_SOLUTIONS_PER_PAGE
-} from './printable-layout.constant';
-import { PRINTABLE_BOOKLET_SIZE, PRINTABLE_LARGE_PRINT_SIZE } from './printable-sample.constant';
+} from './printable-layout.constant.ts';
+import { PRINTABLE_BOOKLET_SIZE, PRINTABLE_LARGE_PRINT_SIZE } from './printable-sample.constant.ts';
 
 const COVER_PAGE_COUNT = 1;
 const BLANK_GRID_SHEET_PAGE_COUNT = 2;

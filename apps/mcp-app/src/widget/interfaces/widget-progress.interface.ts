@@ -1,4 +1,4 @@
-import type { WidgetPuzzleInterface } from './widget-puzzle.interface';
+import type { WidgetPuzzleInterface } from './widget-puzzle.interface.ts';
 
 export interface WidgetProgressInterface {
     readonly puzzle: Omit<WidgetPuzzleInterface, 'solution'>;

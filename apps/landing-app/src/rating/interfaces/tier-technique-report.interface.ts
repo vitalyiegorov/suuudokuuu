@@ -1,5 +1,5 @@
-import type { RatedDifficultyType } from '../../difficulty/types/rated-difficulty.type';
-import type { TechniqueUsageInterface } from './technique-usage.interface';
+import type { RatedDifficultyType } from '../../difficulty/types/rated-difficulty.type.ts';
+import type { TechniqueUsageInterface } from './technique-usage.interface.ts';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 export interface TierTechniqueReportInterface {

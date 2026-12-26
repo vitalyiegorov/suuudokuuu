@@ -3,18 +3,18 @@ import LucideCheck from 'lucide-react-native/icons/check';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant';
-import { DailyWeekDayStateEnum } from '../../enums/daily-week-day-state.enum';
-import { dailyGetDateString } from '../../utils/daily-get-date-string.util';
-import { DailyDifficultyBars } from '../daily-difficulty-bars/daily-difficulty-bars';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant.ts';
+import { DailyWeekDayStateEnum } from '../../enums/daily-week-day-state.enum.ts';
+import { dailyGetDateString } from '../../utils/daily-get-date-string.util.ts';
+import { DailyDifficultyBars } from '../daily-difficulty-bars/daily-difficulty-bars.tsx';
 
-import { DailyWeekDaySelectors } from './daily-week-day.selectors';
-import { DailyWeekDayStyles as styles } from './daily-week-day.styles';
+import { DailyWeekDaySelectors } from './daily-week-day.selectors.ts';
+import { DailyWeekDayStyles as styles } from './daily-week-day.styles.ts';
 
-import type { DailyWeekDayInterface } from '../../interfaces/daily-week-day.interface';
+import type { DailyWeekDayInterface } from '../../interfaces/daily-week-day.interface.ts';
 import type { StyleProp, ViewStyle } from 'react-native';
 
 const CheckIconSize = 18;

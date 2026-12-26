@@ -1,12 +1,12 @@
 import Link from 'next/link';
 
-import { DIFFICULTY_NAMES } from '../../../difficulty/constants/difficulty-name.constant';
-import { DIFFICULTY_PAGE_PATHS } from '../../../difficulty/constants/difficulty-page-path.constant';
-import { TechniqueLink } from '../../../techniques/components/technique-link/technique-link';
-import { formatSeRatingRange } from '../../utils/format-se-rating-range.util';
-import { TierBandRequirement } from '../tier-band-requirement/tier-band-requirement';
+import { DIFFICULTY_NAMES } from '../../../difficulty/constants/difficulty-name.constant.ts';
+import { DIFFICULTY_PAGE_PATHS } from '../../../difficulty/constants/difficulty-page-path.constant.ts';
+import { TechniqueLink } from '../../../techniques/components/technique-link/technique-link.tsx';
+import { formatSeRatingRange } from '../../utils/format-se-rating-range.util.ts';
+import { TierBandRequirement } from '../tier-band-requirement/tier-band-requirement.tsx';
 
-import type { TierTechniqueReportInterface } from '../../interfaces/tier-technique-report.interface';
+import type { TierTechniqueReportInterface } from '../../interfaces/tier-technique-report.interface.ts';
 
 interface Props {
     readonly report: TierTechniqueReportInterface;

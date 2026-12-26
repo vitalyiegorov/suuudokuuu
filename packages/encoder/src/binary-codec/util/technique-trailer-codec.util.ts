@@ -1,10 +1,10 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { TECHNIQUE_TRAILER_FORMAT } from '../constant/technique-trailer-format.constant';
+import { TECHNIQUE_TRAILER_FORMAT } from '../constant/technique-trailer-format.constant.ts';
 
-import { clampToRange } from './clamp-to-range.util';
+import { clampToRange } from './clamp-to-range.util.ts';
 
-import type { DecodedGameStateInterface } from '../../@generic/interface/decoded-game-state.interface';
+import type { DecodedGameStateInterface } from '../../@generic/interface/decoded-game-state.interface.ts';
 import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
 const TECHNIQUE_CODE_UNKNOWN = TECHNIQUE_TRAILER_FORMAT.codeMax + 1;
