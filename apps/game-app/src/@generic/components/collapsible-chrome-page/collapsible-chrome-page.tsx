@@ -8,6 +8,7 @@ import {
     CollapsibleHeaderSlot,
     CollapsibleHeaderTitleSlot,
     ScreenChromeFrame,
+    ScreenChromeHeader,
     ScreenChromeScrollView
 } from '@rnw-community/react-native-screen-chrome';
 import { isDefined } from '@rnw-community/shared';
@@ -30,13 +31,14 @@ interface Props {
     readonly footer?: ReactNode;
     readonly testID?: string;
     readonly title: string;
+    readonly trailing?: ReactNode;
 }
 
 const CollapsibleChromePageFooterContentInset = 96;
 const ScreenChromeContentInsetTop = AppScreenChromeConfig.headerHeight + 8;
 
 export const CollapsibleChromePage = (props: Props) => {
-    const { children, contentContainerStyle, footer, testID, title } = props;
+    const { children, contentContainerStyle, footer, testID, title, trailing } = props;
 
     const backdropRecompositeRef = useBackdropRecompositeRef();
     const tabBarInset = use(TabBarInsetContext);
@@ -50,6 +52,43 @@ export const CollapsibleChromePage = (props: Props) => {
     const expandedTitleLayerStyles = [styles.expandedTitleLayer, isTabRoot && styles.tabRootExpandedTitleLayer, contentColumnStyle];
     const columnStyles = [styles.column, contentContainerStyle];
     const persistentLayerStyles = [styles.persistentLayer, contentColumnStyle];
+    const largeTitle = (
+        <Header
+            adjustsFontSizeToFit
+            maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+            minimumFontScale={MetricMinimumFontScaleConstant}
+            numberOfLines={1}
+            style={styles.largeTitle}
+            text={title}
+        />
+    );
+    const header = isDefined(trailing) ? (
+        <ScreenChromeHeader rowStyle={styles.staticRow} style={contentColumnStyle}>
+            {backButton}
+            <View pointerEvents="none" style={styles.staticTitle}>
+                {largeTitle}
+            </View>
+            {trailing}
+        </ScreenChromeHeader>
+    ) : (
+        <CollapsibleHeader
+            collapsedContentContainerStyle={styles.titleLayer}
+            expandedContentContainerStyle={expandedTitleLayerStyles}
+            persistentContentContainerStyle={persistentLayerStyles}
+        >
+            <CollapsibleHeaderSlot>{backButton}</CollapsibleHeaderSlot>
+            <CollapsibleHeaderTitleSlot>
+                {largeTitle}
+                <Header
+                    maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+                    numberOfLines={1}
+                    style={styles.smallTitle}
+                    text={title}
+                />
+            </CollapsibleHeaderTitleSlot>
+            <CollapsibleHeaderSlot />
+        </CollapsibleHeader>
+    );
 
     return (
         <View ref={backdropRecompositeRef} style={styles.frame}>
@@ -71,30 +110,7 @@ export const CollapsibleChromePage = (props: Props) => {
 
                     <CollapsibleHeaderBackdrop scrollAnimation={AppScreenChromeHeaderBackdropScrollAnimation} />
 
-                    <CollapsibleHeader
-                        collapsedContentContainerStyle={styles.titleLayer}
-                        expandedContentContainerStyle={expandedTitleLayerStyles}
-                        persistentContentContainerStyle={persistentLayerStyles}
-                    >
-                        <CollapsibleHeaderSlot>{backButton}</CollapsibleHeaderSlot>
-                        <CollapsibleHeaderTitleSlot>
-                            <Header
-                                adjustsFontSizeToFit
-                                maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
-                                minimumFontScale={MetricMinimumFontScaleConstant}
-                                numberOfLines={1}
-                                style={styles.largeTitle}
-                                text={title}
-                            />
-                            <Header
-                                maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
-                                numberOfLines={1}
-                                style={styles.smallTitle}
-                                text={title}
-                            />
-                        </CollapsibleHeaderTitleSlot>
-                        <CollapsibleHeaderSlot />
-                    </CollapsibleHeader>
+                    {header}
 
                     {footer}
                 </ScreenChromeFrame>

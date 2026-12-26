@@ -44,3 +44,38 @@ test('starts the difficulty the player tapped last when two taps land together',
     await page.getByTestId(GameScreenSelectors.PauseButton).click();
     await expect(page.getByTestId(PauseScreenSelectors.Root)).toContainText('Easy');
 });
+
+for (const { badgeName, locale } of [
+    { badgeName: 'Ukraine unterstützen', locale: 'de-DE' },
+    { badgeName: 'دعم أوكرانيا', locale: 'ar' }
+]) {
+    test.describe(`home header in ${locale}`, () => {
+        test.use({ locale, viewport: { width: 568, height: 320 } });
+
+        test('fits the title beside the badge on a narrow phone and restores it after rotation', async ({ page }) => {
+            await launchHome(page);
+
+            const title = page.getByText('suuudokuuu', { exact: true });
+            const badge = page.getByRole('link', { name: badgeName });
+            const getTitleFontSize = () => title.evaluate(element => getComputedStyle(element).fontSize);
+            const isTitleClear = async () => {
+                const [titleBox, badgeBox] = await Promise.all([title.boundingBox(), badge.boundingBox()]);
+
+                return (
+                    titleBox !== null &&
+                    badgeBox !== null &&
+                    (titleBox.x + titleBox.width <= badgeBox.x || badgeBox.x + badgeBox.width <= titleBox.x)
+                );
+            };
+            const landscapeFontSize = await getTitleFontSize();
+
+            await page.setViewportSize({ width: 315, height: 568 });
+            await expect.poll(getTitleFontSize).not.toBe(landscapeFontSize);
+            await expect.poll(isTitleClear).toBe(true);
+            await expect.poll(() => title.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+
+            await page.setViewportSize({ width: 568, height: 320 });
+            await expect.poll(getTitleFontSize).toBe(landscapeFontSize);
+        });
+    });
+}

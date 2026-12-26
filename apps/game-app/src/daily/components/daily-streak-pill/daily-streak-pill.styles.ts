@@ -1,7 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
 const PillHeight = 36;
-const TitleLineHeight = 38;
 
 export const DailyStreakPillStyles = StyleSheet.create(theme => ({
     root: {
@@ -12,7 +11,6 @@ export const DailyStreakPillStyles = StyleSheet.create(theme => ({
         flexShrink: 0,
         gap: 6,
         height: PillHeight,
-        marginTop: (TitleLineHeight - PillHeight) / 2,
         paddingStart: 10,
         paddingEnd: 14
     },

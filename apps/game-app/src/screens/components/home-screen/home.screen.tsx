@@ -1,22 +1,17 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { getSudokuProgress } from '@suuudokuuu/progress';
-import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
-import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
 import * as Option from 'effect/Option';
 import * as Schema from 'effect/Schema';
 import { useLocalSearchParams } from 'expo-router';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { ScreenChromeScrollView } from '@rnw-community/react-native-screen-chrome';
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { ChromePage } from '../../../@generic/components/chrome-page/chrome-page';
-import { Header } from '../../../@generic/components/header/header';
-import { TabBarInsetContext } from '../../../@generic/components/main-tab-layout/context/tab-bar-inset.context';
+import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page';
+import { ScreenChromeWashAlphaContext } from '../../../@generic/components/screen-chrome-theme-provider/context/screen-chrome-wash-alpha.context';
 import { SupportUkrainePill } from '../../../@generic/components/support-ukraine-pill/support-ukraine-pill';
-import { AppScreenChromeTopFadeScrollAnimation } from '../../../@generic/constants/screen-chrome-config.constant';
 import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook';
 import { getBrand } from '../../../@generic/utils/get-brand.util';
 import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util';
@@ -38,7 +33,6 @@ import { updateSettings } from '../../../settings/utils/update-settings.util';
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { StoreIntentSchema } from '../../schema/store-intent.schema';
 
-import { HomeScreenBottomScrollPadding, HomeScreenTopContentPadding } from './constant/home-screen.constant';
 import { HomeScreenBestRun } from './home-screen-best-run/home-screen-best-run';
 import { HomeScreenContinueRow } from './home-screen-continue-row/home-screen-continue-row';
 import { HomeScreenIntentSpotlight } from './home-screen-intent-spotlight/home-screen-intent-spotlight';
@@ -61,8 +55,7 @@ export const HomeScreen = () => {
     const params = useLocalSearchParams<{ intent?: string | string[]; intentVisit?: string | string[] }>();
     const intent = Option.getOrUndefined(Schema.decodeUnknownOption(StoreIntentSchema)(params.intent));
     const hasStoreIntent = isDefined(intent);
-    const scrollViewKey = isNotEmptyString(params.intentVisit) ? params.intentVisit : 'home';
-    const tabBarInset = use(TabBarInsetContext);
+    const pageKey = isNotEmptyString(params.intentVisit) ? params.intentVisit : 'home';
     const { bestScore, bestTime } = useDifficultyStats().reduce((best, stats) => (stats.bestScore > best.bestScore ? stats : best), {
         bestScore: 0,
         bestTime: 0
@@ -107,8 +100,6 @@ export const HomeScreen = () => {
     const currentProgressText = `${getSudokuProgress(currentRun).percent}%`;
     const startButtonText = isGameStarted ? t`Start new puzzle` : t`Start puzzle`;
     const startButtonVariant = isGameStarted ? 'ghost' : 'primary';
-    const contentInsetBottom = HomeScreenBottomScrollPadding + tabBarInset;
-    const topEdgeFadeProps = { height: HomeScreenTopContentPadding, scrollAnimation: AppScreenChromeTopFadeScrollAnimation };
     const bestRun = bestScore > 0 ? <HomeScreenBestRun bestScore={bestScore} bestTime={bestTime} /> : null;
     const contentStackStyles = hasStoreIntent ? [styles.contentStack, styles.intentContentStack] : styles.contentStack;
     const playActions = (
@@ -151,75 +142,55 @@ export const HomeScreen = () => {
     });
 
     return (
-        <ChromePage contentStyle={styles.content} topEdgeFadeProps={topEdgeFadeProps}>
-            <ScreenChromeScrollView
-                contentContainerStyle={resolveUnistyleForAnimated(styles.scrollContent)}
-                contentInsetBottom={contentInsetBottom}
-                contentInsetMode="additive"
-                contentInsetTop={HomeScreenTopContentPadding}
-                key={scrollViewKey}
-                showsVerticalScrollIndicator={false}
-                style={resolveUnistyleForAnimated(styles.scrollView)}
+        <ScreenChromeWashAlphaContext value={1}>
+            <CollapsibleChromePage
+                contentContainerStyle={contentStackStyles}
+                key={pageKey}
                 testID={HomeScreenSelectors.Root}
+                title={getBrand().appName}
+                trailing={<SupportUkrainePill />}
             >
-                <View style={contentStackStyles}>
-                    <View style={styles.masthead}>
-                        <View style={styles.hero}>
-                            <Header
-                                maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
-                                numberOfLines={1}
-                                style={styles.title}
-                                text={getBrand().appName}
-                            />
-                            <SupportUkrainePill />
-                        </View>
+                {isGameStarted ? (
+                    <HomeScreenContinueRow currentElapsedTimeText={currentElapsedTimeText} currentProgressText={currentProgressText} />
+                ) : (
+                    bestRun
+                )}
 
-                        {isGameStarted ? (
-                            <HomeScreenContinueRow
-                                currentElapsedTimeText={currentElapsedTimeText}
-                                currentProgressText={currentProgressText}
-                            />
-                        ) : (
-                            bestRun
-                        )}
+                <View style={styles.setupSection}>
+                    {intentIntroduction}
+
+                    <HomeScreenSectionHeader>
+                        <ChallengeModeSwitch />
+                    </HomeScreenSectionHeader>
+
+                    <DifficultyComplexitySlider difficulty={difficulty} onChange={handleDifficultyChange} />
+
+                    <View style={styles.fieldGroup}>
+                        <BlackText style={styles.fieldLabel}>
+                            <Trans>Mistakes</Trans>
+                        </BlackText>
+
+                        <View style={styles.mistakeGrid}>
+                            {mistakeCards.map(option => (
+                                <HomeScreenOptionCard key={option.key} option={option} />
+                            ))}
+                        </View>
                     </View>
 
-                    <View style={styles.setupSection}>
-                        {intentIntroduction}
-
-                        <HomeScreenSectionHeader>
-                            <ChallengeModeSwitch />
-                        </HomeScreenSectionHeader>
-
-                        <DifficultyComplexitySlider difficulty={difficulty} onChange={handleDifficultyChange} />
-
-                        <View style={styles.fieldGroup}>
-                            <BlackText style={styles.fieldLabel}>
-                                <Trans>Mistakes</Trans>
-                            </BlackText>
-
-                            <View style={styles.mistakeGrid}>
-                                {mistakeCards.map(option => (
-                                    <HomeScreenOptionCard key={option.key} option={option} />
-                                ))}
-                            </View>
-                        </View>
-
-                        {hasStoreIntent ? null : (
-                            <>
-                                <DifficultyComplexityPreview
-                                    isChallengeMode={isChallengeMode}
-                                    maxMistakes={maxMistakes}
-                                    selectedDifficultyDescription={selectedDifficultyDescription}
-                                    selectedDifficultyLabel={selectedDifficultyLabel}
-                                    selectedIndex={selectedDifficultyIndex}
-                                />
-                                {playActions}
-                            </>
-                        )}
-                    </View>
+                    {hasStoreIntent ? null : (
+                        <>
+                            <DifficultyComplexityPreview
+                                isChallengeMode={isChallengeMode}
+                                maxMistakes={maxMistakes}
+                                selectedDifficultyDescription={selectedDifficultyDescription}
+                                selectedDifficultyLabel={selectedDifficultyLabel}
+                                selectedIndex={selectedDifficultyIndex}
+                            />
+                            {playActions}
+                        </>
+                    )}
                 </View>
-            </ScreenChromeScrollView>
-        </ChromePage>
+            </CollapsibleChromePage>
+        </ScreenChromeWashAlphaContext>
     );
 };
