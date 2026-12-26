@@ -2710,6 +2710,10 @@ msgstr "你的最佳战绩"
 msgid "Your browser may ask for permission to install unknown apps. Android will also show an operating-system security warning before installation."
 msgstr "浏览器可能会请求安装未知来源应用的权限。安装前，Android 还会显示操作系统安全警告。"
 
+#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+msgid "Your change could not be saved. Please try again."
+msgstr "无法保存你的更改。请重试。"
+
 #: src/settings/hooks/use-settings-option-descriptions.hook.ts
 msgid "Your custom colors"
 msgstr "你的自定义颜色"
