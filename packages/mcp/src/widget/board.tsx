@@ -9,6 +9,7 @@ import { isDefined } from '@rnw-community/shared';
 
 import { SudokuWidget } from './components/sudoku-widget/sudoku-widget.js';
 import { WidgetStatusEnum } from './enums/widget-status.enum.js';
+import { HostRequestError } from './errors/host-request.error';
 import { decodePuzzleResult } from './utils/decode-puzzle-result.util.js';
 
 import type { WidgetPuzzleInterface } from './interfaces/widget-puzzle.interface.js';
@@ -63,7 +64,7 @@ if (isDefined(container)) {
     app.addEventListener('hostcontextchanged', applyHostContext);
     render();
     Effect.runFork(
-        Effect.tryPromise(() => app.connect()).pipe(
+        Effect.tryPromise({ try: () => app.connect(), catch: cause => HostRequestError.make({ cause }) }).pipe(
             Effect.match({
                 onSuccess: () => {
                     status = status === WidgetStatusEnum.CONNECTING ? WidgetStatusEnum.LOADING : status;

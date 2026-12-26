@@ -32,7 +32,7 @@ export const BootGate = ({ children }: Props) => {
             return emptyFn;
         }
 
-        const fiber = Effect.runFork(Effect.tryPromise(hideAppSplashScreen).pipe(Effect.tapCause(logErrorCause), Effect.ignoreCause));
+        const fiber = Effect.runFork(Effect.promise(hideAppSplashScreen).pipe(Effect.tapCause(logErrorCause), Effect.ignoreCause));
 
         return () => void Effect.runFork(Fiber.interrupt(fiber));
     }, [isReady, hasFailed]);

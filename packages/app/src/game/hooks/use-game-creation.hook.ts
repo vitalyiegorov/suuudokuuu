@@ -78,7 +78,7 @@ export const useGameCreation = () => {
         createEngine: () => FieldEngine,
         command: (currentRunService: CurrentRunService['Service'], nextEngine: FieldEngine) => Effect.Effect<FieldEngine, E>
     ) =>
-        Effect.try(createEngine).pipe(
+        Effect.sync(createEngine).pipe(
             Effect.flatMap(nextEngine => Effect.flatMap(CurrentRunService, service => command(service, nextEngine))),
             Effect.tap(nextEngine => Effect.sync(() => setEngine(nextEngine))),
             Effect.tap(() => AtomRegistry.getResult(appAtomRegistry, currentRunAtom, { suspendOnWaiting: true })),

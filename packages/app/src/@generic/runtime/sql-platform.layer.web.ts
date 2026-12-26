@@ -2,6 +2,7 @@ import * as SqliteClient from '@effect/sql-sqlite-wasm/SqliteClient';
 import { SqlNameTransforms } from '@suuudokuuu/progress';
 import * as Deferred from 'effect/Deferred';
 import * as Effect from 'effect/Effect';
+import * as Exit from 'effect/Exit';
 import * as Layer from 'effect/Layer';
 import * as Reactivity from 'effect/reactivity/Reactivity';
 import * as SqlClient from 'effect/sql/SqlClient';
@@ -47,7 +48,10 @@ const sqliteWorker = Effect.gen(function* () {
 export const sqlPlatformLayer = Layer.effect(
     SqlClient.SqlClient,
     Effect.gen(function* () {
-        const isOpfsAvailable = yield* Effect.isSuccess(Effect.tryPromise(() => window.navigator.storage.getDirectory()));
+        const isOpfsAvailable = yield* Effect.promise(() => window.navigator.storage.getDirectory()).pipe(
+            Effect.exit,
+            Effect.map(Exit.isSuccess)
+        );
 
         return yield* isOpfsAvailable
             ? SqliteClient.make({ worker: sqliteWorker, ...SqlNameTransforms })

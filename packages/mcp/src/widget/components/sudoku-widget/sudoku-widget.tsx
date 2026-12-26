@@ -7,6 +7,7 @@ import { emptyFn, isDefined } from '@rnw-community/shared';
 
 import { OpenAiWidgetState } from '../../classes/openai-widget-state';
 import { WidgetStatusEnum } from '../../enums/widget-status.enum';
+import { HostRequestError } from '../../errors/host-request.error';
 import { decodePuzzleResult } from '../../utils/decode-puzzle-result.util';
 import { DisplayModeButton } from '../display-mode-button/display-mode-button';
 import { GameSkeleton } from '../game-skeleton/game-skeleton';
@@ -47,7 +48,10 @@ export const SudokuWidget = ({ app, hostContext, status, toolPuzzle }: Props) =>
         setIsPending(true);
         setHasLoadFailed(false);
         cancelPuzzleLoadRef.current = Effect.runCallback(
-            Effect.tryPromise(signal => app.callServerTool({ name, arguments: toolArguments }, { signal })).pipe(
+            Effect.tryPromise({
+                try: signal => app.callServerTool({ name, arguments: toolArguments }, { signal }),
+                catch: cause => HostRequestError.make({ cause })
+            }).pipe(
                 Effect.map(result => decodePuzzleResult(result)),
                 Effect.match({
                     onFailure: () => finishLoading(Option.none()),

@@ -5,7 +5,7 @@ export const preloadAppScreens = () => {
     Effect.runFork(
         Effect.sleep(Duration.seconds(2)).pipe(
             Effect.andThen(
-                Effect.tryPromise(() =>
+                Effect.promise(() =>
                     Promise.all([
                         import('../../app/game'),
                         import('../../app/pause'),
@@ -19,7 +19,7 @@ export const preloadAppScreens = () => {
                     ])
                 )
             ),
-            Effect.ignore
+            Effect.ignoreCause
         )
     );
 };
