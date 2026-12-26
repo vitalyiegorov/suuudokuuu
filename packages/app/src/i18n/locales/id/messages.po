@@ -2710,6 +2710,10 @@ msgstr "Permainan terbaikmu"
 msgid "Your browser may ask for permission to install unknown apps. Android will also show an operating-system security warning before installation."
 msgstr "Browsermu mungkin meminta izin untuk menginstal aplikasi dari sumber tidak dikenal. Android juga akan menampilkan peringatan keamanan sistem operasi sebelum penginstalan."
 
+#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+msgid "Your change could not be saved. Please try again."
+msgstr "Perubahan Anda tidak dapat disimpan. Silakan coba lagi."
+
 #: src/settings/hooks/use-settings-option-descriptions.hook.ts
 msgid "Your custom colors"
 msgstr "Warna khususmu"

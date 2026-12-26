@@ -4,6 +4,7 @@ import { HomeScreenSelectors, SharedScreenSelectors } from '@suuudokuuu/app/src/
 import { unsolvableSharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant';
 import { launchHome } from '../src/utils/launch-home.util';
 import { openSharedPuzzle } from '../src/utils/open-shared-puzzle.util';
+import { rewriteDatabaseMessages } from '../src/utils/rewrite-database-messages.util';
 import { startNewGame } from '../src/utils/start-new-game.util';
 
 import type { Page } from '@playwright/test';
@@ -33,20 +34,7 @@ test('reports a shared puzzle without a solution by its title only and returns h
 });
 
 test('reports a saved game that can no longer be opened once and starts without it', async ({ page }) => {
-    await page.addInitScript(() => {
-        const breakPuzzle = (value: unknown) => (typeof value === 'string' ? value.replace(/^[1-9.]{2}(?=[1-9.]{79}$)/u, '11') : value);
-
-        window.Worker = class extends Worker {
-            override postMessage(message: unknown) {
-                super.postMessage(
-                    Array.isArray(message)
-                        ? message.map((part: unknown) => (Array.isArray(part) ? part.map(value => breakPuzzle(value)) : part))
-                        : message,
-                    []
-                );
-            }
-        };
-    });
+    await rewriteDatabaseMessages(page, '^[1-9.]{2}(?=[1-9.]{79}$)', '11');
     await launchHome(page);
     await startNewGame(page);
 

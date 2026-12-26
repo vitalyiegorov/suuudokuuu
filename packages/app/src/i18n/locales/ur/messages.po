@@ -2710,6 +2710,10 @@ msgstr "آپ کی بہترین گیم"
 msgid "Your browser may ask for permission to install unknown apps. Android will also show an operating-system security warning before installation."
 msgstr "آپ کا براؤزر نامعلوم ایپس انسٹال کرنے کی اجازت مانگ سکتا ہے۔ انسٹالیشن سے پہلے Android آپریٹنگ سسٹم کی سیکیورٹی وارننگ بھی دکھائے گا۔"
 
+#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+msgid "Your change could not be saved. Please try again."
+msgstr "آپ کی تبدیلی محفوظ نہیں کی جا سکی۔ براہ کرم دوبارہ کوشش کریں۔"
+
 #: src/settings/hooks/use-settings-option-descriptions.hook.ts
 msgid "Your custom colors"
 msgstr "آپ کے مخصوص رنگ"

@@ -4,7 +4,7 @@ import * as Effect from 'effect/Effect';
 import { router, useNavigation } from 'expo-router';
 import { useRef } from 'react';
 
-import { getErrorMessage, isDefined } from '@rnw-community/shared';
+import { isDefined } from '@rnw-community/shared';
 
 import { Alert } from '../../@generic/components/alert/alert';
 import { appRuntime } from '../../@generic/runtime/app.runtime';
@@ -35,9 +35,9 @@ export const useSettingsOptionSheetConfig = (setting: string | null): SettingsOp
         useSettingsOptionDescriptions();
     const { getCellMarginLabel, getFontSizeLabel, getLanguageLabel, getMotionPreferenceLabel } = useSettingsOptionLabels();
 
-    const handleError = (error: unknown) => {
+    const handleError = () => {
         isSaving.current = false;
-        Alert(t`Settings`, getErrorMessage(error));
+        Alert(t`Settings`, t`Your change could not be saved. Please try again.`);
     };
     const selectSetting = (patch: Partial<Pick<SettingsType, 'cellMargin' | 'fontSize' | 'motionPreference' | 'language'>>) => {
         if (isSaving.current) {
