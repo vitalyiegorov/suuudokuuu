@@ -10,8 +10,9 @@ export const getSearchEliminationValues = (context: CandidateContext, target?: T
         return [target.value];
     }
 
-    return context
-        .getCandidates(target.cell)
-        .filter(value => value !== target.value)
-        .sort((firstValue, secondValue) => firstValue - secondValue);
+    const values = context.getCandidates(target.cell).filter(value => value !== target.value);
+
+    values.sort((firstValue, secondValue) => firstValue - secondValue);
+
+    return values;
 };

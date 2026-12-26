@@ -70,10 +70,15 @@ export class XYChainTechnique implements TechniqueStrategyInterface {
     }
 
     private getRoots(context: CandidateContext, eliminationValue: number, target?: TechniqueSearchTargetInterface): CellInterface[] {
-        return getBivalueCells(context)
+        const roots = getBivalueCells(context)
             .filter(cell => context.getCandidates(cell).includes(eliminationValue))
-            .filter(cell => !target || (!isSameCell(cell, target.cell) && getTargetEliminations(cell, target, eliminationValue).length > 0))
-            .sort(compareCells);
+            .filter(
+                cell => !target || (!isSameCell(cell, target.cell) && getTargetEliminations(cell, target, eliminationValue).length > 0)
+            );
+
+        roots.sort(compareCells);
+
+        return roots;
     }
 
     private searchShortestChains(scan: XYChainScanInterface, root: CellInterface, linkValue: number): void {
@@ -163,10 +168,13 @@ export class XYChainTechnique implements TechniqueStrategyInterface {
     }
 
     private getNextXYChainCells(context: CandidateContext, node: XYChainNodeInterface): CellInterface[] {
-        return context
+        const nextCells = context
             .getPeers(node.cell)
             .filter(cell => isBivalueCell(context, cell))
-            .filter(cell => context.getCandidates(cell).includes(node.linkValue))
-            .sort(compareCells);
+            .filter(cell => context.getCandidates(cell).includes(node.linkValue));
+
+        nextCells.sort(compareCells);
+
+        return nextCells;
     }
 }

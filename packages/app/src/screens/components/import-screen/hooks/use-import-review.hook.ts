@@ -22,6 +22,11 @@ const initialState: ImportReviewStateInterface = {
     isTyping: false
 };
 
+const replaceAt = (text: string, index: number, digit: string): string => `${text.slice(0, index)}${digit}${text.slice(index + 1)}`;
+
+const findFilledCellIndexes = (clueString: string, entryString: string): number[] =>
+    Array.from(clueString).flatMap((digit, index) => (/[1-9]/u.test(digit + entryString.charAt(index)) ? [index] : []));
+
 export const useImportReview = (initialText: string) => {
     const [puzzleAtom] = useState(() => Atom.make(parsePuzzleText(initialText) ?? GameEmptySudokuStringConstant));
     const [puzzleString, setPuzzleString] = useAtom(puzzleAtom);
@@ -50,9 +55,7 @@ export const useImportReview = (initialText: string) => {
             isTyping: true,
             selectedCellIndex: uncertainCellIndexes.at(0) ?? null,
             uncertainCellIndexes,
-            scannedCellIndexes: Array.from(clueString).flatMap((digit, index) =>
-                /[1-9]/u.test(digit + entryString.charAt(index)) ? [index] : []
-            )
+            scannedCellIndexes: findFilledCellIndexes(clueString, entryString)
         });
     };
     const input = (value: number) => {
@@ -67,10 +70,10 @@ export const useImportReview = (initialText: string) => {
                 : Math.min(index + 1, GameEmptySudokuStringConstant.length - 1);
         const isEntry = state.entryString[index] !== '.' && value !== 0;
         const digit = value === 0 ? '.' : String(value);
-        setPuzzleString(`${puzzleString.slice(0, index)}${isEntry ? '.' : digit}${puzzleString.slice(index + 1)}`);
+        setPuzzleString(replaceAt(puzzleString, index, isEntry ? '.' : digit));
         update({
             isPasteMissed: false,
-            entryString: `${state.entryString.slice(0, index)}${isEntry ? digit : '.'}${state.entryString.slice(index + 1)}`,
+            entryString: replaceAt(state.entryString, index, isEntry ? digit : '.'),
             uncertainCellIndexes,
             selectedCellIndex: uncertainCellIndexes.find(cellIndex => cellIndex > index) ?? uncertainCellIndexes.at(0) ?? restCellIndex
         });
@@ -81,11 +84,8 @@ export const useImportReview = (initialText: string) => {
             return;
         }
         const isEntry = state.entryString[index] !== '.';
-        setPuzzleString(puzzleString.slice(0, index) + (isEntry ? state.entryString.charAt(index) : '.') + puzzleString.slice(index + 1));
-        update({
-            entryString:
-                state.entryString.slice(0, index) + (isEntry ? '.' : puzzleString.charAt(index)) + state.entryString.slice(index + 1)
-        });
+        setPuzzleString(replaceAt(puzzleString, index, isEntry ? state.entryString.charAt(index) : '.'));
+        update({ entryString: replaceAt(state.entryString, index, isEntry ? '.' : puzzleString.charAt(index)) });
     };
     const moveSelection = (selection: SetStateAction<number | null>) =>
         update({

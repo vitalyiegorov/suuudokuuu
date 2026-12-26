@@ -355,9 +355,10 @@ describe('XChainTechnique', () => {
 
         const results = new XChainTechnique().find(context);
         const [firstResult] = results;
-        const [lexicallyFirstKey] = [...results].map(getResultKey).sort();
+        const resultKeys = results.map(getResultKey);
+        const [lexicallyFirstKey] = [...resultKeys].sort();
 
-        expect(lexicallyFirstKey).not.toBe(results.map(getResultKey)[0]);
+        expect(lexicallyFirstKey).not.toBe(resultKeys[0]);
         expect(firstResult?.value).toBe(8);
         expect(firstResult?.chainLength).toBe(4);
     });

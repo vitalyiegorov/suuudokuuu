@@ -20,9 +20,11 @@ export const findRevealStepScript = (
     const getBlankPeerCount = (cell: CellInterface): number =>
         blankCells.filter(peer => peer.x === cell.x || peer.y === cell.y || peer.group === cell.group).length;
     const fewestCandidates = Math.min(...blankCells.map(getCandidateCount));
-    const [mostConstrainedCell] = blankCells
-        .filter(cell => getCandidateCount(cell) === fewestCandidates)
-        .sort((firstCell, secondCell) => getBlankPeerCount(secondCell) - getBlankPeerCount(firstCell));
+    const constrainedCells = blankCells.filter(cell => getCandidateCount(cell) === fewestCandidates);
+
+    constrainedCells.sort((firstCell, secondCell) => getBlankPeerCount(secondCell) - getBlankPeerCount(firstCell));
+
+    const [mostConstrainedCell] = constrainedCells;
     const revealCell = sudoku.isBlankCell(targetCell) ? getFieldCell(sudoku.Field, targetCell) : mostConstrainedCell;
 
     return isDefined(revealCell)

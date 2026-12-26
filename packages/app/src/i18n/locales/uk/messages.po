@@ -197,7 +197,7 @@ msgstr "{value, plural, one {# хвилину} few {# хвилини} many {# х
 msgid "{value, plural, one {# second} other {# seconds}}"
 msgstr "{value, plural, one {# секунду} few {# секунди} many {# секунд} other {# секунди}}"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "{valueList} має стояти в базових лініях, тож {eliminationList}."
 
@@ -233,7 +233,7 @@ msgstr "Пряме відкриття цифри коштує один ріве�
 msgid "A little room between cells"
 msgstr "Трохи простору між клітинками"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "Одна з клітинок-кліщів завжди дорівнює {valueList}, а кожна позначена клітинка бачить обидві, тож {eliminationList}."
 
@@ -804,7 +804,7 @@ msgstr "Кожна підсвічена група має на одного ка
 msgid "Each hint level you reveal"
 msgstr "Кожен відкритий рівень підказки"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "Кожна позначена клітинка бачить усі підсвічені клітинки, тож {eliminationList}."
 
@@ -817,7 +817,7 @@ msgstr "Легкий"
 msgid "Edit"
 msgstr "Редагувати"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "Так чи інакше {valueList} опиняється в клітинці, яку бачать позначені клітинки, тож {eliminationList}."
 
@@ -857,7 +857,7 @@ msgstr "Рівна боротьба"
 msgid "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 msgstr "Кожна інша порожня клітинка має по два кандидати, тож {value} має стояти в позначеній клітинці, щоб уникнути смертельного візерунка."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 msgstr "Кожна можливість закінчується суперечністю або тим самим результатом, тож {eliminationList}."
 
@@ -1563,11 +1563,11 @@ msgstr "Пропонувати підказки також у судоку рі�
 msgid "OK"
 msgstr "Гаразд"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 msgstr "Один кінець ланцюга завжди істинний, а кожен позначений кандидат суперечить обом кінцям, тож {eliminationList}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 msgstr "Одна з груп має містити {valueList}, а кожна позначена клітинка бачить усі {valueList} в обох групах, тож {eliminationList}."
 
@@ -2327,7 +2327,7 @@ msgstr "Підсвічені клітинки залишають цифрі {val
 msgid "The highlighted cells leave only {value} for the marked cell."
 msgstr "Підсвічені клітинки залишають лише {value} у позначеній клітинці."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 msgstr "Підсвічені клітинки ділять свої цифри між рядком чи стовпцем і блоком без повторень, тож {eliminationList}."
 
@@ -2351,7 +2351,7 @@ msgstr "Не вдалося відкрити посилання для інст�
 msgid "The marked cell sees every highlighted digit except {value}."
 msgstr "Позначена клітинка бачить усі підсвічені цифри, крім {value}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "Позначені клітинки або бачать обидва кольори, або мають колір, що суперечить сам собі, тож {eliminationList}."
 
@@ -2446,7 +2446,7 @@ msgstr "Крихітний"
 msgid "Tips for high scores"
 msgstr "Поради для високих результатів"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "Щоб уникнути смертельного візерунка, {eliminationList}."
 

@@ -52,8 +52,9 @@ const pages = readdirSync(EXPORT_DIRECTORY, { recursive: true, encoding: 'utf8' 
         }
 
         return [{ path, lang, shingles: readShingles(main) }];
-    })
-    .sort((left, right) => left.path.localeCompare(right.path));
+    });
+
+pages.sort((left, right) => left.path.localeCompare(right.path));
 
 if (pages.length === 0) {
     throw new Error('No canonical pages found in the landing export; build it first');

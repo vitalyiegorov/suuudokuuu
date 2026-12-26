@@ -20,5 +20,13 @@ export const collectChainResults = (
         }
     }
 
-    return isDefined(scope.directTarget) ? results : getCanonicalTechniqueResults(results).sort(compareChainLengths);
+    if (isDefined(scope.directTarget)) {
+        return results;
+    }
+
+    const canonicalResults = getCanonicalTechniqueResults(results);
+
+    canonicalResults.sort(compareChainLengths);
+
+    return canonicalResults;
 };

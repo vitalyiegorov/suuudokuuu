@@ -170,7 +170,10 @@ describe('structured witness playback', () => {
         ]);
         expect(nishio).toMatchObject({ branch: { outcome: { kind: ForcingOutcomeKindEnum.EMPTY_CELL, cell: { y: 6, x: 2 } } } });
 
-        const nishioScript = { ...script, steps: script.steps.slice(script.steps.findIndex(step => step === nishio)) };
+        const nishioScript = {
+            ...script,
+            steps: script.steps.slice(script.steps.findIndex(step => step.kind === StepScriptStepKindEnum.SHOW_BRANCH))
+        };
 
         expect(buildStepScriptState(nishioScript, 0, HintLevelEnum.PATTERN).patternCellKeys.size).toBeLessThanOrEqual(maxPatternLevelCells);
         expect(aic?.narration.technique).toBe(SolutionTechniqueEnum.AIC);

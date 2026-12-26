@@ -22,7 +22,11 @@ const listFontFiles = (directory: string): string[] =>
 
 export const registerDigitFonts = (): DigitFontsInterface => {
     const interDirectory = dirname(createRequire(import.meta.url).resolve('@expo-google-fonts/inter/package.json'));
-    const families = [...listFontFiles(SYSTEM_FONT_DIRECTORY), ...listFontFiles(interDirectory)].sort().map(path => {
+    const paths = [...listFontFiles(SYSTEM_FONT_DIRECTORY), ...listFontFiles(interDirectory)];
+
+    paths.sort();
+
+    const families = paths.map(path => {
         const family = basename(path).replace(/\.\w+$/u, '');
 
         GlobalFonts.registerFromPath(path, family);

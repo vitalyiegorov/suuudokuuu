@@ -197,7 +197,7 @@ msgstr "{value, plural, one {# minute} other {# minutes}}"
 msgid "{value, plural, one {# second} other {# seconds}}"
 msgstr "{value, plural, one {# seconde} other {# secondes}}"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "{valueList} doit se trouver dans les lignes de base, donc {eliminationList}."
 
@@ -233,7 +233,7 @@ msgstr "Une révélation directe ne coûte un niveau que lorsque vous l’appliq
 msgid "A little room between cells"
 msgstr "Un peu d’espace entre les cases"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "Une case pince vaut toujours {valueList} et chaque case marquée voit les deux pinces, donc {eliminationList}."
 
@@ -804,7 +804,7 @@ msgstr "Chaque groupe surligné a un candidat de plus que de cases, et les deux 
 msgid "Each hint level you reveal"
 msgstr "Chaque niveau d'indice révélé"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "Chaque case marquée voit toutes les cases surlignées, donc {eliminationList}."
 
@@ -817,7 +817,7 @@ msgstr "Facile"
 msgid "Edit"
 msgstr "Modifier"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "Dans les deux cas, {valueList} se retrouve dans une case que voient les cases marquées, donc {eliminationList}."
 
@@ -857,7 +857,7 @@ msgstr "Match équilibré"
 msgid "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 msgstr "Chaque autre case vide a deux candidats, donc {value} doit aller dans la case marquée pour éviter un motif mortel."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 msgstr "Chaque possibilité aboutit à une contradiction ou au même résultat, donc {eliminationList}."
 
@@ -1563,11 +1563,11 @@ msgstr "Proposer aussi des indices dans les grilles Cauchemar, Enfer et Infini"
 msgid "OK"
 msgstr "OK"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 msgstr "Une extrémité de la chaîne est toujours vraie et chaque candidat marqué entre en conflit avec les deux extrémités, donc {eliminationList}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 msgstr "L'un des groupes doit contenir {valueList}, et chaque case marquée voit tous les {valueList} des deux groupes, donc {eliminationList}."
 
@@ -2327,7 +2327,7 @@ msgstr "Les cases surlignées ne laissent qu’une place à {value}."
 msgid "The highlighted cells leave only {value} for the marked cell."
 msgstr "Les cases surlignées ne laissent que {value} pour la case marquée."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 msgstr "Les cases surlignées se partagent leurs chiffres entre la ligne et le bloc sans en répéter un, donc {eliminationList}."
 
@@ -2351,7 +2351,7 @@ msgstr "Impossible d’ouvrir le lien d’installation. Vérifiez les réglages 
 msgid "The marked cell sees every highlighted digit except {value}."
 msgstr "La case marquée voit tous les chiffres surlignés sauf {value}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "Les cases marquées voient les deux couleurs ou portent une couleur qui se contredit, donc {eliminationList}."
 
@@ -2446,7 +2446,7 @@ msgstr "Minuscule"
 msgid "Tips for high scores"
 msgstr "Conseils pour de meilleurs scores"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "Pour éviter le motif mortel, {eliminationList}."
 

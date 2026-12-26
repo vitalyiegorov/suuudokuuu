@@ -79,7 +79,8 @@ export const SheetFrame = ({ accessibilityLabel, children, detents, isContentSiz
                 element.closest('[inert]') === null &&
                 element.getClientRects().length > 0
         );
-        const currentIndex = controls.findIndex(element => element === document.activeElement);
+        const { activeElement } = document;
+        const currentIndex = activeElement instanceof HTMLElement ? controls.indexOf(activeElement) : -1;
         const nextIndex = event.shiftKey ? Math.max(currentIndex, 0) - 1 : currentIndex + 1;
 
         event.preventDefault();

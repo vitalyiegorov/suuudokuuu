@@ -1,9 +1,10 @@
 import { isUndefined } from 'effect/Predicate';
 
 export const getDayStreak = (dayNumbers: readonly number[], todayDayNumber: number): number => {
-    const uniqueDayNumbers = Array.from(new Set(dayNumbers))
-        .filter(dayNumber => dayNumber <= todayDayNumber)
-        .sort((firstDayNumber, secondDayNumber) => secondDayNumber - firstDayNumber);
+    const uniqueDayNumbers = Array.from(new Set(dayNumbers)).filter(dayNumber => dayNumber <= todayDayNumber);
+
+    uniqueDayNumbers.sort((firstDayNumber, secondDayNumber) => secondDayNumber - firstDayNumber);
+
     const [latestDayNumber] = uniqueDayNumbers;
 
     if (isUndefined(latestDayNumber) || latestDayNumber < todayDayNumber - 1) {

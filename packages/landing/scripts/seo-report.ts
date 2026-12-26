@@ -321,17 +321,21 @@ const querySitemaps = async (accessToken: string): Promise<SitemapStatusInterfac
         });
 };
 
-const findStrikingDistanceQueries = (rows: SearchRowInterface[]): SearchRowInterface[] =>
-    rows
-        .filter(row => row.position >= 4 && row.position <= 20 && row.impressions >= 10)
-        .sort((first, second) => second.impressions - first.impressions)
-        .slice(0, TOP_ROW_LIMIT);
+const findStrikingDistanceQueries = (rows: SearchRowInterface[]): SearchRowInterface[] => {
+    const matches = rows.filter(row => row.position >= 4 && row.position <= 20 && row.impressions >= 10);
 
-const findLowCtrPages = (rows: SearchRowInterface[]): SearchRowInterface[] =>
-    rows
-        .filter(row => row.position <= 10 && row.ctr < LOW_CTR_THRESHOLD && row.impressions >= 50)
-        .sort((first, second) => second.impressions - first.impressions)
-        .slice(0, TOP_ROW_LIMIT);
+    matches.sort((first, second) => second.impressions - first.impressions);
+
+    return matches.slice(0, TOP_ROW_LIMIT);
+};
+
+const findLowCtrPages = (rows: SearchRowInterface[]): SearchRowInterface[] => {
+    const matches = rows.filter(row => row.position <= 10 && row.ctr < LOW_CTR_THRESHOLD && row.impressions >= 50);
+
+    matches.sort((first, second) => second.impressions - first.impressions);
+
+    return matches.slice(0, TOP_ROW_LIMIT);
+};
 
 const readPageGroups = (page: string): { readonly locale: string; readonly section: string } => {
     const segments = new URL(page).pathname.split('/').filter(isNotEmptyString);
@@ -355,14 +359,16 @@ const aggregatePages = (rows: SearchRowInterface[], dimension: 'locale' | 'secti
         });
     }
 
-    return [...groups]
-        .map(([key, totals]) => ({
-            ...totals,
-            key,
-            ctr: totals.impressions === 0 ? 0 : totals.clicks / totals.impressions,
-            position: totals.impressions === 0 ? 0 : totals.position / totals.impressions
-        }))
-        .sort((first, second) => second.impressions - first.impressions);
+    const aggregatedRows = [...groups].map(([key, totals]) => ({
+        ...totals,
+        key,
+        ctr: totals.impressions === 0 ? 0 : totals.clicks / totals.impressions,
+        position: totals.impressions === 0 ? 0 : totals.position / totals.impressions
+    }));
+
+    aggregatedRows.sort((first, second) => second.impressions - first.impressions);
+
+    return aggregatedRows;
 };
 
 const collectSearchConsole = async (
@@ -438,19 +444,21 @@ const sumBingTotals = (rows: BingRowInterface[]): BingReportInterface['current']
     return { clicks, impressions, ctr: impressions === 0 ? 0 : clicks / impressions };
 };
 
-const aggregateBingQueries = (rows: BingRowInterface[]): SearchRowInterface[] =>
-    [...Map.groupBy(rows, row => readRequiredString(row.source, 'Query', 'The Bing row'))]
-        .map(([key, queryRows]) => {
-            const totals = sumBingTotals(queryRows);
-            const weightedPosition = queryRows.reduce(
-                (total, row) => total + readRequiredNumber(row.source, 'AvgImpressionPosition') * row.impressions,
-                0
-            );
+const aggregateBingQueries = (rows: BingRowInterface[]): SearchRowInterface[] => {
+    const queries = [...Map.groupBy(rows, row => readRequiredString(row.source, 'Query', 'The Bing row'))].map(([key, queryRows]) => {
+        const totals = sumBingTotals(queryRows);
+        const weightedPosition = queryRows.reduce(
+            (total, row) => total + readRequiredNumber(row.source, 'AvgImpressionPosition') * row.impressions,
+            0
+        );
 
-            return { key, ...totals, position: totals.impressions === 0 ? 0 : weightedPosition / totals.impressions };
-        })
-        .sort((first, second) => second.clicks - first.clicks || second.impressions - first.impressions)
-        .slice(0, TOP_ROW_LIMIT);
+        return { key, ...totals, position: totals.impressions === 0 ? 0 : weightedPosition / totals.impressions };
+    });
+
+    queries.sort((first, second) => second.clicks - first.clicks || second.impressions - first.impressions);
+
+    return queries.slice(0, TOP_ROW_LIMIT);
+};
 
 const collectBing = async (
     apiKey: string,

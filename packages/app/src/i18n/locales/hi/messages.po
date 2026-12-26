@@ -195,7 +195,7 @@ msgstr "{value, plural, one {# मिनट} other {# मिनट}}"
 msgid "{value, plural, one {# second} other {# seconds}}"
 msgstr "{value, plural, one {# सेकंड} other {# सेकंड}}"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "{valueList} को बेस लाइनों में ही रहना है, इसलिए {eliminationList}।"
 
@@ -231,7 +231,7 @@ msgstr "सीधे अंक दिखाने पर केवल उसे 
 msgid "A little room between cells"
 msgstr "सेलों के बीच थोड़ी जगह"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "एक पिंसर सेल हमेशा {valueList} होती है और हर चिह्नित सेल दोनों पिंसर को देखती है, इसलिए {eliminationList}।"
 
@@ -802,7 +802,7 @@ msgstr "हाइलाइट किए गए हर समूह में स
 msgid "Each hint level you reveal"
 msgstr "खोला गया हर संकेत स्तर"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "हर चिह्नित सेल सभी हाइलाइट की गई सेल को देखती है, इसलिए {eliminationList}।"
 
@@ -815,7 +815,7 @@ msgstr "आसान"
 msgid "Edit"
 msgstr "संपादित करें"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "किसी भी स्थिति में {valueList} ऐसी सेल में आता है जिसे चिह्नित सेल देखती हैं, इसलिए {eliminationList}।"
 
@@ -855,7 +855,7 @@ msgstr "बराबरी की टक्कर"
 msgid "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 msgstr "बाकी हर खाली सेल में दो उम्मीदवार हैं, इसलिए घातक पैटर्न से बचने के लिए {value} चिह्नित सेल में जाना चाहिए।"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 msgstr "हर संभावना किसी विरोधाभास या एक ही नतीजे पर खत्म होती है, इसलिए {eliminationList}।"
 
@@ -1561,11 +1561,11 @@ msgstr "दुःस्वप्न, नरक और अनंत सुडो�
 msgid "OK"
 msgstr "ठीक है"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 msgstr "चेन का एक सिरा हमेशा सही होता है और हर चिह्नित कैंडिडेट दोनों सिरों से टकराता है, इसलिए {eliminationList}।"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 msgstr "एक समूह में {valueList} होना ही चाहिए, और हर चिह्नित सेल दोनों समूहों के हर {valueList} को देखती है, इसलिए {eliminationList}।"
 
@@ -2325,7 +2325,7 @@ msgstr "हाइलाइट किए गए सेल {value} के लि�
 msgid "The highlighted cells leave only {value} for the marked cell."
 msgstr "हाइलाइट किए गए सेल चिह्नित सेल के लिए केवल {value} छोड़ते हैं।"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 msgstr "हाइलाइट की गई सेल किसी अंक को दोहराए बिना अपने अंक पंक्ति या स्तंभ और ब्लॉक के बीच बाँटती हैं, इसलिए {eliminationList}।"
 
@@ -2349,7 +2349,7 @@ msgstr "इंस्टॉल लिंक नहीं खोला जा स�
 msgid "The marked cell sees every highlighted digit except {value}."
 msgstr "चिह्नित सेल {value} को छोड़कर हर हाइलाइट किया गया अंक देखता है।"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "चिह्नित सेल या तो दोनों रंग देखती हैं या ऐसा रंग रखती हैं जो खुद का विरोध करता है, इसलिए {eliminationList}।"
 
@@ -2444,7 +2444,7 @@ msgstr "नन्हा"
 msgid "Tips for high scores"
 msgstr "उच्च स्कोर के सुझाव"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "घातक पैटर्न से बचने के लिए, {eliminationList}।"
 

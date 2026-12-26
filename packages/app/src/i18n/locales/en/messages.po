@@ -197,7 +197,7 @@ msgstr "{value, plural, one {# minute} other {# minutes}}"
 msgid "{value, plural, one {# second} other {# seconds}}"
 msgstr "{value, plural, one {# second} other {# seconds}}"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "{valueList} must sit in the base lines, so {eliminationList}."
 
@@ -233,7 +233,7 @@ msgstr "A direct Reveal costs one level only when you apply it."
 msgid "A little room between cells"
 msgstr "A little room between cells"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 
@@ -804,7 +804,7 @@ msgstr "Each highlighted group has one more candidate than cells, and the two gr
 msgid "Each hint level you reveal"
 msgstr "Each hint level you reveal"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "Each marked cell sees all the highlighted cells, so {eliminationList}."
 
@@ -817,7 +817,7 @@ msgstr "Easy"
 msgid "Edit"
 msgstr "Edit"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 
@@ -857,7 +857,7 @@ msgstr "Evenly matched"
 msgid "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 msgstr "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 msgstr "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 
@@ -1563,11 +1563,11 @@ msgstr "Offer hints on Nightmare, Hell, and Infinity puzzles too"
 msgid "OK"
 msgstr "OK"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 msgstr "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 msgstr "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 
@@ -2327,7 +2327,7 @@ msgstr "The highlighted cells leave {value} only one place."
 msgid "The highlighted cells leave only {value} for the marked cell."
 msgstr "The highlighted cells leave only {value} for the marked cell."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 msgstr "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 
@@ -2351,7 +2351,7 @@ msgstr "The install link could not be opened. Check your browser settings and tr
 msgid "The marked cell sees every highlighted digit except {value}."
 msgstr "The marked cell sees every highlighted digit except {value}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 
@@ -2446,7 +2446,7 @@ msgstr "Tiny"
 msgid "Tips for high scores"
 msgstr "Tips for high scores"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "To avoid the deadly pattern, {eliminationList}."
 

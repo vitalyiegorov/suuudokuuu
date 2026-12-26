@@ -195,7 +195,7 @@ msgstr "{value, plural, one {# menit} other {# menit}}"
 msgid "{value, plural, one {# second} other {# seconds}}"
 msgstr "{value, plural, one {# detik} other {# detik}}"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "{valueList} harus berada di garis dasar, sehingga {eliminationList}."
 
@@ -231,7 +231,7 @@ msgstr "Pengungkapan langsung dikenai biaya satu tingkat hanya saat Anda menerap
 msgid "A little room between cells"
 msgstr "Sedikit ruang antar sel"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "Salah satu sel penjepit selalu {valueList} dan setiap sel yang ditandai melihat kedua penjepit, sehingga {eliminationList}."
 
@@ -802,7 +802,7 @@ msgstr "Setiap grup yang disorot punya satu kandidat lebih banyak daripada jumla
 msgid "Each hint level you reveal"
 msgstr "Setiap level petunjuk yang dibuka"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "Setiap sel yang ditandai melihat semua sel yang disorot, sehingga {eliminationList}."
 
@@ -815,7 +815,7 @@ msgstr "Mudah"
 msgid "Edit"
 msgstr "Edit"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "Bagaimanapun, {valueList} jatuh di sel yang terlihat oleh sel yang ditandai, sehingga {eliminationList}."
 
@@ -855,7 +855,7 @@ msgstr "Sama kuat"
 msgid "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 msgstr "Setiap sel kosong lainnya punya dua kandidat, sehingga {value} harus masuk ke sel yang ditandai untuk menghindari pola mematikan."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 msgstr "Setiap kemungkinan berakhir pada kontradiksi atau hasil yang sama, sehingga {eliminationList}."
 
@@ -1561,11 +1561,11 @@ msgstr "Tawarkan petunjuk juga di sudoku Mimpi buruk, Neraka, dan Tak Terhingga"
 msgid "OK"
 msgstr "OK"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 msgstr "Salah satu ujung rantai selalu benar dan setiap kandidat yang ditandai bertentangan dengan kedua ujung, sehingga {eliminationList}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 msgstr "Salah satu grup harus memuat {valueList}, dan setiap sel yang ditandai melihat setiap {valueList} di kedua grup, sehingga {eliminationList}."
 
@@ -2325,7 +2325,7 @@ msgstr "Sel yang disorot hanya menyisakan satu tempat untuk {value}."
 msgid "The highlighted cells leave only {value} for the marked cell."
 msgstr "Sel yang disorot hanya menyisakan {value} untuk sel yang ditandai."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 msgstr "Sel yang disorot berbagi angkanya antara baris atau kolom dan kotak tanpa mengulang satu pun, sehingga {eliminationList}."
 
@@ -2349,7 +2349,7 @@ msgstr "Tautan penginstalan tidak dapat dibuka. Periksa pengaturan browsermu dan
 msgid "The marked cell sees every highlighted digit except {value}."
 msgstr "Sel yang ditandai melihat semua angka yang disorot kecuali {value}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "Sel yang ditandai melihat kedua warna atau membawa warna yang bertentangan dengan dirinya sendiri, sehingga {eliminationList}."
 
@@ -2444,7 +2444,7 @@ msgstr "Mini"
 msgid "Tips for high scores"
 msgstr "Tips skor tinggi"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "Untuk menghindari pola mematikan, {eliminationList}."
 

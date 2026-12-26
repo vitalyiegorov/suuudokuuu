@@ -195,7 +195,7 @@ msgstr "{value, plural, other {# 分钟}}"
 msgid "{value, plural, one {# second} other {# seconds}}"
 msgstr "{value, plural, other {# 秒}}"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "{valueList} 必须位于基线中，因此 {eliminationList}。"
 
@@ -231,7 +231,7 @@ msgstr "直接揭示数字仅在应用时收取一个提示等级的费用。"
 msgid "A little room between cells"
 msgstr "单元格之间留出少量间距"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "某个钳形单元格必定是 {valueList}，而每个标记的单元格都能同时看到两个钳形单元格，因此 {eliminationList}。"
 
@@ -802,7 +802,7 @@ msgstr "每个突出显示的组的候选数都比单元格多一个，且两个
 msgid "Each hint level you reveal"
 msgstr "每揭示一个提示层级"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "每个标记的单元格都能看到所有突出显示的单元格，因此 {eliminationList}。"
 
@@ -815,7 +815,7 @@ msgstr "简单"
 msgid "Edit"
 msgstr "编辑"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "无论哪种情况，{valueList} 都会落在标记单元格能看到的单元格中，因此 {eliminationList}。"
 
@@ -855,7 +855,7 @@ msgstr "势均力敌"
 msgid "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 msgstr "其余每个空单元格都只有两个候选数，因此为避免致命模式，{value} 必须填入标记的单元格。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 msgstr "每种可能都会导致矛盾或相同的结果，因此 {eliminationList}。"
 
@@ -1561,11 +1561,11 @@ msgstr "在噩梦、地狱和无限难度的数独中也提供提示"
 msgid "OK"
 msgstr "确定"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 msgstr "链的一端必定为真，且每个标记的候选数与两端都冲突，因此 {eliminationList}。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 msgstr "其中一组必须包含 {valueList}，且每个标记的单元格都能看到两组中所有的 {valueList}，因此 {eliminationList}。"
 
@@ -2325,7 +2325,7 @@ msgstr "突出显示的单元格只给 {value} 留下一个位置。"
 msgid "The highlighted cells leave only {value} for the marked cell."
 msgstr "突出显示的单元格让标记单元格只剩下 {value} 可填。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 msgstr "突出显示的单元格在行或列与宫之间分配各自的数字且不重复，因此 {eliminationList}。"
 
@@ -2349,7 +2349,7 @@ msgstr "无法打开安装链接。请检查浏览器设置后重试。"
 msgid "The marked cell sees every highlighted digit except {value}."
 msgstr "标记的单元格已看到除 {value} 之外的所有突出显示的数字。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "标记的单元格要么同时看到两种颜色，要么带有自相矛盾的颜色，因此 {eliminationList}。"
 
@@ -2444,7 +2444,7 @@ msgstr "极小"
 msgid "Tips for high scores"
 msgstr "高分技巧"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "为避免致命模式，{eliminationList}。"
 

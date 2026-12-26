@@ -140,9 +140,9 @@ export class AlmostLockedSetScan {
             this.seerRanks[cellIndex] = 0;
         }
 
-        return links
-            .sort((left, right) => left.rank - right.rank || right.setPosition - left.setPosition)
-            .map(({ setPosition }) => setPosition);
+        links.sort((left, right) => left.rank - right.rank || right.setPosition - left.setPosition);
+
+        return links.map(({ setPosition }) => setPosition);
     }
 
     private getLinkRank(cellIndexes: readonly number[]): number {

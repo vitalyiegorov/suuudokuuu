@@ -195,7 +195,7 @@ msgstr "{value, plural, one {# منٹ} other {# منٹ}}"
 msgid "{value, plural, one {# second} other {# seconds}}"
 msgstr "{value, plural, one {# سیکنڈ} other {# سیکنڈ}}"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "{valueList} کو بنیادی لائنوں میں ہی ہونا ہے، اس لیے {eliminationList}۔"
 
@@ -231,7 +231,7 @@ msgstr "براہِ راست ہندسہ ظاہر کرنے پر صرف اسے لا
 msgid "A little room between cells"
 msgstr "خانوں کے درمیان تھوڑی جگہ"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "ایک پنسر خانہ ہمیشہ {valueList} ہوتا ہے اور ہر نشان زدہ خانہ دونوں پنسر کو دیکھتا ہے، اس لیے {eliminationList}۔"
 
@@ -802,7 +802,7 @@ msgstr "ہر نمایاں گروپ میں خانوں سے ایک امیدوار 
 msgid "Each hint level you reveal"
 msgstr "ہر کھولا گیا اشارے کا درجہ"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "ہر نشان زدہ خانہ تمام نمایاں خانوں کو دیکھتا ہے، اس لیے {eliminationList}۔"
 
@@ -815,7 +815,7 @@ msgstr "آسان"
 msgid "Edit"
 msgstr "ترمیم کریں"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "دونوں صورتوں میں {valueList} ایسے خانے میں آتا ہے جسے نشان زدہ خانے دیکھتے ہیں، اس لیے {eliminationList}۔"
 
@@ -855,7 +855,7 @@ msgstr "برابر کا مقابلہ"
 msgid "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 msgstr "باقی ہر خالی خانے میں دو امیدوار ہیں، اس لیے مہلک نمونے سے بچنے کے لیے {value} نشان زدہ خانے میں جانا چاہیے۔"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 msgstr "ہر امکان کسی تضاد یا ایک ہی نتیجے پر ختم ہوتا ہے، اس لیے {eliminationList}۔"
 
@@ -1561,11 +1561,11 @@ msgstr "ڈراؤنا خواب، جہنم اور لامحدود سوڈوکو می
 msgid "OK"
 msgstr "ٹھیک ہے"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 msgstr "زنجیر کا ایک سرا ہمیشہ درست ہوتا ہے اور ہر نشان زدہ امیدوار دونوں سروں سے ٹکراتا ہے، اس لیے {eliminationList}۔"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 msgstr "ایک گروپ میں {valueList} ہونا لازم ہے، اور ہر نشان زدہ خانہ دونوں گروپوں کے ہر {valueList} کو دیکھتا ہے، اس لیے {eliminationList}۔"
 
@@ -2325,7 +2325,7 @@ msgstr "نمایاں کردہ خانے {value} کے لیے صرف ایک جگہ 
 msgid "The highlighted cells leave only {value} for the marked cell."
 msgstr "نمایاں کردہ خانے نشان زدہ خانے کے لیے صرف {value} چھوڑتے ہیں۔"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 msgstr "نمایاں خانے کسی ہندسے کو دہرائے بغیر اپنے ہندسے قطار یا کالم اور بلاک کے درمیان بانٹتے ہیں، اس لیے {eliminationList}۔"
 
@@ -2349,7 +2349,7 @@ msgstr "انسٹالیشن کا لنک نہیں کھولا جا سکا۔ اپن�
 msgid "The marked cell sees every highlighted digit except {value}."
 msgstr "نشان زدہ خانہ {value} کے سوا تمام نمایاں ہندسے دیکھتا ہے۔"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "نشان زدہ خانے یا تو دونوں رنگ دیکھتے ہیں یا ایسا رنگ رکھتے ہیں جو خود اپنی تردید کرتا ہے، اس لیے {eliminationList}۔"
 
@@ -2444,7 +2444,7 @@ msgstr "ننھا"
 msgid "Tips for high scores"
 msgstr "ہائی اسکور کے مشورے"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "مہلک نمونے سے بچنے کے لیے، {eliminationList}۔"
 

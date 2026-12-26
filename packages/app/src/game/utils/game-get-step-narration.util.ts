@@ -5,6 +5,7 @@ import { ChainLinkEnum, ForcingOutcomeKindEnum, SolutionTechniqueEnum } from '@s
 
 import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
+import { eliminationStrikeNarrations } from '../constant/elimination-strike-narrations.constant';
 import { techniqueNarrationFamilyConstant } from '../constant/technique-narration-family.constant';
 import { ListConjunctionEnum } from '../enums/list-conjunction.enum';
 import { NarrationFamilyEnum } from '../enums/narration-family.enum';
@@ -137,8 +138,6 @@ const getPlacementRevealNarration = (step: StepScriptStepType, value: string): M
 
 type EliminationRevealNarrationType = (valueList: string, revealed: ChainCandidateInterface[]) => MessageDescriptor;
 
-type EliminationStrikeNarrationType = (valueList: string, eliminationList: string) => MessageDescriptor;
-
 const getLockedCandidatesNarration =
     (isPointing: boolean): EliminationRevealNarrationType =>
     (valueList, revealed) => {
@@ -159,14 +158,8 @@ const getLockedCandidatesNarration =
             : msg`In column ${columnNumber}, ${valueList} fits only in the highlighted cells, and they all lie in box ${boxNumber}.`;
     };
 
-const getSeesAllStrikeNarration: EliminationStrikeNarrationType = (_valueList, eliminationList) =>
-    msg`Each marked cell sees all the highlighted cells, so ${eliminationList}.`;
-
 const getLockedSetRevealNarration: EliminationRevealNarrationType = valueList =>
     msg`The highlighted cells hold exactly as many digits as there are cells, so ${valueList} can only go in these cells.`;
-
-const getDeadlyPatternStrikeNarration: EliminationStrikeNarrationType = (_valueList, eliminationList) =>
-    msg`To avoid the deadly pattern, ${eliminationList}.`;
 
 const eliminationRevealNarrations: Partial<Record<NarrationFamilyEnum, EliminationRevealNarrationType>> = {
     [NarrationFamilyEnum.POINTING]: getLockedCandidatesNarration(true),
@@ -194,28 +187,6 @@ const eliminationRevealNarrations: Partial<Record<NarrationFamilyEnum, Eliminati
         msg`Each highlighted group has one more candidate than cells, and the two groups share a digit that only one of them can hold.`
 };
 
-const eliminationStrikeNarrations: Partial<Record<NarrationFamilyEnum, EliminationStrikeNarrationType>> = {
-    [NarrationFamilyEnum.POINTING]: getSeesAllStrikeNarration,
-    [NarrationFamilyEnum.BOX_LINE]: getSeesAllStrikeNarration,
-    [NarrationFamilyEnum.FISH]: (valueList, eliminationList) => msg`${valueList} must sit in the base lines, so ${eliminationList}.`,
-    [NarrationFamilyEnum.WING]: (valueList, eliminationList) =>
-        msg`A pincer cell is always ${valueList} and each marked cell sees both pincers, so ${eliminationList}.`,
-    [NarrationFamilyEnum.CHAIN]: (_valueList, eliminationList) =>
-        msg`One end of the chain is always true and each marked candidate clashes with both ends, so ${eliminationList}.`,
-    [NarrationFamilyEnum.COLORING]: (_valueList, eliminationList) =>
-        msg`The marked cells either see both colors or carry a color that contradicts itself, so ${eliminationList}.`,
-    [NarrationFamilyEnum.UNIQUE_RECTANGLE]: getDeadlyPatternStrikeNarration,
-    [NarrationFamilyEnum.BUG]: getDeadlyPatternStrikeNarration,
-    [NarrationFamilyEnum.FORCING_CHAIN]: (_valueList, eliminationList) =>
-        msg`Every possibility ends in a contradiction or the same result, so ${eliminationList}.`,
-    [NarrationFamilyEnum.EMPTY_RECTANGLE]: (valueList, eliminationList) =>
-        msg`Either way, ${valueList} lands in a cell the marked cells see, so ${eliminationList}.`,
-    [NarrationFamilyEnum.ALMOST_LOCKED_SET]: (valueList, eliminationList) =>
-        msg`One of the groups must hold ${valueList}, and each marked cell sees every ${valueList} in both groups, so ${eliminationList}.`,
-    [NarrationFamilyEnum.SUE_DE_COQ]: (_valueList, eliminationList) =>
-        msg`The highlighted cells share their digits between the line and the box without repeating one, so ${eliminationList}.`
-};
-
 const getEliminationList = (eliminations: readonly StepScriptCandidateInterface[], i18n: I18n): string =>
     [...new Set(eliminations.map(({ cell }) => gameGetCellName(cell)))]
         .map(cell => {
@@ -239,8 +210,9 @@ const getPlaceNarration = (steps: readonly StepScriptStepType[], stepIndex: numb
     const cellName = gameGetCellName(placement.cell);
     const removedValues = steps
         .flatMap(scriptStep => (scriptStep.kind === StepScriptStepKindEnum.StrikeCandidates ? scriptStep.eliminations : []))
-        .flatMap(elimination => (gameGetCellName(elimination.cell) === cellName ? [elimination.value] : []))
-        .sort((left, right) => left - right);
+        .flatMap(elimination => (gameGetCellName(elimination.cell) === cellName ? [elimination.value] : []));
+
+    removedValues.sort((left, right) => left - right);
 
     if (revealStep.narration.technique !== SolutionTechniqueEnum.NakedSingle || !isNotEmptyArray(removedValues)) {
         return getPlacementRevealNarration(revealStep, valueList);
@@ -285,14 +257,14 @@ export const gameGetStepNarration = (
 
     if (step.kind === StepScriptStepKindEnum.StrikeCandidates) {
         const refutedBranch = findRefutedBranch(step.eliminations, scriptSteps);
-        const strikeNarration = eliminationStrikeNarrations[family] ?? getSeesAllStrikeNarration;
 
         if (isDefined(refutedBranch) && isCellContradiction(refutedBranch.outcome)) {
             return getRefutationNarration(refutedBranch.outcome, formatCandidate(refutedBranch.assumption), refutedBranch.assumption);
         }
 
         return (
-            gameGetSubsetNarration(scriptSteps, stepIndex, i18n) ?? strikeNarration(valueList, getEliminationList(step.eliminations, i18n))
+            gameGetSubsetNarration(scriptSteps, stepIndex, i18n) ??
+            eliminationStrikeNarrations[family](valueList, getEliminationList(step.eliminations, i18n))
         );
     }
 

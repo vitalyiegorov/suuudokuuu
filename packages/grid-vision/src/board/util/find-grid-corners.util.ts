@@ -56,14 +56,15 @@ export const findGridCorners = (gray: GrayImageInterface, isFusedSearch: boolean
     const bridgeRadius = Math.max(1, Math.round(longestSide * BRIDGE_RADIUS_RATIO));
     const inkMask = isFusedSearch ? keepThinInk(mask, bridgeRadius) : mask;
 
-    return [inkMask, dilateMask(inkMask, bridgeRadius)]
+    const candidates = [inkMask, dilateMask(inkMask, bridgeRadius)]
         .map(labelComponents)
         .flatMap(({ labels, components }) =>
             components
                 .filter(component => component.maxX - component.minX >= minimumSide && component.maxY - component.minY >= minimumSide)
                 .map(component => ({ labels, component, area: (component.maxX - component.minX) * (component.maxY - component.minY) }))
-        )
-        .sort((first, second) => second.area - first.area)
-        .slice(0, MAXIMUM_CANDIDATE_COUNT)
-        .map(({ labels, component }) => findCorners(inkMask, labels, component));
+        );
+
+    candidates.sort((first, second) => second.area - first.area);
+
+    return candidates.slice(0, MAXIMUM_CANDIDATE_COUNT).map(({ labels, component }) => findCorners(inkMask, labels, component));
 };

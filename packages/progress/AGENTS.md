@@ -4,6 +4,7 @@
 
 - `src/progress` is the root module: `ProgressLayer` merges the layer of every service. No other module in `src` may import it.
 - Each stored table has one module that owns its schema, repository and service: `settings`, `custom-theme`, `completed-game`, `difficulty-stats`, `player-stats`, `current-run` and `store-review`. Only a module's own service reads and writes its table. Other modules and the app call that service, and `src/index.ts` never exports a repository.
+- In `current-run`, `RunTimeline` works out how a move, an undo, a hint or a pause marker changes a run and touches no storage. `CurrentRunService` loads and saves the run, and owns its clock, phases and finish.
 - `src/backup` has no table. `BackupService` reads and merges the exported tables through their services. Each `merge` is atomic on its own, and an import runs all four in one transaction.
 - `src/scoring` is the pure score calculation, `src/database` the migrations and the column name transforms.
 - `src/@generic` holds only the reactivity keys, the difficulty schema and the transaction helper of the services.
