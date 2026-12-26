@@ -56,9 +56,9 @@ jobs:
                   filter: blob:none
                   sparse-checkout: |
                       /*
-                      !/packages/app/fastlane/screenshots/variants
-                      !/packages/app/fastlane/metadata/android
-                      !/packages/app/fastlane/creative-assets
+                      !**/fastlane/screenshots/variants
+                      !**/fastlane/metadata/android
+                      !**/fastlane/creative-assets
                   sparse-checkout-cone-mode: false
 
             - name: Setup Bun
@@ -82,8 +82,19 @@ jobs:
             - name: Install dependencies
               run: bun install --frozen-lockfile
 
+            - name: Find the app folders
+              # Releases up to v2.51.1 keep the app and the website in packages/.
+              run: |
+                  if [ -d apps/game-app ]; then
+                    echo "GAME_DIR=apps/game-app" >> "$GITHUB_ENV"
+                    echo "LANDING_DIR=apps/landing-app" >> "$GITHUB_ENV"
+                  else
+                    echo "GAME_DIR=packages/app" >> "$GITHUB_ENV"
+                    echo "LANDING_DIR=packages/landing" >> "$GITHUB_ENV"
+                  fi
+
             - name: Build expo web
-              run: bunx --no-install turbo run export:web --filter=@suuudokuuu/app
+              run: bunx --no-install turbo run export:web --filter="./$GAME_DIR"
 
             - name: Resolve the landing build date
               run: echo "LANDING_BUILD_DATE=$(date -u +%F)" >> "$GITHUB_ENV"
@@ -91,32 +102,32 @@ jobs:
             - name: Build landing export
               env:
                   INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
-              run: bunx --no-install turbo run build --filter=@suuudokuuu/landing
+              run: bunx --no-install turbo run build --filter="./$LANDING_DIR"
 
             - name: Check landing hreflang clusters
-              run: bun run --cwd packages/landing check:hreflang
+              run: bun run --cwd "$LANDING_DIR" check:hreflang
 
             - name: Pull Vercel project settings
-              working-directory: packages/app
+              working-directory: ${{ env.GAME_DIR }}
               env:
                   VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
               run: bunx --no-install vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
 
             - name: Build Vercel output
-              working-directory: packages/app
+              working-directory: ${{ env.GAME_DIR }}
               run: bun run build:vercel
 
             - name: Deploy to Vercel
-              working-directory: packages/app
+              working-directory: ${{ env.GAME_DIR }}
               env:
                   VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
               run: bunx --no-install vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
 
             - name: Check the live site
-              run: bun run --cwd packages/landing check:live
+              run: bun run --cwd "$LANDING_DIR" check:live
 
             - name: Submit changed pages to IndexNow
               env:
                   INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
                   INDEXNOW_MODE: ${{ github.event_name == 'schedule' && '--daily' || github.event_name == 'push' && '--recent' || '' }}
-              run: bun run --cwd packages/landing submit:indexnow ${INDEXNOW_MODE:+"$INDEXNOW_MODE"}
+              run: bun run --cwd "$LANDING_DIR" submit:indexnow ${INDEXNOW_MODE:+"$INDEXNOW_MODE"}

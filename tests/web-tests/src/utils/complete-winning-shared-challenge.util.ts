@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { ChallengeResultScreenSelectors } from '@suuudokuuu/app/src/selectors';
+import { ChallengeResultScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
 import { acceptSharedChallenge } from './accept-shared-challenge.util';
 import { openSharedChallenge } from './open-shared-challenge.util';

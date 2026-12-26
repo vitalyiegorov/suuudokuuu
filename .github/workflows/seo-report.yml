@@ -55,7 +55,7 @@ jobs:
                   GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
                   CRUX_API_KEY: ${{ secrets.CRUX_API_KEY }}
                   BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
-              run: bun run --cwd packages/landing seo:report
+              run: bun run --cwd apps/landing-app seo:report
 
             - name: Commit the snapshot
               run: |

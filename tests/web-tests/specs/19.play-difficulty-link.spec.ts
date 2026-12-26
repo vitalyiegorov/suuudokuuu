@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { HomeScreenSelectors } from '@suuudokuuu/app/src/selectors';
+import { HomeScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
 import { getVisibleByTestId } from '../src/utils/visible-locator.util';
 

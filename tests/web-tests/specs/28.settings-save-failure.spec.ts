@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { SettingsOptionSheetSelectors, SettingsScreenSelectors, SheetFrameSelectors } from '@suuudokuuu/app/src/selectors';
+import { SettingsOptionSheetSelectors, SettingsScreenSelectors, SheetFrameSelectors } from '@suuudokuuu/game-app/src/selectors';
 
 import { rewriteDatabaseMessages } from '../src/utils/rewrite-database-messages.util';
 

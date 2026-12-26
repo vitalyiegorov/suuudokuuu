@@ -9,7 +9,7 @@ import {
     HomeScreenSelectors,
     ReplayControlsSelectors,
     ReplayScrubberSelectors
-} from '@suuudokuuu/app/src/selectors';
+} from '@suuudokuuu/game-app/src/selectors';
 
 import { winningSharedChallengeEncodedConstant } from '../src/constants/shared-challenge-links.constant';
 import { acceptSharedChallenge } from '../src/utils/accept-shared-challenge.util';

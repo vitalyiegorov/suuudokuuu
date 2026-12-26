@@ -28,11 +28,11 @@
         ".claude/**",
         ".release-please-manifest.json",
         "**/CHANGELOG.md",
-        "packages/mcp/store/**/plugin.json",
-        "packages/{app,landing}/src/i18n/locales/**/messages.ts",
+        "apps/mcp-app/store/**/plugin.json",
+        "apps/{game-app,landing-app}/src/i18n/locales/**/messages.ts",
         "packages/grid-vision/src/glyph/constant/digit-classifier-weights.constant.ts",
         "packages/hell-corpus/src/corpus/constant/{hell,infinity}-corpus.constant.ts",
-        "packages/landing/next-env.d.ts",
+        "apps/landing-app/next-env.d.ts",
         "packages/lint/**"
     ]
 }

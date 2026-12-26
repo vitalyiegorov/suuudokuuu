@@ -16,9 +16,10 @@
             "release-type": "node",
             "exclude-paths": ["packages/lint", "packages/test-kit"],
             "extra-files": [
+                { "type": "json", "path": "apps/*/package.json", "glob": true, "jsonpath": "$.version" },
                 { "type": "json", "path": "packages/*/package.json", "glob": true, "jsonpath": "$.version" },
-                { "type": "json", "path": "packages/mcp/store/chatgpt/plugin.json", "jsonpath": "$.version" },
-                { "type": "json", "path": "packages/mcp/store/claude/plugin/.claude-plugin/plugin.json", "jsonpath": "$.version" }
+                { "type": "json", "path": "apps/mcp-app/store/chatgpt/plugin.json", "jsonpath": "$.version" },
+                { "type": "json", "path": "apps/mcp-app/store/claude/plugin/.claude-plugin/plugin.json", "jsonpath": "$.version" }
             ]
         }
     }

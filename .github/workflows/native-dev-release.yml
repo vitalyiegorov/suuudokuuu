@@ -20,7 +20,7 @@ jobs:
             control-runner-labels: '["self-hosted","linux-portable-2x4"]'
             install-command: bun install --frozen-lockfile
             package-manager: bun
-            app-dir: packages/app
+            app-dir: apps/game-app
             enable-ios: true
             enable-android: true
             ios-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'

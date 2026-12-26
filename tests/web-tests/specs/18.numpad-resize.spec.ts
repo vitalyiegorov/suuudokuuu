@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { UndoButtonSelectors } from '@suuudokuuu/app/src/selectors';
+import { UndoButtonSelectors } from '@suuudokuuu/game-app/src/selectors';
 
 import { launchHome } from '../src/utils/launch-home.util';
 import { startNewGame } from '../src/utils/start-new-game.util';

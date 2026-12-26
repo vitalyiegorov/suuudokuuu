@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ChallengeRaceBadgeSelectors, GameScreenSelectors, SharedScreenSelectors } from '@suuudokuuu/app/src/selectors';
+import { ChallengeRaceBadgeSelectors, GameScreenSelectors, SharedScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
 import { revealHintSharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant';
 import { launchHome } from '../src/utils/launch-home.util';

@@ -7,7 +7,7 @@ import {
     HomeScreenSelectors,
     SettingsOptionSheetSelectors,
     SettingsScreenSelectors
-} from '@suuudokuuu/app/src/selectors';
+} from '@suuudokuuu/game-app/src/selectors';
 
 import { winningSharedChallengeEncodedConstant } from '../src/constants/shared-challenge-links.constant';
 import { completeWinningSharedChallenge } from '../src/utils/complete-winning-shared-challenge.util';

@@ -3,7 +3,7 @@ import {
     COMFORT_SCALE_CSS_PROPERTY,
     COMFORT_SCALE_STEPS,
     COMFORT_SCALE_STORAGE_KEY
-} from '@suuudokuuu/landing/src/chrome/constants/comfort-scale.constant';
+} from '@suuudokuuu/landing-app/src/chrome/constants/comfort-scale.constant';
 
 import { isDefined } from '@rnw-community/shared';
 

@@ -1,5 +1,5 @@
 {
-    "ignore": ["packages/app/fingerprint.config.js", "packages/hell-corpus/scripts/shared/rate-puzzle-worker.mjs"],
+    "ignore": ["apps/game-app/fingerprint.config.js", "packages/hell-corpus/scripts/shared/rate-puzzle-worker.mjs"],
     "ignoreDependencies": [
         "@babel/core",
         "@expo-google-fonts/inter",
@@ -13,7 +13,7 @@
         "packages/ui": {
             "entry": ["src/**/*.web.{ts,tsx}!"]
         },
-        "packages/landing": {
+        "apps/landing-app": {
             "entry": [
                 "src/app/**/{page,layout,template,default,error,not-found,global-not-found,loading,route,sitemap,robots,manifest,metadata}.{ts,tsx}!",
                 "src/seo/components/**/*.tsx!",
@@ -23,7 +23,7 @@
             "project": ["src/**/*.{ts,tsx}", "scripts/**/*.ts"],
             "ignoreDependencies": ["@lingui/swc-plugin"]
         },
-        "packages/app": {
+        "apps/game-app": {
             "entry": [
                 "{index,cli,main}.{js,mjs,cjs,jsx,ts,tsx,mts,cts}!",
                 "vercel-functions/api/**/*.ts!",
@@ -38,7 +38,7 @@
             "project": ["**/*.ts"],
             "ignoreDependencies": ["@mobile-ci/e2e-simlock", "agent-device"]
         },
-        "packages/mcp": {
+        "apps/mcp-app": {
             "entry": ["src/widget/board.tsx!"],
             "project": ["src/**/*.{ts,tsx}", "scripts/**/*.ts", "!src/generated/**"]
         },

@@ -1,5 +1,5 @@
 import { type Page, expect, test } from '@playwright/test';
-import { HomeScreenSelectors } from '@suuudokuuu/app/src/selectors';
+import { HomeScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
 import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util';
 import { launchHome } from '../src/utils/launch-home.util';

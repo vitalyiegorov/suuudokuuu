@@ -4,7 +4,7 @@ import {
     HomeScreenIntentSpotlightSelectors,
     HomeScreenSelectors,
     RatingExplainerSelectors
-} from '@suuudokuuu/app/src/selectors';
+} from '@suuudokuuu/game-app/src/selectors';
 
 import { launchHome } from '../src/utils/launch-home.util';
 import { pushStackRoute } from '../src/utils/push-stack-route.util';

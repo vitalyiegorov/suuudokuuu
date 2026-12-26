@@ -7,7 +7,7 @@ import {
     GameScreenSelectors,
     LoserScreenSelectors,
     SharedScreenSelectors
-} from '@suuudokuuu/app/src/selectors';
+} from '@suuudokuuu/game-app/src/selectors';
 
 import {
     losingSharedChallengeEncodedConstant,

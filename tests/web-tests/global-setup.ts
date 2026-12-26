@@ -9,13 +9,13 @@ export default function globalSetup() {
 
     if (!existsSync(webAppDistEntryPoint)) {
         throw new Error(
-            `Missing ${webAppDistEntryPoint}. Run "bunx --no-install turbo run export:web --filter=@suuudokuuu/app" before running the web E2E suite.`
+            `Missing ${webAppDistEntryPoint}. Run "bunx --no-install turbo run export:web --filter=@suuudokuuu/game-app" before running the web E2E suite.`
         );
     }
 
     if (!existsSync(landingOutEntryPoint)) {
         throw new Error(
-            `Missing ${landingOutEntryPoint}. Run "bunx --no-install turbo run build --filter=@suuudokuuu/landing" before running the web E2E suite.`
+            `Missing ${landingOutEntryPoint}. Run "bunx --no-install turbo run build --filter=@suuudokuuu/landing-app" before running the web E2E suite.`
         );
     }
 }

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { GameScreenSelectors, HomeScreenSelectors, PauseScreenSelectors } from '@suuudokuuu/app/src/selectors';
+import { GameScreenSelectors, HomeScreenSelectors, PauseScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
 import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util';
 import { launchHome } from '../src/utils/launch-home.util';

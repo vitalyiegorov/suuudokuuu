@@ -4,7 +4,7 @@ The canonical reference for producing the committed App Store and Play Store
 screenshot sets. Read this before touching the e2e media capture
 (`e2e/media.config.ts`, `e2e/media/`, `e2e/support/suuudokuuu/media.ts`), the
 scene list in `tests/app-tests/scripts/screenshot-scenes.ts`, or
-`packages/app/fastlane/screenshots/`. The store-media skill
+`apps/game-app/fastlane/screenshots/`. The store-media skill
 (`.agents/skills/store-media/SKILL.md`) owns listing texts, captions, design
 decisions, and publishing; this document owns the capture mechanics.
 The committed store images are Git LFS objects: install git-lfs and run
@@ -37,9 +37,9 @@ SIMLOCK_URL=https://simlock.vitaliiyehorov.dev SIMLOCK_TOKEN=<token> E2E_APP_PAT
   npx e2e run --config media.config.ts --target android
 
 # 3. Hand the raws to compose and compose the store sets (staging dir, swap-on-success):
-cd .. && rsync -a e2e/.e2e/media/raw/ packages/app/fastlane/screenshots/raw/
-bash packages/app/fastlane/screenshots/design/compose-screenshots.sh de-DE all
-bash packages/app/fastlane/screenshots/design/compose-screenshots.sh de-DE duo   # from the iPhone raws
+cd .. && rsync -a e2e/.e2e/media/raw/ apps/game-app/fastlane/screenshots/raw/
+bash apps/game-app/fastlane/screenshots/design/compose-screenshots.sh de-DE all
+bash apps/game-app/fastlane/screenshots/design/compose-screenshots.sh de-DE duo   # from the iPhone raws
 ```
 
 `SCREENSHOT_SCENES` narrows the scenes (default: every scene in `SCENES`),
@@ -54,7 +54,7 @@ The cells are sharded over the four `media/capture-*.e2e.ts` files, so
 Raws land at `e2e/.e2e/media/raw/ios/{iphone,ipad}/<locale>/<appearance>/<NN-scene>.png`
 and `e2e/.e2e/media/raw/android/<locale>/<appearance>/<NN-scene>.png`, the same
 layout `compose-screenshots.sh` reads under the gitignored
-`packages/app/fastlane/screenshots/raw/`.
+`apps/game-app/fastlane/screenshots/raw/`.
 
 CI's `store-screenshots.yml` runs the same capture with mobile-ci's
 `SCREENSHOT_PLAN` (the cells and their output paths), and `store-media.yml`
@@ -123,8 +123,8 @@ possible, all verified on-device:
 - The database is directly writable while the app is terminated.
 
 **Do not migrate this to fastlane `snapshot`/`screengrab`.** They require a
-UI-test target inside the native project, but `packages/app/ios` and
-`packages/app/android` are gitignored under continuous native generation, so
+UI-test target inside the native project, but `apps/game-app/ios` and
+`apps/game-app/android` are gitignored under continuous native generation, so
 a target would be destroyed on every `expo prebuild` and need a config plugin
 to re-inject, plus Swift and Espresso scene code. The fastlane lanes in this
 repo only upload. `snapshot`'s one real trick, per-locale launch arguments, is

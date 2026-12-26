@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { DifficultyEnum, Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
-import { buildDifficultyPlayUrl } from '@suuudokuuu/landing/src/difficulty/utils/build-difficulty-play-url.util';
+import { buildDifficultyPlayUrl } from '@suuudokuuu/landing-app/src/difficulty/utils/build-difficulty-play-url.util';
 
 const sudokuCellCount = 81;
 const gridSize = 9;

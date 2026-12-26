@@ -14,7 +14,7 @@ import {
     MainTabSelectors,
     SettingsOptionSheetSelectors,
     WinnerScreenSelectors
-} from '@suuudokuuu/app/src/selectors';
+} from '@suuudokuuu/game-app/src/selectors';
 import { forgeDailyPuzzle, getDailyDayNumber } from '@suuudokuuu/puzzle-forge';
 
 import { isDefined } from '@rnw-community/shared';

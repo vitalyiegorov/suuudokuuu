@@ -17,7 +17,7 @@ on:
                 type: boolean
                 default: true
             ios_version:
-                description: 'iOS marketing version to submit (empty reads packages/app/package.json; set it when the last native build predates later OTA-only version bumps)'
+                description: 'iOS marketing version to submit (empty reads apps/game-app/package.json; set it when the last native build predates later OTA-only version bumps)'
                 type: string
                 default: ''
             android_rollout:
@@ -42,7 +42,7 @@ jobs:
             control-runner-labels: '["self-hosted","linux-portable-2x4"]'
             platforms: ${{ inputs.platforms }}
             dry-run: ${{ inputs.dry_run }}
-            version-file: packages/app/package.json
+            version-file: apps/game-app/package.json
             ios-app-id: '6449440933'
             ios-version: ${{ inputs.ios_version }}
             ios-release-type: AFTER_APPROVAL

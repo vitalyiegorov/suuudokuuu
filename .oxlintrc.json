@@ -67,25 +67,6 @@
         },
         "architecture": {
             "workspaceRoots": ["apps", "packages", "tests"],
-            "packageWorkspaces": [
-                "packages/encoder",
-                "packages/field-core",
-                "packages/field-dom",
-                "packages/generator",
-                "packages/grid-vision",
-                "packages/hell-corpus",
-                "packages/mcp",
-                "packages/progress",
-                "packages/puzzle-forge",
-                "packages/rating",
-                "packages/solver-bitmask",
-                "packages/solver-core",
-                "packages/solver-dlx",
-                "packages/techniques",
-                "packages/test-kit",
-                "packages/theme",
-                "packages/ui"
-            ],
             "rootModules": {
                 "packages/encoder": "game-state",
                 "packages/field-core": "field-engine",
@@ -95,12 +76,12 @@
                 "packages/techniques": "technique-manager"
             },
             "packageDirections": {
-                "@suuudokuuu/app": [
+                "@suuudokuuu/game-app": [
                     "@suuudokuuu/encoder",
                     "@suuudokuuu/field-core",
                     "@suuudokuuu/generator",
                     "@suuudokuuu/grid-vision",
-                    "@suuudokuuu/mcp",
+                    "@suuudokuuu/mcp-app",
                     "@suuudokuuu/progress",
                     "@suuudokuuu/puzzle-forge",
                     "@suuudokuuu/rating",
@@ -133,7 +114,7 @@
                     "@suuudokuuu/solver-dlx",
                     "@suuudokuuu/techniques"
                 ],
-                "@suuudokuuu/landing": [
+                "@suuudokuuu/landing-app": [
                     "@suuudokuuu/encoder",
                     "@suuudokuuu/field-core",
                     "@suuudokuuu/field-dom",
@@ -146,7 +127,7 @@
                     "@suuudokuuu/solver-dlx",
                     "@suuudokuuu/techniques"
                 ],
-                "@suuudokuuu/mcp": [
+                "@suuudokuuu/mcp-app": [
                     "@suuudokuuu/encoder",
                     "@suuudokuuu/field-core",
                     "@suuudokuuu/field-dom",
@@ -181,29 +162,29 @@
                 "@suuudokuuu/theme": [],
                 "@suuudokuuu/ui": ["@suuudokuuu/theme"],
                 "@suuudokuuu/web-tests": [
-                    "@suuudokuuu/app",
+                    "@suuudokuuu/game-app",
                     "@suuudokuuu/generator",
-                    "@suuudokuuu/landing",
-                    "@suuudokuuu/mcp",
+                    "@suuudokuuu/landing-app",
+                    "@suuudokuuu/mcp-app",
                     "@suuudokuuu/puzzle-forge"
                 ]
             },
-            "frameworkDirs": ["packages/landing/src/app"],
+            "frameworkDirs": ["apps/landing-app/src/app"],
             "entryDirs": [
-                "packages/app/metro",
-                "packages/app/scripts",
-                "packages/app/src/app",
-                "packages/app/vercel-functions",
+                "apps/game-app/metro",
+                "apps/game-app/scripts",
+                "apps/game-app/src/app",
+                "apps/game-app/vercel-functions",
                 "packages/grid-vision/scripts",
                 "packages/hell-corpus/scripts",
-                "packages/landing/scripts",
-                "packages/mcp/scripts",
+                "apps/landing-app/scripts",
+                "apps/mcp-app/scripts",
                 "packages/techniques/scripts",
                 "tests/app-tests/scripts",
                 "packages/test-kit/scripts",
                 "tests/web-tests/specs"
             ],
-            "entryFiles": ["packages/app/index.ts", "packages/solver-core/src/conformance/index.ts", "tests/web-tests/global-setup.ts"],
+            "entryFiles": ["apps/game-app/index.ts", "packages/solver-core/src/conformance/index.ts", "tests/web-tests/global-setup.ts"],
             "kinds": [
                 "class",
                 "component",
@@ -955,7 +936,7 @@
             }
         },
         {
-            "files": ["packages/app/**/*.{ts,tsx}"],
+            "files": ["apps/game-app/**/*.{ts,tsx}"],
             "rules": {
                 "lingui/no-unlocalized-strings": [
                     "error",
@@ -1005,7 +986,7 @@
             }
         },
         {
-            "files": ["packages/app/**/*.{ts,tsx}", "packages/landing/src/**/*.{ts,tsx}"],
+            "files": ["apps/game-app/**/*.{ts,tsx}", "apps/landing-app/src/**/*.{ts,tsx}"],
             "rules": {
                 "lingui/consistent-plural-format": "error",
                 "lingui/t-call-in-function": "error",
@@ -1020,14 +1001,14 @@
         },
         {
             "files": [
-                "packages/landing/src/home/**/*.{ts,tsx}",
-                "packages/landing/src/story/components/{home-story,story-headline,story-hint,story-levels,story-scene}/*.tsx",
-                "packages/landing/src/chrome/components/**/*.{ts,tsx}",
-                "packages/landing/src/difficulty/components/difficulty-{playable,live}-board/*.tsx",
-                "packages/landing/src/difficulty/components/*-page/*.tsx",
-                "packages/landing/src/how-to-play/components/**/*.tsx",
-                "packages/landing/src/printable/components/**/*.tsx",
-                "packages/landing/src/techniques/utils/build-field-labels.util.ts"
+                "apps/landing-app/src/home/**/*.{ts,tsx}",
+                "apps/landing-app/src/story/components/{home-story,story-headline,story-hint,story-levels,story-scene}/*.tsx",
+                "apps/landing-app/src/chrome/components/**/*.{ts,tsx}",
+                "apps/landing-app/src/difficulty/components/difficulty-{playable,live}-board/*.tsx",
+                "apps/landing-app/src/difficulty/components/*-page/*.tsx",
+                "apps/landing-app/src/how-to-play/components/**/*.tsx",
+                "apps/landing-app/src/printable/components/**/*.tsx",
+                "apps/landing-app/src/techniques/utils/build-field-labels.util.ts"
             ],
             "rules": {
                 "lingui/no-unlocalized-strings": [
@@ -1121,7 +1102,7 @@
             }
         },
         {
-            "files": ["packages/app/**/*.tsx", "packages/ui/**/*.tsx"],
+            "files": ["apps/game-app/**/*.tsx", "packages/ui/**/*.tsx"],
             "rules": {
                 "react-native/no-inline-styles": "error",
                 "react-native/no-raw-text": [
@@ -1135,7 +1116,7 @@
             }
         },
         {
-            "files": ["packages/field-dom/**/*.tsx", "packages/landing/**/*.tsx"],
+            "files": ["packages/field-dom/**/*.tsx", "apps/landing-app/**/*.tsx"],
             "plugins": ["jsx-a11y", "react"],
             "rules": {
                 "react/button-has-type": "error",
@@ -1145,7 +1126,7 @@
             }
         },
         {
-            "files": ["packages/landing/**/*.{ts,tsx}"],
+            "files": ["apps/landing-app/**/*.{ts,tsx}"],
             "plugins": ["nextjs", "unicorn"],
             "rules": {
                 "nextjs/no-img-element": "off",
@@ -1159,7 +1140,7 @@
             }
         },
         {
-            "files": ["packages/app/{vercel-functions,scripts}/**/*.{ts,tsx}"],
+            "files": ["apps/game-app/{vercel-functions,scripts}/**/*.{ts,tsx}"],
             "rules": {
                 "lingui/no-unlocalized-strings": "off"
             }
@@ -1297,7 +1278,7 @@
             "files": [
                 "e2e/**/*.ts",
                 "tests/app-tests/scripts/**/*.{ts,mts,cts,js,mjs,cjs}",
-                "packages/*/scripts/**/*.{ts,mts,cts,js,mjs,cjs}"
+                "{apps,packages}/*/scripts/**/*.{ts,mts,cts,js,mjs,cjs}"
             ],
             "env": {
                 "node": true
@@ -1363,13 +1344,13 @@
             }
         },
         {
-            "files": ["e2e/**/*.ts", "tests/app-tests/scripts/**/*.{ts,mts,cts}", "packages/app/scripts/**/*.{ts,mts,cts}"],
+            "files": ["e2e/**/*.ts", "tests/app-tests/scripts/**/*.{ts,mts,cts}", "apps/game-app/scripts/**/*.{ts,mts,cts}"],
             "rules": {
                 "n/no-extraneous-import": "off"
             }
         },
         {
-            "files": ["packages/landing/src/app/**/page.tsx", "packages/landing/src/**/components/*-page/*-page.tsx"],
+            "files": ["apps/landing-app/src/app/**/page.tsx", "apps/landing-app/src/**/components/*-page/*-page.tsx"],
             "rules": {
                 "max-lines-per-function": "off"
             }
@@ -1391,10 +1372,10 @@
         {
             "files": [
                 "**/*.config.ts",
-                "packages/app/src/app/**",
-                "packages/app/vercel-functions/api/**",
-                "packages/landing/src/app/**",
-                "packages/mcp/src/index.ts",
+                "apps/game-app/src/app/**",
+                "apps/game-app/vercel-functions/api/**",
+                "apps/landing-app/src/app/**",
+                "apps/mcp-app/src/index.ts",
                 "tests/web-tests/global-setup.ts"
             ],
             "plugins": ["import"],
@@ -1404,12 +1385,12 @@
         },
         {
             "files": [
-                "packages/app/src/**/*-screen.tsx",
-                "packages/app/src/**/*.screen.tsx",
-                "packages/landing/src/app/**/page.tsx",
-                "packages/landing/src/**/*-page.tsx",
-                "packages/landing/src/seo/registries/**",
-                "packages/landing/src/techniques/constants/technique-page-path.constant.ts",
+                "apps/game-app/src/**/*-screen.tsx",
+                "apps/game-app/src/**/*.screen.tsx",
+                "apps/landing-app/src/app/**/page.tsx",
+                "apps/landing-app/src/**/*-page.tsx",
+                "apps/landing-app/src/seo/registries/**",
+                "apps/landing-app/src/techniques/constants/technique-page-path.constant.ts",
                 "packages/progress/test/database/migration.test.ts"
             ],
             "plugins": ["import"],
@@ -1462,7 +1443,7 @@
             }
         },
         {
-            "files": ["packages/app/src/settings/constant/font-size-multipliers.constant.ts"],
+            "files": ["apps/game-app/src/settings/constant/font-size-multipliers.constant.ts"],
             "rules": {
                 "id-length": "off"
             }
@@ -1523,7 +1504,7 @@
             }
         },
         {
-            "files": ["packages/app/src/app/history/[[]difficulty[]]/[[]completedAt[]].tsx"],
+            "files": ["apps/game-app/src/app/history/[[]difficulty[]]/[[]completedAt[]].tsx"],
             "plugins": ["unicorn"],
             "rules": {
                 "unicorn/filename-case": "off"
@@ -1536,7 +1517,7 @@
             }
         },
         {
-            "files": ["packages/app/**", "packages/landing/**", "packages/mcp/**", "tests/web-tests/src/**"],
+            "files": ["apps/game-app/**", "apps/landing-app/**", "apps/mcp-app/**", "tests/web-tests/src/**"],
             "rules": {
                 "architecture/export-matches-file-name": "off",
                 "architecture/file-layout": "off",
@@ -1546,7 +1527,7 @@
             }
         },
         {
-            "files": ["packages/app/src/@generic/**", "tests/web-tests/**"],
+            "files": ["apps/game-app/src/@generic/**", "tests/web-tests/**"],
             "rules": {
                 "architecture/module-boundaries": "off"
             }

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { easySudokuPageMetadata } from '@suuudokuuu/landing/src/app/(en)/sudoku/easy/metadata';
-import { SITE_ORIGIN } from '@suuudokuuu/landing/src/seo/constants/site.constant';
+import { easySudokuPageMetadata } from '@suuudokuuu/landing-app/src/app/(en)/sudoku/easy/metadata';
+import { SITE_ORIGIN } from '@suuudokuuu/landing-app/src/seo/constants/site.constant';
 
 import { fetchPageHtml } from '../../src/utils/fetch-page-html.util';
 
