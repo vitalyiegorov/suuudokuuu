@@ -1,6 +1,7 @@
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 import { View } from 'react-native';
 
+import { BoardLines } from '../../../../game/components/board-lines/board-lines';
 import { FieldStyles as fieldStyles } from '../../../../game/components/field/field.styles';
 import { ImportCellToneEnum } from '../enums/import-cell-tone.enum';
 import { ImportBoardCell } from '../import-board-cell/import-board-cell';
@@ -63,6 +64,7 @@ export const ImportBoard = ({ geometry, puzzleString, review, conflictCellIndexe
                         })}
                     </View>
                 ))}
+                <BoardLines cellMargin={cellMargin} cellSize={cellSize} />
             </View>
         </View>
     );

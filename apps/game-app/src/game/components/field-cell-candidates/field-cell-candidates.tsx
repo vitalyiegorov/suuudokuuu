@@ -26,7 +26,7 @@ export const FieldCellCandidates = ({ cellSize, state }: Props) => {
     const fontSize = useCandidateFontSize(cellSize);
     const { showActiveCandidates } = useSettings();
 
-    const candidateSize = (cellSize - 2) / candidatesPerRow;
+    const candidateSize = cellSize / candidatesPerRow;
     const textStyle: TextStyle = {
         color: isActive ? theme.colors.board.selectedText : theme.colors.candidate.text,
         fontFamily: 'Inter_500Medium',
