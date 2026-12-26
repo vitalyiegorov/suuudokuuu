@@ -1058,6 +1058,7 @@
                 "react/jsx-filename-extension": [
                     "error",
                     {
+                        "allow": "as-needed",
                         "extensions": [".tsx"]
                     }
                 ],
@@ -1473,6 +1474,13 @@
             "plugins": ["unicorn"],
             "rules": {
                 "unicorn/prefer-at": "off"
+            }
+        },
+        {
+            "files": ["apps/game-app/**/*.tsx", "packages/ui/**/*.tsx"],
+            "plugins": ["react"],
+            "rules": {
+                "react/jsx-filename-extension": ["error", { "allow": "always", "extensions": [".tsx"] }]
             }
         },
         {

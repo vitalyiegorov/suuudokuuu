@@ -88,11 +88,11 @@ The home page opens with 729 glass tiles that tell one story while the reader sc
 
 ### 1. One static route file per SEO page
 
-Every SEO page lives at its own `src/app/(en)/<route>/page.tsx`. Never collapse content pages into a dynamic `src/app/[slug]/page.tsx`. The `[locale]` segment only selects the language of a route that also exists in English, see Localization below. The daily sudoku archive is the other exception, because its URL set is a function of the build date: `daily-sudoku/[date]` and `daily-sudoku/archive/[month]` enumerate `DAILY_ARCHIVE_DATES` and `DAILY_ARCHIVE_MONTHS` through `generateStaticParams` with `dynamicParams = false`, render one shared body, and build their sidecars with a function in `src/daily/util`. See The daily sudoku below. Adding a page means adding a route folder; deleting a page means deleting that folder. `sitemap.ts` and future listing pages are the only legitimate enumeration endpoints.
+Every SEO page lives at its own `src/app/(en)/<route>/page.ts`. Never collapse content pages into a dynamic `src/app/[slug]/page.tsx`. The `[locale]` segment only selects the language of a route that also exists in English, see Localization below. The daily sudoku archive is the other exception, because its URL set is a function of the build date: `daily-sudoku/[date]` and `daily-sudoku/archive/[month]` enumerate `DAILY_ARCHIVE_DATES` and `DAILY_ARCHIVE_MONTHS` through `generateStaticParams` with `dynamicParams = false`, render one shared body, and build their sidecars with a function in `src/daily/util`. See The daily sudoku below. Adding a page means adding a route folder; deleting a page means deleting that folder. `sitemap.ts` and future listing pages are the only legitimate enumeration endpoints.
 
 ### 2. Copy stays in the screen file
 
-Per-page visible copy — section headings, prose, bullets, FAQ questions and answers, CTA text, legal text — is written inline as JSX in the page's screen, `src/<module>/screen/<page>.screen.tsx`. The route `page.tsx` only exports the metadata and the screen, or a one-line component when the screen needs a value from the route, such as the locale or the date. A reader must be able to grep a visible sentence and land on the one file that holds it. A localized page writes its copy with `<Trans>`, and both the English and the `[locale]` route render its screen.
+Per-page visible copy — section headings, prose, bullets, FAQ questions and answers, CTA text, legal text — is written inline as JSX in the page's screen, `src/<module>/screen/<page>.screen.tsx`. The route `page.ts` only exports the metadata and the screen, or in a `page.tsx` a one-line component when the screen needs a value from the route, such as the locale or the date. A reader must be able to grep a visible sentence and land on the one file that holds it. A localized page writes its copy with `<Trans>`, and both the English and the `[locale]` route render its screen.
 
 The `<h1>` is the one exception: it lives in the sidecar as `headline` and is rendered by `PageHeader`. On articles it is also the `Article` schema headline. The home route renders a plain `<h1>` using `resolvePageHeadline(homePageMetadata)` so the hero has no updated-date line. Other routes use `PageHeader`.
 
@@ -192,7 +192,7 @@ English is served from the site root. Every other locale is served under `/<loca
 
 ## Adding a page
 
-1. Create the sidecar `src/<module>/metadata/<page>.metadata.ts`, the screen `src/<module>/screen/<page>.screen.tsx` and the route `src/app/(en)/<route>/page.tsx`.
+1. Create the sidecar `src/<module>/metadata/<page>.metadata.ts`, the screen `src/<module>/screen/<page>.screen.tsx` and the route `src/app/(en)/<route>/page.ts`.
 2. Export `metadata` from the route with `buildPageMetadata(<page>Metadata)`, and the screen as its default export.
 3. Register the sidecar in `src/indexing/constant/page-metadata-registry.constant.ts`.
 4. Write the body copy inline in the screen.

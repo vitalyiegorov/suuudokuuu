@@ -15,10 +15,10 @@ A content page is always the same five parts. Nothing else is a page.
 ```text
 src/<module>/metadata/<page>.metadata.ts   the sidecar: path, titles, dates, changeFrequency, priority
 src/<module>/screen/<page>.screen.tsx      the page: JSON-LD, breadcrumbs, all body copy
-src/app/(en)/<route>/page.tsx              the route: metadata export and the screen as default export
+src/app/(en)/<route>/page.ts               the route: metadata export and the screen as default export
 ```
 
-1. **Route file** — `src/app/(en)/<route>/page.tsx`, one per URL, exporting `metadata` and the screen as its default export. When the screen needs a value from the route, such as the locale or the date, the default export is a one-line component that passes it.
+1. **Route file** — `src/app/(en)/<route>/page.ts`, one per URL, exporting `metadata` and the screen as its default export. When the screen needs a value from the route, such as the locale or the date, the default export is a one-line component that passes it, in a `page.tsx`.
 2. **Metadata sidecar** — `src/<module>/metadata/<page>.metadata.ts`, one exported `PageMetadataInterface` object.
 3. **Registry entry** — the sidecar is imported into `src/indexing/constant/page-metadata-registry.constant.ts` so `sitemap.ts` sees it.
 4. **Page header** — `PageHeader metadata= breadcrumbs=`, which emits the visible trail and the `BreadcrumbList` JSON-LD from that list, plus the `<h1>` and the visible updated date from the sidecar. Article routes render `ArticleSchema` explicitly; home and collection hubs omit it.
@@ -32,7 +32,7 @@ src/app/(en)/<route>/page.tsx              the route: metadata export and the sc
 
 ### 2.1 One static route file per SEO page
 
-Every page lives at its own `src/app/(en)/<route>/page.tsx`; a localized page adds `src/app/[locale]/<route>/page.tsx`. Never collapse content pages into a dynamic `src/app/[slug]/page.tsx`, and never generate a family of pages from a slug-keyed content map. A page is its route folder, its screen and its sidecar; add or delete the three together. The dated daily sudoku archive is the one content family on a `generateStaticParams` route, because its URLs are a function of the build date rather than authored pages; every dated page renders the same body and no copy is keyed by date.
+Every page lives at its own `src/app/(en)/<route>/page.ts`; a localized page adds `src/app/[locale]/<route>/page.tsx`. Never collapse content pages into a dynamic `src/app/[slug]/page.tsx`, and never generate a family of pages from a slug-keyed content map. A page is its route folder, its screen and its sidecar; add or delete the three together. The dated daily sudoku archive is the one content family on a `generateStaticParams` route, because its URLs are a function of the build date rather than authored pages; every dated page renders the same body and no copy is keyed by date.
 
 The reason is not aesthetic. A dynamic route makes the content invisible to `grep`, hides which URLs actually exist behind a `generateStaticParams` array, and pushes per-page copy into a registry — which then has to grow a shape wide enough for every page in the family, and every page pays for every other page’s fields.
 
@@ -187,7 +187,7 @@ These are the root `AGENTS.md` rules, restated where they bite hardest on conten
 
 - Props are declared inline as `interface Props` in the component file. Never `type Props`. A shared `*PropsInterface` is only for a shape several components genuinely share.
 - Every file is `src/<module>/<kind>/<name>.<kind>.ts(x)` with one export named after the file, as the "Layout" section of the root `AGENTS.md` says.
-- No explanatory code comments. Name things so the comment is unnecessary. The only comments in this package are lint disables with a stated reason.
+- No explanatory code comments. Name things so the comment is unnecessary.
 - Typographic apostrophes (`’`) in prose. `react/no-unescaped-entities` rejects a raw `'` in JSX text.
 - Keep page files under 300 lines and JSX nesting at six levels or shallower. A page past either limit is usually one that should have split a section into a primitive, or one that is carrying copy that belongs in a sibling page.
 - Extract ternaries and boolean chains to named variables before the JSX, and use spread syntax for optional props: `...(isPositiveNumber(value) && { value })`.
@@ -282,7 +282,7 @@ Treat a rejected submission as a configuration question, not a retry loop: reche
 ## 5. Adding a new content page
 
 1. Create `src/<module>/metadata/<page>.metadata.ts` with a `PageMetadataInterface` object: `path`, a short `title`, the `<h1>` text as `headline`, a keyword-first `metaTitle`, a `metaDescription` that reads as a sentence, `publishedAt`, `updatedAt`, `changeFrequency`, `priority`.
-2. Create the screen `src/<module>/screen/<page>.screen.tsx`, and the route `src/app/(en)/<route>/page.tsx` that exports `const metadata: Metadata = buildPageMetadata(<page>Metadata);` and the screen as its default export.
+2. Create the screen `src/<module>/screen/<page>.screen.tsx`, and the route `src/app/(en)/<route>/page.ts` that exports `const metadata: Metadata = buildPageMetadata(<page>Metadata);` and the screen as its default export.
 3. Register the sidecar in `src/indexing/constant/page-metadata-registry.constant.ts`, placed in the reading order of the site, not alphabetically.
 4. Open with `PageHeader metadata= breadcrumbs=` — it renders the trail, the `<h1>` and the visible updated date — then a definition-first opening paragraph that answers the query in the first sentence. The home route alone renders a plain `<h1>` through `resolvePageHeadline`.
 5. Write the body copy inline in the screen. Reach for the concern → primitive table before writing any new component.

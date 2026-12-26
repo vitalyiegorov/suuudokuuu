@@ -32,7 +32,7 @@ A rule of a plugin only takes effect in an override that lists that plugin, so t
 | Rule                              | Standard           | Here                       | Hits at the standard | Why                                                                        |
 | --------------------------------- | ------------------ | -------------------------- | -------------------- | -------------------------------------------------------------------------- |
 | `typescript/no-empty-object-type` | No empty interface | Allowed with one `extends` | 7                    | Props are named `Props` in the component file, and Unistyles needs its two |
-| `react/jsx-filename-extension`    | Only with JSX      | `.tsx` also without JSX    | 23                   | The files are renamed when the app and the website move (#917)             |
+| `react/jsx-filename-extension`    | Only with JSX      | `.tsx` also without JSX    | 15                   | The app and the UI package only; renamed when the app moves (#936)         |
 
 ## Off in one place
 
