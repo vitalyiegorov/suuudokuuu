@@ -195,7 +195,7 @@ msgstr "{value, plural, zero {# دقيقة} one {# دقيقة} two {# دقيقت
 msgid "{value, plural, one {# second} other {# seconds}}"
 msgstr "{value, plural, zero {# ثانية} one {# ثانية} two {# ثانيتين} few {# ثوانٍ} many {# ثانية} other {# ثانية}}"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "يجب أن يقع {valueList} في خطوط الأساس، لذا {eliminationList}."
 
@@ -231,7 +231,7 @@ msgstr "تكلف عملية الكشف المباشر مستوى واحدًا ف
 msgid "A little room between cells"
 msgstr "مسافة قليلة بين الخلايا"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "إحدى خليتي الكماشة هي دائماً {valueList} وكل خلية مميَّزة ترى الخليتين معاً، لذا {eliminationList}."
 
@@ -802,7 +802,7 @@ msgstr "لكل مجموعة محددة احتمال واحد زائد عن عد�
 msgid "Each hint level you reveal"
 msgstr "كل مستوى تلميح تكشفه"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "كل خلية مميَّزة ترى جميع الخلايا المحددة، لذا {eliminationList}."
 
@@ -815,7 +815,7 @@ msgstr "سهل"
 msgid "Edit"
 msgstr "تعديل"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "في الحالتين يقع {valueList} في خلية ترى الخلايا المميَّزة، لذا {eliminationList}."
 
@@ -855,7 +855,7 @@ msgstr "تعادل متقارب"
 msgid "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 msgstr "لكل خلية فارغة أخرى مرشحان فقط، لذا يجب وضع {value} في الخلية المميَّزة لتجنب نمط قاتل."
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 msgstr "كل احتمال ينتهي بتناقض أو بالنتيجة نفسها، لذا {eliminationList}."
 
@@ -1561,11 +1561,11 @@ msgstr "تقديم التلميحات أيضًا في ألغاز كابوس وج
 msgid "OK"
 msgstr "حسنًا"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 msgstr "أحد طرفي السلسلة صحيح دائماً وكل مرشح مميَّز يتعارض مع الطرفين، لذا {eliminationList}."
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 msgstr "يجب أن تحمل إحدى المجموعتين {valueList}، وكل خلية مميَّزة ترى كل {valueList} في المجموعتين، لذا {eliminationList}."
 
@@ -2325,7 +2325,7 @@ msgstr "الخلايا المحددة لا تترك لـ {value} إلا مكان
 msgid "The highlighted cells leave only {value} for the marked cell."
 msgstr "الخلايا المحددة تترك {value} فقط للخلية المميَّزة."
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 msgstr "تتقاسم الخلايا المحددة أرقامها بين الخط والمربع دون تكرار أي رقم، لذا {eliminationList}."
 
@@ -2349,7 +2349,7 @@ msgstr "تعذّر فتح رابط التثبيت. تحقق من إعدادات 
 msgid "The marked cell sees every highlighted digit except {value}."
 msgstr "الخلية المميَّزة ترى كل الأرقام المحددة ما عدا {value}."
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "الخلايا المميَّزة إما ترى اللونين أو تحمل لوناً يناقض نفسه، لذا {eliminationList}."
 
@@ -2444,7 +2444,7 @@ msgstr "صغير جدًا"
 msgid "Tips for high scores"
 msgstr "نصائح لنتائج أعلى"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "لتجنب النمط القاتل، {eliminationList}."
 

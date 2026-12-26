@@ -195,7 +195,7 @@ msgstr "{value, plural, one {# মিনিট} other {# মিনিট}}"
 msgid "{value, plural, one {# second} other {# seconds}}"
 msgstr "{value, plural, one {# সেকেন্ড} other {# সেকেন্ড}}"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "{valueList} অবশ্যই বেস লাইনে থাকবে, তাই {eliminationList}।"
 
@@ -231,7 +231,7 @@ msgstr "সরাসরি প্রকাশ করলে তা প্রয�
 msgid "A little room between cells"
 msgstr "ঘরগুলোর মধ্যে সামান্য ফাঁকা জায়গা"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "একটি পিনসার ঘর সবসময় {valueList} এবং প্রতিটি চিহ্নিত ঘর দুই পিনসারকেই দেখতে পায়, তাই {eliminationList}।"
 
@@ -802,7 +802,7 @@ msgstr "হাইলাইট করা প্রতিটি গোষ্ঠী
 msgid "Each hint level you reveal"
 msgstr "প্রতিটি প্রকাশ করা ইঙ্গিত স্তর"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "প্রতিটি চিহ্নিত ঘর হাইলাইট করা সব ঘর দেখতে পায়, তাই {eliminationList}।"
 
@@ -815,7 +815,7 @@ msgstr "সহজ"
 msgid "Edit"
 msgstr "সম্পাদনা"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "যেভাবেই হোক, {valueList} এমন একটি ঘরে বসে যা চিহ্নিত ঘরগুলো দেখে, তাই {eliminationList}।"
 
@@ -855,7 +855,7 @@ msgstr "সমানে সমান"
 msgid "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 msgstr "বাকি প্রতিটি ফাঁকা ঘরে দুটি করে প্রার্থী আছে, তাই মারাত্মক প্যাটার্ন এড়াতে {value} চিহ্নিত ঘরে বসবে।"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 msgstr "প্রতিটি সম্ভাবনা একটি বৈপরীত্যে বা একই ফলাফলে শেষ হয়, তাই {eliminationList}।"
 
@@ -1561,11 +1561,11 @@ msgstr "দুঃস্বপ্ন, নরক ও অসীম সুডোক�
 msgid "OK"
 msgstr "ঠিক আছে"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 msgstr "চেইনের এক প্রান্ত সবসময় সত্য এবং প্রতিটি চিহ্নিত সম্ভাব্য অঙ্ক দুই প্রান্তের সাথেই সংঘাত করে, তাই {eliminationList}।"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 msgstr "গোষ্ঠী দুটির একটিতে অবশ্যই {valueList} থাকবে, এবং প্রতিটি চিহ্নিত ঘর দুই গোষ্ঠীর প্রতিটি {valueList} দেখে, তাই {eliminationList}।"
 
@@ -2325,7 +2325,7 @@ msgstr "হাইলাইট করা ঘরগুলি {value}-এর জন
 msgid "The highlighted cells leave only {value} for the marked cell."
 msgstr "হাইলাইট করা ঘরগুলি চিহ্নিত ঘরের জন্য শুধু {value} রাখে।"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 msgstr "হাইলাইট করা ঘরগুলো কোনো সংখ্যা পুনরাবৃত্তি না করে সারি বা কলাম এবং ব্লকের মধ্যে তাদের সংখ্যা ভাগ করে নেয়, তাই {eliminationList}।"
 
@@ -2349,7 +2349,7 @@ msgstr "ইনস্টল লিংকটি খোলা যায়নি।
 msgid "The marked cell sees every highlighted digit except {value}."
 msgstr "চিহ্নিত ঘরটি {value} ছাড়া বাকি সব হাইলাইট করা সংখ্যা দেখে।"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "চিহ্নিত ঘরগুলো হয় দুই রংই দেখে, নয়তো এমন একটি রং বহন করে যা নিজের সাথেই বিরোধী, তাই {eliminationList}।"
 
@@ -2444,7 +2444,7 @@ msgstr "ক্ষুদ্র"
 msgid "Tips for high scores"
 msgstr "উচ্চ স্কোরের টিপস"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "মারাত্মক প্যাটার্ন এড়াতে, {eliminationList}।"
 

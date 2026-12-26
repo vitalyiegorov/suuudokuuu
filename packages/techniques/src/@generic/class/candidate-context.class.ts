@@ -93,7 +93,7 @@ export class CandidateContext {
         const field = this.field.map(row => [...row]);
 
         for (const { cell, value } of placements) {
-            const row = field.at(cell.y);
+            const row = field.find((_row, rowIndex) => rowIndex === cell.y);
 
             if (isDefined(row)) {
                 row[cell.x] = { ...cell, value };

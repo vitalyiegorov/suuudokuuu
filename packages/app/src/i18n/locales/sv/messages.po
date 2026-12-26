@@ -195,7 +195,7 @@ msgstr "{value, plural, one {# minut} other {# minuter}}"
 msgid "{value, plural, one {# second} other {# seconds}}"
 msgstr "{value, plural, one {# sekund} other {# sekunder}}"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "{valueList} måste ligga i baslinjerna, så {eliminationList}."
 
@@ -231,7 +231,7 @@ msgstr "Ett direkt avslöjande kostar en nivå först när du använder det."
 msgid "A little room between cells"
 msgstr "Lite utrymme mellan rutorna"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "En tångcell är alltid {valueList} och varje markerad cell ser båda tängerna, så {eliminationList}."
 
@@ -802,7 +802,7 @@ msgstr "Varje framhävd grupp har en kandidat mer än antalet celler, och de tv�
 msgid "Each hint level you reveal"
 msgstr "Varje avslöjad ledtrådsnivå"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "Varje markerad cell ser alla framhävda celler, så {eliminationList}."
 
@@ -815,7 +815,7 @@ msgstr "Lätt"
 msgid "Edit"
 msgstr "Redigera"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "Hur det än går hamnar {valueList} i en cell som de markerade cellerna ser, så {eliminationList}."
 
@@ -855,7 +855,7 @@ msgstr "Jämn match"
 msgid "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 msgstr "Varje annan tom cell har två kandidater, så {value} måste in i den markerade cellen för att undvika ett dödligt mönster."
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 msgstr "Varje möjlighet slutar i en motsägelse eller samma resultat, så {eliminationList}."
 
@@ -1561,11 +1561,11 @@ msgstr "Erbjud ledtrådar även i sudokun på Mardröm, Helvete och Oändlighet"
 msgid "OK"
 msgstr "OK"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 msgstr "Ena änden av kedjan är alltid sann och varje markerad kandidat krockar med båda ändarna, så {eliminationList}."
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 msgstr "En av grupperna måste innehålla {valueList}, och varje markerad cell ser alla {valueList} i båda grupperna, så {eliminationList}."
 
@@ -2325,7 +2325,7 @@ msgstr "De markerade cellerna lämnar bara en plats åt {value}."
 msgid "The highlighted cells leave only {value} for the marked cell."
 msgstr "De markerade cellerna lämnar bara {value} för den markerade cellen."
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 msgstr "De framhävda cellerna delar sina siffror mellan raden eller kolumnen och blocket utan att upprepa någon, så {eliminationList}."
 
@@ -2349,7 +2349,7 @@ msgstr "Installationslänken kunde inte öppnas. Kontrollera webbläsarens inst�
 msgid "The marked cell sees every highlighted digit except {value}."
 msgstr "Den markerade cellen ser alla markerade siffror utom {value}."
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "De markerade cellerna ser antingen båda färgerna eller bär en färg som motsäger sig själv, så {eliminationList}."
 
@@ -2444,7 +2444,7 @@ msgstr "Pytteliten"
 msgid "Tips for high scores"
 msgstr "Tips för höga poäng"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "För att undvika det dödliga mönstret gäller {eliminationList}."
 

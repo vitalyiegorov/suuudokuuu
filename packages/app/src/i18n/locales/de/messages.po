@@ -197,7 +197,7 @@ msgstr "{value, plural, one {# Minute} other {# Minuten}}"
 msgid "{value, plural, one {# second} other {# seconds}}"
 msgstr "{value, plural, one {# Sekunde} other {# Sekunden}}"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "{valueList} muss in den Basislinien stehen, daher gilt: {eliminationList}."
 
@@ -233,7 +233,7 @@ msgstr "Ein direktes Aufdecken kostet erst beim Anwenden eine Stufe."
 msgid "A little room between cells"
 msgstr "Etwas Abstand zwischen den Zellen"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "Eine Zangenzelle ist immer {valueList}, und jede markierte Zelle sieht beide Zangen, daher gilt: {eliminationList}."
 
@@ -804,7 +804,7 @@ msgstr "Jede hervorgehobene Gruppe hat einen Kandidaten mehr als Zellen, und die
 msgid "Each hint level you reveal"
 msgstr "Jede aufgedeckte Hinweisstufe"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "Jede markierte Zelle sieht alle hervorgehobenen Zellen, daher gilt: {eliminationList}."
 
@@ -817,7 +817,7 @@ msgstr "Einfach"
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "So oder so landet {valueList} in einer Zelle, die die markierten Zellen sehen, daher gilt: {eliminationList}."
 
@@ -857,7 +857,7 @@ msgstr "Ausgeglichenes Duell"
 msgid "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 msgstr "Jede andere leere Zelle hat zwei Kandidaten, daher muss {value} in die markierte Zelle, um ein tödliches Muster zu vermeiden."
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 msgstr "Jede Möglichkeit endet in einem Widerspruch oder demselben Ergebnis, daher gilt: {eliminationList}."
 
@@ -1563,11 +1563,11 @@ msgstr "Hinweise auch in Rätseln der Stufen Albtraum, Hölle und Unendlich anbi
 msgid "OK"
 msgstr "OK"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 msgstr "Ein Ende der Kette ist immer wahr, und jeder markierte Kandidat widerspricht beiden Enden, daher gilt: {eliminationList}."
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 msgstr "Eine der Gruppen muss {valueList} enthalten, und jede markierte Zelle sieht jedes {valueList} in beiden Gruppen, daher gilt: {eliminationList}."
 
@@ -2327,7 +2327,7 @@ msgstr "Die markierten Zellen lassen {value} nur einen Platz."
 msgid "The highlighted cells leave only {value} for the marked cell."
 msgstr "Die markierten Zellen lassen für die markierte Zelle nur {value} übrig."
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 msgstr "Die hervorgehobenen Zellen teilen ihre Ziffern zwischen Zeile oder Spalte und Block auf, ohne eine zu wiederholen, daher gilt: {eliminationList}."
 
@@ -2351,7 +2351,7 @@ msgstr "Der Installationslink konnte nicht geöffnet werden. Überprüfe deine B
 msgid "The marked cell sees every highlighted digit except {value}."
 msgstr "Die markierte Zelle sieht alle markierten Ziffern außer {value}."
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "Die markierten Zellen sehen entweder beide Farben oder tragen eine Farbe, die sich selbst widerspricht, daher gilt: {eliminationList}."
 
@@ -2446,7 +2446,7 @@ msgstr "Winzig"
 msgid "Tips for high scores"
 msgstr "Tipps für hohe Punktzahlen"
 
-#: src/game/constant/elimination-strike-narrations.constant.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "Um das tödliche Muster zu vermeiden, gilt: {eliminationList}."
 
