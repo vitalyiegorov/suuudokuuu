@@ -3,6 +3,8 @@
 import { getCellKey } from '@suuudokuuu/field-core';
 import { useId } from 'react';
 
+import { isDefined } from '@rnw-community/shared';
+
 import { getWitnessPoint } from '../util/get-witness-point.util';
 
 import { FieldWitnessCandidate } from './field-witness-candidate.component';
@@ -36,8 +38,14 @@ export const FieldChainWitness = ({ chain, filledCells }: Props) => {
                 </mask>
             </defs>
             <g mask={`url(#${maskId})`}>
-                {chain.slice(1).map((candidate, index) => {
-                    const previous = getWitnessPoint(chain[index].cell, chain[index].value);
+                {chain.map((candidate, index) => {
+                    const previousCandidate = chain[index - 1];
+
+                    if (!isDefined(previousCandidate)) {
+                        return null;
+                    }
+
+                    const previous = getWitnessPoint(previousCandidate.cell, previousCandidate.value);
                     const current = getWitnessPoint(candidate.cell, candidate.value);
 
                     return (

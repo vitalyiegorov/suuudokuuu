@@ -1,4 +1,4 @@
-import { getCellKey } from '@suuudokuuu/generator';
+import { getCellKey, getFieldCell } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 import { isDefined } from '@rnw-community/shared';
@@ -23,7 +23,7 @@ export const findRevealStepScript = (
     const [mostConstrainedCell] = blankCells
         .filter(cell => getCandidateCount(cell) === fewestCandidates)
         .sort((firstCell, secondCell) => getBlankPeerCount(secondCell) - getBlankPeerCount(firstCell));
-    const revealCell = sudoku.isBlankCell(targetCell) ? sudoku.Field[targetCell.y][targetCell.x] : mostConstrainedCell;
+    const revealCell = sudoku.isBlankCell(targetCell) ? getFieldCell(sudoku.Field, targetCell) : mostConstrainedCell;
 
     return isDefined(revealCell)
         ? techniqueResultToStepScript({

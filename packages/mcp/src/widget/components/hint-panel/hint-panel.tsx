@@ -72,7 +72,11 @@ const scrollToEvidence = (column: HTMLElement, panel: HTMLElement, targetRow: nu
             left.scroll - right.scroll
     );
 
-    column.scrollTop = windows[0].scroll;
+    const [bestWindow] = windows;
+
+    if (isDefined(bestWindow)) {
+        column.scrollTop = bestWindow.scroll;
+    }
 };
 
 interface Props {

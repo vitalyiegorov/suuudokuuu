@@ -39,6 +39,7 @@ const describeLineElimination = (
         (!isPointing && technique !== SolutionTechniqueEnum.BoxLineReduction) ||
         !isDefined(firstCell) ||
         values.length !== 1 ||
+        !isDefined(value) ||
         eliminations.some(elimination => elimination.value !== value)
     ) {
         return null;
@@ -106,7 +107,7 @@ const buildEliminationPage = (
     const destination = getHintRegion(strike.narration.cells);
     const destinationName = isDefined(destination) ? ` in ${unitName(destination)}` : '';
     const removed =
-        strike.eliminations.length === 1
+        strike.eliminations.length === 1 && isDefined(firstElimination)
             ? `${firstElimination.value} in ${cellName(firstElimination.cell)}`
             : `the crossed digits${destinationName}`;
     const precedingStep = script.steps.at(revealIndex - 1);
@@ -146,12 +147,22 @@ const buildEliminationPage = (
     return { evidence, effect };
 };
 
+const takeFirst = <T>(items: readonly T[]): T => {
+    const [first] = items;
+
+    if (!isDefined(first)) {
+        throw new RangeError('A hint step needs at least one item');
+    }
+
+    return first;
+};
+
 const describeBranchOutcome = (outcome: ForcingOutcomeType): string => {
     switch (outcome.kind) {
         case ForcingOutcomeKindEnum.COMMON_PLACEMENT:
             return `forces ${outcome.value} in ${cellName(outcome.cell)}`;
         case ForcingOutcomeKindEnum.COMMON_ELIMINATIONS: {
-            const [elimination] = outcome.eliminations;
+            const elimination = takeFirst(outcome.eliminations);
 
             return `rules out ${elimination.value} in ${cellName(elimination.cell)}`;
         }
@@ -160,7 +171,7 @@ const describeBranchOutcome = (outcome: ForcingOutcomeType): string => {
         case ForcingOutcomeKindEnum.NO_POSITION: {
             const region = getHintRegion(outcome.unitCells);
 
-            return `leaves no place for ${outcome.value} in ${isDefined(region) ? unitName(region) : `row ${outcome.unitCells[0].y + 1}`}`;
+            return `leaves no place for ${outcome.value} in ${isDefined(region) ? unitName(region) : `row ${takeFirst(outcome.unitCells).y + 1}`}`;
         }
         case ForcingOutcomeKindEnum.ASSIGNMENT_CONFLICT:
         default:
@@ -173,7 +184,7 @@ const buildWitnessPage = (
     stepState: StepScriptStateInterface
 ): HintPageInterface => {
     if (step.kind === StepScriptStepKindEnum.SHOW_CHAIN) {
-        const [first] = step.chain;
+        const first = takeFirst(step.chain);
         const last = step.chain.at(-1) ?? first;
         const commonUnit = getHintRegion([first.cell, last.cell]);
         const text = isDefined(commonUnit)

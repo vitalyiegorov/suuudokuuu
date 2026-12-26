@@ -14,11 +14,11 @@ const InactiveBarAlpha = 0.25;
 
 interface Props {
     readonly color: string;
-    readonly difficulty: DifficultyEnum;
+    readonly difficulty: DifficultyEnum | undefined;
 }
 
 export const DailyDifficultyBars = ({ color, difficulty }: Props) => {
-    const level = DAILY_DIFFICULTY_LADDER.indexOf(difficulty) + 1;
+    const level = DAILY_DIFFICULTY_LADDER.findIndex(tier => tier === difficulty) + 1;
     const inactiveColor = applyColorAlpha(color, InactiveBarAlpha);
     const barStyles = BarHeights.map((height, index) => [styles.bar, { backgroundColor: index < level ? color : inactiveColor, height }]);
 

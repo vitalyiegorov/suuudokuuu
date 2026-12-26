@@ -1,4 +1,4 @@
-import { Sudoku, cloneField } from '@suuudokuuu/generator';
+import { Sudoku, cloneField, getFieldCell } from '@suuudokuuu/generator';
 
 import { isDefined } from '@rnw-community/shared';
 
@@ -84,7 +84,7 @@ export class FieldGrid {
             .join('');
         this.sudoku = Sudoku.fromPuzzleAndSolution(sudokuString, solution);
         if (isDefined(this.selectedCell)) {
-            this.selectedCell = this.sudoku.Field[this.selectedCell.y][this.selectedCell.x];
+            this.selectedCell = getFieldCell(this.sudoku.Field, this.selectedCell);
         }
     }
 }

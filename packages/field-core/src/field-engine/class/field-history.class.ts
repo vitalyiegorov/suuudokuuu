@@ -30,7 +30,7 @@ export class FieldHistory {
 
         this.index -= 1;
 
-        return this.states[this.index];
+        return this.states[this.index] ?? null;
     }
 
     redo(): FieldHistoryStateInterface | null {
@@ -40,6 +40,6 @@ export class FieldHistory {
 
         this.index += 1;
 
-        return this.states[this.index];
+        return this.states[this.index] ?? null;
     }
 }

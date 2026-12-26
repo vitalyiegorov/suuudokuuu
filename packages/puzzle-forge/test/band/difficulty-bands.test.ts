@@ -44,7 +44,7 @@ describe('DIFFICULTY_BANDS', () => {
         const blankCells = Object.values(DifficultyEnum).map(difficulty => DIFFICULTY_BANDS[difficulty].blankCells);
 
         for (const [index, count] of blankCells.slice(1).entries()) {
-            expect(count).toBeGreaterThan(blankCells[index]);
+            expect(count).toBeGreaterThan(blankCells[index] ?? Infinity);
         }
     });
 });

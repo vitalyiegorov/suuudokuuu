@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'bun:test';
 
-import { DifficultyEnum, Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { defaultSudokuConfig, DifficultyEnum, getFieldCell, Sudoku } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum, TechniqueManager, createTechniqueStrategies } from '@suuudokuuu/techniques';
 
 import { FieldEngine } from '../../src/field-engine/class/field-engine.class';
@@ -33,7 +33,7 @@ const boardString = board.join('');
 const createEngine = (options: Partial<FieldEngineOptionsInterface> = {}): FieldEngine =>
     new FieldEngine({ sudokuString: boardString, difficulty: DifficultyEnum.Newbie, ...options });
 
-const getCell = (engine: FieldEngine, x: number, y: number): CellInterface => engine.Sudoku.Field[y][x];
+const getCell = (engine: FieldEngine, x: number, y: number): CellInterface => getFieldCell(engine.Sudoku.Field, { x, y });
 
 const requireStepScript = (script: StepScriptInterface | null): StepScriptInterface => {
     if (script === null) {
@@ -66,7 +66,7 @@ describe('FieldEngine', () => {
             const result = engine.placeValue(getCell(engine, 0, 0), 5);
 
             expect(result?.isCorrect).toBe(true);
-            expect(engine.getSnapshot().field[0][0].value).toBe(5);
+            expect(getFieldCell(engine.getSnapshot().field, { x: 0, y: 0 }).value).toBe(5);
             expect(engine.getSnapshot().sudokuString.startsWith('53')).toBe(true);
         });
 
@@ -119,7 +119,7 @@ describe('FieldEngine', () => {
             const engine = createEngine();
 
             expect(engine.placeValue(getCell(engine, 1, 0), 9)).toBeNull();
-            expect(engine.getSnapshot().field[0][1].value).toBe(3);
+            expect(getFieldCell(engine.getSnapshot().field, { x: 1, y: 0 }).value).toBe(3);
         });
 
         it('ignores value input without a blank selected cell', () => {
@@ -358,9 +358,9 @@ describe('FieldEngine', () => {
 
             expect(engine.getSnapshot().canUndo).toBe(true);
             expect(engine.undo()).toBe(true);
-            expect(engine.getSnapshot().field[0][0].value).toBe(0);
+            expect(getFieldCell(engine.getSnapshot().field, { x: 0, y: 0 }).value).toBe(0);
             expect(engine.redo()).toBe(true);
-            expect(engine.getSnapshot().field[0][0].value).toBe(5);
+            expect(getFieldCell(engine.getSnapshot().field, { x: 0, y: 0 }).value).toBe(5);
         });
 
         it('undoes the candidate pruning that a placement caused', () => {
@@ -411,7 +411,7 @@ describe('FieldEngine', () => {
             engine.toggleCandidate(getCell(engine, 0, 0), 9);
 
             expect(engine.redo()).toBe(false);
-            expect(engine.getSnapshot().field[0][0].value).toBe(0);
+            expect(getFieldCell(engine.getSnapshot().field, { x: 0, y: 0 }).value).toBe(0);
         });
     });
 
@@ -587,7 +587,7 @@ describe('FieldEngine', () => {
             engine.startStepScript(requireStepScript(findStepScript(engine.Sudoku)));
             engine.applyStepScript();
 
-            expect(engine.getSnapshot().field[0][2].value).toBe(4);
+            expect(getFieldCell(engine.getSnapshot().field, { x: 2, y: 0 }).value).toBe(4);
             expect(engine.getSnapshot().stepScript).toBeNull();
         });
 

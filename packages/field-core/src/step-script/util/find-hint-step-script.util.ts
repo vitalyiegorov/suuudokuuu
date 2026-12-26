@@ -1,7 +1,7 @@
 import { getCellKey } from '@suuudokuuu/generator';
 import { createTechniqueStrategies, findPlacementChain } from '@suuudokuuu/techniques';
 
-import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
+import { isDefined } from '@rnw-community/shared';
 
 import { findRevealStepScript } from './find-reveal-step-script.util';
 import { techniqueResultToStepScript } from './technique-result-to-step-script.util';
@@ -27,13 +27,15 @@ export const findHintStepScript = (
         );
     const chain = findPlacementChain(sudoku, createTechniqueStrategies(), previousEliminations, true);
 
-    if (!isNotEmptyArray(chain)) {
+    const [firstResult] = chain;
+
+    if (!isDefined(firstResult)) {
         return findRevealStepScript(sudoku, eliminatedCandidates);
     }
 
-    if (chain[chain.length - 1].kind === 'elimination') {
+    if (chain.at(-1)?.kind === 'elimination') {
         return eliminationStreak < hintEliminationStreakLimit
-            ? techniqueResultToStepScript(chain[0])
+            ? techniqueResultToStepScript(firstResult)
             : findRevealStepScript(sudoku, eliminatedCandidates);
     }
 

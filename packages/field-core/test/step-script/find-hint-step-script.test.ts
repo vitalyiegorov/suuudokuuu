@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
 
-import { DifficultyEnum, getCellKey } from '@suuudokuuu/generator';
+import { DifficultyEnum, getCellKey, getFieldCell } from '@suuudokuuu/generator';
 import { getInfinityCorpusPuzzle } from '@suuudokuuu/hell-corpus';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+import { assert } from 'chai';
 
 import { isDefined } from '@rnw-community/shared';
 
@@ -157,7 +158,7 @@ describe('findHintStepScript', () => {
 
         const nextScript = requireScript(engine);
 
-        expect(engine.Sudoku.Field[2][1].value).toBe(4);
+        expect(getFieldCell(engine.Sudoku.Field, { x: 1, y: 2 }).value).toBe(4);
         expect(engine.getSnapshot().mistakes).toBe(0);
         expect(getBlankCount(engine)).toBe(35);
         expect(nextScript.placement?.cell).not.toEqual(script.placement?.cell);
@@ -168,7 +169,7 @@ describe('findHintStepScript', () => {
 
         const engine = createEngine(pointingPairBoard, true);
         const script = requireScript(engine);
-        const [[, , , , , , eliminatedCell]] = engine.Sudoku.Field;
+        const eliminatedCell = getFieldCell(engine.Sudoku.Field, { x: 6, y: 0 });
 
         expect(engine.getCellCandidates(eliminatedCell)).toContain(4);
 
@@ -183,7 +184,7 @@ describe('findHintStepScript', () => {
 
         const engine = createEngine(pointingPairBoard, true);
 
-        engine.removeCandidate(engine.Sudoku.Field[2][1], 4);
+        engine.removeCandidate(getFieldCell(engine.Sudoku.Field, { x: 1, y: 2 }), 4);
 
         const { placement } = requireScript(engine);
 
@@ -211,7 +212,7 @@ describe('findHintStepScript', () => {
 
         engine.undo();
 
-        expect(engine.Sudoku.Field[2][1].value).toBe(0);
+        expect(getFieldCell(engine.Sudoku.Field, { x: 1, y: 2 }).value).toBe(0);
         expect(engine.getSnapshot().candidates['0-6']).not.toContain(4);
 
         engine.undo();
@@ -239,6 +240,7 @@ describe('findHintStepScript', () => {
             const blankCells = engine.Sudoku.Field.flat().filter(cell => engine.Sudoku.isBlankCell(cell));
             const fewestCandidates = Math.min(...blankCells.map(cell => engine.Sudoku.getCellCandidates(cell).length));
             const [revealCell] = blankCells.filter(cell => engine.Sudoku.getCellCandidates(cell).length === fewestCandidates);
+            assert(isDefined(revealCell));
             const script = requireScript(engine);
 
             engine.startStepScript(script);
@@ -249,7 +251,7 @@ describe('findHintStepScript', () => {
                 [StepScriptStepKindEnum.PlaceValue, SolutionTechniqueEnum.Guess]
             ]);
             expect(script.placement?.cell).toEqual(revealCell);
-            expect(engine.Sudoku.Field[revealCell.y][revealCell.x].value).toBe(engine.Sudoku.getCorrectValue(revealCell));
+            expect(getFieldCell(engine.Sudoku.Field, revealCell).value).toBe(engine.Sudoku.getCorrectValue(revealCell));
             expect(engine.getSnapshot().mistakes).toBe(0);
         });
     });
@@ -329,7 +331,11 @@ describe('findHintStepScript', () => {
 
     it('reveals the open hint target cell', () => {
         const engine = createEngine(revealTargetBoard);
-        const revealScript = findRevealStepScript(engine.Sudoku, engine.getSnapshot().eliminatedCandidates, engine.Sudoku.Field[4][8]);
+        const revealScript = findRevealStepScript(
+            engine.Sudoku,
+            engine.getSnapshot().eliminatedCandidates,
+            getFieldCell(engine.Sudoku.Field, { x: 8, y: 4 })
+        );
 
         expect(revealScript?.placement).toMatchObject({ cell: { y: 4, x: 8 }, value: 8 });
         expect(findRevealStepScript(engine.Sudoku)?.placement?.cell).not.toMatchObject({ y: 4, x: 8 });
@@ -337,7 +343,7 @@ describe('findHintStepScript', () => {
 
     it('falls back to the fewest candidates left after the player eliminations', () => {
         const engine = createEngine(revealTargetBoard);
-        const [lastCell] = engine.Sudoku.Field[8].slice(-1);
+        const lastCell = getFieldCell(engine.Sudoku.Field, { x: 8, y: 8 });
         const correctValue = engine.Sudoku.getCorrectValue(lastCell);
         const eliminatedCandidates = {
             [getCellKey(lastCell)]: engine.Sudoku.getCellCandidates(lastCell).filter(value => value !== correctValue)
@@ -347,7 +353,9 @@ describe('findHintStepScript', () => {
             cell: { y: 8, x: 8 },
             value: correctValue
         });
-        expect(findRevealStepScript(engine.Sudoku, eliminatedCandidates, engine.Sudoku.Field[0][2])?.placement?.cell).toMatchObject({
+        expect(
+            findRevealStepScript(engine.Sudoku, eliminatedCandidates, getFieldCell(engine.Sudoku.Field, { x: 2, y: 0 }))?.placement?.cell
+        ).toMatchObject({
             y: 8,
             x: 8
         });
@@ -396,7 +404,7 @@ describe('findHintStepScript', () => {
             eliminatedCandidates: continuedEliminations[technique] ?? {}
         });
         const script = requireScript(engine);
-        const placement = script.placement ?? { cell: engine.Sudoku.Field[0][0], value: 0 };
+        const placement = script.placement ?? { cell: getFieldCell(engine.Sudoku.Field, { x: 0, y: 0 }), value: 0 };
         const solutionValue = engine.Sudoku.getCorrectValue(placement.cell);
         const blankCount = getBlankCount(engine);
 
@@ -406,7 +414,7 @@ describe('findHintStepScript', () => {
         expect(script.steps.map(step => step.narration.technique)).toContain(technique);
         expect(script.steps.filter(step => step.kind === StepScriptStepKindEnum.PlaceValue)).toHaveLength(1);
         expect(placement.value).toBe(solutionValue);
-        expect(engine.Sudoku.Field[placement.cell.y][placement.cell.x].value).toBe(solutionValue);
+        expect(getFieldCell(engine.Sudoku.Field, placement.cell).value).toBe(solutionValue);
         expect(getBlankCount(engine)).toBe(blankCount - 1);
     });
 });
@@ -423,7 +431,7 @@ describe('hint reveals and elimination streaks', () => {
             blankCells.filter(peer => peer.x === cell.x || peer.y === cell.y || peer.group === cell.group).length;
         const fewestCandidates = Math.min(...blankCells.map(cell => sudoku.getCellCandidates(cell).length));
         const tiedCells = blankCells.filter(cell => sudoku.getCellCandidates(cell).length === fewestCandidates);
-        const revealCell = findRevealStepScript(sudoku)?.placement?.cell ?? sudoku.Field[0][0];
+        const revealCell = findRevealStepScript(sudoku)?.placement?.cell ?? getFieldCell(sudoku.Field, { x: 0, y: 0 });
 
         expect(sudoku.getCellCandidates(revealCell)).toHaveLength(fewestCandidates);
         expect(getBlankPeerCount(revealCell)).toBe(Math.max(...tiedCells.map(getBlankPeerCount)));

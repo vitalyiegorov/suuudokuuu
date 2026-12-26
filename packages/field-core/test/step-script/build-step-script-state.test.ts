@@ -164,7 +164,7 @@ describe('buildStepScriptState', () => {
                     candidates: [{ cell: placementCell, value: 5 }],
                     narration: { technique: SolutionTechniqueEnum.HiddenSingle, cells: singleCells, values: [5] }
                 },
-                nakedPairScript.steps[2]
+                ...nakedPairScript.steps.slice(2, 3)
             ]
         };
         const stepState = buildStepScriptState(mergedScript, 3);

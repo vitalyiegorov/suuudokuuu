@@ -1,8 +1,16 @@
-import { DAILY_DIFFICULTY_LADDER } from '../constant/daily-difficulty-ladder.constant';
+import { isDefined } from '@rnw-community/shared';
 
+import { findDailyDifficulty } from './find-daily-difficulty.util';
 import { getDailyDayNumber } from './get-daily-day-number.util';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 
-export const getDailyDifficulty = (dateString: string): DifficultyEnum =>
-    DAILY_DIFFICULTY_LADDER[getDailyDayNumber(dateString) % DAILY_DIFFICULTY_LADDER.length];
+export const getDailyDifficulty = (dateString: string): DifficultyEnum => {
+    const difficulty = findDailyDifficulty(getDailyDayNumber(dateString));
+
+    if (!isDefined(difficulty)) {
+        throw new RangeError(`No daily puzzle exists for ${dateString}`);
+    }
+
+    return difficulty;
+};

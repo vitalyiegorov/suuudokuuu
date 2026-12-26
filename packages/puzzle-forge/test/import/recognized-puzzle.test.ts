@@ -169,7 +169,7 @@ describe('recognized puzzle import', () => {
 
             assert.deepStrictEqual(repairRecognizedPuzzle(read, uncertainConfidence), {
                 clueString: easyPuzzle,
-                entryString: Array.from(digits, (digit, index) => (read.handwritten[index] ? digit : '.')).join(''),
+                entryString: Array.from(digits, (digit, index) => (read.handwritten[index] === true ? digit : '.')).join(''),
                 uncertainCellIndexes: []
             });
         })
@@ -187,7 +187,7 @@ describe('recognized puzzle import', () => {
             };
 
             assert.strictEqual(
-                assessImportedPuzzle(Array.from(digits, (digit, index) => (read.handwritten[index] ? '.' : digit)).join('')).kind,
+                assessImportedPuzzle(Array.from(digits, (digit, index) => (read.handwritten[index] === true ? '.' : digit)).join('')).kind,
                 ImportedPuzzleAssessmentKindEnum.MULTIPLE_SOLUTIONS
             );
             assert.deepStrictEqual(repairRecognizedPuzzle(read, uncertainConfidence), {

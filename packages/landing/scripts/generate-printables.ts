@@ -237,12 +237,14 @@ const addGridPages = (
 
         drawPageChrome(page, fonts, headerText);
 
-        items.slice(pageStart, pageStart + perPage).forEach((digits, offset) => {
-            const placement = placements[offset];
+        placements.forEach((placement, offset) => {
+            const digits = items[pageStart + offset];
 
-            drawGridLines(page, placement.x, placement.gridTopY, gridSize);
-            drawGridDigits(page, fonts.regular, placement.x, placement.gridTopY, gridSize, digits);
-            drawCenteredLabel(page, fonts.bold, `${labelPrefix} ${pageStart + offset + 1}`, placement, gridSize);
+            if (isDefined(digits)) {
+                drawGridLines(page, placement.x, placement.gridTopY, gridSize);
+                drawGridDigits(page, fonts.regular, placement.x, placement.gridTopY, gridSize, digits);
+                drawCenteredLabel(page, fonts.bold, `${labelPrefix} ${pageStart + offset + 1}`, placement, gridSize);
+            }
         });
     }
 };

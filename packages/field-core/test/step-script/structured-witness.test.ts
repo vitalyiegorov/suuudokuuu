@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 
 import { DifficultyEnum, Sudoku, defaultSudokuConfig, getCellKey } from '@suuudokuuu/generator';
 import { ForcingOutcomeKindEnum, SolutionTechniqueEnum, TechniqueManager, createTechniqueStrategies } from '@suuudokuuu/techniques';
+import { assert } from 'chai';
+
+import { isDefined } from '@rnw-community/shared';
 
 import { FieldEngine } from '../../src/field-engine/class/field-engine.class';
 import { HintLevelEnum } from '../../src/step-script/enum/hint-level.enum';
@@ -45,7 +48,7 @@ const findHint = (engine: FieldEngine): StepScriptInterface => {
 const isWitnessStep = (step: StepScriptStepType): boolean =>
     step.kind === StepScriptStepKindEnum.SHOW_CHAIN || step.kind === StepScriptStepKindEnum.SHOW_BRANCH;
 
-const getNarratedCandidates = (step: StepScriptStepType): number[][] =>
+const getNarratedCandidates = (step: StepScriptStepType): (number | undefined)[][] =>
     step.narration.cells.map((cell, index) => [cell.y, cell.x, step.narration.values[index]]);
 
 describe('structured witness playback', () => {
@@ -76,6 +79,7 @@ describe('structured witness playback', () => {
         const script = techniqueResultToStepScript(findResult(SolutionTechniqueEnum.CellForcingChain));
         const revealIndex = script.steps.findIndex(step => !isWitnessStep(step));
         const [, branchStep] = script.steps;
+        assert(isDefined(branchStep));
 
         expect(buildStepScriptState(script, 1)).toEqual<unknown>({
             explanation: script.steps[1],
@@ -93,8 +97,7 @@ describe('structured witness playback', () => {
                       ].map(getCellKey)
                     : []
             ),
-            revealedImplicationCount:
-                script.steps[1].kind === StepScriptStepKindEnum.SHOW_BRANCH ? script.steps[1].branch.implications.length : 0,
+            revealedImplicationCount: branchStep.kind === StepScriptStepKindEnum.SHOW_BRANCH ? branchStep.branch.implications.length : 0,
             patternCellKeys: new Set(),
             patternValues: [],
             targetCellKey: null,

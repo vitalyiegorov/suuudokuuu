@@ -1,7 +1,6 @@
 import { DIFFICULTY_BANDS } from '@suuudokuuu/puzzle-forge';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { RATED_DIFFICULTY_LADDER } from '../../difficulty/constants/difficulty-name.constant';
 import { getDifficultyClueCount } from '../../difficulty/utils/get-difficulty-clue-count.util';
 import { countClues } from '../../puzzle/utils/count-clues.util';
 import { TECHNIQUE_LADDER } from '../constants/technique-ladder.constant';
@@ -25,7 +24,7 @@ const findTypicalHardestTechnique = (results: LogicalSolveResultInterface[]): So
     })).sort((first, second) => second.puzzleCount - first.puzzleCount);
     const [top] = ranked;
 
-    return top.technique;
+    return top?.technique ?? SolutionTechniqueEnum.Guess;
 };
 
 const buildTierTechniqueReport = (difficulty: RatedDifficultyType, sample: RatedSamplePuzzleInterface[]): TierTechniqueReportInterface => {
@@ -55,5 +54,6 @@ const buildTierTechniqueReport = (difficulty: RatedDifficultyType, sample: Rated
     };
 };
 
-export const buildTierTechniqueReports = (samples: RatedSamplePuzzleInterface[][]): TierTechniqueReportInterface[] =>
-    RATED_DIFFICULTY_LADDER.map((difficulty, index) => buildTierTechniqueReport(difficulty, samples[index]));
+export const buildTierTechniqueReports = (
+    samples: (readonly [RatedDifficultyType, RatedSamplePuzzleInterface[]])[]
+): TierTechniqueReportInterface[] => samples.map(([difficulty, sample]) => buildTierTechniqueReport(difficulty, sample));

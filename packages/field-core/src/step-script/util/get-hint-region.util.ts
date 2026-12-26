@@ -13,7 +13,7 @@ const getTargetRegion = (targetCell?: CellInterface): HintRegionInterface | null
 export const getHintRegion = (cells: readonly CellInterface[], targetCell?: CellInterface): HintRegionInterface | null => {
     const [firstCell] = cells;
 
-    if (cells.length < 2) {
+    if (!isDefined(firstCell) || cells.length < 2) {
         return getTargetRegion(targetCell);
     }
 

@@ -9,6 +9,7 @@ export { ImportedPuzzleAssessmentKindEnum } from './import/enum/imported-puzzle-
 export { DAILY_DIFFICULTY_LADDER } from './daily/constant/daily-difficulty-ladder.constant';
 export { forgePuzzle } from './forge/util/forge-puzzle.util';
 export { forgeSerializablePuzzle } from './forge/util/forge-serializable-puzzle.util';
+export { findDailyDifficulty } from './daily/util/find-daily-difficulty.util';
 export { forgeDailyPuzzle } from './daily/util/forge-daily-puzzle.util';
 export { getDailyDateString } from './daily/util/get-daily-date-string.util';
 export { getDailyDayNumber } from './daily/util/get-daily-day-number.util';

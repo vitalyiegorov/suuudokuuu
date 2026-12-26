@@ -173,11 +173,12 @@ const applyHint = (run: CurrentRunType, eliminations: readonly { cell: CellInter
 
     eliminations.forEach(({ cell, value }) => {
         const key = getCellKey(cell);
+        const cellCandidates = candidates[key];
 
         eliminatedCandidates[key] = [...new Set([...(eliminatedCandidates[key] ?? []), value])];
 
-        if (key in candidates) {
-            candidates[key] = candidates[key].filter(candidate => candidate !== value);
+        if (isNotUndefined(cellCandidates)) {
+            candidates[key] = cellCandidates.filter(candidate => candidate !== value);
         }
     });
 

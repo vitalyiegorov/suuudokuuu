@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'bun:test';
 
+import { assert } from 'chai';
+
+import { isDefined } from '@rnw-community/shared';
+
 import { DAILY_DIFFICULTY_LADDER } from '../../src/daily/constant/daily-difficulty-ladder.constant';
 import { DAILY_MILLISECONDS_PER_DAY } from '../../src/daily/constant/daily-milliseconds-per-day.constant';
+import { findDailyDifficulty } from '../../src/daily/util/find-daily-difficulty.util';
 import { getDailyDayNumber } from '../../src/daily/util/get-daily-day-number.util';
 import { getDailyDifficulty } from '../../src/daily/util/get-daily-difficulty.util';
 import { getDailyPuzzleSeed } from '../../src/daily/util/get-daily-puzzle-seed.util';
@@ -58,8 +63,17 @@ describe('getDailyDifficulty', () => {
         for (let dayOffset = 0; dayOffset < DAILY_DIFFICULTY_LADDER.length; dayOffset += 1) {
             const expected = DAILY_DIFFICULTY_LADDER[(startIndex + dayOffset) % DAILY_DIFFICULTY_LADDER.length];
 
+            assert(isDefined(expected));
             expect(getDailyDifficulty(getDateStringByOffset(dayOffset))).toBe(expected);
         }
+    });
+
+    it('should reject dates without a daily puzzle', () => {
+        expect.assertions(3);
+
+        expect(findDailyDifficulty(getDailyDayNumber('1969-12-31'))).toBeUndefined();
+        expect(() => getDailyDifficulty('1969-12-31')).toThrow(RangeError);
+        expect(() => getDailyDifficulty('not-a-date')).toThrow(RangeError);
     });
 
     it('should only ever pick a generated tier below Nightmare', () => {

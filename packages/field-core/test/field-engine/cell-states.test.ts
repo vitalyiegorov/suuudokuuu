@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 
-import { DifficultyEnum } from '@suuudokuuu/generator';
+import { DifficultyEnum, getFieldCell } from '@suuudokuuu/generator';
+import { assert } from 'chai';
+
+import { isDefined } from '@rnw-community/shared';
 
 import { FieldEngine } from '../../src/field-engine/class/field-engine.class';
 import { findStepScript } from '../../src/step-script/util/find-step-script.util';
@@ -17,18 +20,22 @@ describe('FieldEngine cell states', () => {
         const engine = createEngine();
         const { field } = engine.getSnapshot();
 
-        engine.selectCell(field[0][2]);
+        engine.selectCell(getFieldCell(field, { x: 2, y: 0 }));
         const previousStates = getStates(engine);
 
-        engine.selectCell(field[0][3]);
+        engine.selectCell(getFieldCell(field, { x: 3, y: 0 }));
         const changedCells = getStates(engine)
             .filter((state, index) => state !== previousStates[index])
             .map(state => state.content.cell);
 
         expect(changedCells.length).toBeGreaterThan(0);
-        expect(changedCells.every(cell => cell.x === 2 || cell.x === 3 || cell.y < 3 || cell.group === field[0][2].group)).toBe(true);
-        expect(getStates(engine)[3].content.isActive).toBe(true);
-        expect(getStates(engine)[2].content.isActive).toBe(false);
+        expect(
+            changedCells.every(
+                cell => cell.x === 2 || cell.x === 3 || cell.y < 3 || cell.group === getFieldCell(field, { x: 2, y: 0 }).group
+            )
+        ).toBe(true);
+        expect(getStates(engine)[3]?.content.isActive).toBe(true);
+        expect(getStates(engine)[2]?.content.isActive).toBe(false);
     });
 
     it('keeps the content of a cell that only gains or loses its highlight', () => {
@@ -36,9 +43,10 @@ describe('FieldEngine cell states', () => {
         const { field } = engine.getSnapshot();
         const [, , , , previousState] = getStates(engine);
 
-        engine.selectCell(field[0][2]);
+        engine.selectCell(getFieldCell(field, { x: 2, y: 0 }));
         const [, , , , highlightedState] = getStates(engine);
 
+        assert(isDefined(previousState) && isDefined(highlightedState));
         expect(highlightedState).not.toBe(previousState);
         expect(highlightedState.isHighlighted).toBe(true);
         expect(highlightedState.content).toBe(previousState.content);

@@ -1,7 +1,7 @@
 import { it } from '@effect/vitest';
 import { App } from '@modelcontextprotocol/ext-apps';
 import { FieldEngine, findHintStepScript } from '@suuudokuuu/field-core';
-import { DifficultyEnum } from '@suuudokuuu/generator';
+import { DifficultyEnum, getFieldCell } from '@suuudokuuu/generator';
 import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import { createElement } from 'react';
@@ -31,7 +31,7 @@ it.effect('labels a hint placement with the digit it displays', () =>
 it.effect('exposes pressed states for notes and omits them for digit entry', () =>
     Effect.sync(() => {
         const engine = new FieldEngine({ sudokuString: puzzle, difficulty: DifficultyEnum.Hard });
-        const [[cell]] = engine.getSnapshot().field;
+        const cell = getFieldCell(engine.getSnapshot().field, { x: 0, y: 0 });
         engine.selectCell(cell);
         engine.toggleInputMode();
         engine.inputValue(1);

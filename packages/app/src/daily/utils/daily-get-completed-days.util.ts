@@ -1,6 +1,4 @@
-import { getDailyDifficulty } from '@suuudokuuu/puzzle-forge';
-
-import { dailyGetDateString } from './daily-get-date-string.util';
+import { findDailyDifficulty } from '@suuudokuuu/puzzle-forge';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 import type { DailyResultType } from '@suuudokuuu/progress';
@@ -9,7 +7,7 @@ const DailyHistoryLength = 10;
 
 export interface DailyCompletedDayInterface {
     readonly dayNumber: number;
-    readonly difficulty: DifficultyEnum;
+    readonly difficulty: DifficultyEnum | undefined;
     readonly result: DailyResultType | undefined;
 }
 
@@ -24,6 +22,6 @@ export const dailyGetCompletedDays = (
         .slice(0, DailyHistoryLength)
         .map(dayNumber => ({
             dayNumber,
-            difficulty: getDailyDifficulty(dailyGetDateString(dayNumber)),
+            difficulty: findDailyDifficulty(dayNumber),
             result: dailyResults.find(dailyResult => dailyResult.dailyDayNumber === dayNumber)
         }));

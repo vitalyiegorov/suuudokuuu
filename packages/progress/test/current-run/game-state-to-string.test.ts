@@ -3,6 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import { GameStateSerializer, SharedPayloadKindEnum, TimelineEventKindEnum } from '@suuudokuuu/encoder';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+import { assert } from 'chai';
 
 import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant';
 import { gameStateToString } from '../../src/current-run/util/game-state-to-string.util';
@@ -85,6 +86,7 @@ describe('gameStateToString', () => {
         expect.assertions(2);
 
         const [cellEvent] = buildCellEvents(1);
+        assert.isDefined(cellEvent);
         const events: TimelineEventType[] = [
             cellEvent,
             { kind: TimelineEventKindEnum.Pencil, cellIndex: 3, value: 7, ts: 1 },
@@ -102,6 +104,8 @@ describe('gameStateToString', () => {
         expect.assertions(2);
 
         const [firstCellEvent, secondCellEvent] = buildCellEvents(2);
+        assert.isDefined(firstCellEvent);
+        assert.isDefined(secondCellEvent);
         const events: TimelineEventType[] = [
             { kind: TimelineEventKindEnum.Pencil, cellIndex: 3, value: 7, ts: 60 },
             firstCellEvent,
@@ -143,7 +147,7 @@ describe('gameStateToString', () => {
         ];
         const decoded = serializer.decodeState(gameStateToString(buildCurrentRunType(events), SharedPayloadKindEnum.Challenge));
 
-        expect(Object.keys(decoded.timelineEvents[0])).toStrictEqual(['kind', 'cellIndex', 'value', 'ts']);
+        expect(Object.keys(decoded.timelineEvents[0] ?? {})).toStrictEqual(['kind', 'cellIndex', 'value', 'ts']);
     });
 
     it('should carry hint-applied placements with their technique and omit hints for manual-only runs', () => {
