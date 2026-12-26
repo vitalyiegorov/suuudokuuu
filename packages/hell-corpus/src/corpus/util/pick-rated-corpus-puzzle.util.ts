@@ -37,7 +37,12 @@ const createDigitMapping = (random: SeededRandomType): number[] => {
 };
 
 const applyRowColumnMapping = (grid: Uint8Array, rowMapping: number[], columnMapping: number[]): Uint8Array =>
-    Uint8Array.from(rowMapping.flatMap(row => columnMapping.map(column => grid[row * GRID_SIZE + column] ?? GRID_BLANK_VALUE)));
+    grid.map((_, cell) => {
+        const row = rowMapping[Math.floor(cell / GRID_SIZE)] ?? 0;
+        const column = columnMapping[cell % GRID_SIZE] ?? 0;
+
+        return grid[row * GRID_SIZE + column] ?? GRID_BLANK_VALUE;
+    });
 
 const applyTranspose = (grid: Uint8Array): Uint8Array =>
     grid.map((_, cell) => grid[(cell % GRID_SIZE) * GRID_SIZE + Math.floor(cell / GRID_SIZE)] ?? GRID_BLANK_VALUE);

@@ -17,12 +17,11 @@ const UNIT_COUNT = GRID_SIZE * 3;
 const UNIT_INDEX_BITS = 5;
 const UNIT_INDEX_MASK = 0x1f;
 const PACKED_UNITS_BY_CELL = Uint16Array.from(
-    ROW_BY_CELL.map(
-        (row, cell) =>
-            row |
-            ((GRID_SIZE + (COLUMN_BY_CELL[cell] ?? 0)) << UNIT_INDEX_BITS) |
-            ((GRID_SIZE * 2 + (BOX_BY_CELL[cell] ?? 0)) << (UNIT_INDEX_BITS * 2))
-    )
+    ROW_BY_CELL,
+    (row, cell) =>
+        row |
+        ((GRID_SIZE + (COLUMN_BY_CELL[cell] ?? 0)) << UNIT_INDEX_BITS) |
+        ((GRID_SIZE * 2 + (BOX_BY_CELL[cell] ?? 0)) << (UNIT_INDEX_BITS * 2))
 );
 
 export class BitmaskGridState {
@@ -67,7 +66,7 @@ export class BitmaskGridState {
         const columnMask = unitMasks[column] ?? 0;
         const boxMask = unitMasks[box] ?? 0;
 
-        if (((rowMask | columnMask | boxMask) & bit) !== NO_CANDIDATES) {
+        if ((~(rowMask | columnMask | boxMask) & GRID_DIGIT_MASK & bit) === NO_CANDIDATES) {
             return false;
         }
 
