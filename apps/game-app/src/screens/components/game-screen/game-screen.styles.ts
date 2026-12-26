@@ -12,6 +12,7 @@ export const GameScreenStyles = StyleSheet.create((theme, rt) => ({
         flexDirection: 'column',
         gap: theme.spacing.sm,
         justifyContent: 'flex-start',
+        overflow: 'hidden',
         paddingBottom: Math.max(rt.insets.bottom, theme.spacing.sm) + theme.spacing.xs,
         paddingHorizontal: appLayoutScreenIsWide(rt.screen) ? theme.spacing.md : 0,
         paddingTop: theme.spacing.xs
@@ -45,7 +46,7 @@ export const GameScreenStyles = StyleSheet.create((theme, rt) => ({
         flexShrink: 1,
         height: appLayoutScreenIsWide(rt.screen) ? '100%' : 'auto',
         justifyContent: 'center',
-        marginHorizontal: appLayoutScreenIsWide(rt.screen) ? 0 : 1,
+        marginHorizontal: appLayoutScreenIsWide(rt.screen) ? 0 : 2,
         minHeight: 0,
         minWidth: 0
     },

@@ -6,6 +6,7 @@ import { View } from 'react-native';
 
 import { GameContext } from '../../context/game.context';
 import { gameGetCellKeysToAnimate } from '../../utils/game-get-cell-keys-to-animate.util';
+import { BoardLines } from '../board-lines/board-lines';
 import { FieldCell, type FieldCellRef } from '../field-cell/field-cell';
 import { FieldWitnessOverlay } from '../field-witness-overlay/field-witness-overlay';
 
@@ -79,6 +80,7 @@ export const Field = ({ cellSize, cellMargin, onSelect, ref }: Props) => {
                     })}
                 </View>
             ))}
+            <BoardLines cellMargin={cellMargin} cellSize={cellSize} />
             <FieldWitnessOverlay cellMargin={cellMargin} cellSize={cellSize} />
         </View>
     );
