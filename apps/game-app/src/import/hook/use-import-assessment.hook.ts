@@ -15,7 +15,7 @@ import { appAtomRuntime } from '../../storage/runtime/app-atom.runtime.ts';
 
 import type * as Atom from 'effect/reactivity/Atom';
 
-export const useImportAssessment = (puzzleAtom: Atom.Atom<string>, puzzleString: string) => {
+export const useImportAssessment = (puzzleAtom: Atom.Atom<string>, puzzleString: string, entryString: string) => {
     const [hapticNotification] = useVibration();
     const [assessmentAtom] = useState(() =>
         appAtomRuntime.atom(get => {
@@ -41,6 +41,12 @@ export const useImportAssessment = (puzzleAtom: Atom.Atom<string>, puzzleString:
         boardAssessed?.assessment.kind === ImportedPuzzleAssessmentKindEnum.CONFLICT
             ? boardAssessed.assessment.cellIndexes.filter(cellIndex => puzzleString[cellIndex] === boardAssessed.puzzleString[cellIndex])
             : [];
+    const droppedCellIndexes = isDefined(uniqueAssessment)
+        ? Array.from(entryString).flatMap((digit, index) =>
+              digit !== '.' && digit !== uniqueAssessment.solutionString[index] ? [index] : []
+          )
+        : [];
+    const wrongCellIndexes = [...conflictCellIndexes, ...droppedCellIndexes];
     const onAssessmentSettled = useEffectEvent(hapticNotification);
     useEffect(() => {
         const settledKind = settledAssessed?.assessment.kind;
@@ -52,5 +58,5 @@ export const useImportAssessment = (puzzleAtom: Atom.Atom<string>, puzzleString:
         }
     }, [settledAssessed]);
 
-    return { hasDigits, boardAssessed, uniqueAssessment, isCheckFailed, conflictCellIndexes };
+    return { hasDigits, boardAssessed, uniqueAssessment, isCheckFailed, wrongCellIndexes };
 };
