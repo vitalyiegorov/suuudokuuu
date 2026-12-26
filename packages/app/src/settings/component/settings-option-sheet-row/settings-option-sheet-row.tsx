@@ -11,11 +11,11 @@ import { SettingsOptionSheetSelectors } from '../settings-option-sheet/settings-
 import { SettingsOptionSheetRowStyles as styles } from './settings-option-sheet-row.styles';
 
 interface Props {
-    readonly description?: string;
+    readonly description?: string | undefined;
     readonly isSelected: boolean;
     readonly label: string;
     readonly onPress: () => void;
-    readonly testID?: string;
+    readonly testID?: string | undefined;
 }
 
 export const SettingsOptionSheetRow = ({

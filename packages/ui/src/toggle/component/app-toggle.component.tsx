@@ -25,7 +25,7 @@ interface Props {
     readonly accessibilityLabel: string;
     readonly disabled?: boolean;
     readonly onValueChange: (value: boolean) => void;
-    readonly testID?: string;
+    readonly testID?: string | undefined;
     readonly value: boolean;
 }
 

@@ -22,7 +22,7 @@ const noLineIndex = -1;
 interface FishBaseTypeScanType {
     readonly baseType: LineType;
     readonly values: readonly number[];
-    readonly targetCell?: CellInterface;
+    readonly targetCell: CellInterface | undefined;
 }
 
 interface CoverEliminationScanType {
@@ -33,7 +33,7 @@ interface CoverEliminationScanType {
     readonly baseIndexes: readonly number[];
     readonly value: number;
     readonly isEligibleCell?: (cell: CellInterface) => boolean;
-    readonly targetCell?: CellInterface;
+    readonly targetCell: CellInterface | undefined;
 }
 
 export abstract class AbstractFishTechnique<

@@ -19,7 +19,6 @@ import { CandidateInputItemSelectors as selectors } from './candidate-input-item
 import { CandidateInputItemStyles as styles } from './candidate-input-item.styles';
 
 import type { OnEventFn } from '@rnw-community/shared';
-import type { CellInterface } from '@suuudokuuu/generator';
 
 const ReanimatedPressable = Reanimated.createAnimatedComponent(Pressable);
 
@@ -28,7 +27,6 @@ const selectionReleaseAnimationDurationMs = 40;
 const selectionInstantAnimationDurationMs = 0;
 
 interface Props {
-    readonly selectedCell?: CellInterface;
     readonly value: number;
     readonly isExhausted: boolean;
     readonly remaining: number;
@@ -36,16 +34,14 @@ interface Props {
 }
 
 export const CandidateInputItem = (props: Props) => {
-    const { selectedCell, value, onSelect, isExhausted, remaining } = props;
+    const { value, onSelect, isExhausted, remaining } = props;
 
     const { t } = useLingui();
     const { theme } = use(ThemeContext);
-    const snapshot = useGameSnapshot();
+    const { candidates, selectedCell } = useGameSnapshot();
 
     const isMotionReduced = useReduceMotion();
     const digitTextStyle = useDigitTextStyle();
-
-    const { candidates } = snapshot;
 
     const isSelected = isDefined(selectedCell) && (candidates[getCellKey(selectedCell)] ?? []).includes(value);
     const selectedAnimationDuration = isSelected ? selectionFillAnimationDurationMs : selectionReleaseAnimationDurationMs;

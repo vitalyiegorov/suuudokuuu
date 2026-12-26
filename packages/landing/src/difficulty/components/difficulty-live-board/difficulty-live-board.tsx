@@ -32,7 +32,7 @@ interface Props {
     difficulty: DifficultyEnum;
     puzzle: string;
     solution: string;
-    readonly chatPlayLabels?: ChatPlayLabelsInterface;
+    readonly chatPlayLabels?: ChatPlayLabelsInterface | undefined;
 }
 
 interface LiveBoardState {

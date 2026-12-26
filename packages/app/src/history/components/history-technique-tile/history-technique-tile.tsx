@@ -13,7 +13,7 @@ const GlyphGap = 3;
 
 interface Props {
     readonly usage: TechniqueUsageInterface;
-    readonly testID?: string;
+    readonly testID: string;
 }
 
 export const HistoryTechniqueTile = ({ usage, testID }: Props) => {

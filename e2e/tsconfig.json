@@ -4,6 +4,8 @@
         "module": "NodeNext",
         "moduleResolution": "NodeNext",
         "strict": true,
+        "exactOptionalPropertyTypes": true,
+        "allowUnusedLabels": false,
         "noEmit": true,
         "allowImportingTsExtensions": true,
         "skipLibCheck": true,

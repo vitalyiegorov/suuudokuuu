@@ -109,7 +109,7 @@ const ANDROID_STATUS_BAR = [
 ].join(' && ');
 
 interface Scene {
-    readonly seed?: { readonly sceneState?: string; readonly difficulty?: string };
+    readonly seed?: { readonly sceneState?: string | undefined; readonly difficulty?: string | undefined };
     readonly run: (media: Media, cell: Cell) => Promise<void>;
 }
 

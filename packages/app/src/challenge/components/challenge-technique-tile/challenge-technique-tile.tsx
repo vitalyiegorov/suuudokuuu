@@ -14,7 +14,7 @@ const GLYPH_GAP = 4;
 
 interface Props {
     readonly item: ChallengeTechniqueSummaryItemInterface;
-    readonly testID?: string;
+    readonly testID: string;
 }
 
 export const ChallengeTechniqueTile = ({ item, testID }: Props) => {

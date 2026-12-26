@@ -16,7 +16,7 @@ interface Props {
     readonly children: ReactNode;
     readonly count?: number;
     readonly label: string;
-    readonly testID?: string;
+    readonly testID: string;
     readonly tileStyle?: StyleProp<ViewStyle>;
 }
 

@@ -20,7 +20,7 @@ const noGroup = -1;
 interface FinScanInterface {
     readonly coverMask: number;
     readonly finMask: number;
-    readonly targetCell?: CellInterface;
+    readonly targetCell: CellInterface | undefined;
 }
 
 const getFinMasks = (possibleFinMask: number, finCount: number): readonly number[] => {
