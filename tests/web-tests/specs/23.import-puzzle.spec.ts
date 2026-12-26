@@ -21,6 +21,7 @@ import { getVisibleByTestId } from '../src/utils/visible-locator.util';
 import type { BrowserContext, Locator, Page } from '@playwright/test';
 
 const selectedCellSizeMin = 28;
+const gridCellCount = 81;
 const uniquePuzzle = '003020600900305001001806400008102900700000008006708200002609500800203009005010300';
 const uniquePuzzleLink = `https://www.sudokuwiki.org/sudoku.htm?bd=${uniquePuzzle}`;
 const sheetBackdropPosition = { x: 10, y: 10 };
@@ -351,11 +352,12 @@ test('rejecting pasted text interrupts recognition and restores the sources', as
 });
 
 test('plays and restores handwritten progress recognized from a photo', async ({ page }) => {
-    const [file, puzzle, handwriting] =
+    const [file = '', puzzle = '', handwriting = ''] =
         readFileSync(join(fixtureDirectory, 'manifest.txt'), 'utf8')
             .split('\n')
             .find(line => line.startsWith('handwritten-photo-01.jpg '))
             ?.split(' ') ?? [];
+    expect([puzzle.length, handwriting.length]).toEqual([gridCellCount, gridCellCount]);
     await openImportFromPlay(page);
     await pickPhoto(page, file);
     await expect(page.getByTestId(ImportScreenSelectors.PlayButton)).toBeEnabled();
@@ -364,7 +366,7 @@ test('plays and restores handwritten progress recognized from a photo', async ({
     await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
     for (const [index, mark] of Array.from(handwriting).entries()) {
         if (mark === 'h') {
-            await expect(page.getByTestId(cellTestId(Math.floor(index / 9), index % 9))).toHaveText(puzzle[index]);
+            await expect(page.getByTestId(cellTestId(Math.floor(index / 9), index % 9))).toHaveText(puzzle.charAt(index));
         }
     }
     await expect(page.getByTestId(UndoButtonSelectors.Root)).toBeDisabled();
@@ -372,7 +374,7 @@ test('plays and restores handwritten progress recognized from a photo', async ({
     await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
     for (const [index, mark] of Array.from(handwriting).entries()) {
         if (mark === 'h') {
-            await expect(page.getByTestId(cellTestId(Math.floor(index / 9), index % 9))).toHaveText(puzzle[index]);
+            await expect(page.getByTestId(cellTestId(Math.floor(index / 9), index % 9))).toHaveText(puzzle.charAt(index));
         }
     }
 });
@@ -542,11 +544,12 @@ for (const { width, height, textScale } of [
     test(`keeps the board, status, controls, Play and sheet still while reviewing a scan at ${width}x${height} and ${textScale}x text`, async ({
         page
     }) => {
-        const [file, puzzle, handwriting] =
+        const [file = '', puzzle = '', handwriting = ''] =
             readFileSync(join(fixtureDirectory, 'manifest.txt'), 'utf8')
                 .split('\n')
                 .find(line => line.startsWith('handwritten-photo-01.jpg '))
                 ?.split(' ') ?? [];
+        expect([puzzle.length, handwriting.length]).toEqual([gridCellCount, gridCellCount]);
         const cellAt = (index: number) => cell(page, `${Math.floor(index / 9)}-${index % 9}`);
         const marks = Array.from(handwriting);
         const emptyCell = cellAt(puzzle.indexOf('.'));

@@ -21,12 +21,17 @@ export const drawConfettiFrame = (
 
     for (let index = 0; index < visibleParticleAmount; index += 1) {
         const particle = particles[index];
+
+        if (!isDefined(particle)) {
+            break;
+        }
+
         const frame = getConfettiPieceFrame(particle, elapsedSeconds);
 
         if (isDefined(frame)) {
             context.save();
             context.globalAlpha = frame.opacity;
-            context.fillStyle = winConfettiPaletteConstant[particle.colorIndex];
+            context.fillStyle = winConfettiPaletteConstant[particle.colorIndex] ?? '';
             context.translate(frame.translateX, frame.translateY);
             context.rotate(frame.rotation);
             context.scale(frame.scaleX, 1);

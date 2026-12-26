@@ -1,6 +1,8 @@
 import { use } from 'react';
 import { Circle, Rect } from 'react-native-svg';
 
+import { isDefined } from '@rnw-community/shared';
+
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { HintVisibleLinkCountConstant } from '../../constant/hint-visible-link-count.constant';
 import { gameGetWitnessBadgeColors } from '../../utils/game-get-witness-badge-colors.util';
@@ -85,7 +87,9 @@ export const FieldBranchWitness = ({ cellMargin, cellSize, revealedImplicationCo
                     />
                 );
             })}
-            <FieldWitnessCandidate badge={assumptionBadge} cellSize={cellSize} fill={badgeColors.fill} textColor={badgeColors.text} />
+            {isDefined(assumptionBadge) ? (
+                <FieldWitnessCandidate badge={assumptionBadge} cellSize={cellSize} fill={badgeColors.fill} textColor={badgeColors.text} />
+            ) : null}
             {outcomeBadges.map((badge, index) => {
                 const conflictRadius = badge.radius * conflictRadiusScale;
 

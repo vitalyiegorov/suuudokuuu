@@ -5,6 +5,8 @@ import {
     COMFORT_SCALE_STORAGE_KEY
 } from '@suuudokuuu/landing/src/chrome/constants/comfort-scale.constant';
 
+import { isDefined } from '@rnw-community/shared';
+
 import { fetchPageHtml } from '../../src/utils/fetch-page-html.util';
 
 import type { Page } from '@playwright/test';
@@ -12,6 +14,10 @@ import type { Page } from '@playwright/test';
 const techniquePagePath = '/techniques/x-wing';
 
 const [, , LARGEST_COMFORT_SCALE_STEP] = COMFORT_SCALE_STEPS;
+
+if (!isDefined(LARGEST_COMFORT_SCALE_STEP)) {
+    throw new Error('The landing ships no third text-size step');
+}
 
 const defaultStepName = 'Default text size';
 

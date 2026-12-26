@@ -34,10 +34,10 @@ export const FloatingTabBar = ({ state, descriptors, emitter, navigateToTab }: B
                 <FloatingTabBarSurface>
                     <FloatingTabList style={styles.row}>
                         {state.routes.map((route, index) => {
-                            const { options } = descriptors[route.key];
+                            const options = descriptors[route.key]?.options;
                             const isFocused = state.index === index;
                             const iconColor = isFocused ? theme.colors.text.primary : theme.colors.text.hint;
-                            const label = isNotEmptyString(options.title) ? options.title : route.name;
+                            const label = isNotEmptyString(options?.title) ? options.title : route.name;
 
                             const handlePress = () => {
                                 const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
@@ -54,9 +54,9 @@ export const FloatingTabBar = ({ state, descriptors, emitter, navigateToTab }: B
                                     key={route.key}
                                     label={label}
                                     onPress={handlePress}
-                                    testID={options.tabBarButtonTestID}
+                                    testID={options?.tabBarButtonTestID}
                                 >
-                                    {options.tabBarIcon?.({ color: iconColor, focused: isFocused, size: FloatingTabBarIconSize })}
+                                    {options?.tabBarIcon?.({ color: iconColor, focused: isFocused, size: FloatingTabBarIconSize })}
                                 </FloatingTabBarItem>
                             );
                         })}

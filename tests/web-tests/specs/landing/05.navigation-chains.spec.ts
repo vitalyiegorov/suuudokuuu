@@ -16,9 +16,9 @@ const HeadingPattern = /<h1[^>]*>(.*?)<\/h1>/u;
 const InternalLinkPattern = /href="(\/[^"]*)"/gu;
 
 const readNavigationLinks = (html: string, ariaLabel: string): string[] => {
-    const [navigation] = new RegExp(`<nav aria-label="${ariaLabel}"[^>]*>(.*?)</nav>`, 'su').exec(html)?.slice(1) ?? [];
+    const [navigation = ''] = new RegExp(`<nav aria-label="${ariaLabel}"[^>]*>(.*?)</nav>`, 'su').exec(html)?.slice(1) ?? [];
 
-    return Array.from(navigation.matchAll(InternalLinkPattern), match => match[1]);
+    return Array.from(navigation.matchAll(InternalLinkPattern), match => match[1] ?? '');
 };
 
 test('every internal header and footer link resolves', async ({ request }) => {

@@ -42,26 +42,27 @@ export const AllScenes: Scene[] = [
     { name: 'import' }
 ];
 
-const LocaleIdentifiers: Record<string, string> = {
-    ar: 'ar_SA',
-    bn: 'bn_BD',
-    de: 'de_DE',
-    en: 'en_US',
-    es: 'es_ES',
-    fr: 'fr_FR',
-    hi: 'hi_IN',
-    id: 'id_ID',
-    pt: 'pt_BR',
-    sv: 'sv_SE',
-    uk: 'uk_UA',
-    ur: 'ur_PK',
-    zh: 'zh_CN'
-};
+const LocaleIdentifiers = new Map(
+    Object.entries({
+        ar: 'ar_SA',
+        bn: 'bn_BD',
+        de: 'de_DE',
+        en: 'en_US',
+        es: 'es_ES',
+        fr: 'fr_FR',
+        hi: 'hi_IN',
+        id: 'id_ID',
+        pt: 'pt_BR',
+        sv: 'sv_SE',
+        uk: 'uk_UA',
+        ur: 'ur_PK',
+        zh: 'zh_CN'
+    })
+);
 
-export const AllLocales = Object.keys(LocaleIdentifiers);
+export const AllLocales = [...LocaleIdentifiers.keys()];
 
-export const localeIdentifierFor = (locale: string): string =>
-    Object.hasOwn(LocaleIdentifiers, locale) ? LocaleIdentifiers[locale] : DefaultLocaleIdentifier;
+export const localeIdentifierFor = (locale: string): string => LocaleIdentifiers.get(locale) ?? DefaultLocaleIdentifier;
 
 export const sceneScreenshotBaseName = (scene: Scene): string => {
     const sceneNumberPrefix = String(AllScenes.indexOf(scene) + 1).padStart(2, '0');

@@ -141,11 +141,12 @@ type EliminationStrikeNarrationType = (valueList: string, eliminationList: strin
 
 const getLockedCandidatesNarration =
     (isPointing: boolean): EliminationRevealNarrationType =>
-    (valueList, [{ cell: firstCell }, { cell: secondCell }]) => {
+    (valueList, revealed) => {
+        const [firstCell = { x: 0, y: 0 }, secondCell] = revealed.map(({ cell }) => cell);
         const boxNumber = getBoxNumber(firstCell);
         const rowNumber = firstCell.y + 1;
         const columnNumber = firstCell.x + 1;
-        const isRowLine = firstCell.y === secondCell.y;
+        const isRowLine = firstCell.y === secondCell?.y;
 
         if (isPointing) {
             return isRowLine

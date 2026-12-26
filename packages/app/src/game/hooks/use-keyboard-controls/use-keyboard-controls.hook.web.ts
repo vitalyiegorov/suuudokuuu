@@ -1,3 +1,4 @@
+import { getFieldCell } from '@suuudokuuu/generator';
 import { useIsFocused } from 'expo-router';
 import { useEffect } from 'react';
 
@@ -64,7 +65,7 @@ export const useKeyboardControls = (
 
             if (ARROW_KEYS.has(key)) {
                 e.preventDefault();
-                onSelectCell(gameGetArrowTargetCell(sudoku, selectedCell ?? sudoku.Field[0][0], key));
+                onSelectCell(gameGetArrowTargetCell(sudoku, selectedCell ?? getFieldCell(sudoku.Field, { x: 0, y: 0 }), key));
 
                 return;
             }

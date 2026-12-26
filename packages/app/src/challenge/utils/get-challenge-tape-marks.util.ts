@@ -28,14 +28,14 @@ const markPlacement = (marks: ChallengeTapeMarkInterface[], slot: number, techni
     const complexity = getPlacementComplexity(technique);
     const existingMark = marks[slot];
 
-    if (existingMark.tier === null || complexity > existingMark.complexity) {
+    if (isDefined(existingMark) && (existingMark.tier === null || complexity > existingMark.complexity)) {
         marks[slot] = { ...existingMark, complexity, tier };
     }
 };
 
 const markAwayRange = (marks: ChallengeTapeMarkInterface[], startSlot: number, endSlot: number): void => {
-    for (let slot = startSlot; slot <= endSlot; slot += 1) {
-        marks[slot] = { ...marks[slot], isAway: true };
+    for (const [offset, mark] of marks.slice(startSlot, endSlot + 1).entries()) {
+        marks[startSlot + offset] = { ...mark, isAway: true };
     }
 };
 

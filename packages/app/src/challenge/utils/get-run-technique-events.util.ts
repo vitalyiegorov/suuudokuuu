@@ -1,5 +1,5 @@
 import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
-import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
@@ -23,17 +23,18 @@ export const getRunTechniqueEvents = (events: readonly TimelineEventType[], give
         cumulativeTime += event.ts;
 
         if (event.kind === TimelineEventKindEnum.Cell) {
-            const column = event.cellIndex % defaultSudokuConfig.fieldSize;
-            const row = Math.floor(event.cellIndex / defaultSudokuConfig.fieldSize);
-            const cell = { ...sudoku.Field[row][column], value: event.value };
+            const fieldCell = getFieldCell(sudoku.Field, {
+                x: event.cellIndex % defaultSudokuConfig.fieldSize,
+                y: Math.floor(event.cellIndex / defaultSudokuConfig.fieldSize)
+            });
 
             if (event.hinted !== true) {
-                const technique = event.technique ?? classifyTimelineMove(sudoku, cell);
+                const technique = event.technique ?? classifyTimelineMove(sudoku, { ...fieldCell, value: event.value });
 
                 techniqueEvents.push({ cumulativeTime, technique, tier: getTechniqueTier(technique) });
             }
 
-            sudoku.Field[row][column] = cell;
+            fieldCell.value = event.value;
         }
     }
 

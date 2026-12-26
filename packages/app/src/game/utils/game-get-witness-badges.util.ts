@@ -18,7 +18,8 @@ export const gameGetWitnessBadges = (
     const cellKeys = candidates.map(({ cell }) => getCellKey(cell));
 
     return candidates.map(({ cell, value }, index) => {
-        const isSharedCell = cellKeys.indexOf(cellKeys[index]) !== cellKeys.lastIndexOf(cellKeys[index]);
+        const cellKey = cellKeys[index] ?? '';
+        const isSharedCell = cellKeys.indexOf(cellKey) !== cellKeys.lastIndexOf(cellKey);
         const center = gameGetWitnessPoint(cell, centerCandidateValue, cellSize, cellMargin);
         const point = gameGetWitnessPoint(cell, value, cellSize, cellMargin);
         const spreadScale = isSharedCell ? sharedCellSpreadScale : 1;

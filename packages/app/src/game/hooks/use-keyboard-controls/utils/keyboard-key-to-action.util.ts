@@ -1,3 +1,5 @@
+import { getFieldCell } from '@suuudokuuu/generator';
+
 import { isDefined } from '@rnw-community/shared';
 
 import type { KeyboardActionInterface } from '../interface/keyboard-action.interface';
@@ -6,15 +8,14 @@ import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
 const ArrowKeysConstant = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
 
 const getNextCellForArrowKey = (key: string, sudoku: Sudoku, selectedCell: CellInterface | undefined): CellInterface | undefined => {
-    const currentCell = selectedCell ?? sudoku.Field[0][0];
-    const lastRowIndex = sudoku.Field.length - 1;
-    const lastColIndex = sudoku.Field[currentCell.y].length - 1;
+    const currentCell = selectedCell ?? getFieldCell(sudoku.Field, { x: 0, y: 0 });
+    const lastIndex = sudoku.Config.fieldSize - 1;
 
     const cellByArrowKey: Record<string, CellInterface | undefined> = {
-        ArrowUp: currentCell.y > 0 ? sudoku.getCellUp(currentCell) : sudoku.Field[lastRowIndex][currentCell.x],
-        ArrowDown: currentCell.y < lastRowIndex ? sudoku.getCellDown(currentCell) : sudoku.Field[0][currentCell.x],
-        ArrowLeft: currentCell.x > 0 ? sudoku.getCellLeft(currentCell) : sudoku.Field[currentCell.y][lastColIndex],
-        ArrowRight: currentCell.x < lastColIndex ? sudoku.getCellRight(currentCell) : sudoku.Field[currentCell.y][0]
+        ArrowUp: currentCell.y > 0 ? sudoku.getCellUp(currentCell) : getFieldCell(sudoku.Field, { x: currentCell.x, y: lastIndex }),
+        ArrowDown: currentCell.y < lastIndex ? sudoku.getCellDown(currentCell) : getFieldCell(sudoku.Field, { x: currentCell.x, y: 0 }),
+        ArrowLeft: currentCell.x > 0 ? sudoku.getCellLeft(currentCell) : getFieldCell(sudoku.Field, { x: lastIndex, y: currentCell.y }),
+        ArrowRight: currentCell.x < lastIndex ? sudoku.getCellRight(currentCell) : getFieldCell(sudoku.Field, { x: 0, y: currentCell.y })
     };
 
     return cellByArrowKey[key];

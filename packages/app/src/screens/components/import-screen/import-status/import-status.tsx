@@ -56,7 +56,7 @@ const getConflictMessage = (puzzleString: string, cellIndexes: readonly number[]
         .find(({ count }) => count > 1);
 
     return isDefined(conflict)
-        ? conflict.unit.describe(puzzleString[conflict.cellIndex], conflict.count, conflict.unit.getUnit(conflict.cellIndex) + 1)
+        ? conflict.unit.describe(puzzleString.charAt(conflict.cellIndex), conflict.count, conflict.unit.getUnit(conflict.cellIndex) + 1)
         : msg`These cells conflict`;
 };
 

@@ -12,7 +12,7 @@ const okStatus = 200;
 const SitemapLocationPattern = /<loc>([^<]+)<\/loc>/gu;
 const LlmsLinkPattern = /\]\((https:\/\/[^)\s]+)\)/gu;
 
-const readSitemapUrls = (sitemap: string): string[] => Array.from(sitemap.matchAll(SitemapLocationPattern), match => match[1]);
+const readSitemapUrls = (sitemap: string): string[] => Array.from(sitemap.matchAll(SitemapLocationPattern), match => match[1] ?? '');
 
 test('every sitemap URL is a unique canonical-origin page the static export actually serves', async ({ request }) => {
     const sitemapResponse = await request.get(sitemapPath);
@@ -54,7 +54,7 @@ test('llms.txt enumerates exactly the English sitemap URL set and llms-full.txt 
     expect(llmsResponse.status(), 'llms.txt is written into public/ by the landing build, so the export always carries it').toBe(okStatus);
 
     const llms = await llmsResponse.text();
-    const llmsUrls = Array.from(llms.matchAll(LlmsLinkPattern), match => match[1]);
+    const llmsUrls = Array.from(llms.matchAll(LlmsLinkPattern), match => match[1] ?? '');
     const sitemapUrls = readSitemapUrls(await (await request.get(sitemapPath)).text());
 
     const localizedPrefixes = SUPPORTED_LOCALES.filter(locale => locale !== DEFAULT_LOCALE).map(locale => `/${locale.toLowerCase()}`);

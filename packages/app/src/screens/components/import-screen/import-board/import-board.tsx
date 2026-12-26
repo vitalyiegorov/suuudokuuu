@@ -36,12 +36,12 @@ export const ImportBoard = ({ geometry, puzzleString, review, conflictCellIndexe
     return (
         <View style={areaStyles}>
             <View style={fieldStyles.wrapper}>
-                {field.map(row => (
-                    <View key={`row-${row[0].y}`} style={fieldStyles.row}>
+                {field.map((row, y) => (
+                    <View key={`row-${y}`} style={fieldStyles.row}>
                         {row.map(cell => {
                             const cellIndex = cell.y * fieldSize + cell.x;
 
-                            const isEntry = /[1-9]/u.test(entryString[cellIndex]);
+                            const isEntry = /[1-9]/u.test(entryString.charAt(cellIndex));
                             const isUncertain = uncertainCellIndexes.includes(cellIndex);
                             const entryTone = isUncertain ? ImportCellToneEnum.UNCERTAIN_ENTRY : ImportCellToneEnum.ENTRY;
                             const clueTone = isUncertain ? ImportCellToneEnum.UNCERTAIN : ImportCellToneEnum.CLUE;

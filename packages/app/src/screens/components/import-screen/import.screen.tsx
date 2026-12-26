@@ -162,7 +162,7 @@ export const ImportScreen = ({ initialText }: Props) => {
     const handlePhotos = () =>
         handleImageSource(
             Effect.tryPromise(() => launchImageLibraryAsync({ mediaTypes: ['images'] })).pipe(
-                Effect.map(result => (result.canceled ? null : result.assets[0].uri)),
+                Effect.map(result => (result.canceled ? null : (result.assets[0]?.uri ?? null))),
                 Effect.orDie
             )
         );

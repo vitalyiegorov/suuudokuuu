@@ -50,7 +50,9 @@ export const useImportReview = (initialText: string) => {
             isTyping: true,
             selectedCellIndex: uncertainCellIndexes.at(0) ?? null,
             uncertainCellIndexes,
-            scannedCellIndexes: Array.from(clueString).flatMap((digit, index) => (/[1-9]/u.test(digit + entryString[index]) ? [index] : []))
+            scannedCellIndexes: Array.from(clueString).flatMap((digit, index) =>
+                /[1-9]/u.test(digit + entryString.charAt(index)) ? [index] : []
+            )
         });
     };
     const input = (value: number) => {
@@ -79,9 +81,10 @@ export const useImportReview = (initialText: string) => {
             return;
         }
         const isEntry = state.entryString[index] !== '.';
-        setPuzzleString(puzzleString.slice(0, index) + (isEntry ? state.entryString[index] : '.') + puzzleString.slice(index + 1));
+        setPuzzleString(puzzleString.slice(0, index) + (isEntry ? state.entryString.charAt(index) : '.') + puzzleString.slice(index + 1));
         update({
-            entryString: state.entryString.slice(0, index) + (isEntry ? '.' : puzzleString[index]) + state.entryString.slice(index + 1)
+            entryString:
+                state.entryString.slice(0, index) + (isEntry ? '.' : puzzleString.charAt(index)) + state.entryString.slice(index + 1)
         });
     };
     const moveSelection = (selection: SetStateAction<number | null>) =>

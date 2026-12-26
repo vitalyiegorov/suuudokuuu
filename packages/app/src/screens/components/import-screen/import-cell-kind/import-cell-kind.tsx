@@ -20,11 +20,11 @@ export const ImportCellKind = ({ puzzleString, review, onToggle }: Props) => {
         return null;
     }
 
-    const isEntry = isDefined(selectedCellIndex) && digitPattern.test(entryString[selectedCellIndex]);
+    const isEntry = isDefined(selectedCellIndex) && digitPattern.test(entryString.charAt(selectedCellIndex));
     const isScannedDigit =
         isDefined(selectedCellIndex) &&
         scannedCellIndexes.includes(selectedCellIndex) &&
-        (isEntry || digitPattern.test(puzzleString[selectedCellIndex]));
+        (isEntry || digitPattern.test(puzzleString.charAt(selectedCellIndex)));
 
     return isScannedDigit ? (
         <ImportEntryKind isEntry={isEntry} onToggle={onToggle} />

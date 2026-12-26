@@ -52,10 +52,10 @@ export const FieldChainWitness = ({ boardSize, cellMargin, cellSize, chain, fill
                             strokeDasharray={strokeDasharray}
                             strokeOpacity={strokeOpacity}
                             strokeWidth={strokeWidth}
-                            x1={previous.x}
-                            x2={current.x}
-                            y1={previous.y}
-                            y2={current.y}
+                            x1={previous?.x}
+                            x2={current?.x}
+                            y1={previous?.y}
+                            y2={current?.y}
                         />
                     );
                 })}

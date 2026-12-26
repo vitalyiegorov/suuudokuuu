@@ -45,7 +45,7 @@ test('the printable hub lists every booklet and publishes the tier list as struc
 
 test('every booklet link downloads a real PDF document', async ({ request }) => {
     const html = await fetchPageHtml(request, printableHubPath);
-    const downloadPaths = Array.from(html.matchAll(DownloadLinkPattern), match => match[1]);
+    const downloadPaths = Array.from(html.matchAll(DownloadLinkPattern), match => match[1] ?? '');
 
     await expectPdfDocuments(request, downloadPaths);
 });
@@ -53,7 +53,7 @@ test('every booklet link downloads a real PDF document', async ({ request }) => 
 for (const locale of nonLatinBookletLocales) {
     test(`the ${locale} printable hub serves its own booklet for every tier`, async ({ request }) => {
         const html = await fetchPageHtml(request, `/${locale}${printableHubPath}`);
-        const localizedPaths = Array.from(html.matchAll(DownloadLinkPattern), match => match[1]).filter(path =>
+        const localizedPaths = Array.from(html.matchAll(DownloadLinkPattern), match => match[1] ?? '').filter(path =>
             path.startsWith(`/${locale}/`)
         );
 
