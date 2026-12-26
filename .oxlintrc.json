@@ -296,7 +296,14 @@
                 "id-match": "error",
                 "logical-assignment-operators": "error",
                 "max-classes-per-file": "error",
-                "max-lines": "error",
+                "max-lines": [
+                    "error",
+                    {
+                        "max": 300,
+                        "skipBlankLines": true,
+                        "skipComments": true
+                    }
+                ],
                 "max-lines-per-function": [
                     "error",
                     {
@@ -1194,6 +1201,10 @@
                 "bun:test/warn-todo": "error",
                 "no-restricted-properties": [
                     "error",
+                    {
+                        "property": "toSorted",
+                        "message": "The Hermes engine the app ships has no Array#toSorted. Sort a copy with [...items].sort()."
+                    },
                     {
                         "object": "Reflect",
                         "property": "get",
