@@ -8,8 +8,8 @@ import { createAnimatedComponent, interpolateColor, useAnimatedStyle, useDerived
 
 import { cs, isDefined } from '@rnw-community/shared';
 
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { useReduceMotion } from '../../../preference/hook/use-reduce-motion.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { PanelControlHitSlopConstant } from '../../constant/panel-control-size.constant.ts';
 import { useDigitTextStyle } from '../../hooks/use-digit-text-style.hook.ts';
 import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook.ts';

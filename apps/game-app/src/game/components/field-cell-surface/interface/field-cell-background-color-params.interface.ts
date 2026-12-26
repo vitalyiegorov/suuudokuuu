@@ -1,4 +1,4 @@
-import type { BWDarkTheme } from '../../../../theme/themes/bw.theme.ts';
+import type { BWDarkTheme } from '../../../../theme/constant/bw-theme.constant.ts';
 
 export interface FieldCellBackgroundColorParamsInterface {
     readonly isActive: boolean;

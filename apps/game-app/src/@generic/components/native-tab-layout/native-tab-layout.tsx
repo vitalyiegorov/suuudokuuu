@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react/macro';
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
 import { use } from 'react';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { TabBarInsetContext } from '../main-tab-layout/context/tab-bar-inset.context.ts';
 import { MainTabSelectors } from '../main-tab-layout/main-tab-layout.selectors.ts';
 

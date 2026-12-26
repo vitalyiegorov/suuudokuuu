@@ -227,7 +227,7 @@ msgstr "সুডোকু বোর্ডের সংখ্যাগুলো�
 msgid "Advanced"
 msgstr "উন্নত"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "AIC"
 msgstr "AIC"
 
@@ -246,7 +246,7 @@ msgstr "একটি সংখ্যার সব ঘর (1-9)"
 msgid "All progress will be lost"
 msgstr "সব অগ্রগতি হারিয়ে যাবে"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "ALS-XZ"
 msgstr "ALS-XZ"
 
@@ -410,7 +410,7 @@ msgstr "ব্লক {regionNumber}-এ শুধু একটি খালি �
 msgid "Box {regionNumber} has one empty cell left."
 msgstr "ব্লক {regionNumber}-এ শুধু একটি খালি ঘর বাকি।"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Box-Line Reduction"
 msgstr "বক্স-লাইন হ্রাস"
 
@@ -422,7 +422,7 @@ msgstr "শাখা {branchNumber} / {branchCount}: যদি {path}. এই �
 msgid "Branch {branchNumber} of {branchCount}: if {path}. This branch rules out {eliminations}."
 msgstr "শাখা {branchNumber} / {branchCount}: যদি {path}. এই শাখা {eliminations} বাদ দেয়।"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "BUG+1"
 msgstr "BUG+1"
 
@@ -457,7 +457,7 @@ msgstr "প্রার্থীর লেখা"
 msgid "Candidates"
 msgstr "প্রার্থী"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Cell Forcing Chain"
 msgstr "ঘর বাধ্যকারী শৃঙ্খল"
 
@@ -653,7 +653,7 @@ msgstr "কাস্টমাইজ করুন"
 msgid "Customize your Sudoku experience: themes, difficulty, and gameplay preferences."
 msgstr "আপনার সুডোকু অভিজ্ঞতা সাজিয়ে নিন: থিম, কঠিনতা ও খেলার পছন্দ।"
 
-#: src/@generic/hooks/use-timer-text.hook.ts
+#: src/@generic/hook/use-timer-text.hook.ts
 msgid "d"
 msgstr "d"
 
@@ -774,7 +774,7 @@ msgstr "প্রতিটি প্রকাশ করা ইঙ্গিত �
 msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "প্রতিটি চিহ্নিত ঘর হাইলাইট করা সব ঘর দেখতে পায়, তাই {eliminationList}।"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Easy"
 msgstr "সহজ"
@@ -791,7 +791,7 @@ msgstr "যেভাবেই হোক, {valueList} এমন একটি ঘ�
 msgid "Empty cell text"
 msgstr "খালি ঘরের লেখা"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Empty Rectangle"
 msgstr "ফাঁকা আয়তক্ষেত্র"
 
@@ -876,11 +876,11 @@ msgstr "সংকেত খোঁজা হচ্ছে"
 msgid "Finish a puzzle and it will appear here."
 msgstr "একটি সুদোকু শেষ করলে এটি এখানে দেখাবে।"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Finned Swordfish"
 msgstr "Finned Swordfish"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Finned X-Wing"
 msgstr "Finned X-Wing"
 
@@ -908,7 +908,7 @@ msgstr "Français"
 msgid "From the highlighted cells, every possibility is followed until it hits a contradiction or the same result."
 msgstr "হাইলাইট করা ঘরগুলো থেকে প্রতিটি সম্ভাবনা অনুসরণ করা হয় যতক্ষণ না তা বিরোধ বা একই ফলাফলে পৌঁছায়।"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Full House"
 msgstr "শেষ খালি ঘর"
 
@@ -958,7 +958,7 @@ msgstr "সোনালি"
 msgid "Grouped surface"
 msgstr "গ্রুপ পৃষ্ঠ"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Guess"
 msgstr "অনুমান"
 
@@ -966,7 +966,7 @@ msgstr "অনুমান"
 msgid "Guidance"
 msgstr "সহায়তা"
 
-#: src/@generic/hooks/use-timer-text.hook.ts
+#: src/@generic/hook/use-timer-text.hook.ts
 msgid "h"
 msgstr "h"
 
@@ -974,7 +974,7 @@ msgstr "h"
 msgid "handwritten"
 msgstr "হাতে লেখা"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Hard"
 msgstr "কঠিন"
@@ -983,7 +983,7 @@ msgstr "কঠিন"
 msgid "Hard is set. Replay finished puzzles move by move from History and see the techniques used."
 msgstr "কঠিন বেছে নেওয়া হয়েছে। ইতিহাস থেকে শেষ করা ধাঁধাগুলো চাল ধরে ধরে আবার দেখুন এবং ব্যবহৃত কৌশলগুলো জানুন।"
 
-#: src/@generic/utils/get-mistakes-type-text.util.ts
+#: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/components/history-games-summary-band/history-games-summary-band.tsx
 #: src/history/components/history-progress-box/history-progress-box.tsx
 #: src/scoring/components/scoring.screen.tsx
@@ -995,7 +995,7 @@ msgstr "হার্ডকোর"
 msgid "Hardest solve"
 msgstr "সবচেয়ে কঠিন সমাধান"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Hell"
 msgstr "নরক"
@@ -1004,19 +1004,19 @@ msgstr "নরক"
 msgid "Help Ukraine win"
 msgstr "ইউক্রেনকে জিততে সাহায্য করুন"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Hidden Pair"
 msgstr "লুকানো জোড়া"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Hidden Quad"
 msgstr "লুকানো চতুষ্টয়"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Hidden Single"
 msgstr "লুকানো একক"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Hidden Triple"
 msgstr "লুকানো ত্রয়ী"
 
@@ -1177,7 +1177,7 @@ msgstr "হাইলাইট করা ব্লকে {valueList} শুধু
 msgid "Incomplete"
 msgstr "অসম্পূর্ণ"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Infinity"
 msgstr "অসীম"
@@ -1214,7 +1214,7 @@ msgstr "এগিয়ে আছে"
 msgid "It was a tie"
 msgstr "এটি ড্র ছিল"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Jellyfish"
 msgstr "Jellyfish"
 
@@ -1333,7 +1333,7 @@ msgstr "হার"
 msgid "Low contrast"
 msgstr "কম কনট্রাস্ট"
 
-#: src/@generic/hooks/use-timer-text.hook.ts
+#: src/@generic/hook/use-timer-text.hook.ts
 msgid "m"
 msgstr "m"
 
@@ -1353,7 +1353,7 @@ msgstr "বোর্ডের অবস্থাগুলোর মধ্যে 
 msgid "Maybe later"
 msgstr "হয়তো পরে"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Medium"
 msgstr "মাঝারি"
@@ -1397,19 +1397,19 @@ msgstr "আমার থিম"
 msgid "My themes"
 msgstr "আমার থিমগুলো"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Naked Pair"
 msgstr "উন্মুক্ত জোড়া"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Naked Quad"
 msgstr "উন্মুক্ত চতুষ্টয়"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Naked Single"
 msgstr "উন্মুক্ত একক"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Naked Triple"
 msgstr "উন্মুক্ত ত্রয়ী"
 
@@ -1429,7 +1429,7 @@ msgstr "নতুন ব্যক্তিগত সেরা"
 msgid "New puzzle in {hoursText} {minutesText}"
 msgstr "নতুন সুডোকু {hoursText} {minutesText} পরে"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Newbie"
 msgstr "নতুন"
@@ -1450,7 +1450,7 @@ msgstr "পরবর্তী"
 msgid "Next move"
 msgstr "পরের চাল"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Nightmare"
 msgstr "দুঃস্বপ্ন"
@@ -1459,7 +1459,7 @@ msgstr "দুঃস্বপ্ন"
 msgid "Nightmare is set. See every puzzle's SE rating; Hell and Infinity go further."
 msgstr "দুঃস্বপ্ন বেছে নেওয়া হয়েছে। প্রতিটি ধাঁধার SE রেটিং দেখুন; নরক ও অসীম আরও কঠিন।"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Nishio Forcing Chain"
 msgstr "নিশিও বাধ্যকারী শৃঙ্খল"
 
@@ -1706,11 +1706,11 @@ msgstr "খেলা হয়েছে"
 msgid "Playing with fewer mistakes allowed gives you a score multiplier:"
 msgstr "কম ভুলের সুযোগ নিয়ে খেললে স্কোর গুণক পাবেন:"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Pointing Pair"
 msgstr "নির্দেশক জোড়া"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Pointing Triple"
 msgstr "নির্দেশক ত্রয়ী"
 
@@ -1812,11 +1812,11 @@ msgstr "রেকর্ডিং"
 msgid "Redo"
 msgstr "আবার করুন"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Region Forcing Chain"
 msgstr "অঞ্চল বাধ্যকারী শৃঙ্খল"
 
-#: src/@generic/utils/get-mistakes-type-text.util.ts
+#: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Relaxed"
@@ -1931,11 +1931,11 @@ msgstr "একই মানের ঘর"
 msgid "Same-value cell text"
 msgstr "একই মানের ঘরের লেখা"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Sashimi Swordfish"
 msgstr "Sashimi Swordfish"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Sashimi X-Wing"
 msgstr "Sashimi X-Wing"
 
@@ -2080,7 +2080,7 @@ msgstr "নির্বাচিত ঘরের মিলে যাওয়া �
 msgid "Show the row, column, and box for the selected cell"
 msgstr "নির্বাচিত ঘরের সারি, কলাম ও বাক্স দেখান"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Simple Coloring"
 msgstr "সরল রঙকরণ"
 
@@ -2153,7 +2153,7 @@ msgstr "সুডোকু ঘরের মধ্যে ফাঁক"
 msgid "Spacious"
 msgstr "প্রশস্ত"
 
-#: src/@generic/utils/get-mistakes-type-text.util.ts
+#: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 #: src/settings/hooks/use-settings-option-labels.hook.ts
@@ -2216,7 +2216,7 @@ msgstr "হালকা পৃষ্ঠের লেখা"
 msgid "Sudoku board, 9 by 9 cells"
 msgstr "সুডোকু বোর্ড, 9 বাই 9 ঘর"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Sue de Coq"
 msgstr "সু দে কক"
 
@@ -2269,7 +2269,7 @@ msgstr "SuuudokuuU: গেম"
 msgid "Svenska"
 msgstr "Svenska"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Swordfish"
 msgstr "Swordfish"
 
@@ -2516,11 +2516,11 @@ msgstr "পূর্বাবস্থায় ফেরালে বাতি�
 msgid "Undoing a placement"
 msgstr "বসানো ফিরিয়ে নেওয়া"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Unique Rectangle"
 msgstr "অনন্য আয়তক্ষেত্র"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/screens/components/settings-screen/settings.screen.tsx
 msgid "Unknown"
 msgstr "অজানা"
@@ -2597,7 +2597,7 @@ msgstr "ট্যাপ ও গেমের কাজে কম্পন দি�
 msgid "Vibration"
 msgstr "ভাইব্রেশন"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "W-Wing"
 msgstr "W-Wing"
 
@@ -2654,23 +2654,23 @@ msgstr "ভুল মান। {maxMistakes}টির মধ্যে {mistakeCo
 msgid "Wrong value. Too many mistakes, the run is over."
 msgstr "ভুল মান। অনেক বেশি ভুল, খেলা শেষ।"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "X-Chain"
 msgstr "X-Chain"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "X-Wing"
 msgstr "X-Wing"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "XY-Chain"
 msgstr "XY-Chain"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "XY-Wing"
 msgstr "XY-Wing"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "XYZ-Wing"
 msgstr "XYZ-Wing"
 

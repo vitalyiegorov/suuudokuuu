@@ -1,8 +1,8 @@
 import { useLingui } from '@lingui/react';
 import { use } from 'react';
 
-import { techniqueLabelsConstant } from '../../../@generic/constants/technique-labels.constant.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { techniqueLabelsConstant } from '../../../@generic/constant/technique-labels.constant.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { getTechniqueTierColor } from '../../utils/get-technique-tier-color.util.ts';
 import { ChallengeStatTile } from '../challenge-stat-tile/challenge-stat-tile.tsx';
 import { TechniqueGlyph } from '../technique-glyph/technique-glyph.tsx';

@@ -3,7 +3,7 @@ import { FitText } from '@suuudokuuu/ui';
 import { use } from 'react';
 import { type TextProps } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { HeaderStyles as styles } from './header.styles.ts';
 

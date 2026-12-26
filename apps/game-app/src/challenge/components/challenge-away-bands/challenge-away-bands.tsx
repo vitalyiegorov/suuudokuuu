@@ -3,7 +3,7 @@ import { View } from 'react-native';
 
 import { isEmptyArray } from '@rnw-community/shared';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { ChallengeAwayBandsSelectors } from './challenge-away-bands.selectors.ts';
 import { ChallengeAwayBandsStyles as styles } from './challenge-away-bands.styles.ts';

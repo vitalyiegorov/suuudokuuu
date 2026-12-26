@@ -227,7 +227,7 @@ msgstr "调整数独棋盘上的数字大小"
 msgid "Advanced"
 msgstr "高级"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "AIC"
 msgstr "AIC"
 
@@ -246,7 +246,7 @@ msgstr "某个数字的所有格（1-9）"
 msgid "All progress will be lost"
 msgstr "所有进度都会丢失"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "ALS-XZ"
 msgstr "ALS-XZ"
 
@@ -410,7 +410,7 @@ msgstr "宫 {regionNumber} 只剩一个空格，{value} 应填在那里。"
 msgid "Box {regionNumber} has one empty cell left."
 msgstr "宫 {regionNumber} 只剩一个空格。"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Box-Line Reduction"
 msgstr "宫线消解"
 
@@ -422,7 +422,7 @@ msgstr "分支 {branchNumber}/{branchCount}：如果 {path}。此分支得出 {p
 msgid "Branch {branchNumber} of {branchCount}: if {path}. This branch rules out {eliminations}."
 msgstr "分支 {branchNumber}/{branchCount}：如果 {path}。此分支排除 {eliminations}。"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "BUG+1"
 msgstr "BUG+1"
 
@@ -457,7 +457,7 @@ msgstr "候选数字文字"
 msgid "Candidates"
 msgstr "候选数字"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Cell Forcing Chain"
 msgstr "单元格强制链"
 
@@ -653,7 +653,7 @@ msgstr "自定义"
 msgid "Customize your Sudoku experience: themes, difficulty, and gameplay preferences."
 msgstr "自定义你的数独体验：主题、难度和玩法偏好。"
 
-#: src/@generic/hooks/use-timer-text.hook.ts
+#: src/@generic/hook/use-timer-text.hook.ts
 msgid "d"
 msgstr "d"
 
@@ -774,7 +774,7 @@ msgstr "每揭示一个提示层级"
 msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "每个标记的单元格都能看到所有突出显示的单元格，因此 {eliminationList}。"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Easy"
 msgstr "简单"
@@ -791,7 +791,7 @@ msgstr "无论哪种情况，{valueList} 都会落在标记单元格能看到的
 msgid "Empty cell text"
 msgstr "空单元格文字"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Empty Rectangle"
 msgstr "空矩形"
 
@@ -876,11 +876,11 @@ msgstr "正在查找提示"
 msgid "Finish a puzzle and it will appear here."
 msgstr "完成一局数独后会显示在这里。"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Finned Swordfish"
 msgstr "Finned Swordfish"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Finned X-Wing"
 msgstr "Finned X-Wing"
 
@@ -908,7 +908,7 @@ msgstr "Français"
 msgid "From the highlighted cells, every possibility is followed until it hits a contradiction or the same result."
 msgstr "从突出显示的单元格出发，沿每种可能性推演，直到出现矛盾或得到相同的结果。"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Full House"
 msgstr "最后余格"
 
@@ -958,7 +958,7 @@ msgstr "金色"
 msgid "Grouped surface"
 msgstr "分组表面"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Guess"
 msgstr "猜测"
 
@@ -966,7 +966,7 @@ msgstr "猜测"
 msgid "Guidance"
 msgstr "辅助"
 
-#: src/@generic/hooks/use-timer-text.hook.ts
+#: src/@generic/hook/use-timer-text.hook.ts
 msgid "h"
 msgstr "h"
 
@@ -974,7 +974,7 @@ msgstr "h"
 msgid "handwritten"
 msgstr "手写"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Hard"
 msgstr "困难"
@@ -983,7 +983,7 @@ msgstr "困难"
 msgid "Hard is set. Replay finished puzzles move by move from History and see the techniques used."
 msgstr "已选择困难。从历史记录中逐步回放已完成的谜题，查看所用技巧。"
 
-#: src/@generic/utils/get-mistakes-type-text.util.ts
+#: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/components/history-games-summary-band/history-games-summary-band.tsx
 #: src/history/components/history-progress-box/history-progress-box.tsx
 #: src/scoring/components/scoring.screen.tsx
@@ -995,7 +995,7 @@ msgstr "硬核"
 msgid "Hardest solve"
 msgstr "最难纪录"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Hell"
 msgstr "地狱"
@@ -1004,19 +1004,19 @@ msgstr "地狱"
 msgid "Help Ukraine win"
 msgstr "帮助乌克兰获胜"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Hidden Pair"
 msgstr "隐性数对"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Hidden Quad"
 msgstr "隐性四数组"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Hidden Single"
 msgstr "隐性单数"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Hidden Triple"
 msgstr "隐性三数组"
 
@@ -1177,7 +1177,7 @@ msgstr "在突出显示的宫中，{valueList} 只能填入一行和一列，而
 msgid "Incomplete"
 msgstr "未完成"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Infinity"
 msgstr "无限"
@@ -1214,7 +1214,7 @@ msgstr "领先"
 msgid "It was a tie"
 msgstr "平局"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Jellyfish"
 msgstr "Jellyfish"
 
@@ -1333,7 +1333,7 @@ msgstr "失败"
 msgid "Low contrast"
 msgstr "低对比度"
 
-#: src/@generic/hooks/use-timer-text.hook.ts
+#: src/@generic/hook/use-timer-text.hook.ts
 msgid "m"
 msgstr "m"
 
@@ -1353,7 +1353,7 @@ msgstr "棋盘状态之间的区分度最大"
 msgid "Maybe later"
 msgstr "以后再说"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Medium"
 msgstr "中等"
@@ -1397,19 +1397,19 @@ msgstr "我的主题"
 msgid "My themes"
 msgstr "我的主题"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Naked Pair"
 msgstr "显性数对"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Naked Quad"
 msgstr "显性四数组"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Naked Single"
 msgstr "显性单数"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Naked Triple"
 msgstr "显性三数组"
 
@@ -1429,7 +1429,7 @@ msgstr "新的个人最佳"
 msgid "New puzzle in {hoursText} {minutesText}"
 msgstr "距新数独还有 {hoursText} {minutesText}"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Newbie"
 msgstr "新手"
@@ -1450,7 +1450,7 @@ msgstr "下一步"
 msgid "Next move"
 msgstr "下一步"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Nightmare"
 msgstr "噩梦"
@@ -1459,7 +1459,7 @@ msgstr "噩梦"
 msgid "Nightmare is set. See every puzzle's SE rating; Hell and Infinity go further."
 msgstr "已选择噩梦。查看每道谜题的 SE 评级；地狱和无限难度更进一步。"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Nishio Forcing Chain"
 msgstr "Nishio 强制链"
 
@@ -1706,11 +1706,11 @@ msgstr "已玩"
 msgid "Playing with fewer mistakes allowed gives you a score multiplier:"
 msgstr "允许错误越少，分数倍率越高："
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Pointing Pair"
 msgstr "指向数对"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Pointing Triple"
 msgstr "指向三数组"
 
@@ -1812,11 +1812,11 @@ msgstr "记录中"
 msgid "Redo"
 msgstr "重做"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Region Forcing Chain"
 msgstr "区域强制链"
 
-#: src/@generic/utils/get-mistakes-type-text.util.ts
+#: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Relaxed"
@@ -1931,11 +1931,11 @@ msgstr "相同数值单元格"
 msgid "Same-value cell text"
 msgstr "相同数值单元格文字"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Sashimi Swordfish"
 msgstr "Sashimi Swordfish"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Sashimi X-Wing"
 msgstr "Sashimi X-Wing"
 
@@ -2080,7 +2080,7 @@ msgstr "显示所选单元格的匹配笔记"
 msgid "Show the row, column, and box for the selected cell"
 msgstr "显示所选单元格所在的行、列和宫格"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Simple Coloring"
 msgstr "简单染色"
 
@@ -2153,7 +2153,7 @@ msgstr "数独单元格之间的间距"
 msgid "Spacious"
 msgstr "宽松"
 
-#: src/@generic/utils/get-mistakes-type-text.util.ts
+#: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 #: src/settings/hooks/use-settings-option-labels.hook.ts
@@ -2216,7 +2216,7 @@ msgstr "淡色表面文字"
 msgid "Sudoku board, 9 by 9 cells"
 msgstr "数独棋盘，9 乘 9 单元格"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Sue de Coq"
 msgstr "Sue de Coq"
 
@@ -2269,7 +2269,7 @@ msgstr "SuuudokuuU：游戏"
 msgid "Svenska"
 msgstr "Svenska"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Swordfish"
 msgstr "Swordfish"
 
@@ -2516,11 +2516,11 @@ msgstr "撤销也会收回被撤销落子所得的分数，因此重新填写同
 msgid "Undoing a placement"
 msgstr "撤销一次填入"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Unique Rectangle"
 msgstr "唯一矩形"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/screens/components/settings-screen/settings.screen.tsx
 msgid "Unknown"
 msgstr "未知"
@@ -2597,7 +2597,7 @@ msgstr "点按和游戏操作时振动"
 msgid "Vibration"
 msgstr "振动"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "W-Wing"
 msgstr "W-Wing"
 
@@ -2654,23 +2654,23 @@ msgstr "数值错误。第 {mistakeCount} 次错误，共 {maxMistakes} 次。"
 msgid "Wrong value. Too many mistakes, the run is over."
 msgstr "数值错误。错误次数过多，本局结束。"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "X-Chain"
 msgstr "X-Chain"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "X-Wing"
 msgstr "X-Wing"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "XY-Chain"
 msgstr "XY-Chain"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "XY-Wing"
 msgstr "XY-Wing"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "XYZ-Wing"
 msgstr "XYZ-Wing"
 

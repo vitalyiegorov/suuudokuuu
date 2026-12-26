@@ -1,8 +1,8 @@
 import { useLingui } from '@lingui/react/macro';
 import { AppMetricStrip, AppMetricStripItem, AppMetricStripSeparator, AppMetricStripValueItem } from '@suuudokuuu/ui';
 
-import { useTimerText } from '../../../../@generic/hooks/use-timer-text.hook.ts';
-import { useSettings } from '../../../../settings/query/use-settings.query.ts';
+import { useTimerText } from '../../../../@generic/hook/use-timer-text.hook.ts';
+import { useSettings } from '../../../../preference/hook/use-settings.hook.ts';
 import { GameScreenMistakesValue } from '../game-screen-mistakes-value/game-screen-mistakes-value.tsx';
 import { GameScreenSelectors } from '../game-screen.selectors.ts';
 

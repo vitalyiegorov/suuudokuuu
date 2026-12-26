@@ -9,14 +9,14 @@ import { isNotEmptyArray } from '@rnw-community/shared';
 
 import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page.tsx';
 import { StickyFooterBand } from '../../../@generic/components/sticky-footer-band/sticky-footer-band.tsx';
+import { useSettings } from '../../../preference/hook/use-settings.hook.ts';
 import { ThemeListRowEditButton } from '../../../settings/component/theme-list-row-edit-button/theme-list-row-edit-button.tsx';
 import { ThemeListRow } from '../../../settings/component/theme-list-row/theme-list-row.tsx';
 import { useSettingsOptionDescriptions } from '../../../settings/hooks/use-settings-option-descriptions.hook.ts';
 import { useSettingsOptionLabels } from '../../../settings/hooks/use-settings-option-labels.hook.ts';
-import { useSettings } from '../../../settings/query/use-settings.query.ts';
 import { Themes } from '../../../theme/constant/themes.constant.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
-import { useCustomThemes } from '../../../theme/query/use-custom-themes.query.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
+import { useCustomThemes } from '../../../theme/hook/use-custom-themes.hook.ts';
 
 import { ThemesScreenSelectors } from './themes-screen.selectors.ts';
 import { ThemesScreenStyles as styles } from './themes-screen.styles.ts';

@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-import { ShortScreenHeightConstant } from '../../../../@generic/constants/short-screen-height.constant.ts';
+import { ShortScreenHeightConstant } from '../../../../@generic/constant/short-screen-height.constant.ts';
 import { ImportHeaderHeightConstant } from '../constants/import-header-height.constant.ts';
 
 const narrowFrameWidth = 360;

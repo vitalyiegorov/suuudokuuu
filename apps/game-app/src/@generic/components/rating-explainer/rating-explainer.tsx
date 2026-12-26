@@ -7,8 +7,8 @@ import { isDefined, isPositiveNumber } from '@rnw-community/shared';
 
 import { seRatingBands } from '../../../history/constants/se-rating-band.constant.ts';
 import { getSeRatingBand } from '../../../history/utils/get-se-rating-band.util.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
-import { formatSeRatingValue } from '../../utils/format-se-rating-value.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
+import { formatSeRatingValue } from '../../util/format-se-rating-value.util.ts';
 import { BlackText } from '../black-text/black-text.tsx';
 import { Header } from '../header/header.tsx';
 import { RatingBadge } from '../rating-badge/rating-badge.tsx';

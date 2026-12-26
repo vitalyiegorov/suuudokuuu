@@ -1,6 +1,6 @@
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { SecondsPerDay, SecondsPerHour, SecondsPerMinute } from '../../@generic/constants/time.constant.ts';
+import { SecondsPerDay, SecondsPerHour, SecondsPerMinute } from '../../@generic/constant/time.constant.ts';
 import { ChallengeDurationUnit } from '../enums/challenge-duration-unit.enum.ts';
 
 import type { ChallengeDurationPartsInterface } from '../interfaces/challenge-duration.interface.ts';

@@ -4,11 +4,11 @@ import { use } from 'react';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { useVibration } from '../../../../@generic/hooks/use-vibration.hook.ts';
 import { WinConfettiContext } from '../../../../confetti/context/win-confetti.context.ts';
 import { GameContext } from '../../../../game/context/game.context.tsx';
 import { useCurrentRun } from '../../../../game/query/use-current-run.query.ts';
 import { useElapsedTime } from '../../../../game/query/use-elapsed-time.query.ts';
+import { useVibration } from '../../../../preference/hook/use-vibration.hook.ts';
 import { useGameEngineEvents } from '../hooks/use-game-engine-events.hook.ts';
 
 import type { FieldRef } from '../../../../game/components/field/field.tsx';

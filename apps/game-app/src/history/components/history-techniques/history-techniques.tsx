@@ -6,9 +6,9 @@ import { Text, View } from 'react-native';
 import { isDefined } from '@rnw-community/shared';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
-import { techniqueLabelsConstant } from '../../../@generic/constants/technique-labels.constant.ts';
-import { formatSeRatingValue } from '../../../@generic/utils/format-se-rating-value.util.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { techniqueLabelsConstant } from '../../../@generic/constant/technique-labels.constant.ts';
+import { formatSeRatingValue } from '../../../@generic/util/format-se-rating-value.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { historyGetTechniqueUsageList } from '../../utils/history-get-technique-usage.util.ts';
 import { HistorySectionTitle } from '../history-section-title/history-section-title.tsx';
 import { HistoryTechniqueTile } from '../history-technique-tile/history-technique-tile.tsx';

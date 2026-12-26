@@ -1,7 +1,7 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { use } from 'react';
 
-import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { DifficultyComplexityOption } from '../difficulty-complexity-option/difficulty-complexity-option.tsx';
 import { DifficultyComplexityRailInfinityOption } from '../difficulty-complexity-rail-infinity-option/difficulty-complexity-rail-infinity-option.tsx';
 import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles.ts';

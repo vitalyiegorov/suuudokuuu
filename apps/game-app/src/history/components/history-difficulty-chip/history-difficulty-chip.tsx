@@ -2,7 +2,7 @@ import { use } from 'react';
 import { Pressable } from 'react-native';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { HistoryDifficultyChipStyles as styles } from './history-difficulty-chip.styles.ts';
 

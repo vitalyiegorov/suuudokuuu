@@ -5,8 +5,8 @@ import { use } from 'react';
 import { View } from 'react-native';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
-import { techniqueLabelsConstant } from '../../../@generic/constants/technique-labels.constant.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { techniqueLabelsConstant } from '../../../@generic/constant/technique-labels.constant.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { ReplayTechniqueSelectors } from './replay-technique.selectors.ts';
 import { ReplayTechniqueStyles as styles } from './replay-technique.styles.ts';

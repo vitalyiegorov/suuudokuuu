@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { EdgeFade } from '@rnw-community/react-native-screen-chrome';
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { useBackdropRecompositeRef } from '../../hooks/use-backdrop-recomposite-ref.hook.ts';
 import { FloatingTabBarItem } from '../floating-tab-bar-item/floating-tab-bar-item.tsx';
 import { FloatingTabBarSurface } from '../floating-tab-bar-surface/floating-tab-bar-surface.tsx';

@@ -7,8 +7,8 @@ import Svg, { Path, Rect } from 'react-native-svg';
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { applyColorAlpha } from '../../../@generic/util/apply-color-alpha.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { gameGetBlockRadius } from '../../utils/game-get-block-radius.util.ts';
 
 import { BoardLinesStyles as styles } from './board-lines.styles.ts';

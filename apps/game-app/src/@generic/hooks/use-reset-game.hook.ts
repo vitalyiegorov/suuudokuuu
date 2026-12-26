@@ -4,8 +4,8 @@ import * as Fiber from 'effect/Fiber';
 import * as Option from 'effect/Option';
 import { useEffect, useState } from 'react';
 
-import { appRuntime } from '../runtime/app.runtime.ts';
-import { logErrorCause } from '../utils/log-error-cause.util.ts';
+import { appRuntime } from '../../storage/runtime/app.runtime.ts';
+import { logErrorCause } from '../util/log-error-cause.util.ts';
 
 import type { CurrentRunType } from '@suuudokuuu/progress';
 

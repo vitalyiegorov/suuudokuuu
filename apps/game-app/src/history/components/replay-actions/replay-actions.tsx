@@ -7,8 +7,8 @@ import { Pressable } from 'react-native';
 
 import { HeaderBackButtonGlyphSize } from '../../../@generic/components/header-back-button/constant/header-back-button.constant.ts';
 import { HeaderBackButtonStyles } from '../../../@generic/components/header-back-button/header-back-button.styles.ts';
-import { i18nIsRightToLeftLocale } from '../../../@generic/utils/i18n-is-right-to-left-locale.util.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { i18nIsRightToLeftLocale } from '../../../@generic/util/i18n-is-right-to-left-locale.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { ReplayActionsSelectors } from './replay-actions.selectors.ts';
 

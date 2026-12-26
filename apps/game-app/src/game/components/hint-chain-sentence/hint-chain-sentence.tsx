@@ -4,7 +4,7 @@ import { ForcingOutcomeKindEnum } from '@suuudokuuu/techniques';
 import { use } from 'react';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { gameGetCellName } from '../../utils/game-get-cell-name.util.ts';
 import { HintStepNarrationSelectors } from '../hint-step-narration/hint-step-narration.selectors.ts';
 import { HintStepNarrationStyles as styles } from '../hint-step-narration/hint-step-narration.styles.ts';

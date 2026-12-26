@@ -67,7 +67,7 @@ stay exclusively build-time.
 
 ## Runtime Accessor: `getBrand()`
 
-`apps/game-app/src/@generic/utils/get-brand.util.ts` reads
+`apps/game-app/src/@generic/util/get-brand.util.ts` reads
 `Constants.expoConfig?.extra?.brand`, validates it against `BrandSchema`
 (`apps/game-app/src/@generic/schema/brand.schema.ts`), and returns the parsed
 value. If the config is missing or fails validation, it returns a fallback
@@ -83,13 +83,13 @@ const fallbackBrand: BrandType = {
 
 Runtime consumers call `getBrand()` instead of hardcoding brand values:
 
-- `@generic/constants/donation.constant.ts` sets `donationLinkConstant` from
+- `@generic/constant/donation.constant.ts` sets `donationLinkConstant` from
   `getBrand().links.donation`.
 - `settings/component/settings-app-footer/settings-app-footer.tsx` and
   `screens/components/home-screen/home.screen.tsx` read
   `getBrand().appName` for the version label and the home screen title.
 
-`settings/utils/get-default-settings.util.ts` sets the default `theme` from
+`storage/util/get-default-settings.util.ts` sets the default `theme` from
 `getBrand().defaultTheme`, so a fresh install seeds its starting theme from
 the active brand configuration instead of a hardcoded value. This only
 affects the settings row seeded on first launch; existing users keep whatever

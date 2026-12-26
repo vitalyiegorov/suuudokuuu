@@ -13,8 +13,8 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useUnistyles } from 'react-native-unistyles';
 
+import { useReduceMotion } from '../../../preference/hook/use-reduce-motion.hook.ts';
 import { useIridescentColor } from '../../hooks/use-iridescent-color.hook.ts';
-import { useReduceMotion } from '../../hooks/use-reduce-motion.hook.ts';
 
 import { CelebrationPulseRing } from './celebration-pulse-ring/celebration-pulse-ring.tsx';
 import { CelebrationPulseStyles as styles } from './celebration-pulse.styles.ts';

@@ -2,7 +2,7 @@ import { ChainLinkEnum } from '@suuudokuuu/techniques';
 import { use } from 'react';
 import { Line } from 'react-native-svg';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { gameGetWitnessBadgeColors } from '../../utils/game-get-witness-badge-colors.util.ts';
 import { gameGetWitnessBadges } from '../../utils/game-get-witness-badges.util.ts';
 import { FieldWitnessCandidate } from '../field-witness-candidate/field-witness-candidate.tsx';

@@ -6,20 +6,20 @@ import { View } from 'react-native';
 
 import { emptyFn, isNotEmptyString } from '@rnw-community/shared';
 
-import { Alert } from '../../../@generic/components/alert/alert.ts';
 import { ChromeScrollPage } from '../../../@generic/components/chrome-scroll-page/chrome-scroll-page.tsx';
 import { UkraineSupportCard } from '../../../@generic/components/ukraine-support-card/ukraine-support-card.tsx';
-import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook.ts';
-import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util.ts';
-import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util.ts';
-import { getMistakesTypeText } from '../../../@generic/utils/get-mistakes-type-text.util.ts';
-import { getMistakesValueText } from '../../../@generic/utils/get-mistakes-value-text.util.ts';
+import { useTimerText } from '../../../@generic/hook/use-timer-text.hook.ts';
+import { Alert } from '../../../@generic/util/alert.util.ts';
+import { getDifficultyMessage } from '../../../@generic/util/get-difficulty-message.util.ts';
+import { getLevelRatingText } from '../../../@generic/util/get-level-rating-text.util.ts';
+import { getMistakesTypeText } from '../../../@generic/util/get-mistakes-type-text.util.ts';
+import { getMistakesValueText } from '../../../@generic/util/get-mistakes-value-text.util.ts';
 import { GameContext } from '../../../game/context/game.context.tsx';
 import { useResumeGame } from '../../../game/hooks/use-resume-game.hook.ts';
 import { useShareGame } from '../../../game/hooks/use-share-game.hook.ts';
 import { useCurrentRun } from '../../../game/query/use-current-run.query.ts';
 import { runCurrentRunCommand } from '../../../game/utils/run-current-run-command.util.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { PauseScreenActions } from './pause-screen-actions/pause-screen-actions.tsx';
 import { PauseScreenHeader } from './pause-screen-header/pause-screen-header.tsx';

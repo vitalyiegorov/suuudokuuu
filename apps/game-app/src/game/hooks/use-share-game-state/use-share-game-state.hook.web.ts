@@ -5,9 +5,9 @@ import * as Clipboard from 'expo-clipboard';
 import * as Sharing from 'expo-sharing';
 import { Share } from 'react-native';
 
-import { Alert } from '../../../@generic/components/alert/alert.ts';
-import { appRuntime } from '../../../@generic/runtime/app.runtime.ts';
-import { logErrorCause } from '../../../@generic/utils/log-error-cause.util.ts';
+import { Alert } from '../../../@generic/util/alert.util.ts';
+import { logErrorCause } from '../../../@generic/util/log-error-cause.util.ts';
+import { appRuntime } from '../../../storage/runtime/app.runtime.ts';
 import { ShareLinkError } from '../../error/share-link.error.ts';
 
 import type { SharedPayloadKindEnum } from '@suuudokuuu/encoder';

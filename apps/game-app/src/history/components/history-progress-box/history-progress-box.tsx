@@ -1,7 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { View } from 'react-native';
 
-import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook.ts';
+import { useTimerText } from '../../../@generic/hook/use-timer-text.hook.ts';
 import { HistoryMissingValueText } from '../../constants/history-missing-value-text.constant.ts';
 import { historyGetTotals } from '../../utils/history-get-totals.util.ts';
 import { HistoryProgressBoxCell } from '../history-progress-box-cell/history-progress-box-cell.tsx';

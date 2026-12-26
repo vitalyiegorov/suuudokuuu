@@ -3,7 +3,7 @@ import { AppSettingsRow } from '@suuudokuuu/ui';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { ThemeEditorColorRowStyles as styles } from './theme-editor-color-row.styles.ts';
 

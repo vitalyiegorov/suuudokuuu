@@ -5,9 +5,9 @@ import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { use } from 'react';
 import { Pressable } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
-import { HomeHrefConstant } from '../../constants/home-href.constant.ts';
-import { i18nIsRightToLeftLocale } from '../../utils/i18n-is-right-to-left-locale.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
+import { HomeHrefConstant } from '../../constant/home-href.constant.ts';
+import { i18nIsRightToLeftLocale } from '../../util/i18n-is-right-to-left-locale.util.ts';
 
 import { HeaderBackButtonGlyphSize } from './constant/header-back-button.constant.ts';
 import { HeaderBackButtonSelectors } from './header-back-button.selectors.ts';

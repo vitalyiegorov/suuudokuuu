@@ -6,7 +6,7 @@ import { use } from 'react';
 import { Pressable } from 'react-native';
 
 import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
-import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { HomeScreenIntentSpotlightSelectors } from '../home-screen-intent-spotlight/home-screen-intent-spotlight.selectors.ts';
 import { HomeScreenIntentSpotlightStyles as styles } from '../home-screen-intent-spotlight/home-screen-intent-spotlight.styles.ts';
 

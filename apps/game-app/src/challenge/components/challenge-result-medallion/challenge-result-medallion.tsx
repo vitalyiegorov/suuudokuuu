@@ -7,8 +7,8 @@ import { View } from 'react-native';
 import Animated, { interpolate, useAnimatedStyle, useDerivedValue, useSharedValue, withSpring } from 'react-native-reanimated';
 
 import { CelebrationPulse } from '../../../@generic/components/celebration-pulse/celebration-pulse.tsx';
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { useReduceMotion } from '../../../preference/hook/use-reduce-motion.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { ChallengeResultEnum } from '../../enums/challenge-result.enum.ts';
 
 import { ChallengeResultMedallionStyles as styles } from './challenge-result-medallion.styles.ts';

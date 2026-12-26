@@ -11,7 +11,7 @@ import { HiddenFromAccessibilityPropsConstant } from '../../../../game/constant/
 import { GameContext } from '../../../../game/context/game.context.tsx';
 import { useGameSnapshot } from '../../../../game/hooks/use-game-snapshot.hook.ts';
 import { gameGetRemainingDigitCounts } from '../../../../game/utils/game-get-remaining-digit-counts.util.ts';
-import { useSettings } from '../../../../settings/query/use-settings.query.ts';
+import { useSettings } from '../../../../preference/hook/use-settings.hook.ts';
 
 import { GameNumpadStyles as styles } from './game-numpad.styles.ts';
 

@@ -12,7 +12,7 @@ import { ChallengeShareButton } from '../../../../challenge/components/challenge
 import { isChallengeRecording } from '../../../../challenge/utils/is-challenge-recording.util.ts';
 import { PuzzleShareButton } from '../../../../game/components/puzzle-share-button/puzzle-share-button.tsx';
 import { GameContext } from '../../../../game/context/game.context.tsx';
-import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { WinnerScreenSelectors } from '../winner-screen.selectors.ts';
 
 import { WinnerScreenActionsStyles as styles } from './winner-screen-actions.styles.ts';

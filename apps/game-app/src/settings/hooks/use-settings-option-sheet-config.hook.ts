@@ -6,13 +6,13 @@ import { useRef } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { Alert } from '../../@generic/components/alert/alert.ts';
-import { appRuntime } from '../../@generic/runtime/app.runtime.ts';
-import { i18nActivateLanguage } from '../../@generic/utils/i18n-catalogs.ts';
-import { logErrorCause } from '../../@generic/utils/log-error-cause.util.ts';
+import { Alert } from '../../@generic/util/alert.util.ts';
+import { logErrorCause } from '../../@generic/util/log-error-cause.util.ts';
+import { useSettings } from '../../preference/hook/use-settings.hook.ts';
+import { updateSettings } from '../../preference/util/update-settings.util.ts';
+import { appRuntime } from '../../storage/runtime/app.runtime.ts';
+import { i18nActivateLanguage } from '../../storage/util/i18n-activate-language.util.ts';
 import { SettingsOptionSheetSelectors } from '../component/settings-option-sheet/settings-option-sheet.selectors.ts';
-import { useSettings } from '../query/use-settings.query.ts';
-import { updateSettings } from '../utils/update-settings.util.ts';
 
 import { useSettingsOptionDescriptions } from './use-settings-option-descriptions.hook.ts';
 import { useSettingsOptionLabels } from './use-settings-option-labels.hook.ts';

@@ -4,9 +4,9 @@ import LucideSwords from 'lucide-react-native/icons/swords';
 import { use } from 'react';
 
 import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button.tsx';
-import { ShareIconConstant } from '../../../@generic/constants/share-icon.constant.ts';
+import { ShareIconConstant } from '../../../@generic/constant/share-icon.constant.ts';
 import { useShareGameState } from '../../../game/hooks/use-share-game-state/use-share-game-state.hook.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { ReplayShareActionSelectors } from './replay-share-action.selectors.ts';
 import { ReplayShareActionStyles as styles } from './replay-share-action.styles.ts';

@@ -2,9 +2,9 @@ import { useLingui } from '@lingui/react/macro';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook.ts';
-import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { useTimerText } from '../../../@generic/hook/use-timer-text.hook.ts';
+import { applyColorAlpha } from '../../../@generic/util/apply-color-alpha.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant.ts';
 import { DailyResultStat } from '../daily-result-stat/daily-result-stat.tsx';
 

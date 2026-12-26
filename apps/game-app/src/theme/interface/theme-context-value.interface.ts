@@ -1,4 +1,4 @@
-import type { BWDarkTheme } from '../themes/bw.theme.ts';
+import type { BWDarkTheme } from '../constant/bw-theme.constant.ts';
 import type { OnEventFn } from '@rnw-community/shared';
 import type { ColorSchemaEnum, SettingsType } from '@suuudokuuu/progress';
 

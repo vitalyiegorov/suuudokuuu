@@ -12,9 +12,10 @@ import { BlackText } from '../../../@generic/components/black-text/black-text.ts
 import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page.tsx';
 import { ScreenChromeWashAlphaContext } from '../../../@generic/components/screen-chrome-theme-provider/context/screen-chrome-wash-alpha.context.ts';
 import { SupportUkrainePill } from '../../../@generic/components/support-ukraine-pill/support-ukraine-pill.tsx';
-import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook.ts';
-import { getBrand } from '../../../@generic/utils/get-brand.util.ts';
-import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util.ts';
+import { RelaxedMaxMistakesConstant } from '../../../@generic/constant/max-mistakes.constant.ts';
+import { useTimerText } from '../../../@generic/hook/use-timer-text.hook.ts';
+import { getBrand } from '../../../@generic/util/get-brand.util.ts';
+import { getDifficultyMessage } from '../../../@generic/util/get-difficulty-message.util.ts';
 import { ChallengeModeSwitch } from '../../../challenge/components/challenge-mode-switch/challenge-mode-switch.tsx';
 import {
     DifficultyComplexitySliderDifficulties,
@@ -27,10 +28,9 @@ import { useConfirmRunReplacement } from '../../../game/hooks/use-confirm-run-re
 import { useCurrentRun } from '../../../game/query/use-current-run.query.ts';
 import { useElapsedTime } from '../../../game/query/use-elapsed-time.query.ts';
 import { useDifficultyStats } from '../../../history/query/use-difficulty-stats.query.ts';
-import { RelaxedMaxMistakesConstant } from '../../../settings/constant/max-mistakes.constant.ts';
-import { useSettings } from '../../../settings/query/use-settings.query.ts';
-import { updateSettings } from '../../../settings/utils/update-settings.util.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { useSettings } from '../../../preference/hook/use-settings.hook.ts';
+import { updateSettings } from '../../../preference/util/update-settings.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { StoreIntentSchema } from '../../schema/store-intent.schema.ts';
 
 import { HomeScreenBestRun } from './home-screen-best-run/home-screen-best-run.tsx';

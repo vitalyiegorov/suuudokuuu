@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 import { View } from 'react-native';
 
-import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util.ts';
+import { getDifficultyMessage } from '../../../@generic/util/get-difficulty-message.util.ts';
 import { HistoryDifficultyChip } from '../history-difficulty-chip/history-difficulty-chip.tsx';
 
 import { HistoryDifficultyFilterStyles as styles } from './history-difficulty-filter.styles.ts';

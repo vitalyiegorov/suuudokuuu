@@ -227,7 +227,7 @@ msgstr "Atur angka di papan Sudoku"
 msgid "Advanced"
 msgstr "Mahir"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "AIC"
 msgstr "AIC"
 
@@ -246,7 +246,7 @@ msgstr "Semua kotak dengan satu angka (1-9)"
 msgid "All progress will be lost"
 msgstr "Semua progres akan hilang"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "ALS-XZ"
 msgstr "ALS-XZ"
 
@@ -410,7 +410,7 @@ msgstr "Kotak {regionNumber} hanya menyisakan satu sel kosong, jadi {value} dite
 msgid "Box {regionNumber} has one empty cell left."
 msgstr "Kotak {regionNumber} hanya menyisakan satu sel kosong."
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Box-Line Reduction"
 msgstr "Reduksi Kotak-Baris"
 
@@ -422,7 +422,7 @@ msgstr "Cabang {branchNumber} dari {branchCount}: jika {path}. Cabang ini mengha
 msgid "Branch {branchNumber} of {branchCount}: if {path}. This branch rules out {eliminations}."
 msgstr "Cabang {branchNumber} dari {branchCount}: jika {path}. Cabang ini menyingkirkan {eliminations}."
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "BUG+1"
 msgstr "BUG+1"
 
@@ -457,7 +457,7 @@ msgstr "Teks kandidat"
 msgid "Candidates"
 msgstr "Kandidat"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Cell Forcing Chain"
 msgstr "Rantai Paksa Sel"
 
@@ -653,7 +653,7 @@ msgstr "Sesuaikan"
 msgid "Customize your Sudoku experience: themes, difficulty, and gameplay preferences."
 msgstr "Sesuaikan pengalaman sudokumu: tema, tingkat kesulitan, dan preferensi permainan."
 
-#: src/@generic/hooks/use-timer-text.hook.ts
+#: src/@generic/hook/use-timer-text.hook.ts
 msgid "d"
 msgstr "d"
 
@@ -774,7 +774,7 @@ msgstr "Setiap level petunjuk yang dibuka"
 msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "Setiap sel yang ditandai melihat semua sel yang disorot, sehingga {eliminationList}."
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Easy"
 msgstr "Mudah"
@@ -791,7 +791,7 @@ msgstr "Bagaimanapun, {valueList} jatuh di sel yang terlihat oleh sel yang ditan
 msgid "Empty cell text"
 msgstr "Teks sel kosong"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Empty Rectangle"
 msgstr "Persegi Panjang Kosong"
 
@@ -876,11 +876,11 @@ msgstr "Mencari petunjuk"
 msgid "Finish a puzzle and it will appear here."
 msgstr "Selesaikan Sudoku dan akan muncul di sini."
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Finned Swordfish"
 msgstr "Finned Swordfish"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Finned X-Wing"
 msgstr "Finned X-Wing"
 
@@ -908,7 +908,7 @@ msgstr "Français"
 msgid "From the highlighted cells, every possibility is followed until it hits a contradiction or the same result."
 msgstr "Dari sel yang disorot, setiap kemungkinan diikuti sampai mencapai kontradiksi atau hasil yang sama."
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Full House"
 msgstr "Sel Kosong Terakhir"
 
@@ -958,7 +958,7 @@ msgstr "Emas"
 msgid "Grouped surface"
 msgstr "Permukaan grup"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Guess"
 msgstr "Tebakan"
 
@@ -966,7 +966,7 @@ msgstr "Tebakan"
 msgid "Guidance"
 msgstr "Panduan"
 
-#: src/@generic/hooks/use-timer-text.hook.ts
+#: src/@generic/hook/use-timer-text.hook.ts
 msgid "h"
 msgstr "h"
 
@@ -974,7 +974,7 @@ msgstr "h"
 msgid "handwritten"
 msgstr "tulisan tangan"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Hard"
 msgstr "Sulit"
@@ -983,7 +983,7 @@ msgstr "Sulit"
 msgid "Hard is set. Replay finished puzzles move by move from History and see the techniques used."
 msgstr "Sulit dipilih. Putar ulang teka-teki yang selesai, langkah demi langkah, dari Riwayat dan lihat teknik yang digunakan."
 
-#: src/@generic/utils/get-mistakes-type-text.util.ts
+#: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/components/history-games-summary-band/history-games-summary-band.tsx
 #: src/history/components/history-progress-box/history-progress-box.tsx
 #: src/scoring/components/scoring.screen.tsx
@@ -995,7 +995,7 @@ msgstr "Hardcore"
 msgid "Hardest solve"
 msgstr "Sudoku tersulit"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Hell"
 msgstr "Neraka"
@@ -1004,19 +1004,19 @@ msgstr "Neraka"
 msgid "Help Ukraine win"
 msgstr "Bantu Ukraina menang"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Hidden Pair"
 msgstr "Pasangan Tersembunyi"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Hidden Quad"
 msgstr "Kuad Tersembunyi"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Hidden Single"
 msgstr "Tunggal Tersembunyi"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Hidden Triple"
 msgstr "Tripel Tersembunyi"
 
@@ -1177,7 +1177,7 @@ msgstr "Di kotak yang disorot, {valueList} hanya muat di satu baris dan satu kol
 msgid "Incomplete"
 msgstr "Belum selesai"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Infinity"
 msgstr "Tak Terhingga"
@@ -1214,7 +1214,7 @@ msgstr "unggul"
 msgid "It was a tie"
 msgstr "Hasilnya seri"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Jellyfish"
 msgstr "Jellyfish"
 
@@ -1333,7 +1333,7 @@ msgstr "Kalah"
 msgid "Low contrast"
 msgstr "Kontras rendah"
 
-#: src/@generic/hooks/use-timer-text.hook.ts
+#: src/@generic/hook/use-timer-text.hook.ts
 msgid "m"
 msgstr "m"
 
@@ -1353,7 +1353,7 @@ msgstr "Pemisahan maksimum antar kondisi papan"
 msgid "Maybe later"
 msgstr "Mungkin nanti"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Medium"
 msgstr "Sedang"
@@ -1397,19 +1397,19 @@ msgstr "Tema saya"
 msgid "My themes"
 msgstr "Tema saya"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Naked Pair"
 msgstr "Pasangan Telanjang"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Naked Quad"
 msgstr "Kuad Telanjang"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Naked Single"
 msgstr "Tunggal Telanjang"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Naked Triple"
 msgstr "Tripel Telanjang"
 
@@ -1429,7 +1429,7 @@ msgstr "Rekor pribadi baru"
 msgid "New puzzle in {hoursText} {minutesText}"
 msgstr "Sudoku baru dalam {hoursText} {minutesText}"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Newbie"
 msgstr "Pemula"
@@ -1450,7 +1450,7 @@ msgstr "Berikutnya"
 msgid "Next move"
 msgstr "Langkah berikutnya"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Nightmare"
 msgstr "Mimpi buruk"
@@ -1459,7 +1459,7 @@ msgstr "Mimpi buruk"
 msgid "Nightmare is set. See every puzzle's SE rating; Hell and Infinity go further."
 msgstr "Mimpi buruk dipilih. Lihat peringkat SE setiap teka-teki; Neraka dan Tak Terhingga lebih menantang lagi."
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Nishio Forcing Chain"
 msgstr "Rantai Paksa Nishio"
 
@@ -1706,11 +1706,11 @@ msgstr "Dimainkan"
 msgid "Playing with fewer mistakes allowed gives you a score multiplier:"
 msgstr "Batas kesalahan lebih sedikit memberi pengali skor:"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Pointing Pair"
 msgstr "Pasangan Penunjuk"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Pointing Triple"
 msgstr "Tripel Penunjuk"
 
@@ -1812,11 +1812,11 @@ msgstr "Merekam"
 msgid "Redo"
 msgstr "Ulangi"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Region Forcing Chain"
 msgstr "Rantai Paksa Region"
 
-#: src/@generic/utils/get-mistakes-type-text.util.ts
+#: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Relaxed"
@@ -1931,11 +1931,11 @@ msgstr "Sel bernilai sama"
 msgid "Same-value cell text"
 msgstr "Teks sel bernilai sama"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Sashimi Swordfish"
 msgstr "Sashimi Swordfish"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Sashimi X-Wing"
 msgstr "Sashimi X-Wing"
 
@@ -2080,7 +2080,7 @@ msgstr "Tampilkan catatan yang cocok untuk sel yang dipilih"
 msgid "Show the row, column, and box for the selected cell"
 msgstr "Tampilkan baris, kolom, dan kotak untuk sel yang dipilih"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Simple Coloring"
 msgstr "Pewarnaan Sederhana"
 
@@ -2153,7 +2153,7 @@ msgstr "Jarak antar sel Sudoku"
 msgid "Spacious"
 msgstr "Lapang"
 
-#: src/@generic/utils/get-mistakes-type-text.util.ts
+#: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 #: src/settings/hooks/use-settings-option-labels.hook.ts
@@ -2216,7 +2216,7 @@ msgstr "Teks permukaan halus"
 msgid "Sudoku board, 9 by 9 cells"
 msgstr "Papan sudoku, 9 kali 9 sel"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Sue de Coq"
 msgstr "Sue de Coq"
 
@@ -2269,7 +2269,7 @@ msgstr "SuuudokuuU: permainan"
 msgid "Svenska"
 msgstr "Svenska"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Swordfish"
 msgstr "Swordfish"
 
@@ -2516,11 +2516,11 @@ msgstr "Urungkan juga mengembalikan poin yang diperoleh penempatan yang diurungk
 msgid "Undoing a placement"
 msgstr "Mengurungkan penempatan"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Unique Rectangle"
 msgstr "Persegi Panjang Unik"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/screens/components/settings-screen/settings.screen.tsx
 msgid "Unknown"
 msgstr "Tidak diketahui"
@@ -2597,7 +2597,7 @@ msgstr "Bergetar saat mengetuk dan melakukan aksi game"
 msgid "Vibration"
 msgstr "Getaran"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "W-Wing"
 msgstr "W-Wing"
 
@@ -2654,23 +2654,23 @@ msgstr "Nilai salah. Kesalahan {mistakeCount} dari {maxMistakes}."
 msgid "Wrong value. Too many mistakes, the run is over."
 msgstr "Nilai salah. Terlalu banyak kesalahan, permainan berakhir."
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "X-Chain"
 msgstr "X-Chain"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "X-Wing"
 msgstr "X-Wing"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "XY-Chain"
 msgstr "XY-Chain"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "XY-Wing"
 msgstr "XY-Wing"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "XYZ-Wing"
 msgstr "XYZ-Wing"
 

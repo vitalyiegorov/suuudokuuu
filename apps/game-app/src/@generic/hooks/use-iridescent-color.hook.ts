@@ -9,7 +9,7 @@ import {
     withTiming
 } from 'react-native-reanimated';
 
-import { useReduceMotion } from './use-reduce-motion.hook.ts';
+import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
 
 import type { ThemeInterface } from '@suuudokuuu/theme';
 import type { SharedValue } from 'react-native-reanimated';

@@ -3,7 +3,7 @@ import { ScrollView, View } from 'react-native';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
 import { Header } from '../../../@generic/components/header/header.tsx';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { SettingsOptionSheetItem } from '../settings-option-sheet-item/settings-option-sheet-item.tsx';
 
 import { SettingsOptionSheetSelectors } from './settings-option-sheet.selectors.ts';

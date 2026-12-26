@@ -4,8 +4,8 @@ import { use } from 'react';
 import { Text, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { useReduceMotion } from '../../../preference/hook/use-reduce-motion.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { getChallengeTimelineMarks } from '../../utils/get-challenge-timeline-marks.util.ts';
 import { getTechniqueTierColor } from '../../utils/get-technique-tier-color.util.ts';
 import { ChallengeAwayBands } from '../challenge-away-bands/challenge-away-bands.tsx';

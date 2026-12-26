@@ -3,9 +3,9 @@ import { use } from 'react';
 
 import { ScreenChromeProvider } from '@rnw-community/react-native-screen-chrome';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { AppScreenChromeConfig } from '../../constants/screen-chrome-config.constant.ts';
-import { applyColorAlpha } from '../../utils/apply-color-alpha.util.ts';
+import { applyColorAlpha } from '../../util/apply-color-alpha.util.ts';
 
 import { ScreenChromeWashAlphaContext } from './context/screen-chrome-wash-alpha.context.ts';
 

@@ -7,10 +7,9 @@ import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 
 import { emptyFn, isDefined, isNotEmptyString, isPositiveNumber } from '@rnw-community/shared';
 
-import { Alert } from '../../../@generic/components/alert/alert.ts';
-import { HomeHrefConstant } from '../../../@generic/constants/home-href.constant.ts';
-import { useVibration } from '../../../@generic/hooks/use-vibration.hook.ts';
-import { i18nIsRightToLeftLocale } from '../../../@generic/utils/i18n-is-right-to-left-locale.util.ts';
+import { HomeHrefConstant } from '../../../@generic/constant/home-href.constant.ts';
+import { Alert } from '../../../@generic/util/alert.util.ts';
+import { i18nIsRightToLeftLocale } from '../../../@generic/util/i18n-is-right-to-left-locale.util.ts';
 import { ChallengeRaceHud } from '../../../challenge/components/challenge-race-hud/challenge-race-hud.tsx';
 import { ChallengeRecordHud } from '../../../challenge/components/challenge-record-hud/challenge-record-hud.tsx';
 import { ChallengeScreenshotRecorder } from '../../../challenge/components/challenge-screenshot-recorder/challenge-screenshot-recorder.tsx';
@@ -25,8 +24,9 @@ import { useCurrentRunValue } from '../../../game/query/use-current-run.query.ts
 import { gameGetControlsSlackHeight } from '../../../game/utils/game-get-controls-slack-height.util.ts';
 import { gameToggleCellCandidate } from '../../../game/utils/game-toggle-cell-candidate.util.ts';
 import { runCurrentRunCommand } from '../../../game/utils/run-current-run-command.util.ts';
-import { useSettings } from '../../../settings/query/use-settings.query.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { useSettings } from '../../../preference/hook/use-settings.hook.ts';
+import { useVibration } from '../../../preference/hook/use-vibration.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { GameActions } from './game-actions/game-actions.tsx';
 import { GameEngineEvents } from './game-engine-events/game-engine-events.tsx';

@@ -2,7 +2,7 @@ import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { use } from 'react';
 import { Text } from 'react-native';
 
-import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { GameScreenMetricsStyles as styles } from '../game-screen-metrics/game-screen-metrics.styles.ts';
 import { GameScreenSelectors } from '../game-screen.selectors.ts';
 

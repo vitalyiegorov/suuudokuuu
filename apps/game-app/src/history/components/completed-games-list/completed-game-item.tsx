@@ -8,11 +8,11 @@ import { isNotEmptyString } from '@rnw-community/shared';
 
 import { AppLinkButton } from '../../../@generic/components/app-link-button/app-link-button.tsx';
 import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
-import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook.ts';
-import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util.ts';
-import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util.ts';
-import { getMistakesValueText } from '../../../@generic/utils/get-mistakes-value-text.util.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { useTimerText } from '../../../@generic/hook/use-timer-text.hook.ts';
+import { getDifficultyMessage } from '../../../@generic/util/get-difficulty-message.util.ts';
+import { getLevelRatingText } from '../../../@generic/util/get-level-rating-text.util.ts';
+import { getMistakesValueText } from '../../../@generic/util/get-mistakes-value-text.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { CompletedGameTechniqueSummary } from '../completed-game-technique-summary/completed-game-technique-summary.tsx';
 import { HistoryMetric } from '../history-metric/history-metric.tsx';
 

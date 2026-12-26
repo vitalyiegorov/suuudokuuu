@@ -5,8 +5,8 @@ import { use } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Header } from '../../../../@generic/components/header/header.tsx';
-import { i18nIsRightToLeftLocale } from '../../../../@generic/utils/i18n-is-right-to-left-locale.util.ts';
-import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { i18nIsRightToLeftLocale } from '../../../../@generic/util/i18n-is-right-to-left-locale.util.ts';
+import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { ImportScreenSelectors } from '../import-screen.selectors.ts';
 
 import { ImportHeaderStyles as styles } from './import-header.styles.ts';

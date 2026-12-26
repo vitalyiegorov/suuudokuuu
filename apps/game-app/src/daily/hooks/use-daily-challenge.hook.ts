@@ -9,11 +9,11 @@ import { use, useCallback, useState } from 'react';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { appRuntime } from '../../@generic/runtime/app.runtime.ts';
 import { GameContext } from '../../game/context/game.context.tsx';
 import { useCurrentRun } from '../../game/query/use-current-run.query.ts';
 import { usePlayerStats } from '../../history/query/use-player-stats.query.ts';
-import { useSettings } from '../../settings/query/use-settings.query.ts';
+import { useSettings } from '../../preference/hook/use-settings.hook.ts';
+import { appRuntime } from '../../storage/runtime/app.runtime.ts';
 import { dailyGetStatus } from '../utils/daily-get-status.util.ts';
 
 import type { DailyStatusType } from '../types/daily-status.type.ts';

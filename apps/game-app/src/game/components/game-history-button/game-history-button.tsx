@@ -1,7 +1,7 @@
 import { use } from 'react';
 
 import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button.tsx';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import type { LucideIcon } from 'lucide-react-native';
 import type { StyleProp, ViewStyle } from 'react-native';

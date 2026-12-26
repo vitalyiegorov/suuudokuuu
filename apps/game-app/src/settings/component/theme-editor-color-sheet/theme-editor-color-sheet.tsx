@@ -9,8 +9,8 @@ import { HueSlider } from 'reanimated-color-picker/lib/module/components/Sliders
 import { OpacitySlider } from 'reanimated-color-picker/lib/module/components/Sliders/OpacitySlider';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
-import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { applyColorAlpha } from '../../../@generic/util/apply-color-alpha.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { ThemeEditorColorSheetStyles as styles } from './theme-editor-color-sheet.styles.ts';
 

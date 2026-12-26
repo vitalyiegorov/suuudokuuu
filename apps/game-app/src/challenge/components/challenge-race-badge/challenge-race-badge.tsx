@@ -6,9 +6,9 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { techniqueLabelsConstant } from '../../../@generic/constants/technique-labels.constant.ts';
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { techniqueLabelsConstant } from '../../../@generic/constant/technique-labels.constant.ts';
+import { useReduceMotion } from '../../../preference/hook/use-reduce-motion.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { TechniqueGlyph } from '../technique-glyph/technique-glyph.tsx';
 
 import { ChallengeRaceBadgeSelectors } from './challenge-race-badge.selectors.ts';

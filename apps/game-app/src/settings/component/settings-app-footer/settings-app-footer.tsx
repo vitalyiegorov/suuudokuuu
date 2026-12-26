@@ -5,9 +5,9 @@ import { Pressable, View } from 'react-native';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
 import { UkraineFlagIcon } from '../../../@generic/components/ukraine-flag-icon/ukraine-flag-icon.tsx';
-import { donationLinkConstant } from '../../../@generic/constants/donation.constant.ts';
-import { getBrand } from '../../../@generic/utils/get-brand.util.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { donationLinkConstant } from '../../../@generic/constant/donation.constant.ts';
+import { getBrand } from '../../../@generic/util/get-brand.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { SettingsAppFooterSelectors } from './settings-app-footer.selectors.ts';
 import { SettingsAppFooterStyles as styles } from './settings-app-footer.styles.ts';

@@ -3,7 +3,7 @@ import { View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util.ts';
+import { applyColorAlpha } from '../../../@generic/util/apply-color-alpha.util.ts';
 
 import { DailyDifficultyBarsStyles as styles } from './daily-difficulty-bars.styles.ts';
 

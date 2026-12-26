@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 
 import { ChallengeAwayBands } from '../../../challenge/components/challenge-away-bands/challenge-away-bands.tsx';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { replayGetStepProgress } from '../../utils/replay-get-step-progress.util.ts';
 
 import { useReplayScrubberGesture } from './hooks/use-replay-scrubber-gesture.hook.ts';

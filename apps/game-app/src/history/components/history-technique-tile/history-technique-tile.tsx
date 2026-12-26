@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react';
 
-import { techniqueLabelsConstant } from '../../../@generic/constants/technique-labels.constant.ts';
+import { techniqueLabelsConstant } from '../../../@generic/constant/technique-labels.constant.ts';
 import { ChallengeStatTile } from '../../../challenge/components/challenge-stat-tile/challenge-stat-tile.tsx';
 import { HistoryTechniqueTierGlyph } from '../history-technique-tier-glyph/history-technique-tier-glyph.tsx';
 

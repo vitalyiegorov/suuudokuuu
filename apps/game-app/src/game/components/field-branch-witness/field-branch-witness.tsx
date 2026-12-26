@@ -3,7 +3,7 @@ import { Circle, Rect } from 'react-native-svg';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { HintVisibleLinkCountConstant } from '../../constant/hint-visible-link-count.constant.ts';
 import { gameGetCellCenter } from '../../utils/game-get-cell-center.util.ts';
 import { gameGetWitnessBadgeColors } from '../../utils/game-get-witness-badge-colors.util.ts';

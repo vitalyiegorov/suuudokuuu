@@ -5,8 +5,8 @@ import Reanimated, { type AnimatedStyle } from 'react-native-reanimated';
 import { isDefined } from '@rnw-community/shared';
 
 import { CellStyles as styles } from '../../../@generic/styles/cell.styles.ts';
-import { useSettings } from '../../../settings/query/use-settings.query.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { useSettings } from '../../../preference/hook/use-settings.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { GameContext } from '../../context/game.context.tsx';
 import { gameGetCellCornerRadius } from '../../utils/game-get-cell-corner-radius.util.ts';
 import { FieldCellCandidates } from '../field-cell-candidates/field-cell-candidates.tsx';

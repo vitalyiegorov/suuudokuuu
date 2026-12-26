@@ -3,7 +3,7 @@ import { AppButton } from '@suuudokuuu/ui';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 
 import { ImportSourceChipStyles as styles } from './import-source-chip.styles.ts';
 

@@ -3,7 +3,7 @@ import Check from 'lucide-react-native/icons/check';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { ThemeListRowStyles as styles } from './theme-list-row.styles.ts';
 

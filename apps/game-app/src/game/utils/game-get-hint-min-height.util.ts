@@ -1,6 +1,6 @@
 import { CompactMaxFontSizeMultiplierConstant, MaxFontSizeMultiplierConstant, SpacingConstant } from '@suuudokuuu/theme';
 
-import { ShortScreenHeightConstant } from '../../@generic/constants/short-screen-height.constant.ts';
+import { ShortScreenHeightConstant } from '../../@generic/constant/short-screen-height.constant.ts';
 
 import { gameGetHintFooterHeight } from './game-get-hint-footer-height.util.ts';
 

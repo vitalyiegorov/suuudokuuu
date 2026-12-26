@@ -13,14 +13,14 @@ import { useUnistyles } from 'react-native-unistyles';
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
 import { SheetFrame } from '../../../@generic/components/sheet-frame/sheet-frame.tsx';
-import { ShortScreenHeightConstant } from '../../../@generic/constants/short-screen-height.constant.ts';
-import { useVibration } from '../../../@generic/hooks/use-vibration.hook.ts';
-import { appRuntime } from '../../../@generic/runtime/app.runtime.ts';
-import { logErrorCause } from '../../../@generic/utils/log-error-cause.util.ts';
+import { ShortScreenHeightConstant } from '../../../@generic/constant/short-screen-height.constant.ts';
+import { logErrorCause } from '../../../@generic/util/log-error-cause.util.ts';
 import { GameContext } from '../../../game/context/game.context.tsx';
 import { useConfirmRunReplacement } from '../../../game/hooks/use-confirm-run-replacement.hook.ts';
 import { gameGetBoardGeometry } from '../../../game/utils/game-get-board-geometry.util.ts';
-import { useSettings } from '../../../settings/query/use-settings.query.ts';
+import { useSettings } from '../../../preference/hook/use-settings.hook.ts';
+import { useVibration } from '../../../preference/hook/use-vibration.hook.ts';
+import { appRuntime } from '../../../storage/runtime/app.runtime.ts';
 
 import { ImportCompactPressHeightConstant } from './constants/import-compact-press-height.constant.ts';
 import { ImportHeaderHeightConstant } from './constants/import-header-height.constant.ts';

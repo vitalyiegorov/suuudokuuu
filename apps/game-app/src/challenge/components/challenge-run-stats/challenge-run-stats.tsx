@@ -8,7 +8,7 @@ import { View } from 'react-native';
 
 import { isDefined, isEmptyArray, isPositiveNumber } from '@rnw-community/shared';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { MAX_TECHNIQUE_TILES, TILES_PER_ROW } from '../../constants/challenge-run-stats.constant.ts';
 import { getChallengeTechniqueSummary } from '../../utils/get-challenge-technique-summary.util.ts';
 import { ChallengeStatTile } from '../challenge-stat-tile/challenge-stat-tile.tsx';

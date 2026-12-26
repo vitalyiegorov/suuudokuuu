@@ -9,11 +9,11 @@ import { isNotEmptyString } from '@rnw-community/shared';
 import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button.tsx';
 import { RatingExplainer } from '../../../@generic/components/rating-explainer/rating-explainer.tsx';
 import { SheetFrame } from '../../../@generic/components/sheet-frame/sheet-frame.tsx';
-import { HomeHrefConstant } from '../../../@generic/constants/home-href.constant.ts';
-import { RatingExplainerCeilingParamValue } from '../../../@generic/utils/get-rating-explainer-href.util.ts';
+import { HomeHrefConstant } from '../../../@generic/constant/home-href.constant.ts';
+import { RatingExplainerCeilingParamValue } from '../../../@generic/util/get-rating-explainer-href.util.ts';
 import { useDifficultyStats } from '../../../history/query/use-difficulty-stats.query.ts';
 import { historyGetBestRating } from '../../../history/utils/history-get-best-rating.util.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { RatingExplainerSheetScreenSelectors } from './rating-explainer-sheet-screen.selectors.ts';
 import { RatingExplainerSheetScreenStyles as styles } from './rating-explainer-sheet.screen.styles.ts';

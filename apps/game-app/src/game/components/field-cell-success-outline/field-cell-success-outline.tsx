@@ -1,7 +1,7 @@
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { FieldCellSuccessOutlineStyles as styles } from './field-cell-success-outline.styles.ts';
 

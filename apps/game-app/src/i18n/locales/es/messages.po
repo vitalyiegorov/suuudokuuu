@@ -229,7 +229,7 @@ msgstr "Ajusta los dígitos del tablero de sudoku"
 msgid "Advanced"
 msgstr "Avanzado"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "AIC"
 msgstr "AIC"
 
@@ -248,7 +248,7 @@ msgstr "Todas las casillas de un número (1-9)"
 msgid "All progress will be lost"
 msgstr "Se perderá todo el progreso"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "ALS-XZ"
 msgstr "ALS-XZ"
 
@@ -412,7 +412,7 @@ msgstr "Al bloque {regionNumber} solo le queda una celda vacía, así que {value
 msgid "Box {regionNumber} has one empty cell left."
 msgstr "Al bloque {regionNumber} solo le queda una celda vacía."
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Box-Line Reduction"
 msgstr "Reducción caja-línea"
 
@@ -424,7 +424,7 @@ msgstr "Rama {branchNumber} de {branchCount}: si {path}. Esta rama lleva a {plac
 msgid "Branch {branchNumber} of {branchCount}: if {path}. This branch rules out {eliminations}."
 msgstr "Rama {branchNumber} de {branchCount}: si {path}. Esta rama descarta {eliminations}."
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "BUG+1"
 msgstr "BUG+1"
 
@@ -459,7 +459,7 @@ msgstr "Texto del candidato"
 msgid "Candidates"
 msgstr "Candidatos"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Cell Forcing Chain"
 msgstr "Cadena forzada de celda"
 
@@ -655,7 +655,7 @@ msgstr "Personalizar"
 msgid "Customize your Sudoku experience: themes, difficulty, and gameplay preferences."
 msgstr "Personaliza tu experiencia de sudoku: temas, dificultad y preferencias de juego."
 
-#: src/@generic/hooks/use-timer-text.hook.ts
+#: src/@generic/hook/use-timer-text.hook.ts
 msgid "d"
 msgstr "d"
 
@@ -776,7 +776,7 @@ msgstr "Cada nivel de pista que reveles"
 msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "Cada celda marcada ve todas las celdas destacadas, así que {eliminationList}."
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Easy"
 msgstr "Fácil"
@@ -793,7 +793,7 @@ msgstr "De cualquier modo, {valueList} cae en una celda que ven las celdas marca
 msgid "Empty cell text"
 msgstr "Texto de la celda vacía"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Empty Rectangle"
 msgstr "Rectángulo vacío"
 
@@ -878,11 +878,11 @@ msgstr "Buscando una sugerencia"
 msgid "Finish a puzzle and it will appear here."
 msgstr "Termina un sudoku y aparecerá aquí."
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Finned Swordfish"
 msgstr "Finned Swordfish"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Finned X-Wing"
 msgstr "Finned X-Wing"
 
@@ -910,7 +910,7 @@ msgstr "Français"
 msgid "From the highlighted cells, every possibility is followed until it hits a contradiction or the same result."
 msgstr "Desde las celdas destacadas se sigue cada posibilidad hasta que llega a una contradicción o al mismo resultado."
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Full House"
 msgstr "Última celda libre"
 
@@ -960,7 +960,7 @@ msgstr "Dorado"
 msgid "Grouped surface"
 msgstr "Superficie de grupo"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Guess"
 msgstr "Suposición"
 
@@ -968,7 +968,7 @@ msgstr "Suposición"
 msgid "Guidance"
 msgstr "Ayudas"
 
-#: src/@generic/hooks/use-timer-text.hook.ts
+#: src/@generic/hook/use-timer-text.hook.ts
 msgid "h"
 msgstr "h"
 
@@ -976,7 +976,7 @@ msgstr "h"
 msgid "handwritten"
 msgstr "a mano"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Hard"
 msgstr "Difícil"
@@ -985,7 +985,7 @@ msgstr "Difícil"
 msgid "Hard is set. Replay finished puzzles move by move from History and see the techniques used."
 msgstr "Difícil está seleccionado. Repite los sudokus terminados, jugada a jugada, desde el Historial y descubre las técnicas utilizadas."
 
-#: src/@generic/utils/get-mistakes-type-text.util.ts
+#: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/components/history-games-summary-band/history-games-summary-band.tsx
 #: src/history/components/history-progress-box/history-progress-box.tsx
 #: src/scoring/components/scoring.screen.tsx
@@ -997,7 +997,7 @@ msgstr "Hardcore"
 msgid "Hardest solve"
 msgstr "Sudoku más difícil"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Hell"
 msgstr "Infierno"
@@ -1006,19 +1006,19 @@ msgstr "Infierno"
 msgid "Help Ukraine win"
 msgstr "Ayuda a Ucrania a ganar"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Hidden Pair"
 msgstr "Par oculto"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Hidden Quad"
 msgstr "Cuarteto oculto"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Hidden Single"
 msgstr "Único oculto"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Hidden Triple"
 msgstr "Trío oculto"
 
@@ -1179,7 +1179,7 @@ msgstr "En el bloque destacado, {valueList} solo cabe en una fila y una columna,
 msgid "Incomplete"
 msgstr "Incompleto"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Infinity"
 msgstr "Infinito"
@@ -1216,7 +1216,7 @@ msgstr "va por delante"
 msgid "It was a tie"
 msgstr "Fue un empate"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Jellyfish"
 msgstr "Jellyfish"
 
@@ -1335,7 +1335,7 @@ msgstr "Perdidas"
 msgid "Low contrast"
 msgstr "Bajo contraste"
 
-#: src/@generic/hooks/use-timer-text.hook.ts
+#: src/@generic/hook/use-timer-text.hook.ts
 msgid "m"
 msgstr "m"
 
@@ -1355,7 +1355,7 @@ msgstr "Máxima separación entre los estados del tablero"
 msgid "Maybe later"
 msgstr "Quizás más tarde"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Medium"
 msgstr "Intermedio"
@@ -1399,19 +1399,19 @@ msgstr "Mi tema"
 msgid "My themes"
 msgstr "Mis temas"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Naked Pair"
 msgstr "Par desnudo"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Naked Quad"
 msgstr "Cuarteto desnudo"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Naked Single"
 msgstr "Único desnudo"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Naked Triple"
 msgstr "Trío desnudo"
 
@@ -1431,7 +1431,7 @@ msgstr "Nuevo récord personal"
 msgid "New puzzle in {hoursText} {minutesText}"
 msgstr "Nuevo sudoku en {hoursText} {minutesText}"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Newbie"
 msgstr "Novato"
@@ -1452,7 +1452,7 @@ msgstr "Siguiente"
 msgid "Next move"
 msgstr "Jugada siguiente"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/scoring/components/scoring.screen.tsx
 msgid "Nightmare"
 msgstr "Pesadilla"
@@ -1461,7 +1461,7 @@ msgstr "Pesadilla"
 msgid "Nightmare is set. See every puzzle's SE rating; Hell and Infinity go further."
 msgstr "Pesadilla está seleccionada. Consulta la puntuación SE de cada sudoku; Infierno e Infinito van aún más lejos."
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Nishio Forcing Chain"
 msgstr "Cadena forzada Nishio"
 
@@ -1708,11 +1708,11 @@ msgstr "Jugadas"
 msgid "Playing with fewer mistakes allowed gives you a score multiplier:"
 msgstr "Jugar con menos errores permitidos te da un multiplicador de puntuación:"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Pointing Pair"
 msgstr "Par apuntador"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Pointing Triple"
 msgstr "Trío apuntador"
 
@@ -1814,11 +1814,11 @@ msgstr "Grabando"
 msgid "Redo"
 msgstr "Rehacer"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Region Forcing Chain"
 msgstr "Cadena forzada de región"
 
-#: src/@generic/utils/get-mistakes-type-text.util.ts
+#: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Relaxed"
@@ -1933,11 +1933,11 @@ msgstr "Celda con el mismo valor"
 msgid "Same-value cell text"
 msgstr "Texto de la celda con el mismo valor"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Sashimi Swordfish"
 msgstr "Sashimi Swordfish"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Sashimi X-Wing"
 msgstr "Sashimi X-Wing"
 
@@ -2082,7 +2082,7 @@ msgstr "Mostrar notas coincidentes para la celda seleccionada"
 msgid "Show the row, column, and box for the selected cell"
 msgstr "Mostrar la fila, columna y cuadro de la celda seleccionada"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Simple Coloring"
 msgstr "Coloreado simple"
 
@@ -2155,7 +2155,7 @@ msgstr "Espacio entre celdas de Sudoku"
 msgid "Spacious"
 msgstr "Amplio"
 
-#: src/@generic/utils/get-mistakes-type-text.util.ts
+#: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 #: src/settings/hooks/use-settings-option-labels.hook.ts
@@ -2218,7 +2218,7 @@ msgstr "Texto de la superficie sutil"
 msgid "Sudoku board, 9 by 9 cells"
 msgstr "Tablero de sudoku, 9 por 9 celdas"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Sue de Coq"
 msgstr "Sue de Coq"
 
@@ -2271,7 +2271,7 @@ msgstr "SuuudokuuU: el juego"
 msgid "Svenska"
 msgstr "Svenska"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Swordfish"
 msgstr "Swordfish"
 
@@ -2518,11 +2518,11 @@ msgstr "Deshacer también devuelve los puntos que ganó la colocación deshecha,
 msgid "Undoing a placement"
 msgstr "Deshacer una colocación"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "Unique Rectangle"
 msgstr "Rectángulo único"
 
-#: src/@generic/utils/get-difficulty-message.util.ts
+#: src/@generic/util/get-difficulty-message.util.ts
 #: src/screens/components/settings-screen/settings.screen.tsx
 msgid "Unknown"
 msgstr "Desconocido"
@@ -2599,7 +2599,7 @@ msgstr "Vibrar al tocar y en acciones del juego"
 msgid "Vibration"
 msgstr "Vibración"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "W-Wing"
 msgstr "W-Wing"
 
@@ -2656,23 +2656,23 @@ msgstr "Valor incorrecto. Error {mistakeCount} de {maxMistakes}."
 msgid "Wrong value. Too many mistakes, the run is over."
 msgstr "Valor incorrecto. Demasiados errores, la partida ha terminado."
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "X-Chain"
 msgstr "X-Chain"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "X-Wing"
 msgstr "X-Wing"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "XY-Chain"
 msgstr "XY-Chain"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "XY-Wing"
 msgstr "XY-Wing"
 
-#: src/@generic/constants/technique-labels.constant.ts
+#: src/@generic/constant/technique-labels.constant.ts
 msgid "XYZ-Wing"
 msgstr "XYZ-Wing"
 

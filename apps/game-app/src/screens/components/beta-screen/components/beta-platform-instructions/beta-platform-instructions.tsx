@@ -3,7 +3,7 @@ import { AppSurfaceCard } from '@suuudokuuu/ui';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { ThemeContext } from '../../../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../../../theme/context/theme.context.ts';
 
 import { BetaPlatformInstructionsStyles as styles } from './beta-platform-instructions.styles.ts';
 

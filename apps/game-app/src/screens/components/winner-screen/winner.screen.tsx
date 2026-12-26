@@ -7,9 +7,9 @@ import { isPositiveNumber } from '@rnw-community/shared';
 
 import { CompletedGameResultDetails } from '../../../@generic/components/completed-game-result-details/completed-game-result-details.tsx';
 import { GameResultPage } from '../../../@generic/components/game-result-page/game-result-page.tsx';
-import { HomeHrefConstant } from '../../../@generic/constants/home-href.constant.ts';
+import { HomeHrefConstant } from '../../../@generic/constant/home-href.constant.ts';
 import { useCompletedGameResult } from '../../../@generic/hooks/use-completed-game-result.hook.ts';
-import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util.ts';
+import { getLevelRatingText } from '../../../@generic/util/get-level-rating-text.util.ts';
 import { ChallengeRunSummary } from '../../../challenge/components/challenge-run-summary/challenge-run-summary.tsx';
 import { getChallengeRecordingSummary } from '../../../challenge/utils/get-challenge-recording-summary.util.ts';
 import { isChallengeRecording } from '../../../challenge/utils/is-challenge-recording.util.ts';

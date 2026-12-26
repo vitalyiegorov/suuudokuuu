@@ -5,7 +5,7 @@ import { use } from 'react';
 
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
-import { useVibration } from '../../../@generic/hooks/use-vibration.hook.ts';
+import { useVibration } from '../../../preference/hook/use-vibration.hook.ts';
 import { GameContext } from '../../context/game.context.tsx';
 import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook.ts';
 import { useHintSearch } from '../../hooks/use-hint-search.hook.ts';

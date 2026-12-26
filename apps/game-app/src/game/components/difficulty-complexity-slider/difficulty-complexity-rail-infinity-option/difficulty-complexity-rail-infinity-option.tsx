@@ -7,8 +7,8 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { BlackTextStyles } from '../../../../@generic/components/black-text/black-text.styles.ts';
 import { useIridescentColor } from '../../../../@generic/hooks/use-iridescent-color.hook.ts';
-import { getDifficultyMessage } from '../../../../@generic/utils/get-difficulty-message.util.ts';
-import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { getDifficultyMessage } from '../../../../@generic/util/get-difficulty-message.util.ts';
+import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { DifficultyComplexityOptionSelectors } from '../difficulty-complexity-option/difficulty-complexity-option.selectors.ts';
 import { difficultyComplexityRailOptionGetColor } from '../difficulty-complexity-rail-option/utils/difficulty-complexity-rail-option-get-color.util.ts';
 import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles.ts';

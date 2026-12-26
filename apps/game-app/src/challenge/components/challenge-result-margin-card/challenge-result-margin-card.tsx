@@ -4,7 +4,7 @@ import { CompactMaxFontSizeMultiplierConstant, MaxFontSizeMultiplierConstant } f
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { ChallengeResultEnum } from '../../enums/challenge-result.enum.ts';
 import { useChallengeResultMarginText } from '../../hooks/use-challenge-result-margin-text.hook.ts';
 import { ChallengeResultScreenSelectors } from '../challenge-result-screen/challenge-result-screen.selectors.ts';

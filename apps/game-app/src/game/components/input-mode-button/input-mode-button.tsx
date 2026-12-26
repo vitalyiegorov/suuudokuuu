@@ -3,7 +3,7 @@ import LucidePencil from 'lucide-react-native/icons/pencil';
 import { use } from 'react';
 
 import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button.tsx';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { GameContext } from '../../context/game.context.tsx';
 import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook.ts';
 import { gameToggleInputMode } from '../../utils/game-toggle-input-mode.util.ts';

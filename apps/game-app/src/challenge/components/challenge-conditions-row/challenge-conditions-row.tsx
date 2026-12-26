@@ -5,7 +5,7 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useUnistyles } from 'react-native-unistyles';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
+import { useReduceMotion } from '../../../preference/hook/use-reduce-motion.hook.ts';
 
 import { ChallengeConditionsRowSelectors } from './challenge-conditions-row.selectors.ts';
 import { ChallengeConditionsRowStyles as styles } from './challenge-conditions-row.styles.ts';

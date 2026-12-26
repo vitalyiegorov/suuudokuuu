@@ -4,8 +4,8 @@ import { use } from 'react';
 import { View } from 'react-native';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
-import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { useTimerText } from '../../../@generic/hook/use-timer-text.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { DailyRecentSolveResultStyles as styles } from './daily-recent-solve-result.styles.ts';
 

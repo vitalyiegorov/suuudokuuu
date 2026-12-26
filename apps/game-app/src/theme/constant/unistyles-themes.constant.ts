@@ -1,9 +1,8 @@
-import { BWDarkTheme, BWLightTheme } from '../themes/bw.theme.ts';
-import { ColorblindSafeDarkTheme, ColorblindSafeLightTheme } from '../themes/colorblind-safe.theme.ts';
-import { ColorfulDarkTheme, ColorfulLightTheme } from '../themes/colorful.theme.ts';
-import { HighContrastDarkTheme, HighContrastLightTheme } from '../themes/high-contrast.theme.ts';
-import { NewspaperDarkTheme, NewspaperLightTheme } from '../themes/newspaper.ts';
-
+import { BWDarkTheme, BWLightTheme } from './bw-theme.constant.ts';
+import { ColorblindSafeDarkTheme, ColorblindSafeLightTheme } from './colorblind-safe-theme.constant.ts';
+import { ColorfulDarkTheme, ColorfulLightTheme } from './colorful-theme.constant.ts';
+import { HighContrastDarkTheme, HighContrastLightTheme } from './high-contrast-theme.constant.ts';
+import { NewspaperDarkTheme, NewspaperLightTheme } from './newspaper-theme.constant.ts';
 import { UnistylesSharedTokensConstant } from './unistyles-shared-tokens.constant.ts';
 
 export const UnistylesThemesConstant = {

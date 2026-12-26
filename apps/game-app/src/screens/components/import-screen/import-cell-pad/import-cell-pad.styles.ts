@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-import { ShortScreenHeightConstant } from '../../../../@generic/constants/short-screen-height.constant.ts';
+import { ShortScreenHeightConstant } from '../../../../@generic/constant/short-screen-height.constant.ts';
 import { ImportCompactPressHeightConstant } from '../constants/import-compact-press-height.constant.ts';
 import { ImportRegularPressHeightConstant } from '../constants/import-regular-press-height.constant.ts';
 

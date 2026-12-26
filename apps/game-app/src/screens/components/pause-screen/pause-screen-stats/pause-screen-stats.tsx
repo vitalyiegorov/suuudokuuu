@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 import { AppMetricStrip, AppMetricStripSeparator, AppMetricStripValueItem } from '@suuudokuuu/ui';
 
-import { useSettings } from '../../../../settings/query/use-settings.query.ts';
+import { useSettings } from '../../../../preference/hook/use-settings.hook.ts';
 import { PauseScreenSelectors } from '../pause-screen.selectors.ts';
 
 import { PauseScreenStatsStyles as styles } from './pause-screen-stats.styles.ts';

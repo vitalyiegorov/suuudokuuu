@@ -2,8 +2,8 @@ import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
 import { use } from 'react';
 import Animated, { LinearTransition } from 'react-native-reanimated';
 
-import { useReduceMotion } from '../../../../@generic/hooks/use-reduce-motion.hook.ts';
-import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { useReduceMotion } from '../../../../preference/hook/use-reduce-motion.hook.ts';
+import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import {
     DifficultyComplexitySliderCellRankMultiplier,
     DifficultyComplexitySliderHardcoreGuardCells,

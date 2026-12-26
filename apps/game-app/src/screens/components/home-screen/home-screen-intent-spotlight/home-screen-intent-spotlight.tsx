@@ -12,8 +12,8 @@ import { Pressable, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
-import { useReduceMotion } from '../../../../@generic/hooks/use-reduce-motion.hook.ts';
-import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { useReduceMotion } from '../../../../preference/hook/use-reduce-motion.hook.ts';
+import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { StoreIntentEnum } from '../../../enum/store-intent.enum.ts';
 import { HomeScreenIntentChip } from '../home-screen-intent-chip/home-screen-intent-chip.tsx';
 import { HomeScreenIntentRatingLink } from '../home-screen-intent-rating-link/home-screen-intent-rating-link.tsx';

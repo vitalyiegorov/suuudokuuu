@@ -4,8 +4,8 @@ import { Platform, Pressable, Text } from 'react-native';
 
 import { cs } from '@rnw-community/shared';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
-import { applyColorAlpha } from '../../utils/apply-color-alpha.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
+import { applyColorAlpha } from '../../util/apply-color-alpha.util.ts';
 import {
     FloatingTabBarFocusedSegmentAlpha,
     FloatingTabBarLabelMinimumScale

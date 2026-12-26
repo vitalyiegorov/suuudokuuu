@@ -9,7 +9,7 @@ import { CelebrationPulse } from '../../../../@generic/components/celebration-pu
 import { GameResultHeroIconSize } from '../../../../@generic/components/game-result-hero/constant/game-result-hero-icon-size.constant.ts';
 import { GameResultHeroValue } from '../../../../@generic/components/game-result-hero/game-result-hero-value/game-result-hero-value.tsx';
 import { GameResultHero } from '../../../../@generic/components/game-result-hero/game-result-hero.tsx';
-import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 
 import { winnerResultHeroGetCelebrationVariant } from './utils/winner-result-hero-get-celebration-variant.util.ts';
 import { WinnerResultHeroStyles as styles } from './winner-result-hero.styles.ts';

@@ -6,7 +6,7 @@ import { useEffect, useEffectEvent, useState } from 'react';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { appAtomRegistry } from '../../@generic/constants/app-atom-registry.constant.ts';
+import { appAtomRegistry } from '../../storage/constant/app-atom-registry.constant.ts';
 import { GameEmptySudokuOptionsConstant } from '../constant/empty-sudoku-string.constant.ts';
 import { currentRunAtom } from '../query/use-current-run.query.ts';
 import { gameCreateEngine } from '../utils/game-create-engine.util.ts';

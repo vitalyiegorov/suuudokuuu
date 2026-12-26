@@ -1,7 +1,7 @@
 import { type ReactNode, use } from 'react';
 import { View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { ChallengeTimelineTrackStyles as styles } from './challenge-timeline-track.styles.ts';
 

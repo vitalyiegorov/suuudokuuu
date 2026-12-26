@@ -6,7 +6,7 @@ import { use } from 'react';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { useHtmlThemeColor } from '../../hooks/use-html-theme-color.hook.ts';
 
 interface Props {

@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { PageHorizontalPaddingConstant } from '../../constants/page-horizontal-padding.constant.ts';
+import { PageHorizontalPaddingConstant } from '../../constant/page-horizontal-padding.constant.ts';
 import { AppScreenChromeLayoutConfig } from '../../constants/screen-chrome-config.constant.ts';
 
 const CollapsibleHeaderRowHorizontalPadding = 16;

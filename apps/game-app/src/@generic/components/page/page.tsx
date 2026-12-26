@@ -1,7 +1,7 @@
 import { use } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { PageSafeAreaEdges } from './constant/page-safe-area-edges.constant.ts';
 

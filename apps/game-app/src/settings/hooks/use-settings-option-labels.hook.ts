@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 import { ThemeEnum } from '@suuudokuuu/progress';
 
-import { useCustomThemes } from '../../theme/query/use-custom-themes.query.ts';
+import { useCustomThemes } from '../../theme/hook/use-custom-themes.hook.ts';
 import { isCustomThemeId } from '../../theme/type-guard/is-custom-theme-id.type-guard.ts';
 import { LanguageLabels } from '../constant/language-labels.constant.ts';
 

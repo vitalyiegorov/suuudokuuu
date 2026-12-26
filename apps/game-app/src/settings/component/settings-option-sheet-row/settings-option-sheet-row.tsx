@@ -5,7 +5,7 @@ import { Pressable, View } from 'react-native';
 import { isNotEmptyString } from '@rnw-community/shared';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { SettingsOptionSheetSelectors } from '../settings-option-sheet/settings-option-sheet.selectors.ts';
 
 import { SettingsOptionSheetRowStyles as styles } from './settings-option-sheet-row.styles.ts';

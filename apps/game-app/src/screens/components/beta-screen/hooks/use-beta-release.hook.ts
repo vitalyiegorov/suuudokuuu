@@ -6,7 +6,7 @@ import * as AsyncResult from 'effect/reactivity/AsyncResult';
 import * as Atom from 'effect/reactivity/Atom';
 import * as Schema from 'effect/Schema';
 
-import { logErrorCause } from '../../../../@generic/utils/log-error-cause.util.ts';
+import { logErrorCause } from '../../../../@generic/util/log-error-cause.util.ts';
 import { BetaReleaseApiUrl } from '../constant/beta-url.constant.ts';
 import { BetaReleaseSchema } from '../schema/beta-release.schema.ts';
 

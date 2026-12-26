@@ -6,7 +6,7 @@ import { View } from 'react-native';
 
 import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
 import { Header } from '../../../../@generic/components/header/header.tsx';
-import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 
 import { PauseScreenHeaderStyles as styles } from './pause-screen-header.styles.ts';
 

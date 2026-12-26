@@ -75,7 +75,7 @@ src/
 4. A function returning `ReactNode` (such as a `getHeaderRight` helper) becomes a real component in its own folder so it can use hooks.
 5. Do not create named handler constants that only delegate to another call (`const handlePress = () => start()`). Inline the arrow at the call site. Non-trivial handlers stay named `handle*` functions.
 6. Inline trivial constants and locals used once, including `t` strings and derived labels (`<Icon size={20} />`, ``entry.title ?? t`Unknown` ``). Keep a named value only for repeated use, narrowing, or genuinely clearer logic.
-7. Do not inline a `reduce` or similar pattern when a shared util for it already exists in `@generic/utils`; reuse it.
+7. Do not inline a `reduce` or similar pattern when a shared util for it already exists in `@generic/util`; reuse it.
 8. Hooks with similar return shapes share one generic interface instead of per-hook duplicates.
 9. Return the effect directly from a method instead of binding it to an intermediate variable and returning that (`return yield* sql.withTransaction(...)`).
 10. Run effects from `useEffect` at the edge with `appRuntime.runFork`, end them with `Effect.tapCause(Effect.logError)`, and interrupt the fiber in cleanup. Never an `async` function with `try`/`catch` inside an effect.
@@ -109,7 +109,7 @@ Never set the same style property both statically and through an animated style 
 
 Persisted state is SQLite owned by Effect v4 services in `@suuudokuuu/progress`. The root `## Effect` section is binding; load the `effect` skill before changing anything here.
 
-1. `packages/progress` owns the persisted schemas, the SQL migration record, the repositories, the reactivity keys, and the services, which are all the app can reach: `CurrentRunService` (start, load, reset, pause, resume, focus, the challenge clock, away/return and screenshot markers; save, classify, hint, undo, redo, mistake, and the candidates/input-mode mirror; finishing a run into difficulty stats, completed games, personal bests, played and daily days), `StoreReviewService`, `BackupService`, `SettingsService`, `CustomThemeService`, `CompletedGameService`, `DifficultyStatsService` and `PlayerStatsService`, all composed into the exported `ProgressLayer`. The app owns only the platform edge: the SQL platform layers, `src/@generic/runtime/app.runtime.ts` (which provides `ProgressLayer`), `databaseQueryAtom` (with the boot atom it waits on), and `BootGate`.
+1. `packages/progress` owns the persisted schemas, the SQL migration record, the repositories, the reactivity keys, and the services, which are all the app can reach: `CurrentRunService` (start, load, reset, pause, resume, focus, the challenge clock, away/return and screenshot markers; save, classify, hint, undo, redo, mistake, and the candidates/input-mode mirror; finishing a run into difficulty stats, completed games, personal bests, played and daily days), `StoreReviewService`, `BackupService`, `SettingsService`, `CustomThemeService`, `CompletedGameService`, `DifficultyStatsService` and `PlayerStatsService`, all composed into the exported `ProgressLayer`. The app owns only the platform edge: the SQL platform layers, `src/storage/runtime/app.runtime.ts` (which provides `ProgressLayer`), `databaseQueryAtom` (with the boot atom it waits on), and `BootGate`.
 2. When persisted data changes shape, add a new SQL migration to the migration record in `packages/progress`, with a test in `packages/progress/test`. Never edit a shipped migration.
 3. Platform layers: native uses `@effect/sql-sqlite-react-native` (op-sqlite), web uses `@effect/sql-sqlite-wasm` in an OPFS worker through a `.web.ts` sibling. Nothing above them may import a driver; services depend only on `SqlClient` and `Reactivity`.
 4. Components read state through the query hooks (`useSettings`, `useCurrentRun`, `useElapsedTime`, `useCustomThemes`, `useDifficultyStats`, `useCompletedGames`, `usePlayerStats`), each reading a `databaseQueryAtom` declared in the same file and keyed by a `ReactivityKeyEnum` from progress. A refresh keeps the previous value while waiting, so plain `useAtomValue` never flashes empty state. Never read state through `useEffect` plus async state. `CurrentRunService` commands go through `runCurrentRunCommand(currentRunService => currentRunService.method(...))`, which resolves after the write and the refreshed `currentRunAtom`, so a caller that navigates afterwards never renders the previous run. Settings writes go through `updateSettings(patch)`, and Home's Start goes through `GameContext.createFromSettings`, which reads the settings row inside the creation fiber: the single connection queues that read behind a pending write, so a difficulty tapped just before Start is never lost; other services are called with `appRuntime.runPromise(Effect.flatMap(Service, service => service.method(...)))`. An effect started from `useEffect` uses `appRuntime.runFork` and interrupts the fiber in cleanup; `GameTimerController` runs the one-second tick and the `AppState` listener that way. A finished game navigates to its result screen immediately: `finishGameOnce` forks `currentRunService.finish`, which persists in the service's own fiber set after the pending move classifications, and `reset` on the result screen waits for it, so persistence survives the game screen unmounting.
@@ -249,7 +249,7 @@ The import sheet offers native document scanning, web camera capture, Photos on 
 
 ## Web Platform Notes
 
-1. `Alert` resolves to `@generic/components/alert/alert.web.ts` on web, which maps a React Native
+1. `Alert` resolves to `@generic/util/alert.util.web.ts` on web, which maps a React Native
    `Alert.alert` call onto a single `window.confirm()`. It selects handlers by `AlertButton.style`
    (`'cancel'` versus the first non-cancel button). Never match on `button.text` — every call site
    builds those labels with the Lingui `t` macro, so text matching silently breaks in every locale that
@@ -271,7 +271,7 @@ The import sheet offers native document scanning, web camera capture, Photos on 
    both halves of this.
 4. Blurred chrome on web (the published `EdgeFade` layers, the `FloatingTabBar` `BlurView` surface)
    is recomposited by `useBackdropRecompositeRef` from `@generic/hooks/use-backdrop-recomposite-ref.hook`,
-   which attaches `backdropRecompositeRef` from `@generic/utils/backdrop-recomposite-ref.util(.web).ts`. The
+   which attaches `backdropRecompositeRef` from `@generic/util/backdrop-recomposite-ref.util(.web).ts`. The
    published chrome primitives own no such hook, so the page ref lives on the outer `View` of
    `ChromePage` and `CollapsibleChromePage`, which contains every chrome blur layer of that screen; the
    tab bar keeps its own ref on the existing anchor. Do not introduce a new wrapper View inside the tab
@@ -284,8 +284,8 @@ The import sheet offers native document scanning, web camera capture, Photos on 
 1. The first paint comes from a static splash in `public/index.html`, not from React. `+html.tsx` is
    only used by static rendering and does not affect the `single` output. Keep the markup, its inline
    CSS, and the `#app-splash` id in sync with `@generic/constants/web-splash.constant.ts`.
-2. The splash is removed by the `@generic/utils/hide-app-splash-screen(.web).ts` pair. `RootProviders`
-   is awaited by the boot atom in `@generic/utils/database-query-atom.util.ts` after it activates the
+2. The splash is removed by the `@generic/util/hide-app-splash-screen.util(.web).ts` pair. `RootProviders`
+   is awaited by the boot atom in `storage/util/database-query-atom.util.ts` after it activates the
    stored `settings.language`, so neither platform renders a frame in the wrong locale. Read the
    language from the settings row there, never the OS locale: the boot atom has already settled
    migrations by then, so the persisted choice is the authoritative one. Later language changes are

@@ -4,9 +4,9 @@ import { useRef } from 'react';
 import { View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 
-import { useVibration } from '../../../../@generic/hooks/use-vibration.hook.ts';
-import { getDifficultyMessage } from '../../../../@generic/utils/get-difficulty-message.util.ts';
-import { i18nIsRightToLeftLocale } from '../../../../@generic/utils/i18n-is-right-to-left-locale.util.ts';
+import { getDifficultyMessage } from '../../../../@generic/util/get-difficulty-message.util.ts';
+import { i18nIsRightToLeftLocale } from '../../../../@generic/util/i18n-is-right-to-left-locale.util.ts';
+import { useVibration } from '../../../../preference/hook/use-vibration.hook.ts';
 import {
     DifficultyComplexitySliderBottomLabelDifficulties,
     DifficultyComplexitySliderDifficulties,

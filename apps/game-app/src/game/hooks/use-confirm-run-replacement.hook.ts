@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react/macro';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { Alert } from '../../@generic/components/alert/alert.ts';
+import { Alert } from '../../@generic/util/alert.util.ts';
 import { useCurrentRun } from '../query/use-current-run.query.ts';
 
 export const useConfirmRunReplacement = () => {

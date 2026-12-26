@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react';
 import { View } from 'react-native';
 
-import { i18nIsRightToLeftLocale } from '../../../../@generic/utils/i18n-is-right-to-left-locale.util.ts';
+import { i18nIsRightToLeftLocale } from '../../../../@generic/util/i18n-is-right-to-left-locale.util.ts';
 import { DifficultyComplexitySliderDifficulties } from '../constant/difficulty-complexity-slider.constant.ts';
 import { DifficultyComplexityRailOption } from '../difficulty-complexity-rail-option/difficulty-complexity-rail-option.tsx';
 import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles.ts';

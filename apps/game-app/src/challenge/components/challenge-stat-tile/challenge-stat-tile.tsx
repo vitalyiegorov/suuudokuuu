@@ -4,7 +4,7 @@ import { Text, View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { ChallengeStatCountBadge } from '../challenge-stat-count-badge/challenge-stat-count-badge.tsx';
 
 import { ChallengeStatTileStyles as styles } from './challenge-stat-tile.styles.ts';

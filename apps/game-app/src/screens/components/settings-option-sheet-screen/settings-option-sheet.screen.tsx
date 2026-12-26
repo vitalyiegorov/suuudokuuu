@@ -5,7 +5,7 @@ import { useWindowDimensions } from 'react-native';
 import { isDefined } from '@rnw-community/shared';
 
 import { SheetFrame } from '../../../@generic/components/sheet-frame/sheet-frame.tsx';
-import { HomeHrefConstant } from '../../../@generic/constants/home-href.constant.ts';
+import { HomeHrefConstant } from '../../../@generic/constant/home-href.constant.ts';
 import { SettingsOptionSheet } from '../../../settings/component/settings-option-sheet/settings-option-sheet.tsx';
 import { useSettingsOptionSheetConfig } from '../../../settings/hooks/use-settings-option-sheet-config.hook.ts';
 import { settingsOptionSheetGetAllowedDetents } from '../../../settings/utils/settings-option-sheet-get-allowed-detents.util.ts';

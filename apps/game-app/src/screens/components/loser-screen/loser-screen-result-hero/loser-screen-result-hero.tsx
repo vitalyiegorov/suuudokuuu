@@ -7,7 +7,7 @@ import { BlackText } from '../../../../@generic/components/black-text/black-text
 import { GameResultHeroIconSize } from '../../../../@generic/components/game-result-hero/constant/game-result-hero-icon-size.constant.ts';
 import { GameResultHeroValue } from '../../../../@generic/components/game-result-hero/game-result-hero-value/game-result-hero-value.tsx';
 import { GameResultHero } from '../../../../@generic/components/game-result-hero/game-result-hero.tsx';
-import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { LoserScreenSelectors } from '../loser-screen.selectors.ts';
 
 import { LoserScreenResultHeroStyles as styles } from './loser-screen-result-hero.styles.ts';

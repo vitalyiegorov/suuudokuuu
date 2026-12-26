@@ -1,7 +1,7 @@
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { FloatingTabBarSurfaceStyles as styles } from './floating-tab-bar-surface.styles.ts';
 

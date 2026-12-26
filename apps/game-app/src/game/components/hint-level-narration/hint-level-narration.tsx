@@ -6,7 +6,7 @@ import { AccessibilityInfo, ScrollView, type ScrollViewInstance } from 'react-na
 import { isDefined } from '@rnw-community/shared';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { gameGetCellName } from '../../utils/game-get-cell-name.util.ts';
 import { gameGetPatternNarration } from '../../utils/game-get-pattern-narration.util.ts';
 import { gameGetSubsetNudge } from '../../utils/game-get-subset-nudge.util.ts';

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
+import { useReduceMotion } from '../../../preference/hook/use-reduce-motion.hook.ts';
 import { winConfettiCelebrationDurationConstant } from '../../constants/win-confetti.constant.ts';
 import { WinConfettiContext } from '../../context/win-confetti.context.ts';
 import { ConfettiBurst } from '../confetti-burst/confetti-burst.tsx';

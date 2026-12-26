@@ -5,9 +5,9 @@ import { Redirect } from 'expo-router';
 
 import { CompletedGameResultDetails } from '../../../@generic/components/completed-game-result-details/completed-game-result-details.tsx';
 import { GameResultPage } from '../../../@generic/components/game-result-page/game-result-page.tsx';
-import { HomeHrefConstant } from '../../../@generic/constants/home-href.constant.ts';
+import { HomeHrefConstant } from '../../../@generic/constant/home-href.constant.ts';
 import { useCompletedGameResult } from '../../../@generic/hooks/use-completed-game-result.hook.ts';
-import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util.ts';
+import { getLevelRatingText } from '../../../@generic/util/get-level-rating-text.util.ts';
 import { CompletedGameTechniqueSummary } from '../../../history/components/completed-game-technique-summary/completed-game-technique-summary.tsx';
 
 import { LoserScreenActions } from './loser-screen-actions/loser-screen-actions.tsx';

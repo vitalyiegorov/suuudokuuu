@@ -1,7 +1,7 @@
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 
 import { PauseScreenBoardPreviewStyles as styles } from './pause-screen-board-preview.styles.ts';
 

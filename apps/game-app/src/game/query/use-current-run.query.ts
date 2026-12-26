@@ -4,7 +4,7 @@ import * as Effect from 'effect/Effect';
 import * as Option from 'effect/Option';
 import * as AsyncResult from 'effect/reactivity/AsyncResult';
 
-import { databaseQueryAtom } from '../../@generic/utils/database-query-atom.util.ts';
+import { databaseQueryAtom } from '../../storage/util/database-query-atom.util.ts';
 
 import type { CurrentRunType } from '@suuudokuuu/progress';
 

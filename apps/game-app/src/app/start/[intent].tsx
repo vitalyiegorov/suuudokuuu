@@ -4,7 +4,7 @@ import { Redirect, useLocalSearchParams } from 'expo-router';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { HomeHrefConstant } from '../../@generic/constants/home-href.constant.ts';
+import { HomeHrefConstant } from '../../@generic/constant/home-href.constant.ts';
 import { StoreIntentScreen } from '../../screens/components/store-intent-screen/store-intent.screen.tsx';
 import { StoreIntentSchema } from '../../screens/schema/store-intent.schema.ts';
 

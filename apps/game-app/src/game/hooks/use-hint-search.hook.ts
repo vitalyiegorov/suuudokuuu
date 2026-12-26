@@ -4,8 +4,8 @@ import { use, useEffect, useRef, useState } from 'react';
 
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
-import { appRuntime } from '../../@generic/runtime/app.runtime.ts';
-import { logErrorCause } from '../../@generic/utils/log-error-cause.util.ts';
+import { logErrorCause } from '../../@generic/util/log-error-cause.util.ts';
+import { appRuntime } from '../../storage/runtime/app.runtime.ts';
 import { LoaderPaintDelayMillisecondsConstant } from '../constant/loader-paint-delay.constant.ts';
 import { GameContext } from '../context/game.context.tsx';
 import { gameStartHintStepScript } from '../utils/game-start-hint-step-script.util.ts';

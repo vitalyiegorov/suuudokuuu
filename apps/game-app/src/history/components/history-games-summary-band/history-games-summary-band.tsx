@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react/macro';
 import { AppMetricStrip, AppMetricStripSeparator } from '@suuudokuuu/ui';
 import { View } from 'react-native';
 
-import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook.ts';
+import { useTimerText } from '../../../@generic/hook/use-timer-text.hook.ts';
 import { HistoryMissingValueText } from '../../constants/history-missing-value-text.constant.ts';
 import { historyGetWinRate } from '../../utils/history-get-win-rate.util.ts';
 import { HistoryMetric } from '../history-metric/history-metric.tsx';

@@ -12,12 +12,12 @@ import { AccessibilityInfo } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { appRuntime } from '../../../../@generic/runtime/app.runtime.ts';
-import { logErrorCause } from '../../../../@generic/utils/log-error-cause.util.ts';
+import { logErrorCause } from '../../../../@generic/util/log-error-cause.util.ts';
 import { ChallengeLossReason } from '../../../../challenge/enums/challenge-loss-reason.enum.ts';
 import { classifyTimelineMove } from '../../../../challenge/utils/classify-timeline-move.util.ts';
 import { finishGameOnce } from '../../../../game/utils/finish-game-once.util.ts';
 import { gameGetFieldStatePayload } from '../../../../game/utils/game-get-field-state-payload.util.ts';
+import { appRuntime } from '../../../../storage/runtime/app.runtime.ts';
 
 import type { FieldRef } from '../../../../game/components/field/field.tsx';
 import type { GameEventStateInterface } from '../../../../game/interface/game-event-state.interface.ts';

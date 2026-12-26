@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { useSettings } from '../../settings/query/use-settings.query.ts';
+import { useSettings } from '../../preference/hook/use-settings.hook.ts';
 import { gameGetBoardGeometry } from '../utils/game-get-board-geometry.util.ts';
 
 import type { BoardAreaGeometryInterface } from '../interface/board-area-geometry.interface.ts';

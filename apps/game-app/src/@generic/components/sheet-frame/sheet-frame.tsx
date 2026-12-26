@@ -1,8 +1,8 @@
 import { Stack } from 'expo-router';
 import { use } from 'react';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
-import { getSheetBackgroundColor } from '../../utils/get-sheet-background-color.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
+import { getSheetBackgroundColor } from '../../util/get-sheet-background-color.util.ts';
 
 import type { ReactNode } from 'react';
 

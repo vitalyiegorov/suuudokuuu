@@ -5,7 +5,7 @@ import { use } from 'react';
 import { Text, View } from 'react-native';
 
 import { CollapsibleChromePage } from '../../@generic/components/collapsible-chrome-page/collapsible-chrome-page.tsx';
-import { ThemeContext } from '../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../theme/context/theme.context.ts';
 
 import { ListItem } from './list-item.tsx';
 import { ScoringScreenSelectors } from './scoring-screen.selectors.ts';

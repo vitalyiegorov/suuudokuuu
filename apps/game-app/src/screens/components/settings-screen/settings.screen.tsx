@@ -4,6 +4,7 @@ import Constants from 'expo-constants';
 import { View } from 'react-native';
 
 import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page.tsx';
+import { useSettings } from '../../../preference/hook/use-settings.hook.ts';
 import { SettingsAppFooter } from '../../../settings/component/settings-app-footer/settings-app-footer.tsx';
 import { SettingsBackupSection } from '../../../settings/component/settings-backup-section/settings-backup-section.tsx';
 import { SettingsFeedbackSection } from '../../../settings/component/settings-feedback-section/settings-feedback-section.tsx';
@@ -11,7 +12,6 @@ import { SettingsGuidanceSection } from '../../../settings/component/settings-gu
 import { SettingsOptionLink } from '../../../settings/component/settings-option-link/settings-option-link.tsx';
 import { SettingsSwitch } from '../../../settings/component/settings-switch/settings-switch.tsx';
 import { useSettingsOptionLabels } from '../../../settings/hooks/use-settings-option-labels.hook.ts';
-import { useSettings } from '../../../settings/query/use-settings.query.ts';
 
 import { SettingsScreenSelectors } from './settings-screen.selectors.ts';
 import { SettingsScreenStyles as styles } from './settings-screen.styles.ts';

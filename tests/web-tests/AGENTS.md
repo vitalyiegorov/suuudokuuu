@@ -266,7 +266,7 @@ WebKit never reproduces the compositor fault this guards against.
 ## Known App Issues Affecting This Suite
 
 - **The web `Alert` wrapper matched button labels against hardcoded English.**
-  `apps/game-app/src/@generic/components/alert/alert.web.ts` selected its confirm/cancel handlers with
+  `apps/game-app/src/@generic/util/alert.util.web.ts` selected its confirm/cancel handlers with
   `button.text === 'OK'` / `button.text === 'Cancel'`, but every call site builds those labels with the
   Lingui `t` macro. In the six locales that translate "OK" (`ar`, `bn`, `hi`, `uk`, `ur`, `zh`) the
   lookup returned `undefined`, so accepting the browser `confirm()` ran no handler at all and quitting a

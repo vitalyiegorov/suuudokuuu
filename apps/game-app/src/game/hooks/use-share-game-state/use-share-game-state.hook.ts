@@ -4,9 +4,9 @@ import { gameStateToString } from '@suuudokuuu/progress';
 import * as Effect from 'effect/Effect';
 import Share from 'react-native-share';
 
-import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook.ts';
-import { appRuntime } from '../../../@generic/runtime/app.runtime.ts';
-import { logErrorCause } from '../../../@generic/utils/log-error-cause.util.ts';
+import { useTimerText } from '../../../@generic/hook/use-timer-text.hook.ts';
+import { logErrorCause } from '../../../@generic/util/log-error-cause.util.ts';
+import { appRuntime } from '../../../storage/runtime/app.runtime.ts';
 
 import type { CurrentRunType } from '@suuudokuuu/progress';
 

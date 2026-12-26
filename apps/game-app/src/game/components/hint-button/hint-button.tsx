@@ -6,8 +6,8 @@ import { Platform } from 'react-native';
 import { isDefined } from '@rnw-community/shared';
 
 import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button.tsx';
-import { useSettings } from '../../../settings/query/use-settings.query.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { useSettings } from '../../../preference/hook/use-settings.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook.ts';
 import { useHintSearch } from '../../hooks/use-hint-search.hook.ts';
 import { useCurrentRunValue } from '../../query/use-current-run.query.ts';

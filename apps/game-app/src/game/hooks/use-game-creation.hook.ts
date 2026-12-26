@@ -15,9 +15,9 @@ import * as AtomRegistry from 'effect/reactivity/AtomRegistry';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { appAtomRegistry } from '../../@generic/constants/app-atom-registry.constant.ts';
+import { PuzzleGenerationService } from '../../puzzle/service/puzzle-generation.service.ts';
+import { appAtomRegistry } from '../../storage/constant/app-atom-registry.constant.ts';
 import { currentRunAtom } from '../query/use-current-run.query.ts';
-import { PuzzleGenerationService } from '../service/puzzle-generation.service.ts';
 import { gameCreateEngine } from '../utils/game-create-engine.util.ts';
 import { gameGetFieldStatePayload } from '../utils/game-get-field-state-payload.util.ts';
 

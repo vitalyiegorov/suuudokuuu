@@ -5,7 +5,7 @@ import { use } from 'react';
 import { View } from 'react-native';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { DailyStreakSummarySelectors } from './daily-streak-summary.selectors.ts';
 import { DailyStreakSummaryStyles as styles } from './daily-streak-summary.styles.ts';

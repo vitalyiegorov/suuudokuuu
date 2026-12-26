@@ -3,7 +3,7 @@ import { useLingui } from '@lingui/react/macro';
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
 import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page.tsx';
-import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util.ts';
+import { getDifficultyMessage } from '../../../@generic/util/get-difficulty-message.util.ts';
 import { HistoryGamesList } from '../../../history/components/history-games-list/history-games-list.tsx';
 import { HistoryGamesSummaryBand } from '../../../history/components/history-games-summary-band/history-games-summary-band.tsx';
 import { useCompletedGames } from '../../../history/query/use-completed-games.query.ts';

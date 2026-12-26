@@ -7,8 +7,8 @@ import { AppLinkButton } from '../../../../@generic/components/app-link-button/a
 import { ExitIcon } from '../../../../@generic/components/exit-icon/exit-icon.tsx';
 import { GlassIconButton } from '../../../../@generic/components/glass-icon-button/glass-icon-button.tsx';
 import { ScreenActionBar } from '../../../../@generic/components/screen-action-bar/screen-action-bar.tsx';
-import { ShareIconConstant } from '../../../../@generic/constants/share-icon.constant.ts';
-import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { ShareIconConstant } from '../../../../@generic/constant/share-icon.constant.ts';
+import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { PauseScreenSelectors } from '../pause-screen.selectors.ts';
 
 interface Props {

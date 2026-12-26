@@ -17,10 +17,10 @@ import { useUnistyles } from 'react-native-unistyles';
 
 import { emptyFn } from '@rnw-community/shared';
 
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
-import { useVibration } from '../../../@generic/hooks/use-vibration.hook.ts';
-import { useSettings } from '../../../settings/query/use-settings.query.ts';
-import { updateSettings } from '../../../settings/utils/update-settings.util.ts';
+import { useReduceMotion } from '../../../preference/hook/use-reduce-motion.hook.ts';
+import { useSettings } from '../../../preference/hook/use-settings.hook.ts';
+import { useVibration } from '../../../preference/hook/use-vibration.hook.ts';
+import { updateSettings } from '../../../preference/util/update-settings.util.ts';
 
 import { ChallengeModeSwitchSelectors } from './challenge-mode-switch.selectors.ts';
 import { ChallengeModeSwitchStyles as styles } from './challenge-mode-switch.styles.ts';

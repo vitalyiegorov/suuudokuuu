@@ -5,8 +5,8 @@ import { use } from 'react';
 import { View } from 'react-native';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
-import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { applyColorAlpha } from '../../../@generic/util/apply-color-alpha.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant.ts';
 
 import { DailyStreakPillSelectors } from './daily-streak-pill.selectors.ts';

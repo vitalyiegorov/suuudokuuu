@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react';
 import { useEffect } from 'react';
 import { Platform, View } from 'react-native';
 
-import { i18nIsRightToLeftLocale } from '../../utils/i18n-is-right-to-left-locale.util.ts';
+import { i18nIsRightToLeftLocale } from '../../util/i18n-is-right-to-left-locale.util.ts';
 
 import { LayoutDirectionViewStyles as styles } from './layout-direction-view.styles.ts';
 

@@ -3,9 +3,9 @@ import { Text } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
-import { useSettings } from '../../../settings/query/use-settings.query.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { useReduceMotion } from '../../../preference/hook/use-reduce-motion.hook.ts';
+import { useSettings } from '../../../preference/hook/use-settings.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { useCellFontSize } from '../../hooks/use-cell-font-size.hook.ts';
 import { FieldCellComboText } from '../field-cell-combo-text/field-cell-combo-text.tsx';
 

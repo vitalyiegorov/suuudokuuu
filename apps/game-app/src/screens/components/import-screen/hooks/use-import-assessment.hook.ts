@@ -7,11 +7,11 @@ import { useState, useEffect, useEffectEvent } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { useVibration } from '../../../../@generic/hooks/use-vibration.hook.ts';
-import { appAtomRuntime } from '../../../../@generic/runtime/app.runtime.ts';
 import { GameEmptySudokuStringConstant } from '../../../../game/constant/empty-sudoku-string.constant.ts';
 import { LoaderPaintDelayMillisecondsConstant } from '../../../../game/constant/loader-paint-delay.constant.ts';
-import { PuzzleGenerationService } from '../../../../game/service/puzzle-generation.service.ts';
+import { useVibration } from '../../../../preference/hook/use-vibration.hook.ts';
+import { PuzzleGenerationService } from '../../../../puzzle/service/puzzle-generation.service.ts';
+import { appAtomRuntime } from '../../../../storage/runtime/app.runtime.ts';
 
 import type * as Atom from 'effect/reactivity/Atom';
 

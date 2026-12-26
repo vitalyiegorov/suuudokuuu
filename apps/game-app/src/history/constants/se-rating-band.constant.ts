@@ -1,7 +1,7 @@
 import { msg } from '@lingui/core/macro';
 import { SE_CHAIN_LENGTH_INCREMENT, SE_CHAIN_RATING_MINIMUM, SE_RATING_CEILING } from '@suuudokuuu/rating';
 
-import { formatSeRatingValue } from '../../@generic/utils/format-se-rating-value.util.ts';
+import { formatSeRatingValue } from '../../@generic/util/format-se-rating-value.util.ts';
 
 import type { SeRatingBandInterface } from '../interfaces/se-rating-band.interface.ts';
 

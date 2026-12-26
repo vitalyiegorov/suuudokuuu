@@ -6,7 +6,7 @@ import { use } from 'react';
 import { Alert, Text, View } from 'react-native';
 
 import { AppLinkButton } from '../../../../../@generic/components/app-link-button/app-link-button.tsx';
-import { ThemeContext } from '../../../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../../../theme/context/theme.context.ts';
 import { BetaScreenSelectors } from '../../beta-screen.selectors.ts';
 import { BetaCommitUrlPrefix } from '../../constant/beta-url.constant.ts';
 

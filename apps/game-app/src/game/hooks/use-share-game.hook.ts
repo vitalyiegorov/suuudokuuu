@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 import { SharedPayloadKindEnum } from '@suuudokuuu/encoder';
 
-import { Alert } from '../../@generic/components/alert/alert.ts';
+import { Alert } from '../../@generic/util/alert.util.ts';
 import { useCurrentRun } from '../query/use-current-run.query.ts';
 import { useElapsedTime } from '../query/use-elapsed-time.query.ts';
 

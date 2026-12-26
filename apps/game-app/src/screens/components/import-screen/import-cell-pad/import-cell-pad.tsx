@@ -4,7 +4,7 @@ import LucideDelete from 'lucide-react-native/icons/delete';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { ImportCellPadButton } from '../import-cell-pad-button/import-cell-pad-button.tsx';
 import { ImportScreenSelectors } from '../import-screen.selectors.ts';
 

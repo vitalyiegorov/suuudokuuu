@@ -2,8 +2,8 @@ import { ColorSchemaEnum } from '@suuudokuuu/progress';
 import { BlurView } from 'expo-blur';
 import { use } from 'react';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
-import { applyColorAlpha } from '../../utils/apply-color-alpha.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
+import { applyColorAlpha } from '../../util/apply-color-alpha.util.ts';
 import { FloatingTabBarBlurIntensity, FloatingTabBarWashAlpha } from '../floating-tab-bar/constant/floating-tab-bar.constant.ts';
 
 import { FloatingTabBarSurfaceStyles as styles } from './floating-tab-bar-surface.styles.ts';

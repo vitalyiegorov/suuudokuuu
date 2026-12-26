@@ -1,7 +1,7 @@
 import { DisplayMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { use } from 'react';
 
-import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { BlackText } from '../../black-text/black-text.tsx';
 import { GameResultHeroStyles as styles } from '../game-result-hero.styles.ts';
 

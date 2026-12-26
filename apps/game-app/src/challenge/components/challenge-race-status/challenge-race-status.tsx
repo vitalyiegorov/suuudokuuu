@@ -4,7 +4,7 @@ import LucideUser from 'lucide-react-native/icons/user';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { ChallengeRaceStatusStyles as styles } from './challenge-race-status.styles.ts';
 

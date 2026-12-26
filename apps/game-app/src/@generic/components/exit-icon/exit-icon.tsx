@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react';
 import LucideLogOut from 'lucide-react-native/icons/log-out';
 
-import { i18nIsRightToLeftLocale } from '../../utils/i18n-is-right-to-left-locale.util.ts';
+import { i18nIsRightToLeftLocale } from '../../util/i18n-is-right-to-left-locale.util.ts';
 
 import { ExitIconStyles as styles } from './exit-icon.styles.ts';
 

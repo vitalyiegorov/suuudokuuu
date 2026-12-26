@@ -6,9 +6,9 @@ import { View } from 'react-native';
 import { isDefined } from '@rnw-community/shared';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
-import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util.ts';
-import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util.ts';
-import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { applyColorAlpha } from '../../../@generic/util/apply-color-alpha.util.ts';
+import { getDifficultyMessage } from '../../../@generic/util/get-difficulty-message.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant.ts';
 import { dailyGetDateString } from '../../utils/daily-get-date-string.util.ts';
 import { DailyDifficultyBars } from '../daily-difficulty-bars/daily-difficulty-bars.tsx';
