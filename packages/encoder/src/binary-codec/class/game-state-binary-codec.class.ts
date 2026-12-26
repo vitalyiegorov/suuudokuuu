@@ -103,15 +103,10 @@ export class GameStateBinaryCodec {
         const cellIndexes = cellPositionsCodec.read(input, emptyCells, count, 'Invalid solution step position');
         const values = packedValuesCodec.read(input, count);
 
-        const timestamps: number[] = [];
-        for (let stepIndex = 0; stepIndex < count; stepIndex += 1) {
-            timestamps.push(input.read(BIT_ENCODING.timestampBits));
-        }
-
         return cellIndexes.map((cellIndex, stepIndex) => ({
             cellIndex,
-            value: values[stepIndex],
-            ts: timestamps[stepIndex]
+            value: values[stepIndex] ?? 0,
+            ts: input.read(BIT_ENCODING.timestampBits)
         }));
     }
 }

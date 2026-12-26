@@ -1,3 +1,5 @@
+import { isDefined } from '@rnw-community/shared';
+
 import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
 const getPositionBits = (length: number): number => {
@@ -35,14 +37,13 @@ const read = (input: BitInputStream, emptyCells: number[], count: number, errorM
 
     for (let cellIndex = 0; cellIndex < count; cellIndex += 1) {
         const width = getPositionBits(emptyCells.length);
-        const position = width > 0 ? input.read(width) : 0;
+        const [emptyCell] = emptyCells.splice(width > 0 ? input.read(width) : 0, 1);
 
-        if (position >= emptyCells.length) {
+        if (!isDefined(emptyCell)) {
             throw new Error(errorMessage);
         }
 
-        cellIndexes.push(emptyCells[position]);
-        emptyCells.splice(position, 1);
+        cellIndexes.push(emptyCell);
     }
 
     return cellIndexes;

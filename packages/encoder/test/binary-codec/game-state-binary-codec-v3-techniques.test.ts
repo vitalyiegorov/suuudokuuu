@@ -11,9 +11,9 @@ import type { TimelineEventInterface } from '../../src/@generic/interface/timeli
 const emptyCellIndexes = [2, 3, 5, 6, 7, 8, 10, 11, 15, 16, 17, 19, 22, 23, 24, 26];
 
 const buildCellEvents = (count: number): TimelineEventInterface[] =>
-    Array.from({ length: count }, (_, index) => ({
+    emptyCellIndexes.slice(0, count).map((cellIndex, index) => ({
         kind: TimelineEventKindEnum.Cell,
-        cellIndex: emptyCellIndexes[index],
+        cellIndex,
         value: (index % 9) + 1,
         ts: 4
     }));

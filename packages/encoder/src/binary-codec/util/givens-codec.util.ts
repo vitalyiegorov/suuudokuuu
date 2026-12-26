@@ -31,18 +31,7 @@ const read = (input: BitInputStream): string => {
 
     const values = packedValuesCodec.read(input, mask.filter(Boolean).length);
 
-    let result = '';
-    let valueIndex = 0;
-    for (const isGiven of mask) {
-        if (isGiven) {
-            result += values[valueIndex].toString();
-            valueIndex += 1;
-        } else {
-            result += GRID_EMPTY_CELL;
-        }
-    }
-
-    return result;
+    return mask.map(isGiven => (isGiven ? values.shift() : null) ?? GRID_EMPTY_CELL).join('');
 };
 
 export const givensCodec = { read, write } as const;
