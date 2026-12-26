@@ -7,7 +7,7 @@ real static build (`packages/app/dist`), not the Metro dev server.
 ## Commands
 
 ```bash
-bun run --cwd packages/app expo export --platform=web
+bunx --no-install turbo run export:web --filter=@suuudokuuu/app
 bun run turbo run build --filter=@suuudokuuu/landing
 bun run --cwd tests/web-tests playwright install chromium
 bun run --cwd tests/web-tests test:e2e

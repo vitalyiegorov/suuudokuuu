@@ -180,7 +180,13 @@
                 "@suuudokuuu/test-kit": ["@suuudokuuu/progress"],
                 "@suuudokuuu/theme": [],
                 "@suuudokuuu/ui": ["@suuudokuuu/theme"],
-                "@suuudokuuu/web-tests": ["@suuudokuuu/app", "@suuudokuuu/generator", "@suuudokuuu/landing", "@suuudokuuu/puzzle-forge"]
+                "@suuudokuuu/web-tests": [
+                    "@suuudokuuu/app",
+                    "@suuudokuuu/generator",
+                    "@suuudokuuu/landing",
+                    "@suuudokuuu/mcp",
+                    "@suuudokuuu/puzzle-forge"
+                ]
             },
             "frameworkDirs": ["packages/landing/src/app"],
             "entryDirs": [
