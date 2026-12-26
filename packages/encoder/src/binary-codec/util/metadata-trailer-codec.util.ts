@@ -22,7 +22,7 @@ const readDifficultyCode = (input: BitInputStream): number | null => {
     return isValidDifficultyCode(code) ? code : null;
 };
 
-const write = (out: BitOutputStream, rating: number, isRatingCeiling: boolean, difficulty: number | null): void => {
+const write = (out: BitOutputStream, { rating, isRatingCeiling, difficulty }: MetadataTrailerInterface): void => {
     const safeRating = clampToRange(rating, METADATA_TRAILER_FORMAT.ratingValueMax);
     const safeDifficulty = isValidDifficultyCode(difficulty) ? difficulty : DIFFICULTY_CODE_UNKNOWN;
 

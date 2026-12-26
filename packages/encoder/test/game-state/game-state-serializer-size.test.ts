@@ -26,48 +26,6 @@ const buildStepsForEmptyCells = (): SolutionStepInterface[] => {
     return steps;
 };
 
-describe('GameStateSerializer encoded size characterization', () => {
-    const serializer = new GameStateSerializer();
-
-    it('should round-trip a fully played challenge with 51 steps', () => {
-        expect.assertions(3);
-
-        const steps = buildStepsForEmptyCells();
-        const encoded = serializer.encode(solvedBoard, steps, 3, true);
-        const decoded = serializer.decode(encoded);
-
-        expect(decoded[0]).toBe(givensMask);
-        expect(decoded[1]).toEqual(steps);
-        expect(decoded[3]).toBe(true);
-    });
-
-    it('should document the encoded length of a puzzle-only share', () => {
-        expect.assertions(1);
-
-        const encoded = serializer.encode(givensMask, [], 3, false);
-
-        expect(encoded.length).toBeLessThanOrEqual(40);
-    });
-
-    it('should document the encoded length of a completed challenge share', () => {
-        expect.assertions(1);
-
-        const steps = buildStepsForEmptyCells();
-        const encoded = serializer.encode(solvedBoard, steps, 3, true);
-
-        expect(encoded.length).toBeLessThanOrEqual(180);
-    });
-
-    it('should only produce URL path safe unreserved characters', () => {
-        expect.assertions(1);
-
-        const steps = buildStepsForEmptyCells();
-        const encoded = serializer.encode(solvedBoard, steps, 3, true);
-
-        expect(encoded).toMatch(/^[\w-]*$/u);
-    });
-});
-
 describe('GameStateSerializer v3 encoded size characterization', () => {
     const serializer = new GameStateSerializer();
 

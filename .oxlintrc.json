@@ -1278,7 +1278,7 @@
             "plugins": ["vitest", "promise"]
         },
         {
-            "files": ["packages/encoder/**", "apps/**", "tests/web-tests/**"],
+            "files": ["apps/**", "tests/web-tests/**"],
             "rules": {
                 "max-params": ["error", 4]
             }

@@ -39,9 +39,9 @@ A rule of a plugin only takes effect in an override that lists that plugin, so t
 
 The standard applies to these rules too. They are follow-ups of #944.
 
-| Rule         | Standard | Here                                         | Hits at the standard |
-| ------------ | -------- | -------------------------------------------- | -------------------- |
-| `max-params` | 3        | 4 in `encoder`, `apps` and `tests/web-tests` | 51                   |
+| Rule         | Standard | Here                              | Hits at the standard |
+| ------------ | -------- | --------------------------------- | -------------------- |
+| `max-params` | 3        | 4 in `apps` and `tests/web-tests` | 42                   |
 
 ## Off in one place
 

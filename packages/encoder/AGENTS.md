@@ -17,13 +17,13 @@ The package follows the layout in the root `AGENTS.md`.
 ```text
 src/
 ├── @generic/       # grid constants, cell bit widths, enums, interfaces, cell index and value checks
-├── binary-codec/   # v2 tuple codec (legacy) and v3 codec (current), their format constants and field codecs
+├── binary-codec/   # v2 tuple reader (legacy) and v3 codec (current), their format constants and field codecs
 ├── game-state/     # root module: public serializer, version dispatch, legacy step parsing, clue encoding, shared puzzle links
 ├── puzzle-text/    # sudoku grid parsing from pasted text
 └── index.ts        # the public API
 ```
 
-A codec is one `<name>-codec.util.ts` file that exports one object with its `read` and `write` functions (`encode` and `decode` for base64url).
+Field codecs export `read` and `write` together from `<name>-codec.util.ts` (`encode` and `decode` for base64url). The timeline, aggregate trailer and handoff modules each call `createVarintCodec(smallBits, largeBits)` from `create-varint-codec.util.ts` once at module scope. Their timestamp, count and score codecs reuse the computed capacities for every value.
 
 ## Binary Format Rules
 
@@ -31,7 +31,7 @@ A codec is one `<name>-codec.util.ts` file that exports one object with its `rea
 2. Treat the grid constants in `@generic/constant` as app and generator contracts.
 3. Preserve backward compatibility for shared URLs unless the change includes an explicit migration story.
 4. Emit new shareable game-state payloads with `GameStateSerializer.encodeState`, which always writes the `_`-prefixed v3 format.
-5. Keep the legacy v2 tuple codec (`GameStateSerializer.encode`/`decode`, `GameStateBinaryCodec`) and the pre-binary LZ-string colon-segmented decode path working for old shared links.
+5. Keep the read-only v2 tuple path (`GameStateSerializer.decode`, `decodeGameStateV2`) and the pre-binary LZ-string colon-segmented decode path working for old shared links.
 6. Use `@thi.ng/bitstream` for bit packing and unpacking. Do not replace binary logic with ad hoc string slicing.
 7. Validate cell indexes and values at decode boundaries with the existing utility functions.
 8. Be deliberate about failure behavior: structural decode errors (bad version, unknown payload kind, unknown timeline event subcode, out-of-range positions, invalid base64url) throw. Trailers are the one exception — the aggregate trailer silently degrades to `{ pencilCount: null, screenshotCount: null }` and the metadata trailer to `{ rating: 0, isRatingCeiling: false, difficulty: null }` on missing, truncated, or version-mismatched trailer bits instead of throwing. Preserve that split unless callers and tests change together.
@@ -43,7 +43,7 @@ A codec is one `<name>-codec.util.ts` file that exports one object with its `rea
 - If the string starts with the `_` prefix, decode the body from base64url and read its first byte's top 4 bits (`CODEC_HEADER.versionBits`) as the version nibble.
 - Version `3` (`GAME_STATE_V3_FORMAT.version`) dispatches to `GameStateBinaryCodecV3.decode`, which returns `DecodedGameStateInterface`.
 - Any other version falls back to the legacy tuple decode path (`decode`), which itself checks the `_` prefix for the v2 codec (`GAME_STATE_V2_FORMAT.version`, `2`) or falls back further to `lz-string` decompression plus colon-length-prefixed segment parsing for pre-binary shared links. The result is adapted into `DecodedGameStateInterface` via `fromTuple`, with `score`, `candidates`, `anchorSeconds`, `pencilCount`, `screenshotCount`, and `difficulty` defaulted.
-- `encodeState`/`decodeState` operate on `EncodableGameStateInterface`/`DecodedGameStateInterface`. `encode`/`decode` operate on the legacy `[field, steps, maxMistakes, isChallenge, elapsedTime]` tuple and only ever produce/consume the v2 or pre-binary formats.
+- `encodeState`/`decodeState` operate on `EncodableGameStateInterface`/`DecodedGameStateInterface`. `decode` reads v2 and pre-binary links into the legacy `[field, steps, maxMistakes, isChallenge, elapsedTime]` tuple.
 
 ## v3 Game-State Format
 
@@ -87,19 +87,19 @@ Base64url decoding leaves at most seven trailing zero-padding bits and a zero ve
 
 The technique trailer is the fourth generation and sits after the metadata trailer, which is the only placement that leaves those frozen bytes untouched. Every shipped generation reaches that position with at most seven padding bits, while the smallest technique trailer needs `4 + 6 = 10`, so the length guard rejects all of them before the version tag is read; the frozen spec asserts `techniques: null` for all seven pinned payloads. An older app reading a new link stops after the metadata trailer and ignores the extra bits, so the stream costs old clients nothing but size.
 
-## Legacy v2 Tuple Format
+## Legacy v2 Tuple Format (Read Only)
 
 - Prefix: `_`. Header: 4-bit version (`2`), 1-bit challenge flag, 3 reserved bits, 8-bit max-mistakes.
 - Field: 81-bit givens mask plus base-9 packed values.
-- Challenge steps: adaptive cell indexes, base-9 packed values, and 8-bit timestamp deltas (`GameStateBinaryCodec`).
+- Challenge steps: adaptive cell indexes, base-9 packed values, and 8-bit timestamp deltas (`decodeGameStateV2`).
 - Non-challenge shares omit steps; app callers should treat them as puzzle links.
 - Pre-binary shares (no `_` prefix) decompress via `lz-string` into colon-length-prefixed segments (`field:steps:maxMistakes:isChallenge`) parsed by `GameStateSerializer`'s legacy segment parser.
 
 ## Testing
 
-1. Add round-trip tests for every format change.
+1. Round-trip v3 changes. Keep the frozen v2 links in `decode-game-state-v2.test.ts` and verify their complete decoded tuples through both readers.
 2. Cover corrupt, truncated, empty, and boundary-value payloads.
-3. Cover timestamp capping when changing solution-step behavior.
+3. Preserve the v2 fixtures for capped timestamps and elapsed time.
 4. After encoder changes, run:
 
 ```bash

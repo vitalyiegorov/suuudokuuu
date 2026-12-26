@@ -2,53 +2,54 @@ import { describe, expect, it } from 'bun:test';
 
 import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
-import { varintCodec } from '../../src/binary-codec/util/varint-codec.util';
+import { createVarintCodec } from '../../src/binary-codec/util/create-varint-codec.util';
 
-const { read: readVarint, write: writeVarint } = varintCodec;
+const timestampCodec = createVarintCodec(6, 16);
+const scoreCodec = createVarintCodec(12, 24);
 
-const roundTrip = (value: number, smallBits: number, largeBits: number): number => {
+const roundTrip = (value: number, codec: ReturnType<typeof createVarintCodec>): number => {
     const out = new BitOutputStream();
 
-    writeVarint(out, value, smallBits, largeBits);
+    codec.write(out, value);
 
-    return readVarint(new BitInputStream(out.bytes()), smallBits, largeBits);
+    return codec.read(new BitInputStream(out.bytes()));
 };
 
 describe('varint', () => {
     it.each([0, 1, 62, 63])('should round-trip %s through the small field', value => {
         expect.assertions(1);
 
-        expect(roundTrip(value, 6, 16)).toBe(value);
+        expect(roundTrip(value, timestampCodec)).toBe(value);
     });
 
     it.each([64, 255, 1000, 65535])('should round-trip %s through the large field', value => {
         expect.assertions(1);
 
-        expect(roundTrip(value, 6, 16)).toBe(value);
+        expect(roundTrip(value, timestampCodec)).toBe(value);
     });
 
     it('should clamp a value above the large field capacity', () => {
         expect.assertions(1);
 
-        expect(roundTrip(70000, 6, 16)).toBe(65535);
+        expect(roundTrip(70000, timestampCodec)).toBe(65535);
     });
 
     it('should clamp a negative value to zero', () => {
         expect.assertions(1);
 
-        expect(roundTrip(-5, 6, 16)).toBe(0);
+        expect(roundTrip(-5, timestampCodec)).toBe(0);
     });
 
     it('should truncate a fractional value', () => {
         expect.assertions(1);
 
-        expect(roundTrip(12.7, 6, 16)).toBe(12);
+        expect(roundTrip(12.7, timestampCodec)).toBe(12);
     });
 
     it('should support the wider score field widths', () => {
         expect.assertions(2);
 
-        expect(roundTrip(4095, 12, 24)).toBe(4095);
-        expect(roundTrip(4096, 12, 24)).toBe(4096);
+        expect(roundTrip(4095, scoreCodec)).toBe(4095);
+        expect(roundTrip(4096, scoreCodec)).toBe(4096);
     });
 });

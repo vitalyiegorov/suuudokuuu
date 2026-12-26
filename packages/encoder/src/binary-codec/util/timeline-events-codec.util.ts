@@ -8,8 +8,8 @@ import { TIMELINE_EVENTS_FORMAT } from '../constant/timeline-events-format.const
 
 import { cellPositionsCodec } from './cell-positions-codec.util';
 import { collectEmptyCells } from './collect-empty-cells.util';
+import { createVarintCodec } from './create-varint-codec.util';
 import { packedValuesCodec } from './packed-values-codec.util';
-import { varintCodec } from './varint-codec.util';
 
 import type { SolutionStepInterface } from '../../@generic/interface/solution-step.interface';
 import type { TimelineEventInterface } from '../../@generic/interface/timeline-event.interface';
@@ -17,6 +17,8 @@ import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
 const TIMESTAMP_SMALL_BITS = 6;
 const TIMESTAMP_LARGE_BITS = 16;
+
+const timestampCodec = createVarintCodec(TIMESTAMP_SMALL_BITS, TIMESTAMP_LARGE_BITS);
 
 const timelineEventKindByCode: Record<number, TimelineEventKindEnum> = {
     [TimelineEventKindEnum.Cell]: TimelineEventKindEnum.Cell,
@@ -56,8 +58,7 @@ const writeCellEvents = (out: BitOutputStream, givens: string, events: TimelineE
     cellPositionsCodec.write(
         out,
         collectEmptyCells(givens),
-        cellEvents.map(event => event.cellIndex),
-        'Invalid timeline cell event'
+        cellEvents.map(event => event.cellIndex)
     );
     packedValuesCodec.write(
         out,
@@ -65,17 +66,17 @@ const writeCellEvents = (out: BitOutputStream, givens: string, events: TimelineE
     );
 };
 
-const write = (out: BitOutputStream, givens: string, events: TimelineEventInterface[], hasTagStream: boolean): void => {
+const write = (out: BitOutputStream, givens: string, events: TimelineEventInterface[]): void => {
     out.write(events.length, TIMELINE_EVENTS_FORMAT.countBits);
 
-    if (hasTagStream) {
+    if (hasNonCellEvents(events)) {
         writeEventTags(out, events);
     }
 
     writeCellEvents(out, givens, events);
 
     for (const event of events) {
-        varintCodec.write(out, event.ts, TIMESTAMP_SMALL_BITS, TIMESTAMP_LARGE_BITS);
+        timestampCodec.write(out, event.ts);
     }
 
     for (const event of events) {
@@ -118,7 +119,7 @@ const readCellEvents = (input: BitInputStream, field: string, cellCount: number)
         throw new Error('Invalid timeline cell event count');
     }
 
-    const cellIndexes = cellPositionsCodec.read(input, emptyCells, cellCount, 'Invalid timeline cell event position');
+    const cellIndexes = cellPositionsCodec.read(input, emptyCells, cellCount);
     const values = packedValuesCodec.read(input, cellCount);
 
     return cellIndexes.map((cellIndex, position) => ({ cellIndex, value: values[position] ?? 0 }));
@@ -139,7 +140,7 @@ const read = (input: BitInputStream, field: string, hasTagStream: boolean): Time
     const count = input.read(TIMELINE_EVENTS_FORMAT.countBits);
     const kinds = readEventKinds(input, count, hasTagStream);
     const cells = readCellEvents(input, field, kinds.filter(kind => kind === TimelineEventKindEnum.Cell).length);
-    const timedKinds = kinds.map(kind => ({ kind, ts: varintCodec.read(input, TIMESTAMP_SMALL_BITS, TIMESTAMP_LARGE_BITS) }));
+    const timedKinds = kinds.map(kind => ({ kind, ts: timestampCodec.read(input) }));
 
     return timedKinds.map(({ kind, ts }) => {
         if (kind !== TimelineEventKindEnum.Cell) {

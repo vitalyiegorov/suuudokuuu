@@ -37,11 +37,10 @@ export class GameStateBinaryCodecV3 {
         }
 
         const events = state.kind === SharedPayloadKindEnum.Puzzle ? [] : state.timelineEvents;
-        const hasTagStream = timelineEventsCodec.hasNonCellEvents(events);
         const out = new BitOutputStream();
 
-        headerCodec.write(out, state, hasTagStream);
-        this.writePayloadBody(out, state, events, hasTagStream);
+        headerCodec.write(out, state, timelineEventsCodec.hasNonCellEvents(events));
+        this.writePayloadBody(out, state, events);
 
         return base64urlCodec.encode(out.bytes());
     }
@@ -60,22 +59,18 @@ export class GameStateBinaryCodecV3 {
             maxMistakes,
             elapsedTime,
             isChallengeRun,
-            ...this.readTrailers(input, kind, isChallengeRun, countCellEvents(timelineEvents))
+            ...(kind === SharedPayloadKindEnum.Handoff ? handoffExtrasCodec.read(input, isChallengeRun) : handoffExtrasCodec.empty),
+            ...this.readTrailers(input, kind, countCellEvents(timelineEvents))
         };
     }
 
-    private writePayloadBody(
-        out: BitOutputStream,
-        state: EncodableGameStateInterface,
-        events: TimelineEventInterface[],
-        hasTagStream: boolean
-    ): void {
+    private writePayloadBody(out: BitOutputStream, state: EncodableGameStateInterface, events: TimelineEventInterface[]): void {
         const givens = removeCellEventsFromField(state.field, state.timelineEvents);
 
         givensCodec.write(out, givens);
 
         if (state.kind !== SharedPayloadKindEnum.Puzzle) {
-            timelineEventsCodec.write(out, givens, events, hasTagStream);
+            timelineEventsCodec.write(out, givens, events);
         }
 
         if (state.kind === SharedPayloadKindEnum.Handoff) {
@@ -86,7 +81,7 @@ export class GameStateBinaryCodecV3 {
             aggregateTrailerCodec.write(out, state.pencilCount, state.screenshotCount);
         }
 
-        metadataTrailerCodec.write(out, state.rating, state.isRatingCeiling, state.difficulty);
+        metadataTrailerCodec.write(out, state);
 
         const cellEventCount = countCellEvents(events);
 
@@ -102,17 +97,17 @@ export class GameStateBinaryCodecV3 {
     private readTrailers(
         input: BitInputStream,
         kind: SharedPayloadKindEnum,
-        isChallengeRun: boolean,
         cellEventCount: number
-    ): Omit<DecodedGameStateInterface, 'elapsedTime' | 'field' | 'isChallengeRun' | 'kind' | 'maxMistakes' | 'timelineEvents'> {
-        const handoffExtras =
-            kind === SharedPayloadKindEnum.Handoff ? handoffExtrasCodec.read(input, isChallengeRun) : handoffExtrasCodec.empty;
+    ): Pick<
+        DecodedGameStateInterface,
+        'pencilCount' | 'screenshotCount' | 'rating' | 'isRatingCeiling' | 'difficulty' | 'techniques' | 'hints'
+    > {
         const aggregateTrailer = kind === SharedPayloadKindEnum.Puzzle ? aggregateTrailerCodec.empty : aggregateTrailerCodec.read(input);
 
         const metadataTrailer = metadataTrailerCodec.read(input);
         const techniqueTrailer = techniqueTrailerCodec.read(input, cellEventCount);
         const hintTrailer = techniqueTrailer.techniques === null ? { hints: null } : hintTrailerCodec.read(input, cellEventCount);
 
-        return { ...handoffExtras, ...aggregateTrailer, ...metadataTrailer, ...techniqueTrailer, ...hintTrailer };
+        return { ...aggregateTrailer, ...metadataTrailer, ...techniqueTrailer, ...hintTrailer };
     }
 }

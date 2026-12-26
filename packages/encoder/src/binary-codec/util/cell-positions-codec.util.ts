@@ -14,12 +14,12 @@ const getPositionBits = (length: number): number => {
     return bits;
 };
 
-const write = (out: BitOutputStream, emptyCells: number[], cellIndexes: number[], errorMessage: string): void => {
+const write = (out: BitOutputStream, emptyCells: number[], cellIndexes: number[]): void => {
     for (const cellIndex of cellIndexes) {
         const position = emptyCells.indexOf(cellIndex);
 
         if (position === -1) {
-            throw new Error(errorMessage);
+            throw new Error('Invalid cell position');
         }
 
         const width = getPositionBits(emptyCells.length);
@@ -32,7 +32,7 @@ const write = (out: BitOutputStream, emptyCells: number[], cellIndexes: number[]
     }
 };
 
-const read = (input: BitInputStream, emptyCells: number[], count: number, errorMessage: string): number[] => {
+const read = (input: BitInputStream, emptyCells: number[], count: number): number[] => {
     const cellIndexes: number[] = [];
 
     for (let cellIndex = 0; cellIndex < count; cellIndex += 1) {
@@ -40,7 +40,7 @@ const read = (input: BitInputStream, emptyCells: number[], count: number, errorM
         const [emptyCell] = emptyCells.splice(width > 0 ? input.read(width) : 0, 1);
 
         if (!isDefined(emptyCell)) {
-            throw new Error(errorMessage);
+            throw new Error('Invalid cell position');
         }
 
         cellIndexes.push(emptyCell);

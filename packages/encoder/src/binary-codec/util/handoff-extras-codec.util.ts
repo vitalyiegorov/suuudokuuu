@@ -4,7 +4,7 @@ import { isValidCellIndex } from '../../@generic/util/is-valid-cell-index.util';
 import { isValidCellValue } from '../../@generic/util/is-valid-cell-value.util';
 
 import { clampToRange } from './clamp-to-range.util';
-import { varintCodec } from './varint-codec.util';
+import { createVarintCodec } from './create-varint-codec.util';
 
 import type { DecodedGameStateInterface } from '../../@generic/interface/decoded-game-state.interface';
 import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
@@ -14,6 +14,8 @@ const SCORE_LARGE_BITS = 24;
 const CANDIDATE_COUNT_BITS = 7;
 const CANDIDATE_MASK_BITS = 9;
 const ANCHOR_SECONDS_BITS = 32;
+
+const scoreCodec = createVarintCodec(SCORE_SMALL_BITS, SCORE_LARGE_BITS);
 
 type HandoffExtrasInterface = Pick<DecodedGameStateInterface, 'anchorSeconds' | 'candidates' | 'score'>;
 
@@ -48,7 +50,7 @@ const getCandidateValues = (mask: number): number[] => {
 };
 
 const write = (out: BitOutputStream, extras: HandoffExtrasInterface, isChallengeRun: boolean): void => {
-    varintCodec.write(out, extras.score, SCORE_SMALL_BITS, SCORE_LARGE_BITS);
+    scoreCodec.write(out, extras.score);
 
     const filledEntries = Object.entries(extras.candidates).filter(([, values]) => values.length > 0);
 
@@ -71,7 +73,7 @@ const write = (out: BitOutputStream, extras: HandoffExtrasInterface, isChallenge
 };
 
 const read = (input: BitInputStream, isChallengeRun: boolean): HandoffExtrasInterface => {
-    const score = varintCodec.read(input, SCORE_SMALL_BITS, SCORE_LARGE_BITS);
+    const score = scoreCodec.read(input);
     const candidateCount = input.read(CANDIDATE_COUNT_BITS);
     const candidates: Record<number, number[]> = {};
 
