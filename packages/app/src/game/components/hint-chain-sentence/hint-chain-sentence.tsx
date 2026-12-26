@@ -3,8 +3,6 @@ import { StepScriptStepKindEnum } from '@suuudokuuu/field-core';
 import { ForcingOutcomeKindEnum } from '@suuudokuuu/techniques';
 import { use } from 'react';
 
-import { isDefined } from '@rnw-community/shared';
-
 import { BlackText } from '../../../@generic/components/black-text/black-text';
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { gameGetCellName } from '../../utils/game-get-cell-name.util';
@@ -23,23 +21,21 @@ export const HintChainSentence = ({ step, narrationText, revealedImplicationCoun
     const { t } = useLingui();
     const { theme } = use(ThemeContext);
     const narrationStyles = [styles.narration, { color: theme.colors.surface.raisedText }];
-    const assumption = step.kind === StepScriptStepKindEnum.SHOW_BRANCH ? step.branch.assumption : step.chain[0];
+    let sentence = t`At least one end of this chain must be true.`;
 
-    if (!isDefined(assumption)) {
-        return null;
+    if (step.kind === StepScriptStepKindEnum.SHOW_BRANCH) {
+        const { assumption, implications, outcome } = step.branch;
+        const { value } = assumption;
+        const cell = gameGetCellName(assumption.cell);
+        const isContradiction =
+            revealedImplicationCount >= implications.length &&
+            outcome.kind !== ForcingOutcomeKindEnum.COMMON_PLACEMENT &&
+            outcome.kind !== ForcingOutcomeKindEnum.COMMON_ELIMINATIONS;
+
+        sentence = isContradiction
+            ? t`Contradiction, so ${cell} is not ${value}.`
+            : t`If ${cell} were ${value}, these cells would be forced in turn.`;
     }
-
-    const cell = gameGetCellName(assumption.cell);
-    const { value } = assumption;
-    const isContradiction =
-        step.kind === StepScriptStepKindEnum.SHOW_BRANCH &&
-        revealedImplicationCount >= step.branch.implications.length &&
-        step.branch.outcome.kind !== ForcingOutcomeKindEnum.COMMON_PLACEMENT &&
-        step.branch.outcome.kind !== ForcingOutcomeKindEnum.COMMON_ELIMINATIONS;
-    const branchSentence = isContradiction
-        ? t`Contradiction, so ${cell} is not ${value}.`
-        : t`If ${cell} were ${value}, these cells would be forced in turn.`;
-    const sentence = step.kind === StepScriptStepKindEnum.SHOW_CHAIN ? t`At least one end of this chain must be true.` : branchSentence;
 
     return (
         <BlackText
