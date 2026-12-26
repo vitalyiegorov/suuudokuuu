@@ -28,7 +28,10 @@ export class PlayerStatsRepository extends Context.Service<PlayerStatsRepository
         return {
             get: findPlayerStats().pipe(Effect.orDie),
             save: (playerStats: PlayerStatsType) =>
-                reactivity.mutation([ReactivityKeyEnum.PlayerStats], replacePlayerStats(playerStats)).pipe(Effect.orDie)
+                replacePlayerStats(playerStats).pipe(
+                    Effect.andThen(sql.afterCommit(reactivity.invalidate([ReactivityKeyEnum.PlayerStats]))),
+                    Effect.orDie
+                )
         };
     })
 }) {

@@ -16,6 +16,7 @@ export class CustomThemeRepository extends Context.Service<CustomThemeRepository
     make: Effect.gen(function* () {
         const sql = yield* SqlClient.SqlClient;
         const reactivity = yield* Reactivity.Reactivity;
+        const refreshThemes = sql.afterCommit(reactivity.invalidate([ReactivityKeyEnum.CustomThemes]));
         const findAllThemes = SqlSchema.findAll({
             Request: Schema.Void,
             Result: CustomThemeSchema,
@@ -32,10 +33,8 @@ export class CustomThemeRepository extends Context.Service<CustomThemeRepository
 
         return {
             findAll: findAllThemes().pipe(Effect.orDie),
-            upsert: (theme: CustomThemeType) =>
-                reactivity.mutation([ReactivityKeyEnum.CustomThemes], upsertTheme(theme)).pipe(Effect.orDie),
-            remove: (id: typeof CustomThemeIdSchema.Type) =>
-                reactivity.mutation([ReactivityKeyEnum.CustomThemes], deleteTheme(id)).pipe(Effect.orDie)
+            upsert: (theme: CustomThemeType) => upsertTheme(theme).pipe(Effect.andThen(refreshThemes), Effect.orDie),
+            remove: (id: typeof CustomThemeIdSchema.Type) => deleteTheme(id).pipe(Effect.andThen(refreshThemes), Effect.orDie)
         };
     })
 }) {

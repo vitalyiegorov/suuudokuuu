@@ -1,6 +1,7 @@
 import { describe, it } from '@effect/vitest';
 import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
+import { identity } from 'effect/Function';
 import * as Statement from 'effect/sql/Statement';
 
 import { ReactivityKeyEnum } from '../../src/@generic/enum/reactivity-key.enum';
@@ -28,7 +29,7 @@ describe('SettingsService', () => {
     it.effect('initializes defaults once without invalidating and merges updates under the settings key', () =>
         Effect.gen(function* () {
             const settingsService = yield* SettingsService;
-            const invalidatedKeys = yield* trackInvalidations;
+            const invalidatedKeys = yield* trackInvalidations(identity);
 
             yield* settingsService.initialize(settings);
             yield* settingsService.initialize({ ...settings, language: 'fr' });

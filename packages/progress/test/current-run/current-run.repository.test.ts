@@ -5,6 +5,7 @@ import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import { makeTestSqlLayer } from '@suuudokuuu/test-kit';
 import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
+import { identity } from 'effect/Function';
 import * as Layer from 'effect/Layer';
 import * as Option from 'effect/Option';
 
@@ -71,7 +72,7 @@ describe('CurrentRunRepository', () => {
 
             yield* currentRunRepository.save(currentRun);
 
-            const invalidatedKeys = yield* trackInvalidations;
+            const invalidatedKeys = yield* trackInvalidations(identity);
 
             yield* currentRunRepository.tick(currentRun.clockCheckpointMs + firstTickMs);
             yield* currentRunRepository.tick(currentRun.clockCheckpointMs + secondTickMs);

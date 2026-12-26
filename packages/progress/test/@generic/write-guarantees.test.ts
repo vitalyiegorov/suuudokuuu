@@ -5,7 +5,7 @@ import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import * as Exit from 'effect/Exit';
-import * as Reactivity from 'effect/reactivity/Reactivity';
+import { identity } from 'effect/Function';
 import * as SqlClient from 'effect/sql/SqlClient';
 import * as TestClock from 'effect/testing/TestClock';
 
@@ -197,32 +197,14 @@ const atomicWrites: readonly {
         changedTables: ['custom_themes'],
         setup: Effect.void,
         write: Effect.flatMap(CustomThemeService, service => service.merge([theme, { ...theme, id: 'custom-second' }]))
-    }
-];
-
-const refreshesAfterCommit: readonly {
-    readonly name: string;
-    readonly key: ReactivityKeyEnum;
-    readonly table: string;
-    readonly operation: 'DELETE' | 'INSERT';
-    readonly setup: ProgressEffectType;
-    readonly write: ProgressEffectType;
-}[] = [
-    {
-        name: 'a settings update',
-        key: ReactivityKeyEnum.Settings,
-        table: 'settings',
-        operation: 'INSERT',
-        setup: Effect.flatMap(SettingsService, service => service.initialize(initialSettings)),
-        write: Effect.flatMap(SettingsService, service => service.update({ language: 'de' }))
     },
     {
-        name: 'a game insert',
-        key: ReactivityKeyEnum.CompletedGames,
-        table: 'completed_games',
-        operation: 'DELETE',
-        setup: fillHistory,
-        write: insertGame
+        name: 'a settings update',
+        operation: 'INSERT',
+        failingTable: 'settings',
+        changedTables: ['settings'],
+        setup: Effect.flatMap(SettingsService, service => service.initialize(initialSettings)),
+        write: Effect.flatMap(SettingsService, service => service.update({ language: 'de' }))
     }
 ];
 
@@ -358,36 +340,28 @@ describe('write guarantees', () => {
             }).pipe(Effect.provide(ProgressTestLayer))
     );
 
-    it.effect.each(refreshesAfterCommit)('refreshes $name only after it commits', ({ key, table, operation, setup, write }) =>
+    it.effect.each(atomicWrites)('refreshes $name only after it commits', ({ operation, failingTable, failingCondition, setup, write }) =>
         Effect.gen(function* () {
-            const reactivity = yield* Reactivity.Reactivity;
-            const context = yield* Effect.context<SqlClient.SqlClient>();
-            const readsAtRefresh: unknown[] = [];
-
             yield* setup;
 
-            const before = yield* readRows(table);
+            const context = yield* Effect.context<SqlClient.SqlClient>();
+            const readsAtRefresh = yield* trackInvalidations(() => Effect.runSyncExitWith(context)(readDatabase));
 
-            yield* Effect.acquireRelease(
-                Effect.sync(() =>
-                    reactivity.registerUnsafe([key], () => {
-                        readsAtRefresh.push(Effect.runSyncExitWith(context)(readRows(table)));
-                    })
-                ),
-                unregister => Effect.sync(unregister)
-            );
-            yield* planFailure(operation, table);
+            yield* planFailure(operation, failingTable, failingCondition);
 
             assert.isTrue(Exit.isFailure(yield* Effect.exit(write)));
-            assert.deepStrictEqual(readsAtRefresh, []);
+            assert.isEmpty(readsAtRefresh);
 
             yield* removeFailure;
             yield* write;
 
-            const after = yield* readRows(table);
+            const after = Exit.succeed(yield* readDatabase);
 
-            assert.notDeepEqual(after, before);
-            assert.deepStrictEqual(readsAtRefresh, [Exit.succeed(after)]);
+            assert.isNotEmpty(readsAtRefresh);
+
+            for (const read of readsAtRefresh) {
+                assert.deepStrictEqual(read, after);
+            }
         }).pipe(Effect.scoped, Effect.provide(ProgressTestLayer))
     );
 
@@ -396,8 +370,7 @@ describe('write guarantees', () => {
             yield* saveRun({ timelineEvents: [cellEvent], ...run });
             yield* winThreeGames;
 
-            const invalidatedKeys = yield* trackInvalidations;
-
+            const invalidatedKeys = yield* trackInvalidations(identity);
             yield* write;
 
             assert.sameMembers([...new Set(invalidatedKeys)], [...keys]);

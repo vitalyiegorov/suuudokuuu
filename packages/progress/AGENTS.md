@@ -15,6 +15,8 @@ Persisted settings literals in `src/settings/schema/settings.schema.ts` are a st
 
 The backup file written by `BackupService` is a storage compatibility contract too. It carries completed games, difficulty stats, player stats and custom themes in their decoded shapes under `version: 1`; settings, the current run and store review claims are device-local and never exported. Import merges in one transaction and must stay idempotent: games are unioned by difficulty, completion time and encoded state, stat counters and records take the larger or better value (stats are aggregates of games that are trimmed, so they cannot be summed or recomputed without double counting), day numbers are unioned, and a custom theme is replaced only by a copy with a newer `updatedAt`. Narrowing an exported schema requires a new version that still decodes the older ones.
 
-Store review claims are internal transaction state read only by `StoreReviewService`. They have no reactive subscribers, so their writes do not publish a reactivity mutation.
+A write publishes its reactivity keys with `sql.afterCommit(reactivity.invalidate([keys]))`: readers refresh after the outermost commit, and not at all after a rollback. `reactivity.mutation` on the service a repository reads in `make` would refresh while the transaction is still open.
 
-`SettingsService.initialize` runs inside the boot atom before any settings reader exists, so it must not publish a reactivity mutation either: invalidating the settings atoms mid-boot rebuilds them re-entrantly, and the nested query overflows the wa-sqlite WASM stack on WebKit (PR #558 web E2E, `RangeError: Maximum call stack size exceeded`).
+Store review claims are internal transaction state read only by `StoreReviewService`. They have no reactive subscribers, so their writes publish no keys.
+
+`SettingsService.initialize` runs inside the boot atom before any settings reader exists, so it must not publish its key either: invalidating the settings atoms mid-boot rebuilds them re-entrantly, and the nested query overflows the wa-sqlite WASM stack on WebKit (PR #558 web E2E, `RangeError: Maximum call stack size exceeded`).

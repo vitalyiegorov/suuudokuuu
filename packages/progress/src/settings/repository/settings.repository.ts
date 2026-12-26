@@ -34,12 +34,11 @@ export class SettingsRepository extends Context.Service<SettingsRepository>()('@
             get,
             initialize: (settings: SettingsType) => insertSettings(settings).pipe(Effect.orDie),
             update: (patch: Partial<SettingsType>) =>
-                reactivity
-                    .mutation(
-                        [ReactivityKeyEnum.Settings],
-                        sql.withTransaction(Effect.flatMap(get, settings => replaceSettings({ ...settings, ...patch })))
-                    )
-                    .pipe(Effect.orDie)
+                Effect.flatMap(get, settings => replaceSettings({ ...settings, ...patch })).pipe(
+                    sql.withTransaction,
+                    Effect.andThen(sql.afterCommit(reactivity.invalidate([ReactivityKeyEnum.Settings]))),
+                    Effect.orDie
+                )
         };
     })
 }) {
