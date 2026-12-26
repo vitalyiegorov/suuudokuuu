@@ -1082,7 +1082,7 @@
                 "react-effect/no-pass-live-state-to-parent": "error",
                 "react-effect/no-external-store-subscription": "error",
                 "react/self-closing-comp": "error",
-                "react/capitalized-calls": "off",
+                "react/capitalized-calls": "error",
                 "react/exhaustive-effect-dependencies": "off",
                 "react/no-array-index-key": "off",
                 "react/no-unstable-nested-components": ["error", { "allowAsProps": true }],

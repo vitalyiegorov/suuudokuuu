@@ -29,7 +29,7 @@ const catalogLoaders: Record<SettingsType['language'], () => Promise<{ messages:
 };
 
 i18n.load({ en: enMessages });
-i18n.activate('en');
+i18n.activate('en', 'en');
 
 const activationHandle = Effect.runSync(FiberHandle.make().pipe(Effect.provideService(Scope.Scope, Scope.makeUnsafe())));
 
@@ -39,7 +39,7 @@ export const i18nActivateLanguage = Effect.fn('i18nActivateLanguage')(function* 
         Effect.gen(function* () {
             if (language !== i18n.locale) {
                 const { messages } = yield* Effect.promise(catalogLoaders[language]);
-                yield* Effect.sync(() => i18n.loadAndActivate({ locale: language, locales: `${language}-u-nu-latn`, messages }));
+                yield* Effect.sync(() => i18n.loadAndActivate({ locale: language, locales: [`${language}-u-nu-latn`, 'en'], messages }));
             }
         })
     );

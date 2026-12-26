@@ -37,7 +37,7 @@ export const DailyTodaySummary = ({ difficulty, todayDateString }: Props) => {
                 </BlackText>
 
                 <BlackText numberOfLines={1} style={dateStyles}>
-                    {new Intl.DateTimeFormat(i18n.locale, { day: 'numeric', month: 'long', timeZone: 'UTC', weekday: 'long' }).format(
+                    {new Intl.DateTimeFormat(i18n.locales, { day: 'numeric', month: 'long', timeZone: 'UTC', weekday: 'long' }).format(
                         new Date(todayDateString)
                     )}
                 </BlackText>

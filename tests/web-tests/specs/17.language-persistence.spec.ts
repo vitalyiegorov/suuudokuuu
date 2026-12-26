@@ -1,5 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { GameScreenSelectors, SettingsOptionSheetSelectors, SettingsScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
+import {
+    DailyTodaySummarySelectors,
+    GameScreenSelectors,
+    SettingsOptionSheetSelectors,
+    SettingsScreenSelectors
+} from '@suuudokuuu/game-app/src/selectors';
 
 import { launchHome } from '../src/utils/launch-home.util';
 import { startNewGame } from '../src/utils/start-new-game.util';
@@ -22,6 +27,20 @@ test('persists cold and loaded languages when reloading immediately after picker
         await expect(page.locator('html')).toHaveAttribute('lang', language);
         await expect(settings.getByText(language === 'ar' ? 'العربية' : 'English', { exact: true })).toBeVisible();
     }
+});
+
+test('writes dates with Latin digits in Bengali', async ({ page }) => {
+    await page.goto('/settings');
+    await page
+        .getByTestId(SettingsScreenSelectors.Root)
+        .getByText(/^Language$/u)
+        .click();
+    await page.getByTestId(`${SettingsOptionSheetSelectors.Option}.bn`).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'bn');
+    await page.goto('/daily');
+    const summary = page.getByTestId(DailyTodaySummarySelectors.Root);
+    await expect(summary).toContainText(/\p{Script=Bengali}/u);
+    await expect(summary).toContainText(/\d/u);
 });
 
 for (const dismiss of [false, true]) {

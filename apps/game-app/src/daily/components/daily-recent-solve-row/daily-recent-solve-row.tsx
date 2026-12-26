@@ -47,7 +47,7 @@ export const DailyRecentSolveRow = ({ day, hasTopDivider }: Props) => {
 
             <View style={styles.details}>
                 <BlackText numberOfLines={1} style={dateStyles}>
-                    {new Intl.DateTimeFormat(i18n.locale, {
+                    {new Intl.DateTimeFormat(i18n.locales, {
                         day: 'numeric',
                         month: 'short',
                         timeZone: 'UTC',

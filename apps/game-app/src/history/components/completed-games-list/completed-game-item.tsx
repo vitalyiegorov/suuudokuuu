@@ -35,7 +35,7 @@ export const CompletedGameItem = ({ game }: Props) => {
     const replayButtonStyles = [styles.replayButton, { backgroundColor: theme.colors.ink }];
     const iconColor = theme.colors.inkText;
     const replayTextStyles = [styles.replayText, { color: iconColor }];
-    const completedDateText = new Intl.DateTimeFormat(i18n.locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(
+    const completedDateText = new Intl.DateTimeFormat(i18n.locales, { day: 'numeric', month: 'short', year: 'numeric' }).format(
         new Date(game.completedAt)
     );
     const mistakesValue = getMistakesValueText(game.mistakes, game.maxMistakes);

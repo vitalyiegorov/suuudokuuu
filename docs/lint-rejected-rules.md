@@ -14,7 +14,6 @@ A rule of a plugin only takes effect in an override that lists that plugin, so t
 | `jsx-a11y/prefer-tag-over-role`              | 17   | Board markup uses ARIA grid roles; other tags change the DOM and styles                                              |
 | `nextjs/no-img-element`                      | 6    | The site is a static export, so `next/image` has no server to resize images                                          |
 | `oxc/no-map-spread`                          | 16   | Spread in `map` is the immutable form                                                                                |
-| `react/capitalized-calls`                    | 6    | `Gesture.Tap()` style builders are not components                                                                    |
 | `react/exhaustive-effect-dependencies`       | 7    | Following it changes when effects run                                                                                |
 | `react/no-array-index-key`                   | 22   | Board cells are positional and never reorder                                                                         |
 | `react/react-in-jsx-scope`                   | 6955 | Obsolete with the automatic JSX runtime                                                                              |

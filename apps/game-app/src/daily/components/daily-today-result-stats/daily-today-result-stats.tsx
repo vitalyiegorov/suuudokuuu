@@ -33,7 +33,7 @@ export const DailyTodayResultStats = ({ result }: Props) => {
             <DailyResultStat
                 label={t`Score`}
                 testID={DailyTodayResultStatsSelectors.Score}
-                value={new Intl.NumberFormat(i18n.locale).format(result.score)}
+                value={new Intl.NumberFormat(i18n.locales).format(result.score)}
             />
 
             <View style={dividerStyles} />

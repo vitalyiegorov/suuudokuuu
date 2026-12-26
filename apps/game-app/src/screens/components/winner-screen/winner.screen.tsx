@@ -39,7 +39,7 @@ export const WinnerScreen = () => {
     const { gameState, isCalmMode, retrySetup, timeText } = completedGameResult;
     const { difficulty, hasNewPersonalBestScore, isRatingCeiling, mistakes, rating, score } = gameState;
 
-    const scoreText = new Intl.NumberFormat(i18n.locale).format(score);
+    const scoreText = new Intl.NumberFormat(i18n.locales).format(score);
     const hintFreeDescriptor = mistakes === 0 ? t`Clean win` : t`Completed`;
     const isHintFree = isHintFreeRun(gameState);
     const winDescriptor = isHintFree ? hintFreeDescriptor : t`Solved with hints`;
