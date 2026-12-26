@@ -2,24 +2,22 @@ import { describe, expect, it } from 'bun:test';
 
 import { BitOutputStream } from '@thi.ng/bitstream';
 
-import { emptyFn } from '@rnw-community/shared';
-
 import { GRID_CELL_COUNT } from '../../src/@generic/constant/grid-cell-count.constant';
 import { GRID_EMPTY_CELL } from '../../src/@generic/constant/grid-empty-cell.constant';
 import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum';
-import { TimelineEventKindEnum } from '../../src/@generic/enum/timeline-event-kind.enum';
 import { GameStateBinaryCodecV3 } from '../../src/binary-codec/class/game-state-binary-codec-v3.class';
 import { AGGREGATE_TRAILER_FORMAT } from '../../src/binary-codec/constant/aggregate-trailer-format.constant';
 import { BYTE_BITS } from '../../src/binary-codec/constant/byte-bits.constant';
-import { CODEC_HEADER } from '../../src/binary-codec/constant/codec-header.constant';
-import { GAME_STATE_V3_FORMAT } from '../../src/binary-codec/constant/game-state-v3-format.constant';
 import { METADATA_TRAILER_FORMAT } from '../../src/binary-codec/constant/metadata-trailer-format.constant';
 import { TIMELINE_EVENTS_FORMAT } from '../../src/binary-codec/constant/timeline-events-format.constant';
 import { base64urlCodec } from '../../src/binary-codec/util/base64url-codec.util';
 import { givensCodec } from '../../src/binary-codec/util/givens-codec.util';
+import { headerCodec } from '../../src/binary-codec/util/header-codec.util';
 import { metadataTrailerCodec } from '../../src/binary-codec/util/metadata-trailer-codec.util';
 import { timelineEventsCodec } from '../../src/binary-codec/util/timeline-events-codec.util';
 import { givens } from '../@generic/constant/givens.constant';
+import { buildChallengeState } from '../@generic/util/build-challenge-state.util';
+import { buildMarkerEvents } from '../@generic/util/build-marker-events.util';
 
 import type { EncodableGameStateInterface } from '../../src/@generic/interface/encodable-game-state.interface';
 import type { TimelineEventInterface } from '../../src/@generic/interface/timeline-event.interface';
@@ -30,13 +28,6 @@ const { write: writeMetadataTrailer } = metadataTrailerCodec;
 const { hasNonCellEvents, write: writeTimelineEvents } = timelineEventsCodec;
 
 const { minBits: AGGREGATE_TRAILER_MIN_BITS } = AGGREGATE_TRAILER_FORMAT;
-const { versionBits: CODEC_VERSION_BITS, maxMistakesBits: MAX_MISTAKES_BITS } = CODEC_HEADER;
-const {
-    version: CODEC_VERSION_V3,
-    hasTagStreamBits: HAS_TAG_STREAM_BITS,
-    isChallengeRunBits: IS_CHALLENGE_RUN_BITS,
-    payloadKindBits: PAYLOAD_KIND_BITS
-} = GAME_STATE_V3_FORMAT;
 const {
     difficultyCodeBits: DIFFICULTY_CODE_BITS,
     difficultyCodeMax: DIFFICULTY_CODE_MAX,
@@ -48,25 +39,8 @@ const {
 } = METADATA_TRAILER_FORMAT;
 const { countBits: EVENT_COUNT_BITS } = TIMELINE_EVENTS_FORMAT;
 
-const buildMarkerEvents = (count: number): TimelineEventInterface[] =>
-    Array.from({ length: count }, () => ({ kind: TimelineEventKindEnum.AutoCandidates, ts: 3 }));
-
-const buildChallenge = (overrides: Partial<EncodableGameStateInterface>): EncodableGameStateInterface => ({
-    field: givens,
-    timelineEvents: [],
-    kind: SharedPayloadKindEnum.Challenge,
-    maxMistakes: 3,
-    isChallengeRun: true,
-    score: 0,
-    candidates: {},
-    anchorSeconds: 0,
-    pencilCount: null,
-    screenshotCount: null,
-    rating: 0,
-    isRatingCeiling: false,
-    difficulty: null,
-    ...overrides
-});
+const buildChallenge = (overrides: Partial<EncodableGameStateInterface>): EncodableGameStateInterface =>
+    buildChallengeState({ pencilCount: null, screenshotCount: null, ...overrides });
 
 const buildFieldWithGivenCount = (givenCount: number): string => {
     let field = '';
@@ -107,18 +81,14 @@ const findGivenCountForRemainingBits = (targetRemainingBits: number): number => 
     throw new Error('No given count reaches the requested bit alignment');
 };
 
-const buildChallengePayload = (timelineEvents: TimelineEventInterface[], writeTrailer: (out: BitOutputStream) => void): string => {
+const buildChallengePayload = (timelineEvents: TimelineEventInterface[], writeTrailer?: (out: BitOutputStream) => void): string => {
     const hasTagStream = hasNonCellEvents(timelineEvents);
     const out = new BitOutputStream();
 
-    out.write(CODEC_VERSION_V3, CODEC_VERSION_BITS);
-    out.write(SharedPayloadKindEnum.Challenge, PAYLOAD_KIND_BITS);
-    out.write(hasTagStream ? 1 : 0, HAS_TAG_STREAM_BITS);
-    out.write(0, IS_CHALLENGE_RUN_BITS);
-    out.write(3, MAX_MISTAKES_BITS);
+    headerCodec.write(out, { kind: SharedPayloadKindEnum.Challenge, isChallengeRun: false, maxMistakes: 3 }, hasTagStream);
     writeGivens(out, givens);
     writeTimelineEvents(out, givens, timelineEvents, hasTagStream);
-    writeTrailer(out);
+    writeTrailer?.(out);
 
     return bytesToBase64url(out.bytes());
 };
@@ -189,7 +159,7 @@ describe('GameStateBinaryCodecV3 metadata trailer', () => {
         expect.assertions(45);
 
         for (let eventCount = 0; eventCount < 9; eventCount += 1) {
-            const decoded = codec.decode(buildChallengePayload(buildMarkerEvents(eventCount), emptyFn));
+            const decoded = codec.decode(buildChallengePayload(buildMarkerEvents(eventCount)));
 
             expect(decoded.rating).toBe(0);
             expect(decoded.isRatingCeiling).toBe(false);

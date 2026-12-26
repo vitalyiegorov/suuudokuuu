@@ -12,15 +12,13 @@ import { ChatPlayButtons } from '../../../play/components/chat-play-buttons/chat
 import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.util';
 import { PlayablePuzzleBoard } from '../../../puzzle/components/playable-puzzle-board/playable-puzzle-board';
 import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board';
-import { buildSharedPuzzleUrl } from '../../../puzzle/utils/build-shared-puzzle-url.util';
 import { countClues } from '../../../puzzle/utils/count-clues.util';
-import { SITE_ORIGIN } from '../../../seo/constants/site.constant';
 import { SolvePathBuilder } from '../../../solver/classes/solve-path-builder';
 import { SolvePathList } from '../../../solver/components/solve-path-list/solve-path-list';
 import { getSolvePathTechniques } from '../../../solver/utils/get-solve-path-techniques.util';
 import { TechniqueLinkList } from '../../../techniques/components/technique-link-list/technique-link-list';
-import { DAILY_BUILD_DATE } from '../../constants/daily-archive.constant';
 import { formatDailyDate } from '../../utils/format-daily-date.util';
+import { DailyPuzzleAppLink } from '../daily-puzzle-app-link/daily-puzzle-app-link';
 
 interface Props {
     date: string;
@@ -36,16 +34,6 @@ export const DailyPuzzle = ({ date }: Props) => {
     const difficultyName = DIFFICULTY_NAMES[difficulty];
     const clueCount = countClues(puzzle.sudokuString);
     const ratingLabel = puzzle.isRatingCeiling ? `${puzzle.rating}+` : String(puzzle.rating);
-    const appLink =
-        date === DAILY_BUILD_DATE ? (
-            <a className="hero__cta" href={`${SITE_ORIGIN}/daily`}>
-                Open today’s daily challenge in the app
-            </a>
-        ) : (
-            <a className="hero__cta" href={buildSharedPuzzleUrl(puzzle, difficulty)}>
-                Open this puzzle in the app
-            </a>
-        );
     const proofSentence = isPositiveNumber(revealedCellCount) ? (
         <>
             The placements and eliminations below are proved by named techniques, in the order the engine found them, except at{' '}
@@ -68,7 +56,7 @@ export const DailyPuzzle = ({ date }: Props) => {
                 <PlayablePuzzleBoard chatPlayLabels={chatPlayLabels} difficulty={difficulty} puzzle={puzzle}>
                     The {difficultyName} daily sudoku for {formattedDate}.
                 </PlayablePuzzleBoard>
-                {appLink}
+                <DailyPuzzleAppLink date={date} difficulty={difficulty} puzzle={puzzle} />
                 <ChatPlayButtons difficulty={difficulty} labels={chatPlayLabels} puzzle={puzzle.sudokuString} />
             </div>
             <dl className="solver-output">

@@ -340,7 +340,7 @@ msgstr "Sudoku yang tersusun baik selalu memiliki tepat satu solusi dan tidak pe
 msgid "A well-formed Sudoku never does. If a puzzle has more than one valid completion it is considered broken, because logic alone can no longer point to a single answer."
 msgstr "Sudoku yang tersusun baik tidak pernah begitu. Jika sebuah sudoku punya lebih dari satu penyelesaian yang valid, sudoku itu dianggap rusak, karena logika saja tidak lagi bisa menunjuk satu jawaban."
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "About"
 msgstr "Tentang"
 
@@ -460,7 +460,7 @@ msgstr "Sudah mencoba beberapa sudoku Mimpi buruk? <0>Sudoku Neraka</0> adalah t
 msgid "Clue count is not the difficulty. It is only the input: fewer starting digits mean fewer immediate placements, which forces the solver — human or machine — to reach for a wider set of named techniques before the grid moves again. Suuudokuuu strips digits from a solved grid down to a per-tier target, verifies the result still has exactly one solution, and then does the part that actually defines the tier: it solves the candidate twice, once with the technique ladder of the tier below and once with its own, and keeps the board only if the first solve fails and the second succeeds. Boards that miss are discarded and a fresh one is generated. That is why each tier above is stated as a guarantee rather than a hope. The <0>full technique index</0> lists every pattern that ladder contains, in the order a solver tries them. Within a band two boards can still differ a lot — <1>clues versus difficulty</1> measures exactly how much."
 msgstr "Jumlah angka awal bukanlah tingkat kesulitan. Itu hanya masukannya: lebih sedikit angka awal berarti lebih sedikit penempatan langsung, sehingga pemecah — manusia maupun mesin — harus memakai lebih banyak teknik bernama sebelum grid bergerak lagi. Suuudokuuu menghapus angka dari grid yang sudah selesai sampai target per tingkat, memverifikasi bahwa hasilnya tetap punya tepat satu solusi, lalu melakukan bagian yang benar-benar menentukan tingkat itu: sudoku diselesaikan dua kali, sekali dengan tangga teknik tingkat di bawahnya dan sekali dengan tangga tingkatnya sendiri, dan hanya disimpan jika penyelesaian pertama gagal dan yang kedua berhasil. Sudoku yang meleset dibuang dan yang baru dibuat. Itulah sebabnya setiap tingkat di atas dinyatakan sebagai jaminan, bukan harapan. <0>Indeks teknik lengkap</0> mencantumkan setiap pola dalam tangga itu, sesuai urutan yang dicoba pemecah. Dalam satu rentang, dua sudoku masih bisa sangat berbeda — <1>angka awal versus kesulitan</1> mengukur persis seberapa besar bedanya."
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
 msgid "Clues versus difficulty"
 msgstr "Angka awal versus kesulitan"
 
@@ -472,7 +472,7 @@ msgstr "Sudah nyaman menemukan irisan dan subset? Naiklah ke <0>Sudoku Sulit</0>
 msgid "Cross off candidates cell by cell"
 msgstr "Coret kandidat sel demi sel"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Daily sudoku"
 msgstr "Sudoku harian"
 
@@ -488,11 +488,11 @@ msgstr "Tingkat kesulitan"
 msgid "Difficulty guides"
 msgstr "Panduan tingkat kesulitan"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Difficulty levels"
 msgstr "Tingkat kesulitan"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
 msgid "Difficulty rating"
 msgstr "Peringkat kesulitan"
 
@@ -708,7 +708,7 @@ msgstr "Sudah menyelesaikan sudoku Neraka dan ingin lagi? <0>Sudoku Tak Terhingg
 msgid "Fish patterns: X-Wing, swordfish, jellyfish and their finned and sashimi variants. Wing patterns: XY-Wing, XYZ-Wing and W-Wing."
 msgstr "Pola fish: X-Wing, swordfish, jellyfish, dan varian finned serta sashimi-nya. Pola wing: XY-Wing, XYZ-Wing, dan W-Wing."
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Footer"
 msgstr "Footer"
 
@@ -963,7 +963,7 @@ msgstr "Bagaimana sudoku diverifikasi"
 msgid "How the X-Wing works"
 msgstr "Cara kerja X-Wing"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "How to play"
@@ -1093,7 +1093,7 @@ msgstr "Ini tingkat termudah yang ditawarkan Suuudokuuu, dan generator menjaminn
 msgid "Language"
 msgstr "Bahasa"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Large print sudoku"
 msgstr "Sudoku cetak besar"
 
@@ -1113,11 +1113,11 @@ msgstr "Ukuran teks besar"
 msgid "Largest text size"
 msgstr "Ukuran teks terbesar"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
 msgid "Learn"
 msgstr "Belajar"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
 msgid "Learn sudoku"
 msgstr "Belajar sudoku"
 
@@ -1390,13 +1390,13 @@ msgstr "Tuliskan setiap kandidat yang tersisa untuk sel kosong yang masih ada, l
 msgid "Place the {digit}"
 msgstr "Taruh angka {digit}"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/story/components/home-story/home-story.tsx
 msgid "Play"
 msgstr "Main"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Play {SITE_NAME}"
 msgstr "Mainkan {SITE_NAME}"
 
@@ -1449,7 +1449,7 @@ msgstr "Lebih suka layar? Mainkan Suuudokuuu sekarang"
 msgid "Primary"
 msgstr "Utama"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Print"
 msgstr "Cetak"
 
@@ -1489,7 +1489,7 @@ msgstr "FAQ Sudoku Pemula Cetak"
 msgid "Printable Nightmare Sudoku FAQ"
 msgstr "FAQ Sudoku Mimpi buruk Cetak"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 #: src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx
 #: src/printable/components/printable-hell-sudoku-page/printable-hell-sudoku-page.tsx
@@ -1509,11 +1509,11 @@ msgstr "Buklet sudoku cetak berdasarkan tingkat kesulitan"
 msgid "Printable sudoku FAQ"
 msgstr "FAQ sudoku cetak"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Privacy policy"
 msgstr "Kebijakan privasi"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Project"
 msgstr "Proyek"
 
@@ -1641,7 +1641,7 @@ msgstr "Menyelesaikan sel pertama Anda"
 msgid "Some of these grids start with as few as {HELL_CORPUS_MINIMUM_GIVEN_COUNT} givens and look almost empty at first glance — the {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with generous cell size specifically so there is room to track candidates by hand across a long chain. The final pages hold the completed grids, which is close to essential at this tier: verifying a chain of eliminations by eye is slow, and a printed key lets you confirm the end state without re-deriving the whole path."
 msgstr "Beberapa grid ini dimulai dengan hanya {HELL_CORPUS_MINIMUM_GIVEN_COUNT} angka awal dan tampak hampir kosong sekilas — {PRINTABLE_BOOKLET_SIZE} sudoku dicetak {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per halaman dengan ukuran sel yang lega khusus agar ada ruang untuk melacak kandidat secara manual sepanjang rantai yang panjang. Halaman terakhir memuat grid yang sudah terselesaikan, yang hampir wajib di tingkat ini: memverifikasi rantai eliminasi dengan mata telanjang itu lambat, dan kunci cetak memungkinkan Anda memastikan keadaan akhir tanpa menurunkan ulang seluruh jalurnya."
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Source on GitHub"
 msgstr "Kode sumber di GitHub"
 
@@ -1680,11 +1680,11 @@ msgstr "Tingkat kesulitan sudoku"
 msgid "Sudoku difficulty levels FAQ"
 msgstr "FAQ tingkat kesulitan sudoku"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku for seniors"
 msgstr "Sudoku untuk lansia"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
 msgid "Sudoku glossary"
 msgstr "Glosarium sudoku"
 
@@ -1692,15 +1692,15 @@ msgstr "Glosarium sudoku"
 msgid "Sudoku is a logic puzzle played on a 9×9 grid, divided into nine 3×3 boxes. The goal is to fill every empty cell with a digit from 1 to 9 so that no digit repeats in any row, column or box. A well-formed Sudoku always starts with some cells already filled in — the givens, or clues — and always has exactly one valid solution reachable by logic alone, with no guessing."
 msgstr "Sudoku adalah teka-teki logika yang dimainkan di grid 9×9, terbagi menjadi sembilan kotak 3×3. Tujuannya mengisi setiap sel kosong dengan angka 1 sampai 9 sehingga tidak ada angka yang berulang di baris, kolom, atau kotak mana pun. Sudoku yang tersusun baik selalu dimulai dengan beberapa sel yang sudah terisi — angka awal — dan selalu memiliki tepat satu solusi valid yang bisa dicapai hanya dengan logika, tanpa menebak."
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku solver"
 msgstr "Pemecah sudoku"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
 msgid "Sudoku techniques"
 msgstr "Teknik sudoku"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
 msgid "Sudoku tips"
 msgstr "Tips sudoku"
 
@@ -1724,7 +1724,7 @@ msgstr "Tingkat tersulit Suuudokuuu: {infinityCorpusSize} sudoku tersulit yang p
 msgid "Techniques"
 msgstr "Teknik"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Terms of use"
 msgstr "Ketentuan penggunaan"
 
@@ -1971,7 +1971,7 @@ msgstr "Tingkat kesulitan sudoku mana yang sebaiknya saya mulai?"
 msgid "Who rated these puzzles?"
 msgstr "Siapa yang menilai sudoku ini?"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Why {SITE_NAME}"
 msgstr "Mengapa {SITE_NAME}"
 

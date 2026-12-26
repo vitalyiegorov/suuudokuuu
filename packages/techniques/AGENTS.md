@@ -12,7 +12,7 @@ bun run ts                # TypeScript check
 
 ## Structure
 
-- `src/technique-manager` is the root module: no other module in `src` may import it, only `src/index.ts` does. It holds `TechniqueManager` (`findNextStep`, `identifyMove`, `solveLogically`, `solveWithBareSingles`), `SinglesRunner`, `findPlacementChain`, the registry `createTechniqueStrategies` and the technique names.
+- `src/technique-manager` is the root module: no other module in `src` may import it, only `src/index.ts` does. It holds `TechniqueManager` (`findNextStep`, `identifyMove`, `solveLogically`, `solveWithBareSingles`), `SinglesRunner`, `findPlacementChain`, the registry `createTechniqueStrategies` (which starts with `createInteractiveStrategies`) and the technique names.
 - One module per technique family, each strategy in `technique/<name>.technique.ts`: `single`, `subset`, `intersection`, `fish` (with Empty Rectangle), `wing`, `uniqueness`, `chain`, `forcing-chain` (with `HypothesisPropagator` and `HypothesisPathTracer`) and `almost-locked-set`. A family imports only `@generic`, never another family; no lint rule checks this, so keep it in review.
 - `src/@generic` holds what the families share: the strategy and result shapes, `CandidateContext`, `BoardGeometry`, `UnitValueIndex`, and the mask, cell and result helpers.
 
@@ -41,7 +41,7 @@ A direct justification is one deduction step and always outranks an enabling one
 
 ### interactiveTechniqueOrder
 
-`interactiveTechniqueOrder` is the registry order truncated before `AIC`, so it runs everything through `SimpleColoring` and drops `AIC`, `UniqueRectangle`, `BivalueUniversalGrave`, the three forcing chains, and the `EmptyRectangle`, `ALSXZ` and `SueDeCoq` members appended after them. It is a strict prefix, never a hole: skipping a cheap technique while keeping a later one would let a move be credited to a technique the full ladder would never have reached. A prefix can only ever weaken a classification, but not always to `Guess`: dropping the technique that justified a move directly lets it fall into the enabling pass, where a cheaper technique can still explain it in two steps, so a direct `AIC` can resurface as an enabling `HiddenPair`.
+`interactiveTechniqueOrder` is the order of `createInteractiveStrategies`, which the registry starts with. It ends before `AIC`, so it runs everything through `SimpleColoring` and drops `AIC`, `UniqueRectangle`, `BivalueUniversalGrave`, the three forcing chains, and the `EmptyRectangle`, `ALSXZ` and `SueDeCoq` members appended after them. It is a strict prefix, never a hole: skipping a cheap technique while keeping a later one would let a move be credited to a technique the full ladder would never have reached. A prefix can only ever weaken a classification, but not always to `Guess`: dropping the technique that justified a move directly lets it fall into the enabling pass, where a cheaper technique can still explain it in two steps, so a direct `AIC` can resurface as an enabling `HiddenPair`.
 
 The cut sits at `AIC` because `identifyMove` narrows every scan by search intent, which makes the forcing chains far cheaper here than they are in a broad `solveLogically` scan, while `AICTechnique` searches depth-first and spends `AIC_MAX_LINK_VISITS` per start node on every fall-through move. Measured over 708 moves of twelve replayed Infinity games, the full ladder cost 11689 ms against 3781 ms for the interactive prefix, the worst single move fell from 780 ms to 42 ms, and 51 moves (7.2 %) downgraded to `Guess` — 31 that only a Nishio forcing chain explained and 20 that only an AIC explained. Cutting earlier, after the wing band, saved little more: the fish and wing strategies cost about 25 ms per move together.
 
@@ -136,7 +136,7 @@ None of the three reasons hypothetically and none needs a search cap: each enume
 - An X-Chain state is a cell plus the link type the chain must take next, which alternates strong, weak, strong. Endpoint eliminations are collected whenever a state is reached over a strong link with at least `X_CHAIN_MIN_CELLS` cells on the path.
 - An XY-Chain state is a bi-value cell plus its outgoing link value. Endpoint eliminations are collected when that outgoing value is the elimination value and the path holds at least `XY_CHAIN_MIN_CELLS` cells.
 
-A state is expanded once, and a neighbour already on the reconstructed path is rejected, so every emitted chain is a simple path: a chain that used a cell in both link states would be a contradiction argument, not a chain deduction. The `*_MAX_VISITS_PER_ROOT` caps still bound the scan, but a breadth-first scan visits at most two states per cell per root and never approaches them.
+A state is expanded once, and a neighbour already on the reconstructed path is rejected, so every emitted chain is a simple path: a chain that used a cell in both link states would be a contradiction argument, not a chain deduction. The scan needs no cap: it visits at most two states per cell per root. Both share `AbstractShortestChainTechnique`, which owns the scan; a technique supplies its roots, the next states and the chain it reports.
 
 Results carry `chainLength`, the number of cells in the chain, which is always `reasonCells.length`. `@suuudokuuu/rating` prices chains from it. Nothing else in the ladder sets the field, and `getCanonicalTechniqueResults` already keeps the fewest-reason-cells result per deduction, so the surviving result for a deduction is the shortest chain found for it across every root.
 
@@ -146,7 +146,7 @@ Results carry `chainLength`, the number of cells in the chain, which is always `
 
 ### AIC scan budget
 
-`AICTechnique` searches depth-first, not breadth-first, so `AIC_MAX_LINK_VISITS` is a cap that really binds. It is spent **per start node**: every start node opens its own scan with a fresh budget, exactly as `XChainTechnique` and `XYChainTechnique` reset `linkVisits` per root.
+`AICTechnique` searches depth-first, not breadth-first, so `AIC_MAX_LINK_VISITS` is a cap that really binds. It is spent **per start node**: every start node opens its own scan with a fresh budget.
 
 A single budget shared across the whole broad scan would be spent in start-node key order, which is coordinate order, so the scan would stop somewhere in the middle of the board and every deduction reachable only from a later start node would be invisible. That made the rating depend on cell labelling: a symmetry transform relabels the cells, moves the winning start node past the exhaustion point, and the same puzzle rates differently. Measured over 30 hell-corpus boards against four seeded transform images each, a shared budget diverged on 12 boards; a per-start-node budget diverged on none. Keep the budget per start node.
 

@@ -1760,7 +1760,7 @@ msgstr "Diterbitkan:"
 msgid "Puzzle complete"
 msgstr "Sudoku selesai"
 
-#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
+#: src/game/utils/subscribe-game-results.util.ts
 msgid "Puzzle solved."
 msgstr "Sudoku terpecahkan."
 
@@ -2646,11 +2646,11 @@ msgstr "Menang"
 msgid "World-record puzzles"
 msgstr "Sudoku rekor dunia"
 
-#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
+#: src/game/utils/subscribe-game-results.util.ts
 msgid "Wrong value. Mistake {mistakeCount} of {maxMistakes}."
 msgstr "Nilai salah. Kesalahan {mistakeCount} dari {maxMistakes}."
 
-#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
+#: src/game/utils/subscribe-game-results.util.ts
 msgid "Wrong value. Too many mistakes, the run is over."
 msgstr "Nilai salah. Terlalu banyak kesalahan, permainan berakhir."
 

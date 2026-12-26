@@ -1762,7 +1762,7 @@ msgstr "Publiée :"
 msgid "Puzzle complete"
 msgstr "Grille terminée"
 
-#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
+#: src/game/utils/subscribe-game-results.util.ts
 msgid "Puzzle solved."
 msgstr "Grille résolue."
 
@@ -2648,11 +2648,11 @@ msgstr "Gagnées"
 msgid "World-record puzzles"
 msgstr "Records du monde"
 
-#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
+#: src/game/utils/subscribe-game-results.util.ts
 msgid "Wrong value. Mistake {mistakeCount} of {maxMistakes}."
 msgstr "Valeur incorrecte. Erreur {mistakeCount} sur {maxMistakes}."
 
-#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
+#: src/game/utils/subscribe-game-results.util.ts
 msgid "Wrong value. Too many mistakes, the run is over."
 msgstr "Valeur incorrecte. Trop d’erreurs, la partie est terminée."
 

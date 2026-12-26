@@ -1760,7 +1760,7 @@ msgstr "نُشر:"
 msgid "Puzzle complete"
 msgstr "اكتمل اللغز"
 
-#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
+#: src/game/utils/subscribe-game-results.util.ts
 msgid "Puzzle solved."
 msgstr "تم حل اللغز."
 
@@ -2646,11 +2646,11 @@ msgstr "فوز"
 msgid "World-record puzzles"
 msgstr "ألغاز قياسية عالمية"
 
-#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
+#: src/game/utils/subscribe-game-results.util.ts
 msgid "Wrong value. Mistake {mistakeCount} of {maxMistakes}."
 msgstr "قيمة خاطئة. الخطأ {mistakeCount} من {maxMistakes}."
 
-#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
+#: src/game/utils/subscribe-game-results.util.ts
 msgid "Wrong value. Too many mistakes, the run is over."
 msgstr "قيمة خاطئة. أخطاء كثيرة جدًا، انتهت الجولة."
 

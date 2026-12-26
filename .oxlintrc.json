@@ -754,7 +754,7 @@
                 "typescript/consistent-generic-constructors": "error",
                 "typescript/consistent-indexed-object-style": "error",
                 "typescript/prefer-for-of": "error",
-                "import/max-dependencies": ["error", { "max": 25, "ignoreTypeImports": true }],
+                "import/max-dependencies": ["error", { "max": 20 }],
                 "import/no-default-export": "error",
                 "typescript/no-unsafe-enum-assignment": "error",
                 "import/no-unassigned-import": "off",
@@ -1321,16 +1321,8 @@
                 "no-await-in-loop": "off",
                 "func-style": "off",
                 "no-undefined": "off",
-                "max-lines": [
-                    "error",
-                    {
-                        "max": 750,
-                        "skipBlankLines": true,
-                        "skipComments": true
-                    }
-                ],
                 "max-statements": ["error", 45],
-                "max-params": ["error", 6],
+                "max-params": ["error", 3],
                 "no-unused-vars": "error",
                 "curly": "error",
                 "no-magic-numbers": [

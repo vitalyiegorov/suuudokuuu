@@ -1,1 +1,0 @@
-export const CHAIN_SEARCH_ROOT_PARENT_INDEX = -1;

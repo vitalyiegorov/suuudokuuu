@@ -340,7 +340,7 @@ msgstr "ٹھیک بنایا گیا پزل ہمیشہ ٹھیک ایک حل رکھ
 msgid "A well-formed Sudoku never does. If a puzzle has more than one valid completion it is considered broken, because logic alone can no longer point to a single answer."
 msgstr "ٹھیک بنایا گیا سوڈوکو ایسا کبھی نہیں کرتا۔ اگر کسی پزل کی ایک سے زیادہ درست تکمیلیں ہوں تو اسے خراب سمجھا جاتا ہے، کیونکہ اس صورت میں منطق اکیلے ایک جواب کی طرف اشارہ نہیں کر سکتی۔"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "About"
 msgstr "تعارف"
 
@@ -460,7 +460,7 @@ msgstr "کچھ ڈراؤنا خواب بورڈز حل کر لیے؟ <0>جہنم �
 msgid "Clue count is not the difficulty. It is only the input: fewer starting digits mean fewer immediate placements, which forces the solver — human or machine — to reach for a wider set of named techniques before the grid moves again. Suuudokuuu strips digits from a solved grid down to a per-tier target, verifies the result still has exactly one solution, and then does the part that actually defines the tier: it solves the candidate twice, once with the technique ladder of the tier below and once with its own, and keeps the board only if the first solve fails and the second succeeds. Boards that miss are discarded and a fresh one is generated. That is why each tier above is stated as a guarantee rather than a hope. The <0>full technique index</0> lists every pattern that ladder contains, in the order a solver tries them. Within a band two boards can still differ a lot — <1>clues versus difficulty</1> measures exactly how much."
 msgstr "کلیوز کی تعداد مشکل نہیں ہے۔ یہ صرف ابتدائی ان پٹ ہے: شروع میں کم ہندسے ہوں تو فوری طور پر رکھے جانے والے ہندسے کم ہوتے ہیں، جس کے باعث حل کرنے والے — انسان ہو یا مشین — کو گرڈ کے دوبارہ حرکت کرنے سے پہلے ناموں والی تکنیکوں کے وسیع تر مجموعے تک پہنچنا پڑتا ہے۔ Suuudokuuu ایک حل شدہ گرڈ سے ہندسے ہٹا کر ہر درجے کے ہدف تک لاتا ہے، تصدیق کرتا ہے کہ نتیجے کا ٹھیک ایک ہی حل ہے، اور پھر وہ کام کرتا ہے جو درجے کی اصل تعریف ہے: امیدوار بورڈ کو دو بار حل کرتا ہے، ایک بار نچلے درجے کی تکنیکی سیڑھی سے اور ایک بار اپنی سیڑھی سے، اور بورڈ تبھی رکھتا ہے جب پہلا حل ناکام ہو اور دوسرا کامیاب۔ جو بورڈز چوک جائیں رد کر دیے جاتے ہیں اور نیا بورڈ بنایا جاتا ہے۔ اسی لیے اوپر ہر درجہ امید کے بجائے ضمانت کے طور پر بیان کیا گیا ہے۔ <0>تکنیکوں کا مکمل اشاریہ</0> اس سیڑھی میں شامل ہر پیٹرن اسی ترتیب میں بتاتا ہے جس میں حل کرنے والا انہیں آزماتا ہے۔ ایک بینڈ کے اندر بھی دو بورڈز بہت مختلف ہو سکتے ہیں — <1>کلیوز بمقابلہ مشکل</1> ٹھیک یہی ناپتا ہے کہ کتنے۔"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
 msgid "Clues versus difficulty"
 msgstr "کلیوز بمقابلہ مشکل"
 
@@ -472,7 +472,7 @@ msgstr "تقاطع اور سبسیٹس پہچاننے میں آسانی ہونے
 msgid "Cross off candidates cell by cell"
 msgstr "خانہ بہ خانہ امکانات کاٹیں"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Daily sudoku"
 msgstr "روزانہ سوڈوکو"
 
@@ -488,11 +488,11 @@ msgstr "مشکل کا درجہ"
 msgid "Difficulty guides"
 msgstr "مشکل کے درجوں کی گائیڈز"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Difficulty levels"
 msgstr "مشکل کے درجے"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
 msgid "Difficulty rating"
 msgstr "مشکل کی ریٹنگ"
 
@@ -708,7 +708,7 @@ msgstr "جہنم کا بورڈ مکمل کر لیا اور مزید چاہیے؟
 msgid "Fish patterns: X-Wing, swordfish, jellyfish and their finned and sashimi variants. Wing patterns: XY-Wing, XYZ-Wing and W-Wing."
 msgstr "فش پیٹرنز: X-Wing، Swordfish، Jellyfish اور ان کی فن والی اور ساشیمی اقسام۔ ونگ پیٹرنز: XY-Wing، XYZ-Wing اور W-Wing۔"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Footer"
 msgstr "فوٹر"
 
@@ -963,7 +963,7 @@ msgstr "پزلز کی تصدیق کیسے ہوتی ہے"
 msgid "How the X-Wing works"
 msgstr "X-Wing کیسے کام کرتی ہے"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "How to play"
@@ -1093,7 +1093,7 @@ msgstr "یہ Suuudokuuu کا سب سے آسان درجہ ہے، اور جنری�
 msgid "Language"
 msgstr "زبان"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Large print sudoku"
 msgstr "بڑے حروف والا سوڈوکو"
 
@@ -1113,11 +1113,11 @@ msgstr "بڑا متن"
 msgid "Largest text size"
 msgstr "سب سے بڑا متن"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
 msgid "Learn"
 msgstr "سیکھیں"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
 msgid "Learn sudoku"
 msgstr "سوڈوکو سیکھیں"
 
@@ -1390,13 +1390,13 @@ msgstr "باقی خالی خانوں کے ہر باقی امکان کو پنسل
 msgid "Place the {digit}"
 msgstr "{digit} رکھیں"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/story/components/home-story/home-story.tsx
 msgid "Play"
 msgstr "کھیلیں"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Play {SITE_NAME}"
 msgstr "{SITE_NAME} کھیلیں"
 
@@ -1449,7 +1449,7 @@ msgstr "اسکرین پر کھیلنا پسند ہے؟ Suuudokuuu ابھی کھ�
 msgid "Primary"
 msgstr "بنیادی"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Print"
 msgstr "پرنٹ"
 
@@ -1489,7 +1489,7 @@ msgstr "پرنٹ کے قابل نیا کھلاڑی سوڈوکو کے عمومی 
 msgid "Printable Nightmare Sudoku FAQ"
 msgstr "پرنٹ کے قابل ڈراؤنا خواب سوڈوکو کے عمومی سوالات"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 #: src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx
 #: src/printable/components/printable-hell-sudoku-page/printable-hell-sudoku-page.tsx
@@ -1509,11 +1509,11 @@ msgstr "مشکل کے لحاظ سے پرنٹ کے قابل سوڈوکو کتاب
 msgid "Printable sudoku FAQ"
 msgstr "پرنٹ کے قابل سوڈوکو کے عمومی سوالات"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Privacy policy"
 msgstr "پرائیویسی پالیسی"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Project"
 msgstr "پروجیکٹ"
 
@@ -1641,7 +1641,7 @@ msgstr "اپنے پہلے خانے حل کرنا"
 msgid "Some of these grids start with as few as {HELL_CORPUS_MINIMUM_GIVEN_COUNT} givens and look almost empty at first glance — the {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with generous cell size specifically so there is room to track candidates by hand across a long chain. The final pages hold the completed grids, which is close to essential at this tier: verifying a chain of eliminations by eye is slow, and a printed key lets you confirm the end state without re-deriving the whole path."
 msgstr "ان میں سے کچھ گرڈز صرف {HELL_CORPUS_MINIMUM_GIVEN_COUNT} دیے گئے اعداد سے شروع ہوتے ہیں اور پہلی نظر میں تقریباً خالی لگتے ہیں — {PRINTABLE_BOOKLET_SIZE} پزلز ہر صفحے پر {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} کی ترتیب سے خانوں کے فراخ سائز کے ساتھ چھپتے ہیں، خاص طور پر اس لیے کہ لمبی زنجیر کے دوران امکانات ہاتھ سے لکھنے کی جگہ ہو۔ آخری صفحات پر مکمل گرڈز ہیں، جو اس درجے میں تقریباً ناگزیر ہیں: خاتموں کی زنجیر کو آنکھ سے جانچنا سست ہے، اور چھپی ہوئی کلید پورا راستہ دوبارہ نکالے بغیر آخری حالت کی تصدیق کرنے دیتی ہے۔"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Source on GitHub"
 msgstr "GitHub پر سورس"
 
@@ -1680,11 +1680,11 @@ msgstr "سوڈوکو کے مشکل درجے"
 msgid "Sudoku difficulty levels FAQ"
 msgstr "سوڈوکو کے مشکل درجوں کے عمومی سوالات"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku for seniors"
 msgstr "بزرگوں کے لیے سوڈوکو"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
 msgid "Sudoku glossary"
 msgstr "سوڈوکو لغت"
 
@@ -1692,15 +1692,15 @@ msgstr "سوڈوکو لغت"
 msgid "Sudoku is a logic puzzle played on a 9×9 grid, divided into nine 3×3 boxes. The goal is to fill every empty cell with a digit from 1 to 9 so that no digit repeats in any row, column or box. A well-formed Sudoku always starts with some cells already filled in — the givens, or clues — and always has exactly one valid solution reachable by logic alone, with no guessing."
 msgstr "سوڈوکو ایک منطقی پزل ہے جو 9×9 گرڈ پر کھیلا جاتا ہے، جسے نو 3×3 باکسز میں تقسیم کیا گیا ہے۔ مقصد ہر خالی خانے کو 1 سے 9 کے ہندسے سے یوں بھرنا ہے کہ کوئی ہندسہ کسی قطار، کالم یا باکس میں دہرایا نہ جائے۔ ٹھیک بنایا گیا سوڈوکو ہمیشہ کچھ پہلے سے بھرے خانوں کے ساتھ شروع ہوتا ہے — جنہیں دیے گئے اعداد یا کلیوز کہتے ہیں — اور اس کا ٹھیک ایک درست حل ہمیشہ صرف منطق سے ملتا ہے، بغیر کسی اندازے کے۔"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku solver"
 msgstr "سوڈوکو سولور"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
 msgid "Sudoku techniques"
 msgstr "سوڈوکو تکنیکیں"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
 msgid "Sudoku tips"
 msgstr "سوڈوکو کے مشورے"
 
@@ -1724,7 +1724,7 @@ msgstr "Suuudokuuu کا سب سے مشکل درجہ: اب تک شائع ہونے
 msgid "Techniques"
 msgstr "تکنیکیں"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Terms of use"
 msgstr "استعمال کی شرائط"
 
@@ -1971,7 +1971,7 @@ msgstr "مجھے کون سے سوڈوکو درجے سے شروع کرنا چاہ
 msgid "Who rated these puzzles?"
 msgstr "ان پزلز کی ریٹنگ کس نے کی؟"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Why {SITE_NAME}"
 msgstr "{SITE_NAME} ہی کیوں"
 

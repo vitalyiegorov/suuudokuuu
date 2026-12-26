@@ -5,14 +5,12 @@ import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 import { GRID_CELL_COUNT } from '../../@generic/constant/grid-cell-count.constant';
 import { SharedPayloadKindEnum } from '../../@generic/enum/shared-payload-kind.enum';
 import { TimelineEventKindEnum } from '../../@generic/enum/timeline-event-kind.enum';
-import { CODEC_HEADER } from '../constant/codec-header.constant';
-import { GAME_STATE_V3_FORMAT } from '../constant/game-state-v3-format.constant';
 import { TIMELINE_EVENTS_FORMAT } from '../constant/timeline-events-format.constant';
 import { aggregateTrailerCodec } from '../util/aggregate-trailer-codec.util';
 import { base64urlCodec } from '../util/base64url-codec.util';
-import { clampToRange } from '../util/clamp-to-range.util';
 import { givensCodec } from '../util/givens-codec.util';
 import { handoffExtrasCodec } from '../util/handoff-extras-codec.util';
+import { headerCodec } from '../util/header-codec.util';
 import { hintTrailerCodec } from '../util/hint-trailer-codec.util';
 import { metadataTrailerCodec } from '../util/metadata-trailer-codec.util';
 import { removeCellEventsFromField } from '../util/remove-cell-events-from-field.util';
@@ -24,12 +22,6 @@ import type { EncodableGameStateInterface } from '../../@generic/interface/encod
 import type { TimelineEventInterface } from '../../@generic/interface/timeline-event.interface';
 
 const EVENT_COUNT_LIMIT = 2 ** TIMELINE_EVENTS_FORMAT.countBits - 1;
-
-const payloadKindByCode: Record<number, SharedPayloadKindEnum> = {
-    [SharedPayloadKindEnum.Puzzle]: SharedPayloadKindEnum.Puzzle,
-    [SharedPayloadKindEnum.Handoff]: SharedPayloadKindEnum.Handoff,
-    [SharedPayloadKindEnum.Challenge]: SharedPayloadKindEnum.Challenge
-};
 
 const countCellEvents = (events: TimelineEventInterface[]): number =>
     events.filter(event => event.kind === TimelineEventKindEnum.Cell).length;
@@ -48,7 +40,7 @@ export class GameStateBinaryCodecV3 {
         const hasTagStream = timelineEventsCodec.hasNonCellEvents(events);
         const out = new BitOutputStream();
 
-        this.writeHeader(out, state, hasTagStream);
+        headerCodec.write(out, state, hasTagStream);
         this.writePayloadBody(out, state, events, hasTagStream);
 
         return base64urlCodec.encode(out.bytes());
@@ -56,16 +48,7 @@ export class GameStateBinaryCodecV3 {
 
     decode(payload: string): DecodedGameStateInterface {
         const input = new BitInputStream(base64urlCodec.decode(payload));
-
-        const version = input.read(CODEC_HEADER.versionBits);
-        if (version !== GAME_STATE_V3_FORMAT.version) {
-            throw new Error('Unsupported game state version');
-        }
-
-        const kind = this.readPayloadKind(input);
-        const hasTagStream = input.read(GAME_STATE_V3_FORMAT.hasTagStreamBits) === 1;
-        const isChallengeRun = input.read(GAME_STATE_V3_FORMAT.isChallengeRunBits) === 1;
-        const maxMistakes = input.read(CODEC_HEADER.maxMistakesBits);
+        const { hasTagStream, isChallengeRun, kind, maxMistakes } = headerCodec.read(input);
         const field = givensCodec.read(input);
         const timelineEvents = kind === SharedPayloadKindEnum.Puzzle ? [] : timelineEventsCodec.read(input, field, hasTagStream);
         const elapsedTime = timelineEvents.reduce((total, event) => total + event.ts, 0);
@@ -79,14 +62,6 @@ export class GameStateBinaryCodecV3 {
             isChallengeRun,
             ...this.readTrailers(input, kind, isChallengeRun, countCellEvents(timelineEvents))
         };
-    }
-
-    private writeHeader(out: BitOutputStream, state: EncodableGameStateInterface, hasTagStream: boolean): void {
-        out.write(GAME_STATE_V3_FORMAT.version, CODEC_HEADER.versionBits);
-        out.write(state.kind, GAME_STATE_V3_FORMAT.payloadKindBits);
-        out.write(hasTagStream ? 1 : 0, GAME_STATE_V3_FORMAT.hasTagStreamBits);
-        out.write(state.isChallengeRun ? 1 : 0, GAME_STATE_V3_FORMAT.isChallengeRunBits);
-        out.write(clampToRange(state.maxMistakes, CODEC_HEADER.maxMistakesLimit), CODEC_HEADER.maxMistakesBits);
     }
 
     private writePayloadBody(
@@ -139,15 +114,5 @@ export class GameStateBinaryCodecV3 {
         const hintTrailer = techniqueTrailer.techniques === null ? { hints: null } : hintTrailerCodec.read(input, cellEventCount);
 
         return { ...handoffExtras, ...aggregateTrailer, ...metadataTrailer, ...techniqueTrailer, ...hintTrailer };
-    }
-
-    private readPayloadKind(input: BitInputStream): SharedPayloadKindEnum {
-        const kind = payloadKindByCode[input.read(GAME_STATE_V3_FORMAT.payloadKindBits)];
-
-        if (!isDefined(kind)) {
-            throw new Error('Unsupported shared payload kind');
-        }
-
-        return kind;
     }
 }

@@ -4,7 +4,6 @@ import { useLayoutEffect, useRef, useState } from 'react';
 
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
-import { WidgetIconEnum } from '../../enums/widget-icon.enum';
 import { useElapsedSeconds } from '../../hooks/use-elapsed-seconds.hook';
 import { useGameControls } from '../../hooks/use-game-controls.hook';
 import { useGameSync } from '../../hooks/use-game-sync.hook';
@@ -15,8 +14,8 @@ import { GameHeader } from '../game-header/game-header';
 import { GameKeypad } from '../game-keypad/game-keypad';
 import { GameMenu } from '../game-menu/game-menu';
 import { HintPanel } from '../hint-panel/hint-panel';
+import { ScrollCue } from '../scroll-cue/scroll-cue';
 import { SolvedPanel } from '../solved-panel/solved-panel';
-import { WidgetIcon } from '../widget-icon/widget-icon';
 
 import type { WidgetGameInterface } from '../../interfaces/widget-game.interface';
 import type { WidgetProgressInterface } from '../../interfaces/widget-progress.interface';
@@ -179,9 +178,7 @@ export const SudokuGame = ({ app, children, game, isPending, onLoadPuzzle }: Pro
                         />
                     )}
                 </div>
-                <div aria-hidden="true" className="game__scroll-cue">
-                    <WidgetIcon icon={WidgetIconEnum.BACK} />
-                </div>
+                <ScrollCue />
                 {!snapshot.isWon && (
                     <div className="game__controls">
                         <GameActions

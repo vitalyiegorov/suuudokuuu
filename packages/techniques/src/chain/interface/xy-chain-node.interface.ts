@@ -1,5 +1,6 @@
-import type { ChainSearchNodeInterface } from './chain-search-node.interface';
+import type { ChainNodeInterface } from './chain-node.interface';
 
-export interface XYChainNodeInterface extends ChainSearchNodeInterface {
+export interface XYChainNodeInterface extends ChainNodeInterface {
+    readonly parent?: XYChainNodeInterface;
     readonly linkValue: number;
 }
