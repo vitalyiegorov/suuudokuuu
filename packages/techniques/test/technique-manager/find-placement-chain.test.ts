@@ -252,7 +252,7 @@ describe('findPlacementChain', () => {
         const sudoku = createSudoku(columnQuadBoard);
         const calls: SolutionTechniqueEnum[] = [];
 
-        expect(describeChain(findPlacementChain(sudoku, createCountingStrategies(calls).reverse()))).toEqual(columnQuadChain);
+        expect(describeChain(findPlacementChain(sudoku, createCountingStrategies(calls).toReversed()))).toEqual(columnQuadChain);
         expect(getSpentWork(calls)).toBeLessThanOrEqual(PLACEMENT_CHAIN.WORK_BUDGET + maxScanCost);
     });
 

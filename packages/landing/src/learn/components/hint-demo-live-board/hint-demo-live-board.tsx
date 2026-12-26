@@ -65,13 +65,13 @@ export const HintDemoLiveBoard = ({ puzzle }: Props) => {
         }
     };
 
-    const handleBack = () => void engine.hintBack();
+    const handleBack = () => engine.hintBack();
 
     const handleNext = () => void engine.hintNext();
 
-    const handleApply = () => void engine.applyStepScript();
+    const handleApply = () => engine.applyStepScript();
 
-    const handleClose = () => void engine.stopStepScript();
+    const handleClose = () => engine.stopStepScript();
 
     if (!isDefined(stepScript)) {
         return (

@@ -269,8 +269,6 @@
             "files": ["**/*.{ts,tsx,mts,cts}"],
             "rules": {
                 "arrow-body-style": ["error", "as-needed"],
-                "capitalized-comments": "off",
-                "class-methods-use-this": "off",
                 "complexity": ["error", 25],
                 "curly": "error",
                 "default-case": "error",
@@ -296,7 +294,6 @@
                     }
                 ],
                 "id-match": "error",
-                "init-declarations": "off",
                 "logical-assignment-operators": "error",
                 "max-classes-per-file": "error",
                 "max-lines": "error",
@@ -323,14 +320,12 @@
                         "ignoreTopLevelFunctions": true
                     }
                 ],
-                "new-cap": "off",
                 "no-alert": "error",
                 "no-await-in-loop": "error",
                 "no-bitwise": "error",
                 "no-console": "error",
                 "no-continue": "error",
                 "no-div-regex": "error",
-                "no-duplicate-imports": "off",
                 "no-empty": "error",
                 "no-empty-function": [
                     "error",
@@ -342,13 +337,13 @@
                 "no-extra-label": "error",
                 "no-implicit-coercion": "error",
                 "no-implicit-globals": "error",
-                "no-implied-eval": "off",
                 "no-label-var": "error",
                 "no-labels": "error",
                 "no-lone-blocks": "error",
                 "no-magic-numbers": [
                     "error",
                     {
+                        "ignoreEnums": true,
                         "ignore": [
                             -20, -10, -1, 0, 0.05, 0.1, 0.5, 0.7, 0.8, 1, 1.2, 1.3, 1.8, 2, 2.5, 2.9, 3, 3.7, 4, 5, 6, 7, 8, 9, 10, 13, 20,
                             30, 35, 40, 45, 50, 60, 70, 75, 99, 100, 155, 235, 300, 360, 400, 500, 600, 700, 800, 960, 999, 1000, 1200,
@@ -466,11 +461,7 @@
                 "no-return-assign": "error",
                 "no-script-url": "error",
                 "no-sequences": "error",
-                "no-shadow": "off",
                 "no-template-curly-in-string": "error",
-                "no-ternary": "off",
-                "no-throw-literal": "off",
-                "no-undef": "off",
                 "no-undefined": "error",
                 "no-underscore-dangle": "error",
                 "no-unreachable-loop": "error",
@@ -490,7 +481,6 @@
                 "no-useless-assignment": "error",
                 "no-useless-computed-key": "error",
                 "no-var": "error",
-                "no-void": "off",
                 "no-warning-comments": [
                     "error",
                     {
@@ -499,39 +489,29 @@
                     }
                 ],
                 "object-shorthand": "error",
-                "one-var": "off",
                 "operator-assignment": "error",
-                "prefer-arrow-callback": "error",
+                "prefer-arrow-callback": ["error", { "allowNamedFunctions": true }],
                 "prefer-const": "error",
                 "prefer-destructuring": "error",
                 "prefer-exponentiation-operator": "error",
-                "prefer-named-capture-group": "off",
                 "prefer-numeric-literals": "error",
                 "prefer-object-has-own": "error",
                 "prefer-object-spread": "error",
-                "prefer-promise-reject-errors": "off",
                 "prefer-regex-literals": "error",
                 "prefer-rest-params": "error",
                 "prefer-spread": "error",
                 "prefer-template": "error",
                 "require-await": "off",
-                "sort-keys": "off",
                 "unicode-bom": "error",
                 "vars-on-top": "error",
                 "yoda": "error",
                 "typescript/consistent-type-exports": "error",
                 "typescript/dot-notation": "error",
-                "typescript/ban-ts-comment": [
-                    "error",
-                    {
-                        "ts-expect-error": "allow-with-description",
-                        "minimumDescriptionLength": 5
-                    }
-                ],
+                "typescript/ban-ts-comment": ["error", { "ts-expect-error": true }],
                 "typescript/no-confusing-void-expression": [
                     "error",
                     {
-                        "ignoreVoidOperator": true
+                        "ignoreArrowShorthand": true
                     }
                 ],
                 "typescript/no-deprecated": "warn",
@@ -556,22 +536,18 @@
                     }
                 ],
                 "typescript/no-invalid-void-type": "error",
-                "typescript/no-meaningless-void-operator": "off",
                 "typescript/no-namespace": "error",
                 "typescript/no-non-null-assertion": "error",
-                "typescript/non-nullable-type-assertion-style": "off",
                 "typescript/no-require-imports": "error",
                 "typescript/no-unnecessary-condition": "error",
                 "typescript/no-unnecessary-qualifier": "error",
                 "typescript/prefer-find": "error",
                 "typescript/prefer-literal-enum-member": "error",
-                "typescript/prefer-optional-chain": "off",
                 "typescript/prefer-readonly": "error",
                 "typescript/prefer-readonly-parameter-types": "off",
                 "typescript/prefer-regexp-exec": "error",
                 "typescript/prefer-return-this-type": "error",
                 "typescript/prefer-string-starts-ends-with": "error",
-                "typescript/require-await": "off",
                 "typescript/restrict-plus-operands": [
                     "error",
                     {
@@ -597,17 +573,9 @@
                         "accessibility": "no-public"
                     }
                 ],
-                "typescript/promise-function-async": "off",
-                "typescript/explicit-function-return-type": "off",
-                "import/named": "off",
-                "import/namespace": "off",
-                "import/default": "off",
                 "import/export": "error",
-                "import/no-named-as-default": "off",
-                "import/no-named-as-default-member": "off",
                 "import/no-duplicates": "error",
                 "import/no-cycle": "error",
-                "import/extensions": "off",
                 "camelcase": [
                     "error",
                     {
@@ -788,11 +756,10 @@
                 "typescript/consistent-generic-constructors": "error",
                 "typescript/consistent-indexed-object-style": "error",
                 "typescript/prefer-for-of": "error",
-                "import/max-dependencies": "off",
+                "import/max-dependencies": ["error", { "max": 25, "ignoreTypeImports": true }],
+                "import/no-default-export": "error",
+                "typescript/no-unsafe-enum-assignment": "error",
                 "import/no-unassigned-import": "off",
-                "typescript/no-unsafe-enum-assignment": "off",
-                "typescript/prefer-enum-initializers": "off",
-                "no-redeclare": "off",
                 "typescript/no-non-null-asserted-nullish-coalescing": "error",
                 "typescript/array-type": [
                     "error",
@@ -919,11 +886,11 @@
         {
             "files": ["**/*.{ts,tsx,mts,cts}"],
             "rules": {
+                "promise/always-return": ["error", { "ignoreLastCallback": true }],
                 "promise/no-return-wrap": "error",
                 "promise/param-names": "error",
                 "promise/catch-or-return": "error",
                 "promise/no-nesting": "error",
-                "promise/avoid-new": "off",
                 "promise/no-return-in-finally": "error"
             },
             "plugins": ["promise"]
@@ -949,21 +916,12 @@
                 "oxc/no-map-spread": "off",
                 "unicorn/consistent-function-scoping": "off",
                 "unicorn/no-array-callback-reference": "off",
-                "unicorn/no-array-reverse": "off",
                 "unicorn/no-array-sort": "off",
-                "unicorn/no-new-array": "off",
-                "unicorn/no-useless-spread": "off",
                 "unicorn/no-useless-switch-case": "off",
-                "unicorn/no-useless-undefined": "off",
-                "unicorn/prefer-array-find": "off",
-                "unicorn/prefer-at": "off",
+                "unicorn/no-useless-undefined": ["error", { "checkArguments": false }],
                 "unicorn/prefer-code-point": "off",
-                "unicorn/prefer-dom-node-dataset": "off",
                 "unicorn/prefer-number-coercion": "off",
-                "unicorn/prefer-query-selector": "off",
-                "unicorn/prefer-set-has": "off",
-                "unicorn/prefer-single-call": "off",
-                "unicorn/prefer-top-level-await": "off",
+                "unicorn/prefer-single-call": ["error", { "ignore": ["history.push"] }],
                 "unicorn/prefer-blob-reading-methods": "off",
                 "unicorn/prefer-event-target": "off",
                 "unicorn/no-useless-error-capture-stack-trace": "error",
@@ -1079,34 +1037,27 @@
         {
             "files": ["**/*.{ts,tsx}"],
             "rules": {
-                "react/display-name": "off",
                 "react/no-unknown-property": [
                     "error",
                     {
                         "ignore": ["popover", "popoverTarget", "popoverTargetAction"]
                     }
                 ],
-                "react/no-unsafe": "off",
                 "react/react-in-jsx-scope": "off",
                 "react/require-render-return": "error",
                 "@rnw-community/no-complex-jsx-logic": "error",
-                "react/forbid-component-props": "off",
-                "react/function-component-definition": "off",
                 "react/jsx-filename-extension": [
                     "error",
                     {
                         "extensions": [".tsx"]
                     }
                 ],
-                "react/jsx-props-no-spreading": "off",
                 "react/jsx-max-depth": [
                     "error",
                     {
                         "max": 6
                     }
                 ],
-                "react/jsx-no-literals": "off",
-                "react/jsx-no-constructed-context-values": "off",
                 "react/unsupported-syntax": "error",
                 "react/no-multi-comp": "error",
                 "react/jsx-fragments": "error",
@@ -1140,7 +1091,7 @@
                 "react/capitalized-calls": "off",
                 "react/exhaustive-effect-dependencies": "off",
                 "react/no-array-index-key": "off",
-                "react/no-unstable-nested-components": "off",
+                "react/no-unstable-nested-components": ["error", { "allowAsProps": true }],
                 "react-effect/no-adjust-state-on-prop-change": "error",
                 "react-effect/no-chain-state-updates": "error",
                 "react-effect/no-derived-state": "error",
@@ -1211,7 +1162,6 @@
         {
             "files": ["**/*.spec.ts", "**/*.spec.tsx", "**/test/**/*.test.ts", "**/test/**/*.test.tsx"],
             "rules": {
-                "vitest/expect-expect": "off",
                 "vitest/no-identical-title": "error",
                 "vitest/no-import-node-test": "error",
                 "vitest/no-interpolation-in-snapshots": "error",
@@ -1220,16 +1170,11 @@
                 "vitest/prefer-called-exactly-once-with": "error",
                 "no-await-in-loop": "off",
                 "lingui/no-unlocalized-strings": "off",
-                "no-undef": "off",
                 "no-undefined": "off",
-                "max-classes-per-file": "off",
                 "max-lines-per-function": "off",
                 "max-lines": "off",
                 "max-statements": "off",
-                "func-names": "off",
-                "promise/no-nesting": "off",
                 "vitest/no-conditional-in-test": "off",
-                "vitest/require-to-throw-message": "off",
                 "bun:test/no-commented-out-tests": "error",
                 "bun:test/no-conditional-expect": "error",
                 "bun:test/no-conditional-tests": "error",
@@ -1435,6 +1380,60 @@
             }
         },
         {
+            "files": [
+                "**/*.config.ts",
+                "packages/app/src/app/**",
+                "packages/app/vercel-functions/api/**",
+                "packages/landing/src/app/**",
+                "packages/mcp/src/index.ts",
+                "tests/web-tests/global-setup.ts"
+            ],
+            "plugins": ["import"],
+            "rules": {
+                "import/no-default-export": "off"
+            }
+        },
+        {
+            "files": [
+                "packages/app/src/**/*-screen.tsx",
+                "packages/app/src/**/*.screen.tsx",
+                "packages/landing/src/app/**/page.tsx",
+                "packages/landing/src/**/*-page.tsx",
+                "packages/landing/src/seo/registries/**",
+                "packages/landing/src/techniques/constants/technique-page-path.constant.ts",
+                "packages/progress/test/database/migration.test.ts"
+            ],
+            "plugins": ["import"],
+            "rules": {
+                "import/max-dependencies": "off"
+            }
+        },
+        {
+            "files": [
+                "packages/techniques/src/@generic/class/unit-value-index.class.ts",
+                "packages/techniques/src/@generic/util/get-unique-values.util.ts",
+                "packages/techniques/src/almost-locked-set/class/almost-locked-set-scan.class.ts"
+            ],
+            "plugins": ["unicorn"],
+            "rules": {
+                "unicorn/no-new-array": "off"
+            }
+        },
+        {
+            "files": ["tests/web-tests/**"],
+            "plugins": ["unicorn"],
+            "rules": {
+                "unicorn/prefer-dom-node-dataset": "off"
+            }
+        },
+        {
+            "files": ["packages/techniques/src/chain/technique/aic.technique.ts"],
+            "plugins": ["unicorn"],
+            "rules": {
+                "unicorn/prefer-at": "off"
+            }
+        },
+        {
             "files": ["packages/app/src/settings/constant/font-size-multipliers.constant.ts"],
             "rules": {
                 "id-length": "off"
@@ -1442,23 +1441,10 @@
         },
         {
             "files": [
-                "packages/app/src/game/utils/game-get-step-narration.util.ts",
-                "packages/app/src/game/utils/game-get-subset-narration.util.ts",
-                "packages/app/src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx",
-                "packages/app/src/screens/components/home-screen/home.screen.tsx",
-                "packages/app/src/screens/components/import-screen/import-status/import-status.tsx",
-                "packages/field-core/src/step-script/util/build-step-script-state.util.ts",
                 "packages/grid-vision/src/glyph/util/extract-cell-glyph.util.ts",
                 "packages/grid-vision/src/glyph/util/read-cell-ink.util.ts",
                 "packages/grid-vision/src/glyph/util/run-classifier-layer.util.ts",
                 "packages/grid-vision/src/image/util/label-components.util.ts",
-                "packages/landing/src/learn/components/hint-demo-live-board/hint-demo-live-board.tsx",
-                "packages/landing/src/solver/components/solver-entry-panel/solver-entry-panel.tsx",
-                "packages/landing/src/solver/utils/solve-puzzle.util.ts",
-                "packages/mcp/src/tools/next-hint.ts",
-                "packages/mcp/src/widget/components/hint-panel/hint-panel.tsx",
-                "packages/mcp/src/widget/components/sudoku-game/sudoku-game.tsx",
-                "packages/mcp/src/widget/utils/get-hint-lesson.util.ts",
                 "packages/solver-bitmask/src/bitmask/class/bitmask-grid-state.class.ts"
             ],
             "rules": {

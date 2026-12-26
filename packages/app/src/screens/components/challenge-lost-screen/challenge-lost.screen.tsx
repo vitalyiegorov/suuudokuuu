@@ -11,7 +11,7 @@ import { useResetGame } from '../../../@generic/hooks/use-reset-game.hook';
 import { ChallengeResultScreen } from '../../../challenge/components/challenge-result-screen/challenge-result-screen';
 import { ChallengeTryAgainButton } from '../../../challenge/components/challenge-try-again-button/challenge-try-again-button';
 import { ChallengeLossReason } from '../../../challenge/enums/challenge-loss-reason.enum';
-import { ChallengeResult } from '../../../challenge/interfaces/challenge-result.interface';
+import { ChallengeResultEnum } from '../../../challenge/enums/challenge-result.enum';
 
 export const ChallengeLostScreen = () => {
     const { t } = useLingui();
@@ -30,7 +30,7 @@ export const ChallengeLostScreen = () => {
             <PageHead isNoIndex />
             <PageHeader title={t`Challenge Lost`} />
 
-            <ChallengeResultScreen gameState={gameState} lossReason={lossReason} result={ChallengeResult.Lost}>
+            <ChallengeResultScreen gameState={gameState} lossReason={lossReason} result={ChallengeResultEnum.LOST}>
                 <ChallengeTryAgainButton gameState={gameState} />
             </ChallengeResultScreen>
         </Page>

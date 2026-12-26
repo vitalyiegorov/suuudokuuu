@@ -239,7 +239,7 @@ describe('findHintStepScript', () => {
             const engine = createEngine(guessBoard);
             const blankCells = engine.Sudoku.Field.flat().filter(cell => engine.Sudoku.isBlankCell(cell));
             const fewestCandidates = Math.min(...blankCells.map(cell => engine.Sudoku.getCellCandidates(cell).length));
-            const [revealCell] = blankCells.filter(cell => engine.Sudoku.getCellCandidates(cell).length === fewestCandidates);
+            const revealCell = blankCells.find(cell => engine.Sudoku.getCellCandidates(cell).length === fewestCandidates);
             assert(isDefined(revealCell));
             const script = requireScript(engine);
 

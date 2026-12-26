@@ -46,7 +46,7 @@ export const HomeScreenStartButtonEmber = ({ children, isLoading, onPress, style
             );
         }
 
-        return () => void cancelAnimation(entrance);
+        return () => cancelAnimation(entrance);
     }, [reduceMotion, entrance]);
 
     const entranceStyle = useAnimatedStyle(() => ({

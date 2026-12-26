@@ -44,7 +44,7 @@ const readBackdropFilterChanges = (page: Page): Promise<string[]> =>
     page.evaluate(
         () =>
             new Promise<string[]>(resolve => {
-                requestAnimationFrame(() => void requestAnimationFrame(() => void resolve([...window.backdropFilterChanges])));
+                requestAnimationFrame(() => void requestAnimationFrame(() => resolve([...window.backdropFilterChanges])));
             })
     );
 

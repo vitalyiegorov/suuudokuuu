@@ -1,6 +1,14 @@
 import { use, useEffect } from 'react';
 import { Pressable, View } from 'react-native';
-import Animated, { interpolate, interpolateColor, useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
+import Animated, {
+    createAnimatedComponent,
+    interpolate,
+    interpolateColor,
+    useAnimatedStyle,
+    useSharedValue,
+    withSpring,
+    withTiming
+} from 'react-native-reanimated';
 import { useUnistyles } from 'react-native-unistyles';
 
 import { APP_TOGGLE_SIZE } from '../constant/app-toggle-size.constant';
@@ -19,7 +27,7 @@ const AppToggleDisabledOpacity = 0.48;
 const AppToggleOffTrackOpacity = 0.14;
 const AppToggleOffKnobOpacity = 0.58;
 
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+const AnimatedPressable = createAnimatedComponent(Pressable);
 
 interface Props {
     readonly accessibilityLabel: string;

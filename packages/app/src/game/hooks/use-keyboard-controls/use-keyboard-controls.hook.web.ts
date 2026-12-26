@@ -15,7 +15,7 @@ import type { OnEventFn } from '@rnw-community/shared';
 import type { FieldEngine } from '@suuudokuuu/field-core';
 import type { CellInterface } from '@suuudokuuu/generator';
 
-const ARROW_KEYS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+const ARROW_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
 const DIGIT_CODE_PATTERN = /^(?:Digit|Numpad)([1-9])$/u;
 
 const isEditableTarget = (target: EventTarget | null): boolean =>
@@ -62,7 +62,7 @@ export const useKeyboardControls = (
                 return;
             }
 
-            if (ARROW_KEYS.includes(key)) {
+            if (ARROW_KEYS.has(key)) {
                 e.preventDefault();
                 onSelectCell(gameGetArrowTargetCell(sudoku, selectedCell ?? sudoku.Field[0][0], key));
 

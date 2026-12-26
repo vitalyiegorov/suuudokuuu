@@ -73,7 +73,7 @@ describe('GameStateBinaryCodecV3 corrupt payloads', () => {
     it('should throw for an unknown payload kind', () => {
         expect.assertions(1);
 
-        const payload = buildPayload(out => void writeHeader(out, unsupportedPayloadKind, false));
+        const payload = buildPayload(out => writeHeader(out, unsupportedPayloadKind, false));
 
         expect(() => codec.decode(payload)).toThrow('Unsupported shared payload kind');
     });

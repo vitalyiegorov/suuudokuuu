@@ -1,3 +1,3 @@
-const RightToLeftLocales: readonly string[] = ['ar', 'ur'];
+const RightToLeftLocales = new Set<string>(['ar', 'ur']);
 
-export const i18nIsRightToLeftLocale = (locale: string): boolean => RightToLeftLocales.includes(locale);
+export const i18nIsRightToLeftLocale = (locale: string): boolean => RightToLeftLocales.has(locale);

@@ -34,7 +34,7 @@ test('starts the difficulty the player tapped last when two taps land together',
 
     await page.evaluate(
         optionTestIds =>
-            void optionTestIds.forEach(testId => {
+            optionTestIds.forEach(testId => {
                 document.querySelector<HTMLElement>(`[data-testid="${testId}"]`)?.click();
             }),
         testIds

@@ -33,7 +33,7 @@ export const WinnerScreenActions = ({ gameState, retrySetup }: Props) => {
     const hasRival = isNotEmptyString(gameState.challengeState);
     const isChallengeShareable = isChallengeRecording(gameState);
     const isPuzzleShareable = !gameState.isChallengeRun && !hasRival;
-    const handlePlayAgain = () => void create(retrySetup);
+    const handlePlayAgain = () => create(retrySetup);
     const homeAction = <GameResultHomeButton accessibilityLabel={t`Home`} testID={WinnerScreenSelectors.HomeButton} />;
 
     if (isChallengeShareable || isPuzzleShareable) {

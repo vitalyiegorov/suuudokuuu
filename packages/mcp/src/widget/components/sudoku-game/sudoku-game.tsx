@@ -103,7 +103,7 @@ const usePlayfieldClip = (layoutState: string, hintPageIndex: number) => {
             return emptyFn;
         }
 
-        const observer = new ResizeObserver(() => void syncBoardClip(playfield));
+        const observer = new ResizeObserver(() => syncBoardClip(playfield));
         observer.observe(playfield);
         const hint = playfield.querySelector('.hint-panel');
         if (isDefined(hint)) {
@@ -111,7 +111,7 @@ const usePlayfieldClip = (layoutState: string, hintPageIndex: number) => {
         }
         syncBoardClip(playfield);
 
-        return () => void observer.disconnect();
+        return () => observer.disconnect();
     }, [layoutState, hintPageIndex]);
 
     return playfieldRef;
@@ -126,19 +126,19 @@ export const SudokuGame = ({ app, children, game, isPending, onLoadPuzzle }: Pro
     const { eliminatedCandidates, stepScript } = snapshot;
     const lesson = getHintLesson(stepScript, engine.Sudoku, eliminatedCandidates);
     const solvedProps = isDefined(onLoadPuzzle)
-        ? { onNewPuzzle: (event: MouseEvent<HTMLButtonElement>) => void onLoadPuzzle(puzzle.difficulty, event.detail === 0) }
+        ? { onNewPuzzle: (event: MouseEvent<HTMLButtonElement>) => onLoadPuzzle(puzzle.difficulty, event.detail === 0) }
         : {};
     const menuTools = isDefined(onLoadPuzzle)
         ? {
-              onDailyPuzzle: (focusFirstEditable: boolean) => void onLoadPuzzle(null, focusFirstEditable),
+              onDailyPuzzle: (shouldFocusFirst: boolean) => onLoadPuzzle(null, shouldFocusFirst),
               ...(!snapshot.isWon && { onNewPuzzle: onLoadPuzzle })
           }
         : {};
     const { canErase, hintPageIndex, mistakeCell, setHintPageIndex, onApplyHint, onCloseHint, onDigit, onErase, onHint, onRedo, onUndo } =
         useGameControls(engine, snapshot, focusFirstEditable === true);
     const playfieldRef = usePlayfieldClip(layoutState, hintPageIndex);
-    const goBack = () => void setHintPageIndex(hintPageIndex - 1);
-    const handleHintPrimary = hintPageIndex === lesson.length - 1 ? onApplyHint : () => void setHintPageIndex(hintPageIndex + 1);
+    const goBack = () => setHintPageIndex(hintPageIndex - 1);
+    const handleHintPrimary = hintPageIndex === lesson.length - 1 ? onApplyHint : () => setHintPageIndex(hintPageIndex + 1);
 
     useGameSync(app, puzzle, snapshot, elapsedSeconds);
 

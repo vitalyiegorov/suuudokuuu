@@ -21,7 +21,7 @@ export const useElapsedSeconds = (initialSeconds: number, isRunning: boolean): n
 
                 return yield* Clock.monotonicTimeNanos.pipe(
                     Effect.tap(now =>
-                        Effect.sync(() => void setElapsedSeconds(initialSeconds + Number((now - startedAt) / NANOSECONDS_PER_SECOND)))
+                        Effect.sync(() => setElapsedSeconds(initialSeconds + Number((now - startedAt) / NANOSECONDS_PER_SECOND)))
                     ),
                     Effect.delay('1 second'),
                     Effect.forever

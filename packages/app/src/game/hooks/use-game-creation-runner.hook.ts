@@ -55,7 +55,7 @@ export const useGameCreationRunner = () => {
                     }
 
                     return Effect.logError('game-creation-failed', cause).pipe(
-                        Effect.andThen(Effect.sync(() => void showAlert(Cause.squash(cause))))
+                        Effect.andThen(Effect.sync(() => showAlert(Cause.squash(cause))))
                     );
                 }),
                 Effect.ensuring(

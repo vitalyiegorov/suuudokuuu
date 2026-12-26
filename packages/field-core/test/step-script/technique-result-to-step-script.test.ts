@@ -169,11 +169,11 @@ describe('techniqueResultToStepScript', () => {
         const result = findResult(hiddenPairBoard, SolutionTechniqueEnum.HiddenPair);
         const [revealStep] = techniqueResultToStepScript(result).steps;
         assert(isDefined(revealStep));
-        const eliminatedValues = result.eliminations.map(elimination => elimination.value);
+        const eliminatedValues = new Set(result.eliminations.map(elimination => elimination.value));
 
         expect(revealStep.narration.values).toHaveLength(2);
         expect(revealStep.narration.values).toEqual([...revealStep.narration.values].sort((left, right) => left - right));
-        expect(revealStep.narration.values.some(value => eliminatedValues.includes(value))).toBe(false);
+        expect(revealStep.narration.values.some(value => eliminatedValues.has(value))).toBe(false);
     });
 
     it('reveals on each hidden subset cell only the subset digits that cell still holds', () => {

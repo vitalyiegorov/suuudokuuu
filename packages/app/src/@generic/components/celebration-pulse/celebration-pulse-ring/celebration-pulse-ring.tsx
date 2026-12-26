@@ -42,7 +42,7 @@ export const CelebrationPulseRing = ({ colorValue, delayMs, opacityOutput, scale
             )
         );
 
-        return () => void cancelAnimation(pulse);
+        return () => cancelAnimation(pulse);
     }, [delayMs, pulse]);
 
     const ringAnimatedStyle = useAnimatedStyle(() => ({

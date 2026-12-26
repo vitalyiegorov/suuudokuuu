@@ -34,8 +34,8 @@ export class StoryFollower {
     private readonly touch: StoryTouch;
     private readonly pace = new StoryPace();
     private readonly listening = new AbortController();
-    private readonly watcher = new IntersectionObserver(entries => void this.watch(entries.at(-1)?.isIntersecting === true));
-    private readonly sizes = new ResizeObserver(() => void this.measure());
+    private readonly watcher = new IntersectionObserver(entries => this.watch(entries.at(-1)?.isIntersecting === true));
+    private readonly sizes = new ResizeObserver(() => this.measure());
     private stage: StoryStage | null = null;
     private frameId = 0;
     private lastFrame = 0;
@@ -58,9 +58,9 @@ export class StoryFollower {
         this.windows = this.getTarget();
         this.writeState();
         this.watcher.observe(elements.section);
-        [elements.frame, ...elements.frame.querySelectorAll('.story__words > *')].forEach(element => void this.sizes.observe(element));
+        [elements.frame, ...elements.frame.querySelectorAll('.story__words > *')].forEach(element => this.sizes.observe(element));
         loadStoryStage(elements.picture, data, this.listening.signal)
-            .then(stage => void this.enter(stage))
+            .then(stage => this.enter(stage))
             .catch(() => {
                 if (!this.listening.signal.aborted) {
                     this.leaveStage();
@@ -86,15 +86,15 @@ export class StoryFollower {
         const { frame, picture, section } = this.elements;
         const { signal } = this.listening;
 
-        document.addEventListener('visibilitychange', () => void this.restart(), { signal });
-        window.addEventListener('scroll', () => void this.wake(), { passive: true, signal });
-        frame.addEventListener('pointermove', event => void this.move(event), { passive: true, signal });
-        frame.addEventListener('pointerdown', event => void this.press(event), { passive: true, signal });
-        frame.addEventListener('pointerup', () => void this.touch.release(), { signal });
-        frame.addEventListener('pointercancel', () => void this.touch.release(), { signal });
-        frame.addEventListener('click', event => void this.tap(event), { signal });
-        section.addEventListener('focusin', event => void this.follow(event), { signal });
-        picture.addEventListener('webglcontextlost', () => void this.leaveStage(), { capture: true, signal });
+        document.addEventListener('visibilitychange', () => this.restart(), { signal });
+        window.addEventListener('scroll', () => this.wake(), { passive: true, signal });
+        frame.addEventListener('pointermove', event => this.move(event), { passive: true, signal });
+        frame.addEventListener('pointerdown', event => this.press(event), { passive: true, signal });
+        frame.addEventListener('pointerup', () => this.touch.release(), { signal });
+        frame.addEventListener('pointercancel', () => this.touch.release(), { signal });
+        frame.addEventListener('click', event => this.tap(event), { signal });
+        section.addEventListener('focusin', event => this.follow(event), { signal });
+        picture.addEventListener('webglcontextlost', () => this.leaveStage(), { capture: true, signal });
     }
 
     private enter(stage: StoryStage | null): void {
@@ -155,7 +155,7 @@ export class StoryFollower {
         const scenes = [...this.elements.frame.querySelectorAll<HTMLElement>('.story__words')];
         const rooms = scenes.map(words => words.querySelector('h2')?.offsetTop ?? height);
 
-        scenes.forEach((words, index) => void words.style.setProperty('--story-room', `${rooms[index]}px`));
+        scenes.forEach((words, index) => words.style.setProperty('--story-room', `${rooms[index]}px`));
 
         return rooms.map(room => room / height);
     }
@@ -167,7 +167,7 @@ export class StoryFollower {
     private wake(): void {
         if (this.frameId === 0 && this.isVisible && !document.hidden && !this.listening.signal.aborted) {
             this.lastFrame = window.performance.now();
-            this.frameId = window.requestAnimationFrame(now => void this.tick(now));
+            this.frameId = window.requestAnimationFrame(now => this.tick(now));
         }
     }
 

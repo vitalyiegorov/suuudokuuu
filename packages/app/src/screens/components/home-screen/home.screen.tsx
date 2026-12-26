@@ -2,13 +2,14 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { getSudokuProgress } from '@suuudokuuu/progress';
 import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
+import * as Option from 'effect/Option';
 import * as Schema from 'effect/Schema';
 import { useLocalSearchParams } from 'expo-router';
 import { use } from 'react';
 import { View } from 'react-native';
 
 import { ScreenChromeScrollView } from '@rnw-community/react-native-screen-chrome';
-import { isNotEmptyString } from '@rnw-community/shared';
+import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text';
 import { ChromePage } from '../../../@generic/components/chrome-page/chrome-page';
@@ -57,9 +58,10 @@ export const HomeScreen = () => {
     const { createFromSettings, isCreatingGame } = use(GameContext);
     const { theme } = use(ThemeContext);
     const { t } = useLingui();
-    const { intent, intentVisit } = useLocalSearchParams<{ intent?: string | string[]; intentVisit?: string | string[] }>();
-    const hasStoreIntent = Schema.is(StoreIntentSchema)(intent);
-    const scrollViewKey = isNotEmptyString(intentVisit) ? intentVisit : 'home';
+    const params = useLocalSearchParams<{ intent?: string | string[]; intentVisit?: string | string[] }>();
+    const intent = Option.getOrUndefined(Schema.decodeUnknownOption(StoreIntentSchema)(params.intent));
+    const hasStoreIntent = isDefined(intent);
+    const scrollViewKey = isNotEmptyString(params.intentVisit) ? params.intentVisit : 'home';
     const tabBarInset = use(TabBarInsetContext);
     const { bestScore, bestTime } = useDifficultyStats().reduce((best, stats) => (stats.bestScore > best.bestScore ? stats : best), {
         bestScore: 0,
@@ -72,7 +74,7 @@ export const HomeScreen = () => {
     const isGameStarted = isNotEmptyString(currentRun.sudokuString);
     const handleDifficultyChange = (newDifficulty: DifficultyEnum) => void updateSettings({ lastGameDifficulty: newDifficulty });
     const handleMaxMistakes = (newMaxMistakes: number) => () => void updateSettings({ lastGameMaxMistakes: newMaxMistakes });
-    const handleStart = () => void confirmRunReplacement(createFromSettings);
+    const handleStart = () => confirmRunReplacement(createFromSettings);
 
     const standardMistakesOption = {
         description: t`Three mistakes`,

@@ -27,7 +27,7 @@ export const WinConfettiProvider = ({ children }: Props) => {
 
         setIsCelebrating(true);
 
-        celebrationTimeoutRef.current = setTimeout(() => void setIsCelebrating(false), winConfettiCelebrationDurationConstant * 1000);
+        celebrationTimeoutRef.current = setTimeout(() => setIsCelebrating(false), winConfettiCelebrationDurationConstant * 1000);
     };
 
     useEffect(

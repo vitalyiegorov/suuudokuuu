@@ -38,12 +38,12 @@ export const StoreIntentScreen = ({ intent }: Props) => {
                 })
             ).pipe(
                 Effect.andThen(AtomRegistry.getResult(appAtomRegistry, settingsAtom, { suspendOnWaiting: true })),
-                Effect.andThen(Effect.sync(() => void dismissTo({ pathname: HomeHrefConstant, params: { intent, intentVisit } }))),
-                Effect.catchCause(cause => Effect.logError(cause).pipe(Effect.andThen(Effect.sync(() => void dismissTo(HomeHrefConstant)))))
+                Effect.andThen(Effect.sync(() => dismissTo({ pathname: HomeHrefConstant, params: { intent, intentVisit } }))),
+                Effect.catchCause(cause => Effect.logError(cause).pipe(Effect.andThen(Effect.sync(() => dismissTo(HomeHrefConstant)))))
             )
         );
 
-        return () => void presetFiber.interruptUnsafe();
+        return () => presetFiber.interruptUnsafe();
     }, [intent, dismissTo, navigation]);
 
     return null;

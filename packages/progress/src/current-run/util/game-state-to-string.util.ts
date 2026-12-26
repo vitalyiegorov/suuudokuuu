@@ -13,14 +13,14 @@ const MillisecondsPerSecond = 1000;
 
 const serializer = new GameStateSerializer();
 
-const shareableEventKinds: TimelineEventKindEnum[] = [
+const shareableEventKinds = new Set<TimelineEventKindEnum>([
     TimelineEventKindEnum.Cell,
     TimelineEventKindEnum.Mistake,
     TimelineEventKindEnum.AutoCandidates,
     TimelineEventKindEnum.Away,
     TimelineEventKindEnum.Return,
     TimelineEventKindEnum.Hint
-];
+]);
 
 const countEventsOfKind = (events: readonly TimelineEventType[], kind: TimelineEventKindEnum): number =>
     events.filter(event => event.kind === kind).length;
@@ -30,7 +30,7 @@ const toShareableTimelineEvents = (events: readonly TimelineEventType[]): Timeli
     let carriedSeconds = 0;
 
     for (const event of events) {
-        if (shareableEventKinds.includes(event.kind)) {
+        if (shareableEventKinds.has(event.kind)) {
             shareableEvents.push({ ...event, ts: event.ts + carriedSeconds });
             carriedSeconds = 0;
         } else {

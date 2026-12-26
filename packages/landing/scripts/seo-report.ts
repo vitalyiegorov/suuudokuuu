@@ -747,4 +747,4 @@ const handleReportError = (error: unknown): void => {
     process.exitCode = 1;
 };
 
-generateReport().catch(handleReportError);
+await generateReport().catch(handleReportError);

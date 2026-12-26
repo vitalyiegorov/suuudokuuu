@@ -69,7 +69,7 @@ export const importScreenSubscribeWebInput = (
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-        imageUris.forEach(uri => void window.URL.revokeObjectURL(uri));
+        imageUris.forEach(uri => window.URL.revokeObjectURL(uri));
         document.removeEventListener('paste', handlePaste);
         window.removeEventListener('keydown', handleKeyDown);
     };

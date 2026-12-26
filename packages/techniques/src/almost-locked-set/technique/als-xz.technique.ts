@@ -57,14 +57,14 @@ export class AlsXzTechnique implements TechniqueStrategyInterface {
         }
 
         const patternCells = [...first.cellIndexes, ...second.cellIndexes].map(cellIndex => getIndexedCell(cells, cellIndex));
-        const patternValues = [restrictedValue, ...eliminations.map(elimination => elimination.value)];
+        const patternValues = new Set([restrictedValue, ...eliminations.map(elimination => elimination.value)]);
 
         return createEliminationResults(this.technique, eliminations, patternCells).map(result => ({
             ...result,
             patternCandidates: patternCells.flatMap(cell =>
                 context
                     .getCandidates(cell)
-                    .filter(value => patternValues.includes(value))
+                    .filter(value => patternValues.has(value))
                     .map(value => ({ cell, value }))
             )
         }));

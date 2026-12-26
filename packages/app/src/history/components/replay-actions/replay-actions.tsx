@@ -17,7 +17,7 @@ export const ReplayActions = () => {
     const { theme } = use(ThemeContext);
     const router = useRouter();
 
-    const handleBack = () => (router.canGoBack() ? void router.back() : void router.replace('/history'));
+    const handleBack = () => (router.canGoBack() ? router.back() : router.replace('/history'));
 
     const BackChevron = i18nIsRightToLeftLocale(i18n.locale) ? ChevronRight : ChevronLeft;
 

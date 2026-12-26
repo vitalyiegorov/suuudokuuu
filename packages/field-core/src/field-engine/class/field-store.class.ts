@@ -31,7 +31,7 @@ export abstract class FieldStore {
     protected publish(): void {
         this.refreshSnapshot();
 
-        for (const listener of [...this.listeners]) {
+        for (const listener of Array.from(this.listeners)) {
             listener();
         }
     }

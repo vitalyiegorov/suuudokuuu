@@ -8,9 +8,9 @@ const buildCellLabel = (row: number, column: number): string => `r${row + 1}c${c
 const buildCellValue = (character: string | undefined): number => (BLANK_CHARACTERS.has(character ?? '0') ? 0 : Number(character));
 
 export const parsePuzzleGivens = (givens: string): PuzzleBoardRowInterface[] =>
-    Array.from({ length: GRID_SIZE }, (_, row) => ({
+    Array.from({ length: GRID_SIZE }, (_row, row) => ({
         index: row,
-        cells: Array.from({ length: GRID_SIZE }, (_, column) => ({
+        cells: Array.from({ length: GRID_SIZE }, (_cell, column) => ({
             label: buildCellLabel(row, column),
             value: buildCellValue(givens[row * GRID_SIZE + column])
         }))

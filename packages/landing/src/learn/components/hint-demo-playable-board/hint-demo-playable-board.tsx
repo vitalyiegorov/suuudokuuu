@@ -17,7 +17,7 @@ interface Props {
 export const HintDemoPlayableBoard = ({ children, puzzle }: Props) => {
     const [isLive, setIsLive] = useState(false);
 
-    const handleStart = () => void setIsLive(true);
+    const handleStart = () => setIsLive(true);
 
     if (isLive) {
         return <HintDemoLiveBoard puzzle={puzzle} />;

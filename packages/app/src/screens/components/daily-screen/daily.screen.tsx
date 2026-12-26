@@ -53,7 +53,7 @@ export const DailyScreen = () => {
     const resumeGame = useResumeGame();
     const confirmRunReplacement = useConfirmRunReplacement();
 
-    const handleStart = () => void confirmRunReplacement(startDaily);
+    const handleStart = () => confirmRunReplacement(startDaily);
 
     const isCompleted = status === 'completed';
     const isInProgress = status === 'inProgress';

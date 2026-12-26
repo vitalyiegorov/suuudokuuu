@@ -34,9 +34,7 @@ export const SettingsBackupSection = () => {
                 }),
                 Effect.tapCause(logErrorCause),
                 Effect.catchDefect(() =>
-                    Effect.sync(
-                        () => void Alert(t`Backup not imported`, t`The backup could not be added to this device. Please try again.`)
-                    )
+                    Effect.sync(() => Alert(t`Backup not imported`, t`The backup could not be added to this device. Please try again.`))
                 )
             )
         );
@@ -50,7 +48,7 @@ export const SettingsBackupSection = () => {
                 ),
                 Effect.tapCause(logErrorCause),
                 Effect.catchCause(() =>
-                    Effect.sync(() => void Alert(t`Backup not exported`, t`The backup file could not be saved. Please try again.`))
+                    Effect.sync(() => Alert(t`Backup not exported`, t`The backup file could not be saved. Please try again.`))
                 )
             )
         );

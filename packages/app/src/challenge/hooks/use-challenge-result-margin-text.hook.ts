@@ -4,7 +4,7 @@ import { useLingui } from '@lingui/react/macro';
 import { isDefined } from '@rnw-community/shared';
 
 import { ChallengeDurationUnit } from '../enums/challenge-duration-unit.enum';
-import { ChallengeResult } from '../interfaces/challenge-result.interface';
+import { ChallengeResultEnum } from '../enums/challenge-result.enum';
 
 import type { ChallengeDurationPartInterface, ChallengeDurationPartsInterface } from '../interfaces/challenge-duration.interface';
 import type { MessageDescriptor } from '@lingui/core';
@@ -27,18 +27,18 @@ const getChallengeDurationPartMessage = (part: ChallengeDurationPartInterface): 
     return msg({ message: plural(value, { one: '# second', other: '# seconds' }) });
 };
 
-export const useChallengeResultMarginText = (durationParts: ChallengeDurationPartsInterface, result: ChallengeResult): string => {
+export const useChallengeResultMarginText = (durationParts: ChallengeDurationPartsInterface, result: ChallengeResultEnum): string => {
     const { t } = useLingui();
     const { primary, secondary } = durationParts;
     const primaryText = t(getChallengeDurationPartMessage(primary));
     const secondaryText = isDefined(secondary) ? t(getChallengeDurationPartMessage(secondary)) : '';
     const durationText = isDefined(secondary) ? `${primaryText} ${secondaryText}` : primaryText;
 
-    if (result === ChallengeResult.Tied) {
+    if (result === ChallengeResultEnum.TIED) {
         return t`It was a tie`;
     }
 
-    if (result === ChallengeResult.Won) {
+    if (result === ChallengeResultEnum.WON) {
         return t`${durationText} faster`;
     }
 

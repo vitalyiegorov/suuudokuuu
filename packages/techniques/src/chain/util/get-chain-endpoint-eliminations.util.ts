@@ -17,7 +17,7 @@ export const getChainEndpointEliminations = (
     target?: TechniqueSearchTargetInterface
 ): CandidateEliminationInterface[] => {
     const [firstCell] = path;
-    const lastCell = path[path.length - 1];
+    const lastCell = path.at(-1);
 
     if (!isDefined(firstCell) || !isDefined(lastCell)) {
         return [];

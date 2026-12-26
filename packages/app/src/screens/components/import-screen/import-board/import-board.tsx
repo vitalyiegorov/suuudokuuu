@@ -25,7 +25,7 @@ export const ImportBoard = ({ geometry, puzzleString, review, conflictCellIndexe
     const { entryString, selectedCellIndex, uncertainCellIndexes } = review;
     const { boardSize, cellSize, cellMargin } = geometry;
 
-    const handleSelect = (cell: CellInterface) => void onSelectCell(cell.y * fieldSize + cell.x);
+    const handleSelect = (cell: CellInterface) => onSelectCell(cell.y * fieldSize + cell.x);
     const [field] = Sudoku.convertFieldFromString(
         Array.from(puzzleString, (digit, index) => (digit === '.' ? entryString[index] : digit)).join(''),
         defaultSudokuConfig

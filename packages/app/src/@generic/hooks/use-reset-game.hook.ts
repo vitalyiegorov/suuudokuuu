@@ -16,7 +16,7 @@ export const useResetGame = (): CurrentRunType | null => {
         const fiber = appRuntime.runFork(
             Effect.flatMap(CurrentRunService, currentRunService => currentRunService.reset).pipe(
                 Effect.uninterruptible,
-                Effect.tap(run => Effect.sync(() => void setFinishedRun(Option.getOrElse(run, () => initialCurrentRun)))),
+                Effect.tap(run => Effect.sync(() => setFinishedRun(Option.getOrElse(run, () => initialCurrentRun)))),
                 Effect.tapCause(logErrorCause)
             )
         );

@@ -33,7 +33,7 @@ export const GameKeypad = ({ engine, onDigit }: Props) => {
                 const noteProps = isNotesMode && !isComplete ? { className: 'game-keypad__note' } : {};
                 const noteButtonProps = { ...(isNotesMode && { 'aria-pressed': isNoted }) };
 
-                const handleInput = (event: MouseEvent<HTMLButtonElement>) => void onDigit(digit, event.detail === 0);
+                const handleInput = (event: MouseEvent<HTMLButtonElement>) => onDigit(digit, event.detail === 0);
 
                 return (
                     <button

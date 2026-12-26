@@ -85,12 +85,12 @@ export const useImportReview = (initialText: string) => {
         });
     };
     const moveSelection = (selection: SetStateAction<number | null>) =>
-        void update({
+        update({
             selectedCellIndex: typeof selection === 'function' ? selection(state.selectedCellIndex) : selection,
             isTyping: true
         });
 
-    const selectCell = (cellIndex: number) => void update({ selectedCellIndex: cellIndex === state.selectedCellIndex ? null : cellIndex });
+    const selectCell = (cellIndex: number) => update({ selectedCellIndex: cellIndex === state.selectedCellIndex ? null : cellIndex });
 
     return {
         state,

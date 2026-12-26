@@ -123,8 +123,7 @@ const subscribeResults = (
             Effect.flatMap(CurrentRunService, currentRunService =>
                 currentRunService.finish(false, hasRival, FiberSet.awaitEmpty(pendingClassifications))
             ),
-            () =>
-                void router.replace(hasRival ? { pathname: '/challenge-lost', params: { reason: ChallengeLossReason.Mistakes } } : '/loser')
+            () => router.replace(hasRival ? { pathname: '/challenge-lost', params: { reason: ChallengeLossReason.Mistakes } } : '/loser')
         );
     });
     const unsubscribeCompleted = engine.on('completed', () => {
@@ -202,6 +201,6 @@ export const useGameEngineEvents = (fieldRef: RefObject<FieldRef | null>): void 
     useEffect(() => {
         const subscriptionFiber = appRuntime.runFork(subscribeEngine(engine, fieldRef, eventStateRef));
 
-        return () => void subscriptionFiber.interruptUnsafe();
+        return () => subscriptionFiber.interruptUnsafe();
     }, [engine, fieldRef]);
 };

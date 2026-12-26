@@ -36,7 +36,6 @@ on:
             - '!packages/landing/**'
             - '!packages/field-dom/**'
             - 'tests/app-tests/**'
-            - 'tests/test-kit/**'
             - 'e2e/**'
             - 'patches/**'
             - 'types/**'

@@ -93,7 +93,7 @@ const getRegionCells = (region: HintRegionInterface): Pick<CellInterface, 'x' | 
 
 const getWitnessCells = (step: StepScriptStepType): CellInterface[] => {
     if (step.kind === StepScriptStepKindEnum.SHOW_CHAIN) {
-        return [step.chain[0], step.chain[step.chain.length - 1]].filter(isDefined).map(candidate => candidate.cell);
+        return [step.chain[0], step.chain.at(-1)].filter(isDefined).map(candidate => candidate.cell);
     }
 
     if (step.kind !== StepScriptStepKindEnum.SHOW_BRANCH) {

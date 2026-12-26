@@ -28,7 +28,7 @@ const getShortcut = (engine: FieldEngine, event: KeyboardEvent, actions: Shortcu
     const key = event.key.toLowerCase();
     const isCommand = event.metaKey || event.ctrlKey;
     if (digitPattern.test(key) && !isCommand) {
-        return () => void actions.onDigit(Number(key));
+        return () => actions.onDigit(Number(key));
     }
 
     if (isDefined(stepScript)) {
@@ -42,7 +42,7 @@ const getShortcut = (engine: FieldEngine, event: KeyboardEvent, actions: Shortcu
             backspace: actions.onErase,
             delete: actions.onErase,
             h: actions.onHint,
-            ...(key === 'n' && { [key]: () => void engine.toggleInputMode() })
+            ...(key === 'n' && { [key]: () => engine.toggleInputMode() })
         })
     };
 
@@ -84,11 +84,11 @@ const useHintControls = (engine: FieldEngine, { isWon, stepScript }: Pick<FieldS
     }, [isWon, stepScript]);
 
     const onHint = (event?: MouseEvent<HTMLButtonElement>) => {
-        const { eliminatedCandidates, hintEliminationStreak, selectedCell, stepScript } = engine.getSnapshot();
-        if (isDefined(stepScript)) {
+        const current = engine.getSnapshot();
+        if (isDefined(current.stepScript)) {
             return;
         }
-        const script = findHintStepScript(engine.Sudoku, eliminatedCandidates, hintEliminationStreak);
+        const script = findHintStepScript(engine.Sudoku, current.eliminatedCandidates, current.hintEliminationStreak);
 
         if (isDefined(script)) {
             const focusedElement = document.activeElement;
@@ -96,7 +96,7 @@ const useHintControls = (engine: FieldEngine, { isWon, stepScript }: Pick<FieldS
                 !isDefined(event) && focusedElement instanceof HTMLElement && focusedElement.matches('.game__board [role="gridcell"]')
                     ? focusedElement
                     : document.querySelector<HTMLElement>(hintButtonSelector);
-            hintReturnCellRef.current = selectedCell ?? null;
+            hintReturnCellRef.current = current.selectedCell ?? null;
             hintFocusVisibleRef.current = !isDefined(event) || event.detail === 0;
             setHintPageIndex(0);
             engine.startStepScript(script);
@@ -149,8 +149,12 @@ export const useGameControls = (engine: FieldEngine, snapshot: FieldSnapshotInte
     };
 
     const onDigit = (digit: number, focusResult = true) => {
-        const { selectedCell, stepScript } = engine.getSnapshot();
-        if (isDefined(stepScript) || !engine.Sudoku.isBlankCell(selectedCell) || !engine.Sudoku.PossibleValues.includes(digit)) {
+        const current = engine.getSnapshot();
+        if (
+            isDefined(current.stepScript) ||
+            !engine.Sudoku.isBlankCell(current.selectedCell) ||
+            !engine.Sudoku.PossibleValues.includes(digit)
+        ) {
             return;
         }
         shouldFocusResultRef.current = focusResult;
@@ -196,10 +200,10 @@ export const useGameControls = (engine: FieldEngine, snapshot: FieldSnapshotInte
     });
 
     useEffect(() => {
-        const listener = (event: KeyboardEvent) => void handleKeyDown(event);
+        const listener = (event: KeyboardEvent) => handleKeyDown(event);
         document.addEventListener('keydown', listener);
 
-        return () => void document.removeEventListener('keydown', listener);
+        return () => document.removeEventListener('keydown', listener);
     }, []);
 
     return {

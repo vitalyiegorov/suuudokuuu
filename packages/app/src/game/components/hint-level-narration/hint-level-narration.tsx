@@ -64,7 +64,9 @@ export const HintLevelNarration = ({ hintLevel, hintRegion, stepScript }: Props)
 
     const narrationStyles = [styles.narration, { color: theme.colors.surface.raisedText }];
 
-    useEffect(() => void AccessibilityInfo.announceForAccessibility(narrationText), [narrationText]);
+    useEffect(() => {
+        AccessibilityInfo.announceForAccessibility(narrationText);
+    }, [narrationText]);
 
     const handleNarrationContentSizeChange = () => {
         narrationScrollRef.current?.flashScrollIndicators();

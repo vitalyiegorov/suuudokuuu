@@ -194,7 +194,7 @@ const readContent = Effect.fn('readContent')(function* (databasePath: string) {
 const checkFixtures = Effect.gen(function* () {
     const directory = yield* Effect.acquireRelease(
         Effect.sync(() => mkdtempSync(join(tmpdir(), 'seed-database-fixtures-'))),
-        temporaryDirectory => Effect.sync(() => void rmSync(temporaryDirectory, { force: true, recursive: true }))
+        temporaryDirectory => Effect.sync(() => rmSync(temporaryDirectory, { force: true, recursive: true }))
     );
 
     yield* writeFixtures(directory);

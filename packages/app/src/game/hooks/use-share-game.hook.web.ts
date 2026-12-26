@@ -7,7 +7,6 @@ import { useShareGameState } from './use-share-game-state/use-share-game-state.h
 
 export const useShareGame = () => {
     const state = { ...useCurrentRun(), elapsedTime: useElapsedTime() };
-    const sharePuzzle = useShareGameState(SharedPayloadKindEnum.Puzzle, state);
 
-    return () => void sharePuzzle();
+    return useShareGameState(SharedPayloadKindEnum.Puzzle, state);
 };

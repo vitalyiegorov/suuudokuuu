@@ -133,7 +133,7 @@ export const ImportScreen = ({ initialText }: Props) => {
             Effect.tryPromise(() => Clipboard.getStringAsync()).pipe(Effect.map(handleLoadText), Effect.catchCause(logErrorCause))
         );
     const readImage = (uri: string) =>
-        Effect.sync(() => void update({ isRecognizing: true, isGridMissed: false, isPasteMissed: false, selectedCellIndex: null })).pipe(
+        Effect.sync(() => update({ isRecognizing: true, isGridMissed: false, isPasteMissed: false, selectedCellIndex: null })).pipe(
             Effect.andThen(importScreenReadGrid(uri)),
             Effect.tap(scan =>
                 Effect.sync(() => {
@@ -154,13 +154,13 @@ export const ImportScreen = ({ initialText }: Props) => {
             source.pipe(
                 Effect.flatMap(uri => (isDefined(uri) ? readImage(uri) : Effect.void)),
                 Effect.catchCause(cause =>
-                    Effect.sync(() => void update({ isRecognizing: false, isGridMissed: true })).pipe(Effect.andThen(logErrorCause(cause)))
+                    Effect.sync(() => update({ isRecognizing: false, isGridMissed: true })).pipe(Effect.andThen(logErrorCause(cause)))
                 )
             )
         );
     };
     const handlePhotos = () =>
-        void handleImageSource(
+        handleImageSource(
             Effect.tryPromise(() => launchImageLibraryAsync({ mediaTypes: ['images'] })).pipe(
                 Effect.map(result => (result.canceled ? null : result.assets[0].uri)),
                 Effect.orDie
@@ -178,14 +178,14 @@ export const ImportScreen = ({ initialText }: Props) => {
 
     const handlePlay = () => {
         if (isDefined(uniqueAssessment)) {
-            confirmRunReplacement(() => void createFromImport(puzzleString, uniqueAssessment, lastGameMaxMistakes, entryString));
+            confirmRunReplacement(() => createFromImport(puzzleString, uniqueAssessment, lastGameMaxMistakes, entryString));
         }
     };
 
     const onMoveSelection = useEffectEvent(moveSelection);
     const onPastedText = useEffectEvent(handleLoadText);
     const onKeyboardInput = useEffectEvent(input);
-    const onPastedImage = useEffectEvent((uri: string) => void handleImageSource(Effect.succeed(uri)));
+    const onPastedImage = useEffectEvent((uri: string) => handleImageSource(Effect.succeed(uri)));
     const onSelectedCell = useEffectEvent((cellIndex: number) => {
         const rowHeight = boardGeometry.boardSize / defaultSudokuConfig.fieldSize;
         const rowTop = Math.floor(cellIndex / defaultSudokuConfig.fieldSize) * rowHeight;
@@ -216,8 +216,8 @@ export const ImportScreen = ({ initialText }: Props) => {
         }
     }, [selectedCellIndex]);
 
-    const handleScan = () => void handleImageSource(importScreenScanImage);
-    const handleType = () => void update({ isTyping: true, isPasteMissed: false, isGridMissed: false, selectedCellIndex: 0 });
+    const handleScan = () => handleImageSource(importScreenScanImage);
+    const handleType = () => update({ isTyping: true, isPasteMissed: false, isGridMissed: false, selectedCellIndex: 0 });
     const status = (
         <ImportStatus
             assessed={boardAssessed}

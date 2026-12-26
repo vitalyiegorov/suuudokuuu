@@ -36,7 +36,7 @@ for (const dismiss of [false, true]) {
                         document.documentElement.dataset['settingsSavePending'] !== 'true'
                     ) {
                         document.documentElement.dataset['settingsSavePending'] = 'true';
-                        window.addEventListener('release-settings-save', () => void super.postMessage(message, []), { once: true });
+                        window.addEventListener('release-settings-save', () => super.postMessage(message, []), { once: true });
                     } else {
                         super.postMessage(message, []);
                     }

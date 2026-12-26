@@ -31,12 +31,12 @@ export const CompletedGameTechniqueSummary = ({ encodedState }: Props) => {
     useEffect(() => {
         const fiber = appRuntime.runFork(
             Effect.yieldNow.pipe(
-                Effect.andThen(() => Effect.sync(() => void setSummary([encodedState, getCompletedGameTechniqueSummary(encodedState)]))),
+                Effect.andThen(() => Effect.sync(() => setSummary([encodedState, getCompletedGameTechniqueSummary(encodedState)]))),
                 Effect.tapCause(logErrorCause)
             )
         );
 
-        return () => void fiber.interruptUnsafe();
+        return () => fiber.interruptUnsafe();
     }, [encodedState]);
 
     const hintSummaryText = [

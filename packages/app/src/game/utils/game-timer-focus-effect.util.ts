@@ -18,15 +18,15 @@ export const gameTimerFocusEffect = (openPauseScreen: () => void) =>
             Effect.sync(() => {
                 const subscription = AppState.addEventListener('change', appState => void Queue.offerUnsafe(appStates, appState));
                 const initialAppState = AppState.currentState;
-                const isActiveAtFocus = !isDefined(initialAppState) || initialAppState === 'active';
+                const isActive = !isDefined(initialAppState) || initialAppState === 'active';
 
-                if (!isActiveAtFocus) {
+                if (!isActive) {
                     Queue.offerUnsafe(appStates, initialAppState);
                 }
 
-                return { isActiveAtFocus, subscription };
+                return { isActiveAtFocus: isActive, subscription };
             }),
-            ({ subscription }) => Effect.sync(() => void subscription.remove())
+            ({ subscription }) => Effect.sync(() => subscription.remove())
         );
 
         const { isChallengeRun, shouldRunTimer } = yield* Effect.uninterruptible(currentRunService.focus(isActiveAtFocus));

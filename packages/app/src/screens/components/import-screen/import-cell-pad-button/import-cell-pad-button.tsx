@@ -13,7 +13,7 @@ interface Props {
 }
 
 export const ImportCellPadButton = ({ value, isDisabled, onInput }: Props) => {
-    const handlePress = () => void onInput(value);
+    const handlePress = () => onInput(value);
 
     const edgeStyle = value % 5 === 1 ? styles.firstButton : value % 5 === 0 && styles.lastButton;
 

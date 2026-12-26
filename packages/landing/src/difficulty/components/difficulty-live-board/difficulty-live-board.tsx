@@ -97,8 +97,8 @@ export const DifficultyLiveBoard = (props: Props) => {
     const handleNewPuzzle = () => {
         dispatch({ type: LiveBoardActionTypeEnum.FORGE_STARTED });
         import('@suuudokuuu/puzzle-forge')
-            .then(({ forgeSerializablePuzzle }) => void startForgedPuzzle(forgeSerializablePuzzle(difficulty)))
-            .catch(() => void dispatch({ type: LiveBoardActionTypeEnum.FORGE_FAILED }));
+            .then(({ forgeSerializablePuzzle }) => startForgedPuzzle(forgeSerializablePuzzle(difficulty)))
+            .catch(() => dispatch({ type: LiveBoardActionTypeEnum.FORGE_FAILED }));
     };
 
     return (

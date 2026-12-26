@@ -11,9 +11,9 @@ export const GameTimerController = () => {
 
     useFocusEffect(
         useCallback(() => {
-            const timerFiber = appRuntime.runFork(gameTimerFocusEffect(() => void replace('/pause')).pipe(Effect.tapCause(logErrorCause)));
+            const timerFiber = appRuntime.runFork(gameTimerFocusEffect(() => replace('/pause')).pipe(Effect.tapCause(logErrorCause)));
 
-            return () => void timerFiber.interruptUnsafe();
+            return () => timerFiber.interruptUnsafe();
         }, [replace])
     );
 

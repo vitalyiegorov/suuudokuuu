@@ -22,7 +22,7 @@ export const ImportCellPad = ({ isDisabled, onInput }: Props) => {
     const { t } = useLingui();
     const { theme } = use(ThemeContext);
 
-    const handleClear = () => void onInput(defaultSudokuConfig.blankCellValue);
+    const handleClear = () => onInput(defaultSudokuConfig.blankCellValue);
 
     const padStyles = [styles.pad, isDisabled && styles.disabledPad];
     const getButtonStyles = ({ pressed }: PressableStateCallbackType) => [styles.button, styles.lastButton, pressed && styles.pressed];

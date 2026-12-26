@@ -35,7 +35,7 @@ export class PuzzleGenerationService extends Context.Service<PuzzleGenerationSer
                 const runtime = yield* workerRuntime;
                 const fiber = yield* Effect.acquireRelease(
                     Effect.forkDetach(semaphore.withPermits(1)(Effect.uninterruptible(Effect.tryPromise(() => job(runtime))))),
-                    detachedFiber => Effect.sync(() => void detachedFiber.interruptUnsafe())
+                    detachedFiber => Effect.sync(() => detachedFiber.interruptUnsafe())
                 );
 
                 return yield* Fiber.join(fiber);
