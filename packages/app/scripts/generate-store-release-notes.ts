@@ -30,6 +30,7 @@ const nonShippingPathspecs = [
     ':(exclude)tests',
     ':(exclude)packages/app/fastlane',
     ':(exclude)packages/app/scripts',
+    ':(exclude)packages/test-kit',
     ':(exclude)*.md'
 ];
 

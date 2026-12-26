@@ -392,7 +392,8 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()('@su
                 setup: Pick<
                     CurrentRunType,
                     'dailyDayNumber' | 'difficulty' | 'isChallengeRun' | 'isRatingCeiling' | 'maxMistakes' | 'rating' | 'sudokuString'
-                >
+                > &
+                    Partial<CurrentRunType>
             ) => currentRunRepository.save({ ...initialCurrentRun, ...setup }),
             load: Effect.fn('CurrentRunService.load')(function* (run: CurrentRunType) {
                 const nowMs = yield* Clock.currentTimeMillis;

@@ -4,7 +4,7 @@
 
 - `src/progress` is the root module: `ProgressLayer` merges the layer of every service. No other module in `src` may import it.
 - Each stored table has one module that owns its schema, repository and service: `settings`, `custom-theme`, `completed-game`, `difficulty-stats`, `player-stats`, `current-run` and `store-review`. Only a module's own service reads and writes its table. Other modules and the app call that service, and `src/index.ts` never exports a repository.
-- `src/backup` has no table. `BackupService` reads and merges through the services of the modules it exports.
+- `src/backup` has no table. `BackupService` reads and merges the exported tables through their services.
 - `src/scoring` is the pure score calculation, `src/database` the migrations and the column name transforms.
 - `src/@generic` holds only the reactivity keys and the difficulty schema.
 - A new migration is `src/database/migration/<number>-<name>.migration.ts`. The nine shipped ones keep the export names they were released with, so the lint rule for export names skips exactly those files.
