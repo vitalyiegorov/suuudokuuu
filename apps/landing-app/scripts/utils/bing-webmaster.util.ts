@@ -1,6 +1,9 @@
+import * as Effect from 'effect/Effect';
+import * as HttpClient from 'effect/http/HttpClient';
+
 import { isDefined, isNumber, isString } from '@rnw-community/shared';
 
-import { readJsonResponse, readRecord, readRequiredString } from './read-json.util';
+import { isOk, readJsonResponse, readRecord, readRequiredString } from './read-json.util';
 import { toIsoDay } from './report-date.util';
 import { TOP_ROW_LIMIT } from './search-console.util';
 
@@ -52,18 +55,18 @@ const toBingRow = (value: unknown): BingRowInterface => {
     };
 };
 
-const requestBingRows = async (apiKey: string, method: string): Promise<BingRowInterface[] | string> => {
-    const parameters = new URLSearchParams({ apikey: apiKey, siteUrl: BING_SITE_URL });
-    const response = await fetch(`${BING_API_ORIGIN}/${method}?${parameters.toString()}`);
+const requestBingRows = Effect.fnUntraced(function* (apiKey: string, method: string) {
+    const response = yield* HttpClient.get(`${BING_API_ORIGIN}/${method}`, { urlParams: { apikey: apiKey, siteUrl: BING_SITE_URL } });
 
-    if (!response.ok) {
+    if (!isOk(response)) {
         return `unavailable (HTTP ${response.status})`;
     }
 
-    const rows = readRecord(await readJsonResponse(response, `Bing ${method}`), `The Bing ${method} response`)['d'];
+    const json = yield* readJsonResponse(response, `Bing ${method}`);
+    const rows = readRecord(json, `The Bing ${method} response`)['d'];
 
     return Array.isArray(rows) ? rows.map(toBingRow) : 'unavailable (unexpected response)';
-};
+});
 
 const isWithinRange = ({ day }: BingRowInterface, { start, end }: DateRangeInterface): boolean => day >= start && day <= end;
 
@@ -90,19 +93,15 @@ const aggregateBingQueries = (rows: BingRowInterface[]): SearchRowInterface[] =>
     return queries.slice(0, TOP_ROW_LIMIT);
 };
 
-export const collectBing = async (
-    apiKey: string,
-    currentRange: DateRangeInterface,
-    previousRange: DateRangeInterface
-): Promise<BingReportInterface | string> => {
-    try {
-        const traffic = await requestBingRows(apiKey, 'GetRankAndTrafficStats');
+export const collectBing = Effect.fnUntraced(
+    function* (apiKey: string, currentRange: DateRangeInterface, previousRange: DateRangeInterface) {
+        const traffic = yield* requestBingRows(apiKey, 'GetRankAndTrafficStats');
 
         if (isString(traffic)) {
             return traffic;
         }
 
-        const queries = await requestBingRows(apiKey, 'GetQueryStats');
+        const queries = yield* requestBingRows(apiKey, 'GetQueryStats');
 
         if (isString(queries)) {
             return queries;
@@ -115,7 +114,6 @@ export const collectBing = async (
             previousRange,
             topQueries: aggregateBingQueries(queries.filter(row => isWithinRange(row, currentRange)))
         };
-    } catch {
-        return 'unavailable (request failed or unexpected response)';
-    }
-};
+    },
+    Effect.catchCause(() => Effect.succeed('unavailable (request failed or unexpected response)'))
+);

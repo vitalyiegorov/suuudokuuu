@@ -129,6 +129,7 @@
                     "schemaUnionOfLiterals": "error",
                     "globalConsoleInEffect": "error",
                     "globalDateInEffect": "error",
+                    "globalFetch": "error",
                     "globalFetchInEffect": "error",
                     "globalJsonInEffect": "error",
                     "globalRandomInEffect": "error",
@@ -147,19 +148,6 @@
                     "apiStabilityLeak": "off"
                 },
                 "overrides": [
-                    {
-                        "include": [
-                            "**/apps/game-app/**/*.ts",
-                            "**/apps/game-app/**/*.tsx",
-                            "**/packages/progress/**/*.ts",
-                            "**/packages/test-kit/**/*.ts"
-                        ],
-                        "options": {
-                            "diagnosticSeverity": {
-                                "globalFetch": "error"
-                            }
-                        }
-                    },
                     {
                         "include": [
                             "**/packages/progress/src/**/*.service.ts",

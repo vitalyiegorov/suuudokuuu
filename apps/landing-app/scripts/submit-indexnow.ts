@@ -1,3 +1,11 @@
+import * as Console from 'effect/Console';
+import * as Effect from 'effect/Effect';
+import * as FetchHttpClient from 'effect/http/FetchHttpClient';
+import * as HttpBody from 'effect/http/HttpBody';
+import * as HttpClient from 'effect/http/HttpClient';
+import * as HttpClientResponse from 'effect/http/HttpClientResponse';
+import * as Option from 'effect/Option';
+
 import { getErrorMessage, isEmptyArray, isNotEmptyArray, isNotEmptyString } from '@rnw-community/shared';
 
 import { buildDailyPuzzlePageMetadata } from '../src/app/(en)/daily-sudoku/[date]/metadata';
@@ -9,6 +17,8 @@ import { buildIndexablePages } from '../src/indexing/utils/build-indexable-pages
 import { buildIndexNowKeyFileName } from '../src/indexing/utils/build-indexnow-key-file-name.util';
 import { resolveIndexNowKey } from '../src/indexing/utils/resolve-indexnow-key.util';
 import { SITE_ORIGIN } from '../src/seo/constants/site.constant';
+
+import { runHttpScript } from './utils/run-http-script.util';
 
 const HTTP_OK = 200;
 const HTTP_ACCEPTED = 202;
@@ -52,42 +62,42 @@ const handleSubmitError = (error: unknown): void => {
     process.exitCode = 1;
 };
 
-const assertKeyFileServed = async (keyLocation: string, key: string): Promise<void> => {
-    const response = await fetch(keyLocation, { cache: 'no-store' });
-    const body = await response.text();
+const submitToIndexNow = Effect.fnUntraced(function* (key: string) {
+    const keyLocation = `${SITE_ORIGIN}/${buildIndexNowKeyFileName(key)}`;
 
-    if (response.status !== HTTP_OK) {
-        throw new Error(
-            `${keyLocation} answered ${response.status}, so IndexNow cannot verify the key. Check that the deployed export contains it.`
+    const keyResponse = yield* HttpClient.get(keyLocation).pipe(Effect.provideService(FetchHttpClient.RequestInit, { cache: 'no-store' }));
+    const body = yield* keyResponse.text;
+
+    if (keyResponse.status !== HTTP_OK) {
+        return yield* Effect.die(
+            new Error(
+                `${keyLocation} answered ${keyResponse.status}, so IndexNow cannot verify the key. Check that the deployed export contains it.`
+            )
         );
     }
 
     if (body.trim() !== key) {
-        throw new Error(
-            `${keyLocation} is served as ${response.headers.get('content-type') ?? 'unknown content'} but its ${body.length} characters are not the key.`
+        return yield* Effect.die(
+            new Error(
+                `${keyLocation} is served as ${keyResponse.headers['content-type'] ?? 'unknown content'} but its ${body.length} characters are not the key.`
+            )
         );
     }
-};
 
-const submitToIndexNow = async (key: string): Promise<void> => {
-    const keyLocation = `${SITE_ORIGIN}/${buildIndexNowKeyFileName(key)}`;
-
-    await assertKeyFileServed(keyLocation, key);
-
-    const response = await fetch(INDEXNOW_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json; charset=utf-8' },
-        body: JSON.stringify({ host, key, keyLocation, urlList })
+    const response = yield* HttpClient.post(INDEXNOW_ENDPOINT, {
+        body: HttpBody.jsonUnsafe({ host, key, keyLocation, urlList }, 'application/json; charset=utf-8')
     });
 
     if (!ACCEPTED_STATUS_CODES.has(response.status)) {
-        throw new Error(
-            `IndexNow responded ${response.status} ${response.statusText}. Recheck ${keyLocation}, the host and the URL ownership before retrying.`
+        return yield* Effect.die(
+            new Error(
+                `IndexNow responded ${response.status} ${Option.getOrThrow(HttpClientResponse.toWeb(response)).statusText}. Recheck ${keyLocation}, the host and the URL ownership before retrying.`
+            )
         );
     }
 
-    console.log(`Submitted ${urlList.length} sitemap-derived URLs for ${host} to IndexNow (${response.status}).`);
-};
+    return yield* Console.log(`Submitted ${urlList.length} sitemap-derived URLs for ${host} to IndexNow (${response.status}).`);
+});
 
 if (isDryRun) {
     console.log(urlList.join('\n'));
@@ -98,7 +108,7 @@ if (isDryRun) {
     const indexNowKey = resolveIndexNowKey();
 
     if (isNotEmptyString(indexNowKey)) {
-        await submitToIndexNow(indexNowKey).catch(handleSubmitError);
+        await runHttpScript(submitToIndexNow(indexNowKey), handleSubmitError);
     } else {
         console.log(
             `${INDEXNOW_KEY_ENVIRONMENT_VARIABLE} is not set, skipping IndexNow submission. This is expected for forks, contributors and preview builds; see apps/landing-app/docs/indexing.md.`
