@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createCanvas } from '@napi-rs/canvas';
 import jpeg from 'jpeg-js';
 
-import { renderFlatGrid } from '../../scripts/shared/render-synthetic-photo';
+import { createFlatGridRenderer } from '../../scripts/shared/render-synthetic-photo';
 import { SeededRandom } from '../../scripts/shared/seeded-random';
 import { GridRecognitionKindEnum, recognizeGrid } from '../../src/index';
 
@@ -55,7 +55,7 @@ const countMatchingCells = (actual: string, expected: string): number =>
     Array.from(expected).filter((cell, index) => actual[index] === cell).length;
 
 const renderPrintedGrid = (puzzle: string) => {
-    const canvas = renderFlatGrid(new SeededRandom(FLAT_GRID_SEED), puzzle, 'sans-serif');
+    const canvas = createFlatGridRenderer(new SeededRandom(FLAT_GRID_SEED))(puzzle, 'sans-serif');
     const context = canvas.getContext('2d');
     const middleRow = context.getImageData(0, canvas.height / 2, canvas.width, 1).data;
     const margin = middleRow.findIndex((value, index) => index % 4 === 0 && Math.abs(value - (middleRow[0] ?? 0)) > 40) / 4;
@@ -149,8 +149,7 @@ describe('recognizeGrid', () => {
     });
 
     it.each([0, 1, 2])('should flag nothing with %i filled cells', filledCount => {
-        const canvas = renderFlatGrid(
-            new SeededRandom(SPARSE_GRID_SEED),
+        const canvas = createFlatGridRenderer(new SeededRandom(SPARSE_GRID_SEED))(
             '12'.slice(0, filledCount).padEnd(CELL_COUNT, '.'),
             'sans-serif',
             '.h'

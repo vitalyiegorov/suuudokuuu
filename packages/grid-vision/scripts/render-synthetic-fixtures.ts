@@ -1,7 +1,7 @@
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 
 import { registerDigitFonts } from './shared/register-digit-fonts';
-import { photographCanvas, renderFlatGrid } from './shared/render-synthetic-photo';
+import { createFlatGridRenderer, photographCanvas } from './shared/render-synthetic-photo';
 import { SeededRandom } from './shared/seeded-random';
 import { FIXTURE_DIRECTORY, readFixtureManifest, writeFixture } from './shared/write-fixture';
 
@@ -21,12 +21,13 @@ const TEXT_INDENT = { minimum: -40, maximum: 10 };
 const TEXT_BASELINE = 15;
 
 const random = new SeededRandom(FIXTURE_SEED);
+const renderFlatGrid = createFlatGridRenderer(random);
 const fonts = registerDigitFonts();
 const fixtureNumber = (index: number): string => String(index + 1).padStart(2, '0');
 
 for (let photo = 0; photo < PRINTED_PHOTO_COUNT; photo += 1) {
     const puzzle = random.puzzle(random.between(CLUE_PROBABILITY));
-    const canvas = photographCanvas(random, renderFlatGrid(random, puzzle, random.pick(fonts.heldOutFamilies)));
+    const canvas = photographCanvas(random, renderFlatGrid(puzzle, random.pick(fonts.heldOutFamilies)));
 
     writeFixture(`printed-photo-${fixtureNumber(photo)}.jpg`, canvas.encodeSync('jpeg', random.integer(PRINTED_JPEG_QUALITY)), puzzle);
 }
@@ -86,7 +87,10 @@ for (let photo = 0; photo < 6; photo += 1) {
 
         return handwritten[index] === 'h' ? HANDWRITING_SOLUTION[index] : cell;
     }).join('');
-    const canvas = photographCanvas(new SeededRandom(seed), renderFlatGrid(new SeededRandom(seed), puzzle, 'sans-serif', handwritten));
+    const canvas = photographCanvas(
+        new SeededRandom(seed),
+        createFlatGridRenderer(new SeededRandom(seed))(puzzle, 'sans-serif', handwritten)
+    );
 
     writeFixture(
         `handwritten-photo-${fixtureNumber(photo)}.jpg`,

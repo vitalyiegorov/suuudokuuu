@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 
-import { WHOLE_IMAGE_REGION, readCanvasRegion } from '../../scripts/shared/read-canvas-region';
-import { renderPhoneScreenshot } from '../../scripts/shared/render-phone-screenshot';
+import { WHOLE_IMAGE_REGION, drawCanvasRegion, readCanvasImage } from '../../scripts/shared/read-canvas-region';
+import { createPhoneScreenshotRenderer } from '../../scripts/shared/render-phone-screenshot';
 import { SeededRandom } from '../../scripts/shared/seeded-random';
 import { GridRecognitionKindEnum, recognizeGrid } from '../../src/index';
 
@@ -25,17 +25,17 @@ const renderScene = (seed: number) => {
     const entryMask = Array.from(PRINTED, digit => (digit === '.' && random.chance(ENTRY_PROBABILITY) ? 'h' : '.')).join('');
     const digits = Array.from(PRINTED, (digit, cell) => (entryMask[cell] === 'h' ? SOLUTION[cell] : digit)).join('');
 
-    return { digits, entryMask, source: renderPhoneScreenshot(random, digits, entryMask, 'sans-serif') };
+    return { digits, entryMask, source: createPhoneScreenshotRenderer(random)(digits, entryMask, 'sans-serif') };
 };
 
 const readScene = (source: Canvas, isSmooth: boolean, quality: number) => {
-    const overview = readCanvasRegion(source, WHOLE_IMAGE_REGION, isSmooth, quality);
+    const overview = readCanvasImage(drawCanvasRegion(source, WHOLE_IMAGE_REGION, isSmooth), quality);
     const located = recognizeGrid(overview, Math.max(source.width, source.height) / Math.max(overview.width, overview.height));
     const closerRegion = located.kind === GridRecognitionKindEnum.LOCATED ? located.closerRegion : null;
 
     return {
         closerRegion,
-        closer: closerRegion === null ? located : recognizeGrid(readCanvasRegion(source, closerRegion, isSmooth, quality))
+        closer: closerRegion === null ? located : recognizeGrid(readCanvasImage(drawCanvasRegion(source, closerRegion, isSmooth), quality))
     };
 };
 

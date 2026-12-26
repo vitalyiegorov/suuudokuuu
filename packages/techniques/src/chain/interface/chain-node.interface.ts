@@ -1,7 +1,7 @@
 import type { CellInterface } from '@suuudokuuu/generator';
 
-export interface ChainSearchNodeInterface {
+export interface ChainNodeInterface {
     readonly cell: CellInterface;
-    readonly parentIndex: number;
+    readonly parent?: ChainNodeInterface;
     readonly pathLength: number;
 }

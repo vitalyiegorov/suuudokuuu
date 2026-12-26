@@ -1,26 +1,17 @@
 import { writeFileSync } from 'node:fs';
 
-import { createCanvas } from '@napi-rs/canvas';
-import jpeg from 'jpeg-js';
-
-import { GRID_VISION } from '../src/@generic/constant/grid-vision.constant';
-import { findGridBoard } from '../src/board/util/find-grid-board.util';
 import { GLYPH_SIZE } from '../src/glyph/constant/glyph-size.constant';
 import { measureLayerOutputSize } from '../src/glyph/util/measure-layer-output-size.util';
-import { readGridGlyphs } from '../src/glyph/util/read-grid-glyphs.util';
 import { runClassifierLayer } from '../src/glyph/util/run-classifier-layer.util';
 
-import { WHOLE_IMAGE_REGION, readCanvasRegion } from './shared/read-canvas-region';
+import { HELD_OUT, TRAINING, collectGlyphs } from './shared/collect-training-glyphs';
 import { registerDigitFonts } from './shared/register-digit-fonts';
-import { renderPhoneScreenshot } from './shared/render-phone-screenshot';
-import { photographCanvas, renderFlatGrid } from './shared/render-synthetic-photo';
 import { SeededRandom } from './shared/seeded-random';
 
 import type { ClassifierLayerInterface } from '../src/glyph/interface/classifier-layer.interface';
 import type { ClassifierParametersInterface } from '../src/glyph/interface/classifier-parameters.interface';
-import type { RgbaImageInterface } from '../src/image/interface/rgba-image.interface';
+import type { GlyphSetInterface } from './shared/collect-training-glyphs';
 
-const { GRID_SIZE } = GRID_VISION;
 const DIGIT_COUNT = 9;
 const LAYERS: readonly ClassifierLayerInterface[] = [
     { inSize: GLYPH_SIZE, inChannels: 1, outChannels: 8, kernel: 5, stride: 2, padding: 2 },
@@ -28,16 +19,9 @@ const LAYERS: readonly ClassifierLayerInterface[] = [
     { inSize: 7, inChannels: 16, outChannels: 48, kernel: 7, stride: 1, padding: 0 },
     { inSize: 1, inChannels: 48, outChannels: DIGIT_COUNT, kernel: 1, stride: 1, padding: 0 }
 ];
-const TRAINING = { seed: 606, photoCount: 1500, flatCount: 700, screenshotCount: 240 };
-const HELD_OUT = { seed: 1606, photoCount: 300, flatCount: 150, screenshotCount: 80 };
 const EPOCH_COUNT = 14;
 const INITIAL_LEARNING_RATE = 0.008;
 const INT8_LIMIT = 127;
-const MAXIMUM_MISPLACED_CELL_COUNT = 2;
-const PHOTO_CLUE_PROBABILITY = 0.45;
-const PHOTO_JPEG_QUALITY = { minimum: 40, maximum: 90 };
-const FLAT = { scale: { minimum: 0.7, maximum: 1.6 }, smoothChance: 0.8, jpegQuality: { minimum: 55, maximum: 100 } };
-const SCREENSHOT = { digitProbability: 0.75, entryProbability: 0.55, smoothChance: 0.6, jpegQuality: { minimum: 70, maximum: 100 } };
 const AUGMENTATION = {
     scale: { minimum: 0.88, maximum: 1.12 },
     shift: { minimum: -1.6, maximum: 1.6 },
@@ -47,11 +31,6 @@ const TEMPERATURES = Array.from({ length: 23 }, (_, step) => 0.5 + step / 4);
 const CONFIDENT = 0.9;
 const MINIMUM_PROBABILITY = 1e-9;
 const OUTPUT_FILE = new URL('../src/glyph/constant/digit-classifier-weights.constant.ts', import.meta.url);
-
-interface GlyphSetInterface {
-    readonly glyphs: Float32Array[];
-    readonly labels: number[];
-}
 
 interface LayerWeightsInterface extends ClassifierParametersInterface {
     readonly layer: ClassifierLayerInterface;
@@ -69,74 +48,6 @@ const locateKernel = (layer: ClassifierLayerInterface, outputIndex: number) => {
         originY: (Math.floor(outputIndex / outSize) % outSize) * layer.stride - layer.padding,
         originX: (outputIndex % outSize) * layer.stride - layer.padding
     };
-};
-
-const collectGlyphs = (set: typeof TRAINING, families: readonly string[]): GlyphSetInterface => {
-    const random = new SeededRandom(set.seed);
-    const glyphs: Float32Array[] = [];
-    const labels: number[] = [];
-    let droppedCount = 0;
-    const collect = (image: RgbaImageInterface, puzzle: string): void => {
-        const board = findGridBoard(image, 1)?.board ?? null;
-        const cells = board === null ? [] : readGridGlyphs(image, board);
-        const misplacedCellCount =
-            board === null ? GRID_SIZE * GRID_SIZE : cells.filter((glyph, cell) => (glyph === null) !== (puzzle[cell] === '.')).length;
-
-        droppedCount += misplacedCellCount > MAXIMUM_MISPLACED_CELL_COUNT ? 1 : 0;
-        cells.forEach((glyph, cell) => {
-            if (misplacedCellCount <= MAXIMUM_MISPLACED_CELL_COUNT && glyph !== null && puzzle[cell] !== '.') {
-                glyphs.push(glyph.glyph);
-                labels.push(Number(puzzle[cell]) - 1);
-            }
-        });
-    };
-
-    for (let photo = 0; photo < set.photoCount; photo += 1) {
-        const puzzle = random.puzzle(PHOTO_CLUE_PROBABILITY);
-        const encoded = photographCanvas(random, renderFlatGrid(random, puzzle, random.pick(families))).encodeSync(
-            'jpeg',
-            random.integer(PHOTO_JPEG_QUALITY)
-        );
-        const decoded = jpeg.decode(encoded, { useTArray: true });
-
-        collect({ width: decoded.width, height: decoded.height, data: new Uint8ClampedArray(decoded.data.buffer) }, puzzle);
-    }
-
-    for (let flat = 0; flat < set.flatCount; flat += 1) {
-        const puzzle = random.puzzle(PHOTO_CLUE_PROBABILITY);
-        const grid = renderFlatGrid(random, puzzle, random.pick(families));
-        const scale = random.between(FLAT.scale);
-        const canvas = createCanvas(Math.round(grid.width * scale), Math.round(grid.height * scale));
-        const context = canvas.getContext('2d');
-
-        context.imageSmoothingEnabled = random.chance(FLAT.smoothChance);
-        context.imageSmoothingQuality = 'high';
-        context.drawImage(grid, 0, 0, canvas.width, canvas.height);
-        collect(readCanvasRegion(canvas, WHOLE_IMAGE_REGION, true, random.integer(FLAT.jpegQuality)), puzzle);
-    }
-
-    for (let screenshot = 0; screenshot < set.screenshotCount; screenshot += 1) {
-        const digits = random.puzzle(SCREENSHOT.digitProbability);
-        const entryMask = Array.from(digits, (digit, cell) =>
-            digit !== '.' && (cell === digits.search(/\d/u) || random.chance(SCREENSHOT.entryProbability)) ? 'h' : '.'
-        ).join('');
-        const source = renderPhoneScreenshot(random, digits, entryMask, random.pick(families));
-        const isSmooth = random.chance(SCREENSHOT.smoothChance);
-        const quality = random.integer(SCREENSHOT.jpegQuality);
-        const overview = readCanvasRegion(source, WHOLE_IMAGE_REGION, isSmooth, quality);
-        const closerRegion =
-            findGridBoard(overview, Math.max(source.width, source.height) / Math.max(overview.width, overview.height))?.closerRegion ??
-            null;
-
-        collect(overview, digits);
-        if (closerRegion !== null) {
-            collect(readCanvasRegion(source, closerRegion, isSmooth, quality), digits);
-        }
-    }
-
-    console.log(`Collected ${glyphs.length} glyphs, ${droppedCount} reads missed or misaligned`);
-
-    return { glyphs, labels };
 };
 
 const createNetwork = (random: SeededRandom): LayerWeightsInterface[] =>
@@ -191,46 +102,47 @@ const visitKernel = (
     }
 };
 
-const trainLayer = (
-    { layer, weights, biases }: LayerWeightsInterface,
-    input: Float32Array,
-    outputGradient: Float32Array,
-    learningRate: number
-): Float32Array => {
-    const inputGradient = new Float32Array(input.length);
+const createSampleTrainer = (network: readonly LayerWeightsInterface[], learningRate: number) => {
+    const trainLayer = (
+        { layer, weights, biases }: LayerWeightsInterface,
+        input: Float32Array,
+        outputGradient: Float32Array
+    ): Float32Array => {
+        const inputGradient = new Float32Array(input.length);
 
-    outputGradient.forEach((gradient, outputIndex) => {
-        if (gradient !== 0) {
-            visitKernel(layer, outputIndex, (weightIndex, inputIndex) => {
-                inputGradient[inputIndex] = (inputGradient[inputIndex] ?? 0) + gradient * (weights[weightIndex] ?? 0);
-            });
-        }
-    });
-    outputGradient.forEach((gradient, outputIndex) => {
-        if (gradient !== 0) {
-            visitKernel(layer, outputIndex, (weightIndex, inputIndex) => {
-                weights[weightIndex] = (weights[weightIndex] ?? 0) - learningRate * gradient * (input[inputIndex] ?? 0);
-            });
-            const { channel } = locateKernel(layer, outputIndex);
+        outputGradient.forEach((gradient, outputIndex) => {
+            if (gradient !== 0) {
+                visitKernel(layer, outputIndex, (weightIndex, inputIndex) => {
+                    inputGradient[inputIndex] = (inputGradient[inputIndex] ?? 0) + gradient * (weights[weightIndex] ?? 0);
+                });
+            }
+        });
+        outputGradient.forEach((gradient, outputIndex) => {
+            if (gradient !== 0) {
+                visitKernel(layer, outputIndex, (weightIndex, inputIndex) => {
+                    weights[weightIndex] = (weights[weightIndex] ?? 0) - learningRate * gradient * (input[inputIndex] ?? 0);
+                });
+                const { channel } = locateKernel(layer, outputIndex);
 
-            biases[channel] = (biases[channel] ?? 0) - learningRate * gradient;
-        }
-    });
+                biases[channel] = (biases[channel] ?? 0) - learningRate * gradient;
+            }
+        });
 
-    return inputGradient;
-};
+        return inputGradient;
+    };
 
-const trainSample = (network: readonly LayerWeightsInterface[], glyph: Float32Array, label: number, learningRate: number): void => {
-    const { steps, logits } = runNetwork(network, glyph);
-    const probabilities = toProbabilities(logits, 1);
+    return (glyph: Float32Array, label: number): void => {
+        const { steps, logits } = runNetwork(network, glyph);
+        const probabilities = toProbabilities(logits, 1);
 
-    steps.reduceRight(
-        (outputGradient, { parameters, input }, index) =>
-            trainLayer(parameters, input, outputGradient, learningRate).map((gradient, pixel) =>
-                index > 0 && (input[pixel] ?? 0) <= 0 ? 0 : gradient
-            ),
-        probabilities.map((probability, digit) => probability - (digit === label ? 1 : 0))
-    );
+        steps.reduceRight(
+            (outputGradient, { parameters, input }, index) =>
+                trainLayer(parameters, input, outputGradient).map((gradient, pixel) =>
+                    index > 0 && (input[pixel] ?? 0) <= 0 ? 0 : gradient
+                ),
+            probabilities.map((probability, digit) => probability - (digit === label ? 1 : 0))
+        );
+    };
 };
 
 const augmentGlyph = (random: SeededRandom, glyph: Float32Array): Float32Array => {
@@ -324,7 +236,7 @@ const network = createNetwork(random);
 const order = trainingSet.glyphs.map((_, index) => index);
 
 for (let epoch = 0; epoch < EPOCH_COUNT; epoch += 1) {
-    const learningRate = INITIAL_LEARNING_RATE * (1 - epoch / EPOCH_COUNT);
+    const trainSample = createSampleTrainer(network, INITIAL_LEARNING_RATE * (1 - epoch / EPOCH_COUNT));
 
     for (let index = order.length - 1; index > 0; index -= 1) {
         const swapIndex = random.integer({ minimum: 0, maximum: index });
@@ -336,7 +248,7 @@ for (let epoch = 0; epoch < EPOCH_COUNT; epoch += 1) {
         const glyph = trainingSet.glyphs[sample];
 
         if (glyph) {
-            trainSample(network, augmentGlyph(random, glyph), trainingSet.labels[sample] ?? 0, learningRate);
+            trainSample(augmentGlyph(random, glyph), trainingSet.labels[sample] ?? 0);
         }
     }
 

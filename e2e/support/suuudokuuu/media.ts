@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -29,10 +29,10 @@ import {
     Suuudokuuu,
     tapId,
     WAIT_LAUNCH,
-    WAIT_SLOW,
-    type Ctx
+    WAIT_SLOW
 } from './core.ts';
 import { acceptSharedChallenge, openSharedChallenge, startNewGame } from './game.ts';
+import { recordPreview } from './preview.ts';
 
 interface Cell {
     readonly test: string;
@@ -41,42 +41,10 @@ interface Cell {
     readonly path: string;
 }
 
-interface Tap {
-    readonly endSeconds: number;
-    readonly xPoints: number;
-    readonly yPoints: number;
-}
-
 const SETTLE_MS = 6_000;
 
 const BACKGROUNDED_MS = 3_000;
 const WIN_CHALLENGE = 'suuudokuuu://shared/_KGP________9____qXF6FFdMjBWGhJIN-CMqSm5omCUw0KFUm6-t2HxLUAuYMCP-';
-
-const PREVIEW_HOLD_MS = 2_400;
-
-const PREVIEW_TAPS = [
-    'CellSelectors.Cell.8-8',
-    'AvailableValueItemSelectors.Button.2',
-    'CellSelectors.Cell.8-4',
-    'AvailableValueItemSelectors.Button.5',
-    'InputModeButtonSelectors.Root',
-    'CellSelectors.Cell.1-3',
-    'CandidateInputItemSelectors.Button.3',
-    'CandidateInputItemSelectors.Button.9',
-    'CandidateInputItemSelectors.Button.9',
-    'CandidateInputItemSelectors.Button.4',
-    'CellSelectors.Cell.3-6',
-    'CandidateInputItemSelectors.Button.1',
-    'CandidateInputItemSelectors.Button.2',
-    'InputModeButtonSelectors.Root',
-    'HintButtonSelectors.Root',
-    'HintPanelSelectors.NextButton',
-    'HintPanelSelectors.NextButton',
-    'HintPanelSelectors.NextButton',
-    'HintPanelSelectors.ApplyButton',
-    'CellSelectors.Cell.0-1',
-    'AvailableValueItemSelectors.Button.4'
-];
 
 const IOS_STATUS_BAR = [
     'status_bar',
@@ -192,7 +160,7 @@ const SCENES: Record<string, Scene> = {
                 await resume.tap();
             }
             await expectId(ctx, 'AvailableValueItemSelectors.Button.1');
-            await media.recordPreview(cell);
+            await recordPreview(ctx, cell.path);
         }
     }
 };
@@ -302,35 +270,6 @@ class Media extends Suuudokuuu {
             copyFileSync(shot.path, path);
         }
         console.log(`[capture] ${path} ${shot.width ?? '?'}x${shot.height ?? '?'}`);
-    }
-
-    async recordPreview(cell: Cell): Promise<void> {
-        const taps: Tap[] = [];
-        await this.ctx.app.startRecording({ name: 'app-preview' });
-        await sleep(PREVIEW_HOLD_MS);
-        for (const id of PREVIEW_TAPS) {
-            taps.push(await this.tapAndHold(this.ctx, id));
-        }
-        const [video] = await this.ctx.app.stopRecording();
-        if (!('path' in video)) {
-            throw new Error(`the preview recording is a link (${video.url}), not a file`);
-        }
-        mkdirSync(dirname(cell.path), { recursive: true });
-        copyFileSync(video.path, cell.path.replace(/\.png$/u, '.mp4'));
-        writeFileSync(cell.path.replace(/\.png$/u, '.taps.json'), JSON.stringify(taps));
-    }
-
-    private async tapAndHold(ctx: Ctx, id: string): Promise<Tap> {
-        const target = ctx.screen.getByTestId(id).first();
-        const box = await target.boundingBox();
-        if (box === null) {
-            throw new Error(`${id} has no box`);
-        }
-        await target.tap();
-        const endSeconds = Date.now() / 1_000;
-        await sleep(PREVIEW_HOLD_MS);
-
-        return { endSeconds, xPoints: box.x + box.width / 2, yPoints: box.y + box.height / 2 };
     }
 
     private async prepareDisplay(lease: string): Promise<void> {

@@ -1,5 +1,4 @@
 import { msg } from '@lingui/core/macro';
-import { useLingui } from '@lingui/react/macro';
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 import { CurrentRunService, StoreReviewService } from '@suuudokuuu/progress';
 import * as Effect from 'effect/Effect';
@@ -7,40 +6,24 @@ import * as FiberSet from 'effect/FiberSet';
 import Constants from 'expo-constants';
 import * as Haptics from 'expo-haptics';
 import { ImpactFeedbackStyle } from 'expo-haptics';
-import { useRouter } from 'expo-router';
 import * as StoreReview from 'expo-store-review';
-import { use, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
-import { isDefined, isNotEmptyString } from '@rnw-community/shared';
+import { isDefined } from '@rnw-community/shared';
 
-import { useVibration } from '../../../../@generic/hooks/use-vibration.hook';
 import { appRuntime } from '../../../../@generic/runtime/app.runtime';
 import { logErrorCause } from '../../../../@generic/utils/log-error-cause.util';
 import { ChallengeLossReason } from '../../../../challenge/enums/challenge-loss-reason.enum';
 import { classifyTimelineMove } from '../../../../challenge/utils/classify-timeline-move.util';
-import { WinConfettiContext } from '../../../../confetti/context/win-confetti.context';
-import { GameContext } from '../../../../game/context/game.context';
-import { useCurrentRun } from '../../../../game/query/use-current-run.query';
-import { useElapsedTime } from '../../../../game/query/use-elapsed-time.query';
 import { finishGameOnce } from '../../../../game/utils/finish-game-once.util';
 import { gameGetFieldStatePayload } from '../../../../game/utils/game-get-field-state-payload.util';
 
 import type { FieldRef } from '../../../../game/components/field/field';
+import type { GameEventStateInterface } from '../../../../game/interface/game-event-state.interface';
 import type { FieldEngine } from '@suuudokuuu/field-core';
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { RefObject } from 'react';
-
-interface GameEventStateInterface {
-    readonly challengeTime: number;
-    readonly elapsedTime: number;
-    readonly hasRival: boolean;
-    readonly haptics: ReturnType<typeof useVibration>;
-    readonly maxMistakes: number;
-    readonly router: ReturnType<typeof useRouter>;
-    readonly startWinConfetti: () => void;
-    readonly t: ReturnType<typeof useLingui>['t'];
-}
 
 const requestStoreReview = Effect.gen(function* () {
     if (Constants.expoConfig?.extra?.['isE2E'] === true || !(yield* Effect.promise(() => StoreReview.isAvailableAsync()))) {
@@ -62,12 +45,7 @@ const classifyMove = Effect.fn('useGameEngineEvents.classifyMove')(function* (su
     });
 });
 
-const subscribeMoves = (
-    engine: FieldEngine,
-    fieldRef: RefObject<FieldRef | null>,
-    eventStateRef: RefObject<GameEventStateInterface>,
-    pendingClassifications: FiberSet.FiberSet<unknown, never>
-) =>
+const subscribeMoves = (engine: FieldEngine, pendingClassifications: FiberSet.FiberSet<unknown, never>) =>
     engine.on('moveApplied', move => {
         appRuntime.runFork(
             Effect.flatMap(CurrentRunService, currentRunService =>
@@ -79,9 +57,6 @@ const subscribeMoves = (
                 })
             ).pipe(Effect.tapCause(logErrorCause))
         );
-        eventStateRef.current.haptics[0](Haptics.NotificationFeedbackType.Success);
-        fieldRef.current?.triggerCellSuccess(move.cell);
-        fieldRef.current?.triggerAnimation(move.scoredCells);
         if (isDefined(move.hintTechnique)) {
             return;
         }
@@ -164,11 +139,17 @@ const subscribeEngine = Effect.fn('useGameEngineEvents.subscribeEngine')(functio
     eventStateRef: RefObject<GameEventStateInterface>
 ) {
     const pendingClassifications = yield* FiberSet.make<unknown, never>();
-    const unsubscribeMoves = subscribeMoves(engine, fieldRef, eventStateRef, pendingClassifications);
+    const unsubscribeMoves = subscribeMoves(engine, pendingClassifications);
+    const unsubscribeFeedback = engine.on('moveApplied', move => {
+        eventStateRef.current.haptics[0](Haptics.NotificationFeedbackType.Success);
+        fieldRef.current?.triggerCellSuccess(move.cell);
+        fieldRef.current?.triggerAnimation(move.scoredCells);
+    });
     const unsubscribeResults = subscribeResults(engine, eventStateRef, pendingClassifications);
     yield* Effect.addFinalizer(() =>
         Effect.sync(() => {
             unsubscribeMoves();
+            unsubscribeFeedback();
             unsubscribeResults();
         }).pipe(Effect.andThen(FiberSet.awaitEmpty(pendingClassifications)))
     );
@@ -176,28 +157,15 @@ const subscribeEngine = Effect.fn('useGameEngineEvents.subscribeEngine')(functio
     return yield* Effect.never;
 }, Effect.scoped);
 
-export const useGameEngineEvents = (fieldRef: RefObject<FieldRef | null>): void => {
-    const router = useRouter();
-    const { t } = useLingui();
-    const { engine } = use(GameContext);
-    const startWinConfetti = use(WinConfettiContext);
-    const haptics = useVibration();
-    const { challengeState, challengeTime, maxMistakes } = useCurrentRun();
-    const elapsedTime = useElapsedTime();
-    const hasRival = isNotEmptyString(challengeState);
-    const eventStateRef = useRef<GameEventStateInterface>({
-        challengeTime,
-        elapsedTime,
-        hasRival,
-        haptics,
-        maxMistakes,
-        router,
-        startWinConfetti,
-        t
-    });
+export const useGameEngineEvents = (
+    engine: FieldEngine,
+    fieldRef: RefObject<FieldRef | null>,
+    eventState: GameEventStateInterface
+): void => {
+    const eventStateRef = useRef(eventState);
     useEffect(() => {
-        eventStateRef.current = { challengeTime, elapsedTime, hasRival, haptics, maxMistakes, router, startWinConfetti, t };
-    }, [challengeTime, elapsedTime, hasRival, haptics, maxMistakes, router, startWinConfetti, t]);
+        eventStateRef.current = eventState;
+    }, [eventState]);
     useEffect(() => {
         const subscriptionFiber = appRuntime.runFork(subscribeEngine(engine, fieldRef, eventStateRef));
 

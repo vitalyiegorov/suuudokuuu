@@ -340,7 +340,7 @@ msgstr "Um sudoku bem formado sempre tem exatamente uma solução e nunca exige 
 msgid "A well-formed Sudoku never does. If a puzzle has more than one valid completion it is considered broken, because logic alone can no longer point to a single answer."
 msgstr "Um sudoku bem formado nunca tem. Se um sudoku tem mais de uma solução válida, ele é considerado defeituoso, pois a lógica sozinha não consegue mais apontar uma única resposta."
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "About"
 msgstr "Sobre"
 
@@ -460,7 +460,7 @@ msgstr "Já resolveu alguns sudokus Pesadelo? O <0>Sudoku Inferno</0> é o últi
 msgid "Clue count is not the difficulty. It is only the input: fewer starting digits mean fewer immediate placements, which forces the solver — human or machine — to reach for a wider set of named techniques before the grid moves again. Suuudokuuu strips digits from a solved grid down to a per-tier target, verifies the result still has exactly one solution, and then does the part that actually defines the tier: it solves the candidate twice, once with the technique ladder of the tier below and once with its own, and keeps the board only if the first solve fails and the second succeeds. Boards that miss are discarded and a fresh one is generated. That is why each tier above is stated as a guarantee rather than a hope. The <0>full technique index</0> lists every pattern that ladder contains, in the order a solver tries them. Within a band two boards can still differ a lot — <1>clues versus difficulty</1> measures exactly how much."
 msgstr "A quantidade de pistas não é a dificuldade. Ela é só o ponto de partida: menos dígitos iniciais significam menos colocações imediatas, o que obriga o solucionador, humano ou máquina, a recorrer a um conjunto mais amplo de técnicas nomeadas antes que a grade volte a avançar. O Suuudokuuu retira dígitos de uma grade resolvida até uma meta por nível, verifica que o resultado ainda tem exatamente uma solução e então faz a parte que realmente define o nível: resolve o sudoku duas vezes, uma com a escada de técnicas do nível abaixo e outra com a do próprio nível, e só mantém o sudoku se a primeira resolução falhar e a segunda der certo. Os que não passam são descartados e um novo é gerado. É por isso que cada nível acima é apresentado como uma garantia, e não como uma esperança. O <0>índice completo de técnicas</0> lista todos os padrões dessa escada, na ordem em que um solucionador os tenta. Dentro de uma faixa, dois sudokus ainda podem diferir muito; <1>pistas versus dificuldade</1> mede exatamente o quanto."
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Clues versus difficulty"
 msgstr "Pistas versus dificuldade"
 
@@ -472,7 +472,7 @@ msgstr "Já identifica interseções e subconjuntos com facilidade? Suba para o 
 msgid "Cross off candidates cell by cell"
 msgstr "Elimine candidatos célula por célula"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Daily sudoku"
 msgstr "Sudoku diário"
 
@@ -488,11 +488,11 @@ msgstr "Dificuldade"
 msgid "Difficulty guides"
 msgstr "Guias de dificuldade"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Difficulty levels"
 msgstr "Níveis de dificuldade"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Difficulty rating"
 msgstr "Classificação de dificuldade"
 
@@ -708,7 +708,7 @@ msgstr "Terminou um sudoku Inferno e quer mais? O <0>Sudoku Infinito</0> traz os
 msgid "Fish patterns: X-Wing, swordfish, jellyfish and their finned and sashimi variants. Wing patterns: XY-Wing, XYZ-Wing and W-Wing."
 msgstr "Padrões de fish: X-Wing, swordfish, jellyfish e suas variantes finned e sashimi. Padrões de wing: XY-Wing, XYZ-Wing e W-Wing."
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Footer"
 msgstr "Rodapé"
 
@@ -963,7 +963,7 @@ msgstr "Como os sudokus são verificados"
 msgid "How the X-Wing works"
 msgstr "Como funciona o X-Wing"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "How to play"
@@ -1093,7 +1093,7 @@ msgstr "É o nível mais fácil que o Suuudokuuu oferece, e o gerador garante is
 msgid "Language"
 msgstr "Idioma"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Large print sudoku"
 msgstr "Sudoku em letras grandes"
 
@@ -1113,11 +1113,11 @@ msgstr "Texto grande"
 msgid "Largest text size"
 msgstr "Texto maior"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn"
 msgstr "Aprender"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn sudoku"
 msgstr "Aprenda sudoku"
 
@@ -1390,13 +1390,13 @@ msgstr "Anote a lápis todos os candidatos restantes das células em branco que 
 msgid "Place the {digit}"
 msgstr "Colocar o {digit}"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/story/components/home-story/home-story.tsx
 msgid "Play"
 msgstr "Jogar"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Play {SITE_NAME}"
 msgstr "Jogar {SITE_NAME}"
 
@@ -1449,7 +1449,7 @@ msgstr "Prefere uma tela? Jogue Suuudokuuu agora"
 msgid "Primary"
 msgstr "Principal"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Print"
 msgstr "Imprimir"
 
@@ -1489,7 +1489,7 @@ msgstr "Perguntas frequentes sobre o Sudoku Iniciante para imprimir"
 msgid "Printable Nightmare Sudoku FAQ"
 msgstr "Perguntas frequentes sobre o Sudoku Pesadelo para imprimir"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 #: src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx
 #: src/printable/components/printable-hell-sudoku-page/printable-hell-sudoku-page.tsx
@@ -1509,11 +1509,11 @@ msgstr "Cadernos de sudoku para imprimir por dificuldade"
 msgid "Printable sudoku FAQ"
 msgstr "Perguntas frequentes sobre sudoku para imprimir"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Privacy policy"
 msgstr "Política de privacidade"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Project"
 msgstr "Projeto"
 
@@ -1641,7 +1641,7 @@ msgstr "Resolvendo suas primeiras células"
 msgid "Some of these grids start with as few as {HELL_CORPUS_MINIMUM_GIVEN_COUNT} givens and look almost empty at first glance — the {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with generous cell size specifically so there is room to track candidates by hand across a long chain. The final pages hold the completed grids, which is close to essential at this tier: verifying a chain of eliminations by eye is slow, and a printed key lets you confirm the end state without re-deriving the whole path."
 msgstr "Algumas dessas grades começam com apenas {HELL_CORPUS_MINIMUM_GIVEN_COUNT} pistas e parecem quase vazias à primeira vista; os {PRINTABLE_BOOKLET_SIZE} sudokus são impressos {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} por página, com células generosas justamente para haver espaço de acompanhar candidatos à mão ao longo de uma cadeia longa. As páginas finais trazem as grades completas, o que é quase essencial neste nível: verificar uma cadeia de eliminações a olho é lento, e um gabarito impresso permite confirmar o resultado final sem refazer todo o caminho."
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Source on GitHub"
 msgstr "Código-fonte no GitHub"
 
@@ -1680,11 +1680,11 @@ msgstr "Níveis de dificuldade do Sudoku"
 msgid "Sudoku difficulty levels FAQ"
 msgstr "Perguntas frequentes sobre os níveis de dificuldade do Sudoku"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku for seniors"
 msgstr "Sudoku para idosos"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku glossary"
 msgstr "Glossário do sudoku"
 
@@ -1692,15 +1692,15 @@ msgstr "Glossário do sudoku"
 msgid "Sudoku is a logic puzzle played on a 9×9 grid, divided into nine 3×3 boxes. The goal is to fill every empty cell with a digit from 1 to 9 so that no digit repeats in any row, column or box. A well-formed Sudoku always starts with some cells already filled in — the givens, or clues — and always has exactly one valid solution reachable by logic alone, with no guessing."
 msgstr "O sudoku é um quebra-cabeça de lógica jogado em uma grade 9×9, dividida em nove blocos 3×3. O objetivo é preencher cada célula vazia com um dígito de 1 a 9, de modo que nenhum dígito se repita em nenhuma linha, coluna ou bloco. Um sudoku bem formado sempre começa com algumas células já preenchidas (as pistas, ou números dados) e sempre tem exatamente uma solução válida alcançável apenas por lógica, sem palpites."
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku solver"
 msgstr "Solucionador de sudoku"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku techniques"
 msgstr "Técnicas de sudoku"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku tips"
 msgstr "Dicas de sudoku"
 
@@ -1724,7 +1724,7 @@ msgstr "O nível mais difícil do Suuudokuuu: {infinityCorpusSize} dos sudokus m
 msgid "Techniques"
 msgstr "Técnicas"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Terms of use"
 msgstr "Termos de uso"
 
@@ -1971,7 +1971,7 @@ msgstr "Em qual dificuldade de sudoku devo começar?"
 msgid "Who rated these puzzles?"
 msgstr "Quem classificou esses sudokus?"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Why {SITE_NAME}"
 msgstr "Por que o {SITE_NAME}"
 

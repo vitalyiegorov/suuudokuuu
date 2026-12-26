@@ -29,7 +29,7 @@ The consuming app owns everything the engine deliberately does not know about:
 
 ## Structure
 
-- `src/field-engine` is the root module: no other module in `src` may import it, only `src/index.ts` does. `FieldEngine` is the public API, built on `FieldStore` (subscribe, snapshot cache, events), `FieldGrid` (the board, selection and erasing), `FieldHistory` (undo and redo) and `FieldHintPages` (hint pages and the highest revealed level). Its `hook/use-field-snapshot.hook.ts` is the `./react` entry point.
+- `src/field-engine` is the root module: no other module in `src` may import it, only `src/index.ts` does. `FieldEngine` is the public API, built on `FieldStore` (subscribe, snapshot cache, events), `FieldGrid` (the board, selection and erasing), `FieldCandidates` (candidates, eliminations and the input mode), `FieldHistory` (undo and redo) and `FieldHintPages` (hint pages and the highest revealed level). Its `hook/use-field-snapshot.hook.ts` is the `./react` entry point.
 - `src/step-script` is stateless: the step shapes, the functions that find a hint or map a technique result to a script, and `buildStepScriptState`.
 - `src/@generic` holds only `FieldCandidatesType`, which both modules use.
 

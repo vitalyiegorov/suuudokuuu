@@ -21,29 +21,35 @@ process.env.E2E_SESSION ??= `e2e-${randomBytes(4).toString('hex')}`;
 
 type Lease = Pick<SimlockOptions, 'animations' | 'deviceMode' | 'imageTag' | 'iosScreenshotBackend' | 'osVersion'>;
 
-export const target = (platform: keyof typeof BUNDLE_IDS, device: string, lease: Lease = {}, videoTouches = true) => ({
-    name: platform,
-    engine: mobile({
-        platform,
-        session: process.env.E2E_SESSION,
-        settle: Number(process.env.E2E_SETTLE ?? 400),
-        transition: Number(process.env.E2E_TRANSITION ?? 800),
-        videoTouches,
-        device: simlockDevices({
-            url: env('SIMLOCK_URL'),
-            token: env('SIMLOCK_TOKEN'),
+const createTarget =
+    (videoTouches: boolean) =>
+    (platform: keyof typeof BUNDLE_IDS, device: string, lease: Lease = {}) => ({
+        name: platform,
+        engine: mobile({
             platform,
-            device: process.env.SIMLOCK_DEVICE ?? device,
-            tenant: 'suuudokuuu',
-            extraApps: platform === 'ios' ? [E2E_DROP_APP] : [],
-            ...lease
-        })
-    }),
-    app: {
-        bundleId: process.env.E2E_APP_ID ?? BUNDLE_IDS[platform],
-        appPath: env('E2E_APP_PATH')
-    }
-});
+            session: process.env.E2E_SESSION,
+            settle: Number(process.env.E2E_SETTLE ?? 400),
+            transition: Number(process.env.E2E_TRANSITION ?? 800),
+            videoTouches,
+            device: simlockDevices({
+                url: env('SIMLOCK_URL'),
+                token: env('SIMLOCK_TOKEN'),
+                platform,
+                device: process.env.SIMLOCK_DEVICE ?? device,
+                tenant: 'suuudokuuu',
+                extraApps: platform === 'ios' ? [E2E_DROP_APP] : [],
+                ...lease
+            })
+        }),
+        app: {
+            bundleId: process.env.E2E_APP_ID ?? BUNDLE_IDS[platform],
+            appPath: env('E2E_APP_PATH')
+        }
+    });
+
+export const target = createTarget(true);
+
+export const mediaTarget = createTarget(false);
 
 export const runOptions = {
     projectId: 'suuudokuuu',

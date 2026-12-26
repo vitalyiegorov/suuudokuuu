@@ -174,7 +174,7 @@ const printBehaviorChecksums = solvableBoards => {
 
 const formatMilliseconds = milliseconds => milliseconds.toFixed(2);
 
-const printTableRow = (name, medianTotalMilliseconds, meanUnitMilliseconds, maxUnitMilliseconds, unitCount) => {
+const printTableRow = ({ name, medianTotalMilliseconds, meanUnitMilliseconds, maxUnitMilliseconds, unitCount }) => {
     const nameCell = name.padEnd(NAME_COLUMN_WIDTH);
     const medianTotalCell = formatMilliseconds(medianTotalMilliseconds).padStart(NUMBER_COLUMN_WIDTH);
     const meanUnitCell = formatMilliseconds(meanUnitMilliseconds).padStart(NUMBER_COLUMN_WIDTH);
@@ -213,15 +213,7 @@ const main = () => {
             NUMBER_COLUMN_WIDTH
         )}${'Max/Unit (ms)'.padStart(NUMBER_COLUMN_WIDTH)}${'Units'.padStart(COUNT_COLUMN_WIDTH)}`
     );
-    workloadResults.forEach(result =>
-        printTableRow(
-            result.name,
-            result.medianTotalMilliseconds,
-            result.meanUnitMilliseconds,
-            result.maxUnitMilliseconds,
-            result.unitCount
-        )
-    );
+    workloadResults.forEach(printTableRow);
 
     printBehaviorChecksums(solvableBoards);
 

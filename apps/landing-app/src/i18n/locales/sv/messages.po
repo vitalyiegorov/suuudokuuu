@@ -340,7 +340,7 @@ msgstr "Ett välformat sudoku har alltid exakt en lösning och kräver aldrig at
 msgid "A well-formed Sudoku never does. If a puzzle has more than one valid completion it is considered broken, because logic alone can no longer point to a single answer."
 msgstr "Ett välformat sudoku har aldrig det. Om ett sudoku har mer än en giltig lösning anses det trasigt, eftersom logiken då inte längre kan peka ut ett enda svar."
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "About"
 msgstr "Om"
 
@@ -460,7 +460,7 @@ msgstr "Har du klarat några sudokun på Mardröm? <0>Sudoku på nivån Helvete<
 msgid "Clue count is not the difficulty. It is only the input: fewer starting digits mean fewer immediate placements, which forces the solver — human or machine — to reach for a wider set of named techniques before the grid moves again. Suuudokuuu strips digits from a solved grid down to a per-tier target, verifies the result still has exactly one solution, and then does the part that actually defines the tier: it solves the candidate twice, once with the technique ladder of the tier below and once with its own, and keeps the board only if the first solve fails and the second succeeds. Boards that miss are discarded and a fresh one is generated. That is why each tier above is stated as a guarantee rather than a hope. The <0>full technique index</0> lists every pattern that ladder contains, in the order a solver tries them. Within a band two boards can still differ a lot — <1>clues versus difficulty</1> measures exactly how much."
 msgstr "Antalet givna siffror är inte svårighetsgraden. Det är bara indata: färre siffror från start betyder färre omedelbara placeringar, vilket tvingar lösaren – människa eller maskin – att ta till fler namngivna tekniker innan rutnätet rör sig igen. Suuudokuuu plockar bort siffror ur ett löst rutnät ner till ett mål per nivå, kontrollerar att resultatet fortfarande har exakt en lösning och gör sedan det som faktiskt definierar nivån: det löser sudokut två gånger, en gång med tekniksteget från nivån under och en gång med sitt eget, och behåller bara sudokut om den första lösningen misslyckas och den andra lyckas. Sudokun som missar kasseras och ett nytt genereras. Därför anges varje nivå ovan som en garanti och inte som en förhoppning. Det <0>fullständiga teknikindexet</0> listar varje mönster som stegen innehåller, i den ordning en lösare prövar dem. Inom ett band kan två sudokun ändå skilja sig mycket åt – <1>givna siffror kontra svårighetsgrad</1> mäter exakt hur mycket."
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Clues versus difficulty"
 msgstr "Givna siffror kontra svårighetsgrad"
 
@@ -472,7 +472,7 @@ msgstr "Känns det bekvämt att hitta skärningar och delmängder? Gå upp till 
 msgid "Cross off candidates cell by cell"
 msgstr "Stryk kandidater ruta för ruta"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Daily sudoku"
 msgstr "Dagens sudoku"
 
@@ -488,11 +488,11 @@ msgstr "Svårighetsgrad"
 msgid "Difficulty guides"
 msgstr "Guider om svårighetsgrad"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Difficulty levels"
 msgstr "Svårighetsnivåer"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Difficulty rating"
 msgstr "Svårighetsbedömning"
 
@@ -708,7 +708,7 @@ msgstr "Klarat ett sudoku på Helvete och vill ha mer? <0>Sudoku på Oändlighet
 msgid "Fish patterns: X-Wing, swordfish, jellyfish and their finned and sashimi variants. Wing patterns: XY-Wing, XYZ-Wing and W-Wing."
 msgstr "Fiskmönster: X-Wing, swordfish, jellyfish och deras finned- och sashimi-varianter. Wing-mönster: XY-Wing, XYZ-Wing och W-Wing."
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Footer"
 msgstr "Sidfot"
 
@@ -963,7 +963,7 @@ msgstr "Så verifieras sudokuna"
 msgid "How the X-Wing works"
 msgstr "Så fungerar X-Wing"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "How to play"
@@ -1093,7 +1093,7 @@ msgstr "Det är den lättaste nivån Suuudokuuu erbjuder, och generatorn garante
 msgid "Language"
 msgstr "Språk"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Large print sudoku"
 msgstr "Sudoku med stor stil"
 
@@ -1113,11 +1113,11 @@ msgstr "Stor textstorlek"
 msgid "Largest text size"
 msgstr "Största textstorlek"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn"
 msgstr "Lär dig"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn sudoku"
 msgstr "Lär dig sudoku"
 
@@ -1390,13 +1390,13 @@ msgstr "Skriv in varje återstående kandidat i de tomma rutor som är kvar och 
 msgid "Place the {digit}"
 msgstr "Sätt {digit}:an"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/story/components/home-story/home-story.tsx
 msgid "Play"
 msgstr "Spela"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Play {SITE_NAME}"
 msgstr "Spela {SITE_NAME}"
 
@@ -1449,7 +1449,7 @@ msgstr "Föredrar du en skärm? Spela Suuudokuuu nu"
 msgid "Primary"
 msgstr "Primär"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Print"
 msgstr "Skriv ut"
 
@@ -1489,7 +1489,7 @@ msgstr "Vanliga frågor om sudoku för nybörjare att skriva ut"
 msgid "Printable Nightmare Sudoku FAQ"
 msgstr "Vanliga frågor om sudoku på nivån Mardröm att skriva ut"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 #: src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx
 #: src/printable/components/printable-hell-sudoku-page/printable-hell-sudoku-page.tsx
@@ -1509,11 +1509,11 @@ msgstr "Sudokuhäften att skriva ut efter svårighetsgrad"
 msgid "Printable sudoku FAQ"
 msgstr "Vanliga frågor om sudoku att skriva ut"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Privacy policy"
 msgstr "Integritetspolicy"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Project"
 msgstr "Projekt"
 
@@ -1641,7 +1641,7 @@ msgstr "Lös dina första rutor"
 msgid "Some of these grids start with as few as {HELL_CORPUS_MINIMUM_GIVEN_COUNT} givens and look almost empty at first glance — the {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with generous cell size specifically so there is room to track candidates by hand across a long chain. The final pages hold the completed grids, which is close to essential at this tier: verifying a chain of eliminations by eye is slow, and a printed key lets you confirm the end state without re-deriving the whole path."
 msgstr "Några av de här rutnäten börjar med så få som {HELL_CORPUS_MINIMUM_GIVEN_COUNT} givna siffror och ser nästan tomma ut vid första anblicken – de {PRINTABLE_BOOKLET_SIZE} sudokuna skrivs ut med {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per sida med generös rutstorlek just för att det ska finnas plats att hålla reda på kandidater för hand längs en lång kedja. De sista sidorna innehåller de färdiga rutnäten, vilket är nästan nödvändigt på den här nivån: att verifiera en kedja av elimineringar med blotta ögat går långsamt, och en utskriven facit låter dig bekräfta slutläget utan att härleda hela vägen på nytt."
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Source on GitHub"
 msgstr "Källkod på GitHub"
 
@@ -1680,11 +1680,11 @@ msgstr "Svårighetsnivåer för sudoku"
 msgid "Sudoku difficulty levels FAQ"
 msgstr "Vanliga frågor om svårighetsnivåer för sudoku"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku for seniors"
 msgstr "Sudoku för seniorer"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku glossary"
 msgstr "Sudokuordlista"
 
@@ -1692,15 +1692,15 @@ msgstr "Sudokuordlista"
 msgid "Sudoku is a logic puzzle played on a 9×9 grid, divided into nine 3×3 boxes. The goal is to fill every empty cell with a digit from 1 to 9 so that no digit repeats in any row, column or box. A well-formed Sudoku always starts with some cells already filled in — the givens, or clues — and always has exactly one valid solution reachable by logic alone, with no guessing."
 msgstr "Sudoku är ett logiskt pussel som spelas på ett 9×9-rutnät, indelat i nio 3×3-block. Målet är att fylla varje tom ruta med en siffra från 1 till 9 så att ingen siffra upprepas i någon rad, kolumn eller något block. Ett välformat sudoku börjar alltid med några rutor redan ifyllda – de givna siffrorna – och har alltid exakt en giltig lösning som går att nå enbart med logik, utan gissning."
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku solver"
 msgstr "Sudokulösare"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku techniques"
 msgstr "Sudokutekniker"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku tips"
 msgstr "Sudokutips"
 
@@ -1724,7 +1724,7 @@ msgstr "Suuudokuuus svåraste nivå: {infinityCorpusSize} av de svåraste sudoku
 msgid "Techniques"
 msgstr "Tekniker"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Terms of use"
 msgstr "Användarvillkor"
 
@@ -1971,7 +1971,7 @@ msgstr "Vilken svårighetsgrad i sudoku ska jag börja med?"
 msgid "Who rated these puzzles?"
 msgstr "Vem har bedömt de här sudokuna?"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Why {SITE_NAME}"
 msgstr "Därför {SITE_NAME}"
 

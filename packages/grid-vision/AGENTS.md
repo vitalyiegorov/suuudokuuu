@@ -49,7 +49,7 @@ bun run capture:fixtures
 
 1. `bun run train` registers every font under `/usr/share/fonts` whose file name matches the allowlist in `scripts/shared/register-digit-fonts.ts`, plus Inter from `@expo-google-fonts/inter`, skipping hairline and black weights. Every fifth font is held out.
 2. Three kinds of seeded images are read, all with training fonts: 1,500 photos from `scripts/shared/render-synthetic-photo.ts` (lined and app-style boxed grids with per-digit scale, offset, rotation within 8 degrees and stroke weight, then perspective, lighting, noise, blur, background clutter and JPEG artifacts), 700 of the same grids left flat and rescaled between 0.7 and 1.6 like a screenshot, and 240 phone screenshots from `scripts/shared/render-phone-screenshot.ts` (a photographed light board with colored player entries, highlighted cells and pencil marks inside a dark page), each read once as the overview and once through its closer region.
-3. Every image goes through `readGridGlyphs`. Reads whose empty cells do not line up with the puzzle are dropped as misaligned.
+3. `scripts/shared/collect-training-glyphs.ts` renders these sets and sends every image through `readGridGlyphs`. Reads whose empty cells do not line up with the puzzle are dropped as misaligned.
 4. Every glyph is shifted by up to 1.6 px, rescaled by up to 12% and given a gamma between 0.7 and 1.4 each time it is shown.
 5. The network in `LAYERS` (two strided convolutions and two dense layers) trains with plain SGD for 14 epochs. The script prints held-out accuracy per epoch, quantizes to int8, fits the softmax temperature that minimises held-out loss, and rewrites the weights module with the layer list, the temperature and the weights.
 

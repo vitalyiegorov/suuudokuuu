@@ -1,35 +1,20 @@
 import { describe, expect, it } from 'bun:test';
 
-import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum';
 import { TimelineEventKindEnum } from '../../src/@generic/enum/timeline-event-kind.enum';
 import { GameStateBinaryCodecV3 } from '../../src/binary-codec/class/game-state-binary-codec-v3.class';
-import { givens } from '../@generic/constant/givens.constant';
+import { buildChallengeState } from '../@generic/util/build-challenge-state.util';
 
 import type { EncodableGameStateInterface } from '../../src/@generic/interface/encodable-game-state.interface';
 
-const emptyCellIndexes = [2, 3, 5];
+const timelineEvents = [2, 3, 5].map((cellIndex, index) => ({
+    kind: TimelineEventKindEnum.Cell,
+    cellIndex,
+    value: index + 1,
+    ts: 4
+}));
 
-const buildChallenge = (overrides: Partial<EncodableGameStateInterface>): EncodableGameStateInterface => ({
-    field: givens,
-    timelineEvents: emptyCellIndexes.map((cellIndex, index) => ({
-        kind: TimelineEventKindEnum.Cell,
-        cellIndex,
-        value: index + 1,
-        ts: 4
-    })),
-    kind: SharedPayloadKindEnum.Challenge,
-    maxMistakes: 3,
-    isChallengeRun: true,
-    score: 0,
-    candidates: {},
-    anchorSeconds: 0,
-    pencilCount: 2,
-    screenshotCount: 1,
-    rating: 96,
-    isRatingCeiling: false,
-    difficulty: 6,
-    ...overrides
-});
+const buildChallenge = (overrides: Partial<EncodableGameStateInterface>): EncodableGameStateInterface =>
+    buildChallengeState({ timelineEvents, pencilCount: 2, screenshotCount: 1, rating: 96, difficulty: 6, ...overrides });
 
 describe('GameStateBinaryCodecV3 hint trailer', () => {
     const codec = new GameStateBinaryCodecV3();

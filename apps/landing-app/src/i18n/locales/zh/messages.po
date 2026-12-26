@@ -340,7 +340,7 @@ msgstr "一道规范的数独有且仅有一个解，也不需要猜测。"
 msgid "A well-formed Sudoku never does. If a puzzle has more than one valid completion it is considered broken, because logic alone can no longer point to a single answer."
 msgstr "规范的数独不会出现这种情况。如果一道题有多于一种有效的填法，就被视为有缺陷的题目，因为仅靠逻辑已无法指出唯一的答案。"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "About"
 msgstr "关于"
 
@@ -460,7 +460,7 @@ msgstr "通关了几道噩梦盘面？<0>地狱数独</0>是最后一档，每�
 msgid "Clue count is not the difficulty. It is only the input: fewer starting digits mean fewer immediate placements, which forces the solver — human or machine — to reach for a wider set of named techniques before the grid moves again. Suuudokuuu strips digits from a solved grid down to a per-tier target, verifies the result still has exactly one solution, and then does the part that actually defines the tier: it solves the candidate twice, once with the technique ladder of the tier below and once with its own, and keeps the board only if the first solve fails and the second succeeds. Boards that miss are discarded and a fresh one is generated. That is why each tier above is stated as a guarantee rather than a hope. The <0>full technique index</0> lists every pattern that ladder contains, in the order a solver tries them. Within a band two boards can still differ a lot — <1>clues versus difficulty</1> measures exactly how much."
 msgstr "已知数字不等于难度。它只是输入条件：开局的数字越少，能直接填的地方就越少，不管是人还是机器，都得动用更多命名技巧才能让盘面继续推进。Suuudokuuu 从一个解完的盘面中按每档的目标数量去掉数字，确认结果仍然恰好只有一个解，然后做真正决定档位的一步：用下一档以下的技巧阶梯和本档的技巧阶梯各解一次，只有第一次解不出来、第二次解得出来，才保留这个盘面。不符合的盘面会被丢弃，重新生成一个。这就是为什么上面每一档都是保证，而不是期望。<0>完整技巧索引</0>按解题器尝试的顺序列出了这条阶梯上的每一种模式。即便在同一个区间内，两个盘面的差别也可能很大，<1>已知数字与难度</1>精确地测量了差多少。"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Clues versus difficulty"
 msgstr "已知数字与难度"
 
@@ -472,7 +472,7 @@ msgstr "熟练掌握交叉区块和数组了吗？可以升级到<0>困难数独
 msgid "Cross off candidates cell by cell"
 msgstr "逐格划掉候选数字"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Daily sudoku"
 msgstr "每日数独"
 
@@ -488,11 +488,11 @@ msgstr "难度"
 msgid "Difficulty guides"
 msgstr "难度指南"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Difficulty levels"
 msgstr "难度等级"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Difficulty rating"
 msgstr "难度评级"
 
@@ -708,7 +708,7 @@ msgstr "做完了一道地狱盘面还想要更多？<0>无限数独</0>提供�
 msgid "Fish patterns: X-Wing, swordfish, jellyfish and their finned and sashimi variants. Wing patterns: XY-Wing, XYZ-Wing and W-Wing."
 msgstr "鱼形：X-Wing、Swordfish、Jellyfish 及其 Finned 和 Sashimi 变体。翼形：XY-Wing、XYZ-Wing 和 W-Wing。"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Footer"
 msgstr "页脚"
 
@@ -963,7 +963,7 @@ msgstr "题目是如何验证的"
 msgid "How the X-Wing works"
 msgstr "X-Wing 是怎么回事"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "How to play"
@@ -1093,7 +1093,7 @@ msgstr "这是 Suuudokuuu 提供的最简单的一档，并有生成器作保证
 msgid "Language"
 msgstr "语言"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Large print sudoku"
 msgstr "大字号数独"
 
@@ -1113,11 +1113,11 @@ msgstr "大号字体"
 msgid "Largest text size"
 msgstr "最大号字体"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn"
 msgstr "学习"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn sudoku"
 msgstr "学习数独"
 
@@ -1390,13 +1390,13 @@ msgstr "给剩下的每个空格都用铅笔写上所有剩余的候选数字，
 msgid "Place the {digit}"
 msgstr "填入 {digit}"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/story/components/home-story/home-story.tsx
 msgid "Play"
 msgstr "开始游戏"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Play {SITE_NAME}"
 msgstr "玩 {SITE_NAME}"
 
@@ -1449,7 +1449,7 @@ msgstr "想在屏幕上玩？立即玩 Suuudokuuu"
 msgid "Primary"
 msgstr "主导航"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Print"
 msgstr "打印"
 
@@ -1489,7 +1489,7 @@ msgstr "可打印新手数独常见问题"
 msgid "Printable Nightmare Sudoku FAQ"
 msgstr "可打印噩梦数独常见问题"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 #: src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx
 #: src/printable/components/printable-hell-sudoku-page/printable-hell-sudoku-page.tsx
@@ -1509,11 +1509,11 @@ msgstr "按难度分类的可打印数独册子"
 msgid "Printable sudoku FAQ"
 msgstr "可打印数独常见问题"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Privacy policy"
 msgstr "隐私政策"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Project"
 msgstr "项目"
 
@@ -1641,7 +1641,7 @@ msgstr "解出最初几个格子"
 msgid "Some of these grids start with as few as {HELL_CORPUS_MINIMUM_GIVEN_COUNT} givens and look almost empty at first glance — the {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with generous cell size specifically so there is room to track candidates by hand across a long chain. The final pages hold the completed grids, which is close to essential at this tier: verifying a chain of eliminations by eye is slow, and a printed key lets you confirm the end state without re-deriving the whole path."
 msgstr "其中一些盘面只有 {HELL_CORPUS_MINIMUM_GIVEN_COUNT} 个已知数字，乍一看几乎是空的，{PRINTABLE_BOOKLET_SIZE} 道题每页打印 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 道，格子尺寸宽裕，正是为了留出空间，方便你在一条长链上手动记录候选数字。最后几页是完整的答案盘面，在这一档几乎必不可少：靠肉眼验证一连串排除很慢，而有了打印的答案，就能确认最终状态，不必重新推导整条路径。"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Source on GitHub"
 msgstr "GitHub 源代码"
 
@@ -1680,11 +1680,11 @@ msgstr "数独难度等级"
 msgid "Sudoku difficulty levels FAQ"
 msgstr "数独难度等级常见问题"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku for seniors"
 msgstr "老年人数独"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku glossary"
 msgstr "数独术语表"
 
@@ -1692,15 +1692,15 @@ msgstr "数独术语表"
 msgid "Sudoku is a logic puzzle played on a 9×9 grid, divided into nine 3×3 boxes. The goal is to fill every empty cell with a digit from 1 to 9 so that no digit repeats in any row, column or box. A well-formed Sudoku always starts with some cells already filled in — the givens, or clues — and always has exactly one valid solution reachable by logic alone, with no guessing."
 msgstr "数独是在 9×9 盘面上进行的逻辑谜题，盘面分为九个 3×3 的宫。目标是在每个空格里填入 1 到 9 的数字，使任何一行、一列或一宫里都没有重复的数字。规范的数独开局时总有一些格子已经填好，也就是已知数字，也叫提示数，并且有且仅有一个仅靠逻辑就能得出的有效解，不需要猜测。"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku solver"
 msgstr "数独解题器"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku techniques"
 msgstr "数独技巧"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku tips"
 msgstr "数独技巧"
 
@@ -1724,7 +1724,7 @@ msgstr "Suuudokuuu 最难的一档：{infinityCorpusSize} 道史上公开发表�
 msgid "Techniques"
 msgstr "技巧"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Terms of use"
 msgstr "使用条款"
 
@@ -1971,7 +1971,7 @@ msgstr "我应该从哪个数独难度开始？"
 msgid "Who rated these puzzles?"
 msgstr "这些题目是谁评级的？"
 
-#: src/chrome/components/site-footer/site-footer.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Why {SITE_NAME}"
 msgstr "为什么选择 {SITE_NAME}"
 

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createCanvas } from '@napi-rs/canvas';
 import jpeg from 'jpeg-js';
 
-import { WHOLE_IMAGE_REGION, readCanvasRegion } from '../../scripts/shared/read-canvas-region';
+import { WHOLE_IMAGE_REGION, drawCanvasRegion, readCanvasImage } from '../../scripts/shared/read-canvas-region';
 import { FIXTURE_DIRECTORY, readFixtureManifest } from '../../scripts/shared/write-fixture';
 import { GridRecognitionKindEnum, recognizeGrid } from '../../src/index';
 
@@ -45,7 +45,7 @@ const readings = [...readFixtureManifest()]
                     distorted.height
                 );
 
-            const recognition = recognizeGrid(readCanvasRegion(distorted, WHOLE_IMAGE_REGION, true, quality));
+            const recognition = recognizeGrid(readCanvasImage(drawCanvasRegion(distorted, WHOLE_IMAGE_REGION, true), quality));
 
             return { file, puzzle, puzzleString: recognition.kind === GridRecognitionKindEnum.RECOGNIZED ? recognition.puzzleString : '' };
         });

@@ -4,7 +4,7 @@ import { solveHomography } from '../../src/board/util/solve-homography.util';
 
 import type { PointInterface } from '../../src/board/interface/point.interface';
 import type { SeededRandom } from './seeded-random';
-import type { Canvas, SKRSContext2D } from '@napi-rs/canvas';
+import type { Canvas, ImageData, SKRSContext2D } from '@napi-rs/canvas';
 
 const GRID_SIZE = 9;
 const BOX_SIZE = 3;
@@ -120,64 +120,65 @@ const drawBoxedGrid = (context: SKRSContext2D, random: SeededRandom, size: numbe
     return origins;
 };
 
-const drawDigits = (
-    context: SKRSContext2D,
-    random: SeededRandom,
-    origins: readonly number[],
-    puzzle: string,
-    fontFamily: string,
-    handwritten = ''
-): void => {
-    const cell = (origins[1] ?? 0) - (origins[0] ?? 0);
-    const fontSize = cell * random.between(STYLE.digitSize);
-    const strokeWidth = random.chance(STYLE.strokeChance) ? random.between({ minimum: 0, maximum: fontSize * STYLE.strokeWidthRatio }) : 0;
-    const tilt = toRadians(STYLE.digitTiltDegrees);
+const drawDigit = (context: SKRSContext2D, random: SeededRandom, digit: string): void => {
+    context.rotate(random.between(symmetric(toRadians(STYLE.digitTiltDegrees))));
+    context.scale(random.between(STYLE.digitScaleX), random.between(STYLE.digitScaleY));
+    context.fillText(digit, 0, 0);
+    context.strokeText(digit, 0, 0);
+};
 
-    context.font = `${random.chance(STYLE.boldChance) ? 'bold ' : ''}${fontSize.toFixed(1)}px "${fontFamily}"`;
+const setDigitStyle = (context: SKRSContext2D, random: SeededRandom, cellSize: number): number => {
+    const fontSize = cellSize * random.between(STYLE.digitSize);
+
     context.textAlign = 'center';
     context.textBaseline = 'middle';
+    context.lineWidth = random.chance(STYLE.strokeChance) ? random.between({ minimum: 0, maximum: fontSize * STYLE.strokeWidthRatio }) : 0;
 
-    for (let index = 0; index < puzzle.length; index += 1) {
-        if (puzzle[index] !== '.') {
-            context.save();
-            if (handwritten[index] === 'h') {
-                context.fillStyle = index % 2 === 0 ? 'rgb(25, 65, 190)' : 'rgb(145, 145, 145)';
-                context.strokeStyle = context.fillStyle;
+    return fontSize;
+};
+
+export const createFlatGridRenderer =
+    (random: SeededRandom) =>
+    (puzzle: string, fontFamily: string, handwritten = ''): Canvas => {
+        const size = random.integer(STYLE.gridSize);
+        const margin = Math.round(size * random.between(STYLE.paperMargin));
+        const canvas = createCanvas(size + 2 * margin, size + 2 * margin);
+        const context = canvas.getContext('2d');
+        const ink = randomInk(random);
+
+        context.fillStyle = randomPaper(random);
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.translate(margin, margin);
+        context.strokeStyle = ink;
+
+        const origins = random.chance(STYLE.boxedStyleChance) ? drawBoxedGrid(context, random, size) : drawLinedGrid(context, random, size);
+
+        context.fillStyle = ink;
+        context.strokeStyle = ink;
+
+        const cellSize = (origins[1] ?? 0) - (origins[0] ?? 0);
+        const fontSize = setDigitStyle(context, random, cellSize);
+
+        context.font = `${random.chance(STYLE.boldChance) ? 'bold ' : ''}${fontSize.toFixed(1)}px "${fontFamily}"`;
+
+        for (let index = 0; index < puzzle.length; index += 1) {
+            if (puzzle[index] !== '.') {
+                context.save();
+                if (handwritten[index] === 'h') {
+                    context.fillStyle = index % 2 === 0 ? 'rgb(25, 65, 190)' : 'rgb(145, 145, 145)';
+                    context.strokeStyle = context.fillStyle;
+                }
+                context.translate(
+                    (origins[index % GRID_SIZE] ?? 0) + cellSize * (0.5 + random.between(STYLE.digitOffset)),
+                    (origins[Math.floor(index / GRID_SIZE)] ?? 0) + cellSize * (0.5 + random.between(STYLE.digitOffset))
+                );
+                drawDigit(context, random, puzzle.charAt(index));
+                context.restore();
             }
-            context.translate(
-                (origins[index % GRID_SIZE] ?? 0) + cell * (0.5 + random.between(STYLE.digitOffset)),
-                (origins[Math.floor(index / GRID_SIZE)] ?? 0) + cell * (0.5 + random.between(STYLE.digitOffset))
-            );
-            context.rotate(random.between(symmetric(tilt)));
-            context.scale(random.between(STYLE.digitScaleX), random.between(STYLE.digitScaleY));
-            context.fillText(puzzle.charAt(index), 0, 0);
-            context.lineWidth = strokeWidth;
-            context.strokeText(puzzle.charAt(index), 0, 0);
-            context.restore();
         }
-    }
-};
 
-export const renderFlatGrid = (random: SeededRandom, puzzle: string, fontFamily: string, handwritten = ''): Canvas => {
-    const size = random.integer(STYLE.gridSize);
-    const margin = Math.round(size * random.between(STYLE.paperMargin));
-    const canvas = createCanvas(size + 2 * margin, size + 2 * margin);
-    const context = canvas.getContext('2d');
-    const ink = randomInk(random);
-
-    context.fillStyle = randomPaper(random);
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.translate(margin, margin);
-    context.strokeStyle = ink;
-
-    const origins = random.chance(STYLE.boxedStyleChance) ? drawBoxedGrid(context, random, size) : drawLinedGrid(context, random, size);
-
-    context.fillStyle = ink;
-    context.strokeStyle = ink;
-    drawDigits(context, random, origins, puzzle, fontFamily, handwritten);
-
-    return canvas;
-};
+        return canvas;
+    };
 
 const clipAroundQuad = (context: SKRSContext2D, quad: readonly PointInterface[]): void => {
     const centerX = quad.reduce((total, corner) => total + corner.x, 0) / quad.length;
@@ -228,7 +229,9 @@ const drawClutter = (context: SKRSContext2D, random: SeededRandom, quad: readonl
     context.restore();
 };
 
-const placeQuad = (random: SeededRandom, width: number, height: number, aspect: number): PointInterface[] => {
+const placeQuad = (random: SeededRandom, photo: Canvas, flat: Canvas): PointInterface[] => {
+    const { width, height } = photo;
+    const aspect = flat.height / flat.width;
     const side = Math.min(width, height / aspect) * random.between(STYLE.quadSide);
     const centerX = width / 2 + random.between(STYLE.quadShift) * width;
     const centerY = height / 2 + random.between(STYLE.quadShift) * height;
@@ -251,7 +254,7 @@ const placeQuad = (random: SeededRandom, width: number, height: number, aspect: 
     });
 };
 
-const projectFlat = (photo: Uint8ClampedArray, photoWidth: number, flat: Canvas, homography: Float64Array): void => {
+const projectFlat = ({ data: photo, width: photoWidth }: ImageData, flat: Canvas, homography: Float64Array): void => {
     const flatPixels = flat.getContext('2d').getImageData(0, 0, flat.width, flat.height).data;
     const [h00 = 0, h01 = 0, h02 = 0, h10 = 0, h11 = 0, h12 = 0, h20 = 0, h21 = 0, h22 = 0] = homography;
 
@@ -268,7 +271,7 @@ const projectFlat = (photo: Uint8ClampedArray, photoWidth: number, flat: Canvas,
     }
 };
 
-const applyLightingAndNoise = (photo: Uint8ClampedArray, width: number, height: number, random: SeededRandom): void => {
+const applyLightingAndNoise = ({ data: photo, width, height }: ImageData, random: SeededRandom): void => {
     const base = random.between(STYLE.lightBase);
     const slopeX = random.between(STYLE.lightSlope);
     const slopeY = random.between(STYLE.lightSlope);
@@ -299,7 +302,7 @@ export const photographCanvas = (random: SeededRandom, flat: Canvas): Canvas => 
     const width = Math.min(STYLE.maximumPhotoSide, Math.round((height * flat.width * random.between(STYLE.photoWidthRatio)) / flat.height));
     const photo = createCanvas(width, height);
     const context = photo.getContext('2d');
-    const quad = placeQuad(random, width, height, flat.height / flat.width);
+    const quad = placeQuad(random, photo, flat);
     const resized = resizeToQuad(flat, quad);
     const flatCorners = [
         { x: 0, y: 0 },
@@ -315,8 +318,8 @@ export const photographCanvas = (random: SeededRandom, flat: Canvas): Canvas => 
 
     const imageData = context.getImageData(0, 0, width, height);
 
-    projectFlat(imageData.data, width, resized, homography);
-    applyLightingAndNoise(imageData.data, width, height, random);
+    projectFlat(imageData, resized, homography);
+    applyLightingAndNoise(imageData, random);
     context.putImageData(imageData, 0, 0);
 
     const blurred = createCanvas(width, height);
