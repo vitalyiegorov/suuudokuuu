@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Gesture } from 'react-native-gesture-handler';
+import { useCompetingGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
 
 import { replayGetStepFromPosition } from '../../../utils/replay-get-step-from-position.util';
 import { ReplayScrubberThumbSizeConstant } from '../constant/replay-scrubber-thumb-size.constant';
@@ -26,28 +26,30 @@ export const useReplayScrubberGesture = ({ onScrubStep, totalSteps }: Parameters
         onScrubStep(replayGetStepFromPosition(positionX - ReplayScrubberThumbSizeConstant / 2, railWidth, totalSteps));
     };
 
-    const scrubberTapGesture = Gesture.Tap()
-        .runOnJS(true)
-        .maxDistance(ScrubberGestureActiveOffsetX)
-        .maxDuration(ScrubberTapMaxDurationMs)
-        .onEnd((event, success) => {
-            if (success) {
+    const scrubberTapGesture = useTapGesture({
+        maxDistance: ScrubberGestureActiveOffsetX,
+        maxDuration: ScrubberTapMaxDurationMs,
+        onDeactivate: event => {
+            if (!event.canceled) {
                 scrubToPosition(event.x);
             }
-        });
-    const scrubberPanGesture = Gesture.Pan()
-        .runOnJS(true)
-        .activeOffsetX([-ScrubberGestureActiveOffsetX, ScrubberGestureActiveOffsetX])
-        .failOffsetY([-ScrubberGestureFailOffsetY, ScrubberGestureFailOffsetY])
-        .onUpdate(event => {
+        },
+        runOnJS: true
+    });
+    const scrubberPanGesture = usePanGesture({
+        activeOffsetX: [-ScrubberGestureActiveOffsetX, ScrubberGestureActiveOffsetX],
+        failOffsetY: [-ScrubberGestureFailOffsetY, ScrubberGestureFailOffsetY],
+        onDeactivate: event => {
+            if (!event.canceled) {
+                scrubToPosition(event.x);
+            }
+        },
+        onUpdate: event => {
             scrubToPosition(event.x);
-        })
-        .onEnd((event, success) => {
-            if (success) {
-                scrubToPosition(event.x);
-            }
-        });
-    const scrubberGesture = Gesture.Race(scrubberTapGesture, scrubberPanGesture);
+        },
+        runOnJS: true
+    });
+    const scrubberGesture = useCompetingGestures(scrubberTapGesture, scrubberPanGesture);
 
     return { handleRailLayout, scrubberGesture };
 };

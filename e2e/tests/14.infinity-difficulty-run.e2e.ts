@@ -18,7 +18,7 @@ test('14 infinity difficulty run', async ({ suuudokuuu }) => {
 
     await core.phase('infinity run', async () => {
         await scrollTo(ctx.screen, core.byText(ctx.screen, 'Difficulty'), 'up');
-        await core.tapId(ctx, 'DifficultyComplexityOptionSelectors.Option.Infinity');
+        await core.dragToEnd(ctx, ctx.screen.getByLabel(/^Difficulty/u).last());
         await scrollTo(ctx.screen, core.byText(ctx.screen, 'World-record puzzles'));
         await game.startNewGame(ctx);
         await core.expectNoId(ctx, 'GameScreenSelectors.Level');

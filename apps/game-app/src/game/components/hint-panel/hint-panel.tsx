@@ -29,7 +29,7 @@ const pageFadeDurationMs = 150;
 const panelEntering =
     Platform.OS === 'web'
         ? FadeIn.duration(HintPanelEnterDurationMillisecondsConstant).easing(panelEaseOut)
-        : FadeInUp.withInitialValues({ opacity: 0, transform: [{ translateY: panelEnterOffset }] })
+        : FadeInUp.withInitialValues({ opacity: 0, translateY: panelEnterOffset })
               .duration(HintPanelEnterDurationMillisecondsConstant)
               .easing(panelEaseOut);
 const panelReducedEntering = FadeIn.duration(pageFadeDurationMs);

@@ -56,7 +56,9 @@ export const DailyWeekDay = ({ day }: Props) => {
     const isSolved = day.state === DailyWeekDayStateEnum.SOLVED || day.state === DailyWeekDayStateEnum.TODAY_SOLVED;
     const isDimmed = day.state === DailyWeekDayStateEnum.MISSED || day.state === DailyWeekDayStateEnum.UPCOMING;
     const date = new Date(dailyGetDateString(day.dayNumber));
-    const dateText = i18n.date(date, { day: 'numeric', month: 'short', timeZone: 'UTC', weekday: 'short' });
+    const dateText = new Intl.DateTimeFormat(i18n.locale, { day: 'numeric', month: 'short', timeZone: 'UTC', weekday: 'short' }).format(
+        date
+    );
     const stateText = stateTextByState[day.state];
     const contentColor = contentColorByState[day.state];
     const linkColor = applyColorAlpha(theme.colors.accent, DailyTintAlpha.link);
@@ -79,7 +81,9 @@ export const DailyWeekDay = ({ day }: Props) => {
             {day.isLinkedToPrevious ? <View style={linkToPreviousStyles} /> : null}
             {day.isLinkedToNext ? <View style={linkToNextStyles} /> : null}
 
-            <BlackText style={weekdayStyles}>{i18n.date(date, { timeZone: 'UTC', weekday: 'short' })}</BlackText>
+            <BlackText style={weekdayStyles}>
+                {new Intl.DateTimeFormat(i18n.locale, { timeZone: 'UTC', weekday: 'short' }).format(date)}
+            </BlackText>
 
             <View style={haloStyles}>
                 <View style={circleStyles}>

@@ -25,7 +25,16 @@ test('starts a curated Infinity puzzle from the home screen with its rating visi
 
     await launchHome(page);
 
-    await page.getByTestId(infinityOptionTestId).click();
+    const sliderBox = await page.getByRole('slider', { name: 'Difficulty' }).boundingBox();
+    if (sliderBox === null) {
+        throw new Error('Difficulty slider has no bounding box');
+    }
+
+    const sliderMiddle = sliderBox.y + sliderBox.height / 2;
+    await page.mouse.move(sliderBox.x + sliderBox.width / 2, sliderMiddle);
+    await page.mouse.down();
+    await page.mouse.move(sliderBox.x + sliderBox.width - 1, sliderMiddle, { steps: 5 });
+    await page.mouse.up();
     const homeScreen = page.getByTestId(HomeScreenSelectors.Root);
     await expect(homeScreen.getByText('World-record puzzles', { exact: true })).toBeVisible();
 

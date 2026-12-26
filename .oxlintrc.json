@@ -511,7 +511,7 @@
                         "ignoreArrowShorthand": true
                     }
                 ],
-                "typescript/no-deprecated": "warn",
+                "typescript/no-deprecated": "error",
                 "typescript/no-dynamic-delete": "error",
                 "typescript/no-empty-object-type": [
                     "error",

@@ -29,7 +29,7 @@
         "test:repo": "bun test scripts",
         "ts": "turbo run ts",
         "ts:force": "turbo run ts --force",
-        "lint:repo": "bun lint --no-script --type-aware && bun run lint:effect",
+        "lint:repo": "bun lint --no-script --type-aware --deny-warnings && bun run lint:effect",
         "lint:effect": "p=$(git ls-files '*tsconfig.json' '*tsconfig.effect.json' ':!e2e' ':!apps/landing-app/tsconfig.json') && [ -n \"$p\" ] && echo \"$p\" | xargs -P 4 -I{} effect-tsgo tsrs --noEmit --incremental false -p {}"
     },
     "devDependencies": {

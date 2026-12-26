@@ -47,12 +47,12 @@ export const DailyRecentSolveRow = ({ day, hasTopDivider }: Props) => {
 
             <View style={styles.details}>
                 <BlackText numberOfLines={1} style={dateStyles}>
-                    {i18n.date(new Date(dailyGetDateString(day.dayNumber)), {
+                    {new Intl.DateTimeFormat(i18n.locale, {
                         day: 'numeric',
                         month: 'short',
                         timeZone: 'UTC',
                         weekday: 'short'
-                    })}
+                    }).format(new Date(dailyGetDateString(day.dayNumber)))}
                 </BlackText>
 
                 <View style={styles.difficulty}>

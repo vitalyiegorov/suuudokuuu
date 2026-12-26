@@ -1,5 +1,5 @@
 import { i18n } from '@lingui/core';
-import { t } from '@lingui/core/macro';
+import { msg } from '@lingui/core/macro';
 import { getI18n } from '@lingui/react/server';
 
 import type { TierTechniqueReportInterface } from '../interfaces/tier-technique-report.interface';
@@ -17,5 +17,5 @@ export const formatSeRatingRange = (
         return `${lowestLabel}${ceilingSuffix}`;
     }
 
-    return t(getI18n()?.i18n ?? i18n)`${lowestLabel} to ${highestLabel}${ceilingSuffix}`;
+    return (getI18n()?.i18n ?? i18n)._(msg`${lowestLabel} to ${highestLabel}${ceilingSuffix}`);
 };

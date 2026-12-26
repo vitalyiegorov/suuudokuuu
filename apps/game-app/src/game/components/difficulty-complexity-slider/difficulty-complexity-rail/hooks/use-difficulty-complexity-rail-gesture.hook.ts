@@ -1,7 +1,8 @@
 import { SpacingConstant } from '@suuudokuuu/theme';
 import { useEffect, useState } from 'react';
-import { Gesture } from 'react-native-gesture-handler';
-import { runOnJS, useSharedValue, withTiming } from 'react-native-reanimated';
+import { useCompetingGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
+import { useSharedValue, withTiming } from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
 
 import { useReduceMotion } from '../../../../../@generic/hooks/use-reduce-motion.hook';
 import { DifficultyComplexitySliderProgressAnimationDurationMs } from '../../constant/difficulty-complexity-slider.constant';
@@ -65,7 +66,7 @@ export const useDifficultyComplexityRailGesture = (parameters: Parameters) => {
         const positionFraction = getClampedPositionFraction(positionX);
 
         difficultyProgressValue.set(positionFraction);
-        runOnJS(onCommitDifficultyIndex)(getDifficultyIndexFromFraction(positionFraction));
+        scheduleOnRN(onCommitDifficultyIndex, getDifficultyIndexFromFraction(positionFraction));
     };
 
     const settleDifficultyProgressFromPosition = (positionX: number) => {
@@ -74,31 +75,33 @@ export const useDifficultyComplexityRailGesture = (parameters: Parameters) => {
         const nextDifficultyIndex = getDifficultyIndexFromFraction(getClampedPositionFraction(positionX));
 
         difficultyProgressValue.set(withTiming((nextDifficultyIndex + 0.5) / optionCount, { duration: progressAnimationDurationMs }));
-        runOnJS(onCommitDifficultyIndex)(nextDifficultyIndex);
+        scheduleOnRN(onCommitDifficultyIndex, nextDifficultyIndex);
     };
 
-    const railTapGesture = Gesture.Tap()
-        .hitSlop({ bottom: RailGestureHitSlop, top: RailGestureHitSlop })
-        .maxDistance(RailGestureActiveOffsetX)
-        .maxDuration(RailTapMaxDuration)
-        .onEnd((event, success) => {
-            if (success) {
+    const railTapGesture = useTapGesture({
+        hitSlop: { bottom: RailGestureHitSlop, top: RailGestureHitSlop },
+        maxDistance: RailGestureActiveOffsetX,
+        maxDuration: RailTapMaxDuration,
+        onDeactivate: event => {
+            if (!event.canceled) {
                 settleDifficultyProgressFromPosition(event.x);
             }
-        });
-    const railPanGesture = Gesture.Pan()
-        .activeOffsetX([-RailGestureActiveOffsetX, RailGestureActiveOffsetX])
-        .failOffsetY([-RailGestureFailOffsetY, RailGestureFailOffsetY])
-        .hitSlop({ bottom: RailGestureHitSlop, top: RailGestureHitSlop })
-        .onUpdate(event => {
+        }
+    });
+    const railPanGesture = usePanGesture({
+        activeOffsetX: [-RailGestureActiveOffsetX, RailGestureActiveOffsetX],
+        failOffsetY: [-RailGestureFailOffsetY, RailGestureFailOffsetY],
+        hitSlop: { bottom: RailGestureHitSlop, top: RailGestureHitSlop },
+        onDeactivate: event => {
+            if (!event.canceled) {
+                settleDifficultyProgressFromPosition(event.x);
+            }
+        },
+        onUpdate: event => {
             updateDifficultyProgressWhileDragging(event.x);
-        })
-        .onEnd((event, success) => {
-            if (success) {
-                settleDifficultyProgressFromPosition(event.x);
-            }
-        });
-    const railGesture = Gesture.Race(railTapGesture, railPanGesture);
+        }
+    });
+    const railGesture = useCompetingGestures(railTapGesture, railPanGesture);
 
     return { difficultyProgressValue, handleRailLayout, railGesture, railWidth };
 };
