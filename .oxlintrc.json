@@ -951,11 +951,6 @@
         {
             "files": ["packages/app/**/*.{ts,tsx}"],
             "rules": {
-                "lingui/t-call-in-function": "error",
-                "lingui/no-single-tag-to-translate": "error",
-                "lingui/no-single-variables-to-translate": "error",
-                "lingui/no-trans-inside-trans": "error",
-                "lingui/no-expression-in-message": "error",
                 "lingui/no-unlocalized-strings": [
                     "error",
                     {
@@ -1000,15 +995,13 @@
                         ],
                         "ignoreFunctions": ["format", "cva"]
                     }
-                ],
-                "lingui/no-plural-inside-trans": "error",
-                "lingui/require-directive-reset": "error",
-                "lingui/require-implicit-id": "error"
+                ]
             }
         },
         {
-            "files": ["packages/landing/src/**/*.{ts,tsx}"],
+            "files": ["packages/app/**/*.{ts,tsx}", "packages/landing/src/**/*.{ts,tsx}"],
             "rules": {
+                "lingui/consistent-plural-format": "error",
                 "lingui/t-call-in-function": "error",
                 "lingui/no-single-tag-to-translate": "error",
                 "lingui/no-single-variables-to-translate": "error",
@@ -1098,6 +1091,7 @@
                 "eslint-react/web-api-no-leaked-intersection-observer": "error",
                 "eslint-react/web-api-no-leaked-interval": "error",
                 "eslint-react/web-api-no-leaked-resize-observer": "error",
+                "react-effect/no-event-handler": "error",
                 "react-effect/no-pass-live-state-to-parent": "error",
                 "react-effect/no-external-store-subscription": "error",
                 "react/self-closing-comp": "error",

@@ -27,19 +27,17 @@ const digitPattern = /[1-9]/u;
 const conflictUnits = [
     {
         getUnit: (cellIndex: number) => Math.floor(cellIndex / fieldSize),
-        describe: (digit: string, count: number, row: number) =>
-            msg({ message: plural(count, { 2: `Two ${digit}s in row ${row}`, other: `# ${digit}s in row ${row}` }) })
+        describe: (digit: string, count: number, row: number) => msg`${plural(count, { 2: 'Two', other: '#' })} ${digit}s in row ${row}`
     },
     {
         getUnit: (cellIndex: number) => cellIndex % fieldSize,
         describe: (digit: string, count: number, column: number) =>
-            msg({ message: plural(count, { 2: `Two ${digit}s in column ${column}`, other: `# ${digit}s in column ${column}` }) })
+            msg`${plural(count, { 2: 'Two', other: '#' })} ${digit}s in column ${column}`
     },
     {
         getUnit: (cellIndex: number) =>
             Math.floor(cellIndex / fieldSize / fieldGroupHeight) * fieldGroupHeight + Math.floor((cellIndex % fieldSize) / fieldGroupWidth),
-        describe: (digit: string, count: number, box: number) =>
-            msg({ message: plural(count, { 2: `Two ${digit}s in box ${box}`, other: `# ${digit}s in box ${box}` }) })
+        describe: (digit: string, count: number, box: number) => msg`${plural(count, { 2: 'Two', other: '#' })} ${digit}s in box ${box}`
     }
 ];
 

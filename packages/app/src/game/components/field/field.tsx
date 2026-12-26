@@ -1,13 +1,12 @@
 import { useLingui } from '@lingui/react/macro';
 import { getCellKey } from '@suuudokuuu/field-core';
 import { defaultSudokuConfig, isEmptyScoredCells } from '@suuudokuuu/generator';
-import { type Ref, use, useImperativeHandle, useState } from 'react';
+import { type Ref, createRef, use, useImperativeHandle, useState } from 'react';
 import { View } from 'react-native';
 
 import { GameContext } from '../../context/game.context';
 import { gameGetCellKeysToAnimate } from '../../utils/game-get-cell-keys-to-animate.util';
-import { gameIncrementCellAnimationGenerations } from '../../utils/game-increment-cell-animation-generations.util';
-import { FieldCell } from '../field-cell/field-cell';
+import { FieldCell, type FieldCellRef } from '../field-cell/field-cell';
 import { FieldWitnessOverlay } from '../field-witness-overlay/field-witness-overlay';
 
 import { FieldStyles as styles } from './field.styles';
@@ -27,16 +26,17 @@ interface Props {
     readonly ref: Ref<FieldRef>;
 }
 
-const cellPositionRows = Array.from({ length: defaultSudokuConfig.fieldSize }, (_row, y) =>
-    Array.from({ length: defaultSudokuConfig.fieldSize }, (_cell, x) => ({ x, y }))
-);
+const createCellRows = () =>
+    Array.from({ length: defaultSudokuConfig.fieldSize }, (_row, y) =>
+        Array.from({ length: defaultSudokuConfig.fieldSize }, (_cell, x) => ({ position: { x, y }, cellRef: createRef<FieldCellRef>() }))
+    );
 
 export const Field = ({ cellSize, cellMargin, onSelect, ref }: Props) => {
     const { t } = useLingui();
     const { engine } = use(GameContext);
 
     const [comboAnimationGenerations, setComboAnimationGenerations] = useState<Record<string, number>>({});
-    const [successGenerations, setSuccessGenerations] = useState<Record<string, number>>({});
+    const [cellRows] = useState(createCellRows);
 
     useImperativeHandle(ref, () => ({
         triggerAnimation: (scoredCells: ScoredCellsInterface) => {
@@ -46,14 +46,13 @@ export const Field = ({ cellSize, cellMargin, onSelect, ref }: Props) => {
 
             const cellKeysToAnimate = gameGetCellKeysToAnimate(engine.Sudoku, scoredCells);
 
-            setComboAnimationGenerations(previousGenerations =>
-                gameIncrementCellAnimationGenerations(previousGenerations, cellKeysToAnimate)
-            );
+            setComboAnimationGenerations(previousGenerations => ({
+                ...previousGenerations,
+                ...Object.fromEntries(Array.from(cellKeysToAnimate, cellKey => [cellKey, (previousGenerations[cellKey] ?? 0) + 1]))
+            }));
         },
         triggerCellSuccess: (cell: CellInterface) => {
-            setSuccessGenerations(previousGenerations =>
-                gameIncrementCellAnimationGenerations(previousGenerations, new Set([getCellKey(cell)]))
-            );
+            cellRows[cell.y]?.[cell.x]?.cellRef.current?.triggerSuccess();
         }
     }));
 
@@ -61,9 +60,9 @@ export const Field = ({ cellSize, cellMargin, onSelect, ref }: Props) => {
 
     return (
         <View accessibilityLabel={boardAccessibilityLabel} role="grid" style={styles.wrapper}>
-            {cellPositionRows.map((positions, y) => (
+            {cellRows.map((cells, y) => (
                 <View key={`row-${y}`} role="row" style={styles.row}>
-                    {positions.map(position => {
+                    {cells.map(({ cellRef, position }) => {
                         const cellKey = getCellKey(position);
 
                         return (
@@ -74,7 +73,7 @@ export const Field = ({ cellSize, cellMargin, onSelect, ref }: Props) => {
                                 key={cellKey}
                                 onSelect={onSelect}
                                 position={position}
-                                successGeneration={successGenerations[cellKey] ?? 0}
+                                ref={cellRef}
                             />
                         );
                     })}

@@ -117,9 +117,7 @@ export const AvailableValuesItem = (props: Props) => {
     const textStyles = [styles.text, digitTextStyle, { color: theme.colors.numpad.text }];
     const canPress = isDefined(onSelect);
     const isDisabled = !canPress || isExhausted;
-    const digitAccessibilityLabel = t({
-        message: plural(remaining, { one: `Enter ${value}, # left to place`, other: `Enter ${value}, # left to place` })
-    });
+    const digitAccessibilityLabel = t`Enter ${value}, ${plural(remaining, { one: '# left to place', other: '# left to place' })}`;
     const digitAccessibilityState = { disabled: isDisabled };
 
     return (

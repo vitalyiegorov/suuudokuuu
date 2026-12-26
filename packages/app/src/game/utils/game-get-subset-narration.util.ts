@@ -19,20 +19,20 @@ type RegionSentenceType = (regionNumber: number, digitList: string, cellList: st
 
 const nakedNudges: Partial<Record<HintRegionKindEnum, RegionNudgeType>> = {
     [HintRegionKindEnum.ROW]: (regionNumber, subsetSize) =>
-        msg({ message: plural(subsetSize, { other: `Look at row ${regionNumber}: # cells there can hold only the same # digits.` }) }),
+        msg`Look at row ${regionNumber}: ${plural(subsetSize, { other: '# cells there can hold only the same # digits.' })}`,
     [HintRegionKindEnum.COLUMN]: (regionNumber, subsetSize) =>
-        msg({ message: plural(subsetSize, { other: `Look at column ${regionNumber}: # cells there can hold only the same # digits.` }) }),
+        msg`Look at column ${regionNumber}: ${plural(subsetSize, { other: '# cells there can hold only the same # digits.' })}`,
     [HintRegionKindEnum.BOX]: (regionNumber, subsetSize) =>
-        msg({ message: plural(subsetSize, { other: `Look at box ${regionNumber}: # cells there can hold only the same # digits.` }) })
+        msg`Look at box ${regionNumber}: ${plural(subsetSize, { other: '# cells there can hold only the same # digits.' })}`
 };
 
 const hiddenNudges: Partial<Record<HintRegionKindEnum, RegionNudgeType>> = {
     [HintRegionKindEnum.ROW]: (regionNumber, subsetSize) =>
-        msg({ message: plural(subsetSize, { other: `Look at row ${regionNumber}: # digits there fit in only # cells.` }) }),
+        msg`Look at row ${regionNumber}: ${plural(subsetSize, { other: '# digits there fit in only # cells.' })}`,
     [HintRegionKindEnum.COLUMN]: (regionNumber, subsetSize) =>
-        msg({ message: plural(subsetSize, { other: `Look at column ${regionNumber}: # digits there fit in only # cells.` }) }),
+        msg`Look at column ${regionNumber}: ${plural(subsetSize, { other: '# digits there fit in only # cells.' })}`,
     [HintRegionKindEnum.BOX]: (regionNumber, subsetSize) =>
-        msg({ message: plural(subsetSize, { other: `Look at box ${regionNumber}: # digits there fit in only # cells.` }) })
+        msg`Look at box ${regionNumber}: ${plural(subsetSize, { other: '# digits there fit in only # cells.' })}`
 };
 
 const hiddenPatterns: Partial<Record<HintRegionKindEnum, RegionSentenceType>> = {

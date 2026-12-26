@@ -71,9 +71,7 @@ export const CandidateInputItem = (props: Props) => {
     const textStyles = [digitTextStyle, { color: isSelected ? theme.colors.candidate.textSelected : theme.colors.candidate.text }];
     const canPress = isDefined(onSelect);
     const isDisabled = !canPress || isExhausted;
-    const noteAccessibilityLabel = t({
-        message: plural(remaining, { one: `Note ${value}, # left to place`, other: `Note ${value}, # left to place` })
-    });
+    const noteAccessibilityLabel = t`Note ${value}, ${plural(remaining, { one: '# left to place', other: '# left to place' })}`;
     const noteAccessibilityState = { checked: isSelected, disabled: isDisabled };
 
     return (
