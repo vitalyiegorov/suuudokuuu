@@ -25,7 +25,12 @@ test('starts a curated Infinity puzzle from the home screen with its rating visi
 
     await launchHome(page);
 
-    const sliderBox = await page.getByRole('slider', { name: 'Difficulty' }).boundingBox();
+    const homeScreen = page.getByTestId(HomeScreenSelectors.Root);
+    const slider = page.getByRole('slider', { name: 'Difficulty' });
+    await slider.click();
+    await expect(homeScreen.getByText('Deep focus', { exact: true })).toBeVisible();
+
+    const sliderBox = await slider.boundingBox();
     if (sliderBox === null) {
         throw new Error('Difficulty slider has no bounding box');
     }
@@ -35,7 +40,6 @@ test('starts a curated Infinity puzzle from the home screen with its rating visi
     await page.mouse.down();
     await page.mouse.move(sliderBox.x + sliderBox.width - 1, sliderMiddle, { steps: 5 });
     await page.mouse.up();
-    const homeScreen = page.getByTestId(HomeScreenSelectors.Root);
     await expect(homeScreen.getByText('World-record puzzles', { exact: true })).toBeVisible();
 
     expect(pageErrors).toEqual([]);

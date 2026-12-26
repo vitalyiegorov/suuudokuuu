@@ -34,9 +34,10 @@ test('04 statistics screen', async ({ suuudokuuu }) => {
         await core.expectText(ctx, 'Move 1/1', core.WAIT_SLOW);
         await core.tapId(ctx, 'ReplayControlsSelectors.PreviousButton');
         await core.expectText(ctx, 'Move 0/1', core.WAIT_SLOW);
-        await core.dragToEnd(ctx, byId(ctx.screen, 'ReplayScrubberSelectors.Root'));
+        const scrubber = byId(ctx.screen, 'ReplayScrubberSelectors.Root');
+        await core.dragToEnd(ctx, scrubber);
         await core.expectText(ctx, 'Move 1/1', core.WAIT_SLOW);
-        await core.tapId(ctx, 'ReplayControlsSelectors.PreviousButton');
+        await scrubber.tap({ position: { x: 1, y: 1 } });
         await core.expectText(ctx, 'Move 0/1', core.WAIT_SLOW);
         await core.expectId(ctx, 'ReplayShareActionSelectors.Button');
     });
