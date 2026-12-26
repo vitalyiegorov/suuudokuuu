@@ -90,9 +90,9 @@ The home page opens with 729 glass tiles that tell one story while the reader sc
 
 Every SEO page lives at its own `src/app/(en)/<route>/page.tsx`. Never collapse content pages into a dynamic `src/app/[slug]/page.tsx`. The `[locale]` segment only selects the language of a route that also exists in English, see Localization below. The daily sudoku archive is the other exception, because its URL set is a function of the build date: `daily-sudoku/[date]` and `daily-sudoku/archive/[month]` enumerate `DAILY_ARCHIVE_DATES` and `DAILY_ARCHIVE_MONTHS` through `generateStaticParams` with `dynamicParams = false`, render one shared body, and build their sidecars with a function in `src/daily/util`. See The daily sudoku below. Adding a page means adding a route folder; deleting a page means deleting that folder. `sitemap.ts` and future listing pages are the only legitimate enumeration endpoints.
 
-### 2. Copy stays in the page file
+### 2. Copy stays in the screen file
 
-Per-page visible copy — section headings, prose, bullets, FAQ questions and answers, CTA text, legal text — is written inline as JSX in the route `page.tsx`. A reader must be able to grep a visible sentence and land on the route that renders it. A localized page is the exception: its copy is written once with `<Trans>` in a screen, `src/<module>/screen/<page>.screen.tsx`, which both the English and the `[locale]` route render, so the grep lands on that screen.
+Per-page visible copy — section headings, prose, bullets, FAQ questions and answers, CTA text, legal text — is written inline as JSX in the page's screen, `src/<module>/screen/<page>.screen.tsx`. The route `page.tsx` only exports the metadata and the screen, or a one-line component when the screen needs a value from the route, such as the locale or the date. A reader must be able to grep a visible sentence and land on the one file that holds it. A localized page writes its copy with `<Trans>`, and both the English and the `[locale]` route render its screen.
 
 The `<h1>` is the one exception: it lives in the sidecar as `headline` and is rendered by `PageHeader`. On articles it is also the `Article` schema headline. The home route renders a plain `<h1>` using `resolvePageHeadline(homePageMetadata)` so the hero has no updated-date line. Other routes use `PageHeader`.
 
@@ -126,7 +126,7 @@ export const howToPlayPageMetadata: PageMetadataInterface = {
 };
 ```
 
-The page exports `export const metadata = buildPageMetadata(howToPlayPageMetadata);` and the registry imports the same sidecar. Metadata is never hand-assembled in a route file.
+The route exports `export const metadata = buildPageMetadata(howToPlayPageMetadata);` and the registry imports the same sidecar. Metadata is never hand-assembled in a route file.
 
 ### 5. Composition shells provide chrome only
 
@@ -134,7 +134,7 @@ A shell may own layout, header, footer, breadcrumbs, JSON-LD placement, and spac
 
 ### 6. Multi-entry content is one typed list
 
-Repeated authored content (FAQ entries, how-to steps, feature lists, breadcrumb items) is a `const` list in the route file, passed to the component that renders it:
+Repeated authored content (FAQ entries, how-to steps, feature lists, breadcrumb items) is a `const` list in the screen, passed to the component that renders it:
 
 ```tsx
 const FAQ_ENTRIES = [{ question: 'Is Suuudokuuu free?', answer: 'Yes. The game is free, ad-free and works offline.' }];
@@ -184,7 +184,7 @@ English is served from the site root. Every other locale is served under `/<loca
 - `SiteDocument` renders `<html lang dir>`, with `dir="rtl"` for `RIGHT_TO_LEFT_LOCALES` (`ar`, `ur`), and activates the locale for server components through `activateLocale`. A localized page component calls `activateLocale` too, because Next renders layouts and pages independently. `extractNodeText` resolves `<Trans>` children through the active locale, so FAQ and feature JSON-LD stay in the page's language.
 - Strings are resolved on the server wherever a client component can take them as props (header controls, the board's play button). Only the live boards translate on the client: their strings live in the files listed as `CLIENT_MESSAGE_SOURCES` in `lingui.config.ts`, which compile into a separate `client/messages` catalog. The difficulty and technique live boards import `CLIENT_MESSAGES` themselves and build their own `setupI18n` instance for the document's `lang`, so the Lingui runtime and every client catalog load with the on-demand live-board chunk and never with the page. The solver workbench, which renders eagerly, is wrapped in `IslandLocaleProvider` instead. Pages without a live board ship no Lingui runtime and no messages.
 - `bun run --cwd apps/landing-app check:hreflang` reads `out/` after a build and fails unless every page lists itself and an `x-default` that points to its English URL, every alternate exists in the export and declares the same cluster, and `sitemap.xml` carries exactly the same clusters. The web E2E workflow and the production deploy run it after the landing build.
-- Localized today, in every app locale: the home page, the `/sudoku` hub and its seven tier landers, `/how-to-play`, and the `/printable` hub and its seven tier pages. Their bodies are the screens in `src/{home,difficulty,lesson,printable}/screen`.
+- Localized today, in every app locale: the home page, the `/sudoku` hub and its seven tier landers, `/how-to-play`, and the `/printable` hub and its seven tier pages. Their screens are the ones the `lingui/no-unlocalized-strings` override in the root `.oxlintrc.json` lists; English-only screens share the `lesson` and `printable` folders.
 - Shared primitives localize themselves from the active locale (`getActiveLocale`): `PageHeader`, `ArticleSchema`, `ItemListSchema` and `PageChainLink` take the English sidecar and read its translation, and every internal link goes through `buildLocalizedPagePath(pageMetadata)`, which points at the reader's locale when that page is published in it and at the English page otherwise.
 - `scripts/generate-printables.ts` writes a tier booklet set per entry in `PRINTABLE_PDF_LABELS` (`src/printable/constant/printable-pdf-labels.constant.ts`): English under `/printable`, the others under `/<locale>/printable`. Latin-script locales use the standard PDF fonts. The page drawing lives in `scripts/utils/create-printable-document.util.ts`, and the locales in its `EMBEDDED_FONTS` (`ar`, `uk`) embed a subset of an `@expo-google-fonts` family instead; Inter, Noto Sans, PT Sans and Arimo lose glyphs when `@pdf-lib/fontkit` subsets them, so render a new family before you use it. Arabic is shaped by `@pdf-lib/fontkit`, which reverses the whole line, so the script reverses Latin and digit runs first; GPOS positioning is not applied, so an Arabic font must carry its letters with their dots as whole glyphs and labels stay free of vowel marks. `PrintableDownloadCard` links the localized file when it exists and the English one otherwise.
 - `LanguageSwitcher` is a `<details>` disclosure inside the `Language` navigation, so thirteen languages fit the header and the menu works without JavaScript.
@@ -192,10 +192,10 @@ English is served from the site root. Every other locale is served under `/<loca
 
 ## Adding a page
 
-1. Create `src/app/(en)/<route>/page.tsx` and its sidecar `src/<module>/metadata/<page>.metadata.ts`.
-2. Export `metadata` from the page with `buildPageMetadata(<page>Metadata)`.
+1. Create the sidecar `src/<module>/metadata/<page>.metadata.ts`, the screen `src/<module>/screen/<page>.screen.tsx` and the route `src/app/(en)/<route>/page.tsx`.
+2. Export `metadata` from the route with `buildPageMetadata(<page>Metadata)`, and the screen as its default export.
 3. Register the sidecar in `src/indexing/constant/page-metadata-registry.constant.ts`.
-4. Write the body copy inline in the page.
+4. Write the body copy inline in the screen.
 5. Add JSON-LD with the schema components where it applies.
 6. Run `bun run --cwd apps/landing-app ts` and `bun run --cwd apps/landing-app lint`, then the root validation sequence.
 
@@ -224,7 +224,7 @@ To add a technique page:
 3. Copy the structure of an existing technique page: `TechniquePageHeader metadata=`, a definition-first opening sentence, `TechniqueSummary`, prose sections, `TechniqueWorkedExample`, `HowTo` with its `steps`, a mistakes list, `FaqPage` with its `entries`, and `TechniqueNavigation`.
 4. Pass the page’s `SolutionTechniqueEnum` member as the `technique` prop to `TechniqueNavigation`. Its previous and next links derive from `TECHNIQUE_PAGE_LADDER`; never hand-wire neighbouring sidecars.
 5. Write 600 to 900 words of copy inline. Use typographic apostrophes; `react/no-unescaped-entities` rejects raw `'` in JSX text.
-6. Keep the `max-lines-per-function` disable on the page component. Long-form copy in a route file is the reason it is there.
+6. A screen may be long: `max-lines-per-function` is off for screens, because a page is one long piece of text and markup.
 
 ## The playable-board island
 

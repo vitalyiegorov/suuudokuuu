@@ -1021,8 +1021,9 @@
                 "apps/landing-app/src/difficulty/component/difficulty-{playable,live}-board.component.tsx",
                 "apps/landing-app/src/difficulty/screen/*.tsx",
                 "apps/landing-app/src/lesson/component/how-to-play-faq.component.tsx",
-                "apps/landing-app/src/lesson/screen/*.tsx",
-                "apps/landing-app/src/printable/{component,screen}/*.tsx",
+                "apps/landing-app/src/lesson/screen/how-to-play-page.screen.tsx",
+                "apps/landing-app/src/printable/component/*.tsx",
+                "apps/landing-app/src/printable/screen/printable-*.screen.tsx",
                 "apps/landing-app/src/technique/util/build-field-labels.util.ts"
             ],
             "rules": {
@@ -1379,7 +1380,7 @@
             }
         },
         {
-            "files": ["apps/landing-app/src/app/**/page.tsx", "apps/landing-app/src/*/screen/*.screen.tsx"],
+            "files": ["apps/landing-app/src/*/screen/*.screen.tsx"],
             "rules": {
                 "max-lines-per-function": "off"
             }
@@ -1416,7 +1417,6 @@
             "files": [
                 "apps/game-app/src/**/*-screen.tsx",
                 "apps/game-app/src/**/*.screen.tsx",
-                "apps/landing-app/src/app/**/page.tsx",
                 "apps/landing-app/src/*/screen/*.screen.tsx",
                 "apps/landing-app/scripts/generate-printables.ts",
                 "apps/landing-app/src/chrome/component/site-footer-nav.component.tsx",

@@ -14,16 +14,17 @@ A content page is always the same five parts. Nothing else is a page.
 
 ```text
 src/<module>/metadata/<page>.metadata.ts   the sidecar: path, titles, dates, changeFrequency, priority
-src/app/(en)/<route>/page.tsx              the route: metadata export, JSON-LD, breadcrumbs, all body copy
+src/<module>/screen/<page>.screen.tsx      the page: JSON-LD, breadcrumbs, all body copy
+src/app/(en)/<route>/page.tsx              the route: metadata export and the screen as default export
 ```
 
-1. **Route file** — `src/app/(en)/<route>/page.tsx`, one per URL, exporting `metadata` and a default component.
+1. **Route file** — `src/app/(en)/<route>/page.tsx`, one per URL, exporting `metadata` and the screen as its default export. When the screen needs a value from the route, such as the locale or the date, the default export is a one-line component that passes it.
 2. **Metadata sidecar** — `src/<module>/metadata/<page>.metadata.ts`, one exported `PageMetadataInterface` object.
 3. **Registry entry** — the sidecar is imported into `src/indexing/constant/page-metadata-registry.constant.ts` so `sitemap.ts` sees it.
 4. **Page header** — `PageHeader metadata= breadcrumbs=`, which emits the visible trail and the `BreadcrumbList` JSON-LD from that list, plus the `<h1>` and the visible updated date from the sidecar. Article routes render `ArticleSchema` explicitly; home and collection hubs omit it.
 5. **Schema and cross-links** — the schema primitives the page needs, plus in-prose `<Link>`s to sibling pages, always resolved through the neighbour’s sidecar (`href={xWingPageMetadata.path}`), never through a hardcoded string.
 
-`src/app/(en)/techniques/x-wing/page.tsx` is the reference technique page, `src/difficulty/screen/hard-sudoku-page.screen.tsx` the reference difficulty lander, `src/printable/screen/printable-hard-sudoku-page.screen.tsx` the reference article-schema page, `src/app/(en)/solver/page.tsx` the reference tool page, and `src/app/[locale]/page.tsx` with `src/home/screen/home-page.screen.tsx` the reference localized page.
+`src/technique/screen/x-wing-page.screen.tsx` is the reference technique page, `src/difficulty/screen/hard-sudoku-page.screen.tsx` the reference difficulty lander, `src/printable/screen/printable-hard-sudoku-page.screen.tsx` the reference article-schema page, `src/solver/screen/solver-page.screen.tsx` the reference tool page, and `src/app/[locale]/page.tsx` with `src/home/screen/home-page.screen.tsx` the reference localized page.
 
 ---
 
@@ -31,7 +32,7 @@ src/app/(en)/<route>/page.tsx              the route: metadata export, JSON-LD, 
 
 ### 2.1 One static route file per SEO page
 
-Every page lives at its own `src/app/(en)/<route>/page.tsx`; a localized page adds `src/app/[locale]/<route>/page.tsx`. Never collapse content pages into a dynamic `src/app/[slug]/page.tsx`, and never generate a family of pages from a slug-keyed content map. Adding a page means adding a folder; deleting a page means deleting that folder. The dated daily sudoku archive is the one content family on a `generateStaticParams` route, because its URLs are a function of the build date rather than authored pages; every dated page renders the same body and no copy is keyed by date.
+Every page lives at its own `src/app/(en)/<route>/page.tsx`; a localized page adds `src/app/[locale]/<route>/page.tsx`. Never collapse content pages into a dynamic `src/app/[slug]/page.tsx`, and never generate a family of pages from a slug-keyed content map. A page is its route folder, its screen and its sidecar; add or delete the three together. The dated daily sudoku archive is the one content family on a `generateStaticParams` route, because its URLs are a function of the build date rather than authored pages; every dated page renders the same body and no copy is keyed by date.
 
 The reason is not aesthetic. A dynamic route makes the content invisible to `grep`, hides which URLs actually exist behind a `generateStaticParams` array, and pushes per-page copy into a registry — which then has to grow a shape wide enough for every page in the family, and every page pays for every other page’s fields.
 
@@ -62,7 +63,7 @@ export const xWingPageMetadata: PageMetadataInterface = {
 - `title` is the **short** name: the breadcrumb crumb, the prev/next chain label, the `llms.txt` link text. Keep it terse.
 - `headline` is the **rendered `<h1>`**, and it is optional; when it is absent the `<h1>` falls back to `title`. `ArticleSchema` reads the same resolved value through `resolvePageHeadline`, so the structured-data headline and the visible headline cannot drift — they are the same string.
 
-Neither is ever retyped in the route file. `PageHeader` renders the `<h1>` from the sidecar. The home route renders `<h1>{resolvePageHeadline(homePageMetadata)}</h1>` directly to omit the updated-date line.
+Neither is ever retyped in the page. `PageHeader` renders the `<h1>` from the sidecar. The home route renders `<h1>{resolvePageHeadline(homePageMetadata)}</h1>` directly to omit the updated-date line.
 
 Where a family of pages shares a name that also exists as a display name outside any sidecar, the map is the authority and the sidecar derives from it:
 
@@ -91,11 +92,11 @@ Never allowed in a registry: FAQ questions or answers, how-to steps, hero bullet
 
 ### 2.4 Body copy lives in the page that renders it
 
-Section headings, prose, list items, FAQ entries, how-to steps, captions, and CTA text are written inline as JSX in the route file. A reader must be able to grep a visible sentence and land on the route that renders it.
+Section headings, prose, list items, FAQ entries, how-to steps, captions, and CTA text are written inline as JSX in the page's screen. A reader must be able to grep a visible sentence and land on the one file that holds it.
 
 The `<h1>` is the one exception, and §2.2 explains why: it is also the `Article` headline, so it lives in the sidecar as `headline` and is rendered by `PageHeader`. It is still greppable, one file across from the copy it heads.
 
-The entry lists of §2.5 live in the same route file. Do not move copy out of it, into shared constants or keyed content objects, and do not build a fixed list by mapping over an array of strings just to shorten a file. Long content pages are expected to be long; that is why the technique pages carry a narrow `max-lines-per-function` disable with a justification.
+The entry lists of §2.5 live in the same screen. Do not move copy out of it, into shared constants or keyed content objects, and do not build a fixed list by mapping over an array of strings just to shorten a file. Long content pages are expected to be long; that is why `max-lines-per-function` is off for screens.
 
 Iteration over data is fine and unrelated: `TierLadderTable` maps over solver-generated reports, `PuzzleBoard` maps over parsed grid rows, and hub pages map over nothing at all. The line is authored prose versus computed data.
 
@@ -103,7 +104,7 @@ Values that must not drift from generated output are the exception that proves t
 
 ### 2.5 Typed entries: one source for the schema and the visible copy
 
-Multi-entry authored content (FAQ entries, how-to steps, feature bullets, breadcrumb items) is a typed list the parent component reads. The list is a `const` in the route file, above the page component. A list whose entries use `buildLocalizedPagePath`, `t`, `<Trans>`, a prop or a local value goes inside the component: code at module level runs before a locale is active, so a localized path would be the English one there. Lint rejects `buildLocalizedPagePath` and `getActiveLocale` outside a function.
+Multi-entry authored content (FAQ entries, how-to steps, feature bullets, breadcrumb items) is a typed list the parent component reads. The list is a `const` in the screen file, above the component. A list whose entries use `buildLocalizedPagePath`, `t`, `<Trans>`, a prop or a local value goes inside the component: code at module level runs before a locale is active, so a localized path would be the English one there. Lint rejects `buildLocalizedPagePath` and `getActiveLocale` outside a function.
 
 ```tsx
 const FAQ_ENTRIES = [
@@ -281,10 +282,10 @@ Treat a rejected submission as a configuration question, not a retry loop: reche
 ## 5. Adding a new content page
 
 1. Create `src/<module>/metadata/<page>.metadata.ts` with a `PageMetadataInterface` object: `path`, a short `title`, the `<h1>` text as `headline`, a keyword-first `metaTitle`, a `metaDescription` that reads as a sentence, `publishedAt`, `updatedAt`, `changeFrequency`, `priority`.
-2. Create `src/app/(en)/<route>/page.tsx` and export `const metadata: Metadata = buildPageMetadata(<page>Metadata);`.
+2. Create the screen `src/<module>/screen/<page>.screen.tsx`, and the route `src/app/(en)/<route>/page.tsx` that exports `const metadata: Metadata = buildPageMetadata(<page>Metadata);` and the screen as its default export.
 3. Register the sidecar in `src/indexing/constant/page-metadata-registry.constant.ts`, placed in the reading order of the site, not alphabetically.
 4. Open with `PageHeader metadata= breadcrumbs=` — it renders the trail, the `<h1>` and the visible updated date — then a definition-first opening paragraph that answers the query in the first sentence. The home route alone renders a plain `<h1>` through `resolvePageHeadline`.
-5. Write the body copy inline. Reach for the concern → primitive table before writing any new component.
+5. Write the body copy inline in the screen. Reach for the concern → primitive table before writing any new component.
 6. Add the extra schema the page earns: `ArticleSchema` explicitly on article routes, `SoftwareApplicationSchema` for product surfaces and `FaqPage` for questions. Use `HowTo` for visible procedures, and `withSchema` only where the page should publish HowTo JSON-LD. Feed each one an entry list or sidecar fields — never a duplicated string.
 7. Link outward through neighbouring sidecars, and add the inbound link from at least one hub page so the new URL is reachable.
 8. Add prev / next navigation if the page belongs to a chain.
