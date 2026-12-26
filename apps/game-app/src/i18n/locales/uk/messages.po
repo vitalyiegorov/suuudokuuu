@@ -15,7 +15,7 @@ msgstr ""
 
 #. placeholder {0}: 0
 #. placeholder {0}: 3
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, one {# помилка} few {# помилки} many {# помилок} other {# помилки}}"
 
@@ -193,7 +193,7 @@ msgstr "Знак «+» означає, що це судоку має щонай�
 msgid "A chain links the highlighted ends, so {firstEnd} or {lastEnd} is true."
 msgstr "Ланцюг з'єднує підсвічені кінці, тож істинне {firstEnd} або {lastEnd}."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "A direct Reveal costs one level only when you apply it."
 msgstr "Пряме відкриття цифри коштує один рівень лише тоді, коли ви його застосовуєте."
 
@@ -237,7 +237,7 @@ msgstr "AIC"
 msgid "All"
 msgstr "Усі"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "All of a number (1-9)"
 msgstr "Усі клітинки числа (1-9)"
 
@@ -260,7 +260,7 @@ msgstr "Завжди вимкнено"
 msgid "Always on"
 msgstr "Завжди увімкнено"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "An assist is charged once, as a fraction of one plain placement at your difficulty and mistake limit:"
 msgstr "Допомога списується один раз — як частка одного звичайного розміщення для вашої складності та ліміту помилок:"
 
@@ -285,7 +285,7 @@ msgstr "Застосувати"
 msgid "Apply & next"
 msgstr "Застосувати й далі"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Assists"
 msgstr "Допоміжні дії"
 
@@ -310,7 +310,7 @@ msgstr "Середнє"
 msgid "Avg recent {averageRecentSeText} · Most played {mostPlayedDifficultyText}"
 msgstr "Сер. останні {averageRecentSeText} · Найчастіше {mostPlayedDifficultyText}"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Avoid mistakes - they cost you points!"
 msgstr "Уникайте помилок: вони знімають бали."
 
@@ -353,11 +353,11 @@ msgstr "Збалансоване розв’язання"
 msgid "Bands"
 msgstr "Діапазони"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "Base score"
 msgstr "Базові бали"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Be fast to minimize time penalties"
 msgstr "Грайте швидко, щоб зменшити штрафи за час"
 
@@ -400,7 +400,7 @@ msgstr "Кольори дошки та вигляд екранів"
 msgid "Board states told apart by lightness and outlines, not hue"
 msgstr "Стани дошки розрізняються світлістю та контурами, а не відтінком"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Box (3×3 cells)"
 msgstr "Блок (3×3 клітинки)"
 
@@ -574,7 +574,7 @@ msgstr "Закрити підказку"
 msgid "Colorblind safe"
 msgstr "Безпечна для дальтоніків"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Column"
 msgstr "Стовпець"
 
@@ -594,7 +594,7 @@ msgstr "Зручний"
 msgid "Commit {commitShortSha}"
 msgstr "Коміт {commitShortSha}"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Complete rows, columns, and boxes for huge bonuses"
 msgstr "Завершуйте рядки, стовпці й блоки заради великих бонусів"
 
@@ -610,7 +610,7 @@ msgstr "Завершені ігри будуть доступні для пов�
 msgid "Completion animations"
 msgstr "Анімації завершення"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Completion bonuses"
 msgstr "Бонуси за завершення"
 
@@ -761,7 +761,7 @@ msgstr "Завантажує APK збірки для розробки на Andro
 msgid "Duplicate"
 msgstr "Дублювати"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "Each correct placement starts with a base value:"
 msgstr "Кожне правильне розміщення починається з базового значення:"
 
@@ -769,7 +769,7 @@ msgstr "Кожне правильне розміщення починаєтьс�
 msgid "Each highlighted group has one more candidate than cells, and the two groups share a digit that only one of them can hold."
 msgstr "Кожна підсвічена група має на одного кандидата більше, ніж клітинок, і обидві групи ділять цифру, яку може містити лише одна з них."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Each hint level you reveal"
 msgstr "Кожен відкритий рівень підказки"
 
@@ -778,7 +778,6 @@ msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "Кожна позначена клітинка бачить усі підсвічені клітинки, тож {eliminationList}."
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Easy"
 msgstr "Легкий"
 
@@ -850,7 +849,7 @@ msgstr "Сітка для експертів"
 msgid "Export backup"
 msgstr "Експортувати резервну копію"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Extra points are awarded when your placement completes:"
 msgstr "Додаткові бали нараховуються, коли ваш хід завершує:"
 
@@ -978,7 +977,6 @@ msgid "handwritten"
 msgstr "від руки"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Hard"
 msgstr "Важкий"
 
@@ -989,7 +987,7 @@ msgstr "Вибрано «Важкий». Переглядайте заверше
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Hardcore"
 msgstr "Хардкор"
@@ -999,7 +997,6 @@ msgid "Hardest solve"
 msgstr "Найскладніше судоку"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Hell"
 msgstr "Пекло"
 
@@ -1181,7 +1178,6 @@ msgid "Incomplete"
 msgstr "Незавершено"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Infinity"
 msgstr "Нескінченність"
 
@@ -1344,7 +1340,7 @@ msgstr "m"
 msgid "Match the reduce motion setting of your device"
 msgstr "Відповідати системному налаштуванню зменшення руху"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "Max mistakes bonus"
 msgstr "Бонус за дозволені помилки"
 
@@ -1357,7 +1353,6 @@ msgid "Maybe later"
 msgstr "Може, пізніше"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Medium"
 msgstr "Середній"
 
@@ -1365,7 +1360,7 @@ msgstr "Середній"
 msgid "Menus, settings, and game text"
 msgstr "Меню, налаштування та текст гри"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "minimum {minimumHintPenalty} points"
 msgstr "щонайменше {minimumHintPenalty} балів"
 
@@ -1377,7 +1372,7 @@ msgstr "Мінімальні бали"
 #: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 #: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 #: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
@@ -1433,7 +1428,6 @@ msgid "New puzzle in {hoursText} {minutesText}"
 msgstr "Нове судоку через {hoursText} {minutesText}"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Newbie"
 msgstr "Новачок"
 
@@ -1454,7 +1448,6 @@ msgid "Next move"
 msgstr "Наступний хід"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Nightmare"
 msgstr "Кошмар"
 
@@ -1482,7 +1475,7 @@ msgstr "Без додаткових проміжків між клітинкам
 msgid "No games yet"
 msgstr "Ігор ще немає"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "No limit"
 msgstr "Без обмежень"
@@ -1544,11 +1537,11 @@ msgstr "Смуга панелі цифр"
 msgid "Numpad track (filled)"
 msgstr "Смуга панелі цифр (заповнена)"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "of current score"
 msgstr "від поточного рахунку"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "of one placement"
 msgstr "від одного розміщення"
 
@@ -1630,11 +1623,11 @@ msgstr "Пауза"
 msgid "Paused"
 msgstr "Пауза"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Penalties"
 msgstr "Штрафи"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Penalty formula"
 msgstr "Формула штрафу"
 
@@ -1642,11 +1635,11 @@ msgstr "Формула штрафу"
 msgid "Pencil marks"
 msgstr "Олівцеві позначки"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "per mistake"
 msgstr "за помилку"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "per second"
 msgstr "за секунду"
 
@@ -1680,7 +1673,7 @@ msgstr "Зіграти знову"
 msgid "Play free Sudoku online with seven difficulty levels, hints, and no ads. Fast, distraction-free puzzles in your browser."
 msgstr "Грайте у безкоштовне судоку онлайн: сім рівнів складності, підказки та жодної реклами. Швидкі судоку без відволікань просто у браузері."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Play on higher difficulties for bigger multipliers"
 msgstr "Грайте на вищій складності, щоб отримати більші множники"
 
@@ -1705,7 +1698,7 @@ msgstr "Грати сьогодні"
 msgid "Played"
 msgstr "Зіграно"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "Playing with fewer mistakes allowed gives you a score multiplier:"
 msgstr "Що менше помилок дозволено, то більший множник балів:"
 
@@ -1717,7 +1710,7 @@ msgstr "Вказівна пара"
 msgid "Pointing Triple"
 msgstr "Вказівна трійка"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Points are deducted for:"
 msgstr "Бали віднімаються за:"
 
@@ -1820,7 +1813,7 @@ msgid "Region Forcing Chain"
 msgstr "Примусовий ланцюг області"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Relaxed"
 msgstr "Спокійний"
@@ -1894,7 +1887,7 @@ msgstr "Партія суперника"
 msgid "Rival's time to beat"
 msgstr "Час суперника, який треба побити"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Row"
 msgstr "Рядок"
 
@@ -1967,7 +1960,7 @@ msgstr "Сканувати судоку"
 msgid "Score"
 msgstr "Бали"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "score × coefficient × count"
 msgstr "бали × коефіцієнт × кількість"
 
@@ -2157,7 +2150,7 @@ msgid "Spacious"
 msgstr "Просторий"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Standard"
@@ -2408,7 +2401,7 @@ msgstr "Це відкриває цифру позначеної клітинки
 msgid "This theme will be removed permanently."
 msgstr "Цю тему буде видалено назавжди."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "Це значення множиться на коефіцієнт складності:"
 
@@ -2424,7 +2417,7 @@ msgstr "Щільний"
 #: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 #: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
 #: src/screens/components/home-screen/home-screen-best-run/home-screen-best-run.tsx
 #: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
@@ -2443,7 +2436,7 @@ msgstr "Таймер"
 msgid "Tiny"
 msgstr "Крихітний"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Tips for high scores"
 msgstr "Поради для високих результатів"
 
@@ -2511,11 +2504,11 @@ msgstr "Не вдалося почати інсталяцію"
 msgid "Undo"
 msgstr "Відмінити"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Undo also returns the points that the undone placement earned, so replaying the same cell can never earn them twice. A hint has up to four levels: the technique and region, the pattern cells, the full walkthrough, and placing the digit. Each level is charged when you reveal it, so dismissing a hint keeps only the levels you already saw. Undoing a pencil mark is always free."
 msgstr "Скасування ходу також повертає бали, зароблені за це розміщення, тож за ту саму клітинку їх не можна отримати двічі. Підказка має до чотирьох рівнів: прийом і область, клітинки шаблону, повне покрокове пояснення та розміщення цифри. Кожен рівень оплачується, коли ви його відкриваєте, тож закриття підказки зберігає лише ті рівні, які ви вже бачили. Скасування олівцевої позначки завжди безплатне."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Undoing a placement"
 msgstr "Скасування розміщення"
 

@@ -15,7 +15,7 @@ msgstr ""
 
 #. placeholder {0}: 0
 #. placeholder {0}: 3
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, one {# error} other {# errores}}"
 
@@ -193,7 +193,7 @@ msgstr "Un “+” significa que este sudoku es al menos SE {seRatingCeilingText
 msgid "A chain links the highlighted ends, so {firstEnd} or {lastEnd} is true."
 msgstr "Una cadena une los extremos destacados, así que {firstEnd} o {lastEnd} es verdadero."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "A direct Reveal costs one level only when you apply it."
 msgstr "Revelar directamente cuesta un nivel solo cuando lo aplicas."
 
@@ -237,7 +237,7 @@ msgstr "AIC"
 msgid "All"
 msgstr "Todas"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "All of a number (1-9)"
 msgstr "Todas las casillas de un número (1-9)"
 
@@ -260,7 +260,7 @@ msgstr "Siempre desactivadas"
 msgid "Always on"
 msgstr "Siempre activadas"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "An assist is charged once, as a fraction of one plain placement at your difficulty and mistake limit:"
 msgstr "Una ayuda se cobra una sola vez, como una fracción de una colocación normal según tu dificultad y tu límite de errores:"
 
@@ -285,7 +285,7 @@ msgstr "Aplicar"
 msgid "Apply & next"
 msgstr "Aplicar y siguiente"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Assists"
 msgstr "Ayudas"
 
@@ -310,7 +310,7 @@ msgstr "Promedio"
 msgid "Avg recent {averageRecentSeText} · Most played {mostPlayedDifficultyText}"
 msgstr "Media {averageRecentSeText} · Más jugada {mostPlayedDifficultyText}"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Avoid mistakes - they cost you points!"
 msgstr "Evita errores: te restan puntos."
 
@@ -353,11 +353,11 @@ msgstr "Resolución equilibrada"
 msgid "Bands"
 msgstr "Rangos"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "Base score"
 msgstr "Puntuación base"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Be fast to minimize time penalties"
 msgstr "Sé rápido para minimizar las penalizaciones de tiempo"
 
@@ -400,7 +400,7 @@ msgstr "Colores del tablero y apariencia de la pantalla"
 msgid "Board states told apart by lightness and outlines, not hue"
 msgstr "Los estados del tablero se distinguen por luminosidad y contornos, no por el tono"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Box (3×3 cells)"
 msgstr "Caja (3×3 celdas)"
 
@@ -574,7 +574,7 @@ msgstr "Cerrar sugerencia"
 msgid "Colorblind safe"
 msgstr "Apto para daltónicos"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Column"
 msgstr "Columna"
 
@@ -594,7 +594,7 @@ msgstr "Cómodo"
 msgid "Commit {commitShortSha}"
 msgstr "Commit {commitShortSha}"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Complete rows, columns, and boxes for huge bonuses"
 msgstr "Completa filas, columnas y cajas para obtener bonificaciones enormes"
 
@@ -610,7 +610,7 @@ msgstr "Las partidas completadas estarán listas para repetir."
 msgid "Completion animations"
 msgstr "Animaciones de completado"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Completion bonuses"
 msgstr "Bonificaciones por completar"
 
@@ -761,7 +761,7 @@ msgstr "Descarga el APK de desarrollo para Android"
 msgid "Duplicate"
 msgstr "Duplicar"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "Each correct placement starts with a base value:"
 msgstr "Cada colocación correcta comienza con un valor base:"
 
@@ -769,7 +769,7 @@ msgstr "Cada colocación correcta comienza con un valor base:"
 msgid "Each highlighted group has one more candidate than cells, and the two groups share a digit that only one of them can hold."
 msgstr "Cada grupo destacado tiene un candidato más que celdas, y los dos grupos comparten un dígito que solo uno de ellos puede contener."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Each hint level you reveal"
 msgstr "Cada nivel de pista que reveles"
 
@@ -778,7 +778,6 @@ msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "Cada celda marcada ve todas las celdas destacadas, así que {eliminationList}."
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Easy"
 msgstr "Fácil"
 
@@ -850,7 +849,7 @@ msgstr "Cuadrícula experta"
 msgid "Export backup"
 msgstr "Exportar copia de seguridad"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Extra points are awarded when your placement completes:"
 msgstr "Ganas puntos extra cuando tu jugada completa:"
 
@@ -978,7 +977,6 @@ msgid "handwritten"
 msgstr "a mano"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Hard"
 msgstr "Difícil"
 
@@ -989,7 +987,7 @@ msgstr "Difícil está seleccionado. Repite los sudokus terminados, jugada a jug
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Hardcore"
 msgstr "Hardcore"
@@ -999,7 +997,6 @@ msgid "Hardest solve"
 msgstr "Sudoku más difícil"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Hell"
 msgstr "Infierno"
 
@@ -1181,7 +1178,6 @@ msgid "Incomplete"
 msgstr "Incompleto"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Infinity"
 msgstr "Infinito"
 
@@ -1344,7 +1340,7 @@ msgstr "m"
 msgid "Match the reduce motion setting of your device"
 msgstr "Seguir el ajuste de reducción de movimiento de tu dispositivo"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "Max mistakes bonus"
 msgstr "Bonificación por errores permitidos"
 
@@ -1357,7 +1353,6 @@ msgid "Maybe later"
 msgstr "Quizás más tarde"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Medium"
 msgstr "Intermedio"
 
@@ -1365,7 +1360,7 @@ msgstr "Intermedio"
 msgid "Menus, settings, and game text"
 msgstr "Menús, ajustes y textos del juego"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "minimum {minimumHintPenalty} points"
 msgstr "mínimo {minimumHintPenalty} puntos"
 
@@ -1377,7 +1372,7 @@ msgstr "Puntuación mínima"
 #: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 #: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 #: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
@@ -1433,7 +1428,6 @@ msgid "New puzzle in {hoursText} {minutesText}"
 msgstr "Nuevo sudoku en {hoursText} {minutesText}"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Newbie"
 msgstr "Novato"
 
@@ -1454,7 +1448,6 @@ msgid "Next move"
 msgstr "Jugada siguiente"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Nightmare"
 msgstr "Pesadilla"
 
@@ -1482,7 +1475,7 @@ msgstr "Sin espacios adicionales entre celdas"
 msgid "No games yet"
 msgstr "Aún no hay partidas"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "No limit"
 msgstr "Sin límite"
@@ -1544,11 +1537,11 @@ msgstr "Barra del teclado numérico"
 msgid "Numpad track (filled)"
 msgstr "Barra del teclado numérico (rellena)"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "of current score"
 msgstr "de la puntuación actual"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "of one placement"
 msgstr "de una colocación"
 
@@ -1630,11 +1623,11 @@ msgstr "Pausa"
 msgid "Paused"
 msgstr "En pausa"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Penalties"
 msgstr "Penalizaciones"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Penalty formula"
 msgstr "Fórmula de penalización"
 
@@ -1642,11 +1635,11 @@ msgstr "Fórmula de penalización"
 msgid "Pencil marks"
 msgstr "Anotaciones"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "per mistake"
 msgstr "por error"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "per second"
 msgstr "por segundo"
 
@@ -1680,7 +1673,7 @@ msgstr "Jugar de nuevo"
 msgid "Play free Sudoku online with seven difficulty levels, hints, and no ads. Fast, distraction-free puzzles in your browser."
 msgstr "Juega al sudoku gratis en línea con siete niveles de dificultad, sugerencias y sin anuncios. Sudokus rápidos y sin distracciones en tu navegador."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Play on higher difficulties for bigger multipliers"
 msgstr "Juega en dificultades más altas para obtener multiplicadores mayores"
 
@@ -1705,7 +1698,7 @@ msgstr "Jugar hoy"
 msgid "Played"
 msgstr "Jugadas"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "Playing with fewer mistakes allowed gives you a score multiplier:"
 msgstr "Jugar con menos errores permitidos te da un multiplicador de puntuación:"
 
@@ -1717,7 +1710,7 @@ msgstr "Par apuntador"
 msgid "Pointing Triple"
 msgstr "Trío apuntador"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Points are deducted for:"
 msgstr "Los puntos se deducen por:"
 
@@ -1820,7 +1813,7 @@ msgid "Region Forcing Chain"
 msgstr "Cadena forzada de región"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Relaxed"
 msgstr "Relajado"
@@ -1894,7 +1887,7 @@ msgstr "Partida del rival"
 msgid "Rival's time to beat"
 msgstr "Tiempo del rival a superar"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Row"
 msgstr "Fila"
 
@@ -1967,7 +1960,7 @@ msgstr "Escanear un sudoku"
 msgid "Score"
 msgstr "Puntuación"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "score × coefficient × count"
 msgstr "puntuación × coeficiente × cantidad"
 
@@ -2157,7 +2150,7 @@ msgid "Spacious"
 msgstr "Amplio"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Standard"
@@ -2408,7 +2401,7 @@ msgstr "Esto revela el número de la casilla marcada según la solución."
 msgid "This theme will be removed permanently."
 msgstr "Este tema se eliminará de forma permanente."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "Este valor se multiplica por el coeficiente de dificultad:"
 
@@ -2424,7 +2417,7 @@ msgstr "Ajustado"
 #: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 #: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
 #: src/screens/components/home-screen/home-screen-best-run/home-screen-best-run.tsx
 #: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
@@ -2443,7 +2436,7 @@ msgstr "Temporizador"
 msgid "Tiny"
 msgstr "Diminuto"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Tips for high scores"
 msgstr "Consejos para puntuaciones altas"
 
@@ -2511,11 +2504,11 @@ msgstr "No se puede iniciar la instalación"
 msgid "Undo"
 msgstr "Deshacer"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Undo also returns the points that the undone placement earned, so replaying the same cell can never earn them twice. A hint has up to four levels: the technique and region, the pattern cells, the full walkthrough, and placing the digit. Each level is charged when you reveal it, so dismissing a hint keeps only the levels you already saw. Undoing a pencil mark is always free."
 msgstr "Deshacer también devuelve los puntos que ganó la colocación deshecha, así que repetir la misma celda nunca puede dar esos puntos dos veces. Una pista tiene hasta cuatro niveles: la técnica y la región, las celdas del patrón, el recorrido completo y la colocación del dígito. Cada nivel se cobra al revelarlo, así que cerrar una pista solo cuenta los niveles que ya viste. Deshacer una marca de lápiz siempre es gratis."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Undoing a placement"
 msgstr "Deshacer una colocación"
 

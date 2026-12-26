@@ -13,7 +13,7 @@ msgstr ""
 
 #. placeholder {0}: 0
 #. placeholder {0}: 3
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, one {# kesalahan} other {# kesalahan}}"
 
@@ -191,7 +191,7 @@ msgstr "Tanda “+” berarti sudoku ini setidaknya SE {seRatingCeilingText}. Di
 msgid "A chain links the highlighted ends, so {firstEnd} or {lastEnd} is true."
 msgstr "Sebuah rantai menghubungkan kedua ujung yang disorot, sehingga {firstEnd} atau {lastEnd} benar."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "A direct Reveal costs one level only when you apply it."
 msgstr "Pengungkapan langsung dikenai biaya satu tingkat hanya saat Anda menerapkannya."
 
@@ -235,7 +235,7 @@ msgstr "AIC"
 msgid "All"
 msgstr "Semua"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "All of a number (1-9)"
 msgstr "Semua kotak dengan satu angka (1-9)"
 
@@ -258,7 +258,7 @@ msgstr "Selalu mati"
 msgid "Always on"
 msgstr "Selalu aktif"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "An assist is charged once, as a fraction of one plain placement at your difficulty and mistake limit:"
 msgstr "Bantuan dihitung sekali saja, sebagai bagian dari satu penempatan biasa pada tingkat kesulitan dan batas kesalahanmu:"
 
@@ -283,7 +283,7 @@ msgstr "Terapkan"
 msgid "Apply & next"
 msgstr "Terapkan & berikutnya"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Assists"
 msgstr "Bantuan"
 
@@ -308,7 +308,7 @@ msgstr "Rata-rata"
 msgid "Avg recent {averageRecentSeText} · Most played {mostPlayedDifficultyText}"
 msgstr "Rata-rata {averageRecentSeText} · Terbanyak {mostPlayedDifficultyText}"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Avoid mistakes - they cost you points!"
 msgstr "Hindari kesalahan: itu mengurangi poin."
 
@@ -351,11 +351,11 @@ msgstr "Penyelesaian seimbang"
 msgid "Bands"
 msgstr "Rentang"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "Base score"
 msgstr "Skor dasar"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Be fast to minimize time penalties"
 msgstr "Main cepat untuk mengurangi penalti waktu"
 
@@ -398,7 +398,7 @@ msgstr "Warna papan dan tampilan layar"
 msgid "Board states told apart by lightness and outlines, not hue"
 msgstr "Kondisi papan dibedakan lewat kecerahan dan garis tepi, bukan warna"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Box (3×3 cells)"
 msgstr "Kotak (3×3 sel)"
 
@@ -572,7 +572,7 @@ msgstr "Tutup petunjuk"
 msgid "Colorblind safe"
 msgstr "Ramah buta warna"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Column"
 msgstr "Kolom"
 
@@ -592,7 +592,7 @@ msgstr "Nyaman"
 msgid "Commit {commitShortSha}"
 msgstr "Commit {commitShortSha}"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Complete rows, columns, and boxes for huge bonuses"
 msgstr "Selesaikan baris, kolom, dan kotak untuk bonus besar"
 
@@ -608,7 +608,7 @@ msgstr "Game yang selesai siap diputar ulang."
 msgid "Completion animations"
 msgstr "Animasi penyelesaian"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Completion bonuses"
 msgstr "Bonus penyelesaian"
 
@@ -759,7 +759,7 @@ msgstr "Mengunduh APK pengembangan Android"
 msgid "Duplicate"
 msgstr "Duplikat"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "Each correct placement starts with a base value:"
 msgstr "Setiap penempatan benar dimulai dari nilai dasar:"
 
@@ -767,7 +767,7 @@ msgstr "Setiap penempatan benar dimulai dari nilai dasar:"
 msgid "Each highlighted group has one more candidate than cells, and the two groups share a digit that only one of them can hold."
 msgstr "Setiap grup yang disorot punya satu kandidat lebih banyak daripada jumlah selnya, dan kedua grup berbagi satu angka yang hanya bisa dimiliki salah satunya."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Each hint level you reveal"
 msgstr "Setiap level petunjuk yang dibuka"
 
@@ -776,7 +776,6 @@ msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "Setiap sel yang ditandai melihat semua sel yang disorot, sehingga {eliminationList}."
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Easy"
 msgstr "Mudah"
 
@@ -848,7 +847,7 @@ msgstr "Grid ahli"
 msgid "Export backup"
 msgstr "Ekspor cadangan"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Extra points are awarded when your placement completes:"
 msgstr "Poin ekstra diberikan saat langkahmu menyelesaikan:"
 
@@ -976,7 +975,6 @@ msgid "handwritten"
 msgstr "tulisan tangan"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Hard"
 msgstr "Sulit"
 
@@ -987,7 +985,7 @@ msgstr "Sulit dipilih. Putar ulang teka-teki yang selesai, langkah demi langkah,
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Hardcore"
 msgstr "Hardcore"
@@ -997,7 +995,6 @@ msgid "Hardest solve"
 msgstr "Sudoku tersulit"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Hell"
 msgstr "Neraka"
 
@@ -1179,7 +1176,6 @@ msgid "Incomplete"
 msgstr "Belum selesai"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Infinity"
 msgstr "Tak Terhingga"
 
@@ -1342,7 +1338,7 @@ msgstr "m"
 msgid "Match the reduce motion setting of your device"
 msgstr "Ikuti pengaturan pengurangan gerak di perangkatmu"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "Max mistakes bonus"
 msgstr "Bonus batas kesalahan"
 
@@ -1355,7 +1351,6 @@ msgid "Maybe later"
 msgstr "Mungkin nanti"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Medium"
 msgstr "Sedang"
 
@@ -1363,7 +1358,7 @@ msgstr "Sedang"
 msgid "Menus, settings, and game text"
 msgstr "Menu, pengaturan, dan teks permainan"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "minimum {minimumHintPenalty} points"
 msgstr "minimal {minimumHintPenalty} poin"
 
@@ -1375,7 +1370,7 @@ msgstr "Skor minimum"
 #: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 #: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 #: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
@@ -1431,7 +1426,6 @@ msgid "New puzzle in {hoursText} {minutesText}"
 msgstr "Sudoku baru dalam {hoursText} {minutesText}"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Newbie"
 msgstr "Pemula"
 
@@ -1452,7 +1446,6 @@ msgid "Next move"
 msgstr "Langkah berikutnya"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Nightmare"
 msgstr "Mimpi buruk"
 
@@ -1480,7 +1473,7 @@ msgstr "Tanpa jarak tambahan antar sel"
 msgid "No games yet"
 msgstr "Belum ada game"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "No limit"
 msgstr "Tanpa batas"
@@ -1542,11 +1535,11 @@ msgstr "Bilah numpad"
 msgid "Numpad track (filled)"
 msgstr "Bilah numpad (terisi)"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "of current score"
 msgstr "dari skor saat ini"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "of one placement"
 msgstr "dari satu penempatan"
 
@@ -1628,11 +1621,11 @@ msgstr "Jeda"
 msgid "Paused"
 msgstr "Dijeda"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Penalties"
 msgstr "Penalti"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Penalty formula"
 msgstr "Rumus penalti"
 
@@ -1640,11 +1633,11 @@ msgstr "Rumus penalti"
 msgid "Pencil marks"
 msgstr "Tanda pensil"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "per mistake"
 msgstr "per kesalahan"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "per second"
 msgstr "per detik"
 
@@ -1678,7 +1671,7 @@ msgstr "Main lagi"
 msgid "Play free Sudoku online with seven difficulty levels, hints, and no ads. Fast, distraction-free puzzles in your browser."
 msgstr "Main sudoku gratis online dengan tujuh tingkat kesulitan, petunjuk, dan tanpa iklan. Sudoku cepat tanpa gangguan langsung di browsermu."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Play on higher difficulties for bigger multipliers"
 msgstr "Main di tingkat lebih sulit untuk pengali lebih besar"
 
@@ -1703,7 +1696,7 @@ msgstr "Main hari ini"
 msgid "Played"
 msgstr "Dimainkan"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "Playing with fewer mistakes allowed gives you a score multiplier:"
 msgstr "Batas kesalahan lebih sedikit memberi pengali skor:"
 
@@ -1715,7 +1708,7 @@ msgstr "Pasangan Penunjuk"
 msgid "Pointing Triple"
 msgstr "Tripel Penunjuk"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Points are deducted for:"
 msgstr "Poin dikurangi untuk:"
 
@@ -1818,7 +1811,7 @@ msgid "Region Forcing Chain"
 msgstr "Rantai Paksa Region"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Relaxed"
 msgstr "Santai"
@@ -1892,7 +1885,7 @@ msgstr "Permainan lawan"
 msgid "Rival's time to beat"
 msgstr "Waktu lawan yang harus dikalahkan"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Row"
 msgstr "Baris"
 
@@ -1965,7 +1958,7 @@ msgstr "Pindai sudoku"
 msgid "Score"
 msgstr "Skor"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "score × coefficient × count"
 msgstr "skor × koefisien × jumlah"
 
@@ -2155,7 +2148,7 @@ msgid "Spacious"
 msgstr "Lapang"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Standard"
@@ -2406,7 +2399,7 @@ msgstr "Ini menampilkan angka pada sel yang ditandai dari solusi."
 msgid "This theme will be removed permanently."
 msgstr "Tema ini akan dihapus secara permanen."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "Nilai ini dikalikan dengan koefisien tingkat kesulitan:"
 
@@ -2422,7 +2415,7 @@ msgstr "Rapat"
 #: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 #: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
 #: src/screens/components/home-screen/home-screen-best-run/home-screen-best-run.tsx
 #: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
@@ -2441,7 +2434,7 @@ msgstr "Timer"
 msgid "Tiny"
 msgstr "Mini"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Tips for high scores"
 msgstr "Tips skor tinggi"
 
@@ -2509,11 +2502,11 @@ msgstr "Tidak dapat memulai penginstalan"
 msgid "Undo"
 msgstr "Urungkan"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Undo also returns the points that the undone placement earned, so replaying the same cell can never earn them twice. A hint has up to four levels: the technique and region, the pattern cells, the full walkthrough, and placing the digit. Each level is charged when you reveal it, so dismissing a hint keeps only the levels you already saw. Undoing a pencil mark is always free."
 msgstr "Urungkan juga mengembalikan poin yang diperoleh penempatan yang diurungkan, sehingga mengulang sel yang sama tidak pernah bisa memberi poin dua kali. Petunjuk memiliki hingga empat level: teknik dan wilayah, sel pola, penjelasan lengkap, dan penempatan angka. Setiap level dikenai biaya saat Anda membukanya, jadi menutup petunjuk hanya menghitung level yang sudah Anda lihat. Mengurungkan catatan pensil selalu gratis."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Undoing a placement"
 msgstr "Mengurungkan penempatan"
 

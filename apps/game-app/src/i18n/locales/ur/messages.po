@@ -13,7 +13,7 @@ msgstr ""
 
 #. placeholder {0}: 0
 #. placeholder {0}: 3
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, one {# غلطی} other {# غلطیاں}}"
 
@@ -191,7 +191,7 @@ msgstr "“+” کا مطلب ہے کہ یہ سوڈوکو کم از کم SE {seR
 msgid "A chain links the highlighted ends, so {firstEnd} or {lastEnd} is true."
 msgstr "ایک زنجیر نمایاں کردہ دونوں سروں کو جوڑتی ہے، اس لیے {firstEnd} یا {lastEnd} درست ہے۔"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "A direct Reveal costs one level only when you apply it."
 msgstr "براہِ راست ہندسہ ظاہر کرنے پر صرف اسے لاگو کرنے کے وقت ایک درجے کی قیمت لگتی ہے۔"
 
@@ -235,7 +235,7 @@ msgstr "AIC"
 msgid "All"
 msgstr "سب"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "All of a number (1-9)"
 msgstr "کسی نمبر کے تمام خانے (1-9)"
 
@@ -258,7 +258,7 @@ msgstr "ہمیشہ بند"
 msgid "Always on"
 msgstr "ہمیشہ چالو"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "An assist is charged once, as a fraction of one plain placement at your difficulty and mistake limit:"
 msgstr "مدد صرف ایک بار شمار ہوتی ہے — آپ کی مشکل اور غلطیوں کی حد کے مطابق ایک عام درست خانے کے ایک حصے کے برابر:"
 
@@ -283,7 +283,7 @@ msgstr "لاگو کریں"
 msgid "Apply & next"
 msgstr "لاگو کریں اور آگے"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Assists"
 msgstr "مددگار سہولتیں"
 
@@ -308,7 +308,7 @@ msgstr "اوسط"
 msgid "Avg recent {averageRecentSeText} · Most played {mostPlayedDifficultyText}"
 msgstr "حالیہ اوسط {averageRecentSeText} · سب سے زیادہ کھیلا {mostPlayedDifficultyText}"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Avoid mistakes - they cost you points!"
 msgstr "غلطیوں سے بچیں: یہ آپ کے پوائنٹس کم کرتی ہیں۔"
 
@@ -351,11 +351,11 @@ msgstr "متوازن حل"
 msgid "Bands"
 msgstr "درجے"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "Base score"
 msgstr "بنیادی اسکور"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Be fast to minimize time penalties"
 msgstr "وقت کی پنالٹی کم کرنے کے لیے تیز کھیلیں"
 
@@ -398,7 +398,7 @@ msgstr "بورڈ کے رنگ اور اسکرین کی شکل"
 msgid "Board states told apart by lightness and outlines, not hue"
 msgstr "بورڈ کی حالتیں رنگت سے نہیں بلکہ روشنی اور خاکے سے الگ کی جاتی ہیں"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Box (3×3 cells)"
 msgstr "بلاک (3×3 خانے)"
 
@@ -572,7 +572,7 @@ msgstr "اشارہ بند کریں"
 msgid "Colorblind safe"
 msgstr "رنگوں کی نابینائی کے لیے موزوں"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Column"
 msgstr "کالم"
 
@@ -592,7 +592,7 @@ msgstr "آرام دہ"
 msgid "Commit {commitShortSha}"
 msgstr "کمیٹ {commitShortSha}"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Complete rows, columns, and boxes for huge bonuses"
 msgstr "بڑے بونس کے لیے قطاریں، کالم اور بلاک مکمل کریں"
 
@@ -608,7 +608,7 @@ msgstr "مکمل کھیل ری پلے کے لیے تیار ہوں گے۔"
 msgid "Completion animations"
 msgstr "تکمیل کی اینیمیشنز"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Completion bonuses"
 msgstr "مکمل کرنے کے بونس"
 
@@ -759,7 +759,7 @@ msgstr "Android ڈیولپمنٹ APK ڈاؤن لوڈ کرتا ہے"
 msgid "Duplicate"
 msgstr "نقل بنائیں"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "Each correct placement starts with a base value:"
 msgstr "ہر درست جگہ پر رکھنے کی بنیادی قدر ہوتی ہے:"
 
@@ -767,7 +767,7 @@ msgstr "ہر درست جگہ پر رکھنے کی بنیادی قدر ہوتی �
 msgid "Each highlighted group has one more candidate than cells, and the two groups share a digit that only one of them can hold."
 msgstr "ہر نمایاں گروپ میں خانوں سے ایک امیدوار زیادہ ہے، اور دونوں گروپ ایک ایسا ہندسہ بانٹتے ہیں جو ان میں سے صرف ایک ہی رکھ سکتا ہے۔"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Each hint level you reveal"
 msgstr "ہر کھولا گیا اشارے کا درجہ"
 
@@ -776,7 +776,6 @@ msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "ہر نشان زدہ خانہ تمام نمایاں خانوں کو دیکھتا ہے، اس لیے {eliminationList}۔"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Easy"
 msgstr "آسان"
 
@@ -848,7 +847,7 @@ msgstr "ماہر گرڈ"
 msgid "Export backup"
 msgstr "بیک اپ ایکسپورٹ کریں"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Extra points are awarded when your placement completes:"
 msgstr "آپ کی چال مکمل کرے تو اضافی پوائنٹس ملتے ہیں:"
 
@@ -976,7 +975,6 @@ msgid "handwritten"
 msgstr "ہاتھ سے لکھا ہوا"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Hard"
 msgstr "مشکل"
 
@@ -987,7 +985,7 @@ msgstr "مشکل منتخب ہے۔ تاریخ سے مکمل شدہ پہیلیا�
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Hardcore"
 msgstr "ہارڈکور"
@@ -997,7 +995,6 @@ msgid "Hardest solve"
 msgstr "سب سے مشکل حل"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Hell"
 msgstr "جہنم"
 
@@ -1179,7 +1176,6 @@ msgid "Incomplete"
 msgstr "نامکمل"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Infinity"
 msgstr "لامحدود"
 
@@ -1342,7 +1338,7 @@ msgstr "m"
 msgid "Match the reduce motion setting of your device"
 msgstr "اپنے آلے کی حرکت کم کرنے والی سیٹنگ کے مطابق چلیں"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "Max mistakes bonus"
 msgstr "اجازت شدہ غلطیوں کا بونس"
 
@@ -1355,7 +1351,6 @@ msgid "Maybe later"
 msgstr "شاید بعد میں"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Medium"
 msgstr "درمیانہ"
 
@@ -1363,7 +1358,7 @@ msgstr "درمیانہ"
 msgid "Menus, settings, and game text"
 msgstr "مینو، ترتیبات اور گیم متن"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "minimum {minimumHintPenalty} points"
 msgstr "کم از کم {minimumHintPenalty} پوائنٹس"
 
@@ -1375,7 +1370,7 @@ msgstr "کم از کم اسکور"
 #: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 #: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 #: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
@@ -1431,7 +1426,6 @@ msgid "New puzzle in {hoursText} {minutesText}"
 msgstr "نیا سوڈوکو {hoursText} {minutesText} میں"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Newbie"
 msgstr "نیا کھلاڑی"
 
@@ -1452,7 +1446,6 @@ msgid "Next move"
 msgstr "اگلی چال"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Nightmare"
 msgstr "ڈراؤنا خواب"
 
@@ -1480,7 +1473,7 @@ msgstr "خانوں کے درمیان اضافی فاصلہ نہیں"
 msgid "No games yet"
 msgstr "ابھی کوئی کھیل نہیں"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "No limit"
 msgstr "کوئی حد نہیں"
@@ -1542,11 +1535,11 @@ msgstr "نمبر پیڈ کی پٹی"
 msgid "Numpad track (filled)"
 msgstr "نمبر پیڈ کی پٹی (بھری ہوئی)"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "of current score"
 msgstr "موجودہ اسکور کا"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "of one placement"
 msgstr "ایک خانے کا"
 
@@ -1628,11 +1621,11 @@ msgstr "وقفہ"
 msgid "Paused"
 msgstr "روکا گیا"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Penalties"
 msgstr "پنالٹیز"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Penalty formula"
 msgstr "پنالٹی فارمولا"
 
@@ -1640,11 +1633,11 @@ msgstr "پنالٹی فارمولا"
 msgid "Pencil marks"
 msgstr "پنسل نشانات"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "per mistake"
 msgstr "ہر غلطی پر"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "per second"
 msgstr "ہر سیکنڈ پر"
 
@@ -1678,7 +1671,7 @@ msgstr "دوبارہ کھیلیں"
 msgid "Play free Sudoku online with seven difficulty levels, hints, and no ads. Fast, distraction-free puzzles in your browser."
 msgstr "سات درجے مشکل، اشارے اور بغیر اشتہار کے مفت آن لائن سوڈوکو کھیلیں۔ براؤزر میں ہی تیز اور بغیر خلل والی پہیلیاں۔"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Play on higher difficulties for bigger multipliers"
 msgstr "بڑے ملٹی پلائرز کے لیے زیادہ مشکل سطح پر کھیلیں"
 
@@ -1703,7 +1696,7 @@ msgstr "آج کھیلیں"
 msgid "Played"
 msgstr "کھیلے گئے"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "Playing with fewer mistakes allowed gives you a score multiplier:"
 msgstr "کم اجازت شدہ غلطیاں اسکور ملٹی پلائر دیتی ہیں:"
 
@@ -1715,7 +1708,7 @@ msgstr "اشارہ کرتا جوڑا"
 msgid "Pointing Triple"
 msgstr "اشارہ کرتا تہرا"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Points are deducted for:"
 msgstr "پوائنٹس ان پر کٹتے ہیں:"
 
@@ -1818,7 +1811,7 @@ msgid "Region Forcing Chain"
 msgstr "خطہ جبری زنجیر"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Relaxed"
 msgstr "آرام دہ"
@@ -1892,7 +1885,7 @@ msgstr "مخالف کا گیم"
 msgid "Rival's time to beat"
 msgstr "حریف کا وقت جسے پیچھے چھوڑنا ہے"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Row"
 msgstr "قطار"
 
@@ -1965,7 +1958,7 @@ msgstr "سڈوکو اسکین کریں"
 msgid "Score"
 msgstr "اسکور"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "score × coefficient × count"
 msgstr "اسکور × کوفیشنٹ × تعداد"
 
@@ -2155,7 +2148,7 @@ msgid "Spacious"
 msgstr "کشادہ"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Standard"
@@ -2406,7 +2399,7 @@ msgstr "یہ حل سے نشان زدہ خانے کا ہندسہ ظاہر کرت�
 msgid "This theme will be removed permanently."
 msgstr "یہ تھیم مستقل طور پر ہٹا دی جائے گی۔"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "یہ قدر مشکل سطح کے کوفیشنٹ سے ضرب ہوتی ہے:"
 
@@ -2422,7 +2415,7 @@ msgstr "تنگ"
 #: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 #: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
 #: src/screens/components/home-screen/home-screen-best-run/home-screen-best-run.tsx
 #: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
@@ -2441,7 +2434,7 @@ msgstr "ٹائمر"
 msgid "Tiny"
 msgstr "ننھا"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Tips for high scores"
 msgstr "ہائی اسکور کے مشورے"
 
@@ -2509,11 +2502,11 @@ msgstr "انسٹالیشن شروع نہیں کی جا سکی"
 msgid "Undo"
 msgstr "واپس لیں"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Undo also returns the points that the undone placement earned, so replaying the same cell can never earn them twice. A hint has up to four levels: the technique and region, the pattern cells, the full walkthrough, and placing the digit. Each level is charged when you reveal it, so dismissing a hint keeps only the levels you already saw. Undoing a pencil mark is always free."
 msgstr "کالعدم کرنے سے منسوخ کی گئی چال کے ملنے والے پوائنٹس بھی واپس ہو جاتے ہیں، اس لیے اسی خانے کو دوبارہ بھرنے سے وہ پوائنٹس دو بار نہیں مل سکتے۔ ایک اشارے کے زیادہ سے زیادہ چار درجے ہیں: تکنیک اور علاقہ، پیٹرن کے خانے، مکمل مرحلہ وار وضاحت، اور ہندسہ رکھنا۔ ہر درجہ کھولتے وقت شمار ہوتا ہے، اس لیے اشارہ بند کرنے پر صرف وہی درجے شمار ہوتے ہیں جو آپ دیکھ چکے ہیں۔ پنسل نوٹ کالعدم کرنا ہمیشہ مفت ہے۔"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Undoing a placement"
 msgstr "ایک خانہ واپس لینا"
 

@@ -13,7 +13,7 @@ msgstr ""
 
 #. placeholder {0}: 0
 #. placeholder {0}: 3
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, zero {# أخطاء} one {# خطأ} two {# خطآن} few {# أخطاء} many {# خطأ} other {# خطأ}}"
 
@@ -191,7 +191,7 @@ msgstr "علامة «+» تعني أن هذا اللغز يبلغ على الأ�
 msgid "A chain links the highlighted ends, so {firstEnd} or {lastEnd} is true."
 msgstr "تربط سلسلة بين الطرفين المحددين، لذا فإما {firstEnd} صحيح أو {lastEnd} صحيح."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "A direct Reveal costs one level only when you apply it."
 msgstr "تكلف عملية الكشف المباشر مستوى واحدًا فقط عند تطبيقها."
 
@@ -235,7 +235,7 @@ msgstr "AIC"
 msgid "All"
 msgstr "الكل"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "All of a number (1-9)"
 msgstr "كل خانات رقم معين (1-9)"
 
@@ -258,7 +258,7 @@ msgstr "معطّلة دائمًا"
 msgid "Always on"
 msgstr "مفعّلة دائمًا"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "An assist is charged once, as a fraction of one plain placement at your difficulty and mistake limit:"
 msgstr "تُحتسب المساعدة مرة واحدة، كنسبة من إدخال صحيح عادي حسب مستوى صعوبتك وحد الأخطاء لديك:"
 
@@ -283,7 +283,7 @@ msgstr "تطبيق"
 msgid "Apply & next"
 msgstr "تطبيق والتالي"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Assists"
 msgstr "المساعدات"
 
@@ -308,7 +308,7 @@ msgstr "المعدل"
 msgid "Avg recent {averageRecentSeText} · Most played {mostPlayedDifficultyText}"
 msgstr "متوسط حديث {averageRecentSeText} · الأكثر لعبًا {mostPlayedDifficultyText}"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Avoid mistakes - they cost you points!"
 msgstr "تجنب الأخطاء: فهي تخصم من نقاطك."
 
@@ -351,11 +351,11 @@ msgstr "حل متوازن"
 msgid "Bands"
 msgstr "النطاقات"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "Base score"
 msgstr "النقاط الأساسية"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Be fast to minimize time penalties"
 msgstr "العب بسرعة لتقليل عقوبات الوقت"
 
@@ -398,7 +398,7 @@ msgstr "ألوان اللوحة ومظهر الشاشات"
 msgid "Board states told apart by lightness and outlines, not hue"
 msgstr "تُميَّز حالات اللوحة بالإضاءة والحدود، لا بدرجة اللون"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Box (3×3 cells)"
 msgstr "مربع (3×3 خانات)"
 
@@ -572,7 +572,7 @@ msgstr "إغلاق التلميح"
 msgid "Colorblind safe"
 msgstr "مناسب لعمى الألوان"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Column"
 msgstr "عمود"
 
@@ -592,7 +592,7 @@ msgstr "مريح"
 msgid "Commit {commitShortSha}"
 msgstr "الالتزام {commitShortSha}"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Complete rows, columns, and boxes for huge bonuses"
 msgstr "أكمل الصفوف والأعمدة والمربعات لتحصل على مكافآت كبيرة"
 
@@ -608,7 +608,7 @@ msgstr "ستكون الألعاب المكتملة جاهزة للإعادة."
 msgid "Completion animations"
 msgstr "حركات الإكمال"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Completion bonuses"
 msgstr "مكافآت الإكمال"
 
@@ -759,7 +759,7 @@ msgstr "ينزّل ملف APK لإصدار التطوير على Android"
 msgid "Duplicate"
 msgstr "تكرار"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "Each correct placement starts with a base value:"
 msgstr "كل إدخال صحيح يبدأ بقيمة أساسية:"
 
@@ -767,7 +767,7 @@ msgstr "كل إدخال صحيح يبدأ بقيمة أساسية:"
 msgid "Each highlighted group has one more candidate than cells, and the two groups share a digit that only one of them can hold."
 msgstr "لكل مجموعة محددة احتمال واحد زائد عن عدد خلاياها، وتشترك المجموعتان في رقم لا يمكن أن تحمله إلا إحداهما."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Each hint level you reveal"
 msgstr "كل مستوى تلميح تكشفه"
 
@@ -776,7 +776,6 @@ msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "كل خلية مميَّزة ترى جميع الخلايا المحددة، لذا {eliminationList}."
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Easy"
 msgstr "سهل"
 
@@ -848,7 +847,7 @@ msgstr "شبكة للخبراء"
 msgid "Export backup"
 msgstr "تصدير نسخة احتياطية"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Extra points are awarded when your placement completes:"
 msgstr "تحصل على نقاط إضافية عندما تكمل حركتك:"
 
@@ -976,7 +975,6 @@ msgid "handwritten"
 msgstr "مكتوب بخط اليد"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Hard"
 msgstr "صعب"
 
@@ -987,7 +985,7 @@ msgstr "تم اختيار الصعب. أعد تشغيل الألغاز المك�
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Hardcore"
 msgstr "هاردكور"
@@ -997,7 +995,6 @@ msgid "Hardest solve"
 msgstr "أصعب حل"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Hell"
 msgstr "جحيم"
 
@@ -1179,7 +1176,6 @@ msgid "Incomplete"
 msgstr "غير مكتمل"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Infinity"
 msgstr "لانهاية"
 
@@ -1342,7 +1338,7 @@ msgstr "m"
 msgid "Match the reduce motion setting of your device"
 msgstr "المطابقة مع إعداد تقليل الحركة في جهازك"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "Max mistakes bonus"
 msgstr "مكافأة الأخطاء المسموحة"
 
@@ -1355,7 +1351,6 @@ msgid "Maybe later"
 msgstr "ربما لاحقًا"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Medium"
 msgstr "متوسط"
 
@@ -1363,7 +1358,7 @@ msgstr "متوسط"
 msgid "Menus, settings, and game text"
 msgstr "القوائم والإعدادات ونصوص اللعبة"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "minimum {minimumHintPenalty} points"
 msgstr "الحد الأدنى {minimumHintPenalty} نقاط"
 
@@ -1375,7 +1370,7 @@ msgstr "الحد الأدنى للنقاط"
 #: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 #: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 #: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
@@ -1431,7 +1426,6 @@ msgid "New puzzle in {hoursText} {minutesText}"
 msgstr "سودوكو جديد بعد {hoursText} {minutesText}"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Newbie"
 msgstr "مبتدئ"
 
@@ -1452,7 +1446,6 @@ msgid "Next move"
 msgstr "النقلة التالية"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Nightmare"
 msgstr "كابوس"
 
@@ -1480,7 +1473,7 @@ msgstr "بدون مسافات إضافية بين الخلايا"
 msgid "No games yet"
 msgstr "لا توجد ألعاب بعد"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "No limit"
 msgstr "بلا حد"
@@ -1542,11 +1535,11 @@ msgstr "شريط لوحة الأرقام"
 msgid "Numpad track (filled)"
 msgstr "شريط لوحة الأرقام (ممتلئ)"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "of current score"
 msgstr "من النتيجة الحالية"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "of one placement"
 msgstr "من إدخال واحد"
 
@@ -1628,11 +1621,11 @@ msgstr "إيقاف مؤقت"
 msgid "Paused"
 msgstr "متوقف مؤقتًا"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Penalties"
 msgstr "العقوبات"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Penalty formula"
 msgstr "معادلة العقوبة"
 
@@ -1640,11 +1633,11 @@ msgstr "معادلة العقوبة"
 msgid "Pencil marks"
 msgstr "علامات القلم"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "per mistake"
 msgstr "لكل خطأ"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "per second"
 msgstr "لكل ثانية"
 
@@ -1678,7 +1671,7 @@ msgstr "العب مرة أخرى"
 msgid "Play free Sudoku online with seven difficulty levels, hints, and no ads. Fast, distraction-free puzzles in your browser."
 msgstr "العب السودوكو مجانًا على الإنترنت بسبعة مستويات صعوبة وتلميحات وبلا إعلانات. ألغاز سريعة بلا تشتيت في متصفحك."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Play on higher difficulties for bigger multipliers"
 msgstr "العب بمستويات أصعب لمضاعفات أكبر"
 
@@ -1703,7 +1696,7 @@ msgstr "العب اليوم"
 msgid "Played"
 msgstr "تم اللعب"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "Playing with fewer mistakes allowed gives you a score multiplier:"
 msgstr "كلما قل عدد الأخطاء المسموحة زاد مضاعف النقاط:"
 
@@ -1715,7 +1708,7 @@ msgstr "زوج موجّه"
 msgid "Pointing Triple"
 msgstr "ثلاثي موجّه"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Points are deducted for:"
 msgstr "تُخصم النقاط بسبب:"
 
@@ -1818,7 +1811,7 @@ msgid "Region Forcing Chain"
 msgstr "سلسلة إجبار المنطقة"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Relaxed"
 msgstr "مريح"
@@ -1892,7 +1885,7 @@ msgstr "جولة المنافس"
 msgid "Rival's time to beat"
 msgstr "وقت المنافس الذي عليك التغلب عليه"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Row"
 msgstr "صف"
 
@@ -1965,7 +1958,7 @@ msgstr "مسح سودوكو"
 msgid "Score"
 msgstr "النقاط"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "score × coefficient × count"
 msgstr "النقاط × المعامل × العدد"
 
@@ -2155,7 +2148,7 @@ msgid "Spacious"
 msgstr "واسع"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Standard"
@@ -2406,7 +2399,7 @@ msgstr "يعرض هذا رقم الخلية المحددة من الحل."
 msgid "This theme will be removed permanently."
 msgstr "ستتم إزالة هذه السمة نهائيًا."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "تُضرب هذه القيمة في معامل الصعوبة:"
 
@@ -2422,7 +2415,7 @@ msgstr "متقارب"
 #: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 #: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
 #: src/screens/components/home-screen/home-screen-best-run/home-screen-best-run.tsx
 #: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
@@ -2441,7 +2434,7 @@ msgstr "المؤقت"
 msgid "Tiny"
 msgstr "صغير جدًا"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Tips for high scores"
 msgstr "نصائح لنتائج أعلى"
 
@@ -2509,11 +2502,11 @@ msgstr "تعذّر بدء التثبيت"
 msgid "Undo"
 msgstr "تراجع"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Undo also returns the points that the undone placement earned, so replaying the same cell can never earn them twice. A hint has up to four levels: the technique and region, the pattern cells, the full walkthrough, and placing the digit. Each level is charged when you reveal it, so dismissing a hint keeps only the levels you already saw. Undoing a pencil mark is always free."
 msgstr "يعيد التراجع أيضًا النقاط التي ربحها الإدخال المتراجَع عنه، لذا لا يمكن لإعادة تعبئة الخلية نفسها أن تمنحها مرتين. للتلميح حتى أربعة مستويات: الأسلوب والمنطقة، وخلايا النمط، والشرح الكامل، ووضع الرقم. يُحتسب كل مستوى عند كشفه، لذا فإغلاق التلميح لا يحتسب إلا المستويات التي رأيتها بالفعل. التراجع عن ملاحظة القلم مجاني دائمًا."
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Undoing a placement"
 msgstr "التراجع عن إدخال"
 

@@ -13,7 +13,7 @@ msgstr ""
 
 #. placeholder {0}: 0
 #. placeholder {0}: 3
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, one {# 个错误} other {# 个错误}}"
 
@@ -191,7 +191,7 @@ msgstr "“+” 表示这道数独至少达到 SE {seRatingCeilingText}。超过
 msgid "A chain links the highlighted ends, so {firstEnd} or {lastEnd} is true."
 msgstr "一条链连接突出显示的两端，因此 {firstEnd} 或 {lastEnd} 必定成立。"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "A direct Reveal costs one level only when you apply it."
 msgstr "直接揭示数字仅在应用时收取一个提示等级的费用。"
 
@@ -235,7 +235,7 @@ msgstr "AIC"
 msgid "All"
 msgstr "全部"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "All of a number (1-9)"
 msgstr "某个数字的所有格（1-9）"
 
@@ -258,7 +258,7 @@ msgstr "始终关闭"
 msgid "Always on"
 msgstr "始终开启"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "An assist is charged once, as a fraction of one plain placement at your difficulty and mistake limit:"
 msgstr "辅助只计一次，按你当前难度和错误上限下一次普通填入得分的一部分扣除："
 
@@ -283,7 +283,7 @@ msgstr "应用"
 msgid "Apply & next"
 msgstr "应用并继续"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Assists"
 msgstr "辅助操作"
 
@@ -308,7 +308,7 @@ msgstr "平均"
 msgid "Avg recent {averageRecentSeText} · Most played {mostPlayedDifficultyText}"
 msgstr "近期均值 {averageRecentSeText} · 最常玩 {mostPlayedDifficultyText}"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Avoid mistakes - they cost you points!"
 msgstr "避免错误：它们会扣分。"
 
@@ -351,11 +351,11 @@ msgstr "均衡解题"
 msgid "Bands"
 msgstr "区间"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "Base score"
 msgstr "基础分"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Be fast to minimize time penalties"
 msgstr "尽快完成以减少时间惩罚"
 
@@ -398,7 +398,7 @@ msgstr "棋盘颜色和界面外观"
 msgid "Board states told apart by lightness and outlines, not hue"
 msgstr "棋盘状态通过明暗和轮廓区分，而非色相"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Box (3×3 cells)"
 msgstr "宫（3×3 格）"
 
@@ -572,7 +572,7 @@ msgstr "关闭提示"
 msgid "Colorblind safe"
 msgstr "色盲友好"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Column"
 msgstr "列"
 
@@ -592,7 +592,7 @@ msgstr "舒适"
 msgid "Commit {commitShortSha}"
 msgstr "提交 {commitShortSha}"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Complete rows, columns, and boxes for huge bonuses"
 msgstr "完成行、列和宫可获得高额奖励"
 
@@ -608,7 +608,7 @@ msgstr "已完成的游戏可在这里回放。"
 msgid "Completion animations"
 msgstr "完成动画"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Completion bonuses"
 msgstr "完成奖励"
 
@@ -759,7 +759,7 @@ msgstr "下载 Android 开发版 APK"
 msgid "Duplicate"
 msgstr "复制"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "Each correct placement starts with a base value:"
 msgstr "每次正确填入都会从基础值开始："
 
@@ -767,7 +767,7 @@ msgstr "每次正确填入都会从基础值开始："
 msgid "Each highlighted group has one more candidate than cells, and the two groups share a digit that only one of them can hold."
 msgstr "每个突出显示的组的候选数都比单元格多一个，且两个组共享一个只有其中一组能容纳的数字。"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Each hint level you reveal"
 msgstr "每揭示一个提示层级"
 
@@ -776,7 +776,6 @@ msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "每个标记的单元格都能看到所有突出显示的单元格，因此 {eliminationList}。"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Easy"
 msgstr "简单"
 
@@ -848,7 +847,7 @@ msgstr "专家棋盘"
 msgid "Export backup"
 msgstr "导出备份"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Extra points are awarded when your placement completes:"
 msgstr "当你的落子完成以下内容时可获得额外分数："
 
@@ -976,7 +975,6 @@ msgid "handwritten"
 msgstr "手写"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Hard"
 msgstr "困难"
 
@@ -987,7 +985,7 @@ msgstr "已选择困难。从历史记录中逐步回放已完成的谜题，查
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Hardcore"
 msgstr "硬核"
@@ -997,7 +995,6 @@ msgid "Hardest solve"
 msgstr "最难纪录"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Hell"
 msgstr "地狱"
 
@@ -1179,7 +1176,6 @@ msgid "Incomplete"
 msgstr "未完成"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Infinity"
 msgstr "无限"
 
@@ -1342,7 +1338,7 @@ msgstr "m"
 msgid "Match the reduce motion setting of your device"
 msgstr "跟随设备的“减弱动态效果”设置"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "Max mistakes bonus"
 msgstr "允许错误奖励"
 
@@ -1355,7 +1351,6 @@ msgid "Maybe later"
 msgstr "以后再说"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Medium"
 msgstr "中等"
 
@@ -1363,7 +1358,7 @@ msgstr "中等"
 msgid "Menus, settings, and game text"
 msgstr "菜单、设置和游戏文字"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "minimum {minimumHintPenalty} points"
 msgstr "至少 {minimumHintPenalty} 分"
 
@@ -1375,7 +1370,7 @@ msgstr "最低分"
 #: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 #: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 #: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
@@ -1431,7 +1426,6 @@ msgid "New puzzle in {hoursText} {minutesText}"
 msgstr "距新数独还有 {hoursText} {minutesText}"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Newbie"
 msgstr "新手"
 
@@ -1452,7 +1446,6 @@ msgid "Next move"
 msgstr "下一步"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Nightmare"
 msgstr "噩梦"
 
@@ -1480,7 +1473,7 @@ msgstr "单元格之间不添加额外间距"
 msgid "No games yet"
 msgstr "还没有游戏"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "No limit"
 msgstr "无限制"
@@ -1542,11 +1535,11 @@ msgstr "数字键盘进度条"
 msgid "Numpad track (filled)"
 msgstr "数字键盘进度条（已填充）"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "of current score"
 msgstr "当前分数的"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "of one placement"
 msgstr "一次填入的"
 
@@ -1628,11 +1621,11 @@ msgstr "暂停"
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Penalties"
 msgstr "惩罚"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Penalty formula"
 msgstr "惩罚公式"
 
@@ -1640,11 +1633,11 @@ msgstr "惩罚公式"
 msgid "Pencil marks"
 msgstr "笔记标记"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "per mistake"
 msgstr "每个错误"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "per second"
 msgstr "每秒"
 
@@ -1678,7 +1671,7 @@ msgstr "再玩一次"
 msgid "Play free Sudoku online with seven difficulty levels, hints, and no ads. Fast, distraction-free puzzles in your browser."
 msgstr "免费在线玩数独，七个难度、带提示、无广告。在浏览器中畅玩快速、无干扰的数独。"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Play on higher difficulties for bigger multipliers"
 msgstr "选择更高难度可获得更大倍率"
 
@@ -1703,7 +1696,7 @@ msgstr "今天来一局"
 msgid "Played"
 msgstr "已玩"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "Playing with fewer mistakes allowed gives you a score multiplier:"
 msgstr "允许错误越少，分数倍率越高："
 
@@ -1715,7 +1708,7 @@ msgstr "指向数对"
 msgid "Pointing Triple"
 msgstr "指向三数组"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Points are deducted for:"
 msgstr "扣分项："
 
@@ -1818,7 +1811,7 @@ msgid "Region Forcing Chain"
 msgstr "区域强制链"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Relaxed"
 msgstr "轻松"
@@ -1892,7 +1885,7 @@ msgstr "对手的对局"
 msgid "Rival's time to beat"
 msgstr "对手用时"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Row"
 msgstr "行"
 
@@ -1965,7 +1958,7 @@ msgstr "扫描数独"
 msgid "Score"
 msgstr "分数"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "score × coefficient × count"
 msgstr "分数 × 系数 × 数量"
 
@@ -2155,7 +2148,7 @@ msgid "Spacious"
 msgstr "宽松"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Standard"
@@ -2406,7 +2399,7 @@ msgstr "这会显示答案中标记单元格的数字。"
 msgid "This theme will be removed permanently."
 msgstr "此主题将被永久删除。"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "此值会乘以难度系数："
 
@@ -2422,7 +2415,7 @@ msgstr "紧凑"
 #: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 #: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
 #: src/screens/components/home-screen/home-screen-best-run/home-screen-best-run.tsx
 #: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
@@ -2441,7 +2434,7 @@ msgstr "计时器"
 msgid "Tiny"
 msgstr "极小"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Tips for high scores"
 msgstr "高分技巧"
 
@@ -2509,11 +2502,11 @@ msgstr "无法开始安装"
 msgid "Undo"
 msgstr "撤销"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Undo also returns the points that the undone placement earned, so replaying the same cell can never earn them twice. A hint has up to four levels: the technique and region, the pattern cells, the full walkthrough, and placing the digit. Each level is charged when you reveal it, so dismissing a hint keeps only the levels you already saw. Undoing a pencil mark is always free."
 msgstr "撤销也会收回被撤销落子所得的分数，因此重新填写同一格永远不会重复得分。一条提示最多有四个层级：技巧与区域、模式单元格、完整讲解以及填入数字。每个层级在揭示时计费，因此关闭提示只会计入你已看过的层级。撤销铅笔标记始终免费。"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Undoing a placement"
 msgstr "撤销一次填入"
 

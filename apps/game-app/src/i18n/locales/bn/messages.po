@@ -13,7 +13,7 @@ msgstr ""
 
 #. placeholder {0}: 0
 #. placeholder {0}: 3
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, one {#টি ভুল} other {#টি ভুল}}"
 
@@ -191,7 +191,7 @@ msgstr "“+” চিহ্নের অর্থ এই সুডোকুট�
 msgid "A chain links the highlighted ends, so {firstEnd} or {lastEnd} is true."
 msgstr "একটি শৃঙ্খল হাইলাইট করা দুই প্রান্তকে যুক্ত করে, তাই {firstEnd} অথবা {lastEnd} সত্য।"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "A direct Reveal costs one level only when you apply it."
 msgstr "সরাসরি প্রকাশ করলে তা প্রয়োগের সময়ই কেবল এক স্তরের খরচ হয়।"
 
@@ -235,7 +235,7 @@ msgstr "AIC"
 msgid "All"
 msgstr "সব"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "All of a number (1-9)"
 msgstr "একটি সংখ্যার সব ঘর (1-9)"
 
@@ -258,7 +258,7 @@ msgstr "সবসময় বন্ধ"
 msgid "Always on"
 msgstr "সবসময় চালু"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "An assist is charged once, as a fraction of one plain placement at your difficulty and mistake limit:"
 msgstr "সহায়তার খরচ একবারই কাটা হয় — আপনার কঠিনতা ও ভুলের সীমা অনুযায়ী একটি সাধারণ বসানোর একটি অংশ হিসেবে:"
 
@@ -283,7 +283,7 @@ msgstr "প্রয়োগ করুন"
 msgid "Apply & next"
 msgstr "প্রয়োগ করুন ও পরবর্তী"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Assists"
 msgstr "সহায়তা"
 
@@ -308,7 +308,7 @@ msgstr "গড়"
 msgid "Avg recent {averageRecentSeText} · Most played {mostPlayedDifficultyText}"
 msgstr "সাম্প্রতিক গড় {averageRecentSeText} · সর্বাধিক খেলা {mostPlayedDifficultyText}"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Avoid mistakes - they cost you points!"
 msgstr "ভুল এড়িয়ে চলুন: এগুলো আপনার পয়েন্ট কমায়।"
 
@@ -351,11 +351,11 @@ msgstr "সুষম সমাধান"
 msgid "Bands"
 msgstr "স্তর"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "Base score"
 msgstr "মূল স্কোর"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Be fast to minimize time penalties"
 msgstr "সময়ের জরিমানা কমাতে দ্রুত খেলুন"
 
@@ -398,7 +398,7 @@ msgstr "বোর্ডের রং ও স্ক্রিনের চেহ�
 msgid "Board states told apart by lightness and outlines, not hue"
 msgstr "বোর্ডের অবস্থা রঙের আভা নয়, উজ্জ্বলতা ও রূপরেখা দিয়ে আলাদা করা হয়"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Box (3×3 cells)"
 msgstr "বাক্স (3×3 ঘর)"
 
@@ -572,7 +572,7 @@ msgstr "সংকেত বন্ধ করুন"
 msgid "Colorblind safe"
 msgstr "বর্ণান্ধতা-বান্ধব"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Column"
 msgstr "কলাম"
 
@@ -592,7 +592,7 @@ msgstr "আরামদায়ক"
 msgid "Commit {commitShortSha}"
 msgstr "কমিট {commitShortSha}"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Complete rows, columns, and boxes for huge bonuses"
 msgstr "বড় বোনাসের জন্য সারি, কলাম ও বাক্স পূর্ণ করুন"
 
@@ -608,7 +608,7 @@ msgstr "সম্পন্ন খেলাগুলো রিপ্লের জ
 msgid "Completion animations"
 msgstr "সম্পূর্ণ হওয়ার অ্যানিমেশন"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Completion bonuses"
 msgstr "সম্পূর্ণ করার বোনাস"
 
@@ -759,7 +759,7 @@ msgstr "Android ডেভেলপমেন্ট APK ডাউনলোড ক�
 msgid "Duplicate"
 msgstr "ডুপ্লিকেট করুন"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "Each correct placement starts with a base value:"
 msgstr "প্রতিটি সঠিক বসানো শুরু হয় একটি মূল মান দিয়ে:"
 
@@ -767,7 +767,7 @@ msgstr "প্রতিটি সঠিক বসানো শুরু হয�
 msgid "Each highlighted group has one more candidate than cells, and the two groups share a digit that only one of them can hold."
 msgstr "হাইলাইট করা প্রতিটি গোষ্ঠীতে ঘরের চেয়ে একটি বেশি প্রার্থী আছে, আর দুটি গোষ্ঠী এমন একটি সংখ্যা ভাগ করে যা শুধু একটি গোষ্ঠীই ধারণ করতে পারে।"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Each hint level you reveal"
 msgstr "প্রতিটি প্রকাশ করা ইঙ্গিত স্তর"
 
@@ -776,7 +776,6 @@ msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "প্রতিটি চিহ্নিত ঘর হাইলাইট করা সব ঘর দেখতে পায়, তাই {eliminationList}।"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Easy"
 msgstr "সহজ"
 
@@ -848,7 +847,7 @@ msgstr "বিশেষজ্ঞ গ্রিড"
 msgid "Export backup"
 msgstr "ব্যাকআপ এক্সপোর্ট করুন"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Extra points are awarded when your placement completes:"
 msgstr "আপনার চাল সম্পূর্ণ করলে অতিরিক্ত পয়েন্ট পাবেন:"
 
@@ -976,7 +975,6 @@ msgid "handwritten"
 msgstr "হাতে লেখা"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Hard"
 msgstr "কঠিন"
 
@@ -987,7 +985,7 @@ msgstr "কঠিন বেছে নেওয়া হয়েছে। ই�
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Hardcore"
 msgstr "হার্ডকোর"
@@ -997,7 +995,6 @@ msgid "Hardest solve"
 msgstr "সবচেয়ে কঠিন সমাধান"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Hell"
 msgstr "নরক"
 
@@ -1179,7 +1176,6 @@ msgid "Incomplete"
 msgstr "অসম্পূর্ণ"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Infinity"
 msgstr "অসীম"
 
@@ -1342,7 +1338,7 @@ msgstr "m"
 msgid "Match the reduce motion setting of your device"
 msgstr "আপনার ডিভাইসের নড়াচড়া কমানোর সেটিং অনুসরণ করুন"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "Max mistakes bonus"
 msgstr "অনুমোদিত ভুলের বোনাস"
 
@@ -1355,7 +1351,6 @@ msgid "Maybe later"
 msgstr "হয়তো পরে"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Medium"
 msgstr "মাঝারি"
 
@@ -1363,7 +1358,7 @@ msgstr "মাঝারি"
 msgid "Menus, settings, and game text"
 msgstr "মেনু, সেটিংস ও গেমের লেখা"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "minimum {minimumHintPenalty} points"
 msgstr "সর্বনিম্ন {minimumHintPenalty} পয়েন্ট"
 
@@ -1375,7 +1370,7 @@ msgstr "ন্যূনতম স্কোর"
 #: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 #: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 #: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
@@ -1431,7 +1426,6 @@ msgid "New puzzle in {hoursText} {minutesText}"
 msgstr "নতুন সুডোকু {hoursText} {minutesText} পরে"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Newbie"
 msgstr "নতুন"
 
@@ -1452,7 +1446,6 @@ msgid "Next move"
 msgstr "পরের চাল"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/history/screen/scoring.screen.tsx
 msgid "Nightmare"
 msgstr "দুঃস্বপ্ন"
 
@@ -1480,7 +1473,7 @@ msgstr "ঘরগুলোর মধ্যে অতিরিক্ত ফাঁ
 msgid "No games yet"
 msgstr "এখনও কোনো খেলা নেই"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "No limit"
 msgstr "কোনো সীমা নেই"
@@ -1542,11 +1535,11 @@ msgstr "নম্বর প্যাডের ট্র্যাক"
 msgid "Numpad track (filled)"
 msgstr "নম্বর প্যাডের ট্র্যাক (পূর্ণ)"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "of current score"
 msgstr "বর্তমান স্কোরের"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "of one placement"
 msgstr "একটি বসানোর"
 
@@ -1628,11 +1621,11 @@ msgstr "বিরতি"
 msgid "Paused"
 msgstr "বিরতি"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Penalties"
 msgstr "জরিমানা"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Penalty formula"
 msgstr "জরিমানার সূত্র"
 
@@ -1640,11 +1633,11 @@ msgstr "জরিমানার সূত্র"
 msgid "Pencil marks"
 msgstr "পেন্সিল চিহ্ন"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "per mistake"
 msgstr "প্রতি ভুলে"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "per second"
 msgstr "প্রতি সেকেন্ডে"
 
@@ -1678,7 +1671,7 @@ msgstr "আবার খেলুন"
 msgid "Play free Sudoku online with seven difficulty levels, hints, and no ads. Fast, distraction-free puzzles in your browser."
 msgstr "সাতটি কঠিনতার স্তর, সংকেত আর কোনো বিজ্ঞাপন ছাড়া বিনামূল্যে অনলাইনে সুডোকু খেলুন। ব্রাউজারেই দ্রুত, মনোযোগ না ভাঙা সুডোকু।"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Play on higher difficulties for bigger multipliers"
 msgstr "বড় গুণকের জন্য বেশি কঠিনতায় খেলুন"
 
@@ -1703,7 +1696,7 @@ msgstr "আজ খেলুন"
 msgid "Played"
 msgstr "খেলা হয়েছে"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 msgid "Playing with fewer mistakes allowed gives you a score multiplier:"
 msgstr "কম ভুলের সুযোগ নিয়ে খেললে স্কোর গুণক পাবেন:"
 
@@ -1715,7 +1708,7 @@ msgstr "নির্দেশক জোড়া"
 msgid "Pointing Triple"
 msgstr "নির্দেশক ত্রয়ী"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "Points are deducted for:"
 msgstr "যার জন্য পয়েন্ট কাটা হয়:"
 
@@ -1818,7 +1811,7 @@ msgid "Region Forcing Chain"
 msgstr "অঞ্চল বাধ্যকারী শৃঙ্খল"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 msgid "Relaxed"
 msgstr "স্বচ্ছন্দ"
@@ -1892,7 +1885,7 @@ msgstr "প্রতিদ্বন্দ্বীর রান"
 msgid "Rival's time to beat"
 msgstr "প্রতিপক্ষের হারাতে হবে এমন সময়"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "Row"
 msgstr "সারি"
 
@@ -1965,7 +1958,7 @@ msgstr "সুডোকু স্ক্যান করুন"
 msgid "Score"
 msgstr "স্কোর"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 msgid "score × coefficient × count"
 msgstr "স্কোর × সহগ × সংখ্যা"
 
@@ -2155,7 +2148,7 @@ msgid "Spacious"
 msgstr "প্রশস্ত"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/screens/components/home-screen/home.screen.tsx
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Standard"
@@ -2406,7 +2399,7 @@ msgstr "এটি সমাধান থেকে চিহ্নিত ঘর�
 msgid "This theme will be removed permanently."
 msgstr "এই থিমটি স্থায়ীভাবে সরিয়ে দেওয়া হবে।"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-base-score.component.tsx
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "এই মানটি কঠিনতার সহগ দিয়ে গুণ করা হয়:"
 
@@ -2422,7 +2415,7 @@ msgstr "ঘন"
 #: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-penalties.component.tsx
 #: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
 #: src/screens/components/home-screen/home-screen-best-run/home-screen-best-run.tsx
 #: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
@@ -2441,7 +2434,7 @@ msgstr "টাইমার"
 msgid "Tiny"
 msgstr "ক্ষুদ্র"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-tips.component.tsx
 msgid "Tips for high scores"
 msgstr "উচ্চ স্কোরের টিপস"
 
@@ -2509,11 +2502,11 @@ msgstr "ইনস্টলেশন শুরু করা যায়নি"
 msgid "Undo"
 msgstr "ফিরিয়ে নিন"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Undo also returns the points that the undone placement earned, so replaying the same cell can never earn them twice. A hint has up to four levels: the technique and region, the pattern cells, the full walkthrough, and placing the digit. Each level is charged when you reveal it, so dismissing a hint keeps only the levels you already saw. Undoing a pencil mark is always free."
 msgstr "পূর্বাবস্থায় ফেরালে বাতিল হওয়া চালের পাওয়া পয়েন্টও ফেরত যায়, তাই একই ঘর আবার পূরণ করে সেই পয়েন্ট দুইবার পাওয়া যায় না। একটি ইঙ্গিতে সর্বোচ্চ চারটি স্তর আছে: কৌশল ও অঞ্চল, প্যাটার্নের ঘর, সম্পূর্ণ ধাপে ধাপে ব্যাখ্যা এবং সংখ্যা বসানো। প্রতিটি স্তর প্রকাশ করার সময় গণনা হয়, তাই ইঙ্গিত বন্ধ করলে কেবল যে স্তরগুলো আপনি দেখেছেন সেগুলোই গণনা হয়। পেন্সিল নোট পূর্বাবস্থায় ফেরানো সবসময় বিনামূল্যে।"
 
-#: src/history/screen/scoring.screen.tsx
+#: src/history/component/scoring-assists.component.tsx
 msgid "Undoing a placement"
 msgstr "বসানো ফিরিয়ে নেওয়া"
 
