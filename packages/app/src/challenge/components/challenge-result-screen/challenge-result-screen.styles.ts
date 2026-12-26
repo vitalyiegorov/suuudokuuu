@@ -1,4 +1,4 @@
-import { ContentWidthConstant } from '@suuudokuuu/ui/theme';
+import { ContentWidthConstant } from '@suuudokuuu/theme';
 import { StyleSheet } from 'react-native';
 
 import { PageHorizontalPaddingConstant } from '../../../@generic/constants/page-horizontal-padding.constant';

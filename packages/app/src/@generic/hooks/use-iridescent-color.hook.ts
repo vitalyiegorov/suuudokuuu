@@ -11,7 +11,7 @@ import {
 
 import { useReduceMotion } from './use-reduce-motion.hook';
 
-import type { ThemeInterface } from '@suuudokuuu/ui/theme';
+import type { ThemeInterface } from '@suuudokuuu/theme';
 import type { SharedValue } from 'react-native-reanimated';
 
 const IridescentSweepDurationMs = 6000;

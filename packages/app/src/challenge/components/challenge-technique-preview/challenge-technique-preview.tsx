@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import { MaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
+import { MaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';

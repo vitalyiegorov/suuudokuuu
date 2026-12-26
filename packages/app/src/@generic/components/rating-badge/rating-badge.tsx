@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
+import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { Pressable, Text, View } from 'react-native';
 import { useUnistyles } from 'react-native-unistyles';
 

@@ -1,6 +1,6 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 
-import type { ThemeInterface } from '@suuudokuuu/ui/theme';
+import type { ThemeInterface } from '@suuudokuuu/theme';
 
 export const difficultyComplexityRailOptionGetColor = (
     theme: Pick<ThemeInterface, 'colors'>,

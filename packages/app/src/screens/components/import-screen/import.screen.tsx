@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
 import { defaultSudokuConfig } from '@suuudokuuu/generator';
-import { MaxFontSizeMultiplierConstant, SpacingConstant } from '@suuudokuuu/ui/theme';
+import { MaxFontSizeMultiplierConstant, SpacingConstant } from '@suuudokuuu/theme';
 import * as Effect from 'effect/Effect';
 import * as Clipboard from 'expo-clipboard';
 import { NotificationFeedbackType } from 'expo-haptics';

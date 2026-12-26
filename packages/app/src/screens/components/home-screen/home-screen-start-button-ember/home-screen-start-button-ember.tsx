@@ -1,4 +1,4 @@
-import { AppButton, type AppButtonVariant, resolveUnistyleForAnimated } from '@suuudokuuu/ui';
+import { AppButton, type AppButtonVariantType, resolveUnistyleForAnimated } from '@suuudokuuu/ui';
 import { useEffect } from 'react';
 import Animated, { Easing, cancelAnimation, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
@@ -24,7 +24,7 @@ interface Props {
     readonly onPress: () => void;
     readonly style: StyleProp<ViewStyle>;
     readonly testID: string;
-    readonly variant: AppButtonVariant;
+    readonly variant: AppButtonVariantType;
 }
 
 export const HomeScreenStartButtonEmber = ({ children, isLoading, onPress, style, testID, variant }: Props) => {

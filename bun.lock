@@ -59,6 +59,7 @@
         "@suuudokuuu/puzzle-forge": "workspace:*",
         "@suuudokuuu/rating": "workspace:*",
         "@suuudokuuu/techniques": "workspace:*",
+        "@suuudokuuu/theme": "workspace:*",
         "@suuudokuuu/ui": "workspace:*",
         "date-fns": "4.4.0",
         "effect": "4.2.1",
@@ -362,11 +363,19 @@
         "@suuudokuuu/progress": "workspace:*",
       },
     },
+    "packages/theme": {
+      "name": "@suuudokuuu/theme",
+      "version": "2.51.1",
+      "dependencies": {
+        "@rnw-community/shared": "2.29.0",
+      },
+    },
     "packages/ui": {
       "name": "@suuudokuuu/ui",
       "version": "2.51.1",
       "dependencies": {
         "@rnw-community/shared": "2.29.0",
+        "@suuudokuuu/theme": "workspace:*",
       },
       "devDependencies": {
         "@types/react": "19.3.4",
@@ -1404,6 +1413,8 @@
     "@suuudokuuu/techniques": ["@suuudokuuu/techniques@workspace:packages/techniques"],
 
     "@suuudokuuu/test-kit": ["@suuudokuuu/test-kit@workspace:packages/test-kit"],
+
+    "@suuudokuuu/theme": ["@suuudokuuu/theme@workspace:packages/theme"],
 
     "@suuudokuuu/ui": ["@suuudokuuu/ui@workspace:packages/ui"],
 

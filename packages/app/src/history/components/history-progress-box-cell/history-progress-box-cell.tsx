@@ -1,4 +1,4 @@
-import { MetricMinimumFontScaleConstant } from '@suuudokuuu/ui/theme';
+import { MetricMinimumFontScaleConstant } from '@suuudokuuu/theme';
 import { View } from 'react-native';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text';

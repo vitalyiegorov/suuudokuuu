@@ -1,5 +1,5 @@
+import { SpacingConstant } from '@suuudokuuu/theme';
 import { appLayoutScreenIsWide } from '@suuudokuuu/ui';
-import { SpacingConstant } from '@suuudokuuu/ui/theme';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { AppIconButtonSize } from '../../../../@generic/components/app-icon-button/constant/app-icon-button-size.constant';

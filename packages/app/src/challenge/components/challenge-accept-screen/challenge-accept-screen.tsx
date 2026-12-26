@@ -1,6 +1,6 @@
 import { plural } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
-import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
+import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import LucideSwords from 'lucide-react-native/icons/swords';
 import LucideX from 'lucide-react-native/icons/x';
 import { use } from 'react';

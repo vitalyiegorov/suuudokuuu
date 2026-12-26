@@ -1,5 +1,5 @@
 import { Trans } from '@lingui/react/macro';
-import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
+import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import Play from 'lucide-react-native/icons/play';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';

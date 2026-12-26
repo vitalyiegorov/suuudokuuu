@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
+import { ContentWidthConstant } from '@suuudokuuu/theme';
 import { AppButton, AppSettingsSection } from '@suuudokuuu/ui';
-import { ContentWidthConstant } from '@suuudokuuu/ui/theme';
 import { router } from 'expo-router';
 import { use } from 'react';
 import { useWindowDimensions } from 'react-native';

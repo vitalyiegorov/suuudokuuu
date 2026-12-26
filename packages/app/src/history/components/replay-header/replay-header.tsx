@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
+import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { AppMetricStrip, AppMetricStripValueItem } from '@suuudokuuu/ui';
-import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
 import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 

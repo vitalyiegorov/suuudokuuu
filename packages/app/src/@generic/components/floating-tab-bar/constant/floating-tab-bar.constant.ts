@@ -1,4 +1,4 @@
-import { SpacingConstant } from '@suuudokuuu/ui/theme';
+import { SpacingConstant } from '@suuudokuuu/theme';
 import { Platform } from 'react-native';
 
 export const FloatingTabBarPillRadius = 999;

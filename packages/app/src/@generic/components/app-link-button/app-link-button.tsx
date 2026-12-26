@@ -6,11 +6,10 @@ import { isDefined } from '@rnw-community/shared';
 
 import { useVibration } from '../../hooks/use-vibration.hook';
 
-import type { AppButtonProps } from '@suuudokuuu/ui';
 import type { Link } from 'expo-router';
 import type { ComponentProps } from 'react';
 
-interface Props extends AppButtonProps {
+interface Props extends ComponentProps<typeof AppButton> {
     readonly href?: ComponentProps<typeof Link>['href'];
     readonly replace?: ComponentProps<typeof Link>['replace'];
 }
@@ -19,7 +18,7 @@ export const AppLinkButton = ({ href, onPress, replace, ...restProps }: Props) =
     const router = useRouter();
     const [, hapticImpact] = useVibration();
 
-    const handlePress: AppButtonProps['onPress'] = event => {
+    const handlePress: Props['onPress'] = event => {
         onPress?.(event);
 
         hapticImpact(ImpactFeedbackStyle.Light);

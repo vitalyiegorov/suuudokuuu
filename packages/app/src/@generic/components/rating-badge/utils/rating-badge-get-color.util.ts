@@ -1,7 +1,7 @@
 import { SE_RATING_CEILING } from '@suuudokuuu/rating';
-import { mixColors } from '@suuudokuuu/ui/theme';
+import { mixColors } from '@suuudokuuu/theme';
 
-import type { ThemeInterface } from '@suuudokuuu/ui/theme';
+import type { ThemeInterface } from '@suuudokuuu/theme';
 
 const RatingRampMinRating = 1;
 const RatingRampMaxRating = 12;

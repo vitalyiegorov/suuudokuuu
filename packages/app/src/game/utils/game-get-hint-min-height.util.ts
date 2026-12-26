@@ -1,4 +1,4 @@
-import { CompactMaxFontSizeMultiplierConstant, MaxFontSizeMultiplierConstant, SpacingConstant } from '@suuudokuuu/ui/theme';
+import { CompactMaxFontSizeMultiplierConstant, MaxFontSizeMultiplierConstant, SpacingConstant } from '@suuudokuuu/theme';
 
 import { ShortScreenHeightConstant } from '../../@generic/constants/short-screen-height.constant';
 

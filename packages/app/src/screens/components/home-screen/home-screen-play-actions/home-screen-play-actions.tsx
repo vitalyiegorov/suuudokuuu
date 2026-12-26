@@ -1,6 +1,6 @@
 import { Trans } from '@lingui/react/macro';
 import { DifficultyEnum } from '@suuudokuuu/generator';
-import { getContrastRatio, parseColor } from '@suuudokuuu/ui/theme';
+import { getContrastRatio, parseColor } from '@suuudokuuu/theme';
 import { Link } from 'expo-router';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
@@ -11,7 +11,7 @@ import { HomeScreenStartButton } from '../home-screen-start-button/home-screen-s
 import { HomeScreenSelectors } from '../home-screen.selectors';
 import { HomeScreenStyles as styles } from '../home-screen.styles';
 
-import type { ParsedColorInterface } from '@suuudokuuu/ui/theme';
+import type { ParsedColorInterface } from '@suuudokuuu/theme';
 
 const opaqueBlack: ParsedColorInterface = { red: 0, green: 0, blue: 0, alpha: 1 };
 

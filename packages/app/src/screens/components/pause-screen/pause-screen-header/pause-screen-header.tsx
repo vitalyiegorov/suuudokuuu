@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
+import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import LucidePause from 'lucide-react-native/icons/pause';
 import { use } from 'react';
 import { View } from 'react-native';

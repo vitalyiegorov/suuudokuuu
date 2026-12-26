@@ -8,7 +8,7 @@ import { getTheme } from './get-theme.util';
 
 import type { ThemeIdType } from '../types/theme-id.type';
 import type { ColorSchemaEnum, CustomThemeType } from '@suuudokuuu/progress';
-import type { ThemeInterface } from '@suuudokuuu/ui/theme';
+import type { ThemeInterface } from '@suuudokuuu/theme';
 
 export const resolveTheme = (
     themeId: ThemeIdType,

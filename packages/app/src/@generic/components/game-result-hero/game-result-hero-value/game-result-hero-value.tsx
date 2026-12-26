@@ -1,4 +1,4 @@
-import { DisplayMaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
+import { DisplayMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { use } from 'react';
 
 import { ThemeContext } from '../../../../theme/context/theme.context';

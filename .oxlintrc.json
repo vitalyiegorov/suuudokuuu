@@ -83,6 +83,7 @@
                 "packages/solver-dlx",
                 "packages/techniques",
                 "packages/test-kit",
+                "packages/theme",
                 "packages/ui"
             ],
             "rootModules": {
@@ -104,6 +105,7 @@
                     "@suuudokuuu/puzzle-forge",
                     "@suuudokuuu/rating",
                     "@suuudokuuu/techniques",
+                    "@suuudokuuu/theme",
                     "@suuudokuuu/ui"
                 ],
                 "@suuudokuuu/app-tests": [
@@ -176,7 +178,8 @@
                 "@suuudokuuu/solver-dlx": ["@suuudokuuu/solver-core"],
                 "@suuudokuuu/techniques": ["@suuudokuuu/generator"],
                 "@suuudokuuu/test-kit": ["@suuudokuuu/progress"],
-                "@suuudokuuu/ui": [],
+                "@suuudokuuu/theme": [],
+                "@suuudokuuu/ui": ["@suuudokuuu/theme"],
                 "@suuudokuuu/web-tests": ["@suuudokuuu/app", "@suuudokuuu/generator", "@suuudokuuu/landing", "@suuudokuuu/puzzle-forge"]
             },
             "frameworkDirs": ["packages/landing/src/app"],
@@ -1518,7 +1521,7 @@
             }
         },
         {
-            "files": ["packages/app/**", "packages/landing/**", "packages/mcp/**", "packages/ui/**", "tests/web-tests/src/**"],
+            "files": ["packages/app/**", "packages/landing/**", "packages/mcp/**", "tests/web-tests/src/**"],
             "rules": {
                 "architecture/export-matches-file-name": "off",
                 "architecture/file-layout": "off",

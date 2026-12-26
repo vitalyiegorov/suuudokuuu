@@ -42,6 +42,7 @@
         "@suuudokuuu/puzzle-forge": "workspace:*",
         "@suuudokuuu/rating": "workspace:*",
         "@suuudokuuu/techniques": "workspace:*",
+        "@suuudokuuu/theme": "workspace:*",
         "@suuudokuuu/ui": "workspace:*",
         "date-fns": "4.4.0",
         "effect": "4.2.1",

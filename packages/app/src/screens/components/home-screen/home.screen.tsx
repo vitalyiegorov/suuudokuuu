@@ -1,7 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { getSudokuProgress } from '@suuudokuuu/progress';
+import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
-import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
 import * as Schema from 'effect/Schema';
 import { useLocalSearchParams } from 'expo-router';
 import { use } from 'react';

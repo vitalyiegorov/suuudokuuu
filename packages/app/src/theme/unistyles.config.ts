@@ -1,5 +1,5 @@
 import { ColorSchemaEnum, ThemeEnum } from '@suuudokuuu/progress';
-import { Breakpoints } from '@suuudokuuu/ui/theme';
+import { Breakpoints } from '@suuudokuuu/theme';
 import { Appearance } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 

@@ -19,5 +19,5 @@
         "moduleResolution": "bundler",
         "customConditions": ["react-native"]
     },
-    "include": ["./src"]
+    "include": ["./src", "./unistyles-env.d.ts"]
 }

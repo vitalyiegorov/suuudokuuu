@@ -20,7 +20,7 @@ const appStoreNotesCodepointLimit = 3900;
 const playChangelogCodepointLimit = 490;
 
 const userFacingCommitTypes = new Set(['feat', 'fix', 'perf', 'i18n']);
-const userFacingCommitScopes = new Set(['app', 'ui']);
+const userFacingCommitScopes = new Set(['app', 'theme', 'ui']);
 
 const nonShippingPathspecs = [
     ':(exclude).agents',

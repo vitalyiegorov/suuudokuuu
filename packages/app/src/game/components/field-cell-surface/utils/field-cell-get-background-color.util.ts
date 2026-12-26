@@ -1,4 +1,4 @@
-import { mixColors } from '@suuudokuuu/ui/theme';
+import { mixColors } from '@suuudokuuu/theme';
 
 import type { FieldCellBackgroundColorParamsInterface } from '../interface/field-cell-background-color-params.interface';
 

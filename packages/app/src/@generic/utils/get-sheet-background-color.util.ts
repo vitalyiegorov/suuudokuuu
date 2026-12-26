@@ -1,7 +1,7 @@
 import { ColorSchemaEnum } from '@suuudokuuu/progress';
-import { mixColors } from '@suuudokuuu/ui/theme';
+import { mixColors } from '@suuudokuuu/theme';
 
-import type { ThemeInterface } from '@suuudokuuu/ui/theme';
+import type { ThemeInterface } from '@suuudokuuu/theme';
 
 const darkSheetElevation = 0.1;
 

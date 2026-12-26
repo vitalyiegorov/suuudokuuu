@@ -1,5 +1,5 @@
+import { MaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { appLayoutScreenIsWide } from '@suuudokuuu/ui';
-import { MaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { AppIconButtonSize } from '../../../@generic/components/app-icon-button/constant/app-icon-button-size.constant';

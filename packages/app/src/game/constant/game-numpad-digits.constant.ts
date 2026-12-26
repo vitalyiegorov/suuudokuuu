@@ -1,4 +1,4 @@
-import { SpacingConstant } from '@suuudokuuu/ui/theme';
+import { SpacingConstant } from '@suuudokuuu/theme';
 
 import { GamePanelWideRowWidthConstant } from './board-cell-size.constant';
 

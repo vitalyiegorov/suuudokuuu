@@ -1,4 +1,4 @@
-import { SpacingConstant } from '@suuudokuuu/ui/theme';
+import { SpacingConstant } from '@suuudokuuu/theme';
 
 import { ShortScreenHeightConstant } from '../../@generic/constants/short-screen-height.constant';
 import { GameToolsSlotReservedHeightConstant } from '../constant/board-cell-size.constant';

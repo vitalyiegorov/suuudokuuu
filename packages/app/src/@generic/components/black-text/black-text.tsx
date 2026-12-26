@@ -1,5 +1,5 @@
+import { MaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { FitText } from '@suuudokuuu/ui';
-import { MaxFontSizeMultiplierConstant } from '@suuudokuuu/ui/theme';
 import { use } from 'react';
 
 import { ThemeContext } from '../../../theme/context/theme.context';
