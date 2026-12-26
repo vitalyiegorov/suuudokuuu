@@ -52,7 +52,7 @@ export class StoryPace {
 
         if (canStepDown) {
             this.lastAverage = average;
-            this.previous = used;
+            this.previous = this.limit;
             this.limit = Math.max(LOWEST_RATIO, used - RATIO_STEP);
         } else if (canAdapt && !hasHelped) {
             this.limit = this.previous;

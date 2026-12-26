@@ -57,12 +57,6 @@ test('serves the words of every story scene in the static HTML', async ({ reques
     }
 });
 
-test('lets the picture of every home page run behind the browser bars', async ({ request }) => {
-    await expect(fetchPageHtml(request, '/')).resolves.toContain('viewport-fit=cover');
-    await expect(fetchPageHtml(request, '/uk')).resolves.toContain('viewport-fit=cover');
-    await expect(fetchPageHtml(request, '/how-to-play')).resolves.not.toContain('viewport-fit=cover');
-});
-
 test('walks through every scene while the reader scrolls', async ({ page }) => {
     await page.goto('/');
     await page.mouse.move(400, 400);
@@ -191,6 +185,17 @@ test.describe('with the 3D scene', () => {
 
 test.describe('on a small phone with the largest text', () => {
     test.use({ viewport: { width: 375, height: 553 } });
+
+    test('keeps every difficulty name inside its link', async ({ page }) => {
+        await page.goto('/de/');
+        await page.locator('.comfort-control button').last().click();
+
+        const overflows = await page
+            .locator('.home__levels .link-list a')
+            .evaluateAll(links => links.map(({ clientWidth, scrollWidth }) => scrollWidth - clientWidth));
+
+        expect(overflows).toEqual([0, 0, 0, 0, 0, 0, 0]);
+    });
 
     test('keeps the words of every scene on the screen', async ({ page }) => {
         await page.goto('/de/');

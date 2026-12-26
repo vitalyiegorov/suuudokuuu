@@ -56,9 +56,9 @@ export class StoryFollower {
         this.listen();
         this.measure();
         this.windows = this.getTarget();
+        this.writeState();
         this.watcher.observe(elements.section);
-        this.sizes.observe(elements.frame);
-        elements.frame.querySelectorAll('h2').forEach(heading => void this.sizes.observe(heading));
+        [elements.frame, ...elements.frame.querySelectorAll('.story__words > *')].forEach(element => void this.sizes.observe(element));
         loadStoryStage(elements.picture, data, this.listening.signal)
             .then(stage => void this.enter(stage))
             .catch(() => {
@@ -103,8 +103,8 @@ export class StoryFollower {
         } else if (isDefined(stage)) {
             this.stage = stage;
             this.elements.picture.append(stage.canvas);
-            this.measure();
             this.elements.section.dataset['stage'] = 'READY';
+            this.measure();
         }
     }
 
@@ -165,7 +165,7 @@ export class StoryFollower {
     }
 
     private wake(): void {
-        if (this.frameId === 0 && this.isVisible && !this.listening.signal.aborted) {
+        if (this.frameId === 0 && this.isVisible && !document.hidden && !this.listening.signal.aborted) {
             this.lastFrame = window.performance.now();
             this.frameId = window.requestAnimationFrame(now => void this.tick(now));
         }

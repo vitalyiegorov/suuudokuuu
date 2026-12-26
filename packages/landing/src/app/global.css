@@ -58,6 +58,10 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+body {
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
 main {
     margin: 0 auto;
     max-width: 48rem;
@@ -1493,9 +1497,12 @@ details p {
     color: var(--landing-border-color);
 }
 
-.home {
+body:has(.story) {
     --story-gold: #ffc53d;
     --story-ink: #1b1100;
+}
+
+.home {
     --landing-accent-color: var(--story-gold);
 
     max-width: none;
@@ -1504,6 +1511,7 @@ details p {
 
 .story {
     --story-bleed: 0px;
+    --story-end: calc(100svh - 100lvh - var(--story-bleed));
     --story-text: 1.15rem;
     --story-row: 1.1rem;
     --story-row-height: 2.75rem;
@@ -1556,6 +1564,7 @@ details p {
     gap: 1.1rem;
     width: min(27rem, 38vw);
     min-height: 32rem;
+    isolation: isolate;
 }
 
 .story__words > * {
@@ -1629,7 +1638,7 @@ details p {
 }
 
 .story [data-story-scene='DUSK'] .story__words::before {
-    inset-block: auto calc(100svh - 100lvh - var(--story-bleed));
+    inset-block: auto var(--story-end);
     inset-inline: 0;
     height: 34vh;
     background-image: linear-gradient(rgb(11 13 16 / 0%), var(--landing-background-color));
@@ -1798,7 +1807,7 @@ details p {
 
     .story__words::before,
     [dir='rtl'] .story__words::before {
-        inset-block: calc(var(--story-room, 56%) - 5.5rem) -20vh;
+        inset-block: calc(var(--story-room, 56%) - 5.5rem) min(-20vh, var(--story-end));
         inset-inline: -50vw;
         background-image: linear-gradient(rgb(3 6 15 / 0%), rgb(3 6 15 / 96%) 5rem);
     }
@@ -1816,7 +1825,7 @@ details p {
     }
 
     .story [data-story-scene='FIELD'] .story__words::before {
-        inset-block: auto calc(100svh - 100lvh - var(--story-bleed));
+        inset-block: auto var(--story-end);
         inset-inline: 0;
         height: 38vh;
         background-image: linear-gradient(rgb(2 7 30 / 0%), rgb(2 7 30 / 78%));
@@ -2273,8 +2282,8 @@ details p {
 }
 
 @supports (-webkit-touch-callout: none) and (display: grid-lanes) {
-    @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 30rem) {
-        .story {
+    @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 30rem) and (max-width: 40rem) {
+        .story[data-stage='READY'] {
             --story-bleed: 90px;
         }
 
@@ -2328,13 +2337,9 @@ details p {
     }
 }
 
-body:has(.story) {
-    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-}
-
 body:has(.story) .site-header__play,
 body:has(.story) .site-header__play:hover {
-    background-color: #ffc53d;
+    background-color: var(--story-gold);
 }
 
 .home__body::before {
@@ -2506,8 +2511,10 @@ a:hover > .level-board {
 .home__levels .link-list a {
     display: flex;
     align-items: center;
-    gap: 0.9rem;
+    gap: 0.55rem;
     min-height: 4.5rem;
+    hyphens: auto;
+    overflow-wrap: anywhere;
     line-height: 1.25;
     color: var(--landing-text-color);
     font-weight: 600;
@@ -2515,7 +2522,7 @@ a:hover > .level-board {
 }
 
 .home__body .home__levels .link-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
     gap: 0.25rem 1.25rem;
 }
 
