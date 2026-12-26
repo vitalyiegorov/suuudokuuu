@@ -1521,7 +1521,7 @@
             }
         },
         {
-            "files": ["packages/app/**", "packages/landing/**", "packages/mcp/**", "packages/ui/**", "tests/web-tests/src/**"],
+            "files": ["packages/app/**", "packages/landing/**", "packages/mcp/**", "tests/web-tests/src/**"],
             "rules": {
                 "architecture/export-matches-file-name": "off",
                 "architecture/file-layout": "off",

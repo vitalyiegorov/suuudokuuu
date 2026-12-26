@@ -1,4 +1,4 @@
-import { AppButton, type AppButtonVariant } from '@suuudokuuu/ui';
+import { AppButton, type AppButtonVariantType } from '@suuudokuuu/ui';
 
 import { HomeScreenStartButtonEmber } from '../home-screen-start-button-ember/home-screen-start-button-ember';
 
@@ -11,7 +11,7 @@ interface Props {
     readonly onPress: () => void;
     readonly style: StyleProp<ViewStyle>;
     readonly testID: string;
-    readonly variant: AppButtonVariant;
+    readonly variant: AppButtonVariantType;
 }
 
 export const HomeScreenStartButton = ({ children, isLoading, onPress, style, testID, variant }: Props) => {

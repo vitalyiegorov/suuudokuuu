@@ -1,0 +1,35 @@
+import { CompactMaxFontSizeMultiplierConstant, MetricMinimumFontScaleConstant } from '@suuudokuuu/theme';
+import { type StyleProp, type TextStyle, View, type ViewStyle } from 'react-native';
+
+import { FitText } from '../../fit-text/component/fit-text.component';
+import { AppMetricStripItemStyles as styles } from '../style/app-metric-strip-item.style';
+
+import type { ReactNode } from 'react';
+
+interface Props {
+    readonly children: ReactNode;
+    readonly label: string;
+    readonly labelStyle?: StyleProp<TextStyle>;
+    readonly style?: StyleProp<ViewStyle>;
+}
+
+export const AppMetricStripItem = ({ children, label, labelStyle, style }: Props) => {
+    const itemStyles = [styles.item, style];
+    const labelStyles = [styles.label, labelStyle];
+
+    return (
+        <View style={itemStyles}>
+            <FitText
+                adjustsFontSizeToFit
+                maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+                minimumFontScale={MetricMinimumFontScaleConstant}
+                numberOfLines={1}
+                style={labelStyles}
+            >
+                {label}
+            </FitText>
+
+            {children}
+        </View>
+    );
+};
