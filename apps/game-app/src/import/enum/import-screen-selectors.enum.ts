@@ -1,4 +1,4 @@
-export enum ImportScreenSelectors {
+export enum ImportScreenSelectorsEnum {
     ScanButton = 'ImportScreenSelectors.ScanButton',
     PhotosButton = 'ImportScreenSelectors.PhotosButton',
     TypeButton = 'ImportScreenSelectors.TypeButton',

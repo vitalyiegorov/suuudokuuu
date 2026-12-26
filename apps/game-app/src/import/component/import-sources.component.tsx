@@ -8,7 +8,7 @@ import { Pressable, View, useWindowDimensions } from 'react-native';
 
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { ImportScreenSelectors } from '../enum/import-screen-selectors.enum.ts';
+import { ImportScreenSelectorsEnum } from '../enum/import-screen-selectors.enum.ts';
 import { ImportSourcesStyles as styles } from '../style/import-sources.style.ts';
 
 import { ImportSourceChip } from './import-source-chip.component.tsx';
@@ -30,13 +30,13 @@ export const ImportSources = ({ children, onScan, onPhotos, onPaste, onType }: P
     const { theme } = use(ThemeContext);
 
     return (
-        <View style={styles.sources} testID={ImportScreenSelectors.Sources}>
+        <View style={styles.sources} testID={ImportScreenSelectorsEnum.Sources}>
             <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={t`Scan a puzzle`}
                 onPress={onScan}
                 style={heroStyles}
-                testID={ImportScreenSelectors.ScanButton}
+                testID={ImportScreenSelectorsEnum.ScanButton}
             >
                 <LucideScanLine color={theme.colors.inkText} size={32} />
                 <BlackText style={styles.title}>
@@ -47,14 +47,14 @@ export const ImportSources = ({ children, onScan, onPhotos, onPaste, onType }: P
                 </BlackText>
             </Pressable>
             <View style={styles.chips}>
-                <ImportSourceChip icon={LucideImage} onPress={onPhotos} testID={ImportScreenSelectors.PhotosButton} text={t`Photos`} />
+                <ImportSourceChip icon={LucideImage} onPress={onPhotos} testID={ImportScreenSelectorsEnum.PhotosButton} text={t`Photos`} />
                 <ImportSourceChip
                     icon={LucideClipboardPaste}
                     onPress={onPaste}
-                    testID={ImportScreenSelectors.PasteButton}
+                    testID={ImportScreenSelectorsEnum.PasteButton}
                     text={t`Paste`}
                 />
-                <ImportSourceChip icon={LucidePencil} onPress={onType} testID={ImportScreenSelectors.TypeButton} text={t`Type it in`} />
+                <ImportSourceChip icon={LucidePencil} onPress={onType} testID={ImportScreenSelectorsEnum.TypeButton} text={t`Type it in`} />
             </View>
             <View style={styles.footerSlot}>
                 {children ?? (

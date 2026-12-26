@@ -8,7 +8,7 @@ import { emptyFn } from '@rnw-community/shared';
 
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { GameContext } from '../context/game.context.tsx';
-import { HintPanelSelectors } from '../enum/hint-panel-selectors.enum.ts';
+import { HintPanelSelectorsEnum } from '../enum/hint-panel-selectors.enum.ts';
 import { HintPanelShowAnswerStyles as styles } from '../style/hint-panel-show-answer.style.ts';
 import { runCurrentRunCommand } from '../util/run-current-run-command.util.ts';
 
@@ -33,7 +33,7 @@ export const HintPanelShowAnswer = () => {
             hitSlop={showAnswerHitSlop}
             onPress={handleShowAnswer}
             style={styles.button}
-            testID={HintPanelSelectors.SHOW_ANSWER_BUTTON}
+            testID={HintPanelSelectorsEnum.SHOW_ANSWER_BUTTON}
         >
             <BlackText maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={styles.text}>
                 <Trans>Show answer</Trans>

@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 import { View } from 'react-native';
 
-import { ImportScreenSelectors } from '../enum/import-screen-selectors.enum.ts';
+import { ImportScreenSelectorsEnum } from '../enum/import-screen-selectors.enum.ts';
 import { ImportEntryKindStyles as styles } from '../style/import-entry-kind.style.ts';
 
 import { ImportEntryKindSegment } from './import-entry-kind-segment.component.tsx';
@@ -13,8 +13,8 @@ interface Props {
 
 export const ImportEntryKind = ({ isEntry, onToggle }: Props) => {
     const { t } = useLingui();
-    const clueTestId = isEntry ? ImportScreenSelectors.EntryToggleButton : ImportScreenSelectors.EntryActiveButton;
-    const entryTestId = isEntry ? ImportScreenSelectors.EntryActiveButton : ImportScreenSelectors.EntryToggleButton;
+    const clueTestId = isEntry ? ImportScreenSelectorsEnum.EntryToggleButton : ImportScreenSelectorsEnum.EntryActiveButton;
+    const entryTestId = isEntry ? ImportScreenSelectorsEnum.EntryActiveButton : ImportScreenSelectorsEnum.EntryToggleButton;
 
     return (
         <View accessibilityLabel={t`Selected digit`} accessibilityRole="radiogroup" style={styles.container}>

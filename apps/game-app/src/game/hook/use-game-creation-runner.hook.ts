@@ -11,7 +11,7 @@ import { HomeHrefConstant } from '../../@generic/constant/home-href.constant.ts'
 import { Alert } from '../../@generic/util/alert.util.ts';
 import { PuzzleGenerationService } from '../../puzzle/service/puzzle-generation.service.ts';
 import { appRuntime } from '../../storage/runtime/app.runtime.ts';
-import { LoaderPaintDelayMillisecondsConstant } from '../constant/loader-paint-delay.constant.ts';
+import { LoaderPaintDelayMillisecondsConstant } from '../constant/loader-paint-delay-milliseconds.constant.ts';
 import { runCurrentRunCommand } from '../util/run-current-run-command.util.ts';
 
 import type { AppServicesType } from '../../storage/type/app-services.type.ts';

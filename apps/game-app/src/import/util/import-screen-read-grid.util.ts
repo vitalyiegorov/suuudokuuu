@@ -2,7 +2,7 @@ import { GridRecognitionKindEnum, recognizeGrid } from '@suuudokuuu/grid-vision'
 import { repairRecognizedPuzzle } from '@suuudokuuu/puzzle-forge';
 import * as Effect from 'effect/Effect';
 
-import { LoaderPaintDelayMillisecondsConstant } from '../../game/constant/loader-paint-delay.constant.ts';
+import { LoaderPaintDelayMillisecondsConstant } from '../../game/constant/loader-paint-delay-milliseconds.constant.ts';
 
 import { importScreenOpenImage } from './import-screen-open-image.util.ts';
 

@@ -1,24 +1,7 @@
 import { useAtomValue } from '@effect/atom-react/Hooks';
-import { CurrentRunService, ReactivityKeyEnum, initialCurrentRun } from '@suuudokuuu/progress';
-import * as Effect from 'effect/Effect';
-import * as Option from 'effect/Option';
+import { initialCurrentRun } from '@suuudokuuu/progress';
 import * as AsyncResult from 'effect/reactivity/AsyncResult';
 
-import { databaseQueryAtom } from '../../storage/util/database-query-atom.util.ts';
-
-import type { CurrentRunType } from '@suuudokuuu/progress';
-
-export const currentRunAtom = databaseQueryAtom(
-    [ReactivityKeyEnum.CurrentRun],
-    Effect.flatMap(CurrentRunService, currentRunService =>
-        Effect.map(
-            currentRunService.get,
-            Option.getOrElse(() => initialCurrentRun)
-        )
-    )
-);
+import { currentRunAtom } from '../store/current-run-atom.store.ts';
 
 export const useCurrentRun = () => AsyncResult.getOrElse(useAtomValue(currentRunAtom), () => initialCurrentRun);
-
-export const useCurrentRunValue = <Value extends boolean | number | string>(select: (currentRun: CurrentRunType) => Value): Value =>
-    useAtomValue(currentRunAtom, result => select(AsyncResult.getOrElse(result, () => initialCurrentRun)));

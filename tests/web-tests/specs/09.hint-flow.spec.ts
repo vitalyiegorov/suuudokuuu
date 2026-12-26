@@ -2,15 +2,15 @@ import { expect, test } from '@playwright/test';
 import {
     CompletedGameItemSelectors,
     CompletedGameTechniqueSummarySelectors,
-    FieldWitnessOverlaySelectors,
+    FieldWitnessOverlaySelectorsEnum,
     GameScreenSelectors,
-    HintButtonSelectors,
-    HintPanelSelectors,
-    HintStepNarrationSelectors,
+    HintButtonSelectorsEnum,
+    HintPanelSelectorsEnum,
+    HintStepNarrationSelectorsEnum,
     HistoryDifficultySelectors,
     HistoryGamesScreenSelectors,
     HomeScreenSelectors,
-    ImportScreenSelectors,
+    ImportScreenSelectorsEnum,
     PauseScreenSelectors,
     ReplayControlsSelectors,
     ReplayTechniqueSelectors,
@@ -71,35 +71,37 @@ const longHintTimeoutMilliseconds = 120000;
 
 const readPageCount = async (page: Page): Promise<number> =>
     Number(
-        /of (?<count>\d+)$/u.exec((await page.getByTestId(HintPanelSelectors.Progress).getAttribute('aria-label')) ?? '')?.groups?.['count']
+        /of (?<count>\d+)$/u.exec((await page.getByTestId(HintPanelSelectorsEnum.Progress).getAttribute('aria-label')) ?? '')?.groups?.[
+            'count'
+        ]
     );
 
 const revealHintWalkthrough = async (page: Page): Promise<void> => {
-    const next = page.getByTestId(HintPanelSelectors.NextButton);
+    const next = page.getByTestId(HintPanelSelectorsEnum.NextButton);
 
     await next.click();
     await next.click();
-    await expect(page.getByTestId(HintPanelSelectors.Progress)).toHaveAttribute(
+    await expect(page.getByTestId(HintPanelSelectorsEnum.Progress)).toHaveAttribute(
         'aria-label',
         new RegExp(`^Step ${walkthroughFirstPage} of `, 'u')
     );
 };
 
 const applyHintEarly = async (page: Page): Promise<void> => {
-    const showAnswer = page.getByTestId(HintPanelSelectors.SHOW_ANSWER_BUTTON);
-    const apply = page.getByTestId(HintPanelSelectors.ApplyButton);
+    const showAnswer = page.getByTestId(HintPanelSelectorsEnum.SHOW_ANSWER_BUTTON);
+    const apply = page.getByTestId(HintPanelSelectorsEnum.ApplyButton);
 
     if ((await showAnswer.count()) > 0) {
         await showAnswer.click();
     }
 
     const isPlacement = (await apply.count()) > 0;
-    const progress = page.getByTestId(HintPanelSelectors.Progress);
+    const progress = page.getByTestId(HintPanelSelectorsEnum.Progress);
 
-    await apply.or(page.getByTestId(HintPanelSelectors.ContinueButton)).click();
+    await apply.or(page.getByTestId(HintPanelSelectorsEnum.ContinueButton)).click();
 
     if (isPlacement) {
-        await expect(page.getByTestId(HintPanelSelectors.Root)).not.toBeVisible();
+        await expect(page.getByTestId(HintPanelSelectorsEnum.Root)).not.toBeVisible();
     } else {
         await expect
             .poll(() =>
@@ -113,13 +115,13 @@ const applyHintEarly = async (page: Page): Promise<void> => {
 
 const openHintAfter = async (page: Page, appliedHintCount: number): Promise<void> => {
     for (let hintIndex = 0; hintIndex <= appliedHintCount; hintIndex += 1) {
-        if ((await page.getByTestId(HintPanelSelectors.Root).count()) === 0) {
-            await page.getByTestId(HintButtonSelectors.Root).click();
-            await expect(page.getByTestId(HintPanelSelectors.Root)).toBeVisible();
+        if ((await page.getByTestId(HintPanelSelectorsEnum.Root).count()) === 0) {
+            await page.getByTestId(HintButtonSelectorsEnum.Root).click();
+            await expect(page.getByTestId(HintPanelSelectorsEnum.Root)).toBeVisible();
         }
 
         if (hintIndex < appliedHintCount) {
-            if ((await page.getByTestId(HintPanelSelectors.NextButton).count()) > 0) {
+            if ((await page.getByTestId(HintPanelSelectorsEnum.NextButton).count()) > 0) {
                 await revealHintWalkthrough(page);
             }
 
@@ -138,7 +140,7 @@ const readBoardBounds = async (page: Page): Promise<readonly (number | undefined
 const expectHintReplacesControls = async (page: Page, boardBounds: readonly (number | undefined)[]): Promise<void> => {
     expect(await readBoardBounds(page)).toEqual(boardBounds);
     expect(
-        await page.getByTestId(HintButtonSelectors.Root).evaluate(element => {
+        await page.getByTestId(HintButtonSelectorsEnum.Root).evaluate(element => {
             const bounds = element.getBoundingClientRect();
 
             return element.contains(document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2));
@@ -184,7 +186,7 @@ const countTintedCells = async (page: Page, backgroundsBefore: Map<string, strin
     ).length;
 
 const isNarrationEndVisible = async (page: Page): Promise<boolean> =>
-    page.getByTestId(HintStepNarrationSelectors.Narration).evaluate((element, scrollTestId) => {
+    page.getByTestId(HintStepNarrationSelectorsEnum.Narration).evaluate((element, scrollTestId) => {
         const scrollElement = element.closest(`[data-testid="${scrollTestId}"]`);
 
         if (scrollElement === null) {
@@ -196,7 +198,7 @@ const isNarrationEndVisible = async (page: Page): Promise<boolean> =>
         const scrollBounds = scrollElement.getBoundingClientRect();
 
         return element.getBoundingClientRect().bottom <= scrollBounds.bottom + 1 && scrollBounds.bottom <= window.innerHeight;
-    }, HintStepNarrationSelectors.NARRATION_SCROLL);
+    }, HintStepNarrationSelectorsEnum.NARRATION_SCROLL);
 
 const openSharedHintPuzzle = async (page: Page, encodedPuzzle: string): Promise<void> => {
     await launchHome(page);
@@ -210,31 +212,31 @@ test('walks a hint from activation through the stepper, applying and a later dis
     await launchHome(page);
     await startNewGame(page);
 
-    const hintPanel = page.getByTestId(HintPanelSelectors.Root);
-    const progress = page.getByTestId(HintPanelSelectors.Progress);
-    const back = page.getByTestId(HintPanelSelectors.BackButton);
-    const next = page.getByTestId(HintPanelSelectors.NextButton);
-    const narration = page.getByTestId(HintStepNarrationSelectors.Narration);
+    const hintPanel = page.getByTestId(HintPanelSelectorsEnum.Root);
+    const progress = page.getByTestId(HintPanelSelectorsEnum.Progress);
+    const back = page.getByTestId(HintPanelSelectorsEnum.BackButton);
+    const next = page.getByTestId(HintPanelSelectorsEnum.NextButton);
+    const narration = page.getByTestId(HintStepNarrationSelectorsEnum.Narration);
     const boardBounds = await readBoardBounds(page);
     const backgroundsBefore = await readCellAttributes(page, 'background');
 
-    await page.getByTestId(HintButtonSelectors.Root).click();
+    await page.getByTestId(HintButtonSelectorsEnum.Root).click();
 
     await expect(hintPanel).toBeVisible();
-    await expect(page.getByTestId(HintStepNarrationSelectors.Technique)).toHaveText(/.+/u);
+    await expect(page.getByTestId(HintStepNarrationSelectorsEnum.Technique)).toHaveText(/.+/u);
     await expect(narration).toHaveText(/^Look (?:at (?:row|column|box) \d+|around cell r\dc\d|at the highlighted cells)(?:: .+)?\.$/u);
     await expect(narration).toHaveAttribute('aria-live', 'polite');
     await expect(progress).toHaveAttribute('aria-label', /^Step 1 of \d+$/u);
     await expect(back).toBeDisabled();
     expect(await countTintedCells(page, backgroundsBefore)).toBeGreaterThan(0);
-    await expect(page.getByTestId(HintPanelSelectors.ApplyButton)).toHaveCount(0);
+    await expect(page.getByTestId(HintPanelSelectorsEnum.ApplyButton)).toHaveCount(0);
     await expectHintReplacesControls(page, boardBounds);
     await page.screenshot({ scale: 'css', path: testInfo.outputPath('hint-level-1-technique.png'), fullPage: true });
 
     await next.click();
     await expect(narration).not.toHaveText(/^Look /u);
     await expect(narration).toHaveText(/[1-9]/u);
-    expect(await narration.textContent()).not.toContain(await page.getByTestId(HintStepNarrationSelectors.Technique).textContent());
+    expect(await narration.textContent()).not.toContain(await page.getByTestId(HintStepNarrationSelectorsEnum.Technique).textContent());
     await expect(progress).toHaveAttribute('aria-label', /^Step 2 of \d+$/u);
     await expect(back).toBeEnabled();
     await back.click();
@@ -251,21 +253,21 @@ test('walks a hint from activation through the stepper, applying and a later dis
     const pageCount = await readPageCount(page);
 
     for (let pageNumber = walkthroughFirstPage; pageNumber < pageCount; pageNumber += 1) {
-        await expect(page.getByTestId(HintStepNarrationSelectors.Value)).toHaveCount(0);
+        await expect(page.getByTestId(HintStepNarrationSelectorsEnum.Value)).toHaveCount(0);
         await next.click();
         await expect(progress).toHaveAttribute('aria-label', `Step ${pageNumber + 1} of ${pageCount}`);
     }
 
     await expect(next).toHaveCount(0);
-    await expect(page.getByTestId(HintPanelSelectors.SHOW_ANSWER_BUTTON)).toHaveCount(0);
+    await expect(page.getByTestId(HintPanelSelectorsEnum.SHOW_ANSWER_BUTTON)).toHaveCount(0);
 
-    const hintedDigit = await page.getByTestId(HintStepNarrationSelectors.Value).textContent();
+    const hintedDigit = await page.getByTestId(HintStepNarrationSelectorsEnum.Value).textContent();
 
     expect(hintedDigit).toMatch(/^[1-9]$/u);
-    await expect(page.getByTestId(HintPanelSelectors.ApplyButton)).toHaveText(`Place ${hintedDigit ?? ''}`);
+    await expect(page.getByTestId(HintPanelSelectorsEnum.ApplyButton)).toHaveText(`Place ${hintedDigit ?? ''}`);
     await page.screenshot({ scale: 'css', path: testInfo.outputPath('hint-level-4-placement.png'), fullPage: true });
 
-    await page.getByTestId(HintPanelSelectors.ApplyButton).click();
+    await page.getByTestId(HintPanelSelectorsEnum.ApplyButton).click();
     await expect(hintPanel).not.toBeVisible();
     await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
 
@@ -274,10 +276,10 @@ test('walks a hint from activation through the stepper, applying and a later dis
 
     expect(placedLabels).toHaveLength(1);
 
-    await page.getByTestId(HintButtonSelectors.Root).click();
+    await page.getByTestId(HintButtonSelectorsEnum.Root).click();
     await expect(hintPanel).toBeVisible();
 
-    await page.getByTestId(HintPanelSelectors.DismissButton).click();
+    await page.getByTestId(HintPanelSelectorsEnum.DismissButton).click();
     await expect(hintPanel).not.toBeVisible();
     await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
 });
@@ -285,23 +287,23 @@ test('walks a hint from activation through the stepper, applying and a later dis
 test('chains a pointing pair into the hidden single it enables and places the digit on the last page', async ({ page }) => {
     await openSharedHintPuzzle(page, pointingPairHintSharedPuzzleEncodedConstant);
 
-    const hintPanel = page.getByTestId(HintPanelSelectors.Root);
-    const progress = page.getByTestId(HintPanelSelectors.Progress);
-    const technique = page.getByTestId(HintStepNarrationSelectors.Technique);
-    const value = page.getByTestId(HintStepNarrationSelectors.Value);
-    const next = page.getByTestId(HintPanelSelectors.NextButton);
+    const hintPanel = page.getByTestId(HintPanelSelectorsEnum.Root);
+    const progress = page.getByTestId(HintPanelSelectorsEnum.Progress);
+    const technique = page.getByTestId(HintStepNarrationSelectorsEnum.Technique);
+    const value = page.getByTestId(HintStepNarrationSelectorsEnum.Value);
+    const next = page.getByTestId(HintPanelSelectorsEnum.NextButton);
 
-    await page.getByTestId(HintButtonSelectors.Root).click();
-    await expect(page.getByTestId(HintStepNarrationSelectors.TECHNIQUE_CHAIN)).toHaveText('→ Hidden Single');
+    await page.getByTestId(HintButtonSelectorsEnum.Root).click();
+    await expect(page.getByTestId(HintStepNarrationSelectorsEnum.TECHNIQUE_CHAIN)).toHaveText('→ Hidden Single');
     await next.click();
-    await expect(page.getByTestId(HintStepNarrationSelectors.Narration)).toHaveText(
+    await expect(page.getByTestId(HintStepNarrationSelectorsEnum.Narration)).toHaveText(
         'In box 6, 4 fits only in the highlighted cells, and they all lie in column 7.'
     );
     await expect(technique).toHaveText('Pointing Pair');
     await next.click();
 
     await expect(progress).toHaveAttribute('aria-label', 'Step 3 of 4');
-    await expect(page.getByTestId(HintStepNarrationSelectors.Narration)).toHaveText(
+    await expect(page.getByTestId(HintStepNarrationSelectorsEnum.Narration)).toHaveText(
         /^Each marked cell sees all the highlighted cells, so r\dc7 cannot be 4(?:; r\dc7 cannot be 4)*\.$/u
     );
     await expect(technique).toHaveText('Pointing Pair');
@@ -310,19 +312,19 @@ test('chains a pointing pair into the hidden single it enables and places the di
     await next.click();
     await expect(progress).toHaveAttribute('aria-label', 'Step 4 of 4');
     await expect(technique).toHaveText('Hidden Single');
-    await expect(page.getByTestId(HintStepNarrationSelectors.Narration)).toHaveText(
+    await expect(page.getByTestId(HintStepNarrationSelectorsEnum.Narration)).toHaveText(
         /^In (?:row|column|box) \d, 4 fits only in the marked cell\.$/u
     );
     await expect(value).toHaveText('4');
-    await page.getByTestId(HintPanelSelectors.ApplyButton).click();
+    await page.getByTestId(HintPanelSelectorsEnum.ApplyButton).click();
     await expect(hintPanel).not.toBeVisible();
     await expect(page.getByTestId(cellTestId(2, 1))).toHaveAttribute('aria-label', 'Row 3, column 2, 4');
 
-    await page.getByTestId(HintButtonSelectors.Root).click();
+    await page.getByTestId(HintButtonSelectorsEnum.Root).click();
     await revealHintWalkthrough(page);
     await expect(progress).toHaveAttribute('aria-label', 'Step 3 of 4');
     await expect(technique).toHaveText('Hidden Single');
-    await expect(page.getByTestId(HintStepNarrationSelectors.TECHNIQUE_CHAIN)).toHaveCount(0);
+    await expect(page.getByTestId(HintStepNarrationSelectorsEnum.TECHNIQUE_CHAIN)).toHaveCount(0);
     await next.click();
     await expect(value).toHaveText('8');
 });
@@ -330,18 +332,18 @@ test('chains a pointing pair into the hidden single it enables and places the di
 test('shows a solution reveal as one page with the digit and its placement', async ({ page }, testInfo) => {
     await openSharedHintPuzzle(page, revealHintSharedPuzzleEncodedConstant);
 
-    await page.getByTestId(HintButtonSelectors.Root).click();
+    await page.getByTestId(HintButtonSelectorsEnum.Root).click();
 
-    await expect(page.getByTestId(HintStepNarrationSelectors.Technique)).toHaveText('Reveal');
-    await expect(page.getByTestId(HintPanelSelectors.Progress)).toHaveCount(0);
-    await expect(page.getByTestId(HintPanelSelectors.NextButton)).toHaveCount(0);
-    await expect(page.getByTestId(HintPanelSelectors.SHOW_ANSWER_BUTTON)).toHaveCount(0);
-    await expect(page.getByTestId(HintStepNarrationSelectors.Value)).toHaveText('9');
-    await expect(page.getByTestId(HintPanelSelectors.ApplyButton)).toHaveText('Place 9');
+    await expect(page.getByTestId(HintStepNarrationSelectorsEnum.Technique)).toHaveText('Reveal');
+    await expect(page.getByTestId(HintPanelSelectorsEnum.Progress)).toHaveCount(0);
+    await expect(page.getByTestId(HintPanelSelectorsEnum.NextButton)).toHaveCount(0);
+    await expect(page.getByTestId(HintPanelSelectorsEnum.SHOW_ANSWER_BUTTON)).toHaveCount(0);
+    await expect(page.getByTestId(HintStepNarrationSelectorsEnum.Value)).toHaveText('9');
+    await expect(page.getByTestId(HintPanelSelectorsEnum.ApplyButton)).toHaveText('Place 9');
     await page.screenshot({ scale: 'css', path: testInfo.outputPath('hint-reveal.png'), fullPage: true });
 
-    await page.getByTestId(HintPanelSelectors.ApplyButton).click();
-    await expect(page.getByTestId(HintPanelSelectors.Root)).not.toBeVisible();
+    await page.getByTestId(HintPanelSelectorsEnum.ApplyButton).click();
+    await expect(page.getByTestId(HintPanelSelectorsEnum.Root)).not.toBeVisible();
     await expect(page.getByTestId(cellTestId(7, 6))).toHaveAttribute('aria-label', 'Row 8, column 7, 9');
 });
 
@@ -349,9 +351,9 @@ test('replays a reveal hint as a badged Guess and counts it on the history card'
     test.setTimeout(longHintTimeoutMilliseconds);
     await openSharedHintPuzzle(page, revealHintSharedPuzzleEncodedConstant);
 
-    await page.getByTestId(HintButtonSelectors.Root).click();
-    await page.getByTestId(HintPanelSelectors.ApplyButton).click();
-    await expect(page.getByTestId(HintPanelSelectors.Root)).not.toBeVisible();
+    await page.getByTestId(HintButtonSelectorsEnum.Root).click();
+    await page.getByTestId(HintPanelSelectorsEnum.ApplyButton).click();
+    await expect(page.getByTestId(HintPanelSelectorsEnum.Root)).not.toBeVisible();
 
     for (let cellIndex = 0; cellIndex < revealPuzzle.length; cellIndex += 1) {
         if (revealPuzzle.charAt(cellIndex) === '.' && cellIndex !== revealedCellIndex) {
@@ -385,17 +387,17 @@ test('replays a reveal hint as a badged Guess and counts it on the history card'
 test('starts a fresh hint at level one after continuing an elimination', async ({ page }) => {
     await openSharedHintPuzzle(page, eliminationHintSharedPuzzleEncodedConstant);
 
-    const progress = page.getByTestId(HintPanelSelectors.Progress);
+    const progress = page.getByTestId(HintPanelSelectorsEnum.Progress);
 
-    await page.getByTestId(HintButtonSelectors.Root).click();
+    await page.getByTestId(HintButtonSelectorsEnum.Root).click();
     await revealHintWalkthrough(page);
     await expect(progress).toHaveAttribute('aria-label', 'Step 3 of 3');
-    await expect(page.getByTestId(HintPanelSelectors.SHOW_ANSWER_BUTTON)).toHaveCount(0);
-    await expect(page.getByTestId(HintPanelSelectors.ContinueButton)).toHaveText('Apply & next');
-    await page.getByTestId(HintPanelSelectors.ContinueButton).click();
+    await expect(page.getByTestId(HintPanelSelectorsEnum.SHOW_ANSWER_BUTTON)).toHaveCount(0);
+    await expect(page.getByTestId(HintPanelSelectorsEnum.ContinueButton)).toHaveText('Apply & next');
+    await page.getByTestId(HintPanelSelectorsEnum.ContinueButton).click();
 
     await expect(progress).toHaveAttribute('aria-label', /^Step 1 of \d+$/u);
-    await expect(page.getByTestId(HintPanelSelectors.BackButton)).toBeDisabled();
+    await expect(page.getByTestId(HintPanelSelectorsEnum.BackButton)).toBeDisabled();
 });
 
 test('walks a long Nishio hint link by link under the header of the technique each page teaches', async ({ page }, testInfo) => {
@@ -403,13 +405,13 @@ test('walks a long Nishio hint link by link under the header of the technique ea
     await page.setViewportSize({ width: 360, height: 640 });
     await openSharedHintPuzzle(page, eliminationHintSharedPuzzleEncodedConstant);
 
-    const apply = page.getByTestId(HintPanelSelectors.ApplyButton);
-    const progress = page.getByTestId(HintPanelSelectors.Progress);
-    const next = page.getByTestId(HintPanelSelectors.NextButton);
-    const back = page.getByTestId(HintPanelSelectors.BackButton);
-    const technique = page.getByTestId(HintStepNarrationSelectors.Technique);
-    const narration = page.getByTestId(HintStepNarrationSelectors.Narration);
-    const narrationScroll = page.getByTestId(HintStepNarrationSelectors.NARRATION_SCROLL);
+    const apply = page.getByTestId(HintPanelSelectorsEnum.ApplyButton);
+    const progress = page.getByTestId(HintPanelSelectorsEnum.Progress);
+    const next = page.getByTestId(HintPanelSelectorsEnum.NextButton);
+    const back = page.getByTestId(HintPanelSelectorsEnum.BackButton);
+    const technique = page.getByTestId(HintStepNarrationSelectorsEnum.Technique);
+    const narration = page.getByTestId(HintStepNarrationSelectorsEnum.Narration);
+    const narrationScroll = page.getByTestId(HintStepNarrationSelectorsEnum.NARRATION_SCROLL);
 
     await openHintAfter(page, longNishioHintIndex);
 
@@ -420,11 +422,11 @@ test('walks a long Nishio hint link by link under the header of the technique ea
     const pageCount = await readPageCount(page);
 
     expect(pageCount).toBeGreaterThan(8);
-    await expect(page.getByTestId(HintStepNarrationSelectors.TECHNIQUE_CHAIN)).toHaveText('→ Naked Single');
+    await expect(page.getByTestId(HintStepNarrationSelectorsEnum.TECHNIQUE_CHAIN)).toHaveText('→ Naked Single');
 
-    const branch = page.getByTestId(FieldWitnessOverlaySelectors.Branch);
-    const outcome = page.getByTestId(FieldWitnessOverlaySelectors.Outcome);
-    const linkProgress = page.getByTestId(HintStepNarrationSelectors.LINK_PROGRESS);
+    const branch = page.getByTestId(FieldWitnessOverlaySelectorsEnum.Branch);
+    const outcome = page.getByTestId(FieldWitnessOverlaySelectorsEnum.Outcome);
+    const linkProgress = page.getByTestId(HintStepNarrationSelectorsEnum.LINK_PROGRESS);
     const narrations = new Set<string>();
     let sawBranch = false;
     let sawOutcome = false;
@@ -480,16 +482,16 @@ test('walks a long Nishio hint link by link under the header of the technique ea
 test('teaches the reported Hardcore board a lone pointing pair, then the ALS-XZ elimination alone', async ({ page }) => {
     await openSharedHintPuzzle(page, hardcoreHintSharedPuzzleEncodedConstant);
 
-    const technique = page.getByTestId(HintStepNarrationSelectors.Technique);
-    const narration = page.getByTestId(HintStepNarrationSelectors.Narration);
-    const next = page.getByTestId(HintPanelSelectors.NextButton);
-    const continueButton = page.getByTestId(HintPanelSelectors.ContinueButton);
+    const technique = page.getByTestId(HintStepNarrationSelectorsEnum.Technique);
+    const narration = page.getByTestId(HintStepNarrationSelectorsEnum.Narration);
+    const next = page.getByTestId(HintPanelSelectorsEnum.NextButton);
+    const continueButton = page.getByTestId(HintPanelSelectorsEnum.ContinueButton);
     const backgroundsBefore = await readCellAttributes(page, 'background');
 
-    await page.getByTestId(HintButtonSelectors.Root).click();
+    await page.getByTestId(HintButtonSelectorsEnum.Root).click();
     await next.click();
     await expect(narration).toHaveText('In box 8, 5 fits only in the highlighted cells, and they all lie in row 7.');
-    await page.getByTestId(HintPanelSelectors.SHOW_ANSWER_BUTTON).click();
+    await page.getByTestId(HintPanelSelectorsEnum.SHOW_ANSWER_BUTTON).click();
     await expect(continueButton).toHaveText('Apply & next');
     await continueButton.click();
 
@@ -500,28 +502,28 @@ test('teaches the reported Hardcore board a lone pointing pair, then the ALS-XZ 
     );
     expect(await countTintedCells(page, backgroundsBefore)).toBeLessThanOrEqual(maxPatternCellCount);
 
-    await page.getByTestId(HintPanelSelectors.SHOW_ANSWER_BUTTON).click();
+    await page.getByTestId(HintPanelSelectorsEnum.SHOW_ANSWER_BUTTON).click();
     await expect(narration).toHaveText(/^One of the groups must hold .+ r9c7 cannot be 2\.$/u);
     expect(await countTintedCells(page, backgroundsBefore)).toBeLessThanOrEqual(maxPatternCellCount);
-    await expect(page.getByTestId(HintPanelSelectors.ApplyButton)).toHaveCount(0);
+    await expect(page.getByTestId(HintPanelSelectorsEnum.ApplyButton)).toHaveCount(0);
     await expect(continueButton).toHaveText('Apply & next');
 });
 
 test(`reveals a digit on the reported AIC board after ${eliminationStreakLimit} elimination hints in a row`, async ({ page }) => {
     await openSharedHintPuzzle(page, aicDetourHintSharedPuzzleEncodedConstant);
 
-    const technique = page.getByTestId(HintStepNarrationSelectors.Technique);
+    const technique = page.getByTestId(HintStepNarrationSelectorsEnum.Technique);
 
     await openHintAfter(page, eliminationStreakLimit);
 
     await expect(technique).toHaveText('Reveal');
-    await expect(page.getByTestId(HintPanelSelectors.Progress)).toHaveCount(0);
-    await expect(page.getByTestId(HintPanelSelectors.ApplyButton)).toHaveText('Place 1');
-    await page.getByTestId(HintPanelSelectors.ApplyButton).click();
-    await expect(page.getByTestId(HintPanelSelectors.Root)).toHaveCount(0);
+    await expect(page.getByTestId(HintPanelSelectorsEnum.Progress)).toHaveCount(0);
+    await expect(page.getByTestId(HintPanelSelectorsEnum.ApplyButton)).toHaveText('Place 1');
+    await page.getByTestId(HintPanelSelectorsEnum.ApplyButton).click();
+    await expect(page.getByTestId(HintPanelSelectorsEnum.Root)).toHaveCount(0);
     await expect(page.getByTestId(cellTestId(5, 1))).toHaveAttribute('aria-label', 'Row 6, column 2, 1');
 
-    await page.getByTestId(HintButtonSelectors.Root).click();
+    await page.getByTestId(HintButtonSelectorsEnum.Root).click();
     await expect(technique).toHaveText('Hidden Single');
 });
 
@@ -530,10 +532,10 @@ test(`continues a forcing-chain elimination hint from its first page into the re
 }) => {
     await openSharedHintPuzzle(page, eliminationHintSharedPuzzleEncodedConstant);
 
-    const progress = page.getByTestId(HintPanelSelectors.Progress);
-    const narration = page.getByTestId(HintStepNarrationSelectors.Narration);
+    const progress = page.getByTestId(HintPanelSelectorsEnum.Progress);
+    const narration = page.getByTestId(HintStepNarrationSelectorsEnum.Narration);
 
-    await page.getByTestId(HintButtonSelectors.Root).click();
+    await page.getByTestId(HintButtonSelectorsEnum.Root).click();
 
     for (let hintIndex = 0; hintIndex < eliminationForcingHintIndex; hintIndex += 1) {
         await revealHintWalkthrough(page);
@@ -541,19 +543,19 @@ test(`continues a forcing-chain elimination hint from its first page into the re
     }
 
     await revealHintWalkthrough(page);
-    await expect(page.getByTestId(HintPanelSelectors.ApplyButton)).toHaveCount(0);
+    await expect(page.getByTestId(HintPanelSelectorsEnum.ApplyButton)).toHaveCount(0);
 
     const labelsBefore = await readCellLabels(page);
     const pageCount = await readPageCount(page);
 
-    await page.getByTestId(HintPanelSelectors.SHOW_ANSWER_BUTTON).click();
+    await page.getByTestId(HintPanelSelectorsEnum.SHOW_ANSWER_BUTTON).click();
     await expect(progress).toHaveAttribute('aria-label', `Step ${pageCount} of ${pageCount}`);
     await expect(narration).toHaveText(/^If r2c7=6 → r\dc\d runs out of candidates\. So r2c7 is not 6\.$/u);
 
-    await page.getByTestId(HintPanelSelectors.ContinueButton).click();
-    await expect(page.getByTestId(HintStepNarrationSelectors.Technique)).toHaveText('Reveal');
+    await page.getByTestId(HintPanelSelectorsEnum.ContinueButton).click();
+    await expect(page.getByTestId(HintStepNarrationSelectorsEnum.Technique)).toHaveText('Reveal');
     await expect(progress).toHaveCount(0);
-    await expect(page.getByTestId(HintPanelSelectors.ApplyButton)).toHaveText('Place 1');
+    await expect(page.getByTestId(HintPanelSelectorsEnum.ApplyButton)).toHaveText('Place 1');
     expect(await readCellLabels(page)).toEqual(labelsBefore);
 });
 
@@ -572,25 +574,25 @@ for (const viewport of [
         await openHintAfter(page, eliminationForcingHintIndex);
         await revealHintWalkthrough(page);
 
-        const contradiction = page.getByTestId(HintStepNarrationSelectors.CONTRADICTION);
-        const next = page.getByTestId(HintPanelSelectors.NextButton);
+        const contradiction = page.getByTestId(HintStepNarrationSelectorsEnum.CONTRADICTION);
+        const next = page.getByTestId(HintPanelSelectorsEnum.NextButton);
 
         while ((await contradiction.count()) === 0) {
             await next.click();
         }
 
-        await expect(page.getByTestId(FieldWitnessOverlaySelectors.Branch)).not.toHaveCount(0);
-        await expect(page.getByTestId(HintStepNarrationSelectors.Narration)).toHaveText('Contradiction, so r2c7 is not 6.');
-        await expect(page.getByTestId(HintStepNarrationSelectors.Narration)).toHaveAttribute(
+        await expect(page.getByTestId(FieldWitnessOverlaySelectorsEnum.Branch)).not.toHaveCount(0);
+        await expect(page.getByTestId(HintStepNarrationSelectorsEnum.Narration)).toHaveText('Contradiction, so r2c7 is not 6.');
+        await expect(page.getByTestId(HintStepNarrationSelectorsEnum.Narration)).toHaveAttribute(
             'aria-label',
             /^If r2c7=6 → .+So r2c7 is not 6\.$/u
         );
 
-        const chainBlocks = page.getByTestId(HintStepNarrationSelectors.CHAIN_BLOCKS);
+        const chainBlocks = page.getByTestId(HintStepNarrationSelectorsEnum.CHAIN_BLOCKS);
 
         await expect(chainBlocks).toBeVisible();
         await expect(chainBlocks).toContainText(/r\dc\d = \d/u);
-        await expect(page.getByTestId(HintStepNarrationSelectors.LINK_PROGRESS)).toHaveText(/^Link (?<count>\d+) of \k<count>$/u);
+        await expect(page.getByTestId(HintStepNarrationSelectorsEnum.LINK_PROGRESS)).toHaveText(/^Link (?<count>\d+) of \k<count>$/u);
         await page.screenshot({ scale: 'css', path: testInfo.outputPath(`hint-chain-outcome-${width}.png`) });
 
         const finalCandidate = chainBlocks.getByText(/^r\dc\d = \d$/u).last();
@@ -599,9 +601,9 @@ for (const viewport of [
         await expect(finalCandidate).toBeInViewport({ ratio: 1 });
         await contradiction.last().scrollIntoViewIfNeeded();
         await expect(contradiction.last()).toBeInViewport({ ratio: 1 });
-        await expect(page.getByTestId(HintPanelSelectors.FOOTER)).toBeInViewport({ ratio: 1 });
+        await expect(page.getByTestId(HintPanelSelectorsEnum.FOOTER)).toBeInViewport({ ratio: 1 });
 
-        const panel = await page.getByTestId(HintPanelSelectors.Root).boundingBox();
+        const panel = await page.getByTestId(HintPanelSelectorsEnum.Root).boundingBox();
 
         expect(panel).not.toBeNull();
         expect((panel?.y ?? 0) + (panel?.height ?? 0)).toBeLessThanOrEqual(height);
@@ -621,21 +623,21 @@ for (const bottomInset of [0, mobileBottomInset]) {
         await openSharedHintPuzzle(page, pointingPairHintSharedPuzzleEncodedConstant);
         const boardBounds = await readBoardBounds(page);
 
-        await page.getByTestId(HintButtonSelectors.Root).click();
+        await page.getByTestId(HintButtonSelectorsEnum.Root).click();
 
         await page.addStyleTag({ content: `div[style*="safe-area-inset"] { padding-bottom: ${bottomInset}px !important; }` });
         await page.evaluate(() => window.dispatchEvent(new Event('resize')));
         await expect
             .poll(async () => {
-                const panel = await page.getByTestId(HintPanelSelectors.Root).boundingBox();
+                const panel = await page.getByTestId(HintPanelSelectorsEnum.Root).boundingBox();
 
                 return (panel?.y ?? 0) + (panel?.height ?? 0);
             })
             .toBeLessThanOrEqual(viewportHeight - Math.max(bottomInset, panelHorizontalGap) - panelHorizontalGap);
 
-        const footer = page.getByTestId(HintPanelSelectors.FOOTER);
-        const primaryButton = page.getByTestId(HintPanelSelectors.NextButton).or(page.getByTestId(HintPanelSelectors.ApplyButton));
-        const back = page.getByTestId(HintPanelSelectors.BackButton);
+        const footer = page.getByTestId(HintPanelSelectorsEnum.FOOTER);
+        const primaryButton = page.getByTestId(HintPanelSelectorsEnum.NextButton).or(page.getByTestId(HintPanelSelectorsEnum.ApplyButton));
+        const back = page.getByTestId(HintPanelSelectorsEnum.BackButton);
         const footerBounds = await footer.boundingBox();
         const pageCount = await readPageCount(page);
 
@@ -652,15 +654,15 @@ for (const bottomInset of [0, mobileBottomInset]) {
             expect((primary?.y ?? 0) + (primary?.height ?? 0)).toBeLessThanOrEqual(viewportHeight - panelBottomGap);
 
             if (pageNumber < pageCount) {
-                await page.getByTestId(HintPanelSelectors.NextButton).click();
+                await page.getByTestId(HintPanelSelectorsEnum.NextButton).click();
                 await expect(back).toBeEnabled();
             }
         }
 
-        await expect(page.getByTestId(HintPanelSelectors.ApplyButton)).toHaveText('Place 4');
+        await expect(page.getByTestId(HintPanelSelectorsEnum.ApplyButton)).toHaveText('Place 4');
         await expectHintReplacesControls(page, boardBounds);
-        await page.getByTestId(HintPanelSelectors.ApplyButton).click();
-        await expect(page.getByTestId(HintPanelSelectors.Root)).not.toBeVisible();
+        await page.getByTestId(HintPanelSelectorsEnum.ApplyButton).click();
+        await expect(page.getByTestId(HintPanelSelectorsEnum.Root)).not.toBeVisible();
     });
 }
 
@@ -668,15 +670,15 @@ test('keeps the open hint on the same page across pause and resume without charg
     await page.setViewportSize({ width: mobileViewportWidth, height: viewportHeight });
     await openSharedHintPuzzle(page, pointingPairHintSharedPuzzleEncodedConstant);
 
-    const progress = page.getByTestId(HintPanelSelectors.Progress);
+    const progress = page.getByTestId(HintPanelSelectorsEnum.Progress);
     const score = page.getByTestId(GameScreenSelectors.Score);
 
-    await page.getByTestId(HintButtonSelectors.Root).click();
+    await page.getByTestId(HintButtonSelectorsEnum.Root).click();
     await revealHintWalkthrough(page);
-    await page.getByTestId(HintPanelSelectors.NextButton).click();
+    await page.getByTestId(HintPanelSelectorsEnum.NextButton).click();
     await expect(progress).toHaveAttribute('aria-label', 'Step 4 of 4');
 
-    const narrationBefore = await page.getByTestId(HintStepNarrationSelectors.Narration).textContent();
+    const narrationBefore = await page.getByTestId(HintStepNarrationSelectorsEnum.Narration).textContent();
     const scoreBefore = await score.textContent();
 
     await sendAppToBackground(page);
@@ -685,16 +687,16 @@ test('keeps the open hint on the same page across pause and resume without charg
     await page.getByTestId(PauseScreenSelectors.ResumeButton).click();
     await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
 
-    await expect(page.getByTestId(HintPanelSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(HintPanelSelectorsEnum.Root)).toBeVisible();
     await expect(progress).toHaveAttribute('aria-label', 'Step 4 of 4');
-    await expect(page.getByTestId(HintStepNarrationSelectors.Narration)).toHaveText(narrationBefore ?? '');
+    await expect(page.getByTestId(HintStepNarrationSelectorsEnum.Narration)).toHaveText(narrationBefore ?? '');
     await expect(score).toHaveText(scoreBefore ?? '');
 });
 
 test('ignores board keys while a hint is open and closes the hint with Escape', async ({ page }) => {
     await openSharedHintPuzzle(page, pointingPairHintSharedPuzzleEncodedConstant);
 
-    const hintPanel = page.getByTestId(HintPanelSelectors.Root);
+    const hintPanel = page.getByTestId(HintPanelSelectorsEnum.Root);
     const hintedCell = page.getByTestId(cellTestId(2, 1));
     const notedCell = page.getByTestId(cellTestId(0, 0));
     const dialogMessages: string[] = [];
@@ -710,7 +712,7 @@ test('ignores board keys while a hint is open and closes the hint with Escape', 
     await page.keyboard.press('Shift+Digit5');
     await expect(notedCell).not.toHaveAttribute('aria-label', notedCellLabel ?? '');
 
-    await page.getByTestId(HintButtonSelectors.Root).click();
+    await page.getByTestId(HintButtonSelectorsEnum.Root).click();
     await expect(hintPanel).toBeVisible();
     await hintedCell.click();
 
@@ -738,25 +740,25 @@ test('moves keyboard focus into the open hint card, never into the hidden contro
 }) => {
     await openSharedHintPuzzle(page, pointingPairHintSharedPuzzleEncodedConstant);
 
-    const hintPanel = page.getByTestId(HintPanelSelectors.Root);
+    const hintPanel = page.getByTestId(HintPanelSelectorsEnum.Root);
     const readFocusedTestId = async (): Promise<string | null> =>
         page.evaluate(() => document.activeElement?.closest('[data-testid]')?.getAttribute('data-testid') ?? null);
     const isFocusInHiddenControls = async (): Promise<boolean> =>
         page.evaluate(() => document.activeElement?.closest('[aria-hidden="true"], [inert]') !== null);
 
-    await page.getByTestId(HintButtonSelectors.Root).press('Enter');
+    await page.getByTestId(HintButtonSelectorsEnum.Root).press('Enter');
 
     await expect(hintPanel).toBeVisible();
     await expect
         .poll(async () =>
             page
-                .getByTestId(HintStepNarrationSelectors.Technique)
+                .getByTestId(HintStepNarrationSelectorsEnum.Technique)
                 .evaluate(technique => technique.closest('[tabindex="-1"]') === document.activeElement)
         )
         .toBe(true);
-    await expect(page.getByTestId(HintStepNarrationSelectors.Technique)).toHaveRole('heading');
-    await expect(page.getByTestId(HintPanelSelectors.BackButton)).toHaveAccessibleName('Back');
-    await expect(page.getByTestId(HintPanelSelectors.NextButton)).toHaveAccessibleName('Next');
+    await expect(page.getByTestId(HintStepNarrationSelectorsEnum.Technique)).toHaveRole('heading');
+    await expect(page.getByTestId(HintPanelSelectorsEnum.BackButton)).toHaveAccessibleName('Back');
+    await expect(page.getByTestId(HintPanelSelectorsEnum.NextButton)).toHaveAccessibleName('Next');
 
     const focusedTestIds: (string | null)[] = [];
 
@@ -766,9 +768,9 @@ test('moves keyboard focus into the open hint card, never into the hidden contro
     }
 
     expect(focusedTestIds).toEqual([
-        HintPanelSelectors.DismissButton,
-        HintPanelSelectors.SHOW_ANSWER_BUTTON,
-        HintPanelSelectors.NextButton
+        HintPanelSelectorsEnum.DismissButton,
+        HintPanelSelectorsEnum.SHOW_ANSWER_BUTTON,
+        HintPanelSelectorsEnum.NextButton
     ]);
 
     for (let tabIndex = 0; tabIndex < 6; tabIndex += 1) {
@@ -776,7 +778,7 @@ test('moves keyboard focus into the open hint card, never into the hidden contro
         expect(await isFocusInHiddenControls()).toBe(false);
     }
 
-    const hintButton = page.getByTestId(HintButtonSelectors.Root);
+    const hintButton = page.getByTestId(HintButtonSelectorsEnum.Root);
 
     await page.keyboard.press('Escape');
     await expect(hintPanel).not.toBeVisible();
@@ -784,7 +786,7 @@ test('moves keyboard focus into the open hint card, never into the hidden contro
 
     await hintButton.press('Enter');
     await expect(hintPanel).toBeVisible();
-    await page.getByTestId(HintPanelSelectors.DismissButton).press('Enter');
+    await page.getByTestId(HintPanelSelectorsEnum.DismissButton).press('Enter');
     await expect(hintPanel).not.toBeVisible();
     await expect(hintButton).toBeFocused();
 });
@@ -794,9 +796,9 @@ const lightSelectedTextColor = 'rgb(0, 0, 0)';
 test('shows the candidates an elimination hint strikes while candidates are hidden, then removes them on apply', async ({ page }) => {
     await openSharedHintPuzzle(page, eliminationHintSharedPuzzleEncodedConstant);
 
-    const narration = page.getByTestId(HintStepNarrationSelectors.Narration);
+    const narration = page.getByTestId(HintStepNarrationSelectorsEnum.Narration);
 
-    await page.getByTestId(HintButtonSelectors.Root).click();
+    await page.getByTestId(HintButtonSelectorsEnum.Root).click();
     await revealHintWalkthrough(page);
 
     const strikeMatch = /r(?<row>\d)c(?<column>\d) cannot be (?<value>\d)/u.exec((await narration.textContent()) ?? '');
@@ -817,8 +819,8 @@ test('shows the candidates an elimination hint strikes while candidates are hidd
     await struckCell.click();
     await expect(struckNote).toHaveCSS('color', lightSelectedTextColor);
 
-    await page.getByTestId(HintPanelSelectors.ContinueButton).click();
-    await expect(page.getByTestId(HintPanelSelectors.Progress)).toHaveAttribute('aria-label', /^Step 1 of \d+$/u);
+    await page.getByTestId(HintPanelSelectorsEnum.ContinueButton).click();
+    await expect(page.getByTestId(HintPanelSelectorsEnum.Progress)).toHaveAttribute('aria-label', /^Step 1 of \d+$/u);
     await expect(struckCell).not.toHaveAttribute('aria-label', notesPattern);
 });
 
@@ -826,18 +828,18 @@ test.describe('the reported naked pair hint in Ukrainian on a small phone', () =
     test.use({ locale: 'uk-UA', viewport: { width: smallPhoneViewportWidth, height: smallPhoneViewportHeight } });
 
     test('explains the naked pair and the single it leaves in four complete, unclipped steps', async ({ page }) => {
-        const narration = page.getByTestId(HintStepNarrationSelectors.Narration);
-        const technique = page.getByTestId(HintStepNarrationSelectors.Technique);
-        const next = page.getByTestId(HintPanelSelectors.NextButton);
+        const narration = page.getByTestId(HintStepNarrationSelectorsEnum.Narration);
+        const technique = page.getByTestId(HintStepNarrationSelectorsEnum.Technique);
+        const next = page.getByTestId(HintPanelSelectorsEnum.NextButton);
 
         await page.goto(`/import?puzzle=${nakedPairPuzzle}`);
-        await page.getByTestId(ImportScreenSelectors.PlayButton).click();
+        await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
         await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
-        await page.getByTestId(HintButtonSelectors.Root).click();
-        await expect(page.getByTestId(HintStepNarrationSelectors.TECHNIQUE_CHAIN)).toHaveText('→ Відкритий одинак');
+        await page.getByTestId(HintButtonSelectorsEnum.Root).click();
+        await expect(page.getByTestId(HintStepNarrationSelectorsEnum.TECHNIQUE_CHAIN)).toHaveText('→ Відкритий одинак');
 
         for (const [pageIndex, [pageTechnique, pageNarration]] of nakedPairHintPages.entries()) {
-            await expect(page.getByTestId(HintPanelSelectors.Progress)).toHaveAttribute(
+            await expect(page.getByTestId(HintPanelSelectorsEnum.Progress)).toHaveAttribute(
                 'aria-label',
                 `Крок ${pageIndex + 1} із ${nakedPairHintPages.length}`
             );
@@ -851,7 +853,7 @@ test.describe('the reported naked pair hint in Ukrainian on a small phone', () =
         }
 
         await expect(page.getByTestId(cellTestId(0, 0))).toHaveAttribute('aria-label', /, закреслено 6, 8$/u);
-        await page.getByTestId(HintPanelSelectors.ApplyButton).click();
+        await page.getByTestId(HintPanelSelectorsEnum.ApplyButton).click();
         await expect(page.getByTestId(cellTestId(0, 6))).toHaveAttribute('aria-label', /, 5$/u);
     });
 });
@@ -861,16 +863,16 @@ test.describe('localized hint actions on a tablet', () => {
 
     test('keeps the complete Show answer label readable beside the stepper buttons', async ({ page }) => {
         await page.goto(`/import?puzzle=${nakedPairPuzzle}`);
-        await page.getByTestId(ImportScreenSelectors.PlayButton).click();
+        await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
         await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
-        await page.getByTestId(HintButtonSelectors.Root).click();
-        await page.getByTestId(HintPanelSelectors.NextButton).click();
+        await page.getByTestId(HintButtonSelectorsEnum.Root).click();
+        await page.getByTestId(HintPanelSelectorsEnum.NextButton).click();
 
-        const showAnswer = page.getByTestId(HintPanelSelectors.SHOW_ANSWER_BUTTON);
+        const showAnswer = page.getByTestId(HintPanelSelectorsEnum.SHOW_ANSWER_BUTTON);
 
         await expect(showAnswer).toHaveText('Показати відповідь');
         await expect
-            .poll(async () => (await page.getByTestId(HintStepNarrationSelectors.NARRATION_SCROLL).boundingBox())?.height ?? 0)
+            .poll(async () => (await page.getByTestId(HintStepNarrationSelectorsEnum.NARRATION_SCROLL).boundingBox())?.height ?? 0)
             .toBeGreaterThanOrEqual(minimumNarrationViewportHeight);
         expect(
             await showAnswer.evaluate(element => {
@@ -880,7 +882,7 @@ test.describe('localized hint actions on a tablet', () => {
             })
         ).toBe(true);
         await showAnswer.click();
-        await expect(page.getByTestId(HintPanelSelectors.ApplyButton)).toBeVisible();
+        await expect(page.getByTestId(HintPanelSelectorsEnum.ApplyButton)).toBeVisible();
     });
 });
 
@@ -895,9 +897,9 @@ test('keeps an open hint below the board when the window is resized', async ({ p
 
     await page.setViewportSize({ height: 1180, width: 820 });
     await openSharedHintPuzzle(page, pointingPairHintSharedPuzzleEncodedConstant);
-    await page.getByTestId(HintButtonSelectors.Root).click();
+    await page.getByTestId(HintButtonSelectorsEnum.Root).click();
 
-    const panel = page.getByTestId(HintPanelSelectors.Root).last();
+    const panel = page.getByTestId(HintPanelSelectorsEnum.Root).last();
 
     await expect(panel).toBeVisible();
     await page.waitForTimeout(hintEntranceSettleMilliseconds);

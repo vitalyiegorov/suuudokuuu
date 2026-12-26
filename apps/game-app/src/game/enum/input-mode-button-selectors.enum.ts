@@ -1,3 +1,3 @@
-export enum InputModeButtonSelectors {
+export enum InputModeButtonSelectorsEnum {
     Root = 'InputModeButtonSelectors.Root'
 }

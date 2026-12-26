@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import {
-    AutoCandidatesButtonSelectors,
-    CandidateInputItemSelectors,
+    AutoCandidatesButtonSelectorsEnum,
+    CandidateInputItemSelectorsEnum,
     ChallengeResultScreenSelectors,
     GameScreenSelectors
 } from '@suuudokuuu/game-app/src/selectors';
@@ -67,13 +67,13 @@ test('toggles pencil mode with Space and the N key, and marks a pencil candidate
     await expect(page.getByTestId(valueButtonTestId(5))).toBeVisible();
 
     await page.keyboard.press('Space');
-    await expect(page.getByTestId(`${CandidateInputItemSelectors.Button}.5`)).toBeVisible();
+    await expect(page.getByTestId(`${CandidateInputItemSelectorsEnum.Button}.5`)).toBeVisible();
 
     await page.keyboard.press('Space');
     await expect(page.getByTestId(valueButtonTestId(5))).toBeVisible();
 
     await page.keyboard.press('n');
-    await expect(page.getByTestId(`${CandidateInputItemSelectors.Button}.5`)).toBeVisible();
+    await expect(page.getByTestId(`${CandidateInputItemSelectorsEnum.Button}.5`)).toBeVisible();
 
     await page.keyboard.press('n');
     await expect(page.getByTestId(valueButtonTestId(5))).toBeVisible();
@@ -85,8 +85,8 @@ test('toggles pencil mode with Space and the N key, and marks a pencil candidate
 
     await page.keyboard.press('Space');
 
-    const markedCandidate = page.getByTestId(`${CandidateInputItemSelectors.Button}.5`);
-    const unmarkedCandidate = page.getByTestId(`${CandidateInputItemSelectors.Button}.6`);
+    const markedCandidate = page.getByTestId(`${CandidateInputItemSelectorsEnum.Button}.5`);
+    const unmarkedCandidate = page.getByTestId(`${CandidateInputItemSelectorsEnum.Button}.6`);
     await expect(markedCandidate).toBeVisible();
 
     const markedColor = await markedCandidate.evaluate(element => getComputedStyle(element).backgroundColor);
@@ -102,7 +102,7 @@ test('toggles auto-candidates with the A key', async ({ page }) => {
 
     await page.getByTestId(cellTestId(wrongCellY, wrongCellX)).click();
 
-    const tipsButton = page.getByTestId(AutoCandidatesButtonSelectors.Root);
+    const tipsButton = page.getByTestId(AutoCandidatesButtonSelectorsEnum.Root);
     const initialColor = await tipsButton.evaluate(element => getComputedStyle(element).backgroundColor);
 
     await page.keyboard.press('a');

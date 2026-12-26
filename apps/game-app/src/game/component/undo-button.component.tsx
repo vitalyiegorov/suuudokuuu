@@ -5,7 +5,7 @@ import { use } from 'react';
 import { isDefined } from '@rnw-community/shared';
 
 import { GameContext } from '../context/game.context.tsx';
-import { UndoButtonSelectors } from '../enum/undo-button-selectors.enum.ts';
+import { UndoButtonSelectorsEnum } from '../enum/undo-button-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { gameGetHistoryControls } from '../util/game-get-history-controls.util.ts';
 
@@ -33,7 +33,7 @@ export const UndoButton = ({ sizeStyle }: Props) => {
             isDisabled={isDisabled}
             onPress={handleUndo}
             sizeStyle={sizeStyle}
-            testID={UndoButtonSelectors.Root}
+            testID={UndoButtonSelectorsEnum.Root}
         />
     );
 };

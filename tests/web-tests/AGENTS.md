@@ -124,7 +124,7 @@ bun run --cwd tests/web-tests lint
   on `eliminationHintSharedPuzzleEncodedConstant` after five eliminations are continued, because gating
   it to the last slide left the player stuck with a hidden numpad.
 
-- Every hint opens at level one (technique and region). `09.hint-flow.spec.ts` taps `HintPanelSelectors.SHOW_MORE_BUTTON` twice to reach the walkthrough before using Next, Back, or Apply; the Reveal hint has no levels and opens on the walkthrough.
+- Every hint opens at level one (technique and region). `09.hint-flow.spec.ts` taps `HintPanelSelectorsEnum.SHOW_MORE_BUTTON` twice to reach the walkthrough before using Next, Back, or Apply; the Reveal hint has no levels and opens on the walkthrough.
 
 - `15.daily-challenge.spec.ts` needs no fixture. It pins the clock with `page.clock.setFixedTime` and
   solves the deterministic board that `forgeDailyPuzzle(dateString)` from `@suuudokuuu/puzzle-forge` (a
@@ -279,7 +279,7 @@ WebKit never reproduces the compositor fault this guards against.
   as `undefined`. Added the missing `export *` line; this is a barrel-only change (no runtime
   behavior change) consistent with `tests/app-tests/AGENTS.md` Selector Rule 5.
 - **Hint selectors were not barrel-exported.** `HintButtonSelectors`, `HintPanelSelectors` and
-  `HintStepNarrationSelectors` exist under `apps/game-app/src/game/components/hint-*/`. Added the
+  `HintStepNarrationSelectors` existed beside the hint components. Added the
   three missing `export *` lines to `apps/game-app/src/selectors.ts`, consistent with Selector Rule 5,
   and switched `09.hint-flow.spec.ts` from deep-importing the three `*.selectors.ts` files to the
   barrel import.

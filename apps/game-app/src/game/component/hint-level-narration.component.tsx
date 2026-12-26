@@ -7,7 +7,7 @@ import { isDefined } from '@rnw-community/shared';
 
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { HintStepNarrationSelectors } from '../enum/hint-step-narration-selectors.enum.ts';
+import { HintStepNarrationSelectorsEnum } from '../enum/hint-step-narration-selectors.enum.ts';
 import { HintStepNarrationStyles as styles } from '../style/hint-step-narration.style.ts';
 import { gameGetCellName } from '../util/game-get-cell-name.util.ts';
 import { gameGetPatternNarration } from '../util/game-get-pattern-narration.util.ts';
@@ -78,9 +78,9 @@ export const HintLevelNarration = ({ hintLevel, hintRegion, stepScript }: Props)
             persistentScrollbar
             ref={narrationScrollRef}
             style={styles.narrationScroll}
-            testID={HintStepNarrationSelectors.NARRATION_SCROLL}
+            testID={HintStepNarrationSelectorsEnum.NARRATION_SCROLL}
         >
-            <BlackText accessibilityLiveRegion="polite" style={narrationStyles} testID={HintStepNarrationSelectors.Narration}>
+            <BlackText accessibilityLiveRegion="polite" style={narrationStyles} testID={HintStepNarrationSelectorsEnum.Narration}>
                 {narrationText}
             </BlackText>
         </ScrollView>

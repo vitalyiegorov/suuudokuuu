@@ -5,7 +5,7 @@ import { use } from 'react';
 
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { HintStepNarrationSelectors } from '../enum/hint-step-narration-selectors.enum.ts';
+import { HintStepNarrationSelectorsEnum } from '../enum/hint-step-narration-selectors.enum.ts';
 import { HintStepNarrationStyles as styles } from '../style/hint-step-narration.style.ts';
 import { gameGetCellName } from '../util/game-get-cell-name.util.ts';
 
@@ -42,7 +42,7 @@ export const HintChainSentence = ({ step, narrationText, revealedImplicationCoun
             accessibilityLabel={narrationText}
             accessibilityLiveRegion="polite"
             style={narrationStyles}
-            testID={HintStepNarrationSelectors.Narration}
+            testID={HintStepNarrationSelectorsEnum.Narration}
         >
             {sentence}
         </BlackText>

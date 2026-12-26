@@ -19,7 +19,7 @@ import { finishGameOnce } from '../../../../game/util/finish-game-once.util.ts';
 import { gameGetFieldStatePayload } from '../../../../game/util/game-get-field-state-payload.util.ts';
 import { appRuntime } from '../../../../storage/runtime/app.runtime.ts';
 
-import type { FieldRef } from '../../../../game/component/field.component.tsx';
+import type { FieldRefInterface } from '../../../../game/interface/field-ref.interface.ts';
 import type { GameEventStateInterface } from '../../../../game/interface/game-event-state.interface.ts';
 import type { FieldEngine } from '@suuudokuuu/field-core';
 import type { CellInterface } from '@suuudokuuu/generator';
@@ -135,7 +135,7 @@ const subscribeResults = (
 
 const subscribeEngine = Effect.fn('useGameEngineEvents.subscribeEngine')(function* (
     engine: FieldEngine,
-    fieldRef: RefObject<FieldRef | null>,
+    fieldRef: RefObject<FieldRefInterface | null>,
     eventStateRef: RefObject<GameEventStateInterface>
 ) {
     const pendingClassifications = yield* FiberSet.make<unknown, never>();
@@ -159,7 +159,7 @@ const subscribeEngine = Effect.fn('useGameEngineEvents.subscribeEngine')(functio
 
 export const useGameEngineEvents = (
     engine: FieldEngine,
-    fieldRef: RefObject<FieldRef | null>,
+    fieldRef: RefObject<FieldRefInterface | null>,
     eventState: GameEventStateInterface
 ): void => {
     const eventStateRef = useRef(eventState);

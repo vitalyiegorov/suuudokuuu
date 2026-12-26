@@ -3,7 +3,7 @@ import { ForcingOutcomeKindEnum } from '@suuudokuuu/techniques';
 import { View } from 'react-native';
 
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
-import { HintStepNarrationSelectors } from '../enum/hint-step-narration-selectors.enum.ts';
+import { HintStepNarrationSelectorsEnum } from '../enum/hint-step-narration-selectors.enum.ts';
 import { HintChainBlocksStyles as styles } from '../style/hint-chain-blocks.style.ts';
 import { gameGetCellName } from '../util/game-get-cell-name.util.ts';
 
@@ -22,7 +22,7 @@ export const HintChainContradiction = ({ outcome }: Props) => {
     const text = outcome.kind === ForcingOutcomeKindEnum.NO_POSITION ? t`✕ no place for ${value}` : cellContradiction;
 
     return (
-        <View style={styles.contradiction} testID={HintStepNarrationSelectors.CONTRADICTION}>
+        <View style={styles.contradiction} testID={HintStepNarrationSelectorsEnum.CONTRADICTION}>
             <BlackText style={styles.contradictionText}>{text}</BlackText>
         </View>
     );

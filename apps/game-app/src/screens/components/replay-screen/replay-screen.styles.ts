@@ -1,7 +1,7 @@
 import { appLayoutScreenIsWide } from '@suuudokuuu/ui';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { GameSidePanelWidthConstant } from '../../../game/constant/board-cell-size.constant.ts';
+import { GameSidePanelWidthConstant } from '../../../game/constant/game-side-panel-width.constant.ts';
 
 const ReplayScreenWidthMultiplier = 2;
 const ReplayScreenEdgeSpacing = 18;

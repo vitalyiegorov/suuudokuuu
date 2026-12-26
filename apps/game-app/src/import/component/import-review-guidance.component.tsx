@@ -7,7 +7,7 @@ import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
 import { ShortScreenHeightConstant } from '../../@generic/constant/short-screen-height.constant.ts';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
-import { ImportScreenSelectors } from '../enum/import-screen-selectors.enum.ts';
+import { ImportScreenSelectorsEnum } from '../enum/import-screen-selectors.enum.ts';
 import { ImportReviewGuidanceStyles as styles } from '../style/import-review-guidance.style.ts';
 
 import type { SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';
@@ -44,7 +44,7 @@ export const ImportReviewGuidance = ({ clueString, entryString, lead, assessment
             minimumFontScale={0.85}
             numberOfLines={lineCount}
             style={styles.guidance}
-            testID={ImportScreenSelectors.Guidance}
+            testID={ImportScreenSelectorsEnum.Guidance}
         >
             {guidance}
         </BlackText>

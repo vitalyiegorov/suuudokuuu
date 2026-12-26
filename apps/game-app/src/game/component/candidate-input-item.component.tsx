@@ -10,8 +10,8 @@ import { cs, isDefined } from '@rnw-community/shared';
 
 import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { PanelControlHitSlopConstant } from '../constant/panel-control-size.constant.ts';
-import { CandidateInputItemSelectors as selectors } from '../enum/candidate-input-item-selectors.enum.ts';
+import { PanelControlHitSlopConstant } from '../constant/panel-control-hit-slop.constant.ts';
+import { CandidateInputItemSelectorsEnum as selectors } from '../enum/candidate-input-item-selectors.enum.ts';
 import { useDigitTextStyle } from '../hook/use-digit-text-style.hook.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { CandidateInputItemStyles as styles } from '../style/candidate-input-item.style.ts';

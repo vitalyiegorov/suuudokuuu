@@ -10,7 +10,7 @@ import { gameToggleAutoCandidates } from '../util/game-toggle-auto-candidates.ut
 import { gameToggleCellCandidate } from '../util/game-toggle-cell-candidate.util.ts';
 import { gameToggleInputMode } from '../util/game-toggle-input-mode.util.ts';
 
-import { useCurrentRunValue } from './use-current-run.hook.ts';
+import { useCurrentRunValue } from './use-current-run-value.hook.ts';
 import { useHistoryShortcut } from './use-history-shortcut.hook.ts';
 
 import type { OnEventFn } from '@rnw-community/shared';

@@ -5,7 +5,7 @@ import { use } from 'react';
 import { AppIconButton } from '../../chrome/component/app-icon-button.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { GameContext } from '../context/game.context.tsx';
-import { InputModeButtonSelectors } from '../enum/input-mode-button-selectors.enum.ts';
+import { InputModeButtonSelectorsEnum } from '../enum/input-mode-button-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { gameToggleInputMode } from '../util/game-toggle-input-mode.util.ts';
 
@@ -39,7 +39,7 @@ export const InputModeButton = ({ sizeStyle }: Props) => {
             hitSlop={12}
             onPress={handleToggle}
             style={sizeStyle}
-            testID={InputModeButtonSelectors.Root}
+            testID={InputModeButtonSelectorsEnum.Root}
             variant={buttonVariant}
         >
             <LucidePencil color={iconColor} />

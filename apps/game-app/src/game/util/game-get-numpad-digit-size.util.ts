@@ -1,7 +1,7 @@
 import { SpacingConstant } from '@suuudokuuu/theme';
 
-import { GamePanelHorizontalPaddingConstant } from '../constant/board-cell-size.constant.ts';
 import { GameNumpadDigitsConstant } from '../constant/game-numpad-digits.constant.ts';
+import { GamePanelHorizontalPaddingConstant } from '../constant/game-panel-horizontal-padding.constant.ts';
 import { PanelControlSizeConstant } from '../constant/panel-control-size.constant.ts';
 
 const gameNumpadDigitMaxSize = 104;

@@ -7,7 +7,7 @@ import { emptyFn, isDefined } from '@rnw-community/shared';
 
 import { useVibration } from '../../preference/hook/use-vibration.hook.ts';
 import { GameContext } from '../context/game.context.tsx';
-import { HintPanelSelectors } from '../enum/hint-panel-selectors.enum.ts';
+import { HintPanelSelectorsEnum } from '../enum/hint-panel-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { useHintSearch } from '../hook/use-hint-search.hook.ts';
 import { runCurrentRunCommand } from '../util/run-current-run-command.util.ts';
@@ -29,7 +29,7 @@ export const HintPanelApplyButton = ({ style }: Props) => {
     const placementValue = stepScript?.placement?.value;
     const isEliminationOnly = !isDefined(placementValue);
     const text = isEliminationOnly ? t`Apply & next` : t`Place ${placementValue}`;
-    const testId = isEliminationOnly ? HintPanelSelectors.ContinueButton : HintPanelSelectors.ApplyButton;
+    const testId = isEliminationOnly ? HintPanelSelectorsEnum.ContinueButton : HintPanelSelectorsEnum.ApplyButton;
 
     const handleApply = () => {
         if (!isDefined(stepScript)) {

@@ -16,10 +16,10 @@ import { ChallengeScreenshotRecorder } from '../../../challenge/components/chall
 import { Field } from '../../../game/component/field.component.tsx';
 import { GameTimerController } from '../../../game/component/game-timer-controller.component.tsx';
 import { HintPanel } from '../../../game/component/hint-panel.component.tsx';
-import { GameToolsSlotReservedHeightConstant } from '../../../game/constant/board-cell-size.constant.ts';
+import { GameToolsSlotReservedHeightConstant } from '../../../game/constant/game-tools-slot-reserved-height.constant.ts';
 import { GameContext } from '../../../game/context/game.context.tsx';
 import { useBoardGeometry } from '../../../game/hook/use-board-geometry.hook.ts';
-import { useCurrentRunValue } from '../../../game/hook/use-current-run.hook.ts';
+import { useCurrentRunValue } from '../../../game/hook/use-current-run-value.hook.ts';
 import { useKeyboardControls } from '../../../game/hook/use-keyboard-controls.hook.tsx';
 import { gameGetControlsSlackHeight } from '../../../game/util/game-get-controls-slack-height.util.ts';
 import { gameToggleCellCandidate } from '../../../game/util/game-toggle-cell-candidate.util.ts';
@@ -39,8 +39,8 @@ import { GameShareButton } from './game-share-button/game-share-button.tsx';
 import { GameStatusBlock } from './game-status-block/game-status-block.tsx';
 import { GameTechniqueBadge } from './game-technique-badge/game-technique-badge.tsx';
 
-import type { AvailableValuesItemRef } from '../../../game/component/available-values-item.component.tsx';
-import type { FieldRef } from '../../../game/component/field.component.tsx';
+import type { AvailableValuesItemRefInterface } from '../../../game/interface/available-values-item-ref.interface.ts';
+import type { FieldRefInterface } from '../../../game/interface/field-ref.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { LayoutChangeEvent } from 'react-native';
 
@@ -66,8 +66,8 @@ export const GameScreen = () => {
     const isChallengeRun = useCurrentRunValue(currentRun => currentRun.isChallengeRun);
     const { isLeftHanded, keepActiveCell } = useSettings();
 
-    const availableValuesRefs = useRef<Record<number, AvailableValuesItemRef | null>>({});
-    const fieldRef = useRef<FieldRef>(null);
+    const availableValuesRefs = useRef<Record<number, AvailableValuesItemRefInterface | null>>({});
+    const fieldRef = useRef<FieldRefInterface>(null);
 
     const [controlsTop, setControlsTop] = useState(0);
     const [gameRowHeight, setGameRowHeight] = useState(0);
@@ -128,7 +128,7 @@ export const GameScreen = () => {
         setControlsTop(event.nativeEvent.layout.y);
     };
 
-    const handleAvailableRef = (value: number) => (ref: AvailableValuesItemRef | null) => {
+    const handleAvailableRef = (value: number) => (ref: AvailableValuesItemRefInterface | null) => {
         availableValuesRefs.current[value] = ref;
     };
 

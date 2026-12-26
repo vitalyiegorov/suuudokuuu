@@ -19,35 +19,31 @@ import { cs, isDefined } from '@rnw-community/shared';
 
 import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import {
-    AvailableValueProgressCenter,
-    AvailableValueProgressCircumference,
-    AvailableValueProgressRadius,
-    AvailableValueProgressRingTransform,
-    AvailableValueProgressStrokeWidth,
-    AvailableValueProgressViewBox
-} from '../constant/available-value-button.constant.ts';
 import { DigitButtonExhaustedProgressConstant } from '../constant/digit-button-exhausted-progress.constant.ts';
-import { PanelControlHitSlopConstant } from '../constant/panel-control-size.constant.ts';
-import { AvailableValueItemSelectors as selectors } from '../enum/available-value-item-selectors.enum.ts';
+import { PanelControlHitSlopConstant } from '../constant/panel-control-hit-slop.constant.ts';
+import { PanelControlSizeConstant } from '../constant/panel-control-size.constant.ts';
+import { AvailableValueItemSelectorsEnum as selectors } from '../enum/available-value-item-selectors.enum.ts';
 import { useDigitTextStyle } from '../hook/use-digit-text-style.hook.ts';
 import { AvailableValuesItemStyles as styles } from '../style/available-values-item.style.ts';
 import { DigitButtonStyles } from '../style/digit-button.style.ts';
 
+import type { AvailableValuesItemRefInterface } from '../interface/available-values-item-ref.interface.ts';
 import type { OnEventFn } from '@rnw-community/shared';
 import type { Ref } from 'react';
 
 const ReanimatedPressable = createAnimatedComponent(Pressable);
 
+const AvailableValueProgressStrokeWidth = 3;
+const AvailableValueProgressCenter = PanelControlSizeConstant / 2;
+const AvailableValueProgressRadius = AvailableValueProgressCenter - AvailableValueProgressStrokeWidth / 2;
+const AvailableValueProgressCircumference = 2 * Math.PI * AvailableValueProgressRadius;
+const AvailableValueProgressRingTransform = `rotate(-90,${AvailableValueProgressCenter},${AvailableValueProgressCenter})`;
+const AvailableValueProgressViewBox = `0 0 ${PanelControlSizeConstant} ${PanelControlSizeConstant}`;
 const AvailableValueProgressOpacity = 0.65;
 const PressAnimationDurationMs = 200;
 const ReducedMotionHoldDurationMs = 400;
 const InstantAnimationConfig = { duration: 0 };
 const PressAnimationConfig = { duration: PressAnimationDurationMs };
-
-export interface AvailableValuesItemRef {
-    triggerAnimation: OnEventFn<void>;
-}
 
 interface Props {
     readonly value: number;
@@ -55,7 +51,7 @@ interface Props {
     readonly remaining: number;
     readonly isCorrect: boolean;
     readonly onSelect?: OnEventFn<number>;
-    readonly ref: Ref<AvailableValuesItemRef>;
+    readonly ref: Ref<AvailableValuesItemRefInterface>;
 }
 
 // oxlint-disable-next-line max-lines-per-function -- Layout/form component requires many lines

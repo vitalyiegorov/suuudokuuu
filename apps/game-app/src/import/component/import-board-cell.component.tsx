@@ -14,7 +14,7 @@ import { gameGetCellGap } from '../../game/util/game-get-cell-gap.util.ts';
 import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { ImportCellToneEnum } from '../enum/import-cell-tone.enum.ts';
-import { ImportScreenSelectors } from '../enum/import-screen-selectors.enum.ts';
+import { ImportScreenSelectorsEnum } from '../enum/import-screen-selectors.enum.ts';
 import { ImportBoardCellStyles as styles } from '../style/import-board-cell.style.ts';
 
 import type { CellInterface } from '@suuudokuuu/generator';
@@ -100,7 +100,7 @@ export const ImportBoardCell = ({ cell, cellSize, cellMargin, isSelected, tone, 
             onPress={handlePress}
             style={containerStyles}
             tabIndex={-1}
-            testID={`${ImportScreenSelectors.Cell}.${cell.y}-${cell.x}`}
+            testID={`${ImportScreenSelectorsEnum.Cell}.${cell.y}-${cell.x}`}
         >
             <Animated.Text allowFontScaling={false} style={digitStyles}>
                 {cellText}

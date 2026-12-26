@@ -1567,7 +1567,8 @@
         {
             "files": [
                 "apps/game-app/src/@generic/{components,hooks,styles,utils}/**",
-                "apps/game-app/src/{challenge,confetti,daily,game,history,import,scoring,screens}/**",
+                "apps/game-app/src/{challenge,confetti,daily,history,scoring,screens}/**",
+                "apps/game-app/src/game/components/**",
                 "apps/game-app/src/selectors.ts",
                 "tests/web-tests/src/**"
             ],

@@ -10,5 +10,5 @@ export const startNewGame = async (page: Page): Promise<void> => {
     await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
     await expect(page.getByTestId(HomeScreenSelectors.Root)).not.toBeVisible();
     await expect(page.getByTestId(/^CellSelectors\.Cell\./u).first()).toBeVisible();
-    await expect(page.getByTestId(/^AvailableValueItemSelectors\.Button\./u).first()).toBeVisible();
+    await expect(page.getByTestId(/^AvailableValueItemSelectorsEnum\.Button\./u).first()).toBeVisible();
 };

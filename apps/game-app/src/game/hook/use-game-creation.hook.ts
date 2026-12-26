@@ -17,10 +17,10 @@ import { isDefined } from '@rnw-community/shared';
 
 import { PuzzleGenerationService } from '../../puzzle/service/puzzle-generation.service.ts';
 import { appAtomRegistry } from '../../storage/constant/app-atom-registry.constant.ts';
+import { currentRunAtom } from '../store/current-run-atom.store.ts';
 import { gameCreateEngine } from '../util/game-create-engine.util.ts';
 import { gameGetFieldStatePayload } from '../util/game-get-field-state-payload.util.ts';
 
-import { currentRunAtom } from './use-current-run.hook.ts';
 import { useGameCreationRunner } from './use-game-creation-runner.hook.ts';
 import { useGameEngineState } from './use-game-engine-state.hook.ts';
 

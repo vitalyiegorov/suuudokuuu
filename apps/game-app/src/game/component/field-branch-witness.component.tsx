@@ -5,7 +5,7 @@ import { isDefined } from '@rnw-community/shared';
 
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { HintVisibleLinkCountConstant } from '../constant/hint-visible-link-count.constant.ts';
-import { FieldWitnessOverlaySelectors } from '../enum/field-witness-overlay-selectors.enum.ts';
+import { FieldWitnessOverlaySelectorsEnum } from '../enum/field-witness-overlay-selectors.enum.ts';
 import { gameGetCellCenter } from '../util/game-get-cell-center.util.ts';
 import { gameGetWitnessBadgeColors } from '../util/game-get-witness-badge-colors.util.ts';
 import { gameGetWitnessBadges } from '../util/game-get-witness-badges.util.ts';
@@ -38,11 +38,11 @@ export const FieldBranchWitness = ({ cellMargin, cellSize, revealedImplicationCo
     const outlineSize = cellSize - outlineWidth;
     const outlineOffset = outlineSize / 2;
     const outlinedCells = [
-        { cell: assumption.cell, stroke: badgeColors.fill, testID: FieldWitnessOverlaySelectors.Assumption },
+        { cell: assumption.cell, stroke: badgeColors.fill, testID: FieldWitnessOverlaySelectorsEnum.Assumption },
         ...(isOutcomeVisible ? step.outcomeCells : []).map(cell => ({
             cell,
             stroke: theme.colors.danger,
-            testID: FieldWitnessOverlaySelectors.Outcome
+            testID: FieldWitnessOverlaySelectorsEnum.Outcome
         }))
     ];
     const outcomeCandidates = isOutcomeVisible ? step.outcomeCandidates : [];
@@ -102,7 +102,7 @@ export const FieldBranchWitness = ({ cellMargin, cellSize, revealedImplicationCo
                         r={conflictRadius}
                         stroke={theme.colors.danger}
                         strokeWidth={outlineWidth}
-                        testID={FieldWitnessOverlaySelectors.Outcome}
+                        testID={FieldWitnessOverlaySelectorsEnum.Outcome}
                     />
                 );
             })}

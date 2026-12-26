@@ -15,10 +15,10 @@ import { useSettings } from '../../../../preference/hook/use-settings.hook.ts';
 
 import { GameNumpadStyles as styles } from './game-numpad.styles.ts';
 
-import type { AvailableValuesItemRef } from '../../../../game/component/available-values-item.component.tsx';
+import type { AvailableValuesItemRefInterface } from '../../../../game/interface/available-values-item-ref.interface.ts';
 
 interface Props {
-    readonly availableValuesRefsHandler: (value: number) => (ref: AvailableValuesItemRef | null) => void;
+    readonly availableValuesRefsHandler: (value: number) => (ref: AvailableValuesItemRefInterface | null) => void;
     readonly onSelectValue: (value: number) => void;
 }
 

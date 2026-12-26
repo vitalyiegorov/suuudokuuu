@@ -1,7 +1,5 @@
-import { MinimumBoardFontScaleConstant, MinimumCellFontSizeConstant } from '../constant/font-size.constant.ts';
+const minimumCellFontSize = 1;
+const minimumBoardFontScale = 1;
 
 export const getFittedFontSize = (requestedFontSize: number, maximumFontSize: number, fontScale: number): number =>
-    Math.max(
-        MinimumCellFontSizeConstant,
-        Math.min(requestedFontSize * Math.max(MinimumBoardFontScaleConstant, fontScale), maximumFontSize)
-    );
+    Math.max(minimumCellFontSize, Math.min(requestedFontSize * Math.max(minimumBoardFontScale, fontScale), maximumFontSize));

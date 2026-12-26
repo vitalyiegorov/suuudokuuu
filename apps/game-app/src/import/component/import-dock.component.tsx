@@ -4,7 +4,7 @@ import { use } from 'react';
 import { View } from 'react-native';
 
 import { GameContext } from '../../game/context/game.context.tsx';
-import { ImportScreenSelectors } from '../enum/import-screen-selectors.enum.ts';
+import { ImportScreenSelectorsEnum } from '../enum/import-screen-selectors.enum.ts';
 import { ImportDockStyles as styles } from '../style/import-dock.style.ts';
 
 import type { ReactNode } from 'react';
@@ -32,7 +32,7 @@ export const ImportDock = ({ children, width, height, isPlayDisabled, onPlay }: 
                 isLoading={isCreatingGame}
                 onPress={onPlay}
                 style={playButtonStyles}
-                testID={ImportScreenSelectors.PlayButton}
+                testID={ImportScreenSelectorsEnum.PlayButton}
                 textStyle={styles.buttonText}
                 text={t`Play`}
             />

@@ -13,10 +13,10 @@ import { i18nIsRightToLeftLocale } from '../../@generic/util/i18n-is-right-to-le
 import { AppIconButton } from '../../chrome/component/app-icon-button.component.tsx';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { HintPanelEnterDurationMillisecondsConstant } from '../constant/hint-panel-enter-duration.constant.ts';
+import { HintPanelEnterDurationMillisecondsConstant } from '../constant/hint-panel-enter-duration-milliseconds.constant.ts';
 import { GameContext } from '../context/game.context.tsx';
-import { HintPanelSelectors } from '../enum/hint-panel-selectors.enum.ts';
-import { HintStepNarrationSelectors } from '../enum/hint-step-narration-selectors.enum.ts';
+import { HintPanelSelectorsEnum } from '../enum/hint-panel-selectors.enum.ts';
+import { HintStepNarrationSelectorsEnum } from '../enum/hint-step-narration-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { HintPanelStyles as styles } from '../style/hint-panel.style.ts';
 
@@ -67,7 +67,7 @@ export const HintPanelHeader = () => {
                     numberOfLines={2}
                     role="heading"
                     style={styles.technique}
-                    testID={HintStepNarrationSelectors.Technique}
+                    testID={HintStepNarrationSelectorsEnum.Technique}
                 >
                     {techniqueName}
                 </BlackText>
@@ -76,7 +76,7 @@ export const HintPanelHeader = () => {
                         maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
                         numberOfLines={2}
                         style={styles.techniqueChain}
-                        testID={HintStepNarrationSelectors.TECHNIQUE_CHAIN}
+                        testID={HintStepNarrationSelectorsEnum.TECHNIQUE_CHAIN}
                     >
                         {followingTechniques}
                     </BlackText>
@@ -87,7 +87,7 @@ export const HintPanelHeader = () => {
                 onPress={handleDismiss}
                 size="compact"
                 style={styles.dismissButton}
-                testID={HintPanelSelectors.DismissButton}
+                testID={HintPanelSelectorsEnum.DismissButton}
                 variant="ghost"
             >
                 <LucideX color={theme.colors.text.primary} />

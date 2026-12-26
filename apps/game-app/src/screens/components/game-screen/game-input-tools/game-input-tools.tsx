@@ -8,7 +8,7 @@ import { InputModeButton } from '../../../../game/component/input-mode-button.co
 import { RedoButton } from '../../../../game/component/redo-button.component.tsx';
 import { UndoButton } from '../../../../game/component/undo-button.component.tsx';
 import { HiddenFromAccessibilityPropsConstant } from '../../../../game/constant/hidden-from-accessibility-props.constant.ts';
-import { useCurrentRunValue } from '../../../../game/hook/use-current-run.hook.ts';
+import { useCurrentRunValue } from '../../../../game/hook/use-current-run-value.hook.ts';
 import { useGameSnapshot } from '../../../../game/hook/use-game-snapshot.hook.ts';
 
 import { GameInputToolsStyles as styles } from './game-input-tools.styles.ts';

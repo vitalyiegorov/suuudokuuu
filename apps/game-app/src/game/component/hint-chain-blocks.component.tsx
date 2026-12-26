@@ -7,7 +7,7 @@ import { isDefined } from '@rnw-community/shared';
 
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { HintVisibleLinkCountConstant } from '../constant/hint-visible-link-count.constant.ts';
-import { HintStepNarrationSelectors } from '../enum/hint-step-narration-selectors.enum.ts';
+import { HintStepNarrationSelectorsEnum } from '../enum/hint-step-narration-selectors.enum.ts';
 import { HintChainBlocksStyles as styles } from '../style/hint-chain-blocks.style.ts';
 import { HintStepNarrationStyles as narrationStyles } from '../style/hint-step-narration.style.ts';
 
@@ -37,9 +37,9 @@ export const HintChainBlocks = ({ step, revealedImplicationCount }: Props) => {
     const isOutcomeVisible = step.kind === StepScriptStepKindEnum.SHOW_BRANCH && revealedLinkCount === linkCount;
 
     return (
-        <View style={styles.container} testID={HintStepNarrationSelectors.CHAIN_BLOCKS}>
+        <View style={styles.container} testID={HintStepNarrationSelectorsEnum.CHAIN_BLOCKS}>
             {isLinkProgressVisible ? (
-                <BlackText style={narrationStyles.linkProgress} testID={HintStepNarrationSelectors.LINK_PROGRESS}>
+                <BlackText style={narrationStyles.linkProgress} testID={HintStepNarrationSelectorsEnum.LINK_PROGRESS}>
                     <Trans>
                         Link {revealedLinkCount} of {linkCount}
                     </Trans>

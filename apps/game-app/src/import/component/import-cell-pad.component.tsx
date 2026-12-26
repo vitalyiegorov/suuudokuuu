@@ -5,7 +5,7 @@ import { use } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { ImportScreenSelectors } from '../enum/import-screen-selectors.enum.ts';
+import { ImportScreenSelectorsEnum } from '../enum/import-screen-selectors.enum.ts';
 import { ImportCellPadStyles as styles } from '../style/import-cell-pad.style.ts';
 
 import { ImportCellPadButton } from './import-cell-pad-button.component.tsx';
@@ -44,7 +44,7 @@ export const ImportCellPad = ({ isDisabled, onInput }: Props) => {
                     onPress={handleClear}
                     accessibilityRole="button"
                     style={getButtonStyles}
-                    testID={ImportScreenSelectors.ClearButton}
+                    testID={ImportScreenSelectorsEnum.ClearButton}
                 >
                     <View pointerEvents="none" style={styles.surface}>
                         <LucideDelete color={theme.colors.surface.subtleText} size={20} />

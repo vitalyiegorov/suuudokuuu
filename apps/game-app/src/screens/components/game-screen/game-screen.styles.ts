@@ -1,7 +1,8 @@
 import { appLayoutScreenIsWide } from '@suuudokuuu/ui';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { GamePanelHorizontalPaddingConstant, GameSidePanelWidthConstant } from '../../../game/constant/board-cell-size.constant.ts';
+import { GamePanelHorizontalPaddingConstant } from '../../../game/constant/game-panel-horizontal-padding.constant.ts';
+import { GameSidePanelWidthConstant } from '../../../game/constant/game-side-panel-width.constant.ts';
 import { gameGetControlsSlackHeight } from '../../../game/util/game-get-controls-slack-height.util.ts';
 import { gameGetNumpadHeight } from '../../../game/util/game-get-numpad-height.util.ts';
 

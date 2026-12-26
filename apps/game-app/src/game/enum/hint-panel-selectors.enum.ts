@@ -1,4 +1,4 @@
-export enum HintPanelSelectors {
+export enum HintPanelSelectorsEnum {
     FOOTER = 'HintPanelSelectors.Footer',
     Root = 'HintPanelSelectors.Root',
     Progress = 'HintPanelSelectors.Progress',

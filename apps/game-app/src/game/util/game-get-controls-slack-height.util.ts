@@ -1,7 +1,7 @@
 import { SpacingConstant } from '@suuudokuuu/theme';
 
 import { ShortScreenHeightConstant } from '../../@generic/constant/short-screen-height.constant.ts';
-import { GameToolsSlotReservedHeightConstant } from '../constant/board-cell-size.constant.ts';
+import { GameToolsSlotReservedHeightConstant } from '../constant/game-tools-slot-reserved-height.constant.ts';
 
 import { gameGetHintFooterHeight } from './game-get-hint-footer-height.util.ts';
 import { gameGetHintMinHeight } from './game-get-hint-min-height.util.ts';

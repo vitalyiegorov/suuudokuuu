@@ -5,7 +5,7 @@ import { emptyFn } from '@rnw-community/shared';
 
 import { gameGetHistoryControls } from '../util/game-get-history-controls.util.ts';
 
-import { useCurrentRunValue } from './use-current-run.hook.ts';
+import { useCurrentRunValue } from './use-current-run-value.hook.ts';
 
 import type { FieldEngine } from '@suuudokuuu/field-core';
 

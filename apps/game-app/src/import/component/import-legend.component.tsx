@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { isNotEmptyArray } from '@rnw-community/shared';
 
 import { ImportCellToneEnum } from '../enum/import-cell-tone.enum.ts';
-import { ImportScreenSelectors } from '../enum/import-screen-selectors.enum.ts';
+import { ImportScreenSelectorsEnum } from '../enum/import-screen-selectors.enum.ts';
 import { ImportLegendStyles as styles } from '../style/import-legend.style.ts';
 
 import { ImportLegendSample } from './import-legend-sample.component.tsx';
@@ -26,7 +26,7 @@ export const ImportLegend = ({ puzzleString, review }: Props) => {
     const hasDigits = hasEntries || digitPattern.test(puzzleString);
 
     return hasDigits && !review.isRecognizing ? (
-        <View style={styles.legend} testID={ImportScreenSelectors.Legend}>
+        <View style={styles.legend} testID={ImportScreenSelectorsEnum.Legend}>
             <ImportLegendSample text={t`Given`} tone={ImportCellToneEnum.CLUE} />
             {hasEntries ? <ImportLegendSample text={t`Filled in`} tone={ImportCellToneEnum.ENTRY} /> : null}
             {hasUncertain ? <ImportLegendSample text={t`Check`} tone={ImportCellToneEnum.UNCERTAIN} /> : null}

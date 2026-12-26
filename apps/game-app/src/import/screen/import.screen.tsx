@@ -31,7 +31,7 @@ import { ImportStatus } from '../component/import-status.component.tsx';
 import { ImportCompactPressHeightConstant } from '../constant/import-compact-press-height.constant.ts';
 import { ImportHeaderHeightConstant } from '../constant/import-header-height.constant.ts';
 import { ImportRegularPressHeightConstant } from '../constant/import-regular-press-height.constant.ts';
-import { ImportScreenSelectors } from '../enum/import-screen-selectors.enum.ts';
+import { ImportScreenSelectorsEnum } from '../enum/import-screen-selectors.enum.ts';
 import { useImportAssessment } from '../hook/use-import-assessment.hook.ts';
 import { useImportReview } from '../hook/use-import-review.hook.ts';
 import { ImportScreenStyles as styles } from '../style/import-screen.style.ts';
@@ -237,7 +237,7 @@ export const ImportScreen = ({ initialText }: Props) => {
                 contentContainerStyle={contentStyles}
                 contentInsetAdjustmentBehavior="never"
                 style={styles.scroll}
-                testID={ImportScreenSelectors.Root}
+                testID={ImportScreenSelectorsEnum.Root}
             >
                 {hasBoard ? (
                     <>

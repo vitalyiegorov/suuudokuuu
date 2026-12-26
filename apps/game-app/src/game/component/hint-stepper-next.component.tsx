@@ -5,7 +5,7 @@ import { use } from 'react';
 import { emptyFn } from '@rnw-community/shared';
 
 import { GameContext } from '../context/game.context.tsx';
-import { HintPanelSelectors } from '../enum/hint-panel-selectors.enum.ts';
+import { HintPanelSelectorsEnum } from '../enum/hint-panel-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { HintPanelStyles as styles } from '../style/hint-panel.style.ts';
 import { runCurrentRunCommand } from '../util/run-current-run-command.util.ts';
@@ -27,7 +27,7 @@ export const HintStepperNext = () => {
             onPress={handleNext}
             size="compact"
             style={styles.stepperButton}
-            testID={HintPanelSelectors.NextButton}
+            testID={HintPanelSelectorsEnum.NextButton}
             text={t`Next`}
             {...(snapshot.isNextPageCharged && { accessibilityHint: t`Reveals more of the hint` })}
         />

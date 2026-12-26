@@ -1,4 +1,4 @@
-export enum HintStepNarrationSelectors {
+export enum HintStepNarrationSelectorsEnum {
     CHAIN_BLOCKS = 'HintStepNarrationSelectors.ChainBlocks',
     LINK_PROGRESS = 'HintStepNarrationSelectors.LinkProgress',
     CONTRADICTION = 'HintStepNarrationSelectors.Contradiction',

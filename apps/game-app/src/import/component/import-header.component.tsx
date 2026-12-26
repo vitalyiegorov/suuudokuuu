@@ -7,7 +7,7 @@ import { Pressable, View } from 'react-native';
 import { i18nIsRightToLeftLocale } from '../../@generic/util/i18n-is-right-to-left-locale.util.ts';
 import { Header } from '../../chrome/component/header.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { ImportScreenSelectors } from '../enum/import-screen-selectors.enum.ts';
+import { ImportScreenSelectorsEnum } from '../enum/import-screen-selectors.enum.ts';
 import { ImportHeaderStyles as styles } from '../style/import-header.style.ts';
 
 import type { PressableStateCallbackType } from 'react-native';
@@ -35,7 +35,7 @@ export const ImportHeader = ({ isResetVisible, width, onReset }: Props) => {
                         accessibilityRole="button"
                         onPress={onReset}
                         style={getResetStyles}
-                        testID={ImportScreenSelectors.ResetButton}
+                        testID={ImportScreenSelectorsEnum.ResetButton}
                     >
                         <BackChevron color={theme.colors.text.primary} size={28} strokeWidth={2.5} />
                     </Pressable>
@@ -46,7 +46,7 @@ export const ImportHeader = ({ isResetVisible, width, onReset }: Props) => {
                 minimumFontScale={0.7}
                 numberOfLines={1}
                 style={styles.title}
-                testID={ImportScreenSelectors.Title}
+                testID={ImportScreenSelectorsEnum.Title}
                 text={t`Import a puzzle`}
             />
             <View style={styles.resetSlot} />

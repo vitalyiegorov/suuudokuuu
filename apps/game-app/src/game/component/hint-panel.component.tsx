@@ -9,8 +9,8 @@ import { isDefined } from '@rnw-community/shared';
 import { animationEaseOutCurveConstant } from '../../@generic/constant/animation-ease-out-curve.constant.ts';
 import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { HintPanelEnterDurationMillisecondsConstant } from '../constant/hint-panel-enter-duration.constant.ts';
-import { HintPanelSelectors } from '../enum/hint-panel-selectors.enum.ts';
+import { HintPanelEnterDurationMillisecondsConstant } from '../constant/hint-panel-enter-duration-milliseconds.constant.ts';
+import { HintPanelSelectorsEnum } from '../enum/hint-panel-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { HintPanelStyles as styles } from '../style/hint-panel.style.ts';
 
@@ -72,7 +72,7 @@ export const HintPanel = ({ controlsTop, availableHeight }: Props) => {
             pointerEvents="box-none"
             style={styles.region(controlsTop, availableHeight, insets)}
         >
-            <Animated.View style={containerStyles} testID={HintPanelSelectors.Root} {...(!isMotionReduced && { layout: panelLayout })}>
+            <Animated.View style={containerStyles} testID={HintPanelSelectorsEnum.Root} {...(!isMotionReduced && { layout: panelLayout })}>
                 <View style={surfaceStyles} />
                 <HintPanelHeader />
                 <Animated.View entering={pageEntering} key={hintPageIndex} style={styles.page}>
@@ -83,7 +83,7 @@ export const HintPanel = ({ controlsTop, availableHeight }: Props) => {
                     )}
                 </Animated.View>
                 {isSinglePage ? (
-                    <View style={styles.actions} testID={HintPanelSelectors.FOOTER}>
+                    <View style={styles.actions} testID={HintPanelSelectorsEnum.FOOTER}>
                         <HintPanelApplyButton style={styles.footerButton} />
                     </View>
                 ) : (

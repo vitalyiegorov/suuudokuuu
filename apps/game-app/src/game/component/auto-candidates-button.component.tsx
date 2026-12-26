@@ -5,7 +5,7 @@ import { use } from 'react';
 import { AppIconButton } from '../../chrome/component/app-icon-button.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { GameContext } from '../context/game.context.tsx';
-import { AutoCandidatesButtonSelectors } from '../enum/auto-candidates-button-selectors.enum.ts';
+import { AutoCandidatesButtonSelectorsEnum } from '../enum/auto-candidates-button-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { gameToggleAutoCandidates } from '../util/game-toggle-auto-candidates.util.ts';
 
@@ -37,7 +37,7 @@ export const AutoCandidatesButton = ({ sizeStyle }: Props) => {
             accessibilityState={autoCandidatesAccessibilityState}
             onPress={handleCandidates}
             style={sizeStyle}
-            testID={AutoCandidatesButtonSelectors.Root}
+            testID={AutoCandidatesButtonSelectorsEnum.Root}
             variant={buttonVariant}
         >
             <LucideGrid3x3 color={iconColor} />

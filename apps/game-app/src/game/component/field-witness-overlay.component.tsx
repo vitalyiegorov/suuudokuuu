@@ -5,7 +5,7 @@ import Svg from 'react-native-svg';
 import { isDefined, isPositiveNumber } from '@rnw-community/shared';
 
 import { HintVisibleLinkCountConstant } from '../constant/hint-visible-link-count.constant.ts';
-import { FieldWitnessOverlaySelectors } from '../enum/field-witness-overlay-selectors.enum.ts';
+import { FieldWitnessOverlaySelectorsEnum } from '../enum/field-witness-overlay-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { FieldWitnessOverlayStyles as styles } from '../style/field-witness-overlay.style.ts';
 
@@ -28,7 +28,7 @@ export const FieldWitnessOverlay = ({ cellMargin, cellSize }: Props) => {
     const boardSize = cellSize * 9 + cellMargin * 2;
     const isChain = explanation.kind === StepScriptStepKindEnum.SHOW_CHAIN;
     const firstVisibleLinkIndex = Math.max(revealedImplicationCount - HintVisibleLinkCountConstant, 0);
-    const testID = isChain ? FieldWitnessOverlaySelectors.Chain : FieldWitnessOverlaySelectors.Branch;
+    const testID = isChain ? FieldWitnessOverlaySelectorsEnum.Chain : FieldWitnessOverlaySelectorsEnum.Branch;
 
     return (
         <View style={styles.overlay}>

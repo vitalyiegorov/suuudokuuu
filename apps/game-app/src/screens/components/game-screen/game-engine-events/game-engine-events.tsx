@@ -11,11 +11,11 @@ import { useElapsedTime } from '../../../../game/hook/use-elapsed-time.hook.ts';
 import { useVibration } from '../../../../preference/hook/use-vibration.hook.ts';
 import { useGameEngineEvents } from '../hooks/use-game-engine-events.hook.ts';
 
-import type { FieldRef } from '../../../../game/component/field.component.tsx';
+import type { FieldRefInterface } from '../../../../game/interface/field-ref.interface.ts';
 import type { RefObject } from 'react';
 
 interface Props {
-    readonly fieldRef: RefObject<FieldRef | null>;
+    readonly fieldRef: RefObject<FieldRefInterface | null>;
 }
 
 export const GameEngineEvents = ({ fieldRef }: Props) => {

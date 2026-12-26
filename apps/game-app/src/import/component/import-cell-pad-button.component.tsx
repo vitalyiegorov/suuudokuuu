@@ -1,7 +1,7 @@
 import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { Pressable, Text, View } from 'react-native';
 
-import { ImportScreenSelectors } from '../enum/import-screen-selectors.enum.ts';
+import { ImportScreenSelectorsEnum } from '../enum/import-screen-selectors.enum.ts';
 import { ImportCellPadStyles as styles } from '../style/import-cell-pad.style.ts';
 
 import type { PressableStateCallbackType } from 'react-native';
@@ -25,7 +25,7 @@ export const ImportCellPadButton = ({ value, isDisabled, onInput }: Props) => {
             onPress={handlePress}
             accessibilityRole="button"
             style={getButtonStyles}
-            testID={`${ImportScreenSelectors.PadValue}.${value}`}
+            testID={`${ImportScreenSelectorsEnum.PadValue}.${value}`}
         >
             <View pointerEvents="none" style={styles.surface}>
                 <Text maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={styles.label}>

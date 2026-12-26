@@ -5,7 +5,7 @@ import { useReducer, useState } from 'react';
 
 import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
-import { GameEmptySudokuStringConstant } from '../../game/constant/empty-sudoku-string.constant.ts';
+import { GameEmptySudokuStringConstant } from '../../game/constant/game-empty-sudoku-string.constant.ts';
 
 import type { ImportReviewStateInterface } from '../interface/import-review-state.interface.ts';
 import type { repairRecognizedPuzzle } from '@suuudokuuu/puzzle-forge';

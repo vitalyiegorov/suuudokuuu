@@ -3,7 +3,7 @@ import { AppButton } from '@suuudokuuu/ui';
 import { use } from 'react';
 
 import { GameContext } from '../context/game.context.tsx';
-import { HintPanelSelectors } from '../enum/hint-panel-selectors.enum.ts';
+import { HintPanelSelectorsEnum } from '../enum/hint-panel-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { HintPanelStyles as styles } from '../style/hint-panel.style.ts';
 
@@ -26,7 +26,7 @@ export const HintStepperBack = () => {
             onPress={handleBack}
             size="compact"
             style={buttonStyles}
-            testID={HintPanelSelectors.BackButton}
+            testID={HintPanelSelectorsEnum.BackButton}
             text={t`Back`}
             variant="ghost"
         />

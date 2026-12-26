@@ -25,6 +25,7 @@ import { FieldCellSuccessOutline } from './field-cell-success-outline.component.
 import { FieldCellSuccessRing } from './field-cell-success-ring.component.tsx';
 import { FieldCellSurface } from './field-cell-surface.component.tsx';
 
+import type { FieldCellRefInterface } from '../interface/field-cell-ref.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const ReanimatedPressable = createAnimatedComponent(Pressable);
@@ -36,17 +37,13 @@ const SUCCESS_POP_PEAK = 1.25;
 const SUCCESS_POP_INPUT = [0, 0.5, 1];
 const SUCCESS_POP_OUTPUT = [1, SUCCESS_POP_PEAK, 1];
 
-export interface FieldCellRef {
-    triggerSuccess: OnEventFn<void>;
-}
-
 interface Props {
     readonly cellMargin: number;
     readonly cellSize: number;
     readonly comboAnimationGeneration: number;
     readonly onSelect: OnEventFn<CellInterface | undefined>;
     readonly position: Pick<CellInterface, 'x' | 'y'>;
-    readonly ref: Ref<FieldCellRef>;
+    readonly ref: Ref<FieldCellRefInterface>;
 }
 
 export const FieldCell = memo(function FieldCell(props: Props) {

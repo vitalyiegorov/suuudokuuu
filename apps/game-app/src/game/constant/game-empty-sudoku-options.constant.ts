@@ -1,6 +1,4 @@
-import { defaultSudokuConfig } from '@suuudokuuu/generator';
-
-export const GameEmptySudokuStringConstant = '.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize);
+import { GameEmptySudokuStringConstant } from './game-empty-sudoku-string.constant.ts';
 
 export const GameEmptySudokuOptionsConstant = {
     sudokuString: GameEmptySudokuStringConstant,

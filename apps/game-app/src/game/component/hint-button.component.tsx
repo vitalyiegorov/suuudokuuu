@@ -8,8 +8,8 @@ import { isDefined } from '@rnw-community/shared';
 import { AppIconButton } from '../../chrome/component/app-icon-button.component.tsx';
 import { useSettings } from '../../preference/hook/use-settings.hook.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { HintButtonSelectors } from '../enum/hint-button-selectors.enum.ts';
-import { useCurrentRunValue } from '../hook/use-current-run.hook.ts';
+import { HintButtonSelectorsEnum } from '../enum/hint-button-selectors.enum.ts';
+import { useCurrentRunValue } from '../hook/use-current-run-value.hook.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { useHintSearch } from '../hook/use-hint-search.hook.ts';
 import { gameIsHintAvailable } from '../util/game-is-hint-available.util.ts';
@@ -62,7 +62,7 @@ export const HintButton = ({ sizeStyle }: Props) => {
             onPress={handleHint}
             ref={buttonRef}
             style={sizeStyle}
-            testID={HintButtonSelectors.Root}
+            testID={HintButtonSelectorsEnum.Root}
             variant="inverted"
         >
             <LucideLightbulb color={iconColor} />

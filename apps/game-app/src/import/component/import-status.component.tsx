@@ -12,7 +12,7 @@ import { isDefined } from '@rnw-community/shared';
 import { getDifficultyMessage } from '../../@generic/util/get-difficulty-message.util.ts';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { ImportScreenSelectors } from '../enum/import-screen-selectors.enum.ts';
+import { ImportScreenSelectorsEnum } from '../enum/import-screen-selectors.enum.ts';
 import { ImportStatusStyles as styles } from '../style/import-status.style.ts';
 
 import { ImportReviewGuidance } from './import-review-guidance.component.tsx';
@@ -168,7 +168,7 @@ export const ImportStatus = ({ assessed, uniqueAssessment, isCheckFailed, puzzle
                 accessibilityLiveRegion="polite"
                 accessible
                 style={styles.container}
-                testID={ImportScreenSelectors.Status}
+                testID={ImportScreenSelectorsEnum.Status}
             >
                 {isError ? (
                     <View style={styles.icon}>

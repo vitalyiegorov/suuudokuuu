@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { UndoButtonSelectors } from '@suuudokuuu/game-app/src/selectors';
+import { UndoButtonSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
 
 import { launchHome } from '../src/utils/launch-home.util.ts';
 import { startNewGame } from '../src/utils/start-new-game.util.ts';
@@ -16,7 +16,7 @@ for (const { digitSize, ...portrait } of [
         const digit = page.getByTestId(valueButtonTestId(9));
         await expect(digit).toHaveCSS('width', digitSize);
         await expect(digit).toHaveCSS('height', digitSize);
-        const undo = page.getByTestId(UndoButtonSelectors.Root);
+        const undo = page.getByTestId(UndoButtonSelectorsEnum.Root);
         const portraitToolSize = await undo.evaluate(element => getComputedStyle(element).width);
         const portraitFontSize = await digit.getByText('9', { exact: true }).evaluate(element => getComputedStyle(element).fontSize);
 

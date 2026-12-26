@@ -1,3 +1,3 @@
-export enum HintButtonSelectors {
+export enum HintButtonSelectorsEnum {
     Root = 'HintButtonSelectors.Root'
 }

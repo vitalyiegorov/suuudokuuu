@@ -7,7 +7,7 @@ import { isDefined } from '@rnw-community/shared';
 
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { HintStepNarrationSelectors } from '../enum/hint-step-narration-selectors.enum.ts';
+import { HintStepNarrationSelectorsEnum } from '../enum/hint-step-narration-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { HintStepNarrationStyles as styles } from '../style/hint-step-narration.style.ts';
 import { gameGetStepNarration } from '../util/game-get-step-narration.util.ts';
@@ -50,10 +50,10 @@ export const HintStepNarration = ({ step, revealedImplicationCount, value }: Pro
             persistentScrollbar
             ref={narrationScrollRef}
             style={styles.narrationScroll}
-            testID={HintStepNarrationSelectors.NARRATION_SCROLL}
+            testID={HintStepNarrationSelectorsEnum.NARRATION_SCROLL}
         >
             {isDefined(value) ? (
-                <View style={chipStyles} testID={HintStepNarrationSelectors.Value}>
+                <View style={chipStyles} testID={HintStepNarrationSelectorsEnum.Value}>
                     <BlackText style={chipTextStyles}>{value}</BlackText>
                 </View>
             ) : null}
@@ -63,7 +63,7 @@ export const HintStepNarration = ({ step, revealedImplicationCount, value }: Pro
                     <HintChainSentence narrationText={narrationText} revealedImplicationCount={revealedImplicationCount} step={step} />
                 </>
             ) : (
-                <BlackText accessibilityLiveRegion="polite" style={narrationStyles} testID={HintStepNarrationSelectors.Narration}>
+                <BlackText accessibilityLiveRegion="polite" style={narrationStyles} testID={HintStepNarrationSelectorsEnum.Narration}>
                     {narrationText}
                 </BlackText>
             )}

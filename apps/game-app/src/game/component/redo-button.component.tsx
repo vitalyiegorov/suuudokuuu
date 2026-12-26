@@ -5,7 +5,7 @@ import { use } from 'react';
 import { isDefined } from '@rnw-community/shared';
 
 import { GameContext } from '../context/game.context.tsx';
-import { RedoButtonSelectors } from '../enum/redo-button-selectors.enum.ts';
+import { RedoButtonSelectorsEnum } from '../enum/redo-button-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { gameGetHistoryControls } from '../util/game-get-history-controls.util.ts';
 
@@ -33,7 +33,7 @@ export const RedoButton = ({ sizeStyle }: Props) => {
             isDisabled={isDisabled}
             onPress={handleRedo}
             sizeStyle={sizeStyle}
-            testID={RedoButtonSelectors.Root}
+            testID={RedoButtonSelectorsEnum.Root}
         />
     );
 };

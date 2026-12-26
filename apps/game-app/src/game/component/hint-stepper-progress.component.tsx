@@ -3,7 +3,7 @@ import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { View } from 'react-native';
 
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
-import { HintPanelSelectors } from '../enum/hint-panel-selectors.enum.ts';
+import { HintPanelSelectorsEnum } from '../enum/hint-panel-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { HintPanelStyles as styles } from '../style/hint-panel.style.ts';
 
@@ -25,7 +25,7 @@ export const HintStepperProgress = () => {
                 accessibilityLiveRegion="polite"
                 numberOfLines={2}
                 style={styles.stepperLabel}
-                testID={HintPanelSelectors.Progress}
+                testID={HintPanelSelectorsEnum.Progress}
             >
                 {stepLabel}
             </BlackText>
