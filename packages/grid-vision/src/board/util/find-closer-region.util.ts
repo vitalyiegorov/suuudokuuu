@@ -16,7 +16,7 @@ export const findCloserRegion = (
 ): GridRegionInterface | null => {
     const boardSide =
         corners.reduce((total, corner, index) => {
-            const next = corners[(index + 1) % corners.length];
+            const next = corners[(index + 1) % corners.length] ?? corner;
 
             return total + Math.hypot(next.x - corner.x, next.y - corner.y);
         }, 0) / corners.length;

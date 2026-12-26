@@ -29,14 +29,18 @@ const markThinStroke = (mask: BinaryImageInterface, run: readonly number[], acro
     const thicknesses = new Float32Array(run.length);
 
     for (let position = 0; position < run.length; position += 1) {
-        thicknesses[position] = mask.data[run[position]] === 1 ? measureThickness(mask, run[position], across) : CELL_SIZE;
+        const index = run[position] ?? 0;
+
+        thicknesses[position] = mask.data[index] === 1 ? measureThickness(mask, index, across) : CELL_SIZE;
     }
 
-    const limit = thicknesses.slice().sort()[Math.floor(THICKNESS_QUANTILE * thicknesses.length)] + THICKNESS_TOLERANCE;
+    const limit = (thicknesses.slice().sort()[Math.floor(THICKNESS_QUANTILE * thicknesses.length)] ?? 0) + THICKNESS_TOLERANCE;
 
     for (let position = 0; position < run.length; position += 1) {
-        if (thicknesses[position] <= limit && mask.data[run[position]] === 1) {
-            strokes.push(run[position]);
+        const index = run[position] ?? 0;
+
+        if ((thicknesses[position] ?? 0) <= limit && mask.data[index] === 1) {
+            strokes.push(index);
         }
     }
 };

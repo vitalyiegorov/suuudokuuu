@@ -16,12 +16,10 @@ const MAXIMUM_CANDIDATE_COUNT = 3;
 
 const findCorners = (mask: BinaryImageInterface, labels: Int32Array, component: ConnectedComponentInterface): PointInterface[] => {
     const { label, minX, maxX, minY, maxY } = component;
-    const corners = [
-        { x: 0, y: 0, score: Infinity },
-        { x: 0, y: 0, score: -Infinity },
-        { x: 0, y: 0, score: -Infinity },
-        { x: 0, y: 0, score: Infinity }
-    ];
+    let topLeft = { x: 0, y: 0, score: Infinity };
+    let topRight = { x: 0, y: 0, score: -Infinity };
+    let bottomRight = { x: 0, y: 0, score: -Infinity };
+    let bottomLeft = { x: 0, y: 0, score: Infinity };
     const { data } = mask;
     const findEdge = (from: number, to: number, step: number): number => {
         for (let index = from; index !== to; index += step) {
@@ -41,14 +39,14 @@ const findCorners = (mask: BinaryImageInterface, labels: Int32Array, component: 
             const left = first - offset;
             const right = findEdge(offset + maxX, first - 1, -1) - offset;
 
-            corners[0] = left + y < corners[0].score ? { x: left, y, score: left + y } : corners[0];
-            corners[1] = right - y > corners[1].score ? { x: right + 1, y, score: right - y } : corners[1];
-            corners[2] = right + y > corners[2].score ? { x: right + 1, y: y + 1, score: right + y } : corners[2];
-            corners[3] = left - y < corners[3].score ? { x: left, y: y + 1, score: left - y } : corners[3];
+            topLeft = left + y < topLeft.score ? { x: left, y, score: left + y } : topLeft;
+            topRight = right - y > topRight.score ? { x: right + 1, y, score: right - y } : topRight;
+            bottomRight = right + y > bottomRight.score ? { x: right + 1, y: y + 1, score: right + y } : bottomRight;
+            bottomLeft = left - y < bottomLeft.score ? { x: left, y: y + 1, score: left - y } : bottomLeft;
         }
     }
 
-    return corners;
+    return [topLeft, topRight, bottomRight, bottomLeft];
 };
 
 export const findGridCorners = (gray: GrayImageInterface, isFusedSearch: boolean): PointInterface[][] => {

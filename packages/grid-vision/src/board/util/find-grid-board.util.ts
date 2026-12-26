@@ -55,7 +55,7 @@ const toLuma = ({ width, height, data: source }: RgbaImageInterface): GrayImageI
     const { length } = data;
 
     for (let index = 0, offset = 0; index < length; index += 1, offset += channelCount) {
-        data[index] = red * source[offset] + green * source[offset + 1] + blue * source[offset + 2];
+        data[index] = red * (source[offset] ?? 0) + green * (source[offset + 1] ?? 0) + blue * (source[offset + 2] ?? 0);
     }
 
     return { width, height, data };
@@ -66,7 +66,7 @@ const measureDownscale = (image: GrayImageInterface): number => Math.max(1, Math
 const invertGray = (image: GrayImageInterface): GrayImageInterface => ({ ...image, data: invertLevels(image.data) });
 
 const projectPoint = (homography: Float64Array, x: number, y: number): PointInterface => {
-    const [h00, h01, h02, h10, h11, h12, h20, h21, h22] = homography;
+    const [h00 = 0, h01 = 0, h02 = 0, h10 = 0, h11 = 0, h12 = 0, h20 = 0, h21 = 0, h22 = 0] = homography;
     const depth = h20 * x + h21 * y + h22;
 
     return { x: (h00 * x + h01 * y + h02) / depth, y: (h10 * x + h11 * y + h12) / depth };
@@ -214,7 +214,7 @@ const findBestBoardMask = (luma: GrayImageInterface, gray: GrayImageInterface, i
         .filter(
             (corners, index, candidates) =>
                 candidates.findIndex(other =>
-                    other.every((corner, order) => corner.x === corners[order].x && corner.y === corners[order].y)
+                    other.every((corner, order) => corner.x === corners[order]?.x && corner.y === corners[order].y)
                 ) === index
         )
         .map(corners => corners.map(corner => ({ x: corner.x * measureDownscale(luma), y: corner.y * measureDownscale(luma) })))
@@ -229,7 +229,7 @@ const findBestBoardMask = (luma: GrayImageInterface, gray: GrayImageInterface, i
 
 const isSquareBoard = (corners: readonly PointInterface[]): boolean => {
     const sides = corners.map((corner, index) => {
-        const next = corners[(index + 1) % corners.length];
+        const next = corners[(index + 1) % corners.length] ?? corner;
 
         return Math.hypot(next.x - corner.x, next.y - corner.y);
     });
@@ -238,9 +238,14 @@ const isSquareBoard = (corners: readonly PointInterface[]): boolean => {
 };
 
 const isSameBoard = (corners: readonly PointInterface[], others: readonly PointInterface[]): boolean => {
-    const cellSide = Math.hypot(corners[1].x - corners[0].x, corners[1].y - corners[0].y) / GRID_SIZE;
+    const [first = { x: 0, y: 0 }, second = first] = corners;
+    const cellSide = Math.hypot(second.x - first.x, second.y - first.y) / GRID_SIZE;
 
-    return corners.every((corner, index) => Math.hypot(corner.x - others[index].x, corner.y - others[index].y) <= cellSide / 2);
+    return corners.every((corner, index) => {
+        const other = others[index] ?? corner;
+
+        return Math.hypot(corner.x - other.x, corner.y - other.y) <= cellSide / 2;
+    });
 };
 
 export const findGridBoard = (image: RgbaImageInterface, sourceScale: number) => {

@@ -19,7 +19,17 @@ const TILTED_QUAD: readonly PointInterface[] = [
 ];
 
 const project = (homography: Float64Array, point: PointInterface): PointInterface => {
-    const [h00, h01, h02, h10, h11, h12, h20, h21, h22] = homography;
+    const [
+        h00 = Number.NaN,
+        h01 = Number.NaN,
+        h02 = Number.NaN,
+        h10 = Number.NaN,
+        h11 = Number.NaN,
+        h12 = Number.NaN,
+        h20 = Number.NaN,
+        h21 = Number.NaN,
+        h22 = Number.NaN
+    ] = homography;
     const depth = h20 * point.x + h21 * point.y + h22;
 
     return { x: (h00 * point.x + h01 * point.y + h02) / depth, y: (h10 * point.x + h11 * point.y + h12) / depth };
@@ -33,8 +43,8 @@ describe('solveHomography', () => {
         SQUARE.forEach((corner, index) => {
             const projected = project(homography ?? new Float64Array(), corner);
 
-            expect(projected.x).toBeCloseTo(TILTED_QUAD[index].x, PRECISION_DIGITS);
-            expect(projected.y).toBeCloseTo(TILTED_QUAD[index].y, PRECISION_DIGITS);
+            expect(projected.x).toBeCloseTo(TILTED_QUAD[index]?.x ?? Number.NaN, PRECISION_DIGITS);
+            expect(projected.y).toBeCloseTo(TILTED_QUAD[index]?.y ?? Number.NaN, PRECISION_DIGITS);
         });
     });
 

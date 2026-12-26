@@ -106,7 +106,7 @@ const drawAppScreen = (random: SeededRandom, digits: string, entryMask: string, 
         } else {
             context.fillStyle = entryMask[cell] === 'h' ? COLORS.entry : COLORS.given;
             context.font = `${Math.round(DIGIT_SIZE_RATIO * cellSize)}px "${fontFamily}"`;
-            context.fillText(digits[cell], left + cellSize / 2, top + cellSize / 2);
+            context.fillText(digits.charAt(cell), left + cellSize / 2, top + cellSize / 2);
         }
     }
 
@@ -149,7 +149,7 @@ const photographScreen = (random: SeededRandom, screen: Canvas): Canvas => {
 
         for (let channel = 0; channel < RGBA - 1; channel += 1) {
             pixels.data[pixel * RGBA + channel] =
-                pixels.data[pixel * RGBA + channel] * light * moire * CAMERA.contrast +
+                (pixels.data[pixel * RGBA + channel] ?? 0) * light * moire * CAMERA.contrast +
                 CAMERA.blackLevel +
                 (random.next() - 0.5) * 2 * CAMERA.noise;
         }

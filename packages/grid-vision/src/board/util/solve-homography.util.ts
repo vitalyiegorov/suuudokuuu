@@ -6,7 +6,7 @@ export const solveHomography = (source: readonly PointInterface[], target: reado
     const solution = solveLinearSystem(
         source.flatMap((point, index) => {
             const { x, y } = point;
-            const projected = target[index];
+            const projected = target[index] ?? point;
 
             return [
                 [x, y, 1, 0, 0, 0, -projected.x * x, -projected.x * y, projected.x],

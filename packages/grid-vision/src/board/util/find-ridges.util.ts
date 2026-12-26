@@ -8,12 +8,12 @@ const STEP_CONTRAST = 24;
 const STEP = 1;
 
 const classifyRidge = (data: Float32Array, index: number, step: number, reachLimit: number): number => {
-    const value = data[index];
+    const value = data[index] ?? 0;
     let kind = 0;
 
     for (let offset = step; offset <= reachLimit * step; offset += step) {
-        const before = data[index - offset] - value;
-        const after = data[index + offset] - value;
+        const before = (data[index - offset] ?? 0) - value;
+        const after = (data[index + offset] ?? 0) - value;
 
         if ((before >= RIDGE_CONTRAST && after >= RIDGE_CONTRAST) || (before <= -RIDGE_CONTRAST && after <= -RIDGE_CONTRAST)) {
             return RIDGE;

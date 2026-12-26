@@ -34,7 +34,9 @@ export class SeededRandom {
     }
 
     pick<T>(items: readonly T[]): T {
-        return items[this.integer({ minimum: 0, maximum: items.length - 1 })];
+        const index = this.integer({ minimum: 0, maximum: items.length - 1 });
+
+        return items.reduce((picked, item, position) => (position === index ? item : picked));
     }
 
     puzzle(clueProbability: number): string {

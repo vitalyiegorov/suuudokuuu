@@ -128,7 +128,7 @@ const drawDigits = (
     fontFamily: string,
     handwritten = ''
 ): void => {
-    const cell = origins[1] - origins[0];
+    const cell = (origins[1] ?? 0) - (origins[0] ?? 0);
     const fontSize = cell * random.between(STYLE.digitSize);
     const strokeWidth = random.chance(STYLE.strokeChance) ? random.between({ minimum: 0, maximum: fontSize * STYLE.strokeWidthRatio }) : 0;
     const tilt = toRadians(STYLE.digitTiltDegrees);
@@ -145,14 +145,14 @@ const drawDigits = (
                 context.strokeStyle = context.fillStyle;
             }
             context.translate(
-                origins[index % GRID_SIZE] + cell * (0.5 + random.between(STYLE.digitOffset)),
-                origins[Math.floor(index / GRID_SIZE)] + cell * (0.5 + random.between(STYLE.digitOffset))
+                (origins[index % GRID_SIZE] ?? 0) + cell * (0.5 + random.between(STYLE.digitOffset)),
+                (origins[Math.floor(index / GRID_SIZE)] ?? 0) + cell * (0.5 + random.between(STYLE.digitOffset))
             );
             context.rotate(random.between(symmetric(tilt)));
             context.scale(random.between(STYLE.digitScaleX), random.between(STYLE.digitScaleY));
-            context.fillText(puzzle[index], 0, 0);
+            context.fillText(puzzle.charAt(index), 0, 0);
             context.lineWidth = strokeWidth;
-            context.strokeText(puzzle[index], 0, 0);
+            context.strokeText(puzzle.charAt(index), 0, 0);
             context.restore();
         }
     }
@@ -182,7 +182,7 @@ export const renderFlatGrid = (random: SeededRandom, puzzle: string, fontFamily:
 const clipAroundQuad = (context: SKRSContext2D, quad: readonly PointInterface[]): void => {
     const centerX = quad.reduce((total, corner) => total + corner.x, 0) / quad.length;
     const centerY = quad.reduce((total, corner) => total + corner.y, 0) / quad.length;
-    const [first, ...rest] = quad.map(corner => ({
+    const [first = { x: 0, y: 0 }, ...rest] = quad.map(corner => ({
         x: centerX + (corner.x - centerX) * STYLE.clutterClearance,
         y: centerY + (corner.y - centerY) * STYLE.clutterClearance
     }));
@@ -253,7 +253,7 @@ const placeQuad = (random: SeededRandom, width: number, height: number, aspect: 
 
 const projectFlat = (photo: Uint8ClampedArray, photoWidth: number, flat: Canvas, homography: Float64Array): void => {
     const flatPixels = flat.getContext('2d').getImageData(0, 0, flat.width, flat.height).data;
-    const [h00, h01, h02, h10, h11, h12, h20, h21, h22] = homography;
+    const [h00 = 0, h01 = 0, h02 = 0, h10 = 0, h11 = 0, h12 = 0, h20 = 0, h21 = 0, h22 = 0] = homography;
 
     for (let index = 0; index < photo.length / RGBA; index += 1) {
         const x = (index % photoWidth) + 0.5;
@@ -280,12 +280,13 @@ const applyLightingAndNoise = (photo: Uint8ClampedArray, width: number, height: 
         const grain = (random.next() + random.next() + random.next() - GRAIN_CENTER) * noise;
         const limitedLight = Math.min(Math.max(light, STYLE.lightLimit.minimum), STYLE.lightLimit.maximum);
 
-        photo[index] = index % RGBA === RGBA - 1 ? MAXIMUM_CHANNEL : photo[index] * limitedLight + grain;
+        photo[index] = index % RGBA === RGBA - 1 ? MAXIMUM_CHANNEL : (photo[index] ?? 0) * limitedLight + grain;
     }
 };
 
 const resizeToQuad = (flat: Canvas, quad: readonly PointInterface[]): Canvas => {
-    const scale = Math.min(1, Math.hypot(quad[1].x - quad[0].x, quad[1].y - quad[0].y) / flat.width);
+    const [topLeft = { x: 0, y: 0 }, topRight = topLeft] = quad;
+    const scale = Math.min(1, Math.hypot(topRight.x - topLeft.x, topRight.y - topLeft.y) / flat.width);
     const resized = createCanvas(Math.round(flat.width * scale), Math.round(flat.height * scale));
 
     resized.getContext('2d').drawImage(flat, 0, 0, resized.width, resized.height);

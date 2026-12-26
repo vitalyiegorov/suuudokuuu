@@ -14,7 +14,7 @@ const measureStripMean = (board: GrayImageInterface, position: number, isVertica
     let sum = 0;
 
     for (let index = first; index < first + size * step; index += step) {
-        sum += data[index];
+        sum += data[index] ?? 0;
     }
 
     return sum / size;
