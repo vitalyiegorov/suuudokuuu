@@ -1,6 +1,7 @@
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+
+import { $ } from 'bun';
 
 import packageJson from '../package.json' with { type: 'json' };
 import mcpJson from '../store/chatgpt/mcp.json' with { type: 'json' };
@@ -43,4 +44,4 @@ if (problems.length > 0) {
 
 rmSync(distDirectory, { recursive: true, force: true });
 mkdirSync(distDirectory, { recursive: true });
-execFileSync('zip', ['-r', '-X', zipPath, '.'], { cwd: pluginDirectory, stdio: 'inherit' });
+await $`zip -r -X ${zipPath} .`.cwd(pluginDirectory);

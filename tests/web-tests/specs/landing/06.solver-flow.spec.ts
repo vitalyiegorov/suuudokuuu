@@ -174,11 +174,15 @@ for (const previousEntry of [emptyPuzzleEntry, contradictoryPuzzleEntry]) {
 test('blocks solving while a share link is loading', async ({ page }) => {
     await page.goto(solverPagePath);
     await page.locator('.solver-entry__input').fill(contradictoryPuzzleEntry);
+    const { promise: scriptsReleased, resolve: releaseScripts } = Promise.withResolvers();
     await page.route('**/*.js', async route => {
-        await expect(page.getByRole('button', { name: 'Solve step by step' })).toBeDisabled();
+        await scriptsReleased;
         await route.continue();
     });
     await page.locator('.solver-entry__input').fill(sharedPuzzleLink);
+
+    await expect(page.getByRole('button', { name: 'Solve step by step' })).toBeDisabled();
+    releaseScripts(null);
 
     await expect(page.locator('.solver-entry__input')).toHaveValue(sharedPuzzleEntry);
     await expect(page.getByRole('button', { name: 'Solve step by step' })).toBeEnabled();
