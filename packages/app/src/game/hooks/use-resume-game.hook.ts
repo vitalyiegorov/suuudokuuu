@@ -17,8 +17,9 @@ export const useResumeGame = (): OnEventFn => {
     }, [pathname]);
 
     return () =>
-        void runCurrentRunCommand(currentRunService => currentRunService.resume).then(
-            () => void (pathnameRef.current !== '/game' && router.replace('/game')),
-            emptyFn
-        );
+        void runCurrentRunCommand(currentRunService => currentRunService.resume).then(() => {
+            if (pathnameRef.current !== '/game') {
+                router.replace('/game');
+            }
+        }, emptyFn);
 };

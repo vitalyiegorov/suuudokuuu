@@ -400,4 +400,4 @@ const generate = async (): Promise<void> => {
     console.log(`Generated ${localizedLabels.length * DIFFICULTY_LADDER.length + 2 + FAMOUS_PUZZLES.length} printable PDFs`);
 };
 
-generate().catch(handleGeneratorError);
+await generate().catch(handleGeneratorError);

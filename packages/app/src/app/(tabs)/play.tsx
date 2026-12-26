@@ -1,11 +1,12 @@
 import { useLingui } from '@lingui/react/macro';
 import { DifficultySchema, SettingsService } from '@suuudokuuu/progress';
 import * as Effect from 'effect/Effect';
+import * as Option from 'effect/Option';
 import * as Schema from 'effect/Schema';
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect } from 'react';
 
-import { emptyFn } from '@rnw-community/shared';
+import { emptyFn, isDefined } from '@rnw-community/shared';
 
 import { PageHead } from '../../@generic/components/page-head/page-head';
 import { PageHeader } from '../../@generic/components/page-header/page-header';
@@ -17,10 +18,11 @@ import { HomeScreen } from '../../screens/components/home-screen/home.screen';
 
 export default function PlayPage() {
     const { t } = useLingui();
-    const { difficulty } = useLocalSearchParams<{ difficulty?: string | string[] }>();
+    const params = useLocalSearchParams<{ difficulty?: string | string[] }>();
+    const difficulty = Option.getOrUndefined(Schema.decodeUnknownOption(DifficultySchema)(params.difficulty));
 
     useEffect(() => {
-        if (!Schema.is(DifficultySchema)(difficulty)) {
+        if (!isDefined(difficulty)) {
             return emptyFn;
         }
 
@@ -30,7 +32,7 @@ export default function PlayPage() {
             )
         );
 
-        return () => void fiber.interruptUnsafe();
+        return () => fiber.interruptUnsafe();
     }, [difficulty]);
 
     return (

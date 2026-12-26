@@ -18,7 +18,7 @@ import { getMistakesTypeText } from '../../../@generic/utils/get-mistakes-type-t
 import { decodeSharedGameState } from '../../../game/utils/decode-shared-game-state.util';
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { ChallengeLossReason } from '../../enums/challenge-loss-reason.enum';
-import { ChallengeResult } from '../../interfaces/challenge-result.interface';
+import { ChallengeResultEnum } from '../../enums/challenge-result.enum';
 import { getChallengeDurationParts } from '../../utils/get-challenge-duration-parts.util';
 import { getChallengeRecordingSummary } from '../../utils/get-challenge-recording-summary.util';
 import { getChallengeRivalRunSummary } from '../../utils/get-challenge-rival-run-summary.util';
@@ -37,7 +37,7 @@ import type { ReactNode } from 'react';
 interface Props {
     readonly children?: ReactNode;
     readonly gameState: CurrentRunType;
-    readonly result: ChallengeResult;
+    readonly result: ChallengeResultEnum;
     readonly lossReason?: ChallengeLossReason;
 }
 
@@ -59,16 +59,16 @@ export const ChallengeResultScreen = (props: Props) => {
     const playerSummary = getChallengeRecordingSummary(timelineEvents, elapsedTime);
     const rivalSummary = getChallengeRivalRunSummary(challengeState, challengeTime);
     const rivalGameState = decodeSharedGameState(challengeState).gameState;
-    const lostByMistakes = result === ChallengeResult.Lost && lossReason === ChallengeLossReason.Mistakes;
-    const lostByTime = result === ChallengeResult.Lost && lossReason === ChallengeLossReason.Time;
+    const lostByMistakes = result === ChallengeResultEnum.LOST && lossReason === ChallengeLossReason.Mistakes;
+    const lostByTime = result === ChallengeResultEnum.LOST && lossReason === ChallengeLossReason.Time;
 
     let title = t`Dead even`;
     let flavorText = t`Evenly matched`;
-    if (result === ChallengeResult.Won) {
+    if (result === ChallengeResultEnum.WON) {
         title = t`Challenge won`;
         flavorText = t`You beat your rival`;
     }
-    if (result === ChallengeResult.Lost) {
+    if (result === ChallengeResultEnum.LOST) {
         title = t`Challenge lost`;
         flavorText = lostByMistakes ? t`Out of mistakes` : t`Your rival was faster`;
     }
@@ -78,7 +78,7 @@ export const ChallengeResultScreen = (props: Props) => {
     const mistakesText = t(getMistakesTypeText(maxMistakes));
     const badgeText = `${flavorText} · ${levelText} · ${mistakesText}`;
 
-    const ukraineSupportContext = result === ChallengeResult.Lost ? 'loser' : 'winner';
+    const ukraineSupportContext = result === ChallengeResultEnum.LOST ? 'loser' : 'winner';
     const pillStyle = [styles.pill, { backgroundColor: theme.colors.ink }];
     const pillTextStyle = [styles.pillText, { color: theme.colors.inkText }];
 

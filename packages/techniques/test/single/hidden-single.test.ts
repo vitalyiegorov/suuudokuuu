@@ -79,7 +79,7 @@ describe('HiddenSingleTechnique', () => {
             '34.286179'
         );
         const context = CandidateContext.fromSudoku(sudoku);
-        const [columnResult] = new HiddenSingleTechnique().find(context).filter(result => result.cell.x === 0 && result.cell.y === 0);
+        const columnResult = new HiddenSingleTechnique().find(context).find(result => result.cell.x === 0 && result.cell.y === 0);
 
         expect(columnResult?.blockingCells?.map(cell => [cell.y, cell.x])).toStrictEqual([[3, 1]]);
     });

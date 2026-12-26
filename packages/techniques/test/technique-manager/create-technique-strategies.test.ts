@@ -5,7 +5,7 @@ import { isNumber } from '@rnw-community/shared';
 import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
 import { createTechniqueStrategies } from '../../src/technique-manager/util/create-technique-strategies.util';
 
-const nonStrategyTechniques: SolutionTechniqueEnum[] = [SolutionTechniqueEnum.Guess];
+const nonStrategyTechniques = new Set<SolutionTechniqueEnum>([SolutionTechniqueEnum.Guess]);
 
 const getSortedTechniques = (techniques: SolutionTechniqueEnum[]): SolutionTechniqueEnum[] =>
     [...techniques].sort((firstTechnique, secondTechnique) => firstTechnique - secondTechnique);
@@ -13,7 +13,7 @@ const getSortedTechniques = (techniques: SolutionTechniqueEnum[]): SolutionTechn
 const getLogicalTechniques = (): SolutionTechniqueEnum[] =>
     Object.values(SolutionTechniqueEnum)
         .filter((technique): technique is SolutionTechniqueEnum => isNumber(technique))
-        .filter(technique => !nonStrategyTechniques.includes(technique));
+        .filter(technique => !nonStrategyTechniques.has(technique));
 
 describe('createTechniqueStrategies', () => {
     it('creates one ordered strategy for every logical technique', () => {

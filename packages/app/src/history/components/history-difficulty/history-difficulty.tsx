@@ -20,7 +20,7 @@ import { HistoryDifficultyStyles as styles } from './history-difficulty.styles';
 
 import type { DifficultyStatsType } from '@suuudokuuu/progress';
 
-const hardestSolveDifficulties: DifficultyEnum[] = [DifficultyEnum.Hell, DifficultyEnum.Infinity];
+const hardestSolveDifficulties = new Set<DifficultyEnum>([DifficultyEnum.Hell, DifficultyEnum.Infinity]);
 
 const HistoryDifficultyChevronSize = 16;
 
@@ -35,7 +35,7 @@ export const HistoryDifficulty = ({ stats }: Props) => {
     const { bestRating, difficulty, gamesCompleted, gamesWon, isBestRatingCeiling } = stats;
 
     const difficultyText = t(getDifficultyMessage(difficulty));
-    const canComposeHardestTitle = hardestSolveDifficulties.includes(difficulty) && bestRating > 0;
+    const canComposeHardestTitle = hardestSolveDifficulties.has(difficulty) && bestRating > 0;
     const titleText = canComposeHardestTitle ? getLevelRatingText(difficultyText, bestRating, isBestRatingCeiling) : difficultyText;
     const winRate = historyGetWinRate(gamesWon, gamesCompleted);
     const rowStyles = [styles.row, styles.pressableRow];

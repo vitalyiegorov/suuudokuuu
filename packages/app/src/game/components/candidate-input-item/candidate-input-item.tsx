@@ -4,7 +4,7 @@ import { getCellKey } from '@suuudokuuu/field-core';
 import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
 import { use } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import Reanimated, { interpolateColor, useAnimatedStyle, useDerivedValue, withTiming } from 'react-native-reanimated';
+import { createAnimatedComponent, interpolateColor, useAnimatedStyle, useDerivedValue, withTiming } from 'react-native-reanimated';
 
 import { cs, isDefined } from '@rnw-community/shared';
 
@@ -20,7 +20,7 @@ import { CandidateInputItemStyles as styles } from './candidate-input-item.style
 
 import type { OnEventFn } from '@rnw-community/shared';
 
-const ReanimatedPressable = Reanimated.createAnimatedComponent(Pressable);
+const ReanimatedPressable = createAnimatedComponent(Pressable);
 
 const selectionFillAnimationDurationMs = 90;
 const selectionReleaseAnimationDurationMs = 40;

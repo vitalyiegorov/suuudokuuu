@@ -121,7 +121,7 @@ export const SolverEntryPanel = ({ isSolving, onEntryChange, onSolve }: Props) =
 
         if (value.includes(SHARED_LINK_MARKER)) {
             import('../../utils/decode-shared-puzzle.util')
-                .then(module => void applySharedEntry(module.decodeSharedPuzzle(value)))
+                .then(module => applySharedEntry(module.decodeSharedPuzzle(value)))
                 .catch(handleUnreadableLink);
         }
     };

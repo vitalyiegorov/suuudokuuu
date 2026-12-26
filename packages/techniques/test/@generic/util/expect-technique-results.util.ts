@@ -97,7 +97,7 @@ const validateResult = (context: CandidateContext, result: TechniqueResultInterf
 };
 
 const validateResults = (context: CandidateContext, results: TechniqueResultInterface[]): void => {
-    results.forEach(result => void validateResult(context, result));
+    results.forEach(result => validateResult(context, result));
 
     const resultKeys = results.map(result => JSON.stringify(normalizeResult(result)));
 

@@ -281,4 +281,4 @@ const generateOgImages = async (): Promise<void> => {
     console.log(`Generated ${ownImagePages.length} OG images in ${OUTPUT_DIRECTORY}`);
 };
 
-generateOgImages().catch(handleGeneratorError);
+await generateOgImages().catch(handleGeneratorError);

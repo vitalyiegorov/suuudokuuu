@@ -20,7 +20,7 @@ export const LoserScreenActions = ({ retrySetup }: Props) => {
     const { t } = useLingui();
     const { create, isCreatingGame } = use(GameContext);
 
-    const handlePlayAgain = () => void create(retrySetup);
+    const handlePlayAgain = () => create(retrySetup);
     const homeAction = <GameResultHomeButton accessibilityLabel={t`Home`} testID={LoserScreenSelectors.BackHomeButton} />;
 
     return (

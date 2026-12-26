@@ -24,7 +24,7 @@ export class CompletedGameService extends Context.Service<CompletedGameService>(
 
                     yield* completedGameRepository.insertMany(
                         [...new Map(games.map(game => [getCompletedGameKey(game), game])).values()]
-                            .reverse()
+                            .toReversed()
                             .filter(game => !localGameKeys.has(getCompletedGameKey(game)))
                     );
                 },

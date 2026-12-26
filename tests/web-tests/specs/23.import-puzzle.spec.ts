@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { join } from 'node:path';
 
 import { expect, test } from '@playwright/test';
 import {
@@ -25,7 +25,7 @@ const uniquePuzzle = '0030206009003050010018064000081029007000000080067082000026
 const uniquePuzzleLink = `https://www.sudokuwiki.org/sudoku.htm?bd=${uniquePuzzle}`;
 const sheetBackdropPosition = { x: 10, y: 10 };
 const emptyStatus = 'Enter the printed clues';
-const fixtureDirectory = resolve(__dirname, '../../../packages/grid-vision/test/fixtures');
+const fixtureDirectory = join(__dirname, '../../../packages/grid-vision/test/fixtures');
 const photoPuzzle = '5...794.......8..7.7.3542.8..4..3579.3.4.1..2...7..3..9...4..6..5..8...3.68......';
 const photoSolution = '581279436342618957679354218214863579735491682896725341923147865457986123168532794';
 const uniqueStatus = 'Ready to play · Newbie';
@@ -240,7 +240,7 @@ for (const viewport of [
 const pickPhoto = async (page: Page, name: string): Promise<void> => {
     const fileChooser = page.waitForEvent('filechooser');
     await page.getByTestId(ImportScreenSelectors.PhotosButton).click();
-    await (await fileChooser).setFiles(resolve(fixtureDirectory, name));
+    await (await fileChooser).setFiles(join(fixtureDirectory, name));
 };
 
 const expectPhotoDigits = async (page: Page): Promise<void> => {
@@ -262,7 +262,7 @@ test('recognizes a photo and starts the puzzle', async ({ page }) => {
 
 test('recognizes an image pasted onto the sheet', async ({ page }) => {
     await openImportFromPlay(page);
-    const image = readFileSync(resolve(fixtureDirectory, 'app-classic-light-390.jpg')).toString('base64');
+    const image = readFileSync(join(fixtureDirectory, 'app-classic-light-390.jpg')).toString('base64');
     await page.evaluate(base64 => {
         const bytes = Uint8Array.from(atob(base64), character => character.charCodeAt(0));
         const transfer = new DataTransfer();
@@ -352,7 +352,7 @@ test('rejecting pasted text interrupts recognition and restores the sources', as
 
 test('plays and restores handwritten progress recognized from a photo', async ({ page }) => {
     const [file, puzzle, handwriting] =
-        readFileSync(resolve(fixtureDirectory, 'manifest.txt'), 'utf8')
+        readFileSync(join(fixtureDirectory, 'manifest.txt'), 'utf8')
             .split('\n')
             .find(line => line.startsWith('handwritten-photo-01.jpg '))
             ?.split(' ') ?? [];
@@ -543,7 +543,7 @@ for (const { width, height, textScale } of [
         page
     }) => {
         const [file, puzzle, handwriting] =
-            readFileSync(resolve(fixtureDirectory, 'manifest.txt'), 'utf8')
+            readFileSync(join(fixtureDirectory, 'manifest.txt'), 'utf8')
                 .split('\n')
                 .find(line => line.startsWith('handwritten-photo-01.jpg '))
                 ?.split(' ') ?? [];

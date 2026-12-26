@@ -20,7 +20,7 @@ export const SystemMotionProvider = ({ children }: Props) => {
     useEffect(() => {
         const fiber = appRuntime.runFork(
             Effect.tryPromise(() => AccessibilityInfo.isReduceMotionEnabled()).pipe(
-                Effect.tap(isEnabled => Effect.sync(() => void setIsSystemMotionReduced(isEnabled))),
+                Effect.tap(isEnabled => Effect.sync(() => setIsSystemMotionReduced(isEnabled))),
                 Effect.tapCause(logErrorCause)
             )
         );

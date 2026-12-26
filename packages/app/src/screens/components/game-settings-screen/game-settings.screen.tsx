@@ -28,7 +28,7 @@ export const GameSettingsScreen = () => {
                 )
             );
 
-            return () => void pauseFiber.interruptUnsafe();
+            return () => pauseFiber.interruptUnsafe();
         }, [shouldPause])
     );
 

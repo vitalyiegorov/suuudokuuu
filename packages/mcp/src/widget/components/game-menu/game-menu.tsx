@@ -41,12 +41,12 @@ export const GameMenu = ({ app, isPending, onDailyPuzzle, onNewPuzzle, puzzle }:
         };
         document.addEventListener('pointerdown', handlePointerDown);
 
-        return () => void document.removeEventListener('pointerdown', handlePointerDown);
+        return () => document.removeEventListener('pointerdown', handlePointerDown);
     }, [isOpen]);
 
-    const handleToggle = () => void setIsOpen(open => !open);
+    const handleToggle = () => setIsOpen(open => !open);
 
-    const handleClose = () => void setIsOpen(false);
+    const handleClose = () => setIsOpen(false);
 
     const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
         if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) {

@@ -6,7 +6,7 @@ import type { RgbaImageInterface } from '@suuudokuuu/grid-vision';
 import type { ActionCrop } from 'expo-image-manipulator';
 
 export const importScreenOpenImage = Effect.fn('importScreenOpenImage')(function* (uri: string) {
-    yield* Effect.addFinalizer(() => Effect.sync(() => void window.URL.revokeObjectURL(uri)));
+    yield* Effect.addFinalizer(() => Effect.sync(() => window.URL.revokeObjectURL(uri)));
 
     const image = new Image();
     image.src = uri;

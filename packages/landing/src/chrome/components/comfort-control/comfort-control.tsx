@@ -26,7 +26,7 @@ const subscribeToActiveStep = (onActiveStepChange: () => void) => {
 };
 
 const notifyActiveStepListeners = () => {
-    activeStepListeners.forEach(listener => void listener());
+    activeStepListeners.forEach(listener => listener());
 };
 
 const getServerActiveStepId = (): ComfortScaleStepEnum => DEFAULT_COMFORT_SCALE_STEP.id;

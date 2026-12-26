@@ -163,9 +163,7 @@ describe('BackupService', () => {
 
             assert.deepStrictEqual(
                 merged.completedGames.map(game => game.encodedState),
-                [makeGame(DifficultyEnum.Medium, mediumCompletedAt), ...[...deviceA.completedGames].reverse()].map(
-                    game => game.encodedState
-                )
+                [makeGame(DifficultyEnum.Medium, mediumCompletedAt), ...deviceA.completedGames.toReversed()].map(game => game.encodedState)
             );
             assert.deepStrictEqual(
                 merged.difficultyStats.find(stats => stats.difficulty === DifficultyEnum.Hard),
@@ -210,7 +208,7 @@ describe('BackupService', () => {
 
             assert.deepStrictEqual(
                 restored.completedGames.map(game => game.encodedState),
-                [...deviceA.completedGames].reverse().map(game => game.encodedState)
+                deviceA.completedGames.toReversed().map(game => game.encodedState)
             );
         })
     );

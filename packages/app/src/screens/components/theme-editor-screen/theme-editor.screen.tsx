@@ -168,9 +168,9 @@ export const ThemeEditorScreen = () => {
             )
         );
     };
-    const handleSelectLightVariant = () => void setVariant(ColorSchemaEnum.Light);
-    const handleSelectDarkVariant = () => void setVariant(ColorSchemaEnum.Dark);
-    const handleColorSheetCancel = () => void setEditedToken(null);
+    const handleSelectLightVariant = () => setVariant(ColorSchemaEnum.Light);
+    const handleSelectDarkVariant = () => setVariant(ColorSchemaEnum.Dark);
+    const handleColorSheetCancel = () => setEditedToken(null);
 
     const nameInputStyles = [
         styles.nameInput,
@@ -249,7 +249,7 @@ export const ThemeEditorScreen = () => {
             {ThemeEditorSections.map(section => (
                 <AppSettingsSection key={section.key} title={getSectionTitle(section.key)}>
                     {section.tokens.map(token => {
-                        const handleTokenPress = () => void setEditedToken(token);
+                        const handleTokenPress = () => setEditedToken(token);
                         const tokenValue = token.getValue(draftColors);
 
                         return (

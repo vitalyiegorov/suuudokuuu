@@ -22,7 +22,7 @@ const RATING_EIGHT_POINT_FIVE = 8.5;
 
 const buildSpreadGivensPuzzle = (): string => {
     const cells = Array.from({ length: HELL_CORPUS_MINIMUM_GIVEN_COUNT }, (_, given) => given * GIVEN_CELL_STRIDE);
-    const grid = new Array<string>(GRID_CELL_COUNT).fill('0');
+    const grid = Array.from({ length: GRID_CELL_COUNT }, () => '0');
 
     cells.forEach((cell, given) => {
         grid[cell] = String((given % 9) + 1);

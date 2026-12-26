@@ -9,7 +9,7 @@ import Animated, { interpolate, useAnimatedStyle, useDerivedValue, useSharedValu
 import { CelebrationPulse } from '../../../@generic/components/celebration-pulse/celebration-pulse';
 import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook';
 import { ThemeContext } from '../../../theme/context/theme.context';
-import { ChallengeResult } from '../../interfaces/challenge-result.interface';
+import { ChallengeResultEnum } from '../../enums/challenge-result.enum';
 
 import { ChallengeResultMedallionStyles as styles } from './challenge-result-medallion.styles';
 
@@ -19,7 +19,7 @@ const AppearScaleOutput = [0.5, 1];
 const IconSize = 34;
 
 interface Props {
-    readonly result: ChallengeResult;
+    readonly result: ChallengeResultEnum;
 }
 
 export const ChallengeResultMedallion = ({ result }: Props) => {
@@ -38,10 +38,10 @@ export const ChallengeResultMedallion = ({ result }: Props) => {
 
     let Icon = LucideFlag;
     let iconColor = theme.colors.inkText;
-    if (result === ChallengeResult.Won) {
+    if (result === ChallengeResultEnum.WON) {
         Icon = LucideTrophy;
     }
-    if (result === ChallengeResult.Lost) {
+    if (result === ChallengeResultEnum.LOST) {
         Icon = LucideHeartCrack;
         iconColor = theme.colors.danger;
     }
@@ -53,7 +53,7 @@ export const ChallengeResultMedallion = ({ result }: Props) => {
         </View>
     );
 
-    if (result === ChallengeResult.Won) {
+    if (result === ChallengeResultEnum.WON) {
         return (
             <View style={styles.wrap}>
                 <CelebrationPulse color={theme.colors.ink} size={MedallionSize}>

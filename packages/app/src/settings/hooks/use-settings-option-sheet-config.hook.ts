@@ -55,7 +55,9 @@ export const useSettingsOptionSheetConfig = (setting: string | null): SettingsOp
                 appRuntime.runFork(i18nActivateLanguage(patch.language).pipe(Effect.tapCause(logErrorCause)));
             }
 
-            return void (navigation.isFocused() && router.back());
+            if (navigation.isFocused()) {
+                router.back();
+            }
         }, handleError);
     };
 
@@ -66,7 +68,7 @@ export const useSettingsOptionSheetConfig = (setting: string | null): SettingsOp
                 description: getCellMarginDescription(cellMargin),
                 isSelected: cellMargin === currentCellMargin,
                 label: getCellMarginLabel(cellMargin),
-                onPress: () => void selectSetting({ cellMargin }),
+                onPress: () => selectSetting({ cellMargin }),
                 testID: `${SettingsOptionSheetSelectors.Option}.${cellMargin}`
             })),
             title: t`Cell spacing`
@@ -80,7 +82,7 @@ export const useSettingsOptionSheetConfig = (setting: string | null): SettingsOp
                 description: getFontSizeDescription(fontSize),
                 isSelected: fontSize === currentFontSize,
                 label: getFontSizeLabel(fontSize),
-                onPress: () => void selectSetting({ fontSize })
+                onPress: () => selectSetting({ fontSize })
             })),
             title: t`Number size`
         };
@@ -93,7 +95,7 @@ export const useSettingsOptionSheetConfig = (setting: string | null): SettingsOp
                 description: getMotionPreferenceDescription(motionPreference),
                 isSelected: motionPreference === currentMotionPreference,
                 label: getMotionPreferenceLabel(motionPreference),
-                onPress: () => void selectSetting({ motionPreference })
+                onPress: () => selectSetting({ motionPreference })
             })),
             title: t`Animations`
         };
@@ -106,7 +108,7 @@ export const useSettingsOptionSheetConfig = (setting: string | null): SettingsOp
                 description: getLanguageDescription(language),
                 isSelected: language === currentLanguage,
                 label: getLanguageLabel(language),
-                onPress: () => void selectSetting({ language }),
+                onPress: () => selectSetting({ language }),
                 testID: `${SettingsOptionSheetSelectors.Option}.${language}`
             })),
             title: t`Language`

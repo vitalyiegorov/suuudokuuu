@@ -192,7 +192,7 @@ async function main(): Promise<void> {
     console.info(`Vercel build output is ready: ${buildOutputDirectory}`);
 }
 
-main().catch((error: unknown) => {
+await main().catch((error: unknown) => {
     console.error(getErrorMessage(error));
     process.exitCode = 1;
 });

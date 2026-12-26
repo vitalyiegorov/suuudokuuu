@@ -3,7 +3,8 @@ import { useLingui } from '@lingui/react/macro';
 import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
 import { use, useImperativeHandle } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import Reanimated, {
+import {
+    createAnimatedComponent,
     interpolate,
     interpolateColor,
     useAnimatedStyle,
@@ -37,7 +38,7 @@ import {
 import type { OnEventFn } from '@rnw-community/shared';
 import type { Ref } from 'react';
 
-const ReanimatedPressable = Reanimated.createAnimatedComponent(Pressable);
+const ReanimatedPressable = createAnimatedComponent(Pressable);
 
 const AvailableValueProgressOpacity = 0.65;
 const PressAnimationDurationMs = 200;

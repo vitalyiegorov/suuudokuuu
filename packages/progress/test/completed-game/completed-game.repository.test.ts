@@ -47,7 +47,7 @@ describe('CompletedGameRepository', () => {
                 allGames.filter(game => game.difficulty === DifficultyEnum.Medium),
                 completedAtValues
                     .slice(-maxGamesPerDifficulty)
-                    .reverse()
+                    .toReversed()
                     .map(completedAt => makeGame(DifficultyEnum.Medium, completedAt))
             );
             assert.strictEqual(allGames.length, maxGamesPerDifficulty + 1);

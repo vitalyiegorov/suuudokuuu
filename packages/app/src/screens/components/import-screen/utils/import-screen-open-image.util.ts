@@ -10,15 +10,15 @@ const MaxSourceSide = 4096;
 const JpegQuality = 0.9;
 
 export const importScreenOpenImage = Effect.fn('importScreenOpenImage')(function* (uri: string) {
-    yield* Effect.addFinalizer(() => Effect.ignore(Effect.try(() => void new File(uri).delete())));
+    yield* Effect.addFinalizer(() => Effect.ignore(Effect.try(() => new File(uri).delete())));
 
     const sourceContext = yield* Effect.acquireRelease(
         Effect.sync(() => ImageManipulator.manipulate(uri, { maxWidth: MaxSourceSide, maxHeight: MaxSourceSide })),
-        resource => Effect.sync(() => void resource.release())
+        resource => Effect.sync(() => resource.release())
     );
     const source = yield* Effect.acquireRelease(
         Effect.tryPromise(() => sourceContext.renderAsync()),
-        resource => Effect.sync(() => void resource.release())
+        resource => Effect.sync(() => resource.release())
     );
     const read = Effect.fn('importScreenOpenImage.read')(function* (crop: ActionCrop['crop'], scale: number) {
         const context = yield* Effect.acquireRelease(
@@ -27,15 +27,15 @@ export const importScreenOpenImage = Effect.fn('importScreenOpenImage')(function
                     .crop(crop)
                     .resize({ width: Math.max(1, Math.round(crop.width * scale)) })
             ),
-            resource => Effect.sync(() => void resource.release())
+            resource => Effect.sync(() => resource.release())
         );
         const image = yield* Effect.acquireRelease(
             Effect.tryPromise(() => context.renderAsync()),
-            resource => Effect.sync(() => void resource.release())
+            resource => Effect.sync(() => resource.release())
         );
         const saved = yield* Effect.acquireRelease(
             Effect.tryPromise(() => image.saveAsync({ base64: true, compress: JpegQuality, format: SaveFormat.JPEG })),
-            resource => Effect.sync(() => void new File(resource.uri).delete())
+            resource => Effect.sync(() => new File(resource.uri).delete())
         );
         const pixels = decode(
             Uint8Array.from(atob(saved.base64 ?? ''), character => character.charCodeAt(0)),

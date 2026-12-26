@@ -22,7 +22,7 @@ export const TechniquePlayableBoard = ({ board, children, technique, techniqueNa
     const [isLive, setIsLive] = useState(false);
     const [hasLoadedLive, setHasLoadedLive] = useState(false);
 
-    const handleShowStatic = () => void setIsLive(false);
+    const handleShowStatic = () => setIsLive(false);
 
     const handleShowLive = () => {
         if (!hasLoadedLive) {

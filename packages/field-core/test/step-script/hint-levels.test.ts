@@ -156,7 +156,7 @@ describe('getHintRegion', () => {
     it.effect('numbers the box of a real hidden single rows first', () =>
         Effect.sync(() => {
             const engine = new FieldEngine({ sudokuString: hiddenSingleBoard, difficulty: DifficultyEnum.Hard });
-            const [hiddenSingleStrategy] = createTechniqueStrategies().filter(
+            const hiddenSingleStrategy = createTechniqueStrategies().find(
                 strategy => strategy.technique === SolutionTechniqueEnum.HiddenSingle
             );
             assert(isDefined(hiddenSingleStrategy));
@@ -240,7 +240,7 @@ describe('getHintRegion', () => {
 describe('technique level region highlight', () => {
     const findHiddenSingleScript = (sudokuString: string, isUnit: (cells: readonly CellInterface[]) => boolean): StepScriptInterface => {
         const engine = new FieldEngine({ sudokuString, difficulty: DifficultyEnum.Hard });
-        const [hiddenSingleStrategy] = createTechniqueStrategies().filter(
+        const hiddenSingleStrategy = createTechniqueStrategies().find(
             strategy => strategy.technique === SolutionTechniqueEnum.HiddenSingle
         );
         assert(isDefined(hiddenSingleStrategy));

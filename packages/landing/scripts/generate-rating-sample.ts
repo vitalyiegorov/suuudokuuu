@@ -4,6 +4,9 @@ import { fileURLToPath } from 'node:url';
 import { DifficultyEnum, Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 import { getHellCorpusRecord, hellCorpusSize } from '@suuudokuuu/hell-corpus';
 import { forgePuzzle } from '@suuudokuuu/puzzle-forge';
+import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+
+import { isNumber } from '@rnw-community/shared';
 
 import { DIFFICULTY_NAMES, RATED_DIFFICULTY_LADDER } from '../src/difficulty/constants/difficulty-name.constant';
 import { buildTierTechniqueReports } from '../src/rating/utils/build-tier-technique-reports.util';
@@ -74,14 +77,22 @@ const renderSampleFile = (tiers: string[]): string =>
         ''
     ].join('\n');
 
+const renderTechniqueName = (key: string, value: unknown): unknown =>
+    /technique(?:Reached)?$/iu.test(key) && isNumber(value) ? `SolutionTechniqueEnum.${SolutionTechniqueEnum[value]}` : value;
+
 const renderReportsFile = (samples: (readonly [RatedDifficultyType, RatedSamplePuzzleInterface[]])[]): string =>
     [
         "import { DifficultyEnum } from '@suuudokuuu/generator';",
+        "import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';",
         '',
         "import type { TierTechniqueReportInterface } from '../interfaces/tier-technique-report.interface';",
         '',
-        `export const TIER_TECHNIQUE_REPORTS: TierTechniqueReportInterface[] = ${JSON.stringify(buildTierTechniqueReports(samples))
+        `export const TIER_TECHNIQUE_REPORTS: TierTechniqueReportInterface[] = ${JSON.stringify(
+            buildTierTechniqueReports(samples),
+            renderTechniqueName
+        )
             .replaceAll(/"(\w+)":/gu, '$1:')
+            .replaceAll(/"(SolutionTechniqueEnum\.\w+)"/gu, '$1')
             .replaceAll(/"(Newbie|Easy|Medium|Hard|Nightmare|Hell)"/gu, 'DifficultyEnum.$1')};`,
         ''
     ].join('\n');

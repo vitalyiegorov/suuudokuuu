@@ -95,7 +95,7 @@ const measureRemainingBitsAtAggregateTrailerStart = (givenCount: number, writeTr
     return out.bytes().length * BYTE_BITS - positionBeforeAggregateTrailer;
 };
 
-const writeCombinedTrailer = (out: BitOutputStream): void => void writeMetadataTrailer(out, 87, true, 5);
+const writeCombinedTrailer = (out: BitOutputStream): void => writeMetadataTrailer(out, 87, true, 5);
 
 const findGivenCountForRemainingBits = (targetRemainingBits: number): number => {
     for (let givenCount = 0; givenCount <= GRID_CELL_COUNT; givenCount += 1) {
@@ -215,7 +215,7 @@ describe('GameStateBinaryCodecV3 metadata trailer vs aggregate trailer decode am
         expect.assertions(GRID_CELL_COUNT + 1);
 
         for (let givenCount = 0; givenCount <= GRID_CELL_COUNT; givenCount += 1) {
-            const remainingBits = measureRemainingBitsAtAggregateTrailerStart(givenCount, out => void writeLegacyDifficultyTrailer(out, 5));
+            const remainingBits = measureRemainingBitsAtAggregateTrailerStart(givenCount, out => writeLegacyDifficultyTrailer(out, 5));
 
             expect(remainingBits).toBeLessThanOrEqual(METADATA_TRAILER_V1_BITS + BYTE_BITS - 1);
         }
@@ -225,7 +225,7 @@ describe('GameStateBinaryCodecV3 metadata trailer vs aggregate trailer decode am
         expect.assertions(45);
 
         for (let eventCount = 0; eventCount < 9; eventCount += 1) {
-            const payload = buildChallengePayload(buildMarkerEvents(eventCount), out => void writeLegacyDifficultyTrailer(out, 5));
+            const payload = buildChallengePayload(buildMarkerEvents(eventCount), out => writeLegacyDifficultyTrailer(out, 5));
             const decoded = codec.decode(payload);
 
             expect(decoded.difficulty).toBe(5);

@@ -22,7 +22,7 @@ export class TypedEventEmitter<TEventMap> {
         const handlers: Set<(payload: TEventMap[TEventKey]) => void> | undefined = this.handlersByEvent[event];
 
         if (isDefined(handlers)) {
-            for (const handler of [...handlers]) {
+            for (const handler of Array.from(handlers)) {
                 handler(payload);
             }
         }

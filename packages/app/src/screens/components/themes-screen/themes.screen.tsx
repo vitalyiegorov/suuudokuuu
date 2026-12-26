@@ -49,9 +49,9 @@ export const ThemesScreen = () => {
         >
             <AppSettingsSection title={t`Presets`}>
                 {Themes.map(presetTheme => {
-                    const handlePresetPress = () => void changeTheme(presetTheme);
+                    const handlePresetPress = () => changeTheme(presetTheme);
                     const handlePresetEdit = () =>
-                        void router.push({ pathname: '/settings/themes/editor', params: { sourceThemeId: presetTheme } });
+                        router.push({ pathname: '/settings/themes/editor', params: { sourceThemeId: presetTheme } });
                     const isPresetSelected = presetTheme === activeThemeId;
 
                     return (
@@ -71,9 +71,9 @@ export const ThemesScreen = () => {
             {isNotEmptyArray(customThemes) && (
                 <AppSettingsSection title={t`My themes`}>
                     {customThemes.map(customTheme => {
-                        const handleCustomThemePress = () => void changeTheme(customTheme.id);
+                        const handleCustomThemePress = () => changeTheme(customTheme.id);
                         const handleCustomThemeEdit = () =>
-                            void router.push({ pathname: '/settings/themes/editor', params: { customThemeId: customTheme.id } });
+                            router.push({ pathname: '/settings/themes/editor', params: { customThemeId: customTheme.id } });
                         const isCustomThemeSelected = customTheme.id === activeThemeId;
 
                         return (

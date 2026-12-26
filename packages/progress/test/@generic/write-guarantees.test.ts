@@ -108,7 +108,7 @@ const insertGame = Effect.flatMap(CompletedGameService, service => service.inser
 const importBackup = Effect.flatMap(BackupService, service => service.importBackup(JSON.stringify(backup))).pipe(Effect.orDie);
 
 const claimAfterWin = Effect.flatMap(StoreReviewService, service => service.claimAfterWin('1.0.0')).pipe(
-    Effect.tap(isClaimed => Effect.sync(() => void assert.isTrue(isClaimed)))
+    Effect.tap(isClaimed => Effect.sync(() => assert.isTrue(isClaimed)))
 );
 
 const onRun = (write: (service: CurrentRunService['Service']) => ProgressEffectType) => Effect.flatMap(CurrentRunService, write);

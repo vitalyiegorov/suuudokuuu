@@ -76,7 +76,7 @@ export const SolverWorkbench = () => {
     const handleSolve = (entry: string) => {
         dispatch({ type: SolverWorkbenchActionTypeEnum.SOLVE_STARTED });
         import('../../utils/solve-puzzle.util')
-            .then(module => void handleOutcome(module.solvePuzzle(entry)), handleLoadFailure)
+            .then(module => handleOutcome(module.solvePuzzle(entry)), handleLoadFailure)
             .catch(handleSolveFailure);
     };
 

@@ -86,7 +86,7 @@ export const ImportBoardCell = ({ cell, cellSize, cellMargin, isSelected, tone, 
 
     const digitStyles = [textStyles, isEntry ? styles.entry : styles.clue];
 
-    const handlePress = () => void onSelect(cell);
+    const handlePress = () => onSelect(cell);
 
     return (
         <Pressable

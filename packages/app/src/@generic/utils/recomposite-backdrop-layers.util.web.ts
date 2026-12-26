@@ -45,5 +45,5 @@ export const recompositeBackdropLayers = (container: HTMLElement): void => {
 
     const restoreCallbacks = blurredElements.map(disableBackdropFilter);
 
-    window.requestAnimationFrame(() => void restoreCallbacks.forEach(restore => void restore()));
+    window.requestAnimationFrame(() => restoreCallbacks.forEach(restore => restore()));
 };

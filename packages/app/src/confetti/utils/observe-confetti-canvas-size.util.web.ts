@@ -8,7 +8,7 @@ const resizeCanvas = (canvas: HTMLCanvasElement, context: CanvasRenderingContext
 };
 
 export const observeConfettiCanvasSize = (canvas: HTMLCanvasElement, context: CanvasRenderingContext2D): ResizeObserver => {
-    const resizeObserver = new ResizeObserver(() => void resizeCanvas(canvas, context));
+    const resizeObserver = new ResizeObserver(() => resizeCanvas(canvas, context));
 
     resizeCanvas(canvas, context);
     resizeObserver.observe(canvas);

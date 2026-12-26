@@ -47,39 +47,37 @@ describe('expectTechniqueResults', () => {
             reasonCells: [[2, 3]]
         };
 
-        expect(() => void expectTechniqueResults(context, [secondResult, result], [expectation, secondExpectation])).not.toThrow();
-        expect(
-            () =>
-                void expectTechniqueResults(
-                    context,
-                    [
-                        { ...result, eliminations: secondResult.eliminations },
-                        { ...secondResult, eliminations: result.eliminations }
-                    ],
-                    [expectation, secondExpectation]
-                )
+        expect(() => expectTechniqueResults(context, [secondResult, result], [expectation, secondExpectation])).not.toThrow();
+        expect(() =>
+            expectTechniqueResults(
+                context,
+                [
+                    { ...result, eliminations: secondResult.eliminations },
+                    { ...secondResult, eliminations: result.eliminations }
+                ],
+                [expectation, secondExpectation]
+            )
         ).toThrow();
     });
 
     it('rejects extra or wrong reason cells', () => {
-        expect(() => void expectTechniqueResults(context, [{ ...result, reasonCells: [cell, reasonCell] }], [expectation])).toThrow();
+        expect(() => expectTechniqueResults(context, [{ ...result, reasonCells: [cell, reasonCell] }], [expectation])).toThrow();
     });
 
     it('rejects duplicate results even when expectations repeat them', () => {
-        expect(() => void expectTechniqueResults(context, [result, result], [expectation, expectation])).toThrow();
+        expect(() => expectTechniqueResults(context, [result, result], [expectation, expectation])).toThrow();
     });
 
     it('rejects duplicate eliminations even when expectations repeat them', () => {
         const duplicateResult = { ...result, eliminations: [...result.eliminations, ...result.eliminations] };
 
-        expect(() => void expectTechniqueResults(context, [duplicateResult], [expectation])).toThrow();
-        expect(
-            () =>
-                void expectTechniqueResults(
-                    context,
-                    [duplicateResult],
-                    [{ ...expectation, eliminations: [...expectation.eliminations, ...expectation.eliminations] }]
-                )
+        expect(() => expectTechniqueResults(context, [duplicateResult], [expectation])).toThrow();
+        expect(() =>
+            expectTechniqueResults(
+                context,
+                [duplicateResult],
+                [{ ...expectation, eliminations: [...expectation.eliminations, ...expectation.eliminations] }]
+            )
         ).toThrow();
     });
 
@@ -87,7 +85,7 @@ describe('expectTechniqueResults', () => {
         const otherResult = { ...result, reasonCells: [otherReasonCell] };
         const otherExpectation: TechniqueResultExpectationInterface = { ...expectation, reasonCells: [[1, 3]] };
 
-        expect(() => void expectTechniqueResults(context, [otherResult, result], [expectation, otherExpectation])).not.toThrow();
+        expect(() => expectTechniqueResults(context, [otherResult, result], [expectation, otherExpectation])).not.toThrow();
     });
 
     it('asserts exact placement semantics', () => {
@@ -106,6 +104,6 @@ describe('expectTechniqueResults', () => {
             reasonCells: [[2, 3]]
         };
 
-        expect(() => void expectTechniqueResults(context, [placement], [placementExpectation])).not.toThrow();
+        expect(() => expectTechniqueResults(context, [placement], [placementExpectation])).not.toThrow();
     });
 });

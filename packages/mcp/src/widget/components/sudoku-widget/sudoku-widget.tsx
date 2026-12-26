@@ -32,7 +32,7 @@ export const SudokuWidget = ({ app, hostContext, status, toolPuzzle }: Props) =>
     const displayMode = hostContext.displayMode ?? 'inline';
     const canChangeDisplayMode = hostContext.availableDisplayModes?.includes('fullscreen') === true;
 
-    useEffect(() => () => void cancelPuzzleLoadRef.current(), []);
+    useEffect(() => () => cancelPuzzleLoadRef.current(), []);
 
     const finishLoading = (puzzle: Option.Option<WidgetPuzzleInterface>, focusFirstEditable = false) => {
         setIsPending(false);
@@ -50,8 +50,8 @@ export const SudokuWidget = ({ app, hostContext, status, toolPuzzle }: Props) =>
             Effect.tryPromise(signal => app.callServerTool({ name, arguments: toolArguments }, { signal })).pipe(
                 Effect.map(result => decodePuzzleResult(result)),
                 Effect.match({
-                    onFailure: () => void finishLoading(Option.none()),
-                    onSuccess: puzzle => void finishLoading(puzzle, focusFirstEditable)
+                    onFailure: () => finishLoading(Option.none()),
+                    onSuccess: puzzle => finishLoading(puzzle, focusFirstEditable)
                 })
             )
         );
@@ -65,7 +65,7 @@ export const SudokuWidget = ({ app, hostContext, status, toolPuzzle }: Props) =>
         }
     };
 
-    const handleRetry = () => void handleLoadPuzzle(game?.puzzle.difficulty ?? DifficultyEnum.Medium);
+    const handleRetry = () => handleLoadPuzzle(game?.puzzle.difficulty ?? DifficultyEnum.Medium);
 
     const loadError = hasLoadFailed && (
         <p className="widget-error" role="alert">

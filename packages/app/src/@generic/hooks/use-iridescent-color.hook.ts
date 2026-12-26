@@ -30,7 +30,7 @@ export const useIridescentColor = (theme: Pick<ThemeInterface, 'colors'>, isActi
             sweep.set(0);
         }
 
-        return () => void cancelAnimation(sweep);
+        return () => cancelAnimation(sweep);
     }, [isAnimating, sweep]);
 
     return useDerivedValue(() => interpolateColor(sweep.value, IridescentSweepInputRange, colorStops));

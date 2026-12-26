@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'bun:test';
 
 import { SudokuStringEncoder } from '../../src/game-state/class/sudoku-string-encoder.class';
-import { solvedBoard as original } from '../@generic/constant/solved-board.constant';
+import { solvedBoard } from '../@generic/constant/solved-board.constant';
 
 describe('SudokuStringEncoder', () => {
     let encoder: SudokuStringEncoder;
@@ -54,7 +54,7 @@ describe('SudokuStringEncoder', () => {
 
         it('should round-trip a fully filled grid', () => {
             expect.assertions(1);
-            expect(encoder.decode(encoder.encode(original))).toBe(original);
+            expect(encoder.decode(encoder.encode(solvedBoard))).toBe(solvedBoard);
         });
 
         it('should round-trip a grid with a single clue at the last cell', () => {

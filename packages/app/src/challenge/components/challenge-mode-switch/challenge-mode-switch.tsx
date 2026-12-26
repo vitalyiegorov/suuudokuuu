@@ -5,7 +5,14 @@ import { ImpactFeedbackStyle } from 'expo-haptics';
 import Zap from 'lucide-react-native/icons/zap';
 import { useEffect } from 'react';
 import { Pressable } from 'react-native';
-import Animated, { interpolate, interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, {
+    createAnimatedComponent,
+    interpolate,
+    interpolateColor,
+    useAnimatedStyle,
+    useSharedValue,
+    withTiming
+} from 'react-native-reanimated';
 import { useUnistyles } from 'react-native-unistyles';
 
 import { emptyFn } from '@rnw-community/shared';
@@ -18,7 +25,7 @@ import { updateSettings } from '../../../settings/utils/update-settings.util';
 import { ChallengeModeSwitchSelectors } from './challenge-mode-switch.selectors';
 import { ChallengeModeSwitchStyles as styles } from './challenge-mode-switch.styles';
 
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+const AnimatedPressable = createAnimatedComponent(Pressable);
 
 const GlyphSize = 11;
 const PressedScale = 0.94;

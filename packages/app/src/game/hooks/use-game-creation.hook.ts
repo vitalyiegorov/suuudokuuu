@@ -77,13 +77,13 @@ export const useGameCreation = () => {
     ) =>
         Effect.try(createEngine).pipe(
             Effect.flatMap(nextEngine => Effect.flatMap(CurrentRunService, service => command(service, nextEngine))),
-            Effect.tap(nextEngine => Effect.sync(() => void setEngine(nextEngine))),
+            Effect.tap(nextEngine => Effect.sync(() => setEngine(nextEngine))),
             Effect.tap(() => AtomRegistry.getResult(appAtomRegistry, currentRunAtom, { suspendOnWaiting: true })),
-            Effect.flatMap(() => Effect.sync(() => void router.dismissTo('/game')))
+            Effect.flatMap(() => Effect.sync(() => router.dismissTo('/game')))
         );
 
     const createFromState = (newState: CurrentRunType) =>
-        void runGameCreation(
+        runGameCreation(
             enterRun(
                 () => gameCreateEngine(newState),
                 (currentRunService, nextEngine) => currentRunService.load(newState).pipe(Effect.as(nextEngine))
@@ -128,17 +128,17 @@ export const useGameCreation = () => {
         maxMistakes,
         entryString
     ) =>
-        void runGameCreation(
+        runGameCreation(
             startRun({ difficulty, maxMistakes, isChallengeRun: false, dailyDayNumber: 0 }, { ...puzzle, sudokuString }, entryString)
         );
 
     const create = ({ difficulty, isChallengeRun, maxMistakes }: GameSetupInterface) =>
-        void runGameCreation(startForgedGame({ difficulty, isChallengeRun, maxMistakes, dailyDayNumber: 0 }));
+        runGameCreation(startForgedGame({ difficulty, isChallengeRun, maxMistakes, dailyDayNumber: 0 }));
 
-    const createFromSettings = () => void runGameCreation(Effect.flatMap(savedGameSetup, setup => startForgedGame(setup)));
+    const createFromSettings = () => runGameCreation(Effect.flatMap(savedGameSetup, setup => startForgedGame(setup)));
 
     const createDaily = (maxMistakes: number) =>
-        void runGameCreation(
+        runGameCreation(
             Clock.currentTimeMillis.pipe(
                 Effect.map(getDailyDateString),
                 Effect.flatMap(dateString =>

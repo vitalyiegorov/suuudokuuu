@@ -3,7 +3,7 @@ import { isDefined } from '@rnw-community/shared';
 import type { KeyboardActionInterface } from '../interface/keyboard-action.interface';
 import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
 
-const ArrowKeysConstant = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+const ArrowKeysConstant = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
 
 const getNextCellForArrowKey = (key: string, sudoku: Sudoku, selectedCell: CellInterface | undefined): CellInterface | undefined => {
     const currentCell = selectedCell ?? sudoku.Field[0][0];
@@ -21,7 +21,7 @@ const getNextCellForArrowKey = (key: string, sudoku: Sudoku, selectedCell: CellI
 };
 
 export const keyboardKeyToAction = (key: string, sudoku: Sudoku, selectedCell: CellInterface | undefined): KeyboardActionInterface => {
-    if (ArrowKeysConstant.includes(key)) {
+    if (ArrowKeysConstant.has(key)) {
         return { type: 'select-cell', cell: getNextCellForArrowKey(key, sudoku, selectedCell) };
     }
 

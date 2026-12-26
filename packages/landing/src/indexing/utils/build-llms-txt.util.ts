@@ -22,9 +22,9 @@ const LLMS_SECTION_ORDER: readonly string[] = [
     LlmsSectionEnum.MORE
 ];
 
-const LLMS_START_HERE_PATHS = ['/', '/how-to-play', '/solver', '/glossary'];
+const LLMS_START_HERE_PATHS = new Set(['/', '/how-to-play', '/solver', '/glossary']);
 
-const LLMS_GUIDE_PATHS = ['/hardest-sudoku-puzzles', '/17-clue-sudoku'];
+const LLMS_GUIDE_PATHS = new Set(['/hardest-sudoku-puzzles', '/17-clue-sudoku']);
 
 const resolveLlmsSection = (path: string): string => {
     if (path.startsWith('/techniques')) {
@@ -35,7 +35,7 @@ const resolveLlmsSection = (path: string): string => {
         return LlmsSectionEnum.PRINTABLE;
     }
 
-    if (path.startsWith('/guides/') || LLMS_GUIDE_PATHS.includes(path)) {
+    if (path.startsWith('/guides/') || LLMS_GUIDE_PATHS.has(path)) {
         return LlmsSectionEnum.GUIDES;
     }
 
@@ -43,7 +43,7 @@ const resolveLlmsSection = (path: string): string => {
         return LlmsSectionEnum.DIFFICULTY;
     }
 
-    if (LLMS_START_HERE_PATHS.includes(path)) {
+    if (LLMS_START_HERE_PATHS.has(path)) {
         return LlmsSectionEnum.START_HERE;
     }
 

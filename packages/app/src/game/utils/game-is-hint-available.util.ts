@@ -2,7 +2,7 @@ import { DifficultyEnum } from '@suuudokuuu/generator';
 
 import type { GameHintAvailabilityInterface } from '../interface/game-hint-availability.interface';
 
-const gatedDifficulties: DifficultyEnum[] = [DifficultyEnum.Nightmare, DifficultyEnum.Hell, DifficultyEnum.Infinity];
+const gatedDifficulties = new Set<DifficultyEnum>([DifficultyEnum.Nightmare, DifficultyEnum.Hell, DifficultyEnum.Infinity]);
 
 export const gameIsHintAvailable = ({
     difficulty,
@@ -13,5 +13,5 @@ export const gameIsHintAvailable = ({
         return false;
     }
 
-    return allowHintsOnHardDifficulties || !gatedDifficulties.includes(difficulty);
+    return allowHintsOnHardDifficulties || !gatedDifficulties.has(difficulty);
 };

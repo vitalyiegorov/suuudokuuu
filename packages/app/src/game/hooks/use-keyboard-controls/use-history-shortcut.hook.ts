@@ -35,6 +35,6 @@ export const useHistoryShortcut = (engine: FieldEngine) => {
 
         window.addEventListener('keydown', handleKeyDown);
 
-        return () => void window.removeEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
     }, [canUseHistoryControls, handleRedo, handleUndo]);
 };

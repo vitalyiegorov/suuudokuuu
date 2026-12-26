@@ -5,8 +5,8 @@ import { use } from 'react';
 import { Text, View } from 'react-native';
 
 import { ThemeContext } from '../../../theme/context/theme.context';
+import { ChallengeResultEnum } from '../../enums/challenge-result.enum';
 import { useChallengeResultMarginText } from '../../hooks/use-challenge-result-margin-text.hook';
-import { ChallengeResult } from '../../interfaces/challenge-result.interface';
 import { ChallengeResultScreenSelectors } from '../challenge-result-screen/challenge-result-screen.selectors';
 
 import { ChallengeResultMarginCardStyles as styles } from './challenge-result-margin-card.styles';
@@ -15,7 +15,7 @@ import type { ChallengeDurationPartsInterface } from '../../interfaces/challenge
 
 interface Props {
     readonly durationParts: ChallengeDurationPartsInterface;
-    readonly result: ChallengeResult;
+    readonly result: ChallengeResultEnum;
     readonly lostByMistakes: boolean;
     readonly mistakes: number;
     readonly playerTimeText: string;
@@ -36,9 +36,9 @@ export const ChallengeResultMarginCard = (props: Props) => {
     if (lostByMistakes) {
         labelText = t`Out of mistakes`;
         valueText = mistakesText;
-    } else if (result === ChallengeResult.Won) {
+    } else if (result === ChallengeResultEnum.WON) {
         labelText = t`Winning margin`;
-    } else if (result === ChallengeResult.Lost) {
+    } else if (result === ChallengeResultEnum.LOST) {
         labelText = t`Time behind`;
     }
 

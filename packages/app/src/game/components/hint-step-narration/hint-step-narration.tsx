@@ -35,7 +35,9 @@ export const HintStepNarration = ({ step, revealedImplicationCount, value }: Pro
     const containerStyles = isDefined(value) ? [styles.container, styles.placementContainer] : styles.container;
     const isWitness = step.kind === StepScriptStepKindEnum.SHOW_CHAIN || step.kind === StepScriptStepKindEnum.SHOW_BRANCH;
 
-    useEffect(() => void AccessibilityInfo.announceForAccessibility(narrationText), [narrationText]);
+    useEffect(() => {
+        AccessibilityInfo.announceForAccessibility(narrationText);
+    }, [narrationText]);
 
     const handleNarrationContentSizeChange = () => {
         narrationScrollRef.current?.flashScrollIndicators();

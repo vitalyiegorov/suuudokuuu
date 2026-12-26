@@ -115,7 +115,7 @@ export const HintPanel = ({ stepScript, pages, pageIndex, onBack, onPrimary, onC
         observer.observe(panel);
         observer.observe(column);
 
-        return () => void observer.disconnect();
+        return () => observer.disconnect();
     }, [stepScript, pageIndex, targetRow]);
 
     return (

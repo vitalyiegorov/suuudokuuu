@@ -25,7 +25,7 @@ export const GameActions = ({ engine, canErase, onErase, onHint, onRedo, onUndo 
     const isRedoDisabled = isHint || !canRedo;
     const isEraseDisabled = isHint || !canErase;
 
-    const handleNotes = () => void engine.toggleInputMode();
+    const handleNotes = () => engine.toggleInputMode();
 
     return (
         <div aria-label="Game tools" className="game-actions" role="toolbar">

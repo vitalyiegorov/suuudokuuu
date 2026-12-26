@@ -87,7 +87,7 @@ export class BoardGeometry {
         return Array.from(
             { length: this.fieldSize / groupSpan },
             (_, spanIndex) => spanMask * getPositionBit(spanIndex * groupSpan)
-        ).reverse();
+        ).toReversed();
     }
 
     private createPeerFlags(): Uint8Array {

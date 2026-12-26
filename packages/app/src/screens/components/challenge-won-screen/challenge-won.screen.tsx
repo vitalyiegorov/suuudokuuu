@@ -9,7 +9,7 @@ import { Page } from '../../../@generic/components/page/page';
 import { useResetGame } from '../../../@generic/hooks/use-reset-game.hook';
 import { ChallengeResultScreen } from '../../../challenge/components/challenge-result-screen/challenge-result-screen';
 import { ChallengeShareButton } from '../../../challenge/components/challenge-share-button/challenge-share-button';
-import { ChallengeResult } from '../../../challenge/interfaces/challenge-result.interface';
+import { ChallengeResultEnum } from '../../../challenge/enums/challenge-result.enum';
 
 export const ChallengeWonScreen = () => {
     const { t } = useLingui();
@@ -25,7 +25,7 @@ export const ChallengeWonScreen = () => {
             <PageHead isNoIndex />
             <PageHeader title={t`Challenge Won!`} />
 
-            <ChallengeResultScreen gameState={gameState} result={ChallengeResult.Won}>
+            <ChallengeResultScreen gameState={gameState} result={ChallengeResultEnum.WON}>
                 <ChallengeShareButton gameState={gameState} text={t`Challenge back`} />
             </ChallengeResultScreen>
         </Page>

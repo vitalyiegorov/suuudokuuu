@@ -12,7 +12,7 @@ import { SITE_ORIGIN } from '../src/seo/constants/site.constant';
 
 const HTTP_OK = 200;
 const HTTP_ACCEPTED = 202;
-const ACCEPTED_STATUS_CODES = [HTTP_OK, HTTP_ACCEPTED];
+const ACCEPTED_STATUS_CODES = new Set([HTTP_OK, HTTP_ACCEPTED]);
 const MILLISECONDS_PER_DAY = 86_400_000;
 const RECENT_UPDATE_WINDOW_DAYS = 30;
 
@@ -69,29 +69,24 @@ const assertKeyFileServed = async (keyLocation: string, key: string): Promise<vo
     }
 };
 
-const submitToIndexNow = (key: string): void => {
+const submitToIndexNow = async (key: string): Promise<void> => {
     const keyLocation = `${SITE_ORIGIN}/${buildIndexNowKeyFileName(key)}`;
 
-    assertKeyFileServed(keyLocation, key)
-        .then(() =>
-            fetch(INDEXNOW_ENDPOINT, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json; charset=utf-8' },
-                body: JSON.stringify({ host, key, keyLocation, urlList })
-            })
-        )
-        .then(response => {
-            if (!ACCEPTED_STATUS_CODES.includes(response.status)) {
-                throw new Error(
-                    `IndexNow responded ${response.status} ${response.statusText}. Recheck ${keyLocation}, the host and the URL ownership before retrying.`
-                );
-            }
+    await assertKeyFileServed(keyLocation, key);
 
-            console.log(`Submitted ${urlList.length} sitemap-derived URLs for ${host} to IndexNow (${response.status}).`);
+    const response = await fetch(INDEXNOW_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: JSON.stringify({ host, key, keyLocation, urlList })
+    });
 
-            return undefined;
-        })
-        .catch(handleSubmitError);
+    if (!ACCEPTED_STATUS_CODES.has(response.status)) {
+        throw new Error(
+            `IndexNow responded ${response.status} ${response.statusText}. Recheck ${keyLocation}, the host and the URL ownership before retrying.`
+        );
+    }
+
+    console.log(`Submitted ${urlList.length} sitemap-derived URLs for ${host} to IndexNow (${response.status}).`);
 };
 
 if (isDryRun) {
@@ -103,7 +98,7 @@ if (isDryRun) {
     const indexNowKey = resolveIndexNowKey();
 
     if (isNotEmptyString(indexNowKey)) {
-        submitToIndexNow(indexNowKey);
+        await submitToIndexNow(indexNowKey).catch(handleSubmitError);
     } else {
         console.log(
             `${INDEXNOW_KEY_ENVIRONMENT_VARIABLE} is not set, skipping IndexNow submission. This is expected for forks, contributors and preview builds; see packages/landing/docs/indexing.md.`

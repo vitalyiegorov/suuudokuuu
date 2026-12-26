@@ -24,7 +24,7 @@ export const useShareGameState = (kind: SharedPayloadKindEnum, gameState: Curren
             )
         );
         const copyLink = Effect.tryPromise(() => Clipboard.setStringAsync(url)).pipe(
-            Effect.andThen(Effect.sync(() => void Alert(t`Link copied`, url)))
+            Effect.andThen(Effect.sync(() => Alert(t`Link copied`, url)))
         );
 
         appRuntime.runFork(

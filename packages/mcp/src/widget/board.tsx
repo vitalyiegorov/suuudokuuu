@@ -14,7 +14,7 @@ import { decodePuzzleResult } from './utils/decode-puzzle-result.util.js';
 import type { WidgetPuzzleInterface } from './interfaces/widget-puzzle.interface.js';
 import type { McpUiHostContext } from '@modelcontextprotocol/ext-apps';
 
-const container = document.getElementById('board');
+const container = document.querySelector('#board');
 
 if (isDefined(container)) {
     const root = createRoot(container);

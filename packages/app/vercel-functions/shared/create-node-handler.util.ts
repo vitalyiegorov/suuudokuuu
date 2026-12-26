@@ -7,7 +7,7 @@ const RequestOriginScheme = 'https://';
 const FallbackRequestHost = 'localhost';
 const FallbackRequestPath = '/';
 const FallbackRequestMethod = 'GET';
-const BodylessRequestMethods = ['GET', 'HEAD'];
+const BodylessRequestMethods = new Set(['GET', 'HEAD']);
 
 const createRequestUrl = (incomingRequest: IncomingMessage) => {
     const hostHeader = incomingRequest.headers.host;
@@ -38,7 +38,7 @@ const createFetchRequest = async (incomingRequest: IncomingMessage) => {
     const url = createRequestUrl(incomingRequest);
     const headers = createRequestHeaders(incomingRequest);
 
-    if (BodylessRequestMethods.includes(method)) {
+    if (BodylessRequestMethods.has(method)) {
         return new Request(url, { headers, method });
     }
 

@@ -113,14 +113,14 @@ describe('ratePuzzle', () => {
         () => {
             expect.assertions(4);
 
-            const uniquenessOrder = [
+            const uniquenessOrder = new Set([
                 SolutionTechniqueEnum.UniqueRectangle,
                 SolutionTechniqueEnum.BivalueUniversalGrave,
                 SolutionTechniqueEnum.NishioForcingChain,
                 SolutionTechniqueEnum.CellForcingChain,
                 SolutionTechniqueEnum.RegionForcingChain
-            ];
-            const previousOrder = seTechniqueOrder.filter(technique => !uniquenessOrder.includes(technique));
+            ]);
+            const previousOrder = seTechniqueOrder.filter(technique => !uniquenessOrder.has(technique));
             const previousResult = new TechniqueManager(Sudoku.fromString(uniquenessBoard)).solveLogically(previousOrder);
             const currentResult = new TechniqueManager(Sudoku.fromString(uniquenessBoard)).solveLogically(seTechniqueOrder);
 
@@ -186,12 +186,12 @@ describe('ratePuzzle', () => {
         () => {
             expect.assertions(4);
 
-            const forcingOrder = [
+            const forcingOrder = new Set([
                 SolutionTechniqueEnum.NishioForcingChain,
                 SolutionTechniqueEnum.CellForcingChain,
                 SolutionTechniqueEnum.RegionForcingChain
-            ];
-            const previousOrder = seTechniqueOrder.filter(technique => !forcingOrder.includes(technique));
+            ]);
+            const previousOrder = seTechniqueOrder.filter(technique => !forcingOrder.has(technique));
             const previousResult = new TechniqueManager(Sudoku.fromString(forcingChainBoard)).solveLogically(previousOrder);
             const result = ratePuzzle(forcingChainBoard);
 

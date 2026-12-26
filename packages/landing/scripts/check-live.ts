@@ -95,4 +95,4 @@ const checkLiveSite = async (): Promise<void> => {
     process.stdout.write(`${locations.length} sitemap URLs live with matching canonicals\n`);
 };
 
-checkLiveSite().catch(handleGeneratorError);
+await checkLiveSite().catch(handleGeneratorError);

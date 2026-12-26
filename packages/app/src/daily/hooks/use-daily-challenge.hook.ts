@@ -44,12 +44,12 @@ export const useDailyChallenge = (): DailyChallengeInterface => {
         useCallback(() => {
             const clockFiber = appRuntime.runFork(
                 Clock.currentTimeMillis.pipe(
-                    Effect.flatMap(currentMs => Effect.sync(() => void setNowMs(currentMs))),
+                    Effect.flatMap(currentMs => Effect.sync(() => setNowMs(currentMs))),
                     Effect.repeat(Schedule.spaced(Duration.minutes(1)))
                 )
             );
 
-            return () => void clockFiber.interruptUnsafe();
+            return () => clockFiber.interruptUnsafe();
         }, [])
     );
 
@@ -63,7 +63,7 @@ export const useDailyChallenge = (): DailyChallengeInterface => {
         difficulty: getDailyDifficulty(todayDateString),
         isCreatingGame,
         nowMs,
-        startDaily: () => void createDaily(maxMistakes),
+        startDaily: () => createDaily(maxMistakes),
         status: dailyGetStatus(todayDayNumber, completedDayNumbers, activeRunDayNumber),
         streak: getDayStreak(completedDayNumbers, todayDayNumber),
         todayDateString,

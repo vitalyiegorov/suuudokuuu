@@ -1,7 +1,15 @@
 import { useLingui } from '@lingui/react/macro';
 import { memo, use, useEffect, useState, useSyncExternalStore } from 'react';
 import { Pressable } from 'react-native';
-import Reanimated, { Easing, interpolate, useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
+import {
+    createAnimatedComponent,
+    Easing,
+    interpolate,
+    useAnimatedStyle,
+    useSharedValue,
+    withSequence,
+    withTiming
+} from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { type OnEventFn } from '@rnw-community/shared';
@@ -18,7 +26,7 @@ import { FieldCellSurface } from '../field-cell-surface/field-cell-surface';
 
 import type { CellInterface } from '@suuudokuuu/generator';
 
-const ReanimatedPressable = Reanimated.createAnimatedComponent(Pressable);
+const ReanimatedPressable = createAnimatedComponent(Pressable);
 
 const instantAnimationConfig = { duration: 0 };
 const successAnimationConfig = { duration: 3 * animationDurationConstant, easing: Easing.out(Easing.cubic) };
@@ -37,7 +45,7 @@ interface Props {
     readonly successGeneration: number;
 }
 
-export const FieldCell = memo((props: Props) => {
+export const FieldCell = memo(function FieldCell(props: Props) {
     const { cellMargin, cellSize, comboAnimationGeneration, onSelect, position, successGeneration } = props;
     const { x, y } = position;
 

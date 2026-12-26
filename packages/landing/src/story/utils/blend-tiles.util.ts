@@ -82,8 +82,8 @@ const readOrder = ({ cell, layer }: TileInterface, flight: StoryFlightEnum): num
     }
 };
 
-const readOwnPlace = (frame: Float32Array, offset: number, place: Vector3): Vector3 =>
-    place.fromArray(frame, offset + TILE_SLOT.PLACE_X).applyQuaternion(turn.fromArray(frame, offset + TILE_SLOT.TURN_X).invert());
+const readOwnPlace = (frame: Float32Array, offset: number, target: Vector3): Vector3 =>
+    target.fromArray(frame, offset + TILE_SLOT.PLACE_X).applyQuaternion(turn.fromArray(frame, offset + TILE_SLOT.TURN_X).invert());
 
 const blendPose = (out: Float32Array, { from, to }: BlendInterface, offset: number, unit: number): void => {
     const turnStart = offset + TILE_SLOT.TURN_X;

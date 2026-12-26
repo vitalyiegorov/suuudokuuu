@@ -16,8 +16,8 @@ export const useShareGame = () => {
     return () => {
         Alert(t`Share this game`, t`Send the puzzle to solve from scratch, or hand off your run to continue elsewhere.`, [
             { text: t`Cancel`, style: 'cancel' },
-            { text: t`Share puzzle`, onPress: () => void sharePuzzle() },
-            { text: t`Continue elsewhere`, onPress: () => void shareHandoff() }
+            { text: t`Share puzzle`, onPress: sharePuzzle },
+            { text: t`Continue elsewhere`, onPress: shareHandoff }
         ]);
     };
 };
