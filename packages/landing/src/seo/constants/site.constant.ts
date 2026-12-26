@@ -38,7 +38,8 @@ export const SITE_BACKGROUND_COLOR = '#000000';
 
 export const SITE_VIEWPORT: Viewport = {
     themeColor: SITE_THEME_COLOR,
-    colorScheme: 'dark'
+    colorScheme: 'dark',
+    viewportFit: 'cover'
 };
 
 export const DEFAULT_LOCALE = 'en';

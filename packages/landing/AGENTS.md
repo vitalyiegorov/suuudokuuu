@@ -66,7 +66,7 @@ src/
 │   ├── constants/           # the named record grids, also read by the printables script
 │   └── interfaces/          # famous puzzle view model
 ├── home/
-│   └── components/          # the home page body, rendered by the English and the localized home routes
+│   └── components/          # the home page body, rendered by the English and the localized home routes, its technique tiles and level boards
 ├── how-to-play/
 │   └── components/          # the how-to-play page body, rendered by the English and the localized routes
 ├── i18n/
@@ -105,6 +105,13 @@ src/
 │   ├── interfaces/          # solve path, step, solution and invalid-grid view models
 │   ├── types/               # solver outcome union
 │   └── utils/               # solving, shared-puzzle decoding, entry selection and replacement
+├── story/                   # the scroll story that opens the home page
+│   ├── classes/             # StoryFollower (scroll, input, frame loop), StoryStage (three.js scene, loaded on demand) and their parts
+│   ├── components/          # home-story copy, scenes, level list and the client shell that owns the follower
+│   ├── constants/           # the scene timeline and colours
+│   ├── enums/               # scene names
+│   ├── interfaces/          # story data, tile state and camera view models
+│   └── utils/               # build-time story data, one writer per scene pose, story state attributes
 └── techniques/
     ├── components/          # zero-JS example board, the playable-board island, TL;DR box, prev/next chain
     ├── constants/           # field-dom label contracts and technique display names
@@ -125,6 +132,21 @@ The site carries cookieless, anonymous analytics; the game carries none, and the
 Funnel events go through `track()` from `@vercel/analytics`, called from client islands that already exist: `island_opened` and `walkthrough_started` from the technique board island, `solver_used` from the solver workbench, `board_opened` from the difficulty board island, `comfort_scale_set` from the comfort control. Never add a `'use client'` boundary just to fire an event, and never send anything a reader typed — the technique name, the difficulty tier, the solver outcome kind and the comfort step id are the whole payload vocabulary.
 
 `TechniquePlayableBoard` takes the technique's name as a plain `techniqueName` string resolved by its server parent, because value-importing `SolutionTechniqueEnum` inside that island drags the whole `@suuudokuuu/techniques` package into every technique page's script list. Keep the enum a type-only import there; the dynamic `TechniqueLiveBoard` chunk already carries the package and may read `TECHNIQUE_NAMES` directly.
+
+### Home story
+
+The home page opens with 729 glass tiles that tell one story while the reader scrolls: field, cube, board, hint, levels, dusk.
+
+- `buildStoryData` derives every digit on screen from real puzzles at build time and throws when the opening clues do not match the slice of the cube they come from.
+- `STORY_SCENES` in `src/story/constants/story-timeline.constant.ts` is the only place that sets how long a scene holds. The section height follows from it.
+- `StoryFollower` writes the state to `data-*` attributes on `.story` and `<html>`, and `global.css` reacts to them. Words, header and buttons move with CSS `opacity` and `transform` only, so they stay on the compositor. Do not animate layout properties there.
+- The stacked layout is the default. The sticky story applies only under `(scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 30rem)`, which `global.css` and `StoryShell` repeat, so readers without JavaScript, with Reduce Motion or with a very short screen get every scene as a still picture with the same words.
+- On an iPhone the live picture runs on behind Safari's status bar and address bar. Safari cuts sticky and fixed elements off at those bars, so there the frame is `position: absolute` and a scroll-driven `translate` keeps it in the window, `.story__canvas` reaches `--story-bleed` past the frame, and the header is `absolute` until the story is over. `viewport-fit=cover` in `SITE_VIEWPORT` allows it, and `body` keeps the content out of the notch.
+- That layout needs Safari 26.4, the first version that runs scroll-driven animations off the main thread. CSS cannot ask for that, so `@supports (display: grid-lanes)`, new in the same version, stands in for it. Older versions keep the sticky frame, because there the picture trails the finger by up to 100 px.
+- At the very top of the page Safari paints the status bar in the `body` colour. That is the only colour set by hand for the bars. A reader who comes from another page keeps the flat status bar that the sticky header there gave them, until they reload.
+- three.js is imported after `load`, and only with hardware WebGL 2 and without Save-Data. Everybody else, Lighthouse in CI included, sees the stills cross-fade. Never import three.js, or a class that does, statically from a component.
+- The stills in `public/story` are captures of the live scenes, 1 wide and 1 tall per scene. Capture them again after changing a pose, a colour or a camera.
+- The canvas is decoration (`aria-hidden`). Everything it says is also in the words, and every action on it has a button or a link.
 
 ### Comfort scale
 
@@ -288,7 +310,7 @@ To add a technique page:
 
 ## The difficulty board island
 
-Every `/sudoku/<tier>` lander and the home page render `DifficultyBoard difficulty=` directly under their heading, with the caption copy as children. It is the same intent-gated pattern as the technique island, sized for a first screen on mobile.
+Every `/sudoku/<tier>` lander renders `DifficultyBoard difficulty=` directly under its heading, with the caption copy as children. The home page continues the board of its story in `PlayablePuzzleBoard`. It is the same intent-gated pattern as the technique island, sized for a first screen on mobile.
 
 - `DifficultyBoard` (server) calls `forgeSerializablePuzzle(difficulty, seed)` from `@suuudokuuu/puzzle-forge` during static generation, the exact call the app makes, so a tier's board comes from that tier's band or, for Hell and Infinity, from the same corpus. The fixed seed keeps every export identical. The static `PuzzleBoard` table is in the exported HTML, so the board costs no layout shift and no script.
 - `DifficultyPlayableBoard` (client) ships only the play button. Pressing it loads `DifficultyLiveBoard` through `next/dynamic(..., { ssr: false })`, which builds a `FieldEngine` from the same puzzle and solution; the static table stays in the DOM and is hidden by CSS once `.field-game` mounts. `New <tier> puzzle` dynamic-imports `@suuudokuuu/puzzle-forge` on click, so neither the engine nor the forge and its corpora ever enter a page's script list.

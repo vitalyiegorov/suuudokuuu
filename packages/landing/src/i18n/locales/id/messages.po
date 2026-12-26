@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: id\n"
 
+#. placeholder {0}: countClues(readAt(levels, index))
+#: src/story/components/story-levels/story-levels.tsx
+msgid "{0, plural, one {# clue} other {# clues}}"
+msgstr "{0, plural, other {# angka awal}}"
+
 #: src/difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx
 msgid "{clueCount} clues out of 81 cells — only one fewer than Medium, which is exactly why the tier is defined by the techniques it requires rather than by its clue count."
 msgstr "{clueCount} angka awal dari 81 sel — hanya satu lebih sedikit daripada Sedang, itulah sebabnya tingkat ini ditentukan oleh teknik yang dibutuhkan, bukan oleh jumlah angka awalnya."
@@ -160,6 +165,10 @@ msgid "<0>Easy</0> — {easyClueCount} clues, guaranteed to need at least one hi
 msgstr "<0>Mudah</0> — {easyClueCount} angka awal, dijamin membutuhkan minimal satu tunggal tersembunyi dan tidak lebih sulit dari itu."
 
 #: src/home/components/home-page/home-page.tsx
+msgid "<0>Every puzzle guaranteed</0> to have exactly one solution, and every tier below Infinity solvable without guessing"
+msgstr "<0>Setiap sudoku dijamin</0> memiliki tepat satu solusi, dan setiap tingkat di bawah Tak Terhingga bisa diselesaikan tanpa menebak"
+
+#: src/home/components/home-page/home-page.tsx
 msgid "<0>Full House</0> — the simplest possible move, filling the last empty cell in a unit."
 msgstr "<0>Sel Kosong Terakhir</0> — langkah paling sederhana, yaitu mengisi sel kosong terakhir dalam satu unit."
 
@@ -219,9 +228,29 @@ msgstr "<0>Mimpi buruk.</0> Selalu buntu di fish dan wing, dan selalu terpecahka
 msgid "<0>Nightmare</0> — {nightmareClueCount} clues, guaranteed to stall on wings and to yield to chains and coloring."
 msgstr "<0>Mimpi buruk</0> — {nightmareClueCount} angka awal, dijamin buntu di wing dan baru terpecahkan dengan rantai dan pewarnaan."
 
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>No ads, no account and no tracking</0> inside the game, on the web or in the app"
+msgstr "<0>Tanpa iklan, tanpa akun, dan tanpa pelacakan</0> di dalam game, baik di web maupun di aplikasi"
+
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "<0>Row rule.</0> Each of the nine rows must contain the digits 1 to 9 exactly once each."
 msgstr "<0>Aturan baris.</0> Setiap dari sembilan baris harus berisi angka 1 sampai 9, masing-masing tepat satu kali."
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Seven difficulty levels</0> from Newbie through Hell to Infinity, the top tier serving record puzzles such as Everest and AI Escargot"
+msgstr "<0>Tujuh tingkat kesulitan</0> dari Pemula lewat Neraka sampai Tak Terhingga, tingkat teratas yang menyajikan sudoku rekor seperti Everest dan AI Escargot"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Shareable puzzle links and move-by-move replays</0> of your recent games, the last 20 per difficulty"
+msgstr "<0>Tautan sudoku yang bisa dibagikan dan replay langkah demi langkah</0> untuk game terbaru Anda, 20 terakhir per tingkat kesulitan"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Technique-aware hints</0> that name the exact solving pattern, not just the next digit"
+msgstr "<0>Petunjuk yang memahami teknik</0> dan menyebutkan pola penyelesaian yang tepat, bukan sekadar angka berikutnya"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Works fully offline</0> once installed on iOS or Android"
+msgstr "<0>Berfungsi sepenuhnya offline</0> setelah dipasang di iOS atau Android"
 
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 msgid "A board that a full-house-and-naked-single solver can finish is rejected as too easy for the tier."
@@ -330,10 +359,6 @@ msgstr "Fish yang hampir lengkap: baris atau kolomnya membentuk X-Wing atau <0>s
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 msgid "An Easy board from the same generator the app uses. Play it right here."
 msgstr "Sebuah sudoku Mudah dari generator yang sama dengan yang dipakai aplikasi. Mainkan langsung di sini."
-
-#: src/home/components/home-page/home-page.tsx
-msgid "An Easy board to start with. Play it right here, or pick any of seven difficulty levels in the app."
-msgstr "Sebuah sudoku Mudah untuk memulai. Mainkan langsung di sini, atau pilih salah satu dari tujuh tingkat kesulitan di aplikasi."
 
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 msgid "An Infinity record puzzle from the same curated set the app uses, reshuffled. Play it right here."
@@ -531,9 +556,21 @@ msgstr "Unduh di App Store"
 msgid "Download the PDF and open it in any PDF reader, then print at 100% scale on US Letter paper. Every grid is drawn with vector lines and standard PDF fonts, so there is nothing to rasterize and no quality loss at any print size."
 msgstr "Unduh PDF dan buka di aplikasi pembaca PDF mana pun, lalu cetak dengan skala 100% di kertas US Letter. Setiap grid digambar dengan garis vektor dan font PDF standar, jadi tidak ada yang perlu dirasterisasi dan tidak ada penurunan kualitas di ukuran cetak apa pun."
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Drag to spin"
+msgstr "Geser untuk memutar"
+
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 msgid "Each game reshuffles the grid, so a familiar record puzzle never looks the same twice."
 msgstr "Setiap permainan mengacak ulang grid, sehingga sudoku rekor yang sudah Anda kenal tidak pernah terlihat sama dua kali."
+
+#: src/story/components/home-story/home-story.tsx
+msgid "Each row, column and box holds every digit exactly once. So the glowing {digit}s leave this box only one place for its own."
+msgstr "Setiap baris, kolom, dan kotak memuat tiap angka tepat satu kali. Jadi angka {digit} yang menyala hanya menyisakan satu tempat di kotak ini untuk angka yang sama."
+
+#: src/story/components/story-hint/story-hint.tsx
+msgid "Each small {hintDigit} marks a cell where an {hintDigit} could still go. Two rows have only two of them, in the same columns."
+msgstr "Setiap angka {hintDigit} kecil menandai sel yang masih bisa diisi {hintDigit}. Dua baris masing-masing hanya punya dua, di kolom yang sama."
 
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Each tier links to a full page with a live puzzle preview and the honest difficulty facts from our <0>sudoku difficulty rating guide</0>. The PDF itself only ever needs a printer."
@@ -546,6 +583,7 @@ msgstr "Kesulitan lebih mudah"
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Easy"
 msgstr "Mudah"
 
@@ -610,13 +648,13 @@ msgstr "Setiap teknik bernama adalah cara yang lebih cepat untuk melacak tumpang
 msgid "Every Newbie board is rated on the SE (Sudoku Explainer) scale the moment it is created. Our published sample of {sampleSize} Newbie boards measures SE {seRatingRange} — the very bottom of a scale that runs to 12, and below what most SE-based charts even bother to name. Newbie exists to teach the row-column-box overlap that every later technique builds on, not to test it. The measured range for this tier and every other is published in our <0>sudoku difficulty rating guide</0>. Treat a fast, mistake-free Newbie solve as confirmation you’re ready for Easy, not as a benchmark worth chasing for its own sake."
 msgstr "Setiap sudoku Pemula dinilai pada skala SE (Sudoku Explainer) begitu dibuat. Sampel terpublikasi kami berisi {sampleSize} sudoku Pemula dengan SE {seRatingRange} — dasar paling bawah dari skala yang berjalan sampai 12, dan di bawah apa yang bahkan disebut dalam sebagian besar bagan berbasis SE. Pemula ada untuk mengajarkan tumpang tindih baris-kolom-kotak yang menjadi dasar setiap teknik berikutnya, bukan untuk mengujinya. Rentang terukur untuk tingkat ini dan semua tingkat lainnya dipublikasikan di <0>panduan peringkat kesulitan sudoku</0> kami. Anggaplah penyelesaian Pemula yang cepat dan tanpa kesalahan sebagai tanda Anda siap untuk Mudah, bukan tolok ukur yang layak dikejar demi dirinya sendiri."
 
+#: src/story/components/story-hint/story-hint.tsx
+msgid "Every other {hintDigit} in those columns can go."
+msgstr "Semua angka {hintDigit} lain di kolom itu bisa dicoret."
+
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Every PDF is set to US Letter and drawn with vector lines and text, so it prints crisply at any size. Open the file, print at 100% scale (not “fit to page”, which can distort the grid on some printers), and print single-sided if you want to keep the solutions on separate sheets from the puzzles."
 msgstr "Setiap PDF diatur ke US Letter dan digambar dengan garis dan teks vektor, jadi tercetak tajam di ukuran apa pun. Buka berkasnya, cetak dengan skala 100% (bukan “fit to page”, yang bisa mendistorsi grid di beberapa printer), dan cetak satu sisi jika Anda ingin kunci jawaban berada di lembar terpisah dari sudokunya."
-
-#: src/home/components/home-page/home-page.tsx
-msgid "Every puzzle guaranteed to have exactly one solution, and every tier below Infinity solvable without guessing"
-msgstr "Setiap sudoku dijamin memiliki tepat satu solusi, dan setiap tingkat di bawah Tak Terhingga bisa diselesaikan tanpa menebak"
 
 #: src/printable/components/printable-hell-sudoku-page/printable-hell-sudoku-page.tsx
 msgid "Every puzzle in this booklet comes from a bundled corpus that Suuudokuuu checks with two independent solving algorithms — a Dancing Links exact-cover solver and a typed-array bitmask solver — before it ships, so each grid is confirmed to have exactly one solution. The corpus draws from the tdoku project’s 17-clue catalog and the magictour top1465 hard-puzzle list, and each puzzle is also solved logically and rated on the SE scale as the corpus is packed. Only boards whose hardest step is a forcing chain survive; anything that falls to a chain, coloring or AIC is dropped, because neither the clue count nor the source list alone would be enough to promise a Hell puzzle. Every survivor still solves on our technique ladder without guessing, so every puzzle here is guaranteed solvable by logic before you ever pick up a pencil."
@@ -633,6 +671,10 @@ msgstr "Setiap sudoku membutuhkan rantai paksa, diambil dari korpus bawaan yang 
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Every puzzle needs a forcing chain, drawn from our bundled, verified Hell corpus. See the <0>Hell sudoku lander</0> to play it digitally."
 msgstr "Setiap sudoku membutuhkan rantai paksa, diambil dari korpus Neraka kami yang bawaan dan terverifikasi. Lihat <0>halaman sudoku neraka</0> untuk memainkannya secara digital."
+
+#: src/story/components/home-story/home-story.tsx
+msgid "Every slice of this cube is a solved sudoku. Every puzzle has exactly one solution."
+msgstr "Setiap irisan kubus ini adalah sudoku yang sudah selesai. Setiap sudoku punya tepat satu solusi."
 
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Every Sudoku rule is really the same constraint applied to three different kinds of unit. Learn the constraint once and you already know all three rules."
@@ -682,6 +724,10 @@ msgstr "Untuk setiap unit dengan beberapa sel kosong, periksa apakah ada angka y
 msgid "Free and source-available under the {SITE_LICENSE} license. No ads, no account, no tracking in the game — read <0>why</0> or browse the <1>full source on GitHub</1>. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC."
 msgstr "Gratis, dengan kode sumber tersedia di bawah lisensi {SITE_LICENSE}. Tanpa iklan, tanpa akun, tanpa pelacakan di dalam game — baca <0>alasannya</0> atau telusuri <1>kode sumber lengkap di GitHub</1>. Apple dan logo Apple adalah merek dagang Apple Inc., terdaftar di AS dan negara lain. App Store adalah merek layanan Apple Inc. Google Play dan logo Google Play adalah merek dagang Google LLC."
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Free in your browser. Fully offline in the apps."
+msgstr "Gratis di browser. Sepenuhnya offline di aplikasi."
+
 #: src/home/components/home-page/home-page.tsx
 msgid "Free online sudoku means playing the classic 9×9 number puzzle in a browser or app with no purchase, install limit or paywall, and {SITE_NAME} is a free, source-available implementation of it — seven difficulty levels from Newbie to Infinity, technique-explaining guides, no ads and no tracking in the game. Solve in the browser or install the app; your progress, streaks and stats stay on the device you play on. See <0>why {SITE_NAME} is built this way</0> for the full, verifiable case."
 msgstr "Sudoku online gratis berarti memainkan teka-teki angka klasik 9×9 di peramban atau aplikasi tanpa pembelian, batas pemasangan, atau paywall, dan {SITE_NAME} adalah implementasi gratis dengan kode sumber tersedia darinya — tujuh tingkat kesulitan dari Pemula sampai Tak Terhingga, panduan yang menjelaskan teknik, tanpa iklan dan tanpa pelacakan di dalam game. Mainkan di peramban atau pasang aplikasinya; kemajuan, rentetan, dan statistik Anda tetap tersimpan di perangkat tempat Anda bermain. Lihat <0>mengapa {SITE_NAME} dibuat seperti ini</0> untuk penjelasan lengkap yang bisa diverifikasi."
@@ -729,6 +775,7 @@ msgstr "Cocok untuk penyelesaian santai"
 #: src/difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx
 #: src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Hard"
 msgstr "Sulit"
 
@@ -773,6 +820,7 @@ msgstr "Tingkat kesulitan di sini berasal dari teknik yang dibutuhkan setiap sud
 #: src/difficulty/components/hell-sudoku-page/hell-sudoku-page.tsx
 #: src/printable/components/printable-hell-sudoku-page/printable-hell-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Hell"
 msgstr "Neraka"
 
@@ -911,6 +959,10 @@ msgstr "Bagaimana tangga ini disusun"
 msgid "How the puzzles are verified"
 msgstr "Bagaimana sudoku diverifikasi"
 
+#: src/story/components/story-hint/story-hint.tsx
+msgid "How the X-Wing works"
+msgstr "Cara kerja X-Wing"
+
 #: src/chrome/components/site-footer/site-footer.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
@@ -940,6 +992,7 @@ msgstr "Termasuk Everest (SE 11,9), Platinum Blonde (SE 10,9), dan AI Escargot (
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 #: src/printable/components/printable-infinity-sudoku-page/printable-infinity-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Infinity"
 msgstr "Tak Terhingga"
 
@@ -1087,6 +1140,7 @@ msgstr "Cari tunggal tersembunyi"
 #: src/difficulty/components/medium-sudoku-page/medium-sudoku-page.tsx
 #: src/printable/components/printable-medium-sudoku-page/printable-medium-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Medium"
 msgstr "Sedang"
 
@@ -1122,6 +1176,7 @@ msgstr "Baru mengenal grid-nya? Mulailah dengan <0>panduan cara bermain</0> untu
 #: src/difficulty/components/newbie-sudoku-page/newbie-sudoku-page.tsx
 #: src/printable/components/printable-newbie-sudoku-page/printable-newbie-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Newbie"
 msgstr "Pemula"
 
@@ -1149,6 +1204,7 @@ msgstr "FAQ Sudoku Pemula"
 #: src/difficulty/components/nightmare-sudoku-page/nightmare-sudoku-page.tsx
 #: src/printable/components/printable-nightmare-sudoku-page/printable-nightmare-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Nightmare"
 msgstr "Mimpi buruk"
 
@@ -1177,9 +1233,17 @@ msgstr "Sudoku Mimpi buruk"
 msgid "Nightmare Sudoku FAQ"
 msgstr "FAQ Sudoku Mimpi buruk"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "No ads, no account and no tracking inside the game, on the web or in the app"
-msgstr "Tanpa iklan, tanpa akun, dan tanpa pelacakan di dalam game, baik di web maupun di aplikasi"
+#: src/story/components/home-story/home-story.tsx
+msgid "Nine by nine. One answer."
+msgstr "9×9. Hanya satu solusi."
+
+#: src/story/components/home-story/home-story.tsx
+msgid "Nine digits. One rule."
+msgstr "Sembilan angka. Satu aturan."
+
+#: src/story/components/home-story/home-story.tsx
+msgid "No ads. No account. No tracking."
+msgstr "Tanpa iklan. Tanpa akun. Tanpa pelacakan."
 
 #: src/difficulty/components/newbie-sudoku-page/newbie-sudoku-page.tsx
 msgid "No pencil marks, no elimination logic and no guessing are ever required."
@@ -1314,12 +1378,21 @@ msgstr "Sampel kami berisi {sampleSize} sudoku Mimpi buruk dengan SE {seRatingRa
 msgid "Our technique engine agrees that these boards sit past its reach. It knows every pattern on the <0>technique index</0>, up to the <1/> and the <2/>, and it still cannot finish a single Infinity puzzle on its own. That does not mean they need guessing; it means they need longer forcing nets than the engine implements. Hints are off by default on Nightmare, Hell and Infinity, and a setting turns them back on if you want the engine’s help for as far as it goes."
 msgstr "Mesin teknik kami sepakat bahwa sudoku ini berada di luar jangkauannya. Mesin ini mengenal setiap pola di <0>indeks teknik</0>, sampai <1/> dan <2/>, dan tetap tidak bisa menyelesaikan satu pun sudoku Tak Terhingga sendirian. Itu tidak berarti sudoku ini butuh tebakan; artinya sudoku ini butuh jaring paksa yang lebih panjang daripada yang diimplementasikan mesin. Petunjuk dimatikan secara bawaan di Mimpi buruk, Neraka, dan Tak Terhingga, dan sebuah pengaturan menyalakannya kembali jika Anda ingin bantuan mesin sejauh kemampuannya."
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Pause motion"
+msgstr "Jeda animasi"
+
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Pencil in every remaining candidate for the blank cells that are left, then work through the technique index in difficulty order to keep clearing them."
 msgstr "Tuliskan setiap kandidat yang tersisa untuk sel kosong yang masih ada, lalu telusuri indeks teknik berdasarkan urutan kesulitan untuk terus menyelesaikannya."
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Place the {digit}"
+msgstr "Taruh angka {digit}"
+
 #: src/chrome/components/site-footer/site-footer.tsx
 #: src/chrome/components/site-header/site-header.tsx
+#: src/story/components/home-story/home-story.tsx
 msgid "Play"
 msgstr "Main"
 
@@ -1360,7 +1433,7 @@ msgid "Play Nightmare Sudoku now"
 msgstr "Mainkan Sudoku Mimpi buruk sekarang"
 
 #: src/difficulty/components/sudoku-difficulties-page/sudoku-difficulties-page.tsx
-#: src/home/components/home-page/home-page.tsx
+#: src/story/components/home-story/home-story.tsx
 msgid "Play now"
 msgstr "Main sekarang"
 
@@ -1496,6 +1569,10 @@ msgstr "Siap merangkai eliminasi alih-alih mengenali bentuk? Naiklah ke <0>Sudok
 msgid "Record puzzles such as Everest and AI Escargot, printed as originally published. See the <0>Infinity sudoku lander</0> to play them digitally."
 msgstr "Sudoku rekor seperti Everest dan AI Escargot, dicetak sebagaimana dipublikasikan aslinya. Lihat <0>halaman sudoku tak terhingga</0> untuk memainkannya secara digital."
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Resume motion"
+msgstr "Lanjutkan animasi"
+
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Scan for missing units"
 msgstr "Periksa unit yang kekurangan angka"
@@ -1512,9 +1589,9 @@ msgstr "Siapkan dulu di ChatGPT"
 msgid "Set up in Claude"
 msgstr "Siapkan di Claude"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Seven difficulty levels from Newbie through Hell to Infinity, the top tier serving record puzzles such as Everest and AI Escargot"
-msgstr "Tujuh tingkat kesulitan dari Pemula lewat Neraka sampai Tak Terhingga, tingkat teratas yang menyajikan sudoku rekor seperti Everest dan AI Escargot"
+#: src/story/components/home-story/home-story.tsx
+msgid "Seven levels"
+msgstr "Tujuh tingkat"
 
 #: src/home/components/home-page/home-page.tsx
 msgid "Seven: Newbie, Easy, Medium, Hard, Nightmare, Hell and Infinity. Hell puzzles come from a bundled, verified corpus of boards that each need a forcing chain, beyond anything Nightmare asks for, and <0>Infinity</0> serves record puzzles such as Everest and AI Escargot."
@@ -1524,13 +1601,13 @@ msgstr "Tujuh: Pemula, Mudah, Sedang, Sulit, Mimpi buruk, Neraka, dan Tak Terhin
 msgid "Seven. Newbie, Easy, Medium, Hard, Nightmare and Hell form the technique ladder, each defined by a clue count and a guaranteed technique band rather than a marketing label. Infinity sits above them, a curated set of record puzzles chosen by published rating."
 msgstr "Tujuh. Pemula, Mudah, Sedang, Sulit, Mimpi buruk, dan Neraka membentuk tangga teknik, masing-masing ditentukan oleh jumlah angka awal dan rentang teknik yang dijamin, bukan label pemasaran. Tak Terhingga berada di atasnya, kumpulan pilihan sudoku rekor yang dipilih berdasarkan peringkat terpublikasi."
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Shareable puzzle links and move-by-move replays of your recent games, the last 20 per difficulty"
-msgstr "Tautan sudoku yang bisa dibagikan dan replay langkah demi langkah untuk game terbaru Anda, 20 terakhir per tingkat kesulitan"
-
 #: src/difficulty/components/nightmare-sudoku-page/nightmare-sudoku-page.tsx
 msgid "Size and shape. A wing is a fixed pattern of three or four cells you learn to recognise at a glance; a chain is built link by link and can run to any length, which is why chains sit a full band above wings on the SE scale."
 msgstr "Ukuran dan bentuk. Wing adalah pola tetap tiga atau empat sel yang bisa dikenali sekilas; rantai dibangun tautan demi tautan dan bisa sepanjang apa pun, itulah sebabnya rantai berada satu rentang penuh di atas wing pada skala SE."
+
+#: src/story/components/story-hint/story-hint.tsx
+msgid "So those four corners hold both {hintDigit}s. That is an <0>X-Wing</0>."
+msgstr "Jadi keempat sudut itu menampung kedua angka {hintDigit}. Itulah <0>X-Wing</0>."
 
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 #: src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx
@@ -1575,6 +1652,10 @@ msgstr "Sudah lancar mengenali fish dan wing? Naiklah ke <0>buklet sudoku Mimpi 
 #: src/home/components/home-page/home-page.tsx
 msgid "Stuck on a puzzle?"
 msgstr "Buntu di sebuah sudoku?"
+
+#: src/story/components/story-hint/story-hint.tsx
+msgid "Stuck? See why."
+msgstr "Buntu? Lihat sebabnya."
 
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 #: src/difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx
@@ -1639,10 +1720,6 @@ msgstr "Suuudokuuu memiliki tujuh tingkat kesulitan: enam yang masing-masing mem
 msgid "Suuudokuuu’s hardest tier: {infinityCorpusSize} of the hardest sudoku puzzles ever published, each with a published SE rating of {minimumRatingLabel} or more, playable for free with no ads."
 msgstr "Tingkat tersulit Suuudokuuu: {infinityCorpusSize} sudoku tersulit yang pernah dipublikasikan, masing-masing dengan peringkat SE terpublikasi {minimumRatingLabel} atau lebih, bisa dimainkan gratis tanpa iklan."
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Technique-aware hints that name the exact solving pattern, not just the next digit"
-msgstr "Petunjuk yang memahami teknik dan menyebutkan pola penyelesaian yang tepat, bukan sekadar angka berikutnya"
-
 #: src/chrome/components/site-header/site-header.tsx
 msgid "Techniques"
 msgstr "Teknik"
@@ -1654,6 +1731,10 @@ msgstr "Ketentuan penggunaan"
 #: src/chrome/components/site-header/site-header.tsx
 msgid "Text size"
 msgstr "Ukuran teks"
+
+#: src/story/components/home-story/home-story.tsx
+msgid "That move is a Hidden Single"
+msgstr "Langkah itu adalah Tunggal Tersembunyi"
 
 #: src/printable/components/printable-nightmare-sudoku-page/printable-nightmare-sudoku-page.tsx
 msgid "The {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, sized so a chain crossing the whole grid still fits comfortably on one sheet. Full solved grids close the booklet, which matters more here than at the easier tiers — a single missed elimination partway along a chain compounds quickly, and a printed answer key catches it. The measured spread behind these claims lives in the <0>sudoku difficulty rating guide</0>."
@@ -1825,6 +1906,10 @@ msgstr "Apa yang membuat sudoku Pemula"
 msgid "What makes a puzzle Nightmare"
 msgstr "Apa yang membuat sudoku Mimpi buruk"
 
+#: src/story/components/home-story/home-story.tsx
+msgid "What sudoku looks like here"
+msgstr "Seperti apa sudoku di sini"
+
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 msgid "What technique does an Easy sudoku booklet require?"
 msgstr "Teknik apa yang dibutuhkan buklet sudoku Mudah?"
@@ -1910,10 +1995,6 @@ msgstr "Mengapa kertas membantu untuk rantai"
 msgid "Why players stay"
 msgstr "Mengapa pemain bertahan"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Works fully offline once installed on iOS or Android"
-msgstr "Berfungsi sepenuhnya offline setelah dipasang di iOS atau Android"
-
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Write candidates into a cell only once scanning stops producing placements."
 msgstr "Tuliskan kandidat ke sel hanya setelah pemindaian tidak lagi menghasilkan penempatan."
@@ -1978,3 +2059,11 @@ msgstr "Ya. PDF diunduh gratis, tanpa akun dan tanpa tanda air, dan menyertakan 
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Yes. This site places no restriction on printing or redistributing the PDFs — including handing them out in a classroom, a tutoring session or a worksheet packet."
 msgstr "Ya. Situs ini tidak membatasi pencetakan atau pendistribusian ulang PDF — termasuk membagikannya di kelas, sesi les, atau paket lembar kerja."
+
+#: src/home/components/home-page/home-page.tsx
+msgid "Your {digit} is already in. Play on right here, or pick any of seven difficulty levels in the app."
+msgstr "Angka {digit} Anda sudah terpasang. Lanjutkan bermain di sini, atau pilih salah satu dari tujuh tingkat kesulitan di aplikasi."
+
+#: src/home/components/home-page/home-page.tsx
+msgid "Your turn"
+msgstr "Giliran Anda"

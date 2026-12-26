@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: es\n"
 
+#. placeholder {0}: countClues(readAt(levels, index))
+#: src/story/components/story-levels/story-levels.tsx
+msgid "{0, plural, one {# clue} other {# clues}}"
+msgstr "{0, plural, one {# pista} other {# pistas}}"
+
 #: src/difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx
 msgid "{clueCount} clues out of 81 cells — only one fewer than Medium, which is exactly why the tier is defined by the techniques it requires rather than by its clue count."
 msgstr "{clueCount} pistas de 81 celdas, solo una menos que en Intermedio, y por eso mismo el nivel se define por las técnicas que exige y no por su número de pistas."
@@ -160,6 +165,10 @@ msgid "<0>Easy</0> — {easyClueCount} clues, guaranteed to need at least one hi
 msgstr "<0>Fácil</0>: {easyClueCount} pistas, con la garantía de que hace falta al menos un único oculto y nunca más que eso."
 
 #: src/home/components/home-page/home-page.tsx
+msgid "<0>Every puzzle guaranteed</0> to have exactly one solution, and every tier below Infinity solvable without guessing"
+msgstr "<0>Cada sudoku tiene garantizada</0> una única solución, y todos los niveles por debajo de Infinito se resuelven sin adivinar"
+
+#: src/home/components/home-page/home-page.tsx
 msgid "<0>Full House</0> — the simplest possible move, filling the last empty cell in a unit."
 msgstr "<0>Última celda libre</0>: el movimiento más sencillo posible, rellenar la única celda vacía que queda en una unidad."
 
@@ -219,9 +228,29 @@ msgstr "<0>Pesadilla.</0> Siempre se atasca con fish y wings y siempre se resuel
 msgid "<0>Nightmare</0> — {nightmareClueCount} clues, guaranteed to stall on wings and to yield to chains and coloring."
 msgstr "<0>Pesadilla</0>: {nightmareClueCount} pistas, con la garantía de que se atascan con los wings y se resuelven con cadenas y coloreado."
 
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>No ads, no account and no tracking</0> inside the game, on the web or in the app"
+msgstr "<0>Sin anuncios, sin cuenta y sin rastreo</0> dentro del juego, ni en la web ni en la app"
+
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "<0>Row rule.</0> Each of the nine rows must contain the digits 1 to 9 exactly once each."
 msgstr "<0>Regla de la fila.</0> Cada una de las nueve filas debe contener los dígitos del 1 al 9, una sola vez cada uno."
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Seven difficulty levels</0> from Newbie through Hell to Infinity, the top tier serving record puzzles such as Everest and AI Escargot"
+msgstr "<0>Siete niveles de dificultad</0>, de Novato a Infierno y hasta Infinito, el nivel más alto, con sudokus de récord como Everest y AI Escargot"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Shareable puzzle links and move-by-move replays</0> of your recent games, the last 20 per difficulty"
+msgstr "<0>Enlaces para compartir sudokus y repeticiones jugada a jugada</0> de tus partidas recientes, las últimas 20 por dificultad"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Technique-aware hints</0> that name the exact solving pattern, not just the next digit"
+msgstr "<0>Pistas que nombran la técnica exacta</0> para resolver, no solo el siguiente número"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Works fully offline</0> once installed on iOS or Android"
+msgstr "<0>Funciona totalmente sin conexión</0> una vez instalado en iOS o Android"
 
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 msgid "A board that a full-house-and-naked-single solver can finish is rejected as too easy for the tier."
@@ -330,10 +359,6 @@ msgstr "Una casi-fish: las filas o columnas se alinean como un X-Wing o un <0>sw
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 msgid "An Easy board from the same generator the app uses. Play it right here."
 msgstr "Un tablero Fácil del mismo generador que usa la app. Juégalo aquí mismo."
-
-#: src/home/components/home-page/home-page.tsx
-msgid "An Easy board to start with. Play it right here, or pick any of seven difficulty levels in the app."
-msgstr "Un tablero Fácil para empezar. Juégalo aquí mismo o elige cualquiera de los siete niveles de dificultad en la app."
 
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 msgid "An Infinity record puzzle from the same curated set the app uses, reshuffled. Play it right here."
@@ -531,9 +556,21 @@ msgstr "Descárgalo en el App Store"
 msgid "Download the PDF and open it in any PDF reader, then print at 100% scale on US Letter paper. Every grid is drawn with vector lines and standard PDF fonts, so there is nothing to rasterize and no quality loss at any print size."
 msgstr "Descarga el PDF, ábrelo en cualquier lector de PDF e imprímelo al 100 % de escala en papel US Letter. Cada cuadrícula está dibujada con líneas vectoriales y fuentes PDF estándar, así que no hay nada que rasterizar ni pérdida de calidad en ningún tamaño de impresión."
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Drag to spin"
+msgstr "Arrastra para girar"
+
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 msgid "Each game reshuffles the grid, so a familiar record puzzle never looks the same twice."
 msgstr "Cada partida baraja la cuadrícula, de modo que un sudoku récord conocido nunca se ve igual dos veces."
+
+#: src/story/components/home-story/home-story.tsx
+msgid "Each row, column and box holds every digit exactly once. So the glowing {digit}s leave this box only one place for its own."
+msgstr "Cada fila, columna y bloque contiene cada número exactamente una vez. Así que los {digit} que brillan solo dejan en este bloque un sitio para el suyo."
+
+#: src/story/components/story-hint/story-hint.tsx
+msgid "Each small {hintDigit} marks a cell where an {hintDigit} could still go. Two rows have only two of them, in the same columns."
+msgstr "Cada {hintDigit} pequeño marca una celda donde aún podría ir un {hintDigit}. Dos filas solo tienen dos cada una, en las mismas columnas."
 
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Each tier links to a full page with a live puzzle preview and the honest difficulty facts from our <0>sudoku difficulty rating guide</0>. The PDF itself only ever needs a printer."
@@ -546,6 +583,7 @@ msgstr "Dificultad inferior"
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Easy"
 msgstr "Fácil"
 
@@ -610,13 +648,13 @@ msgstr "Cada técnica con nombre es una forma más rápida de seguir el mismo so
 msgid "Every Newbie board is rated on the SE (Sudoku Explainer) scale the moment it is created. Our published sample of {sampleSize} Newbie boards measures SE {seRatingRange} — the very bottom of a scale that runs to 12, and below what most SE-based charts even bother to name. Newbie exists to teach the row-column-box overlap that every later technique builds on, not to test it. The measured range for this tier and every other is published in our <0>sudoku difficulty rating guide</0>. Treat a fast, mistake-free Newbie solve as confirmation you’re ready for Easy, not as a benchmark worth chasing for its own sake."
 msgstr "Cada tablero Novato se valora en la escala SE (Sudoku Explainer) en el momento de crearse. Nuestra muestra publicada de {sampleSize} tableros Novato mide SE {seRatingRange}: lo más bajo de una escala que llega hasta 12, y por debajo de lo que la mayoría de las tablas basadas en SE se molestan siquiera en nombrar. Novato existe para enseñar el solapamiento de fila, columna y bloque sobre el que se apoyan todas las técnicas posteriores, no para ponerlo a prueba. El rango medido de este nivel y de todos los demás se publica en nuestra <0>guía de valoración de la dificultad del sudoku</0>. Considera una resolución rápida y sin errores de un Novato como confirmación de que estás listo para Fácil, no como una marca que perseguir por sí misma."
 
+#: src/story/components/story-hint/story-hint.tsx
+msgid "Every other {hintDigit} in those columns can go."
+msgstr "Todos los demás {hintDigit} de esas columnas se pueden eliminar."
+
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Every PDF is set to US Letter and drawn with vector lines and text, so it prints crisply at any size. Open the file, print at 100% scale (not “fit to page”, which can distort the grid on some printers), and print single-sided if you want to keep the solutions on separate sheets from the puzzles."
 msgstr "Cada PDF está en formato US Letter y dibujado con líneas y texto vectoriales, así que se imprime con nitidez en cualquier tamaño. Abre el archivo, imprime al 100 % de escala (no con «ajustar a la página», que puede deformar la cuadrícula en algunas impresoras) y por una sola cara si quieres tener las soluciones en hojas separadas de los sudokus."
-
-#: src/home/components/home-page/home-page.tsx
-msgid "Every puzzle guaranteed to have exactly one solution, and every tier below Infinity solvable without guessing"
-msgstr "Cada sudoku tiene garantizada una única solución, y todos los niveles por debajo de Infinito se resuelven sin adivinar"
 
 #: src/printable/components/printable-hell-sudoku-page/printable-hell-sudoku-page.tsx
 msgid "Every puzzle in this booklet comes from a bundled corpus that Suuudokuuu checks with two independent solving algorithms — a Dancing Links exact-cover solver and a typed-array bitmask solver — before it ships, so each grid is confirmed to have exactly one solution. The corpus draws from the tdoku project’s 17-clue catalog and the magictour top1465 hard-puzzle list, and each puzzle is also solved logically and rated on the SE scale as the corpus is packed. Only boards whose hardest step is a forcing chain survive; anything that falls to a chain, coloring or AIC is dropped, because neither the clue count nor the source list alone would be enough to promise a Hell puzzle. Every survivor still solves on our technique ladder without guessing, so every puzzle here is guaranteed solvable by logic before you ever pick up a pencil."
@@ -633,6 +671,10 @@ msgstr "Todos los sudokus exigen una cadena forzada y salen de un corpus incluid
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Every puzzle needs a forcing chain, drawn from our bundled, verified Hell corpus. See the <0>Hell sudoku lander</0> to play it digitally."
 msgstr "Todos los sudokus exigen una cadena forzada y salen de nuestro corpus Infierno incluido y verificado. Consulta la <0>página de sudoku Infierno</0> para jugarlo en pantalla."
+
+#: src/story/components/home-story/home-story.tsx
+msgid "Every slice of this cube is a solved sudoku. Every puzzle has exactly one solution."
+msgstr "Cada capa de este cubo es un sudoku resuelto. Cada sudoku tiene exactamente una solución."
 
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Every Sudoku rule is really the same constraint applied to three different kinds of unit. Learn the constraint once and you already know all three rules."
@@ -682,6 +724,10 @@ msgstr "En cada unidad con varias celdas vacías, comprueba si algún dígito qu
 msgid "Free and source-available under the {SITE_LICENSE} license. No ads, no account, no tracking in the game — read <0>why</0> or browse the <1>full source on GitHub</1>. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC."
 msgstr "Gratuito y con código fuente disponible bajo la licencia {SITE_LICENSE}. Sin anuncios, sin cuenta y sin rastreo en el juego: lee <0>por qué</0> o explora el <1>código fuente completo en GitHub</1>. Apple y el logotipo de Apple son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países. App Store es una marca de servicio de Apple Inc. Google Play y el logotipo de Google Play son marcas comerciales de Google LLC."
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Free in your browser. Fully offline in the apps."
+msgstr "Gratis en tu navegador. Sin conexión en las apps."
+
 #: src/home/components/home-page/home-page.tsx
 msgid "Free online sudoku means playing the classic 9×9 number puzzle in a browser or app with no purchase, install limit or paywall, and {SITE_NAME} is a free, source-available implementation of it — seven difficulty levels from Newbie to Infinity, technique-explaining guides, no ads and no tracking in the game. Solve in the browser or install the app; your progress, streaks and stats stay on the device you play on. See <0>why {SITE_NAME} is built this way</0> for the full, verifiable case."
 msgstr "Jugar al sudoku online gratis significa resolver el clásico rompecabezas numérico de 9×9 en el navegador o en una app sin pagar, sin límites de instalación y sin muros de pago, y {SITE_NAME} es una versión gratuita y con código fuente disponible: siete niveles de dificultad de Novato a Infinito, guías que explican cada técnica, sin anuncios y sin rastreo en el juego. Resuelve en el navegador o instala la app; tu progreso, tus rachas y tus estadísticas se quedan en el dispositivo donde juegas. Descubre <0>por qué {SITE_NAME} está hecho así</0>, con todos los argumentos verificables."
@@ -729,6 +775,7 @@ msgstr "Ideal para resolver con calma"
 #: src/difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx
 #: src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Hard"
 msgstr "Difícil"
 
@@ -773,6 +820,7 @@ msgstr "Aquí la dificultad procede de la técnica que exige cada tablero, no de
 #: src/difficulty/components/hell-sudoku-page/hell-sudoku-page.tsx
 #: src/printable/components/printable-hell-sudoku-page/printable-hell-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Hell"
 msgstr "Infierno"
 
@@ -911,6 +959,10 @@ msgstr "Cómo se construye la escalera"
 msgid "How the puzzles are verified"
 msgstr "Cómo se verifican los sudokus"
 
+#: src/story/components/story-hint/story-hint.tsx
+msgid "How the X-Wing works"
+msgstr "Cómo funciona el X-Wing"
+
 #: src/chrome/components/site-footer/site-footer.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
@@ -940,6 +992,7 @@ msgstr "Incluye Everest (SE 11.9), Platinum Blonde (SE 10.9) y AI Escargot (SE 1
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 #: src/printable/components/printable-infinity-sudoku-page/printable-infinity-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Infinity"
 msgstr "Infinito"
 
@@ -1087,6 +1140,7 @@ msgstr "Busca únicos ocultos"
 #: src/difficulty/components/medium-sudoku-page/medium-sudoku-page.tsx
 #: src/printable/components/printable-medium-sudoku-page/printable-medium-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Medium"
 msgstr "Intermedio"
 
@@ -1122,6 +1176,7 @@ msgstr "¿Empiezas desde cero con la cuadrícula? Comienza con la <0>guía de c�
 #: src/difficulty/components/newbie-sudoku-page/newbie-sudoku-page.tsx
 #: src/printable/components/printable-newbie-sudoku-page/printable-newbie-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Newbie"
 msgstr "Novato"
 
@@ -1149,6 +1204,7 @@ msgstr "Preguntas frecuentes sobre el sudoku Novato"
 #: src/difficulty/components/nightmare-sudoku-page/nightmare-sudoku-page.tsx
 #: src/printable/components/printable-nightmare-sudoku-page/printable-nightmare-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Nightmare"
 msgstr "Pesadilla"
 
@@ -1177,9 +1233,17 @@ msgstr "Sudoku Pesadilla"
 msgid "Nightmare Sudoku FAQ"
 msgstr "Preguntas frecuentes sobre el sudoku Pesadilla"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "No ads, no account and no tracking inside the game, on the web or in the app"
-msgstr "Sin anuncios, sin cuenta y sin rastreo dentro del juego, ni en la web ni en la app"
+#: src/story/components/home-story/home-story.tsx
+msgid "Nine by nine. One answer."
+msgstr "Nueve por nueve. Una solución."
+
+#: src/story/components/home-story/home-story.tsx
+msgid "Nine digits. One rule."
+msgstr "Nueve números. Una regla."
+
+#: src/story/components/home-story/home-story.tsx
+msgid "No ads. No account. No tracking."
+msgstr "Sin anuncios. Sin cuenta. Sin rastreo."
 
 #: src/difficulty/components/newbie-sudoku-page/newbie-sudoku-page.tsx
 msgid "No pencil marks, no elimination logic and no guessing are ever required."
@@ -1314,12 +1378,21 @@ msgstr "Nuestra muestra de {sampleSize} tableros Pesadilla mide SE {seRatingRang
 msgid "Our technique engine agrees that these boards sit past its reach. It knows every pattern on the <0>technique index</0>, up to the <1/> and the <2/>, and it still cannot finish a single Infinity puzzle on its own. That does not mean they need guessing; it means they need longer forcing nets than the engine implements. Hints are off by default on Nightmare, Hell and Infinity, and a setting turns them back on if you want the engine’s help for as far as it goes."
 msgstr "Nuestro motor de técnicas coincide en que estos tableros quedan fuera de su alcance. Conoce todos los patrones del <0>índice de técnicas</0>, hasta el <1/> y el <2/>, y aun así no puede terminar por sí solo ni un sudoku de Infinito. Eso no significa que haya que adivinar, sino que requieren redes de forzado más largas de las que implementa el motor. Las sugerencias están desactivadas por defecto en Pesadilla, Infierno e Infinito, y un ajuste las vuelve a activar si quieres la ayuda del motor hasta donde llegue."
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Pause motion"
+msgstr "Pausar animación"
+
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Pencil in every remaining candidate for the blank cells that are left, then work through the technique index in difficulty order to keep clearing them."
 msgstr "Anota a lápiz todos los candidatos que queden en las celdas vacías y después recorre el índice de técnicas por orden de dificultad para seguir despejándolas."
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Place the {digit}"
+msgstr "Colocar el {digit}"
+
 #: src/chrome/components/site-footer/site-footer.tsx
 #: src/chrome/components/site-header/site-header.tsx
+#: src/story/components/home-story/home-story.tsx
 msgid "Play"
 msgstr "Jugar"
 
@@ -1360,7 +1433,7 @@ msgid "Play Nightmare Sudoku now"
 msgstr "Jugar ahora al sudoku Pesadilla"
 
 #: src/difficulty/components/sudoku-difficulties-page/sudoku-difficulties-page.tsx
-#: src/home/components/home-page/home-page.tsx
+#: src/story/components/home-story/home-story.tsx
 msgid "Play now"
 msgstr "Jugar ahora"
 
@@ -1496,6 +1569,10 @@ msgstr "¿Listo para encadenar eliminaciones en lugar de detectar formas? Sube a
 msgid "Record puzzles such as Everest and AI Escargot, printed as originally published. See the <0>Infinity sudoku lander</0> to play them digitally."
 msgstr "Sudokus récord como Everest y AI Escargot, impresos tal como se publicaron originalmente. Consulta la <0>página de sudoku Infinito</0> para jugarlos en pantalla."
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Resume motion"
+msgstr "Reanudar animación"
+
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Scan for missing units"
 msgstr "Busca unidades con celdas vacías"
@@ -1512,9 +1589,9 @@ msgstr "Configura primero en ChatGPT"
 msgid "Set up in Claude"
 msgstr "Configura en Claude"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Seven difficulty levels from Newbie through Hell to Infinity, the top tier serving record puzzles such as Everest and AI Escargot"
-msgstr "Siete niveles de dificultad, de Novato a Infierno y hasta Infinito, el nivel más alto, con sudokus de récord como Everest y AI Escargot"
+#: src/story/components/home-story/home-story.tsx
+msgid "Seven levels"
+msgstr "Siete niveles"
 
 #: src/home/components/home-page/home-page.tsx
 msgid "Seven: Newbie, Easy, Medium, Hard, Nightmare, Hell and Infinity. Hell puzzles come from a bundled, verified corpus of boards that each need a forcing chain, beyond anything Nightmare asks for, and <0>Infinity</0> serves record puzzles such as Everest and AI Escargot."
@@ -1524,13 +1601,13 @@ msgstr "Siete: Novato, Fácil, Intermedio, Difícil, Pesadilla, Infierno e Infin
 msgid "Seven. Newbie, Easy, Medium, Hard, Nightmare and Hell form the technique ladder, each defined by a clue count and a guaranteed technique band rather than a marketing label. Infinity sits above them, a curated set of record puzzles chosen by published rating."
 msgstr "Siete. Novato, Fácil, Intermedio, Difícil, Pesadilla e Infierno forman la escalera de técnicas, cada uno definido por un número de pistas y una banda de técnicas garantizada, no por una etiqueta de marketing. Infinito está por encima, una selección de sudokus récord elegidos por su valoración publicada."
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Shareable puzzle links and move-by-move replays of your recent games, the last 20 per difficulty"
-msgstr "Enlaces para compartir sudokus y repeticiones jugada a jugada de tus partidas recientes, las últimas 20 por dificultad"
-
 #: src/difficulty/components/nightmare-sudoku-page/nightmare-sudoku-page.tsx
 msgid "Size and shape. A wing is a fixed pattern of three or four cells you learn to recognise at a glance; a chain is built link by link and can run to any length, which is why chains sit a full band above wings on the SE scale."
 msgstr "El tamaño y la forma. Un wing es un patrón fijo de tres o cuatro celdas que aprendes a reconocer de un vistazo; una cadena se construye enlace a enlace y puede tener cualquier longitud, y por eso las cadenas están una banda entera por encima de los wings en la escala SE."
+
+#: src/story/components/story-hint/story-hint.tsx
+msgid "So those four corners hold both {hintDigit}s. That is an <0>X-Wing</0>."
+msgstr "Así que esas cuatro esquinas se quedan con los dos {hintDigit}. Eso es un <0>X-Wing</0>."
 
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 #: src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx
@@ -1575,6 +1652,10 @@ msgstr "¿Detectas los fish y los wings con fiabilidad? Sube al <0>cuaderno de s
 #: src/home/components/home-page/home-page.tsx
 msgid "Stuck on a puzzle?"
 msgstr "¿Te has atascado con un sudoku?"
+
+#: src/story/components/story-hint/story-hint.tsx
+msgid "Stuck? See why."
+msgstr "¿Atascado? Mira por qué."
 
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 #: src/difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx
@@ -1639,10 +1720,6 @@ msgstr "Suuudokuuu tiene siete niveles de dificultad: seis que exigen cada uno u
 msgid "Suuudokuuu’s hardest tier: {infinityCorpusSize} of the hardest sudoku puzzles ever published, each with a published SE rating of {minimumRatingLabel} or more, playable for free with no ads."
 msgstr "El nivel más difícil de Suuudokuuu: {infinityCorpusSize} de los sudokus más difíciles jamás publicados, cada uno con una valoración SE publicada de {minimumRatingLabel} o más, para jugar gratis y sin anuncios."
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Technique-aware hints that name the exact solving pattern, not just the next digit"
-msgstr "Pistas que nombran la técnica exacta para resolver, no solo el siguiente número"
-
 #: src/chrome/components/site-header/site-header.tsx
 msgid "Techniques"
 msgstr "Técnicas"
@@ -1654,6 +1731,10 @@ msgstr "Términos de uso"
 #: src/chrome/components/site-header/site-header.tsx
 msgid "Text size"
 msgstr "Tamaño del texto"
+
+#: src/story/components/home-story/home-story.tsx
+msgid "That move is a Hidden Single"
+msgstr "Esa jugada es un único oculto"
 
 #: src/printable/components/printable-nightmare-sudoku-page/printable-nightmare-sudoku-page.tsx
 msgid "The {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, sized so a chain crossing the whole grid still fits comfortably on one sheet. Full solved grids close the booklet, which matters more here than at the easier tiers — a single missed elimination partway along a chain compounds quickly, and a printed answer key catches it. The measured spread behind these claims lives in the <0>sudoku difficulty rating guide</0>."
@@ -1825,6 +1906,10 @@ msgstr "Qué hace que un sudoku sea Novato"
 msgid "What makes a puzzle Nightmare"
 msgstr "Qué hace que un sudoku sea Pesadilla"
 
+#: src/story/components/home-story/home-story.tsx
+msgid "What sudoku looks like here"
+msgstr "Cómo es el sudoku aquí"
+
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 msgid "What technique does an Easy sudoku booklet require?"
 msgstr "¿Qué técnica exige un cuaderno de sudoku Fácil?"
@@ -1910,10 +1995,6 @@ msgstr "Por qué el papel ayuda con las cadenas"
 msgid "Why players stay"
 msgstr "Por qué los jugadores se quedan"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Works fully offline once installed on iOS or Android"
-msgstr "Funciona totalmente sin conexión una vez instalado en iOS o Android"
-
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Write candidates into a cell only once scanning stops producing placements."
 msgstr "Escribe candidatos en una celda solo cuando el barrido deje de producir colocaciones."
@@ -1978,3 +2059,11 @@ msgstr "Sí. El PDF se descarga gratis, sin cuenta y sin marca de agua, e incluy
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Yes. This site places no restriction on printing or redistributing the PDFs — including handing them out in a classroom, a tutoring session or a worksheet packet."
 msgstr "Sí. Este sitio no impone ninguna restricción para imprimir ni redistribuir los PDF, incluso para repartirlos en una clase, en una tutoría o en un paquete de fichas."
+
+#: src/home/components/home-page/home-page.tsx
+msgid "Your {digit} is already in. Play on right here, or pick any of seven difficulty levels in the app."
+msgstr "Tu {digit} ya está puesto. Sigue jugando aquí mismo o elige en la app cualquiera de los siete niveles de dificultad."
+
+#: src/home/components/home-page/home-page.tsx
+msgid "Your turn"
+msgstr "Te toca"

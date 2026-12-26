@@ -1051,6 +1051,7 @@
         {
             "files": [
                 "packages/landing/src/home/**/*.{ts,tsx}",
+                "packages/landing/src/story/components/{home-story,story-headline,story-hint,story-levels,story-scene}/*.tsx",
                 "packages/landing/src/chrome/components/**/*.{ts,tsx}",
                 "packages/landing/src/difficulty/components/difficulty-{playable,live}-board/*.tsx",
                 "packages/landing/src/difficulty/components/*-page/*.tsx",

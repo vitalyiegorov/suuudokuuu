@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: bn\n"
 
+#. placeholder {0}: countClues(readAt(levels, index))
+#: src/story/components/story-levels/story-levels.tsx
+msgid "{0, plural, one {# clue} other {# clues}}"
+msgstr "{0, plural, one {#টি সূত্র} other {#টি সূত্র}}"
+
 #: src/difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx
 msgid "{clueCount} clues out of 81 cells — only one fewer than Medium, which is exactly why the tier is defined by the techniques it requires rather than by its clue count."
 msgstr "৮১টি ঘরের মধ্যে {clueCount}টি সূত্র — মাঝারির চেয়ে মাত্র একটি কম, আর ঠিক এ কারণেই এই স্তরকে সূত্রসংখ্যা দিয়ে নয়, প্রয়োজনীয় কৌশল দিয়ে সংজ্ঞায়িত করা হয়েছে।"
@@ -160,6 +165,10 @@ msgid "<0>Easy</0> — {easyClueCount} clues, guaranteed to need at least one hi
 msgstr "<0>সহজ</0> — {easyClueCount}টি সূত্র; অন্তত একটি লুকানো একক লাগবেই, এর বেশি কখনও নয়।"
 
 #: src/home/components/home-page/home-page.tsx
+msgid "<0>Every puzzle guaranteed</0> to have exactly one solution, and every tier below Infinity solvable without guessing"
+msgstr "<0>প্রতিটি ধাঁধার ঠিক একটিই সমাধান নিশ্চিত</0>, আর অসীমের নিচের প্রতিটি স্তর অনুমান ছাড়াই সমাধান করা যায়"
+
+#: src/home/components/home-page/home-page.tsx
 msgid "<0>Full House</0> — the simplest possible move, filling the last empty cell in a unit."
 msgstr "<0>শেষ খালি ঘর</0> — সবচেয়ে সহজ চাল: কোনো ইউনিটের শেষ ফাঁকা ঘরটি পূরণ করা।"
 
@@ -219,9 +228,29 @@ msgstr "<0>দুঃস্বপ্ন।</0> সবসময় ফিশ ও �
 msgid "<0>Nightmare</0> — {nightmareClueCount} clues, guaranteed to stall on wings and to yield to chains and coloring."
 msgstr "<0>দুঃস্বপ্ন</0> — {nightmareClueCount}টি সূত্র; উইংয়ে আটকে যাবে এবং শৃঙ্খল ও রঙকরণে এগোবে, এটি নিশ্চিত।"
 
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>No ads, no account and no tracking</0> inside the game, on the web or in the app"
+msgstr "গেমে <0>কোনো বিজ্ঞাপন, অ্যাকাউন্ট বা ট্র্যাকিং নেই</0> — ওয়েবে বা অ্যাপে, কোথাও নয়"
+
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "<0>Row rule.</0> Each of the nine rows must contain the digits 1 to 9 exactly once each."
 msgstr "<0>সারি নিয়ম।</0> নয়টি সারির প্রতিটিতে ১ থেকে ৯ পর্যন্ত প্রতিটি অঙ্ক ঠিক একবার করে থাকতে হবে।"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Seven difficulty levels</0> from Newbie through Hell to Infinity, the top tier serving record puzzles such as Everest and AI Escargot"
+msgstr "নতুন থেকে নরক হয়ে অসীম পর্যন্ত <0>সাতটি কঠিনতার স্তর</0>, সর্বোচ্চ স্তরে Everest ও AI Escargot-এর মতো রেকর্ড ধাঁধা"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Shareable puzzle links and move-by-move replays</0> of your recent games, the last 20 per difficulty"
+msgstr "<0>শেয়ার করার মতো ধাঁধার লিংক এবং সাম্প্রতিক গেমগুলোর চাল ধরে ধরে রিপ্লে</0>, প্রতিটি কঠিনতার শেষ ২০টি"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Technique-aware hints</0> that name the exact solving pattern, not just the next digit"
+msgstr "<0>কৌশল-সচেতন হিন্ট</0>, যা কেবল পরবর্তী অঙ্ক নয়, সঠিক সমাধান প্যাটার্নের নাম বলে"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "<0>Works fully offline</0> once installed on iOS or Android"
+msgstr "iOS বা Android-এ ইনস্টলের পর <0>সম্পূর্ণ অফলাইনে চলে</0>"
 
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 msgid "A board that a full-house-and-naked-single solver can finish is rejected as too easy for the tier."
@@ -330,10 +359,6 @@ msgstr "প্রায়-ফিশ: সারি বা কলামগুল�
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 msgid "An Easy board from the same generator the app uses. Play it right here."
 msgstr "এই অ্যাপ যে জেনারেটর ব্যবহার করে, তারই তৈরি একটি সহজ বোর্ড। এখানেই খেলুন।"
-
-#: src/home/components/home-page/home-page.tsx
-msgid "An Easy board to start with. Play it right here, or pick any of seven difficulty levels in the app."
-msgstr "শুরু করার জন্য একটি সহজ বোর্ড। এখানেই খেলুন, অথবা অ্যাপে সাতটি কঠিনতার স্তরের যেকোনোটি বেছে নিন।"
 
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 msgid "An Infinity record puzzle from the same curated set the app uses, reshuffled. Play it right here."
@@ -531,9 +556,21 @@ msgstr "App Store থেকে ডাউনলোড করুন"
 msgid "Download the PDF and open it in any PDF reader, then print at 100% scale on US Letter paper. Every grid is drawn with vector lines and standard PDF fonts, so there is nothing to rasterize and no quality loss at any print size."
 msgstr "PDF ডাউনলোড করে যেকোনো PDF রিডারে খুলুন, তারপর US Letter কাগজে ১০০% স্কেলে ছাপুন। প্রতিটি গ্রিড ভেক্টর রেখা ও আদর্শ PDF ফন্টে আঁকা, তাই র‍্যাস্টারাইজ করার কিছু নেই এবং যেকোনো ছাপার মাপে মান কমে না।"
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Drag to spin"
+msgstr "ঘোরাতে টানুন"
+
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 msgid "Each game reshuffles the grid, so a familiar record puzzle never looks the same twice."
 msgstr "প্রতিটি খেলায় গ্রিড নতুন করে সাজানো হয়, তাই চেনা কোনো রেকর্ড ধাঁধাকে কখনও একইরকম দেখায় না।"
+
+#: src/story/components/home-story/home-story.tsx
+msgid "Each row, column and box holds every digit exactly once. So the glowing {digit}s leave this box only one place for its own."
+msgstr "প্রতিটি সারি, কলাম ও বক্সে প্রতিটি অঙ্ক ঠিক একবার থাকে। তাই জ্বলজ্বলে {digit}গুলো এই বক্সে তার নিজের ওই অঙ্কটির জন্য কেবল একটি জায়গাই রাখে।"
+
+#: src/story/components/story-hint/story-hint.tsx
+msgid "Each small {hintDigit} marks a cell where an {hintDigit} could still go. Two rows have only two of them, in the same columns."
+msgstr "প্রতিটি ছোট {hintDigit} এমন একটি ঘর দেখায়, যেখানে এখনও {hintDigit} বসতে পারে। দুটি সারিতে এমন আছে মাত্র দুটি করে, একই কলামগুলোতে।"
 
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Each tier links to a full page with a live puzzle preview and the honest difficulty facts from our <0>sudoku difficulty rating guide</0>. The PDF itself only ever needs a printer."
@@ -546,6 +583,7 @@ msgstr "সহজতর স্তর"
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Easy"
 msgstr "সহজ"
 
@@ -610,13 +648,13 @@ msgstr "প্রতিটি নামধারী কৌশল একই স�
 msgid "Every Newbie board is rated on the SE (Sudoku Explainer) scale the moment it is created. Our published sample of {sampleSize} Newbie boards measures SE {seRatingRange} — the very bottom of a scale that runs to 12, and below what most SE-based charts even bother to name. Newbie exists to teach the row-column-box overlap that every later technique builds on, not to test it. The measured range for this tier and every other is published in our <0>sudoku difficulty rating guide</0>. Treat a fast, mistake-free Newbie solve as confirmation you’re ready for Easy, not as a benchmark worth chasing for its own sake."
 msgstr "প্রতিটি নতুন-স্তরের বোর্ড তৈরি হওয়ার মুহূর্তেই SE (Sudoku Explainer) স্কেলে রেটিং পায়। আমাদের প্রকাশিত {sampleSize}টি নতুন বোর্ডের নমুনায় SE {seRatingRange} পাওয়া গেছে — ১২ পর্যন্ত বিস্তৃত স্কেলের একেবারে নিচে, এবং SE-ভিত্তিক বেশিরভাগ চার্টে যে স্তরের নামও দেওয়া হয় না তার নিচে। নতুন স্তরের উদ্দেশ্য সারি-কলাম-বক্সের সেই মিল শেখানো, যার ওপর পরের প্রতিটি কৌশল দাঁড়িয়ে — তা পরীক্ষা করা নয়। এই স্তর ও অন্য প্রতিটি স্তরের মাপা পরিসর আমাদের <0>সুডোকু কঠিনতা রেটিং নির্দেশিকা</0>-য় প্রকাশিত। ভুলহীন দ্রুত একটি নতুন-স্তরের সমাধানকে সহজের জন্য প্রস্তুত হওয়ার নিশ্চয়তা ধরুন, নিজের জন্য তাড়া করার মতো মাপকাঠি নয়।"
 
+#: src/story/components/story-hint/story-hint.tsx
+msgid "Every other {hintDigit} in those columns can go."
+msgstr "ওই কলামগুলোর বাকি সব {hintDigit} বাদ দেওয়া যায়।"
+
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Every PDF is set to US Letter and drawn with vector lines and text, so it prints crisply at any size. Open the file, print at 100% scale (not “fit to page”, which can distort the grid on some printers), and print single-sided if you want to keep the solutions on separate sheets from the puzzles."
 msgstr "প্রতিটি PDF US Letter মাপে এবং ভেক্টর রেখা ও লেখায় আঁকা, তাই যেকোনো মাপে পরিষ্কার ছাপা হয়। ফাইলটি খুলে ১০০% স্কেলে ছাপুন (“পাতায় ফিট করুন” নয়, যা কিছু প্রিন্টারে গ্রিড বিকৃত করতে পারে), আর সমাধানগুলো ধাঁধা থেকে আলাদা পাতায় রাখতে চাইলে এক পাশে ছাপুন।"
-
-#: src/home/components/home-page/home-page.tsx
-msgid "Every puzzle guaranteed to have exactly one solution, and every tier below Infinity solvable without guessing"
-msgstr "প্রতিটি ধাঁধার ঠিক একটিই সমাধান নিশ্চিত, আর অসীমের নিচের প্রতিটি স্তর অনুমান ছাড়াই সমাধান করা যায়"
 
 #: src/printable/components/printable-hell-sudoku-page/printable-hell-sudoku-page.tsx
 msgid "Every puzzle in this booklet comes from a bundled corpus that Suuudokuuu checks with two independent solving algorithms — a Dancing Links exact-cover solver and a typed-array bitmask solver — before it ships, so each grid is confirmed to have exactly one solution. The corpus draws from the tdoku project’s 17-clue catalog and the magictour top1465 hard-puzzle list, and each puzzle is also solved logically and rated on the SE scale as the corpus is packed. Only boards whose hardest step is a forcing chain survive; anything that falls to a chain, coloring or AIC is dropped, because neither the clue count nor the source list alone would be enough to promise a Hell puzzle. Every survivor still solves on our technique ladder without guessing, so every puzzle here is guaranteed solvable by logic before you ever pick up a pencil."
@@ -633,6 +671,10 @@ msgstr "প্রতিটি ধাঁধায় বাধ্যকারী 
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Every puzzle needs a forcing chain, drawn from our bundled, verified Hell corpus. See the <0>Hell sudoku lander</0> to play it digitally."
 msgstr "প্রতিটি ধাঁধায় বাধ্যকারী শৃঙ্খল লাগে, যা আমাদের সংযুক্ত, যাচাই করা নরক সংগ্রহ থেকে নেওয়া। ডিজিটালভাবে খেলতে <0>নরক সুডোকু পাতা</0> দেখুন।"
+
+#: src/story/components/home-story/home-story.tsx
+msgid "Every slice of this cube is a solved sudoku. Every puzzle has exactly one solution."
+msgstr "এই ঘনকের প্রতিটি স্তর একটি সমাধান করা সুডোকু। প্রতিটি ধাঁধার ঠিক একটিই সমাধান।"
 
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Every Sudoku rule is really the same constraint applied to three different kinds of unit. Learn the constraint once and you already know all three rules."
@@ -682,6 +724,10 @@ msgstr "কয়েকটি ফাঁকা ঘরসহ প্রতিটি
 msgid "Free and source-available under the {SITE_LICENSE} license. No ads, no account, no tracking in the game — read <0>why</0> or browse the <1>full source on GitHub</1>. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC."
 msgstr "বিনামূল্যে, আর সোর্স কোড {SITE_LICENSE} লাইসেন্সের অধীনে প্রকাশ্য। গেমে কোনো বিজ্ঞাপন, অ্যাকাউন্ট বা ট্র্যাকিং নেই — <0>কেন</0> তা পড়ুন অথবা <1>GitHub-এ পূর্ণ সোর্স</1> দেখুন। Apple এবং Apple লোগো Apple Inc.-এর ট্রেডমার্ক, যা যুক্তরাষ্ট্র ও অন্যান্য দেশে নিবন্ধিত। App Store Apple Inc.-এর একটি সার্ভিস মার্ক। Google Play এবং Google Play লোগো Google LLC-এর ট্রেডমার্ক।"
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Free in your browser. Fully offline in the apps."
+msgstr "ব্রাউজারে বিনামূল্যে। অ্যাপে পুরোপুরি অফলাইনে।"
+
 #: src/home/components/home-page/home-page.tsx
 msgid "Free online sudoku means playing the classic 9×9 number puzzle in a browser or app with no purchase, install limit or paywall, and {SITE_NAME} is a free, source-available implementation of it — seven difficulty levels from Newbie to Infinity, technique-explaining guides, no ads and no tracking in the game. Solve in the browser or install the app; your progress, streaks and stats stay on the device you play on. See <0>why {SITE_NAME} is built this way</0> for the full, verifiable case."
 msgstr "ফ্রি অনলাইন সুডোকু মানে ক্লাসিক ৯×৯ সংখ্যার ধাঁধা ব্রাউজার বা অ্যাপে খেলা, কোনো কেনাকাটা, ইনস্টলের সীমা বা পেওয়াল ছাড়া, আর {SITE_NAME} তারই একটি বিনামূল্যের, প্রকাশ্য সোর্স কোডের রূপ — নতুন থেকে অসীম পর্যন্ত সাতটি কঠিনতার স্তর, কৌশল ব্যাখ্যা করা নির্দেশিকা, গেমে কোনো বিজ্ঞাপন বা ট্র্যাকিং নেই। ব্রাউজারে সমাধান করুন বা অ্যাপ ইনস্টল করুন; আপনার অগ্রগতি, ধারা ও পরিসংখ্যান যে ডিভাইসে খেলেন সেখানেই থাকে। পূর্ণ, যাচাইযোগ্য কারণের জন্য দেখুন <0>{SITE_NAME} কেন এভাবে তৈরি</0>।"
@@ -729,6 +775,7 @@ msgstr "নিশ্চিন্তে সমাধানের জন্য ভ
 #: src/difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx
 #: src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Hard"
 msgstr "কঠিন"
 
@@ -773,6 +820,7 @@ msgstr "এখানকার কঠিনতা আসে প্রতিটি
 #: src/difficulty/components/hell-sudoku-page/hell-sudoku-page.tsx
 #: src/printable/components/printable-hell-sudoku-page/printable-hell-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Hell"
 msgstr "নরক"
 
@@ -911,6 +959,10 @@ msgstr "স্তরের সিঁড়ি কীভাবে গড়া"
 msgid "How the puzzles are verified"
 msgstr "ধাঁধাগুলো কীভাবে যাচাই করা হয়"
 
+#: src/story/components/story-hint/story-hint.tsx
+msgid "How the X-Wing works"
+msgstr "X-Wing যেভাবে কাজ করে"
+
 #: src/chrome/components/site-footer/site-footer.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
@@ -940,6 +992,7 @@ msgstr "Everest (SE 11.9), Platinum Blonde (SE 10.9) ও AI Escargot (SE 10.6) �
 #: src/difficulty/components/infinity-sudoku-page/infinity-sudoku-page.tsx
 #: src/printable/components/printable-infinity-sudoku-page/printable-infinity-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Infinity"
 msgstr "অসীম"
 
@@ -1087,6 +1140,7 @@ msgstr "লুকানো একক খুঁজুন"
 #: src/difficulty/components/medium-sudoku-page/medium-sudoku-page.tsx
 #: src/printable/components/printable-medium-sudoku-page/printable-medium-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Medium"
 msgstr "মাঝারি"
 
@@ -1122,6 +1176,7 @@ msgstr "গ্রিডটিই নতুন লাগছে? ওপরের �
 #: src/difficulty/components/newbie-sudoku-page/newbie-sudoku-page.tsx
 #: src/printable/components/printable-newbie-sudoku-page/printable-newbie-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Newbie"
 msgstr "নতুন"
 
@@ -1149,6 +1204,7 @@ msgstr "নতুন সুডোকু সম্পর্কে সাধার
 #: src/difficulty/components/nightmare-sudoku-page/nightmare-sudoku-page.tsx
 #: src/printable/components/printable-nightmare-sudoku-page/printable-nightmare-sudoku-page.tsx
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
+#: src/story/components/story-levels/story-levels.tsx
 msgid "Nightmare"
 msgstr "দুঃস্বপ্ন"
 
@@ -1177,9 +1233,17 @@ msgstr "দুঃস্বপ্ন সুডোকু"
 msgid "Nightmare Sudoku FAQ"
 msgstr "দুঃস্বপ্ন সুডোকু সম্পর্কে সাধারণ প্রশ্ন"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "No ads, no account and no tracking inside the game, on the web or in the app"
-msgstr "গেমে কোনো বিজ্ঞাপন, অ্যাকাউন্ট বা ট্র্যাকিং নেই — ওয়েবে বা অ্যাপে, কোথাও নয়"
+#: src/story/components/home-story/home-story.tsx
+msgid "Nine by nine. One answer."
+msgstr "নয় গুণ নয়। উত্তর একটাই।"
+
+#: src/story/components/home-story/home-story.tsx
+msgid "Nine digits. One rule."
+msgstr "নয়টি অঙ্ক। একটি নিয়ম।"
+
+#: src/story/components/home-story/home-story.tsx
+msgid "No ads. No account. No tracking."
+msgstr "বিজ্ঞাপন নেই। অ্যাকাউন্ট নেই। ট্র্যাকিং নেই।"
 
 #: src/difficulty/components/newbie-sudoku-page/newbie-sudoku-page.tsx
 msgid "No pencil marks, no elimination logic and no guessing are ever required."
@@ -1314,12 +1378,21 @@ msgstr "আমাদের {sampleSize}টি দুঃস্বপ্ন বো
 msgid "Our technique engine agrees that these boards sit past its reach. It knows every pattern on the <0>technique index</0>, up to the <1/> and the <2/>, and it still cannot finish a single Infinity puzzle on its own. That does not mean they need guessing; it means they need longer forcing nets than the engine implements. Hints are off by default on Nightmare, Hell and Infinity, and a setting turns them back on if you want the engine’s help for as far as it goes."
 msgstr "আমাদের কৌশল ইঞ্জিনও একমত যে এই বোর্ডগুলো তার নাগালের বাইরে। <0>কৌশল সূচি</0>-র প্রতিটি প্যাটার্ন, <1/> ও <2/> পর্যন্ত, সে জানে, তবুও একটি অসীম ধাঁধাও নিজে শেষ করতে পারে না। এর মানে এই নয় যে এগুলোতে অনুমান লাগে; মানে হলো ইঞ্জিন যতটা বাস্তবায়ন করেছে তার চেয়ে দীর্ঘ বাধ্যকারী নেট লাগে। দুঃস্বপ্ন, নরক ও অসীমে হিন্ট ডিফল্টভাবে বন্ধ থাকে, আর ইঞ্জিন যতদূর যায় ততদূর তার সাহায্য চাইলে একটি সেটিং তা আবার চালু করে।"
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Pause motion"
+msgstr "অ্যানিমেশন থামান"
+
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Pencil in every remaining candidate for the blank cells that are left, then work through the technique index in difficulty order to keep clearing them."
 msgstr "বাকি ফাঁকা ঘরগুলোর জন্য অবশিষ্ট প্রতিটি প্রার্থী পেন্সিলে লিখুন, তারপর সেগুলো পরিষ্কার করে যেতে কঠিনতার ক্রমে কৌশল সূচি ধরে এগোন।"
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Place the {digit}"
+msgstr "{digit} বসান"
+
 #: src/chrome/components/site-footer/site-footer.tsx
 #: src/chrome/components/site-header/site-header.tsx
+#: src/story/components/home-story/home-story.tsx
 msgid "Play"
 msgstr "খেলুন"
 
@@ -1360,7 +1433,7 @@ msgid "Play Nightmare Sudoku now"
 msgstr "এখনই দুঃস্বপ্ন সুডোকু খেলুন"
 
 #: src/difficulty/components/sudoku-difficulties-page/sudoku-difficulties-page.tsx
-#: src/home/components/home-page/home-page.tsx
+#: src/story/components/home-story/home-story.tsx
 msgid "Play now"
 msgstr "এখনই খেলুন"
 
@@ -1496,6 +1569,10 @@ msgstr "আকার চিনে নেওয়ার বদলে বাদ �
 msgid "Record puzzles such as Everest and AI Escargot, printed as originally published. See the <0>Infinity sudoku lander</0> to play them digitally."
 msgstr "Everest ও AI Escargot-এর মতো রেকর্ড ধাঁধা, যেভাবে মূলত প্রকাশিত হয়েছিল সেভাবেই ছাপা। ডিজিটালভাবে খেলতে <0>অসীম সুডোকু পাতা</0> দেখুন।"
 
+#: src/story/components/home-story/home-story.tsx
+msgid "Resume motion"
+msgstr "অ্যানিমেশন আবার চালান"
+
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Scan for missing units"
 msgstr "অনুপস্থিত ইউনিট খুঁজুন"
@@ -1512,9 +1589,9 @@ msgstr "আগে ChatGPT-তে সেট আপ করুন"
 msgid "Set up in Claude"
 msgstr "Claude-এ সেট আপ করুন"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Seven difficulty levels from Newbie through Hell to Infinity, the top tier serving record puzzles such as Everest and AI Escargot"
-msgstr "নতুন থেকে নরক হয়ে অসীম পর্যন্ত সাতটি কঠিনতার স্তর, সর্বোচ্চ স্তরে Everest ও AI Escargot-এর মতো রেকর্ড ধাঁধা"
+#: src/story/components/home-story/home-story.tsx
+msgid "Seven levels"
+msgstr "সাতটি স্তর"
 
 #: src/home/components/home-page/home-page.tsx
 msgid "Seven: Newbie, Easy, Medium, Hard, Nightmare, Hell and Infinity. Hell puzzles come from a bundled, verified corpus of boards that each need a forcing chain, beyond anything Nightmare asks for, and <0>Infinity</0> serves record puzzles such as Everest and AI Escargot."
@@ -1524,13 +1601,13 @@ msgstr "সাতটি: নতুন, সহজ, মাঝারি, কঠি�
 msgid "Seven. Newbie, Easy, Medium, Hard, Nightmare and Hell form the technique ladder, each defined by a clue count and a guaranteed technique band rather than a marketing label. Infinity sits above them, a curated set of record puzzles chosen by published rating."
 msgstr "সাতটি। নতুন, সহজ, মাঝারি, কঠিন, দুঃস্বপ্ন ও নরক কৌশলের সিঁড়ি গড়ে, প্রতিটি সূত্রসংখ্যা ও নিশ্চিত কৌশল-পরিসর দিয়ে সংজ্ঞায়িত, কোনো বিপণন-লেবেল দিয়ে নয়। অসীম এর ওপরে বসে, প্রকাশিত রেটিং দেখে বাছাই করা রেকর্ড ধাঁধার একটি সংগ্রহ।"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Shareable puzzle links and move-by-move replays of your recent games, the last 20 per difficulty"
-msgstr "শেয়ার করার মতো ধাঁধার লিংক এবং সাম্প্রতিক গেমগুলোর চাল ধরে ধরে রিপ্লে, প্রতিটি কঠিনতার শেষ ২০টি"
-
 #: src/difficulty/components/nightmare-sudoku-page/nightmare-sudoku-page.tsx
 msgid "Size and shape. A wing is a fixed pattern of three or four cells you learn to recognise at a glance; a chain is built link by link and can run to any length, which is why chains sit a full band above wings on the SE scale."
 msgstr "আকার ও গড়ন। উইং তিন বা চার ঘরের একটি নির্দিষ্ট প্যাটার্ন, যা এক নজরে চিনতে শেখা যায়; শৃঙ্খল সংযোগ ধরে ধরে গড়া হয় এবং যেকোনো দৈর্ঘ্যের হতে পারে, আর ঠিক এ কারণেই SE স্কেলে শৃঙ্খল উইংয়ের পুরো এক ধাপ ওপরে থাকে।"
+
+#: src/story/components/story-hint/story-hint.tsx
+msgid "So those four corners hold both {hintDigit}s. That is an <0>X-Wing</0>."
+msgstr "তাই ওই চার কোণেই দুটি {hintDigit} বসবে। এটাই <0>X-Wing</0>।"
 
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 #: src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx
@@ -1575,6 +1652,10 @@ msgstr "ফিশ ও উইং নির্ভরযোগ্যভাবে �
 #: src/home/components/home-page/home-page.tsx
 msgid "Stuck on a puzzle?"
 msgstr "কোনো ধাঁধায় আটকে গেছেন?"
+
+#: src/story/components/story-hint/story-hint.tsx
+msgid "Stuck? See why."
+msgstr "আটকে গেছেন? কারণ দেখুন।"
 
 #: src/difficulty/components/easy-sudoku-page/easy-sudoku-page.tsx
 #: src/difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx
@@ -1639,10 +1720,6 @@ msgstr "Suuudokuuu-তে সাতটি কঠিনতার স্তর আ
 msgid "Suuudokuuu’s hardest tier: {infinityCorpusSize} of the hardest sudoku puzzles ever published, each with a published SE rating of {minimumRatingLabel} or more, playable for free with no ads."
 msgstr "Suuudokuuu-র সবচেয়ে কঠিন স্তর: এ পর্যন্ত প্রকাশিত সবচেয়ে কঠিন {infinityCorpusSize}টি সুডোকু ধাঁধা, প্রতিটির প্রকাশিত SE রেটিং {minimumRatingLabel} বা তার বেশি, বিজ্ঞাপন ছাড়াই বিনামূল্যে খেলার জন্য।"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Technique-aware hints that name the exact solving pattern, not just the next digit"
-msgstr "কৌশল-সচেতন হিন্ট, যা কেবল পরবর্তী অঙ্ক নয়, সঠিক সমাধান প্যাটার্নের নাম বলে"
-
 #: src/chrome/components/site-header/site-header.tsx
 msgid "Techniques"
 msgstr "কৌশল"
@@ -1654,6 +1731,10 @@ msgstr "ব্যবহারের শর্তাবলী"
 #: src/chrome/components/site-header/site-header.tsx
 msgid "Text size"
 msgstr "লেখার আকার"
+
+#: src/story/components/home-story/home-story.tsx
+msgid "That move is a Hidden Single"
+msgstr "এই চালটি একটি লুকানো একক"
 
 #: src/printable/components/printable-nightmare-sudoku-page/printable-nightmare-sudoku-page.tsx
 msgid "The {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, sized so a chain crossing the whole grid still fits comfortably on one sheet. Full solved grids close the booklet, which matters more here than at the easier tiers — a single missed elimination partway along a chain compounds quickly, and a printed answer key catches it. The measured spread behind these claims lives in the <0>sudoku difficulty rating guide</0>."
@@ -1825,6 +1906,10 @@ msgstr "একটি ধাঁধা কী করে নতুন হয়"
 msgid "What makes a puzzle Nightmare"
 msgstr "একটি ধাঁধা কী করে দুঃস্বপ্ন হয়"
 
+#: src/story/components/home-story/home-story.tsx
+msgid "What sudoku looks like here"
+msgstr "এখানে সুডোকু দেখতে যেমন"
+
 #: src/printable/components/printable-easy-sudoku-page/printable-easy-sudoku-page.tsx
 msgid "What technique does an Easy sudoku booklet require?"
 msgstr "সহজ সুডোকু বুকলেটে কোন কৌশল লাগে?"
@@ -1910,10 +1995,6 @@ msgstr "শৃঙ্খলে কাগজ কেন সাহায্য ক�
 msgid "Why players stay"
 msgstr "খেলোয়াড়রা কেন থেকে যান"
 
-#: src/home/components/home-page/home-page.tsx
-msgid "Works fully offline once installed on iOS or Android"
-msgstr "iOS বা Android-এ ইনস্টলের পর সম্পূর্ণ অফলাইনে চলে"
-
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "Write candidates into a cell only once scanning stops producing placements."
 msgstr "স্ক্যান করে আর বসানোর জায়গা না পেলে তবেই ঘরে প্রার্থী লিখুন।"
@@ -1978,3 +2059,11 @@ msgstr "হ্যাঁ। PDF বিনামূল্যে ডাউনলো
 #: src/printable/components/printable-sudoku-page/printable-sudoku-page.tsx
 msgid "Yes. This site places no restriction on printing or redistributing the PDFs — including handing them out in a classroom, a tutoring session or a worksheet packet."
 msgstr "হ্যাঁ। এই সাইট PDF ছাপা বা পুনর্বিতরণে কোনো বিধিনিষেধ রাখে না — শ্রেণিকক্ষে, টিউটরিং সেশনে বা ওয়ার্কশিট প্যাকেটে বিলি করাও এর মধ্যে পড়ে।"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "Your {digit} is already in. Play on right here, or pick any of seven difficulty levels in the app."
+msgstr "আপনার {digit} বসে গেছে। এখানেই খেলে যান, অথবা অ্যাপে সাতটি কঠিনতার স্তরের যেকোনোটি বেছে নিন।"
+
+#: src/home/components/home-page/home-page.tsx
+msgid "Your turn"
+msgstr "আপনার পালা"
