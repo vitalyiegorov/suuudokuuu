@@ -1,15 +1,11 @@
 import { useLingui } from '@lingui/react/macro';
-import { AppButton, resolveUnistyleForAnimated } from '@suuudokuuu/ui';
-import { use } from 'react';
+import { AppButton } from '@suuudokuuu/ui';
 import { View } from 'react-native';
 
-import { ScreenChromeScrollView } from '@rnw-community/react-native-screen-chrome';
 import { isDefined } from '@rnw-community/shared';
 
-import { ChromePage } from '../../../@generic/components/chrome-page/chrome-page';
-import { Header } from '../../../@generic/components/header/header';
-import { TabBarInsetContext } from '../../../@generic/components/main-tab-layout/context/tab-bar-inset.context';
-import { AppScreenChromeTopFadeScrollAnimation } from '../../../@generic/constants/screen-chrome-config.constant';
+import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page';
+import { ScreenChromeWashAlphaContext } from '../../../@generic/components/screen-chrome-theme-provider/context/screen-chrome-wash-alpha.context';
 import { DailyCard } from '../../../daily/components/daily-card/daily-card';
 import { DailyNextPuzzleBar } from '../../../daily/components/daily-next-puzzle-bar/daily-next-puzzle-bar';
 import { DailyRecentSolves } from '../../../daily/components/daily-recent-solves/daily-recent-solves';
@@ -27,16 +23,8 @@ import { useResumeGame } from '../../../game/hooks/use-resume-game.hook';
 import { DailyScreenSelectors } from './daily-screen.selectors';
 import { DailyScreenStyles as styles } from './daily-screen.styles';
 
-const DailyScreenBottomScrollPadding = 12;
-const DailyScreenTopContentPadding = 26;
-const DailyScreenTopEdgeFadeProps = {
-    height: DailyScreenTopContentPadding,
-    scrollAnimation: AppScreenChromeTopFadeScrollAnimation
-};
-
 export const DailyScreen = () => {
     const { t } = useLingui();
-    const tabBarInset = use(TabBarInsetContext);
     const {
         bestStreak,
         completedDayNumbers,
@@ -61,7 +49,7 @@ export const DailyScreen = () => {
     const actionText = isInProgress ? t`Continue` : t`Play today`;
     const todayResult = dailyResults.find(dailyResult => dailyResult.dailyDayNumber === todayDayNumber);
     const recentDays = dailyGetCompletedDays(completedDayNumbers, todayDayNumber, dailyResults);
-    const contentInsetBottom = DailyScreenBottomScrollPadding + tabBarInset;
+    const streakPill = <DailyStreakPill isTodaySolved={isCompleted} streak={streak} />;
     const shareButton = isDefined(todayResult) ? <DailyShareButton encodedState={todayResult.encodedState} /> : null;
     const todayContent = isCompleted ? (
         <DailyTodayResult difficulty={difficulty} result={todayResult} />
@@ -85,21 +73,13 @@ export const DailyScreen = () => {
     );
 
     return (
-        <ChromePage testID={DailyScreenSelectors.Root} topEdgeFadeProps={DailyScreenTopEdgeFadeProps}>
-            <ScreenChromeScrollView
-                contentContainerStyle={resolveUnistyleForAnimated(styles.scrollContent)}
-                contentInsetBottom={contentInsetBottom}
-                contentInsetMode="additive"
-                contentInsetTop={DailyScreenTopContentPadding}
-                showsVerticalScrollIndicator={false}
-                style={resolveUnistyleForAnimated(styles.scrollView)}
+        <ScreenChromeWashAlphaContext value={1}>
+            <CollapsibleChromePage
+                contentContainerStyle={styles.scrollContent}
+                testID={DailyScreenSelectors.Root}
+                title={t`Daily`}
+                trailing={streakPill}
             >
-                <View style={styles.titleRow}>
-                    <Header maxFontSizeMultiplier={1.2} numberOfLines={1} style={styles.title} text={t`Daily`} />
-
-                    <DailyStreakPill isTodaySolved={isCompleted} streak={streak} />
-                </View>
-
                 <DailyCard>
                     {todayContent}
 
@@ -109,7 +89,7 @@ export const DailyScreen = () => {
                 <DailyWeekCard bestStreak={bestStreak} completedDayNumbers={completedDayNumbers} todayDayNumber={todayDayNumber} />
 
                 <DailyRecentSolves days={recentDays} />
-            </ScreenChromeScrollView>
-        </ChromePage>
+            </CollapsibleChromePage>
+        </ScreenChromeWashAlphaContext>
     );
 };

@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-import { PageHorizontalPaddingConstant } from '../../../@generic/constants/page-horizontal-padding.constant';
 import { ShortScreenHeightConstant } from '../../../@generic/constants/short-screen-height.constant';
 
-import { HomeScreenContentStackCompactGap, HomeScreenSetupSectionGap } from './constant/home-screen.constant';
+const HomeScreenContentStackCompactGap = 28;
+const HomeScreenSetupSectionGap = 15;
 
 const NarrowScreenWidth = 375;
 const OptionDescriptionFontSize = 12;
@@ -41,9 +41,6 @@ const HomeScreenStaticStyles = {
         alignItems: 'center',
         flexDirection: 'row',
         gap: 20
-    },
-    content: {
-        alignItems: 'stretch'
     },
     continueContent: {
         alignItems: 'center',
@@ -110,13 +107,6 @@ const HomeScreenStaticStyles = {
         fontWeight: '700',
         textAlign: 'start'
     },
-    hero: {
-        alignItems: 'center',
-        flexDirection: 'row',
-        gap: 14,
-        justifyContent: 'space-between',
-        width: '100%'
-    },
     historyValue: {
         fontSize: 19,
         fontWeight: '800',
@@ -172,10 +162,6 @@ const HomeScreenStaticStyles = {
         paddingVertical: 8,
         width: '100%'
     },
-    scrollView: {
-        flex: 1,
-        width: '100%'
-    },
     statsStrip: {
         alignItems: 'center',
         flexDirection: 'row',
@@ -199,28 +185,14 @@ const HomeScreenStaticStyles = {
         fontWeight: '800',
         lineHeight: 24,
         textAlign: 'center'
-    },
-    title: {
-        flexShrink: 1,
-        fontSize: 30,
-        lineHeight: 36,
-        marginBottom: 0,
-        minWidth: 0,
-        textAlign: 'start'
     }
 } as const;
 
 export const HomeScreenStyles = StyleSheet.create((theme, rt) => ({
     ...HomeScreenStaticStyles,
     contentStack: {
-        alignItems: 'stretch',
-        flexDirection: 'column',
         gap: rt.screen.height < ShortScreenHeightConstant ? theme.spacing.md : HomeScreenContentStackCompactGap,
-        width: '100%'
-    },
-    masthead: {
-        gap: 16,
-        width: '100%'
+        paddingBottom: 60
     },
     intentContentStack: {
         gap: 20
@@ -244,14 +216,6 @@ export const HomeScreenStyles = StyleSheet.create((theme, rt) => ({
         fontSize: rt.screen.width < NarrowScreenWidth ? OptionDescriptionNarrowFontSize : OptionDescriptionFontSize,
         lineHeight: 16,
         textAlign: 'start'
-    },
-    scrollContent: {
-        alignItems: 'center',
-        alignSelf: 'center',
-        maxWidth: theme.contentWidth.standard + PageHorizontalPaddingConstant * 2,
-        paddingBottom: 28,
-        paddingHorizontal: PageHorizontalPaddingConstant,
-        width: '100%'
     },
     setupSection: {
         gap: rt.screen.height < ShortScreenHeightConstant ? theme.spacing.sm : HomeScreenSetupSectionGap,

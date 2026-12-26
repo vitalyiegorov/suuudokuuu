@@ -105,8 +105,8 @@ test('offers today’s puzzle on a fresh profile', async ({ page }) => {
 
     const dailyScreen = page.getByTestId(DailyScreenSelectors.Root);
 
-    await expect(dailyScreen.getByTestId(DailyStreakPillSelectors.Streak)).toHaveText('0');
-    await expect(dailyScreen.getByTestId(DailyStreakPillSelectors.Root)).toHaveAttribute('aria-label', '0 day streak');
+    await expect(page.getByTestId(DailyStreakPillSelectors.Streak)).toHaveText('0');
+    await expect(page.getByTestId(DailyStreakPillSelectors.Root)).toHaveAttribute('aria-label', '0 day streak');
     await expect(dailyScreen.getByTestId(DailyWeekCardSelectors.BestStreak)).toHaveCount(0);
     await expect(dailyScreen.getByTestId(`${DailyWeekDaySelectors.Root}.${todayDayNumber}`)).toHaveAttribute('aria-label', /Today$/u);
     await expect(dailyScreen.getByTestId(`${DailyWeekDaySelectors.Root}.${todayDayNumber + 1}`)).toHaveAttribute(
@@ -132,7 +132,7 @@ test(
 
         const dailyScreen = page.getByTestId(DailyScreenSelectors.Root);
 
-        await expect(dailyScreen.getByTestId(DailyStreakPillSelectors.Streak)).toHaveText('1');
+        await expect(page.getByTestId(DailyStreakPillSelectors.Streak)).toHaveText('1');
         await expect(dailyScreen.getByTestId(`${DailyWeekDaySelectors.Root}.${todayDayNumber}`)).toHaveAttribute(
             'aria-label',
             /Solved today$/u
