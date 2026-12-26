@@ -1133,7 +1133,7 @@ msgstr "Aprende las técnicas por orden de dificultad en lugar de memorizar todo
 msgid "Learn to solve"
 msgstr "Aprende a resolver"
 
-#: src/puzzle/component/playable-puzzle-board.component.tsx
+#: src/difficulty/component/playable-puzzle-board.component.tsx
 msgid "Loading the board…"
 msgstr "Cargando el tablero…"
 
@@ -1441,7 +1441,7 @@ msgstr "Jugar ahora al sudoku Pesadilla"
 msgid "Play now"
 msgstr "Jugar ahora"
 
-#: src/puzzle/component/playable-puzzle-board.component.tsx
+#: src/difficulty/component/playable-puzzle-board.component.tsx
 msgid "Play this puzzle here"
 msgstr "Juega este sudoku aquí"
 

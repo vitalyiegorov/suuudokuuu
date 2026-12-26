@@ -1133,7 +1133,7 @@ msgstr "تکنیکیں مشکل کی ترتیب سے سیکھیں، ہر پیٹ�
 msgid "Learn to solve"
 msgstr "حل کرنا سیکھیں"
 
-#: src/puzzle/component/playable-puzzle-board.component.tsx
+#: src/difficulty/component/playable-puzzle-board.component.tsx
 msgid "Loading the board…"
 msgstr "بورڈ لوڈ ہو رہا ہے…"
 
@@ -1441,7 +1441,7 @@ msgstr "ڈراؤنا خواب سوڈوکو ابھی کھیلیں"
 msgid "Play now"
 msgstr "ابھی کھیلیں"
 
-#: src/puzzle/component/playable-puzzle-board.component.tsx
+#: src/difficulty/component/playable-puzzle-board.component.tsx
 msgid "Play this puzzle here"
 msgstr "یہ پزل یہیں کھیلیں"
 

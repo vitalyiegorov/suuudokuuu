@@ -1133,7 +1133,7 @@ msgstr "কৌশলগুলো একসঙ্গে সব প্যাটা
 msgid "Learn to solve"
 msgstr "সমাধান শিখুন"
 
-#: src/puzzle/component/playable-puzzle-board.component.tsx
+#: src/difficulty/component/playable-puzzle-board.component.tsx
 msgid "Loading the board…"
 msgstr "বোর্ড লোড হচ্ছে…"
 
@@ -1441,7 +1441,7 @@ msgstr "এখনই দুঃস্বপ্ন সুডোকু খেলু
 msgid "Play now"
 msgstr "এখনই খেলুন"
 
-#: src/puzzle/component/playable-puzzle-board.component.tsx
+#: src/difficulty/component/playable-puzzle-board.component.tsx
 msgid "Play this puzzle here"
 msgstr "এই ধাঁধাটি এখানেই খেলুন"
 

@@ -1133,7 +1133,7 @@ msgstr "Learn techniques in difficulty order rather than memorising every patter
 msgid "Learn to solve"
 msgstr "Learn to solve"
 
-#: src/puzzle/component/playable-puzzle-board.component.tsx
+#: src/difficulty/component/playable-puzzle-board.component.tsx
 msgid "Loading the board…"
 msgstr "Loading the board…"
 
@@ -1441,7 +1441,7 @@ msgstr "Play Nightmare Sudoku now"
 msgid "Play now"
 msgstr "Play now"
 
-#: src/puzzle/component/playable-puzzle-board.component.tsx
+#: src/difficulty/component/playable-puzzle-board.component.tsx
 msgid "Play this puzzle here"
 msgstr "Play this puzzle here"
 

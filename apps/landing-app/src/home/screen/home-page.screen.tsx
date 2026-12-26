@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import { SITE_NAME } from '../../@generic/constant/site-name.constant.ts';
 import { DifficultyLink } from '../../difficulty/component/difficulty-link.component.tsx';
+import { PlayablePuzzleBoard } from '../../difficulty/component/playable-puzzle-board.component.tsx';
 import { easySudokuPageMetadata } from '../../difficulty/metadata/easy-sudoku-page.metadata.ts';
 import { hardSudokuPageMetadata } from '../../difficulty/metadata/hard-sudoku-page.metadata.ts';
 import { hellSudokuPageMetadata } from '../../difficulty/metadata/hell-sudoku-page.metadata.ts';
@@ -19,7 +20,6 @@ import { howToPlayPageMetadata } from '../../lesson/metadata/how-to-play-page.me
 import { ChatPlayButtons } from '../../product/component/chat-play-buttons.component.tsx';
 import { whySuuudokuuuPageMetadata } from '../../product/metadata/why-suuudokuuu-page.metadata.ts';
 import { buildChatPlayLabels } from '../../product/util/build-chat-play-labels.util.ts';
-import { PlayablePuzzleBoard } from '../../puzzle/component/playable-puzzle-board.component.tsx';
 import { FaqPage } from '../../seo/component/faq-page.component.tsx';
 import { SoftwareApplicationSchema } from '../../seo/component/software-application-schema.component.tsx';
 import { WebSiteSchema } from '../../seo/component/web-site-schema.component.tsx';

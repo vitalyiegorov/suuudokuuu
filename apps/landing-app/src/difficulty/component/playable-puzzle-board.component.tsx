@@ -1,8 +1,8 @@
 import { useLingui } from '@lingui/react/macro';
 
-import { DifficultyPlayableBoard } from '../../difficulty/component/difficulty-playable-board.component.tsx';
+import { PuzzleBoard } from '../../puzzle/component/puzzle-board.component.tsx';
 
-import { PuzzleBoard } from './puzzle-board.component.tsx';
+import { DifficultyPlayableBoard } from './difficulty-playable-board.component.tsx';
 
 import type { ChatPlayLabelsInterface } from '../../product/interface/chat-play-labels.interface.ts';
 import type { DifficultyEnum } from '@suuudokuuu/generator';

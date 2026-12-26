@@ -3,8 +3,8 @@ import { ratePuzzle } from '@suuudokuuu/rating';
 
 import { isDefined } from '@rnw-community/shared';
 
+import { PlayablePuzzleBoard } from '../../difficulty/component/playable-puzzle-board.component.tsx';
 import { INFINITY_CORPUS_PUZZLES } from '../../difficulty/constant/infinity-corpus-puzzles.constant.ts';
-import { PlayablePuzzleBoard } from '../../puzzle/component/playable-puzzle-board.component.tsx';
 import { buildSharedPuzzleUrl } from '../../puzzle/util/build-shared-puzzle-url.util.ts';
 import { countClues } from '../../puzzle/util/count-clues.util.ts';
 

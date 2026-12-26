@@ -4,11 +4,11 @@ import Link from 'next/link';
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
+import { PlayablePuzzleBoard } from '../../difficulty/component/playable-puzzle-board.component.tsx';
 import { DIFFICULTY_NAMES } from '../../difficulty/constant/difficulty-names.constant.ts';
 import { DIFFICULTY_PAGE_PATHS } from '../../difficulty/constant/difficulty-page-paths.constant.ts';
 import { ChatPlayButtons } from '../../product/component/chat-play-buttons.component.tsx';
 import { buildChatPlayLabels } from '../../product/util/build-chat-play-labels.util.ts';
-import { PlayablePuzzleBoard } from '../../puzzle/component/playable-puzzle-board.component.tsx';
 import { PuzzleBoard } from '../../puzzle/component/puzzle-board.component.tsx';
 import { countClues } from '../../puzzle/util/count-clues.util.ts';
 import { sudokuDifficultyRatingPageMetadata } from '../../rating/metadata/sudoku-difficulty-rating-page.metadata.ts';
