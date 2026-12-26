@@ -27,12 +27,12 @@ import { isHintFreeRun } from '../util/is-hint-free-run.util';
 
 import type { DifficultyStatsType } from '../../difficulty-stats/type/difficulty-stats.type';
 import type { PlayerStatsType } from '../../player-stats/type/player-stats.type';
-import type { CellTimelineEventType } from '../type/cell-timeline-event.type';
 import type { CurrentRunType } from '../type/current-run.type';
 import type { TimelineEventType } from '../type/timeline-event.type';
 import type { CellInterface, ScoredCellsInterface } from '@suuudokuuu/generator';
 
 type TechniqueUsageCountsType = PlayerStatsType['techniqueUsageCounts'];
+type CellTimelineEventType = CurrentRunType['undoneMoves'][number];
 type FieldStateType = Pick<CurrentRunType, 'candidates' | 'eliminatedCandidates' | 'sudokuString'>;
 type InputStateType = Pick<CurrentRunType, 'inputMode' | 'showAutoCandidates'>;
 type StatsMoveType = (run: CurrentRunType, counts: TechniqueUsageCountsType) => [CurrentRunType, TechniqueUsageCountsType];
