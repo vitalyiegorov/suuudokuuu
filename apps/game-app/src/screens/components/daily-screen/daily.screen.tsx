@@ -4,8 +4,8 @@ import { View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page.tsx';
-import { ScreenChromeWashAlphaContext } from '../../../@generic/components/screen-chrome-theme-provider/context/screen-chrome-wash-alpha.context.ts';
+import { CollapsibleChromePage } from '../../../chrome/component/collapsible-chrome-page.component.tsx';
+import { ScreenChromeWashAlphaContext } from '../../../chrome/context/screen-chrome-wash-alpha.context.ts';
 import { DailyCard } from '../../../daily/components/daily-card/daily-card.tsx';
 import { DailyNextPuzzleBar } from '../../../daily/components/daily-next-puzzle-bar/daily-next-puzzle-bar.tsx';
 import { DailyRecentSolves } from '../../../daily/components/daily-recent-solves/daily-recent-solves.tsx';

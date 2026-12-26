@@ -4,7 +4,7 @@ import { defaultScoringConfig } from '@suuudokuuu/progress';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { CollapsibleChromePage } from '../../@generic/components/collapsible-chrome-page/collapsible-chrome-page.tsx';
+import { CollapsibleChromePage } from '../../chrome/component/collapsible-chrome-page.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 
 import { ListItem } from './list-item.tsx';

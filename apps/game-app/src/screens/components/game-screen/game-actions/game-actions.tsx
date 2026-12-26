@@ -5,8 +5,8 @@ import { View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { AppIconButton } from '../../../../@generic/components/app-icon-button/app-icon-button.tsx';
 import { ExitIcon } from '../../../../@generic/components/exit-icon/exit-icon.tsx';
+import { AppIconButton } from '../../../../chrome/component/app-icon-button.component.tsx';
 import { GameScreenSelectors } from '../game-screen.selectors.ts';
 
 import { GameActionsStyles as styles } from './game-actions.styles.ts';

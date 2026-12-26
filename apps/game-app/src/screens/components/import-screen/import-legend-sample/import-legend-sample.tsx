@@ -3,8 +3,8 @@ import { use } from 'react';
 import { Text, View } from 'react-native';
 import { interpolateColor } from 'react-native-reanimated';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
 import { applyColorAlpha } from '../../../../@generic/util/apply-color-alpha.util.ts';
+import { BlackText } from '../../../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { ImportCellToneEnum } from '../enums/import-cell-tone.enum.ts';
 

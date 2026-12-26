@@ -9,8 +9,8 @@ import { interpolateColor } from 'react-native-reanimated';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
 import { getDifficultyMessage } from '../../../../@generic/util/get-difficulty-message.util.ts';
+import { BlackText } from '../../../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { ImportReviewGuidance } from '../import-review-guidance/import-review-guidance.tsx';
 import { ImportScreenSelectors } from '../import-screen.selectors.ts';

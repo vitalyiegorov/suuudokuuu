@@ -2,7 +2,7 @@ import { Trans } from '@lingui/react/macro';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { DailyRecentSolveRow } from '../daily-recent-solve-row/daily-recent-solve-row.tsx';
 

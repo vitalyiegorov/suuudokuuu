@@ -5,10 +5,10 @@ import { Pressable, View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
 import { formatSeRatingValue } from '../../../@generic/util/format-se-rating-value.util.ts';
 import { getDifficultyMessage } from '../../../@generic/util/get-difficulty-message.util.ts';
 import { getRatingExplainerHref } from '../../../@generic/util/get-rating-explainer-href.util.ts';
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { HistoryMissingValueText } from '../../constants/history-missing-value-text.constant.ts';
 import { seRatingBands } from '../../constants/se-rating-band.constant.ts';

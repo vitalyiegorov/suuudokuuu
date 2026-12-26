@@ -6,15 +6,15 @@ import { Text, View } from 'react-native';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { ChromeScrollPage } from '../../../@generic/components/chrome-scroll-page/chrome-scroll-page.tsx';
-import { Header } from '../../../@generic/components/header/header.tsx';
-import { ScreenActionBar } from '../../../@generic/components/screen-action-bar/screen-action-bar.tsx';
-import { UkraineSupportCard } from '../../../@generic/components/ukraine-support-card/ukraine-support-card.tsx';
 import { HomeHrefConstant } from '../../../@generic/constant/home-href.constant.ts';
 import { useTimerText } from '../../../@generic/hook/use-timer-text.hook.ts';
 import { getDifficultyMessage } from '../../../@generic/util/get-difficulty-message.util.ts';
 import { getLevelRatingText } from '../../../@generic/util/get-level-rating-text.util.ts';
 import { getMistakesTypeText } from '../../../@generic/util/get-mistakes-type-text.util.ts';
+import { ChromeScrollPage } from '../../../chrome/component/chrome-scroll-page.component.tsx';
+import { Header } from '../../../chrome/component/header.component.tsx';
+import { ScreenActionBar } from '../../../chrome/component/screen-action-bar.component.tsx';
+import { UkraineSupportCard } from '../../../chrome/component/ukraine-support-card.component.tsx';
 import { decodeSharedGameState } from '../../../game/utils/decode-shared-game-state.util.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { ChallengeLossReason } from '../../enums/challenge-loss-reason.enum.ts';

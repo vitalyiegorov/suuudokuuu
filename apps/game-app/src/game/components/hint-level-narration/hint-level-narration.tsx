@@ -5,7 +5,7 @@ import { AccessibilityInfo, ScrollView, type ScrollViewInstance } from 'react-na
 
 import { isDefined } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { gameGetCellName } from '../../utils/game-get-cell-name.util.ts';
 import { gameGetPatternNarration } from '../../utils/game-get-pattern-narration.util.ts';

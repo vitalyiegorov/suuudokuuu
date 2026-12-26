@@ -2,9 +2,9 @@ import { useLingui } from '@lingui/react/macro';
 import LucideRotateCcw from 'lucide-react-native/icons/rotate-ccw';
 import { use } from 'react';
 
-import { AppLinkButton } from '../../../../@generic/components/app-link-button/app-link-button.tsx';
-import { GameResultHomeButton } from '../../../../@generic/components/game-result-home-button/game-result-home-button.tsx';
-import { ScreenActionBar } from '../../../../@generic/components/screen-action-bar/screen-action-bar.tsx';
+import { AppLinkButton } from '../../../../chrome/component/app-link-button.component.tsx';
+import { GameResultHomeButton } from '../../../../chrome/component/game-result-home-button.component.tsx';
+import { ScreenActionBar } from '../../../../chrome/component/screen-action-bar.component.tsx';
 import { GameContext } from '../../../../game/context/game.context.tsx';
 import { LoserScreenSelectors } from '../loser-screen.selectors.ts';
 

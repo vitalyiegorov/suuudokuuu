@@ -3,8 +3,8 @@ import { SharedPayloadKindEnum } from '@suuudokuuu/encoder';
 import LucideSwords from 'lucide-react-native/icons/swords';
 import { use } from 'react';
 
-import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button.tsx';
 import { ShareIconConstant } from '../../../@generic/constant/share-icon.constant.ts';
+import { AppIconButton } from '../../../chrome/component/app-icon-button.component.tsx';
 import { useShareGameState } from '../../../game/hooks/use-share-game-state/use-share-game-state.hook.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 

@@ -2,14 +2,14 @@ import { useLingui } from '@lingui/react/macro';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { PageHead } from '../../../@generic/components/page-head/page-head.tsx';
-import { PageHeader } from '../../../@generic/components/page-header/page-header.tsx';
-import { PageHorizontalSafeAreaEdges } from '../../../@generic/components/page/constant/page-safe-area-edges.constant.ts';
-import { Page } from '../../../@generic/components/page/page.tsx';
 import { useResetGame } from '../../../@generic/hooks/use-reset-game.hook.ts';
 import { ChallengeResultScreen } from '../../../challenge/components/challenge-result-screen/challenge-result-screen.tsx';
 import { ChallengeShareButton } from '../../../challenge/components/challenge-share-button/challenge-share-button.tsx';
 import { ChallengeResultEnum } from '../../../challenge/enums/challenge-result.enum.ts';
+import { PageHead } from '../../../chrome/component/page-head.component.tsx';
+import { PageHeader } from '../../../chrome/component/page-header.component.tsx';
+import { Page } from '../../../chrome/component/page.component.tsx';
+import { PageHorizontalSafeAreaEdges } from '../../../chrome/constant/page-safe-area-edges.constant.ts';
 
 export const ChallengeWonScreen = () => {
     const { t } = useLingui();

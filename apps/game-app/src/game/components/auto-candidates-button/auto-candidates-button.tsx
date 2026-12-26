@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react/macro';
 import LucideGrid3x3 from 'lucide-react-native/icons/grid-3x3';
 import { use } from 'react';
 
-import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button.tsx';
+import { AppIconButton } from '../../../chrome/component/app-icon-button.component.tsx';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { GameContext } from '../../context/game.context.tsx';
 import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook.ts';

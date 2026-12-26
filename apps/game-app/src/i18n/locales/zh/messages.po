@@ -17,7 +17,7 @@ msgstr ""
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, one {# 个错误} other {# 个错误}}"
 
-#: src/settings/component/settings-app-footer/settings-app-footer.tsx
+#: src/setting/component/settings-app-footer.component.tsx
 msgid "{appName} · v{version}"
 msgstr "{appName} · v{version}"
 
@@ -70,7 +70,7 @@ msgstr "{difficultyLabel}对局"
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "数字 {digitList} 必须填入单元格 {cellList}：这些单元格只能是 {digitChoice}。"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "{draftThemeName} copy"
 msgstr "{draftThemeName}副本"
 
@@ -90,7 +90,7 @@ msgstr "慢 {durationText}"
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} 已填"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{backgroundLabel}上的{foregroundLabel}：{contrastRatioText} — 最低 {minimumRatio}"
 
@@ -195,7 +195,7 @@ msgstr "一条链连接突出显示的两端，因此 {firstEnd} 或 {lastEnd} �
 msgid "A direct Reveal costs one level only when you apply it."
 msgstr "直接揭示数字仅在应用时收取一个提示等级的费用。"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "A little room between cells"
 msgstr "单元格之间留出少量间距"
 
@@ -203,7 +203,7 @@ msgstr "单元格之间留出少量间距"
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "某个钳形单元格必定是 {valueList}，而每个标记的单元格都能同时看到两个钳形单元格，因此 {eliminationList}。"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Accent"
 msgstr "强调色"
 
@@ -215,11 +215,11 @@ msgstr "接受挑战"
 msgid "Accept challenge?"
 msgstr "接受挑战？"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Add games, statistics, and themes from a backup file"
 msgstr "从备份文件添加游戏、统计和主题"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Adjust the digits on the Sudoku board"
 msgstr "调整数独棋盘上的数字大小"
 
@@ -242,7 +242,7 @@ msgstr "某个数字的所有格（1-9）"
 #: src/game/hooks/use-confirm-run-replacement.hook.ts
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "All progress will be lost"
 msgstr "所有进度都会丢失"
 
@@ -250,11 +250,11 @@ msgstr "所有进度都会丢失"
 msgid "ALS-XZ"
 msgstr "ALS-XZ"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Always off"
 msgstr "始终关闭"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Always on"
 msgstr "始终开启"
 
@@ -266,16 +266,16 @@ msgstr "辅助只计一次，按你当前难度和错误上限下一次普通填
 msgid "Android installation"
 msgstr "Android 安装"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Animate completed rows, columns, and boxes"
 msgstr "为完成的行、列和宫格显示动画"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/screen/settings.screen.tsx
 msgid "Animations"
 msgstr "动画"
 
-#: src/settings/component/theme-editor-color-sheet/theme-editor-color-sheet.tsx
+#: src/setting/component/theme-editor-color-sheet.component.tsx
 msgid "Apply"
 msgstr "应用"
 
@@ -312,34 +312,34 @@ msgstr "近期均值 {averageRecentSeText} · 最常玩 {mostPlayedDifficultyTex
 msgid "Avoid mistakes - they cost you points!"
 msgstr "避免错误：它们会扣分。"
 
-#: src/@generic/components/header-back-button/header-back-button.tsx
+#: src/chrome/component/header-back-button.component.tsx
 #: src/game/components/hint-stepper-back/hint-stepper-back.tsx
 #: src/history/components/replay-actions/replay-actions.tsx
 #: src/screens/components/import-screen/import-header/import-header.tsx
 msgid "Back"
 msgstr "返回"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Backup"
 msgstr "备份"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Backup imported"
 msgstr "备份已导入"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Backup not exported"
 msgstr "备份未导出"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Backup not imported"
 msgstr "备份未导入"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Bahasa Indonesia"
 msgstr "Bahasa Indonesia"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Balanced digits for most players"
 msgstr "适合大多数玩家的均衡数字大小"
 
@@ -386,15 +386,15 @@ msgstr "下次好运！"
 msgid "Beyond the ceiling"
 msgstr "超出上限"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Board cells"
 msgstr "棋盘单元格"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Board colors and screen appearance"
 msgstr "棋盘颜色和界面外观"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Board states told apart by lightness and outlines, not hue"
 msgstr "棋盘状态通过明暗和轮廓区分，而非色相"
 
@@ -430,7 +430,7 @@ msgstr "BUG+1"
 msgid "Built:"
 msgstr "构建于："
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Calm play"
 msgstr "平静游戏"
 
@@ -439,21 +439,21 @@ msgstr "平静游戏"
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/screens/components/shared-screen/shared-screen.tsx
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
-#: src/settings/component/theme-editor-color-sheet/theme-editor-color-sheet.tsx
+#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/theme-editor-color-sheet.component.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
 msgstr "取消"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Candidate background"
 msgstr "候选数字背景"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Candidate text"
 msgstr "候选数字文字"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Candidates"
 msgstr "候选数字"
 
@@ -461,8 +461,8 @@ msgstr "候选数字"
 msgid "Cell Forcing Chain"
 msgstr "单元格强制链"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/screen/settings.screen.tsx
 msgid "Cell spacing"
 msgstr "单元格间距"
 
@@ -521,23 +521,23 @@ msgstr "检查此数字"
 msgid "Checking…"
 msgstr "正在检查…"
 
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
 msgid "Choose how large board digits appear"
 msgstr "选择棋盘数字显示大小"
 
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
 msgid "Choose how much space appears between Sudoku cells"
 msgstr "选择数独单元格之间的间距"
 
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
 msgid "Choose how much the board and screens may animate"
 msgstr "选择棋盘和界面的动画幅度"
 
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
 msgid "Choose the language used for menus and game text"
 msgstr "选择菜单和游戏文字使用的语言"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Classic"
 msgstr "经典"
 
@@ -546,7 +546,7 @@ msgstr "经典"
 msgid "Clean"
 msgstr "零失误"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Clean black-and-white board"
 msgstr "清爽的黑白棋盘"
 
@@ -558,7 +558,7 @@ msgstr "完胜"
 msgid "Clear cell"
 msgstr "清空格子"
 
-#: src/@generic/components/sheet-frame/sheet-frame.web.tsx
+#: src/chrome/component/sheet-frame.component.web.tsx
 #: src/screens/components/rating-explainer-sheet-screen/rating-explainer-sheet.screen.tsx
 msgid "Close"
 msgstr "关闭"
@@ -567,7 +567,7 @@ msgstr "关闭"
 msgid "Close hint"
 msgstr "关闭提示"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Colorblind safe"
 msgstr "色盲友好"
 
@@ -583,7 +583,7 @@ msgstr "第 {regionNumber} 列只剩一个空格，{value} 应填在那里。"
 msgid "Column {regionNumber} has one empty cell left."
 msgstr "第 {regionNumber} 列只剩一个空格。"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Comfortable"
 msgstr "舒适"
 
@@ -603,7 +603,7 @@ msgstr "已完成"
 msgid "Completed games will be ready for replay."
 msgstr "已完成的游戏可在这里回放。"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Completion animations"
 msgstr "完成动画"
 
@@ -637,15 +637,15 @@ msgstr "复制谜题链接或 81 位数字后再粘贴"
 msgid "Couldn't find a sudoku grid"
 msgstr "未找到数独网格"
 
-#: src/screens/components/themes-screen/themes.screen.tsx
+#: src/setting/screen/themes.screen.tsx
 msgid "Create theme"
 msgstr "创建主题"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Custom theme"
 msgstr "自定义主题"
 
-#: src/screens/components/themes-screen/themes.screen.tsx
+#: src/setting/screen/themes.screen.tsx
 msgid "Customize"
 msgstr "自定义"
 
@@ -667,19 +667,19 @@ msgstr "每日"
 msgid "Daily challenge"
 msgstr "每日挑战"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Danger accent"
 msgstr "危险强调色"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Dark"
 msgstr "深色"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Dark mode"
 msgstr "深色模式"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Dark overlay"
 msgstr "深色叠加层"
 
@@ -691,15 +691,15 @@ msgstr "完全平局"
 msgid "Deep focus"
 msgstr "深度专注"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Delete"
 msgstr "删除"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Delete theme"
 msgstr "删除主题"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Deutsch"
 msgstr "Deutsch"
 
@@ -726,11 +726,11 @@ msgstr "难度"
 msgid "Difficulty rating {ratingLabel}"
 msgstr "难度评级 {ratingLabel}"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Dim a completed digit in the numpad instead of removing it"
 msgstr "让数字键盘中已完成的数字变暗，而不是移除它"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Discard changes?"
 msgstr "放弃更改？"
 
@@ -738,7 +738,7 @@ msgstr "放弃更改？"
 msgid "Dismiss setup spotlight"
 msgstr "关闭设置提示"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Display"
 msgstr "显示"
 
@@ -754,7 +754,7 @@ msgstr "下载 Android 开发版本"
 msgid "Downloads the Android development APK"
 msgstr "下载 Android 开发版 APK"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Duplicate"
 msgstr "复制"
 
@@ -779,7 +779,7 @@ msgstr "每个标记的单元格都能看到所有突出显示的单元格，因
 msgid "Easy"
 msgstr "简单"
 
-#: src/screens/components/themes-screen/themes.screen.tsx
+#: src/setting/screen/themes.screen.tsx
 msgid "Edit"
 msgstr "编辑"
 
@@ -787,7 +787,7 @@ msgstr "编辑"
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "无论哪种情况，{valueList} 都会落在标记单元格能看到的单元格中，因此 {eliminationList}。"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Empty cell text"
 msgstr "空单元格文字"
 
@@ -795,7 +795,7 @@ msgstr "空单元格文字"
 msgid "Empty Rectangle"
 msgstr "空矩形"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "English"
 msgstr "English"
 
@@ -803,7 +803,7 @@ msgstr "English"
 msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, other {填入 {value}，还剩 # 个}}"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Enter a theme name"
 msgstr "请输入主题名称"
 
@@ -811,11 +811,11 @@ msgstr "请输入主题名称"
 msgid "Enter the printed clues"
 msgstr "输入印刷的提示数字"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Error cell"
 msgstr "错误单元格"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Español"
 msgstr "Español"
 
@@ -843,7 +843,7 @@ msgstr "专家"
 msgid "Expert grid"
 msgstr "专家棋盘"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Export backup"
 msgstr "导出备份"
 
@@ -851,11 +851,11 @@ msgstr "导出备份"
 msgid "Extra points are awarded when your placement completes:"
 msgstr "当你的落子完成以下内容时可获得额外分数："
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Feedback"
 msgstr "反馈"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Filled cell"
 msgstr "已填单元格"
 
@@ -884,7 +884,7 @@ msgstr "Finned Swordfish"
 msgid "Finned X-Wing"
 msgstr "Finned X-Wing"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Follow system"
 msgstr "跟随系统"
 
@@ -900,7 +900,7 @@ msgstr "强制链"
 msgid "Foundational"
 msgstr "入门"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Français"
 msgstr "Français"
 
@@ -912,7 +912,7 @@ msgstr "从突出显示的单元格出发，沿每种可能性推演，直到出
 msgid "Full House"
 msgstr "最后余格"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Game"
 msgstr "游戏"
 
@@ -929,15 +929,15 @@ msgstr "游戏设置"
 msgid "Games"
 msgstr "对局"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Games, statistics, and themes from the file are added to this device. Nothing here is removed, and your settings stay as they are."
 msgstr "文件中的游戏、统计和主题将添加到此设备。不会删除任何内容，你的设置保持不变。"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Games, statistics, and themes from the file are now on this device."
 msgstr "文件中的游戏、统计和主题现已在此设备上。"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "General"
 msgstr "通用"
 
@@ -950,11 +950,11 @@ msgstr "轻松开始"
 msgid "Given"
 msgstr "题目"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Gold"
 msgstr "金色"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Grouped surface"
 msgstr "分组表面"
 
@@ -962,7 +962,7 @@ msgstr "分组表面"
 msgid "Guess"
 msgstr "猜测"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Guidance"
 msgstr "辅助"
 
@@ -1000,7 +1000,7 @@ msgstr "最难纪录"
 msgid "Hell"
 msgstr "地狱"
 
-#: src/@generic/components/ukraine-support-card/ukraine-support-card.tsx
+#: src/chrome/component/ukraine-support-card.component.tsx
 msgid "Help Ukraine win"
 msgstr "帮助乌克兰获胜"
 
@@ -1020,27 +1020,27 @@ msgstr "隐性单数"
 msgid "Hidden Triple"
 msgstr "隐性三数组"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Hide the score and finish with a calm summary instead"
 msgstr "隐藏分数，改用平静的结算页收尾"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "High contrast"
 msgstr "高对比度"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Highlight areas"
 msgstr "高亮区域"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Highlight filled numbers"
 msgstr "高亮已填数字"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Highlight matching numbers"
 msgstr "高亮匹配数字"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Highlight pencil marks"
 msgstr "高亮笔记"
 
@@ -1048,11 +1048,11 @@ msgstr "高亮笔记"
 msgid "Hint"
 msgstr "提示"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Hint text"
 msgstr "提示文字"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Hints on the hardest puzzles"
 msgstr "最难数独中的提示"
 
@@ -1066,7 +1066,7 @@ msgstr "首页"
 msgid "How difficulty is rated"
 msgstr "难度如何评级"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "How much the board and screens may move"
 msgstr "棋盘和界面的动效幅度"
 
@@ -1095,7 +1095,7 @@ msgstr "如果 {path} → {cell} 必须是 {value}，但这已不可能。所以
 msgid "If {path} → {value} has no place left in the outlined cells. So {assumptionCell} is not {assumptionValue}."
 msgstr "如果 {path} → {value} 在加框的单元格中已无位置。所以 {assumptionCell} 不是 {assumptionValue}。"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Import"
 msgstr "导入"
 
@@ -1105,11 +1105,11 @@ msgstr "导入"
 msgid "Import a puzzle"
 msgstr "导入谜题"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Import backup"
 msgstr "导入备份"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Import backup?"
 msgstr "导入备份？"
 
@@ -1182,7 +1182,7 @@ msgstr "未完成"
 msgid "Infinity"
 msgstr "无限"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Ink"
 msgstr "墨色"
 
@@ -1218,44 +1218,44 @@ msgstr "平局"
 msgid "Jellyfish"
 msgstr "Jellyfish"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Keep cell selected"
 msgstr "保持单元格选中"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Keep completed digits"
 msgstr "保留已完成数字"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Keep every animation even when the system reduces motion"
 msgstr "即使系统减弱动态效果也保留全部动画"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Keep selection after tapping outside the board"
 msgstr "点按棋盘外后仍保持选择"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/screen/settings.screen.tsx
 msgid "Language"
 msgstr "语言"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Large"
 msgstr "大"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Larger digits for easier reading"
 msgstr "更大的数字，更易阅读"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Left-handed layout"
 msgstr "左手布局"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Light"
 msgstr "浅色"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Light overlay"
 msgstr "浅色叠加层"
 
@@ -1329,7 +1329,7 @@ msgstr "请看突出显示的单元格。"
 msgid "Lost"
 msgstr "失败"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Low contrast"
 msgstr "低对比度"
 
@@ -1337,7 +1337,7 @@ msgstr "低对比度"
 msgid "m"
 msgstr "m"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Match the reduce motion setting of your device"
 msgstr "跟随设备的“减弱动态效果”设置"
 
@@ -1345,7 +1345,7 @@ msgstr "跟随设备的“减弱动态效果”设置"
 msgid "Max mistakes bonus"
 msgstr "允许错误奖励"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Maximum separation between board states"
 msgstr "棋盘状态之间的区分度最大"
 
@@ -1358,7 +1358,7 @@ msgstr "以后再说"
 msgid "Medium"
 msgstr "中等"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Menus, settings, and game text"
 msgstr "菜单、设置和游戏文字"
 
@@ -1385,15 +1385,15 @@ msgstr "错误"
 msgid "Move"
 msgstr "步"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Move the landscape controls panel to the left of the board"
 msgstr "将横屏控制面板移到棋盘左侧"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "My theme"
 msgstr "我的主题"
 
-#: src/screens/components/themes-screen/themes.screen.tsx
+#: src/setting/screen/themes.screen.tsx
 msgid "My themes"
 msgstr "我的主题"
 
@@ -1434,7 +1434,7 @@ msgstr "距新数独还有 {hoursText} {minutesText}"
 msgid "Newbie"
 msgstr "新手"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Newspaper"
 msgstr "报纸"
 
@@ -1471,7 +1471,7 @@ msgstr "尚未发布完整的开发版本，请稍后再来查看。"
 msgid "No development build is available"
 msgstr "暂无可用的开发版本"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "No extra gaps between cells"
 msgstr "单元格之间不添加额外间距"
 
@@ -1520,24 +1520,24 @@ msgstr "{remaining, plural, other {标记 {value}，还剩 # 个}}"
 msgid "Notes mode"
 msgstr "笔记模式"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Number pad"
 msgstr "数字键盘"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/screen/settings.screen.tsx
 msgid "Number size"
 msgstr "数字大小"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Numpad text"
 msgstr "数字键盘文字"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Numpad track"
 msgstr "数字键盘进度条"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Numpad track (filled)"
 msgstr "数字键盘进度条（已填充）"
 
@@ -1549,7 +1549,7 @@ msgstr "当前分数的"
 msgid "of one placement"
 msgstr "一次填入的"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Offer hints on Nightmare, Hell, and Infinity puzzles too"
 msgstr "在噩梦、地狱和无限难度的数独中也提供提示"
 
@@ -1557,7 +1557,7 @@ msgstr "在噩梦、地狱和无限难度的数独中也提供提示"
 #: src/game/hooks/use-game-creation-runner.hook.ts
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "OK"
 msgstr "确定"
 
@@ -1590,11 +1590,11 @@ msgstr "打开分享的数独？"
 msgid "Open this page in Safari on a physical iPhone or iPad. The device must already be registered in the Ad Hoc provisioning profile."
 msgstr "请在实体 iPhone 或 iPad 上使用 Safari 打开此页面。该设备必须已注册到 Ad Hoc 配置描述文件中。"
 
-#: src/settings/component/theme-editor-color-row/theme-editor-color-row.tsx
+#: src/setting/component/theme-editor-color-row.component.tsx
 msgid "Opens a color picker for this token"
 msgstr "为该项打开颜色选择器"
 
-#: src/settings/component/settings-option-link/settings-option-link.tsx
+#: src/setting/component/settings-option-link.component.tsx
 msgid "Opens a picker to change this setting"
 msgstr "打开选择器以更改此设置"
 
@@ -1722,7 +1722,7 @@ msgstr "扣分项："
 msgid "points per correct placement."
 msgstr "每次正确填入的分数。"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Português"
 msgstr "Português"
 
@@ -1730,7 +1730,7 @@ msgstr "Português"
 msgid "Practice harder logic"
 msgstr "练习更高难度的逻辑"
 
-#: src/screens/components/themes-screen/themes.screen.tsx
+#: src/setting/screen/themes.screen.tsx
 msgid "Presets"
 msgstr "预设"
 
@@ -1738,13 +1738,13 @@ msgstr "预设"
 msgid "Previous move"
 msgstr "上一步"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Primary text"
 msgstr "主要文字"
 
 #: src/app/privacy-policy.tsx
 #: src/screens/components/privacy-policy-screen/privacy-policy.screen.tsx
-#: src/settings/component/settings-app-footer/settings-app-footer.tsx
+#: src/setting/component/settings-app-footer.component.tsx
 msgid "Privacy policy"
 msgstr "隐私政策"
 
@@ -1768,11 +1768,11 @@ msgstr "数独已解开。"
 msgid "Quit"
 msgstr "退出"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Raised surface"
 msgstr "凸起表面"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Raised surface text"
 msgstr "凸起表面文字"
 
@@ -1838,11 +1838,11 @@ msgstr "回放"
 msgid "Replay progress"
 msgstr "回放进度"
 
-#: src/settings/component/settings-app-footer/settings-app-footer.tsx
+#: src/setting/component/settings-app-footer.component.tsx
 msgid "Report a bug"
 msgstr "报告问题"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Reset"
 msgstr "重置"
 
@@ -1923,11 +1923,11 @@ msgstr "第 {row} 行，第 {column} 列，空，笔记 {noteList}"
 msgid "Row {row}, column {column}, empty, notes {noteList}, crossed out {crossedOutList}"
 msgstr "第 {row} 行，第 {column} 列，空，笔记 {noteList}，已划去 {crossedOutList}"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Same-value cell"
 msgstr "相同数值单元格"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Same-value cell text"
 msgstr "相同数值单元格文字"
 
@@ -1939,15 +1939,15 @@ msgstr "Sashimi Swordfish"
 msgid "Sashimi X-Wing"
 msgstr "Sashimi X-Wing"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Save"
 msgstr "保存"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Save anyway"
 msgstr "仍要保存"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Save your games, statistics, and themes to a file"
 msgstr "将你的游戏、统计和主题保存到文件"
 
@@ -1972,7 +1972,7 @@ msgstr "分数 × 系数 × 数量"
 msgid "Score is calculated for each correct cell placement based on difficulty, bonuses, and penalties."
 msgstr "每个正确填入的格子都会根据难度、奖励和惩罚计算分数。"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Screen background"
 msgstr "屏幕背景"
 
@@ -1984,23 +1984,23 @@ msgstr "截屏"
 msgid "SE {seValueText}"
 msgstr "SE {seValueText}"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Selected candidate background"
 msgstr "选中候选数字背景"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Selected candidate border"
 msgstr "选中候选数字边框"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Selected candidate text"
 msgstr "选中候选数字文字"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Selected cell"
 msgstr "选中单元格"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Selected cell text"
 msgstr "选中单元格文字"
 
@@ -2014,9 +2014,9 @@ msgstr "发送数独让对方从零开始解题，或交接你的对局以在别
 
 #: src/@generic/components/floating-tab-layout/floating-tab-layout.tsx
 #: src/@generic/components/native-tab-layout/native-tab-layout.tsx
-#: src/screens/components/settings-screen/settings.screen.tsx
-#: src/settings/component/settings-page-content/settings-page-content.tsx
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/component/settings-page-content.component.tsx
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/screen/settings.screen.tsx
 msgid "Settings"
 msgstr "设置"
 
@@ -2028,7 +2028,7 @@ msgstr "设置 — Suuudokuuu"
 msgid "SHA-256 checksums"
 msgstr "SHA-256 校验和"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Shade cells that already have a number"
 msgstr "为已有数字的单元格添加阴影"
 
@@ -2060,23 +2060,23 @@ msgstr "显示所有候选数字"
 msgid "Show answer"
 msgstr "显示答案"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Show cells with the same number as the selected cell"
 msgstr "显示与所选单元格数字相同的单元格"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Show changes instantly with no movement at all"
 msgstr "立即显示变化，完全没有动效"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Show elapsed time while you play"
 msgstr "游戏时显示已用时间"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Show matching notes for the selected cell"
 msgstr "显示所选单元格的匹配笔记"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Show the row, column, and box for the selected cell"
 msgstr "显示所选单元格所在的行、列和宫格"
 
@@ -2084,15 +2084,15 @@ msgstr "显示所选单元格所在的行、列和宫格"
 msgid "Simple Coloring"
 msgstr "简单染色"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Small"
 msgstr "小"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Smaller digits for more board space"
 msgstr "较小的数字，为棋盘留出更多空间"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Smallest digits for compact boards"
 msgstr "最小数字，适合紧凑棋盘"
 
@@ -2112,7 +2112,7 @@ msgstr "因此数字 {digitList} 不能填入第 {regionNumber} 列的其他单�
 msgid "So {digitList} cannot go anywhere else in row {regionNumber}."
 msgstr "因此数字 {digitList} 不能填入第 {regionNumber} 行的其他单元格。"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Soft gray board with a paper-like feel"
 msgstr "柔和灰色棋盘，带纸张质感"
 
@@ -2141,22 +2141,22 @@ msgstr "今天已完成 · {difficultyLabel}"
 msgid "Solved with hints"
 msgstr "借助提示完成"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Some color combinations are hard to read. Save anyway?"
 msgstr "部分颜色组合难以辨认。仍要保存吗？"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Space between Sudoku cells"
 msgstr "数独单元格之间的间距"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Spacious"
 msgstr "宽松"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Standard"
 msgstr "标准"
 
@@ -2200,15 +2200,15 @@ msgstr "结束当前对局？"
 msgid "Stop this run"
 msgstr "结束本局"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Subtle surface"
 msgstr "淡色表面"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Subtle surface hint"
 msgstr "淡色表面提示"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Subtle surface text"
 msgstr "淡色表面文字"
 
@@ -2225,15 +2225,15 @@ msgid "Support"
 msgstr "支持"
 
 #: src/@generic/components/support-ukraine-pill/support-ukraine-pill.tsx
-#: src/settings/component/settings-app-footer/settings-app-footer.tsx
+#: src/setting/component/settings-app-footer.component.tsx
 msgid "Support Ukraine"
 msgstr "支持乌克兰"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"
 msgstr "表面边框"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surfaces"
 msgstr "表面"
 
@@ -2261,11 +2261,11 @@ msgstr "Suuudokuuu 用 Sudoku Explainer（SE）量表为每道数独评分，这
 msgid "SuuudokuuU Sudoku Puzzle"
 msgstr "SuuudokuuU 数独"
 
-#: src/@generic/components/page-header/page-header.tsx
+#: src/chrome/component/page-header.component.tsx
 msgid "SuuudokuuU The Game"
 msgstr "SuuudokuuU：游戏"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Svenska"
 msgstr "Svenska"
 
@@ -2285,27 +2285,27 @@ msgstr "标记越高，技巧越精妙"
 msgid "Tap a cell to edit"
 msgstr "点按格子即可修改"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text and labels"
 msgstr "文字与标签"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text on danger accent"
 msgstr "危险强调色上的文字"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text on filled numpad track"
 msgstr "已填充数字键盘进度条上的文字"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text on ink"
 msgstr "墨色上的文字"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "The backup could not be added to this device. Please try again."
 msgstr "无法将备份添加到此设备。请重试。"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "The backup file could not be saved. Please try again."
 msgstr "无法保存备份文件。请重试。"
 
@@ -2363,17 +2363,17 @@ msgid "Their time to beat"
 msgstr "需要超越的时间"
 
 #: src/app/settings/themes/index.tsx
-#: src/screens/components/settings-screen/settings.screen.tsx
-#: src/screens/components/themes-screen/themes.screen.tsx
+#: src/setting/screen/settings.screen.tsx
+#: src/setting/screen/themes.screen.tsx
 msgid "Theme"
 msgstr "主题"
 
 #: src/app/settings/themes/editor.tsx
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Theme editor"
 msgstr "主题编辑器"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Theme name"
 msgstr "主题名称"
 
@@ -2381,11 +2381,11 @@ msgstr "主题名称"
 msgid "These cells conflict"
 msgstr "这些格子冲突"
 
-#: src/@generic/components/ukraine-support-card/ukraine-support-card.tsx
+#: src/chrome/component/ukraine-support-card.component.tsx
 msgid "This board did not go your way. The fight for freedom in Ukraine continues. Every $1 makes a difference."
 msgstr "这次未能完成棋盘。乌克兰争取自由的战斗仍在继续。每 1 美元捐款都有意义。"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "This file is not a {appName} backup, or it was made by a newer version of the app."
 msgstr "此文件不是 {appName} 备份，或由更新版本的应用创建。"
 
@@ -2401,7 +2401,7 @@ msgstr "此数独已完成"
 msgid "This reveals the marked cell's digit from the solution."
 msgstr "这会显示答案中标记单元格的数字。"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "This theme will be removed permanently."
 msgstr "此主题将被永久删除。"
 
@@ -2413,7 +2413,7 @@ msgstr "此值会乘以难度系数："
 msgid "Three mistakes"
 msgstr "三次错误"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Tight"
 msgstr "紧凑"
 
@@ -2432,11 +2432,11 @@ msgstr "时间"
 msgid "Time behind"
 msgstr "落后时间"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Timer"
 msgstr "计时器"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Tiny"
 msgstr "极小"
 
@@ -2487,7 +2487,7 @@ msgstr "依次尝试每种突出显示的可能性，并推演它迫使出的结
 msgid "Type it in"
 msgstr "手动输入"
 
-#: src/@generic/components/ukraine-support-card/ukraine-support-card.tsx
+#: src/chrome/component/ukraine-support-card.component.tsx
 msgid "Ukraine keeps fighting"
 msgstr "乌克兰仍在战斗"
 
@@ -2521,7 +2521,7 @@ msgid "Unique Rectangle"
 msgstr "唯一矩形"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Unknown"
 msgstr "未知"
 
@@ -2529,59 +2529,59 @@ msgstr "未知"
 msgid "Upcoming"
 msgstr "即将到来"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Use a dark color scheme"
 msgstr "使用深色配色"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Arabic for app text"
 msgstr "使用阿拉伯语显示应用文字"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Bengali for app text"
 msgstr "使用孟加拉语显示应用文字"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Chinese for app text"
 msgstr "使用中文显示应用文字"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use English for app text"
 msgstr "使用英语显示应用文字"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use French for app text"
 msgstr "使用法语显示应用文字"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use German for app text"
 msgstr "使用德语显示应用文字"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Hindi for app text"
 msgstr "使用印地语显示应用文字"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Indonesian for app text"
 msgstr "使用印尼语显示应用文字"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Portuguese for app text"
 msgstr "使用葡萄牙语显示应用文字"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Spanish for app text"
 msgstr "使用西班牙语显示应用文字"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Swedish for app text"
 msgstr "使用瑞典语显示应用文字"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Ukrainian for app text"
 msgstr "使用乌克兰语显示应用文字"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Urdu for app text"
 msgstr "使用乌尔都语显示应用文字"
 
@@ -2589,11 +2589,11 @@ msgstr "使用乌尔都语显示应用文字"
 msgid "via hint"
 msgstr "来自提示"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Vibrate on taps and game actions"
 msgstr "点按和游戏操作时振动"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Vibration"
 msgstr "振动"
 
@@ -2601,7 +2601,7 @@ msgstr "振动"
 msgid "W-Wing"
 msgstr "W-Wing"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Warm gold accents for a brighter board"
 msgstr "温暖金色点缀，让棋盘更明亮"
 
@@ -2613,11 +2613,11 @@ msgstr "无法加载最新开发版本，请重试。"
 msgid "Whichever way the highlighted pivot cell is solved, one of its pincer cells becomes {valueList}."
 msgstr "无论突出显示的枢纽单元格如何确定，它的某个钳形单元格都会变成 {valueList}。"
 
-#: src/@generic/components/ukraine-support-card/ukraine-support-card.tsx
+#: src/chrome/component/ukraine-support-card.component.tsx
 msgid "While you were away, the fight for freedom continued. Every $1 makes a difference."
 msgstr "当你离开时，争取自由的战斗仍在继续。每 1 美元捐款都有意义。"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Wider gaps for easier tapping"
 msgstr "更宽的间距，便于点击"
 
@@ -2682,7 +2682,7 @@ msgstr "你"
 msgid "You beat your rival"
 msgstr "你击败了对手"
 
-#: src/@generic/components/ukraine-support-card/ukraine-support-card.tsx
+#: src/chrome/component/ukraine-support-card.component.tsx
 msgid "You finished your puzzle. The fight for freedom in Ukraine continues. Every $1 makes a difference."
 msgstr "你完成了这局数独。乌克兰争取自由的战斗仍在继续。每 1 美元捐款都有意义。"
 
@@ -2710,11 +2710,11 @@ msgstr "你的最佳战绩"
 msgid "Your browser may ask for permission to install unknown apps. Android will also show an operating-system security warning before installation."
 msgstr "浏览器可能会请求安装未知来源应用的权限。安装前，Android 还会显示操作系统安全警告。"
 
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
 msgid "Your change could not be saved. Please try again."
 msgstr "无法保存你的更改。请重试。"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Your custom colors"
 msgstr "你的自定义颜色"
 
@@ -2751,26 +2751,26 @@ msgstr "你的数独统计 — Suuudokuuu"
 msgid "Zero mistakes"
 msgstr "零错误"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Українська"
 msgstr "Українська"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "اردو"
 msgstr "اردو"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "العربية"
 msgstr "العربية"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "हिन्दी"
 msgstr "हिन्दी"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "বাংলা"
 msgstr "বাংলা"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "中文"
 msgstr "中文"

@@ -6,8 +6,8 @@ import { View } from 'react-native';
 
 import { isNotEmptyArray, isNotEmptyString } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
 import { logErrorCause } from '../../../@generic/util/log-error-cause.util.ts';
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 import { appRuntime } from '../../../storage/runtime/app.runtime.ts';
 import { getCompletedGameTechniqueSummary } from '../../utils/get-completed-game-technique-summary.util.ts';
 import { HistoryTechniqueChip } from '../history-technique-chip/history-technique-chip.tsx';

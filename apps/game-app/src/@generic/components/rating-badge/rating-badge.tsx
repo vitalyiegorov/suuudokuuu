@@ -5,9 +5,9 @@ import { useUnistyles } from 'react-native-unistyles';
 
 import { isDefined, isPositiveNumber } from '@rnw-community/shared';
 
+import { BlackTextStyles } from '../../../chrome/style/black-text.style.ts';
 import { applyColorAlpha } from '../../util/apply-color-alpha.util.ts';
 import { formatSeRatingValue } from '../../util/format-se-rating-value.util.ts';
-import { BlackTextStyles } from '../black-text/black-text.styles.ts';
 
 import { RatingBadgeSelectors } from './rating-badge.selectors.ts';
 import { RatingBadgeStyles as styles } from './rating-badge.styles.ts';

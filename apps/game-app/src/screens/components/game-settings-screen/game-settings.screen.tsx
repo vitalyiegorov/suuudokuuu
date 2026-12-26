@@ -5,10 +5,10 @@ import { useCallback } from 'react';
 
 import { emptyFn, isNotEmptyString } from '@rnw-community/shared';
 
-import { PageHead } from '../../../@generic/components/page-head/page-head.tsx';
 import { logErrorCause } from '../../../@generic/util/log-error-cause.util.ts';
+import { PageHead } from '../../../chrome/component/page-head.component.tsx';
 import { useCurrentRun } from '../../../game/query/use-current-run.query.ts';
-import { SettingsPageContent } from '../../../settings/component/settings-page-content/settings-page-content.tsx';
+import { SettingsPageContent } from '../../../setting/component/settings-page-content.component.tsx';
 import { appRuntime } from '../../../storage/runtime/app.runtime.ts';
 
 export const GameSettingsScreen = () => {

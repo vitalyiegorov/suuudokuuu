@@ -3,7 +3,7 @@ import LucideRefreshCw from 'lucide-react-native/icons/refresh-cw';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { AppLinkButton } from '../../../../../@generic/components/app-link-button/app-link-button.tsx';
+import { AppLinkButton } from '../../../../../chrome/component/app-link-button.component.tsx';
 import { ThemeContext } from '../../../../../theme/context/theme.context.ts';
 import { BetaScreenSelectors } from '../../beta-screen.selectors.ts';
 import { BetaStatusStyles as styles } from '../beta-status/beta-status.styles.ts';

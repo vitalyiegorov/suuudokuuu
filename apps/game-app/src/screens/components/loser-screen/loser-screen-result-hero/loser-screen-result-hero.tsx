@@ -3,10 +3,10 @@ import LucideCircleX from 'lucide-react-native/icons/circle-x';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
 import { GameResultHeroIconSize } from '../../../../@generic/components/game-result-hero/constant/game-result-hero-icon-size.constant.ts';
 import { GameResultHeroValue } from '../../../../@generic/components/game-result-hero/game-result-hero-value/game-result-hero-value.tsx';
 import { GameResultHero } from '../../../../@generic/components/game-result-hero/game-result-hero.tsx';
+import { BlackText } from '../../../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { LoserScreenSelectors } from '../loser-screen.selectors.ts';
 

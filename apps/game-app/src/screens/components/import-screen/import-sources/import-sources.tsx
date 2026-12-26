@@ -6,7 +6,7 @@ import LucideScanLine from 'lucide-react-native/icons/scan-line';
 import { use } from 'react';
 import { Pressable, View, useWindowDimensions } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { BlackText } from '../../../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { ImportScreenSelectors } from '../import-screen.selectors.ts';
 import { ImportSourceChip } from '../import-source-chip/import-source-chip.tsx';

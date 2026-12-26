@@ -5,7 +5,7 @@ import { Link } from 'expo-router';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { BlackText } from '../../../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { HomeScreenStartButton } from '../home-screen-start-button/home-screen-start-button.tsx';
 import { HomeScreenSelectors } from '../home-screen.selectors.ts';

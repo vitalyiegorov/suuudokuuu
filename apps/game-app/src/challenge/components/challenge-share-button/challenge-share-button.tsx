@@ -1,7 +1,7 @@
 import { SharedPayloadKindEnum } from '@suuudokuuu/encoder';
 import LucideSwords from 'lucide-react-native/icons/swords';
 
-import { AppLinkButton } from '../../../@generic/components/app-link-button/app-link-button.tsx';
+import { AppLinkButton } from '../../../chrome/component/app-link-button.component.tsx';
 import { useShareGameState } from '../../../game/hooks/use-share-game-state/use-share-game-state.hook.ts';
 
 import type { CurrentRunType } from '@suuudokuuu/progress';

@@ -8,10 +8,10 @@ import { View } from 'react-native';
 
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
-import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button.tsx';
-import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
 import { techniqueLabelsConstant } from '../../../@generic/constant/technique-labels.constant.ts';
 import { i18nIsRightToLeftLocale } from '../../../@generic/util/i18n-is-right-to-left-locale.util.ts';
+import { AppIconButton } from '../../../chrome/component/app-icon-button.component.tsx';
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { HintPanelEnterDurationMillisecondsConstant } from '../../constant/hint-panel-enter-duration.constant.ts';
 import { GameContext } from '../../context/game.context.tsx';

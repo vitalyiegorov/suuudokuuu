@@ -6,7 +6,7 @@ import { use, useEffect } from 'react';
 import { View } from 'react-native';
 import Animated, { interpolate, useAnimatedStyle, useDerivedValue, useSharedValue, withSpring } from 'react-native-reanimated';
 
-import { CelebrationPulse } from '../../../@generic/components/celebration-pulse/celebration-pulse.tsx';
+import { CelebrationPulse } from '../../../chrome/component/celebration-pulse.component.tsx';
 import { useReduceMotion } from '../../../preference/hook/use-reduce-motion.hook.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { ChallengeResultEnum } from '../../enums/challenge-result.enum.ts';

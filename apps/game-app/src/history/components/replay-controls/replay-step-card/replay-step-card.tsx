@@ -1,8 +1,8 @@
 import { Trans } from '@lingui/react/macro';
 import { Text, View } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
 import { useTimerText } from '../../../../@generic/hook/use-timer-text.hook.ts';
+import { BlackText } from '../../../../chrome/component/black-text.component.tsx';
 import { ReplayScrubber } from '../../replay-scrubber/replay-scrubber.tsx';
 import { ReplayControlsStyles as styles } from '../replay-controls.styles.ts';
 

@@ -1,6 +1,6 @@
 import { use } from 'react';
 
-import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button.tsx';
+import { AppIconButton } from '../../../chrome/component/app-icon-button.component.tsx';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import type { LucideIcon } from 'lucide-react-native';

@@ -1,8 +1,8 @@
 import { useLingui } from '@lingui/react/macro';
 import { Pressable } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
 import { getDifficultyMessage } from '../../../../@generic/util/get-difficulty-message.util.ts';
+import { BlackText } from '../../../../chrome/component/black-text.component.tsx';
 
 import { DifficultyComplexityOptionSelectors } from './difficulty-complexity-option.selectors.ts';
 

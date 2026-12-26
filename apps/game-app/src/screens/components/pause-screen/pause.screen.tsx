@@ -6,14 +6,14 @@ import { View } from 'react-native';
 
 import { emptyFn, isNotEmptyString } from '@rnw-community/shared';
 
-import { ChromeScrollPage } from '../../../@generic/components/chrome-scroll-page/chrome-scroll-page.tsx';
-import { UkraineSupportCard } from '../../../@generic/components/ukraine-support-card/ukraine-support-card.tsx';
 import { useTimerText } from '../../../@generic/hook/use-timer-text.hook.ts';
 import { Alert } from '../../../@generic/util/alert.util.ts';
 import { getDifficultyMessage } from '../../../@generic/util/get-difficulty-message.util.ts';
 import { getLevelRatingText } from '../../../@generic/util/get-level-rating-text.util.ts';
 import { getMistakesTypeText } from '../../../@generic/util/get-mistakes-type-text.util.ts';
 import { getMistakesValueText } from '../../../@generic/util/get-mistakes-value-text.util.ts';
+import { ChromeScrollPage } from '../../../chrome/component/chrome-scroll-page.component.tsx';
+import { UkraineSupportCard } from '../../../chrome/component/ukraine-support-card.component.tsx';
 import { GameContext } from '../../../game/context/game.context.tsx';
 import { useResumeGame } from '../../../game/hooks/use-resume-game.hook.ts';
 import { useShareGame } from '../../../game/hooks/use-share-game.hook.ts';

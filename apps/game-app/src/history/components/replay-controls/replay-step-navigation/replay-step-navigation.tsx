@@ -6,7 +6,7 @@ import { View } from 'react-native';
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { AppIconButton } from '../../../../@generic/components/app-icon-button/app-icon-button.tsx';
+import { AppIconButton } from '../../../../chrome/component/app-icon-button.component.tsx';
 import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { ReplayControlsSelectors } from '../replay-controls.selectors.ts';
 import { ReplayControlsStyles as styles } from '../replay-controls.styles.ts';

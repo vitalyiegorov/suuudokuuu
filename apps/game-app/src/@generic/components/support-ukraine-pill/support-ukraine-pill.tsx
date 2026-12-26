@@ -3,10 +3,10 @@ import { Link } from 'expo-router';
 import { use } from 'react';
 import { Pressable } from 'react-native';
 
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
+import { UkraineFlagIcon } from '../../../chrome/component/ukraine-flag-icon.component.tsx';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { donationLinkConstant } from '../../constant/donation-link.constant.ts';
-import { BlackText } from '../black-text/black-text.tsx';
-import { UkraineFlagIcon } from '../ukraine-flag-icon/ukraine-flag-icon.tsx';
 
 import { SupportUkrainePillStyles as styles } from './support-ukraine-pill.styles.ts';
 

@@ -8,9 +8,6 @@ import { View } from 'react-native';
 
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
-import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page.tsx';
-import { ScreenChromeWashAlphaContext } from '../../../@generic/components/screen-chrome-theme-provider/context/screen-chrome-wash-alpha.context.ts';
 import { SupportUkrainePill } from '../../../@generic/components/support-ukraine-pill/support-ukraine-pill.tsx';
 import { Difficulties } from '../../../@generic/constant/difficulties.constant.ts';
 import { RelaxedMaxMistakesConstant } from '../../../@generic/constant/relaxed-max-mistakes.constant.ts';
@@ -18,6 +15,9 @@ import { useTimerText } from '../../../@generic/hook/use-timer-text.hook.ts';
 import { getBrand } from '../../../@generic/util/get-brand.util.ts';
 import { getDifficultyMessage } from '../../../@generic/util/get-difficulty-message.util.ts';
 import { ChallengeModeSwitch } from '../../../challenge/components/challenge-mode-switch/challenge-mode-switch.tsx';
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
+import { CollapsibleChromePage } from '../../../chrome/component/collapsible-chrome-page.component.tsx';
+import { ScreenChromeWashAlphaContext } from '../../../chrome/context/screen-chrome-wash-alpha.context.ts';
 import { DifficultyComplexitySliderInitialIndex } from '../../../game/components/difficulty-complexity-slider/constant/difficulty-complexity-slider.constant.ts';
 import { DifficultyComplexityPreview } from '../../../game/components/difficulty-complexity-slider/difficulty-complexity-preview/difficulty-complexity-preview.tsx';
 import { DifficultyComplexitySlider } from '../../../game/components/difficulty-complexity-slider/difficulty-complexity-slider.tsx';

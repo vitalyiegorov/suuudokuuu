@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react/macro';
 import LucideRotateCcw from 'lucide-react-native/icons/rotate-ccw';
 import { use } from 'react';
 
-import { AppLinkButton } from '../../../@generic/components/app-link-button/app-link-button.tsx';
+import { AppLinkButton } from '../../../chrome/component/app-link-button.component.tsx';
 import { GameContext } from '../../../game/context/game.context.tsx';
 import { decodeSharedGameState } from '../../../game/utils/decode-shared-game-state.util.ts';
 

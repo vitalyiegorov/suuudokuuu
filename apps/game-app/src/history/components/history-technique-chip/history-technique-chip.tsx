@@ -2,8 +2,8 @@ import { useLingui } from '@lingui/react';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
 import { techniqueLabelsConstant } from '../../../@generic/constant/technique-labels.constant.ts';
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { HistoryTechniqueTierGlyph } from '../history-technique-tier-glyph/history-technique-tier-glyph.tsx';
 

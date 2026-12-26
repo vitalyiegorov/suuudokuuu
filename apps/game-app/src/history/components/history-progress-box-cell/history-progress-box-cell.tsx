@@ -1,7 +1,7 @@
 import { MetricMinimumFontScaleConstant } from '@suuudokuuu/theme';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 
 import { HistoryProgressBoxCellStyles as styles } from './history-progress-box-cell.styles.ts';
 

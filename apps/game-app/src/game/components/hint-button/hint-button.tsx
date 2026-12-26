@@ -5,7 +5,7 @@ import { Platform } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button.tsx';
+import { AppIconButton } from '../../../chrome/component/app-icon-button.component.tsx';
 import { useSettings } from '../../../preference/hook/use-settings.hook.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook.ts';

@@ -17,7 +17,7 @@ msgstr ""
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, one {# erro} other {# erros}}"
 
-#: src/settings/component/settings-app-footer/settings-app-footer.tsx
+#: src/setting/component/settings-app-footer.component.tsx
 msgid "{appName} · v{version}"
 msgstr "{appName} · v{version}"
 
@@ -70,7 +70,7 @@ msgstr "Partidas: {difficultyLabel}"
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "Os dígitos {digitList} têm de ir para as células {cellList}: essas células só podem ser {digitChoice}."
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "{draftThemeName} copy"
 msgstr "{draftThemeName} (cópia)"
 
@@ -90,7 +90,7 @@ msgstr "{durationText} mais lento"
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} preenchidas"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{foregroundLabel} sobre {backgroundLabel}: {contrastRatioText} — mínimo {minimumRatio}"
 
@@ -195,7 +195,7 @@ msgstr "Uma cadeia liga as pontas destacadas, por isso {firstEnd} ou {lastEnd} �
 msgid "A direct Reveal costs one level only when you apply it."
 msgstr "Uma revelação direta custa um nível apenas quando você a aplica."
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "A little room between cells"
 msgstr "Um pouco de espaço entre as células"
 
@@ -203,7 +203,7 @@ msgstr "Um pouco de espaço entre as células"
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "Uma célula pinça é sempre {valueList} e cada célula marcada vê ambas as pinças, por isso {eliminationList}."
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Accent"
 msgstr "Destaque"
 
@@ -215,11 +215,11 @@ msgstr "Aceitar o desafio"
 msgid "Accept challenge?"
 msgstr "Aceitar o desafio?"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Add games, statistics, and themes from a backup file"
 msgstr "Adicionar jogos, estatísticas e temas de um arquivo de backup"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Adjust the digits on the Sudoku board"
 msgstr "Ajuste os dígitos no tabuleiro de Sudoku"
 
@@ -242,7 +242,7 @@ msgstr "Todas as casas de um número (1-9)"
 #: src/game/hooks/use-confirm-run-replacement.hook.ts
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "All progress will be lost"
 msgstr "Todo o progresso será perdido"
 
@@ -250,11 +250,11 @@ msgstr "Todo o progresso será perdido"
 msgid "ALS-XZ"
 msgstr "ALS-XZ"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Always off"
 msgstr "Sempre desativadas"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Always on"
 msgstr "Sempre ativadas"
 
@@ -266,16 +266,16 @@ msgstr "Uma ajuda é cobrada uma única vez, como uma fração de uma colocaçã
 msgid "Android installation"
 msgstr "Instalação no Android"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Animate completed rows, columns, and boxes"
 msgstr "Animar linhas, colunas e blocos concluídos"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/screen/settings.screen.tsx
 msgid "Animations"
 msgstr "Animações"
 
-#: src/settings/component/theme-editor-color-sheet/theme-editor-color-sheet.tsx
+#: src/setting/component/theme-editor-color-sheet.component.tsx
 msgid "Apply"
 msgstr "Aplicar"
 
@@ -312,34 +312,34 @@ msgstr "Média {averageRecentSeText} · Mais jogado {mostPlayedDifficultyText}"
 msgid "Avoid mistakes - they cost you points!"
 msgstr "Evite erros: eles custam pontos."
 
-#: src/@generic/components/header-back-button/header-back-button.tsx
+#: src/chrome/component/header-back-button.component.tsx
 #: src/game/components/hint-stepper-back/hint-stepper-back.tsx
 #: src/history/components/replay-actions/replay-actions.tsx
 #: src/screens/components/import-screen/import-header/import-header.tsx
 msgid "Back"
 msgstr "Voltar"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Backup"
 msgstr "Backup"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Backup imported"
 msgstr "Backup importado"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Backup not exported"
 msgstr "Backup não exportado"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Backup not imported"
 msgstr "Backup não importado"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Bahasa Indonesia"
 msgstr "Bahasa Indonesia"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Balanced digits for most players"
 msgstr "Dígitos equilibrados para a maioria dos jogadores"
 
@@ -386,15 +386,15 @@ msgstr "Mais sorte na próxima!"
 msgid "Beyond the ceiling"
 msgstr "Além do limite"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Board cells"
 msgstr "Células do tabuleiro"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Board colors and screen appearance"
 msgstr "Cores do tabuleiro e aparência das telas"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Board states told apart by lightness and outlines, not hue"
 msgstr "Estados do tabuleiro diferenciados por luminosidade e contornos, não pelo tom"
 
@@ -430,7 +430,7 @@ msgstr "BUG+1"
 msgid "Built:"
 msgstr "Gerada:"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Calm play"
 msgstr "Jogo tranquilo"
 
@@ -439,21 +439,21 @@ msgstr "Jogo tranquilo"
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/screens/components/shared-screen/shared-screen.tsx
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
-#: src/settings/component/theme-editor-color-sheet/theme-editor-color-sheet.tsx
+#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/theme-editor-color-sheet.component.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Candidate background"
 msgstr "Fundo do candidato"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Candidate text"
 msgstr "Texto do candidato"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Candidates"
 msgstr "Candidatos"
 
@@ -461,8 +461,8 @@ msgstr "Candidatos"
 msgid "Cell Forcing Chain"
 msgstr "Cadeia forçada de célula"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/screen/settings.screen.tsx
 msgid "Cell spacing"
 msgstr "Espaçamento das células"
 
@@ -521,23 +521,23 @@ msgstr "verificar este número"
 msgid "Checking…"
 msgstr "Verificando…"
 
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
 msgid "Choose how large board digits appear"
 msgstr "Escolha o tamanho dos dígitos no tabuleiro"
 
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
 msgid "Choose how much space appears between Sudoku cells"
 msgstr "Escolha o espaço entre as células do Sudoku"
 
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
 msgid "Choose how much the board and screens may animate"
 msgstr "Escolha o quanto o tabuleiro e as telas podem se animar"
 
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
 msgid "Choose the language used for menus and game text"
 msgstr "Escolha o idioma dos menus e do texto do jogo"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Classic"
 msgstr "Clássico"
 
@@ -546,7 +546,7 @@ msgstr "Clássico"
 msgid "Clean"
 msgstr "Sem erros"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Clean black-and-white board"
 msgstr "Tabuleiro limpo em preto e branco"
 
@@ -558,7 +558,7 @@ msgstr "Vitória limpa"
 msgid "Clear cell"
 msgstr "Limpar célula"
 
-#: src/@generic/components/sheet-frame/sheet-frame.web.tsx
+#: src/chrome/component/sheet-frame.component.web.tsx
 #: src/screens/components/rating-explainer-sheet-screen/rating-explainer-sheet.screen.tsx
 msgid "Close"
 msgstr "Fechar"
@@ -567,7 +567,7 @@ msgstr "Fechar"
 msgid "Close hint"
 msgstr "Fechar dica"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Colorblind safe"
 msgstr "Seguro para daltônicos"
 
@@ -583,7 +583,7 @@ msgstr "Resta apenas uma célula vazia na coluna {regionNumber}, então {value} 
 msgid "Column {regionNumber} has one empty cell left."
 msgstr "Resta apenas uma célula vazia na coluna {regionNumber}."
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Comfortable"
 msgstr "Confortável"
 
@@ -603,7 +603,7 @@ msgstr "Concluído"
 msgid "Completed games will be ready for replay."
 msgstr "Jogos concluídos ficarão prontos para replay."
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Completion animations"
 msgstr "Animações de conclusão"
 
@@ -637,15 +637,15 @@ msgstr "Copie um link ou 81 dígitos e cole novamente"
 msgid "Couldn't find a sudoku grid"
 msgstr "Nenhuma grade encontrada"
 
-#: src/screens/components/themes-screen/themes.screen.tsx
+#: src/setting/screen/themes.screen.tsx
 msgid "Create theme"
 msgstr "Criar tema"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Custom theme"
 msgstr "Tema personalizado"
 
-#: src/screens/components/themes-screen/themes.screen.tsx
+#: src/setting/screen/themes.screen.tsx
 msgid "Customize"
 msgstr "Personalizar"
 
@@ -667,19 +667,19 @@ msgstr "Diário"
 msgid "Daily challenge"
 msgstr "Desafio diário"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Danger accent"
 msgstr "Destaque de perigo"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Dark"
 msgstr "Escuro"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Dark mode"
 msgstr "Modo escuro"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Dark overlay"
 msgstr "Sobreposição escura"
 
@@ -691,15 +691,15 @@ msgstr "Empate total"
 msgid "Deep focus"
 msgstr "Foco profundo"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Delete"
 msgstr "Excluir"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Delete theme"
 msgstr "Excluir tema"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Deutsch"
 msgstr "Deutsch"
 
@@ -726,11 +726,11 @@ msgstr "Dificuldade"
 msgid "Difficulty rating {ratingLabel}"
 msgstr "Nível de dificuldade {ratingLabel}"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Dim a completed digit in the numpad instead of removing it"
 msgstr "Esmaecer um número completo no teclado numérico em vez de removê-lo"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Discard changes?"
 msgstr "Descartar alterações?"
 
@@ -738,7 +738,7 @@ msgstr "Descartar alterações?"
 msgid "Dismiss setup spotlight"
 msgstr "Fechar o destaque da configuração"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Display"
 msgstr "Tela"
 
@@ -754,7 +754,7 @@ msgstr "Baixar a build de desenvolvimento para Android"
 msgid "Downloads the Android development APK"
 msgstr "Baixa o APK de desenvolvimento para Android"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Duplicate"
 msgstr "Duplicar"
 
@@ -779,7 +779,7 @@ msgstr "Cada célula marcada vê todas as células destacadas, por isso {elimina
 msgid "Easy"
 msgstr "Fácil"
 
-#: src/screens/components/themes-screen/themes.screen.tsx
+#: src/setting/screen/themes.screen.tsx
 msgid "Edit"
 msgstr "Editar"
 
@@ -787,7 +787,7 @@ msgstr "Editar"
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "De qualquer forma, {valueList} cai numa célula que as células marcadas veem, por isso {eliminationList}."
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Empty cell text"
 msgstr "Texto da célula vazia"
 
@@ -795,7 +795,7 @@ msgstr "Texto da célula vazia"
 msgid "Empty Rectangle"
 msgstr "Retângulo vazio"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "English"
 msgstr "English"
 
@@ -803,7 +803,7 @@ msgstr "English"
 msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, one {Inserir {value}, falta # para colocar} other {Inserir {value}, faltam # para colocar}}"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Enter a theme name"
 msgstr "Digite um nome para o tema"
 
@@ -811,11 +811,11 @@ msgstr "Digite um nome para o tema"
 msgid "Enter the printed clues"
 msgstr "Digite as pistas impressas"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Error cell"
 msgstr "Célula de erro"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Español"
 msgstr "Español"
 
@@ -843,7 +843,7 @@ msgstr "Especialista"
 msgid "Expert grid"
 msgstr "Grade de especialista"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Export backup"
 msgstr "Exportar backup"
 
@@ -851,11 +851,11 @@ msgstr "Exportar backup"
 msgid "Extra points are awarded when your placement completes:"
 msgstr "Você ganha pontos extras quando sua jogada completa:"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Feedback"
 msgstr "Feedback"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Filled cell"
 msgstr "Célula preenchida"
 
@@ -884,7 +884,7 @@ msgstr "Finned Swordfish"
 msgid "Finned X-Wing"
 msgstr "Finned X-Wing"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Follow system"
 msgstr "Seguir o sistema"
 
@@ -900,7 +900,7 @@ msgstr "Cadeias forçadas"
 msgid "Foundational"
 msgstr "Fundamental"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Français"
 msgstr "Français"
 
@@ -912,7 +912,7 @@ msgstr "A partir das células destacadas, cada possibilidade é seguida até che
 msgid "Full House"
 msgstr "Última célula livre"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Game"
 msgstr "Jogo"
 
@@ -929,15 +929,15 @@ msgstr "Configurações do jogo"
 msgid "Games"
 msgstr "Partidas"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Games, statistics, and themes from the file are added to this device. Nothing here is removed, and your settings stay as they are."
 msgstr "Os jogos, estatísticas e temas do arquivo são adicionados a este dispositivo. Nada é removido e suas configurações continuam como estão."
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Games, statistics, and themes from the file are now on this device."
 msgstr "Os jogos, estatísticas e temas do arquivo agora estão neste dispositivo."
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "General"
 msgstr "Geral"
 
@@ -950,11 +950,11 @@ msgstr "Começo suave"
 msgid "Given"
 msgstr "Dado"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Gold"
 msgstr "Dourado"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Grouped surface"
 msgstr "Superfície de grupo"
 
@@ -962,7 +962,7 @@ msgstr "Superfície de grupo"
 msgid "Guess"
 msgstr "Suposição"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Guidance"
 msgstr "Ajuda"
 
@@ -1000,7 +1000,7 @@ msgstr "Sudoku mais difícil"
 msgid "Hell"
 msgstr "Inferno"
 
-#: src/@generic/components/ukraine-support-card/ukraine-support-card.tsx
+#: src/chrome/component/ukraine-support-card.component.tsx
 msgid "Help Ukraine win"
 msgstr "Ajude a Ucrânia a vencer"
 
@@ -1020,27 +1020,27 @@ msgstr "Único oculto"
 msgid "Hidden Triple"
 msgstr "Trio oculto"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Hide the score and finish with a calm summary instead"
 msgstr "Ocultar a pontuação e terminar com um resumo tranquilo"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "High contrast"
 msgstr "Alto contraste"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Highlight areas"
 msgstr "Destacar áreas"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Highlight filled numbers"
 msgstr "Destacar números preenchidos"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Highlight matching numbers"
 msgstr "Destacar números correspondentes"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Highlight pencil marks"
 msgstr "Destacar anotações"
 
@@ -1048,11 +1048,11 @@ msgstr "Destacar anotações"
 msgid "Hint"
 msgstr "Dica"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Hint text"
 msgstr "Texto de dica"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Hints on the hardest puzzles"
 msgstr "Dicas nos sudokus mais difíceis"
 
@@ -1066,7 +1066,7 @@ msgstr "Início"
 msgid "How difficulty is rated"
 msgstr "Como a dificuldade é avaliada"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "How much the board and screens may move"
 msgstr "O quanto o tabuleiro e as telas podem se mover"
 
@@ -1095,7 +1095,7 @@ msgstr "Se {path} → {cell} teria que ser {value}, o que não é mais possível
 msgid "If {path} → {value} has no place left in the outlined cells. So {assumptionCell} is not {assumptionValue}."
 msgstr "Se {path} → {value} não tem mais lugar nas células contornadas. Então {assumptionCell} não é {assumptionValue}."
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Import"
 msgstr "Importar"
 
@@ -1105,11 +1105,11 @@ msgstr "Importar"
 msgid "Import a puzzle"
 msgstr "Importar um quebra-cabeça"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Import backup"
 msgstr "Importar backup"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Import backup?"
 msgstr "Importar backup?"
 
@@ -1182,7 +1182,7 @@ msgstr "Incompleto"
 msgid "Infinity"
 msgstr "Infinito"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Ink"
 msgstr "Tinta"
 
@@ -1218,44 +1218,44 @@ msgstr "Foi empate"
 msgid "Jellyfish"
 msgstr "Jellyfish"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Keep cell selected"
 msgstr "Manter célula selecionada"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Keep completed digits"
 msgstr "Manter números completos"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Keep every animation even when the system reduces motion"
 msgstr "Manter todas as animações mesmo quando o sistema reduz o movimento"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Keep selection after tapping outside the board"
 msgstr "Manter a seleção após tocar fora do tabuleiro"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/screen/settings.screen.tsx
 msgid "Language"
 msgstr "Idioma"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Large"
 msgstr "Grande"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Larger digits for easier reading"
 msgstr "Dígitos maiores para facilitar a leitura"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Left-handed layout"
 msgstr "Layout para canhotos"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Light"
 msgstr "Claro"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Light overlay"
 msgstr "Sobreposição clara"
 
@@ -1329,7 +1329,7 @@ msgstr "Olhe para as células destacadas."
 msgid "Lost"
 msgstr "Perdidas"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Low contrast"
 msgstr "Baixo contraste"
 
@@ -1337,7 +1337,7 @@ msgstr "Baixo contraste"
 msgid "m"
 msgstr "m"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Match the reduce motion setting of your device"
 msgstr "Seguir a configuração de redução de movimento do seu aparelho"
 
@@ -1345,7 +1345,7 @@ msgstr "Seguir a configuração de redução de movimento do seu aparelho"
 msgid "Max mistakes bonus"
 msgstr "Bônus por erros permitidos"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Maximum separation between board states"
 msgstr "Separação máxima entre os estados do tabuleiro"
 
@@ -1358,7 +1358,7 @@ msgstr "Talvez mais tarde"
 msgid "Medium"
 msgstr "Médio"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Menus, settings, and game text"
 msgstr "Menus, configurações e texto do jogo"
 
@@ -1385,15 +1385,15 @@ msgstr "Erros"
 msgid "Move"
 msgstr "Jogada"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Move the landscape controls panel to the left of the board"
 msgstr "Mover o painel de controles na horizontal para a esquerda do tabuleiro"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "My theme"
 msgstr "Meu tema"
 
-#: src/screens/components/themes-screen/themes.screen.tsx
+#: src/setting/screen/themes.screen.tsx
 msgid "My themes"
 msgstr "Meus temas"
 
@@ -1434,7 +1434,7 @@ msgstr "Novo sudoku em {hoursText} {minutesText}"
 msgid "Newbie"
 msgstr "Iniciante"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Newspaper"
 msgstr "Jornal"
 
@@ -1471,7 +1471,7 @@ msgstr "Ainda não foi publicada nenhuma build de desenvolvimento completa. Conf
 msgid "No development build is available"
 msgstr "Nenhuma build de desenvolvimento está disponível"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "No extra gaps between cells"
 msgstr "Sem espaços extras entre as células"
 
@@ -1520,24 +1520,24 @@ msgstr "{remaining, plural, one {Anotar {value}, falta # para colocar} other {An
 msgid "Notes mode"
 msgstr "Modo anotações"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Number pad"
 msgstr "Teclado numérico"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/screen/settings.screen.tsx
 msgid "Number size"
 msgstr "Tamanho dos números"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Numpad text"
 msgstr "Texto do teclado numérico"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Numpad track"
 msgstr "Barra do teclado numérico"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Numpad track (filled)"
 msgstr "Barra do teclado numérico (preenchida)"
 
@@ -1549,7 +1549,7 @@ msgstr "da pontuação atual"
 msgid "of one placement"
 msgstr "de uma colocação"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Offer hints on Nightmare, Hell, and Infinity puzzles too"
 msgstr "Oferecer dicas também nos sudokus Pesadelo, Inferno e Infinito"
 
@@ -1557,7 +1557,7 @@ msgstr "Oferecer dicas também nos sudokus Pesadelo, Inferno e Infinito"
 #: src/game/hooks/use-game-creation-runner.hook.ts
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "OK"
 msgstr "OK"
 
@@ -1590,11 +1590,11 @@ msgstr "Abrir sudoku compartilhado?"
 msgid "Open this page in Safari on a physical iPhone or iPad. The device must already be registered in the Ad Hoc provisioning profile."
 msgstr "Abra esta página no Safari em um iPhone ou iPad físico. O dispositivo já deve estar registrado no perfil de provisionamento Ad Hoc."
 
-#: src/settings/component/theme-editor-color-row/theme-editor-color-row.tsx
+#: src/setting/component/theme-editor-color-row.component.tsx
 msgid "Opens a color picker for this token"
 msgstr "Abre um seletor de cores para este item"
 
-#: src/settings/component/settings-option-link/settings-option-link.tsx
+#: src/setting/component/settings-option-link.component.tsx
 msgid "Opens a picker to change this setting"
 msgstr "Abre um seletor para alterar esta configuração"
 
@@ -1722,7 +1722,7 @@ msgstr "Pontos são descontados por:"
 msgid "points per correct placement."
 msgstr "pontos por número correto."
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Português"
 msgstr "Português"
 
@@ -1730,7 +1730,7 @@ msgstr "Português"
 msgid "Practice harder logic"
 msgstr "Pratique lógica mais avançada"
 
-#: src/screens/components/themes-screen/themes.screen.tsx
+#: src/setting/screen/themes.screen.tsx
 msgid "Presets"
 msgstr "Predefinições"
 
@@ -1738,13 +1738,13 @@ msgstr "Predefinições"
 msgid "Previous move"
 msgstr "Jogada anterior"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Primary text"
 msgstr "Texto principal"
 
 #: src/app/privacy-policy.tsx
 #: src/screens/components/privacy-policy-screen/privacy-policy.screen.tsx
-#: src/settings/component/settings-app-footer/settings-app-footer.tsx
+#: src/setting/component/settings-app-footer.component.tsx
 msgid "Privacy policy"
 msgstr "Política de privacidade"
 
@@ -1768,11 +1768,11 @@ msgstr "Sudoku resolvido."
 msgid "Quit"
 msgstr "Sair"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Raised surface"
 msgstr "Superfície elevada"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Raised surface text"
 msgstr "Texto da superfície elevada"
 
@@ -1838,11 +1838,11 @@ msgstr "Repetição"
 msgid "Replay progress"
 msgstr "Progresso da repetição"
 
-#: src/settings/component/settings-app-footer/settings-app-footer.tsx
+#: src/setting/component/settings-app-footer.component.tsx
 msgid "Report a bug"
 msgstr "Informar um erro"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Reset"
 msgstr "Redefinir"
 
@@ -1923,11 +1923,11 @@ msgstr "Linha {row}, coluna {column}, vazia, anotações {noteList}"
 msgid "Row {row}, column {column}, empty, notes {noteList}, crossed out {crossedOutList}"
 msgstr "Linha {row}, coluna {column}, vazia, anotações {noteList}, riscadas {crossedOutList}"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Same-value cell"
 msgstr "Célula com o mesmo valor"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Same-value cell text"
 msgstr "Texto da célula com o mesmo valor"
 
@@ -1939,15 +1939,15 @@ msgstr "Sashimi Swordfish"
 msgid "Sashimi X-Wing"
 msgstr "Sashimi X-Wing"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Save"
 msgstr "Salvar"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Save anyway"
 msgstr "Salvar mesmo assim"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Save your games, statistics, and themes to a file"
 msgstr "Salve seus jogos, estatísticas e temas em um arquivo"
 
@@ -1972,7 +1972,7 @@ msgstr "pontuação × coeficiente × quantidade"
 msgid "Score is calculated for each correct cell placement based on difficulty, bonuses, and penalties."
 msgstr "A pontuação é calculada para cada casa correta com base na dificuldade, bônus e penalidades."
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Screen background"
 msgstr "Fundo da tela"
 
@@ -1984,23 +1984,23 @@ msgstr "Capturas de tela"
 msgid "SE {seValueText}"
 msgstr "SE {seValueText}"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Selected candidate background"
 msgstr "Fundo do candidato selecionado"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Selected candidate border"
 msgstr "Borda do candidato selecionado"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Selected candidate text"
 msgstr "Texto do candidato selecionado"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Selected cell"
 msgstr "Célula selecionada"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Selected cell text"
 msgstr "Texto da célula selecionada"
 
@@ -2014,9 +2014,9 @@ msgstr "Envie o sudoku para resolver do zero, ou passe sua partida para continua
 
 #: src/@generic/components/floating-tab-layout/floating-tab-layout.tsx
 #: src/@generic/components/native-tab-layout/native-tab-layout.tsx
-#: src/screens/components/settings-screen/settings.screen.tsx
-#: src/settings/component/settings-page-content/settings-page-content.tsx
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/component/settings-page-content.component.tsx
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/screen/settings.screen.tsx
 msgid "Settings"
 msgstr "Configurações"
 
@@ -2028,7 +2028,7 @@ msgstr "Configurações — Suuudokuuu"
 msgid "SHA-256 checksums"
 msgstr "Somas de verificação SHA-256"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Shade cells that already have a number"
 msgstr "Sombrear células que já têm um número"
 
@@ -2060,23 +2060,23 @@ msgstr "Mostrar todos os candidatos"
 msgid "Show answer"
 msgstr "Mostrar resposta"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Show cells with the same number as the selected cell"
 msgstr "Mostrar células com o mesmo número da célula selecionada"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Show changes instantly with no movement at all"
 msgstr "Mostrar as mudanças na hora, sem nenhum movimento"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Show elapsed time while you play"
 msgstr "Mostrar o tempo decorrido enquanto você joga"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Show matching notes for the selected cell"
 msgstr "Mostrar anotações correspondentes para a célula selecionada"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Show the row, column, and box for the selected cell"
 msgstr "Mostrar a linha, a coluna e o bloco da célula selecionada"
 
@@ -2084,15 +2084,15 @@ msgstr "Mostrar a linha, a coluna e o bloco da célula selecionada"
 msgid "Simple Coloring"
 msgstr "Coloração simples"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Small"
 msgstr "Pequeno"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Smaller digits for more board space"
 msgstr "Dígitos menores para dar mais espaço ao tabuleiro"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Smallest digits for compact boards"
 msgstr "Dígitos mínimos para tabuleiros compactos"
 
@@ -2112,7 +2112,7 @@ msgstr "Por isso os dígitos {digitList} não podem ir para nenhum outro lugar n
 msgid "So {digitList} cannot go anywhere else in row {regionNumber}."
 msgstr "Por isso os dígitos {digitList} não podem ir para nenhum outro lugar na linha {regionNumber}."
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Soft gray board with a paper-like feel"
 msgstr "Tabuleiro cinza suave com sensação de papel"
 
@@ -2141,22 +2141,22 @@ msgstr "Resolvido hoje · {difficultyLabel}"
 msgid "Solved with hints"
 msgstr "Resolvido com dicas"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Some color combinations are hard to read. Save anyway?"
 msgstr "Algumas combinações de cores são difíceis de ler. Salvar mesmo assim?"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Space between Sudoku cells"
 msgstr "Espaço entre as células do Sudoku"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Spacious"
 msgstr "Espaçoso"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Standard"
 msgstr "Padrão"
 
@@ -2200,15 +2200,15 @@ msgstr "Encerrar a partida atual?"
 msgid "Stop this run"
 msgstr "Encerrar a partida"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Subtle surface"
 msgstr "Superfície sutil"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Subtle surface hint"
 msgstr "Dica da superfície sutil"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Subtle surface text"
 msgstr "Texto da superfície sutil"
 
@@ -2225,15 +2225,15 @@ msgid "Support"
 msgstr "Apoiar"
 
 #: src/@generic/components/support-ukraine-pill/support-ukraine-pill.tsx
-#: src/settings/component/settings-app-footer/settings-app-footer.tsx
+#: src/setting/component/settings-app-footer.component.tsx
 msgid "Support Ukraine"
 msgstr "Apoiar a Ucrânia"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"
 msgstr "Borda da superfície"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surfaces"
 msgstr "Superfícies"
 
@@ -2261,11 +2261,11 @@ msgstr "O Suuudokuuu avalia cada sudoku na escala Sudoku Explainer (SE), a mesma
 msgid "SuuudokuuU Sudoku Puzzle"
 msgstr "Sudoku SuuudokuuU"
 
-#: src/@generic/components/page-header/page-header.tsx
+#: src/chrome/component/page-header.component.tsx
 msgid "SuuudokuuU The Game"
 msgstr "SuuudokuuU: o jogo"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Svenska"
 msgstr "Svenska"
 
@@ -2285,27 +2285,27 @@ msgstr "Marcas mais altas = técnicas mais engenhosas"
 msgid "Tap a cell to edit"
 msgstr "Toque numa célula para editar"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text and labels"
 msgstr "Texto e rótulos"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text on danger accent"
 msgstr "Texto sobre o destaque de perigo"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text on filled numpad track"
 msgstr "Texto sobre a barra preenchida do teclado numérico"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text on ink"
 msgstr "Texto sobre a tinta"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "The backup could not be added to this device. Please try again."
 msgstr "Não foi possível adicionar o backup a este dispositivo. Tente novamente."
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "The backup file could not be saved. Please try again."
 msgstr "Não foi possível salvar o arquivo de backup. Tente novamente."
 
@@ -2363,17 +2363,17 @@ msgid "Their time to beat"
 msgstr "O tempo deles a superar"
 
 #: src/app/settings/themes/index.tsx
-#: src/screens/components/settings-screen/settings.screen.tsx
-#: src/screens/components/themes-screen/themes.screen.tsx
+#: src/setting/screen/settings.screen.tsx
+#: src/setting/screen/themes.screen.tsx
 msgid "Theme"
 msgstr "Tema"
 
 #: src/app/settings/themes/editor.tsx
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Theme editor"
 msgstr "Editor de tema"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Theme name"
 msgstr "Nome do tema"
 
@@ -2381,11 +2381,11 @@ msgstr "Nome do tema"
 msgid "These cells conflict"
 msgstr "Estas células estão em conflito"
 
-#: src/@generic/components/ukraine-support-card/ukraine-support-card.tsx
+#: src/chrome/component/ukraine-support-card.component.tsx
 msgid "This board did not go your way. The fight for freedom in Ukraine continues. Every $1 makes a difference."
 msgstr "Este tabuleiro não terminou desta vez. A luta pela liberdade na Ucrânia continua. Cada doação de 1 $ faz diferença."
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "This file is not a {appName} backup, or it was made by a newer version of the app."
 msgstr "Este arquivo não é um backup do {appName} ou foi criado por uma versão mais recente do app."
 
@@ -2401,7 +2401,7 @@ msgstr "Este sudoku já está completo"
 msgid "This reveals the marked cell's digit from the solution."
 msgstr "Isto revela o número da célula marcada a partir da solução."
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "This theme will be removed permanently."
 msgstr "Este tema será removido permanentemente."
 
@@ -2413,7 +2413,7 @@ msgstr "Este valor é multiplicado pelo coeficiente de dificuldade:"
 msgid "Three mistakes"
 msgstr "Três erros"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Tight"
 msgstr "Apertado"
 
@@ -2432,11 +2432,11 @@ msgstr "Tempo"
 msgid "Time behind"
 msgstr "Tempo atrás"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Timer"
 msgstr "Cronômetro"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Tiny"
 msgstr "Minúsculo"
 
@@ -2487,7 +2487,7 @@ msgstr "Tente cada possibilidade destacada por vez e siga o que ela força."
 msgid "Type it in"
 msgstr "Digitar manualmente"
 
-#: src/@generic/components/ukraine-support-card/ukraine-support-card.tsx
+#: src/chrome/component/ukraine-support-card.component.tsx
 msgid "Ukraine keeps fighting"
 msgstr "A Ucrânia continua a lutar"
 
@@ -2521,7 +2521,7 @@ msgid "Unique Rectangle"
 msgstr "Retângulo único"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Unknown"
 msgstr "Desconhecido"
 
@@ -2529,59 +2529,59 @@ msgstr "Desconhecido"
 msgid "Upcoming"
 msgstr "Em breve"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Use a dark color scheme"
 msgstr "Usar um esquema de cores escuro"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Arabic for app text"
 msgstr "Usar árabe no texto do app"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Bengali for app text"
 msgstr "Usar bengali no texto do app"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Chinese for app text"
 msgstr "Usar chinês no texto do app"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use English for app text"
 msgstr "Usar inglês no texto do app"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use French for app text"
 msgstr "Usar francês no texto do app"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use German for app text"
 msgstr "Usar alemão no texto do app"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Hindi for app text"
 msgstr "Usar hindi no texto do app"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Indonesian for app text"
 msgstr "Usar indonésio no texto do app"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Portuguese for app text"
 msgstr "Usar português no texto do app"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Spanish for app text"
 msgstr "Usar espanhol no texto do app"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Swedish for app text"
 msgstr "Usar sueco no texto do app"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Ukrainian for app text"
 msgstr "Usar ucraniano no texto do app"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Urdu for app text"
 msgstr "Usar urdu no texto do app"
 
@@ -2589,11 +2589,11 @@ msgstr "Usar urdu no texto do app"
 msgid "via hint"
 msgstr "com dica"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Vibrate on taps and game actions"
 msgstr "Vibrar ao tocar e em ações do jogo"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Vibration"
 msgstr "Vibração"
 
@@ -2601,7 +2601,7 @@ msgstr "Vibração"
 msgid "W-Wing"
 msgstr "W-Wing"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Warm gold accents for a brighter board"
 msgstr "Detalhes dourados quentes para um tabuleiro mais claro"
 
@@ -2613,11 +2613,11 @@ msgstr "Não foi possível carregar a build de desenvolvimento mais recente. Ten
 msgid "Whichever way the highlighted pivot cell is solved, one of its pincer cells becomes {valueList}."
 msgstr "Seja como for que a célula pivô destacada se resolva, uma das suas células pinça passa a ser {valueList}."
 
-#: src/@generic/components/ukraine-support-card/ukraine-support-card.tsx
+#: src/chrome/component/ukraine-support-card.component.tsx
 msgid "While you were away, the fight for freedom continued. Every $1 makes a difference."
 msgstr "Enquanto você esteve fora, a luta pela liberdade continuou. Cada doação de 1 $ faz diferença."
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Wider gaps for easier tapping"
 msgstr "Espaços maiores para tocar com mais facilidade"
 
@@ -2682,7 +2682,7 @@ msgstr "Você"
 msgid "You beat your rival"
 msgstr "Você venceu seu rival"
 
-#: src/@generic/components/ukraine-support-card/ukraine-support-card.tsx
+#: src/chrome/component/ukraine-support-card.component.tsx
 msgid "You finished your puzzle. The fight for freedom in Ukraine continues. Every $1 makes a difference."
 msgstr "Você terminou o seu sudoku. A luta pela liberdade na Ucrânia continua. Cada doação de 1 $ faz diferença."
 
@@ -2710,11 +2710,11 @@ msgstr "Sua melhor partida"
 msgid "Your browser may ask for permission to install unknown apps. Android will also show an operating-system security warning before installation."
 msgstr "Seu navegador pode pedir permissão para instalar apps de fontes desconhecidas. O Android também exibirá um aviso de segurança do sistema operacional antes da instalação."
 
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
 msgid "Your change could not be saved. Please try again."
 msgstr "Não foi possível salvar sua alteração. Tente novamente."
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Your custom colors"
 msgstr "Suas cores personalizadas"
 
@@ -2751,26 +2751,26 @@ msgstr "Suas estatísticas de sudoku — Suuudokuuu"
 msgid "Zero mistakes"
 msgstr "Zero erros"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Українська"
 msgstr "Українська"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "اردو"
 msgstr "اردو"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "العربية"
 msgstr "العربية"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "हिन्दी"
 msgstr "हिन्दी"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "বাংলা"
 msgstr "বাংলা"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "中文"
 msgstr "中文"

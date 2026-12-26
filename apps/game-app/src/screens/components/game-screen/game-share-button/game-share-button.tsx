@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 
-import { AppIconButton } from '../../../../@generic/components/app-icon-button/app-icon-button.tsx';
 import { ShareIconConstant } from '../../../../@generic/constant/share-icon.constant.ts';
+import { AppIconButton } from '../../../../chrome/component/app-icon-button.component.tsx';
 import { useShareGame } from '../../../../game/hooks/use-share-game.hook.ts';
 import { GameScreenSelectors } from '../game-screen.selectors.ts';
 

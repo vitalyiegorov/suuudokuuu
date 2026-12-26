@@ -12,9 +12,9 @@ import { useUnistyles } from 'react-native-unistyles';
 
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
-import { SheetFrame } from '../../../@generic/components/sheet-frame/sheet-frame.tsx';
 import { ShortScreenHeightConstant } from '../../../@generic/constant/short-screen-height.constant.ts';
 import { logErrorCause } from '../../../@generic/util/log-error-cause.util.ts';
+import { SheetFrame } from '../../../chrome/component/sheet-frame.component.tsx';
 import { GameContext } from '../../../game/context/game.context.tsx';
 import { useConfirmRunReplacement } from '../../../game/hooks/use-confirm-run-replacement.hook.ts';
 import { gameGetBoardGeometry } from '../../../game/utils/game-get-board-geometry.util.ts';

@@ -17,7 +17,7 @@ msgstr ""
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, one {# kesalahan} other {# kesalahan}}"
 
-#: src/settings/component/settings-app-footer/settings-app-footer.tsx
+#: src/setting/component/settings-app-footer.component.tsx
 msgid "{appName} · v{version}"
 msgstr "{appName} · v{version}"
 
@@ -70,7 +70,7 @@ msgstr "Permainan: {difficultyLabel}"
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "Angka {digitList} harus ada di sel {cellList}: sel-sel itu hanya bisa berisi {digitChoice}."
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "{draftThemeName} copy"
 msgstr "{draftThemeName} (salinan)"
 
@@ -90,7 +90,7 @@ msgstr "{durationText} lebih lambat"
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} terisi"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{foregroundLabel} pada {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 
@@ -195,7 +195,7 @@ msgstr "Sebuah rantai menghubungkan kedua ujung yang disorot, sehingga {firstEnd
 msgid "A direct Reveal costs one level only when you apply it."
 msgstr "Pengungkapan langsung dikenai biaya satu tingkat hanya saat Anda menerapkannya."
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "A little room between cells"
 msgstr "Sedikit ruang antar sel"
 
@@ -203,7 +203,7 @@ msgstr "Sedikit ruang antar sel"
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "Salah satu sel penjepit selalu {valueList} dan setiap sel yang ditandai melihat kedua penjepit, sehingga {eliminationList}."
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Accent"
 msgstr "Warna aksen"
 
@@ -215,11 +215,11 @@ msgstr "Terima tantangan"
 msgid "Accept challenge?"
 msgstr "Terima tantangan?"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Add games, statistics, and themes from a backup file"
 msgstr "Tambahkan permainan, statistik, dan tema dari file cadangan"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Adjust the digits on the Sudoku board"
 msgstr "Atur angka di papan Sudoku"
 
@@ -242,7 +242,7 @@ msgstr "Semua kotak dengan satu angka (1-9)"
 #: src/game/hooks/use-confirm-run-replacement.hook.ts
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "All progress will be lost"
 msgstr "Semua progres akan hilang"
 
@@ -250,11 +250,11 @@ msgstr "Semua progres akan hilang"
 msgid "ALS-XZ"
 msgstr "ALS-XZ"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Always off"
 msgstr "Selalu mati"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Always on"
 msgstr "Selalu aktif"
 
@@ -266,16 +266,16 @@ msgstr "Bantuan dihitung sekali saja, sebagai bagian dari satu penempatan biasa 
 msgid "Android installation"
 msgstr "Penginstalan Android"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Animate completed rows, columns, and boxes"
 msgstr "Animasikan baris, kolom, dan kotak yang selesai"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/screen/settings.screen.tsx
 msgid "Animations"
 msgstr "Animasi"
 
-#: src/settings/component/theme-editor-color-sheet/theme-editor-color-sheet.tsx
+#: src/setting/component/theme-editor-color-sheet.component.tsx
 msgid "Apply"
 msgstr "Terapkan"
 
@@ -312,34 +312,34 @@ msgstr "Rata-rata {averageRecentSeText} · Terbanyak {mostPlayedDifficultyText}"
 msgid "Avoid mistakes - they cost you points!"
 msgstr "Hindari kesalahan: itu mengurangi poin."
 
-#: src/@generic/components/header-back-button/header-back-button.tsx
+#: src/chrome/component/header-back-button.component.tsx
 #: src/game/components/hint-stepper-back/hint-stepper-back.tsx
 #: src/history/components/replay-actions/replay-actions.tsx
 #: src/screens/components/import-screen/import-header/import-header.tsx
 msgid "Back"
 msgstr "Kembali"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Backup"
 msgstr "Cadangan"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Backup imported"
 msgstr "Cadangan diimpor"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Backup not exported"
 msgstr "Cadangan tidak diekspor"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Backup not imported"
 msgstr "Cadangan tidak diimpor"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Bahasa Indonesia"
 msgstr "Bahasa Indonesia"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Balanced digits for most players"
 msgstr "Angka seimbang untuk sebagian besar pemain"
 
@@ -386,15 +386,15 @@ msgstr "Semoga lebih beruntung lain kali!"
 msgid "Beyond the ceiling"
 msgstr "Melampaui Batas"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Board cells"
 msgstr "Sel papan"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Board colors and screen appearance"
 msgstr "Warna papan dan tampilan layar"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Board states told apart by lightness and outlines, not hue"
 msgstr "Kondisi papan dibedakan lewat kecerahan dan garis tepi, bukan warna"
 
@@ -430,7 +430,7 @@ msgstr "BUG+1"
 msgid "Built:"
 msgstr "Dibuat:"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Calm play"
 msgstr "Permainan tenang"
 
@@ -439,21 +439,21 @@ msgstr "Permainan tenang"
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/screens/components/shared-screen/shared-screen.tsx
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
-#: src/settings/component/theme-editor-color-sheet/theme-editor-color-sheet.tsx
+#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/theme-editor-color-sheet.component.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
 msgstr "Batal"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Candidate background"
 msgstr "Latar belakang kandidat"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Candidate text"
 msgstr "Teks kandidat"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Candidates"
 msgstr "Kandidat"
 
@@ -461,8 +461,8 @@ msgstr "Kandidat"
 msgid "Cell Forcing Chain"
 msgstr "Rantai Paksa Sel"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/screen/settings.screen.tsx
 msgid "Cell spacing"
 msgstr "Jarak sel"
 
@@ -521,23 +521,23 @@ msgstr "periksa angka ini"
 msgid "Checking…"
 msgstr "Memeriksa…"
 
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
 msgid "Choose how large board digits appear"
 msgstr "Pilih ukuran angka di papan"
 
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
 msgid "Choose how much space appears between Sudoku cells"
 msgstr "Pilih jarak antar sel Sudoku"
 
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
 msgid "Choose how much the board and screens may animate"
 msgstr "Pilih seberapa banyak papan dan layar boleh beranimasi"
 
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
 msgid "Choose the language used for menus and game text"
 msgstr "Pilih bahasa untuk menu dan teks permainan"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Classic"
 msgstr "Klasik"
 
@@ -546,7 +546,7 @@ msgstr "Klasik"
 msgid "Clean"
 msgstr "Tanpa salah"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Clean black-and-white board"
 msgstr "Papan hitam-putih yang bersih"
 
@@ -558,7 +558,7 @@ msgstr "Kemenangan bersih"
 msgid "Clear cell"
 msgstr "Kosongkan sel"
 
-#: src/@generic/components/sheet-frame/sheet-frame.web.tsx
+#: src/chrome/component/sheet-frame.component.web.tsx
 #: src/screens/components/rating-explainer-sheet-screen/rating-explainer-sheet.screen.tsx
 msgid "Close"
 msgstr "Tutup"
@@ -567,7 +567,7 @@ msgstr "Tutup"
 msgid "Close hint"
 msgstr "Tutup petunjuk"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Colorblind safe"
 msgstr "Ramah buta warna"
 
@@ -583,7 +583,7 @@ msgstr "Kolom {regionNumber} hanya menyisakan satu sel kosong, jadi {value} dite
 msgid "Column {regionNumber} has one empty cell left."
 msgstr "Kolom {regionNumber} hanya menyisakan satu sel kosong."
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Comfortable"
 msgstr "Nyaman"
 
@@ -603,7 +603,7 @@ msgstr "Selesai"
 msgid "Completed games will be ready for replay."
 msgstr "Game yang selesai siap diputar ulang."
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Completion animations"
 msgstr "Animasi penyelesaian"
 
@@ -637,15 +637,15 @@ msgstr "Salin tautan teka-teki atau 81 angka, lalu tempel lagi"
 msgid "Couldn't find a sudoku grid"
 msgstr "Kisi sudoku tidak ditemukan"
 
-#: src/screens/components/themes-screen/themes.screen.tsx
+#: src/setting/screen/themes.screen.tsx
 msgid "Create theme"
 msgstr "Buat tema"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Custom theme"
 msgstr "Tema khusus"
 
-#: src/screens/components/themes-screen/themes.screen.tsx
+#: src/setting/screen/themes.screen.tsx
 msgid "Customize"
 msgstr "Sesuaikan"
 
@@ -667,19 +667,19 @@ msgstr "Harian"
 msgid "Daily challenge"
 msgstr "Tantangan harian"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Danger accent"
 msgstr "Aksen bahaya"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Dark"
 msgstr "Gelap"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Dark mode"
 msgstr "Mode gelap"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Dark overlay"
 msgstr "Lapisan gelap"
 
@@ -691,15 +691,15 @@ msgstr "Sama persis"
 msgid "Deep focus"
 msgstr "Fokus mendalam"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Delete"
 msgstr "Hapus"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Delete theme"
 msgstr "Hapus tema"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Deutsch"
 msgstr "Deutsch"
 
@@ -726,11 +726,11 @@ msgstr "Tingkat kesulitan"
 msgid "Difficulty rating {ratingLabel}"
 msgstr "Peringkat kesulitan {ratingLabel}"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Dim a completed digit in the numpad instead of removing it"
 msgstr "Redupkan angka yang sudah lengkap di numpad, bukan menghapusnya"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Discard changes?"
 msgstr "Buang perubahan?"
 
@@ -738,7 +738,7 @@ msgstr "Buang perubahan?"
 msgid "Dismiss setup spotlight"
 msgstr "Tutup sorotan penyiapan"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Display"
 msgstr "Tampilan"
 
@@ -754,7 +754,7 @@ msgstr "Unduh build pengembangan Android"
 msgid "Downloads the Android development APK"
 msgstr "Mengunduh APK pengembangan Android"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Duplicate"
 msgstr "Duplikat"
 
@@ -779,7 +779,7 @@ msgstr "Setiap sel yang ditandai melihat semua sel yang disorot, sehingga {elimi
 msgid "Easy"
 msgstr "Mudah"
 
-#: src/screens/components/themes-screen/themes.screen.tsx
+#: src/setting/screen/themes.screen.tsx
 msgid "Edit"
 msgstr "Edit"
 
@@ -787,7 +787,7 @@ msgstr "Edit"
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "Bagaimanapun, {valueList} jatuh di sel yang terlihat oleh sel yang ditandai, sehingga {eliminationList}."
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Empty cell text"
 msgstr "Teks sel kosong"
 
@@ -795,7 +795,7 @@ msgstr "Teks sel kosong"
 msgid "Empty Rectangle"
 msgstr "Persegi Panjang Kosong"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "English"
 msgstr "English"
 
@@ -803,7 +803,7 @@ msgstr "English"
 msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, one {Isi {value}, # tersisa} other {Isi {value}, # tersisa}}"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Enter a theme name"
 msgstr "Masukkan nama tema"
 
@@ -811,11 +811,11 @@ msgstr "Masukkan nama tema"
 msgid "Enter the printed clues"
 msgstr "Masukkan angka petunjuk tercetak"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Error cell"
 msgstr "Sel kesalahan"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Español"
 msgstr "Español"
 
@@ -843,7 +843,7 @@ msgstr "Ahli"
 msgid "Expert grid"
 msgstr "Grid ahli"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Export backup"
 msgstr "Ekspor cadangan"
 
@@ -851,11 +851,11 @@ msgstr "Ekspor cadangan"
 msgid "Extra points are awarded when your placement completes:"
 msgstr "Poin ekstra diberikan saat langkahmu menyelesaikan:"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Feedback"
 msgstr "Umpan balik"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Filled cell"
 msgstr "Sel terisi"
 
@@ -884,7 +884,7 @@ msgstr "Finned Swordfish"
 msgid "Finned X-Wing"
 msgstr "Finned X-Wing"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Follow system"
 msgstr "Ikuti sistem"
 
@@ -900,7 +900,7 @@ msgstr "Rantai Paksa"
 msgid "Foundational"
 msgstr "Dasar"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Français"
 msgstr "Français"
 
@@ -912,7 +912,7 @@ msgstr "Dari sel yang disorot, setiap kemungkinan diikuti sampai mencapai kontra
 msgid "Full House"
 msgstr "Sel Kosong Terakhir"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Game"
 msgstr "Permainan"
 
@@ -929,15 +929,15 @@ msgstr "Pengaturan permainan"
 msgid "Games"
 msgstr "Permainan"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Games, statistics, and themes from the file are added to this device. Nothing here is removed, and your settings stay as they are."
 msgstr "Permainan, statistik, dan tema dari file ditambahkan ke perangkat ini. Tidak ada yang dihapus, dan pengaturan Anda tetap seperti semula."
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Games, statistics, and themes from the file are now on this device."
 msgstr "Permainan, statistik, dan tema dari file kini ada di perangkat ini."
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "General"
 msgstr "Umum"
 
@@ -950,11 +950,11 @@ msgstr "Mulai ringan"
 msgid "Given"
 msgstr "Diberikan"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Gold"
 msgstr "Emas"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Grouped surface"
 msgstr "Permukaan grup"
 
@@ -962,7 +962,7 @@ msgstr "Permukaan grup"
 msgid "Guess"
 msgstr "Tebakan"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Guidance"
 msgstr "Panduan"
 
@@ -1000,7 +1000,7 @@ msgstr "Sudoku tersulit"
 msgid "Hell"
 msgstr "Neraka"
 
-#: src/@generic/components/ukraine-support-card/ukraine-support-card.tsx
+#: src/chrome/component/ukraine-support-card.component.tsx
 msgid "Help Ukraine win"
 msgstr "Bantu Ukraina menang"
 
@@ -1020,27 +1020,27 @@ msgstr "Tunggal Tersembunyi"
 msgid "Hidden Triple"
 msgstr "Tripel Tersembunyi"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Hide the score and finish with a calm summary instead"
 msgstr "Sembunyikan skor dan akhiri dengan ringkasan yang tenang"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "High contrast"
 msgstr "Kontras tinggi"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Highlight areas"
 msgstr "Sorot area"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Highlight filled numbers"
 msgstr "Sorot angka yang terisi"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Highlight matching numbers"
 msgstr "Sorot angka yang cocok"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Highlight pencil marks"
 msgstr "Sorot catatan pensil"
 
@@ -1048,11 +1048,11 @@ msgstr "Sorot catatan pensil"
 msgid "Hint"
 msgstr "Petunjuk"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Hint text"
 msgstr "Teks petunjuk"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Hints on the hardest puzzles"
 msgstr "Petunjuk di sudoku tersulit"
 
@@ -1066,7 +1066,7 @@ msgstr "Beranda"
 msgid "How difficulty is rated"
 msgstr "Cara tingkat kesulitan dinilai"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "How much the board and screens may move"
 msgstr "Seberapa banyak papan dan layar boleh bergerak"
 
@@ -1095,7 +1095,7 @@ msgstr "Jika {path} → {cell} harus berisi {value}, yang sudah tidak mungkin. J
 msgid "If {path} → {value} has no place left in the outlined cells. So {assumptionCell} is not {assumptionValue}."
 msgstr "Jika {path} → {value} tidak punya tempat lagi di sel yang dibingkai. Jadi {assumptionCell} bukan {assumptionValue}."
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Import"
 msgstr "Impor"
 
@@ -1105,11 +1105,11 @@ msgstr "Impor"
 msgid "Import a puzzle"
 msgstr "Impor teka-teki"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Import backup"
 msgstr "Impor cadangan"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Import backup?"
 msgstr "Impor cadangan?"
 
@@ -1182,7 +1182,7 @@ msgstr "Belum selesai"
 msgid "Infinity"
 msgstr "Tak Terhingga"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Ink"
 msgstr "Tinta"
 
@@ -1218,44 +1218,44 @@ msgstr "Hasilnya seri"
 msgid "Jellyfish"
 msgstr "Jellyfish"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Keep cell selected"
 msgstr "Biarkan sel tetap dipilih"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Keep completed digits"
 msgstr "Simpan angka lengkap"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Keep every animation even when the system reduces motion"
 msgstr "Pertahankan semua animasi meski sistem mengurangi gerak"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Keep selection after tapping outside the board"
 msgstr "Pertahankan pilihan setelah mengetuk di luar papan"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/screen/settings.screen.tsx
 msgid "Language"
 msgstr "Bahasa"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Large"
 msgstr "Besar"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Larger digits for easier reading"
 msgstr "Angka lebih besar agar mudah dibaca"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Left-handed layout"
 msgstr "Tata letak kidal"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Light"
 msgstr "Terang"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Light overlay"
 msgstr "Lapisan terang"
 
@@ -1329,7 +1329,7 @@ msgstr "Lihat sel yang disorot."
 msgid "Lost"
 msgstr "Kalah"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Low contrast"
 msgstr "Kontras rendah"
 
@@ -1337,7 +1337,7 @@ msgstr "Kontras rendah"
 msgid "m"
 msgstr "m"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Match the reduce motion setting of your device"
 msgstr "Ikuti pengaturan pengurangan gerak di perangkatmu"
 
@@ -1345,7 +1345,7 @@ msgstr "Ikuti pengaturan pengurangan gerak di perangkatmu"
 msgid "Max mistakes bonus"
 msgstr "Bonus batas kesalahan"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Maximum separation between board states"
 msgstr "Pemisahan maksimum antar kondisi papan"
 
@@ -1358,7 +1358,7 @@ msgstr "Mungkin nanti"
 msgid "Medium"
 msgstr "Sedang"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Menus, settings, and game text"
 msgstr "Menu, pengaturan, dan teks permainan"
 
@@ -1385,15 +1385,15 @@ msgstr "Kesalahan"
 msgid "Move"
 msgstr "Langkah"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Move the landscape controls panel to the left of the board"
 msgstr "Pindahkan panel kontrol lanskap ke sebelah kiri papan"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "My theme"
 msgstr "Tema saya"
 
-#: src/screens/components/themes-screen/themes.screen.tsx
+#: src/setting/screen/themes.screen.tsx
 msgid "My themes"
 msgstr "Tema saya"
 
@@ -1434,7 +1434,7 @@ msgstr "Sudoku baru dalam {hoursText} {minutesText}"
 msgid "Newbie"
 msgstr "Pemula"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Newspaper"
 msgstr "Koran"
 
@@ -1471,7 +1471,7 @@ msgstr "Belum ada build pengembangan lengkap yang diterbitkan. Silakan periksa l
 msgid "No development build is available"
 msgstr "Tidak ada build pengembangan yang tersedia"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "No extra gaps between cells"
 msgstr "Tanpa jarak tambahan antar sel"
 
@@ -1520,24 +1520,24 @@ msgstr "{remaining, plural, one {Catat {value}, # tersisa} other {Catat {value},
 msgid "Notes mode"
 msgstr "Mode catatan"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Number pad"
 msgstr "Numpad"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/screen/settings.screen.tsx
 msgid "Number size"
 msgstr "Ukuran angka"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Numpad text"
 msgstr "Teks numpad"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Numpad track"
 msgstr "Bilah numpad"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Numpad track (filled)"
 msgstr "Bilah numpad (terisi)"
 
@@ -1549,7 +1549,7 @@ msgstr "dari skor saat ini"
 msgid "of one placement"
 msgstr "dari satu penempatan"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Offer hints on Nightmare, Hell, and Infinity puzzles too"
 msgstr "Tawarkan petunjuk juga di sudoku Mimpi buruk, Neraka, dan Tak Terhingga"
 
@@ -1557,7 +1557,7 @@ msgstr "Tawarkan petunjuk juga di sudoku Mimpi buruk, Neraka, dan Tak Terhingga"
 #: src/game/hooks/use-game-creation-runner.hook.ts
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "OK"
 msgstr "OK"
 
@@ -1590,11 +1590,11 @@ msgstr "Buka sudoku yang dibagikan?"
 msgid "Open this page in Safari on a physical iPhone or iPad. The device must already be registered in the Ad Hoc provisioning profile."
 msgstr "Buka halaman ini di Safari pada iPhone atau iPad fisik. Perangkat harus sudah terdaftar dalam profil provisioning Ad Hoc."
 
-#: src/settings/component/theme-editor-color-row/theme-editor-color-row.tsx
+#: src/setting/component/theme-editor-color-row.component.tsx
 msgid "Opens a color picker for this token"
 msgstr "Membuka pemilih warna untuk item ini"
 
-#: src/settings/component/settings-option-link/settings-option-link.tsx
+#: src/setting/component/settings-option-link.component.tsx
 msgid "Opens a picker to change this setting"
 msgstr "Membuka pilihan untuk mengubah pengaturan ini"
 
@@ -1722,7 +1722,7 @@ msgstr "Poin dikurangi untuk:"
 msgid "points per correct placement."
 msgstr "poin per penempatan benar."
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Português"
 msgstr "Português"
 
@@ -1730,7 +1730,7 @@ msgstr "Português"
 msgid "Practice harder logic"
 msgstr "Latih logika yang lebih sulit"
 
-#: src/screens/components/themes-screen/themes.screen.tsx
+#: src/setting/screen/themes.screen.tsx
 msgid "Presets"
 msgstr "Preset"
 
@@ -1738,13 +1738,13 @@ msgstr "Preset"
 msgid "Previous move"
 msgstr "Langkah sebelumnya"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Primary text"
 msgstr "Teks utama"
 
 #: src/app/privacy-policy.tsx
 #: src/screens/components/privacy-policy-screen/privacy-policy.screen.tsx
-#: src/settings/component/settings-app-footer/settings-app-footer.tsx
+#: src/setting/component/settings-app-footer.component.tsx
 msgid "Privacy policy"
 msgstr "Kebijakan privasi"
 
@@ -1768,11 +1768,11 @@ msgstr "Sudoku terpecahkan."
 msgid "Quit"
 msgstr "Keluar"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Raised surface"
 msgstr "Permukaan terangkat"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Raised surface text"
 msgstr "Teks permukaan terangkat"
 
@@ -1838,11 +1838,11 @@ msgstr "Putar ulang"
 msgid "Replay progress"
 msgstr "Kemajuan putar ulang"
 
-#: src/settings/component/settings-app-footer/settings-app-footer.tsx
+#: src/setting/component/settings-app-footer.component.tsx
 msgid "Report a bug"
 msgstr "Laporkan bug"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Reset"
 msgstr "Atur ulang"
 
@@ -1923,11 +1923,11 @@ msgstr "Baris {row}, kolom {column}, kosong, catatan {noteList}"
 msgid "Row {row}, column {column}, empty, notes {noteList}, crossed out {crossedOutList}"
 msgstr "Baris {row}, kolom {column}, kosong, catatan {noteList}, dicoret {crossedOutList}"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Same-value cell"
 msgstr "Sel bernilai sama"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Same-value cell text"
 msgstr "Teks sel bernilai sama"
 
@@ -1939,15 +1939,15 @@ msgstr "Sashimi Swordfish"
 msgid "Sashimi X-Wing"
 msgstr "Sashimi X-Wing"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Save"
 msgstr "Simpan"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Save anyway"
 msgstr "Simpan saja"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "Save your games, statistics, and themes to a file"
 msgstr "Simpan permainan, statistik, dan tema Anda ke file"
 
@@ -1972,7 +1972,7 @@ msgstr "skor × koefisien × jumlah"
 msgid "Score is calculated for each correct cell placement based on difficulty, bonuses, and penalties."
 msgstr "Skor dihitung untuk setiap kotak benar berdasarkan tingkat kesulitan, bonus, dan penalti."
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Screen background"
 msgstr "Latar belakang layar"
 
@@ -1984,23 +1984,23 @@ msgstr "Tangkapan layar"
 msgid "SE {seValueText}"
 msgstr "SE {seValueText}"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Selected candidate background"
 msgstr "Latar belakang kandidat terpilih"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Selected candidate border"
 msgstr "Garis tepi kandidat terpilih"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Selected candidate text"
 msgstr "Teks kandidat terpilih"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Selected cell"
 msgstr "Sel terpilih"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Selected cell text"
 msgstr "Teks sel terpilih"
 
@@ -2014,9 +2014,9 @@ msgstr "Kirim teka-teki untuk diselesaikan dari awal, atau serahkan permainanmu 
 
 #: src/@generic/components/floating-tab-layout/floating-tab-layout.tsx
 #: src/@generic/components/native-tab-layout/native-tab-layout.tsx
-#: src/screens/components/settings-screen/settings.screen.tsx
-#: src/settings/component/settings-page-content/settings-page-content.tsx
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/component/settings-page-content.component.tsx
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/screen/settings.screen.tsx
 msgid "Settings"
 msgstr "Pengaturan"
 
@@ -2028,7 +2028,7 @@ msgstr "Pengaturan — Suuudokuuu"
 msgid "SHA-256 checksums"
 msgstr "Checksum SHA-256"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Shade cells that already have a number"
 msgstr "Beri bayangan pada sel yang sudah berisi angka"
 
@@ -2060,23 +2060,23 @@ msgstr "Tampilkan semua kandidat"
 msgid "Show answer"
 msgstr "Tampilkan jawaban"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Show cells with the same number as the selected cell"
 msgstr "Tampilkan sel dengan angka yang sama seperti sel yang dipilih"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Show changes instantly with no movement at all"
 msgstr "Tampilkan perubahan seketika tanpa gerakan sama sekali"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Show elapsed time while you play"
 msgstr "Tampilkan waktu berjalan saat bermain"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Show matching notes for the selected cell"
 msgstr "Tampilkan catatan yang cocok untuk sel yang dipilih"
 
-#: src/settings/component/settings-guidance-section/settings-guidance-section.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
 msgid "Show the row, column, and box for the selected cell"
 msgstr "Tampilkan baris, kolom, dan kotak untuk sel yang dipilih"
 
@@ -2084,15 +2084,15 @@ msgstr "Tampilkan baris, kolom, dan kotak untuk sel yang dipilih"
 msgid "Simple Coloring"
 msgstr "Pewarnaan Sederhana"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Small"
 msgstr "Kecil"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Smaller digits for more board space"
 msgstr "Angka lebih kecil agar papan punya lebih banyak ruang"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Smallest digits for compact boards"
 msgstr "Angka paling kecil untuk papan yang padat"
 
@@ -2112,7 +2112,7 @@ msgstr "Jadi angka {digitList} tidak bisa ditempatkan di tempat lain di kolom {r
 msgid "So {digitList} cannot go anywhere else in row {regionNumber}."
 msgstr "Jadi angka {digitList} tidak bisa ditempatkan di tempat lain di baris {regionNumber}."
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Soft gray board with a paper-like feel"
 msgstr "Papan abu-abu lembut seperti kertas"
 
@@ -2141,22 +2141,22 @@ msgstr "Terpecahkan hari ini · {difficultyLabel}"
 msgid "Solved with hints"
 msgstr "Selesai dengan petunjuk"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Some color combinations are hard to read. Save anyway?"
 msgstr "Beberapa kombinasi warna sulit dibaca. Simpan saja?"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Space between Sudoku cells"
 msgstr "Jarak antar sel Sudoku"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Spacious"
 msgstr "Lapang"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/scoring/components/scoring.screen.tsx
 #: src/screens/components/home-screen/home.screen.tsx
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Standard"
 msgstr "Standar"
 
@@ -2200,15 +2200,15 @@ msgstr "Hentikan permainan saat ini?"
 msgid "Stop this run"
 msgstr "Hentikan permainan"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Subtle surface"
 msgstr "Permukaan halus"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Subtle surface hint"
 msgstr "Petunjuk permukaan halus"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Subtle surface text"
 msgstr "Teks permukaan halus"
 
@@ -2225,15 +2225,15 @@ msgid "Support"
 msgstr "Dukung"
 
 #: src/@generic/components/support-ukraine-pill/support-ukraine-pill.tsx
-#: src/settings/component/settings-app-footer/settings-app-footer.tsx
+#: src/setting/component/settings-app-footer.component.tsx
 msgid "Support Ukraine"
 msgstr "Dukung Ukraina"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"
 msgstr "Garis tepi permukaan"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surfaces"
 msgstr "Permukaan"
 
@@ -2261,11 +2261,11 @@ msgstr "Suuudokuuu menilai setiap sudoku dengan skala Sudoku Explainer (SE), ska
 msgid "SuuudokuuU Sudoku Puzzle"
 msgstr "Sudoku SuuudokuuU"
 
-#: src/@generic/components/page-header/page-header.tsx
+#: src/chrome/component/page-header.component.tsx
 msgid "SuuudokuuU The Game"
 msgstr "SuuudokuuU: permainan"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Svenska"
 msgstr "Svenska"
 
@@ -2285,27 +2285,27 @@ msgstr "Tanda lebih tinggi = teknik lebih tajam"
 msgid "Tap a cell to edit"
 msgstr "Ketuk sel untuk mengedit"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text and labels"
 msgstr "Teks dan label"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text on danger accent"
 msgstr "Teks pada aksen bahaya"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text on filled numpad track"
 msgstr "Teks pada bilah numpad terisi"
 
-#: src/settings/hooks/use-theme-token-labels.hook.ts
+#: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text on ink"
 msgstr "Teks pada tinta"
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "The backup could not be added to this device. Please try again."
 msgstr "Cadangan tidak dapat ditambahkan ke perangkat ini. Silakan coba lagi."
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "The backup file could not be saved. Please try again."
 msgstr "File cadangan tidak dapat disimpan. Silakan coba lagi."
 
@@ -2363,17 +2363,17 @@ msgid "Their time to beat"
 msgstr "Waktu mereka yang harus dikalahkan"
 
 #: src/app/settings/themes/index.tsx
-#: src/screens/components/settings-screen/settings.screen.tsx
-#: src/screens/components/themes-screen/themes.screen.tsx
+#: src/setting/screen/settings.screen.tsx
+#: src/setting/screen/themes.screen.tsx
 msgid "Theme"
 msgstr "Tema"
 
 #: src/app/settings/themes/editor.tsx
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Theme editor"
 msgstr "Editor tema"
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "Theme name"
 msgstr "Nama tema"
 
@@ -2381,11 +2381,11 @@ msgstr "Nama tema"
 msgid "These cells conflict"
 msgstr "Sel-sel ini bertentangan"
 
-#: src/@generic/components/ukraine-support-card/ukraine-support-card.tsx
+#: src/chrome/component/ukraine-support-card.component.tsx
 msgid "This board did not go your way. The fight for freedom in Ukraine continues. Every $1 makes a difference."
 msgstr "Papan ini belum selesai kali ini. Perjuangan untuk kebebasan di Ukraina terus berlanjut. Setiap donasi $1 berarti."
 
-#: src/settings/component/settings-backup-section/settings-backup-section.tsx
+#: src/setting/component/settings-backup-section.component.tsx
 msgid "This file is not a {appName} backup, or it was made by a newer version of the app."
 msgstr "File ini bukan cadangan {appName}, atau dibuat oleh versi aplikasi yang lebih baru."
 
@@ -2401,7 +2401,7 @@ msgstr "Teka-teki ini sudah lengkap"
 msgid "This reveals the marked cell's digit from the solution."
 msgstr "Ini menampilkan angka pada sel yang ditandai dari solusi."
 
-#: src/screens/components/theme-editor-screen/theme-editor.screen.tsx
+#: src/setting/screen/theme-editor.screen.tsx
 msgid "This theme will be removed permanently."
 msgstr "Tema ini akan dihapus secara permanen."
 
@@ -2413,7 +2413,7 @@ msgstr "Nilai ini dikalikan dengan koefisien tingkat kesulitan:"
 msgid "Three mistakes"
 msgstr "Tiga kesalahan"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Tight"
 msgstr "Rapat"
 
@@ -2432,11 +2432,11 @@ msgstr "Waktu"
 msgid "Time behind"
 msgstr "Selisih waktu"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Timer"
 msgstr "Timer"
 
-#: src/settings/hooks/use-settings-option-labels.hook.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Tiny"
 msgstr "Mini"
 
@@ -2487,7 +2487,7 @@ msgstr "Coba setiap kemungkinan yang disorot satu per satu dan ikuti apa yang di
 msgid "Type it in"
 msgstr "Ketik manual"
 
-#: src/@generic/components/ukraine-support-card/ukraine-support-card.tsx
+#: src/chrome/component/ukraine-support-card.component.tsx
 msgid "Ukraine keeps fighting"
 msgstr "Ukraina terus berjuang"
 
@@ -2521,7 +2521,7 @@ msgid "Unique Rectangle"
 msgstr "Persegi Panjang Unik"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Unknown"
 msgstr "Tidak diketahui"
 
@@ -2529,59 +2529,59 @@ msgstr "Tidak diketahui"
 msgid "Upcoming"
 msgstr "Mendatang"
 
-#: src/screens/components/settings-screen/settings.screen.tsx
+#: src/setting/screen/settings.screen.tsx
 msgid "Use a dark color scheme"
 msgstr "Gunakan skema warna gelap"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Arabic for app text"
 msgstr "Gunakan bahasa Arab untuk teks aplikasi"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Bengali for app text"
 msgstr "Gunakan bahasa Bengali untuk teks aplikasi"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Chinese for app text"
 msgstr "Gunakan bahasa Mandarin untuk teks aplikasi"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use English for app text"
 msgstr "Gunakan bahasa Inggris untuk teks aplikasi"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use French for app text"
 msgstr "Gunakan bahasa Prancis untuk teks aplikasi"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use German for app text"
 msgstr "Gunakan bahasa Jerman untuk teks aplikasi"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Hindi for app text"
 msgstr "Gunakan bahasa Hindi untuk teks aplikasi"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Indonesian for app text"
 msgstr "Gunakan bahasa Indonesia untuk teks aplikasi"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Portuguese for app text"
 msgstr "Gunakan bahasa Portugis untuk teks aplikasi"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Spanish for app text"
 msgstr "Gunakan bahasa Spanyol untuk teks aplikasi"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Swedish for app text"
 msgstr "Gunakan bahasa Swedia untuk teks aplikasi"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Ukrainian for app text"
 msgstr "Gunakan bahasa Ukraina untuk teks aplikasi"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Use Urdu for app text"
 msgstr "Gunakan bahasa Urdu untuk teks aplikasi"
 
@@ -2589,11 +2589,11 @@ msgstr "Gunakan bahasa Urdu untuk teks aplikasi"
 msgid "via hint"
 msgstr "lewat petunjuk"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Vibrate on taps and game actions"
 msgstr "Bergetar saat mengetuk dan melakukan aksi game"
 
-#: src/settings/component/settings-feedback-section/settings-feedback-section.tsx
+#: src/setting/component/settings-feedback-section.component.tsx
 msgid "Vibration"
 msgstr "Getaran"
 
@@ -2601,7 +2601,7 @@ msgstr "Getaran"
 msgid "W-Wing"
 msgstr "W-Wing"
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Warm gold accents for a brighter board"
 msgstr "Aksen emas hangat untuk papan yang lebih cerah"
 
@@ -2613,11 +2613,11 @@ msgstr "Build pengembangan terbaru tidak dapat dimuat. Silakan coba lagi."
 msgid "Whichever way the highlighted pivot cell is solved, one of its pincer cells becomes {valueList}."
 msgstr "Bagaimanapun sel poros yang disorot diselesaikan, salah satu sel penjepitnya menjadi {valueList}."
 
-#: src/@generic/components/ukraine-support-card/ukraine-support-card.tsx
+#: src/chrome/component/ukraine-support-card.component.tsx
 msgid "While you were away, the fight for freedom continued. Every $1 makes a difference."
 msgstr "Saat kamu pergi, perjuangan untuk kebebasan terus berlanjut. Setiap donasi $1 berarti."
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Wider gaps for easier tapping"
 msgstr "Jarak lebih lebar agar lebih mudah diketuk"
 
@@ -2682,7 +2682,7 @@ msgstr "Kamu"
 msgid "You beat your rival"
 msgstr "Kamu mengalahkan lawanmu"
 
-#: src/@generic/components/ukraine-support-card/ukraine-support-card.tsx
+#: src/chrome/component/ukraine-support-card.component.tsx
 msgid "You finished your puzzle. The fight for freedom in Ukraine continues. Every $1 makes a difference."
 msgstr "Kamu telah menyelesaikan sudokumu. Perjuangan untuk kebebasan di Ukraina terus berlanjut. Setiap donasi $1 berarti."
 
@@ -2710,11 +2710,11 @@ msgstr "Permainan terbaikmu"
 msgid "Your browser may ask for permission to install unknown apps. Android will also show an operating-system security warning before installation."
 msgstr "Browsermu mungkin meminta izin untuk menginstal aplikasi dari sumber tidak dikenal. Android juga akan menampilkan peringatan keamanan sistem operasi sebelum penginstalan."
 
-#: src/settings/hooks/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-settings-option-sheet-config.hook.ts
 msgid "Your change could not be saved. Please try again."
 msgstr "Perubahan Anda tidak dapat disimpan. Silakan coba lagi."
 
-#: src/settings/hooks/use-settings-option-descriptions.hook.ts
+#: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Your custom colors"
 msgstr "Warna khususmu"
 
@@ -2751,26 +2751,26 @@ msgstr "Statistik Sudokumu — Suuudokuuu"
 msgid "Zero mistakes"
 msgstr "Nol kesalahan"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "Українська"
 msgstr "Українська"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "اردو"
 msgstr "اردو"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "العربية"
 msgstr "العربية"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "हिन्दी"
 msgstr "हिन्दी"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "বাংলা"
 msgstr "বাংলা"
 
-#: src/settings/constant/language-labels.constant.ts
+#: src/setting/constant/language-labels.constant.ts
 msgid "中文"
 msgstr "中文"

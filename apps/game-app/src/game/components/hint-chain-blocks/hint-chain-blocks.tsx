@@ -5,7 +5,7 @@ import { View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 import { HintVisibleLinkCountConstant } from '../../constant/hint-visible-link-count.constant.ts';
 import { HintChainBlock } from '../hint-chain-block/hint-chain-block.tsx';
 import { HintChainOutcome } from '../hint-chain-outcome/hint-chain-outcome.tsx';

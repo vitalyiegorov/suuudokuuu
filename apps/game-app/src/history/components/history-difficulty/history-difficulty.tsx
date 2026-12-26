@@ -7,10 +7,10 @@ import LucideChevronRight from 'lucide-react-native/icons/chevron-right';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
 import { getDifficultyMessage } from '../../../@generic/util/get-difficulty-message.util.ts';
 import { getLevelRatingText } from '../../../@generic/util/get-level-rating-text.util.ts';
 import { i18nIsRightToLeftLocale } from '../../../@generic/util/i18n-is-right-to-left-locale.util.ts';
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { historyGetWinRate } from '../../utils/history-get-win-rate.util.ts';
 import { HistoryDifficultyMeter } from '../history-difficulty-meter/history-difficulty-meter.tsx';

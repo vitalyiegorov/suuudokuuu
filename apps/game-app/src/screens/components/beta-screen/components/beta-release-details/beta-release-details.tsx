@@ -5,7 +5,7 @@ import LucideExternalLink from 'lucide-react-native/icons/external-link';
 import { use } from 'react';
 import { Alert, Text, View } from 'react-native';
 
-import { AppLinkButton } from '../../../../../@generic/components/app-link-button/app-link-button.tsx';
+import { AppLinkButton } from '../../../../../chrome/component/app-link-button.component.tsx';
 import { ThemeContext } from '../../../../../theme/context/theme.context.ts';
 import { BetaScreenSelectors } from '../../beta-screen.selectors.ts';
 import { BetaCommitUrlPrefix } from '../../constant/beta-url.constant.ts';

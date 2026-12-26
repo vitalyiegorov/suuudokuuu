@@ -5,8 +5,8 @@ import { View } from 'react-native';
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
 import { applyColorAlpha } from '../../../@generic/util/apply-color-alpha.util.ts';
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant.ts';
 import { dailyGetWeekDays } from '../../utils/daily-get-week-days.util.ts';

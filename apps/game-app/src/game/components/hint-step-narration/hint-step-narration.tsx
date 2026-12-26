@@ -5,7 +5,7 @@ import { AccessibilityInfo, ScrollView, type ScrollViewInstance, View } from 're
 
 import { isDefined } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook.ts';
 import { gameGetStepNarration } from '../../utils/game-get-step-narration.util.ts';

@@ -6,9 +6,9 @@ import Play from 'lucide-react-native/icons/play';
 import Settings from 'lucide-react-native/icons/settings';
 import { Platform } from 'react-native';
 
+import { TabBarInsetContext } from '../../../chrome/context/tab-bar-inset.context.ts';
 import { FloatingTabBarOccupiedHeight } from '../floating-tab-bar/constant/floating-tab-bar.constant.ts';
 import { FloatingTabBar } from '../floating-tab-bar/floating-tab-bar.tsx';
-import { TabBarInsetContext } from '../main-tab-layout/context/tab-bar-inset.context.ts';
 import { MainTabSelectors } from '../main-tab-layout/main-tab-layout.selectors.ts';
 
 import type { BottomTabBarProps } from 'expo-router/tabs';

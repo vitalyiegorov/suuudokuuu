@@ -2,7 +2,7 @@ import { AppProgressBar, AppSurfaceCard } from '@suuudokuuu/ui';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { BlackText } from '../../../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { PauseScreenBoardPreview } from '../pause-screen-board-preview/pause-screen-board-preview.tsx';
 import { PauseScreenSelectors } from '../pause-screen.selectors.ts';

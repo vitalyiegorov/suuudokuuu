@@ -4,12 +4,12 @@ import { use } from 'react';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { GameResultHomeButton } from '../../../../@generic/components/game-result-home-button/game-result-home-button.tsx';
-import { GlassIconButton } from '../../../../@generic/components/glass-icon-button/glass-icon-button.tsx';
 import { PlayAgainButton } from '../../../../@generic/components/play-again-button/play-again-button.tsx';
-import { ScreenActionBar } from '../../../../@generic/components/screen-action-bar/screen-action-bar.tsx';
 import { ChallengeShareButton } from '../../../../challenge/components/challenge-share-button/challenge-share-button.tsx';
 import { isChallengeRecording } from '../../../../challenge/utils/is-challenge-recording.util.ts';
+import { GameResultHomeButton } from '../../../../chrome/component/game-result-home-button.component.tsx';
+import { GlassIconButton } from '../../../../chrome/component/glass-icon-button.component.tsx';
+import { ScreenActionBar } from '../../../../chrome/component/screen-action-bar.component.tsx';
 import { PuzzleShareButton } from '../../../../game/components/puzzle-share-button/puzzle-share-button.tsx';
 import { GameContext } from '../../../../game/context/game.context.tsx';
 import { ThemeContext } from '../../../../theme/context/theme.context.ts';

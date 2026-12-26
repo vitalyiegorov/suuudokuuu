@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react/macro';
 import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook.ts';
 import { HintPanelShowAnswer } from '../hint-panel-show-answer/hint-panel-show-answer.tsx';
 import { HintPanelSelectors } from '../hint-panel/hint-panel.selectors.ts';

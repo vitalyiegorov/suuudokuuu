@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react/macro';
 import { View } from 'react-native';
 import { useUnistyles } from 'react-native-unistyles';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 import { useCurrentRun } from '../../../game/query/use-current-run.query.ts';
 import { useElapsedTime } from '../../../game/query/use-elapsed-time.query.ts';
 import { ChallengeTimelineTickCount } from '../../constants/challenge-timeline-tick-count.constant.ts';

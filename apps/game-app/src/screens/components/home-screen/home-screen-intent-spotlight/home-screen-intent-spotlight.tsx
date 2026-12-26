@@ -11,7 +11,7 @@ import { use } from 'react';
 import { Pressable, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { BlackText } from '../../../../chrome/component/black-text.component.tsx';
 import { useReduceMotion } from '../../../../preference/hook/use-reduce-motion.hook.ts';
 import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { StoreIntentEnum } from '../../../enum/store-intent.enum.ts';

@@ -1,4 +1,4 @@
-import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 
 import { HistorySectionTitleStyles as styles } from './history-section-title.styles.ts';
 

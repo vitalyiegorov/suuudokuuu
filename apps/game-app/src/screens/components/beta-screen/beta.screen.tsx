@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 import { View } from 'react-native';
 
-import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page.tsx';
+import { CollapsibleChromePage } from '../../../chrome/component/collapsible-chrome-page.component.tsx';
 
 import { BetaScreenSelectors } from './beta-screen.selectors.ts';
 import { BetaScreenStyles as styles } from './beta-screen.styles.ts';

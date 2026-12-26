@@ -2,7 +2,7 @@ import { View } from 'react-native';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 import { gameGetCellName } from '../../utils/game-get-cell-name.util.ts';
 import { HintChainBlocksStyles as styles } from '../hint-chain-blocks/hint-chain-blocks.styles.ts';
 

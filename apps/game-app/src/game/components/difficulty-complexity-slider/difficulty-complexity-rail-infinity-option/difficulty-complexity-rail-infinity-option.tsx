@@ -5,9 +5,9 @@ import { use } from 'react';
 import { Pressable } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
-import { BlackTextStyles } from '../../../../@generic/components/black-text/black-text.styles.ts';
-import { useIridescentColor } from '../../../../@generic/hooks/use-iridescent-color.hook.ts';
 import { getDifficultyMessage } from '../../../../@generic/util/get-difficulty-message.util.ts';
+import { useIridescentColor } from '../../../../chrome/hook/use-iridescent-color.hook.ts';
+import { BlackTextStyles } from '../../../../chrome/style/black-text.style.ts';
 import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { DifficultyComplexityOptionSelectors } from '../difficulty-complexity-option/difficulty-complexity-option.selectors.ts';
 import { difficultyComplexityRailOptionGetColor } from '../difficulty-complexity-rail-option/utils/difficulty-complexity-rail-option-get-color.util.ts';

@@ -6,11 +6,11 @@ import { Platform, ScrollView, View } from 'react-native';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button.tsx';
 import { RatingExplainer } from '../../../@generic/components/rating-explainer/rating-explainer.tsx';
-import { SheetFrame } from '../../../@generic/components/sheet-frame/sheet-frame.tsx';
 import { HomeHrefConstant } from '../../../@generic/constant/home-href.constant.ts';
 import { RatingExplainerCeilingParamValue } from '../../../@generic/constant/rating-explainer-ceiling-param-value.constant.ts';
+import { AppIconButton } from '../../../chrome/component/app-icon-button.component.tsx';
+import { SheetFrame } from '../../../chrome/component/sheet-frame.component.tsx';
 import { useDifficultyStats } from '../../../history/query/use-difficulty-stats.query.ts';
 import { historyGetBestRating } from '../../../history/utils/history-get-best-rating.util.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';

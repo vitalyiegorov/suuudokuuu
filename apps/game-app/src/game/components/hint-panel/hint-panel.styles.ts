@@ -2,7 +2,7 @@ import { MaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { appLayoutScreenIsWide } from '@suuudokuuu/ui';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { AppIconButtonSize } from '../../../@generic/components/app-icon-button/constant/app-icon-button-size.constant.ts';
+import { AppIconButtonSize } from '../../../chrome/constant/app-icon-button-size.constant.ts';
 import { gameGetHintFooterHeight } from '../../utils/game-get-hint-footer-height.util.ts';
 import { gameGetHintMinHeight } from '../../utils/game-get-hint-min-height.util.ts';
 

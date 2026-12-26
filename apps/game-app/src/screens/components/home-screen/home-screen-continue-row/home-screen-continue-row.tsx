@@ -4,7 +4,7 @@ import Play from 'lucide-react-native/icons/play';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { BlackText } from '../../../../chrome/component/black-text.component.tsx';
 import { useResumeGame } from '../../../../game/hooks/use-resume-game.hook.ts';
 import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { HomeScreenSelectors } from '../home-screen.selectors.ts';

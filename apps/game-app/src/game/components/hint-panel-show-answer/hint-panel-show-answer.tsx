@@ -6,7 +6,7 @@ import { Pressable } from 'react-native';
 
 import { emptyFn } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 import { GameContext } from '../../context/game.context.tsx';
 import { runCurrentRunCommand } from '../../utils/run-current-run-command.util.ts';
 import { HintPanelSelectors } from '../hint-panel/hint-panel.selectors.ts';

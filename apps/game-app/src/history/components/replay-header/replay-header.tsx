@@ -6,12 +6,12 @@ import { Pressable, View } from 'react-native';
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { Header } from '../../../@generic/components/header/header.tsx';
 import { useTimerText } from '../../../@generic/hook/use-timer-text.hook.ts';
 import { getDifficultyMessage } from '../../../@generic/util/get-difficulty-message.util.ts';
 import { getLevelRatingText } from '../../../@generic/util/get-level-rating-text.util.ts';
 import { getMistakesValueText } from '../../../@generic/util/get-mistakes-value-text.util.ts';
 import { getRatingExplainerHref } from '../../../@generic/util/get-rating-explainer-href.util.ts';
+import { Header } from '../../../chrome/component/header.component.tsx';
 import { ReplayShareAction } from '../replay-share-action/replay-share-action.tsx';
 
 import { ReplayHeaderSelectors } from './replay-header.selectors.ts';

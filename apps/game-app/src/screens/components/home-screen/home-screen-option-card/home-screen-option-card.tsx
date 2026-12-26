@@ -1,6 +1,6 @@
 import { Pressable } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { BlackText } from '../../../../chrome/component/black-text.component.tsx';
 
 import type { HomeScreenOptionCardInterface } from '../interface/home-screen-option-card.interface.ts';
 

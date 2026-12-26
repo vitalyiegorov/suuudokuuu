@@ -4,8 +4,8 @@ import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { Header } from '../../../../@generic/components/header/header.tsx';
 import { i18nIsRightToLeftLocale } from '../../../../@generic/util/i18n-is-right-to-left-locale.util.ts';
+import { Header } from '../../../../chrome/component/header.component.tsx';
 import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { ImportScreenSelectors } from '../import-screen.selectors.ts';
 

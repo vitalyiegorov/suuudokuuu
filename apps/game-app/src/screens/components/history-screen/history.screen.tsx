@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 
-import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page.tsx';
-import { ScreenChromeWashAlphaContext } from '../../../@generic/components/screen-chrome-theme-provider/context/screen-chrome-wash-alpha.context.ts';
+import { CollapsibleChromePage } from '../../../chrome/component/collapsible-chrome-page.component.tsx';
+import { ScreenChromeWashAlphaContext } from '../../../chrome/context/screen-chrome-wash-alpha.context.ts';
 import { HistoryOverview } from '../../../history/components/history-overview/history-overview.tsx';
 import { useCompletedGames } from '../../../history/query/use-completed-games.query.ts';
 import { useDifficultyStats } from '../../../history/query/use-difficulty-stats.query.ts';

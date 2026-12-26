@@ -2,8 +2,8 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Link } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
 import { useTimerText } from '../../../../@generic/hook/use-timer-text.hook.ts';
+import { BlackText } from '../../../../chrome/component/black-text.component.tsx';
 import { HomeScreenBestRunMetric } from '../home-screen-best-run-metric/home-screen-best-run-metric.tsx';
 import { HomeScreenSelectors } from '../home-screen.selectors.ts';
 import { HomeScreenStyles as styles } from '../home-screen.styles.ts';

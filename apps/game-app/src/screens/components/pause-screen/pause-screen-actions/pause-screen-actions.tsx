@@ -3,11 +3,11 @@ import LucidePlay from 'lucide-react-native/icons/play';
 import { use } from 'react';
 import { type PressableProps } from 'react-native';
 
-import { AppLinkButton } from '../../../../@generic/components/app-link-button/app-link-button.tsx';
 import { ExitIcon } from '../../../../@generic/components/exit-icon/exit-icon.tsx';
-import { GlassIconButton } from '../../../../@generic/components/glass-icon-button/glass-icon-button.tsx';
-import { ScreenActionBar } from '../../../../@generic/components/screen-action-bar/screen-action-bar.tsx';
 import { ShareIconConstant } from '../../../../@generic/constant/share-icon.constant.ts';
+import { AppLinkButton } from '../../../../chrome/component/app-link-button.component.tsx';
+import { GlassIconButton } from '../../../../chrome/component/glass-icon-button.component.tsx';
+import { ScreenActionBar } from '../../../../chrome/component/screen-action-bar.component.tsx';
 import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { PauseScreenSelectors } from '../pause-screen.selectors.ts';
 

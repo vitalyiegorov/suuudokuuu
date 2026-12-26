@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
 
-import { AppLinkButton } from '../app-link-button/app-link-button.tsx';
+import { AppLinkButton } from '../../../chrome/component/app-link-button.component.tsx';
 
 import { PlayAgainButtonSelectors } from './play-again-button.selectors.ts';
 

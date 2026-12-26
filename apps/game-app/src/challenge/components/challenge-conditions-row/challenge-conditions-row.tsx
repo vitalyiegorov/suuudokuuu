@@ -4,7 +4,7 @@ import Zap from 'lucide-react-native/icons/zap';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useUnistyles } from 'react-native-unistyles';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 import { useReduceMotion } from '../../../preference/hook/use-reduce-motion.hook.ts';
 
 import { ChallengeConditionsRowSelectors } from './challenge-conditions-row.selectors.ts';
