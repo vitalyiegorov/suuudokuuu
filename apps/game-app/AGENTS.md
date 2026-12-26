@@ -29,20 +29,26 @@ bun run i18n:sync
 
 ## Structure
 
-```text
-src/
-├── @generic/           # Runtime, SQL platform layers, boot gate, atom helpers, shared components, hooks, styles, utils
-├── app/                # Expo Router routes and root layout
-├── challenge/          # Challenge result/accept/progress UI and utilities
-├── daily/              # Daily streak hero, week strip, results, recent solves, status derivation, date utils
-├── game/               # Game context, board UI, hooks, serializers
-├── history/            # Completed game history and replay UI
-├── i18n/locales/       # Lingui catalogs: ar, bn, de, en, es, fr, hi, id, pt, sv, uk, ur, zh
-├── scoring/            # SudokuScoring and score explanation UI
-├── screens/            # Screen-level components used by routes
-├── settings/           # Preferences and settings UI
-└── theme/              # Theme context, enums, interfaces, and theme objects
-```
+The app is moving to the standard layout, `src/<module>/<kind>/<name>.<kind>.ts(x)` (root `## Layout`, #936). A module imports only the modules above it in this table, and only routes and `index.ts` import `shell`. Lint sees `@generic` and `shell`, but not the order of the others, so check it in review.
+
+| Module       | Holds                                                                                                                 |
+| ------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `@generic`   | Helpers and constants that import no other module                                                                     |
+| `puzzle`     | Puzzle generation service and its worker error                                                                        |
+| `storage`    | App runtime, SQL layers, OPFS worker, atom registry, start-up atom, query atoms, default settings, catalog activation |
+| `preference` | Settings query and update, reduced motion, vibration                                                                  |
+| `theme`      | Theme context, provider and colours, custom themes                                                                    |
+| `chrome`     | Page, header, sheet, buttons and other shared screen parts                                                            |
+| `setting`    | Settings, option sheet, themes and theme editor screens                                                               |
+| `game`       | Board, number pad, tips, hints, run hooks                                                                             |
+| `import`     | Import screen                                                                                                         |
+| `challenge`  | Race, record, results, won, lost and shared screens                                                                   |
+| `history`    | Statistics, history lists, replay, rating explainer, scoring screen                                                   |
+| `daily`      | Daily screen, week, streak                                                                                            |
+| `play`       | Game screen, its settings, pause, winner and loser screens, confetti                                                  |
+| `shell`      | Boot gate, providers, tab bars, home, privacy, beta and store intent screens                                          |
+
+The first five have moved. The rest still live in `src/@generic/{components,constants,hooks,styles,utils}`, `src/{challenge,confetti,daily,game,history,scoring,screens,settings}`. `src/app` holds the Expo Router routes, `src/i18n/locales` the Lingui catalogs, and `unistyles.config.ts` at the root is the first import of `index.ts`.
 
 ## React 19 Rules
 
@@ -112,7 +118,7 @@ Persisted state is SQLite owned by Effect v4 services in `@suuudokuuu/progress`.
 1. `packages/progress` owns the persisted schemas, the SQL migration record, the repositories, the reactivity keys, and the services, which are all the app can reach: `CurrentRunService` (start, load, reset, pause, resume, focus, the challenge clock, away/return and screenshot markers; save, classify, hint, undo, redo, mistake, and the candidates/input-mode mirror; finishing a run into difficulty stats, completed games, personal bests, played and daily days), `StoreReviewService`, `BackupService`, `SettingsService`, `CustomThemeService`, `CompletedGameService`, `DifficultyStatsService` and `PlayerStatsService`, all composed into the exported `ProgressLayer`. The app owns only the platform edge: the SQL platform layers, `src/storage/runtime/app.runtime.ts` (which provides `ProgressLayer`), `databaseQueryAtom` (with the boot atom it waits on), and `BootGate`.
 2. When persisted data changes shape, add a new SQL migration to the migration record in `packages/progress`, with a test in `packages/progress/test`. Never edit a shipped migration.
 3. Platform layers: native uses `@effect/sql-sqlite-react-native` (op-sqlite), web uses `@effect/sql-sqlite-wasm` in an OPFS worker through a `.web.ts` sibling. Nothing above them may import a driver; services depend only on `SqlClient` and `Reactivity`.
-4. Components read state through the query hooks (`useSettings`, `useCurrentRun`, `useElapsedTime`, `useCustomThemes`, `useDifficultyStats`, `useCompletedGames`, `usePlayerStats`), each reading a `databaseQueryAtom` declared in the same file and keyed by a `ReactivityKeyEnum` from progress. A refresh keeps the previous value while waiting, so plain `useAtomValue` never flashes empty state. Never read state through `useEffect` plus async state. `CurrentRunService` commands go through `runCurrentRunCommand(currentRunService => currentRunService.method(...))`, which resolves after the write and the refreshed `currentRunAtom`, so a caller that navigates afterwards never renders the previous run. Settings writes go through `updateSettings(patch)`, and Home's Start goes through `GameContext.createFromSettings`, which reads the settings row inside the creation fiber: the single connection queues that read behind a pending write, so a difficulty tapped just before Start is never lost; other services are called with `appRuntime.runPromise(Effect.flatMap(Service, service => service.method(...)))`. An effect started from `useEffect` uses `appRuntime.runFork` and interrupts the fiber in cleanup; `GameTimerController` runs the one-second tick and the `AppState` listener that way. A finished game navigates to its result screen immediately: `finishGameOnce` forks `currentRunService.finish`, which persists in the service's own fiber set after the pending move classifications, and `reset` on the result screen waits for it, so persistence survives the game screen unmounting.
+4. Components read state through the query hooks (`useSettings`, `useCurrentRun`, `useElapsedTime`, `useCustomThemes`, `useDifficultyStats`, `useCompletedGames`, `usePlayerStats`), each reading a `databaseQueryAtom` keyed by a `ReactivityKeyEnum` from progress. The atom is declared in the hook's file, or in a `store` file when another file reads it too. A refresh keeps the previous value while waiting, so plain `useAtomValue` never flashes empty state. Never read state through `useEffect` plus async state. `CurrentRunService` commands go through `runCurrentRunCommand(currentRunService => currentRunService.method(...))`, which resolves after the write and the refreshed `currentRunAtom`, so a caller that navigates afterwards never renders the previous run. Settings writes go through `updateSettings(patch)`, and Home's Start goes through `GameContext.createFromSettings`, which reads the settings row inside the creation fiber: the single connection queues that read behind a pending write, so a difficulty tapped just before Start is never lost; other services are called with `appRuntime.runPromise(Effect.flatMap(Service, service => service.method(...)))`. An effect started from `useEffect` uses `appRuntime.runFork` and interrupts the fiber in cleanup; `GameTimerController` runs the one-second tick and the `AppState` listener that way. A finished game navigates to its result screen immediately: `finishGameOnce` forks `currentRunService.finish`, which persists in the service's own fiber set after the pending move classifications, and `reset` on the result screen waits for it, so persistence survives the game screen unmounting.
 5. Every write goes through a repository that ends it with `sql.afterCommit(reactivity.invalidate([keys]))` (exceptions: `packages/progress/AGENTS.md`), and every read-modify-write of `current_run` runs in one `sql.withTransaction`, which the single SQLite connection serializes in call order. The clock is wall-clock based: the tick folds the time since `clock_checkpoint_ms` into `elapsed_time` (`elapsed_remainder_ms` carries the sub-second part) under `ReactivityKeyEnum.RunClock` only, so it re-renders only `useElapsedTime` readers and a delayed tick never loses time. Every `CurrentRunService` command ticks inside its transaction first, so scores and timeline deltas use the current time. Pausing and leaving the game screen stop an ordinary run's clock and focusing it restarts the checkpoint once the app is active (Android delivers a link while the app is paused), so time away (or a crash) is not counted; a challenge run's clock never stops, so its time away counts. `useCurrentRun().elapsedTime` is stale between moves and must not be displayed, except on Pause, which opens after the paused run is saved and re-read. Do not write SQL from components, hooks, or atoms.
 6. `RootProviders` mounts `RegistryContext.Provider` and `BootGate`, which renders nothing (the splash stays) until the settings and current-run atoms resolve. Both wait on the keep-alive `databaseBootAtom`, which runs the migrations, seeds the default settings row, activates the stored language and hides the splash. Progress saved before the SQLite release (the redux-persist `persist:root` payload in the old `ExpoSQLiteStorage` kv-store) is not imported.
 7. The winner, loser and challenge result screens take the finished run from `CurrentRunService.reset`, which reads and deletes the row in one transaction after every pending write, so they never show a stale score or mistake count.
@@ -285,7 +291,7 @@ The import sheet offers native document scanning, web camera capture, Photos on 
    only used by static rendering and does not affect the `single` output. Keep the markup, its inline
    CSS, and the `#app-splash` id in sync with `@generic/constants/web-splash.constant.ts`.
 2. The splash is removed by the `@generic/util/hide-app-splash-screen.util(.web).ts` pair. `RootProviders`
-   is awaited by the boot atom in `storage/util/database-query-atom.util.ts` after it activates the
+   is awaited by the boot atom in `storage/store/database-boot-atom.store.ts` after it activates the
    stored `settings.language`, so neither platform renders a frame in the wrong locale. Read the
    language from the settings row there, never the OS locale: the boot atom has already settled
    migrations by then, so the persisted choice is the authoritative one. Later language changes are

@@ -14,7 +14,7 @@ import { appRuntime } from '../../storage/runtime/app.runtime.ts';
 import { LoaderPaintDelayMillisecondsConstant } from '../constant/loader-paint-delay.constant.ts';
 import { runCurrentRunCommand } from '../utils/run-current-run-command.util.ts';
 
-import type { AppServices } from '../../storage/runtime/app.runtime.ts';
+import type { AppServicesType } from '../../storage/type/app-services.type.ts';
 import type * as Fiber from 'effect/Fiber';
 
 export const useGameCreationRunner = () => {
@@ -36,7 +36,7 @@ export const useGameCreationRunner = () => {
         );
     const handleInvalidGame = (error: unknown) => void appRuntime.runFork(reportInvalidGame(error));
 
-    const runGameCreation = <E>(operation: Effect.Effect<void, E, AppServices>) => {
+    const runGameCreation = <E>(operation: Effect.Effect<void, E, AppServicesType>) => {
         if (isDefined(creationFiberRef.current)) {
             return;
         }

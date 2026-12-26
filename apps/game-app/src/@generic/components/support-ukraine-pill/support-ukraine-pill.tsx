@@ -4,7 +4,7 @@ import { use } from 'react';
 import { Pressable } from 'react-native';
 
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
-import { donationLinkConstant } from '../../constant/donation.constant.ts';
+import { donationLinkConstant } from '../../constant/donation-link.constant.ts';
 import { BlackText } from '../black-text/black-text.tsx';
 import { UkraineFlagIcon } from '../ukraine-flag-icon/ukraine-flag-icon.tsx';
 

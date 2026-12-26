@@ -1,6 +1,11 @@
-export const MillisecondsPerSecond = 1000;
-export const SecondsPerMinute = 60;
+const SecondsPerMinute = 60;
 const MinutesPerHour = 60;
 const HoursPerDay = 24;
-export const SecondsPerHour = SecondsPerMinute * MinutesPerHour;
-export const SecondsPerDay = SecondsPerHour * HoursPerDay;
+const SecondsPerHour = SecondsPerMinute * MinutesPerHour;
+
+export const TimeConstant = {
+    millisecondsPerSecond: 1000,
+    secondsPerMinute: SecondsPerMinute,
+    secondsPerHour: SecondsPerHour,
+    secondsPerDay: SecondsPerHour * HoursPerDay
+};

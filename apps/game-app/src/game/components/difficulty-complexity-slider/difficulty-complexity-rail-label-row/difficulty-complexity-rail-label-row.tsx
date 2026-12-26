@@ -1,8 +1,8 @@
 import { useLingui } from '@lingui/react';
 import { View } from 'react-native';
 
+import { Difficulties } from '../../../../@generic/constant/difficulties.constant.ts';
 import { i18nIsRightToLeftLocale } from '../../../../@generic/util/i18n-is-right-to-left-locale.util.ts';
-import { DifficultyComplexitySliderDifficulties } from '../constant/difficulty-complexity-slider.constant.ts';
 import { DifficultyComplexityRailOption } from '../difficulty-complexity-rail-option/difficulty-complexity-rail-option.tsx';
 import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles.ts';
 
@@ -15,11 +15,11 @@ interface Props {
     readonly selectedDifficulty: DifficultyEnum;
 }
 
-const OptionCount = DifficultyComplexitySliderDifficulties.length;
+const OptionCount = Difficulties.length;
 const LastOptionIndex = OptionCount - 1;
 
 const getLabelSlotStyle = (difficulty: DifficultyEnum, isRightToLeft: boolean): ViewStyle => {
-    const index = DifficultyComplexitySliderDifficulties.indexOf(difficulty);
+    const index = Difficulties.indexOf(difficulty);
     const visualIndex = isRightToLeft ? LastOptionIndex - index : index;
     const slotStyle: ViewStyle = {
         justifyContent: 'center',

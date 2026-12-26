@@ -1,34 +1,20 @@
-import { ColorSchemaEnum, ThemeEnum } from '@suuudokuuu/progress';
+import { ThemeEnum } from '@suuudokuuu/progress';
 
-import { BWDarkTheme, BWLightTheme } from '../constant/bw-theme.constant.ts';
-import { ColorblindSafeDarkTheme, ColorblindSafeLightTheme } from '../constant/colorblind-safe-theme.constant.ts';
-import { ColorfulDarkTheme, ColorfulLightTheme } from '../constant/colorful-theme.constant.ts';
-import { HighContrastDarkTheme, HighContrastLightTheme } from '../constant/high-contrast-theme.constant.ts';
-import { NewspaperDarkTheme, NewspaperLightTheme } from '../constant/newspaper-theme.constant.ts';
+import { BWTheme } from '../constant/bw-theme.constant.ts';
+import { ColorblindSafeTheme } from '../constant/colorblind-safe-theme.constant.ts';
+import { ColorfulTheme } from '../constant/colorful-theme.constant.ts';
+import { HighContrastTheme } from '../constant/high-contrast-theme.constant.ts';
+import { NewspaperTheme } from '../constant/newspaper-theme.constant.ts';
 
-export const getTheme = (theme: ThemeEnum, colorShema: ColorSchemaEnum) => {
-    const themesConfig: Record<ThemeEnum, Record<ColorSchemaEnum, typeof BWLightTheme>> = {
-        [ThemeEnum.BlackAndWhite]: {
-            [ColorSchemaEnum.Dark]: BWDarkTheme,
-            [ColorSchemaEnum.Light]: BWLightTheme
-        },
-        [ThemeEnum.Colorful]: {
-            [ColorSchemaEnum.Dark]: ColorfulDarkTheme,
-            [ColorSchemaEnum.Light]: ColorfulLightTheme
-        },
-        [ThemeEnum.Newspaper]: {
-            [ColorSchemaEnum.Dark]: NewspaperDarkTheme,
-            [ColorSchemaEnum.Light]: NewspaperLightTheme
-        },
-        [ThemeEnum.HighContrast]: {
-            [ColorSchemaEnum.Dark]: HighContrastDarkTheme,
-            [ColorSchemaEnum.Light]: HighContrastLightTheme
-        },
-        [ThemeEnum.ColorblindSafe]: {
-            [ColorSchemaEnum.Dark]: ColorblindSafeDarkTheme,
-            [ColorSchemaEnum.Light]: ColorblindSafeLightTheme
-        }
-    };
+import type { ColorSchemaEnum } from '@suuudokuuu/progress';
+import type { ThemeInterface } from '@suuudokuuu/theme';
 
-    return themesConfig[theme][colorShema];
+const themes: Record<ThemeEnum, Record<ColorSchemaEnum, ThemeInterface>> = {
+    [ThemeEnum.BlackAndWhite]: BWTheme,
+    [ThemeEnum.Colorful]: ColorfulTheme,
+    [ThemeEnum.Newspaper]: NewspaperTheme,
+    [ThemeEnum.HighContrast]: HighContrastTheme,
+    [ThemeEnum.ColorblindSafe]: ColorblindSafeTheme
 };
+
+export const getTheme = (theme: ThemeEnum, colorSchema: ColorSchemaEnum) => themes[theme][colorSchema];

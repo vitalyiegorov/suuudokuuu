@@ -2,7 +2,7 @@ import { useAtomRefresh } from '@effect/atom-react/Hooks';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Button, Text, View } from 'react-native';
 
-import { databaseBootAtom } from '../../../storage/util/database-query-atom.util.ts';
+import { databaseBootAtom } from '../../../storage/store/database-boot-atom.store.ts';
 
 import { BootFailureStyles as styles } from './boot-failure.styles.ts';
 

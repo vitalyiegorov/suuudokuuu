@@ -28,6 +28,7 @@ export * from './daily/components/daily-today-result-stats/daily-today-result-st
 export * from './daily/components/daily-today-summary/daily-today-summary.selectors.ts';
 export * from './daily/components/daily-week-day/daily-week-day.selectors.ts';
 export * from './daily/components/daily-week-strip/daily-week-strip.selectors.ts';
+export * from './game/components/auto-candidates-button/auto-candidates-button.selectors.ts';
 export * from './game/components/available-values-item/available-value-item.selectors.ts';
 export * from './game/components/candidate-input-item/candidate-input-item.selectors.ts';
 export * from './game/components/difficulty-complexity-slider/difficulty-complexity-option/difficulty-complexity-option.selectors.ts';

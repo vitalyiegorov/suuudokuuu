@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { animationEaseOutCurveConstant } from '../../../@generic/constant/animation.constant.ts';
+import { animationEaseOutCurveConstant } from '../../../@generic/constant/animation-ease-out-curve.constant.ts';
 import { useReduceMotion } from '../../../preference/hook/use-reduce-motion.hook.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { HintPanelEnterDurationMillisecondsConstant } from '../../constant/hint-panel-enter-duration.constant.ts';

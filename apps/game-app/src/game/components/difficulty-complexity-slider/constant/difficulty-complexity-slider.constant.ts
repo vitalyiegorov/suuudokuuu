@@ -1,14 +1,6 @@
-import { DifficultyEnum } from '@suuudokuuu/generator';
+import { Difficulties } from '../../../../@generic/constant/difficulties.constant.ts';
 
-export const DifficultyComplexitySliderDifficulties: readonly DifficultyEnum[] = [
-    DifficultyEnum.Newbie,
-    DifficultyEnum.Easy,
-    DifficultyEnum.Medium,
-    DifficultyEnum.Hard,
-    DifficultyEnum.Nightmare,
-    DifficultyEnum.Hell,
-    DifficultyEnum.Infinity
-];
+import type { DifficultyEnum } from '@suuudokuuu/generator';
 
 export const DifficultyComplexitySliderInitialIndex = 1;
 const DifficultyComplexitySliderPreviewColumnCount = 5;
@@ -58,11 +50,11 @@ export const DifficultyComplexitySliderHardcoreGuardCells = [
     DifficultyComplexitySliderPreviewBottomRightCellIndex
 ] as const;
 
-export const DifficultyComplexitySliderMaxIndex = DifficultyComplexitySliderDifficulties.length - 1;
+export const DifficultyComplexitySliderMaxIndex = Difficulties.length - 1;
 export const DifficultyComplexitySliderThumbRadius = 13;
-export const DifficultyComplexitySliderTopLabelDifficulties: readonly DifficultyEnum[] = DifficultyComplexitySliderDifficulties.filter(
+export const DifficultyComplexitySliderTopLabelDifficulties: readonly DifficultyEnum[] = Difficulties.filter(
     (_unusedDifficulty, slotIndex) => slotIndex % 2 === 1
 );
-export const DifficultyComplexitySliderBottomLabelDifficulties: readonly DifficultyEnum[] = DifficultyComplexitySliderDifficulties.filter(
+export const DifficultyComplexitySliderBottomLabelDifficulties: readonly DifficultyEnum[] = Difficulties.filter(
     (_unusedDifficulty, slotIndex) => slotIndex % 2 === 0
 );

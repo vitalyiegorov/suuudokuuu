@@ -11,7 +11,7 @@ import { GameEmptySudokuStringConstant } from '../../../../game/constant/empty-s
 import { LoaderPaintDelayMillisecondsConstant } from '../../../../game/constant/loader-paint-delay.constant.ts';
 import { useVibration } from '../../../../preference/hook/use-vibration.hook.ts';
 import { PuzzleGenerationService } from '../../../../puzzle/service/puzzle-generation.service.ts';
-import { appAtomRuntime } from '../../../../storage/runtime/app.runtime.ts';
+import { appAtomRuntime } from '../../../../storage/runtime/app-atom.runtime.ts';
 
 import type * as Atom from 'effect/reactivity/Atom';
 

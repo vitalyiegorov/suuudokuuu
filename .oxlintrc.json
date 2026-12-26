@@ -209,6 +209,7 @@
                 "schema",
                 "screen",
                 "service",
+                "store",
                 "style",
                 "technique",
                 "type",
@@ -1484,6 +1485,12 @@
             }
         },
         {
+            "files": ["apps/game-app/src/@generic/util/alert.util.web.ts"],
+            "rules": {
+                "no-alert": "off"
+            }
+        },
+        {
             "files": ["apps/game-app/src/settings/constant/font-size-multipliers.constant.ts"],
             "rules": {
                 "id-length": "off"
@@ -1558,7 +1565,12 @@
             }
         },
         {
-            "files": ["apps/game-app/**", "tests/web-tests/src/**"],
+            "files": [
+                "apps/game-app/src/@generic/{components,constants,hooks,styles,utils}/**",
+                "apps/game-app/src/{challenge,confetti,daily,game,history,scoring,screens,settings}/**",
+                "apps/game-app/src/selectors.ts",
+                "tests/web-tests/src/**"
+            ],
             "rules": {
                 "architecture/export-matches-file-name": "off",
                 "architecture/file-layout": "off",
@@ -1568,7 +1580,7 @@
             }
         },
         {
-            "files": ["apps/game-app/src/@generic/**", "tests/web-tests/**"],
+            "files": ["apps/game-app/src/@generic/{components,constants,hooks,styles,utils}/**", "tests/web-tests/**"],
             "rules": {
                 "architecture/module-boundaries": "off"
             }

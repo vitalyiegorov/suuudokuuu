@@ -3,7 +3,7 @@ import { View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { DifficultyComplexitySliderDifficulties } from '../../../game/components/difficulty-complexity-slider/constant/difficulty-complexity-slider.constant.ts';
+import { Difficulties } from '../../../@generic/constant/difficulties.constant.ts';
 import { historyGetSeProfile } from '../../utils/history-get-se-profile.util.ts';
 import { HistoryDifficultyUnplayed } from '../history-difficulty-unplayed/history-difficulty-unplayed.tsx';
 import { HistoryDifficulty } from '../history-difficulty/history-difficulty.tsx';
@@ -47,7 +47,7 @@ export const HistoryOverview = ({ completedGames, difficultyStats, playedDayNumb
                 </HistorySectionTitle>
 
                 <View>
-                    {DifficultyComplexitySliderDifficulties.map(difficulty => {
+                    {Difficulties.map(difficulty => {
                         const stats = playedStats.find(played => played.difficulty === difficulty);
 
                         return isDefined(stats) ? (

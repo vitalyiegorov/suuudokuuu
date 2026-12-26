@@ -10,7 +10,7 @@ import { AppIconButton } from '../../../@generic/components/app-icon-button/app-
 import { RatingExplainer } from '../../../@generic/components/rating-explainer/rating-explainer.tsx';
 import { SheetFrame } from '../../../@generic/components/sheet-frame/sheet-frame.tsx';
 import { HomeHrefConstant } from '../../../@generic/constant/home-href.constant.ts';
-import { RatingExplainerCeilingParamValue } from '../../../@generic/util/get-rating-explainer-href.util.ts';
+import { RatingExplainerCeilingParamValue } from '../../../@generic/constant/rating-explainer-ceiling-param-value.constant.ts';
 import { useDifficultyStats } from '../../../history/query/use-difficulty-stats.query.ts';
 import { historyGetBestRating } from '../../../history/utils/history-get-best-rating.util.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';

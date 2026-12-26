@@ -22,7 +22,6 @@ import { ThemeEditorColorSheet } from '../../../settings/component/theme-editor-
 import { ThemePreviewBoard } from '../../../settings/component/theme-preview-board/theme-preview-board.tsx';
 import { useThemeTokenLabels } from '../../../settings/hooks/use-theme-token-labels.hook.ts';
 import { appRuntime } from '../../../storage/runtime/app.runtime.ts';
-import { CustomThemeNameMaxLength } from '../../../theme/constant/custom-theme.constant.ts';
 import { ThemeEditorSections } from '../../../theme/constant/theme-editor-sections.constant.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { useCustomThemes } from '../../../theme/hook/use-custom-themes.hook.ts';
@@ -37,6 +36,8 @@ import { ThemeEditorScreenStyles as styles } from './theme-editor-screen.styles.
 
 import type { ThemeEditorTokenInterface } from '../../../theme/interface/theme-editor-token.interface.ts';
 import type { ThemeIdType } from '../../../theme/type/theme-id.type.ts';
+
+const CustomThemeNameMaxLength = 24;
 
 // oxlint-disable-next-line max-lines-per-function -- Layout/form component requires many lines
 export const ThemeEditorScreen = () => {

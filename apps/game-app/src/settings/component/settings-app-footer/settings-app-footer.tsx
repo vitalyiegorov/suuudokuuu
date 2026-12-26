@@ -5,7 +5,7 @@ import { Pressable, View } from 'react-native';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
 import { UkraineFlagIcon } from '../../../@generic/components/ukraine-flag-icon/ukraine-flag-icon.tsx';
-import { donationLinkConstant } from '../../../@generic/constant/donation.constant.ts';
+import { donationLinkConstant } from '../../../@generic/constant/donation-link.constant.ts';
 import { getBrand } from '../../../@generic/util/get-brand.util.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 

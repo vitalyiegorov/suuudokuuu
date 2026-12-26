@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import Reanimated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { animationDurationConstant } from '../../../@generic/constant/animation.constant.ts';
+import { animationDurationConstant } from '../../../@generic/constant/animation-duration.constant.ts';
 
 import type { TextStyle } from 'react-native';
 

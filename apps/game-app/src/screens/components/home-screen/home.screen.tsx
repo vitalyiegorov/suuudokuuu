@@ -12,15 +12,13 @@ import { BlackText } from '../../../@generic/components/black-text/black-text.ts
 import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page.tsx';
 import { ScreenChromeWashAlphaContext } from '../../../@generic/components/screen-chrome-theme-provider/context/screen-chrome-wash-alpha.context.ts';
 import { SupportUkrainePill } from '../../../@generic/components/support-ukraine-pill/support-ukraine-pill.tsx';
-import { RelaxedMaxMistakesConstant } from '../../../@generic/constant/max-mistakes.constant.ts';
+import { Difficulties } from '../../../@generic/constant/difficulties.constant.ts';
+import { RelaxedMaxMistakesConstant } from '../../../@generic/constant/relaxed-max-mistakes.constant.ts';
 import { useTimerText } from '../../../@generic/hook/use-timer-text.hook.ts';
 import { getBrand } from '../../../@generic/util/get-brand.util.ts';
 import { getDifficultyMessage } from '../../../@generic/util/get-difficulty-message.util.ts';
 import { ChallengeModeSwitch } from '../../../challenge/components/challenge-mode-switch/challenge-mode-switch.tsx';
-import {
-    DifficultyComplexitySliderDifficulties,
-    DifficultyComplexitySliderInitialIndex
-} from '../../../game/components/difficulty-complexity-slider/constant/difficulty-complexity-slider.constant.ts';
+import { DifficultyComplexitySliderInitialIndex } from '../../../game/components/difficulty-complexity-slider/constant/difficulty-complexity-slider.constant.ts';
 import { DifficultyComplexityPreview } from '../../../game/components/difficulty-complexity-slider/difficulty-complexity-preview/difficulty-complexity-preview.tsx';
 import { DifficultyComplexitySlider } from '../../../game/components/difficulty-complexity-slider/difficulty-complexity-slider.tsx';
 import { GameContext } from '../../../game/context/game.context.tsx';
@@ -88,10 +86,10 @@ export const HomeScreen = () => {
         }
     ];
     const selectedMistakesOption = mistakeOptions.find(option => option.maxMistakes === maxMistakes) ?? standardMistakesOption;
-    const selectedDifficultyIndexFromSettings = DifficultyComplexitySliderDifficulties.indexOf(difficulty);
+    const selectedDifficultyIndexFromSettings = Difficulties.indexOf(difficulty);
     const selectedDifficultyIndex =
         selectedDifficultyIndexFromSettings === -1 ? DifficultyComplexitySliderInitialIndex : selectedDifficultyIndexFromSettings;
-    const selectedDifficulty = DifficultyComplexitySliderDifficulties[selectedDifficultyIndex] ?? difficulty;
+    const selectedDifficulty = Difficulties[selectedDifficultyIndex] ?? difficulty;
     const selectedDifficultyLabel = t(getDifficultyMessage(difficulty));
     const selectedDifficultyDescription = t(homeScreenGetDifficultyDescription(selectedDifficulty));
     const challengeSummarySuffix = isChallengeMode ? ` · ${t`Challenge`}` : '';

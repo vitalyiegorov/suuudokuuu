@@ -7,8 +7,3 @@ export interface ThemeEditorTokenInterface {
     readonly getValue: (colors: ThemeColorsType) => string;
     readonly setValue: (colors: ThemeColorsType, value: string) => ThemeColorsType;
 }
-
-export interface ThemeEditorSectionInterface {
-    readonly key: string;
-    readonly tokens: readonly ThemeEditorTokenInterface[];
-}

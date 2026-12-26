@@ -2,15 +2,16 @@ import { ColorSchemaEnum, ThemeEnum } from '@suuudokuuu/progress';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { CustomThemeSchemaVersion } from '../constant/custom-theme.constant.ts';
 import { isCustomThemeId } from '../type-guard/is-custom-theme-id.type-guard.ts';
 
 import { cloneThemeColors } from './clone-theme-colors.util.ts';
 import { getTheme } from './get-theme.util.ts';
 
-import type { CustomThemeIdType, ThemeIdType } from '../type/theme-id.type.ts';
+import type { CustomThemeIdType } from '../type/custom-theme-id.type.ts';
+import type { ThemeIdType } from '../type/theme-id.type.ts';
 import type { CustomThemeType } from '@suuudokuuu/progress';
 
+const CustomThemeSchemaVersion = 2;
 const Base36Radix = 36;
 const RandomSegmentStart = 2;
 const RandomSegmentEnd = 8;

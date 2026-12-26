@@ -4,12 +4,10 @@ import { use } from 'react';
 import { View } from 'react-native';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { Difficulties } from '../../../@generic/constant/difficulties.constant.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
-import {
-    DifficultyComplexitySliderDifficulties,
-    DifficultyComplexitySliderInitialIndex
-} from './constant/difficulty-complexity-slider.constant.ts';
+import { DifficultyComplexitySliderInitialIndex } from './constant/difficulty-complexity-slider.constant.ts';
 import { DifficultyComplexityRail } from './difficulty-complexity-rail/difficulty-complexity-rail.tsx';
 import { DifficultyComplexitySliderStyles as styles } from './difficulty-complexity-slider.styles.ts';
 
@@ -20,9 +18,9 @@ interface Props {
 
 export const DifficultyComplexitySlider = ({ difficulty, onChange }: Props) => {
     const { theme } = use(ThemeContext);
-    const selectedDifficultyIndex = DifficultyComplexitySliderDifficulties.indexOf(difficulty);
+    const selectedDifficultyIndex = Difficulties.indexOf(difficulty);
     const selectedIndex = selectedDifficultyIndex === -1 ? DifficultyComplexitySliderInitialIndex : selectedDifficultyIndex;
-    const selectedDifficulty = DifficultyComplexitySliderDifficulties[selectedIndex] ?? DifficultyEnum.Easy;
+    const selectedDifficulty = Difficulties[selectedIndex] ?? DifficultyEnum.Easy;
     const titleStyles = [styles.title, { color: theme.colors.text.primary }];
 
     return (

@@ -17,7 +17,7 @@ Every effectful line is Effect. No Promise/async logic, `try`/`throw`, `new Prom
 ## Repo layout
 
 - `packages/progress` (`@suuudokuuu/progress`): persisted row models (`Model.Class` / `Schema.Struct`), JSON-column schemas, the migration record, reactivity key constants, repositories, tagged errors, and the domain services (current run, finishing a run into history and stats, backup).
-- `apps/game-app`: platform SQL layers (native op-sqlite, web wa-sqlite), `src/storage/runtime/app.runtime.ts` (provides progress's `ProgressLayer`), atom helpers, boot gate. No unit tests here.
+- `apps/game-app`: platform SQL layers (native op-sqlite, web wa-sqlite), `src/storage/layer/app.layer.ts` (provides progress's `ProgressLayer`), the two runtimes in `src/storage/runtime`, atom helpers, boot gate. No unit tests here.
 - `packages/test-kit` (`@suuudokuuu/test-kit`): `makeTestSqlLayer()` (in-memory SQLite + progress migrations + Reactivity) and the coverage threshold check.
 
 ## Repo patterns

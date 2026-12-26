@@ -6,7 +6,7 @@ import { use } from 'react';
 import { View } from 'react-native';
 
 import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
-import { MillisecondsPerSecond, SecondsPerDay, SecondsPerHour, SecondsPerMinute } from '../../../@generic/constant/time.constant.ts';
+import { TimeConstant } from '../../../@generic/constant/time.constant.ts';
 import { applyColorAlpha } from '../../../@generic/util/apply-color-alpha.util.ts';
 import { getDifficultyMessage } from '../../../@generic/util/get-difficulty-message.util.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
@@ -32,9 +32,12 @@ export const DailyNextPuzzleBar = ({ children, nowMs, todayDayNumber }: Props) =
 
     const { hint, primary } = theme.colors.text;
     const tomorrowDifficulty = findDailyDifficulty(todayDayNumber + 1);
-    const secondsUntilTomorrow = Math.max(0, (todayDayNumber + 1) * SecondsPerDay - Math.floor(nowMs / MillisecondsPerSecond));
-    const hours = Math.floor(secondsUntilTomorrow / SecondsPerHour);
-    const minutes = Math.floor((secondsUntilTomorrow % SecondsPerHour) / SecondsPerMinute);
+    const secondsUntilTomorrow = Math.max(
+        0,
+        (todayDayNumber + 1) * TimeConstant.secondsPerDay - Math.floor(nowMs / TimeConstant.millisecondsPerSecond)
+    );
+    const hours = Math.floor(secondsUntilTomorrow / TimeConstant.secondsPerHour);
+    const minutes = Math.floor((secondsUntilTomorrow % TimeConstant.secondsPerHour) / TimeConstant.secondsPerMinute);
     const hoursText = t({ message: plural(hours, { one: '# hr', other: '# hr' }) });
     const minutesText = t({ message: plural(minutes, { one: '# min', other: '# min' }) });
     const rootStyles = [

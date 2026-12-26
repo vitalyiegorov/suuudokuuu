@@ -4,7 +4,7 @@ import { use } from 'react';
 import { Pressable, View } from 'react-native';
 import Animated, { cubicBezier, interpolateColor } from 'react-native-reanimated';
 
-import { animationEaseOutCurveConstant } from '../../../../@generic/constant/animation.constant.ts';
+import { animationEaseOutCurveConstant } from '../../../../@generic/constant/animation-ease-out-curve.constant.ts';
 import { CellStyles as cellStyles } from '../../../../@generic/styles/cell.styles.ts';
 import { applyColorAlpha } from '../../../../@generic/util/apply-color-alpha.util.ts';
 import { useCellFontSize } from '../../../../game/hooks/use-cell-font-size.hook.ts';

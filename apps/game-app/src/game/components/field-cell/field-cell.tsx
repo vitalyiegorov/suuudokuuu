@@ -14,7 +14,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { type OnEventFn, isDefined } from '@rnw-community/shared';
 
-import { animationDurationConstant } from '../../../@generic/constant/animation.constant.ts';
+import { animationDurationConstant } from '../../../@generic/constant/animation-duration.constant.ts';
 import { useReduceMotion } from '../../../preference/hook/use-reduce-motion.hook.ts';
 import { GameContext } from '../../context/game.context.tsx';
 import { gameGetCellAccessibilityLabel } from '../../utils/game-get-cell-accessibility-label.util.ts';

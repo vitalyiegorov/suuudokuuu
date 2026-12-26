@@ -5,7 +5,7 @@ import { use } from 'react';
 import { Text, View } from 'react-native';
 
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
-import { donationLinkConstant } from '../../constant/donation.constant.ts';
+import { donationLinkConstant } from '../../constant/donation-link.constant.ts';
 import { AppLinkButton } from '../app-link-button/app-link-button.tsx';
 import { BlackText } from '../black-text/black-text.tsx';
 import { UkraineFlagIcon } from '../ukraine-flag-icon/ukraine-flag-icon.tsx';

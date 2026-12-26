@@ -3,11 +3,12 @@ import LucideGrid3x3 from 'lucide-react-native/icons/grid-3x3';
 import { use } from 'react';
 
 import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button.tsx';
-import { GameScreenSelectors } from '../../../screens/components/game-screen/game-screen.selectors.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { GameContext } from '../../context/game.context.tsx';
 import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook.ts';
 import { gameToggleAutoCandidates } from '../../utils/game-toggle-auto-candidates.util.ts';
+
+import { AutoCandidatesButtonSelectors } from './auto-candidates-button.selectors.ts';
 
 import type { StyleProp, ViewStyle } from 'react-native';
 
@@ -37,7 +38,7 @@ export const AutoCandidatesButton = ({ sizeStyle }: Props) => {
             accessibilityState={autoCandidatesAccessibilityState}
             onPress={handleCandidates}
             style={sizeStyle}
-            testID={GameScreenSelectors.TipsButton}
+            testID={AutoCandidatesButtonSelectors.Root}
             variant={buttonVariant}
         >
             <LucideGrid3x3 color={iconColor} />

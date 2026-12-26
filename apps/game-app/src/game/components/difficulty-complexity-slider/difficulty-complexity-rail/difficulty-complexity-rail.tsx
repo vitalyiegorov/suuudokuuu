@@ -4,12 +4,12 @@ import { useRef } from 'react';
 import { View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 
+import { Difficulties } from '../../../../@generic/constant/difficulties.constant.ts';
 import { getDifficultyMessage } from '../../../../@generic/util/get-difficulty-message.util.ts';
 import { i18nIsRightToLeftLocale } from '../../../../@generic/util/i18n-is-right-to-left-locale.util.ts';
 import { useVibration } from '../../../../preference/hook/use-vibration.hook.ts';
 import {
     DifficultyComplexitySliderBottomLabelDifficulties,
-    DifficultyComplexitySliderDifficulties,
     DifficultyComplexitySliderMaxIndex,
     DifficultyComplexitySliderTopLabelDifficulties
 } from '../constant/difficulty-complexity-slider.constant.ts';
@@ -34,7 +34,7 @@ export const DifficultyComplexityRail = (props: Props) => {
     const { i18n, t } = useLingui();
     const [, hapticImpact] = useVibration();
     const requestedDifficultyRef = useRef(difficulty);
-    const optionCount = DifficultyComplexitySliderDifficulties.length;
+    const optionCount = Difficulties.length;
     const isRightToLeft = i18nIsRightToLeftLocale(i18n.locale);
     const difficultyStopFraction = (selectedIndex + 0.5) / optionCount;
 
@@ -50,7 +50,7 @@ export const DifficultyComplexityRail = (props: Props) => {
     };
 
     const commitDifficultyIndex = (newDifficultyIndex: number) => {
-        setSelectedDifficulty(DifficultyComplexitySliderDifficulties[newDifficultyIndex] ?? selectedDifficulty);
+        setSelectedDifficulty(Difficulties[newDifficultyIndex] ?? selectedDifficulty);
     };
 
     const { difficultyProgressValue, handleRailLayout, railGesture, railWidth } = useDifficultyComplexityRailGesture({

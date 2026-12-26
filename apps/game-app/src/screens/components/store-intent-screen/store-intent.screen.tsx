@@ -6,8 +6,8 @@ import { useNavigation, useRouter } from 'expo-router';
 import { useEffect } from 'react';
 
 import { HomeHrefConstant } from '../../../@generic/constant/home-href.constant.ts';
-import { RelaxedMaxMistakesConstant } from '../../../@generic/constant/max-mistakes.constant.ts';
-import { settingsAtom } from '../../../preference/hook/use-settings.hook.ts';
+import { RelaxedMaxMistakesConstant } from '../../../@generic/constant/relaxed-max-mistakes.constant.ts';
+import { settingsAtom } from '../../../preference/store/settings-atom.store.ts';
 import { appAtomRegistry } from '../../../storage/constant/app-atom-registry.constant.ts';
 import { appRuntime } from '../../../storage/runtime/app.runtime.ts';
 import { StoreIntentEnum } from '../../enum/store-intent.enum.ts';

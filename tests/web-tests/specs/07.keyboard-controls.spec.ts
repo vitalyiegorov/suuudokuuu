@@ -1,5 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { CandidateInputItemSelectors, ChallengeResultScreenSelectors, GameScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
+import {
+    AutoCandidatesButtonSelectors,
+    CandidateInputItemSelectors,
+    ChallengeResultScreenSelectors,
+    GameScreenSelectors
+} from '@suuudokuuu/game-app/src/selectors';
 
 import {
     losingSharedChallengeEncodedConstant,
@@ -97,7 +102,7 @@ test('toggles auto-candidates with the A key', async ({ page }) => {
 
     await page.getByTestId(cellTestId(wrongCellY, wrongCellX)).click();
 
-    const tipsButton = page.getByTestId(GameScreenSelectors.TipsButton);
+    const tipsButton = page.getByTestId(AutoCandidatesButtonSelectors.Root);
     const initialColor = await tipsButton.evaluate(element => getComputedStyle(element).backgroundColor);
 
     await page.keyboard.press('a');

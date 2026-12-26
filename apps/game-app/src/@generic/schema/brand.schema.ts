@@ -8,5 +8,3 @@ export const BrandSchema = Schema.Struct({
         donation: Schema.String.check(Schema.isPattern(/^https:\/\/(?:[^\s./]+\.)+[^\s./]+(?:\/\S*)?$/u))
     })
 });
-
-export type BrandType = typeof BrandSchema.Type;
