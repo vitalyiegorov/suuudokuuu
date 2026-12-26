@@ -574,7 +574,7 @@
                 "no-restricted-syntax": [
                     "error",
                     {
-                        "selector": ":matches(ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression, TSImportType)[source.value=/^\\.(?!.*\\.([cm]?[jt]sx?|json|css|ttf)$)/], ImportExpression > TemplateLiteral, NewExpression[callee.name='Worker'] Literal[value=/^\\.(?!.*\\.([cm]?[jt]sx?|json|css|ttf)$)/]",
+                        "selector": ":matches(ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression, TSImportType)[source.value=/^\\.(?!.*\\.([cm]?[jt]sx?|json|css|ttf)$)/], ImportExpression[source.type!='Literal'], NewExpression[callee.name=/^(Shared)?Worker$/] Literal[value=/^\\.(?!.*\\.([cm]?[jt]sx?|json|css|ttf)$)/]",
                         "message": "Name the file with its ending, in a plain string."
                     }
                 ],
@@ -1143,7 +1143,7 @@
                         "message": "Runs before a locale is active. Call it inside the component."
                     },
                     {
-                        "selector": ":matches(ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression, TSImportType)[source.value=/^\\.(?!.*\\.([cm]?[jt]sx?|json|css|ttf)$)/], ImportExpression > TemplateLiteral, NewExpression[callee.name='Worker'] Literal[value=/^\\.(?!.*\\.([cm]?[jt]sx?|json|css|ttf)$)/]",
+                        "selector": ":matches(ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression, TSImportType)[source.value=/^\\.(?!.*\\.([cm]?[jt]sx?|json|css|ttf)$)/], ImportExpression[source.type!='Literal'], NewExpression[callee.name=/^(Shared)?Worker$/] Literal[value=/^\\.(?!.*\\.([cm]?[jt]sx?|json|css|ttf)$)/]",
                         "message": "Name the file with its ending, in a plain string."
                     }
                 ],
