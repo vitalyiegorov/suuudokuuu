@@ -21,7 +21,7 @@ const TickIconSize = 13;
 const TickStrokeWidth = 3;
 
 interface Props {
-    readonly difficulty: DifficultyEnum;
+    readonly difficulty: DifficultyEnum | undefined;
     readonly result: DailyResultType | undefined;
 }
 

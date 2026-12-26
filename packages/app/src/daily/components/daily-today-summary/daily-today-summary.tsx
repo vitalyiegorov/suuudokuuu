@@ -15,7 +15,7 @@ import { DailyTodaySummaryStyles as styles } from './daily-today-summary.styles'
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 
 interface Props {
-    readonly difficulty: DifficultyEnum;
+    readonly difficulty: DifficultyEnum | undefined;
     readonly todayDateString: string;
 }
 

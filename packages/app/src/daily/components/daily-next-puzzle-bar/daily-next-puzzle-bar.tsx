@@ -1,6 +1,6 @@
 import { plural } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
-import { getDailyDifficulty } from '@suuudokuuu/puzzle-forge';
+import { findDailyDifficulty } from '@suuudokuuu/puzzle-forge';
 import LucideClock from 'lucide-react-native/icons/clock';
 import { use } from 'react';
 import { View } from 'react-native';
@@ -11,7 +11,6 @@ import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util'
 import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util';
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant';
-import { dailyGetDateString } from '../../utils/daily-get-date-string.util';
 import { DailyDifficultyBars } from '../daily-difficulty-bars/daily-difficulty-bars';
 
 import { DailyNextPuzzleBarSelectors } from './daily-next-puzzle-bar.selectors';
@@ -32,7 +31,7 @@ export const DailyNextPuzzleBar = ({ children, nowMs, todayDayNumber }: Props) =
     const { theme } = use(ThemeContext);
 
     const { hint, primary } = theme.colors.text;
-    const tomorrowDifficulty = getDailyDifficulty(dailyGetDateString(todayDayNumber + 1));
+    const tomorrowDifficulty = findDailyDifficulty(todayDayNumber + 1);
     const secondsUntilTomorrow = Math.max(0, (todayDayNumber + 1) * SecondsPerDay - Math.floor(nowMs / MillisecondsPerSecond));
     const hours = Math.floor(secondsUntilTomorrow / SecondsPerHour);
     const minutes = Math.floor((secondsUntilTomorrow % SecondsPerHour) / SecondsPerMinute);

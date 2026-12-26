@@ -1,5 +1,5 @@
 import { getDayStreak } from '@suuudokuuu/progress';
-import { getDailyDateString, getDailyDayNumber, getDailyDifficulty } from '@suuudokuuu/puzzle-forge';
+import { findDailyDifficulty, getDailyDateString, getDailyDayNumber } from '@suuudokuuu/puzzle-forge';
 import * as Clock from 'effect/Clock';
 import * as Duration from 'effect/Duration';
 import * as Effect from 'effect/Effect';
@@ -22,7 +22,7 @@ import type { DifficultyEnum } from '@suuudokuuu/generator';
 interface DailyChallengeInterface {
     readonly bestStreak: number;
     readonly completedDayNumbers: readonly number[];
-    readonly difficulty: DifficultyEnum;
+    readonly difficulty: DifficultyEnum | undefined;
     readonly isCreatingGame: boolean;
     readonly nowMs: number;
     readonly startDaily: () => void;
@@ -60,7 +60,7 @@ export const useDailyChallenge = (): DailyChallengeInterface => {
     return {
         bestStreak,
         completedDayNumbers,
-        difficulty: getDailyDifficulty(todayDateString),
+        difficulty: findDailyDifficulty(todayDayNumber),
         isCreatingGame,
         nowMs,
         startDaily: () => createDaily(maxMistakes),
