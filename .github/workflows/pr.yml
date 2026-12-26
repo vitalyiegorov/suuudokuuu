@@ -192,10 +192,24 @@ jobs:
                   VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
               run: |
                   set -euo pipefail
-                  preview_url=$(bunx --no-install vercel deploy --prebuilt --token="$VERCEL_TOKEN" 2>vercel-deploy.log | tail -n1)
-                  if [[ "$preview_url" != https://* ]]; then
-                    echo "::error::Vercel deploy did not return a preview URL. Got: $preview_url"
-                    cat vercel-deploy.log
+                  # Report only fixed messages. CLI output can contain credentials or workflow commands.
+                  deploy_log=$(mktemp)
+                  trap 'rm -f "$deploy_log"' EXIT
+                  preview_url=$(bunx --no-install vercel deploy --prebuilt --token="$VERCEL_TOKEN" 2>"$deploy_log" | tail -n1) || {
+                    status=$?
+                    case "$(tr '[:upper:]' '[:lower:]' < "$deploy_log")" in
+                      *git*author*access*) reason="Git author lacks project access" ;;
+                      *token*|*unauthorized*) reason="invalid or missing Vercel credentials" ;;
+                      *forbidden*|*permission*) reason="project permission denied" ;;
+                      *rate*limit*|*too*many*requests*) reason="rate limit exceeded" ;;
+                      *etimedout*|*econnreset*|*enotfound*|*fetch*failed*) reason="network failure" ;;
+                      *) reason="unrecognized Vercel error" ;;
+                    esac
+                    echo "::error::Vercel preview failed (exit $status): $reason"
+                    exit "$status"
+                  }
+                  if [[ ! "$preview_url" =~ ^https://[a-zA-Z0-9.-]+/?$ ]]; then
+                    echo "::error::Vercel deploy did not return a valid preview URL."
                     exit 1
                   fi
                   echo "Preview URL: $preview_url"
