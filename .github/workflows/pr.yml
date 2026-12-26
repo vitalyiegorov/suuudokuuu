@@ -198,6 +198,7 @@ jobs:
                     status=$?
                     case "$(tr '[:upper:]' '[:lower:]' < "$deploy_log")" in
                       *git*author*access*) reason="Git author lacks project access" ;;
+                      *"token provided via"*"is not valid"*|*unauthorized*|\
                       *"invalid token"*|*"token is not valid"*|*"token is invalid"*|*"token has expired"*|*"expired token"*|*"missing token"*|*"no existing credentials"*)
                         reason="invalid, expired or missing Vercel credentials" ;;
                       *forbidden*|*"permission denied"*|*"does not have access"*|*"not authorized"*) reason="project permission denied" ;;
