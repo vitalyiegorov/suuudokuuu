@@ -112,6 +112,7 @@ export class StoryStage {
     private readonly tiles: StoryTiles;
     private readonly instances: InstancedInterleavedBuffer;
     private readonly viewProjection = new Matrix4();
+    private readonly bleed = new Matrix4();
     private readonly shared = {
         uTop: { value: new Vector3() },
         uBottom: { value: new Vector3() },
@@ -140,9 +141,10 @@ export class StoryStage {
     }
 
     resize(size: StorySizeInterface): void {
-        const { height, pixelRatio, width } = size;
+        const { bleed, height, pixelRatio, width } = size;
 
-        this.renderer.setDrawingBufferSize(width, height, pixelRatio);
+        this.renderer.setDrawingBufferSize(width, height + bleed, pixelRatio);
+        this.bleed.makeScale(1, height / (height + bleed), 1);
         this.shared.uAspect.value = width / height;
         this.shared.uSize.value = height * pixelRatio * DUST.SIZE;
         this.rig.resize(size);
@@ -182,6 +184,7 @@ export class StoryStage {
         this.tiles.warm(this.viewProjection, this.shared.uAspect.value, input);
         this.instances.needsUpdate = true;
         this.shared.uCenter.value.set(center.x, center.y);
+        camera.projectionMatrix.premultiply(this.bleed);
         this.shared.uTime.value = input.time;
         this.setMood(position);
         this.renderer.render(this.scene, camera);

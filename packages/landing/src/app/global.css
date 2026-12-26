@@ -1503,6 +1503,7 @@ details p {
 }
 
 .story {
+    --story-bleed: 0px;
     --story-text: 1.15rem;
     --story-row: 1.1rem;
     --story-row-height: 2.75rem;
@@ -1628,7 +1629,7 @@ details p {
 }
 
 .story [data-story-scene='DUSK'] .story__words::before {
-    inset-block: auto calc(100svh - 100lvh);
+    inset-block: auto calc(100svh - 100lvh - var(--story-bleed));
     inset-inline: 0;
     height: 34vh;
     background-image: linear-gradient(rgb(11 13 16 / 0%), var(--landing-background-color));
@@ -1815,7 +1816,7 @@ details p {
     }
 
     .story [data-story-scene='FIELD'] .story__words::before {
-        inset-block: auto calc(100svh - 100lvh);
+        inset-block: auto calc(100svh - 100lvh - var(--story-bleed));
         inset-inline: 0;
         height: 38vh;
         background-image: linear-gradient(rgb(2 7 30 / 0%), rgb(2 7 30 / 78%));
@@ -2271,6 +2272,50 @@ details p {
     }
 }
 
+@supports (-webkit-touch-callout: none) and (display: grid-lanes) {
+    @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 30rem) {
+        .story {
+            --story-bleed: 90px;
+        }
+
+        .story__frame {
+            position: absolute;
+            inset-inline: 0;
+            overflow: clip visible;
+            animation: story-follow linear both;
+            animation-timeline: scroll(root);
+            animation-range: 0 calc(var(--story-windows) * 100lvh);
+        }
+
+        .story__canvas {
+            inset-block-start: calc(-1 * var(--story-bleed));
+            height: calc(100% + 2 * var(--story-bleed));
+        }
+
+        [data-story-scene='FIELD'] .story__words,
+        [data-story-scene='DUSK'] .story__words {
+            inset-block-start: calc(-1 * var(--story-bleed));
+            height: calc(100svh + var(--story-bleed));
+            border-block-start: var(--story-bleed) solid transparent;
+            background-origin: border-box;
+        }
+
+        :root[data-story='TOP'] body {
+            background-color: #0e215e;
+        }
+
+        :root:not([data-story='PAST']) body:has(.story) .site-header {
+            position: absolute;
+        }
+    }
+}
+
+@keyframes story-follow {
+    to {
+        translate: 0 calc(var(--story-windows) * 100lvh);
+    }
+}
+
 @keyframes story-appear {
     from {
         opacity: 0;
@@ -2281,6 +2326,10 @@ details p {
     50% {
         translate: 0 0.2rem;
     }
+}
+
+body:has(.story) {
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
 body:has(.story) .site-header__play,

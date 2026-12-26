@@ -34,7 +34,7 @@ export class StoryFollower {
     private readonly touch: StoryTouch;
     private readonly pace = new StoryPace();
     private readonly listening = new AbortController();
-    private readonly watcher = new IntersectionObserver(entries => void this.watch(entries.some(({ isIntersecting }) => isIntersecting)));
+    private readonly watcher = new IntersectionObserver(entries => void this.watch(entries.at(-1)?.isIntersecting === true));
     private readonly sizes = new ResizeObserver(() => void this.measure());
     private stage: StoryStage | null = null;
     private frameId = 0;
@@ -126,9 +126,10 @@ export class StoryFollower {
     }
 
     private measure(): void {
-        const { frame, section } = this.elements;
+        const { frame, picture, section } = this.elements;
         const width = Math.max(1, frame.clientWidth);
         const height = Math.max(1, frame.clientHeight);
+        const bleed = Math.max(0, picture.clientHeight - height);
         const rooms = this.measureRooms(height);
 
         this.frameHeight = height;
@@ -139,7 +140,8 @@ export class StoryFollower {
             this.stage.resize({
                 width,
                 height,
-                pixelRatio: this.pace.getPixelRatio(width, height),
+                bleed,
+                pixelRatio: this.pace.getPixelRatio(width, height + bleed),
                 isMirrored: window.getComputedStyle(section).direction === 'rtl',
                 rooms
             });

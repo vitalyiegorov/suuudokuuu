@@ -4,11 +4,13 @@ import { buildLocaleStaticParams } from '../../seo/utils/build-locale-static-par
 import { buildPageMetadata } from '../../seo/utils/build-page-metadata.util';
 import { resolveLocaleSegment } from '../../seo/utils/resolve-locale-segment.util';
 
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 
 interface Props {
     params: Promise<{ locale: string }>;
 }
+
+export const viewport: Viewport = { viewportFit: 'cover' };
 
 export const generateStaticParams = () => buildLocaleStaticParams(homePageMetadata);
 

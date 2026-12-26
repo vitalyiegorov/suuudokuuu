@@ -57,6 +57,12 @@ test('serves the words of every story scene in the static HTML', async ({ reques
     }
 });
 
+test('lets the picture of every home page run behind the browser bars', async ({ request }) => {
+    await expect(fetchPageHtml(request, '/')).resolves.toContain('viewport-fit=cover');
+    await expect(fetchPageHtml(request, '/uk')).resolves.toContain('viewport-fit=cover');
+    await expect(fetchPageHtml(request, '/how-to-play')).resolves.not.toContain('viewport-fit=cover');
+});
+
 test('walks through every scene while the reader scrolls', async ({ page }) => {
     await page.goto('/');
     await page.mouse.move(400, 400);

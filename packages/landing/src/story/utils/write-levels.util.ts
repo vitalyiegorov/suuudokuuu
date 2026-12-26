@@ -1,6 +1,6 @@
 import { Euler } from 'three';
 
-import { ECHO_LAYERS, LEVEL_COLORS, LEVEL_DROP, LEVEL_LAYERS } from '../constants/level-colors.constant';
+import { ECHO_LAYERS, LEVEL_COLORS } from '../constants/level-colors.constant';
 import { BOARD_CELLS, LEVEL_COUNT, TILE_COUNT } from '../constants/tile-layout.constant';
 import { TILES } from '../constants/tiles.constant';
 
@@ -16,6 +16,8 @@ import { turnTiles } from './turn-tiles.util';
 
 import type { StoryMomentInterface } from '../interfaces/story-moment.interface';
 
+const LEVEL_DROP = 10.5;
+const LEVEL_LAYERS: readonly number[] = [4, 0, 1, 3, 5, 2, 7];
 const TOWER_BASE = 0.16;
 const TOWER_STEP = 0.05;
 const LEVEL_PITCH = -0.56;

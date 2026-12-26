@@ -10,8 +10,4 @@ export const LEVEL_COLORS: readonly StoryColorInterface[] = [
     { red: 0.24, green: 0.07, blue: 0.86 }
 ];
 
-export const LEVEL_DROP = 10.5;
-
-export const LEVEL_LAYERS: readonly number[] = [4, 0, 1, 3, 5, 2, 7];
-
 export const ECHO_LAYERS: readonly number[] = [7, 6, 8, 4, 3, 5, 1, 0, 2];
