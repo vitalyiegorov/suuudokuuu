@@ -12,8 +12,6 @@ import { techniquesPageMetadata } from '../../../app/(en)/techniques/metadata';
 import { nakedSinglePageMetadata } from '../../../app/(en)/techniques/naked-single/metadata';
 import { activateLocale } from '../../../i18n/utils/activate-locale.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { HowToStep } from '../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../seo/components/how-to/how-to';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { SITE_PLAY_URL } from '../../../seo/constants/site.constant';
@@ -31,17 +29,54 @@ export const HowToPlayPage = ({ locale }: Props) => {
     activateLocale(locale);
     const { t } = useLingui();
 
+    const breadcrumbs = [
+        { label: <Trans>Home</Trans>, path: buildLocalizedPagePath(homePageMetadata) },
+        { label: <Trans>How to play</Trans> }
+    ];
+
+    const howToSteps = [
+        {
+            name: t`Scan for missing units`,
+            text: (
+                <Trans>
+                    Check every row, column and box for one that already has eight of its nine cells filled, and place the missing digit in
+                    the empty one.
+                </Trans>
+            )
+        },
+        {
+            name: t`Cross off candidates cell by cell`,
+            text: (
+                <Trans>
+                    For each remaining blank cell, rule out every digit already used in its row, column and box. If exactly one digit is
+                    left, place it.
+                </Trans>
+            )
+        },
+        {
+            name: t`Look for hidden singles`,
+            text: (
+                <Trans>
+                    For each unit with several blank cells, check whether a digit that is still missing from the unit only fits in one of
+                    them, even if that cell has other candidates too.
+                </Trans>
+            )
+        },
+        {
+            name: t`Write in candidates once the easy cells run out`,
+            text: (
+                <Trans>
+                    Pencil in every remaining candidate for the blank cells that are left, then work through the technique index in
+                    difficulty order to keep clearing them.
+                </Trans>
+            )
+        }
+    ];
+
     return (
         <main>
             <ArticleSchema metadata={howToPlayPageMetadata} />
-            <PageHeader metadata={howToPlayPageMetadata}>
-                <BreadcrumbListItem path={buildLocalizedPagePath(homePageMetadata)}>
-                    <Trans>Home</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem>
-                    <Trans>How to play</Trans>
-                </BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={howToPlayPageMetadata} breadcrumbs={breadcrumbs} />
             <p>
                 <Trans>
                     Sudoku is a logic puzzle played on a 9×9 grid, divided into nine 3×3 boxes. The goal is to fill every empty cell with a
@@ -217,32 +252,7 @@ export const HowToPlayPage = ({ locale }: Props) => {
             <h2>
                 <Trans>Getting started</Trans>
             </h2>
-            <HowTo name={t`How to start solving a Sudoku puzzle`}>
-                <HowToStep name={t`Scan for missing units`}>
-                    <Trans>
-                        Check every row, column and box for one that already has eight of its nine cells filled, and place the missing digit
-                        in the empty one.
-                    </Trans>
-                </HowToStep>
-                <HowToStep name={t`Cross off candidates cell by cell`}>
-                    <Trans>
-                        For each remaining blank cell, rule out every digit already used in its row, column and box. If exactly one digit is
-                        left, place it.
-                    </Trans>
-                </HowToStep>
-                <HowToStep name={t`Look for hidden singles`}>
-                    <Trans>
-                        For each unit with several blank cells, check whether a digit that is still missing from the unit only fits in one
-                        of them, even if that cell has other candidates too.
-                    </Trans>
-                </HowToStep>
-                <HowToStep name={t`Write in candidates once the easy cells run out`}>
-                    <Trans>
-                        Pencil in every remaining candidate for the blank cells that are left, then work through the technique index in
-                        difficulty order to keep clearing them.
-                    </Trans>
-                </HowToStep>
-            </HowTo>
+            <HowTo name={t`How to start solving a Sudoku puzzle`} steps={howToSteps} />
             <HowToPlayFaq />
         </main>
     );

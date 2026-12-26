@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(finnedXWingPageMetadata);
 
 const EXAMPLE_BOARD = '953168742862734..1417..28367.6..3.2...1.4...7..5.7..6..38.2..74.7438.2.96294.7...';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Look for an almost-X-Wing',
+        text: 'Find two rows where a digit’s candidates mostly line up in the same two columns, but one row has exactly one extra candidate cell outside those columns.'
+    },
+    {
+        name: 'Identify the fin',
+        text: 'The extra candidate cell is the fin. If a row has two or more extra cells, the pattern does not qualify as a Finned X-Wing.'
+    },
+    {
+        name: 'Find cells that see both a cover line and the fin',
+        text: 'Look at the cells the ordinary X-Wing would have cleared, and keep only the ones that also share a row, column or box with the fin.'
+    },
+    {
+        name: 'Eliminate the digit from those cells only',
+        text: 'Remove the digit from that narrower set of cells. Cells that see a cover line but not the fin are not provably clear.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Can a base line have more than one fin?',
+        answer: 'Some solvers allow several fin cells as long as they all sit in the same box, which keeps the shared-visibility argument intact. A single fin, as in the worked example, is the simplest and most common case.'
+    },
+    {
+        question: 'Why does the elimination only reach one cell here?',
+        answer: 'Because r7c7 was the only cell, outside the base rows, that both carried the digit and shared a box with the fin. A different board could have several such cells.'
+    },
+    {
+        question: 'Does a Finned X-Wing ever collapse back into a plain X-Wing?',
+        answer: 'Yes. If the fin candidate is removed by some other deduction, the row goes back to exactly two candidate cells and the pattern becomes an ordinary X-Wing with the wider set of eliminations.'
+    },
+    {
+        question: 'How does a Finned X-Wing relate to a Sashimi X-Wing?',
+        answer: 'A Sashimi X-Wing is a special case where removing the fin cell’s own candidate would leave a smaller, still valid X-Wing behind. The Sashimi X-Wing page covers that variant directly.'
+    }
+];
 
 const FinnedXWingPage = () => (
     <main>
@@ -67,22 +100,7 @@ const FinnedXWingPage = () => (
             the solver removes it and leaves 5 and 6 behind.
         </p>
         <h2>How to spot a Finned X-Wing</h2>
-        <HowTo name="How to spot a Finned X-Wing in Sudoku">
-            <HowToStep name="Look for an almost-X-Wing">
-                Find two rows where a digit’s candidates mostly line up in the same two columns, but one row has exactly one extra candidate
-                cell outside those columns.
-            </HowToStep>
-            <HowToStep name="Identify the fin">
-                The extra candidate cell is the fin. If a row has two or more extra cells, the pattern does not qualify as a Finned X-Wing.
-            </HowToStep>
-            <HowToStep name="Find cells that see both a cover line and the fin">
-                Look at the cells the ordinary X-Wing would have cleared, and keep only the ones that also share a row, column or box with
-                the fin.
-            </HowToStep>
-            <HowToStep name="Eliminate the digit from those cells only">
-                Remove the digit from that narrower set of cells. Cells that see a cover line but not the fin are not provably clear.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a Finned X-Wing in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -108,37 +126,7 @@ const FinnedXWingPage = () => (
             the only thing separating you from a smaller X-Wing, read <TechniqueLink technique={SolutionTechniqueEnum.SashimiXWing} />, and
             for the three-line version see <TechniqueLink technique={SolutionTechniqueEnum.FinnedSwordfish} />.
         </p>
-        <FaqPage>
-            <FaqHeading>Finned X-Wing FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Can a base line have more than one fin?</FaqQuestion>
-                <FaqAnswer>
-                    Some solvers allow several fin cells as long as they all sit in the same box, which keeps the shared-visibility argument
-                    intact. A single fin, as in the worked example, is the simplest and most common case.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Why does the elimination only reach one cell here?</FaqQuestion>
-                <FaqAnswer>
-                    Because r7c7 was the only cell, outside the base rows, that both carried the digit and shared a box with the fin. A
-                    different board could have several such cells.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does a Finned X-Wing ever collapse back into a plain X-Wing?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. If the fin candidate is removed by some other deduction, the row goes back to exactly two candidate cells and the
-                    pattern becomes an ordinary X-Wing with the wider set of eliminations.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>How does a Finned X-Wing relate to a Sashimi X-Wing?</FaqQuestion>
-                <FaqAnswer>
-                    A Sashimi X-Wing is a special case where removing the fin cell’s own candidate would leave a smaller, still valid X-Wing
-                    behind. The Sashimi X-Wing page covers that variant directly.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Finned X-Wing FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.FinnedXWing} />
     </main>
 );

@@ -1,6 +1,5 @@
 import Link from 'next/link';
 
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { SITE_NAME, SITE_ORIGIN } from '../../../seo/constants/site.constant';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
@@ -17,12 +16,11 @@ const CONTACT_EMAIL = 'vitalyiegorov@gmail.com';
 const EFFECTIVE_DATE = '25 May 2023';
 const LAST_UPDATED_DATE = '2 December 2026';
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Privacy policy' }];
+
 const PrivacyPolicyPage = () => (
     <main>
-        <PageHeader metadata={privacyPolicyPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem>Privacy policy</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={privacyPolicyPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>Privacy Policy Effective Date: {EFFECTIVE_DATE}</p>
         <p>Thank you for choosing {SITE_NAME} (“App,” “we,” “us,” or “our”).</p>
         <p>

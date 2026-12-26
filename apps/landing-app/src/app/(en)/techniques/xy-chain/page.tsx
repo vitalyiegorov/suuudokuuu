@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(xyChainPageMetadata);
 
 const EXAMPLE_BOARD = '953168742862734951417..28367.6..3.2528164..973.527..68.38.2.674.7438.2.96294.7..3';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Map every bivalue cell',
+        text: 'List every cell with exactly two remaining candidates, along with what those two candidates are.'
+    },
+    {
+        name: 'Link cells that share a candidate',
+        text: 'Connect two bivalue cells if they see each other and share exactly one candidate. That shared candidate is the link between them.'
+    },
+    {
+        name: 'Follow the chain to a consistent endpoint value',
+        text: 'Trace a path where each cell’s incoming and outgoing links use its two different candidates, until the chain’s two endpoints share their remaining, unlinked candidate.'
+    },
+    {
+        name: 'Erase that candidate from shared peers',
+        text: 'Remove the endpoints’ shared candidate from any cell, outside the chain, that sees both endpoints.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Is an XY-Wing just a short XY-Chain?',
+        answer: 'Yes. An XY-Wing is the three-cell case: a pivot and two pincers. An XY-Chain is the general form, with as many intermediate cells as the board provides.'
+    },
+    {
+        question: 'Do the chain cells need to be connected in a straight line?',
+        answer: 'No. Each link just needs the two cells to see each other, through any row, column or box. The chain can zigzag across the grid in any direction.'
+    },
+    {
+        question: 'How is an XY-Chain different from an X-Chain?',
+        answer: 'An X-Chain follows one digit across many cells using strong and weak links on that single value. An XY-Chain follows bivalue cells instead, changing which digit is “active” at every step along the path.'
+    },
+    {
+        question: 'Can an XY-Chain eliminate more than one candidate at once?',
+        answer: 'Yes, as the worked example shows. Every cell that sees both endpoints loses the shared candidate, and a chain’s endpoints can often be seen by more than one other cell.'
+    }
+];
 
 const XYChainPage = () => (
     <main>
@@ -71,22 +104,7 @@ const XYChainPage = () => (
             past 7.0 — the point where the grid needs reasoning across a whole path of cells rather than a fixed small pattern.
         </p>
         <h2>How to spot an XY-Chain</h2>
-        <HowTo name="How to spot an XY-Chain in Sudoku">
-            <HowToStep name="Map every bivalue cell">
-                List every cell with exactly two remaining candidates, along with what those two candidates are.
-            </HowToStep>
-            <HowToStep name="Link cells that share a candidate">
-                Connect two bivalue cells if they see each other and share exactly one candidate. That shared candidate is the link between
-                them.
-            </HowToStep>
-            <HowToStep name="Follow the chain to a consistent endpoint value">
-                Trace a path where each cell’s incoming and outgoing links use its two different candidates, until the chain’s two endpoints
-                share their remaining, unlinked candidate.
-            </HowToStep>
-            <HowToStep name="Erase that candidate from shared peers">
-                Remove the endpoints’ shared candidate from any cell, outside the chain, that sees both endpoints.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot an XY-Chain in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -112,37 +130,7 @@ const XYChainPage = () => (
             <TechniqueLink technique={SolutionTechniqueEnum.XChain} /> stays on one digit this one hops between bivalue cells. Both are
             special cases of the <TechniqueLink technique={SolutionTechniqueEnum.AIC} />, which allows any mix of links.
         </p>
-        <FaqPage>
-            <FaqHeading>XY-Chain FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Is an XY-Wing just a short XY-Chain?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. An XY-Wing is the three-cell case: a pivot and two pincers. An XY-Chain is the general form, with as many
-                    intermediate cells as the board provides.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Do the chain cells need to be connected in a straight line?</FaqQuestion>
-                <FaqAnswer>
-                    No. Each link just needs the two cells to see each other, through any row, column or box. The chain can zigzag across
-                    the grid in any direction.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>How is an XY-Chain different from an X-Chain?</FaqQuestion>
-                <FaqAnswer>
-                    An X-Chain follows one digit across many cells using strong and weak links on that single value. An XY-Chain follows
-                    bivalue cells instead, changing which digit is “active” at every step along the path.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can an XY-Chain eliminate more than one candidate at once?</FaqQuestion>
-                <FaqAnswer>
-                    Yes, as the worked example shows. Every cell that sees both endpoints loses the shared candidate, and a chain’s
-                    endpoints can often be seen by more than one other cell.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="XY-Chain FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.XYChain} />
     </main>
 );

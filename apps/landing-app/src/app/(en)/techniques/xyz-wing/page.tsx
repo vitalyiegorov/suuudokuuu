@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(xyzWingPageMetadata);
 
 const EXAMPLE_BOARD = '953168742862734951417..28367.6..3.2528164..973.527..68.38.2.674.7438.2.96294.7..3';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Find a tri-value pivot',
+        text: 'Look for a cell with exactly three candidates, X, Y and Z, sitting inside a box with room for two pincers nearby.'
+    },
+    {
+        name: 'Find two pincers that each see the pivot',
+        text: 'Each pincer must share a unit with the pivot, hold exactly two candidates, include Z, and include one of X or Y.'
+    },
+    {
+        name: 'Confirm all three cells share a unit with the target',
+        text: 'The elimination only applies to cells that see the pivot and both pincers, which usually means all four cells share a box.'
+    },
+    {
+        name: 'Erase Z from that shared cell',
+        text: 'Remove Z from any cell, other than the wing’s own three cells, that sees the pivot and both pincers.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Why does the pivot need three candidates instead of two?',
+        answer: 'Because the pivot itself is one of the cells that might end up holding Z. Including that possibility is what lets the elimination reach cells that see all three wing cells, not just the two pincers.'
+    },
+    {
+        question: 'Can an XYZ-Wing’s pincers see each other directly?',
+        answer: 'They can, but they do not need to. What matters is that each pincer sees the pivot, and that the target cell sees the pivot and both pincers.'
+    },
+    {
+        question: 'Does an XYZ-Wing eliminate more than an XY-Wing?',
+        answer: 'Not necessarily more cells, but a different set. An XYZ-Wing’s stricter visibility requirement often narrows the elimination to fewer cells than an XY-Wing would, in exchange for working on boards where a plain XY-Wing does not fit.'
+    },
+    {
+        question: 'What comes after the wing patterns?',
+        answer: 'The W-Wing, which links two matching bivalue cells through a strong link instead of a shared pivot, followed by the chain techniques that generalise all of these patterns further.'
+    }
+];
 
 const XYZWingPage = () => (
     <main>
@@ -68,20 +101,7 @@ const XYZWingPage = () => (
             and the solver removes it, leaving 1 and 6 behind.
         </p>
         <h2>How to spot an XYZ-Wing</h2>
-        <HowTo name="How to spot an XYZ-Wing in Sudoku">
-            <HowToStep name="Find a tri-value pivot">
-                Look for a cell with exactly three candidates, X, Y and Z, sitting inside a box with room for two pincers nearby.
-            </HowToStep>
-            <HowToStep name="Find two pincers that each see the pivot">
-                Each pincer must share a unit with the pivot, hold exactly two candidates, include Z, and include one of X or Y.
-            </HowToStep>
-            <HowToStep name="Confirm all three cells share a unit with the target">
-                The elimination only applies to cells that see the pivot and both pincers, which usually means all four cells share a box.
-            </HowToStep>
-            <HowToStep name="Erase Z from that shared cell">
-                Remove Z from any cell, other than the wing’s own three cells, that sees the pivot and both pincers.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot an XYZ-Wing in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -106,37 +126,7 @@ const XYZWingPage = () => (
             why it has fewer eliminations. The related <TechniqueLink technique={SolutionTechniqueEnum.WWing} /> and the longer{' '}
             <TechniqueLink technique={SolutionTechniqueEnum.XYChain} /> cover similar ground with other shapes.
         </p>
-        <FaqPage>
-            <FaqHeading>XYZ-Wing FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Why does the pivot need three candidates instead of two?</FaqQuestion>
-                <FaqAnswer>
-                    Because the pivot itself is one of the cells that might end up holding Z. Including that possibility is what lets the
-                    elimination reach cells that see all three wing cells, not just the two pincers.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can an XYZ-Wing’s pincers see each other directly?</FaqQuestion>
-                <FaqAnswer>
-                    They can, but they do not need to. What matters is that each pincer sees the pivot, and that the target cell sees the
-                    pivot and both pincers.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does an XYZ-Wing eliminate more than an XY-Wing?</FaqQuestion>
-                <FaqAnswer>
-                    Not necessarily more cells, but a different set. An XYZ-Wing’s stricter visibility requirement often narrows the
-                    elimination to fewer cells than an XY-Wing would, in exchange for working on boards where a plain XY-Wing does not fit.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>What comes after the wing patterns?</FaqQuestion>
-                <FaqAnswer>
-                    The W-Wing, which links two matching bivalue cells through a strong link instead of a shared pivot, followed by the
-                    chain techniques that generalise all of these patterns further.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="XYZ-Wing FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.XYZWing} />
     </main>
 );

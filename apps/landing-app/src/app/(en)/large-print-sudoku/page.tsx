@@ -1,7 +1,6 @@
 import Link from 'next/link';
 
 import { PrintableDownloadCard } from '../../../printable/components/printable-download-card/printable-download-card';
-import { PrintableDownloadFact } from '../../../printable/components/printable-download-fact/printable-download-fact';
 import {
     PRINTABLE_BOOKLET_PUZZLES_PER_PAGE,
     PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE
@@ -9,12 +8,7 @@ import {
 import { PRINTABLE_LARGE_PRINT_PAGE_COUNT } from '../../../printable/constants/printable-page-count.constant';
 import { PRINTABLE_LARGE_PRINT_SIZE } from '../../../printable/constants/printable-sample.constant';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { SITE_NAME, SITE_PLAY_URL } from '../../../seo/constants/site.constant';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
@@ -33,13 +27,36 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(largePrintSudokuPageMetadata);
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Large print sudoku' }];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'How much bigger is the large-print booklet than the regular one?',
+        answer: (
+            <>
+                It prints {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} puzzles per US Letter page instead of{' '}
+                {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}, so each grid and its digits take up roughly twice the space on the page.
+            </>
+        )
+    },
+    {
+        question: 'Are the solutions included?',
+        answer: 'Yes. The large-print PDF carries full solved grids on its last pages, at the same larger layout as the puzzles.'
+    },
+    {
+        question: 'Is there a way to get bigger digits without printing anything?',
+        answer: 'Yes. This site’s header has an A / A+ / A++ text-size control that enlarges every page, boards included, and the app’s Number size setting can set the on-screen board to its Large digit size.'
+    },
+    {
+        question: 'Can I use these PDFs in a classroom or care home?',
+        answer: 'Yes. There is no restriction here on printing or handing out the PDFs to a group.'
+    }
+];
+
 const LargePrintSudokuPage = () => (
     <main>
         <ArticleSchema metadata={largePrintSudokuPageMetadata} />
-        <PageHeader metadata={largePrintSudokuPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem>Large print sudoku</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={largePrintSudokuPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>
             Large print sudoku, here, is a free PDF booklet that prints just {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} puzzles to a US Letter
             page instead of the usual {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}, so every grid line and every digit comes out noticeably bigger.
@@ -47,9 +64,9 @@ const LargePrintSudokuPage = () => (
             would rather read a bigger board than print one.
         </p>
         <PrintableDownloadCard fileName="large-print.pdf" title="Large Print Sudoku">
-            <PrintableDownloadFact>{PRINTABLE_LARGE_PRINT_SIZE} puzzles</PrintableDownloadFact>
-            <PrintableDownloadFact>{PRINTABLE_LARGE_PRINT_PAGE_COUNT} pages</PrintableDownloadFact>
-            <PrintableDownloadFact>Solutions included on the last pages</PrintableDownloadFact>
+            <li>{PRINTABLE_LARGE_PRINT_SIZE} puzzles</li>
+            <li>{PRINTABLE_LARGE_PRINT_PAGE_COUNT} pages</li>
+            <li>Solutions included on the last pages</li>
         </PrintableDownloadCard>
         <h2>Who reaches for large print</h2>
         <p>
@@ -99,33 +116,7 @@ const LargePrintSudokuPage = () => (
         <a className="hero__cta" href={SITE_PLAY_URL}>
             Prefer a screen? Play {SITE_NAME} now
         </a>
-        <FaqPage>
-            <FaqHeading>Large Print Sudoku FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>How much bigger is the large-print booklet than the regular one?</FaqQuestion>
-                <FaqAnswer>
-                    It prints {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} puzzles per US Letter page instead of{' '}
-                    {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}, so each grid and its digits take up roughly twice the space on the page.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Are the solutions included?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. The large-print PDF carries full solved grids on its last pages, at the same larger layout as the puzzles.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is there a way to get bigger digits without printing anything?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. This site’s header has an A / A+ / A++ text-size control that enlarges every page, boards included, and the app’s
-                    Number size setting can set the on-screen board to its Large digit size.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can I use these PDFs in a classroom or care home?</FaqQuestion>
-                <FaqAnswer>Yes. There is no restriction here on printing or handing out the PDFs to a group.</FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Large Print Sudoku FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(hiddenSinglePageMetadata);
 
 const EXAMPLE_BOARD = '.67..1.82.54..8.711827.3.4.491..685783657.12.27581..3.748192.6.629.8571.513..7298';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Pick a digit, not a cell',
+        text: 'Choose a digit that already appears several times on the board. The more copies exist, the more units it is blocked from.'
+    },
+    {
+        name: 'Sweep the box with rows and columns',
+        text: 'For a box that still needs your digit, trace the three rows and three columns crossing it. Every line that already contains the digit rules out three cells of the box.'
+    },
+    {
+        name: 'Count the surviving cells',
+        text: 'If exactly one cell in the unit can still hold the digit, you have a hidden single. Two or more survivors may still be useful later as a pointing pair or a hidden pair.'
+    },
+    {
+        name: 'Place it and repeat for the same digit',
+        text: 'A newly placed digit blocks a fresh row, column and box, so re-sweep the same digit across the rest of the grid before switching to another one.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'How is a hidden single different from a naked single?',
+        answer: 'A naked single is proved from inside the cell: one candidate remains. A hidden single is proved from inside the unit: one cell remains for a given digit. A cell can be a hidden single while still displaying three or four candidates.'
+    },
+    {
+        question: 'Which unit should I scan first for hidden singles?',
+        answer: 'Boxes are the fastest because six lines cross each one, but a full sweep must cover rows and columns too. Puzzles that feel stuck usually contain a hidden single in a row or column that was never checked.'
+    },
+    {
+        question: 'Do I need pencil marks to find hidden singles?',
+        answer: 'No. Cross-hatching, where you trace the rows and columns that already contain a digit, finds hidden singles without any notes at all, and it is the classic pencil-free scanning method.'
+    },
+    {
+        question: 'Can one cell be a hidden single for two different digits?',
+        answer: 'No. If two digits both had that cell as their only home in the same unit, the puzzle would have no solution. Seeing that situation means an earlier placement was wrong.'
+    }
+];
 
 const HiddenSinglePage = () => (
     <main>
@@ -64,23 +97,7 @@ const HiddenSinglePage = () => (
             Reading the cell alone would have told you nothing. Reading the digit across the unit solved it in one pass.
         </p>
         <h2>How to spot a hidden single</h2>
-        <HowTo name="How to spot a hidden single in Sudoku">
-            <HowToStep name="Pick a digit, not a cell">
-                Choose a digit that already appears several times on the board. The more copies exist, the more units it is blocked from.
-            </HowToStep>
-            <HowToStep name="Sweep the box with rows and columns">
-                For a box that still needs your digit, trace the three rows and three columns crossing it. Every line that already contains
-                the digit rules out three cells of the box.
-            </HowToStep>
-            <HowToStep name="Count the surviving cells">
-                If exactly one cell in the unit can still hold the digit, you have a hidden single. Two or more survivors may still be
-                useful later as a pointing pair or a hidden pair.
-            </HowToStep>
-            <HowToStep name="Place it and repeat for the same digit">
-                A newly placed digit blocks a fresh row, column and box, so re-sweep the same digit across the rest of the grid before
-                switching to another one.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a hidden single in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>Only scanning boxes. Hidden singles hide in rows and columns just as often, and those are the ones most solvers miss.</li>
@@ -101,37 +118,7 @@ const HiddenSinglePage = () => (
             unit. When no single is available, <TechniqueLink technique={SolutionTechniqueEnum.PointingPair} /> is usually the next
             elimination to look for.
         </p>
-        <FaqPage>
-            <FaqHeading>Hidden single FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>How is a hidden single different from a naked single?</FaqQuestion>
-                <FaqAnswer>
-                    A naked single is proved from inside the cell: one candidate remains. A hidden single is proved from inside the unit:
-                    one cell remains for a given digit. A cell can be a hidden single while still displaying three or four candidates.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Which unit should I scan first for hidden singles?</FaqQuestion>
-                <FaqAnswer>
-                    Boxes are the fastest because six lines cross each one, but a full sweep must cover rows and columns too. Puzzles that
-                    feel stuck usually contain a hidden single in a row or column that was never checked.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Do I need pencil marks to find hidden singles?</FaqQuestion>
-                <FaqAnswer>
-                    No. Cross-hatching, where you trace the rows and columns that already contain a digit, finds hidden singles without any
-                    notes at all, and it is the classic pencil-free scanning method.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can one cell be a hidden single for two different digits?</FaqQuestion>
-                <FaqAnswer>
-                    No. If two digits both had that cell as their only home in the same unit, the puzzle would have no solution. Seeing that
-                    situation means an earlier placement was wrong.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Hidden single FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.HiddenSingle} />
     </main>
 );

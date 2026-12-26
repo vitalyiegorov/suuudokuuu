@@ -1,12 +1,7 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -24,6 +19,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(regionForcingChainPageMetadata);
 
 const EXAMPLE_BOARD = '375.9.21.2....13..1........419..572.582..7..1763......8.7..2...9.4....5.6.18...7.';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Find a digit with two or three places in a unit',
+        text: 'Scan rows, columns and boxes for a digit that is one step away from a hidden single.'
+    },
+    {
+        name: 'Follow each placement separately',
+        text: 'For each possible cell, assume the digit there on a clean board and record every naked and hidden single it forces.'
+    },
+    {
+        name: 'Compare the branches',
+        text: 'Look for a placement or a removed candidate that appears in every branch, including combined outcomes like a pair of cells that always ends up holding the same two digits.'
+    },
+    {
+        name: 'Apply only the shared result',
+        text: 'Place the common digit or erase the common candidates, and discard everything else the branches produced.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Is a region forcing chain the same as a unit forcing chain?',
+        answer: 'Yes. Both names describe a case split on the possible cells of one digit inside a row, column or box.'
+    },
+    {
+        question: 'Can a region forcing chain place a digit?',
+        answer: 'Yes. If every branch fills the same cell with the same digit, that digit is placed. The worked example shows an elimination instead.'
+    },
+    {
+        question: 'Should I try a cell forcing chain or a region forcing chain first?',
+        answer: 'Whichever split has fewer branches. Suuudokuuu’s solver tries cell forcing chains first and region forcing chains last, which is why this page closes the technique list.'
+    },
+    {
+        question: 'Is this the hardest technique Suuudokuuu uses?',
+        answer: 'It is the last one the solver tries. Some record puzzles need longer forcing nets than any of these chains can reach, and on those boards the solver stops and says so instead of guessing.'
+    }
+];
 
 const RegionForcingChainPage = () => (
     <main>
@@ -72,21 +105,7 @@ const RegionForcingChainPage = () => (
             branches filled.
         </p>
         <h2>How to use a region forcing chain</h2>
-        <HowTo name="How to use a region forcing chain in Sudoku">
-            <HowToStep name="Find a digit with two or three places in a unit">
-                Scan rows, columns and boxes for a digit that is one step away from a hidden single.
-            </HowToStep>
-            <HowToStep name="Follow each placement separately">
-                For each possible cell, assume the digit there on a clean board and record every naked and hidden single it forces.
-            </HowToStep>
-            <HowToStep name="Compare the branches">
-                Look for a placement or a removed candidate that appears in every branch, including combined outcomes like a pair of cells
-                that always ends up holding the same two digits.
-            </HowToStep>
-            <HowToStep name="Apply only the shared result">
-                Place the common digit or erase the common candidates, and discard everything else the branches produced.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to use a region forcing chain in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -109,34 +128,7 @@ const RegionForcingChainPage = () => (
             <TechniqueLink technique={SolutionTechniqueEnum.NishioForcingChain} />. If one branch ends in a plain{' '}
             <TechniqueLink technique={SolutionTechniqueEnum.HiddenSingle} />, you have probably found the cheapest branch to follow.
         </p>
-        <FaqPage>
-            <FaqHeading>Region forcing chain FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Is a region forcing chain the same as a unit forcing chain?</FaqQuestion>
-                <FaqAnswer>Yes. Both names describe a case split on the possible cells of one digit inside a row, column or box.</FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can a region forcing chain place a digit?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. If every branch fills the same cell with the same digit, that digit is placed. The worked example shows an
-                    elimination instead.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Should I try a cell forcing chain or a region forcing chain first?</FaqQuestion>
-                <FaqAnswer>
-                    Whichever split has fewer branches. Suuudokuuu’s solver tries cell forcing chains first and region forcing chains last,
-                    which is why this page closes the technique list.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is this the hardest technique Suuudokuuu uses?</FaqQuestion>
-                <FaqAnswer>
-                    It is the last one the solver tries. Some record puzzles need longer forcing nets than any of these chains can reach,
-                    and on those boards the solver stops and says so instead of guessing.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Region forcing chain FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.RegionForcingChain} />
     </main>
 );

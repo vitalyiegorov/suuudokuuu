@@ -2,9 +2,7 @@ import { ORGANIZATION_SCHEMA, SCHEMA_CONTEXT } from '../../constants/schema.cons
 import { SITE_APP_STORE_URL, SITE_GITHUB_URL, SITE_GOOGLE_PLAY_URL, SITE_LICENSE_URL, SITE_ORIGIN } from '../../constants/site.constant';
 import { buildLocaleUrl } from '../../utils/build-locale-url.util';
 import { extractNodeText } from '../../utils/extract-node-text.util';
-import { findSlots } from '../../utils/find-slots.util';
 import { JsonLd } from '../json-ld/json-ld';
-import { SoftwareApplicationFeature } from '../software-application-feature/software-application-feature';
 
 import type { LocaleType } from '../../types/locale.type';
 import type { ReactNode } from 'react';
@@ -20,13 +18,10 @@ interface Props {
     path: string;
     name: string;
     description: string;
-    children: ReactNode;
+    features: readonly ReactNode[];
 }
 
-export const SoftwareApplicationSchema = ({ children, description, locale, name, path }: Props) => {
-    const featureElements = findSlots(children, SoftwareApplicationFeature);
-    const featureList = featureElements.map(featureElement => extractNodeText(featureElement.props.children));
-
+export const SoftwareApplicationSchema = ({ description, features, locale, name, path }: Props) => {
     const schema = {
         '@context': SCHEMA_CONTEXT,
         '@type': 'SoftwareApplication',
@@ -46,15 +41,15 @@ export const SoftwareApplicationSchema = ({ children, description, locale, name,
         sameAs: [SITE_GITHUB_URL, ...STORE_URLS],
         author: ORGANIZATION_SCHEMA,
         publisher: ORGANIZATION_SCHEMA,
-        featureList
+        featureList: features.map(extractNodeText)
     };
 
     return (
         <>
             <JsonLd data={schema} />
             <ul className="software-feature-list">
-                {featureElements.map(featureElement => (
-                    <li key={extractNodeText(featureElement.props.children)}>{featureElement.props.children}</li>
+                {features.map(feature => (
+                    <li key={extractNodeText(feature)}>{feature}</li>
                 ))}
             </ul>
         </>

@@ -9,12 +9,7 @@ import { RATING_SAMPLE_SIZE, RATING_SAMPLE_TOTAL } from '../../../../rating/cons
 import { formatSeRatingRange } from '../../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
 import { PageHeader } from '../../../../seo/components/page-header/page-header';
 import { AUTHOR_PERSON_SCHEMA } from '../../../../seo/constants/schema.constant';
 import { SITE_PLAY_URL } from '../../../../seo/constants/site.constant';
@@ -44,6 +39,8 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(sudokuDifficultyRatingPageMetadata);
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Sudoku difficulty rating' }];
+
 const SudokuDifficultyRatingPage = () => {
     const newbieReport = getTierTechniqueReport(DifficultyEnum.Newbie);
     const mediumReport = getTierTechniqueReport(DifficultyEnum.Medium);
@@ -52,13 +49,43 @@ const SudokuDifficultyRatingPage = () => {
     const hellReport = getTierTechniqueReport(DifficultyEnum.Hell);
     const newbieToNightmareClueDrop = newbieReport.clueCount - nightmareReport.clueCount;
 
+    const faqEntries = [
+        {
+            question: 'What is an SE rating in sudoku?',
+            answer: 'A difficulty score on the Sudoku Explainer scale, roughly 1.0 to 12.0, that rates a puzzle by the hardest named technique its cheapest logical solve path requires. Hidden singles sit at 1.5, an X-Wing at 3.2, a swordfish at 3.8, and forcing chains from 7.0 upward.'
+        },
+        {
+            question: 'Does Suuudokuuu give every puzzle an SE rating?',
+            answer: (
+                <>
+                    Yes. Every board is rated by our source-available rating package as it is created. The package prices the published SE
+                    technique table and caps out at {SE_RATING_CEILING}: anything harder is reported as {SE_RATING_CEILING} with a ceiling
+                    flag rather than an invented figure.
+                </>
+            )
+        },
+        {
+            question: 'Is a sudoku with fewer clues always harder?',
+            answer: (
+                <>
+                    No. In our sample, {mediumReport.clueCount}-clue Medium boards measure SE {formatSeRatingRange(mediumReport)} and{' '}
+                    {hardReport.clueCount}-clue Hard boards measure SE {formatSeRatingRange(hardReport)} — one clue apart, a whole technique
+                    band apart. Our Hell boards carry anywhere from {HELL_CORPUS_MINIMUM_GIVEN_COUNT} to {HELL_CORPUS_MAXIMUM_GIVEN_COUNT}{' '}
+                    clues, some of them more than {nightmareReport.clueCount}-clue Nightmare, yet every one needs a forcing chain that
+                    Nightmare never asks for.
+                </>
+            )
+        },
+        {
+            question: 'How hard is an expert sudoku on the SE scale?',
+            answer: 'Most puzzles sold as expert need fish and wing patterns, which sit in the 3 to 4 range, well below the forcing-chain territory above 7.0 where record puzzles like AI Escargot and Everest live. Expert is a marketing label, not a rating band.'
+        }
+    ];
+
     return (
         <main>
             <ArticleSchema author={AUTHOR_PERSON_SCHEMA} metadata={sudokuDifficultyRatingPageMetadata} />
-            <PageHeader metadata={sudokuDifficultyRatingPageMetadata}>
-                <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-                <BreadcrumbListItem>Sudoku difficulty rating</BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={sudokuDifficultyRatingPageMetadata} breadcrumbs={BREADCRUMBS} />
             <p>
                 An SE rating is a sudoku difficulty score on the Sudoku Explainer scale — roughly 1.0 to 12.0 — that grades a puzzle by the
                 hardest human solving technique its cheapest logical solve path requires. It is a claim about reasoning depth, not about how
@@ -179,43 +206,7 @@ const SudokuDifficultyRatingPage = () => {
                 {hellReport.sampleSize} in every tier, so nothing on this page rests on a puzzle the registry could not finish. You can
                 watch the same registry work step by step in the <Link href={solverPageMetadata.path}>sudoku solver</Link>.
             </p>
-            <FaqPage>
-                <FaqHeading>Sudoku difficulty rating FAQ</FaqHeading>
-                <Faq>
-                    <FaqQuestion>What is an SE rating in sudoku?</FaqQuestion>
-                    <FaqAnswer>
-                        A difficulty score on the Sudoku Explainer scale, roughly 1.0 to 12.0, that rates a puzzle by the hardest named
-                        technique its cheapest logical solve path requires. Hidden singles sit at 1.5, an X-Wing at 3.2, a swordfish at 3.8,
-                        and forcing chains from 7.0 upward.
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>Does Suuudokuuu give every puzzle an SE rating?</FaqQuestion>
-                    <FaqAnswer>
-                        Yes. Every board is rated by our source-available rating package as it is created. The package prices the published
-                        SE technique table and caps out at {SE_RATING_CEILING}: anything harder is reported as {SE_RATING_CEILING} with a
-                        ceiling flag rather than an invented figure.
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>Is a sudoku with fewer clues always harder?</FaqQuestion>
-                    <FaqAnswer>
-                        No. In our sample, {mediumReport.clueCount}-clue Medium boards measure SE {formatSeRatingRange(mediumReport)} and{' '}
-                        {hardReport.clueCount}-clue Hard boards measure SE {formatSeRatingRange(hardReport)} — one clue apart, a whole
-                        technique band apart. Our Hell boards carry anywhere from {HELL_CORPUS_MINIMUM_GIVEN_COUNT} to{' '}
-                        {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} clues, some of them more than {nightmareReport.clueCount}-clue Nightmare, yet
-                        every one needs a forcing chain that Nightmare never asks for.
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>How hard is an expert sudoku on the SE scale?</FaqQuestion>
-                    <FaqAnswer>
-                        Most puzzles sold as expert need fish and wing patterns, which sit in the 3 to 4 range, well below the forcing-chain
-                        territory above 7.0 where record puzzles like AI Escargot and Everest live. Expert is a marketing label, not a
-                        rating band.
-                    </FaqAnswer>
-                </Faq>
-            </FaqPage>
+            <FaqPage heading="Sudoku difficulty rating FAQ" entries={faqEntries} />
         </main>
     );
 };

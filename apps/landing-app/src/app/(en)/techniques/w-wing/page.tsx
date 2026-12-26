@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(wWingPageMetadata);
 
 const EXAMPLE_BOARD = '953168742862734951417..28367.6..3.252816453973.527..68.38.2.674.7438.2.96294.7..3';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Find two matching bivalue cells',
+        text: 'Look for two cells, anywhere on the board, that carry exactly the same two candidates and do not already see each other.'
+    },
+    {
+        name: 'Find a strong link on one of the two digits',
+        text: 'Check whether a row, column or box confines one of the two candidates to exactly two cells, with one end reaching each of the two starting cells.'
+    },
+    {
+        name: 'Confirm the link ties the two cells together',
+        text: 'The strong link must connect a peer of the first bivalue cell to a peer of the second, so that the two cells are always forced apart between the two digits.'
+    },
+    {
+        name: 'Erase the other digit from shared peers',
+        text: 'Remove the non-linked digit from any cell that sees both of the original bivalue cells.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'What is a strong link?',
+        answer: 'A strong link on a digit is a unit — a row, column or box — where that digit has exactly two remaining candidate cells. If one of the two cells is not the digit, the other one must be.'
+    },
+    {
+        question: 'Do the two W-Wing cells need to be in the same row, column or box?',
+        answer: 'No. They can be anywhere on the board. What ties them together is the strong link elsewhere, not any direct relationship between the two cells themselves.'
+    },
+    {
+        question: 'How is a W-Wing different from an XY-Wing?',
+        answer: 'An XY-Wing uses a shared pivot cell with two of the three values in play. A W-Wing has no pivot at all; instead, two identical bivalue cells are tied together by a strong link somewhere else on the board.'
+    },
+    {
+        question: 'Is a W-Wing a kind of chain?',
+        answer: 'It is a short, two-step version of the same alternating strong-and-weak-link reasoning that the chain techniques later in this list use on a larger scale.'
+    }
+];
 
 const WWingPage = () => (
     <main>
@@ -67,22 +100,7 @@ const WWingPage = () => (
             a naked single.
         </p>
         <h2>How to spot a W-Wing</h2>
-        <HowTo name="How to spot a W-Wing in Sudoku">
-            <HowToStep name="Find two matching bivalue cells">
-                Look for two cells, anywhere on the board, that carry exactly the same two candidates and do not already see each other.
-            </HowToStep>
-            <HowToStep name="Find a strong link on one of the two digits">
-                Check whether a row, column or box confines one of the two candidates to exactly two cells, with one end reaching each of
-                the two starting cells.
-            </HowToStep>
-            <HowToStep name="Confirm the link ties the two cells together">
-                The strong link must connect a peer of the first bivalue cell to a peer of the second, so that the two cells are always
-                forced apart between the two digits.
-            </HowToStep>
-            <HowToStep name="Erase the other digit from shared peers">
-                Remove the non-linked digit from any cell that sees both of the original bivalue cells.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a W-Wing in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -108,37 +126,7 @@ const WWingPage = () => (
             <TechniqueLink technique={SolutionTechniqueEnum.XYWing} /> and the <TechniqueLink technique={SolutionTechniqueEnum.XYChain} />.
             The strong link is the same kind of link a <TechniqueLink technique={SolutionTechniqueEnum.SimpleColoring} /> chain is built on.
         </p>
-        <FaqPage>
-            <FaqHeading>W-Wing FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>What is a strong link?</FaqQuestion>
-                <FaqAnswer>
-                    A strong link on a digit is a unit — a row, column or box — where that digit has exactly two remaining candidate cells.
-                    If one of the two cells is not the digit, the other one must be.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Do the two W-Wing cells need to be in the same row, column or box?</FaqQuestion>
-                <FaqAnswer>
-                    No. They can be anywhere on the board. What ties them together is the strong link elsewhere, not any direct relationship
-                    between the two cells themselves.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>How is a W-Wing different from an XY-Wing?</FaqQuestion>
-                <FaqAnswer>
-                    An XY-Wing uses a shared pivot cell with two of the three values in play. A W-Wing has no pivot at all; instead, two
-                    identical bivalue cells are tied together by a strong link somewhere else on the board.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is a W-Wing a kind of chain?</FaqQuestion>
-                <FaqAnswer>
-                    It is a short, two-step version of the same alternating strong-and-weak-link reasoning that the chain techniques later
-                    in this list use on a larger scale.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="W-Wing FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.WWing} />
     </main>
 );

@@ -1058,6 +1058,7 @@
                 "react/jsx-curly-brace-presence": "error",
                 "react/jsx-pascal-case": "error",
                 "react/no-clone-element": "error",
+                "react/no-react-children": "error",
                 "react/prefer-function-component": "error",
                 "react/only-export-components": [
                     "error",
@@ -1129,6 +1130,13 @@
             "files": ["apps/landing-app/**/*.{ts,tsx}"],
             "plugins": ["nextjs", "unicorn"],
             "rules": {
+                "no-restricted-syntax": [
+                    "error",
+                    {
+                        "selector": "CallExpression[callee.name=/^(buildLocalizedPagePath|getActiveLocale)$/]:not(:function *)",
+                        "message": "Runs before a locale is active. Call it inside the component."
+                    }
+                ],
                 "nextjs/no-img-element": "off",
                 "unicorn/prefer-response-static-json": "error"
             }

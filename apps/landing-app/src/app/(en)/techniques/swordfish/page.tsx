@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(swordfishPageMetadata);
 
 const EXAMPLE_BOARD = '953168742862734..1417..28367.6..3.2.2.164...73.527..6..38.2.674.7438.2.96294.7...';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Pick a digit and list its candidate cells per row',
+        text: 'For one digit, write down which columns still hold it in each row. Rows where the digit has four or more candidate cells are not useful.'
+    },
+    {
+        name: 'Look for three rows spanning three columns',
+        text: 'Find three rows whose candidate columns for the digit, combined, total exactly three distinct columns. Each row can use two or three of them.'
+    },
+    {
+        name: 'Reject a fourth column',
+        text: 'If any of the three rows has a candidate in a column outside the shared set of three, the pattern does not hold. Every candidate cell in the three rows must sit in one of the three columns.'
+    },
+    {
+        name: 'Erase the digit from the rest of the three columns',
+        text: 'Remove the digit from every other cell in the three columns, outside the three base rows, then repeat the search on the column axis.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Do all three rows need candidates in all three columns?',
+        answer: 'No. Each row needs candidates in at least two of the three columns, and the union across all three rows must be exactly those three columns. Mixed coverage like two-three-two is the normal shape.'
+    },
+    {
+        question: 'How is a Swordfish different from an X-Wing?',
+        answer: 'They are the same fish pattern at different sizes. An X-Wing uses two lines by two lines; a Swordfish uses three by three. The elimination logic — a digit trapped in a fixed set of cover lines — is identical.'
+    },
+    {
+        question: 'Does a Swordfish always place a digit?',
+        answer: 'No, it is purely an elimination technique. It can, as in the worked example, strip a cell down to a single remaining candidate, which then becomes a naked single on the next pass.'
+    },
+    {
+        question: 'What comes after a Swordfish in difficulty?',
+        answer: 'The Jellyfish, which is the same pattern stretched to four lines by four lines. Beyond four lines the pattern still exists in theory but becomes impractical to spot by hand.'
+    }
+];
 
 const SwordfishPage = () => (
     <main>
@@ -69,24 +102,7 @@ const SwordfishPage = () => (
             candidate on this board, so those are the pattern’s only two eliminations.
         </p>
         <h2>How to spot a Swordfish</h2>
-        <HowTo name="How to spot a Swordfish in Sudoku">
-            <HowToStep name="Pick a digit and list its candidate cells per row">
-                For one digit, write down which columns still hold it in each row. Rows where the digit has four or more candidate cells are
-                not useful.
-            </HowToStep>
-            <HowToStep name="Look for three rows spanning three columns">
-                Find three rows whose candidate columns for the digit, combined, total exactly three distinct columns. Each row can use two
-                or three of them.
-            </HowToStep>
-            <HowToStep name="Reject a fourth column">
-                If any of the three rows has a candidate in a column outside the shared set of three, the pattern does not hold. Every
-                candidate cell in the three rows must sit in one of the three columns.
-            </HowToStep>
-            <HowToStep name="Erase the digit from the rest of the three columns">
-                Remove the digit from every other cell in the three columns, outside the three base rows, then repeat the search on the
-                column axis.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a Swordfish in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -112,37 +128,7 @@ const SwordfishPage = () => (
             <TechniqueLink technique={SolutionTechniqueEnum.Jellyfish} /> stretches it to four. When the pattern is almost complete but has
             an extra candidate, see <TechniqueLink technique={SolutionTechniqueEnum.FinnedSwordfish} />.
         </p>
-        <FaqPage>
-            <FaqHeading>Swordfish FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Do all three rows need candidates in all three columns?</FaqQuestion>
-                <FaqAnswer>
-                    No. Each row needs candidates in at least two of the three columns, and the union across all three rows must be exactly
-                    those three columns. Mixed coverage like two-three-two is the normal shape.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>How is a Swordfish different from an X-Wing?</FaqQuestion>
-                <FaqAnswer>
-                    They are the same fish pattern at different sizes. An X-Wing uses two lines by two lines; a Swordfish uses three by
-                    three. The elimination logic — a digit trapped in a fixed set of cover lines — is identical.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does a Swordfish always place a digit?</FaqQuestion>
-                <FaqAnswer>
-                    No, it is purely an elimination technique. It can, as in the worked example, strip a cell down to a single remaining
-                    candidate, which then becomes a naked single on the next pass.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>What comes after a Swordfish in difficulty?</FaqQuestion>
-                <FaqAnswer>
-                    The Jellyfish, which is the same pattern stretched to four lines by four lines. Beyond four lines the pattern still
-                    exists in theory but becomes impractical to spot by hand.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Swordfish FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.Swordfish} />
     </main>
 );

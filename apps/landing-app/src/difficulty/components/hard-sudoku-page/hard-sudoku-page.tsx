@@ -28,12 +28,7 @@ import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
 import { TechniqueLink } from '../../../techniques/components/technique-link/technique-link';
@@ -57,20 +52,57 @@ export const HardSudokuPage = ({ locale }: Props) => {
     const { sampleSize } = hardReport;
     const seRatingRange = formatSeRatingRange(hardReport);
 
+    const breadcrumbs = [
+        { label: <Trans>Home</Trans>, path: buildLocalizedPagePath(homePageMetadata) },
+        { label: <Trans>Sudoku difficulties</Trans>, path: buildLocalizedPagePath(sudokuDifficultiesPageMetadata) },
+        { label: <Trans>Hard</Trans> }
+    ];
+
+    const faqEntries = [
+        {
+            question: <Trans>What techniques do I need for Hard sudoku?</Trans>,
+            answer: (
+                <Trans>
+                    Everything Medium needs, plus at least one fish or wing pattern: X-Wing, swordfish, jellyfish, their finned and sashimi
+                    variants, XY-Wing, XYZ-Wing or W-Wing. One of those is always required, because a board that does not need one is graded
+                    Medium instead.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>How many clues does a Hard sudoku have?</Trans>,
+            answer: (
+                <Trans>
+                    {clueCount} clues out of 81 cells — only one fewer than Medium, which is exactly why the tier is defined by the
+                    techniques it requires rather than by its clue count.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>What is a finned fish in sudoku?</Trans>,
+            answer: (
+                <Trans>
+                    An almost-fish: the rows or columns line up as an X-Wing or{' '}
+                    <Link href={buildLocalizedPagePath(finnedSwordfishPageMetadata)}>swordfish</Link> except for one or two extra
+                    candidates, the fin. The elimination still holds, but only in the cells that both the fish and the fin can see.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Is Hard sudoku harder than Nightmare?</Trans>,
+            answer: (
+                <Trans>
+                    No. Hard tops out at the W-Wing; Nightmare starts where Hard stops and runs up to alternating inference chains. The two
+                    tiers are separated by a technique boundary, not by a clue count.
+                </Trans>
+            )
+        }
+    ];
+
     return (
         <main>
             <ArticleSchema metadata={hardSudokuPageMetadata} />
-            <PageHeader metadata={hardSudokuPageMetadata}>
-                <BreadcrumbListItem path={buildLocalizedPagePath(homePageMetadata)}>
-                    <Trans>Home</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem path={buildLocalizedPagePath(sudokuDifficultiesPageMetadata)}>
-                    <Trans>Sudoku difficulties</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem>
-                    <Trans>Hard</Trans>
-                </BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={hardSudokuPageMetadata} breadcrumbs={breadcrumbs} />
             <DifficultyBoard chatPlayLabels={buildChatPlayLabels(i18n)} difficulty={DifficultyEnum.Hard}>
                 <Trans>A Hard board from the same generator the app uses. Play it right here.</Trans>
             </DifficultyBoard>
@@ -165,57 +197,7 @@ export const HardSudokuPage = ({ locale }: Props) => {
                 </Trans>
             </p>
             <StoreBadges campaign={StoreBadgeCampaignEnum.DIFFICULTY} />
-            <FaqPage>
-                <FaqHeading>
-                    <Trans>Hard Sudoku FAQ</Trans>
-                </FaqHeading>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>What techniques do I need for Hard sudoku?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Everything Medium needs, plus at least one fish or wing pattern: X-Wing, swordfish, jellyfish, their finned and
-                            sashimi variants, XY-Wing, XYZ-Wing or W-Wing. One of those is always required, because a board that does not
-                            need one is graded Medium instead.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>How many clues does a Hard sudoku have?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            {clueCount} clues out of 81 cells — only one fewer than Medium, which is exactly why the tier is defined by the
-                            techniques it requires rather than by its clue count.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>What is a finned fish in sudoku?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            An almost-fish: the rows or columns line up as an X-Wing or{' '}
-                            <Link href={buildLocalizedPagePath(finnedSwordfishPageMetadata)}>swordfish</Link> except for one or two extra
-                            candidates, the fin. The elimination still holds, but only in the cells that both the fish and the fin can see.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Is Hard sudoku harder than Nightmare?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            No. Hard tops out at the W-Wing; Nightmare starts where Hard stops and runs up to alternating inference chains.
-                            The two tiers are separated by a technique boundary, not by a clue count.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-            </FaqPage>
+            <FaqPage heading={<Trans>Hard Sudoku FAQ</Trans>} entries={faqEntries} />
             <DifficultyNavigation next={nightmareSudokuPageMetadata} previous={mediumSudokuPageMetadata} />
         </main>
     );

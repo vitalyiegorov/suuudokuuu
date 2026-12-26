@@ -1,7 +1,6 @@
 import { MaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { Text, View } from 'react-native';
 
-import { interleaveChildren } from '../../@generic/util/interleave-children.util';
 import { AppSettingsSectionStyles as styles } from '../style/app-settings-section.style';
 
 import type { ReactNode } from 'react';
@@ -17,6 +16,6 @@ export const AppSettingsSection = ({ children, title }: Props) => (
             {title}
         </Text>
 
-        <View style={styles.group}>{interleaveChildren(children, <View style={styles.divider} />)}</View>
+        <View style={styles.group}>{children}</View>
     </View>
 );

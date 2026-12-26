@@ -23,12 +23,7 @@ import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
 import { TechniqueLink } from '../../../techniques/components/technique-link/technique-link';
@@ -52,20 +47,50 @@ export const NightmareSudokuPage = ({ locale }: Props) => {
     const { sampleSize } = nightmareReport;
     const seRatingRange = formatSeRatingRange(nightmareReport);
 
+    const breadcrumbs = [
+        { label: <Trans>Home</Trans>, path: buildLocalizedPagePath(homePageMetadata) },
+        { label: <Trans>Sudoku difficulties</Trans>, path: buildLocalizedPagePath(sudokuDifficultiesPageMetadata) },
+        { label: <Trans>Nightmare</Trans> }
+    ];
+
+    const faqEntries = [
+        {
+            question: <Trans>How hard is Nightmare sudoku?</Trans>,
+            answer: (
+                <Trans>
+                    It is Suuudokuuu’s hardest generated tier, measured at SE {seRatingRange} across a sample of {sampleSize} boards. Every
+                    one of them needs chain or coloring logic on top of the fish and wing patterns Hard already requires.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>How many clues does a Nightmare sudoku have?</Trans>,
+            answer: <Trans>{clueCount} clues out of 81 cells, well under a third of the grid.</Trans>
+        },
+        {
+            question: <Trans>What is the difference between a wing and a chain?</Trans>,
+            answer: (
+                <Trans>
+                    Size and shape. A wing is a fixed pattern of three or four cells you learn to recognise at a glance; a chain is built
+                    link by link and can run to any length, which is why chains sit a full band above wings on the SE scale.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Do Nightmare puzzles ever need guessing?</Trans>,
+            answer: (
+                <Trans>
+                    No. Every board in the tier is verified solvable by the technique ladder up to AIC before it ships, so a completed chain
+                    always exists — finding it is the work.
+                </Trans>
+            )
+        }
+    ];
+
     return (
         <main>
             <ArticleSchema metadata={nightmareSudokuPageMetadata} />
-            <PageHeader metadata={nightmareSudokuPageMetadata}>
-                <BreadcrumbListItem path={buildLocalizedPagePath(homePageMetadata)}>
-                    <Trans>Home</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem path={buildLocalizedPagePath(sudokuDifficultiesPageMetadata)}>
-                    <Trans>Sudoku difficulties</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem>
-                    <Trans>Nightmare</Trans>
-                </BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={nightmareSudokuPageMetadata} breadcrumbs={breadcrumbs} />
             <DifficultyBoard chatPlayLabels={buildChatPlayLabels(i18n)} difficulty={DifficultyEnum.Nightmare}>
                 <Trans>A Nightmare board from the same generator the app uses. Play it right here.</Trans>
             </DifficultyBoard>
@@ -154,53 +179,7 @@ export const NightmareSudokuPage = ({ locale }: Props) => {
                 </Trans>
             </p>
             <StoreBadges campaign={StoreBadgeCampaignEnum.DIFFICULTY} />
-            <FaqPage>
-                <FaqHeading>
-                    <Trans>Nightmare Sudoku FAQ</Trans>
-                </FaqHeading>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>How hard is Nightmare sudoku?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            It is Suuudokuuu’s hardest generated tier, measured at SE {seRatingRange} across a sample of {sampleSize}{' '}
-                            boards. Every one of them needs chain or coloring logic on top of the fish and wing patterns Hard already
-                            requires.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>How many clues does a Nightmare sudoku have?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>{clueCount} clues out of 81 cells, well under a third of the grid.</Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>What is the difference between a wing and a chain?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Size and shape. A wing is a fixed pattern of three or four cells you learn to recognise at a glance; a chain is
-                            built link by link and can run to any length, which is why chains sit a full band above wings on the SE scale.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Do Nightmare puzzles ever need guessing?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            No. Every board in the tier is verified solvable by the technique ladder up to AIC before it ships, so a
-                            completed chain always exists — finding it is the work.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-            </FaqPage>
+            <FaqPage heading={<Trans>Nightmare Sudoku FAQ</Trans>} entries={faqEntries} />
             <DifficultyNavigation next={hellSudokuPageMetadata} previous={hardSudokuPageMetadata} />
         </main>
     );

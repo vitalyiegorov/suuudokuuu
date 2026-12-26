@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(finnedSwordfishPageMetadata);
 
 const EXAMPLE_BOARD = '953168742862734951417..28367.6..3.252816453973.527..68.38.2.674.7438.2.96294.7..3';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Look for an almost-Swordfish',
+        text: 'Find three rows where a digit’s candidates mostly line up in the same three columns, but the combined span reaches a fourth column through exactly one extra cell.'
+    },
+    {
+        name: 'Identify the fin',
+        text: 'The extra candidate cell is the fin. If more than one cell sits outside the three shared columns, the pattern does not qualify as a Finned Swordfish.'
+    },
+    {
+        name: 'Find cells that see both a cover column and the fin',
+        text: 'Look at the cells the ordinary Swordfish would have cleared, and keep only the ones that also share a row, column or box with the fin.'
+    },
+    {
+        name: 'Eliminate the digit from those cells only',
+        text: 'Remove the digit from that narrower set of cells. Cells that see a cover column but not the fin are not provably clear.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'How is a Finned Swordfish different from a Finned X-Wing?',
+        answer: 'Only in size. A Finned X-Wing starts from a two-by-two fish with one stray cell; a Finned Swordfish starts from a three-by-three fish with one stray cell. The two-branch reasoning is identical.'
+    },
+    {
+        question: 'Why does the worked example only eliminate one candidate?',
+        answer: 'Because r9c7 was the only cell, outside the three base rows and inside the cover columns, that also shared a box with the fin at r8c8. A clean Swordfish without the fin would have cleared more cells across all three columns.'
+    },
+    {
+        question: 'Can the fin sit in any of the three base rows?',
+        answer: 'Yes, any one of them. What matters is that only one row carries the extra candidate, and that the fin’s own unit overlaps with the cells being eliminated.'
+    },
+    {
+        question: 'What happens if the fin cell is later ruled out?',
+        answer: 'The three rows collapse back into a plain Swordfish, and the wider set of eliminations across all three cover columns becomes valid.'
+    }
+];
 
 const FinnedSwordfishPage = () => (
     <main>
@@ -72,23 +105,7 @@ const FinnedSwordfishPage = () => (
             impossible at r9c7, so the solver removes it and leaves 5 behind — a naked single for the next pass.
         </p>
         <h2>How to spot a Finned Swordfish</h2>
-        <HowTo name="How to spot a Finned Swordfish in Sudoku">
-            <HowToStep name="Look for an almost-Swordfish">
-                Find three rows where a digit’s candidates mostly line up in the same three columns, but the combined span reaches a fourth
-                column through exactly one extra cell.
-            </HowToStep>
-            <HowToStep name="Identify the fin">
-                The extra candidate cell is the fin. If more than one cell sits outside the three shared columns, the pattern does not
-                qualify as a Finned Swordfish.
-            </HowToStep>
-            <HowToStep name="Find cells that see both a cover column and the fin">
-                Look at the cells the ordinary Swordfish would have cleared, and keep only the ones that also share a row, column or box
-                with the fin.
-            </HowToStep>
-            <HowToStep name="Eliminate the digit from those cells only">
-                Remove the digit from that narrower set of cells. Cells that see a cover column but not the fin are not provably clear.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a Finned Swordfish in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -112,37 +129,7 @@ const FinnedSwordfishPage = () => (
             with one. The variant where a corner of the fish is missing and the fin takes its place is the{' '}
             <TechniqueLink technique={SolutionTechniqueEnum.SashimiSwordfish} />.
         </p>
-        <FaqPage>
-            <FaqHeading>Finned Swordfish FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>How is a Finned Swordfish different from a Finned X-Wing?</FaqQuestion>
-                <FaqAnswer>
-                    Only in size. A Finned X-Wing starts from a two-by-two fish with one stray cell; a Finned Swordfish starts from a
-                    three-by-three fish with one stray cell. The two-branch reasoning is identical.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Why does the worked example only eliminate one candidate?</FaqQuestion>
-                <FaqAnswer>
-                    Because r9c7 was the only cell, outside the three base rows and inside the cover columns, that also shared a box with
-                    the fin at r8c8. A clean Swordfish without the fin would have cleared more cells across all three columns.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can the fin sit in any of the three base rows?</FaqQuestion>
-                <FaqAnswer>
-                    Yes, any one of them. What matters is that only one row carries the extra candidate, and that the fin’s own unit
-                    overlaps with the cells being eliminated.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>What happens if the fin cell is later ruled out?</FaqQuestion>
-                <FaqAnswer>
-                    The three rows collapse back into a plain Swordfish, and the wider set of eliminations across all three cover columns
-                    becomes valid.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Finned Swordfish FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.FinnedSwordfish} />
     </main>
 );

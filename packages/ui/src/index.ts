@@ -1,9 +1,11 @@
 export { AppButton } from './button/component/app-button.component';
 export type { AppButtonVariantType } from './button/type/app-button-variant.type';
 export { AppMetricStrip } from './metric-strip/component/app-metric-strip.component';
+export { AppMetricStripSeparator } from './metric-strip/component/app-metric-strip-separator.component';
 export { AppMetricStripItem } from './metric-strip/component/app-metric-strip-item.component';
 export { AppMetricStripValueItem } from './metric-strip/component/app-metric-strip-value-item.component';
 export { AppProgressBar } from './progress-bar/component/app-progress-bar.component';
+export { AppSettingsDivider } from './settings/component/app-settings-divider.component';
 export { AppSettingsRow } from './settings/component/app-settings-row.component';
 export { AppSettingsSection } from './settings/component/app-settings-section.component';
 export { AppSurfaceCard } from './surface-card/component/app-surface-card.component';

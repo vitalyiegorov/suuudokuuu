@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(hiddenPairPageMetadata);
 
 const EXAMPLE_BOARD = '.......43..5....12..3..4.76......3.4..7.152.8..6...7.1..9721485758...129214958637';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'List the digits a unit still needs',
+        text: 'Work unit by unit. Write down which digits are missing before you look at any individual cell.'
+    },
+    {
+        name: 'Count homes for each missing digit',
+        text: 'For every missing digit, note the cells in the unit that can still hold it. Digits with exactly two homes are your candidates.'
+    },
+    {
+        name: 'Match two digits to the same two cells',
+        text: 'If two of those digits share the identical pair of homes, you have found a hidden pair.'
+    },
+    {
+        name: 'Strip the two cells down to the pair',
+        text: 'Delete every other candidate from both cells. The result is a naked pair, so immediately clear those two digits from the rest of the unit as well.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'How do I tell a hidden pair from a naked pair?',
+        answer: 'Look at what you counted. If you counted candidates inside two cells, it is naked. If you counted cells available to two digits, it is hidden. The eliminations then land in opposite places.'
+    },
+    {
+        question: 'Does a hidden pair place any digits?',
+        answer: 'No. It reduces two cells to two candidates each. The placement comes later, usually from the naked pair it creates or from a hidden single elsewhere in the unit.'
+    },
+    {
+        question: 'Why is a hidden pair harder to see than a naked pair?',
+        answer: 'Because nothing about the two cells looks special. They can be the widest cells in the unit. The pattern is only visible once you count homes per digit rather than candidates per cell.'
+    },
+    {
+        question: 'Can a hidden pair span a row and a box?',
+        answer: 'The deduction is made within one unit, but if both cells also share a second unit, the naked pair it produces can be applied to that unit too, which doubles the payoff.'
+    }
+];
 
 const HiddenPairPage = () => (
     <main>
@@ -65,22 +98,7 @@ const HiddenPairPage = () => (
             rest of the column on the next pass.
         </p>
         <h2>How to spot a hidden pair</h2>
-        <HowTo name="How to spot a hidden pair in Sudoku">
-            <HowToStep name="List the digits a unit still needs">
-                Work unit by unit. Write down which digits are missing before you look at any individual cell.
-            </HowToStep>
-            <HowToStep name="Count homes for each missing digit">
-                For every missing digit, note the cells in the unit that can still hold it. Digits with exactly two homes are your
-                candidates.
-            </HowToStep>
-            <HowToStep name="Match two digits to the same two cells">
-                If two of those digits share the identical pair of homes, you have found a hidden pair.
-            </HowToStep>
-            <HowToStep name="Strip the two cells down to the pair">
-                Delete every other candidate from both cells. The result is a naked pair, so immediately clear those two digits from the
-                rest of the unit as well.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a hidden pair in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>Eliminating from the wrong cells. A hidden pair removes candidates inside the pair, not from its neighbours.</li>
@@ -100,37 +118,7 @@ const HiddenPairPage = () => (
             two-digit step up from a <TechniqueLink technique={SolutionTechniqueEnum.HiddenSingle} />. If three digits share three cells
             instead, that is a <TechniqueLink technique={SolutionTechniqueEnum.HiddenTriple} />.
         </p>
-        <FaqPage>
-            <FaqHeading>Hidden pair FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>How do I tell a hidden pair from a naked pair?</FaqQuestion>
-                <FaqAnswer>
-                    Look at what you counted. If you counted candidates inside two cells, it is naked. If you counted cells available to two
-                    digits, it is hidden. The eliminations then land in opposite places.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does a hidden pair place any digits?</FaqQuestion>
-                <FaqAnswer>
-                    No. It reduces two cells to two candidates each. The placement comes later, usually from the naked pair it creates or
-                    from a hidden single elsewhere in the unit.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Why is a hidden pair harder to see than a naked pair?</FaqQuestion>
-                <FaqAnswer>
-                    Because nothing about the two cells looks special. They can be the widest cells in the unit. The pattern is only visible
-                    once you count homes per digit rather than candidates per cell.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can a hidden pair span a row and a box?</FaqQuestion>
-                <FaqAnswer>
-                    The deduction is made within one unit, but if both cells also share a second unit, the naked pair it produces can be
-                    applied to that unit too, which doubles the payoff.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Hidden pair FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.HiddenPair} />
     </main>
 );

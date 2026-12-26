@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(xChainPageMetadata);
 
 const EXAMPLE_BOARD = '953168742862734.51417..28367.6..3.252.164..973.527..68.38.2.674.7438.2.96294.7..3';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Pick a digit and map its strong links',
+        text: 'For one digit, find every unit where it has exactly two candidate cells. Each such unit is a strong link between those two cells.'
+    },
+    {
+        name: 'Connect strong links with weak links',
+        text: 'Join strong links end to end through weak links — cells that merely share a unit and both carry the digit — building a path that alternates strong, weak, strong, weak.'
+    },
+    {
+        name: 'Confirm both ends are strong',
+        text: 'A valid elimination chain must begin and end on a strong link, so at least one endpoint is guaranteed to hold the digit.'
+    },
+    {
+        name: 'Erase the digit from shared peers of both ends',
+        text: 'Remove the digit from any cell, outside the chain itself, that sees both endpoints.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'What is the difference between a strong link and a weak link?',
+        answer: 'A strong link means a unit has the digit in only two cells, so ruling out one forces the other. A weak link only means two cells share a unit and both carry the digit as a candidate, without either being forced.'
+    },
+    {
+        question: 'Can an X-Chain use more than one kind of unit?',
+        answer: 'Yes. Each link in the chain can come from a row, a column or a box, as long as the link genuinely confines the digit the way a strong or weak link requires.'
+    },
+    {
+        question: 'How is an X-Chain different from a Simple Coloring chain?',
+        answer: 'Simple Coloring only uses strong links, colored in two alternating groups. An X-Chain can also use weak links between strong ones, which lets it reach patterns that pure coloring cannot.'
+    },
+    {
+        question: 'Why do chains matter for puzzle difficulty?',
+        answer: 'Chains can be arbitrarily long, so they cover deductions that no fixed-size pattern like a fish or a wing can reach. That open-ended reach is why they mark the boundary of the hardest solvable puzzles.'
+    }
+];
 
 const XChainPage = () => (
     <main>
@@ -70,22 +103,7 @@ const XChainPage = () => (
             1 behind.
         </p>
         <h2>How to spot an X-Chain</h2>
-        <HowTo name="How to spot an X-Chain in Sudoku">
-            <HowToStep name="Pick a digit and map its strong links">
-                For one digit, find every unit where it has exactly two candidate cells. Each such unit is a strong link between those two
-                cells.
-            </HowToStep>
-            <HowToStep name="Connect strong links with weak links">
-                Join strong links end to end through weak links — cells that merely share a unit and both carry the digit — building a path
-                that alternates strong, weak, strong, weak.
-            </HowToStep>
-            <HowToStep name="Confirm both ends are strong">
-                A valid elimination chain must begin and end on a strong link, so at least one endpoint is guaranteed to hold the digit.
-            </HowToStep>
-            <HowToStep name="Erase the digit from shared peers of both ends">
-                Remove the digit from any cell, outside the chain itself, that sees both endpoints.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot an X-Chain in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -113,37 +131,7 @@ const XChainPage = () => (
             move on to the <TechniqueLink technique={SolutionTechniqueEnum.XYChain} /> or the general{' '}
             <TechniqueLink technique={SolutionTechniqueEnum.AIC} />.
         </p>
-        <FaqPage>
-            <FaqHeading>X-Chain FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>What is the difference between a strong link and a weak link?</FaqQuestion>
-                <FaqAnswer>
-                    A strong link means a unit has the digit in only two cells, so ruling out one forces the other. A weak link only means
-                    two cells share a unit and both carry the digit as a candidate, without either being forced.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can an X-Chain use more than one kind of unit?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. Each link in the chain can come from a row, a column or a box, as long as the link genuinely confines the digit the
-                    way a strong or weak link requires.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>How is an X-Chain different from a Simple Coloring chain?</FaqQuestion>
-                <FaqAnswer>
-                    Simple Coloring only uses strong links, colored in two alternating groups. An X-Chain can also use weak links between
-                    strong ones, which lets it reach patterns that pure coloring cannot.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Why do chains matter for puzzle difficulty?</FaqQuestion>
-                <FaqAnswer>
-                    Chains can be arbitrarily long, so they cover deductions that no fixed-size pattern like a fish or a wing can reach.
-                    That open-ended reach is why they mark the boundary of the hardest solvable puzzles.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="X-Chain FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.XChain} />
     </main>
 );

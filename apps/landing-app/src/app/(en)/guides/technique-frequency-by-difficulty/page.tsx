@@ -12,12 +12,7 @@ import {
     getTierTechniqueReports
 } from '../../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
 import { PageHeader } from '../../../../seo/components/page-header/page-header';
 import { AUTHOR_PERSON_SCHEMA } from '../../../../seo/constants/schema.constant';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
@@ -35,6 +30,28 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(techniqueFrequencyByDifficultyPageMetadata);
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Technique frequency by difficulty' }];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'How was the sample chosen?',
+        answer: (
+            <>
+                It is a fixed set of {RATING_SAMPLE_SIZE} puzzles per tier, generated with the game’s own puzzle forge and frozen in the
+                repository. Freezing it keeps every published number identical from build to build.
+            </>
+        )
+    },
+    {
+        question: 'Why is Infinity not in the table?',
+        answer: 'Infinity puzzles carry independently published ratings above what the technique ladder can finish, so they would put unmeasured numbers into a table that promises measured ones.'
+    },
+    {
+        question: 'Does a technique in the table mean a puzzle needs it?',
+        answer: 'It means the logical solve used it. Some puzzles can be finished by more than one route, so use the table as a guide to what you are likely to meet, not as a strict requirement.'
+    }
+];
+
 const TechniqueFrequencyByDifficultyPage = () => {
     const reports = getTierTechniqueReports();
     const observedTechniqueCount = TECHNIQUE_LADDER.filter(technique =>
@@ -46,10 +63,7 @@ const TechniqueFrequencyByDifficultyPage = () => {
     return (
         <main>
             <ArticleSchema author={AUTHOR_PERSON_SCHEMA} metadata={techniqueFrequencyByDifficultyPageMetadata} />
-            <PageHeader metadata={techniqueFrequencyByDifficultyPageMetadata}>
-                <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-                <BreadcrumbListItem>Technique frequency by difficulty</BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={techniqueFrequencyByDifficultyPageMetadata} breadcrumbs={BREADCRUMBS} />
             <p>
                 Which solving techniques does a Newbie puzzle need, and which does a Nightmare puzzle demand? This page answers with data: a
                 fixed sample of {RATING_SAMPLE_TOTAL} rated puzzles, {RATING_SAMPLE_SIZE} from each of the six rated tiers, each solved
@@ -100,30 +114,7 @@ const TechniqueFrequencyByDifficultyPage = () => {
                 <Link href={techniquesPageMetadata.path}>technique library</Link>, and move up through the{' '}
                 <Link href={sudokuDifficultiesPageMetadata.path}>difficulty levels</Link> as the rows in this table stop surprising you.
             </p>
-            <FaqPage>
-                <FaqHeading>Technique frequency FAQ</FaqHeading>
-                <Faq>
-                    <FaqQuestion>How was the sample chosen?</FaqQuestion>
-                    <FaqAnswer>
-                        It is a fixed set of {RATING_SAMPLE_SIZE} puzzles per tier, generated with the game’s own puzzle forge and frozen in
-                        the repository. Freezing it keeps every published number identical from build to build.
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>Why is Infinity not in the table?</FaqQuestion>
-                    <FaqAnswer>
-                        Infinity puzzles carry independently published ratings above what the technique ladder can finish, so they would put
-                        unmeasured numbers into a table that promises measured ones.
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>Does a technique in the table mean a puzzle needs it?</FaqQuestion>
-                    <FaqAnswer>
-                        It means the logical solve used it. Some puzzles can be finished by more than one route, so use the table as a guide
-                        to what you are likely to meet, not as a strict requirement.
-                    </FaqAnswer>
-                </Faq>
-            </FaqPage>
+            <FaqPage heading="Technique frequency FAQ" entries={FAQ_ENTRIES} />
         </main>
     );
 };

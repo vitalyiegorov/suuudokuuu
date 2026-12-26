@@ -1,12 +1,7 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -24,6 +19,50 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(cellForcingChainPageMetadata);
 
 const EXAMPLE_BOARD = '2..5..619.9..12.3...1..9..44..9..7...5..4..8...7..1..6...1..3...2..7..9...8.93..5';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Pick a cell with few candidates',
+        text: 'Start with a bivalue cell, or a three-candidate cell if no pair gives a result. Fewer branches mean less to track.'
+    },
+    {
+        name: 'Follow each branch separately',
+        text: 'For every candidate, assume it on a clean board and record each naked and hidden single it forces.'
+    },
+    {
+        name: 'Compare the branches',
+        text: 'Look for a cell that gets the same digit in every branch, or a candidate that disappears from a cell in every branch.'
+    },
+    {
+        name: 'Apply only the shared result',
+        text: 'Place the common digit or erase the common candidate. Everything else from the branches is thrown away.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Can a cell forcing chain place a digit?',
+        answer: 'Yes. If every branch puts the same digit in the same cell, that digit is placed. The worked example here shows the other outcome, an elimination.'
+    },
+    {
+        question: 'What happens if one branch reaches a contradiction?',
+        answer: 'Then that candidate is simply false, which is a Nishio forcing chain on its own. Suuudokuuu’s solver leaves that case to the Nishio and only reports cell forcing chains where every branch stays consistent.'
+    },
+    {
+        question: 'How is a cell forcing chain different from a region forcing chain?',
+        answer: (
+            <>
+                A cell forcing chain splits on the candidates of one cell. A{' '}
+                <Link href={regionForcingChainPageMetadata.path}>region forcing chain</Link> splits on the cells where one digit can go
+                inside a row, column or box.
+            </>
+        )
+    },
+    {
+        question: 'Do I need to write the branches down?',
+        answer: 'On paper it helps a great deal. Many solvers mark each branch with a different colour, or work through one branch at a time on a copy of the grid.'
+    }
+];
 
 const CellForcingChainPage = () => (
     <main>
@@ -70,20 +109,7 @@ const CellForcingChainPage = () => (
             the second it is filled with 4, so it is not 8 either. Both branches agree, and r2c4 loses the 8 for good, leaving 4, 6 and 7.
         </p>
         <h2>How to use a cell forcing chain</h2>
-        <HowTo name="How to use a cell forcing chain in Sudoku">
-            <HowToStep name="Pick a cell with few candidates">
-                Start with a bivalue cell, or a three-candidate cell if no pair gives a result. Fewer branches mean less to track.
-            </HowToStep>
-            <HowToStep name="Follow each branch separately">
-                For every candidate, assume it on a clean board and record each naked and hidden single it forces.
-            </HowToStep>
-            <HowToStep name="Compare the branches">
-                Look for a cell that gets the same digit in every branch, or a candidate that disappears from a cell in every branch.
-            </HowToStep>
-            <HowToStep name="Apply only the shared result">
-                Place the common digit or erase the common candidate. Everything else from the branches is thrown away.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to use a cell forcing chain in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -107,38 +133,7 @@ const CellForcingChainPage = () => (
             <TechniqueLink technique={SolutionTechniqueEnum.RegionForcingChain} /> tries every spot of a digit in a unit. A well-chosen{' '}
             <TechniqueLink technique={SolutionTechniqueEnum.XYChain} /> often reaches the same result without branching.
         </p>
-        <FaqPage>
-            <FaqHeading>Cell forcing chain FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Can a cell forcing chain place a digit?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. If every branch puts the same digit in the same cell, that digit is placed. The worked example here shows the other
-                    outcome, an elimination.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>What happens if one branch reaches a contradiction?</FaqQuestion>
-                <FaqAnswer>
-                    Then that candidate is simply false, which is a Nishio forcing chain on its own. Suuudokuuu’s solver leaves that case to
-                    the Nishio and only reports cell forcing chains where every branch stays consistent.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>How is a cell forcing chain different from a region forcing chain?</FaqQuestion>
-                <FaqAnswer>
-                    A cell forcing chain splits on the candidates of one cell. A{' '}
-                    <Link href={regionForcingChainPageMetadata.path}>region forcing chain</Link> splits on the cells where one digit can go
-                    inside a row, column or box.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Do I need to write the branches down?</FaqQuestion>
-                <FaqAnswer>
-                    On paper it helps a great deal. Many solvers mark each branch with a different colour, or work through one branch at a
-                    time on a copy of the grid.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Cell forcing chain FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.CellForcingChain} />
     </main>
 );

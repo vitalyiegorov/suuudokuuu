@@ -4,13 +4,7 @@ import Link from 'next/link';
 
 import { IslandLocaleProvider } from '../../../i18n/components/island-locale-provider/island-locale-provider';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
-import { HowToStep } from '../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../seo/components/how-to/how-to';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { SITE_PLAY_URL } from '../../../seo/constants/site.constant';
@@ -49,13 +43,59 @@ const TIER_4_FISH_WINGS_CHAINS = TECHNIQUE_PAGE_LADDER.filter(
 
 const TIER_5_UNIQUENESS_FORCING_CHAINS = TECHNIQUE_PAGE_LADDER.filter(technique => technique > SolutionTechniqueEnum.AIC);
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Sudoku solver' }];
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Enter your puzzle',
+        text: (
+            <>
+                Click a cell and type a digit, or use the on-screen pad. Arrow keys move around the grid and Backspace clears a cell. If you
+                already have the puzzle as text, paste it into the box below the grid — digits for the givens; dots, zeros, dashes, x, * or
+                _ for the blanks; spaces, line breaks, | and + are ignored. If the text does not add up to exactly 81 cells, the box says
+                how many it found instead of guessing. A share link copied from the Suuudokuuu app works in the same box. To play a printed
+                puzzle rather than solve it here, the app’s <Link href={sudokuScannerPageMetadata.path}>sudoku scanner</Link> reads it from
+                a photo.
+            </>
+        )
+    },
+    {
+        name: 'Solve step by step',
+        text: 'Press Solve step by step. The validity and uniqueness checks run first and report honestly if a digit repeats or the grid has no solution or more than one. A solved puzzle shows its SE rating and the hardest technique it needs.'
+    },
+    {
+        name: 'Read the steps',
+        text: 'Each numbered step names the technique that proves it and links to a full guide for that technique. Work down the list until you reach the move you missed.'
+    },
+    {
+        name: 'Replay a step on the board',
+        text: 'Open any step to see it on a live board: the pattern cells are highlighted, the candidates are drawn in, and the eliminations and the placement are played back in order so you can verify the deduction yourself. Press the next-step button to move on, all the way to the finished grid.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Can this solver solve any sudoku?',
+        answer: 'It can complete any sudoku that has exactly one solution — the bitmask and Dancing Links solvers are exhaustive, so the finished grid is always found. The narrated walkthrough proves every step it can with the technique engine, carrying eliminations forward, and on the rare puzzle that goes past every implemented technique it says so and fills that one cell from the verified solution instead of inventing a reason.'
+    },
+    {
+        question: 'What if my puzzle has two solutions?',
+        answer: 'The solver says so and refuses to narrate. A puzzle with more than one valid completion is not a proper sudoku: there is no single correct answer, so any step-by-step explanation would be fiction. Usually it means a given was mistyped or left out — add the missing digits and solve again.'
+    },
+    {
+        question: 'Does it show the steps?',
+        answer: 'Yes. Every step names the technique that proves it, the cells involved and the digit placed or eliminated, and links to a guide for that technique. Opening a step replays it on a live board with the pattern cells highlighted and the candidates shown, so you can check the deduction instead of taking it on trust.'
+    },
+    {
+        question: 'Is the sudoku solver free?',
+        answer: 'Yes. The browser solver is free, source-available, ad-free and requires no account.'
+    }
+];
+
 const SolverPage = () => (
     <main>
         <ArticleSchema metadata={solverPageMetadata} />
-        <PageHeader metadata={solverPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem>Sudoku solver</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={solverPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>
             A sudoku solver is a program that takes an unfinished 9×9 grid and returns the completed one. A step-by-step sudoku solver
             returns something more useful than the answer: the reasoning. It hands back an ordered list of named deductions — Hidden Single
@@ -150,29 +190,7 @@ const SolverPage = () => (
             +, the top of what the engine can price.
         </p>
         <h2>How to use the solver</h2>
-        <HowTo name="How to solve a sudoku step by step">
-            <HowToStep name="Enter your puzzle">
-                Click a cell and type a digit, or use the on-screen pad. Arrow keys move around the grid and Backspace clears a cell. If you
-                already have the puzzle as text, paste it into the box below the grid — digits for the givens; dots, zeros, dashes, x, * or
-                _ for the blanks; spaces, line breaks, | and + are ignored. If the text does not add up to exactly 81 cells, the box says
-                how many it found instead of guessing. A share link copied from the Suuudokuuu app works in the same box. To play a printed
-                puzzle rather than solve it here, the app’s <Link href={sudokuScannerPageMetadata.path}>sudoku scanner</Link> reads it from
-                a photo.
-            </HowToStep>
-            <HowToStep name="Solve step by step">
-                Press Solve step by step. The validity and uniqueness checks run first and report honestly if a digit repeats or the grid
-                has no solution or more than one. A solved puzzle shows its SE rating and the hardest technique it needs.
-            </HowToStep>
-            <HowToStep name="Read the steps">
-                Each numbered step names the technique that proves it and links to a full guide for that technique. Work down the list until
-                you reach the move you missed.
-            </HowToStep>
-            <HowToStep name="Replay a step on the board">
-                Open any step to see it on a live board: the pattern cells are highlighted, the candidates are drawn in, and the
-                eliminations and the placement are played back in order so you can verify the deduction yourself. Press the next-step button
-                to move on, all the way to the finished grid.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to solve a sudoku step by step" steps={HOW_TO_STEPS} />
         <a className="hero__cta" href={SITE_PLAY_URL}>
             Play Sudoku now
         </a>
@@ -208,38 +226,7 @@ const SolverPage = () => (
             Never solved a sudoku before? The <Link href={howToPlayPageMetadata.path}>how to play guide</Link> covers the three rules and
             your first moves before any of the patterns above become useful.
         </p>
-        <FaqPage>
-            <FaqHeading>Sudoku solver FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Can this solver solve any sudoku?</FaqQuestion>
-                <FaqAnswer>
-                    It can complete any sudoku that has exactly one solution — the bitmask and Dancing Links solvers are exhaustive, so the
-                    finished grid is always found. The narrated walkthrough proves every step it can with the technique engine, carrying
-                    eliminations forward, and on the rare puzzle that goes past every implemented technique it says so and fills that one
-                    cell from the verified solution instead of inventing a reason.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>What if my puzzle has two solutions?</FaqQuestion>
-                <FaqAnswer>
-                    The solver says so and refuses to narrate. A puzzle with more than one valid completion is not a proper sudoku: there is
-                    no single correct answer, so any step-by-step explanation would be fiction. Usually it means a given was mistyped or
-                    left out — add the missing digits and solve again.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does it show the steps?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. Every step names the technique that proves it, the cells involved and the digit placed or eliminated, and links to
-                    a guide for that technique. Opening a step replays it on a live board with the pattern cells highlighted and the
-                    candidates shown, so you can check the deduction instead of taking it on trust.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is the sudoku solver free?</FaqQuestion>
-                <FaqAnswer>Yes. The browser solver is free, source-available, ad-free and requires no account.</FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Sudoku solver FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

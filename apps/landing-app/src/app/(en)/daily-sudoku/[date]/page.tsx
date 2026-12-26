@@ -5,7 +5,6 @@ import { isDefined } from '@rnw-community/shared';
 import { DailyPuzzle } from '../../../../daily/components/daily-puzzle/daily-puzzle';
 import { DAILY_ARCHIVE_DATES, DAILY_MONTH_KEY_LENGTH } from '../../../../daily/constants/daily-archive.constant';
 import { ArticleSchema } from '../../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
 import { PageChain } from '../../../../seo/components/page-chain/page-chain';
 import { PageHeader } from '../../../../seo/components/page-header/page-header';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
@@ -36,15 +35,17 @@ const DailyPuzzlePage = async ({ params }: Props) => {
     const newerDate = DAILY_ARCHIVE_DATES.slice(0, dateIndex).at(-1);
     const olderDate = DAILY_ARCHIVE_DATES.at(dateIndex + 1);
 
+    const breadcrumbs = [
+        { label: 'Home', path: homePageMetadata.path },
+        { label: 'Daily sudoku', path: dailySudokuPageMetadata.path },
+        { label: monthMetadata.title, path: monthMetadata.path },
+        { label: pageMetadata.title }
+    ];
+
     return (
         <main>
             <ArticleSchema metadata={pageMetadata} />
-            <PageHeader metadata={pageMetadata}>
-                <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-                <BreadcrumbListItem path={dailySudokuPageMetadata.path}>Daily sudoku</BreadcrumbListItem>
-                <BreadcrumbListItem path={monthMetadata.path}>{monthMetadata.title}</BreadcrumbListItem>
-                <BreadcrumbListItem>{pageMetadata.title}</BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={pageMetadata} breadcrumbs={breadcrumbs} />
             <DailyPuzzle date={date} />
             <h2>More daily puzzles</h2>
             <p>

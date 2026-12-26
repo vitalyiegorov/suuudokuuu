@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
 import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
-import { AppMetricStrip, AppMetricStripValueItem } from '@suuudokuuu/ui';
+import { AppMetricStrip, AppMetricStripSeparator, AppMetricStripValueItem } from '@suuudokuuu/ui';
 import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
@@ -61,7 +61,7 @@ export const ReplayHeader = ({ children, game, gameState }: Props) => {
                 <ReplayShareAction gameState={gameState} />
             </View>
 
-            <AppMetricStrip separatorStyle={styles.separator} style={styles.strip}>
+            <AppMetricStrip style={styles.strip}>
                 <AppMetricStripValueItem
                     label={t`Mistakes`}
                     labelStyle={styles.label}
@@ -69,6 +69,7 @@ export const ReplayHeader = ({ children, game, gameState }: Props) => {
                     value={mistakesValue}
                     valueStyle={styles.value}
                 />
+                <AppMetricStripSeparator style={styles.separator} />
                 <AppMetricStripValueItem
                     label={t`Time`}
                     labelStyle={styles.label}
@@ -76,6 +77,7 @@ export const ReplayHeader = ({ children, game, gameState }: Props) => {
                     value={elapsedTimeText}
                     valueStyle={styles.value}
                 />
+                <AppMetricStripSeparator style={styles.separator} />
                 <AppMetricStripValueItem
                     label={t`Score`}
                     labelStyle={styles.label}

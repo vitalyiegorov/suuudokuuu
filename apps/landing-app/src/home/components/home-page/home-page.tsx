@@ -25,12 +25,7 @@ import { activateLocale } from '../../../i18n/utils/activate-locale.util';
 import { ChatPlayButtons } from '../../../play/components/chat-play-buttons/chat-play-buttons';
 import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.util';
 import { PlayablePuzzleBoard } from '../../../puzzle/components/playable-puzzle-board/playable-puzzle-board';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
-import { SoftwareApplicationFeature } from '../../../seo/components/software-application-feature/software-application-feature';
 import { SoftwareApplicationSchema } from '../../../seo/components/software-application-schema/software-application-schema';
 import { WebSiteSchema } from '../../../seo/components/web-site-schema/web-site-schema';
 import { SITE_NAME } from '../../../seo/constants/site.constant';
@@ -66,6 +61,68 @@ export const HomePage = ({ locale }: Props) => {
     const { levels, opening } = buildStoryData();
     const { digit, givens, solution, target } = opening;
     const puzzle = { solutionString: solution, sudokuString: `${givens.slice(0, target)}${digit}${givens.slice(target + 1)}` };
+
+    const appFeatures = [
+        <Trans key="difficulty">
+            <strong>Seven difficulty levels</strong> from Newbie through Hell to Infinity, the top tier serving record puzzles such as
+            Everest and AI Escargot
+        </Trans>,
+        <Trans key="hints">
+            <strong>Technique-aware hints</strong> that name the exact solving pattern, not just the next digit
+        </Trans>,
+        <Trans key="unique-solution">
+            <strong>Every puzzle guaranteed</strong> to have exactly one solution, and every tier below Infinity solvable without guessing
+        </Trans>,
+        <Trans key="privacy">
+            <strong>No ads, no account and no tracking</strong> inside the game, on the web or in the app
+        </Trans>,
+        <Trans key="offline">
+            <strong>Works fully offline</strong> once installed on iOS or Android
+        </Trans>,
+        <Trans key="sharing">
+            <strong>Shareable puzzle links and move-by-move replays</strong> of your recent games, the last 20 per difficulty
+        </Trans>
+    ];
+
+    const faqEntries = [
+        {
+            question: <Trans>Is {SITE_NAME} free?</Trans>,
+            answer: (
+                <Trans>
+                    Yes. {SITE_NAME} is free and source-available, with no in-app purchases, subscriptions or paywalled difficulty levels.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Does {SITE_NAME} have ads?</Trans>,
+            answer: (
+                <Trans>
+                    No. There are no ads anywhere and no tracking inside the game; this website uses only cookieless, anonymous page
+                    analytics.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Does it work offline?</Trans>,
+            answer: (
+                <Trans>
+                    Yes, in the iOS and Android apps. Once installed, {SITE_NAME} generates and solves puzzles entirely on your device, so
+                    it plays the same with no connection.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>What difficulty levels exist?</Trans>,
+            answer: (
+                <Trans>
+                    Seven: Newbie, Easy, Medium, Hard, Nightmare, Hell and Infinity. Hell puzzles come from a bundled, verified corpus of
+                    boards that each need a forcing chain, beyond anything Nightmare asks for, and{' '}
+                    <Link href={buildLocalizedPagePath(infinitySudokuPageMetadata)}>Infinity</Link> serves record puzzles such as Everest
+                    and AI Escargot.
+                </Trans>
+            )
+        }
+    ];
 
     return (
         <main className="home">
@@ -143,41 +200,8 @@ export const HomePage = ({ locale }: Props) => {
                         locale={locale}
                         name={SITE_NAME}
                         path={pageMetadata.path}
-                    >
-                        <SoftwareApplicationFeature>
-                            <Trans>
-                                <strong>Seven difficulty levels</strong> from Newbie through Hell to Infinity, the top tier serving record
-                                puzzles such as Everest and AI Escargot
-                            </Trans>
-                        </SoftwareApplicationFeature>
-                        <SoftwareApplicationFeature>
-                            <Trans>
-                                <strong>Technique-aware hints</strong> that name the exact solving pattern, not just the next digit
-                            </Trans>
-                        </SoftwareApplicationFeature>
-                        <SoftwareApplicationFeature>
-                            <Trans>
-                                <strong>Every puzzle guaranteed</strong> to have exactly one solution, and every tier below Infinity
-                                solvable without guessing
-                            </Trans>
-                        </SoftwareApplicationFeature>
-                        <SoftwareApplicationFeature>
-                            <Trans>
-                                <strong>No ads, no account and no tracking</strong> inside the game, on the web or in the app
-                            </Trans>
-                        </SoftwareApplicationFeature>
-                        <SoftwareApplicationFeature>
-                            <Trans>
-                                <strong>Works fully offline</strong> once installed on iOS or Android
-                            </Trans>
-                        </SoftwareApplicationFeature>
-                        <SoftwareApplicationFeature>
-                            <Trans>
-                                <strong>Shareable puzzle links and move-by-move replays</strong> of your recent games, the last 20 per
-                                difficulty
-                            </Trans>
-                        </SoftwareApplicationFeature>
-                    </SoftwareApplicationSchema>
+                        features={appFeatures}
+                    />
                 </section>
                 <div className="home__pair">
                     <section className="home__card">
@@ -228,57 +252,7 @@ export const HomePage = ({ locale }: Props) => {
                         ))}
                     </ul>
                 </section>
-                <FaqPage>
-                    <FaqHeading>
-                        <Trans>Frequently asked questions</Trans>
-                    </FaqHeading>
-                    <Faq>
-                        <FaqQuestion>
-                            <Trans>Is {SITE_NAME} free?</Trans>
-                        </FaqQuestion>
-                        <FaqAnswer>
-                            <Trans>
-                                Yes. {SITE_NAME} is free and source-available, with no in-app purchases, subscriptions or paywalled
-                                difficulty levels.
-                            </Trans>
-                        </FaqAnswer>
-                    </Faq>
-                    <Faq>
-                        <FaqQuestion>
-                            <Trans>Does {SITE_NAME} have ads?</Trans>
-                        </FaqQuestion>
-                        <FaqAnswer>
-                            <Trans>
-                                No. There are no ads anywhere and no tracking inside the game; this website uses only cookieless, anonymous
-                                page analytics.
-                            </Trans>
-                        </FaqAnswer>
-                    </Faq>
-                    <Faq>
-                        <FaqQuestion>
-                            <Trans>Does it work offline?</Trans>
-                        </FaqQuestion>
-                        <FaqAnswer>
-                            <Trans>
-                                Yes, in the iOS and Android apps. Once installed, {SITE_NAME} generates and solves puzzles entirely on your
-                                device, so it plays the same with no connection.
-                            </Trans>
-                        </FaqAnswer>
-                    </Faq>
-                    <Faq>
-                        <FaqQuestion>
-                            <Trans>What difficulty levels exist?</Trans>
-                        </FaqQuestion>
-                        <FaqAnswer>
-                            <Trans>
-                                Seven: Newbie, Easy, Medium, Hard, Nightmare, Hell and Infinity. Hell puzzles come from a bundled, verified
-                                corpus of boards that each need a forcing chain, beyond anything Nightmare asks for, and{' '}
-                                <Link href={buildLocalizedPagePath(infinitySudokuPageMetadata)}>Infinity</Link> serves record puzzles such
-                                as Everest and AI Escargot.
-                            </Trans>
-                        </FaqAnswer>
-                    </Faq>
-                </FaqPage>
+                <FaqPage heading={<Trans>Frequently asked questions</Trans>} entries={faqEntries} />
             </div>
         </main>
     );

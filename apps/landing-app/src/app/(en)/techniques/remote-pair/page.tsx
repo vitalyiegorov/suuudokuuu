@@ -1,12 +1,7 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniquePageHeader } from '../../../../techniques/components/technique-page-header/technique-page-header';
@@ -24,6 +19,33 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(remotePairPageMetadata);
 
 const EXAMPLE_BOARD = '79541..3.418...7.9623798.54.719....33.4.759.19.21...7...6.49317139..72...473.1.95';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Collect cells with the same pair',
+        text: 'Look for bivalue cells that carry exactly the same two candidates, such as several cells holding only 6 and 8.'
+    },
+    { name: 'Link them into a chain', text: 'Connect cells that see each other through a row, column or box into a single path.' },
+    {
+        name: 'Count the cells',
+        text: 'With an even number of cells the ends hold opposite digits. With an odd number they hold the same digit, and the pattern does not apply.'
+    },
+    {
+        name: 'Erase both digits where both ends are seen',
+        text: 'Remove both digits of the pair from every cell outside the chain that sees both ends.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Is a Remote Pair an XY-Chain?',
+        answer: 'Yes. It is the XY-Chain whose cells all share one pair of digits, and Suuudokuuu’s engine reports it as an XY-Chain.'
+    },
+    {
+        question: 'Why does the engine only remove one digit?',
+        answer: 'An XY-Chain proves one digit per chain. The second digit’s eliminations follow from the same cells read the other way, and the engine finds them on a later step if they are still needed.'
+    }
+];
 
 const RemotePairPage = () => (
     <main>
@@ -68,21 +90,7 @@ const RemotePairPage = () => (
             r1c9 was carrying 2, 6 and 8, so the full Remote Pair leaves it a single.
         </p>
         <h2>How to spot a Remote Pair</h2>
-        <HowTo name="How to spot a Remote Pair in Sudoku">
-            <HowToStep name="Collect cells with the same pair">
-                Look for bivalue cells that carry exactly the same two candidates, such as several cells holding only 6 and 8.
-            </HowToStep>
-            <HowToStep name="Link them into a chain">
-                Connect cells that see each other through a row, column or box into a single path.
-            </HowToStep>
-            <HowToStep name="Count the cells">
-                With an even number of cells the ends hold opposite digits. With an odd number they hold the same digit, and the pattern
-                does not apply.
-            </HowToStep>
-            <HowToStep name="Erase both digits where both ends are seen">
-                Remove both digits of the pair from every cell outside the chain that sees both ends.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a Remote Pair in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>Using an odd-length chain. Three or five cells leave the ends with the same digit, so nothing can be erased.</li>
@@ -93,22 +101,7 @@ const RemotePairPage = () => (
             With three cells and three different digits the same idea becomes an <Link href={xyWingPageMetadata.path}>XY-Wing</Link>. Every
             pattern the engine implements is on the <Link href={techniquesPageMetadata.path}>technique index</Link>.
         </p>
-        <FaqPage>
-            <FaqHeading>Remote Pair FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Is a Remote Pair an XY-Chain?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. It is the XY-Chain whose cells all share one pair of digits, and Suuudokuuu’s engine reports it as an XY-Chain.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Why does the engine only remove one digit?</FaqQuestion>
-                <FaqAnswer>
-                    An XY-Chain proves one digit per chain. The second digit’s eliminations follow from the same cells read the other way,
-                    and the engine finds them on a later step if they are still needed.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Remote Pair FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

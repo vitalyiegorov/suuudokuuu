@@ -2,12 +2,7 @@ import Link from 'next/link';
 
 import { OpenInApp } from '../../../play/components/open-in-app/open-in-app';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { SITE_NAME } from '../../../seo/constants/site.constant';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
@@ -24,13 +19,27 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(accessibleSudokuPageMetadata);
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Accessible sudoku' }];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Is there a colorblind-friendly sudoku theme?',
+        answer: 'Yes. Colorblind safe is one of the built-in themes. It separates board states by lightness and outlines rather than hue.'
+    },
+    {
+        question: 'Does the app work with a screen reader?',
+        answer: 'Cells and controls have accessibility labels and hint text is announced. Please report anything that reads poorly on the project’s issue tracker so it can be fixed.'
+    },
+    {
+        question: 'Can I make the digits bigger?',
+        answer: 'Yes. Number size goes up to Large, and you can add Spacious cell spacing. The operating system’s text size setting is honored for the rest of the interface.'
+    }
+];
+
 const AccessibleSudokuPage = () => (
     <main>
         <ArticleSchema metadata={accessibleSudokuPageMetadata} />
-        <PageHeader metadata={accessibleSudokuPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem>Accessible sudoku</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={accessibleSudokuPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>
             Accessibility in {SITE_NAME} is a set of settings you can combine, not a separate game. This page lists what the app actually
             offers, so you can tell before you install whether it fits how you play.
@@ -82,29 +91,7 @@ const AccessibleSudokuPage = () => (
             <Link href={sudokuForSeniorsPageMetadata.path}>sudoku for seniors</Link> page collects the comfort settings in one place.
         </p>
         <OpenInApp />
-        <FaqPage>
-            <FaqHeading>Accessible sudoku FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Is there a colorblind-friendly sudoku theme?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. Colorblind safe is one of the built-in themes. It separates board states by lightness and outlines rather than hue.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does the app work with a screen reader?</FaqQuestion>
-                <FaqAnswer>
-                    Cells and controls have accessibility labels and hint text is announced. Please report anything that reads poorly on the
-                    project’s issue tracker so it can be fixed.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can I make the digits bigger?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. Number size goes up to Large, and you can add Spacious cell spacing. The operating system’s text size setting is
-                    honored for the rest of the interface.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Accessible sudoku FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

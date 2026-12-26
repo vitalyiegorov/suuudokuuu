@@ -1,5 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { AppMetricStrip } from '@suuudokuuu/ui';
+import { AppMetricStrip, AppMetricStripSeparator } from '@suuudokuuu/ui';
 import LucidePlay from 'lucide-react-native/icons/play';
 import { use } from 'react';
 import { Text, View } from 'react-native';
@@ -67,7 +67,9 @@ export const CompletedGameItem = ({ game }: Props) => {
 
             <AppMetricStrip style={styles.metrics}>
                 <HistoryMetric label={t`Mistakes`} value={mistakesValue} />
+                <AppMetricStripSeparator />
                 <HistoryMetric label={t`Time`} value={elapsedTimeText} />
+                <AppMetricStripSeparator />
                 <HistoryMetric label={t`Score`} value={String(game.score)} />
             </AppMetricStrip>
 

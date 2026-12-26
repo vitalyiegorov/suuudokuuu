@@ -16,12 +16,7 @@ import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-boar
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
 import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary';
@@ -29,7 +24,6 @@ import { PRINTABLE_BOOKLET_PUZZLES_PER_PAGE } from '../../constants/printable-la
 import { PRINTABLE_BOOKLET_PAGE_COUNT } from '../../constants/printable-page-count.constant';
 import { PRINTABLE_BOOKLET_PUZZLES, PRINTABLE_BOOKLET_SIZE } from '../../constants/printable-sample.constant';
 import { PrintableDownloadCard } from '../printable-download-card/printable-download-card';
-import { PrintableDownloadFact } from '../printable-download-fact/printable-download-fact';
 
 import type { LocaleType } from '../../../seo/types/locale.type';
 
@@ -47,20 +41,56 @@ export const PrintableNewbieSudokuPage = ({ locale }: Props) => {
     const { sampleSize } = newbieReport;
     const seRatingRange = formatSeRatingRange(newbieReport);
 
+    const breadcrumbs = [
+        { label: <Trans>Home</Trans>, path: buildLocalizedPagePath(homePageMetadata) },
+        { label: <Trans>Printable sudoku</Trans>, path: buildLocalizedPagePath(printableSudokuPageMetadata) },
+        { label: <Trans>Newbie</Trans> }
+    ];
+
+    const faqEntries = [
+        {
+            question: <Trans>Is this printable Newbie sudoku booklet free?</Trans>,
+            answer: (
+                <Trans>
+                    Yes. The PDF downloads free, with no account and no watermark, and includes a full solution key for every puzzle.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>How many puzzles are in the printable Newbie sudoku PDF?</Trans>,
+            answer: (
+                <Trans>
+                    {PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages, printed{' '}
+                    {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with the solved grids at the back.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Is Newbie the right level for a child or a first-time solver?</Trans>,
+            answer: (
+                <Trans>
+                    Yes. Every puzzle in the booklet is solvable with a full house or a naked single alone, so no candidate marking or
+                    elimination logic is ever required.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Can I print this Newbie booklet in large print?</Trans>,
+            answer: (
+                <Trans>
+                    The standard PDF already uses a generous {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}-puzzles-per-page layout. For bigger cells
+                    specifically, see the{' '}
+                    <Link href={buildLocalizedPagePath(printableEasySudokuPageMetadata)}>printable Easy sudoku booklet</Link>, which is also
+                    the source tier for our large-print PDF.
+                </Trans>
+            )
+        }
+    ];
+
     return (
         <main>
             <ArticleSchema metadata={printableNewbieSudokuPageMetadata} />
-            <PageHeader metadata={printableNewbieSudokuPageMetadata}>
-                <BreadcrumbListItem path={buildLocalizedPagePath(homePageMetadata)}>
-                    <Trans>Home</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem path={buildLocalizedPagePath(printableSudokuPageMetadata)}>
-                    <Trans>Printable sudoku</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem>
-                    <Trans>Newbie</Trans>
-                </BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={printableNewbieSudokuPageMetadata} breadcrumbs={breadcrumbs} />
             <p>
                 <Trans>
                     The printable Newbie Sudoku booklet is a free PDF of {clueCount}-clue puzzles where every blank is reachable with a full
@@ -94,15 +124,15 @@ export const PrintableNewbieSudokuPage = ({ locale }: Props) => {
                 <Trans>Puzzle 1 from the Newbie booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF.</Trans>
             </PuzzleBoard>
             <PrintableDownloadCard fileName="newbie.pdf" title={t`Newbie Sudoku`}>
-                <PrintableDownloadFact>
+                <li>
                     <Trans>{PRINTABLE_BOOKLET_SIZE} puzzles</Trans>
-                </PrintableDownloadFact>
-                <PrintableDownloadFact>
+                </li>
+                <li>
                     <Trans>{PRINTABLE_BOOKLET_PAGE_COUNT} pages</Trans>
-                </PrintableDownloadFact>
-                <PrintableDownloadFact>
+                </li>
+                <li>
                     <Trans>Solutions included on the last pages</Trans>
-                </PrintableDownloadFact>
+                </li>
             </PrintableDownloadCard>
             <h2>
                 <Trans>What is inside the booklet</Trans>
@@ -145,57 +175,7 @@ export const PrintableNewbieSudokuPage = ({ locale }: Props) => {
                     <Link href={buildLocalizedPagePath(sudokuDifficultyRatingPageMetadata)}>sudoku difficulty rating guide</Link>.
                 </Trans>
             </p>
-            <FaqPage>
-                <FaqHeading>
-                    <Trans>Printable Newbie Sudoku FAQ</Trans>
-                </FaqHeading>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Is this printable Newbie sudoku booklet free?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Yes. The PDF downloads free, with no account and no watermark, and includes a full solution key for every
-                            puzzle.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>How many puzzles are in the printable Newbie sudoku PDF?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            {PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages, printed{' '}
-                            {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with the solved grids at the back.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Is Newbie the right level for a child or a first-time solver?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Yes. Every puzzle in the booklet is solvable with a full house or a naked single alone, so no candidate marking
-                            or elimination logic is ever required.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Can I print this Newbie booklet in large print?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            The standard PDF already uses a generous {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}-puzzles-per-page layout. For
-                            bigger cells specifically, see the{' '}
-                            <Link href={buildLocalizedPagePath(printableEasySudokuPageMetadata)}>printable Easy sudoku booklet</Link>, which
-                            is also the source tier for our large-print PDF.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-            </FaqPage>
+            <FaqPage heading={<Trans>Printable Newbie Sudoku FAQ</Trans>} entries={faqEntries} />
             <DifficultyNavigation next={printableEasySudokuPageMetadata} />
         </main>
     );

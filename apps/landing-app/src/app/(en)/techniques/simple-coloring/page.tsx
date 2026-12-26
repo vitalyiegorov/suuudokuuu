@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(simpleColoringPageMetadata);
 
 const EXAMPLE_BOARD = '953168742862734..1417..28367.6..3.252.164...73.527..68.38.2.674.7438.2.96294.7...';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Pick a digit and map its strong links',
+        text: 'For one digit, find every unit where it has exactly two candidate cells, and note both cells of each such strong link.'
+    },
+    {
+        name: 'Color the connected network',
+        text: 'Starting from any cell, alternate two colors across every strong link that connects to it, following the network as far as it reaches.'
+    },
+    {
+        name: 'Look for a color wrap',
+        text: 'Check whether any cell outside the network sees two cells of the same color. If so, every cell of that color can be cleared.'
+    },
+    {
+        name: 'Look for a color trap',
+        text: 'Check whether any cell outside the network sees one cell of each color. If so, that cell can have the digit erased.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'What if the network contains a strong link that would color a cell both colors?',
+        answer: 'That contradiction means the whole network is invalid at that digit and one of the two colors must be false, which is the color wrap rule — every cell holding that color can have the digit erased.'
+    },
+    {
+        question: 'Can a coloring network cover the whole board?',
+        answer: 'In principle yes, if every strong link on the digit connects into one network. In practice most boards split into several smaller, separate networks for the same digit.'
+    },
+    {
+        question: 'How does simple coloring relate to an X-Chain?',
+        answer: 'Both work on a single digit’s strong links. An X-Chain also allows weak links between strong ones, which lets it find a path between two specific cells that pure coloring, using only strong links, cannot reach.'
+    },
+    {
+        question: 'Does simple coloring ever place a digit directly?',
+        answer: 'No, it is purely an elimination technique, though a color wrap or trap can strip a cell down to its last remaining candidate and expose a single on the next pass.'
+    }
+];
 
 const SimpleColoringPage = () => (
     <main>
@@ -70,21 +103,7 @@ const SimpleColoringPage = () => (
             removes it and leaves 3 and 5 behind.
         </p>
         <h2>How to spot simple coloring</h2>
-        <HowTo name="How to spot simple coloring in Sudoku">
-            <HowToStep name="Pick a digit and map its strong links">
-                For one digit, find every unit where it has exactly two candidate cells, and note both cells of each such strong link.
-            </HowToStep>
-            <HowToStep name="Color the connected network">
-                Starting from any cell, alternate two colors across every strong link that connects to it, following the network as far as
-                it reaches.
-            </HowToStep>
-            <HowToStep name="Look for a color wrap">
-                Check whether any cell outside the network sees two cells of the same color. If so, every cell of that color can be cleared.
-            </HowToStep>
-            <HowToStep name="Look for a color trap">
-                Check whether any cell outside the network sees one cell of each color. If so, that cell can have the digit erased.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot simple coloring in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -109,37 +128,7 @@ const SimpleColoringPage = () => (
             two parities of its strong links. If coloring stalls, the <TechniqueLink technique={SolutionTechniqueEnum.XWing} /> and the more
             general <TechniqueLink technique={SolutionTechniqueEnum.AIC} /> reach conclusions it cannot.
         </p>
-        <FaqPage>
-            <FaqHeading>Simple coloring FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>What if the network contains a strong link that would color a cell both colors?</FaqQuestion>
-                <FaqAnswer>
-                    That contradiction means the whole network is invalid at that digit and one of the two colors must be false, which is
-                    the color wrap rule — every cell holding that color can have the digit erased.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can a coloring network cover the whole board?</FaqQuestion>
-                <FaqAnswer>
-                    In principle yes, if every strong link on the digit connects into one network. In practice most boards split into
-                    several smaller, separate networks for the same digit.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>How does simple coloring relate to an X-Chain?</FaqQuestion>
-                <FaqAnswer>
-                    Both work on a single digit’s strong links. An X-Chain also allows weak links between strong ones, which lets it find a
-                    path between two specific cells that pure coloring, using only strong links, cannot reach.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does simple coloring ever place a digit directly?</FaqQuestion>
-                <FaqAnswer>
-                    No, it is purely an elimination technique, though a color wrap or trap can strip a cell down to its last remaining
-                    candidate and expose a single on the next pass.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Simple coloring FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.SimpleColoring} />
     </main>
 );

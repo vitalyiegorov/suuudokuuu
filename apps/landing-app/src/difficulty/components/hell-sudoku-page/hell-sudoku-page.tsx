@@ -28,12 +28,7 @@ import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
 import { TechniqueLink } from '../../../techniques/components/technique-link/technique-link';
@@ -59,20 +54,58 @@ export const HellSudokuPage = ({ locale }: Props) => {
     const nightmareSeRatingRange = formatSeRatingRange(nightmareReport);
     const nightmareClueCount = getDifficultyClueCount(DifficultyEnum.Nightmare);
 
+    const breadcrumbs = [
+        { label: <Trans>Home</Trans>, path: buildLocalizedPagePath(homePageMetadata) },
+        { label: <Trans>Sudoku difficulties</Trans>, path: buildLocalizedPagePath(sudokuDifficultiesPageMetadata) },
+        { label: <Trans>Hell</Trans> }
+    ];
+
+    const faqEntries = [
+        {
+            question: <Trans>What techniques do I need for Hell level?</Trans>,
+            answer: (
+                <Trans>
+                    A forcing chain, on every board, layered on top of the chains, coloring, fish, wings and subsets the earlier tiers
+                    already require. X-Chain, XY-Chain, Simple Coloring and AIC will carry you far, but never all the way through; a{' '}
+                    <Link href={buildLocalizedPagePath(nishioForcingChainPageMetadata)}>Nishio forcing chain</Link> is the usual way to
+                    break the deadlock.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>How many clues does a Hell sudoku have?</Trans>,
+            answer: (
+                <Trans>
+                    Anywhere from {HELL_CORPUS_MINIMUM_GIVEN_COUNT} to {HELL_CORPUS_MAXIMUM_GIVEN_COUNT}. Hell does not use clue count to
+                    choose its puzzles; a board qualifies by needing a forcing chain, whatever its number of givens.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Is Hell harder than Nightmare?</Trans>,
+            answer: (
+                <Trans>
+                    Yes, by construction. Nightmare stops at AIC, and no Hell board can be solved with anything Nightmare allows. Our sample
+                    measures Hell at SE {hellSeRatingRange} and Nightmare at SE {nightmareSeRatingRange}.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Why does Hell use a fixed puzzle corpus instead of generating puzzles?</Trans>,
+            answer: (
+                <Trans>
+                    Boards that need a forcing chain are rare and expensive to search for on demand, so Suuudokuuu ships a bundled corpus
+                    that has already been checked by a Dancing Links exact-cover solver and a bitmask solver, rated, and filtered to
+                    forcing-chain boards before it is packed.
+                </Trans>
+            )
+        }
+    ];
+
     return (
         <main>
             <ArticleSchema metadata={hellSudokuPageMetadata} />
-            <PageHeader metadata={hellSudokuPageMetadata}>
-                <BreadcrumbListItem path={buildLocalizedPagePath(homePageMetadata)}>
-                    <Trans>Home</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem path={buildLocalizedPagePath(sudokuDifficultiesPageMetadata)}>
-                    <Trans>Sudoku difficulties</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem>
-                    <Trans>Hell</Trans>
-                </BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={hellSudokuPageMetadata} breadcrumbs={breadcrumbs} />
             <DifficultyBoard chatPlayLabels={buildChatPlayLabels(i18n)} difficulty={DifficultyEnum.Hell}>
                 <Trans>A Hell board from the same verified corpus the app uses. Play it right here.</Trans>
             </DifficultyBoard>
@@ -171,58 +204,7 @@ export const HellSudokuPage = ({ locale }: Props) => {
                 </Trans>
             </p>
             <StoreBadges campaign={StoreBadgeCampaignEnum.DIFFICULTY} />
-            <FaqPage>
-                <FaqHeading>
-                    <Trans>Hell Sudoku FAQ</Trans>
-                </FaqHeading>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>What techniques do I need for Hell level?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            A forcing chain, on every board, layered on top of the chains, coloring, fish, wings and subsets the earlier
-                            tiers already require. X-Chain, XY-Chain, Simple Coloring and AIC will carry you far, but never all the way
-                            through; a <Link href={buildLocalizedPagePath(nishioForcingChainPageMetadata)}>Nishio forcing chain</Link> is
-                            the usual way to break the deadlock.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>How many clues does a Hell sudoku have?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Anywhere from {HELL_CORPUS_MINIMUM_GIVEN_COUNT} to {HELL_CORPUS_MAXIMUM_GIVEN_COUNT}. Hell does not use clue
-                            count to choose its puzzles; a board qualifies by needing a forcing chain, whatever its number of givens.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Is Hell harder than Nightmare?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Yes, by construction. Nightmare stops at AIC, and no Hell board can be solved with anything Nightmare allows.
-                            Our sample measures Hell at SE {hellSeRatingRange} and Nightmare at SE {nightmareSeRatingRange}.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Why does Hell use a fixed puzzle corpus instead of generating puzzles?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Boards that need a forcing chain are rare and expensive to search for on demand, so Suuudokuuu ships a bundled
-                            corpus that has already been checked by a Dancing Links exact-cover solver and a bitmask solver, rated, and
-                            filtered to forcing-chain boards before it is packed.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-            </FaqPage>
+            <FaqPage heading={<Trans>Hell Sudoku FAQ</Trans>} entries={faqEntries} />
             <DifficultyNavigation next={infinitySudokuPageMetadata} previous={nightmareSudokuPageMetadata} />
         </main>
     );

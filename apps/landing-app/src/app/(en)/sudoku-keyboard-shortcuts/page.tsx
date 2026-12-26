@@ -2,12 +2,7 @@ import Link from 'next/link';
 
 import { OpenInApp } from '../../../play/components/open-in-app/open-in-app';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { SITE_NAME } from '../../../seo/constants/site.constant';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
@@ -23,13 +18,27 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(sudokuKeyboardShortcutsPageMetadata);
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Sudoku keyboard shortcuts' }];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'How do I write pencil marks with the keyboard?',
+        answer: 'Press N or Space to switch to notes mode and then press digits, or hold Shift while pressing a digit to toggle a single note without leaving digit mode.'
+    },
+    {
+        question: 'Is there a keyboard shortcut for undo?',
+        answer: 'On the web, Ctrl+Z or Cmd+Z undoes and adding Shift redoes. Undo is not available in challenge runs.'
+    },
+    {
+        question: 'Can I clear a cell with Backspace?',
+        answer: 'No. Backspace and Delete are not bound. Use undo, or press a note’s digit again to remove that note.'
+    }
+];
+
 const SudokuKeyboardShortcutsPage = () => (
     <main>
         <ArticleSchema metadata={sudokuKeyboardShortcutsPageMetadata} />
-        <PageHeader metadata={sudokuKeyboardShortcutsPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem>Sudoku keyboard shortcuts</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={sudokuKeyboardShortcutsPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>
             {SITE_NAME} can be played entirely from the keyboard. The tables below list every shortcut as shipped: the full set in the web
             version, and the smaller set the iPhone and iPad app recognises from a hardware keyboard.
@@ -171,24 +180,7 @@ const SudokuKeyboardShortcutsPage = () => (
             see the <Link href={sudokuTipsPageMetadata.path}>sudoku tips</Link>.
         </p>
         <OpenInApp />
-        <FaqPage>
-            <FaqHeading>Keyboard shortcuts FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>How do I write pencil marks with the keyboard?</FaqQuestion>
-                <FaqAnswer>
-                    Press N or Space to switch to notes mode and then press digits, or hold Shift while pressing a digit to toggle a single
-                    note without leaving digit mode.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is there a keyboard shortcut for undo?</FaqQuestion>
-                <FaqAnswer>On the web, Ctrl+Z or Cmd+Z undoes and adding Shift redoes. Undo is not available in challenge runs.</FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can I clear a cell with Backspace?</FaqQuestion>
-                <FaqAnswer>No. Backspace and Delete are not bound. Use undo, or press a note’s digit again to remove that note.</FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Keyboard shortcuts FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

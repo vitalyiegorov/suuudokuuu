@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(xWingPageMetadata);
 
 const EXAMPLE_BOARD = '953168742862734..1417..28367.6..3.2...1.4...7..5.7..6..38....74.7438...96294.7...';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Pick a digit and scan the rows',
+        text: 'For one digit at a time, note every row where it has exactly two remaining candidate cells. Rows with three or more candidates for that digit are not useful here.'
+    },
+    {
+        name: 'Compare the columns those cells sit in',
+        text: 'Take any two such rows and check whether their candidate cells share the same two columns. If they do, the four cells form a rectangle.'
+    },
+    {
+        name: 'Confirm the rectangle is exact',
+        text: 'Both rows must be limited to precisely those two columns for the digit. A stray third candidate cell in either row breaks the pattern completely.'
+    },
+    {
+        name: 'Erase the digit from the rest of both columns',
+        text: 'Remove the digit from every other cell in the two columns, outside the two base rows, then repeat the search on the column axis.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Does an X-Wing place a digit directly?',
+        answer: 'No. It only proves that a digit cannot appear in certain cells. Like the subset techniques before it, it usually exposes a single or another elimination on the next pass rather than filling a cell itself.'
+    },
+    {
+        question: 'Why is it called an X-Wing?',
+        answer: 'The four candidate cells sit at the corners of a rectangle, and tracing the two diagonals across it sketches an X shape over the grid. The name describes the pattern, not the underlying logic.'
+    },
+    {
+        question: 'What is the difference between a row-based and column-based X-Wing?',
+        answer: 'They are the same rectangle read from two directions: a row-based X-Wing eliminates along its two cover columns, and a column-based X-Wing eliminates along its two cover rows.'
+    },
+    {
+        question: 'How does an X-Wing relate to a Swordfish?',
+        answer: 'A Swordfish is the same reasoning extended from two lines to three. Both are fish patterns; the X-Wing is the smallest member of the family, and the size keeps growing until the pattern stops being practical to spot by eye.'
+    }
+];
 
 const XWingPage = () => (
     <main>
@@ -66,24 +99,7 @@ const XWingPage = () => (
             r7c4 is the pattern’s only elimination here.
         </p>
         <h2>How to spot an X-Wing</h2>
-        <HowTo name="How to spot an X-Wing in Sudoku">
-            <HowToStep name="Pick a digit and scan the rows">
-                For one digit at a time, note every row where it has exactly two remaining candidate cells. Rows with three or more
-                candidates for that digit are not useful here.
-            </HowToStep>
-            <HowToStep name="Compare the columns those cells sit in">
-                Take any two such rows and check whether their candidate cells share the same two columns. If they do, the four cells form a
-                rectangle.
-            </HowToStep>
-            <HowToStep name="Confirm the rectangle is exact">
-                Both rows must be limited to precisely those two columns for the digit. A stray third candidate cell in either row breaks
-                the pattern completely.
-            </HowToStep>
-            <HowToStep name="Erase the digit from the rest of both columns">
-                Remove the digit from every other cell in the two columns, outside the two base rows, then repeat the search on the column
-                axis.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot an X-Wing in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -110,37 +126,7 @@ const XWingPage = () => (
             turns into a <TechniqueLink technique={SolutionTechniqueEnum.FinnedXWing} />, or a{' '}
             <TechniqueLink technique={SolutionTechniqueEnum.SashimiXWing} /> when the fin stands in for a missing corner.
         </p>
-        <FaqPage>
-            <FaqHeading>X-Wing FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Does an X-Wing place a digit directly?</FaqQuestion>
-                <FaqAnswer>
-                    No. It only proves that a digit cannot appear in certain cells. Like the subset techniques before it, it usually exposes
-                    a single or another elimination on the next pass rather than filling a cell itself.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Why is it called an X-Wing?</FaqQuestion>
-                <FaqAnswer>
-                    The four candidate cells sit at the corners of a rectangle, and tracing the two diagonals across it sketches an X shape
-                    over the grid. The name describes the pattern, not the underlying logic.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>What is the difference between a row-based and column-based X-Wing?</FaqQuestion>
-                <FaqAnswer>
-                    They are the same rectangle read from two directions: a row-based X-Wing eliminates along its two cover columns, and a
-                    column-based X-Wing eliminates along its two cover rows.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>How does an X-Wing relate to a Swordfish?</FaqQuestion>
-                <FaqAnswer>
-                    A Swordfish is the same reasoning extended from two lines to three. Both are fish patterns; the X-Wing is the smallest
-                    member of the family, and the size keeps growing until the pattern stops being practical to spot by eye.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="X-Wing FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.XWing} />
     </main>
 );

@@ -2,12 +2,7 @@ import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
 import { TechniqueGlossaryEntry } from '../../../techniques/components/technique-glossary-entry/technique-glossary-entry';
@@ -24,13 +19,27 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(glossaryPageMetadata);
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Glossary' }];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'What is the difference between naked and hidden in sudoku?',
+        answer: 'Naked patterns show directly in a cell’s own candidates; hidden patterns need checking unit by unit.'
+    },
+    {
+        question: 'Are candidates and pencil marks the same thing?',
+        answer: 'Yes. Candidate is the term used here; pencil mark is the traditional paper-solving name for it.'
+    },
+    {
+        question: 'What does “unit” mean in sudoku?',
+        answer: 'Unit is the general term for a row, column or box, the groups that each hold 1 to 9 once.'
+    }
+];
+
 const GlossaryPage = () => (
     <main>
         <ArticleSchema metadata={glossaryPageMetadata} />
-        <PageHeader metadata={glossaryPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem>Glossary</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={glossaryPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>
             Sudoku terms are the grid vocabulary — cell, row, column, box, candidate, given — plus every named solving technique, from full
             house to forcing chain, that justifies a placement or an elimination. This glossary defines all {TECHNIQUE_PAGE_LADDER.length}{' '}
@@ -219,21 +228,7 @@ const GlossaryPage = () => (
                 Tries every cell where a digit can go in one unit and keeps whatever all of the branches agree on.
             </TechniqueGlossaryEntry>
         </dl>
-        <FaqPage>
-            <FaqHeading>Sudoku glossary FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>What is the difference between naked and hidden in sudoku?</FaqQuestion>
-                <FaqAnswer>Naked patterns show directly in a cell’s own candidates; hidden patterns need checking unit by unit.</FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Are candidates and pencil marks the same thing?</FaqQuestion>
-                <FaqAnswer>Yes. Candidate is the term used here; pencil mark is the traditional paper-solving name for it.</FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>What does “unit” mean in sudoku?</FaqQuestion>
-                <FaqAnswer>Unit is the general term for a row, column or box, the groups that each hold 1 to 9 once.</FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Sudoku glossary FAQ" entries={FAQ_ENTRIES} />
         <p>
             Ready to put a term into practice? <Link href={howToPlayPageMetadata.path}>Learn how to play</Link> or browse the full{' '}
             <Link href={techniquesPageMetadata.path}>technique index</Link>.

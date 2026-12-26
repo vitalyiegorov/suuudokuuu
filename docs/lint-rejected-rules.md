@@ -44,7 +44,6 @@ The standard applies to these rules too. They are follow-ups of #944.
 | `import/max-dependencies` | 20       | 25, without type imports                | 17                   |
 | `max-lines`               | 300      | 750 in scripts and the e2e project      | 6                    |
 | `max-params`              | 3        | 4, and 6 in scripts and the e2e project | 99, 7 over 4         |
-| `react/no-react-children` | On       | Off                                     | 3                    |
 
 ## Off in one place
 

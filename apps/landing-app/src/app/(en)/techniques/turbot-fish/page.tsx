@@ -1,12 +1,7 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniquePageHeader } from '../../../../techniques/components/technique-page-header/technique-page-header';
@@ -25,6 +20,32 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(turbotFishPageMetadata);
 
 const EXAMPLE_BOARD = '.2...9.1..6.8.4..9.7..23.....536..4..1...5...6....7.3.236..14..1.....9.3.5...61..';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'List the strong links for one digit',
+        text: 'For one digit, mark every row, column and box where it has exactly two candidates.'
+    },
+    {
+        name: 'Join two strong links with a weak link',
+        text: 'Find two of those links where a cell of one sees a cell of the other through a shared row, column or box.'
+    },
+    {
+        name: 'Erase the digit from cells seeing both ends',
+        text: 'The two cells left over are the chain’s ends. Remove the digit from every cell, outside the chain, that sees both.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Is a Turbot Fish a fish?',
+        answer: 'Not in the X-Wing sense. It is a four-cell single-digit chain; the name is historical. Suuudokuuu’s engine finds it as an X-Chain.'
+    },
+    {
+        question: 'How is a Turbot Fish related to the Skyscraper and the 2-String Kite?',
+        answer: 'Both are Turbot Fish. The Skyscraper uses two parallel lines, the 2-String Kite a row and a column joined in a box, and the general Turbot Fish allows any unit for each link.'
+    }
+];
 
 const TurbotFishPage = () => (
     <main>
@@ -66,17 +87,7 @@ const TurbotFishPage = () => (
             carries 9 loses it: r4c1 and r5c1.
         </p>
         <h2>How to spot a Turbot Fish</h2>
-        <HowTo name="How to spot a Turbot Fish in Sudoku">
-            <HowToStep name="List the strong links for one digit">
-                For one digit, mark every row, column and box where it has exactly two candidates.
-            </HowToStep>
-            <HowToStep name="Join two strong links with a weak link">
-                Find two of those links where a cell of one sees a cell of the other through a shared row, column or box.
-            </HowToStep>
-            <HowToStep name="Erase the digit from cells seeing both ends">
-                The two cells left over are the chain’s ends. Remove the digit from every cell, outside the chain, that sees both.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a Turbot Fish in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>Ignoring box links. A box with only two candidates for the digit is as good a strong link as a row or a column.</li>
@@ -88,23 +99,7 @@ const TurbotFishPage = () => (
             alternating chains by the X-Chain itself. Every pattern the engine implements is on the{' '}
             <Link href={techniquesPageMetadata.path}>technique index</Link>.
         </p>
-        <FaqPage>
-            <FaqHeading>Turbot Fish FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Is a Turbot Fish a fish?</FaqQuestion>
-                <FaqAnswer>
-                    Not in the X-Wing sense. It is a four-cell single-digit chain; the name is historical. Suuudokuuu’s engine finds it as
-                    an X-Chain.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>How is a Turbot Fish related to the Skyscraper and the 2-String Kite?</FaqQuestion>
-                <FaqAnswer>
-                    Both are Turbot Fish. The Skyscraper uses two parallel lines, the 2-String Kite a row and a column joined in a box, and
-                    the general Turbot Fish allows any unit for each link.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Turbot Fish FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

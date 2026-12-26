@@ -1,11 +1,6 @@
 import Link from 'next/link';
 
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { SITE_NAME, SITE_PLAY_URL } from '../../../seo/constants/site.constant';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
@@ -29,12 +24,26 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(learnSudokuPageMetadata);
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Learn sudoku' }];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'How long does it take to learn sudoku?',
+        answer: 'The rules take minutes. Solving Newbie and Easy puzzles with singles alone usually follows within a few sessions, and each further technique is its own small step.'
+    },
+    {
+        question: 'Do I need to learn every technique?',
+        answer: 'No. Singles carry you through the easiest tiers, and you learn a new technique only when a puzzle stalls. The hint tells you which one applies.'
+    },
+    {
+        question: 'Is there a course I have to follow?',
+        answer: 'No. This path is a suggested reading order, not a locked course. Every page works on its own and every puzzle in the game is free.'
+    }
+];
+
 const LearnSudokuPage = () => (
     <main>
-        <PageHeader metadata={learnSudokuPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem>Learn sudoku</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={learnSudokuPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>
             Sudoku is learned by reasoning, not by guessing, and the fastest way to improve is a short loop: attempt a puzzle, get a hint
             that explains the move, then review what you did. This path puts the pieces of that loop in order, and every step is backed by
@@ -76,30 +85,7 @@ const LearnSudokuPage = () => (
         <a className="hero__cta" href={SITE_PLAY_URL}>
             Play {SITE_NAME} now
         </a>
-        <FaqPage>
-            <FaqHeading>Learn sudoku FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>How long does it take to learn sudoku?</FaqQuestion>
-                <FaqAnswer>
-                    The rules take minutes. Solving Newbie and Easy puzzles with singles alone usually follows within a few sessions, and
-                    each further technique is its own small step.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Do I need to learn every technique?</FaqQuestion>
-                <FaqAnswer>
-                    No. Singles carry you through the easiest tiers, and you learn a new technique only when a puzzle stalls. The hint tells
-                    you which one applies.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is there a course I have to follow?</FaqQuestion>
-                <FaqAnswer>
-                    No. This path is a suggested reading order, not a locked course. Every page works on its own and every puzzle in the
-                    game is free.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Learn sudoku FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

@@ -1,15 +1,9 @@
 import Link from 'next/link';
 
 import { PrintableDownloadCard } from '../../../printable/components/printable-download-card/printable-download-card';
-import { PrintableDownloadFact } from '../../../printable/components/printable-download-fact/printable-download-fact';
 import { PRINTABLE_BLANK_GRID_PAGE_COUNT } from '../../../printable/constants/printable-page-count.constant';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
 import { largePrintSudokuPageMetadata } from '../large-print-sudoku/metadata';
@@ -24,21 +18,38 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(blankSudokuGridPageMetadata);
 
+const BREADCRUMBS = [
+    { label: 'Home', path: homePageMetadata.path },
+    { label: 'Printable sudoku', path: printableSudokuPageMetadata.path },
+    { label: 'Blank sudoku grid' }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Is the blank sudoku grid free to print?',
+        answer: 'Yes. The PDF is free, needs no sign-up, and you can print, copy and hand it out as often as you like, including in a classroom.'
+    },
+    {
+        question: 'What paper size is it?',
+        answer: 'US Letter. Print at 100% scale to keep the grid square; “fit to page” can distort it on some printers.'
+    },
+    {
+        question: 'How many grids are included?',
+        answer: 'One full-page grid and a page of four smaller practice grids, after a one-page cover.'
+    }
+];
+
 const BlankSudokuGridPage = () => (
     <main>
         <ArticleSchema metadata={blankSudokuGridPageMetadata} />
-        <PageHeader metadata={blankSudokuGridPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem path={printableSudokuPageMetadata.path}>Printable sudoku</BreadcrumbListItem>
-            <BreadcrumbListItem>Blank sudoku grid</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={blankSudokuGridPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>
             A blank sudoku grid is a 9×9 square split into nine 3×3 boxes with no digits in it. This free PDF gives you a full-page grid for
             copying out a puzzle and a second page of four smaller grids for quick practice. It needs nothing but a printer.
         </p>
         <PrintableDownloadCard fileName="blank-grid.pdf" title="Blank Sudoku Grid">
-            <PrintableDownloadFact>{PRINTABLE_BLANK_GRID_PAGE_COUNT} pages</PrintableDownloadFact>
-            <PrintableDownloadFact>One full-page grid and four practice grids</PrintableDownloadFact>
+            <li>{PRINTABLE_BLANK_GRID_PAGE_COUNT} pages</li>
+            <li>One full-page grid and four practice grids</li>
         </PrintableDownloadCard>
         <h2>What is in the PDF</h2>
         <p>
@@ -66,26 +77,7 @@ const BlankSudokuGridPage = () => (
             <Link href={printableSudokuPageMetadata.path}>printable sudoku hub</Link> has a booklet for every difficulty, and the{' '}
             <Link href={largePrintSudokuPageMetadata.path}>large-print booklet</Link> uses bigger grids for easier reading.
         </p>
-        <FaqPage>
-            <FaqHeading>Blank sudoku grid FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Is the blank sudoku grid free to print?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. The PDF is free, needs no sign-up, and you can print, copy and hand it out as often as you like, including in a
-                    classroom.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>What paper size is it?</FaqQuestion>
-                <FaqAnswer>
-                    US Letter. Print at 100% scale to keep the grid square; “fit to page” can distort it on some printers.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>How many grids are included?</FaqQuestion>
-                <FaqAnswer>One full-page grid and a page of four smaller practice grids, after a one-page cover.</FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Blank sudoku grid FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

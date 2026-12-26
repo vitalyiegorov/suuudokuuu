@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(uniqueRectanglePageMetadata);
 
 const EXAMPLE_BOARD = '927.54.81185..2..76347..29587624..5334..6587225.873..6468527..95.2...7647.34.6528';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Look for repeated bivalue pairs',
+        text: 'Scan for the same two-candidate pair appearing in several cells, especially in two rows or two columns near each other.'
+    },
+    {
+        name: 'Check the rectangle shape',
+        text: 'Pick three cells holding that pair that form three corners of a rectangle, and confirm the four corners sit in exactly two boxes.'
+    },
+    {
+        name: 'Inspect the fourth corner',
+        text: 'The fourth corner must be empty and must hold both digits of the pair plus at least one extra candidate.'
+    },
+    {
+        name: 'Erase the pair from the roof',
+        text: 'Remove both digits of the pair from the fourth corner. Whatever is left there is the corner’s real set of options.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Is a Unique Rectangle a real deduction or a shortcut?',
+        answer: 'It is a real deduction, but it rests on one extra fact: the puzzle has exactly one solution. Every Suuudokuuu puzzle is checked for that, so the technique is always safe on boards the app serves.'
+    },
+    {
+        question: 'Why must the rectangle sit in exactly two boxes?',
+        answer: 'Because then every row, column and box involved contains exactly two corners, so exchanging the two digits keeps every unit valid. Across four boxes the swap can break a box, and there is no deadly pattern to avoid.'
+    },
+    {
+        question: 'Are there other types of Unique Rectangle?',
+        answer: 'Yes. Players also use variants where two corners carry extras, or where the extras form a subset with nearby cells. Suuudokuuu’s solver detects the basic form shown here, where only one corner carries extra candidates.'
+    },
+    {
+        question: 'Why does the Unique Rectangle come after AIC in this list?',
+        answer: 'The list follows the order the solver tries techniques. Uniqueness techniques come after the chain family because they rely on the one-solution guarantee rather than on the rules of the grid alone.'
+    }
+];
 
 const UniqueRectanglePage = () => (
     <main>
@@ -72,21 +105,7 @@ const UniqueRectanglePage = () => (
             1 nor 9. The solver removes both and leaves 3 and 8, a much smaller choice for the next step to work with.
         </p>
         <h2>How to spot a Unique Rectangle</h2>
-        <HowTo name="How to spot a Unique Rectangle in Sudoku">
-            <HowToStep name="Look for repeated bivalue pairs">
-                Scan for the same two-candidate pair appearing in several cells, especially in two rows or two columns near each other.
-            </HowToStep>
-            <HowToStep name="Check the rectangle shape">
-                Pick three cells holding that pair that form three corners of a rectangle, and confirm the four corners sit in exactly two
-                boxes.
-            </HowToStep>
-            <HowToStep name="Inspect the fourth corner">
-                The fourth corner must be empty and must hold both digits of the pair plus at least one extra candidate.
-            </HowToStep>
-            <HowToStep name="Erase the pair from the roof">
-                Remove both digits of the pair from the fourth corner. Whatever is left there is the corner’s real set of options.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a Unique Rectangle in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>
@@ -112,37 +131,7 @@ const UniqueRectanglePage = () => (
             <TechniqueLink technique={SolutionTechniqueEnum.NakedPair} /> or a{' '}
             <TechniqueLink technique={SolutionTechniqueEnum.HiddenPair} />. Use it only on puzzles with a single solution.
         </p>
-        <FaqPage>
-            <FaqHeading>Unique Rectangle FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Is a Unique Rectangle a real deduction or a shortcut?</FaqQuestion>
-                <FaqAnswer>
-                    It is a real deduction, but it rests on one extra fact: the puzzle has exactly one solution. Every Suuudokuuu puzzle is
-                    checked for that, so the technique is always safe on boards the app serves.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Why must the rectangle sit in exactly two boxes?</FaqQuestion>
-                <FaqAnswer>
-                    Because then every row, column and box involved contains exactly two corners, so exchanging the two digits keeps every
-                    unit valid. Across four boxes the swap can break a box, and there is no deadly pattern to avoid.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Are there other types of Unique Rectangle?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. Players also use variants where two corners carry extras, or where the extras form a subset with nearby cells.
-                    Suuudokuuu’s solver detects the basic form shown here, where only one corner carries extra candidates.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Why does the Unique Rectangle come after AIC in this list?</FaqQuestion>
-                <FaqAnswer>
-                    The list follows the order the solver tries techniques. Uniqueness techniques come after the chain family because they
-                    rely on the one-solution guarantee rather than on the rules of the grid alone.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Unique Rectangle FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.UniqueRectangle} />
     </main>
 );

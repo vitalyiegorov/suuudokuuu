@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(nakedQuadPageMetadata);
 
 const EXAMPLE_BOARD = '..3.......56..4123..43.5...57...3..443.......16..42.3.681.3....3974....8245...36.';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Find a unit with six or more blanks',
+        text: 'Quads need space. A unit with five blanks or fewer cannot produce a useful quad elimination.'
+    },
+    {
+        name: 'Discard cells with five or more candidates',
+        text: 'No cell in a quad can hold more than four candidates, so any wider cell is out of the running straight away.'
+    },
+    {
+        name: 'Try the complement first',
+        text: 'If two cells in the unit form a hidden pair, or if the unit has exactly six blanks and two of them share a tight pair, the other four are your quad.'
+    },
+    {
+        name: 'Merge four candidate lists and count',
+        text: 'A union of exactly four digits confirms the quad. Then remove all four digits from every other cell of the unit.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Do all four cells need four candidates?',
+        answer: 'No. Cells with two or three candidates are welcome members of a quad. The only rule is that the union across the four cells contains exactly four digits.'
+    },
+    {
+        question: 'Is a naked quad worth looking for?',
+        answer: 'Only after pairs, triples and the intersection techniques have been exhausted. A quad usually implies a simpler hidden subset elsewhere in the same unit, and that simpler pattern is quicker to find.'
+    },
+    {
+        question: 'How does a naked quad relate to a hidden pair?',
+        answer: 'They are complements. In a unit with six empty cells, a naked quad on four of them is exactly a hidden pair on the other two, and either name describes the same underlying deduction.'
+    },
+    {
+        question: 'Is there a naked quint?',
+        answer: 'In principle yes, but a five-cell subset in a nine-cell unit is always the complement of a four-cell hidden subset, so solvers stop at four. Suuudokuuu implements naked and hidden subsets up to size four for the same reason.'
+    }
+];
 
 const NakedQuadPage = () => (
     <main>
@@ -63,21 +96,7 @@ const NakedQuadPage = () => (
             into two closed groups.
         </p>
         <h2>How to spot a naked quad</h2>
-        <HowTo name="How to spot a naked quad in Sudoku">
-            <HowToStep name="Find a unit with six or more blanks">
-                Quads need space. A unit with five blanks or fewer cannot produce a useful quad elimination.
-            </HowToStep>
-            <HowToStep name="Discard cells with five or more candidates">
-                No cell in a quad can hold more than four candidates, so any wider cell is out of the running straight away.
-            </HowToStep>
-            <HowToStep name="Try the complement first">
-                If two cells in the unit form a hidden pair, or if the unit has exactly six blanks and two of them share a tight pair, the
-                other four are your quad.
-            </HowToStep>
-            <HowToStep name="Merge four candidate lists and count">
-                A union of exactly four digits confirms the quad. Then remove all four digits from every other cell of the unit.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a naked quad in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>Accepting a union of five digits. Four cells covering five digits carry no information.</li>
@@ -98,37 +117,7 @@ const NakedQuadPage = () => (
             <TechniqueLink technique={SolutionTechniqueEnum.NakedTriple} /> before searching for four cells. The hidden mirror of this
             pattern is the <TechniqueLink technique={SolutionTechniqueEnum.HiddenQuad} />.
         </p>
-        <FaqPage>
-            <FaqHeading>Naked quad FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Do all four cells need four candidates?</FaqQuestion>
-                <FaqAnswer>
-                    No. Cells with two or three candidates are welcome members of a quad. The only rule is that the union across the four
-                    cells contains exactly four digits.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is a naked quad worth looking for?</FaqQuestion>
-                <FaqAnswer>
-                    Only after pairs, triples and the intersection techniques have been exhausted. A quad usually implies a simpler hidden
-                    subset elsewhere in the same unit, and that simpler pattern is quicker to find.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>How does a naked quad relate to a hidden pair?</FaqQuestion>
-                <FaqAnswer>
-                    They are complements. In a unit with six empty cells, a naked quad on four of them is exactly a hidden pair on the other
-                    two, and either name describes the same underlying deduction.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Is there a naked quint?</FaqQuestion>
-                <FaqAnswer>
-                    In principle yes, but a five-cell subset in a nine-cell unit is always the complement of a four-cell hidden subset, so
-                    solvers stop at four. Suuudokuuu implements naked and hidden subsets up to size four for the same reason.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Naked quad FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.NakedQuad} />
     </main>
 );

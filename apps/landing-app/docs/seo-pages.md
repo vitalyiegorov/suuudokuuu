@@ -21,8 +21,8 @@ src/app/(en)/<route>/
 1. **Route file** — `src/app/(en)/<route>/page.tsx`, one per URL, exporting `metadata` and a default component.
 2. **Metadata sidecar** — `src/app/(en)/<route>/metadata.ts`, one exported `PageMetadataInterface` object.
 3. **Registry entry** — the sidecar is imported into `src/seo/registries/page-metadata.registry.ts` so `sitemap.ts` sees it.
-4. **Page header** — `PageHeader metadata=` with `BreadcrumbListItem` children, which emits the visible trail and the `BreadcrumbList` JSON-LD from those children, plus the `<h1>` and the visible updated date from the sidecar. Article routes render `ArticleSchema` explicitly; home and collection hubs omit it.
-5. **Schema and cross-links** — the compound schema primitives the page needs, plus in-prose `<Link>`s to sibling pages, always resolved through the neighbour’s sidecar (`href={xWingPageMetadata.path}`), never through a hardcoded string.
+4. **Page header** — `PageHeader metadata= breadcrumbs=`, which emits the visible trail and the `BreadcrumbList` JSON-LD from that list, plus the `<h1>` and the visible updated date from the sidecar. Article routes render `ArticleSchema` explicitly; home and collection hubs omit it.
+5. **Schema and cross-links** — the schema primitives the page needs, plus in-prose `<Link>`s to sibling pages, always resolved through the neighbour’s sidecar (`href={xWingPageMetadata.path}`), never through a hardcoded string.
 
 `src/app/(en)/techniques/x-wing/page.tsx` is the reference technique page, `src/difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx` the reference difficulty lander, `src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx` the reference article-schema page, `src/app/(en)/solver/page.tsx` the reference tool page, and `src/app/[locale]/page.tsx` with `src/home/components/home-page/home-page.tsx` the reference localized page.
 
@@ -96,61 +96,52 @@ Section headings, prose, list items, FAQ entries, how-to steps, captions, and CT
 
 The `<h1>` is the one exception, and §2.2 explains why: it is also the `Article` headline, so it lives in the sidecar as `headline` and is rendered by `PageHeader`. It is still greppable, one file across from the copy it heads.
 
-Do not move copy into constants, keyed content objects, string arrays, or prop bags, and do not build a fixed list by mapping over an array of strings just to shorten a file. Long content pages are expected to be long; that is why the technique pages carry a narrow `max-lines-per-function` disable with a justification.
+The entry lists of §2.5 live in the same route file. Do not move copy out of it, into shared constants or keyed content objects, and do not build a fixed list by mapping over an array of strings just to shorten a file. Long content pages are expected to be long; that is why the technique pages carry a narrow `max-lines-per-function` disable with a justification.
 
 Iteration over data is fine and unrelated: `TierLadderTable` maps over solver-generated reports, `PuzzleBoard` maps over parsed grid rows, and hub pages map over nothing at all. The line is authored prose versus computed data.
 
 Values that must not drift from generated output are the exception that proves the rule: guide prose reads its numbers from `getTierTechniqueReport(difficulty)` and difficulty landers read clue counts from `getDifficultyClueCount(difficulty)`, so a regenerated sample updates the sentence and the table together.
 
-### 2.5 Compound children: one source for the schema and the visible copy
+### 2.5 Typed entries: one source for the schema and the visible copy
 
-This is the core pattern of `src/seo`, and the reason the package has a slot toolkit at all.
-
-Multi-entry authored content — FAQ entries, how-to steps, feature bullets, breadcrumb items — is expressed as **sentinel children the parent walks by type**, never as a string-array prop or an object-array prop:
+Multi-entry authored content (FAQ entries, how-to steps, feature bullets, breadcrumb items) is a typed list the parent component reads. The list is a `const` in the route file, above the page component. A list whose entries use `buildLocalizedPagePath`, `t`, `<Trans>`, a prop or a local value goes inside the component: code at module level runs before a locale is active, so a localized path would be the English one there. Lint rejects `buildLocalizedPagePath` and `getActiveLocale` outside a function.
 
 ```tsx
-<FaqPage>
-    <FaqHeading>X-Wing FAQ</FaqHeading>
-    <Faq>
-        <FaqQuestion>Does an X-Wing place a digit directly?</FaqQuestion>
-        <FaqAnswer>No. It only proves that a digit cannot appear in certain cells.</FaqAnswer>
-    </Faq>
-</FaqPage>
+const FAQ_ENTRIES = [
+    {
+        question: 'Does an X-Wing place a digit directly?',
+        answer: 'No. It only proves that a digit cannot appear in certain cells.'
+    }
+];
+
+const XWingPage = () => <FaqPage entries={FAQ_ENTRIES} heading="X-Wing FAQ" />;
 ```
 
-The mechanics live in four small utilities:
+Plain copy is a string. Copy with links, emphasis or a `<Trans>` is JSX, so the visible output keeps its markup.
 
-- `createSlot()` (`src/seo/utils/create-slot.util.ts`) returns a component that renders `null`. Sentinels are pure data carriers; they never produce DOM themselves.
-- `SlotComponentType<Props>` (`src/seo/types/slot-component.type.ts`) types them, and `SlotChildrenPropsInterface` types the children-only ones.
-- `findSlots(children, Slot)` and `findSlot(children, Slot)` (`src/seo/utils/find-slots.util.ts`, `find-slot.util.ts`) filter `Children.toArray(children)` by `child.type === Slot` and hand back typed elements.
-- `extractNodeText(node)` (`src/seo/utils/extract-node-text.util.ts`) walks a node tree down to strings and numbers, collapses whitespace, and returns a plain string.
+The parent does two jobs from the same list:
 
-The parent then does both jobs from the same children:
+- For JSON-LD it turns each node into a string with `extractNodeText(node)` (`src/seo/utils/extract-node-text.util.ts`), which reads a node down to its strings and numbers and collapses whitespace.
+- For visible output it renders the node **directly**.
 
-- For JSON-LD it turns each child’s nodes into a string with `extractNodeText` and feeds `JsonLd`.
-- For visible output it renders the child’s nodes **directly**, so the markup keeps its links and emphasis.
+That is what makes the schema and the visible copy incapable of drifting: both outputs come from one list. Never pass a second, plain-text copy of an entry for the schema.
 
-That is what makes the schema and the visible copy structurally incapable of drifting: there is one set of children, and both outputs are derived from it. A rendered FAQ that is also passed to a schema builder as an array is the anti-pattern this replaces — the two copies stay in sync only until someone edits one of them.
+| Primitive                   | Entries                             | Emits JSON-LD                                     | Emits visible output                        |
+| --------------------------- | ----------------------------------- | ------------------------------------------------- | ------------------------------------------- |
+| `FaqPage`                   | `entries` of `{ question, answer }` | `FAQPage`                                         | yes, an `<h2>` plus a `<details>` accordion |
+| `HowTo`                     | `steps` of `{ name, text }`         | `HowTo`, with `withSchema`                        | yes, an ordered list                        |
+| `SoftwareApplicationSchema` | `features`, one node each           | `SoftwareApplication` with `featureList`          | yes, a feature `<ul>`                       |
+| `PageHeader`                | `breadcrumbs` of `{ label, path? }` | `BreadcrumbList` (through `BreadcrumbListSchema`) | yes, a `<nav><ol>` trail                    |
+| `Breadcrumbs`               | `items` of `{ label, path? }`       | `BreadcrumbList` (through `BreadcrumbListSchema`) | yes, a `<nav><ol>` trail                    |
+| `BreadcrumbListSchema`      | `items` of `{ label, path? }`       | `BreadcrumbList`                                  | no, schema only                             |
 
-**Which primitives are compound today:**
-
-| Primitive                   | Slot children                                    | Emits JSON-LD                                     | Emits visible output                        |
-| --------------------------- | ------------------------------------------------ | ------------------------------------------------- | ------------------------------------------- |
-| `FaqPage`                   | `FaqHeading`, `Faq` → `FaqQuestion`, `FaqAnswer` | `FAQPage`                                         | yes, an `<h2>` plus a `<details>` accordion |
-| `HowTo`                     | `HowToStep name=`                                | none                                              | yes, an ordered list                        |
-| `SoftwareApplicationSchema` | `SoftwareApplicationFeature`                     | `SoftwareApplication` with `featureList`          | yes, a feature `<ul>`                       |
-| `Breadcrumbs`               | `BreadcrumbListItem path=`                       | `BreadcrumbList` (through `BreadcrumbListSchema`) | yes, a `<nav><ol>` trail                    |
-| `BreadcrumbListSchema`      | `BreadcrumbListItem path=`                       | `BreadcrumbList`                                  | no, schema only                             |
-
-`ArticleSchema` is the deliberate exception: its headline, description, dates, and image are single values whose one source of truth is the metadata sidecar, so it takes the whole sidecar as `metadata` rather than a row of free-typed strings. Article routes render it explicitly from the same sidecar used by `PageHeader`; the header itself emits no Article schema. Home and collection hubs omit `ArticleSchema`. That is the same anti-drift guarantee the slot primitives give, achieved with one shared object instead of one shared set of children.
+`ArticleSchema` takes no list: its headline, description, dates, and image are single values whose one source of truth is the metadata sidecar, so it takes the whole sidecar as `metadata`. Article routes render it explicitly from the same sidecar used by `PageHeader`; the header itself emits no Article schema. Home and collection hubs omit `ArticleSchema`.
 
 The home page is the one content page with no `PageHeader` and no `Article` schema: it is a `WebSite` plus `SoftwareApplication` surface, not an article, and a product landing page does not want a “Updated …” line above the fold.
 
-`HowTo` renders the visible steps. Pass `withSchema` to publish HowTo JSON-LD from the same `HowToStep` children. Prefer `Breadcrumbs` over `BreadcrumbListSchema` unless a page renders the trail itself in a different shape.
+Prefer `Breadcrumbs` over `BreadcrumbListSchema` unless a page renders the trail itself in a different shape.
 
-**When not to use slots.** Compound children are for authored content. Data that is computed, generated, or enumerated at build time stays a prop the component maps over — `TierLadderTable` reading `getTierTechniqueReports()`, `PuzzleBoard` parsing a givens string, `TechniqueExampleBoard` rendering a `TechniqueExampleInterface`. Hand-listing generated rows as JSX children would be worse, not better.
-
-**Adding a new compound primitive.** Create the sentinel with `createSlot()` in its own folder, create the parent in its own folder, walk children with `findSlots`, and render both outputs. Never bolt an array prop onto an existing primitive to avoid writing the sentinel.
+A component that only places its content takes `children` and renders them. `PrintableDownloadCard` puts the `<li>` facts of a page above its own file size line that way. No component reads or filters its `children`: `react/no-react-children` is on.
 
 ### 2.6 Composition shells provide chrome only; children beat prop bags
 
@@ -161,7 +152,7 @@ A shell must never branch on slug, look content up from a registry, pick a page 
 The same rule applies one level down, to every primitive:
 
 - Primary content is `children`. `TechniqueSummary`, `TechniqueWorkedExample`, `PuzzleBoard`, `TierLadderTable`, and `TechniqueFrequencyTable` all take their caption or body as `children`, not as a `caption`/`title`/`content` node prop.
-- Named `ReactNode` props and `render*` props are not used here. If a component needs two distinct content regions, it needs two sentinel slots or two components — not two node props.
+- `render*` props are not used here, and a `ReactNode` prop only where the component also derives structured data from it (§2.5). If a component needs two distinct content regions, it needs two components.
 - Boolean props do not accumulate. Two or more independent booleans on one component means the variants should be separate components. Prefer an explicit variant component over `isCompact` plus `hasFooter` plus `showTitle`.
 - Prefer `Pick<PageMetadataInterface, 'path' | 'title'>` over the full interface when a component only needs those fields — the navigation chains do this when taking sidecars, which keeps them usable with any sidecar without depending on the whole shape.
 
@@ -169,7 +160,7 @@ The same rule applies one level down, to every primitive:
 
 A page never passes site identity down. Site name, origin, tagline, description, locales, and theme colors live once in `src/seo/constants/site.constant.ts`, and every primitive that needs them imports them itself.
 
-- `ArticleSchema` and `SoftwareApplicationSchema` resolve their `url` through `buildLocaleUrl(DEFAULT_LOCALE, path)` and their publisher through `SITE_NAME` internally. `ArticleSchema` also resolves its `image` through `buildOgImageUrl`, the same helper `buildPageMetadata` uses for the Open Graph image. Callers pass a sidecar, not an origin.
+- `ArticleSchema` and `SoftwareApplicationSchema` resolve their `url` through `buildLocaleUrl` and their publisher through `SITE_NAME` internally. `ArticleSchema` also resolves its `image` through `buildOgImageUrl`, the same helper `buildPageMetadata` uses for the Open Graph image. Callers pass a sidecar, not an origin.
 - `buildPageMetadata` resolves canonical and hreflang through `buildAlternates` internally. Callers pass a sidecar, not a canonical URL.
 - `TechniquePageHeader` builds its own `Home > Sudoku techniques > <title>` trail from the two hub sidecars. Callers pass the page's own sidecar, not a title and not a breadcrumb array.
 - `SiteHeader` and `SiteFooter` resolve every destination through the target page’s sidecar. Neither takes props.
@@ -208,46 +199,46 @@ These are the root `AGENTS.md` rules, restated where they bite hardest on conten
 
 Check this table before writing a new component. Most concerns already have one.
 
-| Concern                                  | Primitive or utility                                                                | Shape                                                                                                          |
-| ---------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Page metadata object                     | `buildPageMetadata(pageMetadata)` — `src/seo/utils/build-page-metadata.util.ts`     | takes a `PageMetadataInterface`; returns title, description, alternates, Open Graph, Twitter, and date tags    |
-| Canonical plus hreflang                  | `buildAlternates(metadata, locale)`, `buildLanguageAlternates(metadata)`            | called inside `buildPageMetadata`; call directly only outside a page                                           |
-| Absolute URL for a path                  | `buildLocaleUrl(locale, path)`                                                      | the only way to build a site URL; never concatenate `SITE_ORIGIN` by hand                                      |
-| Any JSON-LD payload                      | `JsonLd data=`                                                                      | escapes angle brackets; every schema primitive renders through it                                              |
-| FAQ, schema and visible together         | `FaqPage` + `FaqHeading` + `Faq` → `FaqQuestion` / `FaqAnswer`                      | emits `FAQPage` JSON-LD and an `<h2>` plus a `<details>` accordion from one set of children                    |
-| Visible how-to steps                     | `HowTo name=` + `HowToStep name=`                                                   | renders an ordered list only; no HowTo JSON-LD                                                                 |
-| Breadcrumbs, schema and visible together | `Breadcrumbs` + `BreadcrumbListItem path=`                                          | omit `path` on the last item; it renders as the current page                                                   |
-| Breadcrumbs, schema only                 | `BreadcrumbListSchema` + `BreadcrumbListItem path=`                                 | used internally by `Breadcrumbs`                                                                               |
-| Page header                              | `PageHeader metadata=` + `BreadcrumbListItem path=`                                 | breadcrumbs, the `<h1>` and the visible updated date; no Article schema                                        |
-| Technique page header                    | `TechniquePageHeader metadata=`                                                     | `PageHeader` with the fixed `Home > Sudoku techniques > <title>` trail                                         |
-| Visible freshness date                   | `UpdatedDate updatedAt=`                                                            | rendered by `PageHeader`; a `<time dateTime>` line under the `<h1>`                                            |
-| Article dates and byline schema          | `ArticleSchema metadata=`                                                           | rendered explicitly by article routes; takes the whole sidecar, never free-typed strings                       |
-| Hub collection schema                    | `ItemListSchema metadata= items=`                                                   | schema only; `CollectionPage` wrapping an `ItemList`, one entry per linked sidecar                             |
-| Site-wide `WebSite` schema               | `WebSiteSchema metadata=`                                                           | schema only; the home page's `WebSite` JSON-LD, resolved from its own sidecar                                  |
-| Technique and tier display names         | `buildTechniquePageNames(technique)`, `buildDifficultyPageTitle(difficulty)`        | sidecar titles derive from `TECHNIQUE_NAMES` / `DIFFICULTY_NAMES`, the one authority per name                  |
-| App or feature list                      | `SoftwareApplicationSchema path= name= description=` + `SoftwareApplicationFeature` | emits `SoftwareApplication` JSON-LD with `featureList` and a visible feature list                              |
-| Worked technique example                 | `TechniqueWorkedExample board= technique=` + caption children                       | the only worked-example entry point; drives the static table and the live board from one board string          |
-| Static example board                     | `TechniqueExampleBoard example=` + caption children                                 | rendered by `TechniqueWorkedExample`; takes the built example view model                                       |
-| Playable board embed                     | `TechniquePlayableBoard board= technique=` + children                               | client island, intent-gated; wraps the static table                                                            |
-| Live engine board                        | `TechniqueLiveBoard board= technique=`                                              | mounted by the island through `next/dynamic`; owns `FieldEngine`                                               |
-| Live board labels                        | `FIELD_LABELS` — `src/techniques/constants/field-labels.constant.ts`                | `field-dom` ships no strings; every control label comes from here                                              |
-| Step narration text                      | `renderTechniqueNarration`                                                          | turns the structured step payload into prose for all technique pages; never hand-write per-technique narration |
-| Plain puzzle grid                        | `PuzzleBoard givens=` + caption children                                            | parses an 81-character string with `parsePuzzleGivens`; no candidates, no highlighting                         |
-| TL;DR summary box                        | `TechniqueSummary` + children                                                       | the labelled aside above the long-form sections                                                                |
-| Prev / next technique                    | `TechniqueNavigation technique=`                                                    | derives neighbours from `TECHNIQUE_PAGE_LADDER`                                                                |
-| Prev / next difficulty                   | `DifficultyNavigation previous= next=`                                              | takes sidecars; order follows `DIFFICULTY_LADDER`; renders through `PageChain`                                 |
-| Generic prev / next chain                | `PageChain ariaLabel= previousLabel= nextLabel= previous= next=`                    | the shared chain shell behind `TechniqueNavigation` and `DifficultyNavigation`                                 |
-| Link to a technique page                 | `TechniqueLink technique=`                                                          | resolves `TECHNIQUE_PAGE_PATHS` and `TECHNIQUE_NAMES` for a `SolutionTechniqueEnum`                            |
-| Ordered links to several techniques      | `TechniqueLinkList techniques=`                                                     | comma-and-"and" joined `TechniqueLink`s over computed technique order, e.g. `TECHNIQUE_PAGE_LADDER`            |
-| Clue count for a tier                    | `getDifficultyClueCount(difficulty)`                                                | the number every difficulty and printable page quotes                                                          |
-| Measured tier facts                      | `getTierTechniqueReport(difficulty)`, `getTierTechniqueReports()`                   | reads committed generated reports; prose must read numbers from here, not repeat literals                      |
-| Generated difficulty tables              | `TierLadderTable`, `TechniqueFrequencyTable` + caption children                     | render `getTierTechniqueReports()`; caption is `children`                                                      |
-| Printable download block                 | `PrintableDownloadCard title= fileName=` + `PrintableDownloadFact` children         | facts (puzzle count, page count, file size, solutions) are page-owned children                                 |
-| Printable page counts                    | `getPrintableBookletPageCount(...)`, `PrintableDownloadCard`                        | page counts are derived; the download card reads PDF bytes and renders the file size                           |
-| Solver workbench                         | `SolverWorkbench`                                                                   | the client island for the step-by-step solver page                                                             |
-| Site chrome                              | `SiteHeader`, `SiteFooter`                                                          | rendered by the root layout; no props, links resolved through sidecars                                         |
-| Brand constants                          | `src/seo/constants/site.constant.ts`                                                | `SITE_NAME`, `SITE_ORIGIN`, `SITE_PLAY_URL`, `SITE_TAGLINE`, `SITE_DESCRIPTION`, locales, theme colors         |
-| Slot toolkit                             | `createSlot`, `findSlot`, `findSlots`, `extractNodeText`                            | the machinery behind every compound primitive                                                                  |
+| Concern                                  | Primitive or utility                                                            | Shape                                                                                                          |
+| ---------------------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Page metadata object                     | `buildPageMetadata(pageMetadata)` — `src/seo/utils/build-page-metadata.util.ts` | takes a `PageMetadataInterface`; returns title, description, alternates, Open Graph, Twitter, and date tags    |
+| Canonical plus hreflang                  | `buildAlternates(metadata, locale)`, `buildLanguageAlternates(metadata)`        | called inside `buildPageMetadata`; call directly only outside a page                                           |
+| Absolute URL for a path                  | `buildLocaleUrl(locale, path)`                                                  | the only way to build a site URL; never concatenate `SITE_ORIGIN` by hand                                      |
+| Any JSON-LD payload                      | `JsonLd data=`                                                                  | escapes angle brackets; every schema primitive renders through it                                              |
+| FAQ, schema and visible together         | `FaqPage heading= entries=`                                                     | emits `FAQPage` JSON-LD and an `<h2>` plus a `<details>` accordion from one list                               |
+| Visible how-to steps                     | `HowTo name= steps=`                                                            | renders an ordered list; `withSchema` adds the HowTo JSON-LD                                                   |
+| Breadcrumbs, schema and visible together | `Breadcrumbs items=`                                                            | omit `path` on the last item; it renders as the current page                                                   |
+| Breadcrumbs, schema only                 | `BreadcrumbListSchema items=`                                                   | used internally by `Breadcrumbs`                                                                               |
+| Page header                              | `PageHeader metadata= breadcrumbs=`                                             | breadcrumbs, the `<h1>` and the visible updated date; no Article schema                                        |
+| Technique page header                    | `TechniquePageHeader metadata=`                                                 | `PageHeader` with the fixed `Home > Sudoku techniques > <title>` trail                                         |
+| Visible freshness date                   | `UpdatedDate updatedAt=`                                                        | rendered by `PageHeader`; a `<time dateTime>` line under the `<h1>`                                            |
+| Article dates and byline schema          | `ArticleSchema metadata=`                                                       | rendered explicitly by article routes; takes the whole sidecar, never free-typed strings                       |
+| Hub collection schema                    | `ItemListSchema metadata= items=`                                               | schema only; `CollectionPage` wrapping an `ItemList`, one entry per linked sidecar                             |
+| Site-wide `WebSite` schema               | `WebSiteSchema metadata=`                                                       | schema only; the home page's `WebSite` JSON-LD, resolved from its own sidecar                                  |
+| Technique and tier display names         | `buildTechniquePageNames(technique)`, `buildDifficultyPageTitle(difficulty)`    | sidecar titles derive from `TECHNIQUE_NAMES` / `DIFFICULTY_NAMES`, the one authority per name                  |
+| App or feature list                      | `SoftwareApplicationSchema locale= path= name= description= features=`          | emits `SoftwareApplication` JSON-LD with `featureList` and a visible feature list                              |
+| Worked technique example                 | `TechniqueWorkedExample board= technique=` + caption children                   | the only worked-example entry point; drives the static table and the live board from one board string          |
+| Static example board                     | `TechniqueExampleBoard example=` + caption children                             | rendered by `TechniqueWorkedExample`; takes the built example view model                                       |
+| Playable board embed                     | `TechniquePlayableBoard board= technique=` + children                           | client island, intent-gated; wraps the static table                                                            |
+| Live engine board                        | `TechniqueLiveBoard board= technique=`                                          | mounted by the island through `next/dynamic`; owns `FieldEngine`                                               |
+| Live board labels                        | `FIELD_LABELS` — `src/techniques/constants/field-labels.constant.ts`            | `field-dom` ships no strings; every control label comes from here                                              |
+| Step narration text                      | `renderTechniqueNarration`                                                      | turns the structured step payload into prose for all technique pages; never hand-write per-technique narration |
+| Plain puzzle grid                        | `PuzzleBoard givens=` + caption children                                        | parses an 81-character string with `parsePuzzleGivens`; no candidates, no highlighting                         |
+| TL;DR summary box                        | `TechniqueSummary` + children                                                   | the labelled aside above the long-form sections                                                                |
+| Prev / next technique                    | `TechniqueNavigation technique=`                                                | derives neighbours from `TECHNIQUE_PAGE_LADDER`                                                                |
+| Prev / next difficulty                   | `DifficultyNavigation previous= next=`                                          | takes sidecars; order follows `DIFFICULTY_LADDER`; renders through `PageChain`                                 |
+| Generic prev / next chain                | `PageChain ariaLabel= previousLabel= nextLabel= previous= next=`                | the shared chain shell behind `TechniqueNavigation` and `DifficultyNavigation`                                 |
+| Link to a technique page                 | `TechniqueLink technique=`                                                      | resolves `TECHNIQUE_PAGE_PATHS` and `TECHNIQUE_NAMES` for a `SolutionTechniqueEnum`                            |
+| Ordered links to several techniques      | `TechniqueLinkList techniques=`                                                 | comma-and-"and" joined `TechniqueLink`s over computed technique order, e.g. `TECHNIQUE_PAGE_LADDER`            |
+| Clue count for a tier                    | `getDifficultyClueCount(difficulty)`                                            | the number every difficulty and printable page quotes                                                          |
+| Measured tier facts                      | `getTierTechniqueReport(difficulty)`, `getTierTechniqueReports()`               | reads committed generated reports; prose must read numbers from here, not repeat literals                      |
+| Generated difficulty tables              | `TierLadderTable`, `TechniqueFrequencyTable` + caption children                 | render `getTierTechniqueReports()`; caption is `children`                                                      |
+| Printable download block                 | `PrintableDownloadCard title= fileName=` + `<li>` children                      | the page passes the facts as `<li>`; the card adds the file size                                               |
+| Printable page counts                    | `getPrintableBookletPageCount(...)`, `PrintableDownloadCard`                    | page counts are derived; the download card reads PDF bytes and renders the file size                           |
+| Solver workbench                         | `SolverWorkbench`                                                               | the client island for the step-by-step solver page                                                             |
+| Site chrome                              | `SiteHeader`, `SiteFooter`                                                      | rendered by the root layout; no props, links resolved through sidecars                                         |
+| Brand constants                          | `src/seo/constants/site.constant.ts`                                            | `SITE_NAME`, `SITE_ORIGIN`, `SITE_PLAY_URL`, `SITE_TAGLINE`, `SITE_DESCRIPTION`, locales, theme colors         |
+| Text of a node                           | `extractNodeText`                                                               | the plain text the schema primitives publish                                                                   |
 
 ---
 
@@ -294,9 +285,9 @@ Treat a rejected submission as a configuration question, not a retry loop: reche
 1. Create `src/app/(en)/<route>/metadata.ts` with a `PageMetadataInterface` object: `path`, a short `title`, the `<h1>` text as `headline`, a keyword-first `metaTitle`, a `metaDescription` that reads as a sentence, `publishedAt`, `updatedAt`, `changeFrequency`, `priority`.
 2. Create `src/app/(en)/<route>/page.tsx` and export `const metadata: Metadata = buildPageMetadata(<page>Metadata);`.
 3. Register the sidecar in `src/seo/registries/page-metadata.registry.ts`, placed in the reading order of the site, not alphabetically.
-4. Open with `PageHeader metadata=` and `BreadcrumbListItem` children — it renders the trail, the `<h1>` and the visible updated date — then a definition-first opening paragraph that answers the query in the first sentence. The home route alone renders a plain `<h1>` through `resolvePageHeadline`.
+4. Open with `PageHeader metadata= breadcrumbs=` — it renders the trail, the `<h1>` and the visible updated date — then a definition-first opening paragraph that answers the query in the first sentence. The home route alone renders a plain `<h1>` through `resolvePageHeadline`.
 5. Write the body copy inline. Reach for the concern → primitive table before writing any new component.
-6. Add the extra schema the page earns: `ArticleSchema` explicitly on article routes, `SoftwareApplicationSchema` for product surfaces and `FaqPage` for questions. Use `HowTo` for visible procedures without HowTo JSON-LD. Feed each one children or sidecar fields — never a duplicated string.
+6. Add the extra schema the page earns: `ArticleSchema` explicitly on article routes, `SoftwareApplicationSchema` for product surfaces and `FaqPage` for questions. Use `HowTo` for visible procedures, and `withSchema` only where the page should publish HowTo JSON-LD. Feed each one an entry list or sidecar fields — never a duplicated string.
 7. Link outward through neighbouring sidecars, and add the inbound link from at least one hub page so the new URL is reachable.
 8. Add prev / next navigation if the page belongs to a chain.
 9. Run `bun run --cwd apps/landing-app ts` and `bun run --cwd apps/landing-app lint`, then the root validation sequence: `bun run format && bun run ts && bun run lint && bun run deadcode && bun run cpd`.

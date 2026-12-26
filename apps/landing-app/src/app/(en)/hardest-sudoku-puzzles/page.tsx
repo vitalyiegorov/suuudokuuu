@@ -5,12 +5,7 @@ import Link from 'next/link';
 import { AI_ESCARGOT, EASTER_MONSTER, EVEREST, GOLDEN_NUGGET, PLATINUM_BLONDE } from '../../../hardest/constants/famous-puzzle.constant';
 import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { SITE_PLAY_URL } from '../../../seo/constants/site.constant';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
@@ -40,13 +35,49 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(hardestSudokuPuzzlesPageMetadata);
 
+const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Hardest sudoku puzzles' }];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'What is the hardest sudoku puzzle ever?',
+        answer: 'There is no single agreed answer, because different SE raters score forcing chains differently. AI Escargot (2006) was the first puzzle widely publicized as the hardest; independent raters now place Arto Inkala’s 2012 puzzle, nicknamed “Everest,” and computer-generated puzzles like Platinum Blonde and Golden Nugget higher on the SE scale.'
+    },
+    {
+        question: 'What is a Sudoku Explainer (SE) rating?',
+        answer: (
+            <>
+                A 1.0–12.0 difficulty score that rates a puzzle by the hardest named technique its optimal solve path requires. Simple
+                singles sit near 1.5; fish and wing patterns sit in the 3–4 range; forcing chains and nets push a puzzle past SE 8. The{' '}
+                <Link href={sudokuDifficultyRatingPageMetadata.path}>SE rating guide</Link> walks the full ladder with generated data.
+            </>
+        )
+    },
+    {
+        question: 'Are 17-clue sudokus the hardest?',
+        answer: (
+            <>
+                No. Clue count and logical difficulty are independent facts about a puzzle. Most 17-clue puzzles solve with ordinary
+                techniques; AI Escargot has 23 givens and is far harder than the typical 17-clue grid. Read the{' '}
+                <Link href={seventeenClueSudokuPageMetadata.path}>17-clue sudoku guide</Link> for the full explanation.
+            </>
+        )
+    },
+    {
+        question: 'Can I play the hardest sudoku puzzles on Suuudokuuu?',
+        answer: (
+            <>
+                Yes. The <Link href={infinitySudokuPageMetadata.path}>Infinity tier</Link> serves Everest, Platinum Blonde, AI Escargot and
+                other record puzzles for free. One step below it, <Link href={hellSudokuPageMetadata.path}>Hell tier</Link> serves verified
+                puzzles that each need a forcing chain after chains, coloring and AIC run out.
+            </>
+        )
+    }
+];
+
 const HardestSudokuPuzzlesPage = () => (
     <main>
         <ArticleSchema metadata={hardestSudokuPuzzlesPageMetadata} />
-        <PageHeader metadata={hardestSudokuPuzzlesPageMetadata}>
-            <BreadcrumbListItem path={homePageMetadata.path}>Home</BreadcrumbListItem>
-            <BreadcrumbListItem>Hardest sudoku puzzles</BreadcrumbListItem>
-        </PageHeader>
+        <PageHeader metadata={hardestSudokuPuzzlesPageMetadata} breadcrumbs={BREADCRUMBS} />
         <p>
             The hardest sudoku puzzles in the world are not the ones with the fewest clues. They are a small set of hand-crafted or
             computer-searched grids built specifically to defeat every named human solving technique, leaving only long forcing chains and
@@ -186,41 +217,7 @@ const HardestSudokuPuzzlesPage = () => (
             not the same property. Measured on our own scale, Hell sits clearly past the generated Nightmare tier and still well below the
             puzzles on this page.
         </p>
-        <FaqPage>
-            <FaqHeading>Hardest Sudoku FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>What is the hardest sudoku puzzle ever?</FaqQuestion>
-                <FaqAnswer>
-                    There is no single agreed answer, because different SE raters score forcing chains differently. AI Escargot (2006) was
-                    the first puzzle widely publicized as the hardest; independent raters now place Arto Inkala’s 2012 puzzle, nicknamed
-                    “Everest,” and computer-generated puzzles like Platinum Blonde and Golden Nugget higher on the SE scale.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>What is a Sudoku Explainer (SE) rating?</FaqQuestion>
-                <FaqAnswer>
-                    A 1.0–12.0 difficulty score that rates a puzzle by the hardest named technique its optimal solve path requires. Simple
-                    singles sit near 1.5; fish and wing patterns sit in the 3–4 range; forcing chains and nets push a puzzle past SE 8. The{' '}
-                    <Link href={sudokuDifficultyRatingPageMetadata.path}>SE rating guide</Link> walks the full ladder with generated data.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Are 17-clue sudokus the hardest?</FaqQuestion>
-                <FaqAnswer>
-                    No. Clue count and logical difficulty are independent facts about a puzzle. Most 17-clue puzzles solve with ordinary
-                    techniques; AI Escargot has 23 givens and is far harder than the typical 17-clue grid. Read the{' '}
-                    <Link href={seventeenClueSudokuPageMetadata.path}>17-clue sudoku guide</Link> for the full explanation.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can I play the hardest sudoku puzzles on Suuudokuuu?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. The <Link href={infinitySudokuPageMetadata.path}>Infinity tier</Link> serves Everest, Platinum Blonde, AI Escargot
-                    and other record puzzles for free. One step below it, <Link href={hellSudokuPageMetadata.path}>Hell tier</Link> serves
-                    verified puzzles that each need a forcing chain after chains, coloring and AIC run out.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Hardest Sudoku FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

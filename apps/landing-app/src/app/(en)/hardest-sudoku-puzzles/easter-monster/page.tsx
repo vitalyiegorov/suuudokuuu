@@ -4,11 +4,7 @@ import { FamousPuzzleBoard } from '../../../../hardest/components/famous-puzzle-
 import { FamousPuzzlePageHeader } from '../../../../hardest/components/famous-puzzle-page-header/famous-puzzle-page-header';
 import { FamousPuzzleWalkthrough } from '../../../../hardest/components/famous-puzzle-walkthrough/famous-puzzle-walkthrough';
 import { EASTER_MONSTER } from '../../../../hardest/constants/famous-puzzle.constant';
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { solverPageMetadata } from '../../solver/metadata';
 import { hardestSudokuPuzzlesPageMetadata } from '../metadata';
@@ -18,6 +14,17 @@ import { easterMonsterPageMetadata } from './metadata';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = buildPageMetadata(easterMonsterPageMetadata);
+
+const FAQ_ENTRIES = [
+    {
+        question: 'Has Easter Monster been solved without a computer?',
+        answer: 'Yes. Bob Hanson and Dave Marans published a complete logical solution in 2008, and it is the best-known human solution of any record puzzle.'
+    },
+    {
+        question: 'What is the SE rating of Easter Monster?',
+        answer: 'Suuudokuuu’s own rater reports it at its ceiling, which means harder than every technique the engine implements. This page does not quote an outside figure.'
+    }
+];
 
 const EasterMonsterPage = () => (
     <main>
@@ -46,23 +53,7 @@ const EasterMonsterPage = () => (
             engine has no notion of symmetry and grinds forward one cheapest step at a time. Replay any of its steps in the{' '}
             <Link href={solverPageMetadata.path}>step-by-step solver</Link> to see it on a live board.
         </p>
-        <FaqPage>
-            <FaqHeading>Easter Monster sudoku FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>Has Easter Monster been solved without a computer?</FaqQuestion>
-                <FaqAnswer>
-                    Yes. Bob Hanson and Dave Marans published a complete logical solution in 2008, and it is the best-known human solution
-                    of any record puzzle.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>What is the SE rating of Easter Monster?</FaqQuestion>
-                <FaqAnswer>
-                    Suuudokuuu’s own rater reports it at its ceiling, which means harder than every technique the engine implements. This
-                    page does not quote an outside figure.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Easter Monster sudoku FAQ" entries={FAQ_ENTRIES} />
     </main>
 );
 

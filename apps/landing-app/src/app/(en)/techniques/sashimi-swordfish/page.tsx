@@ -1,11 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { FaqAnswer } from '../../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../../seo/components/faq/faq';
-import { HowToStep } from '../../../../seo/components/how-to-step/how-to-step';
 import { HowTo } from '../../../../seo/components/how-to/how-to';
 import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
 import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link';
@@ -21,6 +16,44 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = buildPageMetadata(sashimiSwordfishPageMetadata);
 
 const EXAMPLE_BOARD = '953168742862734951417..28367.6..3.252816453973.527..68.38.2.674.7438.2196294.7583';
+
+const HOW_TO_STEPS = [
+    {
+        name: 'Look for a thin base line',
+        text: 'Find three lines where a digit’s candidates mostly line up across three cover lines, but one base line has only one candidate inside them.'
+    },
+    {
+        name: 'Find that base line’s leftover candidate',
+        text: 'Confirm the thin base line has exactly one more candidate for the digit, sitting outside the three cover lines. That is the fin.'
+    },
+    {
+        name: 'Check which cells share the fin’s box',
+        text: 'Look at the cells inside the cover lines, outside the three base lines, and keep only the ones that also share a box with the fin.'
+    },
+    {
+        name: 'Eliminate the digit there',
+        text: 'Remove the digit from that narrower set of cells, remembering that cells inside a base line itself are never eliminated.'
+    }
+];
+
+const FAQ_ENTRIES = [
+    {
+        question: 'How is this different from a Finned Swordfish?',
+        answer: 'A Finned Swordfish keeps all three base lines at their full corner count and adds one stray candidate. A Sashimi Swordfish instead lets one base line drop to a single cover-line candidate, with the fin taking the place of the missing one.'
+    },
+    {
+        question: 'Can more than one base line be cut at once?',
+        answer: 'No. At least two of the three base lines need to keep enough cover-line coverage for the fish to still prove anything; cutting more than one line collapses the pattern.'
+    },
+    {
+        question: 'Does the sashimi cut change where eliminations land?',
+        answer: 'No. Eliminations still land only on cells inside the cover lines that also share the fin’s box. The cut changes how thin the base lines are, not the elimination rule.'
+    },
+    {
+        question: 'What comes after the fish family in difficulty?',
+        answer: 'The wing patterns — XY-Wing, XYZ-Wing and W-Wing — which reason about bivalue cells and strong links rather than rows and columns of the same digit.'
+    }
+];
 
 const SashimiSwordfishPage = () => (
     <main>
@@ -69,23 +102,7 @@ const SashimiSwordfishPage = () => (
             shares the fin’s box and column 5 cannot itself be the source of that elimination. The solver removes the 1 and leaves 9 behind.
         </p>
         <h2>How to spot a Sashimi Swordfish</h2>
-        <HowTo name="How to spot a Sashimi Swordfish in Sudoku">
-            <HowToStep name="Look for a thin base line">
-                Find three lines where a digit’s candidates mostly line up across three cover lines, but one base line has only one
-                candidate inside them.
-            </HowToStep>
-            <HowToStep name="Find that base line’s leftover candidate">
-                Confirm the thin base line has exactly one more candidate for the digit, sitting outside the three cover lines. That is the
-                fin.
-            </HowToStep>
-            <HowToStep name="Check which cells share the fin’s box">
-                Look at the cells inside the cover lines, outside the three base lines, and keep only the ones that also share a box with
-                the fin.
-            </HowToStep>
-            <HowToStep name="Eliminate the digit there">
-                Remove the digit from that narrower set of cells, remembering that cells inside a base line itself are never eliminated.
-            </HowToStep>
-        </HowTo>
+        <HowTo name="How to spot a Sashimi Swordfish in Sudoku" steps={HOW_TO_STEPS} />
         <h2>Common mistakes</h2>
         <ul>
             <li>Requiring every base line to reach two or three of the cover lines. A sashimi cut means one base line only reaches one.</li>
@@ -108,38 +125,7 @@ const SashimiSwordfishPage = () => (
             replaces a missing corner, and compare it with the two-line <TechniqueLink technique={SolutionTechniqueEnum.SashimiXWing} />.
             The underlying fish is the ordinary <TechniqueLink technique={SolutionTechniqueEnum.Swordfish} />.
         </p>
-        <FaqPage>
-            <FaqHeading>Sashimi Swordfish FAQ</FaqHeading>
-            <Faq>
-                <FaqQuestion>How is this different from a Finned Swordfish?</FaqQuestion>
-                <FaqAnswer>
-                    A Finned Swordfish keeps all three base lines at their full corner count and adds one stray candidate. A Sashimi
-                    Swordfish instead lets one base line drop to a single cover-line candidate, with the fin taking the place of the missing
-                    one.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Can more than one base line be cut at once?</FaqQuestion>
-                <FaqAnswer>
-                    No. At least two of the three base lines need to keep enough cover-line coverage for the fish to still prove anything;
-                    cutting more than one line collapses the pattern.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>Does the sashimi cut change where eliminations land?</FaqQuestion>
-                <FaqAnswer>
-                    No. Eliminations still land only on cells inside the cover lines that also share the fin’s box. The cut changes how thin
-                    the base lines are, not the elimination rule.
-                </FaqAnswer>
-            </Faq>
-            <Faq>
-                <FaqQuestion>What comes after the fish family in difficulty?</FaqQuestion>
-                <FaqAnswer>
-                    The wing patterns — XY-Wing, XYZ-Wing and W-Wing — which reason about bivalue cells and strong links rather than rows
-                    and columns of the same digit.
-                </FaqAnswer>
-            </Faq>
-        </FaqPage>
+        <FaqPage heading="Sashimi Swordfish FAQ" entries={FAQ_ENTRIES} />
         <TechniqueNavigation technique={SolutionTechniqueEnum.SashimiSwordfish} />
     </main>
 );

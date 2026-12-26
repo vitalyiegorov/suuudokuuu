@@ -21,12 +21,7 @@ import { buildChatPlayLabels } from '../../../play/utils/build-chat-play-labels.
 import { formatSeRatingRange } from '../../../rating/utils/format-se-rating-range.util';
 import { getTierTechniqueReport } from '../../../rating/utils/get-tier-technique-reports.util';
 import { ArticleSchema } from '../../../seo/components/article-schema/article-schema';
-import { BreadcrumbListItem } from '../../../seo/components/breadcrumb-list-item/breadcrumb-list-item';
-import { FaqAnswer } from '../../../seo/components/faq-answer/faq-answer';
-import { FaqHeading } from '../../../seo/components/faq-heading/faq-heading';
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
-import { FaqQuestion } from '../../../seo/components/faq-question/faq-question';
-import { Faq } from '../../../seo/components/faq/faq';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
 import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
 import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary';
@@ -49,20 +44,52 @@ export const EasySudokuPage = ({ locale }: Props) => {
     const { sampleSize } = easyReport;
     const seRatingRange = formatSeRatingRange(easyReport);
 
+    const breadcrumbs = [
+        { label: <Trans>Home</Trans>, path: buildLocalizedPagePath(homePageMetadata) },
+        { label: <Trans>Sudoku difficulties</Trans>, path: buildLocalizedPagePath(sudokuDifficultiesPageMetadata) },
+        { label: <Trans>Easy</Trans> }
+    ];
+
+    const faqEntries = [
+        {
+            question: <Trans>How many clues does an easy sudoku have?</Trans>,
+            answer: (
+                <Trans>{clueCount} clues out of 81 cells, solved start to finish with full houses, naked singles and hidden singles.</Trans>
+            )
+        },
+        {
+            question: <Trans>What is the difference between Newbie and Easy sudoku?</Trans>,
+            answer: (
+                <Trans>
+                    Exactly one technique. Every Newbie board can be finished with full houses and naked singles; every Easy board provably
+                    cannot, and needs at least one hidden single to break the deadlock.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>Do Easy puzzles ever need pencil marks?</Trans>,
+            answer: (
+                <Trans>
+                    Rarely. Most players can track the handful of candidates a hidden single needs in their head, but writing them down
+                    never hurts on a busier row.
+                </Trans>
+            )
+        },
+        {
+            question: <Trans>How hard is Easy sudoku?</Trans>,
+            answer: (
+                <Trans>
+                    Easy stays within singles-only logic, so it is still beginner-friendly. The only added skill over Newbie is spotting a
+                    digit that fits nowhere else in a unit.
+                </Trans>
+            )
+        }
+    ];
+
     return (
         <main>
             <ArticleSchema metadata={easySudokuPageMetadata} />
-            <PageHeader metadata={easySudokuPageMetadata}>
-                <BreadcrumbListItem path={buildLocalizedPagePath(homePageMetadata)}>
-                    <Trans>Home</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem path={buildLocalizedPagePath(sudokuDifficultiesPageMetadata)}>
-                    <Trans>Sudoku difficulties</Trans>
-                </BreadcrumbListItem>
-                <BreadcrumbListItem>
-                    <Trans>Easy</Trans>
-                </BreadcrumbListItem>
-            </PageHeader>
+            <PageHeader metadata={easySudokuPageMetadata} breadcrumbs={breadcrumbs} />
             <DifficultyBoard chatPlayLabels={buildChatPlayLabels(i18n)} difficulty={DifficultyEnum.Easy}>
                 <Trans>An Easy board from the same generator the app uses. Play it right here.</Trans>
             </DifficultyBoard>
@@ -147,54 +174,7 @@ export const EasySudokuPage = ({ locale }: Props) => {
                 </Trans>
             </p>
             <StoreBadges campaign={StoreBadgeCampaignEnum.DIFFICULTY} />
-            <FaqPage>
-                <FaqHeading>
-                    <Trans>Easy Sudoku FAQ</Trans>
-                </FaqHeading>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>How many clues does an easy sudoku have?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            {clueCount} clues out of 81 cells, solved start to finish with full houses, naked singles and hidden singles.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>What is the difference between Newbie and Easy sudoku?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Exactly one technique. Every Newbie board can be finished with full houses and naked singles; every Easy board
-                            provably cannot, and needs at least one hidden single to break the deadlock.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>Do Easy puzzles ever need pencil marks?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Rarely. Most players can track the handful of candidates a hidden single needs in their head, but writing them
-                            down never hurts on a busier row.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-                <Faq>
-                    <FaqQuestion>
-                        <Trans>How hard is Easy sudoku?</Trans>
-                    </FaqQuestion>
-                    <FaqAnswer>
-                        <Trans>
-                            Easy stays within singles-only logic, so it is still beginner-friendly. The only added skill over Newbie is
-                            spotting a digit that fits nowhere else in a unit.
-                        </Trans>
-                    </FaqAnswer>
-                </Faq>
-            </FaqPage>
+            <FaqPage heading={<Trans>Easy Sudoku FAQ</Trans>} entries={faqEntries} />
             <DifficultyNavigation next={mediumSudokuPageMetadata} previous={newbieSudokuPageMetadata} />
         </main>
     );

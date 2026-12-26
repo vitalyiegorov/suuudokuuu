@@ -1,8 +1,8 @@
 import { useLingui } from '@lingui/react/macro';
 import { ContentWidthConstant } from '@suuudokuuu/theme';
-import { AppButton, AppSettingsSection } from '@suuudokuuu/ui';
+import { AppButton, AppSettingsDivider, AppSettingsSection } from '@suuudokuuu/ui';
 import { router } from 'expo-router';
-import { use } from 'react';
+import { Fragment, use } from 'react';
 import { useWindowDimensions } from 'react-native';
 
 import { isNotEmptyArray } from '@rnw-community/shared';
@@ -48,43 +48,43 @@ export const ThemesScreen = () => {
             title={t`Theme`}
         >
             <AppSettingsSection title={t`Presets`}>
-                {Themes.map(presetTheme => {
+                {Themes.map((presetTheme, index) => {
                     const handlePresetPress = () => changeTheme(presetTheme);
                     const handlePresetEdit = () =>
                         router.push({ pathname: '/settings/themes/editor', params: { sourceThemeId: presetTheme } });
                     const isPresetSelected = presetTheme === activeThemeId;
 
                     return (
-                        <ThemeListRow
-                            description={getThemeDescription(presetTheme)}
-                            isSelected={isPresetSelected}
-                            key={presetTheme}
-                            onPress={handlePresetPress}
-                            title={getThemeLabel(presetTheme)}
-                        >
-                            <ThemeListRowEditButton accessibilityLabel={t`Customize`} onPress={handlePresetEdit} />
-                        </ThemeListRow>
+                        <Fragment key={presetTheme}>
+                            {index > 0 && <AppSettingsDivider />}
+                            <ThemeListRow
+                                description={getThemeDescription(presetTheme)}
+                                isSelected={isPresetSelected}
+                                onPress={handlePresetPress}
+                                title={getThemeLabel(presetTheme)}
+                            >
+                                <ThemeListRowEditButton accessibilityLabel={t`Customize`} onPress={handlePresetEdit} />
+                            </ThemeListRow>
+                        </Fragment>
                     );
                 })}
             </AppSettingsSection>
 
             {isNotEmptyArray(customThemes) && (
                 <AppSettingsSection title={t`My themes`}>
-                    {customThemes.map(customTheme => {
+                    {customThemes.map((customTheme, index) => {
                         const handleCustomThemePress = () => changeTheme(customTheme.id);
                         const handleCustomThemeEdit = () =>
                             router.push({ pathname: '/settings/themes/editor', params: { customThemeId: customTheme.id } });
                         const isCustomThemeSelected = customTheme.id === activeThemeId;
 
                         return (
-                            <ThemeListRow
-                                isSelected={isCustomThemeSelected}
-                                key={customTheme.id}
-                                onPress={handleCustomThemePress}
-                                title={customTheme.name}
-                            >
-                                <ThemeListRowEditButton accessibilityLabel={t`Edit`} onPress={handleCustomThemeEdit} />
-                            </ThemeListRow>
+                            <Fragment key={customTheme.id}>
+                                {index > 0 && <AppSettingsDivider />}
+                                <ThemeListRow isSelected={isCustomThemeSelected} onPress={handleCustomThemePress} title={customTheme.name}>
+                                    <ThemeListRowEditButton accessibilityLabel={t`Edit`} onPress={handleCustomThemeEdit} />
+                                </ThemeListRow>
+                            </Fragment>
                         );
                     })}
                 </AppSettingsSection>
