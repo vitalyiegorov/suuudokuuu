@@ -460,7 +460,7 @@ msgstr "کچھ ڈراؤنا خواب بورڈز حل کر لیے؟ <0>جہنم �
 msgid "Clue count is not the difficulty. It is only the input: fewer starting digits mean fewer immediate placements, which forces the solver — human or machine — to reach for a wider set of named techniques before the grid moves again. Suuudokuuu strips digits from a solved grid down to a per-tier target, verifies the result still has exactly one solution, and then does the part that actually defines the tier: it solves the candidate twice, once with the technique ladder of the tier below and once with its own, and keeps the board only if the first solve fails and the second succeeds. Boards that miss are discarded and a fresh one is generated. That is why each tier above is stated as a guarantee rather than a hope. The <0>full technique index</0> lists every pattern that ladder contains, in the order a solver tries them. Within a band two boards can still differ a lot — <1>clues versus difficulty</1> measures exactly how much."
 msgstr "کلیوز کی تعداد مشکل نہیں ہے۔ یہ صرف ابتدائی ان پٹ ہے: شروع میں کم ہندسے ہوں تو فوری طور پر رکھے جانے والے ہندسے کم ہوتے ہیں، جس کے باعث حل کرنے والے — انسان ہو یا مشین — کو گرڈ کے دوبارہ حرکت کرنے سے پہلے ناموں والی تکنیکوں کے وسیع تر مجموعے تک پہنچنا پڑتا ہے۔ Suuudokuuu ایک حل شدہ گرڈ سے ہندسے ہٹا کر ہر درجے کے ہدف تک لاتا ہے، تصدیق کرتا ہے کہ نتیجے کا ٹھیک ایک ہی حل ہے، اور پھر وہ کام کرتا ہے جو درجے کی اصل تعریف ہے: امیدوار بورڈ کو دو بار حل کرتا ہے، ایک بار نچلے درجے کی تکنیکی سیڑھی سے اور ایک بار اپنی سیڑھی سے، اور بورڈ تبھی رکھتا ہے جب پہلا حل ناکام ہو اور دوسرا کامیاب۔ جو بورڈز چوک جائیں رد کر دیے جاتے ہیں اور نیا بورڈ بنایا جاتا ہے۔ اسی لیے اوپر ہر درجہ امید کے بجائے ضمانت کے طور پر بیان کیا گیا ہے۔ <0>تکنیکوں کا مکمل اشاریہ</0> اس سیڑھی میں شامل ہر پیٹرن اسی ترتیب میں بتاتا ہے جس میں حل کرنے والا انہیں آزماتا ہے۔ ایک بینڈ کے اندر بھی دو بورڈز بہت مختلف ہو سکتے ہیں — <1>کلیوز بمقابلہ مشکل</1> ٹھیک یہی ناپتا ہے کہ کتنے۔"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Clues versus difficulty"
 msgstr "کلیوز بمقابلہ مشکل"
 
@@ -492,7 +492,7 @@ msgstr "مشکل کے درجوں کی گائیڈز"
 msgid "Difficulty levels"
 msgstr "مشکل کے درجے"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Difficulty rating"
 msgstr "مشکل کی ریٹنگ"
 
@@ -963,7 +963,7 @@ msgstr "پزلز کی تصدیق کیسے ہوتی ہے"
 msgid "How the X-Wing works"
 msgstr "X-Wing کیسے کام کرتی ہے"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "How to play"
@@ -1113,11 +1113,11 @@ msgstr "بڑا متن"
 msgid "Largest text size"
 msgstr "سب سے بڑا متن"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn"
 msgstr "سیکھیں"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn sudoku"
 msgstr "سوڈوکو سیکھیں"
 
@@ -1684,7 +1684,7 @@ msgstr "سوڈوکو کے مشکل درجوں کے عمومی سوالات"
 msgid "Sudoku for seniors"
 msgstr "بزرگوں کے لیے سوڈوکو"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku glossary"
 msgstr "سوڈوکو لغت"
 
@@ -1696,11 +1696,11 @@ msgstr "سوڈوکو ایک منطقی پزل ہے جو 9×9 گرڈ پر کھی�
 msgid "Sudoku solver"
 msgstr "سوڈوکو سولور"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku techniques"
 msgstr "سوڈوکو تکنیکیں"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku tips"
 msgstr "سوڈوکو کے مشورے"
 

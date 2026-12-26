@@ -1,76 +1,95 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import Link from 'next/link';
 
 import { aboutPageMetadata } from '../../../app/(en)/about/metadata';
 import { dailySudokuPageMetadata } from '../../../app/(en)/daily-sudoku/metadata';
+import { glossaryPageMetadata } from '../../../app/(en)/glossary/metadata';
+import { sudokuCluesVsDifficultyPageMetadata } from '../../../app/(en)/guides/sudoku-clues-vs-difficulty/metadata';
+import { sudokuDifficultyRatingPageMetadata } from '../../../app/(en)/guides/sudoku-difficulty-rating/metadata';
+import { howToPlayPageMetadata } from '../../../app/(en)/how-to-play/metadata';
 import { largePrintSudokuPageMetadata } from '../../../app/(en)/large-print-sudoku/metadata';
+import { learnSudokuPageMetadata } from '../../../app/(en)/learn-sudoku/metadata';
 import { printableSudokuPageMetadata } from '../../../app/(en)/printable/metadata';
 import { solverPageMetadata } from '../../../app/(en)/solver/metadata';
 import { sudokuForSeniorsPageMetadata } from '../../../app/(en)/sudoku-for-seniors/metadata';
+import { sudokuTipsPageMetadata } from '../../../app/(en)/sudoku-tips/metadata';
 import { sudokuDifficultiesPageMetadata } from '../../../app/(en)/sudoku/metadata';
+import { techniquesPageMetadata } from '../../../app/(en)/techniques/metadata';
 import { termsOfUsePageMetadata } from '../../../app/(en)/terms-of-use/metadata';
 import { whySuuudokuuuPageMetadata } from '../../../app/(en)/why-suuudokuuu/metadata';
 import { SITE_GITHUB_URL, SITE_NAME, SITE_PLAY_URL, SITE_PRIVACY_URL } from '../../../seo/constants/site.constant';
-import { buildLocalizedPagePath } from '../../../seo/utils/build-localized-page-path.util';
-import { SiteFooterLearnGroup } from '../site-footer-learn-group/site-footer-learn-group';
+import { SiteFooterGroup } from '../site-footer-group/site-footer-group';
+import { SiteFooterLink } from '../site-footer-link/site-footer-link';
 
 export const SiteFooterNav = () => {
     const { t } = useLingui();
 
     return (
         <nav aria-label={t`Footer`} className="site-footer__nav">
-            <SiteFooterLearnGroup />
-            <div className="site-footer__group">
-                <p className="site-footer__group-title">
-                    <Trans>Play</Trans>
-                </p>
-                <Link prefetch={false} href={dailySudokuPageMetadata.path}>
+            <SiteFooterGroup title={t`Learn`}>
+                <SiteFooterLink page={learnSudokuPageMetadata}>
+                    <Trans>Learn sudoku</Trans>
+                </SiteFooterLink>
+                <SiteFooterLink page={howToPlayPageMetadata}>
+                    <Trans>How to play</Trans>
+                </SiteFooterLink>
+                <SiteFooterLink page={sudokuTipsPageMetadata}>
+                    <Trans>Sudoku tips</Trans>
+                </SiteFooterLink>
+                <SiteFooterLink page={techniquesPageMetadata}>
+                    <Trans>Sudoku techniques</Trans>
+                </SiteFooterLink>
+                <SiteFooterLink page={glossaryPageMetadata}>
+                    <Trans>Sudoku glossary</Trans>
+                </SiteFooterLink>
+                <SiteFooterLink page={sudokuDifficultyRatingPageMetadata}>
+                    <Trans>Difficulty rating</Trans>
+                </SiteFooterLink>
+                <SiteFooterLink page={sudokuCluesVsDifficultyPageMetadata}>
+                    <Trans>Clues versus difficulty</Trans>
+                </SiteFooterLink>
+            </SiteFooterGroup>
+            <SiteFooterGroup title={t`Play`}>
+                <SiteFooterLink page={dailySudokuPageMetadata}>
                     <Trans>Daily sudoku</Trans>
-                </Link>
-                <Link prefetch={false} href={buildLocalizedPagePath(sudokuDifficultiesPageMetadata)}>
+                </SiteFooterLink>
+                <SiteFooterLink page={sudokuDifficultiesPageMetadata}>
                     <Trans>Difficulty levels</Trans>
-                </Link>
-                <Link prefetch={false} href={solverPageMetadata.path}>
+                </SiteFooterLink>
+                <SiteFooterLink page={solverPageMetadata}>
                     <Trans>Sudoku solver</Trans>
-                </Link>
+                </SiteFooterLink>
                 <a href={SITE_PLAY_URL}>
                     <Trans>Play {SITE_NAME}</Trans>
                 </a>
-            </div>
-            <div className="site-footer__group">
-                <p className="site-footer__group-title">
-                    <Trans>Print</Trans>
-                </p>
-                <Link prefetch={false} href={buildLocalizedPagePath(printableSudokuPageMetadata)}>
+            </SiteFooterGroup>
+            <SiteFooterGroup title={t`Print`}>
+                <SiteFooterLink page={printableSudokuPageMetadata}>
                     <Trans>Printable sudoku</Trans>
-                </Link>
-                <Link prefetch={false} href={largePrintSudokuPageMetadata.path}>
+                </SiteFooterLink>
+                <SiteFooterLink page={largePrintSudokuPageMetadata}>
                     <Trans>Large print sudoku</Trans>
-                </Link>
-                <Link prefetch={false} href={sudokuForSeniorsPageMetadata.path}>
+                </SiteFooterLink>
+                <SiteFooterLink page={sudokuForSeniorsPageMetadata}>
                     <Trans>Sudoku for seniors</Trans>
-                </Link>
-            </div>
-            <div className="site-footer__group">
-                <p className="site-footer__group-title">
-                    <Trans>Project</Trans>
-                </p>
-                <Link prefetch={false} href={whySuuudokuuuPageMetadata.path}>
+                </SiteFooterLink>
+            </SiteFooterGroup>
+            <SiteFooterGroup title={t`Project`}>
+                <SiteFooterLink page={whySuuudokuuuPageMetadata}>
                     <Trans>Why {SITE_NAME}</Trans>
-                </Link>
-                <Link prefetch={false} href={aboutPageMetadata.path}>
+                </SiteFooterLink>
+                <SiteFooterLink page={aboutPageMetadata}>
                     <Trans>About</Trans>
-                </Link>
+                </SiteFooterLink>
                 <a href={SITE_GITHUB_URL}>
                     <Trans>Source on GitHub</Trans>
                 </a>
                 <a href={SITE_PRIVACY_URL}>
                     <Trans>Privacy policy</Trans>
                 </a>
-                <Link prefetch={false} href={termsOfUsePageMetadata.path}>
+                <SiteFooterLink page={termsOfUsePageMetadata}>
                     <Trans>Terms of use</Trans>
-                </Link>
-            </div>
+                </SiteFooterLink>
+            </SiteFooterGroup>
         </nav>
     );
 };

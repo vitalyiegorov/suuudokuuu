@@ -460,7 +460,7 @@ msgstr "Cleared a few Nightmare boards? <0>Hell Sudoku</0> is the last tier, whe
 msgid "Clue count is not the difficulty. It is only the input: fewer starting digits mean fewer immediate placements, which forces the solver — human or machine — to reach for a wider set of named techniques before the grid moves again. Suuudokuuu strips digits from a solved grid down to a per-tier target, verifies the result still has exactly one solution, and then does the part that actually defines the tier: it solves the candidate twice, once with the technique ladder of the tier below and once with its own, and keeps the board only if the first solve fails and the second succeeds. Boards that miss are discarded and a fresh one is generated. That is why each tier above is stated as a guarantee rather than a hope. The <0>full technique index</0> lists every pattern that ladder contains, in the order a solver tries them. Within a band two boards can still differ a lot — <1>clues versus difficulty</1> measures exactly how much."
 msgstr "Clue count is not the difficulty. It is only the input: fewer starting digits mean fewer immediate placements, which forces the solver — human or machine — to reach for a wider set of named techniques before the grid moves again. Suuudokuuu strips digits from a solved grid down to a per-tier target, verifies the result still has exactly one solution, and then does the part that actually defines the tier: it solves the candidate twice, once with the technique ladder of the tier below and once with its own, and keeps the board only if the first solve fails and the second succeeds. Boards that miss are discarded and a fresh one is generated. That is why each tier above is stated as a guarantee rather than a hope. The <0>full technique index</0> lists every pattern that ladder contains, in the order a solver tries them. Within a band two boards can still differ a lot — <1>clues versus difficulty</1> measures exactly how much."
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Clues versus difficulty"
 msgstr "Clues versus difficulty"
 
@@ -492,7 +492,7 @@ msgstr "Difficulty guides"
 msgid "Difficulty levels"
 msgstr "Difficulty levels"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Difficulty rating"
 msgstr "Difficulty rating"
 
@@ -963,7 +963,7 @@ msgstr "How the puzzles are verified"
 msgid "How the X-Wing works"
 msgstr "How the X-Wing works"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "How to play"
@@ -1113,11 +1113,11 @@ msgstr "Large text size"
 msgid "Largest text size"
 msgstr "Largest text size"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn"
 msgstr "Learn"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn sudoku"
 msgstr "Learn sudoku"
 
@@ -1684,7 +1684,7 @@ msgstr "Sudoku difficulty levels FAQ"
 msgid "Sudoku for seniors"
 msgstr "Sudoku for seniors"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku glossary"
 msgstr "Sudoku glossary"
 
@@ -1696,11 +1696,11 @@ msgstr "Sudoku is a logic puzzle played on a 9×9 grid, divided into nine 3×3 b
 msgid "Sudoku solver"
 msgstr "Sudoku solver"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku techniques"
 msgstr "Sudoku techniques"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku tips"
 msgstr "Sudoku tips"
 

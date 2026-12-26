@@ -460,7 +460,7 @@ msgstr "Sudah mencoba beberapa sudoku Mimpi buruk? <0>Sudoku Neraka</0> adalah t
 msgid "Clue count is not the difficulty. It is only the input: fewer starting digits mean fewer immediate placements, which forces the solver — human or machine — to reach for a wider set of named techniques before the grid moves again. Suuudokuuu strips digits from a solved grid down to a per-tier target, verifies the result still has exactly one solution, and then does the part that actually defines the tier: it solves the candidate twice, once with the technique ladder of the tier below and once with its own, and keeps the board only if the first solve fails and the second succeeds. Boards that miss are discarded and a fresh one is generated. That is why each tier above is stated as a guarantee rather than a hope. The <0>full technique index</0> lists every pattern that ladder contains, in the order a solver tries them. Within a band two boards can still differ a lot — <1>clues versus difficulty</1> measures exactly how much."
 msgstr "Jumlah angka awal bukanlah tingkat kesulitan. Itu hanya masukannya: lebih sedikit angka awal berarti lebih sedikit penempatan langsung, sehingga pemecah — manusia maupun mesin — harus memakai lebih banyak teknik bernama sebelum grid bergerak lagi. Suuudokuuu menghapus angka dari grid yang sudah selesai sampai target per tingkat, memverifikasi bahwa hasilnya tetap punya tepat satu solusi, lalu melakukan bagian yang benar-benar menentukan tingkat itu: sudoku diselesaikan dua kali, sekali dengan tangga teknik tingkat di bawahnya dan sekali dengan tangga tingkatnya sendiri, dan hanya disimpan jika penyelesaian pertama gagal dan yang kedua berhasil. Sudoku yang meleset dibuang dan yang baru dibuat. Itulah sebabnya setiap tingkat di atas dinyatakan sebagai jaminan, bukan harapan. <0>Indeks teknik lengkap</0> mencantumkan setiap pola dalam tangga itu, sesuai urutan yang dicoba pemecah. Dalam satu rentang, dua sudoku masih bisa sangat berbeda — <1>angka awal versus kesulitan</1> mengukur persis seberapa besar bedanya."
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Clues versus difficulty"
 msgstr "Angka awal versus kesulitan"
 
@@ -492,7 +492,7 @@ msgstr "Panduan tingkat kesulitan"
 msgid "Difficulty levels"
 msgstr "Tingkat kesulitan"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Difficulty rating"
 msgstr "Peringkat kesulitan"
 
@@ -963,7 +963,7 @@ msgstr "Bagaimana sudoku diverifikasi"
 msgid "How the X-Wing works"
 msgstr "Cara kerja X-Wing"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "How to play"
@@ -1113,11 +1113,11 @@ msgstr "Ukuran teks besar"
 msgid "Largest text size"
 msgstr "Ukuran teks terbesar"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn"
 msgstr "Belajar"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn sudoku"
 msgstr "Belajar sudoku"
 
@@ -1684,7 +1684,7 @@ msgstr "FAQ tingkat kesulitan sudoku"
 msgid "Sudoku for seniors"
 msgstr "Sudoku untuk lansia"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku glossary"
 msgstr "Glosarium sudoku"
 
@@ -1696,11 +1696,11 @@ msgstr "Sudoku adalah teka-teki logika yang dimainkan di grid 9×9, terbagi menj
 msgid "Sudoku solver"
 msgstr "Pemecah sudoku"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku techniques"
 msgstr "Teknik sudoku"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku tips"
 msgstr "Tips sudoku"
 

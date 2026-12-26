@@ -188,7 +188,7 @@ Measured over hell-corpus boards against four seeded transform images each, rati
 Residual divergence over a wider sample is **2 of 60 boards (3.3%)**, and both are the same remaining cause: **coordinate-dependent tie-breaking among equal-price deductions**.
 
 - One board rates 7.8 on four images and 7.7 on the fifth, from a 7-cell rather than 9-cell Nishio argument, with no scan cap hit anywhere in either solve. The step counts differ across images (86/87/87/90/87), so the paths diverged earlier: `getCanonicalTechniqueResults` breaks ties by reason-path key, which is a coordinate string, so among equally-priced deductions a different one is applied first and the deciding position that follows is not the same position.
-- The other rates 7.3 (XY-Chain) against 7.2 (AIC). Its solve does report `wasSearchCapped`, but raising `X_CHAIN_MAX_VISITS_PER_ROOT` and `XY_CHAIN_MAX_VISITS_PER_ROOT` twentyfold and `FORCING_CHAIN_MAX_HYPOTHESES_PER_SCAN` to full-board coverage left the result unchanged, so the cap is incidental rather than causal. It is the same path divergence.
+- The other rates 7.3 (XY-Chain) against 7.2 (AIC). Its solve does report `wasSearchCapped`, but raising `FORCING_CHAIN_MAX_HYPOTHESES_PER_SCAN` to full-board coverage left the result unchanged, so the cap is incidental rather than causal. It is the same path divergence.
 
 Raising caps is therefore **not** a fix worth paying for: it was measured, it moved nothing, and full-board forcing coverage cost about 8% wall clock. The caps are unchanged.
 

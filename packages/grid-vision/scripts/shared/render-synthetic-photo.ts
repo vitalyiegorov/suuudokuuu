@@ -138,8 +138,8 @@ const setDigitStyle = (context: SKRSContext2D, random: SeededRandom, cellSize: n
 };
 
 export const createFlatGridRenderer =
-    (random: SeededRandom, fontFamily: string) =>
-    (puzzle: string, handwritten = ''): Canvas => {
+    (random: SeededRandom) =>
+    (puzzle: string, fontFamily: string, handwritten = ''): Canvas => {
         const size = random.integer(STYLE.gridSize);
         const margin = Math.round(size * random.between(STYLE.paperMargin));
         const canvas = createCanvas(size + 2 * margin, size + 2 * margin);

@@ -21,12 +21,13 @@ const TEXT_INDENT = { minimum: -40, maximum: 10 };
 const TEXT_BASELINE = 15;
 
 const random = new SeededRandom(FIXTURE_SEED);
+const renderFlatGrid = createFlatGridRenderer(random);
 const fonts = registerDigitFonts();
 const fixtureNumber = (index: number): string => String(index + 1).padStart(2, '0');
 
 for (let photo = 0; photo < PRINTED_PHOTO_COUNT; photo += 1) {
     const puzzle = random.puzzle(random.between(CLUE_PROBABILITY));
-    const canvas = photographCanvas(random, createFlatGridRenderer(random, random.pick(fonts.heldOutFamilies))(puzzle));
+    const canvas = photographCanvas(random, renderFlatGrid(puzzle, random.pick(fonts.heldOutFamilies)));
 
     writeFixture(`printed-photo-${fixtureNumber(photo)}.jpg`, canvas.encodeSync('jpeg', random.integer(PRINTED_JPEG_QUALITY)), puzzle);
 }
@@ -88,7 +89,7 @@ for (let photo = 0; photo < 6; photo += 1) {
     }).join('');
     const canvas = photographCanvas(
         new SeededRandom(seed),
-        createFlatGridRenderer(new SeededRandom(seed), 'sans-serif')(puzzle, handwritten)
+        createFlatGridRenderer(new SeededRandom(seed))(puzzle, 'sans-serif', handwritten)
     );
 
     writeFixture(

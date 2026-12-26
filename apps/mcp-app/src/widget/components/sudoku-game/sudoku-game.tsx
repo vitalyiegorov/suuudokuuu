@@ -1,8 +1,8 @@
 import { FieldEngine } from '@suuudokuuu/field-core';
 import { useFieldSnapshot } from '@suuudokuuu/field-core/react';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 
-import { emptyFn, isDefined } from '@rnw-community/shared';
+import { isDefined } from '@rnw-community/shared';
 
 import { useElapsedSeconds } from '../../hooks/use-elapsed-seconds.hook';
 import { useGameControls } from '../../hooks/use-game-controls.hook';
@@ -13,8 +13,8 @@ import { GameBoard } from '../game-board/game-board';
 import { GameHeader } from '../game-header/game-header';
 import { GameKeypad } from '../game-keypad/game-keypad';
 import { GameMenu } from '../game-menu/game-menu';
+import { GamePlayfield } from '../game-playfield/game-playfield';
 import { HintPanel } from '../hint-panel/hint-panel';
-import { ScrollCue } from '../scroll-cue/scroll-cue';
 import { SolvedPanel } from '../solved-panel/solved-panel';
 
 import type { WidgetGameInterface } from '../../interfaces/widget-game.interface';
@@ -22,7 +22,7 @@ import type { WidgetProgressInterface } from '../../interfaces/widget-progress.i
 import type { App } from '@modelcontextprotocol/ext-apps';
 import type { FieldSnapshotInterface } from '@suuudokuuu/field-core';
 import type { DifficultyEnum } from '@suuudokuuu/generator';
-import type { MouseEvent, ReactNode, UIEvent } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 
 const getLayoutState = ({ isWon, stepScript }: Pick<FieldSnapshotInterface, 'isWon' | 'stepScript'>): string => {
     if (isWon) {
@@ -56,66 +56,6 @@ const createGameEngine = ({ progress, puzzle }: WidgetGameInterface): FieldEngin
         })
     });
 
-const getBoardClip = (board: Element, visibleTop: number, visibleBottom: number) => {
-    const bounds = board.getBoundingClientRect();
-    const rowBounds = Array.from(board.querySelectorAll('.field-board__row'), row => row.getBoundingClientRect());
-    const visibleRows = rowBounds.filter(row => row.top >= visibleTop - 0.1 && row.bottom <= visibleBottom + 0.1);
-    const firstRow = visibleRows.at(0);
-    const lastRow = visibleRows.at(-1);
-    const clipStart = bounds.top >= visibleTop ? 0 : (firstRow?.top ?? bounds.bottom) - bounds.top;
-    const clipEnd = bounds.bottom <= visibleBottom ? 0 : bounds.bottom - (lastRow?.bottom ?? bounds.bottom);
-
-    return clipStart > 0 || clipEnd > 0 ? `inset(${clipStart}px 0 ${clipEnd}px)` : 'none';
-};
-
-const syncBoardClip = (playfield: HTMLDivElement) => {
-    if (playfield.clientHeight === 0) {
-        return;
-    }
-
-    const board = playfield.querySelector('.game__board');
-    if (!isDefined(board)) {
-        return;
-    }
-
-    const { bottom, top } = playfield.getBoundingClientRect();
-    const hint = playfield.querySelector('.hint-panel');
-    const boardClipped = playfield.scrollTop > 0;
-    const styles = getComputedStyle(playfield);
-    const cueHeight = boardClipped ? parseFloat(styles.getPropertyValue('--scroll-cue-height')) : 0;
-    const visibleBottom = isDefined(hint) ? Math.min(bottom, hint.getBoundingClientRect().top - parseFloat(styles.rowGap)) : bottom;
-
-    playfield.dataset['boardClipped'] = String(boardClipped);
-    playfield.style.setProperty('--board-clip', getBoardClip(board, top + cueHeight, visibleBottom));
-};
-
-const handlePlayfieldScroll = ({ currentTarget }: UIEvent<HTMLDivElement>) => {
-    syncBoardClip(currentTarget);
-};
-
-const usePlayfieldClip = (layoutState: string, hintPageIndex: number) => {
-    const playfieldRef = useRef<HTMLDivElement>(null);
-
-    useLayoutEffect(() => {
-        const playfield = playfieldRef.current;
-        if (!isDefined(playfield)) {
-            return emptyFn;
-        }
-
-        const observer = new ResizeObserver(() => syncBoardClip(playfield));
-        observer.observe(playfield);
-        const hint = playfield.querySelector('.hint-panel');
-        if (isDefined(hint)) {
-            observer.observe(hint);
-        }
-        syncBoardClip(playfield);
-
-        return () => observer.disconnect();
-    }, [layoutState, hintPageIndex]);
-
-    return playfieldRef;
-};
-
 export const SudokuGame = ({ app, children, game, isPending, onLoadPuzzle }: Props) => {
     const { focusFirstEditable, progress, puzzle } = game;
     const [engine] = useState(() => createGameEngine(game));
@@ -134,7 +74,6 @@ export const SudokuGame = ({ app, children, game, isPending, onLoadPuzzle }: Pro
         : {};
     const { canErase, hintPageIndex, mistakeCell, setHintPageIndex, onApplyHint, onCloseHint, onDigit, onErase, onHint, onRedo, onUndo } =
         useGameControls(engine, snapshot, focusFirstEditable === true);
-    const playfieldRef = usePlayfieldClip(layoutState, hintPageIndex);
     const goBack = () => setHintPageIndex(hintPageIndex - 1);
     const handleHintPrimary = hintPageIndex === lesson.length - 1 ? onApplyHint : () => setHintPageIndex(hintPageIndex + 1);
 
@@ -149,7 +88,7 @@ export const SudokuGame = ({ app, children, game, isPending, onLoadPuzzle }: Pro
                 </div>
             </GameHeader>
             <div className="game__body">
-                <div className="game__playfield" onScroll={handlePlayfieldScroll} ref={playfieldRef}>
+                <GamePlayfield hintPageIndex={hintPageIndex} layoutState={layoutState}>
                     <GameBoard
                         engine={engine}
                         hintPages={lesson}
@@ -177,8 +116,7 @@ export const SudokuGame = ({ app, children, game, isPending, onLoadPuzzle }: Pro
                             onClose={onCloseHint}
                         />
                     )}
-                </div>
-                <ScrollCue />
+                </GamePlayfield>
                 {!snapshot.isWon && (
                     <div className="game__controls">
                         <GameActions

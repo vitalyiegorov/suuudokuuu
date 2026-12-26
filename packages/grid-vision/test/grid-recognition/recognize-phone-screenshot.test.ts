@@ -25,7 +25,7 @@ const renderScene = (seed: number) => {
     const entryMask = Array.from(PRINTED, digit => (digit === '.' && random.chance(ENTRY_PROBABILITY) ? 'h' : '.')).join('');
     const digits = Array.from(PRINTED, (digit, cell) => (entryMask[cell] === 'h' ? SOLUTION[cell] : digit)).join('');
 
-    return { digits, entryMask, source: createPhoneScreenshotRenderer(random, 'sans-serif')(digits, entryMask) };
+    return { digits, entryMask, source: createPhoneScreenshotRenderer(random)(digits, entryMask, 'sans-serif') };
 };
 
 const readScene = (source: Canvas, isSmooth: boolean, quality: number) => {

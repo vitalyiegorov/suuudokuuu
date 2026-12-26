@@ -460,7 +460,7 @@ msgstr "أنهيت بعض ألواح كابوس؟ <0>سودوكو جحيم</0> �
 msgid "Clue count is not the difficulty. It is only the input: fewer starting digits mean fewer immediate placements, which forces the solver — human or machine — to reach for a wider set of named techniques before the grid moves again. Suuudokuuu strips digits from a solved grid down to a per-tier target, verifies the result still has exactly one solution, and then does the part that actually defines the tier: it solves the candidate twice, once with the technique ladder of the tier below and once with its own, and keeps the board only if the first solve fails and the second succeeds. Boards that miss are discarded and a fresh one is generated. That is why each tier above is stated as a guarantee rather than a hope. The <0>full technique index</0> lists every pattern that ladder contains, in the order a solver tries them. Within a band two boards can still differ a lot — <1>clues versus difficulty</1> measures exactly how much."
 msgstr "عدد المعطيات ليس هو الصعوبة. إنه مجرد المُدخل: كلما قلّت الأرقام الابتدائية قلّت الحركات الفورية، فيضطر الحلّال — إنسانًا كان أو آلة — إلى اللجوء إلى مجموعة أوسع من التقنيات المسماة قبل أن تتحرك الشبكة من جديد. يحذف Suuudokuuu الأرقام من شبكة محلولة حتى يبلغ هدفًا لكل مستوى، ويتحقق من أن النتيجة ما زال لها حل واحد بالضبط، ثم يؤدي الجزء الذي يعرّف المستوى فعلًا: يحل اللوحة المرشحة مرتين، مرة بسلّم تقنيات المستوى الأدنى ومرة بسلّم تقنيات المستوى نفسه، ولا يُبقي اللوحة إلا إذا فشل الحل الأول ونجح الثاني. وتُهمل اللوحات التي تخطئ ويُولَّد غيرها. ولهذا يُذكر كل مستوى أعلاه بوصفه ضمانًا لا أملًا. ويسرد <0>فهرس التقنيات الكامل</0> كل نمط في ذلك السلّم، بالترتيب الذي يجربه الحلّال. وداخل النطاق الواحد قد تختلف لوحتان كثيرًا — و<1>المعطيات مقابل الصعوبة</1> يقيس ذلك الفرق بدقة."
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Clues versus difficulty"
 msgstr "المعطيات مقابل الصعوبة"
 
@@ -492,7 +492,7 @@ msgstr "أدلة الصعوبة"
 msgid "Difficulty levels"
 msgstr "مستويات الصعوبة"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Difficulty rating"
 msgstr "تقييم الصعوبة"
 
@@ -963,7 +963,7 @@ msgstr "كيف نتحقق من الألغاز"
 msgid "How the X-Wing works"
 msgstr "كيف تعمل X-Wing"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "How to play"
@@ -1113,11 +1113,11 @@ msgstr "حجم نص كبير"
 msgid "Largest text size"
 msgstr "أكبر حجم للنص"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn"
 msgstr "تعلّم"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn sudoku"
 msgstr "تعلّم السودوكو"
 
@@ -1684,7 +1684,7 @@ msgstr "أسئلة شائعة عن مستويات صعوبة سودوكو"
 msgid "Sudoku for seniors"
 msgstr "سودوكو لكبار السن"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku glossary"
 msgstr "قاموس سودوكو"
 
@@ -1696,11 +1696,11 @@ msgstr "سودوكو لغز منطقي يُلعب على شبكة 9×9 مقسم�
 msgid "Sudoku solver"
 msgstr "حلّال سودوكو"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku techniques"
 msgstr "تقنيات سودوكو"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku tips"
 msgstr "نصائح السودوكو"
 

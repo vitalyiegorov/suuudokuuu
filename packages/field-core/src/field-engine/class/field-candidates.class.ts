@@ -44,6 +44,10 @@ export class FieldCandidates {
         return { ...this.state, inputMode: this.inputMode, showAutoCandidates: this.showAutoCandidates };
     }
 
+    get IsCandidateInput(): boolean {
+        return this.inputMode === 'candidate';
+    }
+
     captureState(): FieldCandidateStateInterface {
         return { candidates: { ...this.state.candidates }, eliminatedCandidates: { ...this.state.eliminatedCandidates } };
     }

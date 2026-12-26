@@ -84,8 +84,8 @@ const drawPencilMarks = (context: SKRSContext2D, random: SeededRandom, cell: num
 };
 
 const createAppScreenPainter =
-    (random: SeededRandom, fontFamily: string) =>
-    (digits: string, entryMask: string): Canvas => {
+    (random: SeededRandom) =>
+    (digits: string, entryMask: string, fontFamily: string): Canvas => {
         const canvas = createCanvas(PHOTO.width, PHOTO.height);
         const context = canvas.getContext('2d');
         const selectedCell = random.pick(Array.from(entryMask, (_, cell) => cell).filter(cell => entryMask[cell] === 'h'));
@@ -169,10 +169,10 @@ const photographScreen = (random: SeededRandom, screen: Canvas): Canvas => {
     return photo;
 };
 
-export const createPhoneScreenshotRenderer = (random: SeededRandom, fontFamily: string) => {
-    const paintAppScreen = createAppScreenPainter(random, fontFamily);
+export const createPhoneScreenshotRenderer = (random: SeededRandom) => {
+    const paintAppScreen = createAppScreenPainter(random);
 
-    return (digits: string, entryMask: string): Canvas => {
+    return (digits: string, entryMask: string, fontFamily: string): Canvas => {
         const canvas = createCanvas(SCREENSHOT.width, SCREENSHOT.height);
         const context = canvas.getContext('2d');
 
@@ -186,7 +186,7 @@ export const createPhoneScreenshotRenderer = (random: SeededRandom, fontFamily: 
         context.beginPath();
         context.roundRect(PHOTO.left, PHOTO.top, PHOTO.width, PHOTO.height, PHOTO.radius);
         context.clip();
-        context.drawImage(photographScreen(random, paintAppScreen(digits, entryMask)), PHOTO.left, PHOTO.top);
+        context.drawImage(photographScreen(random, paintAppScreen(digits, entryMask, fontFamily)), PHOTO.left, PHOTO.top);
 
         return canvas;
     };

@@ -1286,8 +1286,10 @@
             "files": [
                 "e2e/**/*.ts",
                 "tests/app-tests/scripts/**/*.{ts,mts,cts,js,mjs,cjs}",
-                "{apps,packages}/*/scripts/**/*.{ts,mts,cts,js,mjs,cjs}"
+                "{apps,packages}/*/scripts/**/*.{ts,mts,cts,js,mjs,cjs}",
+                "scripts/*.mjs"
             ],
+            "plugins": ["import"],
             "env": {
                 "node": true
             },
@@ -1321,6 +1323,15 @@
                 "no-await-in-loop": "off",
                 "func-style": "off",
                 "no-undefined": "off",
+                "max-lines": [
+                    "error",
+                    {
+                        "max": 300,
+                        "skipBlankLines": true,
+                        "skipComments": true
+                    }
+                ],
+                "import/max-dependencies": ["error", { "max": 20 }],
                 "max-statements": ["error", 45],
                 "max-params": ["error", 3],
                 "no-unused-vars": "error",

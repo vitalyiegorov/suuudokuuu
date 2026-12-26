@@ -460,7 +460,7 @@ msgstr "Quelques grilles Cauchemar à votre actif ? <0>Sudoku Enfer</0> est le
 msgid "Clue count is not the difficulty. It is only the input: fewer starting digits mean fewer immediate placements, which forces the solver — human or machine — to reach for a wider set of named techniques before the grid moves again. Suuudokuuu strips digits from a solved grid down to a per-tier target, verifies the result still has exactly one solution, and then does the part that actually defines the tier: it solves the candidate twice, once with the technique ladder of the tier below and once with its own, and keeps the board only if the first solve fails and the second succeeds. Boards that miss are discarded and a fresh one is generated. That is why each tier above is stated as a guarantee rather than a hope. The <0>full technique index</0> lists every pattern that ladder contains, in the order a solver tries them. Within a band two boards can still differ a lot — <1>clues versus difficulty</1> measures exactly how much."
 msgstr "Le nombre de chiffres donnés n’est pas la difficulté. Ce n’est que le point de départ : moins il y a de chiffres de départ, moins il y a de placements immédiats, ce qui oblige le solveur, humain ou machine, à recourir à un éventail plus large de techniques nommées avant que la grille ne progresse de nouveau. Suuudokuuu retire des chiffres d’une grille résolue jusqu’à une cible propre à chaque niveau, vérifie que le résultat n’a toujours qu’une seule solution, puis fait ce qui définit vraiment le niveau : il résout la grille deux fois, une fois avec l’échelle de techniques du niveau inférieur et une fois avec la sienne, et ne garde la grille que si la première résolution échoue et la seconde réussit. Les grilles qui ratent le test sont écartées et une nouvelle est générée. C’est pourquoi chaque niveau ci-dessus est présenté comme une garantie plutôt qu’un espoir. L’<0>index complet des techniques</0> recense chaque motif de cette échelle, dans l’ordre où un solveur les essaie. Au sein d’une même plage, deux grilles peuvent encore différer beaucoup : <1>chiffres donnés et difficulté</1> mesure précisément l’ampleur de cet écart."
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Clues versus difficulty"
 msgstr "Chiffres donnés et difficulté"
 
@@ -492,7 +492,7 @@ msgstr "Guides de difficulté"
 msgid "Difficulty levels"
 msgstr "Niveaux de difficulté"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Difficulty rating"
 msgstr "Cote de difficulté"
 
@@ -963,7 +963,7 @@ msgstr "Comment les grilles sont vérifiées"
 msgid "How the X-Wing works"
 msgstr "Comment fonctionne le X-Wing"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "How to play"
@@ -1113,11 +1113,11 @@ msgstr "Grande taille de texte"
 msgid "Largest text size"
 msgstr "Très grande taille de texte"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn"
 msgstr "Apprendre"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn sudoku"
 msgstr "Apprendre le sudoku"
 
@@ -1684,7 +1684,7 @@ msgstr "FAQ sur les niveaux de difficulté du sudoku"
 msgid "Sudoku for seniors"
 msgstr "Sudoku pour seniors"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku glossary"
 msgstr "Glossaire du sudoku"
 
@@ -1696,11 +1696,11 @@ msgstr "Le sudoku est un casse-tête de logique qui se joue sur une grille de 9�
 msgid "Sudoku solver"
 msgstr "Solveur de sudoku"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku techniques"
 msgstr "Techniques de sudoku"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku tips"
 msgstr "Astuces de sudoku"
 

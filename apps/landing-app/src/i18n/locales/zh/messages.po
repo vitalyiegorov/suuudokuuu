@@ -460,7 +460,7 @@ msgstr "通关了几道噩梦盘面？<0>地狱数独</0>是最后一档，每�
 msgid "Clue count is not the difficulty. It is only the input: fewer starting digits mean fewer immediate placements, which forces the solver — human or machine — to reach for a wider set of named techniques before the grid moves again. Suuudokuuu strips digits from a solved grid down to a per-tier target, verifies the result still has exactly one solution, and then does the part that actually defines the tier: it solves the candidate twice, once with the technique ladder of the tier below and once with its own, and keeps the board only if the first solve fails and the second succeeds. Boards that miss are discarded and a fresh one is generated. That is why each tier above is stated as a guarantee rather than a hope. The <0>full technique index</0> lists every pattern that ladder contains, in the order a solver tries them. Within a band two boards can still differ a lot — <1>clues versus difficulty</1> measures exactly how much."
 msgstr "已知数字不等于难度。它只是输入条件：开局的数字越少，能直接填的地方就越少，不管是人还是机器，都得动用更多命名技巧才能让盘面继续推进。Suuudokuuu 从一个解完的盘面中按每档的目标数量去掉数字，确认结果仍然恰好只有一个解，然后做真正决定档位的一步：用下一档以下的技巧阶梯和本档的技巧阶梯各解一次，只有第一次解不出来、第二次解得出来，才保留这个盘面。不符合的盘面会被丢弃，重新生成一个。这就是为什么上面每一档都是保证，而不是期望。<0>完整技巧索引</0>按解题器尝试的顺序列出了这条阶梯上的每一种模式。即便在同一个区间内，两个盘面的差别也可能很大，<1>已知数字与难度</1>精确地测量了差多少。"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Clues versus difficulty"
 msgstr "已知数字与难度"
 
@@ -492,7 +492,7 @@ msgstr "难度指南"
 msgid "Difficulty levels"
 msgstr "难度等级"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Difficulty rating"
 msgstr "难度评级"
 
@@ -963,7 +963,7 @@ msgstr "题目是如何验证的"
 msgid "How the X-Wing works"
 msgstr "X-Wing 是怎么回事"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "How to play"
@@ -1113,11 +1113,11 @@ msgstr "大号字体"
 msgid "Largest text size"
 msgstr "最大号字体"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn"
 msgstr "学习"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn sudoku"
 msgstr "学习数独"
 
@@ -1684,7 +1684,7 @@ msgstr "数独难度等级常见问题"
 msgid "Sudoku for seniors"
 msgstr "老年人数独"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku glossary"
 msgstr "数独术语表"
 
@@ -1696,11 +1696,11 @@ msgstr "数独是在 9×9 盘面上进行的逻辑谜题，盘面分为九个 3�
 msgid "Sudoku solver"
 msgstr "数独解题器"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku techniques"
 msgstr "数独技巧"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku tips"
 msgstr "数独技巧"
 

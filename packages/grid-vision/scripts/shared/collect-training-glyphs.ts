@@ -28,6 +28,8 @@ export interface GlyphSetInterface {
 
 export const collectGlyphs = (set: typeof TRAINING, families: readonly string[]): GlyphSetInterface => {
     const random = new SeededRandom(set.seed);
+    const renderFlatGrid = createFlatGridRenderer(random);
+    const renderPhoneScreenshot = createPhoneScreenshotRenderer(random);
     const glyphs: Float32Array[] = [];
     const labels: number[] = [];
     let droppedCount = 0;
@@ -48,7 +50,7 @@ export const collectGlyphs = (set: typeof TRAINING, families: readonly string[])
 
     for (let photo = 0; photo < set.photoCount; photo += 1) {
         const puzzle = random.puzzle(PHOTO_CLUE_PROBABILITY);
-        const encoded = photographCanvas(random, createFlatGridRenderer(random, random.pick(families))(puzzle)).encodeSync(
+        const encoded = photographCanvas(random, renderFlatGrid(puzzle, random.pick(families))).encodeSync(
             'jpeg',
             random.integer(PHOTO_JPEG_QUALITY)
         );
@@ -59,7 +61,7 @@ export const collectGlyphs = (set: typeof TRAINING, families: readonly string[])
 
     for (let flat = 0; flat < set.flatCount; flat += 1) {
         const puzzle = random.puzzle(PHOTO_CLUE_PROBABILITY);
-        const grid = createFlatGridRenderer(random, random.pick(families))(puzzle);
+        const grid = renderFlatGrid(puzzle, random.pick(families));
         const scale = random.between(FLAT.scale);
         const canvas = createCanvas(Math.round(grid.width * scale), Math.round(grid.height * scale));
         const context = canvas.getContext('2d');
@@ -75,7 +77,7 @@ export const collectGlyphs = (set: typeof TRAINING, families: readonly string[])
         const entryMask = Array.from(digits, (digit, cell) =>
             digit !== '.' && (cell === digits.search(/\d/u) || random.chance(SCREENSHOT.entryProbability)) ? 'h' : '.'
         ).join('');
-        const source = createPhoneScreenshotRenderer(random, random.pick(families))(digits, entryMask);
+        const source = renderPhoneScreenshot(digits, entryMask, random.pick(families));
         const isSmooth = random.chance(SCREENSHOT.smoothChance);
         const quality = random.integer(SCREENSHOT.jpegQuality);
         const overview = readCanvasImage(drawCanvasRegion(source, WHOLE_IMAGE_REGION, isSmooth), quality);

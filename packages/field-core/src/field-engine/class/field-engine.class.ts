@@ -84,7 +84,7 @@ export class FieldEngine extends FieldStore {
             return null;
         }
 
-        if (this.candidates.Snapshot.inputMode === 'candidate') {
+        if (this.candidates.IsCandidateInput) {
             this.toggleCandidate(selectedCell, value);
 
             return null;

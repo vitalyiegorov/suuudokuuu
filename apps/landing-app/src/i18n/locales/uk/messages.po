@@ -460,7 +460,7 @@ msgstr "Пройшли кілька дощок «Кошмару»? <0>Судок
 msgid "Clue count is not the difficulty. It is only the input: fewer starting digits mean fewer immediate placements, which forces the solver — human or machine — to reach for a wider set of named techniques before the grid moves again. Suuudokuuu strips digits from a solved grid down to a per-tier target, verifies the result still has exactly one solution, and then does the part that actually defines the tier: it solves the candidate twice, once with the technique ladder of the tier below and once with its own, and keeps the board only if the first solve fails and the second succeeds. Boards that miss are discarded and a fresh one is generated. That is why each tier above is stated as a guarantee rather than a hope. The <0>full technique index</0> lists every pattern that ladder contains, in the order a solver tries them. Within a band two boards can still differ a lot — <1>clues versus difficulty</1> measures exactly how much."
 msgstr "Кількість підказок — це не складність. Це лише вхідні дані: що менше початкових цифр, то менше негайних розміщень, і розв’язувач — людина чи машина — мусить застосувати ширший набір названих технік, перш ніж сітка знову зрушить. Suuudokuuu вилучає цифри з розв’язаної сітки до цільового значення для рівня, перевіряє, що результат усе ще має рівно один розв’язок, а потім робить те, що справді визначає рівень: розв’язує кандидата двічі — спершу сходами технік нижчого рівня, потім власними — і залишає дошку лише тоді, коли перша спроба провалюється, а друга вдається. Дошки, що не пройшли, відкидаються, і генерується нова. Саме тому кожен рівень вище описано як гарантію, а не сподівання. <0>Повний індекс технік</0> перелічує кожен візерунок цих сходів у тому порядку, в якому їх пробує розв’язувач. Навіть в одному діапазоні дві дошки можуть сильно різнитися — наскільки саме, вимірює матеріал <1>підказки та складність</1>."
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Clues versus difficulty"
 msgstr "Підказки та складність"
 
@@ -492,7 +492,7 @@ msgstr "Посібники зі складності"
 msgid "Difficulty levels"
 msgstr "Рівні складності"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Difficulty rating"
 msgstr "Рейтинг складності"
 
@@ -963,7 +963,7 @@ msgstr "Як перевіряють головоломки"
 msgid "How the X-Wing works"
 msgstr "Як працює X-Wing"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "How to play"
@@ -1113,11 +1113,11 @@ msgstr "Великий розмір тексту"
 msgid "Largest text size"
 msgstr "Найбільший розмір тексту"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn"
 msgstr "Навчання"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn sudoku"
 msgstr "Вивчайте судоку"
 
@@ -1684,7 +1684,7 @@ msgstr "Рівні складності судоку: поширені запи�
 msgid "Sudoku for seniors"
 msgstr "Судоку для людей похилого віку"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku glossary"
 msgstr "Глосарій судоку"
 
@@ -1696,11 +1696,11 @@ msgstr "Судоку — це логічна головоломка на сіт�
 msgid "Sudoku solver"
 msgstr "Розв’язувач судоку"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku techniques"
 msgstr "Техніки судоку"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku tips"
 msgstr "Поради для судоку"
 

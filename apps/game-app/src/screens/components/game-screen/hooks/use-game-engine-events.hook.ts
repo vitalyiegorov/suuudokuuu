@@ -1,6 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 import * as Effect from 'effect/Effect';
 import * as FiberSet from 'effect/FiberSet';
+import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
 import { use, useEffect, useRef } from 'react';
 
@@ -26,11 +27,17 @@ const subscribeEngine = Effect.fn('useGameEngineEvents.subscribeEngine')(functio
     eventStateRef: RefObject<GameEventStateInterface>
 ) {
     const pendingClassifications = yield* FiberSet.make<unknown, never>();
-    const unsubscribeMoves = subscribeGameMoves(engine, fieldRef, eventStateRef, pendingClassifications);
+    const unsubscribeMoves = subscribeGameMoves(engine, pendingClassifications);
+    const unsubscribeFeedback = engine.on('moveApplied', move => {
+        eventStateRef.current.haptics[0](Haptics.NotificationFeedbackType.Success);
+        fieldRef.current?.triggerCellSuccess(move.cell);
+        fieldRef.current?.triggerAnimation(move.scoredCells);
+    });
     const unsubscribeResults = subscribeGameResults(engine, eventStateRef, pendingClassifications);
     yield* Effect.addFinalizer(() =>
         Effect.sync(() => {
             unsubscribeMoves();
+            unsubscribeFeedback();
             unsubscribeResults();
         }).pipe(Effect.andThen(FiberSet.awaitEmpty(pendingClassifications)))
     );

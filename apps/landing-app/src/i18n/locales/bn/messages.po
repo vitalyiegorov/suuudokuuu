@@ -460,7 +460,7 @@ msgstr "কয়েকটি দুঃস্বপ্ন বোর্ড শে
 msgid "Clue count is not the difficulty. It is only the input: fewer starting digits mean fewer immediate placements, which forces the solver — human or machine — to reach for a wider set of named techniques before the grid moves again. Suuudokuuu strips digits from a solved grid down to a per-tier target, verifies the result still has exactly one solution, and then does the part that actually defines the tier: it solves the candidate twice, once with the technique ladder of the tier below and once with its own, and keeps the board only if the first solve fails and the second succeeds. Boards that miss are discarded and a fresh one is generated. That is why each tier above is stated as a guarantee rather than a hope. The <0>full technique index</0> lists every pattern that ladder contains, in the order a solver tries them. Within a band two boards can still differ a lot — <1>clues versus difficulty</1> measures exactly how much."
 msgstr "সূত্রসংখ্যাই কঠিনতা নয়। এটি শুধু ইনপুট: শুরুর অঙ্ক কম থাকলে তাৎক্ষণিক বসানোর সুযোগ কমে, ফলে গ্রিড আবার নড়ার আগে সমাধানকারীকে — মানুষ হোক বা যন্ত্র — আরও বিস্তৃত নামধারী কৌশলের আশ্রয় নিতে হয়। Suuudokuuu একটি সমাধান করা গ্রিড থেকে প্রতিটি স্তরের লক্ষ্যমাত্রা পর্যন্ত অঙ্ক সরায়, যাচাই করে যে ফলাফলে এখনও ঠিক একটিই সমাধান আছে, তারপর স্তরকে যা সত্যিই সংজ্ঞায়িত করে সেই কাজটি করে: প্রার্থী বোর্ডটি দুবার সমাধান করে, একবার নিচের স্তরের কৌশল-তালিকা দিয়ে আর একবার নিজের দিয়ে, এবং বোর্ডটি রাখে কেবল যদি প্রথম সমাধান ব্যর্থ হয় ও দ্বিতীয়টি সফল হয়। যেগুলো মেলে না সেগুলো বাতিল হয় এবং নতুন একটি তৈরি করা হয়। এ কারণেই ওপরের প্রতিটি স্তর আশার বদলে নিশ্চয়তা হিসেবে বলা হয়েছে। সেই তালিকায় থাকা প্রতিটি প্যাটার্ন, সমাধানকারী যে ক্রমে চেষ্টা করে সেই ক্রমে, <0>পূর্ণ কৌশল সূচি</0>-তে আছে। একই স্তরের মধ্যেও দুটি বোর্ডে অনেক তফাত থাকতে পারে — <1>সূত্র বনাম কঠিনতা</1> ঠিক কতটা তা মেপে দেখায়।"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Clues versus difficulty"
 msgstr "সূত্র বনাম কঠিনতা"
 
@@ -492,7 +492,7 @@ msgstr "কঠিনতার নির্দেশিকা"
 msgid "Difficulty levels"
 msgstr "কঠিনতার স্তর"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Difficulty rating"
 msgstr "কঠিনতার রেটিং"
 
@@ -963,7 +963,7 @@ msgstr "ধাঁধাগুলো কীভাবে যাচাই করা
 msgid "How the X-Wing works"
 msgstr "X-Wing যেভাবে কাজ করে"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 #: src/chrome/components/site-header/site-header.tsx
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "How to play"
@@ -1113,11 +1113,11 @@ msgstr "বড় লেখার আকার"
 msgid "Largest text size"
 msgstr "সবচেয়ে বড় লেখার আকার"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn"
 msgstr "শিখুন"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Learn sudoku"
 msgstr "সুডোকু শিখুন"
 
@@ -1684,7 +1684,7 @@ msgstr "সুডোকু কঠিনতার স্তর: সাধার�
 msgid "Sudoku for seniors"
 msgstr "প্রবীণদের জন্য সুডোকু"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku glossary"
 msgstr "সুডোকু শব্দকোষ"
 
@@ -1696,11 +1696,11 @@ msgstr "সুডোকু একটি যুক্তির ধাঁধা, �
 msgid "Sudoku solver"
 msgstr "সুডোকু সলভার"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku techniques"
 msgstr "সুডোকু কৌশল"
 
-#: src/chrome/components/site-footer-learn-group/site-footer-learn-group.tsx
+#: src/chrome/components/site-footer-nav/site-footer-nav.tsx
 msgid "Sudoku tips"
 msgstr "সুডোকু টিপস"
 
