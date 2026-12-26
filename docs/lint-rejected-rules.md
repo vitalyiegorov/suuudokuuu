@@ -76,7 +76,7 @@ Hit counts are from 2026-12-23. Each needs a change in behaviour, message source
 | `no-magic-numbers`                      | `packages/encoder/test/**/*.test.ts`                  | 115  | Codec tests spell out cell indexes, values and timestamps                                                                                                                             |
 | `no-magic-numbers`                      | `game-state-to-string.test.ts`                        | 10   | Same as the codec tests: the encoded state is compared with literal values                                                                                                            |
 | `no-magic-numbers`                      | `create-seeded-random.util.ts`                        | 5    | The defining constants of mulberry32                                                                                                                                                  |
-| `architecture/export-matches-file-name` | `packages/progress/src/database/migration/000[1-9]-*` | 9    | Shipped migrations stay untouched. The rule wants the number in the export name, which a name cannot start with                                                                       |
+| `architecture/export-matches-file-name` | `packages/progress/src/database/migration/000[1-9]-*` | 9    | Shipped migrations stay untouched, and their export names leave out the number. New ones are named `migration<number><Name>`, which the rule accepts                                  |
 
 ## Architecture rules
 

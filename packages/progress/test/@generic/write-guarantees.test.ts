@@ -66,26 +66,26 @@ const theme: CustomThemeType = {
     updatedAt: 1000
 };
 
+const mediumStats = {
+    difficulty: DifficultyEnum.Medium,
+    gamesCompleted: 9,
+    gamesWon: 9,
+    gamesWonWithoutMistakes: 0,
+    gamesLost: 0,
+    bestScore: 0,
+    bestRating: 0,
+    isBestRatingCeiling: false,
+    bestTime: 0,
+    averageTime: 0,
+    hardcoreWon: 0,
+    challengesWon: 0,
+    challengesLost: 0
+};
+
 const backup = {
     version: 1,
     completedGames: [makeGame(fullHistoryCount + 1)],
-    difficultyStats: [
-        {
-            difficulty: DifficultyEnum.Medium,
-            gamesCompleted: 9,
-            gamesWon: 9,
-            gamesWonWithoutMistakes: 0,
-            gamesLost: 0,
-            bestScore: 0,
-            bestRating: 0,
-            isBestRatingCeiling: false,
-            bestTime: 0,
-            averageTime: 0,
-            hardcoreWon: 0,
-            challengesWon: 0,
-            challengesLost: 0
-        }
-    ],
+    difficultyStats: [mediumStats],
     playerStats: { techniqueUsageCounts: {}, dailyBestStreak: 4, playedDayNumbers: [], dailyCompletedDayNumbers: [] },
     customThemes: [theme]
 };
@@ -120,14 +120,24 @@ const readDatabase = Effect.forEach(
     table => Effect.map(readRows(table), rows => [table, rows] as const)
 ).pipe(Effect.map(entries => Object.fromEntries(entries)));
 
-const planFailure = (operation: 'DELETE' | 'INSERT', table: string) =>
+const planFailure = (operation: 'DELETE' | 'INSERT', table: string, condition = 'TRUE') =>
     Effect.flatMap(SqlClient.SqlClient, sql =>
-        sql.unsafe(`CREATE TRIGGER planned_failure BEFORE ${operation} ON ${table} BEGIN SELECT RAISE(ABORT, 'planned failure'); END`)
+        sql.unsafe(
+            `CREATE TRIGGER planned_failure BEFORE ${operation} ON ${table} WHEN ${condition} BEGIN SELECT RAISE(ABORT, 'planned failure'); END`
+        )
     );
 
 const removeFailure = Effect.flatMap(SqlClient.SqlClient, sql => sql`DROP TRIGGER planned_failure`);
 
-const atomicWrites = [
+const atomicWrites: readonly {
+    readonly name: string;
+    readonly operation: 'DELETE' | 'INSERT';
+    readonly failingTable: string;
+    readonly failingCondition?: string;
+    readonly changedTables: readonly string[];
+    readonly setup: ProgressEffectType;
+    readonly write: ProgressEffectType;
+}[] = [
     {
         name: 'finishing a run as won',
         operation: 'DELETE',
@@ -167,8 +177,28 @@ const atomicWrites = [
         changedTables: ['completed_games'],
         setup: fillHistory,
         write: Effect.flatMap(CompletedGameService, service => service.merge([makeGame(fullHistoryCount + 1)]))
+    },
+    {
+        name: 'a merge of statistics for two difficulties',
+        operation: 'INSERT',
+        failingTable: 'difficulty_stats',
+        failingCondition: `NEW.difficulty = '${DifficultyEnum.Hard}'`,
+        changedTables: ['difficulty_stats'],
+        setup: Effect.void,
+        write: Effect.flatMap(DifficultyStatsService, service =>
+            service.merge([mediumStats, { ...mediumStats, difficulty: DifficultyEnum.Hard }])
+        )
+    },
+    {
+        name: 'a merge of two themes',
+        operation: 'INSERT',
+        failingTable: 'custom_themes',
+        failingCondition: "NEW.id = 'custom-second'",
+        changedTables: ['custom_themes'],
+        setup: Effect.void,
+        write: Effect.flatMap(CustomThemeService, service => service.merge([theme, { ...theme, id: 'custom-second' }]))
     }
-] as const;
+];
 
 const refreshesAfterCommit: readonly {
     readonly name: string;
@@ -306,13 +336,13 @@ const refreshedKeys: readonly {
 describe('write guarantees', () => {
     it.effect.each(atomicWrites)(
         'rolls back $name when its last statement fails',
-        ({ operation, failingTable, changedTables, setup, write }) =>
+        ({ operation, failingTable, failingCondition, changedTables, setup, write }) =>
             Effect.gen(function* () {
                 yield* setup;
 
                 const before = yield* readDatabase;
 
-                yield* planFailure(operation, failingTable);
+                yield* planFailure(operation, failingTable, failingCondition);
 
                 assert.isTrue(Exit.isFailure(yield* Effect.exit(write)));
                 assert.deepStrictEqual(yield* readDatabase, before);

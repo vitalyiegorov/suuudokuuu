@@ -1,6 +1,7 @@
 import * as Context from 'effect/Context';
 import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
+import * as SqlClient from 'effect/sql/SqlClient';
 
 import { DifficultyStatsRepository } from '../repository/difficulty-stats.repository';
 
@@ -43,22 +44,27 @@ const mergeDifficultyStats = (local: DifficultyStatsType, imported: DifficultySt
 
 export class DifficultyStatsService extends Context.Service<DifficultyStatsService>()('@suuudokuuu/progress/DifficultyStatsService', {
     make: Effect.gen(function* () {
+        const sql = yield* SqlClient.SqlClient;
         const difficultyStatsRepository = yield* DifficultyStatsRepository;
 
         return {
             findAll: difficultyStatsRepository.findAll,
             findByDifficulty: difficultyStatsRepository.findByDifficulty,
             save: difficultyStatsRepository.save,
-            merge: Effect.fn('DifficultyStatsService.merge')(function* (imported: readonly DifficultyStatsType[]) {
-                yield* Effect.forEach(
-                    imported,
-                    importedStats =>
-                        Effect.flatMap(difficultyStatsRepository.findByDifficulty(importedStats.difficulty), localStats =>
-                            difficultyStatsRepository.save(mergeDifficultyStats(localStats, importedStats))
-                        ),
-                    { discard: true }
-                );
-            })
+            merge: Effect.fn('DifficultyStatsService.merge')(
+                function* (imported: readonly DifficultyStatsType[]) {
+                    yield* Effect.forEach(
+                        imported,
+                        importedStats =>
+                            Effect.flatMap(difficultyStatsRepository.findByDifficulty(importedStats.difficulty), localStats =>
+                                difficultyStatsRepository.save(mergeDifficultyStats(localStats, importedStats))
+                            ),
+                        { discard: true }
+                    );
+                },
+                sql.withTransaction,
+                Effect.orDie
+            )
         };
     })
 }) {
