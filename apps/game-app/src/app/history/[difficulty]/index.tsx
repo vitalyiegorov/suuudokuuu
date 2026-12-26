@@ -4,7 +4,7 @@ import { Redirect, useLocalSearchParams } from 'expo-router';
 import { isDifficulty } from '../../../@generic/type-guard/is-difficulty.type-guard.ts';
 import { PageHeader } from '../../../chrome/component/page-header.component.tsx';
 import { Page } from '../../../chrome/component/page.component.tsx';
-import { PageHorizontalSafeAreaEdges } from '../../../chrome/constant/page-safe-area-edges.constant.ts';
+import { PageHorizontalSafeAreaEdges } from '../../../chrome/constant/page-horizontal-safe-area-edges.constant.ts';
 import { HistoryGamesScreen } from '../../../screens/components/history-games-screen/history-games.screen.tsx';
 
 export default function HistoryGamesPage() {

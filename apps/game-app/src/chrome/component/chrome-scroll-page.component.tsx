@@ -5,11 +5,9 @@ import { View, useWindowDimensions } from 'react-native';
 import { ScreenChromeScrollView } from '@rnw-community/react-native-screen-chrome';
 
 import { ShortScreenHeightConstant } from '../../@generic/constant/short-screen-height.constant.ts';
-import {
-    AppScreenChromeConfig,
-    AppScreenChromeLayoutConfig,
-    AppScreenChromeTopFadeScrollAnimation
-} from '../constant/screen-chrome-config.constant.ts';
+import { AppScreenChromeConfig } from '../constant/app-screen-chrome-config.constant.ts';
+import { AppScreenChromeLayoutConfig } from '../constant/app-screen-chrome-layout-config.constant.ts';
+import { AppScreenChromeTopFadeScrollAnimation } from '../constant/app-screen-chrome-top-fade-scroll-animation.constant.ts';
 import { ScreenChromeWashAlphaContext } from '../context/screen-chrome-wash-alpha.context.ts';
 import { ChromeScrollPageStyles as styles } from '../style/chrome-scroll-page.style.ts';
 

@@ -8,8 +8,8 @@ import { Pressable } from 'react-native';
 import { HomeHrefConstant } from '../../@generic/constant/home-href.constant.ts';
 import { i18nIsRightToLeftLocale } from '../../@generic/util/i18n-is-right-to-left-locale.util.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { HeaderBackButtonGlyphSize } from '../constant/header-back-button.constant.ts';
-import { HeaderBackButtonSelectors } from '../enum/header-back-button-selectors.enum.ts';
+import { HeaderBackButtonGlyphSize } from '../constant/header-back-button-glyph-size.constant.ts';
+import { HeaderBackButtonSelectorsEnum } from '../enum/header-back-button-selectors.enum.ts';
 import { HeaderBackButtonStyles as styles } from '../style/header-back-button.style.ts';
 
 export const HeaderBackButton = () => {
@@ -35,7 +35,7 @@ export const HeaderBackButton = () => {
             accessibilityRole="button"
             onPress={handlePress}
             style={styles.container}
-            testID={HeaderBackButtonSelectors.Root}
+            testID={HeaderBackButtonSelectorsEnum.Root}
         >
             <BackChevron color={theme.colors.text.primary} size={HeaderBackButtonGlyphSize} strokeWidth={2.5} />
         </Pressable>

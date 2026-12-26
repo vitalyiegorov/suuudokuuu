@@ -7,7 +7,8 @@ import { use } from 'react';
 import { isNotEmptyString } from '@rnw-community/shared';
 
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { useHtmlThemeColor } from '../hook/use-html-theme-color.hook.ts';
+
+import { HtmlThemeColor } from './html-theme-color.component.tsx';
 
 interface Props {
     readonly title?: string;
@@ -21,12 +22,12 @@ export const PageHeader = ({ title = '' }: Props) => {
     const statusBarStyle = colorScheme === ColorSchemaEnum.Dark ? 'light' : 'dark';
     const screenTitle = isNotEmptyString(title) ? title : pageTitle;
 
-    useHtmlThemeColor(theme.colors.background);
-
     const options = { title: screenTitle };
 
     return (
         <>
+            <HtmlThemeColor color={theme.colors.background} />
+
             <StatusBar style={statusBarStyle} />
 
             <Stack.Screen options={options} />

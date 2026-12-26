@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro';
+import Constants from 'expo-constants';
 import { Link } from 'expo-router';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
@@ -8,18 +9,15 @@ import { getBrand } from '../../@generic/util/get-brand.util.ts';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { UkraineFlagIcon } from '../../chrome/component/ukraine-flag-icon.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { SettingsAppFooterSelectors } from '../enum/settings-app-footer-selectors.enum.ts';
+import { SettingsAppFooterSelectorsEnum } from '../enum/settings-app-footer-selectors.enum.ts';
 import { SettingsAppFooterStyles as styles } from '../style/settings-app-footer.style.ts';
 
-interface Props {
-    readonly version: string;
-}
-
-export const SettingsAppFooter = ({ version }: Props) => {
+export const SettingsAppFooter = () => {
     const { t } = useLingui();
     const { theme } = use(ThemeContext);
 
     const { appName } = getBrand();
+    const version = Constants.expoConfig?.version ?? t`Unknown`;
     const versionLabel = t`${appName} · v${version}`;
     const supportTextStyles = [styles.supportText, { color: theme.colors.surface.raisedText }];
     const actionTextStyles = [styles.actionText, { color: theme.colors.surface.subtleText }];
@@ -27,12 +25,12 @@ export const SettingsAppFooter = ({ version }: Props) => {
 
     return (
         <View style={styles.container}>
-            <Link asChild href={donationLinkConstant} testID={SettingsAppFooterSelectors.SupportUkraineLink}>
+            <Link asChild href={donationLinkConstant} testID={SettingsAppFooterSelectorsEnum.SupportUkraineLink}>
                 <Pressable
                     accessibilityLabel={t`Support Ukraine`}
                     accessibilityRole="link"
                     style={styles.supportButton}
-                    testID={SettingsAppFooterSelectors.SupportUkraineLink}
+                    testID={SettingsAppFooterSelectorsEnum.SupportUkraineLink}
                 >
                     <BlackText numberOfLines={1} style={supportTextStyles}>
                         <Trans>Support Ukraine</Trans>
@@ -45,17 +43,17 @@ export const SettingsAppFooter = ({ version }: Props) => {
                 <Link
                     asChild
                     href="https://github.com/vitalyiegorov/suuudokuuu/issues/new"
-                    testID={SettingsAppFooterSelectors.ReportBugLink}
+                    testID={SettingsAppFooterSelectorsEnum.ReportBugLink}
                 >
-                    <Pressable accessibilityRole="link" style={styles.action} testID={SettingsAppFooterSelectors.ReportBugLink}>
+                    <Pressable accessibilityRole="link" style={styles.action} testID={SettingsAppFooterSelectorsEnum.ReportBugLink}>
                         <BlackText numberOfLines={1} style={actionTextStyles}>
                             <Trans>Report a bug</Trans>
                         </BlackText>
                     </Pressable>
                 </Link>
 
-                <Link asChild href="/privacy-policy" testID={SettingsAppFooterSelectors.PrivacyPolicyLink}>
-                    <Pressable accessibilityRole="link" style={styles.action} testID={SettingsAppFooterSelectors.PrivacyPolicyLink}>
+                <Link asChild href="/privacy-policy" testID={SettingsAppFooterSelectorsEnum.PrivacyPolicyLink}>
+                    <Pressable accessibilityRole="link" style={styles.action} testID={SettingsAppFooterSelectorsEnum.PrivacyPolicyLink}>
                         <BlackText numberOfLines={1} style={actionTextStyles}>
                             <Trans>Privacy policy</Trans>
                         </BlackText>

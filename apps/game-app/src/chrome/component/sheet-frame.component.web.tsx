@@ -6,7 +6,7 @@ import { Pressable, View } from 'react-native';
 
 import { HomeHrefConstant } from '../../@generic/constant/home-href.constant.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { SheetFrameSelectors } from '../enum/sheet-frame-selectors.enum.ts';
+import { SheetFrameSelectorsEnum } from '../enum/sheet-frame-selectors.enum.ts';
 import { SheetFrameStyles as styles } from '../style/sheet-frame.style.ts';
 import { getSheetBackgroundColor } from '../util/get-sheet-background-color.util.ts';
 
@@ -114,7 +114,7 @@ export const SheetFrame = ({ accessibilityLabel, children, detents, isContentSiz
                         accessibilityRole="button"
                         onPress={handleClose}
                         style={styles.close}
-                        testID={SheetFrameSelectors.CloseButton}
+                        testID={SheetFrameSelectorsEnum.CloseButton}
                     >
                         <LucideX color={theme.colors.text.primary} size={24} />
                     </Pressable>

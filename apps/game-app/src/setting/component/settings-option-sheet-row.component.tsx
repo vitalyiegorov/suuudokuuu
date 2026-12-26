@@ -6,7 +6,7 @@ import { isNotEmptyString } from '@rnw-community/shared';
 
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { SettingsOptionSheetSelectors } from '../enum/settings-option-sheet-selectors.enum.ts';
+import { SettingsOptionSheetSelectorsEnum } from '../enum/settings-option-sheet-selectors.enum.ts';
 import { SettingsOptionSheetRowStyles as styles } from '../style/settings-option-sheet-row.style.ts';
 
 interface Props {
@@ -22,7 +22,7 @@ export const SettingsOptionSheetRow = ({
     isSelected,
     label,
     onPress,
-    testID = SettingsOptionSheetSelectors.Option
+    testID = SettingsOptionSheetSelectorsEnum.Option
 }: Props) => {
     const { theme } = use(ThemeContext);
 

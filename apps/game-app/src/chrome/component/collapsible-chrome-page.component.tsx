@@ -3,6 +3,7 @@ import { use } from 'react';
 import { View, useWindowDimensions } from 'react-native';
 
 import {
+    SCREEN_CHROME_DEFAULT_CONFIG,
     CollapsibleHeader,
     CollapsibleHeaderBackdrop,
     CollapsibleHeaderSlot,
@@ -13,10 +14,11 @@ import {
 } from '@rnw-community/react-native-screen-chrome';
 import { isDefined } from '@rnw-community/shared';
 
-import { AppScreenChromeConfig, AppScreenChromeHeaderBackdropScrollAnimation } from '../constant/screen-chrome-config.constant.ts';
+import { AppScreenChromeConfig } from '../constant/app-screen-chrome-config.constant.ts';
+import { CollapsibleChromePageCapWidth } from '../constant/collapsible-chrome-page-cap-width.constant.ts';
 import { TabBarInsetContext } from '../context/tab-bar-inset.context.ts';
 import { useBackdropRecompositeRef } from '../hook/use-backdrop-recomposite-ref.hook.ts';
-import { CollapsibleChromePageCapWidth, CollapsibleChromePageStyles as styles } from '../style/collapsible-chrome-page.style.ts';
+import { CollapsibleChromePageStyles as styles } from '../style/collapsible-chrome-page.style.ts';
 
 import { HeaderBackButton } from './header-back-button.component.tsx';
 import { Header } from './header.component.tsx';
@@ -35,6 +37,9 @@ interface Props {
 }
 
 const CollapsibleChromePageFooterContentInset = 96;
+const HeaderBackdropScrollAnimation = {
+    opacityInputRange: [SCREEN_CHROME_DEFAULT_CONFIG.collapseStart, SCREEN_CHROME_DEFAULT_CONFIG.smallTitleStart]
+} as const;
 const ScreenChromeContentInsetTop = AppScreenChromeConfig.headerHeight + 8;
 
 export const CollapsibleChromePage = (props: Props) => {
@@ -108,7 +113,7 @@ export const CollapsibleChromePage = (props: Props) => {
                         </ScreenChromeScrollView>
                     </View>
 
-                    <CollapsibleHeaderBackdrop scrollAnimation={AppScreenChromeHeaderBackdropScrollAnimation} />
+                    <CollapsibleHeaderBackdrop scrollAnimation={HeaderBackdropScrollAnimation} />
 
                     {header}
 

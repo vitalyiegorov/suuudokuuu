@@ -14,13 +14,14 @@ import Animated, {
 import { useUnistyles } from 'react-native-unistyles';
 
 import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
-import { CelebrationPulseExtraRingsByVariant, CelebrationPulseRepeatCount } from '../constant/celebration-pulse.constant.ts';
+import { CelebrationPulseExtraRings } from '../constant/celebration-pulse-extra-rings.constant.ts';
+import { CelebrationPulseRepeatCount } from '../constant/celebration-pulse-repeat-count.constant.ts';
 import { useIridescentColor } from '../hook/use-iridescent-color.hook.ts';
 import { CelebrationPulseStyles as styles } from '../style/celebration-pulse.style.ts';
 
 import { CelebrationPulseRing } from './celebration-pulse-ring.component.tsx';
 
-import type { CelebrationPulseVariant } from '../constant/celebration-pulse.constant.ts';
+import type { CelebrationPulseVariantType } from '../type/celebration-pulse-variant.type.ts';
 import type { ReactNode } from 'react';
 
 const PulseDurationMs = 1500;
@@ -38,7 +39,7 @@ interface Props {
     readonly children: ReactNode;
     readonly color: string;
     readonly size: number;
-    readonly variant?: CelebrationPulseVariant;
+    readonly variant?: CelebrationPulseVariantType;
 }
 
 export const CelebrationPulse = ({ children, color, size, variant = 'default' }: Props) => {
@@ -50,7 +51,7 @@ export const CelebrationPulse = ({ children, color, size, variant = 'default' }:
     const hellRingColorValue = useDerivedValue(() => theme.colors.danger);
     const infinityRingColorValue = useIridescentColor(theme, isInfinityVariant && !isMotionReduced);
     const extraRingColorValue = isInfinityVariant ? infinityRingColorValue : hellRingColorValue;
-    const extraRingConfigs = isMotionReduced ? [] : CelebrationPulseExtraRingsByVariant[variant];
+    const extraRingConfigs = isMotionReduced ? [] : CelebrationPulseExtraRings[variant];
 
     useEffect(() => {
         appear.set(isMotionReduced ? 1 : withSpring(1, { damping: 12, stiffness: 160 }));

@@ -9,7 +9,7 @@ import { Alert } from '../../@generic/util/alert.util.ts';
 import { getBrand } from '../../@generic/util/get-brand.util.ts';
 import { logErrorCause } from '../../@generic/util/log-error-cause.util.ts';
 import { appRuntime } from '../../storage/runtime/app.runtime.ts';
-import { SettingsScreenSelectors } from '../enum/settings-screen-selectors.enum.ts';
+import { SettingsScreenSelectorsEnum } from '../enum/settings-screen-selectors.enum.ts';
 import { settingsPickBackupFile } from '../util/settings-pick-backup-file.util.ts';
 import { settingsShareBackupFile } from '../util/settings-share-backup-file.util.ts';
 
@@ -83,14 +83,14 @@ export const SettingsBackupSection = () => {
             <SettingsActionRow
                 description={t`Save your games, statistics, and themes to a file`}
                 onPress={handleExport}
-                testID={SettingsScreenSelectors.ExportBackupButton}
+                testID={SettingsScreenSelectorsEnum.ExportBackupButton}
                 title={t`Export backup`}
             />
             <AppSettingsDivider />
             <SettingsActionRow
                 description={t`Add games, statistics, and themes from a backup file`}
                 onPress={handleImport}
-                testID={SettingsScreenSelectors.ImportBackupButton}
+                testID={SettingsScreenSelectorsEnum.ImportBackupButton}
                 title={t`Import backup`}
             />
         </AppSettingsSection>

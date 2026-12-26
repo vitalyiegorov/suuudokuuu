@@ -1,3 +1,3 @@
-export enum SheetFrameSelectors {
+export enum SheetFrameSelectorsEnum {
     CloseButton = 'SheetFrameSelectors.CloseButton'
 }

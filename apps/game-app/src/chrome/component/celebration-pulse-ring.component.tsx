@@ -11,7 +11,7 @@ import Animated, {
     withTiming
 } from 'react-native-reanimated';
 
-import { CelebrationPulseRepeatCount } from '../constant/celebration-pulse.constant.ts';
+import { CelebrationPulseRepeatCount } from '../constant/celebration-pulse-repeat-count.constant.ts';
 import { CelebrationPulseStyles as styles } from '../style/celebration-pulse.style.ts';
 
 import type { SharedValue } from 'react-native-reanimated';

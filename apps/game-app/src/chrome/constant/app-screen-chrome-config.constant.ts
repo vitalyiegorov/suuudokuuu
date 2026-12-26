@@ -1,16 +1,6 @@
-import { ContentWidthConstant } from '@suuudokuuu/theme';
-
 import { SCREEN_CHROME_DEFAULT_CONFIG } from '@rnw-community/react-native-screen-chrome';
 
-import { PageHorizontalPaddingConstant } from '../../@generic/constant/page-horizontal-padding.constant.ts';
-
-export const AppScreenChromeWashAlpha = 0.85;
-
-export const AppScreenChromeLayoutConfig = {
-    contentHorizontalPadding: PageHorizontalPaddingConstant,
-    contentMaxWidth: ContentWidthConstant.standard,
-    headerTopInset: 10
-};
+import { AppScreenChromeLayoutConfig } from './app-screen-chrome-layout-config.constant.ts';
 
 export const AppScreenChromeConfig = {
     headerHeight: SCREEN_CHROME_DEFAULT_CONFIG.headerHeight + AppScreenChromeLayoutConfig.headerTopInset,
@@ -40,13 +30,3 @@ export const AppScreenChromeConfig = {
         }
     }
 };
-
-export const AppScreenChromeHeaderBackdropScrollAnimation = {
-    opacityInputRange: [SCREEN_CHROME_DEFAULT_CONFIG.collapseStart, SCREEN_CHROME_DEFAULT_CONFIG.smallTitleStart]
-} as const;
-
-const AppScreenChromeTopFadeDistance = 24;
-
-export const AppScreenChromeTopFadeScrollAnimation = {
-    opacityInputRange: [0, AppScreenChromeTopFadeDistance]
-} as const;

@@ -1,6 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
 import { AppSettingsDivider, AppSettingsSection } from '@suuudokuuu/ui';
-import Constants from 'expo-constants';
 import { View } from 'react-native';
 
 import { CollapsibleChromePage } from '../../chrome/component/collapsible-chrome-page.component.tsx';
@@ -11,7 +10,7 @@ import { SettingsFeedbackSection } from '../component/settings-feedback-section.
 import { SettingsGuidanceSection } from '../component/settings-guidance-section.component.tsx';
 import { SettingsOptionLink } from '../component/settings-option-link.component.tsx';
 import { SettingsSwitch } from '../component/settings-switch.component.tsx';
-import { SettingsScreenSelectors } from '../enum/settings-screen-selectors.enum.ts';
+import { SettingsScreenSelectorsEnum } from '../enum/settings-screen-selectors.enum.ts';
 import { useSettingsOptionLabels } from '../hook/use-settings-option-labels.hook.ts';
 import { SettingsScreenStyles as styles } from '../style/settings-screen.style.ts';
 
@@ -19,10 +18,13 @@ export const SettingsScreen = () => {
     const { t } = useLingui();
     const { cellMargin, fontSize, language, motionPreference, theme } = useSettings();
     const { getCellMarginLabel, getFontSizeLabel, getLanguageLabel, getMotionPreferenceLabel, getThemeLabel } = useSettingsOptionLabels();
-    const version = Constants.expoConfig?.version ?? t`Unknown`;
 
     return (
-        <CollapsibleChromePage contentContainerStyle={styles.scrollViewContent} testID={SettingsScreenSelectors.Root} title={t`Settings`}>
+        <CollapsibleChromePage
+            contentContainerStyle={styles.scrollViewContent}
+            testID={SettingsScreenSelectorsEnum.Root}
+            title={t`Settings`}
+        >
             <View style={styles.primaryColumn}>
                 <AppSettingsSection title={t`Game`}>
                     <SettingsOptionLink
@@ -42,7 +44,7 @@ export const SettingsScreen = () => {
                     <SettingsOptionLink
                         description={t`Space between Sudoku cells`}
                         href="/settings/cell-margin"
-                        testID={SettingsScreenSelectors.CellSpacingOption}
+                        testID={SettingsScreenSelectorsEnum.CellSpacingOption}
                         title={t`Cell spacing`}
                         value={getCellMarginLabel(cellMargin)}
                     />
@@ -57,7 +59,7 @@ export const SettingsScreen = () => {
                     <SettingsOptionLink
                         description={t`Board colors and screen appearance`}
                         href="/settings/themes"
-                        testID={SettingsScreenSelectors.ThemeOption}
+                        testID={SettingsScreenSelectorsEnum.ThemeOption}
                         title={t`Theme`}
                         value={getThemeLabel(theme)}
                     />
@@ -65,7 +67,7 @@ export const SettingsScreen = () => {
                     <SettingsSwitch
                         description={t`Use a dark color scheme`}
                         setting="isDarkColorSchema"
-                        testID={SettingsScreenSelectors.DarkModeSwitch}
+                        testID={SettingsScreenSelectorsEnum.DarkModeSwitch}
                         title={t`Dark mode`}
                     />
                     <AppSettingsDivider />
@@ -78,7 +80,7 @@ export const SettingsScreen = () => {
                     <SettingsOptionLink
                         description={t`How much the board and screens may move`}
                         href="/settings/motion"
-                        testID={SettingsScreenSelectors.MotionOption}
+                        testID={SettingsScreenSelectorsEnum.MotionOption}
                         title={t`Animations`}
                         value={getMotionPreferenceLabel(motionPreference)}
                     />
@@ -90,7 +92,7 @@ export const SettingsScreen = () => {
                 <SettingsGuidanceSection />
                 <SettingsBackupSection />
 
-                <SettingsAppFooter version={version} />
+                <SettingsAppFooter />
             </View>
         </CollapsibleChromePage>
     );

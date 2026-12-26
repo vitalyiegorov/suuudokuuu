@@ -1566,8 +1566,8 @@
         },
         {
             "files": [
-                "apps/game-app/src/@generic/{components,constants,hooks,styles,utils}/**",
-                "apps/game-app/src/{challenge,chrome,confetti,daily,game,history,scoring,screens,setting}/**",
+                "apps/game-app/src/@generic/{components,hooks,styles,utils}/**",
+                "apps/game-app/src/{challenge,confetti,daily,game,history,scoring,screens}/**",
                 "apps/game-app/src/selectors.ts",
                 "tests/web-tests/src/**"
             ],
@@ -1580,7 +1580,7 @@
             }
         },
         {
-            "files": ["apps/game-app/src/@generic/{components,constants,hooks,styles,utils}/**", "tests/web-tests/**"],
+            "files": ["apps/game-app/src/@generic/{components,hooks,styles,utils}/**", "tests/web-tests/**"],
             "rules": {
                 "architecture/module-boundaries": "off"
             }

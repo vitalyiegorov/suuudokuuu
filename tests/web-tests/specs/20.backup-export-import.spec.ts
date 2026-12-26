@@ -4,7 +4,7 @@ import {
     CompletedGameItemSelectors,
     HistoryDifficultySelectors,
     HomeScreenSelectors,
-    SettingsScreenSelectors
+    SettingsScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
 import { winningSharedChallengeEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
@@ -15,7 +15,7 @@ import type { Page } from '@playwright/test';
 
 const openSettings = async (page: Page) => {
     await page.getByText('Settings').click();
-    await expect(page.getByTestId(SettingsScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(SettingsScreenSelectorsEnum.Root)).toBeVisible();
 };
 
 test('exports progress to a file and restores it in a fresh browser', async ({ browser, page }, testInfo) => {
@@ -26,7 +26,7 @@ test('exports progress to a file and restores it in a fresh browser', async ({ b
     await openSettings(page);
 
     const downloadPromise = page.waitForEvent('download');
-    await page.getByTestId(SettingsScreenSelectors.ExportBackupButton).click();
+    await page.getByTestId(SettingsScreenSelectorsEnum.ExportBackupButton).click();
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toMatch(/^suuudokuuu-backup-\d{4}-\d{2}-\d{2}\.json$/u);
     const backupPath = testInfo.outputPath(download.suggestedFilename());
@@ -43,7 +43,7 @@ test('exports progress to a file and restores it in a fresh browser', async ({ b
     await launchHome(freshPage);
     await openSettings(freshPage);
     const fileChooserPromise = freshPage.waitForEvent('filechooser');
-    await freshPage.getByTestId(SettingsScreenSelectors.ImportBackupButton).click();
+    await freshPage.getByTestId(SettingsScreenSelectorsEnum.ImportBackupButton).click();
     await (await fileChooserPromise).setFiles(backupPath);
     await expect
         .poll(() => dialogMessages)

@@ -3,7 +3,7 @@ import {
     ChallengeResultFooterSelectors,
     CompletedGameItemSelectors,
     CompletedGameTechniqueSummarySelectors,
-    HeaderBackButtonSelectors,
+    HeaderBackButtonSelectorsEnum,
     HistoryDifficultySelectors,
     HistoryGamesScreenSelectors,
     HistoryGamesSummaryBandSelectors,
@@ -82,7 +82,7 @@ test('reviews and replays a completed game from statistics', async ({ page }) =>
     await page.getByTestId(ReplayActionsSelectors.BackButton).click();
     await expect(page.getByTestId(HistoryGamesScreenSelectors.Root)).toBeVisible();
 
-    await getVisibleByTestId(page, HeaderBackButtonSelectors.Root).click();
+    await getVisibleByTestId(page, HeaderBackButtonSelectorsEnum.Root).click();
     await expect(page.getByTestId(HistoryScreenSelectors.Root)).toBeVisible();
 
     await page.getByText('Play', { exact: true }).click();

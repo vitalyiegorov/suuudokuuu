@@ -48,7 +48,7 @@ The app is moving to the standard layout, `src/<module>/<kind>/<name>.<kind>.ts(
 | `play`       | Game screen, its settings, pause, winner and loser screens, confetti                                                  |
 | `shell`      | Boot gate, providers, tab bars, home, privacy, beta and store intent screens                                          |
 
-The first five have moved. The rest still live in `src/@generic/{components,constants,hooks,styles,utils}`, `src/{challenge,confetti,daily,game,history,scoring,screens,settings}`. `src/app` holds the Expo Router routes, `src/i18n/locales` the Lingui catalogs, and `unistyles.config.ts` at the root is the first import of `index.ts`.
+The first seven have moved. The rest still live in `src/@generic/{components,hooks,styles,utils}` and `src/{challenge,confetti,daily,game,history,scoring,screens}`. `src/app` holds the Expo Router routes, `src/i18n/locales` the Lingui catalogs, and `unistyles.config.ts` at the root is the first import of `index.ts`.
 
 ## React 19 Rules
 
@@ -92,10 +92,10 @@ The first five have moved. The rest still live in `src/@generic/{components,cons
 ## Styling And Themes
 
 1. This app uses React Native `StyleSheet` modules, not NativeWind or CVA.
-2. Keep style objects in nearby `*.styles.ts` files when the style is owned by a component.
+2. Keep a component's style objects in `style/<name>.style.ts` of its module.
 3. Use theme tokens from `theme/` and shared generic styles instead of duplicating raw colors.
 4. Preserve the existing theme contract in `ThemeInterface` from `@suuudokuuu/theme`.
-5. Keep test selectors in nearby `*.selectors.ts` files when a screen or component is targeted by the e2e suite.
+5. Keep the test ids of a screen or component in `enum/<name>-selectors.enum.ts` of its module, as `<Name>SelectorsEnum`. `src/selectors.ts` exports the ones the web tests use, by name. Modules that have not moved still use `*.styles.ts` and `*.selectors.ts` beside the component.
 6. Never transform a theme color inside a unistyles `StyleSheet.create` (for example `applyColorAlpha(theme.colors.ink, 0.4)`). On web the theme values there are CSS variables, so the result is a malformed declaration that truncates every unistyles rule after it. Derive such colors in the component from `ThemeContext` instead.
 7. Board colours form one brightness ladder: empty, filled, highlighted row/column/box, same digit, selected. Each step must stay visible on a dimmed phone in a dark room, so compare the composited colours at low brightness, not only at full. The lines inside a 3x3 box are a translucent `ink`, so they stay visible on every highlight, and the box frame is a mix of `background` and `ink`, softer in dark mode. The accessibility presets (`hasErrorOutline`) use `surface.border` and full `ink` instead.
 
@@ -222,7 +222,7 @@ The import sheet offers native document scanning, web camera capture, Photos on 
 3. `/play?difficulty=<DifficultyEnum value>` is the landing's tier deep link. `(tabs)/play.tsx` validates it with `DifficultySchema` and stores it as `lastGameDifficulty`; it never starts or replaces a run, and an unknown value is ignored.
 4. Keep `suuudokuuu://` and associated domain behavior working when touching app config, router files, encoder payloads, or sharing hooks.
 5. Prefer route files that delegate to screen components instead of embedding large screen logic directly.
-6. The settings option sheets and the rating explainer are routes wrapped in `SheetFrame`. On iOS and Android they are react-native-screens `formSheet` presentations whose detents and background `SheetFrame` sets through `sheetAllowedDetents` and `contentStyle`. `SheetFrame` renders no view of its own on native, because react-native-screens resizes a form sheet's scroll view only when it is the first child of the sheet, or the second after a `collapsable={false}` header; wrapping them in another view breaks the iOS layout; expo-router has no web form sheet, so on web they are `transparentModal` routes and `sheet-frame.web.tsx` draws the backdrop, the panel and its close button: a bottom sheet on phones, a centred card once the viewport leaves room on both sides. The panel is as tall as the first detent, or as tall as its content up to the last detent when the route passes `isContentSized`. The import sheet does not, because its layout contract needs a fixed frame.
+6. The settings option sheets and the rating explainer are routes wrapped in `SheetFrame`. On iOS and Android they are react-native-screens `formSheet` presentations whose detents and background `SheetFrame` sets through `sheetAllowedDetents` and `contentStyle`. `SheetFrame` renders no view of its own on native, because react-native-screens resizes a form sheet's scroll view only when it is the first child of the sheet, or the second after a `collapsable={false}` header; wrapping them in another view breaks the iOS layout; expo-router has no web form sheet, so on web they are `transparentModal` routes and `sheet-frame.component.web.tsx` draws the backdrop, the panel and its close button: a bottom sheet on phones, a centred card once the viewport leaves room on both sides. The panel is as tall as the first detent, or as tall as its content up to the last detent when the route passes `isContentSized`. The import sheet does not, because its layout contract needs a fixed frame.
 
 ## i18n
 
@@ -276,8 +276,8 @@ The import sheet offers native document scanning, web camera capture, Photos on 
    their themed `:focus-visible` ring. `tests/web-tests/specs/13.cell-focus-ring-alignment.spec.ts` pins
    both halves of this.
 4. Blurred chrome on web (the published `EdgeFade` layers, the `FloatingTabBar` `BlurView` surface)
-   is recomposited by `useBackdropRecompositeRef` from `@generic/hooks/use-backdrop-recomposite-ref.hook`,
-   which attaches `backdropRecompositeRef` from `@generic/util/backdrop-recomposite-ref.util(.web).ts`. The
+   is recomposited by `useBackdropRecompositeRef` from `chrome/hook/use-backdrop-recomposite-ref.hook.ts`,
+   which attaches `backdropRecompositeRef` from `chrome/util/backdrop-recomposite-ref.util(.web).ts`. The
    published chrome primitives own no such hook, so the page ref lives on the outer `View` of
    `ChromePage` and `CollapsibleChromePage`, which contains every chrome blur layer of that screen; the
    tab bar keeps its own ref on the existing anchor. Do not introduce a new wrapper View inside the tab

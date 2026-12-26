@@ -1,8 +1,8 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 
-import type { CelebrationPulseVariant } from '../../../../../chrome/constant/celebration-pulse.constant.ts';
+import type { CelebrationPulseVariantType } from '../../../../../chrome/type/celebration-pulse-variant.type.ts';
 
-export const winnerResultHeroGetCelebrationVariant = (difficulty: DifficultyEnum): CelebrationPulseVariant => {
+export const winnerResultHeroGetCelebrationVariant = (difficulty: DifficultyEnum): CelebrationPulseVariantType => {
     if (difficulty === DifficultyEnum.Infinity) {
         return 'infinity';
     }

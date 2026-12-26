@@ -12,11 +12,12 @@ import { AppLinkButton } from './app-link-button.component.tsx';
 import { BlackText } from './black-text.component.tsx';
 import { UkraineFlagIcon } from './ukraine-flag-icon.component.tsx';
 
-export type UkraineSupportCardContext = 'neutral' | 'winner' | 'loser';
+import type { UkraineSupportCardContextType } from '../type/ukraine-support-card-context.type.ts';
+
 type UkraineSupportCardVariant = 'bordered' | 'filled';
 
 interface Props {
-    readonly context?: UkraineSupportCardContext;
+    readonly context?: UkraineSupportCardContextType;
     readonly testID: string;
     readonly variant?: UkraineSupportCardVariant;
 }

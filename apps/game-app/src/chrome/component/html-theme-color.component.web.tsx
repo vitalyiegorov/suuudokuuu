@@ -3,6 +3,10 @@ import { useCallback } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
+interface Props {
+    readonly color: string;
+}
+
 const getThemeColorMeta = () => {
     const tag = document.querySelector<HTMLMetaElement>(`meta[name='theme-color']`);
 
@@ -18,15 +22,17 @@ const getThemeColorMeta = () => {
     return tag;
 };
 
-export const useHtmlThemeColor = (baseColor: string) => {
+export const HtmlThemeColor = ({ color }: Props) => {
     useFocusEffect(
         useCallback(() => {
             const rootDiv = document.querySelector<HTMLDivElement>('#root');
             if (isDefined(rootDiv)) {
-                rootDiv.style.backgroundColor = baseColor;
+                rootDiv.style.backgroundColor = color;
             }
-            document.body.style.backgroundColor = baseColor;
-            getThemeColorMeta().setAttribute('content', baseColor);
-        }, [baseColor])
+            document.body.style.backgroundColor = color;
+            getThemeColorMeta().setAttribute('content', color);
+        }, [color])
     );
+
+    return null;
 };

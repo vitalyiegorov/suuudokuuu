@@ -12,7 +12,7 @@ import { logErrorCause } from '../../@generic/util/log-error-cause.util.ts';
 import { PageHead } from '../../chrome/component/page-head.component.tsx';
 import { PageHeader } from '../../chrome/component/page-header.component.tsx';
 import { Page } from '../../chrome/component/page.component.tsx';
-import { PageHorizontalSafeAreaEdges } from '../../chrome/constant/page-safe-area-edges.constant.ts';
+import { PageHorizontalSafeAreaEdges } from '../../chrome/constant/page-horizontal-safe-area-edges.constant.ts';
 import { HomeScreen } from '../../screens/components/home-screen/home.screen.tsx';
 import { appRuntime } from '../../storage/runtime/app.runtime.ts';
 

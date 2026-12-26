@@ -5,8 +5,8 @@ import {
     GameScreenSelectors,
     HistoryDifficultySelectors,
     HomeScreenSelectors,
-    SettingsOptionSheetSelectors,
-    SettingsScreenSelectors
+    SettingsOptionSheetSelectorsEnum,
+    SettingsScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
 import { winningSharedChallengeEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
@@ -46,10 +46,10 @@ test('keeps one owner and preserves settings, the current game and history acros
     await expect(secondPage.getByTestId(GameScreenSelectors.Root)).toHaveCount(0);
 
     await page.getByTestId(GameScreenSelectors.SettingsButton).click();
-    await expect(page.getByTestId(SettingsScreenSelectors.Root)).toBeVisible();
-    await page.getByTestId(SettingsScreenSelectors.CellSpacingOption).click();
-    await page.getByTestId(SettingsOptionSheetSelectors.Root).getByText('Spacious', { exact: true }).click();
-    await expect(page.getByTestId(SettingsOptionSheetSelectors.Root)).not.toBeVisible();
+    await expect(page.getByTestId(SettingsScreenSelectorsEnum.Root)).toBeVisible();
+    await page.getByTestId(SettingsScreenSelectorsEnum.CellSpacingOption).click();
+    await page.getByTestId(SettingsOptionSheetSelectorsEnum.Root).getByText('Spacious', { exact: true }).click();
+    await expect(page.getByTestId(SettingsOptionSheetSelectorsEnum.Root)).not.toBeVisible();
     await page.goto('/play');
     await expect(page.getByTestId(HomeScreenSelectors.ResumeButton)).toBeVisible();
     await page.close();
@@ -60,7 +60,7 @@ test('keeps one owner and preserves settings, the current game and history acros
     await expect(secondPage.getByTestId(GameScreenSelectors.Root)).toBeVisible();
     expect(await secondPage.getByTestId(/^CellSelectors\.Cell\./u).allTextContents()).toEqual(savedGrid);
     await secondPage.getByTestId(GameScreenSelectors.SettingsButton).click();
-    await expect(secondPage.getByTestId(SettingsScreenSelectors.CellSpacingOption)).toContainText('Spacious');
+    await expect(secondPage.getByTestId(SettingsScreenSelectorsEnum.CellSpacingOption)).toContainText('Spacious');
     await secondPage.goto('/play');
     await expect(secondPage.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
     await secondPage.getByText('Stats', { exact: true }).click();
@@ -105,11 +105,11 @@ test.describe('localized contention', () => {
 
 test('keeps the saved language when only the current run fails to load', async ({ page }) => {
     await page.goto('/settings');
-    const settings = page.getByTestId(SettingsScreenSelectors.Root);
+    const settings = page.getByTestId(SettingsScreenSelectorsEnum.Root);
     await expect(settings).toBeVisible();
     await settings.getByText('Language', { exact: true }).click();
-    await page.getByTestId(`${SettingsOptionSheetSelectors.Option}.uk`).click();
-    await expect(page.getByTestId(SettingsOptionSheetSelectors.Root)).not.toBeVisible();
+    await page.getByTestId(`${SettingsOptionSheetSelectorsEnum.Option}.uk`).click();
+    await expect(page.getByTestId(SettingsOptionSheetSelectorsEnum.Root)).not.toBeVisible();
     await rewriteDatabaseMessages(page, '^SELECT \\* FROM current_run', 'SELECT * FROM missing_current_run');
     await page.reload();
     await expect(page.getByRole('alert')).toBeVisible();

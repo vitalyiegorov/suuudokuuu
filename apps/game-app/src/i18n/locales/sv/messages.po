@@ -2521,7 +2521,7 @@ msgid "Unique Rectangle"
 msgstr "Unik rektangel"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-app-footer.component.tsx
 msgid "Unknown"
 msgstr "Okänd"
 

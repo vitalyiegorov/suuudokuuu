@@ -1,4 +1,4 @@
-export enum SettingsOptionSheetSelectors {
+export enum SettingsOptionSheetSelectorsEnum {
     Root = 'SettingsOptionSheetSelectors.Root',
     Title = 'SettingsOptionSheetSelectors.Title',
     Description = 'SettingsOptionSheetSelectors.Description',

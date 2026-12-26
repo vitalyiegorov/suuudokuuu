@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { SettingsOptionSheetSelectors, SettingsScreenSelectors, SheetFrameSelectors } from '@suuudokuuu/game-app/src/selectors';
+import { SettingsOptionSheetSelectorsEnum, SettingsScreenSelectorsEnum, SheetFrameSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
 
 import { rewriteDatabaseMessages } from '../src/utils/rewrite-database-messages.util.ts';
 
@@ -20,8 +20,8 @@ test('keeps the stored choice and explains it when a setting cannot be saved', a
     await rewriteDatabaseMessages(page, '^INSERT OR REPLACE INTO settings', 'INSERT OR REPLACE INTO missing_table');
     await page.goto('/settings');
 
-    const settings = page.getByTestId(SettingsScreenSelectors.Root);
-    const sheet = page.getByTestId(SettingsOptionSheetSelectors.Root);
+    const settings = page.getByTestId(SettingsScreenSelectorsEnum.Root);
+    const sheet = page.getByTestId(SettingsOptionSheetSelectorsEnum.Root);
 
     for (const [index, { current, other, title }] of settingOptions.entries()) {
         const option = settings.getByRole('link', { name: title });
@@ -33,7 +33,7 @@ test('keeps the stored choice and explains it when a setting cannot be saved', a
         await sheet.getByText(other, { exact: true }).click();
         await expect.poll(() => dialogMessages).toHaveLength(index * 2 + 2);
         await expect(sheet).toBeVisible();
-        await page.getByTestId(SheetFrameSelectors.CloseButton).click();
+        await page.getByTestId(SheetFrameSelectorsEnum.CloseButton).click();
         await expect(sheet).not.toBeVisible();
         await expect(option).toContainText(current);
     }

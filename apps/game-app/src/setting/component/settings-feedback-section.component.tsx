@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 import { AppSettingsDivider, AppSettingsSection } from '@suuudokuuu/ui';
 
-import { SettingsScreenSelectors } from '../enum/settings-screen-selectors.enum.ts';
+import { SettingsScreenSelectorsEnum } from '../enum/settings-screen-selectors.enum.ts';
 
 import { SettingsSwitch } from './settings-switch.component.tsx';
 
@@ -17,7 +17,7 @@ export const SettingsFeedbackSection = () => {
             <SettingsSwitch
                 description={t`Hide the score and finish with a calm summary instead`}
                 setting="calmMode"
-                testID={SettingsScreenSelectors.CalmModeSwitch}
+                testID={SettingsScreenSelectorsEnum.CalmModeSwitch}
                 title={t`Calm play`}
             />
         </AppSettingsSection>

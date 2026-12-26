@@ -85,7 +85,7 @@ Runtime consumers call `getBrand()` instead of hardcoding brand values:
 
 - `@generic/constant/donation-link.constant.ts` sets `donationLinkConstant` from
   `getBrand().links.donation`.
-- `settings/component/settings-app-footer/settings-app-footer.tsx` and
+- `setting/component/settings-app-footer.component.tsx` and
   `screens/components/home-screen/home.screen.tsx` read
   `getBrand().appName` for the version label and the home screen title.
 

@@ -12,7 +12,7 @@ import {
     DailyWeekDaySelectors,
     GameScreenSelectors,
     MainTabSelectors,
-    SettingsOptionSheetSelectors,
+    SettingsOptionSheetSelectorsEnum,
     WinnerScreenSelectors
 } from '@suuudokuuu/game-app/src/selectors';
 import { forgeDailyPuzzle, getDailyDayNumber } from '@suuudokuuu/puzzle-forge';
@@ -162,7 +162,7 @@ test('daily streak labels follow a language switch without a reload', async ({ p
 
     await page.getByText('Settings', { exact: true }).click();
     await page.getByText(/^Language/u).click();
-    await page.getByTestId(SettingsOptionSheetSelectors.Root).getByText('Українська', { exact: true }).click();
+    await page.getByTestId(SettingsOptionSheetSelectorsEnum.Root).getByText('Українська', { exact: true }).click();
 
     await page.getByTestId(MainTabSelectors.Daily).click();
     await expect(dailyScreen.getByTestId(DailyWeekCardSelectors.BestStreak)).toHaveText('Найкраща серія: 1 день');

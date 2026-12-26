@@ -12,7 +12,7 @@ import { useSettings } from '../../preference/hook/use-settings.hook.ts';
 import { updateSettings } from '../../preference/util/update-settings.util.ts';
 import { appRuntime } from '../../storage/runtime/app.runtime.ts';
 import { i18nActivateLanguage } from '../../storage/util/i18n-activate-language.util.ts';
-import { SettingsOptionSheetSelectors } from '../enum/settings-option-sheet-selectors.enum.ts';
+import { SettingsOptionSheetSelectorsEnum } from '../enum/settings-option-sheet-selectors.enum.ts';
 
 import { useSettingsOptionDescriptions } from './use-settings-option-descriptions.hook.ts';
 import { useSettingsOptionLabels } from './use-settings-option-labels.hook.ts';
@@ -64,7 +64,7 @@ export const useSettingsOptionSheetConfig = (setting: string | null): SettingsOp
                 isSelected: cellMargin === settings.cellMargin,
                 label: getCellMarginLabel(cellMargin),
                 onPress: () => selectSetting({ cellMargin }),
-                testID: `${SettingsOptionSheetSelectors.Option}.${cellMargin}`
+                testID: `${SettingsOptionSheetSelectorsEnum.Option}.${cellMargin}`
             })),
             title: t`Cell spacing`
         };
@@ -104,7 +104,7 @@ export const useSettingsOptionSheetConfig = (setting: string | null): SettingsOp
                 isSelected: language === settings.language,
                 label: getLanguageLabel(language),
                 onPress: () => selectSetting({ language }),
-                testID: `${SettingsOptionSheetSelectors.Option}.${language}`
+                testID: `${SettingsOptionSheetSelectorsEnum.Option}.${language}`
             })),
             title: t`Language`
         };

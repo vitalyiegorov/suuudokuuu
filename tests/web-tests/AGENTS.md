@@ -51,7 +51,7 @@ bun run --cwd tests/web-tests lint
 ## Selector Rules
 
 1. Import selector enums from the app source of truth via the deep import
-   `@suuudokuuu/game-app/src/selectors` (the barrel re-exports only pure-enum `*.selectors.ts` files).
+   `@suuudokuuu/game-app/src/selectors` (it exports only enums of test ids).
    `react-native-web` renders `testID` as `data-testid`, which is Playwright's default
    `testIdAttribute`.
 2. Board cell and value-button test ids are a coordinate/value string convention, not enum
@@ -138,7 +138,7 @@ bun run --cwd tests/web-tests lint
   `window.confirm()`), not to cell deselection. `07.keyboard-controls.spec.ts` asserts the actual
   behavior (the dialog opens) rather than the deselection originally assumed during design.
 - The settings option sheets and the rating explainer are `transparentModal` routes on web, drawn
-  by `sheet-frame.web.tsx` as a backdrop and a bottom panel, so they are normal DOM overlays
+  by `sheet-frame.component.web.tsx` as a backdrop and a bottom panel, so they are normal DOM overlays
   reachable with `page.getByTestId` / `page.getByText`.
 - `06.resume-game.spec.ts` reloads the page and re-visits `/play` to prove the in-session pause/resume
   timer behavior, then asserts the persisted game survives the reload via `HomeScreenSelectors.ResumeButton`.

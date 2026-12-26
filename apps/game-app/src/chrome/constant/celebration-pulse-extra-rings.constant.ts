@@ -1,6 +1,4 @@
-export type CelebrationPulseVariant = 'default' | 'hell' | 'infinity';
-
-export const CelebrationPulseRepeatCount = 4;
+import type { CelebrationPulseVariantType } from '../type/celebration-pulse-variant.type.ts';
 
 interface CelebrationPulseExtraRingConfig {
     readonly delayMs: number;
@@ -26,7 +24,7 @@ const InfinitySecondExtraRingOpacityEnd = 0;
 const InfinitySecondExtraRingScaleStart = 0.7;
 const InfinitySecondExtraRingScaleEnd = 2.3;
 
-export const CelebrationPulseExtraRingsByVariant: Record<CelebrationPulseVariant, readonly CelebrationPulseExtraRingConfig[]> = {
+export const CelebrationPulseExtraRings: Record<CelebrationPulseVariantType, readonly CelebrationPulseExtraRingConfig[]> = {
     default: [],
     hell: [
         {

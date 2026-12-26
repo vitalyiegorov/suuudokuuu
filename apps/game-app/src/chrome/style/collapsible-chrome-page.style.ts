@@ -1,13 +1,12 @@
 import { StyleSheet } from 'react-native';
 
 import { PageHorizontalPaddingConstant } from '../../@generic/constant/page-horizontal-padding.constant.ts';
-import { AppScreenChromeLayoutConfig } from '../constant/screen-chrome-config.constant.ts';
+import { AppScreenChromeLayoutConfig } from '../constant/app-screen-chrome-layout-config.constant.ts';
+import { CollapsibleChromePageCapWidth } from '../constant/collapsible-chrome-page-cap-width.constant.ts';
 
 const CollapsibleHeaderRowHorizontalPadding = 16;
 const CollapsibleHeaderSlotWidth = 44;
 
-export const CollapsibleChromePageCapWidth =
-    AppScreenChromeLayoutConfig.contentMaxWidth + AppScreenChromeLayoutConfig.contentHorizontalPadding * 2;
 const rowGutter = AppScreenChromeLayoutConfig.contentHorizontalPadding - CollapsibleHeaderRowHorizontalPadding;
 const titleGutter = AppScreenChromeLayoutConfig.contentHorizontalPadding + CollapsibleHeaderSlotWidth;
 

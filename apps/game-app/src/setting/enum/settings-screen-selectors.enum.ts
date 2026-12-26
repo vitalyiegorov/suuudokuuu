@@ -1,4 +1,4 @@
-export enum SettingsScreenSelectors {
+export enum SettingsScreenSelectorsEnum {
     Root = 'SettingsScreenSelectors.Root',
     CellSpacingOption = 'SettingsScreenSelectors.CellSpacingOption',
     DarkModeSwitch = 'SettingsScreenSelectors.DarkModeSwitch',

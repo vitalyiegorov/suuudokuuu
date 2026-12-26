@@ -5,11 +5,11 @@ import { UkraineSupportCard } from '../../../chrome/component/ukraine-support-ca
 
 import { CompletedGameResultDetailsStyles as styles } from './completed-game-result-details.styles.ts';
 
-import type { UkraineSupportCardContext } from '../../../chrome/component/ukraine-support-card.component.tsx';
+import type { UkraineSupportCardContextType } from '../../../chrome/type/ukraine-support-card-context.type.ts';
 
 interface Props {
     readonly mistakes: number;
-    readonly resultContext: UkraineSupportCardContext;
+    readonly resultContext: UkraineSupportCardContextType;
     readonly mistakesTestID: string;
     readonly timeTestID: string;
     readonly timeText: string;

@@ -6,7 +6,7 @@ import { use } from 'react';
 import { Pressable } from 'react-native';
 
 import { i18nIsRightToLeftLocale } from '../../../@generic/util/i18n-is-right-to-left-locale.util.ts';
-import { HeaderBackButtonGlyphSize } from '../../../chrome/constant/header-back-button.constant.ts';
+import { HeaderBackButtonGlyphSize } from '../../../chrome/constant/header-back-button-glyph-size.constant.ts';
 import { HeaderBackButtonStyles } from '../../../chrome/style/header-back-button.style.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 

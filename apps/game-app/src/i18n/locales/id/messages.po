@@ -2521,7 +2521,7 @@ msgid "Unique Rectangle"
 msgstr "Persegi Panjang Unik"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-app-footer.component.tsx
 msgid "Unknown"
 msgstr "Tidak diketahui"
 

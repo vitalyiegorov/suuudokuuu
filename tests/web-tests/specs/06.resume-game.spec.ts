@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 import {
     GameScreenSelectors,
-    HeaderBackButtonSelectors,
+    HeaderBackButtonSelectorsEnum,
     HomeScreenSelectors,
     PauseScreenSelectors,
-    SettingsScreenSelectors
+    SettingsScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
 import { launchHome } from '../src/utils/launch-home.util.ts';
@@ -29,10 +29,10 @@ test('pauses the timer in settings and resumes the persisted game after reload',
     const pauseStartedAt = Date.now();
 
     await page.getByTestId(GameScreenSelectors.SettingsButton).click();
-    await expect(page.getByTestId(SettingsScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(SettingsScreenSelectorsEnum.Root)).toBeVisible();
     await page.waitForTimeout(settingsStayMilliseconds);
 
-    await page.getByTestId(HeaderBackButtonSelectors.Root).click();
+    await page.getByTestId(HeaderBackButtonSelectorsEnum.Root).click();
     await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
 
     const returnedText = await timerLocator.textContent();

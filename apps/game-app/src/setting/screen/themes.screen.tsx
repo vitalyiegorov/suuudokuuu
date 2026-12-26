@@ -15,7 +15,7 @@ import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { useCustomThemes } from '../../theme/hook/use-custom-themes.hook.ts';
 import { ThemeListRowEditButton } from '../component/theme-list-row-edit-button.component.tsx';
 import { ThemeListRow } from '../component/theme-list-row.component.tsx';
-import { ThemesScreenSelectors } from '../enum/themes-screen-selectors.enum.ts';
+import { ThemesScreenSelectorsEnum } from '../enum/themes-screen-selectors.enum.ts';
 import { useSettingsOptionDescriptions } from '../hook/use-settings-option-descriptions.hook.ts';
 import { useSettingsOptionLabels } from '../hook/use-settings-option-labels.hook.ts';
 import { ThemesScreenStyles as styles } from '../style/themes-screen.style.ts';
@@ -35,7 +35,7 @@ export const ThemesScreen = () => {
 
     const isFooterInline = width > ContentWidthConstant.standard;
     const createButton = (
-        <AppButton onPress={handleCreate} size="large" testID={ThemesScreenSelectors.CreateButton} text={t`Create theme`} />
+        <AppButton onPress={handleCreate} size="large" testID={ThemesScreenSelectorsEnum.CreateButton} text={t`Create theme`} />
     );
     const footer = isFooterInline ? null : <StickyFooterBand contentStyle={styles.footer}>{createButton}</StickyFooterBand>;
 
@@ -43,7 +43,7 @@ export const ThemesScreen = () => {
         <CollapsibleChromePage
             contentContainerStyle={styles.scrollContent}
             footer={footer}
-            testID={ThemesScreenSelectors.Root}
+            testID={ThemesScreenSelectorsEnum.Root}
             title={t`Theme`}
         >
             <AppSettingsSection title={t`Presets`}>

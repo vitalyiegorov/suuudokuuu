@@ -29,7 +29,7 @@ import { getTheme } from '../../theme/util/get-theme.util.ts';
 import { ThemeEditorColorRow } from '../component/theme-editor-color-row.component.tsx';
 import { ThemeEditorColorSheet } from '../component/theme-editor-color-sheet.component.tsx';
 import { ThemePreviewBoard } from '../component/theme-preview-board.component.tsx';
-import { ThemeEditorScreenSelectors } from '../enum/theme-editor-screen-selectors.enum.ts';
+import { ThemeEditorScreenSelectorsEnum } from '../enum/theme-editor-screen-selectors.enum.ts';
 import { useThemeTokenLabels } from '../hook/use-theme-token-labels.hook.ts';
 import { ThemeEditorScreenStyles as styles } from '../style/theme-editor-screen.style.ts';
 
@@ -191,7 +191,7 @@ export const ThemeEditorScreen = () => {
                 <RotateCcw color={theme.colors.surface.raisedText} />
             </GlassIconButton>
             <View style={styles.saveButton}>
-                <AppButton onPress={handleSave} size="large" testID={ThemeEditorScreenSelectors.SaveButton} text={t`Save`} />
+                <AppButton onPress={handleSave} size="large" testID={ThemeEditorScreenSelectorsEnum.SaveButton} text={t`Save`} />
             </View>
         </StickyFooterBand>
     );
@@ -200,7 +200,7 @@ export const ThemeEditorScreen = () => {
         <CollapsibleChromePage
             contentContainerStyle={styles.scrollContent}
             footer={footer}
-            testID={ThemeEditorScreenSelectors.Root}
+            testID={ThemeEditorScreenSelectorsEnum.Root}
             title={t`Theme editor`}
         >
             <TextInput
@@ -209,7 +209,7 @@ export const ThemeEditorScreen = () => {
                 placeholder={t`Theme name`}
                 placeholderTextColor={theme.colors.text.hint}
                 style={nameInputStyles}
-                testID={ThemeEditorScreenSelectors.NameInput}
+                testID={ThemeEditorScreenSelectorsEnum.NameInput}
                 value={draftTheme.name}
             />
             {hasNameError && <BlackText style={warningTextStyles}>{t`Enter a theme name`}</BlackText>}
@@ -275,7 +275,7 @@ export const ThemeEditorScreen = () => {
                         onPress={handleDelete}
                         size="compact"
                         style={styles.actionButton}
-                        testID={ThemeEditorScreenSelectors.DeleteButton}
+                        testID={ThemeEditorScreenSelectorsEnum.DeleteButton}
                         text={t`Delete`}
                         variant="secondary"
                     />

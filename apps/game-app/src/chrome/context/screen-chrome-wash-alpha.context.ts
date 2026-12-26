@@ -1,5 +1,5 @@
 import { createContext } from 'react';
 
-import { AppScreenChromeWashAlpha } from '../constant/screen-chrome-config.constant.ts';
+const DefaultWashAlpha = 0.85;
 
-export const ScreenChromeWashAlphaContext = createContext(AppScreenChromeWashAlpha);
+export const ScreenChromeWashAlphaContext = createContext(DefaultWashAlpha);

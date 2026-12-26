@@ -2521,7 +2521,7 @@ msgid "Unique Rectangle"
 msgstr "অনন্য আয়তক্ষেত্র"
 
 #: src/@generic/util/get-difficulty-message.util.ts
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-app-footer.component.tsx
 msgid "Unknown"
 msgstr "অজানা"
 

@@ -4,7 +4,7 @@ import {
     HistoryScreenSelectors,
     HomeScreenSelectors,
     MainTabSelectors,
-    SettingsScreenSelectors
+    SettingsScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 import vercelConfig from '@suuudokuuu/game-app/vercel.json';
 
@@ -15,7 +15,7 @@ import type { Page } from '@playwright/test';
 const tabs = [
     { tab: MainTabSelectors.Daily, path: '/daily', screen: DailyScreenSelectors.Root },
     { tab: MainTabSelectors.Stats, path: '/history', screen: HistoryScreenSelectors.Root },
-    { tab: MainTabSelectors.Settings, path: '/settings', screen: SettingsScreenSelectors.Root },
+    { tab: MainTabSelectors.Settings, path: '/settings', screen: SettingsScreenSelectorsEnum.Root },
     { tab: MainTabSelectors.Play, path: '/play', screen: HomeScreenSelectors.Root }
 ] as const;
 
@@ -71,6 +71,6 @@ test('the arrow keys move focus along the tab bar and Enter opens the focused ta
     await expect(page).toHaveURL('/play');
 
     await page.keyboard.press('Enter');
-    await expect(page.getByTestId(SettingsScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(SettingsScreenSelectorsEnum.Root)).toBeVisible();
     await expect(settingsTab).toHaveAttribute('aria-selected', 'true');
 });

@@ -9,7 +9,7 @@ import { ChallengeResultEnum } from '../../../challenge/enums/challenge-result.e
 import { PageHead } from '../../../chrome/component/page-head.component.tsx';
 import { PageHeader } from '../../../chrome/component/page-header.component.tsx';
 import { Page } from '../../../chrome/component/page.component.tsx';
-import { PageHorizontalSafeAreaEdges } from '../../../chrome/constant/page-safe-area-edges.constant.ts';
+import { PageHorizontalSafeAreaEdges } from '../../../chrome/constant/page-horizontal-safe-area-edges.constant.ts';
 
 export const ChallengeWonScreen = () => {
     const { t } = useLingui();

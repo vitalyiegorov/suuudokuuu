@@ -4,7 +4,7 @@ import { ScrollView, View } from 'react-native';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { Header } from '../../chrome/component/header.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { SettingsOptionSheetSelectors } from '../enum/settings-option-sheet-selectors.enum.ts';
+import { SettingsOptionSheetSelectorsEnum } from '../enum/settings-option-sheet-selectors.enum.ts';
 import { SettingsOptionSheetStyles as styles } from '../style/settings-option-sheet.style.ts';
 
 import { SettingsOptionSheetItem } from './settings-option-sheet-item.component.tsx';
@@ -25,8 +25,8 @@ export const SettingsOptionSheet = ({ description, items, title }: Props) => {
     return (
         <>
             <View collapsable={false} style={styles.header}>
-                <Header style={styles.title} testID={SettingsOptionSheetSelectors.Title} text={title} />
-                <BlackText style={descriptionStyles} testID={SettingsOptionSheetSelectors.Description}>
+                <Header style={styles.title} testID={SettingsOptionSheetSelectorsEnum.Title} text={title} />
+                <BlackText style={descriptionStyles} testID={SettingsOptionSheetSelectorsEnum.Description}>
                     {description}
                 </BlackText>
             </View>
@@ -36,7 +36,7 @@ export const SettingsOptionSheet = ({ description, items, title }: Props) => {
                 contentInsetAdjustmentBehavior="never"
                 showsVerticalScrollIndicator={false}
                 style={styles.list}
-                testID={SettingsOptionSheetSelectors.Root}
+                testID={SettingsOptionSheetSelectorsEnum.Root}
             >
                 <View style={styles.group}>
                     {items.map((item, index) => {
