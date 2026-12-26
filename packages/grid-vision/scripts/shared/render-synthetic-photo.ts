@@ -1,8 +1,8 @@
 import { createCanvas } from '@napi-rs/canvas';
 
-import { solveHomography } from '../../src/utils/solve-homography.util';
+import { solveHomography } from '../../src/board/util/solve-homography.util';
 
-import type { PointInterface } from '../../src/interfaces/point.interface';
+import type { PointInterface } from '../../src/board/interface/point.interface';
 import type { SeededRandom } from './seeded-random';
 import type { Canvas, SKRSContext2D } from '@napi-rs/canvas';
 

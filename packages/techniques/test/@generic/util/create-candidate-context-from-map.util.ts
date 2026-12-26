@@ -1,0 +1,17 @@
+import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+
+import { CandidateContext } from '../../../src/@generic/class/candidate-context.class';
+
+import type { CandidateMapType } from '../../../src/@generic/type/candidate-map.type';
+import type { CandidateCellSpecType } from '../type/candidate-cell-spec.type';
+
+export const createCandidateContextFromMap = (...candidateSpecs: CandidateCellSpecType[]): CandidateContext => {
+    const field = Sudoku.fromString('.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize), defaultSudokuConfig).Field;
+    const candidateMap: CandidateMapType = {};
+
+    for (const [rowIndex, columnIndex, candidates] of candidateSpecs) {
+        candidateMap[CandidateContext.getCellKey(field[rowIndex][columnIndex])] = candidates;
+    }
+
+    return new CandidateContext(defaultSudokuConfig, field, candidateMap);
+};

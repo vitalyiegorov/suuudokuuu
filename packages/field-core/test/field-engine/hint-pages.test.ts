@@ -6,15 +6,16 @@ import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 
-import { FieldEngine } from '../../src/field-engine/classes/field-engine';
-import { HintLevelEnum } from '../../src/step-script/enums/hint-level.enum';
-import { HintRegionKindEnum } from '../../src/step-script/enums/hint-region-kind.enum';
-import { StepScriptStepKindEnum } from '../../src/step-script/enums/step-script-step-kind.enum';
-import { buildStepScriptState } from '../../src/step-script/utils/build-step-script-state.util';
-import { findHintStepScript, findRevealStepScript } from '../../src/step-script/utils/find-hint-step-script.util';
+import { FieldEngine } from '../../src/field-engine/class/field-engine.class';
+import { HintLevelEnum } from '../../src/step-script/enum/hint-level.enum';
+import { HintRegionKindEnum } from '../../src/step-script/enum/hint-region-kind.enum';
+import { StepScriptStepKindEnum } from '../../src/step-script/enum/step-script-step-kind.enum';
+import { buildStepScriptState } from '../../src/step-script/util/build-step-script-state.util';
+import { findHintStepScript } from '../../src/step-script/util/find-hint-step-script.util';
+import { findRevealStepScript } from '../../src/step-script/util/find-reveal-step-script.util';
 
-import type { StepScriptBranchStepInterface } from '../../src/step-script/interfaces/step-script-branch-step.interface';
-import type { StepScriptInterface } from '../../src/step-script/interfaces/step-script.interface';
+import type { StepScriptBranchStepInterface } from '../../src/step-script/interface/step-script-branch-step.interface';
+import type { StepScriptInterface } from '../../src/step-script/interface/step-script.interface';
 
 const chainBoard = '.3.1.......17..63.5..623..1...2...13..38.1..61..3.48..357986142894512367.1.437.8.';
 const hiddenPairToSingleBoard = '.....53........2......915.79..4.312.3.1.6.74...2.1.9.3.3.7..65..751.68396.....47.';

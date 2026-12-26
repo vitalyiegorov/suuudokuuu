@@ -1,0 +1,55 @@
+import { getCellKey } from '@suuudokuuu/generator';
+import { createTechniqueStrategies, findPlacementChain } from '@suuudokuuu/techniques';
+
+import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
+
+import { findRevealStepScript } from './find-reveal-step-script.util';
+import { techniqueResultToStepScript } from './technique-result-to-step-script.util';
+
+import type { FieldCandidatesType } from '../../@generic/type/field-candidates.type';
+import type { StepScriptCandidateInterface } from '../interface/step-script-candidate.interface';
+import type { StepScriptInterface } from '../interface/step-script.interface';
+import type { Sudoku } from '@suuudokuuu/generator';
+
+const hintEliminationStreakLimit = 6;
+
+export const findHintStepScript = (
+    sudoku: Sudoku,
+    eliminatedCandidates: FieldCandidatesType = {},
+    eliminationStreak = 0
+): StepScriptInterface | null => {
+    const previousEliminations: StepScriptCandidateInterface[] = sudoku.Field.flat()
+        .filter(cell => sudoku.isBlankCell(cell))
+        .flatMap(cell =>
+            (eliminatedCandidates[getCellKey(cell)] ?? [])
+                .filter(value => value !== sudoku.getCorrectValue(cell))
+                .map(value => ({ cell, value }))
+        );
+    const chain = findPlacementChain(sudoku, createTechniqueStrategies(), previousEliminations, true);
+
+    if (!isNotEmptyArray(chain)) {
+        return findRevealStepScript(sudoku, eliminatedCandidates);
+    }
+
+    if (chain[chain.length - 1].kind === 'elimination') {
+        return eliminationStreak < hintEliminationStreakLimit
+            ? techniqueResultToStepScript(chain[0])
+            : findRevealStepScript(sudoku, eliminatedCandidates);
+    }
+
+    const scripts = chain.map(techniqueResultToStepScript);
+    const [firstScript] = scripts;
+    const placement = scripts.at(-1)?.placement;
+
+    if (!isDefined(firstScript) || !isDefined(placement)) {
+        return null;
+    }
+
+    return {
+        technique: firstScript.technique,
+        patternCells: scripts.flatMap(script => script.patternCells),
+        eliminations: scripts.flatMap(script => script.eliminations),
+        placement,
+        steps: scripts.flatMap(script => script.steps)
+    };
+};

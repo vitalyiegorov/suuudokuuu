@@ -87,7 +87,10 @@
             ],
             "rootModules": {
                 "packages/encoder": "game-state",
-                "packages/field-dom": "game"
+                "packages/field-core": "field-engine",
+                "packages/field-dom": "game",
+                "packages/grid-vision": "grid-recognition",
+                "packages/techniques": "technique-manager"
             },
             "packageDirections": {
                 "@suuudokuuu/app": [
@@ -255,7 +258,7 @@
         "**/babel.config.js",
         "**/fingerprint.config.js",
         "packages/hell-corpus/src/corpus/constant/{hell,infinity}-corpus.constant.ts",
-        "packages/grid-vision/src/constants/digit-classifier-weights.constant.ts"
+        "packages/grid-vision/src/glyph/constant/digit-classifier-weights.constant.ts"
     ],
     "overrides": [
         {
@@ -1439,13 +1442,11 @@
                 "packages/app/src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx",
                 "packages/app/src/screens/components/home-screen/home.screen.tsx",
                 "packages/app/src/screens/components/import-screen/import-status/import-status.tsx",
-                "packages/field-core/src/step-script/utils/build-step-script-state.util.ts",
-                "packages/grid-vision/src/utils/extract-cell-glyph.util.ts",
-                "packages/grid-vision/src/utils/find-grid-board.util.ts",
-                "packages/grid-vision/src/utils/label-components.util.ts",
-                "packages/grid-vision/src/utils/read-cell-ink.util.ts",
-                "packages/grid-vision/src/utils/recognize-grid.util.ts",
-                "packages/grid-vision/src/utils/strip-crossing-strokes.util.ts",
+                "packages/field-core/src/step-script/util/build-step-script-state.util.ts",
+                "packages/grid-vision/src/glyph/util/extract-cell-glyph.util.ts",
+                "packages/grid-vision/src/glyph/util/read-cell-ink.util.ts",
+                "packages/grid-vision/src/glyph/util/run-classifier-layer.util.ts",
+                "packages/grid-vision/src/image/util/label-components.util.ts",
                 "packages/landing/src/learn/components/hint-demo-live-board/hint-demo-live-board.tsx",
                 "packages/landing/src/solver/components/solver-entry-panel/solver-entry-panel.tsx",
                 "packages/landing/src/solver/utils/solve-puzzle.util.ts",
@@ -1470,7 +1471,23 @@
                 "packages/solver-bitmask/src/bitmask/class/bitmask-solver.class.ts",
                 "packages/solver-bitmask/src/bitmask/util/bit-for-digit.util.ts",
                 "packages/solver-core/src/solver/util/create-seeded-random.util.ts",
-                "packages/solver-core/src/solver/util/is-complete-valid-grid.util.ts"
+                "packages/solver-core/src/solver/util/is-complete-valid-grid.util.ts",
+                "packages/techniques/src/@generic/class/unit-value-index.class.ts",
+                "packages/techniques/src/@generic/util/count-mask-bits.util.ts",
+                "packages/techniques/src/@generic/util/get-position-bit.util.ts",
+                "packages/techniques/src/@generic/util/get-value-bit.util.ts",
+                "packages/techniques/src/@generic/util/has-mask-position.util.ts",
+                "packages/techniques/src/@generic/util/has-mask-value.util.ts",
+                "packages/techniques/src/@generic/util/has-single-bit.util.ts",
+                "packages/techniques/src/almost-locked-set/class/almost-locked-set-scan.class.ts",
+                "packages/techniques/src/almost-locked-set/technique/sue-de-coq.technique.ts",
+                "packages/techniques/src/fish/class/abstract-fish-technique.class.ts",
+                "packages/techniques/src/fish/technique/finned-fish.technique.ts",
+                "packages/techniques/src/forcing-chain/class/hypothesis-propagator.class.ts",
+                "packages/techniques/src/forcing-chain/util/create-forcing-chain-results.util.ts",
+                "packages/techniques/src/subset/technique/hidden-subset.technique.ts",
+                "packages/techniques/src/subset/technique/naked-subset.technique.ts",
+                "packages/techniques/src/technique-manager/class/singles-runner.class.ts"
             ],
             "rules": {
                 "no-bitwise": "off"
@@ -1492,12 +1509,9 @@
         {
             "files": [
                 "packages/app/**",
-                "packages/field-core/**",
-                "packages/grid-vision/**",
                 "packages/landing/**",
                 "packages/mcp/**",
                 "packages/progress/**",
-                "packages/techniques/**",
                 "packages/ui/**",
                 "tests/test-kit/**",
                 "tests/web-tests/src/**"
@@ -1517,7 +1531,6 @@
                 "packages/progress/src/backup/service/backup.service.ts",
                 "packages/progress/src/current-run/service/current-run.service.ts",
                 "packages/progress/src/store-review/service/store-review.service.ts",
-                "packages/techniques/src/@generic/utils/create-technique-strategies.util.ts",
                 "tests/test-kit/src/layer/make-test-sql-client-layer.util.ts",
                 "tests/test-kit/src/layer/make-test-sql-layer.util.ts",
                 "tests/web-tests/**"

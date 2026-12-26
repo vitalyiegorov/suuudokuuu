@@ -1,0 +1,9 @@
+import type { StepScriptStepKindEnum } from '../enum/step-script-step-kind.enum';
+import type { StepScriptCandidateInterface } from './step-script-candidate.interface';
+import type { StepScriptNarrationInterface } from './step-script-narration.interface';
+
+export interface StepScriptPlaceValueStepInterface {
+    kind: StepScriptStepKindEnum.PlaceValue;
+    placement: StepScriptCandidateInterface;
+    narration: StepScriptNarrationInterface;
+}
