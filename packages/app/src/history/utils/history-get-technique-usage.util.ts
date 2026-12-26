@@ -7,13 +7,17 @@ import type { TechniqueUsageInterface } from '../interfaces/technique-usage.inte
 
 export const historyGetTechniqueUsageList = (
     techniqueUsageCounts: Partial<Record<SolutionTechniqueEnum, number>>
-): readonly TechniqueUsageInterface[] =>
-    Object.values(SolutionTechniqueEnum)
+): readonly TechniqueUsageInterface[] => {
+    const usages = Object.values(SolutionTechniqueEnum)
         .filter(isSolutionTechnique)
         .map(technique => ({
             technique,
             count: techniqueUsageCounts[technique] ?? 0,
             seValue: seTechniqueRatings[technique]
         }))
-        .filter(usage => isPositiveNumber(usage.count))
-        .sort((first, second) => second.seValue - first.seValue || first.technique - second.technique);
+        .filter(usage => isPositiveNumber(usage.count));
+
+    usages.sort((first, second) => second.seValue - first.seValue || first.technique - second.technique);
+
+    return usages;
+};

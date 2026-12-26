@@ -47,7 +47,15 @@ export abstract class AbstractForcingChainTechnique implements TechniqueStrategy
 
         this.collectResults(scan);
 
-        return isDefined(scan.scope.directTarget) ? scan.results : getCanonicalTechniqueResults(scan.results).sort(compareChainLengths);
+        if (isDefined(scan.scope.directTarget)) {
+            return scan.results;
+        }
+
+        const canonicalResults = getCanonicalTechniqueResults(scan.results);
+
+        canonicalResults.sort(compareChainLengths);
+
+        return canonicalResults;
     }
 
     protected collectBranchResults(

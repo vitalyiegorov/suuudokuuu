@@ -219,10 +219,13 @@ const measureContrast = (profile: ProfileInterface, comb: CombInterface): number
     return lines - centers;
 };
 
-const measureLineVisibility = ({ lines: profile }: ProfileInterface, across: CombInterface): number =>
-    Array.from({ length: LINE_COUNT }, (_, line) => readBand(profile, across.start + line * across.pitch)).sort(
-        (first, second) => first - second
-    )[Math.floor(VISIBLE_LINE_QUANTILE * LINE_COUNT)] ?? 0;
+const measureLineVisibility = ({ lines: profile }: ProfileInterface, across: CombInterface): number => {
+    const levels = Array.from({ length: LINE_COUNT }, (_, line) => readBand(profile, across.start + line * across.pitch));
+
+    levels.sort((first, second) => first - second);
+
+    return levels[Math.floor(VISIBLE_LINE_QUANTILE * LINE_COUNT)] ?? 0;
+};
 
 const findOuterCells = (along: CombInterface) =>
     [0, GRID_SIZE - 1].map(cell => ({ start: along.start + cell * along.pitch, pitch: along.pitch / GRID_SIZE }));

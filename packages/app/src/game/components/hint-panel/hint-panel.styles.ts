@@ -62,18 +62,8 @@ export const HintPanelStyles = StyleSheet.create((theme, rt) => ({
     header: { alignItems: 'center', flexDirection: 'row', flexShrink: 0 },
     dismissButton: { height: hintPanelControlSize, width: hintPanelControlSize },
     titles: { flex: 1 },
-    technique: {
-        color: theme.colors.text.hint,
-        fontSize: theme.typography.size.sm,
-        fontWeight: '800',
-        textAlign: 'start'
-    },
-    techniqueChain: {
-        color: theme.colors.text.hint,
-        fontSize: theme.typography.size.xs,
-        fontWeight: '600',
-        textAlign: 'start'
-    },
+    technique: { color: theme.colors.text.hint, fontSize: theme.typography.size.sm, fontWeight: '800', textAlign: 'start' },
+    techniqueChain: { color: theme.colors.text.hint, fontSize: theme.typography.size.xs, fontWeight: '600', textAlign: 'start' },
     actions: {
         alignItems: 'stretch',
         flexDirection: 'column',

@@ -31,11 +31,11 @@ const generatePuzzle = (difficulty: DifficultyEnum, seed: number): string => {
 };
 
 const hellIndexes = Array.from({ length: hellCorpusSize }, (_, index) => index);
-const hardestHellPuzzles = hellIndexes
-    .map(index => getHellCorpusRecord(index))
-    .sort((left, right) => right.rating - left.rating)
-    .slice(0, hardestHellCount)
-    .map(record => record.puzzle);
+const hellRecords = hellIndexes.map(index => getHellCorpusRecord(index));
+
+hellRecords.sort((left, right) => right.rating - left.rating);
+
+const hardestHellPuzzles = hellRecords.slice(0, hardestHellCount).map(record => record.puzzle);
 
 const generatedPuzzles: [string, string][] = [
     ...generatedDifficulties.flatMap(difficulty =>

@@ -14,9 +14,14 @@ export const readGridGlyphs = (image: RgbaImageInterface, board: WarpedBoardInte
     const cleanBoard = { ...board, mask: eraseAnnotationStrokes(board.mask) };
     const cells = Array.from({ length: GRID_SIZE * GRID_SIZE }, (_, cell) => readCellInk(image, cleanBoard, cell));
     const filled = cells.filter(ink => ink !== null);
-    const strokeHeights = filled.map(ink => ink.strokeHeight).sort((first, second) => first - second);
+    const strokeHeights = filled.map(ink => ink.strokeHeight);
+    const backgroundChromas = filled.map(ink => ink.backgroundChroma);
+
+    strokeHeights.sort((first, second) => first - second);
+    backgroundChromas.sort((first, second) => first - second);
+
     const minimumStrokeHeight = PENCIL_MARK_HEIGHT_RATIO * (strokeHeights[Math.floor(DIGIT_HEIGHT_QUANTILE * strokeHeights.length)] ?? 0);
-    const boardChroma = filled.map(ink => ink.backgroundChroma).sort((first, second) => first - second)[Math.floor(filled.length / 2)] ?? 0;
+    const boardChroma = backgroundChromas[Math.floor(filled.length / 2)] ?? 0;
 
     return cells.map(ink =>
         ink === null || ink.strokeHeight < minimumStrokeHeight

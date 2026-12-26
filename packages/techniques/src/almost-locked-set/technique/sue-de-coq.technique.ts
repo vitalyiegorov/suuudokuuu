@@ -63,7 +63,9 @@ const getCellSubsets = (context: CandidateContext, cells: readonly CellInterface
 
     visit(0, [], 0);
 
-    return subsets.sort((first, second) => first.cells.length - second.cells.length);
+    subsets.sort((first, second) => first.cells.length - second.cells.length);
+
+    return subsets;
 };
 
 const getRemainingEliminations = (

@@ -9,12 +9,11 @@ const getDeductionKey = (result: TechniqueResultInterface): string => {
         return `${result.technique}:0:${getCandidateKey(result.cell, result.value)}`;
     }
 
-    const eliminationKey = result.eliminations
-        .map(elimination => getCandidateKey(elimination.cell, elimination.value))
-        .sort()
-        .join(',');
+    const candidateKeys = result.eliminations.map(elimination => getCandidateKey(elimination.cell, elimination.value));
 
-    return `${result.technique}:1:${eliminationKey}`;
+    candidateKeys.sort();
+
+    return `${result.technique}:1:${candidateKeys.join(',')}`;
 };
 
 const getReasonPathKey = (result: TechniqueResultInterface): string => result.reasonCells.map(cell => `${cell.y}:${cell.x}`).join(',');

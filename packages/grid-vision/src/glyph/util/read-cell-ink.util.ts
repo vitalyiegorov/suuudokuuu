@@ -96,7 +96,10 @@ const measureBackgroundChroma = (image: RgbaImageInterface, board: WarpedBoardIn
 };
 
 const readInkColor = (lumas: readonly number[], chromas: Uint8Array, isDarkInk: boolean) => {
-    const sorted = Float64Array.from(lumas).sort();
+    const sorted = Float64Array.from(lumas);
+
+    sorted.sort();
+
     const { length } = sorted;
     const coreCount = Math.ceil(CORE_INK_RATIO * length);
     const threshold = sorted[isDarkInk ? coreCount - 1 : length - coreCount] ?? 0;

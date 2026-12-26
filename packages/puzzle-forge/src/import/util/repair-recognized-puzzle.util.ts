@@ -32,7 +32,7 @@ const findMisreadCell = (
         ? conflictingCellIndexes
         : Array.from(clueString, (_, cellIndex) => cellIndex).filter(cellIndex => clueString[cellIndex] !== blankCell);
 
-    return suspectCellIndexes
+    const replacements = suspectCellIndexes
         .flatMap(cellIndex =>
             (probabilities[cellIndex] ?? []).map((probability, digitIndex) => ({
                 cellIndex,
@@ -40,8 +40,11 @@ const findMisreadCell = (
                 likelihood: probability / (confidences[cellIndex] ?? Infinity)
             }))
         )
-        .filter(({ cellIndex, digit, likelihood }) => digit !== clueString[cellIndex] && likelihood >= minimumLikelihood)
-        .sort((first, second) => second.likelihood - first.likelihood)
+        .filter(({ cellIndex, digit, likelihood }) => digit !== clueString[cellIndex] && likelihood >= minimumLikelihood);
+
+    replacements.sort((first, second) => second.likelihood - first.likelihood);
+
+    return replacements
         .slice(0, repairAttemptLimit)
         .find(({ cellIndex, digit }) => countSolutions(replaceCell(clueString, cellIndex, digit)) === 1);
 };

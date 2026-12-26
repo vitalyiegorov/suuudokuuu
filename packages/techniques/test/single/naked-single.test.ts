@@ -29,10 +29,9 @@ const byPosition = (left: CellInterface, right: CellInterface): number => left.y
 
 const expectedReasonCells = (context: CandidateContext, y: number, x: number): [number, number][] => {
     const targetCell = getFixtureCell(context, y, x);
-    const filledPeers = context
-        .getPeers(targetCell)
-        .filter(peer => !context.isBlankCell(peer))
-        .sort(byPosition);
+    const filledPeers = context.getPeers(targetCell).filter(peer => !context.isBlankCell(peer));
+
+    filledPeers.sort(byPosition);
 
     return [[y, x], ...filledPeers.map((peer): [number, number] => [peer.y, peer.x])];
 };

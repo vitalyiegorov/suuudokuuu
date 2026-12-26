@@ -178,16 +178,18 @@ const compareCandidates = (first: NumberedBetaReleaseCandidate, second: Numbered
     return first.publishAttempt > second.publishAttempt ? -1 : 1;
 };
 
-const createCandidates = (releases: readonly unknown[]): readonly BetaReleaseCandidate[] =>
-    releases
-        .flatMap(input => {
-            const release = Option.getOrNull(decodeGithubRelease(input));
-            const numberedCandidate = release === null ? null : createNumberedCandidate(release);
+const createCandidates = (releases: readonly unknown[]): readonly BetaReleaseCandidate[] => {
+    const numberedCandidates = releases.flatMap(input => {
+        const release = Option.getOrNull(decodeGithubRelease(input));
+        const numberedCandidate = release === null ? null : createNumberedCandidate(release);
 
-            return numberedCandidate === null ? [] : [numberedCandidate];
-        })
-        .sort(compareCandidates)
-        .map(numberedCandidate => numberedCandidate.candidate);
+        return numberedCandidate === null ? [] : [numberedCandidate];
+    });
+
+    numberedCandidates.sort(compareCandidates);
+
+    return numberedCandidates.map(numberedCandidate => numberedCandidate.candidate);
+};
 
 export const parseBetaReleaseCandidates = (input: unknown): BetaReleaseCandidatesParseResult =>
     Array.isArray(input) ? { candidates: createCandidates(input), status: 'valid' } : { status: 'invalid' };

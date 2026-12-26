@@ -296,11 +296,18 @@
                 "id-match": "error",
                 "logical-assignment-operators": "error",
                 "max-classes-per-file": "error",
-                "max-lines": "error",
+                "max-lines": [
+                    "error",
+                    {
+                        "max": 300,
+                        "skipBlankLines": true,
+                        "skipComments": true
+                    }
+                ],
                 "max-lines-per-function": [
                     "error",
                     {
-                        "max": 85,
+                        "max": 80,
                         "skipBlankLines": true,
                         "skipComments": true
                     }
@@ -377,6 +384,10 @@
                 ],
                 "no-restricted-properties": [
                     "error",
+                    {
+                        "property": "toSorted",
+                        "message": "The Hermes engine the app ships has no Array#toSorted. Sort a copy with [...items].sort()."
+                    },
                     {
                         "object": "Reflect",
                         "property": "get",
@@ -916,7 +927,9 @@
                 "oxc/no-map-spread": "off",
                 "unicorn/consistent-function-scoping": "off",
                 "unicorn/no-array-callback-reference": "off",
-                "unicorn/no-array-sort": "off",
+                "unicorn/no-document-cookie": "error",
+                "unicorn/prefer-array-index-of": "error",
+                "unicorn/no-array-sort": ["error", { "allowAfterSpread": true }],
                 "unicorn/no-useless-switch-case": "off",
                 "unicorn/no-useless-undefined": ["error", { "checkArguments": false }],
                 "unicorn/prefer-code-point": "off",
@@ -1142,14 +1155,6 @@
         {
             "files": ["**/*.service.ts", "**/*.repository.ts"],
             "rules": {
-                "max-lines": [
-                    "error",
-                    {
-                        "max": 500,
-                        "skipBlankLines": true,
-                        "skipComments": true
-                    }
-                ],
                 "max-lines-per-function": "off"
             }
         },
@@ -1196,6 +1201,10 @@
                 "bun:test/warn-todo": "error",
                 "no-restricted-properties": [
                     "error",
+                    {
+                        "property": "toSorted",
+                        "message": "The Hermes engine the app ships has no Array#toSorted. Sort a copy with [...items].sort()."
+                    },
                     {
                         "object": "Reflect",
                         "property": "get",

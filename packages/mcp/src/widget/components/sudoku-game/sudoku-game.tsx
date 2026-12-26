@@ -123,8 +123,7 @@ export const SudokuGame = ({ app, children, game, isPending, onLoadPuzzle }: Pro
     const snapshot = useFieldSnapshot(engine);
     const elapsedSeconds = useElapsedSeconds(progress?.elapsedSeconds ?? 0, !snapshot.isWon);
     const layoutState = getLayoutState(snapshot);
-    const { eliminatedCandidates, stepScript } = snapshot;
-    const lesson = getHintLesson(stepScript, engine.Sudoku, eliminatedCandidates);
+    const lesson = getHintLesson(snapshot.stepScript, engine.Sudoku, snapshot.eliminatedCandidates);
     const solvedProps = isDefined(onLoadPuzzle)
         ? { onNewPuzzle: (event: MouseEvent<HTMLButtonElement>) => onLoadPuzzle(puzzle.difficulty, event.detail === 0) }
         : {};
@@ -142,17 +141,13 @@ export const SudokuGame = ({ app, children, game, isPending, onLoadPuzzle }: Pro
 
     useGameSync(app, puzzle, snapshot, elapsedSeconds);
 
-    const headerActions = (
-        <div className="game-header__actions">
-            <GameMenu app={app} isPending={isPending} puzzle={puzzle} {...menuTools} />
-            {children}
-        </div>
-    );
-
     return (
         <div className="game" data-state={layoutState}>
             <GameHeader elapsedSeconds={elapsedSeconds} isSolved={snapshot.isWon} mistakes={snapshot.mistakes} puzzle={puzzle}>
-                {headerActions}
+                <div className="game-header__actions">
+                    <GameMenu app={app} isPending={isPending} puzzle={puzzle} {...menuTools} />
+                    {children}
+                </div>
             </GameHeader>
             <div className="game__body">
                 <div className="game__playfield" onScroll={handlePlayfieldScroll} ref={playfieldRef}>
@@ -175,7 +170,7 @@ export const SudokuGame = ({ app, children, game, isPending, onLoadPuzzle }: Pro
                         />
                     ) : (
                         <HintPanel
-                            stepScript={stepScript}
+                            stepScript={snapshot.stepScript}
                             pageIndex={hintPageIndex}
                             pages={lesson}
                             onBack={goBack}

@@ -21,7 +21,10 @@ const findTypicalHardestTechnique = (results: LogicalSolveResultInterface[]): So
     const ranked = TECHNIQUE_LADDER.map(technique => ({
         technique,
         puzzleCount: results.filter(result => result.hardestTechnique === technique).length
-    })).sort((first, second) => second.puzzleCount - first.puzzleCount);
+    }));
+
+    ranked.sort((first, second) => second.puzzleCount - first.puzzleCount);
+
     const [top] = ranked;
 
     return top?.technique ?? SolutionTechniqueEnum.Guess;

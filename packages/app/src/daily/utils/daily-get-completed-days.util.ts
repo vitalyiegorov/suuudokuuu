@@ -15,13 +15,14 @@ export const dailyGetCompletedDays = (
     completedDayNumbers: readonly number[],
     todayDayNumber: number,
     dailyResults: readonly DailyResultType[]
-): readonly DailyCompletedDayInterface[] =>
-    completedDayNumbers
-        .filter(dayNumber => dayNumber !== todayDayNumber)
-        .sort((firstDayNumber, secondDayNumber) => secondDayNumber - firstDayNumber)
-        .slice(0, DailyHistoryLength)
-        .map(dayNumber => ({
-            dayNumber,
-            difficulty: findDailyDifficulty(dayNumber),
-            result: dailyResults.find(dailyResult => dailyResult.dailyDayNumber === dayNumber)
-        }));
+): readonly DailyCompletedDayInterface[] => {
+    const previousDayNumbers = completedDayNumbers.filter(dayNumber => dayNumber !== todayDayNumber);
+
+    previousDayNumbers.sort((firstDayNumber, secondDayNumber) => secondDayNumber - firstDayNumber);
+
+    return previousDayNumbers.slice(0, DailyHistoryLength).map(dayNumber => ({
+        dayNumber,
+        difficulty: findDailyDifficulty(dayNumber),
+        result: dailyResults.find(dailyResult => dailyResult.dailyDayNumber === dayNumber)
+    }));
+};

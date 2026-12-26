@@ -30,12 +30,7 @@ export const useSettingsOptionSheetConfig = (setting: string | null): SettingsOp
     const { t } = useLingui();
     const navigation = useNavigation();
     const isSaving = useRef(false);
-    const {
-        cellMargin: currentCellMargin,
-        fontSize: currentFontSize,
-        language: currentLanguage,
-        motionPreference: currentMotionPreference
-    } = useSettings();
+    const settings = useSettings();
     const { getCellMarginDescription, getFontSizeDescription, getLanguageDescription, getMotionPreferenceDescription } =
         useSettingsOptionDescriptions();
     const { getCellMarginLabel, getFontSizeLabel, getLanguageLabel, getMotionPreferenceLabel } = useSettingsOptionLabels();
@@ -66,7 +61,7 @@ export const useSettingsOptionSheetConfig = (setting: string | null): SettingsOp
             description: t`Choose how much space appears between Sudoku cells`,
             items: CellMargin.map(cellMargin => ({
                 description: getCellMarginDescription(cellMargin),
-                isSelected: cellMargin === currentCellMargin,
+                isSelected: cellMargin === settings.cellMargin,
                 label: getCellMarginLabel(cellMargin),
                 onPress: () => selectSetting({ cellMargin }),
                 testID: `${SettingsOptionSheetSelectors.Option}.${cellMargin}`
@@ -80,7 +75,7 @@ export const useSettingsOptionSheetConfig = (setting: string | null): SettingsOp
             description: t`Choose how large board digits appear`,
             items: FontSizes.map(fontSize => ({
                 description: getFontSizeDescription(fontSize),
-                isSelected: fontSize === currentFontSize,
+                isSelected: fontSize === settings.fontSize,
                 label: getFontSizeLabel(fontSize),
                 onPress: () => selectSetting({ fontSize })
             })),
@@ -93,7 +88,7 @@ export const useSettingsOptionSheetConfig = (setting: string | null): SettingsOp
             description: t`Choose how much the board and screens may animate`,
             items: MotionPreferences.map(motionPreference => ({
                 description: getMotionPreferenceDescription(motionPreference),
-                isSelected: motionPreference === currentMotionPreference,
+                isSelected: motionPreference === settings.motionPreference,
                 label: getMotionPreferenceLabel(motionPreference),
                 onPress: () => selectSetting({ motionPreference })
             })),
@@ -106,7 +101,7 @@ export const useSettingsOptionSheetConfig = (setting: string | null): SettingsOp
             description: t`Choose the language used for menus and game text`,
             items: Languages.map(language => ({
                 description: getLanguageDescription(language),
-                isSelected: language === currentLanguage,
+                isSelected: language === settings.language,
                 label: getLanguageLabel(language),
                 onPress: () => selectSetting({ language }),
                 testID: `${SettingsOptionSheetSelectors.Option}.${language}`

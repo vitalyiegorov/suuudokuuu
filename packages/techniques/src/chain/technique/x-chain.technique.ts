@@ -56,11 +56,14 @@ export class XChainTechnique implements TechniqueStrategyInterface {
     }
 
     private getRoots(context: CandidateContext, value: number, target?: TechniqueSearchTargetInterface): CellInterface[] {
-        return context
+        const roots = context
             .getBlankCells()
             .filter(cell => context.getCandidates(cell).includes(value))
-            .filter(cell => !target || (!isSameCell(cell, target.cell) && getTargetEliminations(cell, target, value).length > 0))
-            .sort(compareCells);
+            .filter(cell => !target || (!isSameCell(cell, target.cell) && getTargetEliminations(cell, target, value).length > 0));
+
+        roots.sort(compareCells);
+
+        return roots;
     }
 
     private collectResults(roots: CellInterface[], scan: XChainScanStateInterface): void {
@@ -169,10 +172,11 @@ export class XChainTechnique implements TechniqueStrategyInterface {
             return scan.strongNeighborsByCellKey[CandidateContext.getCellKey(node.cell)] ?? [];
         }
 
-        return scan.context
-            .getPeers(node.cell)
-            .filter(cell => scan.context.getCandidates(cell).includes(scan.value))
-            .sort(compareCells);
+        const neighbors = scan.context.getPeers(node.cell).filter(cell => scan.context.getCandidates(cell).includes(scan.value));
+
+        neighbors.sort(compareCells);
+
+        return neighbors;
     }
 
     private getStrongNeighborsByCellKey(context: CandidateContext, value: number): Record<string, CellInterface[]> {
@@ -195,6 +199,9 @@ export class XChainTechnique implements TechniqueStrategyInterface {
     private addStrongNeighbor(neighborsByCellKey: Record<string, CellInterface[]>, cell: CellInterface, neighbor: CellInterface): void {
         const cellKey = CandidateContext.getCellKey(cell);
 
-        neighborsByCellKey[cellKey] = getUniqueCells([...(neighborsByCellKey[cellKey] ?? []), neighbor]).sort(compareCells);
+        const neighbors = getUniqueCells([...(neighborsByCellKey[cellKey] ?? []), neighbor]);
+
+        neighbors.sort(compareCells);
+        neighborsByCellKey[cellKey] = neighbors;
     }
 }

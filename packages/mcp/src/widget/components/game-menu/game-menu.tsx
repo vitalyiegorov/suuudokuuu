@@ -56,7 +56,8 @@ export const GameMenu = ({ app, isPending, onDailyPuzzle, onNewPuzzle, puzzle }:
 
     const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
         const items = Array.from(menuRef.current?.querySelectorAll<HTMLElement>(menuItemSelector) ?? []);
-        const focusedIndex = items.findIndex(item => item === document.activeElement);
+        const { activeElement } = document;
+        const focusedIndex = activeElement instanceof HTMLElement ? items.indexOf(activeElement) : -1;
         const step = focusSteps[event.key];
 
         if (event.key === 'Escape' && isOpen) {

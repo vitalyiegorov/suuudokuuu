@@ -34,7 +34,11 @@ const markThinStroke = (mask: BinaryImageInterface, run: readonly number[], acro
         thicknesses[position] = mask.data[index] === 1 ? measureThickness(mask, index, across) : CELL_SIZE;
     }
 
-    const limit = (thicknesses.slice().sort()[Math.floor(THICKNESS_QUANTILE * thicknesses.length)] ?? 0) + THICKNESS_TOLERANCE;
+    const sortedThicknesses = thicknesses.slice();
+
+    sortedThicknesses.sort();
+
+    const limit = (sortedThicknesses[Math.floor(THICKNESS_QUANTILE * thicknesses.length)] ?? 0) + THICKNESS_TOLERANCE;
 
     for (let position = 0; position < run.length; position += 1) {
         const index = run[position] ?? 0;

@@ -49,7 +49,9 @@ const getCommonPlacements = (
         }
     }
 
-    return placements.sort((firstPlacement, secondPlacement) => firstPlacement.cellIndex - secondPlacement.cellIndex);
+    placements.sort((firstPlacement, secondPlacement) => firstPlacement.cellIndex - secondPlacement.cellIndex);
+
+    return placements;
 };
 
 const getCommonEliminationMask = (propagations: HypothesisPropagationInterface[], cellIndex: number): number =>

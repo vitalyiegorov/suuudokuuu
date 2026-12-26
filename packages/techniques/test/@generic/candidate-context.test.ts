@@ -110,6 +110,17 @@ describe('CandidateContext', () => {
         expect(context.getRowCells(0)[0]?.value).toBe(defaultSudokuConfig.blankCellValue);
     });
 
+    it('should skip a batch placement outside the board', () => {
+        expect.assertions(1);
+
+        const { fieldSize } = defaultSudokuConfig;
+        const field = Sudoku.fromString('.'.repeat(fieldSize * fieldSize), defaultSudokuConfig).Field;
+        const cell = { ...getFieldCell(field, { x: 2, y: 0 }), y: -1 };
+        const context = new CandidateContext(defaultSudokuConfig, field, {});
+
+        expect(context.withPlacements([{ cell, value: 5 }], new Uint16Array(fieldSize * fieldSize)).getCells()).toEqual(field.flat());
+    });
+
     it('should report contradictions and solved boards', () => {
         expect.assertions(4);
 

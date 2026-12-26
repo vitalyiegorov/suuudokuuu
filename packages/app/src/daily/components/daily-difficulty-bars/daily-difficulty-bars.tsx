@@ -1,6 +1,8 @@
 import { DAILY_DIFFICULTY_LADDER } from '@suuudokuuu/puzzle-forge';
 import { View } from 'react-native';
 
+import { isDefined } from '@rnw-community/shared';
+
 import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util';
 
 import { DailyDifficultyBarsStyles as styles } from './daily-difficulty-bars.styles';
@@ -18,7 +20,7 @@ interface Props {
 }
 
 export const DailyDifficultyBars = ({ color, difficulty }: Props) => {
-    const level = DAILY_DIFFICULTY_LADDER.findIndex(tier => tier === difficulty) + 1;
+    const level = isDefined(difficulty) ? DAILY_DIFFICULTY_LADDER.indexOf(difficulty) + 1 : 0;
     const inactiveColor = applyColorAlpha(color, InactiveBarAlpha);
     const barStyles = BarHeights.map((height, index) => [styles.bar, { backgroundColor: index < level ? color : inactiveColor, height }]);
 

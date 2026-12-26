@@ -13,10 +13,11 @@ export const historyGetSeProfile = (
 ): HistorySeProfileInterface => {
     const bestRating = historyGetBestRating(histories);
 
-    const recentRatedGames = completedGames
-        .filter(game => isPositiveNumber(game.rating))
-        .sort((first, second) => second.completedAt - first.completedAt)
-        .slice(0, HistorySeProfileRecentWinsSampleSize);
+    const ratedGames = completedGames.filter(game => isPositiveNumber(game.rating));
+
+    ratedGames.sort((first, second) => second.completedAt - first.completedAt);
+
+    const recentRatedGames = ratedGames.slice(0, HistorySeProfileRecentWinsSampleSize);
     const averageRecentSeRating = isNotEmptyArray(recentRatedGames)
         ? recentRatedGames.reduce((total, game) => total + game.rating, 0) / recentRatedGames.length
         : 0;

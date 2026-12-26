@@ -195,8 +195,6 @@ const eliminationRevealNarrations: Partial<Record<NarrationFamilyEnum, Eliminati
 };
 
 const eliminationStrikeNarrations: Partial<Record<NarrationFamilyEnum, EliminationStrikeNarrationType>> = {
-    [NarrationFamilyEnum.POINTING]: getSeesAllStrikeNarration,
-    [NarrationFamilyEnum.BOX_LINE]: getSeesAllStrikeNarration,
     [NarrationFamilyEnum.FISH]: (valueList, eliminationList) => msg`${valueList} must sit in the base lines, so ${eliminationList}.`,
     [NarrationFamilyEnum.WING]: (valueList, eliminationList) =>
         msg`A pincer cell is always ${valueList} and each marked cell sees both pincers, so ${eliminationList}.`,
@@ -239,8 +237,9 @@ const getPlaceNarration = (steps: readonly StepScriptStepType[], stepIndex: numb
     const cellName = gameGetCellName(placement.cell);
     const removedValues = steps
         .flatMap(scriptStep => (scriptStep.kind === StepScriptStepKindEnum.StrikeCandidates ? scriptStep.eliminations : []))
-        .flatMap(elimination => (gameGetCellName(elimination.cell) === cellName ? [elimination.value] : []))
-        .sort((left, right) => left - right);
+        .flatMap(elimination => (gameGetCellName(elimination.cell) === cellName ? [elimination.value] : []));
+
+    removedValues.sort((left, right) => left - right);
 
     if (revealStep.narration.technique !== SolutionTechniqueEnum.NakedSingle || !isNotEmptyArray(removedValues)) {
         return getPlacementRevealNarration(revealStep, valueList);

@@ -67,12 +67,9 @@ export const FieldBoard = ({
     const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
         const direction = getKeyDirection(event.key);
         const digit = getKeyDigit(event.key);
-        if (
-            event.altKey ||
-            event.ctrlKey ||
-            event.metaKey ||
-            (!isDefined(direction) && !isDefined(digit) && event.key.toLowerCase() !== INPUT_MODE_KEY)
-        ) {
+        const isBoardKey = isDefined(direction) || isDefined(digit) || event.key.toLowerCase() === INPUT_MODE_KEY;
+
+        if (event.altKey || event.ctrlKey || event.metaKey || !isBoardKey) {
             return;
         }
 

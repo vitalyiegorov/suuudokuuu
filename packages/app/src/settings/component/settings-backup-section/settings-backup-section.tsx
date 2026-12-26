@@ -66,12 +66,7 @@ export const SettingsBackupSection = () => {
                                     t`Games, statistics, and themes from the file are added to this device. Nothing here is removed, and your settings stay as they are.`,
                                     [
                                         { text: t`Cancel`, style: 'cancel' },
-                                        {
-                                            text: t`Import`,
-                                            onPress: () => {
-                                                handleConfirmedImport(backup);
-                                            }
-                                        }
+                                        { text: t`Import`, onPress: () => handleConfirmedImport(backup) }
                                     ]
                                 );
                             })

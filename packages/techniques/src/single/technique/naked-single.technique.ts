@@ -31,10 +31,9 @@ export class NakedSingleTechnique implements TechniqueStrategyInterface {
         return {
             ...createPlacementResult(this.technique, cell, value, []),
             get reasonCells() {
-                const filledPeers = context
-                    .getPeers(cell)
-                    .filter(peer => !context.isBlankCell(peer))
-                    .sort(compareCells);
+                const filledPeers = context.getPeers(cell).filter(peer => !context.isBlankCell(peer));
+
+                filledPeers.sort(compareCells);
 
                 return [cell, ...filledPeers];
             }
