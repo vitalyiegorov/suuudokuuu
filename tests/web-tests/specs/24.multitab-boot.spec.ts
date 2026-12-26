@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 import {
-    ChallengeResultFooterSelectors,
-    CompletedGameItemSelectors,
+    ChallengeResultFooterSelectorsEnum,
+    CompletedGameItemSelectorsEnum,
     GameScreenSelectors,
-    HistoryDifficultySelectors,
+    HistoryDifficultySelectorsEnum,
     HomeScreenSelectors,
     SettingsOptionSheetSelectorsEnum,
     SettingsScreenSelectorsEnum
@@ -33,7 +33,7 @@ for (const browserApi of ['storage', 'locks'] as const) {
 test('keeps one owner and preserves settings, the current game and history across tab changes', async ({ context, page }) => {
     await launchHome(page);
     await completeWinningSharedChallenge(page, winningSharedChallengeEncodedConstant);
-    await page.getByTestId(ChallengeResultFooterSelectors.HomeButton).click();
+    await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).click();
     await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
     await startNewGame(page);
     const savedGrid = await page.getByTestId(/^CellSelectors\.Cell\./u).allTextContents();
@@ -64,8 +64,8 @@ test('keeps one owner and preserves settings, the current game and history acros
     await secondPage.goto('/play');
     await expect(secondPage.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
     await secondPage.getByText('Stats', { exact: true }).click();
-    await secondPage.getByTestId(`${HistoryDifficultySelectors.Card}.Newbie`).click();
-    await expect(secondPage.getByTestId(CompletedGameItemSelectors.ReplayButton)).toBeVisible();
+    await secondPage.getByTestId(`${HistoryDifficultySelectorsEnum.Card}.Newbie`).click();
+    await expect(secondPage.getByTestId(CompletedGameItemSelectorsEnum.ReplayButton)).toBeVisible();
 
     const returningPage = await context.newPage();
     await returningPage.goto('/play');

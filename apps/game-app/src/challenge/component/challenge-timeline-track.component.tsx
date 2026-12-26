@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { ChallengeTimelineTrackStyles as styles } from '../style/challenge-timeline-track.style.ts';
 
-import type { ChallengeTapeMarkInterface } from '../util/get-challenge-tape-marks.util.ts';
+import type { ChallengeTapeMarkInterface } from '../interface/challenge-tape-mark.interface.ts';
 import type { ViewStyle } from 'react-native';
 
 const MarkBaseHeight = 7;

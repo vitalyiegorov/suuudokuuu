@@ -4,7 +4,7 @@ import { use } from 'react';
 import { Text, View } from 'react-native';
 
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { ChallengeAcceptScreenSelectors } from '../enum/challenge-accept-screen-selectors.enum.ts';
+import { ChallengeAcceptScreenSelectorsEnum } from '../enum/challenge-accept-screen-selectors.enum.ts';
 import { ChallengeAcceptTimeBlockStyles as styles } from '../style/challenge-accept-time-block.style.ts';
 
 interface Props {
@@ -25,7 +25,7 @@ export const ChallengeAcceptTimeBlock = ({ opponentTotalTimeText }: Props) => {
             <Text
                 maxFontSizeMultiplier={DisplayMaxFontSizeMultiplierConstant}
                 style={timeValueStyle}
-                testID={ChallengeAcceptScreenSelectors.OpponentTime}
+                testID={ChallengeAcceptScreenSelectorsEnum.OpponentTime}
             >
                 {opponentTotalTimeText}
             </Text>

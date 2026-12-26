@@ -1,3 +1,3 @@
-export enum ChallengeResultFooterSelectors {
+export enum ChallengeResultFooterSelectorsEnum {
     HomeButton = 'ChallengeResultFooterSelectors.HomeButton'
 }

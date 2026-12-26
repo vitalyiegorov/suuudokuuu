@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 import {
-    ChallengeModeSwitchSelectors,
+    ChallengeModeSwitchSelectorsEnum,
     HomeScreenIntentSpotlightSelectors,
     HomeScreenSelectors,
-    RatingExplainerSelectors
+    RatingExplainerSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
 import { launchHome } from '../src/utils/launch-home.util.ts';
@@ -54,7 +54,7 @@ test('expert link applies Nightmare and Standard, then dismisses without changin
 
 test('quiet link disables challenge mode and persists Easy with Relaxed mistakes', async ({ page }) => {
     await launchHome(page);
-    await page.getByTestId(ChallengeModeSwitchSelectors.Root).click();
+    await page.getByTestId(ChallengeModeSwitchSelectorsEnum.Root).click();
     await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Challenge');
     await page.goto('/start/quiet');
     await expect(page.getByTestId(HomeScreenIntentSpotlightSelectors.ROOT)).toBeVisible();
@@ -73,7 +73,7 @@ test('techniques link offers the rating explainer and finished-game replay guida
     await expect(page.getByTestId(HomeScreenSelectors.StartButton)).toContainText('Hard · Standard');
     await page.getByTestId(HomeScreenIntentSpotlightSelectors.RATING_LINK).click();
     await expect(page).toHaveURL(/\/rating-explainer\//u);
-    await expect(page.getByTestId(RatingExplainerSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(RatingExplainerSelectorsEnum.Root)).toBeVisible();
 });
 
 test('unknown and repeated intent params leave the saved setup unchanged', async ({ page }) => {

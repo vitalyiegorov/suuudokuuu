@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import {
     AutoCandidatesButtonSelectorsEnum,
     CandidateInputItemSelectorsEnum,
-    ChallengeResultScreenSelectors,
+    ChallengeResultScreenSelectorsEnum,
     GameScreenSelectors
 } from '@suuudokuuu/game-app/src/selectors';
 
@@ -33,7 +33,7 @@ test('wins a shared challenge using only the keyboard', async ({ page }) => {
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('2');
 
-    await expect(page.getByTestId(ChallengeResultScreenSelectors.Root)).toBeVisible({
+    await expect(page.getByTestId(ChallengeResultScreenSelectorsEnum.Root)).toBeVisible({
         timeout: winningChallengeResultTimeoutMilliseconds
     });
 });

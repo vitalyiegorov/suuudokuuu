@@ -1,3 +1,3 @@
-export enum HistoryDifficultySelectors {
+export enum HistoryDifficultySelectorsEnum {
     Card = 'HistoryDifficultySelectors.Card'
 }

@@ -8,14 +8,9 @@ import { ChallengeTechniqueTierEnum } from '../enum/challenge-technique-tier.enu
 import { getChallengeTimelineSlot } from './get-challenge-timeline-slot.util.ts';
 import { getTechniqueTier } from './get-technique-tier.util.ts';
 
+import type { ChallengeTapeMarkInterface } from '../interface/challenge-tape-mark.interface.ts';
 import type { TimelineEventType } from '@suuudokuuu/progress';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
-
-export interface ChallengeTapeMarkInterface {
-    readonly complexity: number;
-    readonly isAway: boolean;
-    readonly tier: ChallengeTechniqueTierEnum | null;
-}
 
 const buildEmptyMarks = (tickCount: number): ChallengeTapeMarkInterface[] =>
     Array.from({ length: tickCount }, () => ({ complexity: 0, isAway: false, tier: null }));

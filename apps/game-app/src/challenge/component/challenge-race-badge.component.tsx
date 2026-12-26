@@ -9,7 +9,7 @@ import { isDefined } from '@rnw-community/shared';
 import { techniqueLabelsConstant } from '../../@generic/constant/technique-labels.constant.ts';
 import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { ChallengeRaceBadgeSelectors } from '../enum/challenge-race-badge-selectors.enum.ts';
+import { ChallengeRaceBadgeSelectorsEnum } from '../enum/challenge-race-badge-selectors.enum.ts';
 import { ChallengeRaceBadgeStyles as styles } from '../style/challenge-race-badge.style.ts';
 
 import { TechniqueGlyph } from './technique-glyph.component.tsx';
@@ -50,7 +50,7 @@ export const ChallengeRaceBadge = ({ events, elapsedTime }: Props) => {
         <Animated.View
             key={`${latestEvent.technique}-${techniqueCount}`}
             style={badgeStyle}
-            testID={ChallengeRaceBadgeSelectors.Root}
+            testID={ChallengeRaceBadgeSelectorsEnum.Root}
             {...enteringProps}
         >
             <TechniqueGlyph

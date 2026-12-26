@@ -9,7 +9,7 @@ import { Page } from '../../chrome/component/page.component.tsx';
 import { PageHorizontalSafeAreaEdges } from '../../chrome/constant/page-horizontal-safe-area-edges.constant.ts';
 import { useResetGame } from '../../game/hook/use-reset-game.hook.ts';
 import { ChallengeTryAgainButton } from '../component/challenge-try-again-button.component.tsx';
-import { ChallengeLossReason } from '../enum/challenge-loss-reason.enum.ts';
+import { ChallengeLossReasonEnum } from '../enum/challenge-loss-reason.enum.ts';
 import { ChallengeResultEnum } from '../enum/challenge-result.enum.ts';
 
 import { ChallengeResultScreen } from './challenge-result.screen.tsx';
@@ -20,7 +20,7 @@ export const ChallengeLostScreen = () => {
 
     const gameState = useResetGame();
 
-    const lossReason = reason === ChallengeLossReason.Mistakes ? ChallengeLossReason.Mistakes : ChallengeLossReason.Time;
+    const lossReason = reason === ChallengeLossReasonEnum.Mistakes ? ChallengeLossReasonEnum.Mistakes : ChallengeLossReasonEnum.Time;
 
     if (!isDefined(gameState)) {
         return null;

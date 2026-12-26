@@ -6,7 +6,7 @@ import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { useCurrentRun } from '../../game/hook/use-current-run.hook.ts';
 import { useElapsedTime } from '../../game/hook/use-elapsed-time.hook.ts';
 import { ChallengeTimelineTickCount } from '../constant/challenge-timeline-tick-count.constant.ts';
-import { ChallengeRecordHudSelectors } from '../enum/challenge-record-hud-selectors.enum.ts';
+import { ChallengeRecordHudSelectorsEnum } from '../enum/challenge-record-hud-selectors.enum.ts';
 import { ChallengeRecordHudStyles as styles } from '../style/challenge-record-hud.style.ts';
 import { getChallengeTapeMarks } from '../util/get-challenge-tape-marks.util.ts';
 import { getTapeTechniqueEvents } from '../util/get-tape-technique-events.util.ts';
@@ -38,7 +38,7 @@ export const ChallengeRecordHud = () => {
     const badgeElapsedTime = elapsedTime + BadgeLookaheadSeconds;
 
     return (
-        <View style={styles.container} testID={ChallengeRecordHudSelectors.Root}>
+        <View style={styles.container} testID={ChallengeRecordHudSelectorsEnum.Root}>
             <View style={styles.header}>
                 <View style={dotStyles} />
 

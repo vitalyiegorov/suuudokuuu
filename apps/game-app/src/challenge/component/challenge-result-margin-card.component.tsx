@@ -5,12 +5,12 @@ import { use } from 'react';
 import { Text, View } from 'react-native';
 
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { ChallengeResultScreenSelectors } from '../enum/challenge-result-screen-selectors.enum.ts';
+import { ChallengeResultScreenSelectorsEnum } from '../enum/challenge-result-screen-selectors.enum.ts';
 import { ChallengeResultEnum } from '../enum/challenge-result.enum.ts';
 import { useChallengeResultMarginText } from '../hook/use-challenge-result-margin-text.hook.ts';
 import { ChallengeResultMarginCardStyles as styles } from '../style/challenge-result-margin-card.style.ts';
 
-import type { ChallengeDurationPartsInterface } from '../interface/challenge-duration.interface.ts';
+import type { ChallengeDurationPartsInterface } from '../interface/challenge-duration-parts.interface.ts';
 
 interface Props {
     readonly durationParts: ChallengeDurationPartsInterface;
@@ -57,7 +57,7 @@ export const ChallengeResultMarginCard = (props: Props) => {
                 <Text
                     maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
                     style={valueStyle}
-                    testID={ChallengeResultScreenSelectors.MarginValue}
+                    testID={ChallengeResultScreenSelectorsEnum.MarginValue}
                 >
                     {valueText}
                 </Text>
@@ -78,7 +78,7 @@ export const ChallengeResultMarginCard = (props: Props) => {
                     <Text
                         maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
                         style={timeValueStyle}
-                        testID={ChallengeResultScreenSelectors.YourTimeValue}
+                        testID={ChallengeResultScreenSelectorsEnum.YourTimeValue}
                     >
                         {playerTimeText}
                     </Text>
@@ -90,7 +90,7 @@ export const ChallengeResultMarginCard = (props: Props) => {
                     <Text
                         maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
                         style={timeValueStyle}
-                        testID={ChallengeResultScreenSelectors.OpponentTimeValue}
+                        testID={ChallengeResultScreenSelectorsEnum.OpponentTimeValue}
                     >
                         {opponentTimeText}
                     </Text>

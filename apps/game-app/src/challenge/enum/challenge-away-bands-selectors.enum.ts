@@ -1,3 +1,3 @@
-export enum ChallengeAwayBandsSelectors {
+export enum ChallengeAwayBandsSelectorsEnum {
     Root = 'ChallengeAwayBandsSelectors.Root'
 }

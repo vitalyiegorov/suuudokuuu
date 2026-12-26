@@ -1,3 +1,3 @@
-export enum HistoryScreenSelectors {
+export enum HistoryScreenSelectorsEnum {
     Root = 'HistoryScreenSelectors.Root'
 }

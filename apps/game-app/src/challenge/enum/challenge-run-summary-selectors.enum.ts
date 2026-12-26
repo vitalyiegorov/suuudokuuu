@@ -1,3 +1,3 @@
-export enum ChallengeRunSummarySelectors {
+export enum ChallengeRunSummarySelectorsEnum {
     Root = 'ChallengeRunSummarySelectors.Root'
 }

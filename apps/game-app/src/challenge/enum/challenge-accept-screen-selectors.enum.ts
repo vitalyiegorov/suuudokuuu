@@ -1,4 +1,4 @@
-export enum ChallengeAcceptScreenSelectors {
+export enum ChallengeAcceptScreenSelectorsEnum {
     AcceptButton = 'ChallengeAcceptScreenSelectors.AcceptButton',
     MaybeLaterButton = 'ChallengeAcceptScreenSelectors.MaybeLaterButton',
     OpponentTime = 'ChallengeAcceptScreenSelectors.OpponentTime',

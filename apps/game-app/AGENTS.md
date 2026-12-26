@@ -48,7 +48,7 @@ The app is moving to the standard layout, `src/<module>/<kind>/<name>.<kind>.ts(
 | `play`       | Game screen, its settings, pause, winner and loser screens, confetti                                                  |
 | `shell`      | Boot gate, providers, tab bars, home, privacy, beta and store intent screens                                          |
 
-The first nine have moved. The rest still live in `src/@generic/{components,hooks,styles,utils}`, `src/{challenge,confetti,daily,history,scoring,screens}` and `src/game/components`, which holds the difficulty slider of `shell`. `src/app` holds the Expo Router routes, `src/i18n/locales` the Lingui catalogs, and `unistyles.config.ts` at the root is the first import of `index.ts`.
+The first eleven have moved. The rest still live in `src/@generic/{components,hooks,styles,utils}`, `src/{confetti,daily,screens}` and `src/game/components`, which holds the difficulty slider of `shell`. `src/app` holds the Expo Router routes, `src/i18n/locales` the Lingui catalogs, and `unistyles.config.ts` at the root is the first import of `index.ts`.
 
 ## React 19 Rules
 

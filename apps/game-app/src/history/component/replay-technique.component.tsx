@@ -7,7 +7,7 @@ import { View } from 'react-native';
 import { techniqueLabelsConstant } from '../../@generic/constant/technique-labels.constant.ts';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { ReplayTechniqueSelectors } from '../enum/replay-technique-selectors.enum.ts';
+import { ReplayTechniqueSelectorsEnum } from '../enum/replay-technique-selectors.enum.ts';
 import { ReplayTechniqueStyles as styles } from '../style/replay-technique.style.ts';
 
 import type { MoveClassificationInterface } from '@suuudokuuu/techniques';
@@ -30,11 +30,11 @@ export const ReplayTechnique = ({ classification, isHinted }: Props) => {
 
         content = (
             <>
-                <BlackText numberOfLines={1} style={textStyles} testID={ReplayTechniqueSelectors.Technique}>
+                <BlackText numberOfLines={1} style={textStyles} testID={ReplayTechniqueSelectorsEnum.Technique}>
                     {`${techniqueLabel} ${classification.value}`}
                 </BlackText>
                 {isHinted ? (
-                    <BlackText style={badgeStyles} testID={ReplayTechniqueSelectors.HintBadge}>
+                    <BlackText style={badgeStyles} testID={ReplayTechniqueSelectorsEnum.HintBadge}>
                         <Trans>via hint</Trans>
                     </BlackText>
                 ) : null}

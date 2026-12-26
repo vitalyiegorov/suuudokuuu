@@ -1,3 +1,3 @@
-export enum ReplayScrubberSelectors {
+export enum ReplayScrubberSelectorsEnum {
     Root = 'ReplayScrubberSelectors.Root'
 }

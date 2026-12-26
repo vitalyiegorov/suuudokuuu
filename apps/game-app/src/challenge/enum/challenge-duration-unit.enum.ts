@@ -1,4 +1,4 @@
-export enum ChallengeDurationUnit {
+export enum ChallengeDurationUnitEnum {
     DAY = 'DAY',
     HOUR = 'HOUR',
     MINUTE = 'MINUTE',

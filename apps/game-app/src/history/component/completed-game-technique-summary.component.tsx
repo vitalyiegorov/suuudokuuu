@@ -9,7 +9,7 @@ import { isNotEmptyArray, isNotEmptyString } from '@rnw-community/shared';
 import { logErrorCause } from '../../@generic/util/log-error-cause.util.ts';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { appRuntime } from '../../storage/runtime/app.runtime.ts';
-import { CompletedGameTechniqueSummarySelectors } from '../enum/completed-game-technique-summary-selectors.enum.ts';
+import { CompletedGameTechniqueSummarySelectorsEnum } from '../enum/completed-game-technique-summary-selectors.enum.ts';
 import { CompletedGameTechniqueSummaryStyles as styles } from '../style/completed-game-technique-summary.style.ts';
 import { getCompletedGameTechniqueSummary } from '../util/get-completed-game-technique-summary.util.ts';
 
@@ -49,18 +49,18 @@ export const CompletedGameTechniqueSummary = ({ encodedState }: Props) => {
     return (
         <>
             {isNotEmptyArray(techniqueUsageList) ? (
-                <View style={styles.row} testID={CompletedGameTechniqueSummarySelectors.Root}>
+                <View style={styles.row} testID={CompletedGameTechniqueSummarySelectorsEnum.Root}>
                     {techniqueUsageList.map(usage => (
                         <HistoryTechniqueChip
                             key={usage.technique}
-                            testID={`${CompletedGameTechniqueSummarySelectors.Root}.Chip.${usage.technique}`}
+                            testID={`${CompletedGameTechniqueSummarySelectorsEnum.Root}.Chip.${usage.technique}`}
                             usage={usage}
                         />
                     ))}
                 </View>
             ) : null}
             {isNotEmptyString(hintSummaryText) ? (
-                <BlackText style={styles.hintSummary} testID={CompletedGameTechniqueSummarySelectors.HintSummary}>
+                <BlackText style={styles.hintSummary} testID={CompletedGameTechniqueSummarySelectorsEnum.HintSummary}>
                     {hintSummaryText}
                 </BlackText>
             ) : null}

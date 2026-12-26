@@ -1,4 +1,4 @@
-export enum ChallengeResultScreenSelectors {
+export enum ChallengeResultScreenSelectorsEnum {
     MarginValue = 'ChallengeResultScreenSelectors.MarginValue',
     OpponentTimeValue = 'ChallengeResultScreenSelectors.OpponentTimeValue',
     OutcomeValue = 'ChallengeResultScreenSelectors.OutcomeValue',

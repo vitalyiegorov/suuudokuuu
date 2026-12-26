@@ -22,8 +22,8 @@ import { ChallengeResultMarginCard } from '../component/challenge-result-margin-
 import { ChallengeResultMedallion } from '../component/challenge-result-medallion.component.tsx';
 import { ChallengeResultRivalTimeCard } from '../component/challenge-result-rival-time-card.component.tsx';
 import { ChallengeRunSummary } from '../component/challenge-run-summary.component.tsx';
-import { ChallengeLossReason } from '../enum/challenge-loss-reason.enum.ts';
-import { ChallengeResultScreenSelectors } from '../enum/challenge-result-screen-selectors.enum.ts';
+import { ChallengeLossReasonEnum } from '../enum/challenge-loss-reason.enum.ts';
+import { ChallengeResultScreenSelectorsEnum } from '../enum/challenge-result-screen-selectors.enum.ts';
 import { ChallengeResultEnum } from '../enum/challenge-result.enum.ts';
 import { ChallengeResultScreenStyles as styles } from '../style/challenge-result-screen.style.ts';
 import { getChallengeDurationParts } from '../util/get-challenge-duration-parts.util.ts';
@@ -37,11 +37,11 @@ interface Props {
     readonly children?: ReactNode;
     readonly gameState: CurrentRunType;
     readonly result: ChallengeResultEnum;
-    readonly lossReason?: ChallengeLossReason;
+    readonly lossReason?: ChallengeLossReasonEnum;
 }
 
 export const ChallengeResultScreen = (props: Props) => {
-    const { children, gameState, result, lossReason = ChallengeLossReason.Time } = props;
+    const { children, gameState, result, lossReason = ChallengeLossReasonEnum.Time } = props;
     const { elapsedTime, challengeTime, sudokuString, challengeState, mistakes, maxMistakes, timelineEvents } = gameState;
 
     const { t } = useLingui();
@@ -58,8 +58,8 @@ export const ChallengeResultScreen = (props: Props) => {
     const playerSummary = getChallengeRecordingSummary(timelineEvents, elapsedTime);
     const rivalSummary = getChallengeRivalRunSummary(challengeState, challengeTime);
     const rivalGameState = decodeSharedGameState(challengeState).gameState;
-    const lostByMistakes = result === ChallengeResultEnum.LOST && lossReason === ChallengeLossReason.Mistakes;
-    const lostByTime = result === ChallengeResultEnum.LOST && lossReason === ChallengeLossReason.Time;
+    const lostByMistakes = result === ChallengeResultEnum.LOST && lossReason === ChallengeLossReasonEnum.Mistakes;
+    const lostByTime = result === ChallengeResultEnum.LOST && lossReason === ChallengeLossReasonEnum.Time;
 
     let title = t`Dead even`;
     let flavorText = t`Evenly matched`;
@@ -84,7 +84,7 @@ export const ChallengeResultScreen = (props: Props) => {
     return (
         <ChromeScrollPage
             footer={<ScreenActionBar right={<ChallengeResultHomeButton />}>{children}</ScreenActionBar>}
-            testID={ChallengeResultScreenSelectors.Root}
+            testID={ChallengeResultScreenSelectorsEnum.Root}
         >
             <View style={styles.content}>
                 <ChallengeResultMedallion result={result} />
@@ -95,7 +95,7 @@ export const ChallengeResultScreen = (props: Props) => {
                     <Text
                         maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
                         style={pillTextStyle}
-                        testID={ChallengeResultScreenSelectors.OutcomeValue}
+                        testID={ChallengeResultScreenSelectorsEnum.OutcomeValue}
                     >
                         {badgeText}
                     </Text>
@@ -117,18 +117,18 @@ export const ChallengeResultScreen = (props: Props) => {
                 <ChallengeRunSummary
                     label={t`Your run`}
                     summary={playerSummary}
-                    testID={ChallengeResultScreenSelectors.PlayerRun}
+                    testID={ChallengeResultScreenSelectorsEnum.PlayerRun}
                     totalTime={elapsedTime}
                 />
 
                 <ChallengeRunSummary
                     label={t`Rival's run`}
                     summary={rivalSummary}
-                    testID={ChallengeResultScreenSelectors.RivalRun}
+                    testID={ChallengeResultScreenSelectorsEnum.RivalRun}
                     totalTime={challengeTime}
                 />
 
-                <UkraineSupportCard context={ukraineSupportContext} testID={ChallengeResultScreenSelectors.UkraineSupportCta} />
+                <UkraineSupportCard context={ukraineSupportContext} testID={ChallengeResultScreenSelectorsEnum.UkraineSupportCta} />
             </View>
         </ChromeScrollPage>
     );

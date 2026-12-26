@@ -9,7 +9,7 @@ import { i18nIsRightToLeftLocale } from '../../@generic/util/i18n-is-right-to-le
 import { HeaderBackButtonGlyphSize } from '../../chrome/constant/header-back-button-glyph-size.constant.ts';
 import { HeaderBackButtonStyles } from '../../chrome/style/header-back-button.style.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { ReplayActionsSelectors } from '../enum/replay-actions-selectors.enum.ts';
+import { ReplayActionsSelectorsEnum } from '../enum/replay-actions-selectors.enum.ts';
 
 export const ReplayActions = () => {
     const { i18n, t } = useLingui();
@@ -26,7 +26,7 @@ export const ReplayActions = () => {
             accessibilityRole="button"
             onPress={handleBack}
             style={HeaderBackButtonStyles.container}
-            testID={ReplayActionsSelectors.BackButton}
+            testID={ReplayActionsSelectorsEnum.BackButton}
         >
             <BackChevron color={theme.colors.text.primary} size={HeaderBackButtonGlyphSize} strokeWidth={2.5} />
         </Pressable>

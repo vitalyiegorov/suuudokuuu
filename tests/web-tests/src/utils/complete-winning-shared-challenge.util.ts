@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { ChallengeResultScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
+import { ChallengeResultScreenSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
 
 import { acceptSharedChallenge } from './accept-shared-challenge.util.ts';
 import { openSharedChallenge } from './open-shared-challenge.util.ts';
@@ -18,5 +18,5 @@ export const completeWinningSharedChallenge = async (page: Page, encodedChalleng
     await acceptSharedChallenge(page);
     await page.getByTestId(cellTestId(winningRemainingCellY, winningRemainingCellX)).click();
     await page.getByTestId(valueButtonTestId(winningCellValue)).click();
-    await expect(page.getByTestId(ChallengeResultScreenSelectors.Root)).toBeVisible({ timeout: challengeResultTimeoutMilliseconds });
+    await expect(page.getByTestId(ChallengeResultScreenSelectorsEnum.Root)).toBeVisible({ timeout: challengeResultTimeoutMilliseconds });
 };

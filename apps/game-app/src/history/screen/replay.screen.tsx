@@ -18,7 +18,7 @@ import { ReplayHeader } from '../component/replay-header.component.tsx';
 import { ReplayStepCard } from '../component/replay-step-card.component.tsx';
 import { ReplayStepNavigation } from '../component/replay-step-navigation.component.tsx';
 import { ReplayTechnique } from '../component/replay-technique.component.tsx';
-import { completedGamesAtom } from '../hook/use-completed-games.hook.ts';
+import { completedGamesAtom } from '../store/completed-games-atom.store.ts';
 import { ReplayScreenStyles as styles } from '../style/replay-screen.style.ts';
 import { getReplayTimeline } from '../util/get-replay-timeline.util.ts';
 import { getSudokuAtStep } from '../util/get-sudoku-at-step.util.ts';

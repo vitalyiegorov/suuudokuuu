@@ -1,20 +1,20 @@
 import { expect, test } from '@playwright/test';
 import {
-    CompletedGameItemSelectors,
-    CompletedGameTechniqueSummarySelectors,
+    CompletedGameItemSelectorsEnum,
+    CompletedGameTechniqueSummarySelectorsEnum,
     FieldWitnessOverlaySelectorsEnum,
     GameScreenSelectors,
     HintButtonSelectorsEnum,
     HintPanelSelectorsEnum,
     HintStepNarrationSelectorsEnum,
-    HistoryDifficultySelectors,
-    HistoryGamesScreenSelectors,
+    HistoryDifficultySelectorsEnum,
+    HistoryGamesScreenSelectorsEnum,
     HomeScreenSelectors,
     ImportScreenSelectorsEnum,
     PauseScreenSelectors,
-    ReplayControlsSelectors,
-    ReplayTechniqueSelectors,
-    SharedScreenSelectors,
+    ReplayControlsSelectorsEnum,
+    ReplayTechniqueSelectorsEnum,
+    SharedScreenSelectorsEnum,
     WinnerScreenSelectors
 } from '@suuudokuuu/game-app/src/selectors';
 
@@ -203,7 +203,7 @@ const isNarrationEndVisible = async (page: Page): Promise<boolean> =>
 const openSharedHintPuzzle = async (page: Page, encodedPuzzle: string): Promise<void> => {
     await launchHome(page);
     await openSharedPuzzle(page, encodedPuzzle);
-    await page.getByTestId(SharedScreenSelectors.ConfirmButton).click();
+    await page.getByTestId(SharedScreenSelectorsEnum.ConfirmButton).click();
     await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
 };
 
@@ -363,25 +363,25 @@ test('replays a reveal hint as a badged Guess and counts it on the history card'
     }
 
     await expect(page.getByTestId(WinnerScreenSelectors.Root)).toBeVisible({ timeout: winnerScreenTimeoutMilliseconds });
-    await expect(page.getByTestId(CompletedGameTechniqueSummarySelectors.Root)).toBeVisible();
-    await expect(page.getByTestId(CompletedGameTechniqueSummarySelectors.HintSummary)).toHaveText('1 reveal');
+    await expect(page.getByTestId(CompletedGameTechniqueSummarySelectorsEnum.Root)).toBeVisible();
+    await expect(page.getByTestId(CompletedGameTechniqueSummarySelectorsEnum.HintSummary)).toHaveText('1 reveal');
     await expect(page.getByText(/^Solved with hints/u)).toBeVisible();
     await expect(page.getByText('New personal best')).toHaveCount(0);
     await page.getByTestId(WinnerScreenSelectors.HomeButton).click();
     await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
     await page.getByText('Stats').click();
-    await page.getByTestId(`${HistoryDifficultySelectors.Card}.Medium`).click();
-    await expect(page.getByTestId(HistoryGamesScreenSelectors.Root)).toBeVisible();
-    await expect(page.getByTestId(CompletedGameTechniqueSummarySelectors.HintSummary)).toHaveText('1 reveal');
+    await page.getByTestId(`${HistoryDifficultySelectorsEnum.Card}.Medium`).click();
+    await expect(page.getByTestId(HistoryGamesScreenSelectorsEnum.Root)).toBeVisible();
+    await expect(page.getByTestId(CompletedGameTechniqueSummarySelectorsEnum.HintSummary)).toHaveText('1 reveal');
 
-    await page.getByTestId(CompletedGameItemSelectors.ReplayButton).click();
-    await page.getByTestId(ReplayControlsSelectors.NextButton).click();
-    await expect(page.getByTestId(ReplayTechniqueSelectors.Technique)).toHaveText('Guess 9');
-    await expect(page.getByTestId(ReplayTechniqueSelectors.HintBadge)).toHaveText('via hint');
+    await page.getByTestId(CompletedGameItemSelectorsEnum.ReplayButton).click();
+    await page.getByTestId(ReplayControlsSelectorsEnum.NextButton).click();
+    await expect(page.getByTestId(ReplayTechniqueSelectorsEnum.Technique)).toHaveText('Guess 9');
+    await expect(page.getByTestId(ReplayTechniqueSelectorsEnum.HintBadge)).toHaveText('via hint');
 
-    await page.getByTestId(ReplayControlsSelectors.NextButton).click();
-    await expect(page.getByTestId(ReplayTechniqueSelectors.Technique)).toBeVisible();
-    await expect(page.getByTestId(ReplayTechniqueSelectors.HintBadge)).toHaveCount(0);
+    await page.getByTestId(ReplayControlsSelectorsEnum.NextButton).click();
+    await expect(page.getByTestId(ReplayTechniqueSelectorsEnum.Technique)).toBeVisible();
+    await expect(page.getByTestId(ReplayTechniqueSelectorsEnum.HintBadge)).toHaveCount(0);
 });
 
 test('starts a fresh hint at level one after continuing an elimination', async ({ page }) => {

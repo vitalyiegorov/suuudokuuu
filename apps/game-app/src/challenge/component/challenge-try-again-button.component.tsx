@@ -5,7 +5,7 @@ import { use } from 'react';
 import { AppLinkButton } from '../../chrome/component/app-link-button.component.tsx';
 import { GameContext } from '../../game/context/game.context.tsx';
 import { decodeSharedGameState } from '../../game/util/decode-shared-game-state.util.ts';
-import { ChallengeTryAgainButtonSelectors } from '../enum/challenge-try-again-button-selectors.enum.ts';
+import { ChallengeTryAgainButtonSelectorsEnum } from '../enum/challenge-try-again-button-selectors.enum.ts';
 
 import type { CurrentRunType } from '@suuudokuuu/progress';
 
@@ -27,7 +27,7 @@ export const ChallengeTryAgainButton = ({ gameState }: Props) => {
             icon={LucideRotateCcw}
             isLoading={isCreatingGame}
             onPress={handleTryAgain}
-            testID={ChallengeTryAgainButtonSelectors.Root}
+            testID={ChallengeTryAgainButtonSelectorsEnum.Root}
             text={t`Try Again`}
         />
     );

@@ -10,8 +10,8 @@ import { getDifficultyMessage } from '../../@generic/util/get-difficulty-message
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { HistoryMissingValueText } from '../constant/history-missing-value-text.constant.ts';
-import { seRatingBands } from '../constant/se-rating-band.constant.ts';
-import { HistorySolverProfileSelectors } from '../enum/history-solver-profile-selectors.enum.ts';
+import { SeRatingBandsConstant } from '../constant/se-rating-bands.constant.ts';
+import { HistorySolverProfileSelectorsEnum } from '../enum/history-solver-profile-selectors.enum.ts';
 import { HistorySolverProfileStyles as styles } from '../style/history-solver-profile.style.ts';
 import { getRatingExplainerHref } from '../util/get-rating-explainer-href.util.ts';
 import { historyGetRatingBandCounts } from '../util/history-get-rating-band-counts.util.ts';
@@ -54,12 +54,12 @@ export const HistorySolverProfile = ({ profile, completedGames }: Props) => {
     };
 
     return (
-        <View style={styles.container} testID={HistorySolverProfileSelectors.Root}>
+        <View style={styles.container} testID={HistorySolverProfileSelectorsEnum.Root}>
             <Pressable
                 accessibilityRole="button"
                 onPress={handlePressHardestSolve}
                 style={styles.hero}
-                testID={HistorySolverProfileSelectors.HardestSolve}
+                testID={HistorySolverProfileSelectorsEnum.HardestSolve}
             >
                 <BlackText style={eyebrowStyles}>
                     <Trans>Hardest solve</Trans>
@@ -72,8 +72,8 @@ export const HistorySolverProfile = ({ profile, completedGames }: Props) => {
                 </BlackText>
             </Pressable>
 
-            <View style={styles.spectrum} testID={HistorySolverProfileSelectors.Spectrum}>
-                {seRatingBands.map(band => {
+            <View style={styles.spectrum} testID={HistorySolverProfileSelectorsEnum.Spectrum}>
+                {SeRatingBandsConstant.map(band => {
                     const entry = bandCounts.find(bandCount => bandCount.band.id === band.id);
 
                     return (
@@ -82,7 +82,7 @@ export const HistorySolverProfile = ({ profile, completedGames }: Props) => {
                             count={entry?.count ?? 0}
                             key={band.id}
                             maxCount={maxCount}
-                            testID={`${HistorySolverProfileSelectors.BandSegment}.${band.id}`}
+                            testID={`${HistorySolverProfileSelectorsEnum.BandSegment}.${band.id}`}
                         />
                     );
                 })}

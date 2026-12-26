@@ -11,7 +11,7 @@ import { getDifficultyMessage } from '../../@generic/util/get-difficulty-message
 import { getLevelRatingText } from '../../@generic/util/get-level-rating-text.util.ts';
 import { getMistakesValueText } from '../../@generic/util/get-mistakes-value-text.util.ts';
 import { Header } from '../../chrome/component/header.component.tsx';
-import { ReplayHeaderSelectors } from '../enum/replay-header-selectors.enum.ts';
+import { ReplayHeaderSelectorsEnum } from '../enum/replay-header-selectors.enum.ts';
 import { ReplayHeaderStyles as styles } from '../style/replay-header.style.ts';
 import { getRatingExplainerHref } from '../util/get-rating-explainer-href.util.ts';
 
@@ -42,7 +42,7 @@ export const ReplayHeader = ({ children, game, gameState }: Props) => {
             maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
             numberOfLines={1}
             style={styles.level}
-            testID={ReplayHeaderSelectors.Level}
+            testID={ReplayHeaderSelectorsEnum.Level}
             text={levelText}
         />
     );

@@ -5,7 +5,7 @@ import { getRunTechniqueEvents } from '../../challenge/util/get-run-technique-ev
 import { decodeSharedGameState } from '../../game/util/decode-shared-game-state.util.ts';
 
 import { getReplayTimeline } from './get-replay-timeline.util.ts';
-import { historyGetTechniqueUsageList } from './history-get-technique-usage.util.ts';
+import { historyGetTechniqueUsageList } from './history-get-technique-usage-list.util.ts';
 
 import type { CompletedGameSummaryInterface } from '../interface/completed-game-summary.interface.ts';
 

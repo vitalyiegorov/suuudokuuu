@@ -1,3 +1,3 @@
-export enum ChallengeConditionsRowSelectors {
+export enum ChallengeConditionsRowSelectorsEnum {
     Root = 'ChallengeConditionsRowSelectors.Root'
 }

@@ -7,7 +7,7 @@ import { Text, View } from 'react-native';
 import { CollapsibleChromePage } from '../../chrome/component/collapsible-chrome-page.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { ListItem } from '../component/list-item.component.tsx';
-import { ScoringScreenSelectors } from '../enum/scoring-screen-selectors.enum.ts';
+import { ScoringScreenSelectorsEnum } from '../enum/scoring-screen-selectors.enum.ts';
 import { ScoringScreenStyles as styles } from '../style/scoring-screen.style.ts';
 
 // oxlint-disable-next-line max-lines-per-function
@@ -23,7 +23,7 @@ export const ScoringScreen = () => {
     return (
         <CollapsibleChromePage
             contentContainerStyle={styles.scrollViewContent}
-            testID={ScoringScreenSelectors.Root}
+            testID={ScoringScreenSelectorsEnum.Root}
             title={t`How scoring works`}
         >
             <View style={styles.section}>

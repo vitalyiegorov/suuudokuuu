@@ -5,8 +5,8 @@ import { ChallengeTechniqueTierEnum } from '../enum/challenge-technique-tier.enu
 
 import { getChallengeTimelineSlot } from './get-challenge-timeline-slot.util.ts';
 
+import type { ChallengeTapeMarkInterface } from '../interface/challenge-tape-mark.interface.ts';
 import type { ChallengeTechniqueEventInterface } from '../interface/challenge-technique-event.interface.ts';
-import type { ChallengeTapeMarkInterface } from './get-challenge-tape-marks.util.ts';
 
 export const getChallengeTimelineMarks = (
     events: ChallengeTechniqueEventInterface[],

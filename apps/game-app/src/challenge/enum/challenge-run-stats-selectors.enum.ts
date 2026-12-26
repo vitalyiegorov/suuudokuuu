@@ -1,4 +1,4 @@
-export enum ChallengeRunStatsSelectors {
+export enum ChallengeRunStatsSelectorsEnum {
     CleanRunTile = 'ChallengeRunStatsSelectors.CleanRunTile',
     ExitsTile = 'ChallengeRunStatsSelectors.ExitsTile',
     PencilTile = 'ChallengeRunStatsSelectors.PencilTile',

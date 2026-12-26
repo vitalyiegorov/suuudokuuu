@@ -5,7 +5,7 @@ import { GestureDetector } from 'react-native-gesture-handler';
 
 import { ChallengeAwayBands } from '../../challenge/component/challenge-away-bands.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { ReplayScrubberSelectors } from '../enum/replay-scrubber-selectors.enum.ts';
+import { ReplayScrubberSelectorsEnum } from '../enum/replay-scrubber-selectors.enum.ts';
 import { useReplayScrubberGesture } from '../hook/use-replay-scrubber-gesture.hook.ts';
 import { ReplayScrubberStyles as styles } from '../style/replay-scrubber.style.ts';
 import { replayGetStepProgress } from '../util/replay-get-step-progress.util.ts';
@@ -56,7 +56,7 @@ export const ReplayScrubber = ({ awayRanges, currentStep, onScrubStep, totalStep
                 aria-valuenow={currentStep}
                 onAccessibilityAction={handleAccessibilityAction}
                 style={styles.hitArea}
-                testID={ReplayScrubberSelectors.Root}
+                testID={ReplayScrubberSelectorsEnum.Root}
             >
                 <View style={railStyles} />
                 <View onLayout={handleRailLayout} style={styles.track}>

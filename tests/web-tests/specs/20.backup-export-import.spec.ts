@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import {
-    ChallengeResultFooterSelectors,
-    CompletedGameItemSelectors,
-    HistoryDifficultySelectors,
+    ChallengeResultFooterSelectorsEnum,
+    CompletedGameItemSelectorsEnum,
+    HistoryDifficultySelectorsEnum,
     HomeScreenSelectors,
     SettingsScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
@@ -21,7 +21,7 @@ const openSettings = async (page: Page) => {
 test('exports progress to a file and restores it in a fresh browser', async ({ browser, page }, testInfo) => {
     await launchHome(page);
     await completeWinningSharedChallenge(page, winningSharedChallengeEncodedConstant);
-    await page.getByTestId(ChallengeResultFooterSelectors.HomeButton).click();
+    await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).click();
     await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
     await openSettings(page);
 
@@ -50,8 +50,8 @@ test('exports progress to a file and restores it in a fresh browser', async ({ b
         .toEqual([expect.stringMatching(/^Import backup\?/u), expect.stringMatching(/^Backup imported/u)]);
 
     await freshPage.getByText('Stats').click();
-    await freshPage.getByTestId(`${HistoryDifficultySelectors.Card}.Newbie`).click();
-    await expect(freshPage.getByTestId(CompletedGameItemSelectors.ReplayButton)).toBeVisible();
+    await freshPage.getByTestId(`${HistoryDifficultySelectorsEnum.Card}.Newbie`).click();
+    await expect(freshPage.getByTestId(CompletedGameItemSelectorsEnum.ReplayButton)).toBeVisible();
 
     await freshContext.close();
 });

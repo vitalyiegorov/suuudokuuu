@@ -9,9 +9,9 @@ import { techniqueLabelsConstant } from '../../@generic/constant/technique-label
 import { formatSeRatingValue } from '../../@generic/util/format-se-rating-value.util.ts';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { HistoryTechniquesSelectors } from '../enum/history-techniques-selectors.enum.ts';
+import { HistoryTechniquesSelectorsEnum } from '../enum/history-techniques-selectors.enum.ts';
 import { HistoryTechniquesStyles as styles } from '../style/history-techniques.style.ts';
-import { historyGetTechniqueUsageList } from '../util/history-get-technique-usage.util.ts';
+import { historyGetTechniqueUsageList } from '../util/history-get-technique-usage-list.util.ts';
 
 import { HistorySectionTitle } from './history-section-title.component.tsx';
 import { HistoryTechniqueTile } from './history-technique-tile.component.tsx';
@@ -48,7 +48,7 @@ export const HistoryTechniques = ({ techniqueUsageCounts }: Props) => {
             .map(usage => (
                 <HistoryTechniqueTile
                     key={usage.technique}
-                    testID={`${HistoryTechniquesSelectors.Tile}.${usage.technique}`}
+                    testID={`${HistoryTechniquesSelectorsEnum.Tile}.${usage.technique}`}
                     usage={usage}
                 />
             ));
@@ -57,13 +57,13 @@ export const HistoryTechniques = ({ techniqueUsageCounts }: Props) => {
     }
 
     return (
-        <View style={styles.container} testID={HistoryTechniquesSelectors.Root}>
+        <View style={styles.container} testID={HistoryTechniquesSelectorsEnum.Root}>
             <View style={styles.header}>
                 <HistorySectionTitle>
                     <Trans>Your arsenal</Trans>
                 </HistorySectionTitle>
 
-                <BlackText numberOfLines={2} style={summaryStyles} testID={HistoryTechniquesSelectors.BestTechnique}>
+                <BlackText numberOfLines={2} style={summaryStyles} testID={HistoryTechniquesSelectorsEnum.BestTechnique}>
                     <Trans>Best technique</Trans>
                     {' · '}
                     <Text style={summaryNameStyles}>{bestTechniqueLabel}</Text>

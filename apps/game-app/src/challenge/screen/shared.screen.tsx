@@ -15,7 +15,7 @@ import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { Header } from '../../chrome/component/header.component.tsx';
 import { GameContext } from '../../game/context/game.context.tsx';
 import { decodeSharedGameState } from '../../game/util/decode-shared-game-state.util.ts';
-import { SharedScreenSelectors } from '../enum/shared-screen-selectors.enum.ts';
+import { SharedScreenSelectorsEnum } from '../enum/shared-screen-selectors.enum.ts';
 import { SharedScreenStyles as styles } from '../style/shared-screen.style.ts';
 
 import { ChallengeAcceptScreen } from './challenge-accept.screen.tsx';
@@ -60,13 +60,13 @@ export const SharedScreen = ({ stateString }: Props) => {
     const levelText = getLevelRatingText(difficultyText, gameState.rating, gameState.isRatingCeiling);
 
     return (
-        <View style={styles.container} testID={SharedScreenSelectors.Root}>
+        <View style={styles.container} testID={SharedScreenSelectorsEnum.Root}>
             <View style={styles.headerColumn}>
                 <Header text={headerText} />
 
                 {isHandoff ? <Header text={resumeSummary} /> : null}
 
-                <View style={styles.metaRow} testID={SharedScreenSelectors.Meta}>
+                <View style={styles.metaRow} testID={SharedScreenSelectorsEnum.Meta}>
                     <BlackText style={styles.metaText}>{levelText}</BlackText>
                 </View>
             </View>
@@ -75,10 +75,10 @@ export const SharedScreen = ({ stateString }: Props) => {
                 <AppLinkButton
                     isLoading={isCreatingGame}
                     onPress={handleOpenPuzzle}
-                    testID={SharedScreenSelectors.ConfirmButton}
+                    testID={SharedScreenSelectorsEnum.ConfirmButton}
                     text={confirmText}
                 />
-                <AppLinkButton href={HomeHrefConstant} testID={SharedScreenSelectors.CancelButton} text={t`Cancel`} variant="ghost" />
+                <AppLinkButton href={HomeHrefConstant} testID={SharedScreenSelectorsEnum.CancelButton} text={t`Cancel`} variant="ghost" />
             </View>
         </View>
     );

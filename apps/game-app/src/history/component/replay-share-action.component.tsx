@@ -7,7 +7,7 @@ import { ShareIconConstant } from '../../@generic/constant/share-icon.constant.t
 import { AppIconButton } from '../../chrome/component/app-icon-button.component.tsx';
 import { useShareGameState } from '../../game/hook/use-share-game-state.hook.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { ReplayShareActionSelectors } from '../enum/replay-share-action-selectors.enum.ts';
+import { ReplayShareActionSelectorsEnum } from '../enum/replay-share-action-selectors.enum.ts';
 import { ReplayShareActionStyles as styles } from '../style/replay-share-action.style.ts';
 
 import type { CurrentRunType } from '@suuudokuuu/progress';
@@ -33,7 +33,7 @@ export const ReplayShareAction = ({ gameState }: Props) => {
             onPress={handlePress}
             size="compact"
             style={styles.button}
-            testID={ReplayShareActionSelectors.Button}
+            testID={ReplayShareActionSelectorsEnum.Button}
             variant="inverted"
         >
             <ShareIcon color={iconColor} size={ShareIconSize} />

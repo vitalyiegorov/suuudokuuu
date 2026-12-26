@@ -8,7 +8,7 @@ import { isPositiveNumber } from '@rnw-community/shared';
 
 import { AppIconButton } from '../../chrome/component/app-icon-button.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { ReplayControlsSelectors } from '../enum/replay-controls-selectors.enum.ts';
+import { ReplayControlsSelectorsEnum } from '../enum/replay-controls-selectors.enum.ts';
 import { ReplayControlsStyles as styles } from '../style/replay-controls.style.ts';
 
 import type { EmptyFn } from '@rnw-community/shared';
@@ -38,7 +38,7 @@ export const ReplayStepNavigation = ({ currentStep, onNextStep, onPrevStep, tota
                 disabled={!canGoBack}
                 onPress={onPrevStep}
                 style={previousButtonStyles}
-                testID={ReplayControlsSelectors.PreviousButton}
+                testID={ReplayControlsSelectorsEnum.PreviousButton}
                 variant="inverted"
             >
                 <LucideChevronLeft color={previousIconColor} size={26} />
@@ -49,7 +49,7 @@ export const ReplayStepNavigation = ({ currentStep, onNextStep, onPrevStep, tota
                 disabled={!canGoForward}
                 onPress={onNextStep}
                 style={nextButtonStyles}
-                testID={ReplayControlsSelectors.NextButton}
+                testID={ReplayControlsSelectorsEnum.NextButton}
                 variant="inverted"
             >
                 <LucideChevronRight color={nextIconColor} size={26} />

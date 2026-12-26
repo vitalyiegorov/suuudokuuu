@@ -1,6 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-export interface TechniqueGlyphInterface {
+interface TechniqueGlyphInterface {
     readonly primary: readonly number[];
     readonly accent: readonly number[];
 }

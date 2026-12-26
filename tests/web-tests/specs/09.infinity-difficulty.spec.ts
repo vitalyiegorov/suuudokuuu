@@ -4,7 +4,7 @@ import {
     GameScreenSelectors,
     HomeScreenSelectors,
     PauseScreenSelectors,
-    SharedScreenSelectors
+    SharedScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
 import { infinitySharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
@@ -62,10 +62,10 @@ test('round-trips a shared Infinity link end to end with its rating carried onto
     await launchHome(page);
     await openSharedPuzzle(page, infinitySharedPuzzleEncodedConstant);
 
-    const meta = page.getByTestId(SharedScreenSelectors.Meta);
+    const meta = page.getByTestId(SharedScreenSelectorsEnum.Meta);
     await expect(meta.getByText('Infinity · 11.9', { exact: true })).toBeVisible();
 
-    await page.getByTestId(SharedScreenSelectors.ConfirmButton).click();
+    await page.getByTestId(SharedScreenSelectorsEnum.ConfirmButton).click();
     await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
 
     await sendAppToBackground(page);

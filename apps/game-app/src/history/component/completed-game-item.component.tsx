@@ -13,7 +13,7 @@ import { getMistakesValueText } from '../../@generic/util/get-mistakes-value-tex
 import { AppLinkButton } from '../../chrome/component/app-link-button.component.tsx';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { CompletedGameItemSelectors } from '../enum/completed-game-item-selectors.enum.ts';
+import { CompletedGameItemSelectorsEnum } from '../enum/completed-game-item-selectors.enum.ts';
 import { CompletedGameItemStyles as styles } from '../style/completed-game-item.style.ts';
 
 import { CompletedGameTechniqueSummary } from './completed-game-technique-summary.component.tsx';
@@ -48,7 +48,7 @@ export const CompletedGameItem = ({ game }: Props) => {
             <View style={styles.header}>
                 <View style={styles.titleGroup}>
                     <BlackText style={eyebrowStyles}>{completedDateText}</BlackText>
-                    <BlackText style={difficultyStyles} testID={CompletedGameItemSelectors.DifficultyValue}>
+                    <BlackText style={difficultyStyles} testID={CompletedGameItemSelectorsEnum.DifficultyValue}>
                         {levelText}
                     </BlackText>
                 </View>
@@ -57,7 +57,7 @@ export const CompletedGameItem = ({ game }: Props) => {
                     <AppLinkButton
                         href={`/history/${game.difficulty}/${game.completedAt}`}
                         style={replayButtonStyles}
-                        testID={CompletedGameItemSelectors.ReplayButton}
+                        testID={CompletedGameItemSelectorsEnum.ReplayButton}
                     >
                         <LucidePlay color={iconColor} size={18} fill={iconColor} />
                         <Text style={replayTextStyles}>

@@ -21,7 +21,7 @@ import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts
 import { useSettings } from '../../preference/hook/use-settings.hook.ts';
 import { useVibration } from '../../preference/hook/use-vibration.hook.ts';
 import { updateSettings } from '../../preference/util/update-settings.util.ts';
-import { ChallengeModeSwitchSelectors } from '../enum/challenge-mode-switch-selectors.enum.ts';
+import { ChallengeModeSwitchSelectorsEnum } from '../enum/challenge-mode-switch-selectors.enum.ts';
 import { ChallengeModeSwitchStyles as styles } from '../style/challenge-mode-switch.style.ts';
 
 const AnimatedPressable = createAnimatedComponent(Pressable);
@@ -85,7 +85,7 @@ export const ChallengeModeSwitch = () => {
             onPressIn={handlePressIn}
             onPressOut={handlePressOut}
             style={chipStyles}
-            testID={ChallengeModeSwitchSelectors.Root}
+            testID={ChallengeModeSwitchSelectorsEnum.Root}
         >
             <Zap color={glyphColor} fill={glyphFill} size={GlyphSize} strokeWidth={2.6} />
 

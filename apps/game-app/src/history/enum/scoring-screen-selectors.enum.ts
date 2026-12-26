@@ -1,3 +1,3 @@
-export enum ScoringScreenSelectors {
+export enum ScoringScreenSelectorsEnum {
     Root = 'ScoringScreenSelectors.Root'
 }

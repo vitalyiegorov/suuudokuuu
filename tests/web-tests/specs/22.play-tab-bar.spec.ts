@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import {
     DailyScreenSelectors,
-    HistoryScreenSelectors,
+    HistoryScreenSelectorsEnum,
     HomeScreenSelectors,
     MainTabSelectors,
     SettingsScreenSelectorsEnum
@@ -14,7 +14,7 @@ import type { Page } from '@playwright/test';
 
 const tabs = [
     { tab: MainTabSelectors.Daily, path: '/daily', screen: DailyScreenSelectors.Root },
-    { tab: MainTabSelectors.Stats, path: '/history', screen: HistoryScreenSelectors.Root },
+    { tab: MainTabSelectors.Stats, path: '/history', screen: HistoryScreenSelectorsEnum.Root },
     { tab: MainTabSelectors.Settings, path: '/settings', screen: SettingsScreenSelectorsEnum.Root },
     { tab: MainTabSelectors.Play, path: '/play', screen: HomeScreenSelectors.Root }
 ] as const;

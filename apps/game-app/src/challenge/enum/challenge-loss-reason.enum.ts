@@ -1,4 +1,4 @@
-export enum ChallengeLossReason {
+export enum ChallengeLossReasonEnum {
     Time = 'time',
     Mistakes = 'mistakes'
 }

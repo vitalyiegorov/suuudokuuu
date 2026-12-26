@@ -1,3 +1,3 @@
-export enum RatingBadgeSelectors {
+export enum RatingBadgeSelectorsEnum {
     Root = 'RatingBadgeSelectors.Root'
 }

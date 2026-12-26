@@ -8,7 +8,7 @@ import { isDefined, isPositiveNumber } from '@rnw-community/shared';
 import { applyColorAlpha } from '../../@generic/util/apply-color-alpha.util.ts';
 import { formatSeRatingValue } from '../../@generic/util/format-se-rating-value.util.ts';
 import { BlackTextStyles } from '../../chrome/style/black-text.style.ts';
-import { RatingBadgeSelectors } from '../enum/rating-badge-selectors.enum.ts';
+import { RatingBadgeSelectorsEnum } from '../enum/rating-badge-selectors.enum.ts';
 import { RatingBadgeStyles as styles } from '../style/rating-badge.style.ts';
 import { ratingBadgeGetColor } from '../util/rating-badge-get-color.util.ts';
 
@@ -32,7 +32,7 @@ export const RatingBadge = ({ isCeiling, rating, onPress }: Props) => {
     const valueStyles = [BlackTextStyles.text, styles.value, { color: theme.colors.surface.subtleText }];
 
     const badge = (
-        <View style={pillStyles} testID={RatingBadgeSelectors.Root}>
+        <View style={pillStyles} testID={RatingBadgeSelectorsEnum.Root}>
             <Text
                 accessibilityLabel={t`Difficulty rating ${ratingLabel}`}
                 maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}

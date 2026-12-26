@@ -22,8 +22,8 @@ import { ChallengeAcceptTimeBlock } from '../component/challenge-accept-time-blo
 import { ChallengeRivalChip } from '../component/challenge-rival-chip.component.tsx';
 import { ChallengeRunStats } from '../component/challenge-run-stats.component.tsx';
 import { ChallengeTechniquePreview } from '../component/challenge-technique-preview.component.tsx';
-import { MAX_TECHNIQUE_TILES } from '../constant/challenge-run-stats.constant.ts';
-import { ChallengeAcceptScreenSelectors } from '../enum/challenge-accept-screen-selectors.enum.ts';
+import { ChallengeMaxTechniqueTilesConstant } from '../constant/challenge-max-technique-tiles.constant.ts';
+import { ChallengeAcceptScreenSelectorsEnum } from '../enum/challenge-accept-screen-selectors.enum.ts';
 import { ChallengeAcceptScreenStyles as styles } from '../style/challenge-accept-screen.style.ts';
 import { getChallengeRivalRunSummary } from '../util/get-challenge-rival-run-summary.util.ts';
 import { getChallengeTechniqueSummary } from '../util/get-challenge-technique-summary.util.ts';
@@ -49,7 +49,7 @@ export const ChallengeAcceptScreen = ({ opponentTotalTime, challengeState, isLoa
     const levelText = getLevelRatingText(difficultyText, rivalGameState.rating, rivalGameState.isRatingCeiling);
     const mistakesText = t(getMistakesTypeText(rivalGameState.maxMistakes));
     const chipText = `${t`Rival challenged you`} · ${levelText} · ${mistakesText}`;
-    const arsenalCardCount = Math.min(getChallengeTechniqueSummary(techniqueEvents).length, MAX_TECHNIQUE_TILES);
+    const arsenalCardCount = Math.min(getChallengeTechniqueSummary(techniqueEvents).length, ChallengeMaxTechniqueTilesConstant);
     const arsenalTagText = t({ message: plural(arsenalCardCount, { one: '# technique', other: '# techniques' }) });
 
     const medallionStyle = [styles.medallion, { backgroundColor: theme.colors.ink }];
@@ -60,7 +60,7 @@ export const ChallengeAcceptScreen = ({ opponentTotalTime, challengeState, isLoa
         <GlassIconButton
             accessibilityLabel={t`Maybe later`}
             href={HomeHrefConstant}
-            testID={ChallengeAcceptScreenSelectors.MaybeLaterButton}
+            testID={ChallengeAcceptScreenSelectorsEnum.MaybeLaterButton}
         >
             <LucideX color={theme.colors.surface.raisedText} />
         </GlassIconButton>
@@ -71,14 +71,14 @@ export const ChallengeAcceptScreen = ({ opponentTotalTime, challengeState, isLoa
             <AppLinkButton
                 isLoading={isLoading}
                 onPress={onAccept}
-                testID={ChallengeAcceptScreenSelectors.AcceptButton}
+                testID={ChallengeAcceptScreenSelectorsEnum.AcceptButton}
                 text={t`Accept challenge`}
             />
         </ScreenActionBar>
     );
 
     return (
-        <ChromeScrollPage footer={footer} testID={ChallengeAcceptScreenSelectors.Root}>
+        <ChromeScrollPage footer={footer} testID={ChallengeAcceptScreenSelectorsEnum.Root}>
             <View style={styles.content}>
                 <View style={medallionStyle}>
                     <LucideSwords color={theme.colors.inkText} size={MEDALLION_ICON_SIZE} strokeWidth={1.9} />
@@ -90,7 +90,7 @@ export const ChallengeAcceptScreen = ({ opponentTotalTime, challengeState, isLoa
 
                 <ChallengeAcceptTimeBlock opponentTotalTimeText={opponentTotalTimeText} />
 
-                <View style={styles.timelineWrap} testID={ChallengeAcceptScreenSelectors.Timeline}>
+                <View style={styles.timelineWrap} testID={ChallengeAcceptScreenSelectorsEnum.Timeline}>
                     <ChallengeTechniquePreview awayRanges={awayRanges} events={techniqueEvents} totalTime={opponentTotalTime} />
                 </View>
 

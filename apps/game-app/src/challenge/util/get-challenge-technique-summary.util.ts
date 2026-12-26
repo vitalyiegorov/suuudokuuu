@@ -3,13 +3,8 @@ import { isDefined } from '@rnw-community/shared';
 import { ChallengeTechniqueTierEnum } from '../enum/challenge-technique-tier.enum.ts';
 
 import type { ChallengeTechniqueEventInterface } from '../interface/challenge-technique-event.interface.ts';
+import type { ChallengeTechniqueSummaryItemInterface } from '../interface/challenge-technique-summary-item.interface.ts';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
-
-export interface ChallengeTechniqueSummaryItemInterface {
-    technique: SolutionTechniqueEnum;
-    tier: ChallengeTechniqueTierEnum;
-    count: number;
-}
 
 const tierRank: Record<ChallengeTechniqueTierEnum, number> = {
     [ChallengeTechniqueTierEnum.Advanced]: 4,

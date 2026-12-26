@@ -8,7 +8,7 @@ import { getTechniqueTierColor } from '../util/get-technique-tier-color.util.ts'
 import { ChallengeStatTile } from './challenge-stat-tile.component.tsx';
 import { TechniqueGlyph } from './technique-glyph.component.tsx';
 
-import type { ChallengeTechniqueSummaryItemInterface } from '../util/get-challenge-technique-summary.util.ts';
+import type { ChallengeTechniqueSummaryItemInterface } from '../interface/challenge-technique-summary-item.interface.ts';
 
 const GLYPH_SIZE = 34;
 const GLYPH_GAP = 4;

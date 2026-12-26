@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { HomeScreenSelectors, SharedScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
+import { HomeScreenSelectors, SharedScreenSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
 
 import { unsolvableSharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
 import { launchHome } from '../src/utils/launch-home.util.ts';
@@ -26,7 +26,7 @@ test('reports a shared puzzle without a solution by its title only and returns h
     const dialogMessages = acceptDialogs(page);
 
     await openSharedPuzzle(page, unsolvableSharedPuzzleEncodedConstant);
-    await page.getByTestId(SharedScreenSelectors.ConfirmButton).click();
+    await page.getByTestId(SharedScreenSelectorsEnum.ConfirmButton).click();
 
     await expect.poll(() => dialogMessages).toEqual([invalidSudokuDialog]);
     await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();

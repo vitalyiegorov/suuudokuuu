@@ -9,8 +9,8 @@ import { formatSeRatingValue } from '../../@generic/util/format-se-rating-value.
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { Header } from '../../chrome/component/header.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { seRatingBands } from '../constant/se-rating-band.constant.ts';
-import { RatingExplainerSelectors } from '../enum/rating-explainer-selectors.enum.ts';
+import { SeRatingBandsConstant } from '../constant/se-rating-bands.constant.ts';
+import { RatingExplainerSelectorsEnum } from '../enum/rating-explainer-selectors.enum.ts';
 import { RatingExplainerStyles as styles } from '../style/rating-explainer.style.ts';
 import { getSeRatingBand } from '../util/get-se-rating-band.util.ts';
 
@@ -43,7 +43,7 @@ export const RatingExplainer = ({ rating, isCeiling, bestRating }: Props) => {
     const currentBandRangeStyles = [styles.bandRange, { color: theme.colors.inkText }];
 
     return (
-        <View style={styles.container} testID={RatingExplainerSelectors.Root}>
+        <View style={styles.container} testID={RatingExplainerSelectorsEnum.Root}>
             <Header style={styles.title} text={t`The SE difficulty scale`} />
 
             <BlackText style={bodyTextStyles}>
@@ -74,7 +74,7 @@ export const RatingExplainer = ({ rating, isCeiling, bestRating }: Props) => {
             </BlackText>
 
             <View style={styles.bandList}>
-                {seRatingBands.map(band => {
+                {SeRatingBandsConstant.map(band => {
                     const isCurrentBand = currentBand?.id === band.id;
                     const rowStyles = isCurrentBand ? currentBandRowStyles : bandRowStyles;
                     const nameStyles = isCurrentBand ? currentBandNameStyles : bandNameStyles;

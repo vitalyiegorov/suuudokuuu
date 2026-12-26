@@ -12,7 +12,7 @@ import { SheetFrame } from '../../chrome/component/sheet-frame.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { RatingExplainer } from '../component/rating-explainer.component.tsx';
 import { RatingExplainerCeilingParamValue } from '../constant/rating-explainer-ceiling-param-value.constant.ts';
-import { RatingExplainerSheetScreenSelectors } from '../enum/rating-explainer-sheet-screen-selectors.enum.ts';
+import { RatingExplainerSheetScreenSelectorsEnum } from '../enum/rating-explainer-sheet-screen-selectors.enum.ts';
 import { useDifficultyStats } from '../hook/use-difficulty-stats.hook.ts';
 import { RatingExplainerSheetScreenStyles as styles } from '../style/rating-explainer-sheet-screen.style.ts';
 import { historyGetBestRating } from '../util/history-get-best-rating.util.ts';
@@ -62,7 +62,7 @@ export const RatingExplainerSheetScreen = () => {
                             accessibilityLabel={t`Close`}
                             hitSlop={10}
                             onPress={handleClose}
-                            testID={RatingExplainerSheetScreenSelectors.CloseButton}
+                            testID={RatingExplainerSheetScreenSelectorsEnum.CloseButton}
                             variant="ghost"
                         >
                             <LucideX color={theme.colors.text.primary} />

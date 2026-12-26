@@ -3,24 +3,25 @@ import { useLingui } from '@lingui/react/macro';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { ChallengeDurationUnit } from '../enum/challenge-duration-unit.enum.ts';
+import { ChallengeDurationUnitEnum } from '../enum/challenge-duration-unit.enum.ts';
 import { ChallengeResultEnum } from '../enum/challenge-result.enum.ts';
 
-import type { ChallengeDurationPartInterface, ChallengeDurationPartsInterface } from '../interface/challenge-duration.interface.ts';
+import type { ChallengeDurationPartInterface } from '../interface/challenge-duration-part.interface.ts';
+import type { ChallengeDurationPartsInterface } from '../interface/challenge-duration-parts.interface.ts';
 import type { MessageDescriptor } from '@lingui/core';
 
 const getChallengeDurationPartMessage = (part: ChallengeDurationPartInterface): MessageDescriptor => {
     const { unit, value } = part;
 
-    if (unit === ChallengeDurationUnit.DAY) {
+    if (unit === ChallengeDurationUnitEnum.DAY) {
         return msg({ message: plural(value, { one: '# day', other: '# days' }) });
     }
 
-    if (unit === ChallengeDurationUnit.HOUR) {
+    if (unit === ChallengeDurationUnitEnum.HOUR) {
         return msg({ message: plural(value, { one: '# hour', other: '# hours' }) });
     }
 
-    if (unit === ChallengeDurationUnit.MINUTE) {
+    if (unit === ChallengeDurationUnitEnum.MINUTE) {
         return msg({ message: plural(value, { one: '# minute', other: '# minutes' }) });
     }
 

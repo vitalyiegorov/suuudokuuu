@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { useTimerText } from '../../@generic/hook/use-timer-text.hook.ts';
 import { HistoryMissingValueText } from '../constant/history-missing-value-text.constant.ts';
-import { HistoryGamesSummaryBandSelectors } from '../enum/history-games-summary-band-selectors.enum.ts';
+import { HistoryGamesSummaryBandSelectorsEnum } from '../enum/history-games-summary-band-selectors.enum.ts';
 import { HistoryGamesSummaryBandStyles as styles } from '../style/history-games-summary-band.style.ts';
 import { historyGetWinRate } from '../util/history-get-win-rate.util.ts';
 
@@ -47,7 +47,7 @@ export const HistoryGamesSummaryBand = ({ stats }: Props) => {
     const separator = <AppMetricStripSeparator style={styles.separator} />;
 
     return (
-        <View style={styles.container} testID={HistoryGamesSummaryBandSelectors.Root}>
+        <View style={styles.container} testID={HistoryGamesSummaryBandSelectorsEnum.Root}>
             <AppMetricStrip style={styles.strip}>
                 <HistoryMetric label={t`Win rate`} value={winRateText} />
                 {separator}

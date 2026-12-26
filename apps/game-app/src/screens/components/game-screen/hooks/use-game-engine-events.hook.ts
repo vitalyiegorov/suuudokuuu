@@ -13,7 +13,7 @@ import { AccessibilityInfo } from 'react-native';
 import { isDefined } from '@rnw-community/shared';
 
 import { logErrorCause } from '../../../../@generic/util/log-error-cause.util.ts';
-import { ChallengeLossReason } from '../../../../challenge/enum/challenge-loss-reason.enum.ts';
+import { ChallengeLossReasonEnum } from '../../../../challenge/enum/challenge-loss-reason.enum.ts';
 import { classifyTimelineMove } from '../../../../challenge/util/classify-timeline-move.util.ts';
 import { finishGameOnce } from '../../../../game/util/finish-game-once.util.ts';
 import { gameGetFieldStatePayload } from '../../../../game/util/game-get-field-state-payload.util.ts';
@@ -98,7 +98,8 @@ const subscribeResults = (
             Effect.flatMap(CurrentRunService, currentRunService =>
                 currentRunService.finish(false, hasRival, FiberSet.awaitEmpty(pendingClassifications))
             ),
-            () => router.replace(hasRival ? { pathname: '/challenge-lost', params: { reason: ChallengeLossReason.Mistakes } } : '/loser')
+            () =>
+                router.replace(hasRival ? { pathname: '/challenge-lost', params: { reason: ChallengeLossReasonEnum.Mistakes } } : '/loser')
         );
     });
     const unsubscribeCompleted = engine.on('completed', () => {
@@ -121,7 +122,7 @@ const subscribeResults = (
                 } else if (wonChallenge) {
                     router.replace('/challenge-won');
                 } else {
-                    router.replace({ pathname: '/challenge-lost', params: { reason: ChallengeLossReason.Time } });
+                    router.replace({ pathname: '/challenge-lost', params: { reason: ChallengeLossReasonEnum.Time } });
                 }
             }
         );

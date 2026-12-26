@@ -1,3 +1,3 @@
-export enum ChallengeTryAgainButtonSelectors {
+export enum ChallengeTryAgainButtonSelectorsEnum {
     Root = 'ChallengeTryAgainButtonSelectors.Root'
 }

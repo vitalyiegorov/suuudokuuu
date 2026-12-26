@@ -1,3 +1,3 @@
-export enum ChallengeModeSwitchSelectors {
+export enum ChallengeModeSwitchSelectorsEnum {
     Root = 'ChallengeModeSwitchSelectors.Root'
 }

@@ -1,5 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { ChallengeResultFooterSelectors, ChallengeResultScreenSelectors, HomeScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
+import {
+    ChallengeResultFooterSelectorsEnum,
+    ChallengeResultScreenSelectorsEnum,
+    HomeScreenSelectors
+} from '@suuudokuuu/game-app/src/selectors';
 
 import {
     ratedWinningSharedChallengeEncodedConstant,
@@ -12,15 +16,15 @@ test('wins a shared challenge and returns home from the result screen', async ({
     await launchHome(page);
     await completeWinningSharedChallenge(page, winningSharedChallengeEncodedConstant);
 
-    await expect(page.getByTestId(ChallengeResultScreenSelectors.YourTimeValue)).toBeVisible();
-    await expect(page.getByTestId(ChallengeResultScreenSelectors.OpponentTimeValue)).toBeVisible();
+    await expect(page.getByTestId(ChallengeResultScreenSelectorsEnum.YourTimeValue)).toBeVisible();
+    await expect(page.getByTestId(ChallengeResultScreenSelectorsEnum.OpponentTimeValue)).toBeVisible();
     await expect(page.getByText(/You beat your rival/u)).toBeVisible();
-    await expect(page.getByTestId(ChallengeResultScreenSelectors.MarginValue)).toBeVisible();
+    await expect(page.getByTestId(ChallengeResultScreenSelectorsEnum.MarginValue)).toBeVisible();
 
-    await page.getByTestId(ChallengeResultScreenSelectors.UkraineSupportCta).scrollIntoViewIfNeeded();
-    await expect(page.getByTestId(ChallengeResultScreenSelectors.UkraineSupportCta)).toBeVisible();
+    await page.getByTestId(ChallengeResultScreenSelectorsEnum.UkraineSupportCta).scrollIntoViewIfNeeded();
+    await expect(page.getByTestId(ChallengeResultScreenSelectorsEnum.UkraineSupportCta)).toBeVisible();
 
-    await page.getByTestId(ChallengeResultFooterSelectors.HomeButton).click();
+    await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).click();
     await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
 });
 
@@ -28,6 +32,6 @@ test('shows the rival rating inline on a rated challenge win', async ({ page }) 
     await launchHome(page);
     await completeWinningSharedChallenge(page, ratedWinningSharedChallengeEncodedConstant);
 
-    const resultScreen = page.getByTestId(ChallengeResultScreenSelectors.Root);
-    await expect(resultScreen.getByTestId(ChallengeResultScreenSelectors.OutcomeValue)).toHaveText(/· \d+\.\d\+?/u);
+    const resultScreen = page.getByTestId(ChallengeResultScreenSelectorsEnum.Root);
+    await expect(resultScreen.getByTestId(ChallengeResultScreenSelectorsEnum.OutcomeValue)).toHaveText(/· \d+\.\d\+?/u);
 });

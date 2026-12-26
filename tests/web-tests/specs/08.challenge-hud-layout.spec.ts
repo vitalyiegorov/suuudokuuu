@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ChallengeRaceHudSelectors, GameScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
+import { ChallengeRaceHudSelectorsEnum, GameScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
 import { losingSharedChallengeEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
 import { acceptSharedChallenge } from '../src/utils/accept-shared-challenge.util.ts';
@@ -41,7 +41,7 @@ test('positions the rival-race challenge HUD for the current layout', async ({ p
     await openSharedChallenge(page, losingSharedChallengeEncodedConstant);
     await acceptSharedChallenge(page);
 
-    const hud = page.getByTestId(ChallengeRaceHudSelectors.Root);
+    const hud = page.getByTestId(ChallengeRaceHudSelectorsEnum.Root);
     await expect(hud).toBeVisible();
 
     const hudBox = await getRequiredBoundingBox(hud);

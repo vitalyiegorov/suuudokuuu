@@ -10,8 +10,8 @@ import { useCurrentRun } from '../../game/hook/use-current-run.hook.ts';
 import { useElapsedTime } from '../../game/hook/use-elapsed-time.hook.ts';
 import { finishGameOnce } from '../../game/util/finish-game-once.util.ts';
 import { getTimelineCellSteps } from '../../game/util/get-timeline-cell-steps.util.ts';
-import { ChallengeLossReason } from '../enum/challenge-loss-reason.enum.ts';
-import { ChallengeRaceHudSelectors } from '../enum/challenge-race-hud-selectors.enum.ts';
+import { ChallengeLossReasonEnum } from '../enum/challenge-loss-reason.enum.ts';
+import { ChallengeRaceHudSelectorsEnum } from '../enum/challenge-race-hud-selectors.enum.ts';
 import { useChallengeTechniqueEvents } from '../hook/use-challenge-technique-events.hook.ts';
 import { ChallengeRaceHudStyles as styles } from '../style/challenge-race-hud.style.ts';
 import { getChallengeAwayRanges } from '../util/get-challenge-away-ranges.util.ts';
@@ -50,13 +50,13 @@ export const ChallengeRaceHud = () => {
             finishGameOnce(
                 engine,
                 Effect.flatMap(CurrentRunService, currentRunService => currentRunService.finish(false, true)),
-                () => router.replace({ pathname: '/challenge-lost', params: { reason: ChallengeLossReason.Time } })
+                () => router.replace({ pathname: '/challenge-lost', params: { reason: ChallengeLossReasonEnum.Time } })
             );
         }
     }, [engine, hasRivalFinished]);
 
     return (
-        <View style={styles.container} testID={ChallengeRaceHudSelectors.Root}>
+        <View style={styles.container} testID={ChallengeRaceHudSelectorsEnum.Root}>
             <View style={styles.card}>
                 <View style={styles.header}>
                     <ChallengeRaceStatus opponentProgress={opponentProgress} playerProgress={playerProgress} />

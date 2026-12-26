@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 
-import { ChallengeRunSummarySelectors } from '../enum/challenge-run-summary-selectors.enum.ts';
+import { ChallengeRunSummarySelectorsEnum } from '../enum/challenge-run-summary-selectors.enum.ts';
 import { ChallengeRunSummaryStyles as styles } from '../style/challenge-run-summary.style.ts';
 
 import { ChallengeRunStats } from './challenge-run-stats.component.tsx';
@@ -15,7 +15,7 @@ interface Props {
     readonly totalTime: number;
 }
 
-export const ChallengeRunSummary = ({ label, summary, testID = ChallengeRunSummarySelectors.Root, totalTime }: Props) => {
+export const ChallengeRunSummary = ({ label, summary, testID = ChallengeRunSummarySelectorsEnum.Root, totalTime }: Props) => {
     const { awayRanges, techniqueEvents } = summary;
 
     return (

@@ -6,7 +6,7 @@ import { getDifficultyMessage } from '../../@generic/util/get-difficulty-message
 import { CollapsibleChromePage } from '../../chrome/component/collapsible-chrome-page.component.tsx';
 import { HistoryGamesList } from '../component/history-games-list.component.tsx';
 import { HistoryGamesSummaryBand } from '../component/history-games-summary-band.component.tsx';
-import { HistoryGamesScreenSelectors } from '../enum/history-games-screen-selectors.enum.ts';
+import { HistoryGamesScreenSelectorsEnum } from '../enum/history-games-screen-selectors.enum.ts';
 import { useCompletedGames } from '../hook/use-completed-games.hook.ts';
 import { useDifficultyStats } from '../hook/use-difficulty-stats.hook.ts';
 import { HistoryGamesScreenStyles as styles } from '../style/history-games-screen.style.ts';
@@ -27,7 +27,11 @@ export const HistoryGamesScreen = ({ difficulty }: Props) => {
     const difficulties = [difficulty];
 
     return (
-        <CollapsibleChromePage contentContainerStyle={styles.scrollViewContainer} testID={HistoryGamesScreenSelectors.Root} title={title}>
+        <CollapsibleChromePage
+            contentContainerStyle={styles.scrollViewContainer}
+            testID={HistoryGamesScreenSelectorsEnum.Root}
+            title={title}
+        >
             {isDefined(stats) ? <HistoryGamesSummaryBand stats={stats} /> : null}
 
             <HistoryGamesList

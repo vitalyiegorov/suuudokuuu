@@ -12,7 +12,7 @@ import { getLevelRatingText } from '../../@generic/util/get-level-rating-text.ut
 import { i18nIsRightToLeftLocale } from '../../@generic/util/i18n-is-right-to-left-locale.util.ts';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { HistoryDifficultySelectors } from '../enum/history-difficulty-selectors.enum.ts';
+import { HistoryDifficultySelectorsEnum } from '../enum/history-difficulty-selectors.enum.ts';
 import { HistoryDifficultyStyles as styles } from '../style/history-difficulty.style.ts';
 import { historyGetWinRate } from '../util/history-get-win-rate.util.ts';
 
@@ -52,7 +52,7 @@ export const HistoryDifficulty = ({ stats }: Props) => {
             accessibilityRole="button"
             onPress={handlePress}
             style={rowStyles}
-            testID={`${HistoryDifficultySelectors.Card}.${difficulty}`}
+            testID={`${HistoryDifficultySelectorsEnum.Card}.${difficulty}`}
         >
             <HistoryDifficultyMeter difficulty={difficulty} />
 

@@ -9,8 +9,8 @@ import { View } from 'react-native';
 import { isDefined, isEmptyArray, isPositiveNumber } from '@rnw-community/shared';
 
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { MAX_TECHNIQUE_TILES, TILES_PER_ROW } from '../constant/challenge-run-stats.constant.ts';
-import { ChallengeRunStatsSelectors } from '../enum/challenge-run-stats-selectors.enum.ts';
+import { ChallengeMaxTechniqueTilesConstant } from '../constant/challenge-max-technique-tiles.constant.ts';
+import { ChallengeRunStatsSelectorsEnum } from '../enum/challenge-run-stats-selectors.enum.ts';
 import { ChallengeRunStatsStyles as styles } from '../style/challenge-run-stats.style.ts';
 import { getChallengeTechniqueSummary } from '../util/get-challenge-technique-summary.util.ts';
 
@@ -21,6 +21,8 @@ import type { ChallengeRunSummaryInterface } from '../interface/challenge-run-su
 import type { ReactNode } from 'react';
 
 const ICON_SIZE = 28;
+
+const TILES_PER_ROW = 3;
 
 interface Props {
     readonly summary: ChallengeRunSummaryInterface;
@@ -38,12 +40,12 @@ export const ChallengeRunStats = ({ summary }: Props) => {
 
     const cleanRunTile =
         hasExits || hasScreenshots ? null : (
-            <ChallengeStatTile key="clean-run" label={t`Stayed in app`} testID={ChallengeRunStatsSelectors.CleanRunTile}>
+            <ChallengeStatTile key="clean-run" label={t`Stayed in app`} testID={ChallengeRunStatsSelectorsEnum.CleanRunTile}>
                 <LucideShieldCheck color={iconColor} size={ICON_SIZE} />
             </ChallengeStatTile>
         );
     const exitsTile = hasExits ? (
-        <ChallengeStatTile count={exitCount} key="exits" label={t`${awaySeconds}s away`} testID={ChallengeRunStatsSelectors.ExitsTile}>
+        <ChallengeStatTile count={exitCount} key="exits" label={t`${awaySeconds}s away`} testID={ChallengeRunStatsSelectorsEnum.ExitsTile}>
             <LucideDoorOpen color={iconColor} size={ICON_SIZE} />
         </ChallengeStatTile>
     ) : null;
@@ -52,23 +54,23 @@ export const ChallengeRunStats = ({ summary }: Props) => {
             count={screenshotCount}
             key="screenshots"
             label={t`Screenshots`}
-            testID={ChallengeRunStatsSelectors.ScreenshotsTile}
+            testID={ChallengeRunStatsSelectorsEnum.ScreenshotsTile}
         >
             <LucideCamera color={iconColor} size={ICON_SIZE} />
         </ChallengeStatTile>
     ) : null;
     const pencilTile = isPositiveNumber(pencilCount) ? (
-        <ChallengeStatTile count={pencilCount} key="pencil" label={t`Pencil marks`} testID={ChallengeRunStatsSelectors.PencilTile}>
+        <ChallengeStatTile count={pencilCount} key="pencil" label={t`Pencil marks`} testID={ChallengeRunStatsSelectorsEnum.PencilTile}>
             <LucidePencil color={iconColor} size={ICON_SIZE} />
         </ChallengeStatTile>
     ) : null;
     const techniqueTiles = getChallengeTechniqueSummary(techniqueEvents)
-        .slice(0, MAX_TECHNIQUE_TILES)
+        .slice(0, ChallengeMaxTechniqueTilesConstant)
         .map(item => (
             <ChallengeTechniqueTile
                 item={item}
                 key={item.technique}
-                testID={`${ChallengeRunStatsSelectors.TechniqueTile}.${item.technique}`}
+                testID={`${ChallengeRunStatsSelectorsEnum.TechniqueTile}.${item.technique}`}
             />
         ));
 
@@ -83,7 +85,7 @@ export const ChallengeRunStats = ({ summary }: Props) => {
     }
 
     return (
-        <View style={styles.grid} testID={ChallengeRunStatsSelectors.Root}>
+        <View style={styles.grid} testID={ChallengeRunStatsSelectorsEnum.Root}>
             {rows.map((row, rowIndex) => {
                 const spacers = Array.from({ length: TILES_PER_ROW - row.length }, (_unused, spacerIndex) => (
                     <View key={`spacer-${spacerIndex}`} style={styles.spacer} />
