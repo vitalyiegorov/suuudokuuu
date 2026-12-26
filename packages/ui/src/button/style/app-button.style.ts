@@ -3,9 +3,7 @@ import { StyleSheet } from 'react-native-unistyles';
 
 import { appButtonGetTextColor } from '../util/app-button-get-text-color.util';
 
-import type { UnistylesThemeInterface } from '@suuudokuuu/theme';
-
-export const AppButtonStyles = StyleSheet.create((theme: UnistylesThemeInterface) => ({
+export const AppButtonStyles = StyleSheet.create(theme => ({
     button: {
         alignItems: 'center',
         backgroundColor: theme.colors.ink,

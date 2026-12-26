@@ -1,14 +1,5 @@
 import { MaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
-import {
-    Pressable,
-    type PressableProps,
-    type HostInstance,
-    type PressableStateCallbackType,
-    Text,
-    type TextProps,
-    View,
-    type ViewProps
-} from 'react-native';
+import { Pressable, type PressableStateCallbackType, Text, type TextProps, View, type ViewProps } from 'react-native';
 
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
@@ -21,9 +12,9 @@ import { AppButtonLoader } from './app-button-loader.component';
 import type { AppButtonVariantType } from '../type/app-button-variant.type';
 import type { UnistylesThemeInterface } from '@suuudokuuu/theme';
 import type { LucideIcon } from 'lucide-react-native';
-import type { RefAttributes } from 'react';
+import type { ComponentProps } from 'react';
 
-interface Props extends Omit<PressableProps, 'children' | 'style'>, Pick<ViewProps, 'children' | 'style'>, RefAttributes<HostInstance> {
+interface Props extends Omit<ComponentProps<typeof Pressable>, 'children' | 'style'>, Pick<ViewProps, 'children' | 'style'> {
     readonly text?: string;
     readonly icon?: LucideIcon;
     readonly textStyle?: TextProps['style'];

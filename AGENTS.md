@@ -79,6 +79,7 @@ tests/
 ## Package Instructions
 
 - Read `packages/app/AGENTS.md` before changing Expo Router routes, React Native UI, the app runtime, atoms, persistence wiring, themes, Lingui text, deep links, sharing, or app assets.
+- Read `packages/theme/AGENTS.md` before changing the theme contract, design tokens, or the contrast limits of custom themes, and `packages/ui/AGENTS.md` before changing shared components or hooks.
 - Read the `## Effect` section below and load the `effect` skill before changing `packages/progress`, `packages/test-kit`, or any service, repository, layer, atom, or SQL migration.
 - Read `packages/solver-core/AGENTS.md` before changing the solver contract, the shared grid constants, the seeded random generator, or the conformance checks, and the `AGENTS.md` of `packages/solver-bitmask` or `packages/solver-dlx` before changing that solver.
 - Read `packages/generator/AGENTS.md` before changing Sudoku generation, validation, navigation, difficulty config, or puzzle interfaces.
