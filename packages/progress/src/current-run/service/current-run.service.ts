@@ -9,9 +9,9 @@ import * as FiberSet from 'effect/FiberSet';
 import * as Layer from 'effect/Layer';
 import * as Option from 'effect/Option';
 import { isNotUndefined, isUndefined } from 'effect/Predicate';
-import * as SqlClient from 'effect/sql/SqlClient';
 import * as Struct from 'effect/Struct';
 
+import { makeAtomically } from '../../@generic/util/make-atomically.util';
 import { CompletedGameService } from '../../completed-game/service/completed-game.service';
 import { DifficultyStatsService } from '../../difficulty-stats/service/difficulty-stats.service';
 import { PlayerStatsService } from '../../player-stats/service/player-stats.service';
@@ -316,7 +316,7 @@ const getFinishedStats = (stats: DifficultyStatsType, run: CurrentRunType, isWon
 
 export class CurrentRunService extends Context.Service<CurrentRunService>()('@suuudokuuu/progress/CurrentRunService', {
     make: Effect.gen(function* () {
-        const sql = yield* SqlClient.SqlClient;
+        const atomically = yield* makeAtomically;
         const currentRunRepository = yield* CurrentRunRepository;
         const playerStatsService = yield* PlayerStatsService;
         const difficultyStatsService = yield* DifficultyStatsService;
@@ -344,7 +344,7 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()('@su
         });
         const tickClock = Effect.flatMap(Clock.currentTimeMillis, currentRunRepository.tick);
         const updateRunWithStats = (statsMove: StatsMoveType) =>
-            sql.withTransaction(Effect.andThen(tickClock, applyStatsMove(statsMove))).pipe(Effect.orDie);
+            atomically(Effect.andThen(tickClock, applyStatsMove(statsMove))).pipe(Effect.orDie);
         const updateRun = (update: (run: CurrentRunType) => CurrentRunType) => updateRunWithStats((run, counts) => [update(run), counts]);
         const returnToCurrentRun = Effect.flatMap(Clock.currentTimeMillis, nowMs => updateRun(run => returnToRun(run, nowMs)));
         const finishRun = Effect.fn('CurrentRunService.finish')(
@@ -382,7 +382,7 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()('@su
                     });
                 }
             },
-            effect => sql.withTransaction(effect),
+            atomically,
             Effect.orDie
         );
 
@@ -405,11 +405,11 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()('@su
             }),
             reset: Effect.andThen(
                 FiberSet.awaitEmpty(finishingRuns),
-                sql.withTransaction(Effect.tap(currentRunRepository.get, () => currentRunRepository.remove))
+                atomically(Effect.tap(currentRunRepository.get, () => currentRunRepository.remove))
             ).pipe(Effect.orDie),
             pause: (shouldShowPauseScreen = true) => updateRun(run => pauseRun(run, shouldShowPauseScreen)),
             resume: Effect.flatMap(Clock.currentTimeMillis, nowMs =>
-                sql.withTransaction(
+                atomically(
                     applyStatsMove((run, counts) => [
                         run.phase === RunPhaseEnum.FINISHED ? run : restartRunClock(resumeRun(run), nowMs),
                         counts
@@ -440,7 +440,7 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()('@su
 
                     return { isChallengeRun, shouldRunTimer };
                 },
-                sql.withTransaction,
+                atomically,
                 Effect.orDie
             ),
             returnToRun: returnToCurrentRun,

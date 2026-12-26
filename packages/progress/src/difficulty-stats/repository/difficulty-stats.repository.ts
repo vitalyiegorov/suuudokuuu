@@ -59,7 +59,10 @@ export class DifficultyStatsRepository extends Context.Service<DifficultyStatsRe
                         Effect.orDie
                     ),
                 save: (stats: DifficultyStatsType) =>
-                    reactivity.mutation([ReactivityKeyEnum.DifficultyStats], replaceStats(stats)).pipe(Effect.orDie)
+                    replaceStats(stats).pipe(
+                        Effect.andThen(sql.afterCommit(reactivity.invalidate([ReactivityKeyEnum.DifficultyStats]))),
+                        Effect.orDie
+                    )
             };
         })
     }

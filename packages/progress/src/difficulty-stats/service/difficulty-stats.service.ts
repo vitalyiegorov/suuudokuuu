@@ -1,8 +1,8 @@
 import * as Context from 'effect/Context';
 import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
-import * as SqlClient from 'effect/sql/SqlClient';
 
+import { makeAtomically } from '../../@generic/util/make-atomically.util';
 import { DifficultyStatsRepository } from '../repository/difficulty-stats.repository';
 
 import type { DifficultyStatsType } from '../type/difficulty-stats.type';
@@ -44,7 +44,7 @@ const mergeDifficultyStats = (local: DifficultyStatsType, imported: DifficultySt
 
 export class DifficultyStatsService extends Context.Service<DifficultyStatsService>()('@suuudokuuu/progress/DifficultyStatsService', {
     make: Effect.gen(function* () {
-        const sql = yield* SqlClient.SqlClient;
+        const atomically = yield* makeAtomically;
         const difficultyStatsRepository = yield* DifficultyStatsRepository;
 
         return {
@@ -62,7 +62,7 @@ export class DifficultyStatsService extends Context.Service<DifficultyStatsServi
                         { discard: true }
                     );
                 },
-                sql.withTransaction,
+                atomically,
                 Effect.orDie
             )
         };

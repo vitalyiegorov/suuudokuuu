@@ -20,6 +20,7 @@ export class CompletedGameRepository extends Context.Service<CompletedGameReposi
     make: Effect.gen(function* () {
         const sql = yield* SqlClient.SqlClient;
         const reactivity = yield* Reactivity.Reactivity;
+        const refreshGames = sql.afterCommit(reactivity.invalidate([ReactivityKeyEnum.CompletedGames]));
         const findAllGames = SqlSchema.findAll({
             Request: Schema.Void,
             Result: CompletedGameSchema,
@@ -53,28 +54,23 @@ export class CompletedGameRepository extends Context.Service<CompletedGameReposi
             findAll: findAllGames().pipe(Effect.orDie),
             findDailyResults: findDailyResults().pipe(Effect.orDie),
             insert: (game: CompletedGameType) =>
-                reactivity
-                    .mutation(
-                        [ReactivityKeyEnum.CompletedGames],
-                        sql.withTransaction(insertGame(game).pipe(Effect.andThen(trimGames(game.difficulty))))
-                    )
-                    .pipe(Effect.orDie),
+                insertGame(game).pipe(
+                    Effect.andThen(trimGames(game.difficulty)),
+                    Effect.andThen(refreshGames),
+                    sql.withTransaction,
+                    Effect.orDie
+                ),
             insertMany: Effect.fn('CompletedGameRepository.insertMany')(function* (games: readonly CompletedGameType[]) {
                 if (!Arr.isReadonlyArrayNonEmpty(games)) {
                     return;
                 }
 
-                yield* reactivity.mutation(
-                    [ReactivityKeyEnum.CompletedGames],
-                    sql.withTransaction(
-                        insertGames(games).pipe(
-                            Effect.andThen(
-                                Effect.forEach(new Set(games.map(game => game.difficulty)), difficulty => trimGames(difficulty), {
-                                    discard: true
-                                })
-                            )
-                        )
-                    )
+                yield* insertGames(games).pipe(
+                    Effect.andThen(
+                        Effect.forEach(new Set(games.map(game => game.difficulty)), difficulty => trimGames(difficulty), { discard: true })
+                    ),
+                    Effect.andThen(refreshGames),
+                    sql.withTransaction
                 );
             }, Effect.orDie)
         };
