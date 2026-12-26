@@ -12,8 +12,8 @@
     "scripts": {
         "build": "turbo run build",
         "build:force": "turbo run build --force",
-        "cpd": "jscpd --pattern \"**/*.{ts,tsx}\"",
-        "deadcode": "knip",
+        "cpd": "bun --bun jscpd --pattern \"**/*.{ts,tsx}\"",
+        "deadcode": "bun --bun knip",
         "deps:check": "bun dedupe --check && bun run --cwd packages/app expo install --check",
         "deps:dedupe": "bun dedupe",
         "format": "bun fmt --no-script",

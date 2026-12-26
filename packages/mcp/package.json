@@ -8,9 +8,9 @@
         ".": "./src/index.ts"
     },
     "scripts": {
-        "build": "node scripts/build-widget.ts",
+        "build": "bun scripts/build-widget.ts",
         "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json",
-        "store:chatgpt": "node scripts/package-chatgpt-plugin.ts",
+        "store:chatgpt": "bun scripts/package-chatgpt-plugin.ts",
         "test": "CI=false bun test --parallel=4 --timeout=60000 ./test",
         "test:coverage": "CI=false bun test --parallel=4 --timeout=60000 --coverage ./test"
     },
@@ -36,7 +36,6 @@
         "@types/chai": "5.2.3",
         "@types/react": "19.3.4",
         "@types/react-dom": "19.3.0",
-        "chai": "6.3.0",
-        "esbuild": "0.28.2"
+        "chai": "6.3.0"
     }
 }

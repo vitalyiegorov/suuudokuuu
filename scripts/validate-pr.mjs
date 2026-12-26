@@ -1,5 +1,4 @@
-import { execFileSync } from 'node:child_process';
-
+import { $ } from 'bun';
 import { marked } from 'marked';
 
 export function rejectSkip(text) {
@@ -134,34 +133,31 @@ export function parsePullRequest({ title, body, head, draft, user }, repository)
 }
 
 function api(path) {
-    return JSON.parse(execFileSync('gh', ['api', 'repos/' + path], { encoding: 'utf8' }));
+    return $`gh api ${'repos/' + path}`.json();
 }
 
-export function checkIssues(issues, repository) {
-    for (const number of issues) {
-        const issue = api(repository + '/issues/' + number);
+async function checkIssues(issues, repository) {
+    await Array.fromAsync(issues, async number => {
+        const issue = await api(repository + '/issues/' + number);
         if (issue.pull_request || issue.number !== number || issue.html_url !== 'https://github.com/' + repository + '/issues/' + number) {
             throw new Error('Expected a same-repository issue for #' + number);
         }
-    }
+    });
 }
 
 if (import.meta.main) {
     const { GITHUB_REPOSITORY: repository, PR_NUMBER, BASE, HEAD_SHA } = process.env;
-    const pr = api(repository + '/pulls/' + PR_NUMBER);
+    const pr = await api(repository + '/pulls/' + PR_NUMBER);
     if (pr.head.sha !== HEAD_SHA || pr.base.sha !== BASE) {
         throw new Error('PR changed since trigger');
     }
     const { issues } = parsePullRequest(pr, repository);
-    checkIssues(issues, repository);
+    await checkIssues(issues, repository);
     const range = BASE + '..' + HEAD_SHA;
-    if (execFileSync('git', ['rev-list', '--merges', '--max-count=1', range]).length > 0) {
+    if (await $`git rev-list --merges --max-count=1 ${range}`.text()) {
         throw new Error('Rebase the PR branch to remove its merge commit');
     }
-    const log = execFileSync('git', ['log', '-z', '--format=%B', range], {
-        encoding: 'utf8',
-        maxBuffer: 8 * 1024 * 1024
-    });
+    const log = await $`git log -z --format=%B ${range}`.text();
     const messages = log.split('\0').slice(0, -1);
     if (messages.length === 0 || messages.some(message => !message.trim())) {
         throw new Error('Expected non-empty commit messages');

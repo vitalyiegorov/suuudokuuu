@@ -4,5 +4,5 @@
         "types": ["node", "bun"],
         "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.test.json"
     },
-    "include": ["test"]
+    "include": ["scripts", "test"]
 }
