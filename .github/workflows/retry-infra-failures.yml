@@ -1,6 +1,6 @@
-# Re-runs a failed run once when every failure is infrastructure
+# Re-runs the failed jobs of a run once when every failure is infrastructure
 # (lost runner, exec format error, job not acquired, shutdown signal, disk
-# full, network, timeout). A test failure anywhere means nothing is re-run.
+# full, network). A test failure anywhere means nothing is re-run.
 # rnw-community/mobile-ci#271.
 name: Retry infra failures
 
@@ -9,8 +9,7 @@ on:
         workflows: ['Pull Request', 'Mobile E2E', 'Seed native cache', 'Web E2E']
         types: [completed]
 
-permissions:
-    contents: read
+permissions: {}
 
 jobs:
     retry:
@@ -20,8 +19,9 @@ jobs:
         permissions:
             actions: write
             checks: read
+            contents: read
+            pull-requests: read
         steps:
             - uses: rnw-community/mobile-ci/actions/rerun-infra-failures@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
               with:
                   run-id: ${{ github.event.workflow_run.id }}
-                  scope: all

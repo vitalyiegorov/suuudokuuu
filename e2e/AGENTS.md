@@ -30,7 +30,7 @@ It is a standalone npm project, not a Bun workspace member: mobile-ci hashes thi
 
 ## Reruns
 
-"Re-run failed jobs" works for both kinds of suite. A plan job repacks the app again before its suite, and the `E2E suite` job downloads the app that an earlier attempt of the run uploaded. `retry-infra-failures.yml` still re-runs all jobs (`scope: all`) after an infrastructure-only failure.
+"Re-run failed jobs" works for both kinds of suite. A plan job repacks the app again before its suite, and the `E2E suite` job downloads the app that an earlier attempt of the run uploaded. `retry-infra-failures.yml` does the same by itself, once, after an infrastructure-only failure.
 
 ## Running
 
