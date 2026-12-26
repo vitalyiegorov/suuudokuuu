@@ -9,9 +9,9 @@ import { techniqueNarrationFamilyConstant } from '../constant/technique-narratio
 import { ListConjunctionEnum } from '../enums/list-conjunction.enum';
 import { NarrationFamilyEnum } from '../enums/narration-family.enum';
 
+import { gameFindSubset } from './game-find-subset.util';
 import { gameFormatList } from './game-format-list.util';
 import { gameGetCellName } from './game-get-cell-name.util';
-import { gameGetSubsetNarration } from './game-get-subset-narration.util';
 
 import type { I18n, MessageDescriptor } from '@lingui/core';
 import type {
@@ -21,6 +21,21 @@ import type {
     StepScriptStepType
 } from '@suuudokuuu/field-core';
 import type { ChainCandidateInterface, ForcingContradictionType, ForcingOutcomeType } from '@suuudokuuu/techniques';
+
+type RegionSentenceType = (regionNumber: number, digitList: string, cellList: string) => MessageDescriptor;
+
+const hiddenPatterns: Partial<Record<HintRegionKindEnum, RegionSentenceType>> = {
+    [HintRegionKindEnum.ROW]: (regionNumber, digitList, cellList) => msg`In row ${regionNumber}, ${digitList} fit only in ${cellList}.`,
+    [HintRegionKindEnum.COLUMN]: (regionNumber, digitList, cellList) =>
+        msg`In column ${regionNumber}, ${digitList} fit only in ${cellList}.`,
+    [HintRegionKindEnum.BOX]: (regionNumber, digitList, cellList) => msg`In box ${regionNumber}, ${digitList} fit only in ${cellList}.`
+};
+
+const nakedStrikes: Partial<Record<HintRegionKindEnum, RegionSentenceType>> = {
+    [HintRegionKindEnum.ROW]: (regionNumber, digitList) => msg`So ${digitList} cannot go anywhere else in row ${regionNumber}.`,
+    [HintRegionKindEnum.COLUMN]: (regionNumber, digitList) => msg`So ${digitList} cannot go anywhere else in column ${regionNumber}.`,
+    [HintRegionKindEnum.BOX]: (regionNumber, digitList) => msg`So ${digitList} cannot go anywhere else in box ${regionNumber}.`
+};
 
 const formatCandidate = ({ cell, value }: Pick<ChainCandidateInterface, 'cell' | 'value'>): string => `${gameGetCellName(cell)}=${value}`;
 
@@ -225,12 +240,18 @@ const getEliminationList = (eliminations: readonly StepScriptCandidateInterface[
         })
         .join('; ');
 
-const getPlaceNarration = (steps: readonly StepScriptStepType[], stepIndex: number, valueList: string, i18n: I18n): MessageDescriptor => {
+const getPlaceNarration = (step: StepScriptStepType, steps: readonly StepScriptStepType[], i18n: I18n): MessageDescriptor => {
+    const stepIndex = steps.indexOf(step);
+    const valueList = step.narration.values.join(', ');
     const revealStep = steps.at(stepIndex - 1);
     const placement = revealStep?.narration.placement;
-    const isChainResult = stepIndex > 1 && steps.at(stepIndex - 2)?.kind === StepScriptStepKindEnum.StrikeCandidates;
 
-    if (!isChainResult || !isDefined(revealStep) || !isDefined(placement)) {
+    if (
+        stepIndex <= 1 ||
+        steps.at(stepIndex - 2)?.kind !== StepScriptStepKindEnum.StrikeCandidates ||
+        !isDefined(revealStep) ||
+        !isDefined(placement)
+    ) {
         return msg`Place ${valueList} in the marked cell.`;
     }
 
@@ -251,14 +272,83 @@ const getPlaceNarration = (steps: readonly StepScriptStepType[], stepIndex: numb
     return msg`Only ${value} is left for ${cellName}, with ${removedList} gone.`;
 };
 
+const getSubsetNarration = (steps: readonly StepScriptStepType[], stepIndex: number, i18n: I18n): MessageDescriptor | null => {
+    const subset = gameFindSubset(steps, stepIndex);
+    if (!isDefined(subset)) {
+        return null;
+    }
+
+    const { isHidden, region, narration, step } = subset;
+    const { cells, values } = narration;
+    const cellList = gameFormatList(cells.map(gameGetCellName), ListConjunctionEnum.AND, i18n);
+    const digitList = gameFormatList(values, ListConjunctionEnum.AND, i18n);
+
+    if (step.kind === StepScriptStepKindEnum.RevealCandidates) {
+        const digitChoice = gameFormatList(values, ListConjunctionEnum.OR, i18n);
+
+        return isHidden
+            ? (hiddenPatterns[region.kind]?.(region.number, digitList, cellList) ?? null)
+            : msg`${digitList} must go in ${cellList}: those cells can only be ${digitChoice}.`;
+    }
+
+    if (step.kind !== StepScriptStepKindEnum.StrikeCandidates) {
+        return null;
+    }
+
+    return isHidden
+        ? msg`So ${cellList} can hold only ${digitList}.`
+        : (nakedStrikes[region.kind]?.(region.number, digitList, cellList) ?? null);
+};
+
+const getRevealNarration = (
+    step: Extract<StepScriptStepType, { kind: StepScriptStepKindEnum.RevealCandidates }>,
+    scriptSteps: readonly StepScriptStepType[],
+    i18n: I18n
+): MessageDescriptor => {
+    const valueList = step.narration.values.join(', ');
+    const family = techniqueNarrationFamilyConstant[step.narration.technique] ?? NarrationFamilyEnum.LOCKED_SET;
+
+    if (step.narration.technique === SolutionTechniqueEnum.Guess) {
+        return msg`This reveals the marked cell's digit from the solution.`;
+    }
+
+    if (isDefined(step.narration.placement)) {
+        return getPlacementRevealNarration(step, valueList);
+    }
+
+    const revealNarration = eliminationRevealNarrations[family] ?? getLockedSetRevealNarration;
+
+    return getSubsetNarration(scriptSteps, scriptSteps.indexOf(step), i18n) ?? revealNarration(valueList, step.candidates);
+};
+
+const getStrikeNarration = (
+    step: Extract<StepScriptStepType, { kind: StepScriptStepKindEnum.StrikeCandidates }>,
+    scriptSteps: readonly StepScriptStepType[],
+    i18n: I18n
+): MessageDescriptor => {
+    const valueList = step.narration.values.join(', ');
+    const family = techniqueNarrationFamilyConstant[step.narration.technique] ?? NarrationFamilyEnum.LOCKED_SET;
+    const refutedBranch = findRefutedBranch(step.eliminations, scriptSteps);
+    const strikeNarration = eliminationStrikeNarrations[family] ?? getSeesAllStrikeNarration;
+
+    if (isDefined(refutedBranch) && isCellContradiction(refutedBranch.outcome)) {
+        return getRefutationNarration(refutedBranch.outcome, formatCandidate(refutedBranch.assumption), refutedBranch.assumption);
+    }
+
+    return (
+        getSubsetNarration(scriptSteps, scriptSteps.indexOf(step), i18n) ??
+        strikeNarration(valueList, getEliminationList(step.eliminations, i18n))
+    );
+};
+
 export const gameGetStepNarration = (
     step: StepScriptStepType,
     i18n: I18n,
     scriptSteps: readonly StepScriptStepType[] = []
 ): MessageDescriptor => {
-    const valueList = step.narration.values.join(', ');
-    const stepIndex = scriptSteps.indexOf(step);
-    const family = techniqueNarrationFamilyConstant[step.narration.technique] ?? NarrationFamilyEnum.LOCKED_SET;
+    if (step.kind === StepScriptStepKindEnum.PlaceValue) {
+        return getPlaceNarration(step, scriptSteps, i18n);
+    }
 
     if (step.kind === StepScriptStepKindEnum.SHOW_CHAIN) {
         return getChainNarration(step);
@@ -268,32 +358,7 @@ export const gameGetStepNarration = (
         return getBranchNarration(step);
     }
 
-    if (step.kind === StepScriptStepKindEnum.RevealCandidates) {
-        if (step.narration.technique === SolutionTechniqueEnum.Guess) {
-            return msg`This reveals the marked cell's digit from the solution.`;
-        }
-
-        if (isDefined(step.narration.placement)) {
-            return getPlacementRevealNarration(step, valueList);
-        }
-
-        const revealNarration = eliminationRevealNarrations[family] ?? getLockedSetRevealNarration;
-
-        return gameGetSubsetNarration(scriptSteps, stepIndex, i18n) ?? revealNarration(valueList, step.candidates);
-    }
-
-    if (step.kind === StepScriptStepKindEnum.StrikeCandidates) {
-        const refutedBranch = findRefutedBranch(step.eliminations, scriptSteps);
-        const strikeNarration = eliminationStrikeNarrations[family] ?? getSeesAllStrikeNarration;
-
-        if (isDefined(refutedBranch) && isCellContradiction(refutedBranch.outcome)) {
-            return getRefutationNarration(refutedBranch.outcome, formatCandidate(refutedBranch.assumption), refutedBranch.assumption);
-        }
-
-        return (
-            gameGetSubsetNarration(scriptSteps, stepIndex, i18n) ?? strikeNarration(valueList, getEliminationList(step.eliminations, i18n))
-        );
-    }
-
-    return getPlaceNarration(scriptSteps, stepIndex, valueList, i18n);
+    return step.kind === StepScriptStepKindEnum.RevealCandidates
+        ? getRevealNarration(step, scriptSteps, i18n)
+        : getStrikeNarration(step, scriptSteps, i18n);
 };

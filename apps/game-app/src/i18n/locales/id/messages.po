@@ -66,7 +66,7 @@ msgstr "{dateText}, {stateText}"
 msgid "{difficultyLabel} games"
 msgstr "Permainan: {difficultyLabel}"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "Angka {digitList} harus ada di sel {cellList}: sel-sel itu hanya bisa berisi {digitChoice}."
 
@@ -1075,7 +1075,7 @@ msgstr "Seberapa banyak papan dan layar boleh bergerak"
 msgid "How scoring works"
 msgstr "Cara kerja skor"
 
-#: src/game/hooks/use-share-challenge/use-share-challenge.hook.ts
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
 msgid "I completed this Sudoku in {elapsedTimeString}. Can you beat me?"
 msgstr "Aku menyelesaikan sudoku ini dalam {elapsedTimeString}. Bisa kalahkan aku?"
 
@@ -1121,7 +1121,7 @@ msgstr "Di kotak {boxNumber}, {valueList} hanya muat di sel yang disorot, dan se
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
 msgstr "Di kotak {boxNumber}, {valueList} hanya muat di sel yang disorot, dan semuanya berada di baris {rowNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "Di kotak {regionNumber}, angka {digitList} hanya muat di sel {cellList}."
 
@@ -1137,7 +1137,7 @@ msgstr "Di kotak {regionNumber}, {value} hanya muat di sel yang ditandai."
 msgid "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "Di kolom {columnNumber}, {valueList} hanya muat di sel yang disorot, dan semuanya berada di kotak {boxNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "Di kolom {regionNumber}, angka {digitList} hanya muat di sel {cellList}."
 
@@ -1149,7 +1149,7 @@ msgstr "Di kolom {regionNumber}, {value} hanya muat di satu sel."
 msgid "In column {regionNumber}, {value} fits only in the marked cell."
 msgstr "Di kolom {regionNumber}, {value} hanya muat di sel yang ditandai."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "Di baris {regionNumber}, angka {digitList} hanya muat di sel {cellList}."
 
@@ -1283,11 +1283,11 @@ msgstr "Memuat build pengembangan terbaru…"
 msgid "Look around cell {cellName}."
 msgstr "Lihat sekitar sel {cellName}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, other {Lihat kotak {regionNumber}: # sel di sana hanya bisa berisi # angka yang sama.}}"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, other {Lihat kotak {regionNumber}: # angka di sana hanya muat di # sel.}}"
 
@@ -1295,11 +1295,11 @@ msgstr "{subsetSize, plural, other {Lihat kotak {regionNumber}: # angka di sana 
 msgid "Look at box {regionNumber}."
 msgstr "Lihat kotak {regionNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, other {Lihat kolom {regionNumber}: # sel di sana hanya bisa berisi # angka yang sama.}}"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, other {Lihat kolom {regionNumber}: # angka di sana hanya muat di # sel.}}"
 
@@ -1307,11 +1307,11 @@ msgstr "{subsetSize, plural, other {Lihat kolom {regionNumber}: # angka di sana 
 msgid "Look at column {regionNumber}."
 msgstr "Lihat kolom {regionNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, other {Lihat baris {regionNumber}: # sel di sana hanya bisa berisi # angka yang sama.}}"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, other {Lihat baris {regionNumber}: # angka di sana hanya muat di # sel.}}"
 
@@ -2096,19 +2096,19 @@ msgstr "Angka lebih kecil agar papan punya lebih banyak ruang"
 msgid "Smallest digits for compact boards"
 msgstr "Angka paling kecil untuk papan yang padat"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {cellList} can hold only {digitList}."
 msgstr "Jadi sel {cellList} hanya bisa berisi {digitList}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in box {regionNumber}."
 msgstr "Jadi angka {digitList} tidak bisa ditempatkan di tempat lain di kotak {regionNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in column {regionNumber}."
 msgstr "Jadi angka {digitList} tidak bisa ditempatkan di tempat lain di kolom {regionNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in row {regionNumber}."
 msgstr "Jadi angka {digitList} tidak bisa ditempatkan di tempat lain di baris {regionNumber}."
 
@@ -2241,7 +2241,7 @@ msgstr "Permukaan"
 msgid "Suuudokuuu — Free Online Sudoku, No Ads"
 msgstr "Suuudokuuu — Sudoku Online Gratis, Tanpa Iklan"
 
-#: src/game/hooks/use-share-challenge/use-share-challenge.hook.ts
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
 msgid "SuuudokuuU Challenge"
 msgstr "Tantangan SuuudokuuU"
 

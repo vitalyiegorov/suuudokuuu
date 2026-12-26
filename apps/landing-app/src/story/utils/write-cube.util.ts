@@ -1,6 +1,6 @@
 import { Euler } from 'three';
 
-import { BOARD_CENTER, BOARD_SIZE, BOX_SIZE, OPENING_LAYER, TILE_COUNT } from '../constants/tile-layout.constant';
+import { BOARD_CENTER, BOARD_SIZE, BOX_SIZE, OPENING_LAYER, TILE_COUNT, TILE_SLOT } from '../constants/tile-layout.constant';
 import { TILES } from '../constants/tiles.constant';
 
 import { lightTile } from './light-tile.util';
@@ -10,6 +10,7 @@ import { placeTile } from './place-tile.util';
 import { readAt } from './read-at.util';
 import { readBand } from './read-band.util';
 import { readCubeDigit } from './read-cube-digit.util';
+import { scaleColor } from './scale-color.util';
 import { bell, smoothBetween } from './story-math.util';
 import { turnTiles } from './turn-tiles.util';
 
@@ -51,18 +52,14 @@ export const writeCube = (frame: Float32Array, { hold, lean, nod, spin, time }: 
     for (const { layer, offset, seeds, x, y } of TILES) {
         const height = -readPlace(layer) * (1 + open * UNFOLD.SPREAD);
         const light = bell(height - sweep, SWEEP.WIDTH);
-        const { blue, green, red } = readAt(STRATA, layer);
         const shade = SHADE.LEAST + seeds[1] * SHADE.VARIANCE;
         const spark = Math.max(0, Math.sin(time * SPARK.SPEED + seeds[0] * SPARK.PHASE_SPAN)) ** 6;
 
-        placeTile(frame, offset, [readPlace(x), height, readPlace(y)], 1);
+        placeTile(frame, offset, [readPlace(x), height, readPlace(y)]);
+        frame[offset + TILE_SLOT.SCALE] = 1;
         pitchTile(frame, offset, -Math.PI / 2);
-        lightTile(
-            frame,
-            offset,
-            { red: red * shade, green: green * shade, blue: blue * shade },
-            (light * SWEEP.GLOW + spark * SPARK.GLOW) * (layer > OPENING_LAYER ? WARM_GLOW : 1)
-        );
+        lightTile(frame, offset, scaleColor(readAt(STRATA, layer), shade));
+        frame[offset + TILE_SLOT.GLOW] = (light * SWEEP.GLOW + spark * SPARK.GLOW) * (layer > OPENING_LAYER ? WARM_GLOW : 1);
         markTile(frame, offset, { digit: readCubeDigit(x, y, layer) + readOuterFaces(x, y, layer), ink: 1, depth: 1 });
     }
 

@@ -34,7 +34,7 @@ export const ConfettiBurst = () => {
         const animationFrame = { id: 0 };
         let previousTime = startTime;
         let averageFrameDuration = 0;
-        let visibleParticleAmount = particles.length;
+        let visibleParticles = particles;
 
         const renderFrame = (frameTime: number) => {
             animationFrame.id = requestAnimationFrame(renderFrame);
@@ -49,13 +49,13 @@ export const ConfettiBurst = () => {
             previousTime = frameTime;
 
             const elapsedMilliseconds = frameTime - startTime;
-            const isDegraded = visibleParticleAmount !== particles.length;
+            const isDegraded = visibleParticles !== particles;
 
             if (!isDegraded && isConfettiFrameBudgetExceeded(elapsedMilliseconds, averageFrameDuration)) {
-                visibleParticleAmount = Math.round(particles.length / 2);
+                visibleParticles = particles.slice(0, Math.round(particles.length / 2));
             }
 
-            drawConfettiFrame(context, particles, visibleParticleAmount, elapsedMilliseconds / 1000);
+            drawConfettiFrame(context, visibleParticles, elapsedMilliseconds / 1000);
         };
 
         const resizeObserver = observeConfettiCanvasSize(canvas, context);

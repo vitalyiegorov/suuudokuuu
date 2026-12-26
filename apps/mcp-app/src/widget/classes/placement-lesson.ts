@@ -68,7 +68,7 @@ export class PlacementLesson {
         const text = isDefined(house)
             ? `The crossed digits leave ${unitName(house)}'s ${value} here.`
             : `The crossed digits leave only ${value} here in row ${cell.y + 1}.`;
-        const marks = isDefined(house) ? new HouseEvidence(sudoku.Field.flat(), value, new Set([targetKey]), house) : null;
+        const marks = isDefined(house) ? this.getHouseEvidence(sudoku.Field, house) : null;
 
         return this.buildPlacementPage(house ?? null, text, marks);
     }
@@ -78,7 +78,7 @@ export class PlacementLesson {
         const { cell, value } = this.placement;
         const region = getDeductionRegion(steps, 0);
         if (technique === SolutionTechniqueEnum.HiddenSingle && isDefined(region) && region.kind !== HintRegionKindEnum.CELL) {
-            const marks = new HouseEvidence(field.flat(), value, new Set([getCellKey(cell)]), region);
+            const marks = this.getHouseEvidence(field, region);
 
             return [
                 buildHiddenEvidence(this.placement, region, marks),
@@ -95,6 +95,17 @@ export class PlacementLesson {
                 : `Row ${cell.y + 1}, its column and box leave only ${value} here.`;
 
         return [this.buildPlacementPage(null, text)];
+    }
+
+    private getHouseEvidence(field: FieldSnapshotInterface['field'], region: HintRegionInterface): HouseEvidence {
+        const { cell, value } = this.placement;
+        const targetCellKey = getCellKey(cell);
+
+        return new HouseEvidence(
+            field.flat().filter(candidate => getCellKey(candidate) !== targetCellKey),
+            value,
+            region
+        );
     }
 
     private buildPlacementPage(region: HintRegionInterface | null, text: string, marks?: HouseEvidence | null): HintPageInterface {

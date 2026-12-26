@@ -9,7 +9,6 @@ import type { ConfettiParticleInterface } from '../interfaces/confetti-particle.
 export const drawConfettiFrame = (
     context: CanvasRenderingContext2D,
     particles: readonly ConfettiParticleInterface[],
-    visibleParticleAmount: number,
     elapsedSeconds: number
 ): void => {
     const { height, width } = context.canvas;
@@ -19,13 +18,7 @@ export const drawConfettiFrame = (
     context.clearRect(0, 0, width, height);
     context.restore();
 
-    for (let index = 0; index < visibleParticleAmount; index += 1) {
-        const particle = particles[index];
-
-        if (!isDefined(particle)) {
-            break;
-        }
-
+    for (const particle of particles) {
         const frame = getConfettiPieceFrame(particle, elapsedSeconds);
 
         if (isDefined(frame)) {

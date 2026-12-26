@@ -1,21 +1,23 @@
+import { use } from 'react';
+
 import { isDefined } from '@rnw-community/shared';
 
 import { KeyboardInput } from '../../components/keyboard-input/keyboard-input';
+import { GameContext } from '../../context/game.context';
 import { gameToggleInputMode } from '../../utils/game-toggle-input-mode.util';
 
 import { keyboardKeyToAction } from './utils/keyboard-key-to-action.util';
 
 import type { OnEventFn } from '@rnw-community/shared';
-import type { FieldEngine } from '@suuudokuuu/field-core';
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { NativeSyntheticEvent } from 'react-native';
 
 export const useKeyboardControls = (
-    engine: FieldEngine,
     onSelectCell: OnEventFn<CellInterface | undefined>,
     onSelectValue: OnEventFn<number>,
     onExit: OnEventFn<void>
 ) => {
+    const { engine } = use(GameContext);
     const handleKeyPress = (event: NativeSyntheticEvent<{ readonly key: string }>) => {
         const action = keyboardKeyToAction(event.nativeEvent.key, engine.Sudoku, engine.getSnapshot().selectedCell);
 

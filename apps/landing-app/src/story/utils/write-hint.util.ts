@@ -1,14 +1,15 @@
 import { Euler, MathUtils } from 'three';
 
-import { BOARD_CELLS, BOARD_SIZE, OPENING_LAYER, TILE_STRIDE } from '../constants/tile-layout.constant';
+import { BOARD_CELLS, BOARD_SIZE, OPENING_LAYER, TILE_STRIDE, TILE_SLOT } from '../constants/tile-layout.constant';
 
-import { combineColors } from './combine-colors.util';
+import { addColors } from './add-colors.util';
 import { getBoardPoint } from './get-board-point.util';
 import { lightTile } from './light-tile.util';
 import { markTile } from './mark-tile.util';
 import { parkTiles } from './park-tiles.util';
 import { pitchTile } from './pitch-tile.util';
 import { placeTile } from './place-tile.util';
+import { scaleColor } from './scale-color.util';
 import { bell, smoothBetween } from './story-math.util';
 import { turnTiles } from './turn-tiles.util';
 
@@ -106,14 +107,12 @@ const writeCorner = (
 ): void => {
     const turned = smoothBetween(CORNER_STEP.TURN_FROM, CORNER_STEP.TURN_TO, steps.corners);
     const dip = 1 - CORNER_STEP.DIP * Math.sin(steps.corners * Math.PI);
+    const marked = addColors(scaleColor(base, 1 - steps.rows), scaleColor(CORNER, steps.rows));
 
-    placeTile(frame, offset, [x, y, steps.corners * CORNER_STEP.LIFT], 1);
-    lightTile(
-        frame,
-        offset,
-        combineColors(combineColors(base, 1 - steps.rows, CORNER, steps.rows), (1 - turned) * dip, GOLD, turned * dip),
-        rowLight * ROW_LIGHT.GLOW + steps.corners * (CORNER_STEP.GLOW + beat * CORNER_STEP.BEAT_GLOW)
-    );
+    placeTile(frame, offset, [x, y, steps.corners * CORNER_STEP.LIFT]);
+    frame[offset + TILE_SLOT.SCALE] = 1;
+    lightTile(frame, offset, addColors(scaleColor(marked, (1 - turned) * dip), scaleColor(GOLD, turned * dip)));
+    frame[offset + TILE_SLOT.GLOW] = rowLight * ROW_LIGHT.GLOW + steps.corners * (CORNER_STEP.GLOW + beat * CORNER_STEP.BEAT_GLOW);
     markTile(frame, offset, {
         digit: hint.digit + PENCIL + steps.rows * PENCIL_GROWTH,
         ink: steps.marks,
@@ -133,8 +132,10 @@ const writeEliminated = (
         MathUtils.lerp(MathUtils.lerp(CANDIDATE_INK.BRIGHT, CANDIDATE_INK.DIMMED, steps.rows), 1, steps.sweep) *
         (1 - steps.cleared);
 
-    placeTile(frame, offset, [x, y, beam * BEAM.LIFT - steps.cleared * CLEARED.SINK], 1);
-    lightTile(frame, offset, combineColors(base, cool, EMBER, heat), heat * CLEARED.GLOW);
+    placeTile(frame, offset, [x, y, beam * BEAM.LIFT - steps.cleared * CLEARED.SINK]);
+    frame[offset + TILE_SLOT.SCALE] = 1;
+    lightTile(frame, offset, addColors(scaleColor(base, cool), scaleColor(EMBER, heat)));
+    frame[offset + TILE_SLOT.GLOW] = heat * CLEARED.GLOW;
     markTile(frame, offset, { digit: hint.digit + PENCIL, ink: shown, depth: PENCIL_DEPTH });
 };
 
@@ -143,8 +144,10 @@ const writePlain = (
     { base, beam, isCandidate, offset, rowLight, value, x, y }: HintCellInterface,
     { hint, steps }: HintMomentInterface
 ): void => {
-    placeTile(frame, offset, [x, y, beam * BEAM.PLAIN_LIFT], 1);
-    lightTile(frame, offset, combineColors(base, 1 - rowLight, ROW, rowLight), rowLight * ROW_LIGHT.GLOW + beam * BEAM.PLAIN_GLOW);
+    placeTile(frame, offset, [x, y, beam * BEAM.PLAIN_LIFT]);
+    frame[offset + TILE_SLOT.SCALE] = 1;
+    lightTile(frame, offset, addColors(scaleColor(base, 1 - rowLight), scaleColor(ROW, rowLight)));
+    frame[offset + TILE_SLOT.GLOW] = rowLight * ROW_LIGHT.GLOW + beam * BEAM.PLAIN_GLOW;
     markTile(frame, offset, {
         digit: isCandidate ? hint.digit + PENCIL : value,
         ink: isCandidate

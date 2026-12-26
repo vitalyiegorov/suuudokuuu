@@ -1,4 +1,4 @@
-import { HintRegionKindEnum, StepScriptStepKindEnum, buildStepScriptState, getHintRegion } from '@suuudokuuu/field-core';
+import { HintRegionKindEnum, StepScriptStepKindEnum, buildStepScriptState, getCellKey, getHintRegion } from '@suuudokuuu/field-core';
 import { TECHNIQUE_NAMES, ForcingOutcomeKindEnum, SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 import { isDefined } from '@rnw-community/shared';
@@ -91,9 +91,9 @@ const describeHouseElimination = (pattern: StepScriptStepType | undefined, elimi
 const buildEliminationPage = (
     script: StepScriptInterface,
     strike: Extract<StepScriptStepType, { kind: StepScriptStepKindEnum.StrikeCandidates }>,
-    strikeIndex: number,
     field: readonly CellInterface[]
 ) => {
+    const strikeIndex = script.steps.indexOf(strike);
     const revealIndex = script.steps.findLastIndex(
         (step, index) => index < strikeIndex && step.kind === StepScriptStepKindEnum.RevealCandidates
     );
@@ -130,7 +130,11 @@ const buildEliminationPage = (
     }
 
     const { box, line, value } = pointing;
-    const marks = new HouseEvidence(field, value, patternState.patternCellKeys, box);
+    const marks = new HouseEvidence(
+        field.filter(cell => !patternState.patternCellKeys.has(getCellKey(cell))),
+        value,
+        box
+    );
     const ruledOut = marks.ruledOutCells.map(cellName).join(', ');
     const evidenceText = `In ${unitName(box)}, the ${value} must go in ${unitName(line)}.`;
     const evidence: HintPageInterface = {
@@ -248,7 +252,7 @@ export const getHintLesson = (
             return [{ effect: buildWitnessPage(step, buildStepScriptState(script, index)) }];
         }
 
-        return step.kind === StepScriptStepKindEnum.StrikeCandidates ? [buildEliminationPage(script, step, index, field)] : [];
+        return step.kind === StepScriptStepKindEnum.StrikeCandidates ? [buildEliminationPage(script, step, field)] : [];
     });
     const result = placementLesson?.buildResultPage(sudoku, earlierEliminations);
     const combineResult = isDefined(result) && isDefined(walkthrough.at(-1)?.evidence);

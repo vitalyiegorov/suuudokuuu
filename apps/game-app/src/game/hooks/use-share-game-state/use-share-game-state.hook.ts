@@ -4,18 +4,29 @@ import { gameStateToString } from '@suuudokuuu/progress';
 import * as Effect from 'effect/Effect';
 import Share from 'react-native-share';
 
+import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook';
 import { appRuntime } from '../../../@generic/runtime/app.runtime';
 import { logErrorCause } from '../../../@generic/utils/log-error-cause.util';
 
 import type { CurrentRunType } from '@suuudokuuu/progress';
 
-export const useShareGameState = (kind: SharedPayloadKindEnum, gameState: CurrentRunType, sharedTitle?: string, sharedMessage?: string) => {
+export const useShareGameState = (kind: SharedPayloadKindEnum, gameState: CurrentRunType) => {
     const { t } = useLingui();
-    const isHandoff = kind === SharedPayloadKindEnum.Handoff;
-    const defaultTitle = isHandoff ? t`SuuudokuuU game handoff` : t`SuuudokuuU Sudoku Puzzle`;
-    const title = sharedTitle ?? defaultTitle;
-    const defaultMessage = isHandoff ? t`Continue this Sudoku exactly where I left off!` : t`Check out this Sudoku puzzle!`;
-    const message = sharedMessage ?? defaultMessage;
+    const elapsedTimeString = useTimerText(gameState.elapsedTime);
+    const { title, message } = {
+        [SharedPayloadKindEnum.Challenge]: {
+            title: t`SuuudokuuU Challenge`,
+            message: t`I completed this Sudoku in ${elapsedTimeString}. Can you beat me?`
+        },
+        [SharedPayloadKindEnum.Handoff]: {
+            title: t`SuuudokuuU game handoff`,
+            message: t`Continue this Sudoku exactly where I left off!`
+        },
+        [SharedPayloadKindEnum.Puzzle]: {
+            title: t`SuuudokuuU Sudoku Puzzle`,
+            message: t`Check out this Sudoku puzzle!`
+        }
+    }[kind];
 
     return () => {
         appRuntime.runFork(

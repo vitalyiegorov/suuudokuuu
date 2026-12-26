@@ -1,16 +1,17 @@
 import { Euler } from 'three';
 
 import { ECHO_LAYERS, LEVEL_COLORS } from '../constants/level-colors.constant';
-import { BOARD_CELLS, LEVEL_COUNT, TILE_COUNT } from '../constants/tile-layout.constant';
+import { BOARD_CELLS, LEVEL_COUNT, TILE_COUNT, TILE_SLOT } from '../constants/tile-layout.constant';
 import { TILES } from '../constants/tiles.constant';
 
-import { combineColors } from './combine-colors.util';
+import { addColors } from './add-colors.util';
 import { getBoardPoint } from './get-board-point.util';
 import { lightTile } from './light-tile.util';
 import { markTile } from './mark-tile.util';
 import { pitchTile } from './pitch-tile.util';
 import { placeTile } from './place-tile.util';
 import { readAt } from './read-at.util';
+import { scaleColor } from './scale-color.util';
 import { bell, smoothBetween } from './story-math.util';
 import { turnTiles } from './turn-tiles.util';
 
@@ -70,23 +71,15 @@ export const writeLevels = (frame: Float32Array, { lean, level, nod, time }: Sto
             const shade = isClue ? LIGHT.CLUE * fade + near * LIGHT.CLUE_NEAR : (LIGHT.BLANK + near * LIGHT.BLANK_NEAR) * fade;
             const base = Number(!isClue) * fade;
 
-            placeTile(
-                frame,
-                offset,
-                [
-                    x + Number(isEcho) * echo * ECHO_SIDE,
-                    y + drop + Number(isEcho) * (echo * ECHO_RISE + ECHO_CLEARANCE),
-                    (isClue ? (depth - TOWER.REST_DEPTH) / 2 : 0) - Number(isEcho) * echo * ECHO_GAP
-                ],
-                isEcho && y < ECHO_EDGE ? 0 : size
-            );
+            placeTile(frame, offset, [
+                x + Number(isEcho) * echo * ECHO_SIDE,
+                y + drop + Number(isEcho) * (echo * ECHO_RISE + ECHO_CLEARANCE),
+                (isClue ? (depth - TOWER.REST_DEPTH) / 2 : 0) - Number(isEcho) * echo * ECHO_GAP
+            ]);
+            frame[offset + TILE_SLOT.SCALE] = isEcho && y < ECHO_EDGE ? 0 : size;
             pitchTile(frame, offset, 0);
-            lightTile(
-                frame,
-                offset,
-                combineColors(color, shade, UNLIT, base),
-                isClue ? near * (LIGHT.GLOW + breath * LIGHT.GLOW_BREATH) : 0
-            );
+            lightTile(frame, offset, addColors(scaleColor(color, shade), scaleColor(UNLIT, base)));
+            frame[offset + TILE_SLOT.GLOW] = isClue ? near * (LIGHT.GLOW + breath * LIGHT.GLOW_BREATH) : 0;
             markTile(frame, offset, { digit: value, ink: Number(isClue && !isEcho), depth });
         }
 

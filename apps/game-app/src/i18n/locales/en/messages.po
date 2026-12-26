@@ -68,7 +68,7 @@ msgstr "{dateText}, {stateText}"
 msgid "{difficultyLabel} games"
 msgstr "{difficultyLabel} games"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 
@@ -1077,7 +1077,7 @@ msgstr "How much the board and screens may move"
 msgid "How scoring works"
 msgstr "How scoring works"
 
-#: src/game/hooks/use-share-challenge/use-share-challenge.hook.ts
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
 msgid "I completed this Sudoku in {elapsedTimeString}. Can you beat me?"
 msgstr "I completed this Sudoku in {elapsedTimeString}. Can you beat me?"
 
@@ -1123,7 +1123,7 @@ msgstr "In box {boxNumber}, {valueList} fits only in the highlighted cells, and 
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
 msgstr "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "In box {regionNumber}, {digitList} fit only in {cellList}."
 
@@ -1139,7 +1139,7 @@ msgstr "In box {regionNumber}, {value} fits only in the marked cell."
 msgid "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "In column {regionNumber}, {digitList} fit only in {cellList}."
 
@@ -1151,7 +1151,7 @@ msgstr "In column {regionNumber}, {value} fits in only one cell."
 msgid "In column {regionNumber}, {value} fits only in the marked cell."
 msgstr "In column {regionNumber}, {value} fits only in the marked cell."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "In row {regionNumber}, {digitList} fit only in {cellList}."
 
@@ -1285,11 +1285,11 @@ msgstr "Loading the latest development build…"
 msgid "Look around cell {cellName}."
 msgstr "Look around cell {cellName}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 
@@ -1297,11 +1297,11 @@ msgstr "Look at box {regionNumber}: {subsetSize, plural, other {# digits there f
 msgid "Look at box {regionNumber}."
 msgstr "Look at box {regionNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 
@@ -1309,11 +1309,11 @@ msgstr "Look at column {regionNumber}: {subsetSize, plural, other {# digits ther
 msgid "Look at column {regionNumber}."
 msgstr "Look at column {regionNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 
@@ -2098,19 +2098,19 @@ msgstr "Smaller digits for more board space"
 msgid "Smallest digits for compact boards"
 msgstr "Smallest digits for compact boards"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {cellList} can hold only {digitList}."
 msgstr "So {cellList} can hold only {digitList}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in box {regionNumber}."
 msgstr "So {digitList} cannot go anywhere else in box {regionNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in column {regionNumber}."
 msgstr "So {digitList} cannot go anywhere else in column {regionNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in row {regionNumber}."
 msgstr "So {digitList} cannot go anywhere else in row {regionNumber}."
 
@@ -2243,7 +2243,7 @@ msgstr "Surfaces"
 msgid "Suuudokuuu — Free Online Sudoku, No Ads"
 msgstr "Suuudokuuu — Free Online Sudoku, No Ads"
 
-#: src/game/hooks/use-share-challenge/use-share-challenge.hook.ts
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
 msgid "SuuudokuuU Challenge"
 msgstr "SuuudokuuU Challenge"
 

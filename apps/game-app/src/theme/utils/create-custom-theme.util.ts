@@ -31,12 +31,9 @@ const createFromPreset = (name: string, presetTheme: ThemeEnum, createdAt: numbe
     updatedAt: createdAt
 });
 
-export const createCustomTheme = (
-    name: string,
-    sourceThemeId: ThemeIdType,
-    customThemes: readonly CustomThemeType[],
-    createdAt: number
-): CustomThemeType => {
+export const createCustomTheme = (name: string, sourceThemeId: ThemeIdType, customThemes: readonly CustomThemeType[]): CustomThemeType => {
+    const createdAt = Date.now();
+
     if (isCustomThemeId(sourceThemeId)) {
         const sourceCustomTheme = customThemes.find(theme => theme.id === sourceThemeId);
 

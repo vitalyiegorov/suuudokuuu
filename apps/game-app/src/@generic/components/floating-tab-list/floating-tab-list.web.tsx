@@ -7,14 +7,13 @@ interface Props {
     readonly style: StyleProp<ViewStyle>;
 }
 
-const getNextTabIndex = (key: string, currentIndex: number, tabCount: number, isRightToLeft: boolean): number | null => {
-    const forwardKey = isRightToLeft ? 'ArrowLeft' : 'ArrowRight';
-    const backwardKey = isRightToLeft ? 'ArrowRight' : 'ArrowLeft';
+const mirroredKeys: Partial<Record<string, string>> = { ArrowLeft: 'ArrowRight', ArrowRight: 'ArrowLeft' };
 
+const getNextTabIndex = (key: string, currentIndex: number, tabCount: number): number | null => {
     switch (key) {
-        case forwardKey:
+        case 'ArrowRight':
             return (currentIndex + 1) % tabCount;
-        case backwardKey:
+        case 'ArrowLeft':
             return (currentIndex - 1 + tabCount) % tabCount;
         case 'Home':
             return 0;
@@ -42,12 +41,8 @@ const handleKeyDown = (event: KeyDownEvent) => {
     }
 
     const tabs = Array.from(currentTarget.querySelectorAll<HTMLElement>('[role="tab"]'));
-    const nextTabIndex = getNextTabIndex(
-        key,
-        tabs.indexOf(target),
-        tabs.length,
-        window.getComputedStyle(currentTarget).direction === 'rtl'
-    );
+    const isRightToLeft = window.getComputedStyle(currentTarget).direction === 'rtl';
+    const nextTabIndex = getNextTabIndex(isRightToLeft ? (mirroredKeys[key] ?? key) : key, tabs.indexOf(target), tabs.length);
 
     if (nextTabIndex !== null) {
         event.preventDefault();

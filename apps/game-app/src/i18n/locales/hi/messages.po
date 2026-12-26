@@ -66,7 +66,7 @@ msgstr "{dateText}, {stateText}"
 msgid "{difficultyLabel} games"
 msgstr "{difficultyLabel} गेम"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "अंक {digitList} सेल {cellList} में ही आने चाहिए: इन सेल में केवल {digitChoice} आ सकते हैं।"
 
@@ -1075,7 +1075,7 @@ msgstr "बोर्ड और स्क्रीन कितना हिल �
 msgid "How scoring works"
 msgstr "स्कोर कैसे काम करता है"
 
-#: src/game/hooks/use-share-challenge/use-share-challenge.hook.ts
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
 msgid "I completed this Sudoku in {elapsedTimeString}. Can you beat me?"
 msgstr "मैंने यह सुडोकू {elapsedTimeString} में पूरा किया। क्या आप मुझे हरा सकते हैं?"
 
@@ -1121,7 +1121,7 @@ msgstr "ब्लॉक {boxNumber} में, {valueList} केवल हा�
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
 msgstr "ब्लॉक {boxNumber} में, {valueList} केवल हाइलाइट की गई सेल में ही आ सकता है, और वे सभी पंक्ति {rowNumber} में हैं।"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "ब्लॉक {regionNumber} में अंक {digitList} केवल सेल {cellList} में आ सकते हैं।"
 
@@ -1137,7 +1137,7 @@ msgstr "ब्लॉक {regionNumber} में, {value} केवल चिह
 msgid "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "स्तंभ {columnNumber} में, {valueList} केवल हाइलाइट की गई सेल में ही आ सकता है, और वे सभी ब्लॉक {boxNumber} में हैं।"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "कॉलम {regionNumber} में अंक {digitList} केवल सेल {cellList} में आ सकते हैं।"
 
@@ -1149,7 +1149,7 @@ msgstr "कॉलम {regionNumber} में, {value} केवल एक स�
 msgid "In column {regionNumber}, {value} fits only in the marked cell."
 msgstr "कॉलम {regionNumber} में, {value} केवल चिह्नित सेल में ही आ सकता है।"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "पंक्ति {regionNumber} में अंक {digitList} केवल सेल {cellList} में आ सकते हैं।"
 
@@ -1283,11 +1283,11 @@ msgstr "नवीनतम डेवलपमेंट बिल्ड लोड
 msgid "Look around cell {cellName}."
 msgstr "सेल {cellName} के आसपास देखें।"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {बॉक्स {regionNumber} देखें: वहाँ # सेल केवल # अंक रख सकता है।} other {बॉक्स {regionNumber} देखें: वहाँ # सेल केवल उन्हीं # अंकों को रख सकते हैं।}}"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {बॉक्स {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकता है।} other {बॉक्स {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकते हैं।}}"
 
@@ -1295,11 +1295,11 @@ msgstr "{subsetSize, plural, one {बॉक्स {regionNumber} देखें
 msgid "Look at box {regionNumber}."
 msgstr "बॉक्स {regionNumber} देखें।"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {स्तंभ {regionNumber} देखें: वहाँ # सेल केवल # अंक रख सकता है।} other {स्तंभ {regionNumber} देखें: वहाँ # सेल केवल उन्हीं # अंकों को रख सकते हैं।}}"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {स्तंभ {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकता है।} other {स्तंभ {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकते हैं।}}"
 
@@ -1307,11 +1307,11 @@ msgstr "{subsetSize, plural, one {स्तंभ {regionNumber} देखें
 msgid "Look at column {regionNumber}."
 msgstr "स्तंभ {regionNumber} देखें।"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {पंक्ति {regionNumber} देखें: वहाँ # सेल केवल # अंक रख सकता है।} other {पंक्ति {regionNumber} देखें: वहाँ # सेल केवल उन्हीं # अंकों को रख सकते हैं।}}"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {पंक्ति {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकता है।} other {पंक्ति {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकते हैं।}}"
 
@@ -2096,19 +2096,19 @@ msgstr "बोर्ड के लिए अधिक जगह रखने व
 msgid "Smallest digits for compact boards"
 msgstr "कॉम्पैक्ट बोर्ड के लिए सबसे छोटे अंक"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {cellList} can hold only {digitList}."
 msgstr "इसलिए सेल {cellList} में केवल {digitList} आ सकते हैं।"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in box {regionNumber}."
 msgstr "इसलिए अंक {digitList} ब्लॉक {regionNumber} में कहीं और नहीं आ सकते।"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in column {regionNumber}."
 msgstr "इसलिए अंक {digitList} कॉलम {regionNumber} में कहीं और नहीं आ सकते।"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in row {regionNumber}."
 msgstr "इसलिए अंक {digitList} पंक्ति {regionNumber} में कहीं और नहीं आ सकते।"
 
@@ -2241,7 +2241,7 @@ msgstr "सतहें"
 msgid "Suuudokuuu — Free Online Sudoku, No Ads"
 msgstr "Suuudokuuu — मुफ़्त ऑनलाइन सुडोकू, बिना विज्ञापन"
 
-#: src/game/hooks/use-share-challenge/use-share-challenge.hook.ts
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
 msgid "SuuudokuuU Challenge"
 msgstr "SuuudokuuU चुनौती"
 

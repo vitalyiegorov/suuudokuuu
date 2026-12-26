@@ -132,7 +132,7 @@ export const GameScreen = () => {
         availableValuesRefs.current[value] = ref;
     };
 
-    const keyboardControlsElement = useKeyboardControls(engine, handleSelectCell, handleSelectValue, handleExit);
+    const keyboardControlsElement = useKeyboardControls(handleSelectCell, handleSelectValue, handleExit);
 
     const gameActionsIconColor = theme.colors.surface.raisedText;
     const hintPanelAvailableHeight = isWideLayout ? boardSize : gameRowHeight;
