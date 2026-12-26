@@ -1,17 +1,16 @@
 import Link from 'next/link';
 
-import { FamousPuzzleBoard } from '../../../../hardest/components/famous-puzzle-board/famous-puzzle-board.tsx';
-import { FamousPuzzlePageHeader } from '../../../../hardest/components/famous-puzzle-page-header/famous-puzzle-page-header.tsx';
-import { FamousPuzzleWalkthrough } from '../../../../hardest/components/famous-puzzle-walkthrough/famous-puzzle-walkthrough.tsx';
-import { EVEREST } from '../../../../hardest/constants/famous-puzzle.constant.ts';
-import { FaqPage } from '../../../../seo/components/faq-page/faq-page.tsx';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
-import { sudokuDifficultyRatingPageMetadata } from '../../guides/sudoku-difficulty-rating/metadata.ts';
-import { infinitySudokuPageMetadata } from '../../sudoku/infinity/metadata.ts';
-import { aiEscargotPageMetadata } from '../ai-escargot/metadata.ts';
-import { hardestSudokuPuzzlesPageMetadata } from '../metadata.ts';
-
-import { everestPageMetadata } from './metadata.ts';
+import { infinitySudokuPageMetadata } from '../../../../difficulty/metadata/infinity-sudoku-page.metadata.ts';
+import { FamousPuzzleBoard } from '../../../../famous-puzzle/component/famous-puzzle-board.component.tsx';
+import { FamousPuzzlePageHeader } from '../../../../famous-puzzle/component/famous-puzzle-page-header.component.tsx';
+import { FamousPuzzleWalkthrough } from '../../../../famous-puzzle/component/famous-puzzle-walkthrough.component.tsx';
+import { FAMOUS_PUZZLES } from '../../../../famous-puzzle/constant/famous-puzzles.constant.ts';
+import { aiEscargotPageMetadata } from '../../../../famous-puzzle/metadata/ai-escargot-page.metadata.ts';
+import { everestPageMetadata } from '../../../../famous-puzzle/metadata/everest-page.metadata.ts';
+import { hardestSudokuPuzzlesPageMetadata } from '../../../../famous-puzzle/metadata/hardest-sudoku-puzzles-page.metadata.ts';
+import { sudokuDifficultyRatingPageMetadata } from '../../../../rating/metadata/sudoku-difficulty-rating-page.metadata.ts';
+import { FaqPage } from '../../../../seo/component/faq-page.component.tsx';
+import { buildPageMetadata } from '../../../../seo/util/build-page-metadata.util.ts';
 
 import type { Metadata } from 'next';
 
@@ -42,7 +41,7 @@ const EverestPage = () => (
             the puzzle sits at the very top of the difficulty scale. Play the original grid below, print it, or read the engine’s
             step-by-step solution further down.
         </p>
-        <FamousPuzzleBoard puzzle={EVEREST}>Arto Inkala’s “Everest” (2012), 21 givens, as published.</FamousPuzzleBoard>
+        <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.EVEREST}>Arto Inkala’s “Everest” (2012), 21 givens, as published.</FamousPuzzleBoard>
         <h2>Where Everest comes from</h2>
         <p>
             Inkala presented the puzzle as harder than AI Escargot, and it was widely reprinted as the hardest sudoku ever made. Independent
@@ -57,7 +56,7 @@ const EverestPage = () => (
             <Link href={hardestSudokuPuzzlesPageMetadata.path}>hardest sudoku puzzles</Link> page for the other record grids.
         </p>
         <h2>The Everest solution, step by step</h2>
-        <FamousPuzzleWalkthrough puzzle={EVEREST} />
+        <FamousPuzzleWalkthrough puzzle={FAMOUS_PUZZLES.EVEREST} />
         <FaqPage heading="Everest sudoku FAQ" entries={FAQ_ENTRIES} />
     </main>
 );

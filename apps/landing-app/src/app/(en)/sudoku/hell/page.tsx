@@ -1,8 +1,7 @@
-import { HellSudokuPage } from '../../../../difficulty/components/hell-sudoku-page/hell-sudoku-page.tsx';
-import { DEFAULT_LOCALE } from '../../../../seo/constants/site.constant.ts';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
-
-import { hellSudokuPageMetadata } from './metadata.ts';
+import { hellSudokuPageMetadata } from '../../../../difficulty/metadata/hell-sudoku-page.metadata.ts';
+import { HellSudokuPage } from '../../../../difficulty/screen/hell-sudoku-page.screen.tsx';
+import { DEFAULT_LOCALE } from '../../../../i18n/constant/default-locale.constant.ts';
+import { buildPageMetadata } from '../../../../seo/util/build-page-metadata.util.ts';
 
 import type { Metadata } from 'next';
 

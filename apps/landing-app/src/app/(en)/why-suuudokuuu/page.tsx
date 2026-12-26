@@ -1,18 +1,20 @@
 import Link from 'next/link';
 
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
-import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
-import { SITE_GITHUB_URL, SITE_LICENSE, SITE_LICENSE_URL, SITE_NAME, SITE_PLAY_URL } from '../../../seo/constants/site.constant.ts';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
-import { homePageMetadata } from '../metadata.ts';
-import { solverPageMetadata } from '../solver/metadata.ts';
-import { sudokuForSeniorsPageMetadata } from '../sudoku-for-seniors/metadata.ts';
-import { sudokuScannerPageMetadata } from '../sudoku-scanner/metadata.ts';
-import { hellSudokuPageMetadata } from '../sudoku/hell/metadata.ts';
-import { techniquesPageMetadata } from '../techniques/metadata.ts';
-
-import { whySuuudokuuuPageMetadata } from './metadata.ts';
+import { SITE_LICENSE } from '../../../@generic/constant/site-license.constant.ts';
+import { SITE_LINKS } from '../../../@generic/constant/site-links.constant.ts';
+import { SITE_NAME } from '../../../@generic/constant/site-name.constant.ts';
+import { SITE_PLAY_URL } from '../../../@generic/constant/site-play-url.constant.ts';
+import { hellSudokuPageMetadata } from '../../../difficulty/metadata/hell-sudoku-page.metadata.ts';
+import { homePageMetadata } from '../../../home/metadata/home-page.metadata.ts';
+import { sudokuForSeniorsPageMetadata } from '../../../product/metadata/sudoku-for-seniors-page.metadata.ts';
+import { sudokuScannerPageMetadata } from '../../../product/metadata/sudoku-scanner-page.metadata.ts';
+import { whySuuudokuuuPageMetadata } from '../../../product/metadata/why-suuudokuuu-page.metadata.ts';
+import { ArticleSchema } from '../../../seo/component/article-schema.component.tsx';
+import { FaqPage } from '../../../seo/component/faq-page.component.tsx';
+import { PageHeader } from '../../../seo/component/page-header.component.tsx';
+import { buildPageMetadata } from '../../../seo/util/build-page-metadata.util.ts';
+import { solverPageMetadata } from '../../../solver/metadata/solver-page.metadata.ts';
+import { techniquesPageMetadata } from '../../../technique/metadata/techniques-page.metadata.ts';
 
 import type { Metadata } from 'next';
 
@@ -34,7 +36,7 @@ const FAQ_ENTRIES = [
         question: 'Is the source code actually public?',
         answer: (
             <>
-                Yes, the full monorepo is public on <a href={SITE_GITHUB_URL}>GitHub</a> under the {SITE_LICENSE} license, including the
+                Yes, the full monorepo is public on <a href={SITE_LINKS.GITHUB}>GitHub</a> under the {SITE_LICENSE} license, including the
                 puzzle generator, both solvers, the technique detector, the app and this website.
             </>
         )
@@ -71,7 +73,7 @@ const WhySuuudokuuuPage = () => (
         <p>
             {SITE_NAME} is a free sudoku app and website with no ads and no account, and the game itself carries no tracking of any kind.
             The full source — the puzzle generator, the solvers, the technique detector and the app itself — is published on{' '}
-            <a href={SITE_GITHUB_URL}>GitHub under the {SITE_LICENSE} license</a>. That combination is unusual: most sudoku apps run ads,
+            <a href={SITE_LINKS.GITHUB}>GitHub under the {SITE_LICENSE} license</a>. That combination is unusual: most sudoku apps run ads,
             most closed source apps ask you to trust their claims about privacy, and few publish the code that generates and checks the
             puzzles you are actually solving. This page lays out exactly what {SITE_NAME} does, with links to the parts of the codebase that
             back each claim, so none of it has to be taken on faith.
@@ -79,12 +81,12 @@ const WhySuuudokuuuPage = () => (
         <h2>What free and source-available actually means here</h2>
         <p>
             Free means every difficulty level, every hint and every technique guide is available with no paywall, no subscription and no
-            in-app purchase. Source-available means the repository is public under the <a href={SITE_LICENSE_URL}>{SITE_LICENSE} license</a>
-            : MIT-style terms that let anyone read, fork, modify and self-host the code, with one restriction — nobody may offer it to
-            others as a hosted or SaaS service that competes with {SITE_NAME}. That restriction is why it is not an OSI-approved open-source
-            license, and why this site does not call it one. Every commit that ever shipped a feature is visible in the same public history.
-            Nothing about generation, solving or scoring happens on a server you cannot inspect; the logic lives in plain TypeScript
-            packages anyone can read end to end.
+            in-app purchase. Source-available means the repository is public under the{' '}
+            <a href={SITE_LINKS.LICENSE}>{SITE_LICENSE} license</a>: MIT-style terms that let anyone read, fork, modify and self-host the
+            code, with one restriction — nobody may offer it to others as a hosted or SaaS service that competes with {SITE_NAME}. That
+            restriction is why it is not an OSI-approved open-source license, and why this site does not call it one. Every commit that ever
+            shipped a feature is visible in the same public history. Nothing about generation, solving or scoring happens on a server you
+            cannot inspect; the logic lives in plain TypeScript packages anyone can read end to end.
         </p>
         <h2>No ads, no account, no tracking in the game</h2>
         <p>

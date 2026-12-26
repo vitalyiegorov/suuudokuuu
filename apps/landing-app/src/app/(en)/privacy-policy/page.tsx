@@ -1,12 +1,12 @@
 import Link from 'next/link';
 
-import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
-import { SITE_NAME, SITE_ORIGIN } from '../../../seo/constants/site.constant.ts';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
-import { homePageMetadata } from '../metadata.ts';
-import { sudokuInChatGptAndClaudePageMetadata } from '../sudoku-in-chatgpt-and-claude/metadata.ts';
-
-import { privacyPolicyPageMetadata } from './metadata.ts';
+import { SITE_NAME } from '../../../@generic/constant/site-name.constant.ts';
+import { SITE_ORIGIN } from '../../../@generic/constant/site-origin.constant.ts';
+import { homePageMetadata } from '../../../home/metadata/home-page.metadata.ts';
+import { privacyPolicyPageMetadata } from '../../../product/metadata/privacy-policy-page.metadata.ts';
+import { sudokuInChatGptAndClaudePageMetadata } from '../../../product/metadata/sudoku-in-chat-gpt-and-claude-page.metadata.ts';
+import { PageHeader } from '../../../seo/component/page-header.component.tsx';
+import { buildPageMetadata } from '../../../seo/util/build-page-metadata.util.ts';
 
 import type { Metadata } from 'next';
 

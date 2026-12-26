@@ -1,15 +1,14 @@
 import Link from 'next/link';
 
-import { FamousPuzzleBoard } from '../../../../hardest/components/famous-puzzle-board/famous-puzzle-board.tsx';
-import { FamousPuzzlePageHeader } from '../../../../hardest/components/famous-puzzle-page-header/famous-puzzle-page-header.tsx';
-import { FamousPuzzleWalkthrough } from '../../../../hardest/components/famous-puzzle-walkthrough/famous-puzzle-walkthrough.tsx';
-import { SILVER_PLATE } from '../../../../hardest/constants/famous-puzzle.constant.ts';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
-import { infinitySudokuPageMetadata } from '../../sudoku/infinity/metadata.ts';
-import { kolkPageMetadata } from '../kolk/metadata.ts';
-import { hardestSudokuPuzzlesPageMetadata } from '../metadata.ts';
-
-import { silverPlatePageMetadata } from './metadata.ts';
+import { infinitySudokuPageMetadata } from '../../../../difficulty/metadata/infinity-sudoku-page.metadata.ts';
+import { FamousPuzzleBoard } from '../../../../famous-puzzle/component/famous-puzzle-board.component.tsx';
+import { FamousPuzzlePageHeader } from '../../../../famous-puzzle/component/famous-puzzle-page-header.component.tsx';
+import { FamousPuzzleWalkthrough } from '../../../../famous-puzzle/component/famous-puzzle-walkthrough.component.tsx';
+import { FAMOUS_PUZZLES } from '../../../../famous-puzzle/constant/famous-puzzles.constant.ts';
+import { hardestSudokuPuzzlesPageMetadata } from '../../../../famous-puzzle/metadata/hardest-sudoku-puzzles-page.metadata.ts';
+import { kolkPageMetadata } from '../../../../famous-puzzle/metadata/kolk-page.metadata.ts';
+import { silverPlatePageMetadata } from '../../../../famous-puzzle/metadata/silver-plate-page.metadata.ts';
+import { buildPageMetadata } from '../../../../seo/util/build-page-metadata.util.ts';
 
 import type { Metadata } from 'next';
 
@@ -23,7 +22,9 @@ const SilverPlatePage = () => (
             below the 11.9 grids at the very top and still far beyond anything a newspaper prints. Play it below, print it, or follow the
             engine’s solution further down.
         </p>
-        <FamousPuzzleBoard puzzle={SILVER_PLATE}>Silver Plate, 21 givens, as listed on the Sudoku Players’ Forum.</FamousPuzzleBoard>
+        <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.SILVER_PLATE}>
+            Silver Plate, 21 givens, as listed on the Sudoku Players’ Forum.
+        </FamousPuzzleBoard>
         <h2>Where Silver Plate comes from</h2>
         <p>
             Like <Link href={kolkPageMetadata.path}>Kolk</Link>, Silver Plate is one of the named grids in the forum’s long-running “hardest
@@ -39,7 +40,7 @@ const SilverPlatePage = () => (
             . Every other record grid is on the <Link href={hardestSudokuPuzzlesPageMetadata.path}>hardest sudoku puzzles</Link> page.
         </p>
         <h2>The Silver Plate solution, step by step</h2>
-        <FamousPuzzleWalkthrough puzzle={SILVER_PLATE} />
+        <FamousPuzzleWalkthrough puzzle={FAMOUS_PUZZLES.SILVER_PLATE} />
     </main>
 );
 

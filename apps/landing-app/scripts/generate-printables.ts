@@ -1,36 +1,40 @@
-import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { DifficultyEnum, Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { printableSudokuPageMetadata } from '../src/app/(en)/printable/metadata.ts';
-import { DIFFICULTY_LADDER, DIFFICULTY_NAMES } from '../src/difficulty/constants/difficulty-name.constant.ts';
-import { FAMOUS_PUZZLES } from '../src/hardest/constants/famous-puzzle.constant.ts';
-import {
-    PRINTABLE_BOOKLET_PUZZLES_PER_PAGE,
-    PRINTABLE_BOOKLET_SOLUTIONS_PER_PAGE,
-    PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE,
-    PRINTABLE_LARGE_PRINT_SOLUTIONS_PER_PAGE
-} from '../src/printable/constants/printable-layout.constant.ts';
-import {
-    PRINTABLE_BLANK_GRID_PAGE_COUNT,
-    PRINTABLE_BOOKLET_PAGE_COUNT,
-    PRINTABLE_LARGE_PRINT_PAGE_COUNT
-} from '../src/printable/constants/printable-page-count.constant.ts';
-import { PRINTABLE_PDF_LABELS } from '../src/printable/constants/printable-pdf-labels.constant.ts';
-import { PRINTABLE_BOOKLET_PUZZLES, PRINTABLE_LARGE_PRINT_PUZZLES } from '../src/printable/constants/printable-sample.constant.ts';
-import { DEFAULT_LOCALE, SITE_ORIGIN } from '../src/seo/constants/site.constant.ts';
-import { buildLocalePath } from '../src/seo/utils/build-locale-path.util.ts';
-import { EMPTY_PUZZLE_ENTRY } from '../src/solver/constants/puzzle-entry.constant.ts';
+import { SITE_ORIGIN } from '../src/@generic/constant/site-origin.constant.ts';
+import { DIFFICULTY_LADDER } from '../src/difficulty/constant/difficulty-ladder.constant.ts';
+import { DIFFICULTY_NAMES } from '../src/difficulty/constant/difficulty-names.constant.ts';
+import { FAMOUS_PUZZLES } from '../src/famous-puzzle/constant/famous-puzzles.constant.ts';
+import { DEFAULT_LOCALE } from '../src/i18n/constant/default-locale.constant.ts';
+import { PRINTABLE_BLANK_GRID_PAGE_COUNT } from '../src/printable/constant/printable-blank-grid-page-count.constant.ts';
+import { PRINTABLE_BOOKLET_PAGE_COUNT } from '../src/printable/constant/printable-booklet-page-count.constant.ts';
+import { PRINTABLE_BOOKLET_PUZZLES_PER_PAGE } from '../src/printable/constant/printable-booklet-puzzles-per-page.constant.ts';
+import { PRINTABLE_BOOKLET_PUZZLES } from '../src/printable/constant/printable-booklet-puzzles.constant.ts';
+import { PRINTABLE_BOOKLET_SIZE } from '../src/printable/constant/printable-booklet-size.constant.ts';
+import { PRINTABLE_BOOKLET_SOLUTIONS_PER_PAGE } from '../src/printable/constant/printable-booklet-solutions-per-page.constant.ts';
+import { PRINTABLE_LARGE_PRINT_PAGE_COUNT } from '../src/printable/constant/printable-large-print-page-count.constant.ts';
+import { PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE } from '../src/printable/constant/printable-large-print-puzzles-per-page.constant.ts';
+import { PRINTABLE_LARGE_PRINT_SIZE } from '../src/printable/constant/printable-large-print-size.constant.ts';
+import { PRINTABLE_LARGE_PRINT_SOLUTIONS_PER_PAGE } from '../src/printable/constant/printable-large-print-solutions-per-page.constant.ts';
+import { PRINTABLE_PDF_LABELS } from '../src/printable/constant/printable-pdf-labels.constant.ts';
+import { printableSudokuPageMetadata } from '../src/printable/metadata/printable-sudoku-page.metadata.ts';
+import { RATING_SAMPLE_PUZZLES } from '../src/rating/constant/rating-sample-puzzles.constant.ts';
+import { buildLocalePath } from '../src/seo/util/build-locale-path.util.ts';
+import { EMPTY_PUZZLE_ENTRY } from '../src/solver/constant/empty-puzzle-entry.constant.ts';
 
 import { BLANK_CHARACTER, createPrintableDocument, labelGrids } from './utils/create-printable-document.util.ts';
 import { createPublicDirectory } from './utils/create-public-directory.util.ts';
 import { handleGeneratorError } from './utils/handle-generator-error.util.ts';
 import { writePublicArtifact } from './utils/write-public-artifact.util.ts';
 
-import type { FamousPuzzleInterface } from '../src/hardest/interfaces/famous-puzzle.interface.ts';
-import type { PrintablePdfLabelsInterface } from '../src/printable/interfaces/printable-pdf-labels.interface.ts';
-import type { DifficultyEnum } from '@suuudokuuu/generator';
+import type { FamousPuzzleInterface } from '../src/famous-puzzle/interface/famous-puzzle.interface.ts';
+import type { PrintablePdfLabelsInterface } from '../src/printable/interface/printable-pdf-labels.interface.ts';
 import type { PDFDocument } from 'pdf-lib';
+
+const PRINTABLE_LARGE_PRINT_PUZZLES: string[] = RATING_SAMPLE_PUZZLES[DifficultyEnum.Easy]
+    .slice(PRINTABLE_BOOKLET_SIZE, PRINTABLE_BOOKLET_SIZE + PRINTABLE_LARGE_PRINT_SIZE)
+    .map(entry => entry.puzzle);
 
 interface BookletInterface {
     name: string;
@@ -149,11 +153,11 @@ const generate = async (): Promise<void> => {
     );
     await writePdf(englishDirectory, 'blank-grid.pdf', await buildBlankGridDocument());
 
-    for (const famousPuzzle of FAMOUS_PUZZLES) {
+    for (const famousPuzzle of Object.values(FAMOUS_PUZZLES)) {
         await writePdf(englishDirectory, `${famousPuzzle.fileName}.pdf`, await buildFamousPuzzleDocument(famousPuzzle));
     }
 
-    console.log(`Generated ${localizedLabels.length * DIFFICULTY_LADDER.length + 2 + FAMOUS_PUZZLES.length} printable PDFs`);
+    console.log(`Generated ${localizedLabels.length * DIFFICULTY_LADDER.length + 2 + Object.keys(FAMOUS_PUZZLES).length} printable PDFs`);
 };
 
 await generate().catch(handleGeneratorError);

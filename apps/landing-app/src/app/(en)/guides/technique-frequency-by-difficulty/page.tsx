@@ -1,30 +1,28 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import Link from 'next/link';
 
-import { TechniqueFrequencyTable } from '../../../../rating/components/technique-frequency-table/technique-frequency-table.tsx';
-import { TierLadderTable } from '../../../../rating/components/tier-ladder-table/tier-ladder-table.tsx';
-import { RATING_SAMPLE_SIZE, RATING_SAMPLE_TOTAL } from '../../../../rating/constants/rating-sample.constant.ts';
-import { TECHNIQUE_LADDER } from '../../../../rating/constants/technique-ladder.constant.ts';
-import { formatSeRatingRange } from '../../../../rating/utils/format-se-rating-range.util.ts';
-import {
-    getTechniqueUsage,
-    getTierTechniqueReport,
-    getTierTechniqueReports
-} from '../../../../rating/utils/get-tier-technique-reports.util.ts';
-import { ArticleSchema } from '../../../../seo/components/article-schema/article-schema.tsx';
-import { FaqPage } from '../../../../seo/components/faq-page/faq-page.tsx';
-import { PageHeader } from '../../../../seo/components/page-header/page-header.tsx';
-import { AUTHOR_PERSON_SCHEMA } from '../../../../seo/constants/schema.constant.ts';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
-import { TechniqueSummary } from '../../../../techniques/components/technique-summary/technique-summary.tsx';
-import { homePageMetadata } from '../../metadata.ts';
-import { sudokuTipsPageMetadata } from '../../sudoku-tips/metadata.ts';
-import { sudokuDifficultiesPageMetadata } from '../../sudoku/metadata.ts';
-import { techniquesPageMetadata } from '../../techniques/metadata.ts';
-import { sudokuCluesVsDifficultyPageMetadata } from '../sudoku-clues-vs-difficulty/metadata.ts';
-import { sudokuDifficultyRatingPageMetadata } from '../sudoku-difficulty-rating/metadata.ts';
-
-import { techniqueFrequencyByDifficultyPageMetadata } from './metadata.ts';
+import { sudokuDifficultiesPageMetadata } from '../../../../difficulty/metadata/sudoku-difficulties-page.metadata.ts';
+import { homePageMetadata } from '../../../../home/metadata/home-page.metadata.ts';
+import { sudokuTipsPageMetadata } from '../../../../lesson/metadata/sudoku-tips-page.metadata.ts';
+import { TechniqueFrequencyTable } from '../../../../rating/component/technique-frequency-table.component.tsx';
+import { TierLadderTable } from '../../../../rating/component/tier-ladder-table.component.tsx';
+import { RATING_SAMPLE_SIZE } from '../../../../rating/constant/rating-sample-size.constant.ts';
+import { RATING_SAMPLE_TOTAL } from '../../../../rating/constant/rating-sample-total.constant.ts';
+import { TECHNIQUE_LADDER } from '../../../../rating/constant/technique-ladder.constant.ts';
+import { sudokuCluesVsDifficultyPageMetadata } from '../../../../rating/metadata/sudoku-clues-vs-difficulty-page.metadata.ts';
+import { sudokuDifficultyRatingPageMetadata } from '../../../../rating/metadata/sudoku-difficulty-rating-page.metadata.ts';
+import { techniqueFrequencyByDifficultyPageMetadata } from '../../../../rating/metadata/technique-frequency-by-difficulty-page.metadata.ts';
+import { formatSeRatingRange } from '../../../../rating/util/format-se-rating-range.util.ts';
+import { getTechniqueUsage } from '../../../../rating/util/get-technique-usage.util.ts';
+import { getTierTechniqueReport } from '../../../../rating/util/get-tier-technique-report.util.ts';
+import { getTierTechniqueReports } from '../../../../rating/util/get-tier-technique-reports.util.ts';
+import { ArticleSchema } from '../../../../seo/component/article-schema.component.tsx';
+import { FaqPage } from '../../../../seo/component/faq-page.component.tsx';
+import { PageHeader } from '../../../../seo/component/page-header.component.tsx';
+import { AUTHOR_PERSON_SCHEMA } from '../../../../seo/constant/author-person-schema.constant.ts';
+import { buildPageMetadata } from '../../../../seo/util/build-page-metadata.util.ts';
+import { TechniqueSummary } from '../../../../technique/component/technique-summary.component.tsx';
+import { techniquesPageMetadata } from '../../../../technique/metadata/techniques-page.metadata.ts';
 
 import type { Metadata } from 'next';
 

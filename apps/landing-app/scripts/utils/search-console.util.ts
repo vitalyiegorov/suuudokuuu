@@ -6,7 +6,8 @@ import * as HttpClient from 'effect/http/HttpClient';
 
 import { getErrorMessage, isDefined, isNotEmptyString } from '@rnw-community/shared';
 
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../../src/seo/constants/site.constant.ts';
+import { DEFAULT_LOCALE } from '../../src/i18n/constant/default-locale.constant.ts';
+import { SUPPORTED_LOCALES } from '../../src/i18n/constant/supported-locales.constant.ts';
 
 import {
     isJsonRecord,

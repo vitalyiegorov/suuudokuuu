@@ -68,6 +68,7 @@
         "architecture": {
             "workspaceRoots": ["apps", "packages", "tests"],
             "rootModules": {
+                "apps/landing-app": "chrome",
                 "packages/encoder": "game-state",
                 "packages/field-core": "field-engine",
                 "packages/field-dom": "game",
@@ -1013,14 +1014,16 @@
         },
         {
             "files": [
-                "apps/landing-app/src/home/**/*.{ts,tsx}",
-                "apps/landing-app/src/story/components/{home-story,story-headline,story-hint,story-levels,story-scene}/*.tsx",
-                "apps/landing-app/src/chrome/components/**/*.{ts,tsx}",
-                "apps/landing-app/src/difficulty/components/difficulty-{playable,live}-board/*.tsx",
-                "apps/landing-app/src/difficulty/components/*-page/*.tsx",
-                "apps/landing-app/src/how-to-play/components/**/*.tsx",
-                "apps/landing-app/src/printable/components/**/*.tsx",
-                "apps/landing-app/src/techniques/utils/build-field-labels.util.ts"
+                "apps/landing-app/src/home/{component,screen}/*.tsx",
+                "apps/landing-app/src/story/component/{home-story,story-headline,story-hint,story-levels,story-scene}.component.tsx",
+                "apps/landing-app/src/chrome/component/*.tsx",
+                "apps/landing-app/src/product/component/store-badges.component.tsx",
+                "apps/landing-app/src/difficulty/component/difficulty-{playable,live}-board.component.tsx",
+                "apps/landing-app/src/difficulty/screen/*.tsx",
+                "apps/landing-app/src/lesson/component/how-to-play-faq.component.tsx",
+                "apps/landing-app/src/lesson/screen/*.tsx",
+                "apps/landing-app/src/printable/{component,screen}/*.tsx",
+                "apps/landing-app/src/technique/util/build-field-labels.util.ts"
             ],
             "rules": {
                 "lingui/no-unlocalized-strings": [
@@ -1376,7 +1379,7 @@
             }
         },
         {
-            "files": ["apps/landing-app/src/app/**/page.tsx", "apps/landing-app/src/**/components/*-page/*-page.tsx"],
+            "files": ["apps/landing-app/src/app/**/page.tsx", "apps/landing-app/src/*/screen/*.screen.tsx"],
             "rules": {
                 "max-lines-per-function": "off"
             }
@@ -1414,9 +1417,13 @@
                 "apps/game-app/src/**/*-screen.tsx",
                 "apps/game-app/src/**/*.screen.tsx",
                 "apps/landing-app/src/app/**/page.tsx",
-                "apps/landing-app/src/**/*-page.tsx",
-                "apps/landing-app/src/seo/registries/**",
-                "apps/landing-app/src/techniques/constants/technique-page-path.constant.ts",
+                "apps/landing-app/src/*/screen/*.screen.tsx",
+                "apps/landing-app/scripts/generate-printables.ts",
+                "apps/landing-app/src/chrome/component/site-footer-nav.component.tsx",
+                "apps/landing-app/src/indexing/constant/page-metadata-registry.constant.ts",
+                "apps/landing-app/src/story/class/story-stage.class.ts",
+                "apps/landing-app/src/story/class/story-tiles.class.ts",
+                "apps/landing-app/src/technique/constant/technique-page-paths.constant.ts",
                 "packages/progress/test/database/migration.test.ts"
             ],
             "plugins": ["import"],
@@ -1543,7 +1550,7 @@
             }
         },
         {
-            "files": ["apps/game-app/**", "apps/landing-app/**", "tests/web-tests/src/**"],
+            "files": ["apps/game-app/**", "tests/web-tests/src/**"],
             "rules": {
                 "architecture/export-matches-file-name": "off",
                 "architecture/file-layout": "off",

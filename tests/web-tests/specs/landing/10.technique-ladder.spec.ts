@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { TECHNIQUE_PAGE_LADDER } from '@suuudokuuu/landing-app/src/techniques/constants/technique-page-ladder.constant';
-import { TECHNIQUE_PAGE_PATHS } from '@suuudokuuu/landing-app/src/techniques/constants/technique-page-path.constant';
+import { TECHNIQUE_PAGE_LADDER } from '@suuudokuuu/landing-app/src/technique/constant/technique-page-ladder.constant';
+import { TECHNIQUE_PAGE_PATHS } from '@suuudokuuu/landing-app/src/technique/constant/technique-page-paths.constant';
 
 import { fetchPageHtml } from '../../src/utils/fetch-page-html.util.ts';
 

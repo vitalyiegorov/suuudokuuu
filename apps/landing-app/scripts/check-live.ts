@@ -7,7 +7,7 @@ import * as Schedule from 'effect/Schedule';
 
 import { getErrorMessage } from '@rnw-community/shared';
 
-import { SITE_ORIGIN } from '../src/seo/constants/site.constant.ts';
+import { SITE_ORIGIN } from '../src/@generic/constant/site-origin.constant.ts';
 
 import { handleGeneratorError } from './utils/handle-generator-error.util.ts';
 import { readCanonical } from './utils/read-canonical.util.ts';

@@ -1,5 +1,5 @@
-import { AI_CRAWLER_USER_AGENTS } from '../seo/constants/crawler.constant.ts';
-import { SITE_ORIGIN } from '../seo/constants/site.constant.ts';
+import { SITE_ORIGIN } from '../@generic/constant/site-origin.constant.ts';
+import { AI_CRAWLER_USER_AGENTS } from '../seo/constant/ai-crawler-user-agents.constant.ts';
 
 import type { MetadataRoute } from 'next';
 

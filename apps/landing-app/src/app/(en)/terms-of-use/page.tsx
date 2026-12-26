@@ -1,12 +1,14 @@
 import Link from 'next/link';
 
-import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
-import { SITE_AUTHOR_NAME, SITE_LICENSE, SITE_LICENSE_URL, SITE_NAME } from '../../../seo/constants/site.constant.ts';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
-import { homePageMetadata } from '../metadata.ts';
-import { privacyPolicyPageMetadata } from '../privacy-policy/metadata.ts';
-
-import { termsOfUsePageMetadata } from './metadata.ts';
+import { SITE_AUTHOR_NAME } from '../../../@generic/constant/site-author-name.constant.ts';
+import { SITE_LICENSE } from '../../../@generic/constant/site-license.constant.ts';
+import { SITE_LINKS } from '../../../@generic/constant/site-links.constant.ts';
+import { SITE_NAME } from '../../../@generic/constant/site-name.constant.ts';
+import { homePageMetadata } from '../../../home/metadata/home-page.metadata.ts';
+import { privacyPolicyPageMetadata } from '../../../product/metadata/privacy-policy-page.metadata.ts';
+import { termsOfUsePageMetadata } from '../../../product/metadata/terms-of-use-page.metadata.ts';
+import { PageHeader } from '../../../seo/component/page-header.component.tsx';
+import { buildPageMetadata } from '../../../seo/util/build-page-metadata.util.ts';
 
 import type { Metadata } from 'next';
 
@@ -40,8 +42,8 @@ const TermsOfUsePage = () => (
         <h2>3. Permission to Use the App</h2>
         <p>
             You may use the App for your personal, non-commercial enjoyment. The {SITE_NAME} source code is separately available under the{' '}
-            <a href={SITE_LICENSE_URL}>{SITE_LICENSE} license</a>, and nothing in these terms limits the rights that license gives you over
-            that code. The {SITE_NAME} name and logo remain ours.
+            <a href={SITE_LINKS.LICENSE}>{SITE_LICENSE} license</a>, and nothing in these terms limits the rights that license gives you
+            over that code. The {SITE_NAME} name and logo remain ours.
         </p>
         <h2>4. App Stores</h2>
         <p>

@@ -15,9 +15,9 @@
         },
         "apps/landing-app": {
             "entry": [
-                "src/app/**/{page,layout,template,default,error,not-found,global-not-found,loading,route,sitemap,robots,manifest,metadata}.{ts,tsx}!",
-                "src/seo/components/**/*.tsx!",
-                "src/seo/utils/*.util.ts!",
+                "src/app/**/{page,layout,template,default,error,not-found,global-not-found,loading,route,sitemap,robots,manifest}.{ts,tsx}!",
+                "src/seo/component/*.component.tsx!",
+                "src/seo/util/*.util.ts!",
                 "scripts/*.ts!"
             ],
             "project": ["src/**/*.{ts,tsx}", "scripts/**/*.ts"],

@@ -1,19 +1,19 @@
 import Link from 'next/link';
 
-import { HintDemo } from '../../../../learn/components/hint-demo/hint-demo.tsx';
-import { ArticleSchema } from '../../../../seo/components/article-schema/article-schema.tsx';
-import { FaqPage } from '../../../../seo/components/faq-page/faq-page.tsx';
-import { PageHeader } from '../../../../seo/components/page-header/page-header.tsx';
-import { SITE_NAME, SITE_PLAY_URL } from '../../../../seo/constants/site.constant.ts';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
-import { TechniqueSummary } from '../../../../techniques/components/technique-summary/technique-summary.tsx';
-import { homePageMetadata } from '../../metadata.ts';
-import { solverPageMetadata } from '../../solver/metadata.ts';
-import { techniquesPageMetadata } from '../../techniques/metadata.ts';
-import { learnSudokuPageMetadata } from '../metadata.ts';
-import { sudokuReplayPageMetadata } from '../replay/metadata.ts';
-
-import { sudokuHintsDemoPageMetadata } from './metadata.ts';
+import { SITE_NAME } from '../../../../@generic/constant/site-name.constant.ts';
+import { SITE_PLAY_URL } from '../../../../@generic/constant/site-play-url.constant.ts';
+import { homePageMetadata } from '../../../../home/metadata/home-page.metadata.ts';
+import { HintDemo } from '../../../../lesson/component/hint-demo.component.tsx';
+import { learnSudokuPageMetadata } from '../../../../lesson/metadata/learn-sudoku-page.metadata.ts';
+import { sudokuHintsDemoPageMetadata } from '../../../../lesson/metadata/sudoku-hints-demo-page.metadata.ts';
+import { sudokuReplayPageMetadata } from '../../../../lesson/metadata/sudoku-replay-page.metadata.ts';
+import { ArticleSchema } from '../../../../seo/component/article-schema.component.tsx';
+import { FaqPage } from '../../../../seo/component/faq-page.component.tsx';
+import { PageHeader } from '../../../../seo/component/page-header.component.tsx';
+import { buildPageMetadata } from '../../../../seo/util/build-page-metadata.util.ts';
+import { solverPageMetadata } from '../../../../solver/metadata/solver-page.metadata.ts';
+import { TechniqueSummary } from '../../../../technique/component/technique-summary.component.tsx';
+import { techniquesPageMetadata } from '../../../../technique/metadata/techniques-page.metadata.ts';
 
 import type { Metadata } from 'next';
 

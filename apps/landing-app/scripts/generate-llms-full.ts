@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { SITE_NAME } from '../src/seo/constants/site.constant.ts';
+import { SITE_NAME } from '../src/@generic/constant/site-name.constant.ts';
 
 import { readMainText } from './utils/read-main-text.util.ts';
 

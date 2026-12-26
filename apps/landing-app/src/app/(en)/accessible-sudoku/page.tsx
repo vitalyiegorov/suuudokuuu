@@ -1,19 +1,18 @@
 import Link from 'next/link';
 
-import { OpenInApp } from '../../../play/components/open-in-app/open-in-app.tsx';
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
-import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
-import { SITE_NAME } from '../../../seo/constants/site.constant.ts';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
-import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary.tsx';
-import { largePrintSudokuPageMetadata } from '../large-print-sudoku/metadata.ts';
-import { homePageMetadata } from '../metadata.ts';
-import { relaxingSudokuPageMetadata } from '../relaxing-sudoku/metadata.ts';
-import { sudokuForSeniorsPageMetadata } from '../sudoku-for-seniors/metadata.ts';
-import { sudokuKeyboardShortcutsPageMetadata } from '../sudoku-keyboard-shortcuts/metadata.ts';
-
-import { accessibleSudokuPageMetadata } from './metadata.ts';
+import { SITE_NAME } from '../../../@generic/constant/site-name.constant.ts';
+import { homePageMetadata } from '../../../home/metadata/home-page.metadata.ts';
+import { largePrintSudokuPageMetadata } from '../../../printable/metadata/large-print-sudoku-page.metadata.ts';
+import { OpenInApp } from '../../../product/component/open-in-app.component.tsx';
+import { accessibleSudokuPageMetadata } from '../../../product/metadata/accessible-sudoku-page.metadata.ts';
+import { relaxingSudokuPageMetadata } from '../../../product/metadata/relaxing-sudoku-page.metadata.ts';
+import { sudokuForSeniorsPageMetadata } from '../../../product/metadata/sudoku-for-seniors-page.metadata.ts';
+import { sudokuKeyboardShortcutsPageMetadata } from '../../../product/metadata/sudoku-keyboard-shortcuts-page.metadata.ts';
+import { ArticleSchema } from '../../../seo/component/article-schema.component.tsx';
+import { FaqPage } from '../../../seo/component/faq-page.component.tsx';
+import { PageHeader } from '../../../seo/component/page-header.component.tsx';
+import { buildPageMetadata } from '../../../seo/util/build-page-metadata.util.ts';
+import { TechniqueSummary } from '../../../technique/component/technique-summary.component.tsx';
 
 import type { Metadata } from 'next';
 

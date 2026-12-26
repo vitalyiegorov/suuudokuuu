@@ -1,24 +1,24 @@
 import Link from 'next/link';
 
-import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
-import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
-import { SITE_NAME, SITE_PLAY_URL } from '../../../seo/constants/site.constant.ts';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
-import { glossaryPageMetadata } from '../glossary/metadata.ts';
-import { techniqueFrequencyByDifficultyPageMetadata } from '../guides/technique-frequency-by-difficulty/metadata.ts';
-import { howToPlayPageMetadata } from '../how-to-play/metadata.ts';
-import { homePageMetadata } from '../metadata.ts';
-import { solverPageMetadata } from '../solver/metadata.ts';
-import { sudokuScannerPageMetadata } from '../sudoku-scanner/metadata.ts';
-import { sudokuTipsPageMetadata } from '../sudoku-tips/metadata.ts';
-import { easySudokuPageMetadata } from '../sudoku/easy/metadata.ts';
-import { newbieSudokuPageMetadata } from '../sudoku/newbie/metadata.ts';
-import { techniquesPageMetadata } from '../techniques/metadata.ts';
-import { trackYourProgressPageMetadata } from '../track-your-progress/metadata.ts';
-
-import { sudokuHintsDemoPageMetadata } from './hints/metadata.ts';
-import { learnSudokuPageMetadata } from './metadata.ts';
-import { sudokuReplayPageMetadata } from './replay/metadata.ts';
+import { SITE_NAME } from '../../../@generic/constant/site-name.constant.ts';
+import { SITE_PLAY_URL } from '../../../@generic/constant/site-play-url.constant.ts';
+import { easySudokuPageMetadata } from '../../../difficulty/metadata/easy-sudoku-page.metadata.ts';
+import { newbieSudokuPageMetadata } from '../../../difficulty/metadata/newbie-sudoku-page.metadata.ts';
+import { homePageMetadata } from '../../../home/metadata/home-page.metadata.ts';
+import { glossaryPageMetadata } from '../../../lesson/metadata/glossary-page.metadata.ts';
+import { howToPlayPageMetadata } from '../../../lesson/metadata/how-to-play-page.metadata.ts';
+import { learnSudokuPageMetadata } from '../../../lesson/metadata/learn-sudoku-page.metadata.ts';
+import { sudokuHintsDemoPageMetadata } from '../../../lesson/metadata/sudoku-hints-demo-page.metadata.ts';
+import { sudokuReplayPageMetadata } from '../../../lesson/metadata/sudoku-replay-page.metadata.ts';
+import { sudokuTipsPageMetadata } from '../../../lesson/metadata/sudoku-tips-page.metadata.ts';
+import { sudokuScannerPageMetadata } from '../../../product/metadata/sudoku-scanner-page.metadata.ts';
+import { trackYourProgressPageMetadata } from '../../../product/metadata/track-your-progress-page.metadata.ts';
+import { techniqueFrequencyByDifficultyPageMetadata } from '../../../rating/metadata/technique-frequency-by-difficulty-page.metadata.ts';
+import { FaqPage } from '../../../seo/component/faq-page.component.tsx';
+import { PageHeader } from '../../../seo/component/page-header.component.tsx';
+import { buildPageMetadata } from '../../../seo/util/build-page-metadata.util.ts';
+import { solverPageMetadata } from '../../../solver/metadata/solver-page.metadata.ts';
+import { techniquesPageMetadata } from '../../../technique/metadata/techniques-page.metadata.ts';
 
 import type { Metadata } from 'next';
 

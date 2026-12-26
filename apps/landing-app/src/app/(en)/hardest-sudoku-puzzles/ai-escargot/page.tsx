@@ -1,18 +1,17 @@
 import Link from 'next/link';
 
-import { FamousPuzzleBoard } from '../../../../hardest/components/famous-puzzle-board/famous-puzzle-board.tsx';
-import { FamousPuzzlePageHeader } from '../../../../hardest/components/famous-puzzle-page-header/famous-puzzle-page-header.tsx';
-import { FamousPuzzleWalkthrough } from '../../../../hardest/components/famous-puzzle-walkthrough/famous-puzzle-walkthrough.tsx';
-import { AI_ESCARGOT } from '../../../../hardest/constants/famous-puzzle.constant.ts';
-import { FaqPage } from '../../../../seo/components/faq-page/faq-page.tsx';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
-import { solverPageMetadata } from '../../solver/metadata.ts';
-import { infinitySudokuPageMetadata } from '../../sudoku/infinity/metadata.ts';
-import { nishioForcingChainPageMetadata } from '../../techniques/nishio-forcing-chain/metadata.ts';
-import { everestPageMetadata } from '../everest/metadata.ts';
-import { hardestSudokuPuzzlesPageMetadata } from '../metadata.ts';
-
-import { aiEscargotPageMetadata } from './metadata.ts';
+import { infinitySudokuPageMetadata } from '../../../../difficulty/metadata/infinity-sudoku-page.metadata.ts';
+import { FamousPuzzleBoard } from '../../../../famous-puzzle/component/famous-puzzle-board.component.tsx';
+import { FamousPuzzlePageHeader } from '../../../../famous-puzzle/component/famous-puzzle-page-header.component.tsx';
+import { FamousPuzzleWalkthrough } from '../../../../famous-puzzle/component/famous-puzzle-walkthrough.component.tsx';
+import { FAMOUS_PUZZLES } from '../../../../famous-puzzle/constant/famous-puzzles.constant.ts';
+import { aiEscargotPageMetadata } from '../../../../famous-puzzle/metadata/ai-escargot-page.metadata.ts';
+import { everestPageMetadata } from '../../../../famous-puzzle/metadata/everest-page.metadata.ts';
+import { hardestSudokuPuzzlesPageMetadata } from '../../../../famous-puzzle/metadata/hardest-sudoku-puzzles-page.metadata.ts';
+import { FaqPage } from '../../../../seo/component/faq-page.component.tsx';
+import { buildPageMetadata } from '../../../../seo/util/build-page-metadata.util.ts';
+import { solverPageMetadata } from '../../../../solver/metadata/solver-page.metadata.ts';
+import { nishioForcingChainPageMetadata } from '../../../../technique/metadata/nishio-forcing-chain-page.metadata.ts';
 
 import type { Metadata } from 'next';
 
@@ -47,7 +46,9 @@ const AiEscargotPage = () => (
             it right here: the board below is the original grid, playable in your browser, printable, and solved step by step further down
             the page.
         </p>
-        <FamousPuzzleBoard puzzle={AI_ESCARGOT}>AI Escargot by Arto Inkala (2006), 23 givens, as published.</FamousPuzzleBoard>
+        <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.AI_ESCARGOT}>
+            AI Escargot by Arto Inkala (2006), 23 givens, as published.
+        </FamousPuzzleBoard>
         <h2>Where AI Escargot comes from</h2>
         <p>
             The name pairs Inkala’s initials, AI, with escargot, the French word for snail. Inkala presented the grid as the hardest sudoku
@@ -65,7 +66,7 @@ const AiEscargotPage = () => (
             <Link href={hardestSudokuPuzzlesPageMetadata.path}>hardest sudoku puzzles</Link> page.
         </p>
         <h2>The AI Escargot solution, step by step</h2>
-        <FamousPuzzleWalkthrough puzzle={AI_ESCARGOT} />
+        <FamousPuzzleWalkthrough puzzle={FAMOUS_PUZZLES.AI_ESCARGOT} />
         <p>
             The forcing chains are the heart of it. A <Link href={nishioForcingChainPageMetadata.path}>Nishio forcing chain</Link> supposes
             one candidate is true and follows the singles it forces until a cell runs out of candidates, which proves the supposition false.

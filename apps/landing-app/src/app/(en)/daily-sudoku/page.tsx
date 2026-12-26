@@ -1,21 +1,21 @@
 import Link from 'next/link';
 
-import { DailyArchiveList } from '../../../daily/components/daily-archive-list/daily-archive-list.tsx';
-import { DailyArchiveMonth } from '../../../daily/components/daily-archive-month/daily-archive-month.tsx';
-import { DailyPuzzle } from '../../../daily/components/daily-puzzle/daily-puzzle.tsx';
-import { DAILY_ARCHIVE_DATES, DAILY_BUILD_DATE } from '../../../daily/constants/daily-archive.constant.ts';
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
-import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
-import { sudokuDifficultyRatingPageMetadata } from '../guides/sudoku-difficulty-rating/metadata.ts';
-import { homePageMetadata } from '../metadata.ts';
-import { printableSudokuPageMetadata } from '../printable/metadata.ts';
-import { solverPageMetadata } from '../solver/metadata.ts';
-import { sudokuDifficultiesPageMetadata } from '../sudoku/metadata.ts';
-
-import { DAILY_ARCHIVE_PAGES_METADATA } from './archive/[month]/metadata.ts';
-import { dailySudokuPageMetadata } from './metadata.ts';
+import { DailyArchiveList } from '../../../daily/component/daily-archive-list.component.tsx';
+import { DailyArchiveMonth } from '../../../daily/component/daily-archive-month.component.tsx';
+import { DailyPuzzle } from '../../../daily/component/daily-puzzle.component.tsx';
+import { DAILY_ARCHIVE_DATES } from '../../../daily/constant/daily-archive-dates.constant.ts';
+import { DAILY_ARCHIVE_PAGES_METADATA } from '../../../daily/constant/daily-archive-pages-metadata.constant.ts';
+import { DAILY_BUILD_DATE } from '../../../daily/constant/daily-build-date.constant.ts';
+import { dailySudokuPageMetadata } from '../../../daily/metadata/daily-sudoku-page.metadata.ts';
+import { sudokuDifficultiesPageMetadata } from '../../../difficulty/metadata/sudoku-difficulties-page.metadata.ts';
+import { homePageMetadata } from '../../../home/metadata/home-page.metadata.ts';
+import { printableSudokuPageMetadata } from '../../../printable/metadata/printable-sudoku-page.metadata.ts';
+import { sudokuDifficultyRatingPageMetadata } from '../../../rating/metadata/sudoku-difficulty-rating-page.metadata.ts';
+import { ArticleSchema } from '../../../seo/component/article-schema.component.tsx';
+import { FaqPage } from '../../../seo/component/faq-page.component.tsx';
+import { PageHeader } from '../../../seo/component/page-header.component.tsx';
+import { buildPageMetadata } from '../../../seo/util/build-page-metadata.util.ts';
+import { solverPageMetadata } from '../../../solver/metadata/solver-page.metadata.ts';
 
 import type { Metadata } from 'next';
 

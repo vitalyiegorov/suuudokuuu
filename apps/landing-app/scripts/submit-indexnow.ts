@@ -8,17 +8,20 @@ import * as Option from 'effect/Option';
 
 import { getErrorMessage, isEmptyArray, isNotEmptyArray, isNotEmptyString } from '@rnw-community/shared';
 
-import { buildDailyPuzzlePageMetadata } from '../src/app/(en)/daily-sudoku/[date]/metadata.ts';
-import { buildDailyArchivePageMetadata } from '../src/app/(en)/daily-sudoku/archive/[month]/metadata.ts';
-import { dailySudokuPageMetadata } from '../src/app/(en)/daily-sudoku/metadata.ts';
-import { DAILY_BUILD_DATE, DAILY_MONTH_KEY_LENGTH } from '../src/daily/constants/daily-archive.constant.ts';
-import { INDEXNOW_ENDPOINT, INDEXNOW_KEY_ENVIRONMENT_VARIABLE } from '../src/indexing/constants/indexnow.constant.ts';
-import { buildIndexablePages } from '../src/indexing/utils/build-indexable-pages.util.ts';
-import { buildIndexNowKeyFileName } from '../src/indexing/utils/build-indexnow-key-file-name.util.ts';
-import { resolveIndexNowKey } from '../src/indexing/utils/resolve-indexnow-key.util.ts';
-import { SITE_ORIGIN } from '../src/seo/constants/site.constant.ts';
+import { SITE_ORIGIN } from '../src/@generic/constant/site-origin.constant.ts';
+import { DAILY_BUILD_DATE } from '../src/daily/constant/daily-build-date.constant.ts';
+import { DAILY_MONTH_KEY_LENGTH } from '../src/daily/constant/daily-month-key-length.constant.ts';
+import { dailySudokuPageMetadata } from '../src/daily/metadata/daily-sudoku-page.metadata.ts';
+import { buildDailyArchivePageMetadata } from '../src/daily/util/build-daily-archive-page-metadata.util.ts';
+import { buildDailyPuzzlePageMetadata } from '../src/daily/util/build-daily-puzzle-page-metadata.util.ts';
+import { INDEXNOW_KEY_ENVIRONMENT_VARIABLE } from '../src/indexing/constant/indexnow-key-environment-variable.constant.ts';
+import { buildIndexNowKeyFileName } from '../src/indexing/util/build-index-now-key-file-name.util.ts';
+import { buildIndexablePages } from '../src/indexing/util/build-indexable-pages.util.ts';
+import { resolveIndexNowKey } from '../src/indexing/util/resolve-index-now-key.util.ts';
 
 import { runHttpScript } from './utils/run-http-script.util.ts';
+
+const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/IndexNow';
 
 const HTTP_OK = 200;
 const HTTP_ACCEPTED = 202;

@@ -1,15 +1,14 @@
 import Link from 'next/link';
 
-import { FamousPuzzleBoard } from '../../../../hardest/components/famous-puzzle-board/famous-puzzle-board.tsx';
-import { FamousPuzzlePageHeader } from '../../../../hardest/components/famous-puzzle-page-header/famous-puzzle-page-header.tsx';
-import { FamousPuzzleWalkthrough } from '../../../../hardest/components/famous-puzzle-walkthrough/famous-puzzle-walkthrough.tsx';
-import { PLATINUM_BLONDE } from '../../../../hardest/constants/famous-puzzle.constant.ts';
-import { FaqPage } from '../../../../seo/components/faq-page/faq-page.tsx';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
-import { infinitySudokuPageMetadata } from '../../sudoku/infinity/metadata.ts';
-import { hardestSudokuPuzzlesPageMetadata } from '../metadata.ts';
-
-import { platinumBlondePageMetadata } from './metadata.ts';
+import { infinitySudokuPageMetadata } from '../../../../difficulty/metadata/infinity-sudoku-page.metadata.ts';
+import { FamousPuzzleBoard } from '../../../../famous-puzzle/component/famous-puzzle-board.component.tsx';
+import { FamousPuzzlePageHeader } from '../../../../famous-puzzle/component/famous-puzzle-page-header.component.tsx';
+import { FamousPuzzleWalkthrough } from '../../../../famous-puzzle/component/famous-puzzle-walkthrough.component.tsx';
+import { FAMOUS_PUZZLES } from '../../../../famous-puzzle/constant/famous-puzzles.constant.ts';
+import { hardestSudokuPuzzlesPageMetadata } from '../../../../famous-puzzle/metadata/hardest-sudoku-puzzles-page.metadata.ts';
+import { platinumBlondePageMetadata } from '../../../../famous-puzzle/metadata/platinum-blonde-page.metadata.ts';
+import { FaqPage } from '../../../../seo/component/faq-page.component.tsx';
+import { buildPageMetadata } from '../../../../seo/util/build-page-metadata.util.ts';
 
 import type { Metadata } from 'next';
 
@@ -39,7 +38,7 @@ const PlatinumBlondePage = () => (
             10.9 — above AI Escargot, below Everest and Golden Nugget. Its givens run in a band from the top-right corner to the
             bottom-left, so the opening looks deceptively open. Play it below, print it, or read the engine’s solution.
         </p>
-        <FamousPuzzleBoard puzzle={PLATINUM_BLONDE}>Platinum Blonde, 21 givens, as published.</FamousPuzzleBoard>
+        <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.PLATINUM_BLONDE}>Platinum Blonde, 21 givens, as published.</FamousPuzzleBoard>
         <h2>Where Platinum Blonde comes from</h2>
         <p>
             Platinum Blonde comes from the era when solvers raced to find grids that defeated every named technique. Rather than being
@@ -52,7 +51,7 @@ const PlatinumBlondePage = () => (
             <Link href={hardestSudokuPuzzlesPageMetadata.path}>hardest sudoku puzzles</Link> page.
         </p>
         <h2>The Platinum Blonde solution, step by step</h2>
-        <FamousPuzzleWalkthrough puzzle={PLATINUM_BLONDE} />
+        <FamousPuzzleWalkthrough puzzle={FAMOUS_PUZZLES.PLATINUM_BLONDE} />
         <FaqPage heading="Platinum Blonde sudoku FAQ" entries={FAQ_ENTRIES} />
     </main>
 );

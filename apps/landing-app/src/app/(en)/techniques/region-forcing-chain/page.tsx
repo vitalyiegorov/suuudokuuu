@@ -1,18 +1,17 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { FaqPage } from '../../../../seo/components/faq-page/faq-page.tsx';
-import { HowTo } from '../../../../seo/components/how-to/how-to.tsx';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
-import { TechniqueLink } from '../../../../techniques/components/technique-link/technique-link.tsx';
-import { TechniqueNavigation } from '../../../../techniques/components/technique-navigation/technique-navigation.tsx';
-import { TechniquePageHeader } from '../../../../techniques/components/technique-page-header/technique-page-header.tsx';
-import { TechniqueSummary } from '../../../../techniques/components/technique-summary/technique-summary.tsx';
-import { TechniqueWorkedExample } from '../../../../techniques/components/technique-worked-example/technique-worked-example.tsx';
-import { cellForcingChainPageMetadata } from '../cell-forcing-chain/metadata.ts';
-import { hiddenSinglePageMetadata } from '../hidden-single/metadata.ts';
-
-import { regionForcingChainPageMetadata } from './metadata.ts';
+import { FaqPage } from '../../../../seo/component/faq-page.component.tsx';
+import { HowTo } from '../../../../seo/component/how-to.component.tsx';
+import { buildPageMetadata } from '../../../../seo/util/build-page-metadata.util.ts';
+import { TechniqueLink } from '../../../../technique/component/technique-link.component.tsx';
+import { TechniqueNavigation } from '../../../../technique/component/technique-navigation.component.tsx';
+import { TechniquePageHeader } from '../../../../technique/component/technique-page-header.component.tsx';
+import { TechniqueSummary } from '../../../../technique/component/technique-summary.component.tsx';
+import { TechniqueWorkedExample } from '../../../../technique/component/technique-worked-example.component.tsx';
+import { cellForcingChainPageMetadata } from '../../../../technique/metadata/cell-forcing-chain-page.metadata.ts';
+import { hiddenSinglePageMetadata } from '../../../../technique/metadata/hidden-single-page.metadata.ts';
+import { regionForcingChainPageMetadata } from '../../../../technique/metadata/region-forcing-chain-page.metadata.ts';
 
 import type { Metadata } from 'next';
 

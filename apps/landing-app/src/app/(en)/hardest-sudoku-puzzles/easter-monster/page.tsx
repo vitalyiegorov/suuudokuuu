@@ -1,15 +1,14 @@
 import Link from 'next/link';
 
-import { FamousPuzzleBoard } from '../../../../hardest/components/famous-puzzle-board/famous-puzzle-board.tsx';
-import { FamousPuzzlePageHeader } from '../../../../hardest/components/famous-puzzle-page-header/famous-puzzle-page-header.tsx';
-import { FamousPuzzleWalkthrough } from '../../../../hardest/components/famous-puzzle-walkthrough/famous-puzzle-walkthrough.tsx';
-import { EASTER_MONSTER } from '../../../../hardest/constants/famous-puzzle.constant.ts';
-import { FaqPage } from '../../../../seo/components/faq-page/faq-page.tsx';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
-import { solverPageMetadata } from '../../solver/metadata.ts';
-import { hardestSudokuPuzzlesPageMetadata } from '../metadata.ts';
-
-import { easterMonsterPageMetadata } from './metadata.ts';
+import { FamousPuzzleBoard } from '../../../../famous-puzzle/component/famous-puzzle-board.component.tsx';
+import { FamousPuzzlePageHeader } from '../../../../famous-puzzle/component/famous-puzzle-page-header.component.tsx';
+import { FamousPuzzleWalkthrough } from '../../../../famous-puzzle/component/famous-puzzle-walkthrough.component.tsx';
+import { FAMOUS_PUZZLES } from '../../../../famous-puzzle/constant/famous-puzzles.constant.ts';
+import { easterMonsterPageMetadata } from '../../../../famous-puzzle/metadata/easter-monster-page.metadata.ts';
+import { hardestSudokuPuzzlesPageMetadata } from '../../../../famous-puzzle/metadata/hardest-sudoku-puzzles-page.metadata.ts';
+import { FaqPage } from '../../../../seo/component/faq-page.component.tsx';
+import { buildPageMetadata } from '../../../../seo/util/build-page-metadata.util.ts';
+import { solverPageMetadata } from '../../../../solver/metadata/solver-page.metadata.ts';
 
 import type { Metadata } from 'next';
 
@@ -34,7 +33,9 @@ const EasterMonsterPage = () => (
             than for a result: Bob Hanson and Dave Marans published a complete logical solution for it in 2008. Play the grid below, print
             it, or compare their human solution with the engine’s walkthrough further down.
         </p>
-        <FamousPuzzleBoard puzzle={EASTER_MONSTER}>Easter Monster as published by Hanson and Marans (2008), 21 givens.</FamousPuzzleBoard>
+        <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.EASTER_MONSTER}>
+            Easter Monster as published by Hanson and Marans (2008), 21 givens.
+        </FamousPuzzleBoard>
         <h2>Where Easter Monster comes from</h2>
         <p>
             Its givens form an almost symmetrical pattern, and that symmetry is what made a human-sized proof possible at all. SudokuOne
@@ -47,7 +48,7 @@ const EasterMonsterPage = () => (
             are on the <Link href={hardestSudokuPuzzlesPageMetadata.path}>hardest sudoku puzzles</Link> page.
         </p>
         <h2>The Easter Monster solution, step by step</h2>
-        <FamousPuzzleWalkthrough puzzle={EASTER_MONSTER} />
+        <FamousPuzzleWalkthrough puzzle={FAMOUS_PUZZLES.EASTER_MONSTER} />
         <p>
             The engine’s route is not Hanson and Marans’ route. Theirs is one long, hand-built argument that exploits the symmetry; the
             engine has no notion of symmetry and grinds forward one cheapest step at a time. Replay any of its steps in the{' '}

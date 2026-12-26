@@ -8,15 +8,16 @@ import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 import { isNumber } from '@rnw-community/shared';
 
-import { DIFFICULTY_NAMES, RATED_DIFFICULTY_LADDER } from '../src/difficulty/constants/difficulty-name.constant.ts';
-import { buildTierTechniqueReports } from '../src/rating/utils/build-tier-technique-reports.util.ts';
+import { DIFFICULTY_NAMES } from '../src/difficulty/constant/difficulty-names.constant.ts';
+import { RATED_DIFFICULTY_LADDER } from '../src/difficulty/constant/rated-difficulty-ladder.constant.ts';
+import { RATING_SAMPLE_SIZE } from '../src/rating/constant/rating-sample-size.constant.ts';
+import { buildTierTechniqueReports } from '../src/rating/util/build-tier-technique-reports.util.ts';
 
-import type { RatedDifficultyType } from '../src/difficulty/types/rated-difficulty.type.ts';
-import type { RatedSamplePuzzleInterface } from '../src/rating/interfaces/rated-sample-puzzle.interface.ts';
+import type { RatedDifficultyType } from '../src/difficulty/type/rated-difficulty.type.ts';
+import type { RatedSamplePuzzleInterface } from '../src/rating/interface/rated-sample-puzzle.interface.ts';
 
-const RATING_SAMPLE_SIZE = 40;
-const SAMPLE_FILE_PATH = fileURLToPath(new URL('../src/rating/constants/rating-sample.constant.ts', import.meta.url));
-const REPORTS_FILE_PATH = fileURLToPath(new URL('../src/rating/constants/tier-technique-reports.constant.ts', import.meta.url));
+const SAMPLE_FILE_PATH = fileURLToPath(new URL('../src/rating/constant/rating-sample-puzzles.constant.ts', import.meta.url));
+const REPORTS_FILE_PATH = fileURLToPath(new URL('../src/rating/constant/tier-technique-reports.constant.ts', import.meta.url));
 const FORGE_ATTEMPT_BUDGET = 256;
 const IN_BAND_RETRY_LIMIT = 8;
 
@@ -60,10 +61,8 @@ const renderSampleFile = (tiers: string[]): string =>
     [
         "import { DifficultyEnum } from '@suuudokuuu/generator';",
         '',
-        "import type { RatedDifficultyType } from '../../difficulty/types/rated-difficulty.type.ts';",
-        "import type { RatedSamplePuzzleInterface } from '../interfaces/rated-sample-puzzle.interface.ts';",
-        '',
-        `export const RATING_SAMPLE_SIZE = ${RATING_SAMPLE_SIZE};`,
+        "import type { RatedDifficultyType } from '../../difficulty/type/rated-difficulty.type.ts';",
+        "import type { RatedSamplePuzzleInterface } from '../interface/rated-sample-puzzle.interface.ts';",
         '',
         tiers.join('\n\n'),
         '',
@@ -72,8 +71,6 @@ const renderSampleFile = (tiers: string[]): string =>
             difficulty => `    [DifficultyEnum.${DIFFICULTY_NAMES[difficulty]}]: ${getTierConstantName(difficulty)}`
         ).join(',\n'),
         '};',
-        '',
-        'export const RATING_SAMPLE_TOTAL = RATING_SAMPLE_SIZE * Object.keys(RATING_SAMPLE_PUZZLES).length;',
         ''
     ].join('\n');
 
@@ -85,7 +82,7 @@ const renderReportsFile = (samples: (readonly [RatedDifficultyType, RatedSampleP
         "import { DifficultyEnum } from '@suuudokuuu/generator';",
         "import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';",
         '',
-        "import type { TierTechniqueReportInterface } from '../interfaces/tier-technique-report.interface.ts';",
+        "import type { TierTechniqueReportInterface } from '../interface/tier-technique-report.interface.ts';",
         '',
         `export const TIER_TECHNIQUE_REPORTS: TierTechniqueReportInterface[] = ${JSON.stringify(
             buildTierTechniqueReports(samples),

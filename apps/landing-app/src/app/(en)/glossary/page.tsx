@@ -1,19 +1,18 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
-import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
-import { TechniqueGlossaryEntry } from '../../../techniques/components/technique-glossary-entry/technique-glossary-entry.tsx';
-import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary.tsx';
-import { TECHNIQUE_PAGE_LADDER } from '../../../techniques/constants/technique-page-ladder.constant.ts';
-import { howToPlayPageMetadata } from '../how-to-play/metadata.ts';
-import { homePageMetadata } from '../metadata.ts';
-import { aicPageMetadata } from '../techniques/aic/metadata.ts';
-import { techniquesPageMetadata } from '../techniques/metadata.ts';
-
-import { glossaryPageMetadata } from './metadata.ts';
+import { homePageMetadata } from '../../../home/metadata/home-page.metadata.ts';
+import { glossaryPageMetadata } from '../../../lesson/metadata/glossary-page.metadata.ts';
+import { howToPlayPageMetadata } from '../../../lesson/metadata/how-to-play-page.metadata.ts';
+import { ArticleSchema } from '../../../seo/component/article-schema.component.tsx';
+import { FaqPage } from '../../../seo/component/faq-page.component.tsx';
+import { PageHeader } from '../../../seo/component/page-header.component.tsx';
+import { buildPageMetadata } from '../../../seo/util/build-page-metadata.util.ts';
+import { TechniqueGlossaryEntry } from '../../../technique/component/technique-glossary-entry.component.tsx';
+import { TechniqueSummary } from '../../../technique/component/technique-summary.component.tsx';
+import { TECHNIQUE_PAGE_LADDER } from '../../../technique/constant/technique-page-ladder.constant.ts';
+import { aicPageMetadata } from '../../../technique/metadata/aic-page.metadata.ts';
+import { techniquesPageMetadata } from '../../../technique/metadata/techniques-page.metadata.ts';
 
 import type { Metadata } from 'next';
 

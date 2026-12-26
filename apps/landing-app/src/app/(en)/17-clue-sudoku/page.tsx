@@ -1,21 +1,20 @@
 import { HELL_CORPUS_MAXIMUM_GIVEN_COUNT, HELL_CORPUS_MINIMUM_GIVEN_COUNT } from '@suuudokuuu/hell-corpus';
 import Link from 'next/link';
 
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
-import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
-import { SITE_PLAY_URL } from '../../../seo/constants/site.constant.ts';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
-import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary.tsx';
-import { sudokuCluesVsDifficultyPageMetadata } from '../guides/sudoku-clues-vs-difficulty/metadata.ts';
-import { hardestSudokuPuzzlesPageMetadata } from '../hardest-sudoku-puzzles/metadata.ts';
-import { homePageMetadata } from '../metadata.ts';
-import { hellSudokuPageMetadata } from '../sudoku/hell/metadata.ts';
-import { aicPageMetadata } from '../techniques/aic/metadata.ts';
-import { techniquesPageMetadata } from '../techniques/metadata.ts';
-import { xChainPageMetadata } from '../techniques/x-chain/metadata.ts';
-
-import { seventeenClueSudokuPageMetadata } from './metadata.ts';
+import { SITE_PLAY_URL } from '../../../@generic/constant/site-play-url.constant.ts';
+import { hellSudokuPageMetadata } from '../../../difficulty/metadata/hell-sudoku-page.metadata.ts';
+import { hardestSudokuPuzzlesPageMetadata } from '../../../famous-puzzle/metadata/hardest-sudoku-puzzles-page.metadata.ts';
+import { homePageMetadata } from '../../../home/metadata/home-page.metadata.ts';
+import { seventeenClueSudokuPageMetadata } from '../../../rating/metadata/seventeen-clue-sudoku-page.metadata.ts';
+import { sudokuCluesVsDifficultyPageMetadata } from '../../../rating/metadata/sudoku-clues-vs-difficulty-page.metadata.ts';
+import { ArticleSchema } from '../../../seo/component/article-schema.component.tsx';
+import { FaqPage } from '../../../seo/component/faq-page.component.tsx';
+import { PageHeader } from '../../../seo/component/page-header.component.tsx';
+import { buildPageMetadata } from '../../../seo/util/build-page-metadata.util.ts';
+import { TechniqueSummary } from '../../../technique/component/technique-summary.component.tsx';
+import { aicPageMetadata } from '../../../technique/metadata/aic-page.metadata.ts';
+import { techniquesPageMetadata } from '../../../technique/metadata/techniques-page.metadata.ts';
+import { xChainPageMetadata } from '../../../technique/metadata/x-chain-page.metadata.ts';
 
 import type { Metadata } from 'next';
 

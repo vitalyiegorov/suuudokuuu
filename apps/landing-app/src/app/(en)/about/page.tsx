@@ -1,24 +1,21 @@
 import Link from 'next/link';
 
-import { JsonLd } from '../../../seo/components/json-ld/json-ld.tsx';
-import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
-import { AUTHOR_PERSON_SCHEMA, SCHEMA_CONTEXT } from '../../../seo/constants/schema.constant.ts';
-import {
-    DEFAULT_LOCALE,
-    SITE_AUTHOR_NAME,
-    SITE_AUTHOR_PROFILE_URL,
-    SITE_GITHUB_URL,
-    SITE_LICENSE,
-    SITE_NAME
-} from '../../../seo/constants/site.constant.ts';
-import { buildLocaleUrl } from '../../../seo/utils/build-locale-url.util.ts';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
-import { sudokuDifficultyRatingPageMetadata } from '../guides/sudoku-difficulty-rating/metadata.ts';
-import { homePageMetadata } from '../metadata.ts';
-import { techniquesPageMetadata } from '../techniques/metadata.ts';
-import { whySuuudokuuuPageMetadata } from '../why-suuudokuuu/metadata.ts';
-
-import { aboutPageMetadata } from './metadata.ts';
+import { SITE_AUTHOR_NAME } from '../../../@generic/constant/site-author-name.constant.ts';
+import { SITE_LICENSE } from '../../../@generic/constant/site-license.constant.ts';
+import { SITE_LINKS } from '../../../@generic/constant/site-links.constant.ts';
+import { SITE_NAME } from '../../../@generic/constant/site-name.constant.ts';
+import { homePageMetadata } from '../../../home/metadata/home-page.metadata.ts';
+import { DEFAULT_LOCALE } from '../../../i18n/constant/default-locale.constant.ts';
+import { aboutPageMetadata } from '../../../product/metadata/about-page.metadata.ts';
+import { whySuuudokuuuPageMetadata } from '../../../product/metadata/why-suuudokuuu-page.metadata.ts';
+import { sudokuDifficultyRatingPageMetadata } from '../../../rating/metadata/sudoku-difficulty-rating-page.metadata.ts';
+import { JsonLd } from '../../../seo/component/json-ld.component.tsx';
+import { PageHeader } from '../../../seo/component/page-header.component.tsx';
+import { AUTHOR_PERSON_SCHEMA } from '../../../seo/constant/author-person-schema.constant.ts';
+import { SCHEMA_CONTEXT } from '../../../seo/constant/schema-context.constant.ts';
+import { buildLocaleUrl } from '../../../seo/util/build-locale-url.util.ts';
+import { buildPageMetadata } from '../../../seo/util/build-page-metadata.util.ts';
+import { techniquesPageMetadata } from '../../../technique/metadata/techniques-page.metadata.ts';
 
 import type { Metadata } from 'next';
 
@@ -46,13 +43,13 @@ const AboutPage = () => (
         <h2>Who builds {SITE_NAME}</h2>
         <p>
             {SITE_AUTHOR_NAME} is the author and maintainer of the project. His public profile and the rest of his work are on{' '}
-            <a href={SITE_AUTHOR_PROFILE_URL}>GitHub</a>. The guides and technique pages on this site are published under his name, and the
-            numbers in them come from the same code the game runs, not from hand-written estimates.
+            <a href={SITE_LINKS.AUTHOR_PROFILE}>GitHub</a>. The guides and technique pages on this site are published under his name, and
+            the numbers in them come from the same code the game runs, not from hand-written estimates.
         </p>
         <h2>Why the source is public</h2>
         <p>
             The whole project, including the puzzle generator, the solvers, the technique detector, the app and this website, lives in one
-            public repository under the {SITE_LICENSE} license: <a href={SITE_GITHUB_URL}>{SITE_GITHUB_URL}</a>. The reasoning is on the{' '}
+            public repository under the {SITE_LICENSE} license: <a href={SITE_LINKS.GITHUB}>{SITE_LINKS.GITHUB}</a>. The reasoning is on the{' '}
             <Link href={whySuuudokuuuPageMetadata.path}>why {SITE_NAME}</Link> page: when the code that picks your puzzle and explains your
             hint is public, you do not have to take claims about advertising, tracking or fairness on trust.
         </p>
@@ -67,8 +64,8 @@ const AboutPage = () => (
         <h2>Contact</h2>
         <p>
             The same link sits in the app’s settings footer. Bug reports, feature requests, wrong technique explanations and corrections to
-            a published number all go to the public <a href={`${SITE_GITHUB_URL}/issues`}>issue tracker</a>, where the next reader with the
-            same question can find the answer. Pull requests are welcome in the same repository.
+            a published number all go to the public <a href={`${SITE_LINKS.GITHUB}/issues`}>issue tracker</a>, where the next reader with
+            the same question can find the answer. Pull requests are welcome in the same repository.
         </p>
     </main>
 );

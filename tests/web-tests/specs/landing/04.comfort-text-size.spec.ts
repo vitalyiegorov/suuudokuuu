@@ -1,9 +1,5 @@
 import { expect, test } from '@playwright/test';
-import {
-    COMFORT_SCALE_CSS_PROPERTY,
-    COMFORT_SCALE_STEPS,
-    COMFORT_SCALE_STORAGE_KEY
-} from '@suuudokuuu/landing-app/src/chrome/constants/comfort-scale.constant';
+import { COMFORT_SCALE } from '@suuudokuuu/landing-app/src/chrome/constant/comfort-scale.constant';
 
 import { isDefined } from '@rnw-community/shared';
 
@@ -13,7 +9,7 @@ import type { Page } from '@playwright/test';
 
 const techniquePagePath = '/techniques/x-wing';
 
-const [, , LARGEST_COMFORT_SCALE_STEP] = COMFORT_SCALE_STEPS;
+const [, , LARGEST_COMFORT_SCALE_STEP] = COMFORT_SCALE.STEPS;
 
 if (!isDefined(LARGEST_COMFORT_SCALE_STEP)) {
     throw new Error('The landing ships no third text-size step');
@@ -37,7 +33,7 @@ test('renders the three text-size steps with the default one pressed', async ({ 
 
     const textSizeGroup = page.getByRole('group', { name: 'Text size' });
 
-    await expect(textSizeGroup.getByRole('button')).toHaveText(COMFORT_SCALE_STEPS.map(step => step.symbol));
+    await expect(textSizeGroup.getByRole('button')).toHaveText(COMFORT_SCALE.STEPS.map(step => step.symbol));
     await expect(textSizeGroup.getByRole('button', { name: defaultStepName })).toHaveAttribute('aria-pressed', 'true');
     await expect(textSizeGroup.getByRole('button', { name: largestStepName })).toHaveAttribute('aria-pressed', 'false');
 });
@@ -60,7 +56,7 @@ test('grows the root type scale and the board with it, and keeps the choice acro
 
     expect(scaledFontSize).toBeCloseTo(defaultFontSize * LARGEST_COMFORT_SCALE_STEP.scale, 1);
     expect(await readBoardCellWidth(page)).toBeGreaterThan(defaultCellWidth);
-    expect(await page.evaluate(key => window.localStorage.getItem(key), COMFORT_SCALE_STORAGE_KEY)).toBe(LARGEST_COMFORT_SCALE_STEP.id);
+    expect(await page.evaluate(key => window.localStorage.getItem(key), COMFORT_SCALE.STORAGE_KEY)).toBe(LARGEST_COMFORT_SCALE_STEP.id);
 
     await page.reload();
 
@@ -72,9 +68,9 @@ test('grows the root type scale and the board with it, and keeps the choice acro
 test('ships the pre-paint comfort script ahead of the site chrome and exports the default scale', async ({ request }) => {
     const html = await fetchPageHtml(request, techniquePagePath);
 
-    expect(html.indexOf(COMFORT_SCALE_STORAGE_KEY)).toBeLessThan(html.indexOf('<header class="site-header">'));
-    expect(html).toContain(`setProperty('${COMFORT_SCALE_CSS_PROPERTY}'`);
-    expect(html).not.toContain(`style="${COMFORT_SCALE_CSS_PROPERTY}`);
+    expect(html.indexOf(COMFORT_SCALE.STORAGE_KEY)).toBeLessThan(html.indexOf('<header class="site-header">'));
+    expect(html).toContain(`setProperty('${COMFORT_SCALE.CSS_PROPERTY}'`);
+    expect(html).not.toContain(`style="${COMFORT_SCALE.CSS_PROPERTY}`);
 });
 
 for (const storageMethod of ['getItem', 'setItem']) {

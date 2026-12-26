@@ -2,34 +2,33 @@ import { infinityCorpusSize } from '@suuudokuuu/hell-corpus';
 import { SE_RATING_CEILING } from '@suuudokuuu/rating';
 import Link from 'next/link';
 
-import { AI_ESCARGOT, EASTER_MONSTER, EVEREST, GOLDEN_NUGGET, PLATINUM_BLONDE } from '../../../hardest/constants/famous-puzzle.constant.ts';
-import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board.tsx';
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
-import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
-import { SITE_PLAY_URL } from '../../../seo/constants/site.constant.ts';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
-import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary.tsx';
-import { seventeenClueSudokuPageMetadata } from '../17-clue-sudoku/metadata.ts';
-import { sudokuDifficultyRatingPageMetadata } from '../guides/sudoku-difficulty-rating/metadata.ts';
-import { homePageMetadata } from '../metadata.ts';
-import { printableHellSudokuPageMetadata } from '../printable/hell/metadata.ts';
-import { printableInfinitySudokuPageMetadata } from '../printable/infinity/metadata.ts';
-import { hellSudokuPageMetadata } from '../sudoku/hell/metadata.ts';
-import { infinitySudokuPageMetadata } from '../sudoku/infinity/metadata.ts';
-import { aicPageMetadata } from '../techniques/aic/metadata.ts';
-import { techniquesPageMetadata } from '../techniques/metadata.ts';
-import { nishioForcingChainPageMetadata } from '../techniques/nishio-forcing-chain/metadata.ts';
-import { xChainPageMetadata } from '../techniques/x-chain/metadata.ts';
-
-import { aiEscargotPageMetadata } from './ai-escargot/metadata.ts';
-import { easterMonsterPageMetadata } from './easter-monster/metadata.ts';
-import { everestPageMetadata } from './everest/metadata.ts';
-import { goldenNuggetPageMetadata } from './golden-nugget/metadata.ts';
-import { kolkPageMetadata } from './kolk/metadata.ts';
-import { hardestSudokuPuzzlesPageMetadata } from './metadata.ts';
-import { platinumBlondePageMetadata } from './platinum-blonde/metadata.ts';
-import { silverPlatePageMetadata } from './silver-plate/metadata.ts';
+import { SITE_PLAY_URL } from '../../../@generic/constant/site-play-url.constant.ts';
+import { hellSudokuPageMetadata } from '../../../difficulty/metadata/hell-sudoku-page.metadata.ts';
+import { infinitySudokuPageMetadata } from '../../../difficulty/metadata/infinity-sudoku-page.metadata.ts';
+import { FAMOUS_PUZZLES } from '../../../famous-puzzle/constant/famous-puzzles.constant.ts';
+import { aiEscargotPageMetadata } from '../../../famous-puzzle/metadata/ai-escargot-page.metadata.ts';
+import { easterMonsterPageMetadata } from '../../../famous-puzzle/metadata/easter-monster-page.metadata.ts';
+import { everestPageMetadata } from '../../../famous-puzzle/metadata/everest-page.metadata.ts';
+import { goldenNuggetPageMetadata } from '../../../famous-puzzle/metadata/golden-nugget-page.metadata.ts';
+import { hardestSudokuPuzzlesPageMetadata } from '../../../famous-puzzle/metadata/hardest-sudoku-puzzles-page.metadata.ts';
+import { kolkPageMetadata } from '../../../famous-puzzle/metadata/kolk-page.metadata.ts';
+import { platinumBlondePageMetadata } from '../../../famous-puzzle/metadata/platinum-blonde-page.metadata.ts';
+import { silverPlatePageMetadata } from '../../../famous-puzzle/metadata/silver-plate-page.metadata.ts';
+import { homePageMetadata } from '../../../home/metadata/home-page.metadata.ts';
+import { printableHellSudokuPageMetadata } from '../../../printable/metadata/printable-hell-sudoku-page.metadata.ts';
+import { printableInfinitySudokuPageMetadata } from '../../../printable/metadata/printable-infinity-sudoku-page.metadata.ts';
+import { PuzzleBoard } from '../../../puzzle/component/puzzle-board.component.tsx';
+import { seventeenClueSudokuPageMetadata } from '../../../rating/metadata/seventeen-clue-sudoku-page.metadata.ts';
+import { sudokuDifficultyRatingPageMetadata } from '../../../rating/metadata/sudoku-difficulty-rating-page.metadata.ts';
+import { ArticleSchema } from '../../../seo/component/article-schema.component.tsx';
+import { FaqPage } from '../../../seo/component/faq-page.component.tsx';
+import { PageHeader } from '../../../seo/component/page-header.component.tsx';
+import { buildPageMetadata } from '../../../seo/util/build-page-metadata.util.ts';
+import { TechniqueSummary } from '../../../technique/component/technique-summary.component.tsx';
+import { aicPageMetadata } from '../../../technique/metadata/aic-page.metadata.ts';
+import { nishioForcingChainPageMetadata } from '../../../technique/metadata/nishio-forcing-chain-page.metadata.ts';
+import { techniquesPageMetadata } from '../../../technique/metadata/techniques-page.metadata.ts';
+import { xChainPageMetadata } from '../../../technique/metadata/x-chain-page.metadata.ts';
 
 import type { Metadata } from 'next';
 
@@ -131,7 +130,9 @@ const HardestSudokuPuzzlesPage = () => (
             puzzle most people mean when they first ask about the hardest sudoku ever made. Source:{' '}
             <a href="https://www.sudokuwiki.org/Escargot">SudokuWiki, “AI Escargot”</a>.
         </p>
-        <PuzzleBoard givens={AI_ESCARGOT.givens}>Arto Inkala’s AI Escargot (2006), 23 givens, commonly rated around SE 10.6.</PuzzleBoard>
+        <PuzzleBoard givens={FAMOUS_PUZZLES.AI_ESCARGOT.givens}>
+            Arto Inkala’s AI Escargot (2006), 23 givens, commonly rated around SE 10.6.
+        </PuzzleBoard>
         <p>
             <Link href={aiEscargotPageMetadata.path}>Play AI Escargot online</Link>, print it and read its step-by-step solution.
         </p>
@@ -144,7 +145,9 @@ const HardestSudokuPuzzlesPage = () => (
             <a href="https://www.stolaf.edu/people/hansonr/sudoku/easter_monster.htm">Hanson and Marans, “Easter Monster”</a> and{' '}
             <a href="https://www.sudokuone.com/sweb/extra/easter/a_em.htm">SudokuOne, “A General Sudoku Logic”</a>.
         </p>
-        <PuzzleBoard givens={EASTER_MONSTER.givens}>Easter Monster as published by Hanson and Marans (2008), 21 givens.</PuzzleBoard>
+        <PuzzleBoard givens={FAMOUS_PUZZLES.EASTER_MONSTER.givens}>
+            Easter Monster as published by Hanson and Marans (2008), 21 givens.
+        </PuzzleBoard>
         <p>
             <Link href={easterMonsterPageMetadata.path}>Play Easter Monster online, print it and read its step-by-step solution</Link>.
         </p>
@@ -155,7 +158,7 @@ const HardestSudokuPuzzlesPage = () => (
             every puzzle at this end — the exact figure moves depending on which rater produced it. Source:{' '}
             <a href="http://forum.enjoysudoku.com/golden-nugget-challenge-t35955.html">Sudoku Players’ Forum, “Golden Nugget challenge”</a>.
         </p>
-        <PuzzleBoard givens={GOLDEN_NUGGET.givens}>Golden Nugget, 21 givens, commonly rated around SE 11.9.</PuzzleBoard>
+        <PuzzleBoard givens={FAMOUS_PUZZLES.GOLDEN_NUGGET.givens}>Golden Nugget, 21 givens, commonly rated around SE 11.9.</PuzzleBoard>
         <p>
             <Link href={goldenNuggetPageMetadata.path}>Play Golden Nugget online, print it and read its step-by-step solution</Link>.
         </p>
@@ -167,7 +170,7 @@ const HardestSudokuPuzzlesPage = () => (
             span the whole board at once. Source:{' '}
             <a href="https://groups.google.com/g/sci.math/c/HXZfuNub7Cs">sci.math, “Platinum Blonde”</a>.
         </p>
-        <PuzzleBoard givens={PLATINUM_BLONDE.givens}>Platinum Blonde, 21 givens, commonly rated around SE 10.9.</PuzzleBoard>
+        <PuzzleBoard givens={FAMOUS_PUZZLES.PLATINUM_BLONDE.givens}>Platinum Blonde, 21 givens, commonly rated around SE 10.9.</PuzzleBoard>
         <p>
             <Link href={platinumBlondePageMetadata.path}>Play Platinum Blonde online, print it and read its step-by-step solution</Link>.
         </p>
@@ -178,7 +181,9 @@ const HardestSudokuPuzzlesPage = () => (
             high enough that different SE implementations disagree by several tenths depending on which chain types they model. Source:{' '}
             <a href="https://www.sudokuwiki.org/Arto_Inkala_Sudoku">SudokuWiki, “Arto Inkala Sudoku”</a>.
         </p>
-        <PuzzleBoard givens={EVEREST.givens}>Arto Inkala’s “Everest” (2012), 21 givens, commonly rated around SE 11.9.</PuzzleBoard>
+        <PuzzleBoard givens={FAMOUS_PUZZLES.EVEREST.givens}>
+            Arto Inkala’s “Everest” (2012), 21 givens, commonly rated around SE 11.9.
+        </PuzzleBoard>
         <p>
             <Link href={everestPageMetadata.path}>Play Everest online, print it and read its step-by-step solution</Link>.
         </p>

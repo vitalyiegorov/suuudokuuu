@@ -1,8 +1,7 @@
-import { PrintableNightmareSudokuPage } from '../../../../printable/components/printable-nightmare-sudoku-page/printable-nightmare-sudoku-page.tsx';
-import { DEFAULT_LOCALE } from '../../../../seo/constants/site.constant.ts';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
-
-import { printableNightmareSudokuPageMetadata } from './metadata.ts';
+import { DEFAULT_LOCALE } from '../../../../i18n/constant/default-locale.constant.ts';
+import { printableNightmareSudokuPageMetadata } from '../../../../printable/metadata/printable-nightmare-sudoku-page.metadata.ts';
+import { PrintableNightmareSudokuPage } from '../../../../printable/screen/printable-nightmare-sudoku-page.screen.tsx';
+import { buildPageMetadata } from '../../../../seo/util/build-page-metadata.util.ts';
 
 import type { Metadata } from 'next';
 

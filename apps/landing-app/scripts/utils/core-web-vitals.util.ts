@@ -4,7 +4,7 @@ import * as HttpClient from 'effect/http/HttpClient';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { SITE_ORIGIN } from '../../src/seo/constants/site.constant.ts';
+import { SITE_ORIGIN } from '../../src/@generic/constant/site-origin.constant.ts';
 
 import { isJsonRecord, isOk, readArray, readJsonResponse, readNumber, readRecord, readString } from './read-json.util.ts';
 

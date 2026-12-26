@@ -7,90 +7,90 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: fr\n"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "{cellLabel}, empty"
 msgstr "{cellLabel}, vide"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Apply to the board"
 msgstr "Appliquer à la grille"
 
-#: src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx
+#: src/difficulty/component/difficulty-live-board.component.tsx
 msgid "Easy"
 msgstr "Facile"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Enter {value}, {remaining} still missing"
 msgstr "Saisir {value}, il en manque encore {remaining}"
 
-#: src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx
+#: src/difficulty/component/difficulty-live-board.component.tsx
 msgid "Hard"
 msgstr "Difficile"
 
-#: src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx
+#: src/difficulty/component/difficulty-live-board.component.tsx
 msgid "Hell"
 msgstr "Enfer"
 
-#: src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx
+#: src/difficulty/component/difficulty-live-board.component.tsx
 msgid "Infinity"
 msgstr "Infini"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Interactive Sudoku board"
 msgstr "Grille de sudoku interactive"
 
-#: src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx
+#: src/difficulty/component/difficulty-live-board.component.tsx
 msgid "Medium"
 msgstr "Moyen"
 
-#: src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx
+#: src/difficulty/component/difficulty-live-board.component.tsx
 msgid "New {difficultyName} puzzle"
 msgstr "Nouvelle grille {difficultyName}"
 
-#: src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx
+#: src/difficulty/component/difficulty-live-board.component.tsx
 msgid "Newbie"
 msgstr "Novice"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Next step"
 msgstr "Étape suivante"
 
-#: src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx
+#: src/difficulty/component/difficulty-live-board.component.tsx
 msgid "Nightmare"
 msgstr "Cauchemar"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Notes"
 msgstr "Notes"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Number pad"
 msgstr "Pavé numérique"
 
-#: src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx
+#: src/difficulty/component/difficulty-live-board.component.tsx
 msgid "Play {difficultyName} in the full app"
 msgstr "Jouer en {difficultyName} dans l’application complète"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Previous step"
 msgstr "Étape précédente"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Redo"
 msgstr "Rétablir"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Restart walkthrough"
 msgstr "Recommencer le pas-à-pas"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Step {step} of {stepCount}"
 msgstr "Étape {step} sur {stepCount}"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Technique walkthrough"
 msgstr "Pas-à-pas de la technique"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Undo"
 msgstr "Annuler"

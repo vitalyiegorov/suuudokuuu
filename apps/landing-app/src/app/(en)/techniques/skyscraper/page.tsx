@@ -1,19 +1,18 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { FaqPage } from '../../../../seo/components/faq-page/faq-page.tsx';
-import { HowTo } from '../../../../seo/components/how-to/how-to.tsx';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
-import { TechniquePageHeader } from '../../../../techniques/components/technique-page-header/technique-page-header.tsx';
-import { TechniqueSummary } from '../../../../techniques/components/technique-summary/technique-summary.tsx';
-import { TechniqueWorkedExample } from '../../../../techniques/components/technique-worked-example/technique-worked-example.tsx';
-import { techniquesPageMetadata } from '../metadata.ts';
-import { turbotFishPageMetadata } from '../turbot-fish/metadata.ts';
-import { twoStringKitePageMetadata } from '../two-string-kite/metadata.ts';
-import { xChainPageMetadata } from '../x-chain/metadata.ts';
-import { xWingPageMetadata } from '../x-wing/metadata.ts';
-
-import { skyscraperPageMetadata } from './metadata.ts';
+import { FaqPage } from '../../../../seo/component/faq-page.component.tsx';
+import { HowTo } from '../../../../seo/component/how-to.component.tsx';
+import { buildPageMetadata } from '../../../../seo/util/build-page-metadata.util.ts';
+import { TechniquePageHeader } from '../../../../technique/component/technique-page-header.component.tsx';
+import { TechniqueSummary } from '../../../../technique/component/technique-summary.component.tsx';
+import { TechniqueWorkedExample } from '../../../../technique/component/technique-worked-example.component.tsx';
+import { skyscraperPageMetadata } from '../../../../technique/metadata/skyscraper-page.metadata.ts';
+import { techniquesPageMetadata } from '../../../../technique/metadata/techniques-page.metadata.ts';
+import { turbotFishPageMetadata } from '../../../../technique/metadata/turbot-fish-page.metadata.ts';
+import { twoStringKitePageMetadata } from '../../../../technique/metadata/two-string-kite-page.metadata.ts';
+import { xChainPageMetadata } from '../../../../technique/metadata/x-chain-page.metadata.ts';
+import { xWingPageMetadata } from '../../../../technique/metadata/x-wing-page.metadata.ts';
 
 import type { Metadata } from 'next';
 

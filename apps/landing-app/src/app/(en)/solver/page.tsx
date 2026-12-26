@@ -2,26 +2,25 @@ import { SE_RATING_CEILING } from '@suuudokuuu/rating';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { IslandLocaleProvider } from '../../../i18n/components/island-locale-provider/island-locale-provider.tsx';
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
-import { HowTo } from '../../../seo/components/how-to/how-to.tsx';
-import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
-import { SITE_PLAY_URL } from '../../../seo/constants/site.constant.ts';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
-import { SolverWorkbench } from '../../../solver/components/solver-workbench/solver-workbench.tsx';
-import { TechniqueLinkList } from '../../../techniques/components/technique-link-list/technique-link-list.tsx';
-import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary.tsx';
-import { TECHNIQUE_PAGE_LADDER } from '../../../techniques/constants/technique-page-ladder.constant.ts';
-import { seventeenClueSudokuPageMetadata } from '../17-clue-sudoku/metadata.ts';
-import { sudokuDifficultyRatingPageMetadata } from '../guides/sudoku-difficulty-rating/metadata.ts';
-import { hardestSudokuPuzzlesPageMetadata } from '../hardest-sudoku-puzzles/metadata.ts';
-import { howToPlayPageMetadata } from '../how-to-play/metadata.ts';
-import { homePageMetadata } from '../metadata.ts';
-import { sudokuScannerPageMetadata } from '../sudoku-scanner/metadata.ts';
-import { techniquesPageMetadata } from '../techniques/metadata.ts';
-
-import { solverPageMetadata } from './metadata.ts';
+import { SITE_PLAY_URL } from '../../../@generic/constant/site-play-url.constant.ts';
+import { hardestSudokuPuzzlesPageMetadata } from '../../../famous-puzzle/metadata/hardest-sudoku-puzzles-page.metadata.ts';
+import { homePageMetadata } from '../../../home/metadata/home-page.metadata.ts';
+import { IslandLocaleProvider } from '../../../i18n/component/island-locale-provider.component.tsx';
+import { howToPlayPageMetadata } from '../../../lesson/metadata/how-to-play-page.metadata.ts';
+import { sudokuScannerPageMetadata } from '../../../product/metadata/sudoku-scanner-page.metadata.ts';
+import { seventeenClueSudokuPageMetadata } from '../../../rating/metadata/seventeen-clue-sudoku-page.metadata.ts';
+import { sudokuDifficultyRatingPageMetadata } from '../../../rating/metadata/sudoku-difficulty-rating-page.metadata.ts';
+import { ArticleSchema } from '../../../seo/component/article-schema.component.tsx';
+import { FaqPage } from '../../../seo/component/faq-page.component.tsx';
+import { HowTo } from '../../../seo/component/how-to.component.tsx';
+import { PageHeader } from '../../../seo/component/page-header.component.tsx';
+import { buildPageMetadata } from '../../../seo/util/build-page-metadata.util.ts';
+import { SolverWorkbench } from '../../../solver/component/solver-workbench.component.tsx';
+import { solverPageMetadata } from '../../../solver/metadata/solver-page.metadata.ts';
+import { TechniqueLinkList } from '../../../technique/component/technique-link-list.component.tsx';
+import { TechniqueSummary } from '../../../technique/component/technique-summary.component.tsx';
+import { TECHNIQUE_PAGE_LADDER } from '../../../technique/constant/technique-page-ladder.constant.ts';
+import { techniquesPageMetadata } from '../../../technique/metadata/techniques-page.metadata.ts';
 
 import type { Metadata } from 'next';
 

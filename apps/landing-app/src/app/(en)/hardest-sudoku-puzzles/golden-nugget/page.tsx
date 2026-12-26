@@ -1,17 +1,16 @@
 import Link from 'next/link';
 
-import { FamousPuzzleBoard } from '../../../../hardest/components/famous-puzzle-board/famous-puzzle-board.tsx';
-import { FamousPuzzlePageHeader } from '../../../../hardest/components/famous-puzzle-page-header/famous-puzzle-page-header.tsx';
-import { FamousPuzzleWalkthrough } from '../../../../hardest/components/famous-puzzle-walkthrough/famous-puzzle-walkthrough.tsx';
-import { GOLDEN_NUGGET } from '../../../../hardest/constants/famous-puzzle.constant.ts';
-import { FaqPage } from '../../../../seo/components/faq-page/faq-page.tsx';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
-import { infinitySudokuPageMetadata } from '../../sudoku/infinity/metadata.ts';
-import { cellForcingChainPageMetadata } from '../../techniques/cell-forcing-chain/metadata.ts';
-import { everestPageMetadata } from '../everest/metadata.ts';
-import { hardestSudokuPuzzlesPageMetadata } from '../metadata.ts';
-
-import { goldenNuggetPageMetadata } from './metadata.ts';
+import { infinitySudokuPageMetadata } from '../../../../difficulty/metadata/infinity-sudoku-page.metadata.ts';
+import { FamousPuzzleBoard } from '../../../../famous-puzzle/component/famous-puzzle-board.component.tsx';
+import { FamousPuzzlePageHeader } from '../../../../famous-puzzle/component/famous-puzzle-page-header.component.tsx';
+import { FamousPuzzleWalkthrough } from '../../../../famous-puzzle/component/famous-puzzle-walkthrough.component.tsx';
+import { FAMOUS_PUZZLES } from '../../../../famous-puzzle/constant/famous-puzzles.constant.ts';
+import { everestPageMetadata } from '../../../../famous-puzzle/metadata/everest-page.metadata.ts';
+import { goldenNuggetPageMetadata } from '../../../../famous-puzzle/metadata/golden-nugget-page.metadata.ts';
+import { hardestSudokuPuzzlesPageMetadata } from '../../../../famous-puzzle/metadata/hardest-sudoku-puzzles-page.metadata.ts';
+import { FaqPage } from '../../../../seo/component/faq-page.component.tsx';
+import { buildPageMetadata } from '../../../../seo/util/build-page-metadata.util.ts';
+import { cellForcingChainPageMetadata } from '../../../../technique/metadata/cell-forcing-chain-page.metadata.ts';
 
 import type { Metadata } from 'next';
 
@@ -42,7 +41,9 @@ const GoldenNuggetPage = () => (
             of the scale. Play the original grid below in your browser or in the app, print it, and follow the engine’s full solution
             further down.
         </p>
-        <FamousPuzzleBoard puzzle={GOLDEN_NUGGET}>Golden Nugget, 21 givens, as posted to the Sudoku Players’ Forum.</FamousPuzzleBoard>
+        <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.GOLDEN_NUGGET}>
+            Golden Nugget, 21 givens, as posted to the Sudoku Players’ Forum.
+        </FamousPuzzleBoard>
         <h2>Where Golden Nugget comes from</h2>
         <p>
             Golden Nugget was not a newspaper puzzle. It came out of the forum where the people who write sudoku rating programs compare
@@ -57,7 +58,7 @@ const GoldenNuggetPage = () => (
             <Link href={hardestSudokuPuzzlesPageMetadata.path}>hardest sudoku puzzles</Link> page.
         </p>
         <h2>The Golden Nugget solution, step by step</h2>
-        <FamousPuzzleWalkthrough puzzle={GOLDEN_NUGGET} />
+        <FamousPuzzleWalkthrough puzzle={FAMOUS_PUZZLES.GOLDEN_NUGGET} />
         <p>
             Where the engine has to fill a cell from the solution, its chains have run out of reach. That is the honest signature of an SE
             11.9 grid: the deductions it needs are longer and more nested than a{' '}

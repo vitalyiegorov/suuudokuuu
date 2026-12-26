@@ -1,8 +1,8 @@
-import { homePageMetadata } from '../(en)/metadata.ts';
-import { HomePage } from '../../home/components/home-page/home-page.tsx';
-import { buildLocaleStaticParams } from '../../seo/utils/build-locale-static-params.util.ts';
-import { buildPageMetadata } from '../../seo/utils/build-page-metadata.util.ts';
-import { resolveLocaleSegment } from '../../seo/utils/resolve-locale-segment.util.ts';
+import { homePageMetadata } from '../../home/metadata/home-page.metadata.ts';
+import { HomePage } from '../../home/screen/home-page.screen.tsx';
+import { buildLocaleStaticParams } from '../../seo/util/build-locale-static-params.util.ts';
+import { buildPageMetadata } from '../../seo/util/build-page-metadata.util.ts';
+import { resolveLocaleSegment } from '../../seo/util/resolve-locale-segment.util.ts';
 
 import type { Metadata } from 'next';
 

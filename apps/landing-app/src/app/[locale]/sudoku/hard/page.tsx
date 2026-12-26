@@ -1,8 +1,8 @@
-import { hardSudokuPageMetadata } from '../../../(en)/sudoku/hard/metadata.ts';
-import { HardSudokuPage } from '../../../../difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx';
-import { buildLocaleStaticParams } from '../../../../seo/utils/build-locale-static-params.util.ts';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
-import { resolveLocaleSegment } from '../../../../seo/utils/resolve-locale-segment.util.ts';
+import { hardSudokuPageMetadata } from '../../../../difficulty/metadata/hard-sudoku-page.metadata.ts';
+import { HardSudokuPage } from '../../../../difficulty/screen/hard-sudoku-page.screen.tsx';
+import { buildLocaleStaticParams } from '../../../../seo/util/build-locale-static-params.util.ts';
+import { buildPageMetadata } from '../../../../seo/util/build-page-metadata.util.ts';
+import { resolveLocaleSegment } from '../../../../seo/util/resolve-locale-segment.util.ts';
 
 import type { Metadata } from 'next';
 

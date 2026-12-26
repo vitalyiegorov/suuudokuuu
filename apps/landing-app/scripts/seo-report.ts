@@ -6,7 +6,7 @@ import * as Effect from 'effect/Effect';
 
 import { getErrorMessage, isDefined, isNotEmptyString } from '@rnw-community/shared';
 
-import { SITE_ORIGIN } from '../src/seo/constants/site.constant.ts';
+import { SITE_ORIGIN } from '../src/@generic/constant/site-origin.constant.ts';
 
 import { collectBing } from './utils/bing-webmaster.util.ts';
 import { collectCoreWebVitals } from './utils/core-web-vitals.util.ts';

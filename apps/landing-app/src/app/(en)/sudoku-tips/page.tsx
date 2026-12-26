@@ -1,32 +1,32 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
-import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
-import { SITE_NAME, SITE_PLAY_URL } from '../../../seo/constants/site.constant.ts';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
-import { TechniqueExampleBoard } from '../../../techniques/components/technique-example-board/technique-example-board.tsx';
-import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary.tsx';
-import { buildTechniqueExample } from '../../../techniques/utils/build-technique-example.util.ts';
-import { blankSudokuGridPageMetadata } from '../blank-sudoku-grid/metadata.ts';
-import { techniqueFrequencyByDifficultyPageMetadata } from '../guides/technique-frequency-by-difficulty/metadata.ts';
-import { howToPlayPageMetadata } from '../how-to-play/metadata.ts';
-import { learnSudokuPageMetadata } from '../learn-sudoku/metadata.ts';
-import { homePageMetadata } from '../metadata.ts';
-import { solverPageMetadata } from '../solver/metadata.ts';
-import { newbieSudokuPageMetadata } from '../sudoku/newbie/metadata.ts';
-import { boxLineReductionPageMetadata } from '../techniques/box-line-reduction/metadata.ts';
-import { fullHousePageMetadata } from '../techniques/full-house/metadata.ts';
-import { hiddenPairPageMetadata } from '../techniques/hidden-pair/metadata.ts';
-import { hiddenSinglePageMetadata } from '../techniques/hidden-single/metadata.ts';
-import { techniquesPageMetadata } from '../techniques/metadata.ts';
-import { nakedPairPageMetadata } from '../techniques/naked-pair/metadata.ts';
-import { nakedSinglePageMetadata } from '../techniques/naked-single/metadata.ts';
-import { pointingPairPageMetadata } from '../techniques/pointing-pair/metadata.ts';
-import { xWingPageMetadata } from '../techniques/x-wing/metadata.ts';
-
-import { sudokuTipsPageMetadata } from './metadata.ts';
+import { SITE_NAME } from '../../../@generic/constant/site-name.constant.ts';
+import { SITE_PLAY_URL } from '../../../@generic/constant/site-play-url.constant.ts';
+import { newbieSudokuPageMetadata } from '../../../difficulty/metadata/newbie-sudoku-page.metadata.ts';
+import { homePageMetadata } from '../../../home/metadata/home-page.metadata.ts';
+import { howToPlayPageMetadata } from '../../../lesson/metadata/how-to-play-page.metadata.ts';
+import { learnSudokuPageMetadata } from '../../../lesson/metadata/learn-sudoku-page.metadata.ts';
+import { sudokuTipsPageMetadata } from '../../../lesson/metadata/sudoku-tips-page.metadata.ts';
+import { blankSudokuGridPageMetadata } from '../../../printable/metadata/blank-sudoku-grid-page.metadata.ts';
+import { techniqueFrequencyByDifficultyPageMetadata } from '../../../rating/metadata/technique-frequency-by-difficulty-page.metadata.ts';
+import { ArticleSchema } from '../../../seo/component/article-schema.component.tsx';
+import { FaqPage } from '../../../seo/component/faq-page.component.tsx';
+import { PageHeader } from '../../../seo/component/page-header.component.tsx';
+import { buildPageMetadata } from '../../../seo/util/build-page-metadata.util.ts';
+import { solverPageMetadata } from '../../../solver/metadata/solver-page.metadata.ts';
+import { TechniqueExampleBoard } from '../../../technique/component/technique-example-board.component.tsx';
+import { TechniqueSummary } from '../../../technique/component/technique-summary.component.tsx';
+import { boxLineReductionPageMetadata } from '../../../technique/metadata/box-line-reduction-page.metadata.ts';
+import { fullHousePageMetadata } from '../../../technique/metadata/full-house-page.metadata.ts';
+import { hiddenPairPageMetadata } from '../../../technique/metadata/hidden-pair-page.metadata.ts';
+import { hiddenSinglePageMetadata } from '../../../technique/metadata/hidden-single-page.metadata.ts';
+import { nakedPairPageMetadata } from '../../../technique/metadata/naked-pair-page.metadata.ts';
+import { nakedSinglePageMetadata } from '../../../technique/metadata/naked-single-page.metadata.ts';
+import { pointingPairPageMetadata } from '../../../technique/metadata/pointing-pair-page.metadata.ts';
+import { techniquesPageMetadata } from '../../../technique/metadata/techniques-page.metadata.ts';
+import { xWingPageMetadata } from '../../../technique/metadata/x-wing-page.metadata.ts';
+import { buildTechniqueExample } from '../../../technique/util/build-technique-example.util.ts';
 
 import type { Metadata } from 'next';
 

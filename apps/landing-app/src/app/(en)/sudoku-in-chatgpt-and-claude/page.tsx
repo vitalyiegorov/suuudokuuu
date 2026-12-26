@@ -1,21 +1,22 @@
 import Link from 'next/link';
 
-import { CHAT_PLAY_LINKS } from '../../../play/constants/chat-play-links.constant.ts';
-import { ChatHostEnum } from '../../../play/enums/chat-host.enum.ts';
-import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board.tsx';
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
-import { HowTo } from '../../../seo/components/how-to/how-to.tsx';
-import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
-import { SITE_CHATGPT_PLUGIN_URL, SITE_GITHUB_URL, SITE_NAME, SITE_ORIGIN } from '../../../seo/constants/site.constant.ts';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
-import { dailySudokuPageMetadata } from '../daily-sudoku/metadata.ts';
-import { homePageMetadata } from '../metadata.ts';
-import { privacyPolicyPageMetadata } from '../privacy-policy/metadata.ts';
-import { solverPageMetadata } from '../solver/metadata.ts';
-import { sudokuDifficultiesPageMetadata } from '../sudoku/metadata.ts';
-
-import { sudokuInChatGptAndClaudePageMetadata } from './metadata.ts';
+import { SITE_LINKS } from '../../../@generic/constant/site-links.constant.ts';
+import { SITE_NAME } from '../../../@generic/constant/site-name.constant.ts';
+import { SITE_ORIGIN } from '../../../@generic/constant/site-origin.constant.ts';
+import { dailySudokuPageMetadata } from '../../../daily/metadata/daily-sudoku-page.metadata.ts';
+import { sudokuDifficultiesPageMetadata } from '../../../difficulty/metadata/sudoku-difficulties-page.metadata.ts';
+import { homePageMetadata } from '../../../home/metadata/home-page.metadata.ts';
+import { CHAT_PLAY_LINKS } from '../../../product/constant/chat-play-links.constant.ts';
+import { ChatHostEnum } from '../../../product/enum/chat-host.enum.ts';
+import { privacyPolicyPageMetadata } from '../../../product/metadata/privacy-policy-page.metadata.ts';
+import { sudokuInChatGptAndClaudePageMetadata } from '../../../product/metadata/sudoku-in-chat-gpt-and-claude-page.metadata.ts';
+import { PuzzleBoard } from '../../../puzzle/component/puzzle-board.component.tsx';
+import { ArticleSchema } from '../../../seo/component/article-schema.component.tsx';
+import { FaqPage } from '../../../seo/component/faq-page.component.tsx';
+import { HowTo } from '../../../seo/component/how-to.component.tsx';
+import { PageHeader } from '../../../seo/component/page-header.component.tsx';
+import { buildPageMetadata } from '../../../seo/util/build-page-metadata.util.ts';
+import { solverPageMetadata } from '../../../solver/metadata/solver-page.metadata.ts';
 
 import type { Metadata } from 'next';
 
@@ -66,7 +67,7 @@ const FAQ_ENTRIES = [
         question: 'How do I add Suuudokuuu?',
         answer: (
             <>
-                In ChatGPT, add the <a href={SITE_CHATGPT_PLUGIN_URL}>Suuudokuuu plugin</a>. In Claude, add <code>{MCP_URL}</code> as a
+                In ChatGPT, add the <a href={SITE_LINKS.CHATGPT_PLUGIN}>Suuudokuuu plugin</a>. In Claude, add <code>{MCP_URL}</code> as a
                 custom connector without authentication.
             </>
         )
@@ -85,7 +86,7 @@ const SudokuInChatGptAndClaudePage = () => (
                 </p>
                 <div className="chat-play-buttons">
                     <div className="chat-play-buttons__action">
-                        <a className="technique-embed__action" href={SITE_CHATGPT_PLUGIN_URL} rel="noopener noreferrer" target="_blank">
+                        <a className="technique-embed__action" href={SITE_LINKS.CHATGPT_PLUGIN} rel="noopener noreferrer" target="_blank">
                             Add to ChatGPT
                         </a>
                     </div>
@@ -168,7 +169,7 @@ const SudokuInChatGptAndClaudePage = () => (
                 <h3>ChatGPT</h3>
                 <p>
                     Open the{' '}
-                    <a href={SITE_CHATGPT_PLUGIN_URL} rel="noopener noreferrer" target="_blank">
+                    <a href={SITE_LINKS.CHATGPT_PLUGIN} rel="noopener noreferrer" target="_blank">
                         Suuudokuuu plugin page
                     </a>
                     , add the plugin, and ask ChatGPT for a Sudoku.
@@ -201,7 +202,7 @@ const SudokuInChatGptAndClaudePage = () => (
 
         <FaqPage heading="Sudoku in ChatGPT and Claude FAQ" entries={FAQ_ENTRIES} />
         <p>
-            Report an issue with {SITE_NAME} on <a href={`${SITE_GITHUB_URL}/issues`}>GitHub</a>.
+            Report an issue with {SITE_NAME} on <a href={`${SITE_LINKS.GITHUB}/issues`}>GitHub</a>.
         </p>
     </main>
 );

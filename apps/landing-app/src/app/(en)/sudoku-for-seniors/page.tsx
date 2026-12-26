@@ -1,26 +1,26 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import Link from 'next/link';
 
-import { getDifficultyClueCount } from '../../../difficulty/utils/get-difficulty-clue-count.util.ts';
-import { PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE } from '../../../printable/constants/printable-layout.constant.ts';
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
-import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
-import { SITE_NAME, SITE_PLAY_URL } from '../../../seo/constants/site.constant.ts';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
-import { TechniqueSummary } from '../../../techniques/components/technique-summary/technique-summary.tsx';
-import { accessibleSudokuPageMetadata } from '../accessible-sudoku/metadata.ts';
-import { howToPlayPageMetadata } from '../how-to-play/metadata.ts';
-import { largePrintSudokuPageMetadata } from '../large-print-sudoku/metadata.ts';
-import { homePageMetadata } from '../metadata.ts';
-import { printableEasySudokuPageMetadata } from '../printable/easy/metadata.ts';
-import { printableSudokuPageMetadata } from '../printable/metadata.ts';
-import { printableNewbieSudokuPageMetadata } from '../printable/newbie/metadata.ts';
-import { easySudokuPageMetadata } from '../sudoku/easy/metadata.ts';
-import { newbieSudokuPageMetadata } from '../sudoku/newbie/metadata.ts';
-import { whySuuudokuuuPageMetadata } from '../why-suuudokuuu/metadata.ts';
-
-import { sudokuForSeniorsPageMetadata } from './metadata.ts';
+import { SITE_NAME } from '../../../@generic/constant/site-name.constant.ts';
+import { SITE_PLAY_URL } from '../../../@generic/constant/site-play-url.constant.ts';
+import { easySudokuPageMetadata } from '../../../difficulty/metadata/easy-sudoku-page.metadata.ts';
+import { newbieSudokuPageMetadata } from '../../../difficulty/metadata/newbie-sudoku-page.metadata.ts';
+import { getDifficultyClueCount } from '../../../difficulty/util/get-difficulty-clue-count.util.ts';
+import { homePageMetadata } from '../../../home/metadata/home-page.metadata.ts';
+import { howToPlayPageMetadata } from '../../../lesson/metadata/how-to-play-page.metadata.ts';
+import { PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE } from '../../../printable/constant/printable-large-print-puzzles-per-page.constant.ts';
+import { largePrintSudokuPageMetadata } from '../../../printable/metadata/large-print-sudoku-page.metadata.ts';
+import { printableEasySudokuPageMetadata } from '../../../printable/metadata/printable-easy-sudoku-page.metadata.ts';
+import { printableNewbieSudokuPageMetadata } from '../../../printable/metadata/printable-newbie-sudoku-page.metadata.ts';
+import { printableSudokuPageMetadata } from '../../../printable/metadata/printable-sudoku-page.metadata.ts';
+import { accessibleSudokuPageMetadata } from '../../../product/metadata/accessible-sudoku-page.metadata.ts';
+import { sudokuForSeniorsPageMetadata } from '../../../product/metadata/sudoku-for-seniors-page.metadata.ts';
+import { whySuuudokuuuPageMetadata } from '../../../product/metadata/why-suuudokuuu-page.metadata.ts';
+import { ArticleSchema } from '../../../seo/component/article-schema.component.tsx';
+import { FaqPage } from '../../../seo/component/faq-page.component.tsx';
+import { PageHeader } from '../../../seo/component/page-header.component.tsx';
+import { buildPageMetadata } from '../../../seo/util/build-page-metadata.util.ts';
+import { TechniqueSummary } from '../../../technique/component/technique-summary.component.tsx';
 
 import type { Metadata } from 'next';
 

@@ -5,7 +5,9 @@ import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { RIGHT_TO_LEFT_LOCALES, SITE_NAME, SITE_ORIGIN } from '../../src/seo/constants/site.constant.ts';
+import { SITE_NAME } from '../../src/@generic/constant/site-name.constant.ts';
+import { SITE_ORIGIN } from '../../src/@generic/constant/site-origin.constant.ts';
+import { RIGHT_TO_LEFT_LOCALES } from '../../src/i18n/constant/right-to-left-locales.constant.ts';
 
 import type { Color, PDFFont, PDFPage } from 'pdf-lib';
 

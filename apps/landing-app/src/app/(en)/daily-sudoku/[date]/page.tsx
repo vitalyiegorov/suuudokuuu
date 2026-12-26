@@ -2,17 +2,17 @@ import Link from 'next/link';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { DailyPuzzle } from '../../../../daily/components/daily-puzzle/daily-puzzle.tsx';
-import { DAILY_ARCHIVE_DATES, DAILY_MONTH_KEY_LENGTH } from '../../../../daily/constants/daily-archive.constant.ts';
-import { ArticleSchema } from '../../../../seo/components/article-schema/article-schema.tsx';
-import { PageChain } from '../../../../seo/components/page-chain/page-chain.tsx';
-import { PageHeader } from '../../../../seo/components/page-header/page-header.tsx';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util.ts';
-import { homePageMetadata } from '../../metadata.ts';
-import { buildDailyArchivePageMetadata } from '../archive/[month]/metadata.ts';
-import { dailySudokuPageMetadata } from '../metadata.ts';
-
-import { buildDailyPuzzlePageMetadata } from './metadata.ts';
+import { DailyPuzzle } from '../../../../daily/component/daily-puzzle.component.tsx';
+import { DAILY_ARCHIVE_DATES } from '../../../../daily/constant/daily-archive-dates.constant.ts';
+import { DAILY_MONTH_KEY_LENGTH } from '../../../../daily/constant/daily-month-key-length.constant.ts';
+import { dailySudokuPageMetadata } from '../../../../daily/metadata/daily-sudoku-page.metadata.ts';
+import { buildDailyArchivePageMetadata } from '../../../../daily/util/build-daily-archive-page-metadata.util.ts';
+import { buildDailyPuzzlePageMetadata } from '../../../../daily/util/build-daily-puzzle-page-metadata.util.ts';
+import { homePageMetadata } from '../../../../home/metadata/home-page.metadata.ts';
+import { ArticleSchema } from '../../../../seo/component/article-schema.component.tsx';
+import { PageChain } from '../../../../seo/component/page-chain.component.tsx';
+import { PageHeader } from '../../../../seo/component/page-header.component.tsx';
+import { buildPageMetadata } from '../../../../seo/util/build-page-metadata.util.ts';
 
 import type { Metadata } from 'next';
 

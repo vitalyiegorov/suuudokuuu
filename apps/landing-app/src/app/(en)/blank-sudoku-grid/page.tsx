@@ -1,18 +1,17 @@
 import Link from 'next/link';
 
-import { PrintableDownloadCard } from '../../../printable/components/printable-download-card/printable-download-card.tsx';
-import { PRINTABLE_BLANK_GRID_PAGE_COUNT } from '../../../printable/constants/printable-page-count.constant.ts';
-import { ArticleSchema } from '../../../seo/components/article-schema/article-schema.tsx';
-import { FaqPage } from '../../../seo/components/faq-page/faq-page.tsx';
-import { PageHeader } from '../../../seo/components/page-header/page-header.tsx';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util.ts';
-import { largePrintSudokuPageMetadata } from '../large-print-sudoku/metadata.ts';
-import { homePageMetadata } from '../metadata.ts';
-import { printableSudokuPageMetadata } from '../printable/metadata.ts';
-import { solverPageMetadata } from '../solver/metadata.ts';
-import { sudokuTipsPageMetadata } from '../sudoku-tips/metadata.ts';
-
-import { blankSudokuGridPageMetadata } from './metadata.ts';
+import { homePageMetadata } from '../../../home/metadata/home-page.metadata.ts';
+import { sudokuTipsPageMetadata } from '../../../lesson/metadata/sudoku-tips-page.metadata.ts';
+import { PrintableDownloadCard } from '../../../printable/component/printable-download-card.component.tsx';
+import { PRINTABLE_BLANK_GRID_PAGE_COUNT } from '../../../printable/constant/printable-blank-grid-page-count.constant.ts';
+import { blankSudokuGridPageMetadata } from '../../../printable/metadata/blank-sudoku-grid-page.metadata.ts';
+import { largePrintSudokuPageMetadata } from '../../../printable/metadata/large-print-sudoku-page.metadata.ts';
+import { printableSudokuPageMetadata } from '../../../printable/metadata/printable-sudoku-page.metadata.ts';
+import { ArticleSchema } from '../../../seo/component/article-schema.component.tsx';
+import { FaqPage } from '../../../seo/component/faq-page.component.tsx';
+import { PageHeader } from '../../../seo/component/page-header.component.tsx';
+import { buildPageMetadata } from '../../../seo/util/build-page-metadata.util.ts';
+import { solverPageMetadata } from '../../../solver/metadata/solver-page.metadata.ts';
 
 import type { Metadata } from 'next';
 

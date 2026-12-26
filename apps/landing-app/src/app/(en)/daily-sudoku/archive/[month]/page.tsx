@@ -2,16 +2,16 @@ import Link from 'next/link';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { DailyArchiveList } from '../../../../../daily/components/daily-archive-list/daily-archive-list.tsx';
-import { DAILY_ARCHIVE_DATES, DAILY_ARCHIVE_MONTHS } from '../../../../../daily/constants/daily-archive.constant.ts';
-import { formatDailyMonth } from '../../../../../daily/utils/format-daily-month.util.ts';
-import { PageChain } from '../../../../../seo/components/page-chain/page-chain.tsx';
-import { PageHeader } from '../../../../../seo/components/page-header/page-header.tsx';
-import { buildPageMetadata } from '../../../../../seo/utils/build-page-metadata.util.ts';
-import { homePageMetadata } from '../../../metadata.ts';
-import { dailySudokuPageMetadata } from '../../metadata.ts';
-
-import { buildDailyArchivePageMetadata } from './metadata.ts';
+import { DailyArchiveList } from '../../../../../daily/component/daily-archive-list.component.tsx';
+import { DAILY_ARCHIVE_DATES } from '../../../../../daily/constant/daily-archive-dates.constant.ts';
+import { DAILY_ARCHIVE_MONTHS } from '../../../../../daily/constant/daily-archive-months.constant.ts';
+import { dailySudokuPageMetadata } from '../../../../../daily/metadata/daily-sudoku-page.metadata.ts';
+import { buildDailyArchivePageMetadata } from '../../../../../daily/util/build-daily-archive-page-metadata.util.ts';
+import { formatDailyMonth } from '../../../../../daily/util/format-daily-month.util.ts';
+import { homePageMetadata } from '../../../../../home/metadata/home-page.metadata.ts';
+import { PageChain } from '../../../../../seo/component/page-chain.component.tsx';
+import { PageHeader } from '../../../../../seo/component/page-header.component.tsx';
+import { buildPageMetadata } from '../../../../../seo/util/build-page-metadata.util.ts';
 
 import type { Metadata } from 'next';
 

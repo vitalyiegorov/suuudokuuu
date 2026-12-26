@@ -1,7 +1,7 @@
-import { SiteDocument } from '../../chrome/components/site-document/site-document.tsx';
-import { SITE_VIEWPORT } from '../../seo/constants/site.constant.ts';
-import { buildRootMetadata } from '../../seo/utils/build-root-metadata.util.ts';
-import { resolveLocaleSegment } from '../../seo/utils/resolve-locale-segment.util.ts';
+import { SITE_VIEWPORT } from '../../@generic/constant/site-viewport.constant.ts';
+import { SiteDocument } from '../../chrome/component/site-document.component.tsx';
+import { buildRootMetadata } from '../../seo/util/build-root-metadata.util.ts';
+import { resolveLocaleSegment } from '../../seo/util/resolve-locale-segment.util.ts';
 
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';

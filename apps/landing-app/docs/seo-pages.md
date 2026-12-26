@@ -1,6 +1,6 @@
 # SEO Content Page Architecture
 
-Read this before authoring or editing any route under `src/app`, any primitive under `src/seo`, any content module under `src/{techniques,rating,printable,puzzle,difficulty,solver,chrome}`, or `sitemap.ts` / `robots.ts` / `manifest.ts`.
+Read this before authoring or editing any route under `src/app`, any primitive under `src/seo`, any content module under `src`, or `sitemap.ts` / `robots.ts` / `manifest.ts`.
 
 `apps/landing-app/AGENTS.md` stays the rules-of-record summary. This document is the long form: why each rule exists, which primitive answers which concern, and the checklist for adding a page.
 
@@ -19,12 +19,12 @@ src/app/(en)/<route>/
 ```
 
 1. **Route file** — `src/app/(en)/<route>/page.tsx`, one per URL, exporting `metadata` and a default component.
-2. **Metadata sidecar** — `src/app/(en)/<route>/metadata.ts`, one exported `PageMetadataInterface` object.
-3. **Registry entry** — the sidecar is imported into `src/seo/registries/page-metadata.registry.ts` so `sitemap.ts` sees it.
+2. **Metadata sidecar** — `src/<module>/metadata/<page>.metadata.ts`, one exported `PageMetadataInterface` object.
+3. **Registry entry** — the sidecar is imported into `src/indexing/constant/page-metadata-registry.constant.ts` so `sitemap.ts` sees it.
 4. **Page header** — `PageHeader metadata= breadcrumbs=`, which emits the visible trail and the `BreadcrumbList` JSON-LD from that list, plus the `<h1>` and the visible updated date from the sidecar. Article routes render `ArticleSchema` explicitly; home and collection hubs omit it.
 5. **Schema and cross-links** — the schema primitives the page needs, plus in-prose `<Link>`s to sibling pages, always resolved through the neighbour’s sidecar (`href={xWingPageMetadata.path}`), never through a hardcoded string.
 
-`src/app/(en)/techniques/x-wing/page.tsx` is the reference technique page, `src/difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx` the reference difficulty lander, `src/printable/components/printable-hard-sudoku-page/printable-hard-sudoku-page.tsx` the reference article-schema page, `src/app/(en)/solver/page.tsx` the reference tool page, and `src/app/[locale]/page.tsx` with `src/home/components/home-page/home-page.tsx` the reference localized page.
+`src/app/(en)/techniques/x-wing/page.tsx` is the reference technique page, `src/difficulty/screen/hard-sudoku-page.screen.tsx` the reference difficulty lander, `src/printable/screen/printable-hard-sudoku-page.screen.tsx` the reference article-schema page, `src/app/(en)/solver/page.tsx` the reference tool page, and `src/app/[locale]/page.tsx` with `src/home/screen/home-page.screen.tsx` the reference localized page.
 
 ---
 
@@ -40,7 +40,7 @@ The reason is not aesthetic. A dynamic route makes the content invisible to `gre
 
 ### 2.2 The metadata sidecar is mandatory and carries dates
 
-Every `page.tsx` has a sibling `metadata.ts` exporting one `PageMetadataInterface`:
+Every page has a sidecar `src/<module>/metadata/<page>.metadata.ts` exporting one `PageMetadataInterface`:
 
 ```ts
 export const xWingPageMetadata: PageMetadataInterface = {
@@ -68,7 +68,7 @@ Neither is ever retyped in the route file. `PageHeader` renders the `<h1>` from 
 Where a family of pages shares a name that also exists as a display name outside any sidecar, the map is the authority and the sidecar derives from it:
 
 - `TECHNIQUE_NAMES` (exported by `@suuudokuuu/techniques`) is the one authority for technique display names — the narration renderer and the solver step list need `SolutionTechniqueEnum → name` on pages that are not the technique's own page, and `Guess` has no page at all. `buildTechniquePageNames(technique)` reads that map and returns `{ title, headline }`, so a technique page never types its own name.
-- `DIFFICULTY_NAMES` (`src/difficulty/constants/difficulty-name.constant.ts`) is the one authority for tier names, used by the generated tables. `buildDifficultyPageTitle(difficulty)` turns it into the `/sudoku/<tier>` sidecar title.
+- `DIFFICULTY_NAMES` (`src/difficulty/constant/difficulty-names.constant.ts`) is the one authority for tier names, used by the generated tables. `buildDifficultyPageTitle(difficulty)` turns it into the `/sudoku/<tier>` sidecar title.
 
 The page then reads the sidecar directly:
 
@@ -84,7 +84,7 @@ Rules that follow from this:
 
 ### 2.3 Registries hold metadata only
 
-`src/seo/registries/page-metadata.registry.ts` imports every sidecar and exports `PAGE_METADATA_REGISTRY`. That is its whole job: enumeration for `sitemap.ts` and, later, listing pages.
+`src/indexing/constant/page-metadata-registry.constant.ts` imports every sidecar and exports `PAGE_METADATA_REGISTRY`. That is its whole job: enumeration for `sitemap.ts` and, later, listing pages.
 
 Allowed in a registry: `path`, `title`, `metaTitle`, `metaDescription`, `publishedAt`, `updatedAt`, `changeFrequency`, `priority`, image descriptors, and relationship references between pages.
 
@@ -121,7 +121,7 @@ Plain copy is a string. Copy with links, emphasis or a `<Trans>` is JSX, so the 
 
 The parent does two jobs from the same list:
 
-- For JSON-LD it turns each node into a string with `extractNodeText(node)` (`src/seo/utils/extract-node-text.util.ts`), which reads a node down to its strings and numbers and collapses whitespace.
+- For JSON-LD it turns each node into a string with `extractNodeText(node)` (`src/seo/util/extract-node-text.util.ts`), which reads a node down to its strings and numbers and collapses whitespace.
 - For visible output it renders the node **directly**.
 
 That is what makes the schema and the visible copy incapable of drifting: both outputs come from one list. Never pass a second, plain-text copy of an entry for the schema.
@@ -158,7 +158,7 @@ The same rule applies one level down, to every primitive:
 
 ### 2.7 Primitives own their own context; pages never thread configuration
 
-A page never passes site identity down. Site name, origin, tagline, description, locales, and theme colors live once in `src/seo/constants/site.constant.ts`, and every primitive that needs them imports them itself.
+A page never passes site identity down. Site name, origin, description and theme colors live once in `src/@generic/constant/site-*.constant.ts`, the locales in `src/i18n/constant`, and every primitive that needs them imports them itself.
 
 - `ArticleSchema` and `SoftwareApplicationSchema` resolve their `url` through `buildLocaleUrl` and their publisher through `SITE_NAME` internally. `ArticleSchema` also resolves its `image` through `buildOgImageUrl`, the same helper `buildPageMetadata` uses for the Open Graph image. Callers pass a sidecar, not an origin.
 - `buildPageMetadata` resolves canonical and hreflang through `buildAlternates` internally. Callers pass a sidecar, not a canonical URL.
@@ -169,7 +169,7 @@ Never pass `siteName`, `origin`, `locale`, or a prebuilt canonical URL into a pr
 
 ### 2.8 JSON-LD only through `JsonLd`
 
-Never hand-write `<script type="application/ld+json">`. `JsonLd` (`src/seo/components/json-ld/json-ld.tsx`) serializes the payload and rewrites every opening angle bracket to its escaped JSON form, so no amount of schema text can terminate the script element.
+Never hand-write `<script type="application/ld+json">`. `JsonLd` (`src/seo/component/json-ld.component.tsx`) serializes the payload and rewrites every opening angle bracket to its escaped JSON form, so no amount of schema text can terminate the script element.
 
 If a page needs a `@type` no primitive covers, build the object at module scope in the page and render `<JsonLd data={schema} />` — the home page does this for its `WebSite` schema. If a second page needs the same `@type`, that is the signal to extract a primitive.
 
@@ -199,46 +199,46 @@ These are the root `AGENTS.md` rules, restated where they bite hardest on conten
 
 Check this table before writing a new component. Most concerns already have one.
 
-| Concern                                  | Primitive or utility                                                            | Shape                                                                                                          |
-| ---------------------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Page metadata object                     | `buildPageMetadata(pageMetadata)` — `src/seo/utils/build-page-metadata.util.ts` | takes a `PageMetadataInterface`; returns title, description, alternates, Open Graph, Twitter, and date tags    |
-| Canonical plus hreflang                  | `buildAlternates(metadata, locale)`, `buildLanguageAlternates(metadata)`        | called inside `buildPageMetadata`; call directly only outside a page                                           |
-| Absolute URL for a path                  | `buildLocaleUrl(locale, path)`                                                  | the only way to build a site URL; never concatenate `SITE_ORIGIN` by hand                                      |
-| Any JSON-LD payload                      | `JsonLd data=`                                                                  | escapes angle brackets; every schema primitive renders through it                                              |
-| FAQ, schema and visible together         | `FaqPage heading= entries=`                                                     | emits `FAQPage` JSON-LD and an `<h2>` plus a `<details>` accordion from one list                               |
-| Visible how-to steps                     | `HowTo name= steps=`                                                            | renders an ordered list; `withSchema` adds the HowTo JSON-LD                                                   |
-| Breadcrumbs, schema and visible together | `Breadcrumbs items=`                                                            | omit `path` on the last item; it renders as the current page                                                   |
-| Breadcrumbs, schema only                 | `BreadcrumbListSchema items=`                                                   | used internally by `Breadcrumbs`                                                                               |
-| Page header                              | `PageHeader metadata= breadcrumbs=`                                             | breadcrumbs, the `<h1>` and the visible updated date; no Article schema                                        |
-| Technique page header                    | `TechniquePageHeader metadata=`                                                 | `PageHeader` with the fixed `Home > Sudoku techniques > <title>` trail                                         |
-| Visible freshness date                   | `UpdatedDate updatedAt=`                                                        | rendered by `PageHeader`; a `<time dateTime>` line under the `<h1>`                                            |
-| Article dates and byline schema          | `ArticleSchema metadata=`                                                       | rendered explicitly by article routes; takes the whole sidecar, never free-typed strings                       |
-| Hub collection schema                    | `ItemListSchema metadata= items=`                                               | schema only; `CollectionPage` wrapping an `ItemList`, one entry per linked sidecar                             |
-| Site-wide `WebSite` schema               | `WebSiteSchema metadata=`                                                       | schema only; the home page's `WebSite` JSON-LD, resolved from its own sidecar                                  |
-| Technique and tier display names         | `buildTechniquePageNames(technique)`, `buildDifficultyPageTitle(difficulty)`    | sidecar titles derive from `TECHNIQUE_NAMES` / `DIFFICULTY_NAMES`, the one authority per name                  |
-| App or feature list                      | `SoftwareApplicationSchema locale= path= name= description= features=`          | emits `SoftwareApplication` JSON-LD with `featureList` and a visible feature list                              |
-| Worked technique example                 | `TechniqueWorkedExample board= technique=` + caption children                   | the only worked-example entry point; drives the static table and the live board from one board string          |
-| Static example board                     | `TechniqueExampleBoard example=` + caption children                             | rendered by `TechniqueWorkedExample`; takes the built example view model                                       |
-| Playable board embed                     | `TechniquePlayableBoard board= technique=` + children                           | client island, intent-gated; wraps the static table                                                            |
-| Live engine board                        | `TechniqueLiveBoard board= technique=`                                          | mounted by the island through `next/dynamic`; owns `FieldEngine`                                               |
-| Live board labels                        | `FIELD_LABELS` — `src/techniques/constants/field-labels.constant.ts`            | `field-dom` ships no strings; every control label comes from here                                              |
-| Step narration text                      | `renderTechniqueNarration`                                                      | turns the structured step payload into prose for all technique pages; never hand-write per-technique narration |
-| Plain puzzle grid                        | `PuzzleBoard givens=` + caption children                                        | parses an 81-character string with `parsePuzzleGivens`; no candidates, no highlighting                         |
-| TL;DR summary box                        | `TechniqueSummary` + children                                                   | the labelled aside above the long-form sections                                                                |
-| Prev / next technique                    | `TechniqueNavigation technique=`                                                | derives neighbours from `TECHNIQUE_PAGE_LADDER`                                                                |
-| Prev / next difficulty                   | `DifficultyNavigation previous= next=`                                          | takes sidecars; order follows `DIFFICULTY_LADDER`; renders through `PageChain`                                 |
-| Generic prev / next chain                | `PageChain ariaLabel= previousLabel= nextLabel= previous= next=`                | the shared chain shell behind `TechniqueNavigation` and `DifficultyNavigation`                                 |
-| Link to a technique page                 | `TechniqueLink technique=`                                                      | resolves `TECHNIQUE_PAGE_PATHS` and `TECHNIQUE_NAMES` for a `SolutionTechniqueEnum`                            |
-| Ordered links to several techniques      | `TechniqueLinkList techniques=`                                                 | comma-and-"and" joined `TechniqueLink`s over computed technique order, e.g. `TECHNIQUE_PAGE_LADDER`            |
-| Clue count for a tier                    | `getDifficultyClueCount(difficulty)`                                            | the number every difficulty and printable page quotes                                                          |
-| Measured tier facts                      | `getTierTechniqueReport(difficulty)`, `getTierTechniqueReports()`               | reads committed generated reports; prose must read numbers from here, not repeat literals                      |
-| Generated difficulty tables              | `TierLadderTable`, `TechniqueFrequencyTable` + caption children                 | render `getTierTechniqueReports()`; caption is `children`                                                      |
-| Printable download block                 | `PrintableDownloadCard title= fileName=` + `<li>` children                      | the page passes the facts as `<li>`; the card adds the file size                                               |
-| Printable page counts                    | `getPrintableBookletPageCount(...)`, `PrintableDownloadCard`                    | page counts are derived; the download card reads PDF bytes and renders the file size                           |
-| Solver workbench                         | `SolverWorkbench`                                                               | the client island for the step-by-step solver page                                                             |
-| Site chrome                              | `SiteHeader`, `SiteFooter`                                                      | rendered by the root layout; no props, links resolved through sidecars                                         |
-| Brand constants                          | `src/seo/constants/site.constant.ts`                                            | `SITE_NAME`, `SITE_ORIGIN`, `SITE_PLAY_URL`, `SITE_TAGLINE`, `SITE_DESCRIPTION`, locales, theme colors         |
-| Text of a node                           | `extractNodeText`                                                               | the plain text the schema primitives publish                                                                   |
+| Concern                                  | Primitive or utility                                                           | Shape                                                                                                          |
+| ---------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Page metadata object                     | `buildPageMetadata(pageMetadata)` — `src/seo/util/build-page-metadata.util.ts` | takes a `PageMetadataInterface`; returns title, description, alternates, Open Graph, Twitter, and date tags    |
+| Canonical plus hreflang                  | `buildAlternates(metadata, locale)`, `buildLanguageAlternates(metadata)`       | called inside `buildPageMetadata`; call directly only outside a page                                           |
+| Absolute URL for a path                  | `buildLocaleUrl(locale, path)`                                                 | the only way to build a site URL; never concatenate `SITE_ORIGIN` by hand                                      |
+| Any JSON-LD payload                      | `JsonLd data=`                                                                 | escapes angle brackets; every schema primitive renders through it                                              |
+| FAQ, schema and visible together         | `FaqPage heading= entries=`                                                    | emits `FAQPage` JSON-LD and an `<h2>` plus a `<details>` accordion from one list                               |
+| Visible how-to steps                     | `HowTo name= steps=`                                                           | renders an ordered list; `withSchema` adds the HowTo JSON-LD                                                   |
+| Breadcrumbs, schema and visible together | `Breadcrumbs items=`                                                           | omit `path` on the last item; it renders as the current page                                                   |
+| Breadcrumbs, schema only                 | `BreadcrumbListSchema items=`                                                  | used internally by `Breadcrumbs`                                                                               |
+| Page header                              | `PageHeader metadata= breadcrumbs=`                                            | breadcrumbs, the `<h1>` and the visible updated date; no Article schema                                        |
+| Technique page header                    | `TechniquePageHeader metadata=`                                                | `PageHeader` with the fixed `Home > Sudoku techniques > <title>` trail                                         |
+| Visible freshness date                   | `UpdatedDate updatedAt=`                                                       | rendered by `PageHeader`; a `<time dateTime>` line under the `<h1>`                                            |
+| Article dates and byline schema          | `ArticleSchema metadata=`                                                      | rendered explicitly by article routes; takes the whole sidecar, never free-typed strings                       |
+| Hub collection schema                    | `ItemListSchema metadata= items=`                                              | schema only; `CollectionPage` wrapping an `ItemList`, one entry per linked sidecar                             |
+| Site-wide `WebSite` schema               | `WebSiteSchema metadata=`                                                      | schema only; the home page's `WebSite` JSON-LD, resolved from its own sidecar                                  |
+| Technique and tier display names         | `buildTechniquePageNames(technique)`, `buildDifficultyPageTitle(difficulty)`   | sidecar titles derive from `TECHNIQUE_NAMES` / `DIFFICULTY_NAMES`, the one authority per name                  |
+| App or feature list                      | `SoftwareApplicationSchema locale= path= name= description= features=`         | emits `SoftwareApplication` JSON-LD with `featureList` and a visible feature list                              |
+| Worked technique example                 | `TechniqueWorkedExample board= technique=` + caption children                  | the only worked-example entry point; drives the static table and the live board from one board string          |
+| Static example board                     | `TechniqueExampleBoard example=` + caption children                            | rendered by `TechniqueWorkedExample`; takes the built example view model                                       |
+| Playable board embed                     | `TechniquePlayableBoard board= technique=` + children                          | client island, intent-gated; wraps the static table                                                            |
+| Live engine board                        | `TechniqueLiveBoard board= technique=`                                         | mounted by the island through `next/dynamic`; owns `FieldEngine`                                               |
+| Live board labels                        | `buildFieldLabels` — `src/technique/util/build-field-labels.util.ts`           | `field-dom` ships no strings; every control label comes from here                                              |
+| Step narration text                      | `renderTechniqueNarration`                                                     | turns the structured step payload into prose for all technique pages; never hand-write per-technique narration |
+| Plain puzzle grid                        | `PuzzleBoard givens=` + caption children                                       | parses an 81-character string with `parsePuzzleGivens`; no candidates, no highlighting                         |
+| TL;DR summary box                        | `TechniqueSummary` + children                                                  | the labelled aside above the long-form sections                                                                |
+| Prev / next technique                    | `TechniqueNavigation technique=`                                               | derives neighbours from `TECHNIQUE_PAGE_LADDER`                                                                |
+| Prev / next difficulty                   | `DifficultyNavigation previous= next=`                                         | takes sidecars; order follows `DIFFICULTY_LADDER`; renders through `PageChain`                                 |
+| Generic prev / next chain                | `PageChain ariaLabel= previousLabel= nextLabel= previous= next=`               | the shared chain shell behind `TechniqueNavigation` and `DifficultyNavigation`                                 |
+| Link to a technique page                 | `TechniqueLink technique=`                                                     | resolves `TECHNIQUE_PAGE_PATHS` and `TECHNIQUE_NAMES` for a `SolutionTechniqueEnum`                            |
+| Ordered links to several techniques      | `TechniqueLinkList techniques=`                                                | comma-and-"and" joined `TechniqueLink`s over computed technique order, e.g. `TECHNIQUE_PAGE_LADDER`            |
+| Clue count for a tier                    | `getDifficultyClueCount(difficulty)`                                           | the number every difficulty and printable page quotes                                                          |
+| Measured tier facts                      | `getTierTechniqueReport(difficulty)`, `getTierTechniqueReports()`              | reads committed generated reports; prose must read numbers from here, not repeat literals                      |
+| Generated difficulty tables              | `TierLadderTable`, `TechniqueFrequencyTable` + caption children                | render `getTierTechniqueReports()`; caption is `children`                                                      |
+| Printable download block                 | `PrintableDownloadCard title= fileName=` + `<li>` children                     | the page passes the facts as `<li>`; the card adds the file size                                               |
+| Printable page counts                    | `getPrintableBookletPageCount(...)`, `PrintableDownloadCard`                   | page counts are derived; the download card reads PDF bytes and renders the file size                           |
+| Solver workbench                         | `SolverWorkbench`                                                              | the client island for the step-by-step solver page                                                             |
+| Site chrome                              | `SiteHeader`, `SiteFooter`                                                     | rendered by the root layout; no props, links resolved through sidecars                                         |
+| Brand constants                          | `src/@generic/constant/site-*.constant.ts`                                     | `SITE_NAME`, `SITE_ORIGIN`, `SITE_PLAY_URL`, `SITE_DESCRIPTION`, theme colors; locales in `src/i18n/constant`  |
+| Text of a node                           | `extractNodeText`                                                              | the plain text the schema primitives publish                                                                   |
 
 ---
 
@@ -250,7 +250,7 @@ These rules apply to `sitemap.ts`, `robots.ts`, `llms.txt`, and the IndexNow too
 
 ### 4.1 Submission URLs derive from the sitemap function, never from a content registry
 
-Whatever submits URLs — an IndexNow call, an indexing script, a test, an admin tool — must obtain its URL list from the same function the `sitemap.ts` route uses to produce that sitemap. That function is `buildIndexablePages()` in `src/indexing/utils/build-indexable-pages.util.ts`; `sitemap.ts`, the generated `llms.txt`, and `scripts/submit-indexnow.ts` all derive from it. Never rebuild a list by walking `PAGE_METADATA_REGISTRY` (or any content registry) in the submitting code.
+Whatever submits URLs — an IndexNow call, an indexing script, a test, an admin tool — must obtain its URL list from the same function the `sitemap.ts` route uses to produce that sitemap. That function is `buildIndexablePages()` in `src/indexing/util/build-indexable-pages.util.ts`; `sitemap.ts`, the generated `llms.txt`, and `scripts/submit-indexnow.ts` all derive from it. Never rebuild a list by walking `PAGE_METADATA_REGISTRY` (or any content registry) in the submitting code.
 
 Rebuilding looks equivalent and is not. Two enumerations drift the moment one gains a filter, a locale, or a conditional entry the other lacks, and the submitted set silently stops matching the crawlable set. On a multi-host build it is worse: registry-derived lists submit URLs that do not belong to the host being submitted for, which corrupts ownership signals in the search consoles.
 
@@ -282,9 +282,9 @@ Treat a rejected submission as a configuration question, not a retry loop: reche
 
 ## 5. Adding a new content page
 
-1. Create `src/app/(en)/<route>/metadata.ts` with a `PageMetadataInterface` object: `path`, a short `title`, the `<h1>` text as `headline`, a keyword-first `metaTitle`, a `metaDescription` that reads as a sentence, `publishedAt`, `updatedAt`, `changeFrequency`, `priority`.
+1. Create `src/<module>/metadata/<page>.metadata.ts` with a `PageMetadataInterface` object: `path`, a short `title`, the `<h1>` text as `headline`, a keyword-first `metaTitle`, a `metaDescription` that reads as a sentence, `publishedAt`, `updatedAt`, `changeFrequency`, `priority`.
 2. Create `src/app/(en)/<route>/page.tsx` and export `const metadata: Metadata = buildPageMetadata(<page>Metadata);`.
-3. Register the sidecar in `src/seo/registries/page-metadata.registry.ts`, placed in the reading order of the site, not alphabetically.
+3. Register the sidecar in `src/indexing/constant/page-metadata-registry.constant.ts`, placed in the reading order of the site, not alphabetically.
 4. Open with `PageHeader metadata= breadcrumbs=` — it renders the trail, the `<h1>` and the visible updated date — then a definition-first opening paragraph that answers the query in the first sentence. The home route alone renders a plain `<h1>` through `resolvePageHeadline`.
 5. Write the body copy inline. Reach for the concern → primitive table before writing any new component.
 6. Add the extra schema the page earns: `ArticleSchema` explicitly on article routes, `SoftwareApplicationSchema` for product surfaces and `FaqPage` for questions. Use `HowTo` for visible procedures, and `withSchema` only where the page should publish HowTo JSON-LD. Feed each one an entry list or sidecar fields — never a duplicated string.
@@ -295,7 +295,7 @@ Treat a rejected submission as a configuration question, not a retry loop: reche
 
 ## 6. Generated guide data
 
-`generate:rating-sample` writes both the fixed `rating-sample.constant.ts` puzzles and their derived `tier-technique-reports.constant.ts` reports. Five tiers use in-band forge results; Hell samples evenly spaced corpus records. The guides read the committed reports through `getTierTechniqueReports()`, so static builds do not rerun the logical solves. Run `check:tier-reports` to verify the reports still match the sample after changing solver or rating behavior. Regeneration changes published guide figures and printable booklets and must be reviewed as a data change.
+`generate:rating-sample` writes both the fixed `rating-sample-puzzles.constant.ts` puzzles and their derived `tier-technique-reports.constant.ts` reports. Five tiers use in-band forge results; Hell samples evenly spaced corpus records. The guides read the committed reports through `getTierTechniqueReports()`, so static builds do not rerun the logical solves. Run `check:tier-reports` to verify the reports still match the sample after changing solver or rating behavior. Regeneration changes published guide figures and printable booklets and must be reviewed as a data change.
 
 ## 7. Lighthouse budgets
 
