@@ -3,6 +3,7 @@ import { isNotEmptyArray } from '@rnw-community/shared';
 import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
 import { countMaskBits } from '../../@generic/util/count-mask-bits.util';
 import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
 import { getValueBit } from '../../@generic/util/get-value-bit.util';
 import { hasMaskValue } from '../../@generic/util/has-mask-value.util';
 
@@ -49,10 +50,8 @@ const getCellSubsets = (context: CandidateContext, cells: readonly CellInterface
     const subsets: CellSubsetInterface[] = [];
     const visit = (startPosition: number, subsetCells: readonly CellInterface[], valueMask: number): void => {
         for (let position = startPosition; position < cells.length; position += 1) {
-            const subset = {
-                cells: [...subsetCells, cells[position]],
-                valueMask: addValues(valueMask, context.getCandidates(cells[position]))
-            };
+            const cell = getIndexedCell(cells, position);
+            const subset = { cells: [...subsetCells, cell], valueMask: addValues(valueMask, context.getCandidates(cell)) };
 
             if (subset.cells.length >= minimumSize) {
                 subsets.push(subset);

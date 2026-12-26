@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 
 import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
 
@@ -18,13 +18,13 @@ describe('CandidateContext', () => {
             defaultSudokuConfig
         ).Field;
         const candidateMap: CandidateMapType = {
-            [getCellKey(field[0][0])]: [1, 2],
-            [getCellKey(field[0][1])]: [3]
+            [getCellKey(getFieldCell(field, { x: 0, y: 0 }))]: [1, 2],
+            [getCellKey(getFieldCell(field, { x: 1, y: 0 }))]: [3]
         };
         const context = new CandidateContext(defaultSudokuConfig, field, candidateMap);
 
-        expect(context.getCandidates(field[0][0])).toEqual([1, 2]);
-        expect(context.getCandidates(field[1][1])).toEqual([]);
+        expect(context.getCandidates(getFieldCell(field, { x: 0, y: 0 }))).toEqual([1, 2]);
+        expect(context.getCandidates(getFieldCell(field, { x: 1, y: 1 }))).toEqual([]);
     });
 
     it('should preserve a snapshot when the supplied candidate map changes', () => {
@@ -36,13 +36,13 @@ describe('CandidateContext', () => {
         ).Field;
         const candidates = [1, 2];
         const candidateMap: CandidateMapType = {
-            [getCellKey(field[0][0])]: candidates
+            [getCellKey(getFieldCell(field, { x: 0, y: 0 }))]: candidates
         };
         const context = new CandidateContext(defaultSudokuConfig, field, candidateMap);
 
         candidates.pop();
 
-        expect(context.getCandidates(field[0][0])).toEqual([1, 2]);
+        expect(context.getCandidates(getFieldCell(field, { x: 0, y: 0 }))).toEqual([1, 2]);
     });
 
     it('should not allow returned candidates to mutate the snapshot', () => {
@@ -52,10 +52,10 @@ describe('CandidateContext', () => {
             '.'.repeat(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize),
             defaultSudokuConfig
         ).Field;
-        const context = new CandidateContext(defaultSudokuConfig, field, { [getCellKey(field[0][0])]: [1, 2] });
+        const context = new CandidateContext(defaultSudokuConfig, field, { [getCellKey(getFieldCell(field, { x: 0, y: 0 }))]: [1, 2] });
 
-        expect(() => Object.defineProperty(context.getCandidates(field[0][0]), '0', { value: 9 })).toThrow();
-        expect(context.getCandidates(field[0][0])).toEqual([1, 2]);
+        expect(() => Object.defineProperty(context.getCandidates(getFieldCell(field, { x: 0, y: 0 })), '0', { value: 9 })).toThrow();
+        expect(context.getCandidates(getFieldCell(field, { x: 0, y: 0 }))).toEqual([1, 2]);
     });
 
     it('should return a snapshot without the eliminated candidates', () => {
@@ -66,27 +66,27 @@ describe('CandidateContext', () => {
             defaultSudokuConfig
         ).Field;
         const context = new CandidateContext(defaultSudokuConfig, field, {
-            [getCellKey(field[0][0])]: [1, 2, 3],
-            [getCellKey(field[0][1])]: [1, 2]
+            [getCellKey(getFieldCell(field, { x: 0, y: 0 }))]: [1, 2, 3],
+            [getCellKey(getFieldCell(field, { x: 1, y: 0 }))]: [1, 2]
         });
         const reducedContext = context.withEliminations([
-            { cell: field[0][0], value: 2 },
-            { cell: field[0][0], value: 3 }
+            { cell: getFieldCell(field, { x: 0, y: 0 }), value: 2 },
+            { cell: getFieldCell(field, { x: 0, y: 0 }), value: 3 }
         ]);
 
-        expect(reducedContext.getCandidates(field[0][0])).toEqual([1]);
-        expect(reducedContext.getCandidates(field[0][1])).toEqual([1, 2]);
-        expect(context.getCandidates(field[0][0])).toEqual([1, 2, 3]);
+        expect(reducedContext.getCandidates(getFieldCell(field, { x: 0, y: 0 }))).toEqual([1]);
+        expect(reducedContext.getCandidates(getFieldCell(field, { x: 1, y: 0 }))).toEqual([1, 2]);
+        expect(context.getCandidates(getFieldCell(field, { x: 0, y: 0 }))).toEqual([1, 2, 3]);
     });
 
     it('should keep its cells when the sudoku is played on', () => {
         const sudoku = Sudoku.fromString('53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79');
-        const [blankCell] = CandidateContext.fromSudoku(sudoku).getBlankCells();
+        const blankCell = getFieldCell(sudoku.Field, { x: 2, y: 0 });
         const context = CandidateContext.fromSudoku(sudoku);
 
         sudoku.setCellValue({ ...blankCell, value: sudoku.getCorrectValue(blankCell) });
 
-        expect(context.getRowCells(blankCell.y)[blankCell.x].value).toBe(sudoku.Config.blankCellValue);
+        expect(context.getRowCells(blankCell.y)[blankCell.x]?.value).toBe(sudoku.Config.blankCellValue);
     });
 
     it('should place a value and prune the peer candidates', () => {
@@ -97,17 +97,17 @@ describe('CandidateContext', () => {
             defaultSudokuConfig
         ).Field;
         const context = new CandidateContext(defaultSudokuConfig, field, {
-            [getCellKey(field[0][0])]: [1, 2, 3],
-            [getCellKey(field[0][1])]: [1, 2],
-            [getCellKey(field[4][4])]: [1, 5]
+            [getCellKey(getFieldCell(field, { x: 0, y: 0 }))]: [1, 2, 3],
+            [getCellKey(getFieldCell(field, { x: 1, y: 0 }))]: [1, 2],
+            [getCellKey(getFieldCell(field, { x: 4, y: 4 }))]: [1, 5]
         });
-        const placedContext = context.withPlacement(field[0][0], 1);
+        const placedContext = context.withPlacement(getFieldCell(field, { x: 0, y: 0 }), 1);
 
-        expect(placedContext.getCandidates(field[0][0])).toEqual([]);
-        expect(placedContext.getCandidates(field[0][1])).toEqual([2]);
-        expect(placedContext.getCandidates(field[4][4])).toEqual([1, 5]);
-        expect(placedContext.getRowCells(0)[0].value).toBe(1);
-        expect(context.getRowCells(0)[0].value).toBe(defaultSudokuConfig.blankCellValue);
+        expect(placedContext.getCandidates(getFieldCell(field, { x: 0, y: 0 }))).toEqual([]);
+        expect(placedContext.getCandidates(getFieldCell(field, { x: 1, y: 0 }))).toEqual([2]);
+        expect(placedContext.getCandidates(getFieldCell(field, { x: 4, y: 4 }))).toEqual([1, 5]);
+        expect(placedContext.getRowCells(0)[0]?.value).toBe(1);
+        expect(context.getRowCells(0)[0]?.value).toBe(defaultSudokuConfig.blankCellValue);
     });
 
     it('should report contradictions and solved boards', () => {
@@ -126,7 +126,7 @@ describe('CandidateContext', () => {
             '.........'
         );
         const context = CandidateContext.fromSudoku(sudoku);
-        const [blankCell] = context.getBlankCells();
+        const blankCell = getFieldCell(sudoku.Field, { x: 8, y: 0 });
         const emptiedContext = context.withEliminations(context.getCandidates(blankCell).map(value => ({ cell: blankCell, value })));
 
         expect(context.hasContradiction()).toBe(false);
@@ -146,7 +146,17 @@ describe('CandidateContext', () => {
 
         expect(context.getRowCells(1).map(getCellKey)).toEqual(['1:0', '1:1', '1:2', '1:3', '1:4', '1:5', '1:6', '1:7', '1:8']);
         expect(context.getColumnCells(2).map(getCellKey)).toEqual(['0:2', '1:2', '2:2', '3:2', '4:2', '5:2', '6:2', '7:2', '8:2']);
-        expect(context.getGroupCells(field[4][4]).map(getCellKey)).toEqual(['3:3', '3:4', '3:5', '4:3', '4:4', '4:5', '5:3', '5:4', '5:5']);
+        expect(context.getGroupCells(getFieldCell(field, { x: 4, y: 4 })).map(getCellKey)).toEqual([
+            '3:3',
+            '3:4',
+            '3:5',
+            '4:3',
+            '4:4',
+            '4:5',
+            '5:3',
+            '5:4',
+            '5:5'
+        ]);
     });
 
     it('should return unique peers without the source cell', () => {
@@ -157,7 +167,7 @@ describe('CandidateContext', () => {
             defaultSudokuConfig
         ).Field;
         const context = new CandidateContext(defaultSudokuConfig, field);
-        const peers = context.getPeers(field[0][0]);
+        const peers = context.getPeers(getFieldCell(field, { x: 0, y: 0 }));
         const peerKeys = peers.map(getCellKey);
 
         expect(peers).toHaveLength(20);
@@ -173,7 +183,7 @@ describe('CandidateContext', () => {
             defaultSudokuConfig
         ).Field;
         const context = new CandidateContext(defaultSudokuConfig, field);
-        const commonPeers = context.getCommonPeers([field[0][0], field[1][1]]);
+        const commonPeers = context.getCommonPeers([getFieldCell(field, { x: 0, y: 0 }), getFieldCell(field, { x: 1, y: 1 })]);
         const commonPeerKeys = commonPeers.map(getCellKey);
 
         expect(commonPeerKeys).toContain('0:1');
@@ -189,7 +199,7 @@ describe('CandidateContext', () => {
             defaultSudokuConfig
         ).Field;
         const context = new CandidateContext(defaultSudokuConfig, field);
-        const unknownCell = { ...field[0][0], x: 99, y: 99, group: 99 };
+        const unknownCell = { ...getFieldCell(field, { x: 0, y: 0 }), x: 99, y: 99, group: 99 };
 
         expect(context.getGroupCells(unknownCell)).toEqual([]);
         expect(context.getPeers(unknownCell)).toEqual([]);

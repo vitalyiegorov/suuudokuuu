@@ -46,8 +46,8 @@ export class HiddenSingleTechnique implements TechniqueStrategyInterface {
                 if (hasSingleBit(index.getPositionMask(unitPosition, value))) {
                     const [targetCell] = index.getUnitValueEntry(unitPosition, value).cells;
 
-                    if (context.getCandidates(targetCell).length > 1) {
-                        results.push(this.createResult(context, index.units[unitPosition].cells, targetCell, value));
+                    if (isDefined(targetCell) && context.getCandidates(targetCell).length > 1) {
+                        results.push(this.createResult(context, index.units[unitPosition]?.cells ?? [], targetCell, value));
                     }
                 }
             }

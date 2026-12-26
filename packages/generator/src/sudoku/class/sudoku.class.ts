@@ -8,6 +8,7 @@ import { emptyScoredCells } from '../constant/empty-scored-cells.constant';
 import { cloneField } from '../util/clone-field.util';
 import { fieldToGrid } from '../util/field-to-grid.util';
 import { getBlankCellCountByConfig } from '../util/get-blank-cell-count-by-config.util';
+import { getFieldCell } from '../util/get-field-cell.util';
 import { shuffle } from '../util/shuffle.util';
 
 import { SerializableSudoku } from './serializable-sudoku.class';
@@ -27,18 +28,14 @@ export class Sudoku extends SerializableSudoku {
         { length: this.config.fieldSize * this.config.fieldSize },
         () => new Uint8Array(this.config.fieldSize + 1)
     );
-    private readonly coordinates: { x: number; y: number }[] = [];
+    private readonly cellIndexes: number[];
     private readonly solver = new BitmaskSolver();
 
     constructor(config: SudokuConfigInterface = defaultSudokuConfig) {
         super(config);
 
         this.fieldFillingValues = Array.from({ length: this.config.fieldSize }, (_, i) => i + 1);
-        for (let y = 0; y < this.config.fieldSize; y += 1) {
-            for (let x = 0; x < this.config.fieldSize; x += 1) {
-                this.coordinates.push({ x, y });
-            }
-        }
+        this.cellIndexes = Array.from({ length: this.config.fieldSize * this.config.fieldSize }, (_, i) => i);
     }
 
     get Config(): SudokuConfigInterface {
@@ -54,7 +51,7 @@ export class Sudoku extends SerializableSudoku {
     }
 
     getCorrectValue(cell?: CellInterface): number {
-        return isDefined(cell) ? this.field[cell.y][cell.x].value : this.config.blankCellValue;
+        return isDefined(cell) ? getFieldCell(this.field, cell).value : this.config.blankCellValue;
     }
 
     isCellHighlighted(cell: CellInterface, selectedCell?: CellInterface): boolean {
@@ -67,7 +64,7 @@ export class Sudoku extends SerializableSudoku {
 
     getCellRight(selectedCell?: CellInterface): CellInterface | undefined {
         if (isDefined(selectedCell) && selectedCell.x < this.config.fieldSize - 1) {
-            return this.gameField[selectedCell.y][selectedCell.x + 1];
+            return this.gameField[selectedCell.y]?.[selectedCell.x + 1];
         }
 
         return selectedCell;
@@ -75,7 +72,7 @@ export class Sudoku extends SerializableSudoku {
 
     getCellLeft(selectedCell?: CellInterface): CellInterface | undefined {
         if (isDefined(selectedCell) && selectedCell.x > 0) {
-            return this.gameField[selectedCell.y][selectedCell.x - 1];
+            return this.gameField[selectedCell.y]?.[selectedCell.x - 1];
         }
 
         return selectedCell;
@@ -83,7 +80,7 @@ export class Sudoku extends SerializableSudoku {
 
     getCellUp(selectedCell?: CellInterface): CellInterface | undefined {
         if (isDefined(selectedCell) && selectedCell.y > 0) {
-            return this.gameField[selectedCell.y - 1][selectedCell.x];
+            return this.gameField[selectedCell.y - 1]?.[selectedCell.x];
         }
 
         return selectedCell;
@@ -91,7 +88,7 @@ export class Sudoku extends SerializableSudoku {
 
     getCellDown(selectedCell?: CellInterface): CellInterface | undefined {
         if (isDefined(selectedCell) && selectedCell.y < this.config.fieldSize - 1) {
-            return this.gameField[selectedCell.y + 1][selectedCell.x];
+            return this.gameField[selectedCell.y + 1]?.[selectedCell.x];
         }
 
         return selectedCell;
@@ -106,11 +103,11 @@ export class Sudoku extends SerializableSudoku {
     }
 
     isCorrectValue(cell?: CellInterface): boolean {
-        return isDefined(cell) && this.field[cell.y][cell.x].value === cell.value;
+        return isDefined(cell) && getFieldCell(this.field, cell).value === cell.value;
     }
 
     isBlankCell(cell?: CellInterface): cell is CellInterface {
-        return isDefined(cell) && this.gameField[cell.y][cell.x].value === this.config.blankCellValue;
+        return isDefined(cell) && getFieldCell(this.gameField, cell).value === this.config.blankCellValue;
     }
 
     isScoredCell(cell: CellInterface, scoredCell: ScoredCellsInterface): boolean {
@@ -124,7 +121,7 @@ export class Sudoku extends SerializableSudoku {
     }
 
     getCellCandidates(cell: CellInterface): number[] {
-        const unavailableValues = this.getUnavailableValues(this.gameField, cell);
+        const unavailableValues = this.getUnavailableValues(this.gameField, getFieldCell(this.gameField, cell));
 
         return this.fieldFillingValues.filter(value => unavailableValues[value] === 0);
     }
@@ -133,7 +130,7 @@ export class Sudoku extends SerializableSudoku {
         if (!this.isCorrectValue(cell)) {
             throw new Error('Cell value is wrong');
         }
-        this.gameField[cell.y][cell.x].value = cell.value;
+        getFieldCell(this.gameField, cell).value = cell.value;
         const blankCell = { ...cell, value: this.config.blankCellValue };
         this.calculateAvailableValues();
         const isWon = this.possibleValues.length === 0;
@@ -143,8 +140,8 @@ export class Sudoku extends SerializableSudoku {
         }
 
         return {
-            x: this.gameField.some(row => row[cell.x].value === this.config.blankCellValue) ? emptyScoredCells.x : cell.x,
-            y: this.gameField[cell.y].some(({ value }) => value === this.config.blankCellValue) ? emptyScoredCells.y : cell.y,
+            x: this.gameField.some(row => row[cell.x]?.value === this.config.blankCellValue) ? emptyScoredCells.x : cell.x,
+            y: (this.gameField[cell.y] ?? []).some(({ value }) => value === this.config.blankCellValue) ? emptyScoredCells.y : cell.y,
             group: this.hasValueInGroup(this.gameField, blankCell) ? emptyScoredCells.group : cell.group,
             values,
             isWon
@@ -185,15 +182,18 @@ export class Sudoku extends SerializableSudoku {
         unavailableValues = new Uint8Array(this.config.fieldSize + 1)
     ): Uint8Array {
         unavailableValues.fill(0);
+        const { blankCellValue } = this.config;
+        const cellRow = field[cell.y];
         for (let coordinate = 0; coordinate < this.config.fieldSize; coordinate += 1) {
-            unavailableValues[field[cell.y][coordinate].value] = 1;
-            unavailableValues[field[coordinate][cell.x].value] = 1;
+            unavailableValues[cellRow?.[coordinate]?.value ?? blankCellValue] = 1;
+            unavailableValues[field[coordinate]?.[cell.x]?.value ?? blankCellValue] = 1;
         }
         const boxStartY = cell.y - (cell.y % this.config.fieldGroupHeight);
         const boxStartX = cell.x - (cell.x % this.config.fieldGroupWidth);
         for (let y = 0; y < this.config.fieldGroupHeight; y += 1) {
+            const boxRow = field[y + boxStartY];
             for (let x = 0; x < this.config.fieldGroupWidth; x += 1) {
-                unavailableValues[field[y + boxStartY][x + boxStartX].value] = 1;
+                unavailableValues[boxRow?.[x + boxStartX]?.value ?? blankCellValue] = 1;
             }
         }
 
@@ -206,7 +206,7 @@ export class Sudoku extends SerializableSudoku {
 
         for (let y = 0; y < this.config.fieldGroupHeight; y += 1) {
             for (let x = 0; x < this.config.fieldGroupWidth; x += 1) {
-                if (field[y + boxStartY][x + boxStartX].value === cell.value) {
+                if (field[y + boxStartY]?.[x + boxStartX]?.value === cell.value) {
                     return true;
                 }
             }
@@ -219,9 +219,10 @@ export class Sudoku extends SerializableSudoku {
         if (cellIndex === this.config.fieldSize * this.config.fieldSize) {
             return true;
         }
-        const y = Math.floor(cellIndex / this.config.fieldSize);
-        const x = cellIndex % this.config.fieldSize;
-        const cell = this.field[y][x];
+        const cell = getFieldCell(this.field, {
+            x: cellIndex % this.config.fieldSize,
+            y: Math.floor(cellIndex / this.config.fieldSize)
+        });
         const unavailableValues = this.getUnavailableValues(this.field, cell, this.fillingUnavailableValues[cellIndex]);
         for (const value of shuffle(this.fieldFillingValues, this.config.random)) {
             if (unavailableValues[value] === 0) {
@@ -259,9 +260,8 @@ export class Sudoku extends SerializableSudoku {
 
     private removeCluesFromGrid(grid: Uint8Array, targetBlankCells: number): number {
         let blankCells = 0;
-        for (const { x, y } of shuffle(this.coordinates, this.config.random)) {
-            const cellIndex = y * GRID_SIZE + x;
-            const backup = grid[cellIndex];
+        for (const cellIndex of shuffle(this.cellIndexes, this.config.random)) {
+            const backup = grid[cellIndex] ?? GRID_BLANK_VALUE;
             grid[cellIndex] = GRID_BLANK_VALUE;
             if (this.solver.hasSolutionWithout(grid, cellIndex, backup)) {
                 grid[cellIndex] = backup;
@@ -278,9 +278,9 @@ export class Sudoku extends SerializableSudoku {
 
     private applyGameGrid(grid: Uint8Array): void {
         this.gameField = cloneField(this.field);
-        for (const { x, y } of this.coordinates) {
-            const value = grid[y * GRID_SIZE + x];
-            this.gameField[y][x].value = value === GRID_BLANK_VALUE ? this.config.blankCellValue : value;
+        for (const cell of this.gameField.flat()) {
+            const value = grid[cell.y * GRID_SIZE + cell.x] ?? GRID_BLANK_VALUE;
+            cell.value = value === GRID_BLANK_VALUE ? this.config.blankCellValue : value;
         }
     }
 }

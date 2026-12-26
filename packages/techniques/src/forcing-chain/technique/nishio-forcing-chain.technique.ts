@@ -2,6 +2,7 @@ import { isDefined } from '@rnw-community/shared';
 
 import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
 import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
 import { getMaskValues } from '../../@generic/util/get-mask-values.util';
 import { isSameCell } from '../../@generic/util/is-same-cell.util';
 import { AbstractForcingChainTechnique } from '../class/abstract-forcing-chain-technique.class';
@@ -21,8 +22,8 @@ export class NishioForcingChainTechnique extends AbstractForcingChainTechnique {
     protected collectResults(scan: ForcingChainScanInterface): void {
         const board = scan.propagator.getBoard();
 
-        for (let cellIndex = 0; cellIndex < board.cells.length; cellIndex += 1) {
-            const isScannableCell = this.isScannableCell(scan, board.cells[cellIndex]);
+        for (const [cellIndex, cell] of board.cells.entries()) {
+            const isScannableCell = this.isScannableCell(scan, cell);
 
             if (isScannableCell && !this.collectCellResults(scan, cellIndex)) {
                 return;
@@ -36,7 +37,7 @@ export class NishioForcingChainTechnique extends AbstractForcingChainTechnique {
 
     private collectCellResults(scan: ForcingChainScanInterface, cellIndex: number): boolean {
         const board = scan.propagator.getBoard();
-        const values = getMaskValues(board.candidateMasks[cellIndex], board.valueCount).filter(value =>
+        const values = getMaskValues(board.candidateMasks[cellIndex] ?? 0, board.valueCount).filter(value =>
             scan.scope.eliminationValues.includes(value)
         );
 
@@ -72,9 +73,12 @@ export class NishioForcingChainTechnique extends AbstractForcingChainTechnique {
         ];
 
         scan.results.push(
-            ...createEliminationResults(this.technique, [{ cell: board.cells[cellIndex], value }], reasonCells, reasonCells.length).map(
-                result => ({ ...result, branches })
-            )
+            ...createEliminationResults(
+                this.technique,
+                [{ cell: getIndexedCell(board.cells, cellIndex), value }],
+                reasonCells,
+                reasonCells.length
+            ).map(result => ({ ...result, branches }))
         );
 
         return !isDefined(scan.scope.directTarget);

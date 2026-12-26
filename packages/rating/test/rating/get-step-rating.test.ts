@@ -13,7 +13,7 @@ const { chain: SE_CHAIN_RATING_MAXIMUM, forcingChain: SE_FORCING_CHAIN_RATING_MA
 
 const cell = { x: 0, y: 0, group: 0, value: 0 };
 
-const longestThreshold = SE_CHAIN_LENGTH_THRESHOLDS[SE_CHAIN_LENGTH_THRESHOLDS.length - 1];
+const longestThreshold = Math.max(...SE_CHAIN_LENGTH_THRESHOLDS);
 
 const xChainRatingsAtThresholds = ['6.6', '6.7', '6.8', '6.9', '7.0', '7.1', '7.2', '7.3', '7.4', '7.5'];
 const xChainRatingsPastThresholds = ['6.7', '6.8', '6.9', '7.0', '7.1', '7.2', '7.3', '7.4', '7.5', '7.6'];
@@ -33,7 +33,7 @@ const createStep = (technique: SolutionTechniqueEnum, chainLength = 0): Techniqu
 });
 
 const createBandCases = (expectedRatings: string[], lengthOffset: number): [number, string][] =>
-    SE_CHAIN_LENGTH_THRESHOLDS.map((threshold, index) => [threshold + lengthOffset, expectedRatings[index]]);
+    SE_CHAIN_LENGTH_THRESHOLDS.map((threshold, index) => [threshold + lengthOffset, expectedRatings[index] ?? '']);
 
 describe('getStepRating', () => {
     it.each(createBandCases(xChainRatingsAtThresholds, 0))('should price an X-Chain of %i cells at %s', (chainLength, expectedRating) => {
@@ -141,7 +141,7 @@ describe('getStepRating', () => {
         const ratings = Array.from({ length: longestThreshold + 2 }, (_, index) =>
             getStepRating(createStep(SolutionTechniqueEnum.XChain, index + 1))
         );
-        const decreasingRatings = ratings.filter((rating, index) => index > 0 && rating < ratings[index - 1]);
+        const decreasingRatings = ratings.filter((rating, index) => index > 0 && rating < (ratings[index - 1] ?? 0));
 
         expect(decreasingRatings).toEqual([]);
     });

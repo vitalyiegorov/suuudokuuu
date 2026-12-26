@@ -1,3 +1,5 @@
+import { isDefined } from '@rnw-community/shared';
+
 import { getMaskValues } from '../../@generic/util/get-mask-values.util';
 import { getValueBit } from '../../@generic/util/get-value-bit.util';
 import { hasMaskValue } from '../../@generic/util/has-mask-value.util';
@@ -47,7 +49,7 @@ export class HypothesisPathTracer {
     }
 
     getPlacementPath(cellIndex: number): number[] {
-        const order = this.placements.placementOrders[cellIndex] - 1;
+        const order = (this.placements.placementOrders[cellIndex] ?? 0) - 1;
 
         return this.getMinimalPath(this.getAncestorOrders([order]), [], order);
     }
@@ -80,17 +82,14 @@ export class HypothesisPathTracer {
 
         for (let orderIndex = orders.length - 1; orderIndex > 0; orderIndex -= 1) {
             const laterOrders = keptOrders.slice(orderIndex + 1);
+            const prefix = prefixes[orderIndex - 1];
 
-            if (
-                orders[orderIndex] !== lockedOrder &&
-                orderIndex <= prefixes.length &&
-                this.isValidContinuation(prefixes[orderIndex - 1], laterOrders, eliminations)
-            ) {
+            if (orders[orderIndex] !== lockedOrder && isDefined(prefix) && this.isValidContinuation(prefix, laterOrders, eliminations)) {
                 keptOrders = [...orders.slice(0, orderIndex), ...laterOrders];
             }
         }
 
-        return keptOrders.map(order => this.placements.placedCellIndexes[order]);
+        return keptOrders.map(order => this.placements.placedCellIndexes[order] ?? NO_CELL);
     }
 
     private replayPrefixes(orders: number[]): ReplayStateInterface[] {
@@ -119,14 +118,14 @@ export class HypothesisPathTracer {
             eliminations.every(
                 elimination =>
                     this.replayValues[elimination.cellIndex] !== elimination.value &&
-                    !hasMaskValue(this.replayMasks[elimination.cellIndex], elimination.value)
+                    !hasMaskValue(this.replayMasks[elimination.cellIndex] ?? 0, elimination.value)
             )
         );
     }
 
     private replayOrder(order: number, isAssumption: boolean): boolean {
-        const cellIndex = this.placements.placedCellIndexes[order];
-        const value = this.placements.placedValues[cellIndex];
+        const cellIndex = this.placements.placedCellIndexes[order] ?? NO_CELL;
+        const value = this.placements.placedValues[cellIndex] ?? 0;
         const isForced = isAssumption || this.isReplayForced(cellIndex, value);
 
         if (isForced) {
@@ -137,17 +136,19 @@ export class HypothesisPathTracer {
     }
 
     private isReplayForced(cellIndex: number, value: number): boolean {
-        if (this.replayMasks[cellIndex] === getValueBit(value)) {
+        const mask = this.replayMasks[cellIndex] ?? 0;
+
+        if (mask === getValueBit(value)) {
             return true;
         }
 
         return (
-            hasMaskValue(this.replayMasks[cellIndex], value) &&
-            this.board.cellUnitIndexes[cellIndex].some(unitIndex =>
-                this.board.unitCellIndexes[unitIndex].every(
+            hasMaskValue(mask, value) &&
+            (this.board.cellUnitIndexes[cellIndex] ?? []).some(unitIndex =>
+                (this.board.unitCellIndexes[unitIndex] ?? []).every(
                     unitCellIndex =>
                         unitCellIndex === cellIndex ||
-                        (this.replayValues[unitCellIndex] !== value && !hasMaskValue(this.replayMasks[unitCellIndex], value))
+                        (this.replayValues[unitCellIndex] !== value && !hasMaskValue(this.replayMasks[unitCellIndex] ?? 0, value))
                 )
             )
         );
@@ -157,20 +158,22 @@ export class HypothesisPathTracer {
         this.replayValues[cellIndex] = value;
         this.replayMasks[cellIndex] = 0;
 
-        for (const peerIndex of this.board.peerIndexes[cellIndex]) {
-            if (hasMaskValue(this.replayMasks[peerIndex], value)) {
-                this.replayMasks[peerIndex] -= getValueBit(value);
+        for (const peerIndex of this.board.peerIndexes[cellIndex] ?? []) {
+            const mask = this.replayMasks[peerIndex] ?? 0;
+
+            if (hasMaskValue(mask, value)) {
+                this.replayMasks[peerIndex] = mask - getValueBit(value);
             }
         }
     }
 
     private getEliminationCause(elimination: IndexedCandidateInterface, bound: number): number {
         const { placedValues, placementOrders } = this.placements;
-        const ownOrder = placementOrders[elimination.cellIndex] - 1;
-        let cause = placedValues[elimination.cellIndex] > 0 && ownOrder < bound ? ownOrder : bound;
+        const ownOrder = (placementOrders[elimination.cellIndex] ?? 0) - 1;
+        let cause = (placedValues[elimination.cellIndex] ?? 0) > 0 && ownOrder < bound ? ownOrder : bound;
 
-        for (const peerIndex of this.board.peerIndexes[elimination.cellIndex]) {
-            const peerOrder = placementOrders[peerIndex] - 1;
+        for (const peerIndex of this.board.peerIndexes[elimination.cellIndex] ?? []) {
+            const peerOrder = (placementOrders[peerIndex] ?? 0) - 1;
 
             if (placedValues[peerIndex] === elimination.value && peerOrder < cause) {
                 cause = peerOrder;
@@ -181,12 +184,11 @@ export class HypothesisPathTracer {
     }
 
     private getPlacementCauses(order: number): number[] {
-        const cellIndex = this.placements.placedCellIndexes[order];
-        const value = this.placements.placedValues[cellIndex];
+        const cellIndex = this.placements.placedCellIndexes[order] ?? NO_CELL;
+        const value = this.placements.placedValues[cellIndex] ?? 0;
+        const reason = this.placements.placementReasons[order] ?? HYPOTHESIS_REASON.ASSUMPTION;
 
-        return this.getAssignmentEliminations(cellIndex, value, this.placements.placementReasons[order]).map(elimination =>
-            this.getEliminationCause(elimination, order)
-        );
+        return this.getAssignmentEliminations(cellIndex, value, reason).map(elimination => this.getEliminationCause(elimination, order));
     }
 
     private getAssignmentEliminations(cellIndex: number, value: number, reason: number): IndexedCandidateInterface[] {
@@ -202,14 +204,14 @@ export class HypothesisPathTracer {
     }
 
     private getNakedSingleEliminations(cellIndex: number, value: number): IndexedCandidateInterface[] {
-        return getMaskValues(this.board.candidateMasks[cellIndex], this.board.valueCount)
+        return getMaskValues(this.board.candidateMasks[cellIndex] ?? 0, this.board.valueCount)
             .filter(candidate => candidate !== value)
             .map(candidate => ({ cellIndex, value: candidate }));
     }
 
     private getHiddenSingleEliminations(unitIndex: number, placedCellIndex: number, value: number): IndexedCandidateInterface[] {
-        return this.board.unitCellIndexes[unitIndex]
-            .filter(cellIndex => cellIndex !== placedCellIndex && hasMaskValue(this.board.candidateMasks[cellIndex], value))
+        return (this.board.unitCellIndexes[unitIndex] ?? [])
+            .filter(cellIndex => cellIndex !== placedCellIndex && hasMaskValue(this.board.candidateMasks[cellIndex] ?? 0, value))
             .map(cellIndex => ({ cellIndex, value }));
     }
 }

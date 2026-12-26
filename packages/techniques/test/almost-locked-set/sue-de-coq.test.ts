@@ -35,7 +35,7 @@ describe('SueDeCoqTechnique', () => {
                 ]
             }
         ]);
-        expect(results[0].patternCandidates?.map(({ cell, value }) => [cell.y, cell.x, value])).toEqual([
+        expect(results[0]?.patternCandidates?.map(({ cell, value }) => [cell.y, cell.x, value])).toEqual([
             [0, 2, 6],
             [0, 2, 7],
             [1, 2, 1],

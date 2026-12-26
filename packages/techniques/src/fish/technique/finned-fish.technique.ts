@@ -2,7 +2,8 @@ import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
 import { countMaskBits } from '../../@generic/util/count-mask-bits.util';
 import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
-import { getCombinations } from '../../@generic/util/get-combinations.util';
+import { forEachCombination } from '../../@generic/util/for-each-combination.util';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
 import { getMaskPositions } from '../../@generic/util/get-mask-positions.util';
 import { getPositionBit } from '../../@generic/util/get-position-bit.util';
 import { AbstractFishTechnique } from '../class/abstract-fish-technique.class';
@@ -29,9 +30,13 @@ const getFinMasks = (possibleFinMask: number, finCount: number): readonly number
         return possibleFinCount === finCount ? [possibleFinMask] : [];
     }
 
-    return getCombinations(getMaskPositions(possibleFinMask).map(getPositionBit), finCount)
-        .map(positionBits => positionBits.reduce((mask, positionBit) => mask + positionBit, 0))
-        .reverse();
+    const finMasks: number[] = [];
+
+    forEachCombination(getMaskPositions(possibleFinMask).map(getPositionBit), finCount, positionBits => {
+        finMasks.unshift(positionBits.reduce((mask, positionBit) => mask + positionBit, 0));
+    });
+
+    return finMasks;
 };
 
 export class FinnedFishTechnique extends AbstractFishTechnique<FinnedFishTechniqueDescriptorInterface> {
@@ -129,8 +134,8 @@ export class FinnedFishTechnique extends AbstractFishTechnique<FinnedFishTechniq
             }
 
             if ((positionMask & finMask) !== 0) {
-                const [finPosition] = getMaskPositions(positionMask & finMask);
-                const { group } = index.units[unitPosition].cells[finPosition];
+                const [finPosition = 0] = getMaskPositions(positionMask & finMask);
+                const { group } = getIndexedCell(index.units[unitPosition]?.cells ?? [], finPosition);
 
                 if (finGroup !== noGroup && finGroup !== group) {
                     return noGroup;
@@ -149,8 +154,8 @@ export class FinnedFishTechnique extends AbstractFishTechnique<FinnedFishTechniq
 
     private getMaskCells(index: UnitValueIndex, base: FishBaseInterface, mask: number): CellInterface[] {
         return base.unitPositions.flatMap(unitPosition =>
-            getMaskPositions(index.getPositionMask(unitPosition, base.value) & mask).map(
-                position => index.units[unitPosition].cells[position]
+            getMaskPositions(index.getPositionMask(unitPosition, base.value) & mask).map(position =>
+                getIndexedCell(index.units[unitPosition]?.cells ?? [], position)
             )
         );
     }

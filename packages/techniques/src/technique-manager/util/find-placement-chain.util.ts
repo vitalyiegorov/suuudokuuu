@@ -85,7 +85,12 @@ const pruneChain = (
     let keptSteps = steps.slice(-1);
 
     for (let stepIndex = steps.length - 2; stepIndex >= 0; stepIndex -= 1) {
-        keptSteps = replayChain(strategies, contexts[stepIndex], keptSteps) ?? [steps[stepIndex], ...keptSteps];
+        const context = contexts[stepIndex];
+        const step = steps[stepIndex];
+
+        if (isDefined(context) && isDefined(step)) {
+            keptSteps = replayChain(strategies, context, keptSteps) ?? [step, ...keptSteps];
+        }
     }
 
     return keptSteps;

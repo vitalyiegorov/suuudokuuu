@@ -9,6 +9,10 @@ export const getChainSearchPath = <NodeType extends ChainSearchNodeInterface>(no
     while (currentIndex !== CHAIN_SEARCH_ROOT_PARENT_INDEX) {
         const node = nodes[currentIndex];
 
+        if (!node) {
+            return path;
+        }
+
         path.unshift(node);
         currentIndex = node.parentIndex;
     }

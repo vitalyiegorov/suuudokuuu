@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 
 import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
 import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
@@ -59,7 +59,7 @@ describe('XWingTechnique', () => {
             '.746..9..'
         );
         const context = CandidateContext.fromSudoku(sudoku);
-        const [targetCell] = sudoku.Field[6].slice(5);
+        const targetCell = getFieldCell(sudoku.Field, { x: 5, y: 6 });
         const results = new BasicFishTechnique({ technique: SolutionTechniqueEnum.XWing, size: 2 }).find(context);
         const baseRowFish = results.find(result => result.reasonCells.every(cell => cell.y === 2 || cell.y === 3));
 

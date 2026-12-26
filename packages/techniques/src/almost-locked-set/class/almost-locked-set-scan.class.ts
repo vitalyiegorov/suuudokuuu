@@ -10,6 +10,8 @@ import type { UnitValueIndex } from '../../@generic/class/unit-value-index.class
 import type { AlmostLockedSetInterface } from '../interface/almost-locked-set.interface';
 import type { ValueGroupInterface } from '../interface/value-group.interface';
 
+const noCellIndex = -1;
+
 export class AlmostLockedSetScan {
     readonly almostLockedSets: AlmostLockedSetInterface[] = [];
 
@@ -25,8 +27,8 @@ export class AlmostLockedSetScan {
         this.valueSlotCount = context.getValues().length + 1;
         this.seerRanks = new Array<number>(context.geometry.cellCount).fill(0);
 
-        for (let unitPosition = 0; unitPosition < context.geometry.unitDescriptors.length; unitPosition += 1) {
-            this.scanUnit(unitPosition);
+        for (const [unitPosition, { cellIndexes }] of context.geometry.unitDescriptors.entries()) {
+            this.scanUnit(unitPosition, cellIndexes);
         }
     }
 
@@ -38,15 +40,15 @@ export class AlmostLockedSetScan {
         return links;
     }
 
-    private scanUnit(unitPosition: number): void {
-        const { cellIndexes } = this.context.geometry.unitDescriptors[unitPosition];
-        const masks = cellIndexes.map(cellIndex => this.index.candidateMasks[cellIndex]);
-        const positions = this.context.geometry.values.map(value => value - 1).filter(position => countMaskBits(masks[position]) > 1);
+    private scanUnit(unitPosition: number, cellIndexes: readonly number[]): void {
+        const masks = cellIndexes.map(cellIndex => this.index.candidateMasks[cellIndex] ?? 0);
+        const positions = this.context.geometry.values.map(value => value - 1).filter(position => countMaskBits(masks[position] ?? 0) > 1);
         const groupsByKey = new Map<number, ValueGroupInterface>();
         const visit = (start: number, parentPositionMask: number, parentValueMask: number, cellCount: number): void => {
             for (let order = start; order < positions.length; order += 1) {
-                const positionMask = parentPositionMask | getPositionBit(positions[order]);
-                const valueMask = parentValueMask | masks[positions[order]];
+                const position = positions[order] ?? 0;
+                const positionMask = parentPositionMask | getPositionBit(position);
+                const valueMask = parentValueMask | (masks[position] ?? 0);
                 const spareValueCount = countMaskBits(valueMask) - cellCount;
 
                 if (spareValueCount === 1 && cellCount < positions.length) {
@@ -64,7 +66,8 @@ export class AlmostLockedSetScan {
 
     private addSet(unitPosition: number, positionMask: number, valueMask: number, groupsByKey: Map<number, ValueGroupInterface>): void {
         const { maxGroupSpan, unitDescriptors, values } = this.context.geometry;
-        const cellIndexes = getMaskPositions(positionMask).map(position => unitDescriptors[unitPosition].cellIndexes[position]);
+        const unitCellIndexes = unitDescriptors[unitPosition]?.cellIndexes ?? [];
+        const cellIndexes = getMaskPositions(positionMask).map(position => unitCellIndexes[position] ?? noCellIndex);
 
         if (cellIndexes.length <= maxGroupSpan) {
             const setKey = cellIndexes.join(',');
@@ -93,9 +96,9 @@ export class AlmostLockedSetScan {
     private createValueGroup(unitPosition: number, valuePositionMask: number, value: number): ValueGroupInterface {
         const { geometry } = this.context;
         const { candidateMasks } = this.index;
-        const unitCellIndexes = geometry.unitDescriptors[unitPosition].cellIndexes;
-        const cellIndexes = getMaskPositions(valuePositionMask).map(position => unitCellIndexes[position]);
-        const [firstCellIndex, ...otherCellIndexes] = cellIndexes;
+        const unitCellIndexes = geometry.unitDescriptors[unitPosition]?.cellIndexes ?? [];
+        const cellIndexes = getMaskPositions(valuePositionMask).map(position => unitCellIndexes[position] ?? noCellIndex);
+        const [firstCellIndex = noCellIndex, ...otherCellIndexes] = cellIndexes;
         const candidateKey = this.getCandidateKey(firstCellIndex, value);
         const valueGroup = {
             value,
@@ -104,7 +107,7 @@ export class AlmostLockedSetScan {
                 .getPeerCellIndexes(firstCellIndex)
                 .filter(
                     peerCellIndex =>
-                        hasMaskValue(candidateMasks[peerCellIndex], value) &&
+                        hasMaskValue(candidateMasks[peerCellIndex] ?? 0, value) &&
                         otherCellIndexes.every(otherCellIndex => geometry.arePeers(otherCellIndex, peerCellIndex))
                 ),
             setPositions: []
@@ -143,10 +146,12 @@ export class AlmostLockedSetScan {
     }
 
     private getLinkRank(cellIndexes: readonly number[]): number {
-        let linkRank = this.seerRanks[cellIndexes[0]];
+        let linkRank = this.seerRanks[cellIndexes[0] ?? noCellIndex] ?? 0;
 
         for (const cellIndex of cellIndexes) {
-            linkRank = this.seerRanks[cellIndex] === 0 ? 0 : Math.min(linkRank, this.seerRanks[cellIndex]);
+            const rank = this.seerRanks[cellIndex] ?? 0;
+
+            linkRank = rank === 0 ? 0 : Math.min(linkRank, rank);
         }
 
         return linkRank;

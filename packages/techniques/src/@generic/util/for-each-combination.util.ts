@@ -1,3 +1,5 @@
+import { isDefined } from '@rnw-community/shared';
+
 const advanceCombination = <T>(items: readonly T[], combinationIndexes: number[], combination: T[]): boolean => {
     const size = combination.length;
     let position = size - 1;
@@ -10,11 +12,17 @@ const advanceCombination = <T>(items: readonly T[], combinationIndexes: number[]
         return false;
     }
 
-    let itemIndex = combinationIndexes[position] + 1;
+    let itemIndex = (combinationIndexes[position] ?? 0) + 1;
 
     for (; position < size; position += 1) {
+        const item = items[itemIndex];
+
         combinationIndexes[position] = itemIndex;
-        combination[position] = items[itemIndex];
+
+        if (isDefined(item)) {
+            combination[position] = item;
+        }
+
         itemIndex += 1;
     }
 

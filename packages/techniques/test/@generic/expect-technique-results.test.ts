@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 
+import { getFieldCell } from '@suuudokuuu/generator';
+
 import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
 
+import { BLANK_FIELD } from './constant/blank-field.constant';
 import { createCandidateContextFromMap } from './util/create-candidate-context-from-map.util';
 import { expectTechniqueResults } from './util/expect-technique-results.util';
 
@@ -9,8 +12,9 @@ import type { TechniqueResultInterface } from '../../src/@generic/interface/tech
 import type { TechniqueResultExpectationInterface } from './interface/technique-result-expectation.interface';
 
 const context = createCandidateContextFromMap([1, 3, [4, 7]], [2, 3, [4, 5]], [2, 4, [4, 6]]);
-const [cell, reasonCell] = context.getRowCells(2).slice(3, 5);
-const [otherReasonCell] = context.getRowCells(1).slice(3, 4);
+const cell = getFieldCell(BLANK_FIELD, { x: 3, y: 2 });
+const reasonCell = getFieldCell(BLANK_FIELD, { x: 4, y: 2 });
+const otherReasonCell = getFieldCell(BLANK_FIELD, { x: 3, y: 1 });
 const result: TechniqueResultInterface = {
     technique: SolutionTechniqueEnum.XWing,
     cell,

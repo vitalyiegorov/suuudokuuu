@@ -101,6 +101,10 @@ export class XYChainTechnique implements TechniqueStrategyInterface {
     private expandNode(scan: XYChainScanInterface, search: XYChainSearchInterface, nodeIndex: number): void {
         const node = search.nodes[nodeIndex];
 
+        if (!node) {
+            return;
+        }
+
         for (const nextCell of this.getNextXYChainCells(scan.context, node)) {
             if (!hasTargetResults(scan) && scan.linkVisits < XY_CHAIN_MAX_VISITS_PER_ROOT) {
                 scan.linkVisits += 1;
@@ -111,6 +115,11 @@ export class XYChainTechnique implements TechniqueStrategyInterface {
 
     private visitNextCell(scan: XYChainScanInterface, search: XYChainSearchInterface, nodeIndex: number, nextCell: CellInterface): void {
         const node = search.nodes[nodeIndex];
+
+        if (!node) {
+            return;
+        }
+
         const nextLinkValue = scan.context.getCandidates(nextCell).find(candidate => candidate !== node.linkValue);
         const isVisitableCell =
             isDefined(nextLinkValue) &&
@@ -127,7 +136,7 @@ export class XYChainTechnique implements TechniqueStrategyInterface {
     private addEndpointResults(scan: XYChainScanInterface, search: XYChainSearchInterface, nodeIndex: number): void {
         const node = search.nodes[nodeIndex];
 
-        if (node.linkValue !== scan.eliminationValue || node.pathLength < XY_CHAIN_MIN_CELLS) {
+        if (!node || node.linkValue !== scan.eliminationValue || node.pathLength < XY_CHAIN_MIN_CELLS) {
             return;
         }
 
@@ -142,7 +151,7 @@ export class XYChainTechnique implements TechniqueStrategyInterface {
         const chain = nodes.flatMap((pathNode, pathIndex) => [
             {
                 cell: pathNode.cell,
-                value: pathIndex === 0 ? scan.eliminationValue : nodes[pathIndex - 1].linkValue,
+                value: nodes[pathIndex - 1]?.linkValue ?? scan.eliminationValue,
                 ...(pathIndex > 0 && { link: ChainLinkEnum.WEAK })
             },
             { cell: pathNode.cell, value: pathNode.linkValue, link: ChainLinkEnum.STRONG }

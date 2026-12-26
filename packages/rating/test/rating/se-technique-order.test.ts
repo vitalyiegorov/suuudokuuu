@@ -68,15 +68,11 @@ describe('seTechniqueOrder', () => {
     it('should break equal ratings by the registry enum ordinal', () => {
         expect.assertions(1);
 
-        const tiedOutOfOrder = seTechniqueOrder.filter((technique, index) => {
-            const previous = seTechniqueOrder[index - 1];
-
-            if (index === 0) {
-                return false;
-            }
-
-            return seTechniqueRatings[previous] === seTechniqueRatings[technique] && previous > technique;
-        });
+        const tiedOutOfOrder = seTechniqueOrder.filter((technique, index) =>
+            seTechniqueOrder
+                .slice(index - 1, index)
+                .some(previous => seTechniqueRatings[previous] === seTechniqueRatings[technique] && previous > technique)
+        );
 
         expect(tiedOutOfOrder).toEqual([]);
     });

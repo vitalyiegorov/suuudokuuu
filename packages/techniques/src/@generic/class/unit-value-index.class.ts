@@ -1,3 +1,4 @@
+import { getIndexedCell } from '../util/get-indexed-cell.util';
 import { getMaskPositions } from '../util/get-mask-positions.util';
 import { getValueBit } from '../util/get-value-bit.util';
 
@@ -28,14 +29,12 @@ export class UnitValueIndex {
     }
 
     getPositionMask(unitPosition: number, value: number): number {
-        return this.positionMasks[unitPosition * this.valueSlotCount + value];
+        return this.positionMasks[unitPosition * this.valueSlotCount + value] ?? 0;
     }
 
     getUnitValueEntry(unitPosition: number, value: number): UnitValueEntryInterface {
         const slot = unitPosition * this.valueSlotCount + value;
-        const { cells } = this.units[unitPosition];
-
-        this.entriesByUnitValue[slot] ??= this.createEntry(cells, this.positionMasks[slot]);
+        this.entriesByUnitValue[slot] ??= this.createEntry(this.units[unitPosition]?.cells ?? [], this.positionMasks[slot] ?? 0);
 
         return this.entriesByUnitValue[slot];
     }
@@ -43,20 +42,28 @@ export class UnitValueIndex {
     private createEntry(cells: CandidateUnitInterface['cells'], positionMask: number): UnitValueEntryInterface {
         const positions = getMaskPositions(positionMask);
 
-        return { cells: positions.map(position => cells[position]), positions };
+        return { cells: positions.map(position => getIndexedCell(cells, position)), positions };
     }
 
     private fillMasks(context: CandidateContext): void {
         const { unitPlacesByCellIndex } = this.geometry;
+        const { positionMasks, valueSlotCount } = this;
 
         context.getCells().forEach((cell, cellIndex) => {
-            for (const value of context.getCandidates(cell)) {
-                this.candidateMasks[cellIndex] |= getValueBit(value);
+            const unitPlaces = unitPlacesByCellIndex[cellIndex] ?? [];
+            let candidateMask = 0;
 
-                for (const { positionBit, unitPosition } of unitPlacesByCellIndex[cellIndex]) {
-                    this.positionMasks[unitPosition * this.valueSlotCount + value] |= positionBit;
+            for (const value of context.getCandidates(cell)) {
+                candidateMask |= getValueBit(value);
+
+                for (const { positionBit, unitPosition } of unitPlaces) {
+                    const slot = unitPosition * valueSlotCount + value;
+
+                    positionMasks[slot] = (positionMasks[slot] ?? 0) | positionBit;
                 }
             }
+
+            this.candidateMasks[cellIndex] = candidateMask;
         });
     }
 }

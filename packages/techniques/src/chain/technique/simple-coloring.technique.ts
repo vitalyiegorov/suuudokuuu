@@ -102,19 +102,18 @@ export class SimpleColoringTechnique implements TechniqueStrategyInterface {
 
         visitedKeys.add(startKey);
 
-        for (let pendingIndex = 0; pendingIndex < scan.pendingKeys.length; pendingIndex += 1) {
-            this.colorPendingCell(scan, pendingIndex);
+        for (const pendingKey of scan.pendingKeys) {
+            this.colorPendingCell(scan, pendingKey);
         }
 
         return { colorsByKey: scan.colorsByKey, cellsByKey: scan.cellsByKey };
     }
 
-    private colorPendingCell(scan: ColoringScanInterface, pendingIndex: number): void {
-        const currentKey = scan.pendingKeys[pendingIndex];
+    private colorPendingCell(scan: ColoringScanInterface, currentKey: string): void {
         const currentColor = scan.colorsByKey.get(currentKey);
         const currentCell = scan.allCellsByKey.get(currentKey);
 
-        if (isDefined(currentKey) && isDefined(currentColor) && isDefined(currentCell)) {
+        if (isDefined(currentColor) && isDefined(currentCell)) {
             scan.cellsByKey.set(currentKey, currentCell);
 
             for (const neighborKey of scan.adjacencyByKey.get(currentKey) ?? []) {

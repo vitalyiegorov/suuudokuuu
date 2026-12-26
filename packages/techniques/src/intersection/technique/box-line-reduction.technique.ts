@@ -1,3 +1,5 @@
+import { isDefined } from '@rnw-community/shared';
+
 import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
 import { countMaskBits } from '../../@generic/util/count-mask-bits.util';
 import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
@@ -22,11 +24,11 @@ export class BoxLineReductionTechnique implements TechniqueStrategyInterface {
 
                 if (cellCount > 1 && cellCount <= context.geometry.maxGroupSpan) {
                     const { cells } = index.getUnitValueEntry(unitPosition, value);
-                    const [{ group }] = cells;
+                    const [firstCell] = cells;
 
-                    if (cells.every(cell => cell.group === group)) {
+                    if (isDefined(firstCell) && cells.every(cell => cell.group === firstCell.group)) {
                         const eliminations = context
-                            .getGroupCells({ group })
+                            .getGroupCells(firstCell)
                             .filter(cell => !this.hasCell(cells, cell) && context.getCandidates(cell).includes(value))
                             .map(cell => ({ cell, value }));
 

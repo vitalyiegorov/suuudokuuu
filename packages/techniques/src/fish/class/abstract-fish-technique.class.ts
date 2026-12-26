@@ -65,7 +65,7 @@ export abstract class AbstractFishTechnique<
     }
 
     protected getBaseIndexes(index: UnitValueIndex, base: FishBaseInterface): number[] {
-        return base.unitPositions.map(unitPosition => index.units[unitPosition].index);
+        return base.unitPositions.map(unitPosition => index.units[unitPosition]?.index ?? noLineIndex);
     }
 
     protected getBaseCells(index: UnitValueIndex, base: FishBaseInterface): CellInterface[] {
@@ -82,8 +82,10 @@ export abstract class AbstractFishTechnique<
         const { index, coverIndexes, coverType, baseType, baseIndexes, value, isEligibleCell, targetCell } = scan;
         const eliminations: CandidateEliminationInterface[] = [];
 
+        const coverUnitPositions = index.geometry.unitPositionsByType[coverType];
+
         for (const coverIndex of coverIndexes) {
-            const coverUnitPosition = index.geometry.unitPositionsByType[coverType][coverIndex];
+            const coverUnitPosition = coverUnitPositions[coverIndex] ?? noLineIndex;
 
             for (const cell of index.getUnitValueEntry(coverUnitPosition, value).cells) {
                 const baseIndex = this.getCellIndexByLineType(cell, baseType);
@@ -127,7 +129,7 @@ export abstract class AbstractFishTechnique<
         for (const unitPosition of baseUnitPositions) {
             const entry = index.getUnitValueEntry(unitPosition, value);
 
-            if (index.units[unitPosition].index !== targetBaseIndex && this.isCandidateUnit(entry)) {
+            if (index.units[unitPosition]?.index !== targetBaseIndex && this.isCandidateUnit(entry)) {
                 candidateUnitPositions.push(unitPosition);
             }
         }

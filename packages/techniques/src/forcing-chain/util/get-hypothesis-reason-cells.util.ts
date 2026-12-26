@@ -1,3 +1,5 @@
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
+
 import type { HypothesisBoardInterface } from '../interface/hypothesis-board.interface';
 import type { HypothesisPropagationInterface } from '../interface/hypothesis-propagation.interface';
 import type { CellInterface } from '@suuudokuuu/generator';
@@ -14,5 +16,7 @@ export const getHypothesisReasonCells = (
         }
     }
 
-    return [...reasonCellIndexes].sort((firstIndex, secondIndex) => firstIndex - secondIndex).map(cellIndex => board.cells[cellIndex]);
+    return [...reasonCellIndexes]
+        .sort((firstIndex, secondIndex) => firstIndex - secondIndex)
+        .map(cellIndex => getIndexedCell(board.cells, cellIndex));
 };

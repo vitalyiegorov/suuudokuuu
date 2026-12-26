@@ -3,6 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import { Sudoku } from '../../src/sudoku/class/sudoku.class';
 import { defaultSudokuConfig } from '../../src/sudoku/constant/default-sudoku-config.constant';
 import { emptyScoredCells } from '../../src/sudoku/constant/empty-scored-cells.constant';
+import { getFieldCell } from '../../src/sudoku/util/get-field-cell.util';
 
 const puzzle = '53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79';
 
@@ -65,7 +66,7 @@ describe('Sudoku - Cell Validation', () => {
         it('isCellWrong() validation with correct value', () => {
             const sudoku = Sudoku.fromString(puzzle);
 
-            const [[filledCell]] = sudoku.Field;
+            const filledCell = getFieldCell(sudoku.Field, { x: 0, y: 0 });
             const differentCell = { x: 1, y: 1, group: 1, value: 8 };
 
             expect(sudoku.isCellWrong(filledCell, differentCell)).toBe(false);

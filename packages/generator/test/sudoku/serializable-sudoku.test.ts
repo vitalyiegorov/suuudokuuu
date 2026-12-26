@@ -18,10 +18,10 @@ describe('SerializableSudoku - Basic Operations', () => {
 
         const sudoku = SerializableSudoku.fromString(testFieldsString, defaultSudokuConfig);
 
-        expect(sudoku.Field[0][0].value).toStrictEqual(defaultSudokuConfig.blankCellValue);
-        expect(sudoku.Field[0][3].value).toBe(4);
-        expect(sudoku.Field[8][8].value).toStrictEqual(defaultSudokuConfig.blankCellValue);
-        expect(sudoku.FullField[8][7].value).toBe(4);
+        expect(sudoku.Field[0]?.[0]?.value).toStrictEqual(defaultSudokuConfig.blankCellValue);
+        expect(sudoku.Field[0]?.[3]?.value).toBe(4);
+        expect(sudoku.Field[8]?.[8]?.value).toStrictEqual(defaultSudokuConfig.blankCellValue);
+        expect(sudoku.FullField[8]?.[7]?.value).toBe(4);
 
         expect(sudoku.toString()).toStrictEqual(testFieldsString);
     });
@@ -111,7 +111,7 @@ describe('SerializableSudoku - Difficulty Settings', () => {
 
 describe('SerializableSudoku - Value Operations', () => {
     it('should get value progress for a specific value', () => {
-        expect.assertions(1);
+        expect.assertions(2);
 
         const testFieldsString = '....69123.69123875123875.6978.596...59623178.23178.5966589.73129.7312658312658...';
 
@@ -120,6 +120,7 @@ describe('SerializableSudoku - Value Operations', () => {
         const progress = sudoku.getValueProgress(4);
 
         expect(progress).toBeGreaterThanOrEqual(0);
+        expect(() => sudoku.getValueProgress(defaultSudokuConfig.blankCellValue)).toThrow(RangeError);
     });
 
     it('should check if value is available for a cell', () => {
@@ -154,6 +155,12 @@ describe('SerializableSudoku - Error Handling', () => {
         expect(() => {
             SerializableSudoku.fromString('', defaultSudokuConfig);
         }).toThrow('Invalid string format: Empty string passed');
+    });
+
+    it('fromString should throw error for a field with a letter', () => {
+        const fieldWithLetter = 'x'.padEnd(defaultSudokuConfig.fieldSize * defaultSudokuConfig.fieldSize, '.');
+
+        expect(() => SerializableSudoku.fromString(fieldWithLetter, defaultSudokuConfig)).toThrow(RangeError);
     });
 
     it('should reject a field string that has no solution', () => {

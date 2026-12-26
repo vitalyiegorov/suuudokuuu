@@ -64,7 +64,7 @@ export class BoardGeometry {
     }
 
     getColumnCellIndexes(columnIndex: number): readonly number[] {
-        return this.lineCellIndexes.column[columnIndex];
+        return this.lineCellIndexes.column[columnIndex] ?? emptyCellIndexes;
     }
 
     getGroupCellIndexes(groupIndex: number): readonly number[] {
@@ -129,8 +129,7 @@ export class BoardGeometry {
     private createGroupCellIndexesByGroup(): ReadonlyMap<number, readonly number[]> {
         const groupCellIndexesByGroup = new Map<number, number[]>();
 
-        for (let cellIndex = 0; cellIndex < this.cellCount; cellIndex += 1) {
-            const groupIndex = this.groupByCellIndex[cellIndex];
+        for (const [cellIndex, groupIndex] of this.groupByCellIndex.entries()) {
             const cellIndexes = groupCellIndexesByGroup.get(groupIndex);
 
             if (isDefined(cellIndexes)) {
@@ -144,12 +143,10 @@ export class BoardGeometry {
     }
 
     private createUnitDescriptors(): readonly BoardUnitDescriptorInterface[] {
-        const unitDescriptors: BoardUnitDescriptorInterface[] = [];
-
-        for (let index = 0; index < this.fieldSize; index += 1) {
-            unitDescriptors.push({ type: 'row', index, cellIndexes: this.lineCellIndexes.row[index] });
-            unitDescriptors.push({ type: 'column', index, cellIndexes: this.lineCellIndexes.column[index] });
-        }
+        const unitDescriptors: BoardUnitDescriptorInterface[] = this.lineCellIndexes.row.flatMap((cellIndexes, index) => [
+            { type: 'row', index, cellIndexes },
+            { type: 'column', index, cellIndexes: this.getColumnCellIndexes(index) }
+        ]);
 
         const sortedGroupIndexes = [...this.groupCellIndexesByGroup.keys()].sort(
             (firstGroupIndex, secondGroupIndex) => firstGroupIndex - secondGroupIndex
@@ -171,7 +168,7 @@ export class BoardGeometry {
 
         this.unitDescriptors.forEach(({ cellIndexes }, unitPosition) => {
             cellIndexes.forEach((cellIndex, position) => {
-                unitPlacesByCellIndex[cellIndex].push({ unitPosition, positionBit: getPositionBit(position) });
+                unitPlacesByCellIndex[cellIndex]?.push({ unitPosition, positionBit: getPositionBit(position) });
             });
         });
 
@@ -181,13 +178,13 @@ export class BoardGeometry {
     private createPeerCellIndexes(): readonly (readonly number[])[] {
         const peerCellIndexes: number[][] = [];
 
-        for (let cellIndex = 0; cellIndex < this.cellCount; cellIndex += 1) {
+        for (const [cellIndex, groupIndex] of this.groupByCellIndex.entries()) {
             const rowIndex = Math.floor(cellIndex / this.fieldSize);
             const columnIndex = cellIndex % this.fieldSize;
             const candidatePeerIndexes = [
-                ...this.lineCellIndexes.row[rowIndex],
-                ...this.lineCellIndexes.column[columnIndex],
-                ...this.getGroupCellIndexes(this.groupByCellIndex[cellIndex])
+                ...(this.lineCellIndexes.row[rowIndex] ?? emptyCellIndexes),
+                ...this.getColumnCellIndexes(columnIndex),
+                ...this.getGroupCellIndexes(groupIndex)
             ];
             const seenCellIndexes = new Set<number>();
             const peers: number[] = [];

@@ -3,7 +3,8 @@ import { SE_CHAIN_LENGTH_INCREMENT } from './se-chain-length-increment.constant'
 import { SE_CHAIN_RATING_MINIMUM } from './se-chain-rating-minimum.constant';
 
 const SE_CHAIN_LENGTH_FIRST_THRESHOLD = 4;
-const SE_CHAIN_LENGTH_GROWTH_FACTORS = [4 / 3, 3 / 2];
+const SE_CHAIN_LENGTH_EVEN_GROWTH_FACTOR = 4 / 3;
+const SE_CHAIN_LENGTH_ODD_GROWTH_FACTOR = 3 / 2;
 
 const createChainLengthThresholds = (): number[] => {
     const thresholdCount = Math.round((SE_BAND_MAXIMUM.chain - SE_CHAIN_RATING_MINIMUM) / SE_CHAIN_LENGTH_INCREMENT);
@@ -12,7 +13,9 @@ const createChainLengthThresholds = (): number[] => {
 
     while (thresholds.length < thresholdCount) {
         thresholds.push(threshold);
-        threshold = Math.round(threshold * SE_CHAIN_LENGTH_GROWTH_FACTORS[thresholds.length % SE_CHAIN_LENGTH_GROWTH_FACTORS.length]);
+        threshold = Math.round(
+            threshold * (thresholds.length % 2 === 0 ? SE_CHAIN_LENGTH_EVEN_GROWTH_FACTOR : SE_CHAIN_LENGTH_ODD_GROWTH_FACTOR)
+        );
     }
 
     return thresholds;

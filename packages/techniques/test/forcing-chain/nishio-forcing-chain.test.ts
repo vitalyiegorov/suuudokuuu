@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'bun:test';
 
-import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 
 import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
 import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
 import { FORCING_CHAIN_MIN_CELLS } from '../../src/forcing-chain/constant/forcing-chain-min-cells.constant';
 import { NishioForcingChainTechnique } from '../../src/forcing-chain/technique/nishio-forcing-chain.technique';
+import { BLANK_FIELD } from '../@generic/constant/blank-field.constant';
 
 const forcingChainBoard = '000000051000000023004005000000000600000130000007680000429006500370400000810000000';
 const forcingChainSolution = '263748951758961423194325876931257684682134795547689312429816537375492168816573249';
@@ -22,8 +23,8 @@ describe('NishioForcingChainTechnique', () => {
 
         for (const result of results) {
             expect(result.branches).toHaveLength(1);
-            expect(result.branches?.[0].assumption).toEqual(result.eliminations[0]);
-            expect(['EMPTY_CELL', 'NO_POSITION', 'ASSIGNMENT_CONFLICT']).toContain<unknown>(result.branches?.[0].outcome.kind);
+            expect(result.branches?.[0]?.assumption).toEqual(result.eliminations[0]);
+            expect(['EMPTY_CELL', 'NO_POSITION', 'ASSIGNMENT_CONFLICT']).toContain<unknown>(result.branches?.[0]?.outcome.kind);
         }
     });
     it('eliminates a candidate whose hypothesis propagates to a contradiction', () => {
@@ -34,9 +35,9 @@ describe('NishioForcingChainTechnique', () => {
         const [firstResult] = results;
 
         expect(results.length).toBeGreaterThan(0);
-        expect(firstResult.technique).toBe(SolutionTechniqueEnum.NishioForcingChain);
-        expect(firstResult.kind).toBe('elimination');
-        expect(firstResult.eliminations).toHaveLength(1);
+        expect(firstResult?.technique).toBe(SolutionTechniqueEnum.NishioForcingChain);
+        expect(firstResult?.kind).toBe('elimination');
+        expect(firstResult?.eliminations).toHaveLength(1);
     });
 
     it('reports the propagation cell count as the chain length', () => {
@@ -78,8 +79,8 @@ describe('NishioForcingChainTechnique', () => {
         expect.assertions(2);
 
         const context = createContext(forcingChainBoard);
-        const [targetCell] = context.getRowCells(1).filter(cell => cell.y === 1 && cell.x === 5);
-        const [targetValue] = context.getCandidates(targetCell).filter(candidate => candidate !== 8);
+        const targetCell = getFieldCell(BLANK_FIELD, { x: 5, y: 1 });
+        const targetValue = context.getCandidates(targetCell).find(candidate => candidate !== 8) ?? 0;
         const results = new NishioForcingChainTechnique().find(context, { cell: targetCell, value: targetValue, intent: 'direct' });
 
         expect(results.length).toBeGreaterThan(0);
@@ -92,7 +93,7 @@ describe('NishioForcingChainTechnique', () => {
         expect.assertions(1);
 
         const context = createContext(forcingChainBoard);
-        const [targetCell] = context.getRowCells(1).filter(cell => cell.y === 1 && cell.x === 5);
+        const targetCell = getFieldCell(BLANK_FIELD, { x: 5, y: 1 });
         const results = new NishioForcingChainTechnique().find(context, { cell: targetCell, value: 8, intent: 'enabling' });
 
         expect(results.every(result => result.eliminations.every(elimination => elimination.value === 8))).toBe(true);

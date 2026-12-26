@@ -10,7 +10,7 @@ export const getUniqueValues = (values: readonly number[]): number[] => {
     const uniqueValues: number[] = [];
 
     for (let value = 0; value <= PRESENCE_TABLE_MAX_CANDIDATE_VALUE; value += 1) {
-        if (presenceTable[value]) {
+        if (presenceTable[value] === true) {
             uniqueValues.push(value);
         }
     }

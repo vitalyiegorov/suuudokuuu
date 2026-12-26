@@ -34,7 +34,7 @@ type AICScanBaseType = Pick<
 
 const AIC_MAX_LINK_VISITS = 20_000;
 const AIC_MIN_NODES = 4;
-const EMPTY_TARGET_CELL_NODES: readonly CandidateNodeInterface[] = Object.freeze([]);
+const EMPTY_NODES: readonly CandidateNodeInterface[] = Object.freeze([]);
 
 export class AICTechnique implements TechniqueStrategyInterface {
     readonly technique = SolutionTechniqueEnum.AIC;
@@ -52,8 +52,7 @@ export class AICTechnique implements TechniqueStrategyInterface {
     }
 
     private collectResults(scan: AICScanInterface, requiresStrongLink: boolean): void {
-        const { path, results } = scan;
-        const currentNode = path[path.length - 1];
+        const currentNode = scan.path[scan.path.length - 1];
 
         if (!isDefined(currentNode) || scan.hasTargetResult || scan.linkVisits >= AIC_MAX_LINK_VISITS) {
             return;
@@ -62,19 +61,22 @@ export class AICTechnique implements TechniqueStrategyInterface {
         const neighborNodes = requiresStrongLink
             ? scan.sortedStrongNeighborsByIndex[currentNode.index]
             : scan.sortedWeakNeighborsByIndex[currentNode.index];
-        const neighborCount = neighborNodes.length;
         const isTargetScan = isDefined(scan.target);
 
-        for (let neighborPosition = 0; neighborPosition < neighborCount; neighborPosition += 1) {
-            if (scan.linkVisits >= AIC_MAX_LINK_VISITS) {
-                return;
-            }
+        if (neighborNodes) {
+            const neighborCount = neighborNodes.length;
 
-            scan.linkVisits += 1;
-            this.visitNeighbor(scan, requiresStrongLink, neighborNodes[neighborPosition]);
+            for (let neighborPosition = 0; neighborPosition < neighborCount; neighborPosition += 1) {
+                if (scan.linkVisits >= AIC_MAX_LINK_VISITS) {
+                    return;
+                }
 
-            if (isTargetScan && results.length > 0) {
-                return;
+                scan.linkVisits += 1;
+                this.visitNeighbor(scan, requiresStrongLink, neighborNodes[neighborPosition]);
+
+                if (isTargetScan && scan.results.length > 0) {
+                    return;
+                }
             }
         }
     }
@@ -124,7 +126,7 @@ export class AICTechnique implements TechniqueStrategyInterface {
         results: TechniqueResultInterface[],
         target?: TechniqueSearchTargetInterface
     ): AICScanBaseType {
-        const targetCellNodes = isDefined(target) ? this.getTargetCellNodes(graph, target) : EMPTY_TARGET_CELL_NODES;
+        const targetCellNodes = isDefined(target) ? this.getTargetCellNodes(graph, target) : EMPTY_NODES;
 
         return {
             context,
@@ -143,7 +145,7 @@ export class AICTechnique implements TechniqueStrategyInterface {
         return {
             ...scanBase,
             path: [startNode],
-            firstWeakNeighborNodes: scanBase.graph.weakNeighborNodesByIndex[startNode.index],
+            firstWeakNeighborNodes: scanBase.graph.weakNeighborNodesByIndex[startNode.index] ?? EMPTY_NODES,
             linkVisits: 0,
             hasTargetResult: false
         };
@@ -183,7 +185,7 @@ export class AICTechnique implements TechniqueStrategyInterface {
 
         for (const targetNode of graph.nodesByKey.values()) {
             if (isSameCell(targetNode.cell, target.cell) && targetNode.value !== target.value) {
-                for (const neighborNode of graph.weakNeighborNodesByIndex[targetNode.index]) {
+                for (const neighborNode of graph.weakNeighborNodesByIndex[targetNode.index] ?? EMPTY_NODES) {
                     startNodesByKey.set(neighborNode.key, neighborNode);
                 }
             }
@@ -192,13 +194,14 @@ export class AICTechnique implements TechniqueStrategyInterface {
         return [...startNodesByKey.values()].sort((firstNode, secondNode) => compareOrdinal(firstNode.key, secondNode.key));
     }
 
-    private visitNeighbor(scan: AICScanInterface, requiresStrongLink: boolean, neighborNode: CandidateNodeInterface): void {
+    private visitNeighbor(scan: AICScanInterface, requiresStrongLink: boolean, neighborNode?: CandidateNodeInterface): void {
         const { onPathByNodeIndex, path } = scan;
-        const neighborNodeIndex = neighborNode.index;
 
-        if (onPathByNodeIndex[neighborNodeIndex] === 1) {
+        if (!neighborNode || onPathByNodeIndex[neighborNode.index] === 1) {
             return;
         }
+
+        const neighborNodeIndex = neighborNode.index;
 
         path.push(neighborNode);
         onPathByNodeIndex[neighborNodeIndex] = 1;
@@ -270,7 +273,7 @@ export class AICTechnique implements TechniqueStrategyInterface {
     private getEndpointEliminations(scan: AICScanInterface, lastNode: CandidateNodeInterface): CandidateEliminationInterface[] {
         const { endpointMarksByNodeIndex, firstWeakNeighborNodes, graph, onPathByNodeIndex } = scan;
         const eliminations: CandidateEliminationInterface[] = [];
-        const lastWeakNeighborNodes = graph.weakNeighborNodesByIndex[lastNode.index];
+        const lastWeakNeighborNodes = graph.weakNeighborNodesByIndex[lastNode.index] ?? EMPTY_NODES;
 
         for (const neighborNode of lastWeakNeighborNodes) {
             endpointMarksByNodeIndex[neighborNode.index] = 1;

@@ -52,20 +52,20 @@ export abstract class AbstractForcingChainTechnique implements TechniqueStrategy
 
     protected collectBranchResults(
         scan: ForcingChainScanInterface,
-        branchCount: number,
-        propagateBranch: (branchIndex: number) => HypothesisPropagationInterface
+        branches: readonly number[],
+        propagateBranch: (branch: number) => HypothesisPropagationInterface
     ): boolean {
-        if (branchCount < FORCING_CHAIN_MIN_BRANCHES) {
+        if (branches.length < FORCING_CHAIN_MIN_BRANCHES) {
             return true;
         }
 
-        if (!hasForcingChainScanBudget(scan, branchCount)) {
+        if (!hasForcingChainScanBudget(scan, branches.length)) {
             scan.context.markSearchCapped();
 
             return false;
         }
 
-        const propagations = Array.from({ length: branchCount }, (_, branchIndex) => propagateBranch(branchIndex));
+        const propagations = branches.map(propagateBranch);
 
         scan.results.push(...createForcingChainResults(this.technique, scan.propagator.getBoard(), propagations, scan.scope));
 

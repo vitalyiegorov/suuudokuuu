@@ -21,10 +21,8 @@ export class RegionForcingChainTechnique extends AbstractForcingChainTechnique {
     }
 
     private collectUnitValueResults(scan: ForcingChainScanInterface, unitCellIndexes: readonly number[], value: number): boolean {
-        const positionIndexes = this.getPositionIndexes(scan, unitCellIndexes, value);
-
-        return this.collectBranchResults(scan, positionIndexes.length, branchIndex =>
-            propagateForScan(scan, positionIndexes[branchIndex], value)
+        return this.collectBranchResults(scan, this.getPositionIndexes(scan, unitCellIndexes, value), cellIndex =>
+            propagateForScan(scan, cellIndex, value)
         );
     }
 
@@ -35,6 +33,6 @@ export class RegionForcingChainTechnique extends AbstractForcingChainTechnique {
             return [];
         }
 
-        return unitCellIndexes.filter(cellIndex => hasMaskValue(board.candidateMasks[cellIndex], value));
+        return unitCellIndexes.filter(cellIndex => hasMaskValue(board.candidateMasks[cellIndex] ?? 0, value));
     }
 }
