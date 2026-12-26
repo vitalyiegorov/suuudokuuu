@@ -1,7 +1,7 @@
 import { describe } from 'bun:test';
 
 import { it } from '@effect/vitest';
-import { DifficultyEnum } from '@suuudokuuu/generator';
+import { DifficultyEnum, getCellKey } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
@@ -15,6 +15,7 @@ import { StepScriptStepKindEnum } from '../../src/step-script/enum/step-script-s
 import { buildStepScriptState } from '../../src/step-script/util/build-step-script-state.util';
 import { findHintStepScript } from '../../src/step-script/util/find-hint-step-script.util';
 import { findRevealStepScript } from '../../src/step-script/util/find-reveal-step-script.util';
+import { revealStepLinks } from '../../src/step-script/util/reveal-step-links.util';
 
 import type { StepScriptBranchStepInterface } from '../../src/step-script/interface/step-script-branch-step.interface';
 import type { StepScriptInterface } from '../../src/step-script/interface/step-script.interface';
@@ -133,7 +134,7 @@ describe('hint pages', () => {
                 const step = script.steps[stepIndex];
                 assert(isDefined(step));
                 const { kind, narration } = step;
-                const { candidateCellKeys } = buildStepScriptState(script, stepIndex, hintLevel, revealedImplicationCount);
+                const { candidateCellKeys } = revealStepLinks(buildStepScriptState(script, stepIndex, hintLevel), revealedImplicationCount);
 
                 return [hintLevel, kind, narration.technique, candidateCellKeys.size];
             };
@@ -317,10 +318,18 @@ describe('hint pages', () => {
             );
 
             const { stepIndex, hintLevel, revealedImplicationCount } = engine.getSnapshot();
+            const branchState = buildStepScriptState(script, branchIndex);
 
-            assert.strictEqual(buildStepScriptState(script, stepIndex, hintLevel, revealedImplicationCount).revealedImplicationCount, 0);
-            assert.strictEqual(buildStepScriptState(script, branchIndex, HintLevelEnum.WALKTHROUGH, 2).revealedImplicationCount, 2);
-            assert.strictEqual(buildStepScriptState(script, branchIndex).revealedImplicationCount, implicationCount);
+            assert.strictEqual(
+                revealStepLinks(buildStepScriptState(script, stepIndex, hintLevel), revealedImplicationCount).revealedImplicationCount,
+                0
+            );
+            const partialState = revealStepLinks(branchState, 2);
+
+            assert.strictEqual(partialState.revealedImplicationCount, 2);
+            assert.deepEqual(partialState.candidateCellKeys, new Set(branch.narration.cells.slice(0, 3).map(getCellKey)));
+            assert.deepEqual(revealStepLinks(partialState, implicationCount + 5), branchState);
+            assert.strictEqual(branchState.revealedImplicationCount, implicationCount);
         })
     );
 

@@ -40,44 +40,6 @@ interface CombInterface {
     readonly score: number;
 }
 
-const measureProfile = (
-    gray: GrayImageInterface,
-    ridges: Uint8Array,
-    isRows: boolean,
-    span: Pick<CombInterface, 'pitch' | 'start'>
-): ProfileInterface => {
-    const first = Math.max(0, Math.floor(span.start));
-    const last = Math.min(isRows ? gray.width : gray.height, Math.ceil(span.start + GRID_SIZE * span.pitch));
-    const lines = new Float32Array(isRows ? gray.height : gray.width);
-    const frame = new Float32Array(lines.length);
-
-    const alongStep = isRows ? 1 : gray.width;
-    const lineStep = isRows ? gray.width : 1;
-    const spanLength = Math.max(1, last - first);
-
-    const lineCount = lines.length;
-
-    for (let line = 0; line < lineCount; line += 1) {
-        const offset = line * lineStep;
-        let ridgeSum = 0;
-        let edgeSum = 0;
-
-        for (let index = offset + first * alongStep; index < offset + last * alongStep; index += alongStep) {
-            const kind = ridges[index]!;
-
-            if (kind !== 0) {
-                edgeSum += 1;
-                ridgeSum += kind === RIDGE ? 1 : 0;
-            }
-        }
-
-        lines[line] = ridgeSum / spanLength;
-        frame[line] = edgeSum / spanLength;
-    }
-
-    return { lines, frame };
-};
-
 const readBand = (profile: Float32Array, position: number, reach = 1): number => {
     const center = Math.round(position);
     let strongest = 0;
@@ -230,29 +192,74 @@ const measureLineVisibility = ({ lines: profile }: ProfileInterface, across: Com
 const findOuterCells = (along: CombInterface) =>
     [0, GRID_SIZE - 1].map(cell => ({ start: along.start + cell * along.pitch, pitch: along.pitch / GRID_SIZE }));
 
+class GridRidges {
+    private readonly lineCount: number;
+    private readonly length: number;
+    private readonly alongStep: number;
+    private readonly lineStep: number;
+    private readonly ridges: Uint8Array;
+
+    constructor(gray: GrayImageInterface, isRows: boolean) {
+        this.lineCount = isRows ? gray.height : gray.width;
+        this.length = isRows ? gray.width : gray.height;
+        this.alongStep = isRows ? 1 : gray.width;
+        this.lineStep = isRows ? gray.width : 1;
+        this.ridges = findRidges(gray, isRows);
+    }
+
+    measureProfile(span: Pick<CombInterface, 'pitch' | 'start'>): ProfileInterface {
+        const first = Math.max(0, Math.floor(span.start));
+        const last = Math.min(this.length, Math.ceil(span.start + GRID_SIZE * span.pitch));
+        const profile = { lines: new Float32Array(this.lineCount), frame: new Float32Array(this.lineCount) };
+
+        this.countRidges(profile, first, last);
+
+        return profile;
+    }
+
+    private countRidges({ lines, frame }: ProfileInterface, first: number, last: number): void {
+        const { lineCount, ridges, alongStep, lineStep } = this;
+        const spanLength = Math.max(1, last - first);
+
+        for (let line = 0; line < lineCount; line += 1) {
+            const offset = line * lineStep;
+            let ridgeSum = 0;
+            let edgeSum = 0;
+
+            for (let index = offset + first * alongStep; index < offset + last * alongStep; index += alongStep) {
+                const kind = ridges[index]!;
+
+                if (kind !== 0) {
+                    edgeSum += 1;
+                    ridgeSum += kind === RIDGE ? 1 : 0;
+                }
+            }
+
+            lines[line] = ridgeSum / spanLength;
+            frame[line] = edgeSum / spanLength;
+        }
+    }
+}
+
 export const findGridLattice = (gray: GrayImageInterface) => {
-    const horizontal = findRidges(gray, true);
-    const vertical = findRidges(gray, false);
+    const horizontal = new GridRidges(gray, true);
+    const vertical = new GridRidges(gray, false);
     const shortestSide = Math.min(gray.width, gray.height);
     const wholeHeight = { start: 0, pitch: gray.height / GRID_SIZE };
     const lattices = findCombs(
-        measureProfile(gray, vertical, false, wholeHeight),
+        vertical.measureProfile(wholeHeight),
         (shortestSide * MINIMUM_SIDE_RATIO) / GRID_SIZE,
         (shortestSide * MAXIMUM_SIDE_RATIO) / GRID_SIZE
     ).flatMap(roughColumns => {
-        const rowProfile = measureProfile(gray, horizontal, true, roughColumns);
+        const rowProfile = horizontal.measureProfile(roughColumns);
 
         return findCombs(rowProfile, roughColumns.pitch * (1 - PITCH_TOLERANCE), roughColumns.pitch * (1 + PITCH_TOLERANCE)).map(
             roughRows => {
                 const rows = refineComb(rowProfile, roughRows);
-                const columnProfile = measureProfile(gray, vertical, false, rows);
+                const columnProfile = vertical.measureProfile(rows);
                 const columns = refineComb(columnProfile, roughColumns);
-                const visibleRows = findOuterCells(rows).map(cell =>
-                    measureLineVisibility(measureProfile(gray, vertical, false, cell), columns)
-                );
-                const visibleColumns = findOuterCells(columns).map(cell =>
-                    measureLineVisibility(measureProfile(gray, horizontal, true, cell), rows)
-                );
+                const visibleRows = findOuterCells(rows).map(cell => measureLineVisibility(vertical.measureProfile(cell), columns));
+                const visibleColumns = findOuterCells(columns).map(cell => measureLineVisibility(horizontal.measureProfile(cell), rows));
                 const contrast = Math.min(measureContrast(rowProfile, rows), measureContrast(columnProfile, columns));
                 const visibleSum = [...visibleRows, ...visibleColumns].reduce((total, ratio) => total + ratio, 0);
 

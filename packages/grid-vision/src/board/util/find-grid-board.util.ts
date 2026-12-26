@@ -209,8 +209,8 @@ const readLatticeBoard = (luma: GrayImageInterface, gray: GrayImageInterface) =>
           };
 };
 
-const findBestBoardMask = (luma: GrayImageInterface, gray: GrayImageInterface, isInvertedSearch: boolean, isFusedSearch: boolean) =>
-    findGridCorners(isInvertedSearch ? invertGray(gray) : gray, isFusedSearch)
+const findBestBoardMask = (luma: GrayImageInterface, gray: GrayImageInterface, isFusedSearch: boolean) =>
+    findGridCorners(gray, isFusedSearch)
         .filter(
             (corners, index, candidates) =>
                 candidates.findIndex(other =>
@@ -255,11 +255,11 @@ export const findGridBoard = (image: RgbaImageInterface, sourceScale: number) =>
 
     const luma = toLuma(image);
     const gray = downscaleLuma(luma, measureDownscale(luma));
-    const plainBoard = findBestBoardMask(luma, gray, false, false) ?? findBestBoardMask(luma, gray, true, false);
+    const plainBoard = findBestBoardMask(luma, gray, false) ?? findBestBoardMask(luma, invertGray(gray), false);
     const latticeBoard = plainBoard === null ? readLatticeBoard(luma, gray) : null;
     const fusedBoard =
         plainBoard === null && (latticeBoard === null || !latticeBoard.isConfident)
-            ? (findBestBoardMask(luma, gray, false, true) ?? findBestBoardMask(luma, gray, true, true))
+            ? (findBestBoardMask(luma, gray, true) ?? findBestBoardMask(luma, invertGray(gray), true))
             : null;
     const isFusedTrusted =
         fusedBoard !== null &&

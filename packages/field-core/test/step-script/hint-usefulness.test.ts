@@ -44,13 +44,8 @@ class HintUsefulnessMetrics {
 }
 
 const getTintedCellCount = (engine: FieldEngine): number => {
-    const { hintLevel, revealedImplicationCount, stepIndex, stepScript } = engine.getSnapshot();
-    const { patternCellKeys, regionCellKeys, targetCellKey } = buildStepScriptState(
-        stepScript,
-        stepIndex,
-        hintLevel,
-        revealedImplicationCount
-    );
+    const { hintLevel, stepIndex, stepScript } = engine.getSnapshot();
+    const { patternCellKeys, regionCellKeys, targetCellKey } = buildStepScriptState(stepScript, stepIndex, hintLevel);
 
     return new Set([...patternCellKeys, ...regionCellKeys, ...(targetCellKey === null ? [] : [targetCellKey])]).size;
 };

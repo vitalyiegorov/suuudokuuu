@@ -18,14 +18,8 @@ interface Props {
 }
 
 export const FieldWitnessOverlay = ({ cellMargin, cellSize }: Props) => {
-    const snapshot = useGameSnapshot();
-
-    const { explanation, revealedImplicationCount } = buildStepScriptState(
-        snapshot.stepScript,
-        snapshot.stepIndex,
-        snapshot.hintLevel,
-        snapshot.revealedImplicationCount
-    );
+    const { field, hintLevel, revealedImplicationCount, stepIndex, stepScript } = useGameSnapshot();
+    const { explanation } = buildStepScriptState(stepScript, stepIndex, hintLevel);
 
     if (!isDefined(explanation) || !isPositiveNumber(cellSize)) {
         return null;
@@ -45,7 +39,7 @@ export const FieldWitnessOverlay = ({ cellMargin, cellSize }: Props) => {
                         cellMargin={cellMargin}
                         cellSize={cellSize}
                         chain={explanation.chain.slice(firstVisibleLinkIndex, revealedImplicationCount + 1)}
-                        filledCells={snapshot.field.flat().filter(cell => cell.value !== 0)}
+                        filledCells={field.flat().filter(cell => cell.value !== 0)}
                     />
                 ) : (
                     <FieldBranchWitness

@@ -33,31 +33,27 @@ const addDayNumber = (dayNumbers: readonly number[], dayNumber: number): number[
     return nextDayNumbers;
 };
 
-const getFinishedPlayerStats = (playerStats: PlayerStatsType, run: CurrentRunType, isWon: boolean, nowMs: number): PlayerStatsType => {
+const getFinishedPlayerStats = (playerStats: PlayerStatsType, completedDailyDayNumber: number, nowMs: number): PlayerStatsType => {
     const playedDayNumbers = addDayNumber(playerStats.playedDayNumbers, getDayNumber(nowMs));
 
-    if (!isWon || run.dailyDayNumber <= 0) {
+    if (completedDailyDayNumber <= 0) {
         return { ...playerStats, playedDayNumbers };
     }
 
-    const dailyCompletedDayNumbers = addDayNumber(playerStats.dailyCompletedDayNumbers, run.dailyDayNumber);
-    const dailyBestStreak = Math.max(playerStats.dailyBestStreak, getDayStreak(dailyCompletedDayNumbers, run.dailyDayNumber));
+    const dailyCompletedDayNumbers = addDayNumber(playerStats.dailyCompletedDayNumbers, completedDailyDayNumber);
+    const dailyBestStreak = Math.max(playerStats.dailyBestStreak, getDayStreak(dailyCompletedDayNumbers, completedDailyDayNumber));
 
     return { ...playerStats, playedDayNumbers, dailyCompletedDayNumbers, dailyBestStreak };
 };
 
-const getFinishedStats = (stats: DifficultyStatsType, run: CurrentRunType, isWon: boolean, isChallenge: boolean): DifficultyStatsType => {
-    const challengeCount = isChallenge ? 1 : 0;
+const getLostStats = (stats: DifficultyStatsType, isChallenge: boolean): DifficultyStatsType => ({
+    ...stats,
+    gamesCompleted: stats.gamesCompleted + 1,
+    gamesLost: stats.gamesLost + 1,
+    challengesLost: stats.challengesLost + (isChallenge ? 1 : 0)
+});
 
-    if (!isWon) {
-        return {
-            ...stats,
-            gamesCompleted: stats.gamesCompleted + 1,
-            gamesLost: stats.gamesLost + 1,
-            challengesLost: stats.challengesLost + challengeCount
-        };
-    }
-
+const getWonStats = (stats: DifficultyStatsType, run: CurrentRunType, isChallenge: boolean): DifficultyStatsType => {
     const isHintFree = isHintFreeRun(run);
     const isBestRating = isHintFree && run.rating > stats.bestRating;
     const isBestTime = isHintFree && (stats.bestTime === 0 || run.elapsedTime < stats.bestTime);
@@ -70,7 +66,7 @@ const getFinishedStats = (stats: DifficultyStatsType, run: CurrentRunType, isWon
         gamesWon: stats.gamesWon + 1,
         gamesWonWithoutMistakes: stats.gamesWonWithoutMistakes + (isHintFree && run.mistakes === 0 ? 1 : 0),
         hardcoreWon: stats.hardcoreWon + (run.maxMistakes === 0 ? 1 : 0),
-        challengesWon: stats.challengesWon + challengeCount,
+        challengesWon: stats.challengesWon + (isChallenge ? 1 : 0),
         bestScore: isHintFree ? Math.max(stats.bestScore, run.score) : stats.bestScore,
         bestRating: isBestRating ? run.rating : stats.bestRating,
         isBestRatingCeiling: isBestRating ? run.isRatingCeiling : stats.isBestRatingCeiling
@@ -109,8 +105,8 @@ export class FinishedRunService extends Context.Service<FinishedRunService>()('@
                         hasNewPersonalBestScore,
                         phase: RunPhaseEnum.FINISHED
                     });
-                    yield* playerStatsService.save(getFinishedPlayerStats(playerStats, run, isWon, nowMs));
-                    yield* difficultyStatsService.save(getFinishedStats(stats, run, isWon, isChallenge));
+                    yield* playerStatsService.save(getFinishedPlayerStats(playerStats, isWon ? run.dailyDayNumber : 0, nowMs));
+                    yield* difficultyStatsService.save(isWon ? getWonStats(stats, run, isChallenge) : getLostStats(stats, isChallenge));
 
                     if (isWon) {
                         yield* completedGameService.insert({

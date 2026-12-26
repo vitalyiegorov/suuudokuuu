@@ -1,5 +1,4 @@
 import { defaultSudokuConfig, getCellKey } from '@suuudokuuu/generator';
-import { ForcingOutcomeKindEnum } from '@suuudokuuu/techniques';
 
 import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
@@ -8,7 +7,8 @@ import { HintRegionKindEnum } from '../enum/hint-region-kind.enum';
 import { StepScriptStepKindEnum } from '../enum/step-script-step-kind.enum';
 
 import { getDeductionRegion } from './get-deduction-region.util';
-import { getStepLinkCount } from './get-step-link-count.util';
+import { getWitnessCells } from './get-witness-cells.util';
+import { revealStepLinks } from './reveal-step-links.util';
 
 import type { HintRegionInterface } from '../interface/hint-region.interface';
 import type { StepScriptRevealCandidatesStepInterface } from '../interface/step-script-reveal-candidates-step.interface';
@@ -91,25 +91,6 @@ const getRegionCells = (region: HintRegionInterface): Pick<CellInterface, 'x' | 
     return isDefined(region.cell) ? [region.cell] : [];
 };
 
-const getWitnessCells = (step: StepScriptStepType): CellInterface[] => {
-    if (step.kind === StepScriptStepKindEnum.SHOW_CHAIN) {
-        return [step.chain[0], step.chain.at(-1)].filter(isDefined).map(candidate => candidate.cell);
-    }
-
-    if (step.kind !== StepScriptStepKindEnum.SHOW_BRANCH) {
-        return [];
-    }
-
-    const { assumption, outcome } = step.branch;
-
-    return [
-        assumption.cell,
-        ...step.outcomeCells,
-        ...step.outcomeCandidates.map(candidate => candidate.cell),
-        ...(outcome.kind === ForcingOutcomeKindEnum.COMMON_PLACEMENT ? [outcome.cell] : [])
-    ];
-};
-
 const isWitnessStep = (step: StepScriptStepType | undefined): boolean =>
     step?.kind === StepScriptStepKindEnum.SHOW_CHAIN || step?.kind === StepScriptStepKindEnum.SHOW_BRANCH;
 
@@ -136,8 +117,7 @@ const getPatternValues = (steps: readonly StepScriptStepType[], revealIndex: num
 export const buildStepScriptState = (
     stepScript: StepScriptInterface | null,
     stepIndex: number,
-    hintLevel = HintLevelEnum.WALKTHROUGH,
-    revealedImplicationCount = Number.POSITIVE_INFINITY
+    hintLevel = HintLevelEnum.WALKTHROUGH
 ): StepScriptStateInterface => {
     const scriptSteps = stepScript?.steps ?? [];
     const firstRevealIndex = scriptSteps.findIndex(isRevealStep);
@@ -177,16 +157,7 @@ export const buildStepScriptState = (
     const currentStep = scriptSteps.at(stepIndex);
 
     if (currentStep?.kind === StepScriptStepKindEnum.SHOW_CHAIN || currentStep?.kind === StepScriptStepKindEnum.SHOW_BRANCH) {
-        const linkCount = getStepLinkCount(currentStep);
-        const revealedLinkCount = Math.min(revealedImplicationCount, linkCount);
-        const outcomeCells = revealedLinkCount === linkCount ? getWitnessCells(currentStep) : [];
-
-        return {
-            ...emptyState,
-            explanation: currentStep,
-            candidateCellKeys: new Set([...currentStep.narration.cells.slice(0, revealedLinkCount + 1), ...outcomeCells].map(getCellKey)),
-            revealedImplicationCount: revealedLinkCount
-        };
+        return revealStepLinks({ ...emptyState, explanation: currentStep }, Number.POSITIVE_INFINITY);
     }
 
     const steps = scriptSteps.slice(0, stepIndex + 1);

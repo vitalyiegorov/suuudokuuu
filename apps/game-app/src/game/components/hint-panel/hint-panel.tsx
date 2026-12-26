@@ -57,7 +57,7 @@ export const HintPanel = ({ controlsTop, availableHeight }: Props) => {
         return null;
     }
 
-    const { hintRegion } = buildStepScriptState(stepScript, stepIndex, hintLevel, revealedImplicationCount);
+    const { hintRegion } = buildStepScriptState(stepScript, stepIndex, hintLevel);
     const containerStyles = [styles.container, { backgroundColor: theme.colors.background, borderColor: theme.colors.surface.border }];
     const surfaceStyles = [StyleSheet.absoluteFill, { backgroundColor: theme.colors.surface.group }];
     const isLastPage = hintPageIndex >= hintPageCount - 1;

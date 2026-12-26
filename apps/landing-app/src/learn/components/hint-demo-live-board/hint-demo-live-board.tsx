@@ -55,7 +55,7 @@ export const HintDemoLiveBoard = ({ puzzle }: Props) => {
     const [engine] = useState(() => new FieldEngine({ sudokuString: puzzle, difficulty: DifficultyEnum.Medium, showAutoCandidates: true }));
     const snapshot = useFieldSnapshot(engine);
     const givenCellKeys = getGivenCellKeys(puzzle);
-    const { hintLevel, hintPageCount, hintPageIndex, revealedImplicationCount, stepIndex, stepScript } = snapshot;
+    const { hintLevel, hintPageCount, hintPageIndex, stepIndex, stepScript } = snapshot;
 
     const handleHint = () => {
         const script = findHintStepScript(engine.Sudoku);
@@ -88,7 +88,7 @@ export const HintDemoLiveBoard = ({ puzzle }: Props) => {
     }
 
     const techniqueName = TECHNIQUE_NAMES[stepScript.technique];
-    const { hintRegion } = buildStepScriptState(stepScript, stepIndex, hintLevel, revealedImplicationCount);
+    const { hintRegion } = buildStepScriptState(stepScript, stepIndex, hintLevel);
     const currentStep = stepScript.steps.at(stepIndex);
     const patternCellLabels = stepScript.patternCells.map(formatCellLabel).join(', ');
     const walkthroughText = isDefined(currentStep) ? renderTechniqueNarration(currentStep) : '';

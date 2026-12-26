@@ -37,21 +37,19 @@ const layers = DIGIT_CLASSIFIER_WEIGHTS.LAYERS.map((layer, index) => {
 
     return {
         layer,
-        parameters: {
-            weightScale: floats[floatOffset] ?? 0,
-            biases: floats.subarray(floatOffset + 1, floatOffset + 1 + layer.outChannels),
-            weights: new Int8Array(
-                weightBytes.buffer,
-                floatCount * FLOAT_BYTE_COUNT + weightOffset,
-                layer.outChannels * layer.inChannels * layer.kernel ** 2
-            )
-        }
+        weightScale: floats[floatOffset] ?? 0,
+        biases: floats.subarray(floatOffset + 1, floatOffset + 1 + layer.outChannels),
+        weights: new Int8Array(
+            weightBytes.buffer,
+            floatCount * FLOAT_BYTE_COUNT + weightOffset,
+            layer.outChannels * layer.inChannels * layer.kernel ** 2
+        )
     };
 });
 
 export const classifyGlyph = (glyph: Float32Array): Float32Array => {
     const logits = layers.reduce<Float32Array>(
-        (input, { layer, parameters }, index) => runClassifierLayer(layer, parameters, input, index < layers.length - 1),
+        (input, parameters, index) => runClassifierLayer(parameters, input, index < layers.length - 1),
         glyph
     );
     const largestLogit = Math.max(...logits);

@@ -1,18 +1,18 @@
 import { GRID_VISION } from '../../@generic/constant/grid-vision.constant';
 
 import { eraseAnnotationStrokes } from './erase-annotation-strokes.util';
-import { readCellInk } from './read-cell-ink.util';
+import { readBoardInk } from './read-board-ink.util';
 
 import type { WarpedBoardInterface } from '../../board/interface/warped-board.interface';
 import type { RgbaImageInterface } from '../../image/interface/rgba-image.interface';
 
-const { GRID_SIZE, MAXIMUM_GRAY } = GRID_VISION;
+const { MAXIMUM_GRAY } = GRID_VISION;
 const PENCIL_MARK_HEIGHT_RATIO = 0.6;
 const DIGIT_HEIGHT_QUANTILE = 0.9;
 
 export const readGridGlyphs = (image: RgbaImageInterface, board: WarpedBoardInterface) => {
     const cleanBoard = { ...board, mask: eraseAnnotationStrokes(board.mask) };
-    const cells = Array.from({ length: GRID_SIZE * GRID_SIZE }, (_, cell) => readCellInk(image, cleanBoard, cell));
+    const cells = readBoardInk(image, cleanBoard);
     const filled = cells.filter(ink => ink !== null);
     const strokeHeights = filled.map(ink => ink.strokeHeight);
     const backgroundChromas = filled.map(ink => ink.backgroundChroma);

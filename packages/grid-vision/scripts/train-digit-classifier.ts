@@ -33,7 +33,6 @@ const MINIMUM_PROBABILITY = 1e-9;
 const OUTPUT_FILE = new URL('../src/glyph/constant/digit-classifier-weights.constant.ts', import.meta.url);
 
 interface LayerWeightsInterface extends ClassifierParametersInterface {
-    readonly layer: ClassifierLayerInterface;
     readonly weights: Float32Array;
     readonly biases: Float32Array;
 }
@@ -68,7 +67,7 @@ const runNetwork = (network: readonly LayerWeightsInterface[], glyph: Float32Arr
 
     for (const [index, parameters] of network.entries()) {
         steps.push({ parameters, input: logits });
-        logits = runClassifierLayer(parameters.layer, parameters, logits, index < network.length - 1);
+        logits = runClassifierLayer(parameters, logits, index < network.length - 1);
     }
 
     return { steps, logits };
