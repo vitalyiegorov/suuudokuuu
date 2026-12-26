@@ -27,7 +27,7 @@ test('pulses only the cell that receives a correct digit and lets it settle agai
                 if (getComputedStyle(cell).zIndex === '2') {
                     window.pulsedCells.add(cell.getAttribute('data-testid') ?? '');
                 }
-            }).observe(cell, { attributeFilter: ['style'] });
+            }).observe(cell, { attributeFilter: ['class', 'style'] });
         }
     });
 
