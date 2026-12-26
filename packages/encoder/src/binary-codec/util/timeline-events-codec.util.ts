@@ -11,6 +11,7 @@ import { collectEmptyCells } from './collect-empty-cells.util';
 import { packedValuesCodec } from './packed-values-codec.util';
 import { varintCodec } from './varint-codec.util';
 
+import type { SolutionStepInterface } from '../../@generic/interface/solution-step.interface';
 import type { TimelineEventInterface } from '../../@generic/interface/timeline-event.interface';
 import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
@@ -31,14 +32,7 @@ const timelineEventKindByCode: Record<number, TimelineEventKindEnum> = {
     [TimelineEventKindEnum.Hint]: TimelineEventKindEnum.Hint
 };
 
-interface TimelineEventStreamsInterface {
-    readonly kinds: TimelineEventKindEnum[];
-    readonly timestamps: number[];
-    readonly cellIndexes: number[];
-    readonly cellValues: number[];
-    readonly payloadIndexes: number[];
-    readonly payloadValues: number[];
-}
+type CellPayloadType = Pick<SolutionStepInterface, 'cellIndex' | 'value'>;
 
 const isCellPayloadKind = (kind: TimelineEventKindEnum): kind is TimelineEventKindEnum.Pencil | TimelineEventKindEnum.Mistake =>
     kind === TimelineEventKindEnum.Pencil || kind === TimelineEventKindEnum.Mistake;
@@ -117,79 +111,49 @@ const readEventKinds = (input: BitInputStream, count: number, hasTagStream: bool
     return kinds;
 };
 
-const readCellIndexes = (input: BitInputStream, field: string, cellCount: number): number[] => {
+const readCellEvents = (input: BitInputStream, field: string, cellCount: number): CellPayloadType[] => {
     const emptyCells = collectEmptyCells(field);
 
     if (cellCount > emptyCells.length) {
         throw new Error('Invalid timeline cell event count');
     }
 
-    return cellPositionsCodec.read(input, emptyCells, cellCount, 'Invalid timeline cell event position');
+    const cellIndexes = cellPositionsCodec.read(input, emptyCells, cellCount, 'Invalid timeline cell event position');
+    const values = packedValuesCodec.read(input, cellCount);
+
+    return cellIndexes.map((cellIndex, position) => ({ cellIndex, value: values[position] ?? 0 }));
 };
 
-const readEventStreams = (input: BitInputStream, field: string, kinds: TimelineEventKindEnum[]): TimelineEventStreamsInterface => {
-    const cellCount = kinds.filter(kind => kind === TimelineEventKindEnum.Cell).length;
-    const cellIndexes = readCellIndexes(input, field, cellCount);
-    const cellValues = packedValuesCodec.read(input, cellCount);
-    const timestamps = kinds.map(() => varintCodec.read(input, TIMESTAMP_SMALL_BITS, TIMESTAMP_LARGE_BITS));
-    const payloadIndexes: number[] = [];
-    const payloadValues: number[] = [];
+const readCellPayload = (input: BitInputStream): CellPayloadType => {
+    const cellIndex = input.read(BIT_ENCODING.cellIndexBits);
+    const value = input.read(BIT_ENCODING.valueBits) + 1;
 
-    for (const kind of kinds) {
-        if (isCellPayloadKind(kind)) {
-            const cellIndex = input.read(BIT_ENCODING.cellIndexBits);
-            const value = input.read(BIT_ENCODING.valueBits) + 1;
-
-            if (!isValidCellIndex(cellIndex) || !isValidCellValue(value)) {
-                throw new Error('Invalid timeline cell payload');
-            }
-
-            payloadIndexes.push(cellIndex);
-            payloadValues.push(value);
-        }
+    if (!isValidCellIndex(cellIndex) || !isValidCellValue(value)) {
+        throw new Error('Invalid timeline cell payload');
     }
 
-    return { kinds, timestamps, cellIndexes, cellValues, payloadIndexes, payloadValues };
-};
-
-const buildEvents = (streams: TimelineEventStreamsInterface): TimelineEventInterface[] => {
-    const events: TimelineEventInterface[] = [];
-    let cellEventIndex = 0;
-    let payloadEventIndex = 0;
-
-    streams.kinds.forEach((kind, eventIndex) => {
-        const ts = streams.timestamps[eventIndex];
-
-        if (kind === TimelineEventKindEnum.Cell) {
-            events.push({ kind, cellIndex: streams.cellIndexes[cellEventIndex], value: streams.cellValues[cellEventIndex], ts });
-            cellEventIndex += 1;
-
-            return;
-        }
-
-        if (isCellPayloadKind(kind)) {
-            events.push({
-                kind,
-                cellIndex: streams.payloadIndexes[payloadEventIndex],
-                value: streams.payloadValues[payloadEventIndex],
-                ts
-            });
-            payloadEventIndex += 1;
-
-            return;
-        }
-
-        events.push({ kind, ts });
-    });
-
-    return events;
+    return { cellIndex, value };
 };
 
 const read = (input: BitInputStream, field: string, hasTagStream: boolean): TimelineEventInterface[] => {
     const count = input.read(TIMELINE_EVENTS_FORMAT.countBits);
     const kinds = readEventKinds(input, count, hasTagStream);
+    const cells = readCellEvents(input, field, kinds.filter(kind => kind === TimelineEventKindEnum.Cell).length);
+    const timedKinds = kinds.map(kind => ({ kind, ts: varintCodec.read(input, TIMESTAMP_SMALL_BITS, TIMESTAMP_LARGE_BITS) }));
 
-    return buildEvents(readEventStreams(input, field, kinds));
+    return timedKinds.map(({ kind, ts }) => {
+        if (kind !== TimelineEventKindEnum.Cell) {
+            return isCellPayloadKind(kind) ? { kind, ...readCellPayload(input), ts } : { kind, ts };
+        }
+
+        const cell = cells.shift();
+
+        if (!isDefined(cell)) {
+            throw new Error('Invalid timeline cell event count');
+        }
+
+        return { kind, ...cell, ts };
+    });
 };
 
 export const timelineEventsCodec = { hasNonCellEvents, read, write } as const;

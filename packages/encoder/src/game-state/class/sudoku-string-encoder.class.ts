@@ -1,6 +1,6 @@
 import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
-import { isDefined, isNotEmptyString } from '@rnw-community/shared';
+import { isNotEmptyString } from '@rnw-community/shared';
 
 import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant';
 import { GRID_CELL_COUNT } from '../../@generic/constant/grid-cell-count.constant';
@@ -40,12 +40,7 @@ export class SudokuStringEncoder {
 
         const clues = this.getCluesFromInput(input);
 
-        let result = '';
-        for (let i = 0; i < GRID_CELL_COUNT; i += 1) {
-            result += isDefined(clues[i]) ? clues[i].toString() : GRID_EMPTY_CELL;
-        }
-
-        return result;
+        return Array.from({ length: GRID_CELL_COUNT }, (_, cellIndex) => clues[cellIndex] ?? GRID_EMPTY_CELL).join('');
     }
 
     private removeStepsFromSudokuString(sudokuString: string, solutionSteps: SolutionStepInterface[]): string {

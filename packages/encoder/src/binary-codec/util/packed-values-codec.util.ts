@@ -1,3 +1,5 @@
+import { isDefined } from '@rnw-community/shared';
+
 import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant';
 import { isValidCellValue } from '../../@generic/util/is-valid-cell-value.util';
 import { PACKED_VALUES_FORMAT } from '../constant/packed-values-format.constant';
@@ -17,19 +19,18 @@ const write = (out: BitOutputStream, values: number[]): void => {
         }
     }
 
-    let index = 0;
-    while (values.length - index >= VALUE_TRIPLET_SIZE) {
-        const packed = (values[index] - 1) * VALUE_BASE_SQUARED + (values[index + 1] - 1) * VALUE_BASE + (values[index + 2] - 1);
+    for (let index = 0; index < values.length; index += VALUE_TRIPLET_SIZE) {
+        const first = values[index] ?? 1;
+        const second = values[index + 1];
+        const third = values[index + 2];
 
-        out.write(packed, PACKED_VALUES_FORMAT.tripletBits);
-        index += VALUE_TRIPLET_SIZE;
-    }
-
-    const remaining = values.length - index;
-    if (remaining === VALUE_PAIR_SIZE) {
-        out.write((values[index] - 1) * VALUE_BASE + (values[index + 1] - 1), PACKED_VALUES_FORMAT.pairBits);
-    } else if (remaining === 1) {
-        out.write(values[index] - 1, BIT_ENCODING.valueBits);
+        if (isDefined(second) && isDefined(third)) {
+            out.write((first - 1) * VALUE_BASE_SQUARED + (second - 1) * VALUE_BASE + (third - 1), PACKED_VALUES_FORMAT.tripletBits);
+        } else if (isDefined(second)) {
+            out.write((first - 1) * VALUE_BASE + (second - 1), PACKED_VALUES_FORMAT.pairBits);
+        } else {
+            out.write(first - 1, BIT_ENCODING.valueBits);
+        }
     }
 };
 

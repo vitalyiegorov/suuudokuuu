@@ -69,7 +69,7 @@ export class GameStateSerializer {
             throw new Error('Invalid game state format');
         }
 
-        const [field, steps, maxMistakes, isChallenge] = segments;
+        const [field = '', steps = '', maxMistakes = '', isChallenge] = segments;
         const solutionSteps = this.parseLegacySteps(steps);
 
         return [
@@ -82,7 +82,7 @@ export class GameStateSerializer {
     }
 
     private isVersionThree(body: string): boolean {
-        const [firstByte] = base64urlCodec.decode(body);
+        const [firstByte = 0] = base64urlCodec.decode(body);
 
         return Math.floor(firstByte / 2 ** (BYTE_BITS - CODEC_HEADER.versionBits)) === GAME_STATE_V3_FORMAT.version;
     }

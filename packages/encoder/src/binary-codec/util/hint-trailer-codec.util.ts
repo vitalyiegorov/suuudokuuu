@@ -14,7 +14,7 @@ const write = (out: BitOutputStream, hints: boolean[], cellEventCount: number): 
     out.write(HINT_TRAILER_VERSION_V1, HINT_TRAILER_VERSION_BITS);
 
     for (let cellEventIndex = 0; cellEventIndex < cellEventCount; cellEventIndex += 1) {
-        out.write(hints[cellEventIndex] ? 1 : 0, HINT_FLAG_BITS);
+        out.write(hints[cellEventIndex] === true ? 1 : 0, HINT_FLAG_BITS);
     }
 };
 

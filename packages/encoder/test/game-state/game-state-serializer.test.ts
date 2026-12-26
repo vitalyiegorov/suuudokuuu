@@ -531,12 +531,12 @@ describe('legacy solution step parsing', () => {
     it('skips invalid legacy indexes and digits while preserving valid steps', () => {
         const out = new BitOutputStream();
 
-        for (const [cellIndex, value] of [
-            [81, 4],
-            [127, 4],
-            [0, 0],
-            [1, 15],
-            [80, 9]
+        for (const { cellIndex, value } of [
+            { cellIndex: 81, value: 4 },
+            { cellIndex: 127, value: 4 },
+            { cellIndex: 0, value: 0 },
+            { cellIndex: 1, value: 15 },
+            { cellIndex: 80, value: 9 }
         ]) {
             out.write(cellIndex, CELL_INDEX_BITS);
             out.write(value, VALUE_BITS);
