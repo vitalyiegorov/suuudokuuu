@@ -16,7 +16,7 @@ import { ChromeScrollPage } from '../../../chrome/component/chrome-scroll-page.c
 import { GlassIconButton } from '../../../chrome/component/glass-icon-button.component.tsx';
 import { Header } from '../../../chrome/component/header.component.tsx';
 import { ScreenActionBar } from '../../../chrome/component/screen-action-bar.component.tsx';
-import { decodeSharedGameState } from '../../../game/utils/decode-shared-game-state.util.ts';
+import { decodeSharedGameState } from '../../../game/util/decode-shared-game-state.util.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { MAX_TECHNIQUE_TILES } from '../../constants/challenge-run-stats.constant.ts';
 import { getChallengeRivalRunSummary } from '../../utils/get-challenge-rival-run-summary.util.ts';

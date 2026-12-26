@@ -6,10 +6,10 @@ import { use, useEffect } from 'react';
 import { View } from 'react-native';
 
 import { GameContext } from '../../../game/context/game.context.tsx';
-import { useCurrentRun } from '../../../game/query/use-current-run.query.ts';
-import { useElapsedTime } from '../../../game/query/use-elapsed-time.query.ts';
-import { finishGameOnce } from '../../../game/utils/finish-game-once.util.ts';
-import { getTimelineCellSteps } from '../../../game/utils/get-timeline-cell-steps.util.ts';
+import { useCurrentRun } from '../../../game/hook/use-current-run.hook.ts';
+import { useElapsedTime } from '../../../game/hook/use-elapsed-time.hook.ts';
+import { finishGameOnce } from '../../../game/util/finish-game-once.util.ts';
+import { getTimelineCellSteps } from '../../../game/util/get-timeline-cell-steps.util.ts';
 import { ChallengeLossReason } from '../../enums/challenge-loss-reason.enum.ts';
 import { useChallengeTechniqueEvents } from '../../hooks/use-challenge-technique-events.hook.ts';
 import { getChallengeAwayRanges } from '../../utils/get-challenge-away-ranges.util.ts';

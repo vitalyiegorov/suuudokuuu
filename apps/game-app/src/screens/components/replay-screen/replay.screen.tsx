@@ -8,9 +8,9 @@ import { View } from 'react-native';
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
 import { getChallengeAwayRanges } from '../../../challenge/utils/get-challenge-away-ranges.util.ts';
-import { useBoardGeometry } from '../../../game/hooks/use-board-geometry.hook.ts';
-import { decodeSharedGameState } from '../../../game/utils/decode-shared-game-state.util.ts';
-import { getTimelineCellSteps } from '../../../game/utils/get-timeline-cell-steps.util.ts';
+import { useBoardGeometry } from '../../../game/hook/use-board-geometry.hook.ts';
+import { decodeSharedGameState } from '../../../game/util/decode-shared-game-state.util.ts';
+import { getTimelineCellSteps } from '../../../game/util/get-timeline-cell-steps.util.ts';
 import { ReplayActions } from '../../../history/components/replay-actions/replay-actions.tsx';
 import { ReplayControls } from '../../../history/components/replay-controls/replay-controls.tsx';
 import { ReplayStepCard } from '../../../history/components/replay-controls/replay-step-card/replay-step-card.tsx';

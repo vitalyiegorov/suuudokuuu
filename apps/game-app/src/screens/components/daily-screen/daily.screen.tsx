@@ -17,8 +17,8 @@ import { DailyWeekCard } from '../../../daily/components/daily-week-card/daily-w
 import { useDailyChallenge } from '../../../daily/hooks/use-daily-challenge.hook.ts';
 import { useDailyResults } from '../../../daily/query/use-daily-results.query.ts';
 import { dailyGetCompletedDays } from '../../../daily/utils/daily-get-completed-days.util.ts';
-import { useConfirmRunReplacement } from '../../../game/hooks/use-confirm-run-replacement.hook.ts';
-import { useResumeGame } from '../../../game/hooks/use-resume-game.hook.ts';
+import { useConfirmRunReplacement } from '../../../game/hook/use-confirm-run-replacement.hook.ts';
+import { useResumeGame } from '../../../game/hook/use-resume-game.hook.ts';
 
 import { DailyScreenSelectors } from './daily-screen.selectors.ts';
 import { DailyScreenStyles as styles } from './daily-screen.styles.ts';

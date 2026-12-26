@@ -5,7 +5,7 @@ import { use } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { BlackText } from '../../../../chrome/component/black-text.component.tsx';
-import { useResumeGame } from '../../../../game/hooks/use-resume-game.hook.ts';
+import { useResumeGame } from '../../../../game/hook/use-resume-game.hook.ts';
 import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { HomeScreenSelectors } from '../home-screen.selectors.ts';
 import { HomeScreenStyles as styles } from '../home-screen.styles.ts';

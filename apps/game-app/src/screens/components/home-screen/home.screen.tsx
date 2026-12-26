@@ -22,9 +22,9 @@ import { DifficultyComplexitySliderInitialIndex } from '../../../game/components
 import { DifficultyComplexityPreview } from '../../../game/components/difficulty-complexity-slider/difficulty-complexity-preview/difficulty-complexity-preview.tsx';
 import { DifficultyComplexitySlider } from '../../../game/components/difficulty-complexity-slider/difficulty-complexity-slider.tsx';
 import { GameContext } from '../../../game/context/game.context.tsx';
-import { useConfirmRunReplacement } from '../../../game/hooks/use-confirm-run-replacement.hook.ts';
-import { useCurrentRun } from '../../../game/query/use-current-run.query.ts';
-import { useElapsedTime } from '../../../game/query/use-elapsed-time.query.ts';
+import { useConfirmRunReplacement } from '../../../game/hook/use-confirm-run-replacement.hook.ts';
+import { useCurrentRun } from '../../../game/hook/use-current-run.hook.ts';
+import { useElapsedTime } from '../../../game/hook/use-elapsed-time.hook.ts';
 import { useDifficultyStats } from '../../../history/query/use-difficulty-stats.query.ts';
 import { useSettings } from '../../../preference/hook/use-settings.hook.ts';
 import { updateSettings } from '../../../preference/util/update-settings.util.ts';

@@ -3,7 +3,7 @@ import { useLingui } from '@lingui/react/macro';
 import { emptyFn } from '@rnw-community/shared';
 
 import { GameResultHomeButton } from '../../../chrome/component/game-result-home-button.component.tsx';
-import { runCurrentRunCommand } from '../../../game/utils/run-current-run-command.util.ts';
+import { runCurrentRunCommand } from '../../../game/util/run-current-run-command.util.ts';
 
 import { ChallengeResultFooterSelectors } from './challenge-result-footer.selectors.ts';
 

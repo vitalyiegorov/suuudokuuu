@@ -36,27 +36,27 @@ msgstr "{awaySeconds}s abwesend"
 msgid "{bestStreak, plural, one {Best streak: # day} other {Best streak: # days}}"
 msgstr "{bestStreak, plural, one {Beste Serie: # Tag} other {Beste Serie: # Tage}}"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{cell} cannot be {values}"
 msgstr "{cell} kann nicht {values} sein"
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "{cellName} sees every highlighted digit except one."
 msgstr "{cellName} sieht alle markierten Ziffern außer einer."
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "{clueCount, plural, one {# clue · more than one solution} other {# clues · more than one solution}}"
 msgstr "{clueCount, plural, one {# Vorgabe · mehr als eine Lösung} other {# Vorgaben · mehr als eine Lösung}}"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in box {box}"
 msgstr "{count, plural, =2 {Zweimal {digit} in Block {box}} other {#-mal {digit} in Block {box}}}"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in column {column}"
 msgstr "{count, plural, =2 {Zweimal {digit} in Spalte {column}} other {#-mal {digit} in Spalte {column}}}"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in row {row}"
 msgstr "{count, plural, =2 {Zweimal {digit} in Zeile {row}} other {#-mal {digit} in Zeile {row}}}"
 
@@ -68,7 +68,7 @@ msgstr "{dateText}, {stateText}"
 msgid "{difficultyLabel} games"
 msgstr "Spiele: {difficultyLabel}"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "Die Ziffern {digitList} müssen in die Zellen {cellList}: Diese Zellen können nur {digitChoice} sein."
 
@@ -76,7 +76,7 @@ msgstr "Die Ziffern {digitList} müssen in die Zellen {cellList}: Diese Zellen k
 msgid "{draftThemeName} copy"
 msgstr "{draftThemeName} (Kopie)"
 
-#: src/screens/components/import-screen/import-review-guidance/import-review-guidance.tsx
+#: src/import/component/import-review-guidance.component.tsx
 msgid "{droppedCount, plural, one {Play clears # wrong digit in red} other {Play clears # wrong digits in red}}"
 msgstr "{droppedCount, plural, one {Spielen entfernt # falsche Ziffer (rot)} other {Spielen entfernt # falsche Ziffern (rot)}}"
 
@@ -108,15 +108,15 @@ msgstr "{hintCount, plural, one {# Hinweis} other {# Hinweise}}"
 msgid "{hours, plural, one {# hr} other {# hr}}"
 msgstr "{hours, plural, one {# Std.} other {# Std.}}"
 
-#: src/screens/components/import-screen/import-review-guidance/import-review-guidance.tsx
+#: src/import/component/import-review-guidance.component.tsx
 msgid "{keptCount, plural, one {Play keeps your # digit} other {Play keeps your # digits}}"
 msgstr "{keptCount, plural, one {Spielen übernimmt deine # Ziffer} other {Spielen übernimmt deine # Ziffern}}"
 
-#: src/game/utils/game-format-list.util.ts
+#: src/game/util/game-format-list.util.ts
 msgid "{leadingItems} and {lastItem}"
 msgstr "{leadingItems} und {lastItem}"
 
-#: src/game/utils/game-format-list.util.ts
+#: src/game/util/game-format-list.util.ts
 msgid "{leadingItems} or {lastItem}"
 msgstr "{leadingItems} oder {lastItem}"
 
@@ -145,7 +145,7 @@ msgstr "{score, plural, one {# Punkt} other {# Punkte}}"
 msgid "{streak, plural, one {# day streak} other {# day streak}}"
 msgstr "{streak, plural, one {Serie: # Tag} other {Serie: # Tage}}"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "{uncertainCellCount, plural, one {Check the dotted digit} other {Check the # dotted digits}}"
 msgstr "{uncertainCellCount, plural, one {Prüfe die gepunktete Ziffer} other {Prüfe die # gepunkteten Ziffern}}"
 
@@ -165,7 +165,7 @@ msgstr "{value, plural, one {# Minute} other {# Minuten}}"
 msgid "{value, plural, one {# second} other {# seconds}}"
 msgstr "{value, plural, one {# Sekunde} other {# Sekunden}}"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "{valueList} muss in den Basislinien stehen, daher gilt: {eliminationList}."
 
@@ -173,15 +173,15 @@ msgstr "{valueList} muss in den Basislinien stehen, daher gilt: {eliminationList
 msgid "<0>Development client required</0><1>Development clients need Metro, the launch URL configured in <2>EXPO_DEV_CLIENT_DEFAULT_LAUNCH_URL</2>, or a compatible update on the <3>development</3> channel. This install flow does not publish an update.</1>"
 msgstr "<0>Entwicklungsclient erforderlich</0><1>Entwicklungsclients benötigen Metro, die unter <2>EXPO_DEV_CLIENT_DEFAULT_LAUNCH_URL</2> konfigurierte Start-URL oder ein kompatibles Update im Kanal <3>development</3>. Bei dieser Installation wird kein Update veröffentlicht.</1>"
 
-#: src/game/components/hint-chain-contradiction/hint-chain-contradiction.tsx
+#: src/game/component/hint-chain-contradiction.component.tsx
 msgid "✕ {cell} cannot be {value}"
 msgstr "✕ {cell} kann nicht {value} sein"
 
-#: src/game/components/hint-chain-contradiction/hint-chain-contradiction.tsx
+#: src/game/component/hint-chain-contradiction.component.tsx
 msgid "✕ no candidate for {cell}"
 msgstr "✕ kein Kandidat für {cell}"
 
-#: src/game/components/hint-chain-contradiction/hint-chain-contradiction.tsx
+#: src/game/component/hint-chain-contradiction.component.tsx
 msgid "✕ no place for {value}"
 msgstr "✕ kein Platz für {value}"
 
@@ -189,7 +189,7 @@ msgstr "✕ kein Platz für {value}"
 msgid "A “+” means this puzzle is at least SE {seRatingCeilingText}. Beyond that point, puzzles can chain into very long solutions, so we cap the displayed number instead of chasing false precision."
 msgstr "Ein „+“ bedeutet, dass dieses Rätsel mindestens SE {seRatingCeilingText} erreicht. Darüber hinaus können sich Lösungswege zu sehr langen Ketten aufziehen, deshalb deckeln wir die angezeigte Zahl, statt eine falsche Genauigkeit vorzutäuschen."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "A chain links the highlighted ends, so {firstEnd} or {lastEnd} is true."
 msgstr "Eine Kette verbindet die markierten Enden, daher ist {firstEnd} oder {lastEnd} wahr."
 
@@ -201,7 +201,7 @@ msgstr "Ein direktes Aufdecken kostet erst beim Anwenden eine Stufe."
 msgid "A little room between cells"
 msgstr "Etwas Abstand zwischen den Zellen"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "Eine Zangenzelle ist immer {valueList}, und jede markierte Zelle sieht beide Zangen, daher gilt: {eliminationList}."
 
@@ -241,7 +241,7 @@ msgstr "Alle"
 msgid "All of a number (1-9)"
 msgstr "Alle Felder einer Zahl (1-9)"
 
-#: src/game/hooks/use-confirm-run-replacement.hook.ts
+#: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
@@ -281,7 +281,7 @@ msgstr "Animationen"
 msgid "Apply"
 msgstr "Übernehmen"
 
-#: src/game/components/hint-panel-apply-button/hint-panel-apply-button.tsx
+#: src/game/component/hint-panel-apply-button.component.tsx
 msgid "Apply & next"
 msgstr "Anwenden & weiter"
 
@@ -289,11 +289,11 @@ msgstr "Anwenden & weiter"
 msgid "Assists"
 msgstr "Hilfestellungen"
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Assume {cellName} is {value} and follow what it forces."
 msgstr "Nimm an, {cellName} ist {value}, und verfolge, was daraus folgt."
 
-#: src/game/components/hint-chain-sentence/hint-chain-sentence.tsx
+#: src/game/component/hint-chain-sentence.component.tsx
 msgid "At least one end of this chain must be true."
 msgstr "Mindestens ein Ende dieser Kette muss wahr sein."
 
@@ -315,9 +315,9 @@ msgid "Avoid mistakes - they cost you points!"
 msgstr "Vermeide Fehler - sie kosten dich Punkte!"
 
 #: src/chrome/component/header-back-button.component.tsx
-#: src/game/components/hint-stepper-back/hint-stepper-back.tsx
+#: src/game/component/hint-stepper-back.component.tsx
 #: src/history/components/replay-actions/replay-actions.tsx
-#: src/screens/components/import-screen/import-header/import-header.tsx
+#: src/import/component/import-header.component.tsx
 msgid "Back"
 msgstr "Zurück"
 
@@ -404,11 +404,11 @@ msgstr "Brettzustände werden durch Helligkeit und Umrisse unterschieden, nicht 
 msgid "Box (3×3 cells)"
 msgstr "Block (3×3 Zellen)"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "In Block {regionNumber} bleibt nur eine leere Zelle, dorthin gehört {value}."
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Box {regionNumber} has one empty cell left."
 msgstr "In Block {regionNumber} bleibt nur eine leere Zelle."
 
@@ -416,11 +416,11 @@ msgstr "In Block {regionNumber} bleibt nur eine leere Zelle."
 msgid "Box-Line Reduction"
 msgstr "Box-Zeilen-Reduktion"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Branch {branchNumber} of {branchCount}: if {path}. This branch leads to {placement}."
 msgstr "Zweig {branchNumber} von {branchCount}: wenn {path}. Dieser Zweig führt zu {placement}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Branch {branchNumber} of {branchCount}: if {path}. This branch rules out {eliminations}."
 msgstr "Zweig {branchNumber} von {branchCount}: wenn {path}. Dieser Zweig schließt {eliminations} aus."
 
@@ -436,8 +436,8 @@ msgstr "Erstellt:"
 msgid "Calm play"
 msgstr "Ruhiges Spiel"
 
-#: src/game/hooks/use-confirm-run-replacement.hook.ts
-#: src/game/hooks/use-share-game.hook.ts
+#: src/game/hook/use-confirm-run-replacement.hook.ts
+#: src/game/hook/use-share-game.hook.ts
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/screens/components/shared-screen/shared-screen.tsx
@@ -508,19 +508,19 @@ msgstr "Duell gewonnen!"
 msgid "Challenges"
 msgstr "Duelle"
 
-#: src/screens/components/import-screen/import-legend/import-legend.tsx
+#: src/import/component/import-legend.component.tsx
 msgid "Check"
 msgstr "Prüfen"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
+#: src/game/hook/use-share-game-state.hook.ts
 msgid "Check out this Sudoku puzzle!"
 msgstr "Schau dir dieses Sudoku-Rätsel an!"
 
-#: src/screens/components/import-screen/import-board-cell/import-board-cell.tsx
+#: src/import/component/import-board-cell.component.tsx
 msgid "check this digit"
 msgstr "Diese Ziffer prüfen"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Checking…"
 msgstr "Wird geprüft…"
 
@@ -557,7 +557,7 @@ msgstr "Klares Schwarz-Weiß-Brett"
 msgid "Clean win"
 msgstr "Sauberer Sieg"
 
-#: src/screens/components/import-screen/import-cell-pad/import-cell-pad.tsx
+#: src/import/component/import-cell-pad.component.tsx
 msgid "Clear cell"
 msgstr "Zelle leeren"
 
@@ -566,7 +566,7 @@ msgstr "Zelle leeren"
 msgid "Close"
 msgstr "Schließen"
 
-#: src/game/components/hint-panel-header/hint-panel-header.tsx
+#: src/game/component/hint-panel-header.component.tsx
 msgid "Close hint"
 msgstr "Hinweis schließen"
 
@@ -578,11 +578,11 @@ msgstr "Farbenblind-freundlich"
 msgid "Column"
 msgstr "Spalte"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Column {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "In Spalte {regionNumber} bleibt nur eine leere Zelle, dorthin gehört {value}."
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Column {regionNumber} has one empty cell left."
 msgstr "In Spalte {regionNumber} bleibt nur eine leere Zelle."
 
@@ -620,23 +620,23 @@ msgstr "Abschlussboni"
 msgid "Continue"
 msgstr "Fortsetzen"
 
-#: src/game/hooks/use-share-game.hook.ts
+#: src/game/hook/use-share-game.hook.ts
 msgid "Continue elsewhere"
 msgstr "Woanders fortsetzen"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
+#: src/game/hook/use-share-game-state.hook.ts
 msgid "Continue this Sudoku exactly where I left off!"
 msgstr "Setze dieses Sudoku genau dort fort, wo ich aufgehört habe!"
 
-#: src/game/components/hint-chain-sentence/hint-chain-sentence.tsx
+#: src/game/component/hint-chain-sentence.component.tsx
 msgid "Contradiction, so {cell} is not {value}."
 msgstr "Widerspruch, also ist {cell} nicht {value}."
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Copy a puzzle link or 81 digits, then paste again"
 msgstr "Kopiere einen Rätsel-Link oder 81 Ziffern und füge erneut ein"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Couldn't find a sudoku grid"
 msgstr "Kein Sudoku gefunden"
 
@@ -765,7 +765,7 @@ msgstr "Duplizieren"
 msgid "Each correct placement starts with a base value:"
 msgstr "Jede korrekte Platzierung beginnt mit einem Grundwert:"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Each highlighted group has one more candidate than cells, and the two groups share a digit that only one of them can hold."
 msgstr "Jede hervorgehobene Gruppe hat einen Kandidaten mehr als Zellen, und die beiden Gruppen teilen eine Ziffer, die nur eine von ihnen aufnehmen kann."
 
@@ -773,7 +773,7 @@ msgstr "Jede hervorgehobene Gruppe hat einen Kandidaten mehr als Zellen, und die
 msgid "Each hint level you reveal"
 msgstr "Jede aufgedeckte Hinweisstufe"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "Jede markierte Zelle sieht alle hervorgehobenen Zellen, daher gilt: {eliminationList}."
 
@@ -786,7 +786,7 @@ msgstr "Einfach"
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "So oder so landet {valueList} in einer Zelle, die die markierten Zellen sehen, daher gilt: {eliminationList}."
 
@@ -802,7 +802,7 @@ msgstr "Leeres Rechteck"
 msgid "English"
 msgstr "English"
 
-#: src/game/components/available-values-item/available-values-item.tsx
+#: src/game/component/available-values-item.component.tsx
 msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, one {{value} eintragen, noch # zu setzen} other {{value} eintragen, noch # zu setzen}}"
 
@@ -810,7 +810,7 @@ msgstr "{remaining, plural, one {{value} eintragen, noch # zu setzen} other {{va
 msgid "Enter a theme name"
 msgstr "Gib einen Themennamen ein"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Enter the printed clues"
 msgstr "Gib die gedruckten Ziffern ein"
 
@@ -826,15 +826,15 @@ msgstr "Español"
 msgid "Evenly matched"
 msgstr "Ausgeglichenes Duell"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 msgstr "Jede andere leere Zelle hat zwei Kandidaten, daher muss {value} in die markierte Zelle, um ein tödliches Muster zu vermeiden."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 msgstr "Jede Möglichkeit endet in einem Widerspruch oder demselben Ergebnis, daher gilt: {eliminationList}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Every possibility in the highlighted cells leads to {value} in the marked cell."
 msgstr "Jede Möglichkeit in den markierten Zellen führt zu {value} in der markierten Zelle."
 
@@ -862,8 +862,8 @@ msgstr "Feedback"
 msgid "Filled cell"
 msgstr "Ausgefüllte Zelle"
 
-#: src/screens/components/import-screen/import-entry-kind/import-entry-kind.tsx
-#: src/screens/components/import-screen/import-legend/import-legend.tsx
+#: src/import/component/import-entry-kind.component.tsx
+#: src/import/component/import-legend.component.tsx
 msgid "Filled in"
 msgstr "Eingetragen"
 
@@ -871,7 +871,7 @@ msgstr "Eingetragen"
 msgid "Final score"
 msgstr "Endpunktzahl"
 
-#: src/game/components/hint-button/hint-button.tsx
+#: src/game/component/hint-button.component.tsx
 msgid "Finding a hint"
 msgstr "Hinweis wird gesucht"
 
@@ -891,7 +891,7 @@ msgstr "Finned X-Wing"
 msgid "Follow system"
 msgstr "Dem System folgen"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Follow the chain {path}. \"=\" is a strong link (at least one end is true) and \"−\" is a weak link (both ends cannot be true), so one end of the chain is always true."
 msgstr "Folge der Kette {path}. „=“ ist eine starke Verbindung (mindestens ein Ende ist wahr) und „−“ eine schwache Verbindung (beide Enden können nicht zugleich wahr sein), also ist immer ein Ende der Kette wahr."
 
@@ -907,7 +907,7 @@ msgstr "Grundlagen"
 msgid "Français"
 msgstr "Français"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "From the highlighted cells, every possibility is followed until it hits a contradiction or the same result."
 msgstr "Von den markierten Zellen aus wird jede Möglichkeit verfolgt, bis sie einen Widerspruch oder dasselbe Ergebnis erreicht."
 
@@ -948,8 +948,8 @@ msgstr "Allgemein"
 msgid "Gentle start"
 msgstr "Sanfter Start"
 
-#: src/screens/components/import-screen/import-entry-kind/import-entry-kind.tsx
-#: src/screens/components/import-screen/import-legend/import-legend.tsx
+#: src/import/component/import-entry-kind.component.tsx
+#: src/import/component/import-legend.component.tsx
 msgid "Given"
 msgstr "Vorgegeben"
 
@@ -973,7 +973,7 @@ msgstr "Hilfen"
 msgid "h"
 msgstr "h"
 
-#: src/screens/components/import-screen/import-board-cell/import-board-cell.tsx
+#: src/import/component/import-board-cell.component.tsx
 msgid "handwritten"
 msgstr "handschriftlich"
 
@@ -1047,7 +1047,7 @@ msgstr "Gleiche Zahlen hervorheben"
 msgid "Highlight pencil marks"
 msgstr "Notizen hervorheben"
 
-#: src/game/components/hint-button/hint-button.tsx
+#: src/game/component/hint-button.component.tsx
 msgid "Hint"
 msgstr "Hinweis"
 
@@ -1078,23 +1078,23 @@ msgstr "Wie stark sich Brett und Bildschirme bewegen dürfen"
 msgid "How scoring works"
 msgstr "So zählen die Punkte"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
+#: src/game/hook/use-share-game-state.hook.ts
 msgid "I completed this Sudoku in {elapsedTimeString}. Can you beat me?"
 msgstr "Ich habe dieses Sudoku in {elapsedTimeString} gelöst. Kannst du mich schlagen?"
 
-#: src/game/components/hint-chain-sentence/hint-chain-sentence.tsx
+#: src/game/component/hint-chain-sentence.component.tsx
 msgid "If {cell} were {value}, these cells would be forced in turn."
 msgstr "Wäre {cell} gleich {value}, wären diese Zellen der Reihe nach erzwungen."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "If {path} → {cell} runs out of candidates. So {assumptionCell} is not {assumptionValue}."
 msgstr "Wenn {path} → {cell} hat keine Kandidaten mehr. Also ist {assumptionCell} nicht {assumptionValue}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "If {path} → {cell} would have to be {value}, which is no longer possible. So {assumptionCell} is not {assumptionValue}."
 msgstr "Wenn {path} → {cell} müsste {value} sein, was nicht mehr möglich ist. Also ist {assumptionCell} nicht {assumptionValue}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "If {path} → {value} has no place left in the outlined cells. So {assumptionCell} is not {assumptionValue}."
 msgstr "Wenn {path} → {value} hat keinen Platz mehr in den umrandeten Zellen. Also ist {assumptionCell} nicht {assumptionValue}."
 
@@ -1102,9 +1102,9 @@ msgstr "Wenn {path} → {value} hat keinen Platz mehr in den umrandeten Zellen. 
 msgid "Import"
 msgstr "Importieren"
 
+#: src/import/component/import-header.component.tsx
+#: src/import/screen/import.screen.tsx
 #: src/screens/components/home-screen/home-screen-play-actions/home-screen-play-actions.tsx
-#: src/screens/components/import-screen/import-header/import-header.tsx
-#: src/screens/components/import-screen/import.screen.tsx
 msgid "Import a puzzle"
 msgstr "Rätsel importieren"
 
@@ -1116,63 +1116,63 @@ msgstr "Sicherung importieren"
 msgid "Import backup?"
 msgstr "Sicherung importieren?"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in column {columnNumber}."
 msgstr "In Block {boxNumber} passt {valueList} nur in die hervorgehobenen Zellen, und sie liegen alle in Spalte {columnNumber}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
 msgstr "In Block {boxNumber} passt {valueList} nur in die hervorgehobenen Zellen, und sie liegen alle in Zeile {rowNumber}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "In Block {regionNumber} passen die Ziffern {digitList} nur in die Zellen {cellList}."
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "In box {regionNumber}, {value} fits in only one cell."
 msgstr "In Block {regionNumber} passt {value} nur in eine Zelle."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In box {regionNumber}, {value} fits only in the marked cell."
 msgstr "In Block {regionNumber} passt {value} nur in die markierte Zelle."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "In Spalte {columnNumber} passt {valueList} nur in die hervorgehobenen Zellen, und sie liegen alle in Block {boxNumber}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "In Spalte {regionNumber} passen die Ziffern {digitList} nur in die Zellen {cellList}."
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "In column {regionNumber}, {value} fits in only one cell."
 msgstr "In Spalte {regionNumber} passt {value} nur in eine Zelle."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In column {regionNumber}, {value} fits only in the marked cell."
 msgstr "In Spalte {regionNumber} passt {value} nur in die markierte Zelle."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "In Zeile {regionNumber} passen die Ziffern {digitList} nur in die Zellen {cellList}."
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "In row {regionNumber}, {value} fits in only one cell."
 msgstr "In Zeile {regionNumber} passt {value} nur in eine Zelle."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In row {regionNumber}, {value} fits only in the marked cell."
 msgstr "In Zeile {regionNumber} passt {value} nur in die markierte Zelle."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In row {rowNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "In Zeile {rowNumber} passt {valueList} nur in die hervorgehobenen Zellen, und sie liegen alle in Block {boxNumber}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In the highlighted base lines, {valueList} fits only in the highlighted cells, so it is locked into the cover lines."
 msgstr "In den markierten Basislinien passt {valueList} nur in die markierten Zellen, also ist es in den Abdeckungslinien gebunden."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In the highlighted box, {valueList} fits only on one row and one column, and the highlighted pair outside the box holds {valueList} at one end or the other."
 msgstr "Im hervorgehobenen Block passt {valueList} nur in eine Zeile und eine Spalte, und das hervorgehobene Paar außerhalb des Blocks enthält {valueList} an einem der beiden Enden."
 
@@ -1201,7 +1201,7 @@ msgstr "iOS-Entwicklungs-Build installieren"
 msgid "Intermediate"
 msgstr "Mittelstufe"
 
-#: src/game/hooks/use-game-creation-runner.hook.ts
+#: src/game/hook/use-game-creation-runner.hook.ts
 msgid "Invalid Sudoku"
 msgstr "Ungültiges Sudoku"
 
@@ -1266,11 +1266,11 @@ msgstr "Helle Überlagerung"
 msgid "Light warm-up"
 msgstr "Leichtes Aufwärmen"
 
-#: src/game/components/hint-chain-blocks/hint-chain-blocks.tsx
+#: src/game/component/hint-chain-blocks.component.tsx
 msgid "Link {revealedLinkCount} of {linkCount}"
 msgstr "Verbindung {revealedLinkCount} von {linkCount}"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.web.ts
+#: src/game/hook/use-share-game-state.hook.web.ts
 msgid "Link copied"
 msgstr "Link kopiert"
 
@@ -1282,48 +1282,48 @@ msgstr "Entwicklungs-Build wird geladen"
 msgid "Loading the latest development build…"
 msgstr "Neuester Entwicklungs-Build wird geladen…"
 
-#: src/game/components/hint-level-narration/hint-level-narration.tsx
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look around cell {cellName}."
 msgstr "Sieh dir die Umgebung der Zelle {cellName} an."
 
-#: src/game/utils/game-get-subset-nudge.util.ts
+#: src/game/util/game-get-subset-nudge.util.ts
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Sieh dir Block {regionNumber} an: Dort kann # Zelle nur # Ziffer enthalten.} other {Sieh dir Block {regionNumber} an: Dort können # Zellen nur dieselben # Ziffern enthalten.}}"
 
-#: src/game/utils/game-get-subset-nudge.util.ts
+#: src/game/util/game-get-subset-nudge.util.ts
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Sieh dir Block {regionNumber} an: Dort passt # Ziffer nur in # Zelle.} other {Sieh dir Block {regionNumber} an: Dort passen # Ziffern nur in # Zellen.}}"
 
-#: src/game/components/hint-level-narration/hint-level-narration.tsx
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}."
 msgstr "Sieh dir Block {regionNumber} an."
 
-#: src/game/utils/game-get-subset-nudge.util.ts
+#: src/game/util/game-get-subset-nudge.util.ts
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Sieh dir Spalte {regionNumber} an: Dort kann # Zelle nur # Ziffer enthalten.} other {Sieh dir Spalte {regionNumber} an: Dort können # Zellen nur dieselben # Ziffern enthalten.}}"
 
-#: src/game/utils/game-get-subset-nudge.util.ts
+#: src/game/util/game-get-subset-nudge.util.ts
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Sieh dir Spalte {regionNumber} an: Dort passt # Ziffer nur in # Zelle.} other {Sieh dir Spalte {regionNumber} an: Dort passen # Ziffern nur in # Zellen.}}"
 
-#: src/game/components/hint-level-narration/hint-level-narration.tsx
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}."
 msgstr "Sieh dir Spalte {regionNumber} an."
 
-#: src/game/utils/game-get-subset-nudge.util.ts
+#: src/game/util/game-get-subset-nudge.util.ts
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Sieh dir Zeile {regionNumber} an: Dort kann # Zelle nur # Ziffer enthalten.} other {Sieh dir Zeile {regionNumber} an: Dort können # Zellen nur dieselben # Ziffern enthalten.}}"
 
-#: src/game/utils/game-get-subset-nudge.util.ts
+#: src/game/util/game-get-subset-nudge.util.ts
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Sieh dir Zeile {regionNumber} an: Dort passt # Ziffer nur in # Zelle.} other {Sieh dir Zeile {regionNumber} an: Dort passen # Ziffern nur in # Zellen.}}"
 
-#: src/game/components/hint-level-narration/hint-level-narration.tsx
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}."
 msgstr "Sieh dir Zeile {regionNumber} an."
 
-#: src/game/components/hint-level-narration/hint-level-narration.tsx
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Look at the highlighted cells."
 msgstr "Sieh dir die hervorgehobenen Zellen an."
 
@@ -1441,11 +1441,11 @@ msgstr "Anfänger"
 msgid "Newspaper"
 msgstr "Zeitung"
 
-#: src/screens/components/import-screen/import-sources/import-sources.tsx
+#: src/import/component/import-sources.component.tsx
 msgid "Newspaper, book or screen"
 msgstr "Zeitung, Buch oder Bildschirm"
 
-#: src/game/components/hint-stepper-next/hint-stepper-next.tsx
+#: src/game/component/hint-stepper-next.component.tsx
 msgid "Next"
 msgstr "Weiter"
 
@@ -1495,11 +1495,11 @@ msgstr "Egal wie viele Abzüge es gibt, du bekommst mindestens"
 msgid "no pause"
 msgstr "keine Pause"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "No puzzle found on the clipboard"
 msgstr "Kein Rätsel in der Zwischenablage"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "No solution"
 msgstr "Keine Lösung"
 
@@ -1515,11 +1515,11 @@ msgstr "Noch keine Statistiken"
 msgid "Not solved"
 msgstr "Nicht gelöst"
 
-#: src/game/components/candidate-input-item/candidate-input-item.tsx
+#: src/game/component/candidate-input-item.component.tsx
 msgid "Note {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, one {{value} notieren, noch # zu setzen} other {{value} notieren, noch # zu setzen}}"
 
-#: src/game/components/input-mode-button/input-mode-button.tsx
+#: src/game/component/input-mode-button.component.tsx
 msgid "Notes mode"
 msgstr "Notizmodus"
 
@@ -1556,23 +1556,23 @@ msgstr "einer Platzierung"
 msgid "Offer hints on Nightmare, Hell, and Infinity puzzles too"
 msgstr "Hinweise auch in Rätseln der Stufen Albtraum, Hölle und Unendlich anbieten"
 
-#: src/game/hooks/use-confirm-run-replacement.hook.ts
-#: src/game/hooks/use-game-creation-runner.hook.ts
+#: src/game/hook/use-confirm-run-replacement.hook.ts
+#: src/game/hook/use-game-creation-runner.hook.ts
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "OK"
 msgstr "OK"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 msgstr "Ein Ende der Kette ist immer wahr, und jeder markierte Kandidat widerspricht beiden Enden, daher gilt: {eliminationList}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 msgstr "Eine der Gruppen muss {valueList} enthalten, und jede markierte Zelle sieht jedes {valueList} in beiden Gruppen, daher gilt: {eliminationList}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Only {value} is left for {cellName}, with {removedList} gone."
 msgstr "Für {cellName} bleibt nur {value}, da {removedList} weggefallen sind."
 
@@ -1618,7 +1618,7 @@ msgstr "Öffnet diesen Commit auf GitHub"
 msgid "Out of mistakes"
 msgstr "Fehlerlimit erreicht"
 
-#: src/screens/components/import-screen/import-sources/import-sources.tsx
+#: src/import/component/import-sources.component.tsx
 msgid "Paste"
 msgstr "Einfügen"
 
@@ -1650,15 +1650,15 @@ msgstr "pro Fehler"
 msgid "per second"
 msgstr "pro Sekunde"
 
-#: src/screens/components/import-screen/import-sources/import-sources.tsx
+#: src/import/component/import-sources.component.tsx
 msgid "Photos"
 msgstr "Fotos"
 
-#: src/game/components/hint-panel-apply-button/hint-panel-apply-button.tsx
+#: src/game/component/hint-panel-apply-button.component.tsx
 msgid "Place {placementValue}"
 msgstr "{placementValue} einsetzen"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Place {valueList} in the marked cell."
 msgstr "Trage {valueList} in die markierte Zelle ein."
 
@@ -1666,7 +1666,7 @@ msgstr "Trage {valueList} in die markierte Zelle ein."
 #: src/@generic/components/native-tab-layout/native-tab-layout.tsx
 #: src/app/(tabs)/index.tsx
 #: src/app/(tabs)/play.tsx
-#: src/screens/components/import-screen/import-dock/import-dock.tsx
+#: src/import/component/import-dock.component.tsx
 msgid "Play"
 msgstr "Spielen"
 
@@ -1684,7 +1684,7 @@ msgstr "Spiele kostenloses Sudoku online mit sieben Schwierigkeitsgraden, Hinwei
 msgid "Play on higher difficulties for bigger multipliers"
 msgstr "Spiele auf höheren Schwierigkeitsgraden für größere Multiplikatoren"
 
-#: src/screens/components/import-screen/import-review-guidance/import-review-guidance.tsx
+#: src/import/component/import-review-guidance.component.tsx
 msgid "Play starts from the printed clues"
 msgstr "Spielen startet mit den gedruckten Ziffern"
 
@@ -1783,7 +1783,7 @@ msgstr "Text der erhabenen Oberfläche"
 msgid "Read the Suuudokuuu privacy policy covering data collection, storage, and your rights."
 msgstr "Lies die Datenschutzerklärung von Suuudokuuu zu Datenerfassung, Speicherung und deinen Rechten."
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Reading the puzzle…"
 msgstr "Sudoku wird gelesen…"
 
@@ -1791,7 +1791,7 @@ msgstr "Sudoku wird gelesen…"
 msgid "Ready for a real challenge"
 msgstr "Bereit für eine echte Herausforderung"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Ready to play · {difficulty}"
 msgstr "Bereit zum Spielen · {difficulty}"
 
@@ -1799,7 +1799,7 @@ msgstr "Bereit zum Spielen · {difficulty}"
 msgid "Recent solves"
 msgstr "Letzte Lösungen"
 
-#: src/screens/components/import-screen/import-sources/import-sources.tsx
+#: src/import/component/import-sources.component.tsx
 msgid "Recognized on your device"
 msgstr "Erkennung auf deinem Gerät"
 
@@ -1811,7 +1811,7 @@ msgstr "aufgezeichnet"
 msgid "Recording"
 msgstr "Aufnahme"
 
-#: src/game/components/redo-button/redo-button.tsx
+#: src/game/component/redo-button.component.tsx
 msgid "Redo"
 msgstr "Wiederherstellen"
 
@@ -1865,11 +1865,11 @@ msgstr "Dieses Spiel fortsetzen?"
 msgid "Retry loading development build"
 msgstr "Entwicklungs-Build erneut laden"
 
-#: src/game/components/hint-panel-header/hint-panel-header.tsx
+#: src/game/component/hint-panel-header.component.tsx
 msgid "Reveal"
 msgstr "Aufdecken"
 
-#: src/game/components/hint-stepper-next/hint-stepper-next.tsx
+#: src/game/component/hint-stepper-next.component.tsx
 msgid "Reveals more of the hint"
 msgstr "Zeigt mehr vom Hinweis"
 
@@ -1898,31 +1898,31 @@ msgstr "Zeit des Rivalen, die es zu schlagen gilt"
 msgid "Row"
 msgstr "Zeile"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Row {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "In Zeile {regionNumber} bleibt nur eine leere Zelle, dorthin gehört {value}."
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Row {regionNumber} has one empty cell left."
 msgstr "In Zeile {regionNumber} bleibt nur eine leere Zelle."
 
-#: src/game/utils/game-get-cell-accessibility-label.util.ts
+#: src/game/util/game-get-cell-accessibility-label.util.ts
 msgid "Row {row}, column {column}, {value}"
 msgstr "Zeile {row}, Spalte {column}, {value}"
 
-#: src/game/utils/game-get-cell-accessibility-label.util.ts
+#: src/game/util/game-get-cell-accessibility-label.util.ts
 msgid "Row {row}, column {column}, {value}, wrong"
 msgstr "Zeile {row}, Spalte {column}, {value}, falsch"
 
-#: src/game/utils/game-get-cell-accessibility-label.util.ts
+#: src/game/util/game-get-cell-accessibility-label.util.ts
 msgid "Row {row}, column {column}, empty"
 msgstr "Zeile {row}, Spalte {column}, leer"
 
-#: src/game/utils/game-get-cell-accessibility-label.util.ts
+#: src/game/util/game-get-cell-accessibility-label.util.ts
 msgid "Row {row}, column {column}, empty, notes {noteList}"
 msgstr "Zeile {row}, Spalte {column}, leer, Notizen {noteList}"
 
-#: src/game/utils/game-get-cell-accessibility-label.util.ts
+#: src/game/util/game-get-cell-accessibility-label.util.ts
 msgid "Row {row}, column {column}, empty, notes {noteList}, crossed out {crossedOutList}"
 msgstr "Zeile {row}, Spalte {column}, leer, Notizen {noteList}, durchgestrichen {crossedOutList}"
 
@@ -1954,7 +1954,7 @@ msgstr "Trotzdem speichern"
 msgid "Save your games, statistics, and themes to a file"
 msgstr "Spiele, Statistiken und Designs in einer Datei sichern"
 
-#: src/screens/components/import-screen/import-sources/import-sources.tsx
+#: src/import/component/import-sources.component.tsx
 msgid "Scan a puzzle"
 msgstr "Sudoku scannen"
 
@@ -2007,11 +2007,11 @@ msgstr "Ausgewählte Zelle"
 msgid "Selected cell text"
 msgstr "Text der ausgewählten Zelle"
 
-#: src/screens/components/import-screen/import-entry-kind/import-entry-kind.tsx
+#: src/import/component/import-entry-kind.component.tsx
 msgid "Selected digit"
 msgstr "Ausgewählte Ziffer"
 
-#: src/game/hooks/use-share-game.hook.ts
+#: src/game/hook/use-share-game.hook.ts
 msgid "Send the puzzle to solve from scratch, or hand off your run to continue elsewhere."
 msgstr "Sende das Rätsel zum Lösen von Anfang an oder übergib deine Runde, um woanders weiterzuspielen."
 
@@ -2036,14 +2036,14 @@ msgid "Shade cells that already have a number"
 msgstr "Zellen schattieren, die bereits eine Zahl enthalten"
 
 #: src/daily/components/daily-share-button/daily-share-button.tsx
-#: src/game/hooks/use-share-game.hook.ts
+#: src/game/hook/use-share-game.hook.ts
 #: src/history/components/replay-share-action/replay-share-action.tsx
 #: src/screens/components/pause-screen/pause-screen-actions/pause-screen-actions.tsx
 #: src/screens/components/winner-screen/winner-screen-actions/winner-screen-actions.tsx
 msgid "Share puzzle"
 msgstr "Rätsel teilen"
 
-#: src/game/hooks/use-share-game.hook.ts
+#: src/game/hook/use-share-game.hook.ts
 msgid "Share this game"
 msgstr "Dieses Spiel teilen"
 
@@ -2055,11 +2055,11 @@ msgstr "Dieses Rätsel teilen"
 msgid "shareable"
 msgstr "teilbar"
 
-#: src/game/components/auto-candidates-button/auto-candidates-button.tsx
+#: src/game/component/auto-candidates-button.component.tsx
 msgid "Show all candidates"
 msgstr "Alle Kandidaten anzeigen"
 
-#: src/game/components/hint-panel-show-answer/hint-panel-show-answer.tsx
+#: src/game/component/hint-panel-show-answer.component.tsx
 msgid "Show answer"
 msgstr "Antwort zeigen"
 
@@ -2099,19 +2099,19 @@ msgstr "Kleinere Zahlen für mehr Platz auf dem Brett"
 msgid "Smallest digits for compact boards"
 msgstr "Kleinste Zahlen für kompakte Bretter"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "So {cellList} can hold only {digitList}."
 msgstr "Also können die Zellen {cellList} nur {digitList} enthalten."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in box {regionNumber}."
 msgstr "Also können die Ziffern {digitList} nirgends sonst in Block {regionNumber} stehen."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in column {regionNumber}."
 msgstr "Also können die Ziffern {digitList} nirgends sonst in Spalte {regionNumber} stehen."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in row {regionNumber}."
 msgstr "Also können die Ziffern {digitList} nirgends sonst in Zeile {regionNumber} stehen."
 
@@ -2185,7 +2185,7 @@ msgstr "Statistik"
 msgid "Stayed in app"
 msgstr "In der App geblieben"
 
-#: src/game/components/hint-stepper-progress/hint-stepper-progress.tsx
+#: src/game/component/hint-stepper-progress.component.tsx
 msgid "Step {currentStepNumber} of {stepCount}"
 msgstr "Schritt {currentStepNumber} von {stepCount}"
 
@@ -2193,7 +2193,7 @@ msgstr "Schritt {currentStepNumber} von {stepCount}"
 msgid "Step time"
 msgstr "Zugzeit"
 
-#: src/game/hooks/use-confirm-run-replacement.hook.ts
+#: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
 msgid "Stop current run?"
@@ -2215,7 +2215,7 @@ msgstr "Hinweis der dezenten Oberfläche"
 msgid "Subtle surface text"
 msgstr "Text der dezenten Oberfläche"
 
-#: src/game/components/field/field.tsx
+#: src/game/component/field.component.tsx
 msgid "Sudoku board, 9 by 9 cells"
 msgstr "Sudoku-Brett, 9 mal 9 Zellen"
 
@@ -2244,11 +2244,11 @@ msgstr "Oberflächen"
 msgid "Suuudokuuu — Free Online Sudoku, No Ads"
 msgstr "Suuudokuuu — kostenloses Online-Sudoku ohne Werbung"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
+#: src/game/hook/use-share-game-state.hook.ts
 msgid "SuuudokuuU Challenge"
 msgstr "SuuudokuuU-Duell"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
+#: src/game/hook/use-share-game-state.hook.ts
 msgid "SuuudokuuU game handoff"
 msgstr "SuuudokuuU Spielübergabe"
 
@@ -2260,7 +2260,7 @@ msgstr "Suuudokuuu ist in einem anderen Tab geöffnet. Schließe diesen Tab und 
 msgid "Suuudokuuu rates every puzzle on the Sudoku Explainer (SE) scale, the same scale serious solvers use to compare how hard a puzzle actually is to reason through, not just how many clues it has."
 msgstr "Suuudokuuu bewertet jedes Rätsel auf der Sudoku-Explainer-Skala (SE) – derselben Skala, mit der erfahrene Löser vergleichen, wie schwer ein Rätsel wirklich zu durchdenken ist, und nicht nur, wie viele Vorgaben es hat."
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
+#: src/game/hook/use-share-game-state.hook.ts
 msgid "SuuudokuuU Sudoku Puzzle"
 msgstr "SuuudokuuU Sudoku-Rätsel"
 
@@ -2284,7 +2284,7 @@ msgstr "Lass dir Zeit"
 msgid "Taller marks = sharper techniques"
 msgstr "Höhere Markierungen = raffiniertere Techniken"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Tap a cell to edit"
 msgstr "Tippe auf ein Feld zum Bearbeiten"
 
@@ -2316,31 +2316,31 @@ msgstr "Die Sicherungsdatei konnte nicht gespeichert werden. Bitte versuche es e
 msgid "The commit link could not be opened on this device."
 msgstr "Der Commit-Link konnte auf diesem Gerät nicht geöffnet werden."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells hold exactly as many digits as there are cells, so {valueList} can only go in these cells."
 msgstr "Die hervorgehobenen Zellen enthalten genau so viele Ziffern, wie es Zellen sind, daher kann {valueList} nur in diesen Zellen stehen."
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "The highlighted cells leave {value} only one place."
 msgstr "Die markierten Zellen lassen {value} nur einen Platz."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells leave only {value} for the marked cell."
 msgstr "Die markierten Zellen lassen für die markierte Zelle nur {value} übrig."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 msgstr "Die hervorgehobenen Zellen teilen ihre Ziffern zwischen Zeile oder Spalte und Block auf, ohne eine zu wiederholen, daher gilt: {eliminationList}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells split into two colors for {valueList}, and exactly one color holds every {valueList}."
 msgstr "Die markierten Zellen teilen sich für {valueList} in zwei Farben, und genau eine Farbe enthält jede {valueList}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells would form a deadly pattern of {valueList} that leaves the puzzle with two solutions."
 msgstr "Die markierten Zellen würden ein tödliches Muster aus {valueList} bilden, das dem Rätsel zwei Lösungen ließe."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells would leave a deadly pattern of {valueList}."
 msgstr "Die markierten Zellen würden ein tödliches Muster aus {valueList} hinterlassen."
 
@@ -2348,11 +2348,11 @@ msgstr "Die markierten Zellen würden ein tödliches Muster aus {valueList} hint
 msgid "The install link could not be opened. Check your browser settings and try again."
 msgstr "Der Installationslink konnte nicht geöffnet werden. Überprüfe deine Browsereinstellungen und versuche es erneut."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The marked cell sees every highlighted digit except {value}."
 msgstr "Die markierte Zelle sieht alle markierten Ziffern außer {value}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "Die markierten Zellen sehen entweder beide Farben oder tragen eine Farbe, die sich selbst widerspricht, daher gilt: {eliminationList}."
 
@@ -2380,7 +2380,7 @@ msgstr "Themeneditor"
 msgid "Theme name"
 msgstr "Themenname"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "These cells conflict"
 msgstr "Diese Zellen widersprechen sich"
 
@@ -2392,15 +2392,15 @@ msgstr "Dieses Feld hat diesmal nicht geklappt. Der Kampf für die Freiheit in d
 msgid "This file is not a {appName} backup, or it was made by a newer version of the app."
 msgstr "Diese Datei ist keine {appName}-Sicherung oder wurde mit einer neueren Version der App erstellt."
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "This puzzle could not be checked"
 msgstr "Dieses Rätsel konnte nicht geprüft werden"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "This puzzle is already complete"
 msgstr "Dieses Rätsel ist bereits vollständig ausgefüllt"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "This reveals the marked cell's digit from the solution."
 msgstr "Dies zeigt die Ziffer der markierten Zelle aus der Lösung."
 
@@ -2447,7 +2447,7 @@ msgstr "Winzig"
 msgid "Tips for high scores"
 msgstr "Tipps für hohe Punktzahlen"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "Um das tödliche Muster zu vermeiden, gilt: {eliminationList}."
 
@@ -2468,7 +2468,7 @@ msgstr "Zu viele Fehler"
 msgid "Track your solved Sudoku puzzles, best times, and scores across every difficulty."
 msgstr "Verfolge deine gelösten Sudokus, Bestzeiten und Punktzahlen über alle Schwierigkeitsgrade hinweg."
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Try a closer, straighter photo"
 msgstr "Fotografiere es näher und gerader"
 
@@ -2482,11 +2482,11 @@ msgstr "Erneut versuchen"
 msgid "Try Again"
 msgstr "Erneut versuchen"
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Try each highlighted possibility in turn and follow what it forces."
 msgstr "Probiere jede markierte Möglichkeit der Reihe nach aus und verfolge, was daraus folgt."
 
-#: src/screens/components/import-screen/import-sources/import-sources.tsx
+#: src/import/component/import-sources.component.tsx
 msgid "Type it in"
 msgstr "Manuell eingeben"
 
@@ -2507,7 +2507,7 @@ msgstr "Link kann nicht geöffnet werden"
 msgid "Unable to start installation"
 msgstr "Installation kann nicht gestartet werden"
 
-#: src/game/components/undo-button/undo-button.tsx
+#: src/game/component/undo-button.component.tsx
 msgid "Undo"
 msgstr "Rückgängig"
 
@@ -2612,7 +2612,7 @@ msgstr "Warme Goldakzente für ein helleres Brett"
 msgid "We could not load the latest development build. Please try again."
 msgstr "Der neueste Entwicklungs-Build konnte nicht geladen werden. Bitte versuche es erneut."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Whichever way the highlighted pivot cell is solved, one of its pincer cells becomes {valueList}."
 msgstr "Egal wie die markierte Pivotzelle gelöst wird, eine ihrer Zangenzellen wird zu {valueList}."
 

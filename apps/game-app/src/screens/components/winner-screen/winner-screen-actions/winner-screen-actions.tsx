@@ -10,7 +10,7 @@ import { isChallengeRecording } from '../../../../challenge/utils/is-challenge-r
 import { GameResultHomeButton } from '../../../../chrome/component/game-result-home-button.component.tsx';
 import { GlassIconButton } from '../../../../chrome/component/glass-icon-button.component.tsx';
 import { ScreenActionBar } from '../../../../chrome/component/screen-action-bar.component.tsx';
-import { PuzzleShareButton } from '../../../../game/components/puzzle-share-button/puzzle-share-button.tsx';
+import { PuzzleShareButton } from '../../../../game/component/puzzle-share-button.component.tsx';
 import { GameContext } from '../../../../game/context/game.context.tsx';
 import { ThemeContext } from '../../../../theme/context/theme.context.ts';
 import { WinnerScreenSelectors } from '../winner-screen.selectors.ts';

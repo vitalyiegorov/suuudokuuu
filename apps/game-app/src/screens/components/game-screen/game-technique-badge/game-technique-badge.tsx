@@ -2,8 +2,8 @@ import { View } from 'react-native';
 
 import { ChallengeRaceBadge } from '../../../../challenge/components/challenge-race-badge/challenge-race-badge.tsx';
 import { getTapeTechniqueEvents } from '../../../../challenge/utils/get-tape-technique-events.util.ts';
-import { useCurrentRun } from '../../../../game/query/use-current-run.query.ts';
-import { useElapsedTime } from '../../../../game/query/use-elapsed-time.query.ts';
+import { useCurrentRun } from '../../../../game/hook/use-current-run.hook.ts';
+import { useElapsedTime } from '../../../../game/hook/use-elapsed-time.hook.ts';
 
 import { GameTechniqueBadgeStyles as styles } from './game-technique-badge.styles.ts';
 

@@ -15,7 +15,7 @@ import { logErrorCause } from '../@generic/util/log-error-cause.util.ts';
 import { applyGameControlsInteractions } from '../@generic/utils/apply-game-controls-interactions.ts';
 import { preloadAppScreens } from '../@generic/utils/preload-app-screens.util.ts';
 import { WinConfettiProvider } from '../confetti/components/win-confetti-provider/win-confetti-provider.tsx';
-import { GameProvider } from '../game/components/game-provider/game-provider.tsx';
+import { GameProvider } from '../game/component/game-provider.component.tsx';
 import { ThemeProvider } from '../theme/component/theme-provider.component.tsx';
 
 if (Platform.OS !== 'web') {

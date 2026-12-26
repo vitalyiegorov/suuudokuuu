@@ -13,17 +13,17 @@ import { i18nIsRightToLeftLocale } from '../../../@generic/util/i18n-is-right-to
 import { ChallengeRaceHud } from '../../../challenge/components/challenge-race-hud/challenge-race-hud.tsx';
 import { ChallengeRecordHud } from '../../../challenge/components/challenge-record-hud/challenge-record-hud.tsx';
 import { ChallengeScreenshotRecorder } from '../../../challenge/components/challenge-screenshot-recorder/challenge-screenshot-recorder.tsx';
-import { Field } from '../../../game/components/field/field.tsx';
-import { GameTimerController } from '../../../game/components/game-timer-controller/game-timer-controller.tsx';
-import { HintPanel } from '../../../game/components/hint-panel/hint-panel.tsx';
+import { Field } from '../../../game/component/field.component.tsx';
+import { GameTimerController } from '../../../game/component/game-timer-controller.component.tsx';
+import { HintPanel } from '../../../game/component/hint-panel.component.tsx';
 import { GameToolsSlotReservedHeightConstant } from '../../../game/constant/board-cell-size.constant.ts';
 import { GameContext } from '../../../game/context/game.context.tsx';
-import { useBoardGeometry } from '../../../game/hooks/use-board-geometry.hook.ts';
-import { useKeyboardControls } from '../../../game/hooks/use-keyboard-controls/use-keyboard-controls.hook.tsx';
-import { useCurrentRunValue } from '../../../game/query/use-current-run.query.ts';
-import { gameGetControlsSlackHeight } from '../../../game/utils/game-get-controls-slack-height.util.ts';
-import { gameToggleCellCandidate } from '../../../game/utils/game-toggle-cell-candidate.util.ts';
-import { runCurrentRunCommand } from '../../../game/utils/run-current-run-command.util.ts';
+import { useBoardGeometry } from '../../../game/hook/use-board-geometry.hook.ts';
+import { useCurrentRunValue } from '../../../game/hook/use-current-run.hook.ts';
+import { useKeyboardControls } from '../../../game/hook/use-keyboard-controls.hook.tsx';
+import { gameGetControlsSlackHeight } from '../../../game/util/game-get-controls-slack-height.util.ts';
+import { gameToggleCellCandidate } from '../../../game/util/game-toggle-cell-candidate.util.ts';
+import { runCurrentRunCommand } from '../../../game/util/run-current-run-command.util.ts';
 import { useSettings } from '../../../preference/hook/use-settings.hook.ts';
 import { useVibration } from '../../../preference/hook/use-vibration.hook.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
@@ -39,8 +39,8 @@ import { GameShareButton } from './game-share-button/game-share-button.tsx';
 import { GameStatusBlock } from './game-status-block/game-status-block.tsx';
 import { GameTechniqueBadge } from './game-technique-badge/game-technique-badge.tsx';
 
-import type { AvailableValuesItemRef } from '../../../game/components/available-values-item/available-values-item.tsx';
-import type { FieldRef } from '../../../game/components/field/field.tsx';
+import type { AvailableValuesItemRef } from '../../../game/component/available-values-item.component.tsx';
+import type { FieldRef } from '../../../game/component/field.component.tsx';
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { LayoutChangeEvent } from 'react-native';
 

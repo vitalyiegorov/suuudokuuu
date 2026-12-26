@@ -15,7 +15,7 @@ import { ChromeScrollPage } from '../../../chrome/component/chrome-scroll-page.c
 import { Header } from '../../../chrome/component/header.component.tsx';
 import { ScreenActionBar } from '../../../chrome/component/screen-action-bar.component.tsx';
 import { UkraineSupportCard } from '../../../chrome/component/ukraine-support-card.component.tsx';
-import { decodeSharedGameState } from '../../../game/utils/decode-shared-game-state.util.ts';
+import { decodeSharedGameState } from '../../../game/util/decode-shared-game-state.util.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 import { ChallengeLossReason } from '../../enums/challenge-loss-reason.enum.ts';
 import { ChallengeResultEnum } from '../../enums/challenge-result.enum.ts';

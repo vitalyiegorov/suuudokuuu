@@ -6,12 +6,12 @@ import { isNotEmptyString } from '@rnw-community/shared';
 
 import { WinConfettiContext } from '../../../../confetti/context/win-confetti.context.ts';
 import { GameContext } from '../../../../game/context/game.context.tsx';
-import { useCurrentRun } from '../../../../game/query/use-current-run.query.ts';
-import { useElapsedTime } from '../../../../game/query/use-elapsed-time.query.ts';
+import { useCurrentRun } from '../../../../game/hook/use-current-run.hook.ts';
+import { useElapsedTime } from '../../../../game/hook/use-elapsed-time.hook.ts';
 import { useVibration } from '../../../../preference/hook/use-vibration.hook.ts';
 import { useGameEngineEvents } from '../hooks/use-game-engine-events.hook.ts';
 
-import type { FieldRef } from '../../../../game/components/field/field.tsx';
+import type { FieldRef } from '../../../../game/component/field.component.tsx';
 import type { RefObject } from 'react';
 
 interface Props {

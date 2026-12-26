@@ -1,6 +1,6 @@
 import { GameStateSerializer } from '@suuudokuuu/encoder';
 
-import { withTimelineCellMetadata } from '../../game/utils/with-timeline-cell-metadata.util.ts';
+import { withTimelineCellMetadata } from '../../game/util/with-timeline-cell-metadata.util.ts';
 
 import { getChallengeAwayRanges } from './get-challenge-away-ranges.util.ts';
 import { getChallengeAwaySeconds } from './get-challenge-away-seconds.util.ts';

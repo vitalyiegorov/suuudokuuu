@@ -2,7 +2,7 @@ import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 import { getRunTechniqueEvents } from '../../challenge/utils/get-run-technique-events.util.ts';
-import { decodeSharedGameState } from '../../game/utils/decode-shared-game-state.util.ts';
+import { decodeSharedGameState } from '../../game/util/decode-shared-game-state.util.ts';
 
 import { getReplayTimeline } from './get-replay-timeline.util.ts';
 import { historyGetTechniqueUsageList } from './history-get-technique-usage.util.ts';

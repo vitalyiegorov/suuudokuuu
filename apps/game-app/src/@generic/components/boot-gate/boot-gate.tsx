@@ -9,7 +9,7 @@ import { useEffect } from 'react';
 
 import { emptyFn } from '@rnw-community/shared';
 
-import { currentRunAtom } from '../../../game/query/use-current-run.query.ts';
+import { currentRunAtom } from '../../../game/hook/use-current-run.hook.ts';
 import { settingsAtom } from '../../../preference/store/settings-atom.store.ts';
 import { hideAppSplashScreen } from '../../util/hide-app-splash-screen.util.ts';
 import { logErrorCause } from '../../util/log-error-cause.util.ts';

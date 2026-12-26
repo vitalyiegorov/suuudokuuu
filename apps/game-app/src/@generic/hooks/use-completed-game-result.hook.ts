@@ -3,12 +3,11 @@ import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
+import { useResetGame } from '../../game/hook/use-reset-game.hook.ts';
 import { useSettings } from '../../preference/hook/use-settings.hook.ts';
 import { useTimerText } from '../hook/use-timer-text.hook.ts';
 import { getDifficultyMessage } from '../util/get-difficulty-message.util.ts';
 import { getMistakesTypeText } from '../util/get-mistakes-type-text.util.ts';
-
-import { useResetGame } from './use-reset-game.hook.ts';
 
 import type { GameSetupInterface } from '../../game/interface/game-setup.interface.ts';
 import type { CurrentRunType } from '@suuudokuuu/progress';

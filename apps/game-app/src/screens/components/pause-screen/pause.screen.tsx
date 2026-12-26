@@ -15,10 +15,10 @@ import { getMistakesValueText } from '../../../@generic/util/get-mistakes-value-
 import { ChromeScrollPage } from '../../../chrome/component/chrome-scroll-page.component.tsx';
 import { UkraineSupportCard } from '../../../chrome/component/ukraine-support-card.component.tsx';
 import { GameContext } from '../../../game/context/game.context.tsx';
-import { useResumeGame } from '../../../game/hooks/use-resume-game.hook.ts';
-import { useShareGame } from '../../../game/hooks/use-share-game.hook.ts';
-import { useCurrentRun } from '../../../game/query/use-current-run.query.ts';
-import { runCurrentRunCommand } from '../../../game/utils/run-current-run-command.util.ts';
+import { useCurrentRun } from '../../../game/hook/use-current-run.hook.ts';
+import { useResumeGame } from '../../../game/hook/use-resume-game.hook.ts';
+import { useShareGame } from '../../../game/hook/use-share-game.hook.ts';
+import { runCurrentRunCommand } from '../../../game/util/run-current-run-command.util.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { PauseScreenActions } from './pause-screen-actions/pause-screen-actions.tsx';

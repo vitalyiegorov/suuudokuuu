@@ -3,19 +3,19 @@ import { View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { AvailableValuesItem } from '../../../../game/components/available-values-item/available-values-item.tsx';
-import { CandidateInputItem } from '../../../../game/components/candidate-input-item/candidate-input-item.tsx';
+import { AvailableValuesItem } from '../../../../game/component/available-values-item.component.tsx';
+import { CandidateInputItem } from '../../../../game/component/candidate-input-item.component.tsx';
 import { DigitButtonExhaustedProgressConstant } from '../../../../game/constant/digit-button-exhausted-progress.constant.ts';
 import { GameNumpadDigitsConstant } from '../../../../game/constant/game-numpad-digits.constant.ts';
 import { HiddenFromAccessibilityPropsConstant } from '../../../../game/constant/hidden-from-accessibility-props.constant.ts';
 import { GameContext } from '../../../../game/context/game.context.tsx';
-import { useGameSnapshot } from '../../../../game/hooks/use-game-snapshot.hook.ts';
-import { gameGetRemainingDigitCounts } from '../../../../game/utils/game-get-remaining-digit-counts.util.ts';
+import { useGameSnapshot } from '../../../../game/hook/use-game-snapshot.hook.ts';
+import { gameGetRemainingDigitCounts } from '../../../../game/util/game-get-remaining-digit-counts.util.ts';
 import { useSettings } from '../../../../preference/hook/use-settings.hook.ts';
 
 import { GameNumpadStyles as styles } from './game-numpad.styles.ts';
 
-import type { AvailableValuesItemRef } from '../../../../game/components/available-values-item/available-values-item.tsx';
+import type { AvailableValuesItemRef } from '../../../../game/component/available-values-item.component.tsx';
 
 interface Props {
     readonly availableValuesRefsHandler: (value: number) => (ref: AvailableValuesItemRef | null) => void;

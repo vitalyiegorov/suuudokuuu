@@ -34,27 +34,27 @@ msgstr "离开 {awaySeconds} 秒"
 msgid "{bestStreak, plural, one {Best streak: # day} other {Best streak: # days}}"
 msgstr "{bestStreak, plural, other {最长连续：# 天}}"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{cell} cannot be {values}"
 msgstr "{cell} 不可能是 {values}"
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "{cellName} sees every highlighted digit except one."
 msgstr "{cellName} 已看到除一个之外的所有突出显示的数字。"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "{clueCount, plural, one {# clue · more than one solution} other {# clues · more than one solution}}"
 msgstr "{clueCount, plural, other {# 个提示 · 多于一个解}}"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in box {box}"
 msgstr "{count, plural, =2 {第 {box} 宫有两个 {digit}} other {第 {box} 宫有 # 个 {digit}}}"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in column {column}"
 msgstr "{count, plural, =2 {第 {column} 列有两个 {digit}} other {第 {column} 列有 # 个 {digit}}}"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in row {row}"
 msgstr "{count, plural, =2 {第 {row} 行有两个 {digit}} other {第 {row} 行有 # 个 {digit}}}"
 
@@ -66,7 +66,7 @@ msgstr "{dateText}，{stateText}"
 msgid "{difficultyLabel} games"
 msgstr "{difficultyLabel}对局"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "数字 {digitList} 必须填入单元格 {cellList}：这些单元格只能是 {digitChoice}。"
 
@@ -74,7 +74,7 @@ msgstr "数字 {digitList} 必须填入单元格 {cellList}：这些单元格只
 msgid "{draftThemeName} copy"
 msgstr "{draftThemeName}副本"
 
-#: src/screens/components/import-screen/import-review-guidance/import-review-guidance.tsx
+#: src/import/component/import-review-guidance.component.tsx
 msgid "{droppedCount, plural, one {Play clears # wrong digit in red} other {Play clears # wrong digits in red}}"
 msgstr "{droppedCount, plural, other {开始后将清除 # 个标红的错误数字}}"
 
@@ -106,15 +106,15 @@ msgstr "{hintCount, plural, other {# 次提示}}"
 msgid "{hours, plural, one {# hr} other {# hr}}"
 msgstr "{hours, plural, other {# 小时}}"
 
-#: src/screens/components/import-screen/import-review-guidance/import-review-guidance.tsx
+#: src/import/component/import-review-guidance.component.tsx
 msgid "{keptCount, plural, one {Play keeps your # digit} other {Play keeps your # digits}}"
 msgstr "{keptCount, plural, other {游戏将保留你填写的 # 个数字}}"
 
-#: src/game/utils/game-format-list.util.ts
+#: src/game/util/game-format-list.util.ts
 msgid "{leadingItems} and {lastItem}"
 msgstr "{leadingItems} 和 {lastItem}"
 
-#: src/game/utils/game-format-list.util.ts
+#: src/game/util/game-format-list.util.ts
 msgid "{leadingItems} or {lastItem}"
 msgstr "{leadingItems} 或 {lastItem}"
 
@@ -143,7 +143,7 @@ msgstr "{score, plural, other {# 分}}"
 msgid "{streak, plural, one {# day streak} other {# day streak}}"
 msgstr "{streak, plural, other {连续 # 天}}"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "{uncertainCellCount, plural, one {Check the dotted digit} other {Check the # dotted digits}}"
 msgstr "{uncertainCellCount, plural, other {请检查 # 个虚线框中的数字}}"
 
@@ -163,7 +163,7 @@ msgstr "{value, plural, other {# 分钟}}"
 msgid "{value, plural, one {# second} other {# seconds}}"
 msgstr "{value, plural, other {# 秒}}"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "{valueList} 必须位于基线中，因此 {eliminationList}。"
 
@@ -171,15 +171,15 @@ msgstr "{valueList} 必须位于基线中，因此 {eliminationList}。"
 msgid "<0>Development client required</0><1>Development clients need Metro, the launch URL configured in <2>EXPO_DEV_CLIENT_DEFAULT_LAUNCH_URL</2>, or a compatible update on the <3>development</3> channel. This install flow does not publish an update.</1>"
 msgstr "<0>需要开发客户端</0><1>开发客户端需要 Metro、在 <2>EXPO_DEV_CLIENT_DEFAULT_LAUNCH_URL</2> 中配置的启动 URL，或 <3>development</3> 渠道上的兼容更新。此安装流程不会发布更新。</1>"
 
-#: src/game/components/hint-chain-contradiction/hint-chain-contradiction.tsx
+#: src/game/component/hint-chain-contradiction.component.tsx
 msgid "✕ {cell} cannot be {value}"
 msgstr "✕ {cell} 不可能是 {value}"
 
-#: src/game/components/hint-chain-contradiction/hint-chain-contradiction.tsx
+#: src/game/component/hint-chain-contradiction.component.tsx
 msgid "✕ no candidate for {cell}"
 msgstr "✕ {cell} 没有候选数"
 
-#: src/game/components/hint-chain-contradiction/hint-chain-contradiction.tsx
+#: src/game/component/hint-chain-contradiction.component.tsx
 msgid "✕ no place for {value}"
 msgstr "✕ {value} 无处可放"
 
@@ -187,7 +187,7 @@ msgstr "✕ {value} 无处可放"
 msgid "A “+” means this puzzle is at least SE {seRatingCeilingText}. Beyond that point, puzzles can chain into very long solutions, so we cap the displayed number instead of chasing false precision."
 msgstr "“+” 表示这道数独至少达到 SE {seRatingCeilingText}。超过这个点之后，解题推理可能延伸成极长的链条，因此我们为显示的数值设上限，而不去追求虚假的精确度。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "A chain links the highlighted ends, so {firstEnd} or {lastEnd} is true."
 msgstr "一条链连接突出显示的两端，因此 {firstEnd} 或 {lastEnd} 必定成立。"
 
@@ -199,7 +199,7 @@ msgstr "直接揭示数字仅在应用时收取一个提示等级的费用。"
 msgid "A little room between cells"
 msgstr "单元格之间留出少量间距"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "某个钳形单元格必定是 {valueList}，而每个标记的单元格都能同时看到两个钳形单元格，因此 {eliminationList}。"
 
@@ -239,7 +239,7 @@ msgstr "全部"
 msgid "All of a number (1-9)"
 msgstr "某个数字的所有格（1-9）"
 
-#: src/game/hooks/use-confirm-run-replacement.hook.ts
+#: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
@@ -279,7 +279,7 @@ msgstr "动画"
 msgid "Apply"
 msgstr "应用"
 
-#: src/game/components/hint-panel-apply-button/hint-panel-apply-button.tsx
+#: src/game/component/hint-panel-apply-button.component.tsx
 msgid "Apply & next"
 msgstr "应用并继续"
 
@@ -287,11 +287,11 @@ msgstr "应用并继续"
 msgid "Assists"
 msgstr "辅助操作"
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Assume {cellName} is {value} and follow what it forces."
 msgstr "假设 {cellName} 是 {value}，然后推演它迫使出的结果。"
 
-#: src/game/components/hint-chain-sentence/hint-chain-sentence.tsx
+#: src/game/component/hint-chain-sentence.component.tsx
 msgid "At least one end of this chain must be true."
 msgstr "这条链至少有一端必须为真。"
 
@@ -313,9 +313,9 @@ msgid "Avoid mistakes - they cost you points!"
 msgstr "避免错误：它们会扣分。"
 
 #: src/chrome/component/header-back-button.component.tsx
-#: src/game/components/hint-stepper-back/hint-stepper-back.tsx
+#: src/game/component/hint-stepper-back.component.tsx
 #: src/history/components/replay-actions/replay-actions.tsx
-#: src/screens/components/import-screen/import-header/import-header.tsx
+#: src/import/component/import-header.component.tsx
 msgid "Back"
 msgstr "返回"
 
@@ -402,11 +402,11 @@ msgstr "棋盘状态通过明暗和轮廓区分，而非色相"
 msgid "Box (3×3 cells)"
 msgstr "宫（3×3 格）"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "宫 {regionNumber} 只剩一个空格，{value} 应填在那里。"
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Box {regionNumber} has one empty cell left."
 msgstr "宫 {regionNumber} 只剩一个空格。"
 
@@ -414,11 +414,11 @@ msgstr "宫 {regionNumber} 只剩一个空格。"
 msgid "Box-Line Reduction"
 msgstr "宫线消解"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Branch {branchNumber} of {branchCount}: if {path}. This branch leads to {placement}."
 msgstr "分支 {branchNumber}/{branchCount}：如果 {path}。此分支得出 {placement}。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Branch {branchNumber} of {branchCount}: if {path}. This branch rules out {eliminations}."
 msgstr "分支 {branchNumber}/{branchCount}：如果 {path}。此分支排除 {eliminations}。"
 
@@ -434,8 +434,8 @@ msgstr "构建于："
 msgid "Calm play"
 msgstr "平静游戏"
 
-#: src/game/hooks/use-confirm-run-replacement.hook.ts
-#: src/game/hooks/use-share-game.hook.ts
+#: src/game/hook/use-confirm-run-replacement.hook.ts
+#: src/game/hook/use-share-game.hook.ts
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/screens/components/shared-screen/shared-screen.tsx
@@ -506,19 +506,19 @@ msgstr "挑战获胜！"
 msgid "Challenges"
 msgstr "挑战"
 
-#: src/screens/components/import-screen/import-legend/import-legend.tsx
+#: src/import/component/import-legend.component.tsx
 msgid "Check"
 msgstr "待检查"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
+#: src/game/hook/use-share-game-state.hook.ts
 msgid "Check out this Sudoku puzzle!"
 msgstr "看看这道数独！"
 
-#: src/screens/components/import-screen/import-board-cell/import-board-cell.tsx
+#: src/import/component/import-board-cell.component.tsx
 msgid "check this digit"
 msgstr "检查此数字"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Checking…"
 msgstr "正在检查…"
 
@@ -555,7 +555,7 @@ msgstr "清爽的黑白棋盘"
 msgid "Clean win"
 msgstr "完胜"
 
-#: src/screens/components/import-screen/import-cell-pad/import-cell-pad.tsx
+#: src/import/component/import-cell-pad.component.tsx
 msgid "Clear cell"
 msgstr "清空格子"
 
@@ -564,7 +564,7 @@ msgstr "清空格子"
 msgid "Close"
 msgstr "关闭"
 
-#: src/game/components/hint-panel-header/hint-panel-header.tsx
+#: src/game/component/hint-panel-header.component.tsx
 msgid "Close hint"
 msgstr "关闭提示"
 
@@ -576,11 +576,11 @@ msgstr "色盲友好"
 msgid "Column"
 msgstr "列"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Column {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "第 {regionNumber} 列只剩一个空格，{value} 应填在那里。"
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Column {regionNumber} has one empty cell left."
 msgstr "第 {regionNumber} 列只剩一个空格。"
 
@@ -618,23 +618,23 @@ msgstr "完成奖励"
 msgid "Continue"
 msgstr "继续"
 
-#: src/game/hooks/use-share-game.hook.ts
+#: src/game/hook/use-share-game.hook.ts
 msgid "Continue elsewhere"
 msgstr "在别处继续"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
+#: src/game/hook/use-share-game-state.hook.ts
 msgid "Continue this Sudoku exactly where I left off!"
 msgstr "从我停下的地方继续这道数独！"
 
-#: src/game/components/hint-chain-sentence/hint-chain-sentence.tsx
+#: src/game/component/hint-chain-sentence.component.tsx
 msgid "Contradiction, so {cell} is not {value}."
 msgstr "出现矛盾，因此 {cell} 不是 {value}。"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Copy a puzzle link or 81 digits, then paste again"
 msgstr "复制谜题链接或 81 位数字后再粘贴"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Couldn't find a sudoku grid"
 msgstr "未找到数独网格"
 
@@ -763,7 +763,7 @@ msgstr "复制"
 msgid "Each correct placement starts with a base value:"
 msgstr "每次正确填入都会从基础值开始："
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Each highlighted group has one more candidate than cells, and the two groups share a digit that only one of them can hold."
 msgstr "每个突出显示的组的候选数都比单元格多一个，且两个组共享一个只有其中一组能容纳的数字。"
 
@@ -771,7 +771,7 @@ msgstr "每个突出显示的组的候选数都比单元格多一个，且两个
 msgid "Each hint level you reveal"
 msgstr "每揭示一个提示层级"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "每个标记的单元格都能看到所有突出显示的单元格，因此 {eliminationList}。"
 
@@ -784,7 +784,7 @@ msgstr "简单"
 msgid "Edit"
 msgstr "编辑"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "无论哪种情况，{valueList} 都会落在标记单元格能看到的单元格中，因此 {eliminationList}。"
 
@@ -800,7 +800,7 @@ msgstr "空矩形"
 msgid "English"
 msgstr "English"
 
-#: src/game/components/available-values-item/available-values-item.tsx
+#: src/game/component/available-values-item.component.tsx
 msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, other {填入 {value}，还剩 # 个}}"
 
@@ -808,7 +808,7 @@ msgstr "{remaining, plural, other {填入 {value}，还剩 # 个}}"
 msgid "Enter a theme name"
 msgstr "请输入主题名称"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Enter the printed clues"
 msgstr "输入印刷的提示数字"
 
@@ -824,15 +824,15 @@ msgstr "Español"
 msgid "Evenly matched"
 msgstr "势均力敌"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 msgstr "其余每个空单元格都只有两个候选数，因此为避免致命模式，{value} 必须填入标记的单元格。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 msgstr "每种可能都会导致矛盾或相同的结果，因此 {eliminationList}。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Every possibility in the highlighted cells leads to {value} in the marked cell."
 msgstr "突出显示的单元格中的每种可能性都会使标记的单元格得到 {value}。"
 
@@ -860,8 +860,8 @@ msgstr "反馈"
 msgid "Filled cell"
 msgstr "已填单元格"
 
-#: src/screens/components/import-screen/import-entry-kind/import-entry-kind.tsx
-#: src/screens/components/import-screen/import-legend/import-legend.tsx
+#: src/import/component/import-entry-kind.component.tsx
+#: src/import/component/import-legend.component.tsx
 msgid "Filled in"
 msgstr "已填"
 
@@ -869,7 +869,7 @@ msgstr "已填"
 msgid "Final score"
 msgstr "最终分数"
 
-#: src/game/components/hint-button/hint-button.tsx
+#: src/game/component/hint-button.component.tsx
 msgid "Finding a hint"
 msgstr "正在查找提示"
 
@@ -889,7 +889,7 @@ msgstr "Finned X-Wing"
 msgid "Follow system"
 msgstr "跟随系统"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Follow the chain {path}. \"=\" is a strong link (at least one end is true) and \"−\" is a weak link (both ends cannot be true), so one end of the chain is always true."
 msgstr "沿着链 {path} 推理。“=”是强链（至少一端为真），“−”是弱链（两端不能同时为真），所以链的某一端总为真。"
 
@@ -905,7 +905,7 @@ msgstr "入门"
 msgid "Français"
 msgstr "Français"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "From the highlighted cells, every possibility is followed until it hits a contradiction or the same result."
 msgstr "从突出显示的单元格出发，沿每种可能性推演，直到出现矛盾或得到相同的结果。"
 
@@ -946,8 +946,8 @@ msgstr "通用"
 msgid "Gentle start"
 msgstr "轻松开始"
 
-#: src/screens/components/import-screen/import-entry-kind/import-entry-kind.tsx
-#: src/screens/components/import-screen/import-legend/import-legend.tsx
+#: src/import/component/import-entry-kind.component.tsx
+#: src/import/component/import-legend.component.tsx
 msgid "Given"
 msgstr "题目"
 
@@ -971,7 +971,7 @@ msgstr "辅助"
 msgid "h"
 msgstr "h"
 
-#: src/screens/components/import-screen/import-board-cell/import-board-cell.tsx
+#: src/import/component/import-board-cell.component.tsx
 msgid "handwritten"
 msgstr "手写"
 
@@ -1045,7 +1045,7 @@ msgstr "高亮匹配数字"
 msgid "Highlight pencil marks"
 msgstr "高亮笔记"
 
-#: src/game/components/hint-button/hint-button.tsx
+#: src/game/component/hint-button.component.tsx
 msgid "Hint"
 msgstr "提示"
 
@@ -1076,23 +1076,23 @@ msgstr "棋盘和界面的动效幅度"
 msgid "How scoring works"
 msgstr "计分规则"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
+#: src/game/hook/use-share-game-state.hook.ts
 msgid "I completed this Sudoku in {elapsedTimeString}. Can you beat me?"
 msgstr "我用 {elapsedTimeString} 完成了这道数独。你能超过我吗？"
 
-#: src/game/components/hint-chain-sentence/hint-chain-sentence.tsx
+#: src/game/component/hint-chain-sentence.component.tsx
 msgid "If {cell} were {value}, these cells would be forced in turn."
 msgstr "如果 {cell} 是 {value}，这些格子就会依次被确定。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "If {path} → {cell} runs out of candidates. So {assumptionCell} is not {assumptionValue}."
 msgstr "如果 {path} → {cell} 没有候选数字了。所以 {assumptionCell} 不是 {assumptionValue}。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "If {path} → {cell} would have to be {value}, which is no longer possible. So {assumptionCell} is not {assumptionValue}."
 msgstr "如果 {path} → {cell} 必须是 {value}，但这已不可能。所以 {assumptionCell} 不是 {assumptionValue}。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "If {path} → {value} has no place left in the outlined cells. So {assumptionCell} is not {assumptionValue}."
 msgstr "如果 {path} → {value} 在加框的单元格中已无位置。所以 {assumptionCell} 不是 {assumptionValue}。"
 
@@ -1100,9 +1100,9 @@ msgstr "如果 {path} → {value} 在加框的单元格中已无位置。所以 
 msgid "Import"
 msgstr "导入"
 
+#: src/import/component/import-header.component.tsx
+#: src/import/screen/import.screen.tsx
 #: src/screens/components/home-screen/home-screen-play-actions/home-screen-play-actions.tsx
-#: src/screens/components/import-screen/import-header/import-header.tsx
-#: src/screens/components/import-screen/import.screen.tsx
 msgid "Import a puzzle"
 msgstr "导入谜题"
 
@@ -1114,63 +1114,63 @@ msgstr "导入备份"
 msgid "Import backup?"
 msgstr "导入备份？"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in column {columnNumber}."
 msgstr "在宫 {boxNumber} 中，{valueList} 只能填入突出显示的单元格，而它们都位于第 {columnNumber} 列。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
 msgstr "在宫 {boxNumber} 中，{valueList} 只能填入突出显示的单元格，而它们都位于第 {rowNumber} 行。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "在宫 {regionNumber} 中，数字 {digitList} 只能填入单元格 {cellList}。"
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "In box {regionNumber}, {value} fits in only one cell."
 msgstr "在宫 {regionNumber} 中，{value} 只能填入一个单元格。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In box {regionNumber}, {value} fits only in the marked cell."
 msgstr "在宫 {regionNumber} 中，{value} 只能填入标记的单元格。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "在第 {columnNumber} 列中，{valueList} 只能填入突出显示的单元格，而它们都位于宫 {boxNumber} 内。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "在第 {regionNumber} 列中，数字 {digitList} 只能填入单元格 {cellList}。"
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "In column {regionNumber}, {value} fits in only one cell."
 msgstr "在第 {regionNumber} 列中，{value} 只能填入一个单元格。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In column {regionNumber}, {value} fits only in the marked cell."
 msgstr "在第 {regionNumber} 列中，{value} 只能填入标记的单元格。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "在第 {regionNumber} 行中，数字 {digitList} 只能填入单元格 {cellList}。"
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "In row {regionNumber}, {value} fits in only one cell."
 msgstr "在第 {regionNumber} 行中，{value} 只能填入一个单元格。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In row {regionNumber}, {value} fits only in the marked cell."
 msgstr "在第 {regionNumber} 行中，{value} 只能填入标记的单元格。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In row {rowNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "在第 {rowNumber} 行中，{valueList} 只能填入突出显示的单元格，而它们都位于宫 {boxNumber} 内。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In the highlighted base lines, {valueList} fits only in the highlighted cells, so it is locked into the cover lines."
 msgstr "在突出显示的基线中，{valueList} 只能填入突出显示的单元格，因此它被锁定在覆盖线中。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In the highlighted box, {valueList} fits only on one row and one column, and the highlighted pair outside the box holds {valueList} at one end or the other."
 msgstr "在突出显示的宫中，{valueList} 只能填入一行和一列，而宫外突出显示的数对在其中一端含有 {valueList}。"
 
@@ -1199,7 +1199,7 @@ msgstr "安装 iOS 开发版本"
 msgid "Intermediate"
 msgstr "中级"
 
-#: src/game/hooks/use-game-creation-runner.hook.ts
+#: src/game/hook/use-game-creation-runner.hook.ts
 msgid "Invalid Sudoku"
 msgstr "无效数独"
 
@@ -1264,11 +1264,11 @@ msgstr "浅色叠加层"
 msgid "Light warm-up"
 msgstr "轻度热身"
 
-#: src/game/components/hint-chain-blocks/hint-chain-blocks.tsx
+#: src/game/component/hint-chain-blocks.component.tsx
 msgid "Link {revealedLinkCount} of {linkCount}"
 msgstr "第 {revealedLinkCount} 环，共 {linkCount} 环"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.web.ts
+#: src/game/hook/use-share-game-state.hook.web.ts
 msgid "Link copied"
 msgstr "链接已复制"
 
@@ -1280,48 +1280,48 @@ msgstr "正在加载开发版本"
 msgid "Loading the latest development build…"
 msgstr "正在加载最新开发版本…"
 
-#: src/game/components/hint-level-narration/hint-level-narration.tsx
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look around cell {cellName}."
 msgstr "请看单元格 {cellName} 周围。"
 
-#: src/game/utils/game-get-subset-nudge.util.ts
+#: src/game/util/game-get-subset-nudge.util.ts
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, other {请看第 {regionNumber} 宫：其中 # 个单元格只能填入相同的 # 个数字。}}"
 
-#: src/game/utils/game-get-subset-nudge.util.ts
+#: src/game/util/game-get-subset-nudge.util.ts
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, other {请看第 {regionNumber} 宫：其中 # 个数字只能填入 # 个单元格。}}"
 
-#: src/game/components/hint-level-narration/hint-level-narration.tsx
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}."
 msgstr "请看第 {regionNumber} 宫。"
 
-#: src/game/utils/game-get-subset-nudge.util.ts
+#: src/game/util/game-get-subset-nudge.util.ts
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, other {请看第 {regionNumber} 列：其中 # 个单元格只能填入相同的 # 个数字。}}"
 
-#: src/game/utils/game-get-subset-nudge.util.ts
+#: src/game/util/game-get-subset-nudge.util.ts
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, other {请看第 {regionNumber} 列：其中 # 个数字只能填入 # 个单元格。}}"
 
-#: src/game/components/hint-level-narration/hint-level-narration.tsx
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}."
 msgstr "请看第 {regionNumber} 列。"
 
-#: src/game/utils/game-get-subset-nudge.util.ts
+#: src/game/util/game-get-subset-nudge.util.ts
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, other {请看第 {regionNumber} 行：其中 # 个单元格只能填入相同的 # 个数字。}}"
 
-#: src/game/utils/game-get-subset-nudge.util.ts
+#: src/game/util/game-get-subset-nudge.util.ts
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, other {请看第 {regionNumber} 行：其中 # 个数字只能填入 # 个单元格。}}"
 
-#: src/game/components/hint-level-narration/hint-level-narration.tsx
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}."
 msgstr "请看第 {regionNumber} 行。"
 
-#: src/game/components/hint-level-narration/hint-level-narration.tsx
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Look at the highlighted cells."
 msgstr "请看突出显示的单元格。"
 
@@ -1439,11 +1439,11 @@ msgstr "新手"
 msgid "Newspaper"
 msgstr "报纸"
 
-#: src/screens/components/import-screen/import-sources/import-sources.tsx
+#: src/import/component/import-sources.component.tsx
 msgid "Newspaper, book or screen"
 msgstr "报纸、书本或屏幕"
 
-#: src/game/components/hint-stepper-next/hint-stepper-next.tsx
+#: src/game/component/hint-stepper-next.component.tsx
 msgid "Next"
 msgstr "下一步"
 
@@ -1493,11 +1493,11 @@ msgstr "无论有多少惩罚，你至少都会获得"
 msgid "no pause"
 msgstr "无暂停"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "No puzzle found on the clipboard"
 msgstr "剪贴板中没有谜题"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "No solution"
 msgstr "无解"
 
@@ -1513,11 +1513,11 @@ msgstr "还没有统计"
 msgid "Not solved"
 msgstr "未完成"
 
-#: src/game/components/candidate-input-item/candidate-input-item.tsx
+#: src/game/component/candidate-input-item.component.tsx
 msgid "Note {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, other {标记 {value}，还剩 # 个}}"
 
-#: src/game/components/input-mode-button/input-mode-button.tsx
+#: src/game/component/input-mode-button.component.tsx
 msgid "Notes mode"
 msgstr "笔记模式"
 
@@ -1554,23 +1554,23 @@ msgstr "一次填入的"
 msgid "Offer hints on Nightmare, Hell, and Infinity puzzles too"
 msgstr "在噩梦、地狱和无限难度的数独中也提供提示"
 
-#: src/game/hooks/use-confirm-run-replacement.hook.ts
-#: src/game/hooks/use-game-creation-runner.hook.ts
+#: src/game/hook/use-confirm-run-replacement.hook.ts
+#: src/game/hook/use-game-creation-runner.hook.ts
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "OK"
 msgstr "确定"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 msgstr "链的一端必定为真，且每个标记的候选数与两端都冲突，因此 {eliminationList}。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 msgstr "其中一组必须包含 {valueList}，且每个标记的单元格都能看到两组中所有的 {valueList}，因此 {eliminationList}。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Only {value} is left for {cellName}, with {removedList} gone."
 msgstr "去掉 {removedList} 后，{cellName} 只剩下 {value}。"
 
@@ -1616,7 +1616,7 @@ msgstr "在 GitHub 上打开此提交"
 msgid "Out of mistakes"
 msgstr "错误次数已用完"
 
-#: src/screens/components/import-screen/import-sources/import-sources.tsx
+#: src/import/component/import-sources.component.tsx
 msgid "Paste"
 msgstr "粘贴"
 
@@ -1648,15 +1648,15 @@ msgstr "每个错误"
 msgid "per second"
 msgstr "每秒"
 
-#: src/screens/components/import-screen/import-sources/import-sources.tsx
+#: src/import/component/import-sources.component.tsx
 msgid "Photos"
 msgstr "照片"
 
-#: src/game/components/hint-panel-apply-button/hint-panel-apply-button.tsx
+#: src/game/component/hint-panel-apply-button.component.tsx
 msgid "Place {placementValue}"
 msgstr "填入 {placementValue}"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Place {valueList} in the marked cell."
 msgstr "将 {valueList} 填入标记的单元格。"
 
@@ -1664,7 +1664,7 @@ msgstr "将 {valueList} 填入标记的单元格。"
 #: src/@generic/components/native-tab-layout/native-tab-layout.tsx
 #: src/app/(tabs)/index.tsx
 #: src/app/(tabs)/play.tsx
-#: src/screens/components/import-screen/import-dock/import-dock.tsx
+#: src/import/component/import-dock.component.tsx
 msgid "Play"
 msgstr "开始"
 
@@ -1682,7 +1682,7 @@ msgstr "免费在线玩数独，七个难度、带提示、无广告。在浏览
 msgid "Play on higher difficulties for bigger multipliers"
 msgstr "选择更高难度可获得更大倍率"
 
-#: src/screens/components/import-screen/import-review-guidance/import-review-guidance.tsx
+#: src/import/component/import-review-guidance.component.tsx
 msgid "Play starts from the printed clues"
 msgstr "开始后从印刷的提示数字开局"
 
@@ -1781,7 +1781,7 @@ msgstr "凸起表面文字"
 msgid "Read the Suuudokuuu privacy policy covering data collection, storage, and your rights."
 msgstr "阅读 Suuudokuuu 隐私政策，了解数据收集、存储以及你的权利。"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Reading the puzzle…"
 msgstr "正在读取数独…"
 
@@ -1789,7 +1789,7 @@ msgstr "正在读取数独…"
 msgid "Ready for a real challenge"
 msgstr "准备好迎接真正的挑战了吗？"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Ready to play · {difficulty}"
 msgstr "可以开始 · {difficulty}"
 
@@ -1797,7 +1797,7 @@ msgstr "可以开始 · {difficulty}"
 msgid "Recent solves"
 msgstr "最近的解答"
 
-#: src/screens/components/import-screen/import-sources/import-sources.tsx
+#: src/import/component/import-sources.component.tsx
 msgid "Recognized on your device"
 msgstr "在您的设备上识别"
 
@@ -1809,7 +1809,7 @@ msgstr "已记录"
 msgid "Recording"
 msgstr "记录中"
 
-#: src/game/components/redo-button/redo-button.tsx
+#: src/game/component/redo-button.component.tsx
 msgid "Redo"
 msgstr "重做"
 
@@ -1863,11 +1863,11 @@ msgstr "继续这局游戏？"
 msgid "Retry loading development build"
 msgstr "重新加载开发版本"
 
-#: src/game/components/hint-panel-header/hint-panel-header.tsx
+#: src/game/component/hint-panel-header.component.tsx
 msgid "Reveal"
 msgstr "揭示"
 
-#: src/game/components/hint-stepper-next/hint-stepper-next.tsx
+#: src/game/component/hint-stepper-next.component.tsx
 msgid "Reveals more of the hint"
 msgstr "显示更多提示内容"
 
@@ -1896,31 +1896,31 @@ msgstr "对手用时"
 msgid "Row"
 msgstr "行"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Row {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "第 {regionNumber} 行只剩一个空格，{value} 应填在那里。"
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Row {regionNumber} has one empty cell left."
 msgstr "第 {regionNumber} 行只剩一个空格。"
 
-#: src/game/utils/game-get-cell-accessibility-label.util.ts
+#: src/game/util/game-get-cell-accessibility-label.util.ts
 msgid "Row {row}, column {column}, {value}"
 msgstr "第 {row} 行，第 {column} 列，{value}"
 
-#: src/game/utils/game-get-cell-accessibility-label.util.ts
+#: src/game/util/game-get-cell-accessibility-label.util.ts
 msgid "Row {row}, column {column}, {value}, wrong"
 msgstr "第 {row} 行，第 {column} 列，{value}，错误"
 
-#: src/game/utils/game-get-cell-accessibility-label.util.ts
+#: src/game/util/game-get-cell-accessibility-label.util.ts
 msgid "Row {row}, column {column}, empty"
 msgstr "第 {row} 行，第 {column} 列，空"
 
-#: src/game/utils/game-get-cell-accessibility-label.util.ts
+#: src/game/util/game-get-cell-accessibility-label.util.ts
 msgid "Row {row}, column {column}, empty, notes {noteList}"
 msgstr "第 {row} 行，第 {column} 列，空，笔记 {noteList}"
 
-#: src/game/utils/game-get-cell-accessibility-label.util.ts
+#: src/game/util/game-get-cell-accessibility-label.util.ts
 msgid "Row {row}, column {column}, empty, notes {noteList}, crossed out {crossedOutList}"
 msgstr "第 {row} 行，第 {column} 列，空，笔记 {noteList}，已划去 {crossedOutList}"
 
@@ -1952,7 +1952,7 @@ msgstr "仍要保存"
 msgid "Save your games, statistics, and themes to a file"
 msgstr "将你的游戏、统计和主题保存到文件"
 
-#: src/screens/components/import-screen/import-sources/import-sources.tsx
+#: src/import/component/import-sources.component.tsx
 msgid "Scan a puzzle"
 msgstr "扫描数独"
 
@@ -2005,11 +2005,11 @@ msgstr "选中单元格"
 msgid "Selected cell text"
 msgstr "选中单元格文字"
 
-#: src/screens/components/import-screen/import-entry-kind/import-entry-kind.tsx
+#: src/import/component/import-entry-kind.component.tsx
 msgid "Selected digit"
 msgstr "所选数字"
 
-#: src/game/hooks/use-share-game.hook.ts
+#: src/game/hook/use-share-game.hook.ts
 msgid "Send the puzzle to solve from scratch, or hand off your run to continue elsewhere."
 msgstr "发送数独让对方从零开始解题，或交接你的对局以在别处继续。"
 
@@ -2034,14 +2034,14 @@ msgid "Shade cells that already have a number"
 msgstr "为已有数字的单元格添加阴影"
 
 #: src/daily/components/daily-share-button/daily-share-button.tsx
-#: src/game/hooks/use-share-game.hook.ts
+#: src/game/hook/use-share-game.hook.ts
 #: src/history/components/replay-share-action/replay-share-action.tsx
 #: src/screens/components/pause-screen/pause-screen-actions/pause-screen-actions.tsx
 #: src/screens/components/winner-screen/winner-screen-actions/winner-screen-actions.tsx
 msgid "Share puzzle"
 msgstr "分享数独"
 
-#: src/game/hooks/use-share-game.hook.ts
+#: src/game/hook/use-share-game.hook.ts
 msgid "Share this game"
 msgstr "分享这局游戏"
 
@@ -2053,11 +2053,11 @@ msgstr "分享这道数独"
 msgid "shareable"
 msgstr "可分享"
 
-#: src/game/components/auto-candidates-button/auto-candidates-button.tsx
+#: src/game/component/auto-candidates-button.component.tsx
 msgid "Show all candidates"
 msgstr "显示所有候选数字"
 
-#: src/game/components/hint-panel-show-answer/hint-panel-show-answer.tsx
+#: src/game/component/hint-panel-show-answer.component.tsx
 msgid "Show answer"
 msgstr "显示答案"
 
@@ -2097,19 +2097,19 @@ msgstr "较小的数字，为棋盘留出更多空间"
 msgid "Smallest digits for compact boards"
 msgstr "最小数字，适合紧凑棋盘"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "So {cellList} can hold only {digitList}."
 msgstr "因此单元格 {cellList} 只能填 {digitList}。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in box {regionNumber}."
 msgstr "因此数字 {digitList} 不能填入宫 {regionNumber} 的其他单元格。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in column {regionNumber}."
 msgstr "因此数字 {digitList} 不能填入第 {regionNumber} 列的其他单元格。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in row {regionNumber}."
 msgstr "因此数字 {digitList} 不能填入第 {regionNumber} 行的其他单元格。"
 
@@ -2183,7 +2183,7 @@ msgstr "统计"
 msgid "Stayed in app"
 msgstr "未离开应用"
 
-#: src/game/components/hint-stepper-progress/hint-stepper-progress.tsx
+#: src/game/component/hint-stepper-progress.component.tsx
 msgid "Step {currentStepNumber} of {stepCount}"
 msgstr "第 {currentStepNumber} 步，共 {stepCount} 步"
 
@@ -2191,7 +2191,7 @@ msgstr "第 {currentStepNumber} 步，共 {stepCount} 步"
 msgid "Step time"
 msgstr "步时"
 
-#: src/game/hooks/use-confirm-run-replacement.hook.ts
+#: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
 msgid "Stop current run?"
@@ -2213,7 +2213,7 @@ msgstr "淡色表面提示"
 msgid "Subtle surface text"
 msgstr "淡色表面文字"
 
-#: src/game/components/field/field.tsx
+#: src/game/component/field.component.tsx
 msgid "Sudoku board, 9 by 9 cells"
 msgstr "数独棋盘，9 乘 9 单元格"
 
@@ -2242,11 +2242,11 @@ msgstr "表面"
 msgid "Suuudokuuu — Free Online Sudoku, No Ads"
 msgstr "Suuudokuuu — 免费在线数独，无广告"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
+#: src/game/hook/use-share-game-state.hook.ts
 msgid "SuuudokuuU Challenge"
 msgstr "SuuudokuuU 挑战"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
+#: src/game/hook/use-share-game-state.hook.ts
 msgid "SuuudokuuU game handoff"
 msgstr "SuuudokuuU 对局交接"
 
@@ -2258,7 +2258,7 @@ msgstr "Suuudokuuu 已在另一个标签页中打开。请关闭该标签页，�
 msgid "Suuudokuuu rates every puzzle on the Sudoku Explainer (SE) scale, the same scale serious solvers use to compare how hard a puzzle actually is to reason through, not just how many clues it has."
 msgstr "Suuudokuuu 用 Sudoku Explainer（SE）量表为每道数独评分，这也是资深爱好者用来比较一道题真正推理难度的量表，而不只是看它给了多少提示。"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
+#: src/game/hook/use-share-game-state.hook.ts
 msgid "SuuudokuuU Sudoku Puzzle"
 msgstr "SuuudokuuU 数独"
 
@@ -2282,7 +2282,7 @@ msgstr "慢慢来"
 msgid "Taller marks = sharper techniques"
 msgstr "标记越高，技巧越精妙"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Tap a cell to edit"
 msgstr "点按格子即可修改"
 
@@ -2314,31 +2314,31 @@ msgstr "无法保存备份文件。请重试。"
 msgid "The commit link could not be opened on this device."
 msgstr "无法在此设备上打开提交链接。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells hold exactly as many digits as there are cells, so {valueList} can only go in these cells."
 msgstr "突出显示的单元格中数字的个数恰好等于单元格的个数，因此 {valueList} 只能填入这些单元格。"
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "The highlighted cells leave {value} only one place."
 msgstr "突出显示的单元格只给 {value} 留下一个位置。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells leave only {value} for the marked cell."
 msgstr "突出显示的单元格让标记单元格只剩下 {value} 可填。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 msgstr "突出显示的单元格在行或列与宫之间分配各自的数字且不重复，因此 {eliminationList}。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells split into two colors for {valueList}, and exactly one color holds every {valueList}."
 msgstr "突出显示的单元格按 {valueList} 分成两种颜色，且恰好有一种颜色包含全部 {valueList}。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells would form a deadly pattern of {valueList} that leaves the puzzle with two solutions."
 msgstr "突出显示的单元格会形成 {valueList} 的致命模式，使谜题出现两个解。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells would leave a deadly pattern of {valueList}."
 msgstr "突出显示的单元格会留下 {valueList} 的致命模式。"
 
@@ -2346,11 +2346,11 @@ msgstr "突出显示的单元格会留下 {valueList} 的致命模式。"
 msgid "The install link could not be opened. Check your browser settings and try again."
 msgstr "无法打开安装链接。请检查浏览器设置后重试。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The marked cell sees every highlighted digit except {value}."
 msgstr "标记的单元格已看到除 {value} 之外的所有突出显示的数字。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "标记的单元格要么同时看到两种颜色，要么带有自相矛盾的颜色，因此 {eliminationList}。"
 
@@ -2378,7 +2378,7 @@ msgstr "主题编辑器"
 msgid "Theme name"
 msgstr "主题名称"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "These cells conflict"
 msgstr "这些格子冲突"
 
@@ -2390,15 +2390,15 @@ msgstr "这次未能完成棋盘。乌克兰争取自由的战斗仍在继续。
 msgid "This file is not a {appName} backup, or it was made by a newer version of the app."
 msgstr "此文件不是 {appName} 备份，或由更新版本的应用创建。"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "This puzzle could not be checked"
 msgstr "无法检查此谜题"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "This puzzle is already complete"
 msgstr "此数独已完成"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "This reveals the marked cell's digit from the solution."
 msgstr "这会显示答案中标记单元格的数字。"
 
@@ -2445,7 +2445,7 @@ msgstr "极小"
 msgid "Tips for high scores"
 msgstr "高分技巧"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "为避免致命模式，{eliminationList}。"
 
@@ -2466,7 +2466,7 @@ msgstr "错误太多"
 msgid "Track your solved Sudoku puzzles, best times, and scores across every difficulty."
 msgstr "记录你已完成的数独、最佳用时和各个难度的分数。"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Try a closer, straighter photo"
 msgstr "请靠近并摆正后重拍"
 
@@ -2480,11 +2480,11 @@ msgstr "重试"
 msgid "Try Again"
 msgstr "重试"
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Try each highlighted possibility in turn and follow what it forces."
 msgstr "依次尝试每种突出显示的可能性，并推演它迫使出的结果。"
 
-#: src/screens/components/import-screen/import-sources/import-sources.tsx
+#: src/import/component/import-sources.component.tsx
 msgid "Type it in"
 msgstr "手动输入"
 
@@ -2505,7 +2505,7 @@ msgstr "无法打开链接"
 msgid "Unable to start installation"
 msgstr "无法开始安装"
 
-#: src/game/components/undo-button/undo-button.tsx
+#: src/game/component/undo-button.component.tsx
 msgid "Undo"
 msgstr "撤销"
 
@@ -2610,7 +2610,7 @@ msgstr "温暖金色点缀，让棋盘更明亮"
 msgid "We could not load the latest development build. Please try again."
 msgstr "无法加载最新开发版本，请重试。"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Whichever way the highlighted pivot cell is solved, one of its pincer cells becomes {valueList}."
 msgstr "无论突出显示的枢纽单元格如何确定，它的某个钳形单元格都会变成 {valueList}。"
 

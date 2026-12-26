@@ -14,7 +14,7 @@ import { ChallengeRunSummary } from '../../../challenge/components/challenge-run
 import { getChallengeRecordingSummary } from '../../../challenge/utils/get-challenge-recording-summary.util.ts';
 import { isChallengeRecording } from '../../../challenge/utils/is-challenge-recording.util.ts';
 import { DailyStreakSummary } from '../../../daily/components/daily-streak-summary/daily-streak-summary.tsx';
-import { getTimelineCellSteps } from '../../../game/utils/get-timeline-cell-steps.util.ts';
+import { getTimelineCellSteps } from '../../../game/util/get-timeline-cell-steps.util.ts';
 import { CompletedGameTechniqueSummary } from '../../../history/components/completed-game-technique-summary/completed-game-technique-summary.tsx';
 import { usePlayerStats } from '../../../history/query/use-player-stats.query.ts';
 

@@ -15,7 +15,7 @@ import { AppLinkButton } from '../../../chrome/component/app-link-button.compone
 import { BlackText } from '../../../chrome/component/black-text.component.tsx';
 import { Header } from '../../../chrome/component/header.component.tsx';
 import { GameContext } from '../../../game/context/game.context.tsx';
-import { decodeSharedGameState } from '../../../game/utils/decode-shared-game-state.util.ts';
+import { decodeSharedGameState } from '../../../game/util/decode-shared-game-state.util.ts';
 
 import { SharedScreenSelectors } from './shared-screen.selectors.ts';
 import { SharedScreenStyles as styles } from './shared-screen.styles.ts';

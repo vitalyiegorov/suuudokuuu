@@ -7,7 +7,7 @@ import { emptyFn, isNotEmptyString } from '@rnw-community/shared';
 
 import { logErrorCause } from '../../../@generic/util/log-error-cause.util.ts';
 import { PageHead } from '../../../chrome/component/page-head.component.tsx';
-import { useCurrentRun } from '../../../game/query/use-current-run.query.ts';
+import { useCurrentRun } from '../../../game/hook/use-current-run.hook.ts';
 import { SettingsPageContent } from '../../../setting/component/settings-page-content.component.tsx';
 import { appRuntime } from '../../../storage/runtime/app.runtime.ts';
 

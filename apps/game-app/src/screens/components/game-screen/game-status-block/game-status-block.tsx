@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
-import { useCurrentRun } from '../../../../game/query/use-current-run.query.ts';
-import { useElapsedTime } from '../../../../game/query/use-elapsed-time.query.ts';
+import { useCurrentRun } from '../../../../game/hook/use-current-run.hook.ts';
+import { useElapsedTime } from '../../../../game/hook/use-elapsed-time.hook.ts';
 import { useSettings } from '../../../../preference/hook/use-settings.hook.ts';
 import { GameScreenMetrics } from '../game-screen-metrics/game-screen-metrics.tsx';
 

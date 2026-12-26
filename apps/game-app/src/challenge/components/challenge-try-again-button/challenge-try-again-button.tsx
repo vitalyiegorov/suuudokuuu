@@ -4,7 +4,7 @@ import { use } from 'react';
 
 import { AppLinkButton } from '../../../chrome/component/app-link-button.component.tsx';
 import { GameContext } from '../../../game/context/game.context.tsx';
-import { decodeSharedGameState } from '../../../game/utils/decode-shared-game-state.util.ts';
+import { decodeSharedGameState } from '../../../game/util/decode-shared-game-state.util.ts';
 
 import { ChallengeTryAgainButtonSelectors } from './challenge-try-again-button.selectors.ts';
 

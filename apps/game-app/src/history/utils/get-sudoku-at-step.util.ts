@@ -6,7 +6,7 @@ import { TechniqueManager, interactiveTechniqueOrder } from '@suuudokuuu/techniq
 
 import { isDefined } from '@rnw-community/shared';
 
-import { getTimelineCellSteps } from '../../game/utils/get-timeline-cell-steps.util.ts';
+import { getTimelineCellSteps } from '../../game/util/get-timeline-cell-steps.util.ts';
 
 import { getReplayTimeline } from './get-replay-timeline.util.ts';
 

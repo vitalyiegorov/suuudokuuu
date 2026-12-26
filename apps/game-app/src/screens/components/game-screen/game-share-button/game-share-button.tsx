@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react/macro';
 
 import { ShareIconConstant } from '../../../../@generic/constant/share-icon.constant.ts';
 import { AppIconButton } from '../../../../chrome/component/app-icon-button.component.tsx';
-import { useShareGame } from '../../../../game/hooks/use-share-game.hook.ts';
+import { useShareGame } from '../../../../game/hook/use-share-game.hook.ts';
 import { GameScreenSelectors } from '../game-screen.selectors.ts';
 
 interface Props {

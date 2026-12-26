@@ -1,0 +1,39 @@
+import { useLingui } from '@lingui/react/macro';
+import LucideUndo2 from 'lucide-react-native/icons/undo-2';
+import { use } from 'react';
+
+import { isDefined } from '@rnw-community/shared';
+
+import { GameContext } from '../context/game.context.tsx';
+import { UndoButtonSelectors } from '../enum/undo-button-selectors.enum.ts';
+import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
+import { gameGetHistoryControls } from '../util/game-get-history-controls.util.ts';
+
+import { GameHistoryButton } from './game-history-button.component.tsx';
+
+import type { StyleProp, ViewStyle } from 'react-native';
+
+interface Props {
+    readonly sizeStyle: StyleProp<ViewStyle>;
+}
+
+export const UndoButton = ({ sizeStyle }: Props) => {
+    const { t } = useLingui();
+    const { engine } = use(GameContext);
+    const snapshot = useGameSnapshot();
+
+    const { handleUndo } = gameGetHistoryControls(engine);
+
+    const isDisabled = !snapshot.canUndo || isDefined(snapshot.stepScript) || snapshot.isWon;
+
+    return (
+        <GameHistoryButton
+            accessibilityLabel={t`Undo`}
+            icon={LucideUndo2}
+            isDisabled={isDisabled}
+            onPress={handleUndo}
+            sizeStyle={sizeStyle}
+            testID={UndoButtonSelectors.Root}
+        />
+    );
+};

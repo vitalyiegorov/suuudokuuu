@@ -3,8 +3,8 @@ import { View } from 'react-native';
 import { useUnistyles } from 'react-native-unistyles';
 
 import { BlackText } from '../../../chrome/component/black-text.component.tsx';
-import { useCurrentRun } from '../../../game/query/use-current-run.query.ts';
-import { useElapsedTime } from '../../../game/query/use-elapsed-time.query.ts';
+import { useCurrentRun } from '../../../game/hook/use-current-run.hook.ts';
+import { useElapsedTime } from '../../../game/hook/use-elapsed-time.hook.ts';
 import { ChallengeTimelineTickCount } from '../../constants/challenge-timeline-tick-count.constant.ts';
 import { getChallengeTapeMarks } from '../../utils/get-challenge-tape-marks.util.ts';
 import { getTapeTechniqueEvents } from '../../utils/get-tape-technique-events.util.ts';

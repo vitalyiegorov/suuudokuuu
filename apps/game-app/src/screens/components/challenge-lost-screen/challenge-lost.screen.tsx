@@ -3,7 +3,6 @@ import { useLocalSearchParams } from 'expo-router';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { useResetGame } from '../../../@generic/hooks/use-reset-game.hook.ts';
 import { ChallengeResultScreen } from '../../../challenge/components/challenge-result-screen/challenge-result-screen.tsx';
 import { ChallengeTryAgainButton } from '../../../challenge/components/challenge-try-again-button/challenge-try-again-button.tsx';
 import { ChallengeLossReason } from '../../../challenge/enums/challenge-loss-reason.enum.ts';
@@ -12,6 +11,7 @@ import { PageHead } from '../../../chrome/component/page-head.component.tsx';
 import { PageHeader } from '../../../chrome/component/page-header.component.tsx';
 import { Page } from '../../../chrome/component/page.component.tsx';
 import { PageHorizontalSafeAreaEdges } from '../../../chrome/constant/page-horizontal-safe-area-edges.constant.ts';
+import { useResetGame } from '../../../game/hook/use-reset-game.hook.ts';
 
 export const ChallengeLostScreen = () => {
     const { t } = useLingui();

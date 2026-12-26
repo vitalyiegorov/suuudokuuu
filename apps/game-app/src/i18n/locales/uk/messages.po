@@ -36,27 +36,27 @@ msgstr "{awaySeconds}с поза грою"
 msgid "{bestStreak, plural, one {Best streak: # day} other {Best streak: # days}}"
 msgstr "{bestStreak, plural, one {Найкраща серія: # день} few {Найкраща серія: # дні} many {Найкраща серія: # днів} other {Найкраща серія: # дня}}"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{cell} cannot be {values}"
 msgstr "{cell} не може бути {values}"
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "{cellName} sees every highlighted digit except one."
 msgstr "{cellName} бачить усі підсвічені цифри, крім однієї."
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "{clueCount, plural, one {# clue · more than one solution} other {# clues · more than one solution}}"
 msgstr "{clueCount, plural, one {# підказка · більше одного розв’язку} few {# підказки · більше одного розв’язку} many {# підказок · більше одного розв’язку} other {# підказки · більше одного розв’язку}}"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in box {box}"
 msgstr "{count, plural, =2 {Дві {digit} у блоці {box}} other {{digit} × # у блоці {box}}}"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in column {column}"
 msgstr "{count, plural, =2 {Дві {digit} у стовпці {column}} other {{digit} × # у стовпці {column}}}"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in row {row}"
 msgstr "{count, plural, =2 {Дві {digit} у рядку {row}} other {{digit} × # у рядку {row}}}"
 
@@ -68,7 +68,7 @@ msgstr "{dateText}, {stateText}"
 msgid "{difficultyLabel} games"
 msgstr "Партії: {difficultyLabel}"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "Цифри {digitList} мають стояти в клітинках {cellList}: ці клітинки можуть містити лише {digitChoice}."
 
@@ -76,7 +76,7 @@ msgstr "Цифри {digitList} мають стояти в клітинках {ce
 msgid "{draftThemeName} copy"
 msgstr "{draftThemeName} (копія)"
 
-#: src/screens/components/import-screen/import-review-guidance/import-review-guidance.tsx
+#: src/import/component/import-review-guidance.component.tsx
 msgid "{droppedCount, plural, one {Play clears # wrong digit in red} other {Play clears # wrong digits in red}}"
 msgstr "{droppedCount, plural, one {Гра видалить # хибну цифру (червону)} few {Гра видалить # хибні цифри (червоні)} many {Гра видалить # хибних цифр (червоних)} other {Гра видалить # хибної цифри}}"
 
@@ -108,15 +108,15 @@ msgstr "{hintCount, plural, one {# підказка} few {# підказки} ma
 msgid "{hours, plural, one {# hr} other {# hr}}"
 msgstr "{hours, plural, one {# год} few {# год} many {# год} other {# год}}"
 
-#: src/screens/components/import-screen/import-review-guidance/import-review-guidance.tsx
+#: src/import/component/import-review-guidance.component.tsx
 msgid "{keptCount, plural, one {Play keeps your # digit} other {Play keeps your # digits}}"
 msgstr "{keptCount, plural, one {Гра збереже # вашу цифру} few {Гра збереже ваші # цифри} many {Гра збереже ваших # цифр} other {Гра збереже # вашої цифри}}"
 
-#: src/game/utils/game-format-list.util.ts
+#: src/game/util/game-format-list.util.ts
 msgid "{leadingItems} and {lastItem}"
 msgstr "{leadingItems} і {lastItem}"
 
-#: src/game/utils/game-format-list.util.ts
+#: src/game/util/game-format-list.util.ts
 msgid "{leadingItems} or {lastItem}"
 msgstr "{leadingItems} або {lastItem}"
 
@@ -145,7 +145,7 @@ msgstr "{score, plural, one {# бал} few {# бали} many {# балів} othe
 msgid "{streak, plural, one {# day streak} other {# day streak}}"
 msgstr "{streak, plural, one {Серія # день} few {Серія # дні} many {Серія # днів} other {Серія # дня}}"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "{uncertainCellCount, plural, one {Check the dotted digit} other {Check the # dotted digits}}"
 msgstr "{uncertainCellCount, plural, one {Перевірте # цифру в пунктирі} few {Перевірте # цифри в пунктирі} many {Перевірте # цифр у пунктирі} other {Перевірте # цифри в пунктирі}}"
 
@@ -165,7 +165,7 @@ msgstr "{value, plural, one {# хвилину} few {# хвилини} many {# х
 msgid "{value, plural, one {# second} other {# seconds}}"
 msgstr "{value, plural, one {# секунду} few {# секунди} many {# секунд} other {# секунди}}"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "{valueList} має стояти в базових лініях, тож {eliminationList}."
 
@@ -173,15 +173,15 @@ msgstr "{valueList} має стояти в базових лініях, тож {
 msgid "<0>Development client required</0><1>Development clients need Metro, the launch URL configured in <2>EXPO_DEV_CLIENT_DEFAULT_LAUNCH_URL</2>, or a compatible update on the <3>development</3> channel. This install flow does not publish an update.</1>"
 msgstr "<0>Потрібен клієнт для розробки</0><1>Клієнтам для розробки потрібні Metro, URL-адреса запуску, налаштована в <2>EXPO_DEV_CLIENT_DEFAULT_LAUNCH_URL</2>, або сумісне оновлення в каналі <3>development</3>. Цей процес інсталяції не публікує оновлення.</1>"
 
-#: src/game/components/hint-chain-contradiction/hint-chain-contradiction.tsx
+#: src/game/component/hint-chain-contradiction.component.tsx
 msgid "✕ {cell} cannot be {value}"
 msgstr "✕ {cell} не може бути {value}"
 
-#: src/game/components/hint-chain-contradiction/hint-chain-contradiction.tsx
+#: src/game/component/hint-chain-contradiction.component.tsx
 msgid "✕ no candidate for {cell}"
 msgstr "✕ для {cell} немає кандидата"
 
-#: src/game/components/hint-chain-contradiction/hint-chain-contradiction.tsx
+#: src/game/component/hint-chain-contradiction.component.tsx
 msgid "✕ no place for {value}"
 msgstr "✕ для {value} немає місця"
 
@@ -189,7 +189,7 @@ msgstr "✕ для {value} немає місця"
 msgid "A “+” means this puzzle is at least SE {seRatingCeilingText}. Beyond that point, puzzles can chain into very long solutions, so we cap the displayed number instead of chasing false precision."
 msgstr "Знак «+» означає, що це судоку має щонайменше SE {seRatingCeilingText}. Далі розв’язання можуть розтягуватися в дуже довгі ланцюги, тож ми обмежуємо показане число, а не вдаємо хибну точність."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "A chain links the highlighted ends, so {firstEnd} or {lastEnd} is true."
 msgstr "Ланцюг з'єднує підсвічені кінці, тож істинне {firstEnd} або {lastEnd}."
 
@@ -201,7 +201,7 @@ msgstr "Пряме відкриття цифри коштує один ріве�
 msgid "A little room between cells"
 msgstr "Трохи простору між клітинками"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "Одна з клітинок-кліщів завжди дорівнює {valueList}, а кожна позначена клітинка бачить обидві, тож {eliminationList}."
 
@@ -241,7 +241,7 @@ msgstr "Усі"
 msgid "All of a number (1-9)"
 msgstr "Усі клітинки числа (1-9)"
 
-#: src/game/hooks/use-confirm-run-replacement.hook.ts
+#: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
@@ -281,7 +281,7 @@ msgstr "Анімації"
 msgid "Apply"
 msgstr "Застосувати"
 
-#: src/game/components/hint-panel-apply-button/hint-panel-apply-button.tsx
+#: src/game/component/hint-panel-apply-button.component.tsx
 msgid "Apply & next"
 msgstr "Застосувати й далі"
 
@@ -289,11 +289,11 @@ msgstr "Застосувати й далі"
 msgid "Assists"
 msgstr "Допоміжні дії"
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Assume {cellName} is {value} and follow what it forces."
 msgstr "Припустіть, що в {cellName} стоїть {value}, і простежте, що з цього випливає."
 
-#: src/game/components/hint-chain-sentence/hint-chain-sentence.tsx
+#: src/game/component/hint-chain-sentence.component.tsx
 msgid "At least one end of this chain must be true."
 msgstr "Принаймні один кінець цього ланцюжка має бути істинним."
 
@@ -315,9 +315,9 @@ msgid "Avoid mistakes - they cost you points!"
 msgstr "Уникайте помилок: вони знімають бали."
 
 #: src/chrome/component/header-back-button.component.tsx
-#: src/game/components/hint-stepper-back/hint-stepper-back.tsx
+#: src/game/component/hint-stepper-back.component.tsx
 #: src/history/components/replay-actions/replay-actions.tsx
-#: src/screens/components/import-screen/import-header/import-header.tsx
+#: src/import/component/import-header.component.tsx
 msgid "Back"
 msgstr "Назад"
 
@@ -404,11 +404,11 @@ msgstr "Стани дошки розрізняються світлістю та
 msgid "Box (3×3 cells)"
 msgstr "Блок (3×3 клітинки)"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "У блоці {regionNumber} лишилась одна порожня клітинка — там стоїть {value}."
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Box {regionNumber} has one empty cell left."
 msgstr "У блоці {regionNumber} лишилась одна порожня клітинка."
 
@@ -416,11 +416,11 @@ msgstr "У блоці {regionNumber} лишилась одна порожня к
 msgid "Box-Line Reduction"
 msgstr "Взаємодія блока і лінії"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Branch {branchNumber} of {branchCount}: if {path}. This branch leads to {placement}."
 msgstr "Гілка {branchNumber} з {branchCount}: якщо {path}. Ця гілка веде до {placement}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Branch {branchNumber} of {branchCount}: if {path}. This branch rules out {eliminations}."
 msgstr "Гілка {branchNumber} з {branchCount}: якщо {path}. Ця гілка виключає {eliminations}."
 
@@ -436,8 +436,8 @@ msgstr "Зібрано:"
 msgid "Calm play"
 msgstr "Спокійна гра"
 
-#: src/game/hooks/use-confirm-run-replacement.hook.ts
-#: src/game/hooks/use-share-game.hook.ts
+#: src/game/hook/use-confirm-run-replacement.hook.ts
+#: src/game/hook/use-share-game.hook.ts
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/screens/components/shared-screen/shared-screen.tsx
@@ -508,19 +508,19 @@ msgstr "Виклик виграно!"
 msgid "Challenges"
 msgstr "Виклики"
 
-#: src/screens/components/import-screen/import-legend/import-legend.tsx
+#: src/import/component/import-legend.component.tsx
 msgid "Check"
 msgstr "Перевірити"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
+#: src/game/hook/use-share-game-state.hook.ts
 msgid "Check out this Sudoku puzzle!"
 msgstr "Поглянь на це судоку!"
 
-#: src/screens/components/import-screen/import-board-cell/import-board-cell.tsx
+#: src/import/component/import-board-cell.component.tsx
 msgid "check this digit"
 msgstr "перевірте цю цифру"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Checking…"
 msgstr "Перевірка…"
 
@@ -557,7 +557,7 @@ msgstr "Чиста чорно-біла дошка"
 msgid "Clean win"
 msgstr "Чиста перемога"
 
-#: src/screens/components/import-screen/import-cell-pad/import-cell-pad.tsx
+#: src/import/component/import-cell-pad.component.tsx
 msgid "Clear cell"
 msgstr "Очистити клітинку"
 
@@ -566,7 +566,7 @@ msgstr "Очистити клітинку"
 msgid "Close"
 msgstr "Закрити"
 
-#: src/game/components/hint-panel-header/hint-panel-header.tsx
+#: src/game/component/hint-panel-header.component.tsx
 msgid "Close hint"
 msgstr "Закрити підказку"
 
@@ -578,11 +578,11 @@ msgstr "Безпечна для дальтоніків"
 msgid "Column"
 msgstr "Стовпець"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Column {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "У стовпці {regionNumber} лишилась одна порожня клітинка — там стоїть {value}."
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Column {regionNumber} has one empty cell left."
 msgstr "У стовпці {regionNumber} лишилась одна порожня клітинка."
 
@@ -620,23 +620,23 @@ msgstr "Бонуси за завершення"
 msgid "Continue"
 msgstr "Продовжити"
 
-#: src/game/hooks/use-share-game.hook.ts
+#: src/game/hook/use-share-game.hook.ts
 msgid "Continue elsewhere"
 msgstr "Продовжити деінде"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
+#: src/game/hook/use-share-game-state.hook.ts
 msgid "Continue this Sudoku exactly where I left off!"
 msgstr "Продовж це судоку саме там, де я зупинився!"
 
-#: src/game/components/hint-chain-sentence/hint-chain-sentence.tsx
+#: src/game/component/hint-chain-sentence.component.tsx
 msgid "Contradiction, so {cell} is not {value}."
 msgstr "Суперечність, отже {cell} — не {value}."
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Copy a puzzle link or 81 digits, then paste again"
 msgstr "Скопіюйте посилання або 81 цифру й вставте знову"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Couldn't find a sudoku grid"
 msgstr "Сітку судоку не знайдено"
 
@@ -765,7 +765,7 @@ msgstr "Дублювати"
 msgid "Each correct placement starts with a base value:"
 msgstr "Кожне правильне розміщення починається з базового значення:"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Each highlighted group has one more candidate than cells, and the two groups share a digit that only one of them can hold."
 msgstr "Кожна підсвічена група має на одного кандидата більше, ніж клітинок, і обидві групи ділять цифру, яку може містити лише одна з них."
 
@@ -773,7 +773,7 @@ msgstr "Кожна підсвічена група має на одного ка
 msgid "Each hint level you reveal"
 msgstr "Кожен відкритий рівень підказки"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgstr "Кожна позначена клітинка бачить усі підсвічені клітинки, тож {eliminationList}."
 
@@ -786,7 +786,7 @@ msgstr "Легкий"
 msgid "Edit"
 msgstr "Редагувати"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "Так чи інакше {valueList} опиняється в клітинці, яку бачать позначені клітинки, тож {eliminationList}."
 
@@ -802,7 +802,7 @@ msgstr "Порожній прямокутник"
 msgid "English"
 msgstr "English"
 
-#: src/game/components/available-values-item/available-values-item.tsx
+#: src/game/component/available-values-item.component.tsx
 msgid "Enter {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, one {Ввести {value}, залишилася # клітинка} few {Ввести {value}, залишилося # клітинки} many {Ввести {value}, залишилося # клітинок} other {Ввести {value}, залишилося # клітинки}}"
 
@@ -810,7 +810,7 @@ msgstr "{remaining, plural, one {Ввести {value}, залишилася # к
 msgid "Enter a theme name"
 msgstr "Введи назву теми"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Enter the printed clues"
 msgstr "Введіть надруковані цифри"
 
@@ -826,15 +826,15 @@ msgstr "Español"
 msgid "Evenly matched"
 msgstr "Рівна боротьба"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 msgstr "Кожна інша порожня клітинка має по два кандидати, тож {value} має стояти в позначеній клітинці, щоб уникнути смертельного візерунка."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 msgstr "Кожна можливість закінчується суперечністю або тим самим результатом, тож {eliminationList}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Every possibility in the highlighted cells leads to {value} in the marked cell."
 msgstr "Кожна можливість у підсвічених клітинках веде до {value} у позначеній клітинці."
 
@@ -862,8 +862,8 @@ msgstr "Зворотний зв'язок"
 msgid "Filled cell"
 msgstr "Заповнена клітинка"
 
-#: src/screens/components/import-screen/import-entry-kind/import-entry-kind.tsx
-#: src/screens/components/import-screen/import-legend/import-legend.tsx
+#: src/import/component/import-entry-kind.component.tsx
+#: src/import/component/import-legend.component.tsx
 msgid "Filled in"
 msgstr "Вписана"
 
@@ -871,7 +871,7 @@ msgstr "Вписана"
 msgid "Final score"
 msgstr "Підсумкові бали"
 
-#: src/game/components/hint-button/hint-button.tsx
+#: src/game/component/hint-button.component.tsx
 msgid "Finding a hint"
 msgstr "Пошук підказки"
 
@@ -891,7 +891,7 @@ msgstr "Finned X-Wing"
 msgid "Follow system"
 msgstr "Як у системі"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Follow the chain {path}. \"=\" is a strong link (at least one end is true) and \"−\" is a weak link (both ends cannot be true), so one end of the chain is always true."
 msgstr "Простежте ланцюжок {path}. «=» — сильний зв’язок (принаймні один кінець істинний), а «−» — слабкий зв’язок (обидва кінці не можуть бути істинними), тож один кінець ланцюжка завжди істинний."
 
@@ -907,7 +907,7 @@ msgstr "Базовий"
 msgid "Français"
 msgstr "Français"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "From the highlighted cells, every possibility is followed until it hits a contradiction or the same result."
 msgstr "Від підсвічених клітинок кожну можливість простежують, доки вона не дійде до суперечності або до того самого результату."
 
@@ -948,8 +948,8 @@ msgstr "Загальне"
 msgid "Gentle start"
 msgstr "М’який старт"
 
-#: src/screens/components/import-screen/import-entry-kind/import-entry-kind.tsx
-#: src/screens/components/import-screen/import-legend/import-legend.tsx
+#: src/import/component/import-entry-kind.component.tsx
+#: src/import/component/import-legend.component.tsx
 msgid "Given"
 msgstr "Дана"
 
@@ -973,7 +973,7 @@ msgstr "Підказки"
 msgid "h"
 msgstr "h"
 
-#: src/screens/components/import-screen/import-board-cell/import-board-cell.tsx
+#: src/import/component/import-board-cell.component.tsx
 msgid "handwritten"
 msgstr "від руки"
 
@@ -1047,7 +1047,7 @@ msgstr "Підсвічувати однакові числа"
 msgid "Highlight pencil marks"
 msgstr "Підсвічувати нотатки"
 
-#: src/game/components/hint-button/hint-button.tsx
+#: src/game/component/hint-button.component.tsx
 msgid "Hint"
 msgstr "Підказка"
 
@@ -1078,23 +1078,23 @@ msgstr "Наскільки можуть рухатися дошка та екр�
 msgid "How scoring works"
 msgstr "Як рахуються бали"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
+#: src/game/hook/use-share-game-state.hook.ts
 msgid "I completed this Sudoku in {elapsedTimeString}. Can you beat me?"
 msgstr "Мій результат у цьому судоку: {elapsedTimeString}. Зможеш краще?"
 
-#: src/game/components/hint-chain-sentence/hint-chain-sentence.tsx
+#: src/game/component/hint-chain-sentence.component.tsx
 msgid "If {cell} were {value}, these cells would be forced in turn."
 msgstr "Якби {cell} було {value}, ці клітинки послідовно визначалися б."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "If {path} → {cell} runs out of candidates. So {assumptionCell} is not {assumptionValue}."
 msgstr "Якщо {path} → у {cell} не залишається варіантів. Отже, {assumptionCell} не {assumptionValue}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "If {path} → {cell} would have to be {value}, which is no longer possible. So {assumptionCell} is not {assumptionValue}."
 msgstr "Якщо {path} → {cell} мала б містити {value}, що вже неможливо. Отже, {assumptionCell} не {assumptionValue}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "If {path} → {value} has no place left in the outlined cells. So {assumptionCell} is not {assumptionValue}."
 msgstr "Якщо {path} → для {value} не залишається місця в обведених клітинках. Отже, {assumptionCell} не {assumptionValue}."
 
@@ -1102,9 +1102,9 @@ msgstr "Якщо {path} → для {value} не залишається місц�
 msgid "Import"
 msgstr "Імпортувати"
 
+#: src/import/component/import-header.component.tsx
+#: src/import/screen/import.screen.tsx
 #: src/screens/components/home-screen/home-screen-play-actions/home-screen-play-actions.tsx
-#: src/screens/components/import-screen/import-header/import-header.tsx
-#: src/screens/components/import-screen/import.screen.tsx
 msgid "Import a puzzle"
 msgstr "Імпорт головоломки"
 
@@ -1116,63 +1116,63 @@ msgstr "Імпортувати резервну копію"
 msgid "Import backup?"
 msgstr "Імпортувати резервну копію?"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in column {columnNumber}."
 msgstr "У блоці {boxNumber} цифра {valueList} може стояти лише в підсвічених клітинках, і всі вони лежать у стовпці {columnNumber}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
 msgstr "У блоці {boxNumber} цифра {valueList} може стояти лише в підсвічених клітинках, і всі вони лежать у рядку {rowNumber}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "У блоці {regionNumber} цифри {digitList} можуть стояти лише в клітинках {cellList}."
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "In box {regionNumber}, {value} fits in only one cell."
 msgstr "У блоці {regionNumber} цифра {value} може стояти лише в одній клітинці."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In box {regionNumber}, {value} fits only in the marked cell."
 msgstr "У блоці {regionNumber} цифра {value} може стояти лише в позначеній клітинці."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "У стовпці {columnNumber} цифра {valueList} може стояти лише в підсвічених клітинках, і всі вони лежать у блоці {boxNumber}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "У стовпці {regionNumber} цифри {digitList} можуть стояти лише в клітинках {cellList}."
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "In column {regionNumber}, {value} fits in only one cell."
 msgstr "У стовпці {regionNumber} цифра {value} може стояти лише в одній клітинці."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In column {regionNumber}, {value} fits only in the marked cell."
 msgstr "У стовпці {regionNumber} цифра {value} може стояти лише в позначеній клітинці."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "У рядку {regionNumber} цифри {digitList} можуть стояти лише в клітинках {cellList}."
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "In row {regionNumber}, {value} fits in only one cell."
 msgstr "У рядку {regionNumber} цифра {value} може стояти лише в одній клітинці."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In row {regionNumber}, {value} fits only in the marked cell."
 msgstr "У рядку {regionNumber} цифра {value} може стояти лише в позначеній клітинці."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In row {rowNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "У рядку {rowNumber} цифра {valueList} може стояти лише в підсвічених клітинках, і всі вони лежать у блоці {boxNumber}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In the highlighted base lines, {valueList} fits only in the highlighted cells, so it is locked into the cover lines."
 msgstr "У підсвічених базових лініях {valueList} може стояти лише в підсвічених клітинках, тож його замкнено в покривних лініях."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "In the highlighted box, {valueList} fits only on one row and one column, and the highlighted pair outside the box holds {valueList} at one end or the other."
 msgstr "У підсвіченому блоці {valueList} вміщується лише в одному рядку й одному стовпці, а підсвічена пара поза блоком містить {valueList} на одному з кінців."
 
@@ -1201,7 +1201,7 @@ msgstr "Інсталювати збірку для розробки на iOS"
 msgid "Intermediate"
 msgstr "Середній"
 
-#: src/game/hooks/use-game-creation-runner.hook.ts
+#: src/game/hook/use-game-creation-runner.hook.ts
 msgid "Invalid Sudoku"
 msgstr "Некоректне судоку"
 
@@ -1266,11 +1266,11 @@ msgstr "Світле накладання"
 msgid "Light warm-up"
 msgstr "Легка розминка"
 
-#: src/game/components/hint-chain-blocks/hint-chain-blocks.tsx
+#: src/game/component/hint-chain-blocks.component.tsx
 msgid "Link {revealedLinkCount} of {linkCount}"
 msgstr "Зв’язок {revealedLinkCount} із {linkCount}"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.web.ts
+#: src/game/hook/use-share-game-state.hook.web.ts
 msgid "Link copied"
 msgstr "Посилання скопійовано"
 
@@ -1282,48 +1282,48 @@ msgstr "Завантаження збірки для розробки"
 msgid "Loading the latest development build…"
 msgstr "Завантаження найновішої збірки для розробки…"
 
-#: src/game/components/hint-level-narration/hint-level-narration.tsx
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look around cell {cellName}."
 msgstr "Подивіться навколо клітинки {cellName}."
 
-#: src/game/utils/game-get-subset-nudge.util.ts
+#: src/game/util/game-get-subset-nudge.util.ts
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Подивіться на блок {regionNumber}: # клітинка там може містити лише ту саму # цифру.} few {Подивіться на блок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.} many {Подивіться на блок {regionNumber}: # клітинок там можуть містити лише ті самі # цифр.} other {Подивіться на блок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.}}"
 
-#: src/game/utils/game-get-subset-nudge.util.ts
+#: src/game/util/game-get-subset-nudge.util.ts
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Подивіться на блок {regionNumber}: # цифра там може стояти лише в # клітинці.} few {Подивіться на блок {regionNumber}: # цифри там можуть стояти лише в # клітинках.} many {Подивіться на блок {regionNumber}: # цифр там можуть стояти лише в # клітинках.} other {Подивіться на блок {regionNumber}: # цифри там можуть стояти лише в # клітинках.}}"
 
-#: src/game/components/hint-level-narration/hint-level-narration.tsx
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}."
 msgstr "Подивіться на блок {regionNumber}."
 
-#: src/game/utils/game-get-subset-nudge.util.ts
+#: src/game/util/game-get-subset-nudge.util.ts
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Подивіться на стовпець {regionNumber}: # клітинка там може містити лише ту саму # цифру.} few {Подивіться на стовпець {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.} many {Подивіться на стовпець {regionNumber}: # клітинок там можуть містити лише ті самі # цифр.} other {Подивіться на стовпець {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.}}"
 
-#: src/game/utils/game-get-subset-nudge.util.ts
+#: src/game/util/game-get-subset-nudge.util.ts
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Подивіться на стовпець {regionNumber}: # цифра там може стояти лише в # клітинці.} few {Подивіться на стовпець {regionNumber}: # цифри там можуть стояти лише в # клітинках.} many {Подивіться на стовпець {regionNumber}: # цифр там можуть стояти лише в # клітинках.} other {Подивіться на стовпець {regionNumber}: # цифри там можуть стояти лише в # клітинках.}}"
 
-#: src/game/components/hint-level-narration/hint-level-narration.tsx
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}."
 msgstr "Подивіться на стовпець {regionNumber}."
 
-#: src/game/utils/game-get-subset-nudge.util.ts
+#: src/game/util/game-get-subset-nudge.util.ts
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Подивіться на рядок {regionNumber}: # клітинка там може містити лише ту саму # цифру.} few {Подивіться на рядок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.} many {Подивіться на рядок {regionNumber}: # клітинок там можуть містити лише ті самі # цифр.} other {Подивіться на рядок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.}}"
 
-#: src/game/utils/game-get-subset-nudge.util.ts
+#: src/game/util/game-get-subset-nudge.util.ts
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Подивіться на рядок {regionNumber}: # цифра там може стояти лише в # клітинці.} few {Подивіться на рядок {regionNumber}: # цифри там можуть стояти лише в # клітинках.} many {Подивіться на рядок {regionNumber}: # цифр там можуть стояти лише в # клітинках.} other {Подивіться на рядок {regionNumber}: # цифри там можуть стояти лише в # клітинках.}}"
 
-#: src/game/components/hint-level-narration/hint-level-narration.tsx
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}."
 msgstr "Подивіться на рядок {regionNumber}."
 
-#: src/game/components/hint-level-narration/hint-level-narration.tsx
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Look at the highlighted cells."
 msgstr "Подивіться на підсвічені клітинки."
 
@@ -1441,11 +1441,11 @@ msgstr "Новачок"
 msgid "Newspaper"
 msgstr "Газета"
 
-#: src/screens/components/import-screen/import-sources/import-sources.tsx
+#: src/import/component/import-sources.component.tsx
 msgid "Newspaper, book or screen"
 msgstr "Газета, книга чи екран"
 
-#: src/game/components/hint-stepper-next/hint-stepper-next.tsx
+#: src/game/component/hint-stepper-next.component.tsx
 msgid "Next"
 msgstr "Далі"
 
@@ -1495,11 +1495,11 @@ msgstr "Попри штрафи, ви завжди отримуєте щонай
 msgid "no pause"
 msgstr "без паузи"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "No puzzle found on the clipboard"
 msgstr "У буфері обміну немає головоломки"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "No solution"
 msgstr "Немає розв’язку"
 
@@ -1515,11 +1515,11 @@ msgstr "Статистики ще немає"
 msgid "Not solved"
 msgstr "Не розв’язано"
 
-#: src/game/components/candidate-input-item/candidate-input-item.tsx
+#: src/game/component/candidate-input-item.component.tsx
 msgid "Note {value}, {remaining, plural, one {# left to place} other {# left to place}}"
 msgstr "{remaining, plural, one {Позначити {value}, залишилася # клітинка} few {Позначити {value}, залишилося # клітинки} many {Позначити {value}, залишилося # клітинок} other {Позначити {value}, залишилося # клітинки}}"
 
-#: src/game/components/input-mode-button/input-mode-button.tsx
+#: src/game/component/input-mode-button.component.tsx
 msgid "Notes mode"
 msgstr "Режим нотаток"
 
@@ -1556,23 +1556,23 @@ msgstr "від одного розміщення"
 msgid "Offer hints on Nightmare, Hell, and Infinity puzzles too"
 msgstr "Пропонувати підказки також у судоку рівнів Кошмар, Пекло і Нескінченність"
 
-#: src/game/hooks/use-confirm-run-replacement.hook.ts
-#: src/game/hooks/use-game-creation-runner.hook.ts
+#: src/game/hook/use-confirm-run-replacement.hook.ts
+#: src/game/hook/use-game-creation-runner.hook.ts
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "OK"
 msgstr "Гаразд"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 msgstr "Один кінець ланцюга завжди істинний, а кожен позначений кандидат суперечить обом кінцям, тож {eliminationList}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 msgstr "Одна з груп має містити {valueList}, а кожна позначена клітинка бачить усі {valueList} в обох групах, тож {eliminationList}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Only {value} is left for {cellName}, with {removedList} gone."
 msgstr "Для клітинки {cellName} лишається тільки {value}, бо {removedList} вже вибули."
 
@@ -1618,7 +1618,7 @@ msgstr "Відкриває цей коміт на GitHub"
 msgid "Out of mistakes"
 msgstr "Вичерпано ліміт помилок"
 
-#: src/screens/components/import-screen/import-sources/import-sources.tsx
+#: src/import/component/import-sources.component.tsx
 msgid "Paste"
 msgstr "Вставити"
 
@@ -1650,15 +1650,15 @@ msgstr "за помилку"
 msgid "per second"
 msgstr "за секунду"
 
-#: src/screens/components/import-screen/import-sources/import-sources.tsx
+#: src/import/component/import-sources.component.tsx
 msgid "Photos"
 msgstr "Фото"
 
-#: src/game/components/hint-panel-apply-button/hint-panel-apply-button.tsx
+#: src/game/component/hint-panel-apply-button.component.tsx
 msgid "Place {placementValue}"
 msgstr "Поставити {placementValue}"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Place {valueList} in the marked cell."
 msgstr "Поставте {valueList} у позначену клітинку."
 
@@ -1666,7 +1666,7 @@ msgstr "Поставте {valueList} у позначену клітинку."
 #: src/@generic/components/native-tab-layout/native-tab-layout.tsx
 #: src/app/(tabs)/index.tsx
 #: src/app/(tabs)/play.tsx
-#: src/screens/components/import-screen/import-dock/import-dock.tsx
+#: src/import/component/import-dock.component.tsx
 msgid "Play"
 msgstr "Грати"
 
@@ -1684,7 +1684,7 @@ msgstr "Грайте у безкоштовне судоку онлайн: сім
 msgid "Play on higher difficulties for bigger multipliers"
 msgstr "Грайте на вищій складності, щоб отримати більші множники"
 
-#: src/screens/components/import-screen/import-review-guidance/import-review-guidance.tsx
+#: src/import/component/import-review-guidance.component.tsx
 msgid "Play starts from the printed clues"
 msgstr "Гра почнеться з надрукованих цифр"
 
@@ -1783,7 +1783,7 @@ msgstr "Текст піднятої поверхні"
 msgid "Read the Suuudokuuu privacy policy covering data collection, storage, and your rights."
 msgstr "Ознайомтеся з політикою конфіденційності Suuudokuuu: збір і зберігання даних та ваші права."
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Reading the puzzle…"
 msgstr "Зчитуємо головоломку…"
 
@@ -1791,7 +1791,7 @@ msgstr "Зчитуємо головоломку…"
 msgid "Ready for a real challenge"
 msgstr "Готові до справжнього виклику?"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Ready to play · {difficulty}"
 msgstr "Готово до гри · {difficulty}"
 
@@ -1799,7 +1799,7 @@ msgstr "Готово до гри · {difficulty}"
 msgid "Recent solves"
 msgstr "Недавні розв'язання"
 
-#: src/screens/components/import-screen/import-sources/import-sources.tsx
+#: src/import/component/import-sources.component.tsx
 msgid "Recognized on your device"
 msgstr "Розпізнавання на вашому пристрої"
 
@@ -1811,7 +1811,7 @@ msgstr "записується"
 msgid "Recording"
 msgstr "Запис"
 
-#: src/game/components/redo-button/redo-button.tsx
+#: src/game/component/redo-button.component.tsx
 msgid "Redo"
 msgstr "Повторити"
 
@@ -1865,11 +1865,11 @@ msgstr "Продовжити цю гру?"
 msgid "Retry loading development build"
 msgstr "Повторити завантаження збірки для розробки"
 
-#: src/game/components/hint-panel-header/hint-panel-header.tsx
+#: src/game/component/hint-panel-header.component.tsx
 msgid "Reveal"
 msgstr "Розкрити"
 
-#: src/game/components/hint-stepper-next/hint-stepper-next.tsx
+#: src/game/component/hint-stepper-next.component.tsx
 msgid "Reveals more of the hint"
 msgstr "Показує більше підказки"
 
@@ -1898,31 +1898,31 @@ msgstr "Час суперника, який треба побити"
 msgid "Row"
 msgstr "Рядок"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Row {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "У рядку {regionNumber} лишилась одна порожня клітинка — там стоїть {value}."
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Row {regionNumber} has one empty cell left."
 msgstr "У рядку {regionNumber} лишилась одна порожня клітинка."
 
-#: src/game/utils/game-get-cell-accessibility-label.util.ts
+#: src/game/util/game-get-cell-accessibility-label.util.ts
 msgid "Row {row}, column {column}, {value}"
 msgstr "Рядок {row}, стовпець {column}, {value}"
 
-#: src/game/utils/game-get-cell-accessibility-label.util.ts
+#: src/game/util/game-get-cell-accessibility-label.util.ts
 msgid "Row {row}, column {column}, {value}, wrong"
 msgstr "Рядок {row}, стовпець {column}, {value}, помилка"
 
-#: src/game/utils/game-get-cell-accessibility-label.util.ts
+#: src/game/util/game-get-cell-accessibility-label.util.ts
 msgid "Row {row}, column {column}, empty"
 msgstr "Рядок {row}, стовпець {column}, порожньо"
 
-#: src/game/utils/game-get-cell-accessibility-label.util.ts
+#: src/game/util/game-get-cell-accessibility-label.util.ts
 msgid "Row {row}, column {column}, empty, notes {noteList}"
 msgstr "Рядок {row}, стовпець {column}, порожньо, нотатки {noteList}"
 
-#: src/game/utils/game-get-cell-accessibility-label.util.ts
+#: src/game/util/game-get-cell-accessibility-label.util.ts
 msgid "Row {row}, column {column}, empty, notes {noteList}, crossed out {crossedOutList}"
 msgstr "Рядок {row}, стовпець {column}, порожня, нотатки {noteList}, закреслено {crossedOutList}"
 
@@ -1954,7 +1954,7 @@ msgstr "Зберегти попри все"
 msgid "Save your games, statistics, and themes to a file"
 msgstr "Зберегти ігри, статистику й теми у файл"
 
-#: src/screens/components/import-screen/import-sources/import-sources.tsx
+#: src/import/component/import-sources.component.tsx
 msgid "Scan a puzzle"
 msgstr "Сканувати судоку"
 
@@ -2007,11 +2007,11 @@ msgstr "Вибрана клітинка"
 msgid "Selected cell text"
 msgstr "Текст вибраної клітинки"
 
-#: src/screens/components/import-screen/import-entry-kind/import-entry-kind.tsx
+#: src/import/component/import-entry-kind.component.tsx
 msgid "Selected digit"
 msgstr "Вибрана цифра"
 
-#: src/game/hooks/use-share-game.hook.ts
+#: src/game/hook/use-share-game.hook.ts
 msgid "Send the puzzle to solve from scratch, or hand off your run to continue elsewhere."
 msgstr "Надішли судоку, щоб розв’язати з нуля, або передай свою партію, щоб продовжити деінде."
 
@@ -2036,14 +2036,14 @@ msgid "Shade cells that already have a number"
 msgstr "Затіняти клітинки, які вже мають число"
 
 #: src/daily/components/daily-share-button/daily-share-button.tsx
-#: src/game/hooks/use-share-game.hook.ts
+#: src/game/hook/use-share-game.hook.ts
 #: src/history/components/replay-share-action/replay-share-action.tsx
 #: src/screens/components/pause-screen/pause-screen-actions/pause-screen-actions.tsx
 #: src/screens/components/winner-screen/winner-screen-actions/winner-screen-actions.tsx
 msgid "Share puzzle"
 msgstr "Поділитися судоку"
 
-#: src/game/hooks/use-share-game.hook.ts
+#: src/game/hook/use-share-game.hook.ts
 msgid "Share this game"
 msgstr "Поділитися цією грою"
 
@@ -2055,11 +2055,11 @@ msgstr "Поділитися цим судоку"
 msgid "shareable"
 msgstr "можна поділитися"
 
-#: src/game/components/auto-candidates-button/auto-candidates-button.tsx
+#: src/game/component/auto-candidates-button.component.tsx
 msgid "Show all candidates"
 msgstr "Показати всі варіанти"
 
-#: src/game/components/hint-panel-show-answer/hint-panel-show-answer.tsx
+#: src/game/component/hint-panel-show-answer.component.tsx
 msgid "Show answer"
 msgstr "Показати відповідь"
 
@@ -2099,19 +2099,19 @@ msgstr "Менші цифри, щоб лишити більше місця на 
 msgid "Smallest digits for compact boards"
 msgstr "Найменші цифри для компактних дошок"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "So {cellList} can hold only {digitList}."
 msgstr "Тож клітинки {cellList} можуть містити лише {digitList}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in box {regionNumber}."
 msgstr "Тож цифри {digitList} не можуть стояти більше ніде в блоці {regionNumber}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in column {regionNumber}."
 msgstr "Тож цифри {digitList} не можуть стояти більше ніде в стовпці {regionNumber}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in row {regionNumber}."
 msgstr "Тож цифри {digitList} не можуть стояти більше ніде в рядку {regionNumber}."
 
@@ -2185,7 +2185,7 @@ msgstr "Статистика"
 msgid "Stayed in app"
 msgstr "Без виходу із застосунку"
 
-#: src/game/components/hint-stepper-progress/hint-stepper-progress.tsx
+#: src/game/component/hint-stepper-progress.component.tsx
 msgid "Step {currentStepNumber} of {stepCount}"
 msgstr "Крок {currentStepNumber} із {stepCount}"
 
@@ -2193,7 +2193,7 @@ msgstr "Крок {currentStepNumber} із {stepCount}"
 msgid "Step time"
 msgstr "Час ходу"
 
-#: src/game/hooks/use-confirm-run-replacement.hook.ts
+#: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/screens/components/game-screen/game.screen.tsx
 #: src/screens/components/pause-screen/pause.screen.tsx
 msgid "Stop current run?"
@@ -2215,7 +2215,7 @@ msgstr "Підказка приглушеної поверхні"
 msgid "Subtle surface text"
 msgstr "Текст приглушеної поверхні"
 
-#: src/game/components/field/field.tsx
+#: src/game/component/field.component.tsx
 msgid "Sudoku board, 9 by 9 cells"
 msgstr "Дошка судоку, 9 на 9 клітинок"
 
@@ -2244,11 +2244,11 @@ msgstr "Поверхні"
 msgid "Suuudokuuu — Free Online Sudoku, No Ads"
 msgstr "Suuudokuuu — безкоштовне судоку онлайн без реклами"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
+#: src/game/hook/use-share-game-state.hook.ts
 msgid "SuuudokuuU Challenge"
 msgstr "Виклик SuuudokuuU"
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
+#: src/game/hook/use-share-game-state.hook.ts
 msgid "SuuudokuuU game handoff"
 msgstr "Передача гри SuuudokuuU"
 
@@ -2260,7 +2260,7 @@ msgstr "Suuudokuuu відкрито в іншій вкладці. Закрийт
 msgid "Suuudokuuu rates every puzzle on the Sudoku Explainer (SE) scale, the same scale serious solvers use to compare how hard a puzzle actually is to reason through, not just how many clues it has."
 msgstr "Suuudokuuu оцінює кожне судоку за шкалою Sudoku Explainer (SE) — тією самою, якою досвідчені гравці порівнюють, наскільки складно судоку насправді продумати, а не лише скільки в ньому підказок."
 
-#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
+#: src/game/hook/use-share-game-state.hook.ts
 msgid "SuuudokuuU Sudoku Puzzle"
 msgstr "Судоку SuuudokuuU"
 
@@ -2284,7 +2284,7 @@ msgstr "Грайте не поспішаючи"
 msgid "Taller marks = sharper techniques"
 msgstr "Вищі позначки = складніші техніки"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Tap a cell to edit"
 msgstr "Торкніться клітинки, щоб змінити"
 
@@ -2316,31 +2316,31 @@ msgstr "Не вдалося зберегти файл резервної коп�
 msgid "The commit link could not be opened on this device."
 msgstr "Не вдалося відкрити посилання на коміт на цьому пристрої."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells hold exactly as many digits as there are cells, so {valueList} can only go in these cells."
 msgstr "Підсвічені клітинки містять рівно стільки цифр, скільки є клітинок, тож {valueList} може стояти лише в цих клітинках."
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "The highlighted cells leave {value} only one place."
 msgstr "Підсвічені клітинки залишають цифрі {value} лише одне місце."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells leave only {value} for the marked cell."
 msgstr "Підсвічені клітинки залишають лише {value} у позначеній клітинці."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 msgstr "Підсвічені клітинки ділять свої цифри між рядком чи стовпцем і блоком без повторень, тож {eliminationList}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells split into two colors for {valueList}, and exactly one color holds every {valueList}."
 msgstr "Виділені клітинки діляться на два кольори для {valueList}, і рівно один колір містить усі {valueList}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells would form a deadly pattern of {valueList} that leaves the puzzle with two solutions."
 msgstr "Підсвічені клітинки утворили б смертельний візерунок із {valueList}, і в головоломки було б два розв'язки."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells would leave a deadly pattern of {valueList}."
 msgstr "Підсвічені клітинки залишили б смертельний візерунок із {valueList}."
 
@@ -2348,11 +2348,11 @@ msgstr "Підсвічені клітинки залишили б смертел
 msgid "The install link could not be opened. Check your browser settings and try again."
 msgstr "Не вдалося відкрити посилання для інсталяції. Перевірте налаштування браузера й повторіть спробу."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The marked cell sees every highlighted digit except {value}."
 msgstr "Позначена клітинка бачить усі підсвічені цифри, крім {value}."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "Позначені клітинки або бачать обидва кольори, або мають колір, що суперечить сам собі, тож {eliminationList}."
 
@@ -2380,7 +2380,7 @@ msgstr "Редактор теми"
 msgid "Theme name"
 msgstr "Назва теми"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "These cells conflict"
 msgstr "Ці клітинки конфліктують"
 
@@ -2392,15 +2392,15 @@ msgstr "Цю дошку цього разу не завершено. Борот�
 msgid "This file is not a {appName} backup, or it was made by a newer version of the app."
 msgstr "Цей файл не є резервною копією {appName} або створений новішою версією застосунку."
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "This puzzle could not be checked"
 msgstr "Не вдалося перевірити цю головоломку"
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "This puzzle is already complete"
 msgstr "Цю головоломку вже завершено"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "This reveals the marked cell's digit from the solution."
 msgstr "Це відкриває цифру позначеної клітинки з розв’язку."
 
@@ -2447,7 +2447,7 @@ msgstr "Крихітний"
 msgid "Tips for high scores"
 msgstr "Поради для високих результатів"
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "Щоб уникнути смертельного візерунка, {eliminationList}."
 
@@ -2468,7 +2468,7 @@ msgstr "Забагато помилок"
 msgid "Track your solved Sudoku puzzles, best times, and scores across every difficulty."
 msgstr "Стежте за розв’язаними судоку, найкращим часом і балами на всіх рівнях складності."
 
-#: src/screens/components/import-screen/import-status/import-status.tsx
+#: src/import/component/import-status.component.tsx
 msgid "Try a closer, straighter photo"
 msgstr "Сфотографуйте ближче й рівніше"
 
@@ -2482,11 +2482,11 @@ msgstr "Спробувати ще раз"
 msgid "Try Again"
 msgstr "Спробувати ще раз"
 
-#: src/game/utils/game-get-pattern-narration.util.ts
+#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Try each highlighted possibility in turn and follow what it forces."
 msgstr "Спробуйте по черзі кожну підсвічену можливість і простежте, що з неї випливає."
 
-#: src/screens/components/import-screen/import-sources/import-sources.tsx
+#: src/import/component/import-sources.component.tsx
 msgid "Type it in"
 msgstr "Вручну"
 
@@ -2507,7 +2507,7 @@ msgstr "Не вдалося відкрити посилання"
 msgid "Unable to start installation"
 msgstr "Не вдалося почати інсталяцію"
 
-#: src/game/components/undo-button/undo-button.tsx
+#: src/game/component/undo-button.component.tsx
 msgid "Undo"
 msgstr "Відмінити"
 
@@ -2612,7 +2612,7 @@ msgstr "Теплі золоті акценти для яскравішої до�
 msgid "We could not load the latest development build. Please try again."
 msgstr "Не вдалося завантажити найновішу збірку для розробки. Повторіть спробу."
 
-#: src/game/utils/game-get-step-narration.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "Whichever way the highlighted pivot cell is solved, one of its pincer cells becomes {valueList}."
 msgstr "Як би не розв'язалася підсвічена клітинка-опора, одна з її клітинок-кліщів стає {valueList}."
 

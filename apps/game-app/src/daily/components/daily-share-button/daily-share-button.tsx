@@ -4,8 +4,8 @@ import { use } from 'react';
 
 import { ShareIconConstant } from '../../../@generic/constant/share-icon.constant.ts';
 import { AppLinkButton } from '../../../chrome/component/app-link-button.component.tsx';
-import { useShareGameState } from '../../../game/hooks/use-share-game-state/use-share-game-state.hook.ts';
-import { decodeSharedGameState } from '../../../game/utils/decode-shared-game-state.util.ts';
+import { useShareGameState } from '../../../game/hook/use-share-game-state.hook.ts';
+import { decodeSharedGameState } from '../../../game/util/decode-shared-game-state.util.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { DailyShareButtonSelectors } from './daily-share-button.selectors.ts';

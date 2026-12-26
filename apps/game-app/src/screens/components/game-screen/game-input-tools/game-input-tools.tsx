@@ -2,14 +2,14 @@ import { View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { AutoCandidatesButton } from '../../../../game/components/auto-candidates-button/auto-candidates-button.tsx';
-import { HintButton } from '../../../../game/components/hint-button/hint-button.tsx';
-import { InputModeButton } from '../../../../game/components/input-mode-button/input-mode-button.tsx';
-import { RedoButton } from '../../../../game/components/redo-button/redo-button.tsx';
-import { UndoButton } from '../../../../game/components/undo-button/undo-button.tsx';
+import { AutoCandidatesButton } from '../../../../game/component/auto-candidates-button.component.tsx';
+import { HintButton } from '../../../../game/component/hint-button.component.tsx';
+import { InputModeButton } from '../../../../game/component/input-mode-button.component.tsx';
+import { RedoButton } from '../../../../game/component/redo-button.component.tsx';
+import { UndoButton } from '../../../../game/component/undo-button.component.tsx';
 import { HiddenFromAccessibilityPropsConstant } from '../../../../game/constant/hidden-from-accessibility-props.constant.ts';
-import { useGameSnapshot } from '../../../../game/hooks/use-game-snapshot.hook.ts';
-import { useCurrentRunValue } from '../../../../game/query/use-current-run.query.ts';
+import { useCurrentRunValue } from '../../../../game/hook/use-current-run.hook.ts';
+import { useGameSnapshot } from '../../../../game/hook/use-game-snapshot.hook.ts';
 
 import { GameInputToolsStyles as styles } from './game-input-tools.styles.ts';
 

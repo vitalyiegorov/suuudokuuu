@@ -1,0 +1,88 @@
+import { useLingui } from '@lingui/react/macro';
+import { HintLevelEnum, HintRegionKindEnum } from '@suuudokuuu/field-core';
+import { use, useEffect, useRef } from 'react';
+import { AccessibilityInfo, ScrollView, type ScrollViewInstance } from 'react-native';
+
+import { isDefined } from '@rnw-community/shared';
+
+import { BlackText } from '../../chrome/component/black-text.component.tsx';
+import { ThemeContext } from '../../theme/context/theme.context.ts';
+import { HintStepNarrationSelectors } from '../enum/hint-step-narration-selectors.enum.ts';
+import { HintStepNarrationStyles as styles } from '../style/hint-step-narration.style.ts';
+import { gameGetCellName } from '../util/game-get-cell-name.util.ts';
+import { gameGetPatternNarration } from '../util/game-get-pattern-narration.util.ts';
+import { gameGetSubsetNudge } from '../util/game-get-subset-nudge.util.ts';
+
+import type { HintRegionInterface, StepScriptInterface } from '@suuudokuuu/field-core';
+
+interface Props {
+    readonly hintLevel: HintLevelEnum;
+    readonly hintRegion: HintRegionInterface | null;
+    readonly stepScript: StepScriptInterface;
+}
+
+export const HintLevelNarration = ({ hintLevel, hintRegion, stepScript }: Props) => {
+    const { i18n, t } = useLingui();
+    const { theme } = use(ThemeContext);
+    const narrationScrollRef = useRef<ScrollViewInstance>(null);
+
+    const regionNumber = hintRegion?.number;
+    const regionCell = hintRegion?.cell;
+
+    const subsetNudge = gameGetSubsetNudge(stepScript.steps);
+
+    const getNarrationText = () => {
+        if (hintLevel === HintLevelEnum.PATTERN) {
+            return i18n._(gameGetPatternNarration(stepScript, hintRegion, i18n));
+        }
+
+        if (isDefined(subsetNudge)) {
+            return i18n._(subsetNudge);
+        }
+
+        if (hintRegion?.kind === HintRegionKindEnum.ROW) {
+            return t`Look at row ${regionNumber}.`;
+        }
+
+        if (hintRegion?.kind === HintRegionKindEnum.COLUMN) {
+            return t`Look at column ${regionNumber}.`;
+        }
+
+        if (hintRegion?.kind === HintRegionKindEnum.BOX) {
+            return t`Look at box ${regionNumber}.`;
+        }
+
+        if (hintRegion?.kind === HintRegionKindEnum.CELL && isDefined(regionCell)) {
+            const cellName = gameGetCellName(regionCell);
+
+            return t`Look around cell ${cellName}.`;
+        }
+
+        return t`Look at the highlighted cells.`;
+    };
+    const narrationText = getNarrationText();
+
+    const narrationStyles = [styles.narration, { color: theme.colors.surface.raisedText }];
+
+    useEffect(() => {
+        AccessibilityInfo.announceForAccessibility(narrationText);
+    }, [narrationText]);
+
+    const handleNarrationContentSizeChange = () => {
+        narrationScrollRef.current?.flashScrollIndicators();
+    };
+
+    return (
+        <ScrollView
+            onContentSizeChange={handleNarrationContentSizeChange}
+            persistentScrollbar
+            ref={narrationScrollRef}
+            style={styles.narrationScroll}
+            testID={HintStepNarrationSelectors.NARRATION_SCROLL}
+        >
+            <BlackText accessibilityLiveRegion="polite" style={narrationStyles} testID={HintStepNarrationSelectors.Narration}>
+                {narrationText}
+            </BlackText>
+        </ScrollView>
+    );
+};

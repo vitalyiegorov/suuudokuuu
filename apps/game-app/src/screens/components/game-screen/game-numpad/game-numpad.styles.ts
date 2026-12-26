@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native-unistyles';
 
 import { GamePanelWideRowWidthConstant } from '../../../../game/constant/board-cell-size.constant.ts';
 import { GameNumpadWideGapConstant } from '../../../../game/constant/game-numpad-digits.constant.ts';
-import { gameGetNumpadRowWidth } from '../../../../game/utils/game-get-numpad-row-width.util.ts';
+import { gameGetNumpadRowWidth } from '../../../../game/util/game-get-numpad-row-width.util.ts';
 
 export const GameNumpadStyles = StyleSheet.create((theme, rt) => ({
     scroll: {

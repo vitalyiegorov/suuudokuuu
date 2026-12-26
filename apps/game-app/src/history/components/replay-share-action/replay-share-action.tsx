@@ -5,7 +5,7 @@ import { use } from 'react';
 
 import { ShareIconConstant } from '../../../@generic/constant/share-icon.constant.ts';
 import { AppIconButton } from '../../../chrome/component/app-icon-button.component.tsx';
-import { useShareGameState } from '../../../game/hooks/use-share-game-state/use-share-game-state.hook.ts';
+import { useShareGameState } from '../../../game/hook/use-share-game-state.hook.ts';
 import { ThemeContext } from '../../../theme/context/theme.context.ts';
 
 import { ReplayShareActionSelectors } from './replay-share-action.selectors.ts';
