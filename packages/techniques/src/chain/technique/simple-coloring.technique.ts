@@ -42,10 +42,9 @@ export class SimpleColoringTechnique implements TechniqueStrategyInterface {
 
         for (let unitPosition = 0; unitPosition < index.units.length; unitPosition += 1) {
             const candidateCells = index.getUnitValueEntry(unitPosition, value).cells;
-            const [firstCell, secondCell] = candidateCells;
 
-            if (candidateCells.length === 2 && isDefined(firstCell) && isDefined(secondCell)) {
-                this.addEdge(adjacencyByKey, cellsByKey, firstCell, secondCell);
+            if (candidateCells.length === 2) {
+                this.addEdge(adjacencyByKey, cellsByKey, candidateCells);
             }
         }
 
@@ -55,9 +54,12 @@ export class SimpleColoringTechnique implements TechniqueStrategyInterface {
     private addEdge(
         adjacencyByKey: Map<string, Set<string>>,
         cellsByKey: Map<string, CellInterface>,
-        firstCell: CellInterface,
-        secondCell: CellInterface
+        [firstCell, secondCell]: readonly CellInterface[]
     ): void {
+        if (!isDefined(firstCell) || !isDefined(secondCell)) {
+            return;
+        }
+
         const firstKey = CandidateContext.getCellKey(firstCell);
         const secondKey = CandidateContext.getCellKey(secondCell);
         const firstNeighbors = adjacencyByKey.get(firstKey) ?? new Set<string>();
@@ -80,35 +82,26 @@ export class SimpleColoringTechnique implements TechniqueStrategyInterface {
 
         for (const startKey of adjacencyByKey.keys()) {
             if (!visitedKeys.has(startKey)) {
-                components.push(this.colorComponent(startKey, adjacencyByKey, allCellsByKey, visitedKeys));
+                const scan: ColoringScanInterface = {
+                    adjacencyByKey,
+                    allCellsByKey,
+                    cellsByKey: new Map<string, CellInterface>(),
+                    colorsByKey: new Map<string, ColorType>([[startKey, 0]]),
+                    pendingKeys: [startKey],
+                    visitedKeys
+                };
+
+                visitedKeys.add(startKey);
+
+                for (const pendingKey of scan.pendingKeys) {
+                    this.colorPendingCell(scan, pendingKey);
+                }
+
+                components.push({ colorsByKey: scan.colorsByKey, cellsByKey: scan.cellsByKey });
             }
         }
 
         return components;
-    }
-
-    private colorComponent(
-        startKey: string,
-        adjacencyByKey: Map<string, Set<string>>,
-        allCellsByKey: Map<string, CellInterface>,
-        visitedKeys: Set<string>
-    ): ColoredComponentInterface {
-        const scan: ColoringScanInterface = {
-            adjacencyByKey,
-            allCellsByKey,
-            cellsByKey: new Map<string, CellInterface>(),
-            colorsByKey: new Map<string, ColorType>([[startKey, 0]]),
-            pendingKeys: [startKey],
-            visitedKeys
-        };
-
-        visitedKeys.add(startKey);
-
-        for (const pendingKey of scan.pendingKeys) {
-            this.colorPendingCell(scan, pendingKey);
-        }
-
-        return { colorsByKey: scan.colorsByKey, cellsByKey: scan.cellsByKey };
     }
 
     private colorPendingCell(scan: ColoringScanInterface, currentKey: string): void {

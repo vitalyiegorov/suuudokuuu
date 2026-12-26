@@ -24,7 +24,7 @@ describe('HypothesisPropagator', () => {
     it.each([defaultSudokuConfig, { ...defaultSudokuConfig, fieldSize: 4, fieldGroupWidth: 2, fieldGroupHeight: 2 }])(
         'preserves row-major unit and peer indexes for a $fieldSize-cell layout',
         config => {
-            const context = new CandidateContext(
+            const context = CandidateContext.fromCandidateMap(
                 config,
                 Array.from({ length: config.fieldSize }, (_, y) =>
                     Array.from({ length: config.fieldSize }, (__, x) => ({

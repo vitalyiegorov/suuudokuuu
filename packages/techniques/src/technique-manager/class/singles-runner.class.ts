@@ -127,7 +127,7 @@ export class SinglesRunner {
         const cell = getIndexedCell(context.getCells(), foundCellIndex);
         const [value = 0] = getMaskValues(foundMask, context.getValues().length);
 
-        this.steps.push(createPlacementResult(technique, cell, value, [cell]));
+        this.steps.push(createPlacementResult(technique, cell, value));
         candidateMasks[foundCellIndex] = 0;
 
         for (const { unitPosition } of context.geometry.unitPlacesByCellIndex[foundCellIndex] ?? []) {

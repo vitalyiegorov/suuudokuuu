@@ -27,7 +27,7 @@ const readExactly = (puzzleString: string) => ({
     )
 });
 const misreadProbability = { wrongDigit: 0.95, likelierDigit: 0.04, printedDigit: 0.03, otherDigit: 0.0025 };
-const misread = (puzzleString: string, cellIndex: number, wrongDigit: number, printedProbability = misreadProbability.printedDigit) => {
+const misread = (puzzleString: string, cellIndex: number, wrongDigit: number) => {
     const exact = readExactly(puzzleString);
 
     return {
@@ -41,7 +41,9 @@ const misread = (puzzleString: string, cellIndex: number, wrongDigit: number, pr
                           return misreadProbability.wrongDigit;
                       }
 
-                      return digitIndex + 1 === Number(puzzleString[cellIndex]) ? printedProbability : misreadProbability.otherDigit;
+                      return digitIndex + 1 === Number(puzzleString[cellIndex])
+                          ? misreadProbability.printedDigit
+                          : misreadProbability.otherDigit;
                   })
                 : probabilities
         )
@@ -151,7 +153,13 @@ describe('recognized puzzle import', () => {
 
     it.effect('leaves a misread clue alone when the classifier gave the printed digit almost no chance', () =>
         Effect.sync(() => {
-            const read = misread(easyPuzzle, 0, 3, misreadProbability.otherDigit);
+            const read = misread(easyPuzzle, 0, 3);
+            const printedDigit = Number(easyPuzzle[0]);
+
+            read.probabilities[0] =
+                read.probabilities[0]?.map((probability, index) =>
+                    index + 1 === printedDigit ? misreadProbability.otherDigit : probability
+                ) ?? null;
 
             assert.strictEqual(repairRecognizedPuzzle(read, uncertainConfidence)?.clueString, read.puzzleString);
         })

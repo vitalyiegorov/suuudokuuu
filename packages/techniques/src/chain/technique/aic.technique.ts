@@ -43,12 +43,19 @@ export class AICTechnique implements TechniqueStrategyInterface {
         const graph = getContextCandidateLinkGraph(context);
         const { directTarget: target } = getSearchScope(context, searchTarget);
         const startNodes = this.getStartNodes(graph, target);
+        const scanBase = this.createScanBase(context, graph, target);
 
-        if (target) {
-            return this.findTargetResults(context, graph, startNodes, target);
+        for (const startNode of startNodes) {
+            const scan = this.createScan(scanBase, startNode);
+
+            this.collectStartNodeResults(scan, startNode);
+
+            if (scan.hasTargetResult) {
+                return scanBase.results;
+            }
         }
 
-        return this.findBroadResults(context, graph, startNodes);
+        return target ? scanBase.results : getCanonicalTechniqueResults(scanBase.results);
     }
 
     private collectResults(scan: AICScanInterface, requiresStrongLink: boolean): void {
@@ -81,49 +88,9 @@ export class AICTechnique implements TechniqueStrategyInterface {
         }
     }
 
-    private findTargetResults(
-        context: CandidateContext,
-        graph: CandidateLinkGraphInterface,
-        startNodes: CandidateNodeInterface[],
-        target: TechniqueSearchTargetInterface
-    ): TechniqueResultInterface[] {
-        const results: TechniqueResultInterface[] = [];
-        const scanBase = this.createScanBase(context, graph, results, target);
-
-        for (const startNode of startNodes) {
-            const scan = this.createScan(scanBase, startNode);
-
-            this.collectStartNodeResults(scan, startNode);
-
-            if (scan.hasTargetResult) {
-                return results;
-            }
-        }
-
-        return results;
-    }
-
-    private findBroadResults(
-        context: CandidateContext,
-        graph: CandidateLinkGraphInterface,
-        startNodes: CandidateNodeInterface[]
-    ): TechniqueResultInterface[] {
-        const results: TechniqueResultInterface[] = [];
-        const scanBase = this.createScanBase(context, graph, results);
-
-        for (const startNode of startNodes) {
-            const scan = this.createScan(scanBase, startNode);
-
-            this.collectStartNodeResults(scan, startNode);
-        }
-
-        return getCanonicalTechniqueResults(results);
-    }
-
     private createScanBase(
         context: CandidateContext,
         graph: CandidateLinkGraphInterface,
-        results: TechniqueResultInterface[],
         target?: TechniqueSearchTargetInterface
     ): AICScanBaseType {
         const targetCellNodes = isDefined(target) ? this.getTargetCellNodes(graph, target) : EMPTY_NODES;
@@ -131,7 +98,7 @@ export class AICTechnique implements TechniqueStrategyInterface {
         return {
             context,
             graph,
-            results,
+            results: [],
             target,
             targetCellNodes,
             onPathByNodeIndex: new Uint8Array(graph.nodeCount),

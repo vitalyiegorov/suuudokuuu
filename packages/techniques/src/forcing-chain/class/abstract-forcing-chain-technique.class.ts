@@ -75,7 +75,7 @@ export abstract class AbstractForcingChainTechnique implements TechniqueStrategy
 
         const propagations = branches.map(propagateBranch);
 
-        scan.results.push(...createForcingChainResults(this.technique, scan.propagator.getBoard(), propagations, scan.scope));
+        scan.results.push(...createForcingChainResults(this.technique, scan, propagations));
 
         return !isDefined(scan.scope.directTarget) || scan.results.length === 0;
     }

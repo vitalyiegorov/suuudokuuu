@@ -47,7 +47,9 @@ export class HiddenSingleTechnique implements TechniqueStrategyInterface {
                     const [targetCell] = index.getUnitValueEntry(unitPosition, value).cells;
 
                     if (isDefined(targetCell) && context.getCandidates(targetCell).length > 1) {
-                        results.push(this.createResult(context, index.units[unitPosition]?.cells ?? [], targetCell, value));
+                        const placement = createPlacementResult(this.technique, targetCell, value);
+
+                        results.push(this.createResult(context, index.units[unitPosition]?.cells ?? [], placement));
                     }
                 }
             }
@@ -59,11 +61,13 @@ export class HiddenSingleTechnique implements TechniqueStrategyInterface {
     private createResult(
         context: CandidateContext,
         unitCells: readonly CellInterface[],
-        targetCell: CellInterface,
-        value: number
+        placement: TechniqueResultInterface
     ): TechniqueResultInterface {
+        const { cell: targetCell, value } = placement;
+
         return {
-            ...createPlacementResult(this.technique, targetCell, value, unitCells),
+            ...placement,
+            reasonCells: [...unitCells],
             get blockingCells() {
                 return findBlockingCells(
                     context.getCells().filter(cell => cell.value === value),

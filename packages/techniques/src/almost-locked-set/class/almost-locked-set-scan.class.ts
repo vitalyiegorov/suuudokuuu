@@ -1,5 +1,10 @@
+import { isEmptyArray } from '@rnw-community/shared';
+
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
 import { countMaskBits } from '../../@generic/util/count-mask-bits.util';
+import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
 import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
 import { getMaskPositions } from '../../@generic/util/get-mask-positions.util';
 import { getMaskValues } from '../../@generic/util/get-mask-values.util';
 import { getPositionBit } from '../../@generic/util/get-position-bit.util';
@@ -7,6 +12,7 @@ import { hasMaskValue } from '../../@generic/util/has-mask-value.util';
 
 import type { CandidateContext } from '../../@generic/class/candidate-context.class';
 import type { UnitValueIndex } from '../../@generic/class/unit-value-index.class';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
 import type { AlmostLockedSetInterface } from '../interface/almost-locked-set.interface';
 import type { ValueGroupInterface } from '../interface/value-group.interface';
 
@@ -19,6 +25,7 @@ export class AlmostLockedSetScan {
     private readonly valueSlotCount: number;
     private readonly seerRanks: number[];
     private readonly sharedSetKeys = new Set<string>();
+    private readonly groupsByKey = new Map<number, ValueGroupInterface>();
     private readonly groupsByFirstCandidate: ValueGroupInterface[][] = [];
     private readonly linksByGroup = new Map<ValueGroupInterface, readonly number[]>();
 
@@ -40,11 +47,44 @@ export class AlmostLockedSetScan {
         return links;
     }
 
+    createResults(first: AlmostLockedSetInterface, second: AlmostLockedSetInterface, restrictedValue: number): TechniqueResultInterface[] {
+        const { context } = this;
+        const cells = context.getCells();
+        const eliminations = first.valueGroups.flatMap(({ value, seerCellIndexes }) => {
+            const secondSeerCellIndexes =
+                value === restrictedValue ? [] : (second.valueGroups.find(group => group.value === value)?.seerCellIndexes ?? []);
+
+            return isEmptyArray(secondSeerCellIndexes)
+                ? []
+                : seerCellIndexes
+                      .filter(cellIndex => secondSeerCellIndexes.includes(cellIndex))
+                      .map(cellIndex => ({ cell: getIndexedCell(cells, cellIndex), value }));
+        });
+
+        if (isEmptyArray(eliminations) || first.cellIndexes.some(cellIndex => second.cellIndexes.includes(cellIndex))) {
+            return [];
+        }
+
+        const patternCells = [...first.cellIndexes, ...second.cellIndexes].map(cellIndex => getIndexedCell(cells, cellIndex));
+        const patternValues = new Set([restrictedValue, ...eliminations.map(elimination => elimination.value)]);
+
+        return createEliminationResults(SolutionTechniqueEnum.ALSXZ, eliminations, patternCells).map(result => ({
+            ...result,
+            patternCandidates: patternCells.flatMap(cell =>
+                context
+                    .getCandidates(cell)
+                    .filter(value => patternValues.has(value))
+                    .map(value => ({ cell, value }))
+            )
+        }));
+    }
+
     private scanUnit(unitPosition: number, cellIndexes: readonly number[]): void {
         const masks = cellIndexes.map(cellIndex => this.index.candidateMasks[cellIndex] ?? 0);
         const positions = this.context.geometry.values.map(value => value - 1).filter(position => countMaskBits(masks[position] ?? 0) > 1);
-        const groupsByKey = new Map<number, ValueGroupInterface>();
-        const visit = (start: number, parentPositionMask: number, parentValueMask: number, cellCount: number): void => {
+        const visit = (start: number, parentPositionMask: number, parentValueMask: number): void => {
+            const cellCount = countMaskBits(parentPositionMask) + 1;
+
             for (let order = start; order < positions.length; order += 1) {
                 const position = positions[order] ?? 0;
                 const positionMask = parentPositionMask | getPositionBit(position);
@@ -52,19 +92,20 @@ export class AlmostLockedSetScan {
                 const spareValueCount = countMaskBits(valueMask) - cellCount;
 
                 if (spareValueCount === 1 && cellCount < positions.length) {
-                    this.addSet(unitPosition, positionMask, valueMask, groupsByKey);
+                    this.addSet(unitPosition, positionMask, valueMask);
                 }
 
                 if (spareValueCount <= positions.length - order) {
-                    visit(order + 1, positionMask, valueMask, cellCount + 1);
+                    visit(order + 1, positionMask, valueMask);
                 }
             }
         };
 
-        visit(0, 0, 0, 1);
+        visit(0, 0, 0);
+        this.groupsByKey.clear();
     }
 
-    private addSet(unitPosition: number, positionMask: number, valueMask: number, groupsByKey: Map<number, ValueGroupInterface>): void {
+    private addSet(unitPosition: number, positionMask: number, valueMask: number): void {
         const { maxGroupSpan, unitDescriptors, values } = this.context.geometry;
         const unitCellIndexes = unitDescriptors[unitPosition]?.cellIndexes ?? [];
         const cellIndexes = getMaskPositions(positionMask).map(position => unitCellIndexes[position] ?? noCellIndex);
@@ -82,9 +123,9 @@ export class AlmostLockedSetScan {
         const valueGroups = getMaskValues(valueMask, values.length).map(value => {
             const valuePositionMask = positionMask & this.index.getPositionMask(unitPosition, value);
             const groupKey = valuePositionMask * this.valueSlotCount + value;
-            const valueGroup = groupsByKey.get(groupKey) ?? this.createValueGroup(unitPosition, valuePositionMask, value);
+            const valueGroup = this.groupsByKey.get(groupKey) ?? this.createValueGroup(unitPosition, valuePositionMask, value);
 
-            groupsByKey.set(groupKey, valueGroup);
+            this.groupsByKey.set(groupKey, valueGroup);
             valueGroup.setPositions.push(this.almostLockedSets.length);
 
             return valueGroup;

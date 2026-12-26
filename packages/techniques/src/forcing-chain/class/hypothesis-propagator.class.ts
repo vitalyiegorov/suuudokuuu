@@ -14,6 +14,8 @@ import { getPropagationKey } from '../util/get-propagation-key.util';
 import { HypothesisPathTracer } from './hypothesis-path-tracer.class';
 
 import type { CandidateContext } from '../../@generic/class/candidate-context.class';
+import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface';
+import type { ForcingBranchInterface } from '../../@generic/interface/forcing-branch.interface';
 import type { ForcingContradictionType } from '../../@generic/type/forcing-contradiction.type';
 import type { HypothesisBoardInterface } from '../interface/hypothesis-board.interface';
 import type { HypothesisPlacementsInterface } from '../interface/hypothesis-placements.interface';
@@ -64,6 +66,29 @@ export class HypothesisPropagator {
 
     getBoard(): HypothesisBoardInterface {
         return this.board;
+    }
+
+    createForcingBranch(
+        propagation: HypothesisPropagationInterface,
+        outcome: ForcingBranchInterface['outcome'],
+        getPathCellIndexes: () => number[]
+    ): ForcingBranchInterface {
+        const { cells } = this.board;
+        const getCandidate = (cellIndex: number): CandidateEliminationInterface => ({
+            cell: getIndexedCell(cells, cellIndex),
+            value: propagation.placedValues[cellIndex] ?? 0
+        });
+        let implications: CandidateEliminationInterface[] | undefined;
+
+        return {
+            assumption: getCandidate(propagation.placedCellIndexes[0] ?? -1),
+            get implications(): CandidateEliminationInterface[] {
+                implications ??= getPathCellIndexes().slice(1).map(getCandidate);
+
+                return implications;
+            },
+            outcome
+        };
     }
 
     propagate(cellIndex: number, value: number): HypothesisPropagationInterface {

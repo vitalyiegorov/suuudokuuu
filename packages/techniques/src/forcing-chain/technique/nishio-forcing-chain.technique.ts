@@ -8,7 +8,6 @@ import { isSameCell } from '../../@generic/util/is-same-cell.util';
 import { AbstractForcingChainTechnique } from '../class/abstract-forcing-chain-technique.class';
 import { HypothesisPathTracer } from '../class/hypothesis-path-tracer.class';
 import { FORCING_CHAIN_MIN_CELLS } from '../constant/forcing-chain-min-cells.constant';
-import { createForcingBranch } from '../util/create-forcing-branch.util';
 import { getHypothesisReasonCells } from '../util/get-hypothesis-reason-cells.util';
 import { hasForcingChainScanBudget } from '../util/has-forcing-chain-scan-budget.util';
 import { propagateForScan } from '../util/propagate-for-scan.util';
@@ -67,18 +66,15 @@ export class NishioForcingChainTechnique extends AbstractForcingChainTechnique {
         }
 
         const branches = [
-            createForcingBranch(board, propagation, contradiction, () =>
+            scan.propagator.createForcingBranch(propagation, contradiction, () =>
                 new HypothesisPathTracer(board, propagation).getEliminationPath(propagation.contradictionEliminations)
             )
         ];
 
         scan.results.push(
-            ...createEliminationResults(
-                this.technique,
-                [{ cell: getIndexedCell(board.cells, cellIndex), value }],
-                reasonCells,
-                reasonCells.length
-            ).map(result => ({ ...result, branches }))
+            ...createEliminationResults(this.technique, [{ cell: getIndexedCell(board.cells, cellIndex), value }], reasonCells).map(
+                result => ({ ...result, chainLength: reasonCells.length, branches })
+            )
         );
 
         return !isDefined(scan.scope.directTarget);

@@ -21,12 +21,12 @@ export class PointingTechnique extends AbstractSizedTechnique {
             for (const value of context.getValues()) {
                 if (countMaskBits(index.getPositionMask(unitPosition, value)) === this.size) {
                     const { cells } = index.getUnitValueEntry(unitPosition, value);
-                    const rowEliminations = this.getLineEliminations(context, cells, value, 'row');
-                    const columnEliminations = this.getLineEliminations(context, cells, value, 'column');
+                    const rowCells = this.getLineOutsideGroup(context, cells, 'row');
+                    const columnCells = this.getLineOutsideGroup(context, cells, 'column');
 
                     results.push(
-                        ...createEliminationResults(this.technique, rowEliminations, cells),
-                        ...createEliminationResults(this.technique, columnEliminations, cells)
+                        ...createEliminationResults(this.technique, this.getLineEliminations(context, rowCells, value), cells),
+                        ...createEliminationResults(this.technique, this.getLineEliminations(context, columnCells, value), cells)
                     );
                 }
             }
@@ -35,28 +35,33 @@ export class PointingTechnique extends AbstractSizedTechnique {
         return results;
     }
 
+    private getLineOutsideGroup(context: CandidateContext, cells: readonly CellInterface[], lineType: LineType): readonly CellInterface[] {
+        const indexes = getUniqueValues(cells.map(cell => (lineType === 'row' ? cell.y : cell.x)));
+        const [index] = indexes;
+        const [firstCell] = cells;
+
+        if (indexes.length !== 1 || !isDefined(index) || !isDefined(firstCell)) {
+            return [];
+        }
+
+        const lineCells = lineType === 'row' ? context.getRowCells(index) : context.getColumnCells(index);
+
+        return lineCells.filter(cell => cell.group !== firstCell.group);
+    }
+
     private getLineEliminations(
         context: CandidateContext,
         cells: readonly CellInterface[],
-        value: number,
-        lineType: LineType
+        value: number
     ): CandidateEliminationInterface[] {
-        const indexes = getUniqueValues(cells.map(cell => (lineType === 'row' ? cell.y : cell.x)));
-        const [index] = indexes;
+        const eliminations: CandidateEliminationInterface[] = [];
 
-        if (indexes.length !== 1 || !isDefined(index)) {
-            return [];
+        for (const cell of cells) {
+            if (context.getCandidates(cell).includes(value)) {
+                eliminations.push({ cell, value });
+            }
         }
 
-        const [firstCell] = cells;
-
-        if (!isDefined(firstCell)) {
-            return [];
-        }
-
-        const { group } = firstCell;
-        const lineCells = lineType === 'row' ? context.getRowCells(index) : context.getColumnCells(index);
-
-        return lineCells.filter(cell => cell.group !== group && context.getCandidates(cell).includes(value)).map(cell => ({ cell, value }));
+        return eliminations;
     }
 }

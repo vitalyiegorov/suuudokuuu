@@ -37,10 +37,9 @@ const createBandConfig = (difficulty: DifficultyEnum, band: DifficultyBandInterf
 const createAttempt = (
     config: SudokuConfigInterface,
     difficulty: DifficultyEnum,
-    matchBand: (sudoku: Sudoku) => PuzzleBandMatchInterface,
-    random: SeededRandomType
+    matchBand: (sudoku: Sudoku) => PuzzleBandMatchInterface
 ): AttemptInterface => {
-    const sudoku = new Sudoku({ ...config, random });
+    const sudoku = new Sudoku(config);
 
     sudoku.create(difficulty);
 
@@ -70,10 +69,10 @@ export const forgePuzzle = (
     const config = createBandConfig(difficulty, band);
     const matchBand = createPuzzleBandMatcher(band);
     const attemptSeedRandom = createSeededRandom(seed);
-    let bestAttempt = createAttempt(config, difficulty, matchBand, createAttemptRandom(attemptSeedRandom));
+    let bestAttempt = createAttempt({ ...config, random: createAttemptRandom(attemptSeedRandom) }, difficulty, matchBand);
 
     for (let attempt = 1; attempt < maxAttempts && !bestAttempt.match.isWithinBand; attempt += 1) {
-        const attemptResult = createAttempt(config, difficulty, matchBand, createAttemptRandom(attemptSeedRandom));
+        const attemptResult = createAttempt({ ...config, random: createAttemptRandom(attemptSeedRandom) }, difficulty, matchBand);
 
         if (attemptResult.match.isWithinBand || (attemptResult.match.isAboveSimplerLadder && !bestAttempt.match.isAboveSimplerLadder)) {
             bestAttempt = attemptResult;

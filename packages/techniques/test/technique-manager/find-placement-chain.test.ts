@@ -67,11 +67,19 @@ const isChainBandTechnique = (technique: SolutionTechniqueEnum): boolean =>
 const createChainBandStrategies = (): TechniqueStrategyInterface[] =>
     createTechniqueStrategies().filter(strategy => isChainBandTechnique(strategy.technique));
 
+const createContext = (board: string, eliminationTuples: readonly (readonly [number, number, number])[] = []): CandidateContext => {
+    const sudoku = createSudoku(board);
+
+    return CandidateContext.fromSudoku(sudoku).withEliminations(
+        eliminationTuples.map(([y, x, value]) => ({ cell: getFieldCell(sudoku.Field, { x, y }), value }))
+    );
+};
+
 const findHint = (
     sudoku: Sudoku,
     eliminations: CandidateEliminationInterface[] = [],
     strategies: TechniqueStrategyInterface[] = createTechniqueStrategies()
-): TechniqueResultInterface[] => findPlacementChain(sudoku, strategies, eliminations, true);
+): TechniqueResultInterface[] => findPlacementChain(CandidateContext.fromSudoku(sudoku).withEliminations(eliminations), strategies, true);
 
 const playColumnQuadHintsUntil = (
     strategies: TechniqueStrategyInterface[],
@@ -300,7 +308,7 @@ describe('findPlacementChain', () => {
 
         const sudoku = createSudoku(pointingPairDetourBoard);
 
-        expect(findPlacementChain(sudoku, createChainBandStrategies(), [], true).map(step => step.technique)).toEqual([
+        expect(findPlacementChain(sudoku, createChainBandStrategies(), true).map(step => step.technique)).toEqual([
             SolutionTechniqueEnum.AIC
         ]);
         expect(describeChain(findPlacementChain(sudoku, createNarrowedStrategies(SolutionTechniqueEnum.NishioForcingChain)))).toEqual([
@@ -326,21 +334,17 @@ describe('findPlacementChain', () => {
     );
 
     it.each([
-        [SolutionTechniqueEnum.NakedQuad, nakedQuadOverHiddenPairBoard, [], 'HiddenPair elimination 2-6=6'],
+        [SolutionTechniqueEnum.NakedQuad, createContext(nakedQuadOverHiddenPairBoard), 'HiddenPair elimination 2-6=6'],
         [
             SolutionTechniqueEnum.NishioForcingChain,
-            nishioOverUniqueRectangleBoard,
-            nishioOverUniqueRectangleEliminations,
+            createContext(nishioOverUniqueRectangleBoard, nishioOverUniqueRectangleEliminations),
             'UniqueRectangle elimination 5-1=2'
         ]
     ])(
         'should teach the cheapest step instead of technique %i that comes first in registry order',
-        (registryFirstTechnique, board, eliminationTuples, cheapestStep) => {
+        (registryFirstTechnique, context, cheapestStep) => {
             expect.assertions(2);
 
-            const sudoku = createSudoku(board);
-            const eliminations = eliminationTuples.map(([y, x, value]) => ({ cell: getFieldCell(sudoku.Field, { x, y }), value }));
-            const context = CandidateContext.fromSudoku(sudoku).withEliminations(eliminations);
             const registryFirstStrategy = createTechniqueStrategies().find(strategy => strategy.technique === registryFirstTechnique);
 
             expect(
@@ -350,7 +354,7 @@ describe('findPlacementChain', () => {
                         result.eliminations.some(elimination => context.getCandidates(elimination.cell).includes(elimination.value))
                     )
             ).toBe(true);
-            expect(describeChain(findHint(sudoku, eliminations))).toEqual([cheapestStep]);
+            expect(describeChain(findPlacementChain(context, createTechniqueStrategies(), true))).toEqual([cheapestStep]);
         }
     );
 

@@ -108,7 +108,15 @@ export abstract class AbstractFishTechnique<
         const targetBaseIndex = isDefined(targetCell) ? this.getCellIndexByLineType(targetCell, baseType) : noLineIndex;
 
         for (const value of values) {
-            const candidateUnitPositions = this.getCandidateUnitPositions(index, baseUnitPositions, value, targetBaseIndex);
+            const candidateUnitPositions: number[] = [];
+
+            for (const unitPosition of baseUnitPositions) {
+                const entry = index.getUnitValueEntry(unitPosition, value);
+
+                if (index.units[unitPosition]?.index !== targetBaseIndex && this.isCandidateUnit(entry)) {
+                    candidateUnitPositions.push(unitPosition);
+                }
+            }
 
             forEachCombination(candidateUnitPositions, this.size, unitPositions => {
                 results.push(...this.findInUnits(index, { unitPositions, baseType, coverType, value }, targetCell));
@@ -116,25 +124,6 @@ export abstract class AbstractFishTechnique<
         }
 
         return results;
-    }
-
-    private getCandidateUnitPositions(
-        index: UnitValueIndex,
-        baseUnitPositions: readonly number[],
-        value: number,
-        targetBaseIndex: number
-    ): number[] {
-        const candidateUnitPositions: number[] = [];
-
-        for (const unitPosition of baseUnitPositions) {
-            const entry = index.getUnitValueEntry(unitPosition, value);
-
-            if (index.units[unitPosition]?.index !== targetBaseIndex && this.isCandidateUnit(entry)) {
-                candidateUnitPositions.push(unitPosition);
-            }
-        }
-
-        return candidateUnitPositions;
     }
 
     protected abstract findInUnits(index: UnitValueIndex, base: FishBaseInterface, targetCell?: CellInterface): TechniqueResultInterface[];

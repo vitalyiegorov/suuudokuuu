@@ -3,7 +3,6 @@ import { isDefined } from '@rnw-community/shared';
 import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
 import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
 import { getBivalueCells } from '../../@generic/util/get-bivalue-cells.util';
-import { getCommonPeerEliminations } from '../../@generic/util/get-common-peer-eliminations.util';
 import { getPairs } from '../../@generic/util/get-pairs.util';
 import { isBivalueCell } from '../../@generic/util/is-bivalue-cell.util';
 
@@ -21,12 +20,12 @@ export class XYWingTechnique implements TechniqueStrategyInterface {
         for (const pivot of getBivalueCells(context)) {
             const pincers = context.getPeers(pivot).filter(cell => isBivalueCell(context, cell));
 
-            for (const [firstPincer, secondPincer] of getPairs(pincers)) {
-                const eliminationValue = this.getEliminationValue(context, pivot, firstPincer, secondPincer);
+            for (const pair of getPairs(pincers)) {
+                const eliminationValue = this.getEliminationValue(context, pivot, pair);
 
                 if (isDefined(eliminationValue)) {
-                    const reasonCells = [pivot, firstPincer, secondPincer];
-                    const eliminations = getCommonPeerEliminations(context, [firstPincer, secondPincer], eliminationValue, reasonCells);
+                    const reasonCells = [pivot, pair[0], pair[1]];
+                    const eliminations = context.getCommonPeerEliminations(pair, eliminationValue, reasonCells);
 
                     results.push(...createEliminationResults(this.technique, eliminations, reasonCells));
                 }
@@ -39,8 +38,7 @@ export class XYWingTechnique implements TechniqueStrategyInterface {
     private getEliminationValue(
         context: CandidateContext,
         pivot: CellInterface,
-        firstPincer: CellInterface,
-        secondPincer: CellInterface
+        [firstPincer, secondPincer]: readonly [CellInterface, CellInterface]
     ): number | null {
         const pivotCandidates = context.getCandidates(pivot);
         const firstCandidates = context.getCandidates(firstPincer);

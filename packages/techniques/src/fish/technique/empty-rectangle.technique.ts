@@ -6,7 +6,6 @@ import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-v
 import { getUniqueValues } from '../../@generic/util/get-unique-values.util';
 
 import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { UnitValueIndex } from '../../@generic/class/unit-value-index.class';
 import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
 import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface';
 import type { LineType } from '../../@generic/type/line.type';
@@ -29,10 +28,7 @@ export class EmptyRectangleTechnique implements TechniqueStrategyInterface {
         for (const boxPosition of index.geometry.unitPositionsByType.group) {
             for (const value of context.getValues()) {
                 for (const rectangle of this.findBoxRectangles(index.getUnitValueEntry(boxPosition, value).cells, value)) {
-                    results.push(
-                        ...this.findLinkResults(context, index, rectangle, 'column'),
-                        ...this.findLinkResults(context, index, rectangle, 'row')
-                    );
+                    results.push(...this.findLinkResults(context, rectangle, 'column'), ...this.findLinkResults(context, rectangle, 'row'));
                 }
             }
         }
@@ -57,12 +53,8 @@ export class EmptyRectangleTechnique implements TechniqueStrategyInterface {
         return rectangles;
     }
 
-    private findLinkResults(
-        context: CandidateContext,
-        index: UnitValueIndex,
-        rectangle: EmptyRectangleInterface,
-        lineType: LineType
-    ): TechniqueResultInterface[] {
+    private findLinkResults(context: CandidateContext, rectangle: EmptyRectangleInterface, lineType: LineType): TechniqueResultInterface[] {
+        const index = getContextUnitValueIndex(context);
         const [boxCell] = rectangle.boxCells;
         const isColumnLink = lineType === 'column';
         const crossedLine = isColumnLink ? rectangle.row : rectangle.column;
