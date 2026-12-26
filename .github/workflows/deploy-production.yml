@@ -121,7 +121,7 @@ jobs:
               working-directory: ${{ env.GAME_DIR }}
               env:
                   VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-              run: bunx --no-install vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+              run: bunx --no-install vercel deploy --prebuilt --prod --archive=tgz --token="$VERCEL_TOKEN"
 
             - name: Check the live site
               run: bun run --cwd "$LANDING_DIR" check:live

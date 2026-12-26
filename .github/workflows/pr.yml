@@ -192,7 +192,7 @@ jobs:
                   VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
               run: |
                   set -euo pipefail
-                  preview_url=$(bunx --no-install vercel deploy --prebuilt --token="$VERCEL_TOKEN" 2>vercel-deploy.log | tail -n1)
+                  preview_url=$(bunx --no-install vercel deploy --prebuilt --archive=tgz --token="$VERCEL_TOKEN" 2>vercel-deploy.log | tail -n1)
                   if [[ "$preview_url" != https://* ]]; then
                     echo "::error::Vercel deploy did not return a preview URL. Got: $preview_url"
                     cat vercel-deploy.log
