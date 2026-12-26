@@ -8,7 +8,8 @@ import * as Schema from 'effect/Schema';
 
 import { CompletedGameSchema } from '../../src/completed-game/schema/completed-game.schema';
 import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant';
-import { CurrentRunSchema, TimelineEventSchema } from '../../src/current-run/schema/current-run.schema';
+import { CurrentRunSchema } from '../../src/current-run/schema/current-run.schema';
+import { TimelineEventSchema } from '../../src/current-run/schema/timeline-event.schema';
 
 const legacyCellEvent = {
     kind: TimelineEventKindEnum.Cell,

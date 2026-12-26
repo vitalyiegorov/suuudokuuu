@@ -3,7 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { getTimelineCellTechniques } from '../../src/current-run/utils/get-timeline-cell-techniques.util';
+import { getTimelineCellTechniques } from '../../src/current-run/util/get-timeline-cell-techniques.util';
 
 import type { TimelineEventType } from '../../src/current-run/type/timeline-event.type';
 

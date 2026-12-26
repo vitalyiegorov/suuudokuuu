@@ -8,17 +8,16 @@ import * as Exit from 'effect/Exit';
 import * as Option from 'effect/Option';
 import * as TestClock from 'effect/testing/TestClock';
 
-import { getDayNumber } from '../../src/@generic/utils/get-day-number.util';
-import { CompletedGameRepository } from '../../src/completed-game/repository/completed-game.repository';
+import { CompletedGameService } from '../../src/completed-game/service/completed-game.service';
 import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant';
 import { RunPhaseEnum } from '../../src/current-run/enum/run-phase.enum';
-import { CurrentRunRepository } from '../../src/current-run/repository/current-run.repository';
 import { CurrentRunService } from '../../src/current-run/service/current-run.service';
-import { DifficultyStatsRepository } from '../../src/difficulty-stats/repository/difficulty-stats.repository';
-import { PlayerStatsRepository } from '../../src/player-stats/repository/player-stats.repository';
-import { SudokuScoring } from '../../src/scoring/class/sudoku-scoring';
+import { getDayNumber } from '../../src/current-run/util/get-day-number.util';
+import { DifficultyStatsService } from '../../src/difficulty-stats/service/difficulty-stats.service';
+import { PlayerStatsService } from '../../src/player-stats/service/player-stats.service';
+import { SudokuScoring } from '../../src/scoring/class/sudoku-scoring.class';
 import { defaultScoringConfig } from '../../src/scoring/constant/default-scoring-config.constant';
-import { ProgressTestLayer } from '../progress-test.layer';
+import { ProgressTestLayer } from '../@generic/layer/progress-test.layer';
 
 import type { CurrentRunType } from '../../src/current-run/type/current-run.type';
 
@@ -39,13 +38,13 @@ const penaltyParams = { difficulty: DifficultyEnum.Medium, maxMistakes: 3 };
 const placementScore = scoring.calculate({ ...penaltyParams, scoredCells: emptyScoredCells, mistakes: 0, elapsedTime: thinkTime });
 
 const saveRun = (run: Partial<CurrentRunType> = {}) =>
-    Effect.flatMap(CurrentRunRepository, currentRunRepository =>
-        currentRunRepository.save({ ...initialCurrentRun, sudokuString: startedSudokuString, difficulty: DifficultyEnum.Medium, ...run })
+    Effect.flatMap(CurrentRunService, currentRunService =>
+        currentRunService.start({ ...initialCurrentRun, sudokuString: startedSudokuString, difficulty: DifficultyEnum.Medium, ...run })
     );
 
-const getRun = Effect.flatMap(CurrentRunRepository, currentRunRepository => currentRunRepository.get).pipe(Effect.map(Option.getOrThrow));
+const getRun = Effect.flatMap(CurrentRunService, currentRunService => currentRunService.get).pipe(Effect.map(Option.getOrThrow));
 
-const getPlayerStats = Effect.flatMap(PlayerStatsRepository, playerStatsRepository => playerStatsRepository.get);
+const getPlayerStats = Effect.flatMap(PlayerStatsService, playerStatsService => playerStatsService.get);
 
 const finishRun = (run: Partial<CurrentRunType>, isWon: boolean, isChallenge: boolean) =>
     Effect.gen(function* () {
@@ -325,22 +324,19 @@ describe('CurrentRunService', () => {
             );
 
             assert.isFalse((yield* getRun).hasNewPersonalBestScore);
-            assert.deepInclude(
-                yield* Effect.flatMap(DifficultyStatsRepository, repository => repository.findByDifficulty(DifficultyEnum.Medium)),
-                {
-                    gamesCompleted: 2,
-                    gamesWon: 2,
-                    gamesWonWithoutMistakes: 1,
-                    hardcoreWon: 1,
-                    challengesWon: 1,
-                    bestScore: 500,
-                    bestTime: 50,
-                    averageTime: 75,
-                    bestRating: 3.4
-                }
-            );
+            assert.deepInclude(yield* Effect.flatMap(DifficultyStatsService, service => service.findByDifficulty(DifficultyEnum.Medium)), {
+                gamesCompleted: 2,
+                gamesWon: 2,
+                gamesWonWithoutMistakes: 1,
+                hardcoreWon: 1,
+                challengesWon: 1,
+                bestScore: 500,
+                bestTime: 50,
+                averageTime: 75,
+                bestRating: 3.4
+            });
             assert.deepStrictEqual(
-                (yield* Effect.flatMap(CompletedGameRepository, repository => repository.findAll)).map(game => game.score),
+                (yield* Effect.flatMap(CompletedGameService, service => service.findAll)).map(game => game.score),
                 [300, 500]
             );
             assert.deepInclude(yield* getPlayerStats, {
@@ -367,19 +363,16 @@ describe('CurrentRunService', () => {
             );
 
             assert.isFalse((yield* getRun).hasNewPersonalBestScore);
-            assert.deepInclude(
-                yield* Effect.flatMap(DifficultyStatsRepository, repository => repository.findByDifficulty(DifficultyEnum.Medium)),
-                {
-                    gamesCompleted: 2,
-                    gamesWon: 2,
-                    gamesWonWithoutMistakes: 1,
-                    bestRating: 3.4,
-                    bestScore: 500,
-                    bestTime: 100,
-                    averageTime: 70,
-                    isBestRatingCeiling: false
-                }
-            );
+            assert.deepInclude(yield* Effect.flatMap(DifficultyStatsService, service => service.findByDifficulty(DifficultyEnum.Medium)), {
+                gamesCompleted: 2,
+                gamesWon: 2,
+                gamesWonWithoutMistakes: 1,
+                bestRating: 3.4,
+                bestScore: 500,
+                bestTime: 100,
+                averageTime: 70,
+                isBestRatingCeiling: false
+            });
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -390,14 +383,14 @@ describe('CurrentRunService', () => {
             yield* finishRun({ score: 400, elapsedTime: 90 }, true, false);
             yield* finishRun({ score: 100, elapsedTime: 30, dailyDayNumber: firstDay + 1 }, false, false);
 
-            const completedGameRepository = yield* CompletedGameRepository;
+            const completedGameService = yield* CompletedGameService;
 
             assert.deepStrictEqual(
-                (yield* completedGameRepository.findAll).map(game => game.dailyDayNumber),
+                (yield* completedGameService.findAll).map(game => game.dailyDayNumber),
                 [null, firstDay]
             );
             assert.deepStrictEqual(
-                (yield* completedGameRepository.findDailyResults).map(({ encodedState: _encodedState, ...result }) => result),
+                (yield* completedGameService.findDailyResults).map(({ encodedState: _encodedState, ...result }) => result),
                 [{ dailyDayNumber: firstDay, elapsedTime: 420, score: 700, mistakes: 2 }]
             );
         }).pipe(Effect.provide(ProgressTestLayer))
@@ -409,17 +402,14 @@ describe('CurrentRunService', () => {
             yield* finishRun({ score: 900, dailyDayNumber: firstDay }, false, true);
 
             assert.isFalse((yield* getRun).hasNewPersonalBestScore);
-            assert.deepInclude(
-                yield* Effect.flatMap(DifficultyStatsRepository, repository => repository.findByDifficulty(DifficultyEnum.Medium)),
-                {
-                    gamesCompleted: 1,
-                    gamesLost: 1,
-                    challengesLost: 1,
-                    averageTime: 0,
-                    bestScore: 0
-                }
-            );
-            assert.deepStrictEqual(yield* Effect.flatMap(CompletedGameRepository, repository => repository.findAll), []);
+            assert.deepInclude(yield* Effect.flatMap(DifficultyStatsService, service => service.findByDifficulty(DifficultyEnum.Medium)), {
+                gamesCompleted: 1,
+                gamesLost: 1,
+                challengesLost: 1,
+                averageTime: 0,
+                bestScore: 0
+            });
+            assert.deepStrictEqual(yield* Effect.flatMap(CompletedGameService, service => service.findAll), []);
             assert.deepInclude(yield* getPlayerStats, {
                 playedDayNumbers: [firstDay],
                 dailyCompletedDayNumbers: []
@@ -435,11 +425,12 @@ describe('CurrentRunService', () => {
             yield* finishRun({ score: 900 }, false, false);
             yield* currentRunService.finish(true, false);
 
-            assert.deepInclude(
-                yield* Effect.flatMap(DifficultyStatsRepository, repository => repository.findByDifficulty(DifficultyEnum.Medium)),
-                { gamesCompleted: 1, gamesLost: 1, gamesWon: 0 }
-            );
-            assert.deepStrictEqual(yield* Effect.flatMap(CompletedGameRepository, repository => repository.findAll), []);
+            assert.deepInclude(yield* Effect.flatMap(DifficultyStatsService, service => service.findByDifficulty(DifficultyEnum.Medium)), {
+                gamesCompleted: 1,
+                gamesLost: 1,
+                gamesWon: 0
+            });
+            assert.deepStrictEqual(yield* Effect.flatMap(CompletedGameService, service => service.findAll), []);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 

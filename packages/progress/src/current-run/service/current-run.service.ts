@@ -12,26 +12,27 @@ import { isNotUndefined, isUndefined } from 'effect/Predicate';
 import * as SqlClient from 'effect/sql/SqlClient';
 import * as Struct from 'effect/Struct';
 
-import { getDayNumber } from '../../@generic/utils/get-day-number.util';
-import { getDayStreak } from '../../@generic/utils/get-day-streak.util';
-import { CompletedGameRepository } from '../../completed-game/repository/completed-game.repository';
-import { DifficultyStatsRepository } from '../../difficulty-stats/repository/difficulty-stats.repository';
-import { PlayerStatsRepository } from '../../player-stats/repository/player-stats.repository';
-import { SudokuScoring } from '../../scoring/class/sudoku-scoring';
+import { CompletedGameService } from '../../completed-game/service/completed-game.service';
+import { DifficultyStatsService } from '../../difficulty-stats/service/difficulty-stats.service';
+import { PlayerStatsService } from '../../player-stats/service/player-stats.service';
+import { SudokuScoring } from '../../scoring/class/sudoku-scoring.class';
 import { defaultScoringConfig } from '../../scoring/constant/default-scoring-config.constant';
 import { initialCurrentRun } from '../constant/initial-current-run.constant';
 import { RunPhaseEnum } from '../enum/run-phase.enum';
 import { CurrentRunRepository } from '../repository/current-run.repository';
-import { gameStateToString } from '../utils/game-state-to-string.util';
-import { isHintFreeRun } from '../utils/is-hint-free-run.util';
+import { gameStateToString } from '../util/game-state-to-string.util';
+import { getDayNumber } from '../util/get-day-number.util';
+import { getDayStreak } from '../util/get-day-streak.util';
+import { isHintFreeRun } from '../util/is-hint-free-run.util';
 
 import type { DifficultyStatsType } from '../../difficulty-stats/type/difficulty-stats.type';
 import type { PlayerStatsType } from '../../player-stats/type/player-stats.type';
 import type { CurrentRunType } from '../type/current-run.type';
-import type { CellTimelineEventType, TimelineEventType } from '../type/timeline-event.type';
+import type { TimelineEventType } from '../type/timeline-event.type';
 import type { CellInterface, ScoredCellsInterface } from '@suuudokuuu/generator';
 
 type TechniqueUsageCountsType = PlayerStatsType['techniqueUsageCounts'];
+type CellTimelineEventType = CurrentRunType['undoneMoves'][number];
 type FieldStateType = Pick<CurrentRunType, 'candidates' | 'eliminatedCandidates' | 'sudokuString'>;
 type InputStateType = Pick<CurrentRunType, 'inputMode' | 'showAutoCandidates'>;
 type StatsMoveType = (run: CurrentRunType, counts: TechniqueUsageCountsType) => [CurrentRunType, TechniqueUsageCountsType];
@@ -317,9 +318,9 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()('@su
     make: Effect.gen(function* () {
         const sql = yield* SqlClient.SqlClient;
         const currentRunRepository = yield* CurrentRunRepository;
-        const playerStatsRepository = yield* PlayerStatsRepository;
-        const difficultyStatsRepository = yield* DifficultyStatsRepository;
-        const completedGameRepository = yield* CompletedGameRepository;
+        const playerStatsService = yield* PlayerStatsService;
+        const difficultyStatsService = yield* DifficultyStatsService;
+        const completedGameService = yield* CompletedGameService;
 
         const finishingRuns = yield* FiberSet.make();
 
@@ -330,7 +331,7 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()('@su
                 return;
             }
 
-            const playerStats = yield* playerStatsRepository.get;
+            const playerStats = yield* playerStatsService.get;
             const [nextRun, techniqueUsageCounts] = statsMove(currentRun.value, playerStats.techniqueUsageCounts);
 
             if (nextRun !== currentRun.value) {
@@ -338,7 +339,7 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()('@su
             }
 
             if (techniqueUsageCounts !== playerStats.techniqueUsageCounts) {
-                yield* playerStatsRepository.save({ ...playerStats, techniqueUsageCounts });
+                yield* playerStatsService.save({ ...playerStats, techniqueUsageCounts });
             }
         });
         const tickClock = Effect.flatMap(Clock.currentTimeMillis, currentRunRepository.tick);
@@ -359,8 +360,8 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()('@su
                 }
 
                 const run = currentRun.value;
-                const stats = yield* difficultyStatsRepository.findByDifficulty(run.difficulty);
-                const playerStats = yield* playerStatsRepository.get;
+                const stats = yield* difficultyStatsService.findByDifficulty(run.difficulty);
+                const playerStats = yield* playerStatsService.get;
                 const hasNewPersonalBestScore =
                     isWon && !isChallenge && run.challengeState === '' && isHintFreeRun(run) && run.score > stats.bestScore;
 
@@ -369,11 +370,11 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()('@su
                     hasNewPersonalBestScore,
                     phase: RunPhaseEnum.FINISHED
                 });
-                yield* playerStatsRepository.save(getFinishedPlayerStats(playerStats, run, isWon, nowMs));
-                yield* difficultyStatsRepository.save(getFinishedStats(stats, run, isWon, isChallenge));
+                yield* playerStatsService.save(getFinishedPlayerStats(playerStats, run, isWon, nowMs));
+                yield* difficultyStatsService.save(getFinishedStats(stats, run, isWon, isChallenge));
 
                 if (isWon) {
-                    yield* completedGameRepository.insert({
+                    yield* completedGameService.insert({
                         ...Struct.pick(run, ['difficulty', 'rating', 'isRatingCeiling', 'elapsedTime', 'score', 'mistakes', 'maxMistakes']),
                         encodedState: gameStateToString(run, SharedPayloadKindEnum.Handoff),
                         completedAt: nowMs,
@@ -386,11 +387,13 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()('@su
         );
 
         return {
+            get: currentRunRepository.get,
             start: (
                 setup: Pick<
                     CurrentRunType,
                     'dailyDayNumber' | 'difficulty' | 'isChallengeRun' | 'isRatingCeiling' | 'maxMistakes' | 'rating' | 'sudokuString'
-                >
+                > &
+                    Partial<CurrentRunType>
             ) => currentRunRepository.save({ ...initialCurrentRun, ...setup }),
             load: Effect.fn('CurrentRunService.load')(function* (run: CurrentRunType) {
                 const nowMs = yield* Clock.currentTimeMillis;
@@ -464,12 +467,7 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()('@su
 }) {
     static readonly layer = Layer.effect(CurrentRunService, CurrentRunService.make).pipe(
         Layer.provide(
-            Layer.mergeAll(
-                CurrentRunRepository.layer,
-                PlayerStatsRepository.layer,
-                DifficultyStatsRepository.layer,
-                CompletedGameRepository.layer
-            )
+            Layer.mergeAll(CurrentRunRepository.layer, PlayerStatsService.layer, DifficultyStatsService.layer, CompletedGameService.layer)
         )
     );
 }

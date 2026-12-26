@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import { DifficultySchema, SettingsRepository } from '@suuudokuuu/progress';
+import { DifficultySchema, SettingsService } from '@suuudokuuu/progress';
 import * as Effect from 'effect/Effect';
 import * as Schema from 'effect/Schema';
 import { useLocalSearchParams } from 'expo-router';
@@ -25,7 +25,7 @@ export default function PlayPage() {
         }
 
         const fiber = appRuntime.runFork(
-            Effect.flatMap(SettingsRepository, settingsRepository => settingsRepository.update({ lastGameDifficulty: difficulty })).pipe(
+            Effect.flatMap(SettingsService, settingsService => settingsService.update({ lastGameDifficulty: difficulty })).pipe(
                 Effect.tapCause(logErrorCause)
             )
         );

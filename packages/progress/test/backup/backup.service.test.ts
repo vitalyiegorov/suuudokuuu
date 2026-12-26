@@ -6,13 +6,13 @@ import * as Effect from 'effect/Effect';
 import * as Schema from 'effect/Schema';
 
 import { BackupService } from '../../src/backup/service/backup.service';
-import { CompletedGameRepository } from '../../src/completed-game/repository/completed-game.repository';
+import { CompletedGameService } from '../../src/completed-game/service/completed-game.service';
 import { ThemeEnum } from '../../src/custom-theme/enum/theme.enum';
-import { CustomThemeRepository } from '../../src/custom-theme/repository/custom-theme.repository';
-import { DifficultyStatsRepository } from '../../src/difficulty-stats/repository/difficulty-stats.repository';
-import { PlayerStatsRepository } from '../../src/player-stats/repository/player-stats.repository';
-import { themeColors } from '../progress-fixtures';
-import { ProgressTestLayer } from '../progress-test.layer';
+import { CustomThemeService } from '../../src/custom-theme/service/custom-theme.service';
+import { DifficultyStatsService } from '../../src/difficulty-stats/service/difficulty-stats.service';
+import { PlayerStatsService } from '../../src/player-stats/service/player-stats.service';
+import { themeColors } from '../@generic/constant/theme-colors.constant';
+import { ProgressTestLayer } from '../@generic/layer/progress-test.layer';
 
 import type { CompletedGameType } from '../../src/completed-game/type/completed-game.type';
 import type { CustomThemeType } from '../../src/custom-theme/type/custom-theme.type';
@@ -108,23 +108,23 @@ const deviceB: DeviceProgress = {
 
 const seedDevice = (progress: DeviceProgress) =>
     Effect.gen(function* () {
-        const completedGameRepository = yield* CompletedGameRepository;
-        const difficultyStatsRepository = yield* DifficultyStatsRepository;
-        const playerStatsRepository = yield* PlayerStatsRepository;
-        const customThemeRepository = yield* CustomThemeRepository;
+        const completedGameService = yield* CompletedGameService;
+        const difficultyStatsService = yield* DifficultyStatsService;
+        const playerStatsService = yield* PlayerStatsService;
+        const customThemeService = yield* CustomThemeService;
 
-        yield* Effect.forEach(progress.completedGames, game => completedGameRepository.insert(game), { discard: true });
-        yield* Effect.forEach(progress.difficultyStats, stats => difficultyStatsRepository.save(stats), { discard: true });
-        yield* playerStatsRepository.save(progress.playerStats);
-        yield* Effect.forEach(progress.customThemes, theme => customThemeRepository.upsert(theme), { discard: true });
+        yield* Effect.forEach(progress.completedGames, game => completedGameService.insert(game), { discard: true });
+        yield* Effect.forEach(progress.difficultyStats, stats => difficultyStatsService.save(stats), { discard: true });
+        yield* playerStatsService.save(progress.playerStats);
+        yield* Effect.forEach(progress.customThemes, theme => customThemeService.upsert(theme), { discard: true });
     });
 
 const readDevice = Effect.gen(function* () {
     return {
-        completedGames: yield* Effect.flatMap(CompletedGameRepository, repository => repository.findAll),
-        difficultyStats: yield* Effect.flatMap(DifficultyStatsRepository, repository => repository.findAll),
-        playerStats: yield* Effect.flatMap(PlayerStatsRepository, repository => repository.get),
-        customThemes: yield* Effect.flatMap(CustomThemeRepository, repository => repository.findAll)
+        completedGames: yield* Effect.flatMap(CompletedGameService, service => service.findAll),
+        difficultyStats: yield* Effect.flatMap(DifficultyStatsService, service => service.findAll),
+        playerStats: yield* Effect.flatMap(PlayerStatsService, service => service.get),
+        customThemes: yield* Effect.flatMap(CustomThemeService, service => service.findAll)
     };
 });
 

@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 
-/* oxlint-disable no-magic-numbers */
 import { GameStateSerializer, SharedPayloadKindEnum, TimelineEventKindEnum } from '@suuudokuuu/encoder';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant';
-import { gameStateToString } from '../../src/current-run/utils/game-state-to-string.util';
+import { gameStateToString } from '../../src/current-run/util/game-state-to-string.util';
 
 import type { CurrentRunType } from '../../src/current-run/type/current-run.type';
 import type { TimelineEventType } from '../../src/current-run/type/timeline-event.type';

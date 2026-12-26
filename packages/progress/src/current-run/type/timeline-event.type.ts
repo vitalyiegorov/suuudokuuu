@@ -1,5 +1,3 @@
-import type { CellTimelineEventSchema, TimelineEventSchema } from '../schema/current-run.schema';
+import type { TimelineEventSchema } from '../schema/timeline-event.schema';
 
 export type TimelineEventType = typeof TimelineEventSchema.Type;
-
-export type CellTimelineEventType = typeof CellTimelineEventSchema.Type;

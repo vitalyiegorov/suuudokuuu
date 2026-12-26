@@ -6,26 +6,24 @@ import * as Effect from 'effect/Effect';
 import * as TestClock from 'effect/testing/TestClock';
 
 import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant';
-import { CurrentRunRepository } from '../../src/current-run/repository/current-run.repository';
 import { CurrentRunService } from '../../src/current-run/service/current-run.service';
 import { StoreReviewService } from '../../src/store-review/service/store-review.service';
-import { ProgressTestLayer } from '../progress-test.layer';
+import { ProgressTestLayer } from '../@generic/layer/progress-test.layer';
 
+import type { CurrentRunType } from '../../src/current-run/type/current-run.type';
 import type { TimelineEventType } from '../../src/current-run/type/timeline-event.type';
 
 const hintEvent = { kind: TimelineEventKindEnum.Hint, ts: 1 } as const;
 
 const finishWonRuns = (count: number, timelineEvents: readonly TimelineEventType[] = []) =>
     Effect.gen(function* () {
-        const currentRunRepository = yield* CurrentRunRepository;
         const currentRunService = yield* CurrentRunService;
 
-        yield* Effect.repeat(
-            currentRunRepository
-                .save({ ...initialCurrentRun, difficulty: DifficultyEnum.Easy, timelineEvents: [...timelineEvents] })
-                .pipe(Effect.andThen(currentRunService.finish(true, false))),
-            { times: count - 1 }
-        );
+        const wonRun: CurrentRunType = { ...initialCurrentRun, difficulty: DifficultyEnum.Easy, timelineEvents: [...timelineEvents] };
+
+        yield* Effect.repeat(currentRunService.start(wonRun).pipe(Effect.andThen(currentRunService.finish(true, false))), {
+            times: count - 1
+        });
     });
 
 const claimAfterWin = (appVersion: string) => Effect.flatMap(StoreReviewService, storeReview => storeReview.claimAfterWin(appVersion));

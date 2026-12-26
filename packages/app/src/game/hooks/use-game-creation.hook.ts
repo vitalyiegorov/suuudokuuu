@@ -1,6 +1,6 @@
 import { FieldEngine } from '@suuudokuuu/field-core';
 import { defaultSudokuConfig } from '@suuudokuuu/generator';
-import { CurrentRunService, SettingsRepository } from '@suuudokuuu/progress';
+import { CurrentRunService, SettingsService } from '@suuudokuuu/progress';
 import {
     getMatchingEntryCellIndexes,
     isImportedPuzzleCompleted,
@@ -58,7 +58,7 @@ const replayEntries = (
     );
 
 const savedGameSetup = Effect.map(
-    Effect.flatMap(SettingsRepository, settingsRepository => settingsRepository.get),
+    Effect.flatMap(SettingsService, settingsService => settingsService.get),
     ({ lastGameChallengeMode, lastGameDifficulty, lastGameMaxMistakes }) => ({
         dailyDayNumber: 0,
         difficulty: lastGameDifficulty,

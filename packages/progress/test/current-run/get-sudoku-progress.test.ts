@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 
 import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
 
-import { getSudokuProgress } from '../../src/current-run/utils/get-sudoku-progress.util';
+import { getSudokuProgress } from '../../src/current-run/util/get-sudoku-progress.util';
 
 const givensMask = '53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79';
 const blankCellCount = 51;

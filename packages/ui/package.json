@@ -18,7 +18,7 @@
     },
     "scripts": {
         "test": "bun test --parallel=4 --timeout=60000 ./test",
-        "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../../tests/test-kit/scripts/check-coverage.ts --lines 100 --functions 100 --include 'src/**/*.util.ts'",
+        "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../test-kit/scripts/check-coverage.ts --lines 100 --functions 100 --include 'src/**/*.util.ts'",
         "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
     },
     "dependencies": {

@@ -1,5 +1,5 @@
 import { useAtomValue } from '@effect/atom-react/Hooks';
-import { CurrentRunRepository, ReactivityKeyEnum, initialCurrentRun } from '@suuudokuuu/progress';
+import { CurrentRunService, ReactivityKeyEnum, initialCurrentRun } from '@suuudokuuu/progress';
 import * as Effect from 'effect/Effect';
 import * as Option from 'effect/Option';
 import * as AsyncResult from 'effect/reactivity/AsyncResult';
@@ -10,9 +10,9 @@ import type { CurrentRunType } from '@suuudokuuu/progress';
 
 export const currentRunAtom = databaseQueryAtom(
     [ReactivityKeyEnum.CurrentRun],
-    Effect.flatMap(CurrentRunRepository, currentRunRepository =>
+    Effect.flatMap(CurrentRunService, currentRunService =>
         Effect.map(
-            currentRunRepository.get,
+            currentRunService.get,
             Option.getOrElse(() => initialCurrentRun)
         )
     )

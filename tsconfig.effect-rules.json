@@ -151,7 +151,7 @@
                             "**/packages/app/**/*.ts",
                             "**/packages/app/**/*.tsx",
                             "**/packages/progress/**/*.ts",
-                            "**/tests/test-kit/**/*.ts"
+                            "**/packages/test-kit/**/*.ts"
                         ],
                         "options": {
                             "diagnosticSeverity": {
@@ -163,7 +163,7 @@
                         "include": [
                             "**/packages/progress/src/**/*.service.ts",
                             "**/packages/progress/src/**/*.repository.ts",
-                            "**/tests/test-kit/src/**/*.ts"
+                            "**/packages/test-kit/src/**/*.ts"
                         ],
                         "options": {
                             "diagnosticSeverity": {
@@ -200,7 +200,7 @@
                         }
                     },
                     {
-                        "include": ["**/tests/test-kit/src/**/*.ts"],
+                        "include": ["**/packages/test-kit/src/**/*.ts"],
                         "options": {
                             "diagnosticSeverity": {
                                 "lazyEffect": "off"

@@ -10,7 +10,7 @@
     },
     "scripts": {
         "test": "CI=false bun test --parallel=4 --timeout=60000 ./test",
-        "test:coverage": "CI=false bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../../tests/test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts' --exclude 'src/field-engine/hook/**'",
+        "test:coverage": "CI=false bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts' --exclude 'src/field-engine/hook/**'",
         "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
     },
     "dependencies": {

@@ -77,7 +77,7 @@ Run `bun run test` as well when you change behaviour, algorithms, serialization,
 | [`packages/encoder`](packages/encoder/AGENTS.md)           | Compact encoding of game state for share links and replays                           |
 | [`packages/hell-corpus`](packages/hell-corpus)             | Bundled, verified Hell and Infinity puzzle corpora                                   |
 | [`packages/grid-vision`](packages/grid-vision/AGENTS.md)   | On-device recognition of a Sudoku grid and its digits from an image                  |
-| [`tests/test-kit`](tests/test-kit)                         | In-memory SQLite test harness and coverage threshold check                           |
+| [`packages/test-kit`](packages/test-kit)                   | In-memory SQLite test harness and coverage threshold check                           |
 | [`tests/app-tests`](tests/app-tests/AGENTS.md)             | Store screenshot and app preview capture, and the E2E database fixtures              |
 | [`tests/web-tests`](tests/web-tests/AGENTS.md)             | Playwright E2E tests against the Expo web export                                     |
 | [`e2e`](e2e/AGENTS.md)                                     | iOS and Android E2E suite (standalone npm project, not a Bun workspace)              |

@@ -7,12 +7,12 @@ import * as Fiber from 'effect/Fiber';
 import * as Option from 'effect/Option';
 import * as TestClock from 'effect/testing/TestClock';
 
-import { CompletedGameRepository } from '../../src/completed-game/repository/completed-game.repository';
+import { CompletedGameService } from '../../src/completed-game/service/completed-game.service';
 import { RunPhaseEnum } from '../../src/current-run/enum/run-phase.enum';
 import { CurrentRunService } from '../../src/current-run/service/current-run.service';
-import { SudokuScoring } from '../../src/scoring/class/sudoku-scoring';
+import { SudokuScoring } from '../../src/scoring/class/sudoku-scoring.class';
 import { defaultScoringConfig } from '../../src/scoring/constant/default-scoring-config.constant';
-import { ProgressTestLayer } from '../progress-test.layer';
+import { ProgressTestLayer } from '../@generic/layer/progress-test.layer';
 
 const sudokuString = '530070000600195000098000060800060003400803001700020006060000280000419005000080079';
 const placedCell = { x: 2, y: 0, value: 4, group: 0 };
@@ -80,7 +80,7 @@ describe('run clock', () => {
             yield* setTimeAfterStart(closedMs + finishedAfterResumeMs);
             yield* currentRunService.finish(true, false);
 
-            const [completedGame] = yield* Effect.flatMap(CompletedGameRepository, repository => repository.findAll);
+            const [completedGame] = yield* Effect.flatMap(CompletedGameService, service => service.findAll);
             const finishedElapsedTime = Math.floor((pausedAtMs + finishedAfterResumeMs) / millisecondsPerSecond);
             const placementScore = scoring.calculate({
                 scoredCells: emptyScoredCells,
@@ -165,7 +165,8 @@ describe('run clock', () => {
                 phase: RunPhaseEnum.FINISHED,
                 hasNewPersonalBestScore: false
             });
-            assert.lengthOf(yield* Effect.flatMap(CompletedGameRepository, repository => repository.findAll), 1);
+            assert.lengthOf(yield* Effect.flatMap(CompletedGameService, service => service.findAll), 1);
+            assert.isTrue(Option.isNone(yield* Effect.flatMap(CurrentRunService, service => service.get)));
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 });

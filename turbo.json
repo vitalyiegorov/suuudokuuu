@@ -35,7 +35,7 @@
         },
         "test:coverage": {
             "dependsOn": ["^transit"],
-            "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tests/test-kit/scripts/**"],
+            "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/test-kit/scripts/**"],
             "outputs": ["coverage/**"]
         },
         "@suuudokuuu/mcp#build": {
