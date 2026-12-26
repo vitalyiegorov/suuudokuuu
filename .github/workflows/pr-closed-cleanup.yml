@@ -25,7 +25,7 @@ jobs:
             contents: read
         uses: rnw-community/mobile-ci/.github/workflows/eas-channel-cleanup-reusable.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
         with:
-            app-dir: packages/app
+            app-dir: apps/game-app
             runner-labels: '["self-hosted","linux-portable-2x4"]'
             project-id: 4a70028a-5f9e-4ab6-9389-82d8b8b6c833
             project-slug: suuudokuuu

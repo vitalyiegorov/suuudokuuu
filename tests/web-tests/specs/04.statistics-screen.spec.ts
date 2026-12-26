@@ -16,7 +16,7 @@ import {
     ReplayHeaderSelectors,
     ReplayScrubberSelectors,
     ReplayShareActionSelectors
-} from '@suuudokuuu/app/src/selectors';
+} from '@suuudokuuu/game-app/src/selectors';
 
 import {
     ratedWinningSharedChallengeEncodedConstant,

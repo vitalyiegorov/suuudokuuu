@@ -2,23 +2,23 @@
 
 Playwright E2E flows for the Expo web export of Suuudokuuu. Mirrors the mobile suite in
 `e2e` in scenario coverage, selector strategy, and flow-design discipline, against the
-real static build (`packages/app/dist`), not the Metro dev server.
+real static build (`apps/game-app/dist`), not the Metro dev server.
 
 ## Commands
 
 ```bash
-bunx --no-install turbo run export:web --filter=@suuudokuuu/app
-bun run turbo run build --filter=@suuudokuuu/landing
+bunx --no-install turbo run export:web --filter=@suuudokuuu/game-app
+bun run turbo run build --filter=@suuudokuuu/landing-app
 bun run --cwd tests/web-tests playwright install chromium
 bun run --cwd tests/web-tests test:e2e
 bun run --cwd tests/web-tests ts
 bun run --cwd tests/web-tests lint
 ```
 
-`test:e2e` starts `serve --single` over `packages/app/dist` on port 4173 and a plain `serve` over
-`packages/landing/out` on port 4174, and reuses already running servers outside CI.
-`playwright.config.ts` fails fast with an actionable message if `packages/app/dist/index.html` or
-`packages/landing/out/index.html` is missing; run both builds above first.
+`test:e2e` starts `serve --single` over `apps/game-app/dist` on port 4173 and a plain `serve` over
+`apps/landing-app/out` on port 4174, and reuses already running servers outside CI.
+`playwright.config.ts` fails fast with an actionable message if `apps/game-app/dist/index.html` or
+`apps/landing-app/out/index.html` is missing; run both builds above first.
 
 ## Robustness Rules
 
@@ -51,7 +51,7 @@ bun run --cwd tests/web-tests lint
 ## Selector Rules
 
 1. Import selector enums from the app source of truth via the deep import
-   `@suuudokuuu/app/src/selectors` (the barrel re-exports only pure-enum `*.selectors.ts` files).
+   `@suuudokuuu/game-app/src/selectors` (the barrel re-exports only pure-enum `*.selectors.ts` files).
    `react-native-web` renders `testID` as `data-testid`, which is Playwright's default
    `testIdAttribute`.
 2. Board cell and value-button test ids are a coordinate/value string convention, not enum
@@ -83,7 +83,7 @@ bun run --cwd tests/web-tests lint
   `field` with `ratePuzzle` from `@suuudokuuu/rating`, then re-encoding the same decoded payload
   through `GameStateSerializer.encodeState` with `rating: Math.round(rated.rating * 10)`,
   `isRatingCeiling: rated.isCeiling`, and `difficulty: 0` (Newbie's wire code). Run the snippet from
-  inside `packages/app` so the workspace `@suuudokuuu/encoder`/`@suuudokuuu/rating` packages
+  inside `apps/game-app` so the workspace `@suuudokuuu/encoder`/`@suuudokuuu/rating` packages
   resolve, and delete the scratch script afterward instead of committing it.
 - `ratedLosingSharedChallengeEncodedConstant`: the same three-mistake loss as
   `losingSharedChallengeEncodedConstant` (cell `y=0, x=4`'s correct value is not `4`), re-encoded
@@ -152,7 +152,7 @@ bun run --cwd tests/web-tests lint
   relies on. Dispatch `page.keyboard.press(...)` directly against the page; the hook's `window`
   keydown listener receives it without any prior click.
 - The landing specs (`specs/landing/*.spec.ts`, `landing-chromium` project) run
-  against `packages/landing/out` on a second `serve` instance and a second `webServer`/`project`
+  against `apps/landing-app/out` on a second `serve` instance and a second `webServer`/`project`
   pair in `playwright.config.ts`, not the app export. `TechniqueLiveBoard` constructs its
   `FieldEngine` with `showAutoCandidates: true`. In that mode `field-dom`'s `getFieldCellCandidates`
   recomputes each cell's candidates from row/column/box occupancy and then subtracts the engine's
@@ -189,7 +189,7 @@ The daily winner-screen budget (`15.daily-challenge.spec.ts`, tagged `@latency`)
 ## Landing Specs
 
 `specs/landing/**` is the whole `landing-chromium` scope: the static Next.js export in
-`packages/landing/out`, served on port 4174. The app projects exclude it with `testIgnore:
+`apps/landing-app/out`, served on port 4174. The app projects exclude it with `testIgnore:
 /landing\//u`, so an app spec never hits the landing server and a landing spec never hits the app
 export. Number landing specs from `01` inside that folder; they are a separate ladder from the app
 specs at `specs/`.
@@ -213,12 +213,12 @@ Rules specific to this scope:
    sitemap, PDFs). Reach for `page` only where hydration or interaction is the behavior under test.
    Half of this scope is a view-source contract, and `page` would hide a regression that only shows
    up before JavaScript runs.
-2. Import landing constants from the source of truth by deep import (`@suuudokuuu/landing/src/...`),
+2. Import landing constants from the source of truth by deep import (`@suuudokuuu/landing-app/src/...`),
    the way `01.technique-embed.spec.ts` imports `SITE_PLAY_URL`. The landing package ships no
    `data-testid` attributes; its stable handles are semantic roles, `aria-label`s and the `class`
    names in `src/app/global.css`, which is why these specs use CSS/role selectors rather than
    `getByTestId`. That is a deliberate exception to Robustness Rule 3, not a shortcut.
-3. Never assert a number that `bun run --cwd packages/landing generate:rating-sample` can move.
+3. Never assert a number that `bun run --cwd apps/landing-app generate:rating-sample` can move.
    Clue counts, SE ranges and technique frequencies are regenerable data: assert that a numeric cell
    renders and that the row count matches the tier count, not the value. Counts that come from
    source enumerations (35 technique pages, 7 difficulty tiers) are fair to pin literally.
@@ -227,9 +227,9 @@ Rules specific to this scope:
    can assert both presence and absence. Assert against it with `toMatchObject` rather than reading
    properties off the parsed value: the parsed payload is `unknown`, and `toMatchObject` keeps the
    spec free of type assertions and index access.
-5. `llms.txt` is written into `packages/landing/public` by `scripts/generate-indexing-files.ts`,
+5. `llms.txt` is written into `apps/landing-app/public` by `scripts/generate-indexing-files.ts`,
    which the package's own `build` script runs before `next build`. Both the local build and the CI
-   `bun run turbo run build --filter=@suuudokuuu/landing` step therefore always produce it, so
+   `bun run turbo run build --filter=@suuudokuuu/landing-app` step therefore always produce it, so
    `03.indexing-consistency.spec.ts` asserts it unconditionally. The IndexNow key file is the
    opposite case — it only exists when `INDEXNOW_KEY` is set, so nothing here asserts it.
 
@@ -249,7 +249,7 @@ WebKit never reproduces the compositor fault this guards against.
 
 ## Known Landing Issues Affecting This Suite
 
-- **The 404 document carries two conflicting `robots` meta tags.** `packages/landing/out/404.html`
+- **The 404 document carries two conflicting `robots` meta tags.** `apps/landing-app/out/404.html`
   and `_not-found.html` emit both `<meta name="robots" content="noindex"/>` (Next's own not-found
   metadata) and `<meta name="robots" content="index, follow"/>` (from `buildRootMetadata`, which the
   root layout applies to every document). Crawlers resolve conflicting directives to the most
@@ -266,7 +266,7 @@ WebKit never reproduces the compositor fault this guards against.
 ## Known App Issues Affecting This Suite
 
 - **The web `Alert` wrapper matched button labels against hardcoded English.**
-  `packages/app/src/@generic/components/alert/alert.web.ts` selected its confirm/cancel handlers with
+  `apps/game-app/src/@generic/components/alert/alert.web.ts` selected its confirm/cancel handlers with
   `button.text === 'OK'` / `button.text === 'Cancel'`, but every call site builds those labels with the
   Lingui `t` macro. In the six locales that translate "OK" (`ar`, `bn`, `hi`, `uk`, `ur`, `zh`) the
   lookup returned `undefined`, so accepting the browser `confirm()` ran no handler at all and quitting a
@@ -274,12 +274,12 @@ WebKit never reproduces the compositor fault this guards against.
   non-cancel button), which is locale-independent. Because this suite pins `locale: 'en-US'`, the whole
   suite stayed green while the bug shipped — that is exactly why `10.localized-quit-game.spec.ts`
   overrides the locale.
-- **`packages/app/src/selectors.ts` was missing an export.** `challenge-result-screen.selectors.ts`
+- **`apps/game-app/src/selectors.ts` was missing an export.** `challenge-result-screen.selectors.ts`
   existed but was not re-exported from the barrel, so `ChallengeResultScreenSelectors` deep-imported
   as `undefined`. Added the missing `export *` line; this is a barrel-only change (no runtime
   behavior change) consistent with `tests/app-tests/AGENTS.md` Selector Rule 5.
 - **Hint selectors were not barrel-exported.** `HintButtonSelectors`, `HintPanelSelectors` and
-  `HintStepNarrationSelectors` exist under `packages/app/src/game/components/hint-*/`. Added the
-  three missing `export *` lines to `packages/app/src/selectors.ts`, consistent with Selector Rule 5,
+  `HintStepNarrationSelectors` exist under `apps/game-app/src/game/components/hint-*/`. Added the
+  three missing `export *` lines to `apps/game-app/src/selectors.ts`, consistent with Selector Rule 5,
   and switched `09.hint-flow.spec.ts` from deep-importing the three `*.selectors.ts` files to the
   barrel import.

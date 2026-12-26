@@ -33,9 +33,9 @@ jobs:
                   filter: blob:none
                   sparse-checkout: |
                       /*
-                      !/packages/app/fastlane/screenshots/variants
-                      !/packages/app/fastlane/metadata/android
-                      !/packages/app/fastlane/creative-assets
+                      !/apps/game-app/fastlane/screenshots/variants
+                      !/apps/game-app/fastlane/metadata/android
+                      !/apps/game-app/fastlane/creative-assets
                   sparse-checkout-cone-mode: false
 
             - name: Use the base branch's checks once it has them

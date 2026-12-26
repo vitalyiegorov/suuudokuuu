@@ -2,7 +2,7 @@ const quoteFileNames = fileNames => fileNames.map(fileName => JSON.stringify(fil
 
 const getLintTarget = fileName => {
     const relativePath = fileName.slice(process.cwd().length + 1);
-    const workspace = relativePath.match(/^(?:packages|tests)\/[^/]+|^e2e(?=\/)/u);
+    const workspace = relativePath.match(/^(?:apps|packages|tests)\/[^/]+|^e2e(?=\/)/u);
 
     return workspace?.[0] ?? relativePath;
 };

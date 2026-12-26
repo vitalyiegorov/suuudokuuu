@@ -6,6 +6,7 @@
     "license": "SEE LICENSE IN LICENSE",
     "author": "Vitalii Yehorov",
     "workspaces": [
+        "apps/*",
         "packages/*",
         "tests/*"
     ],
@@ -14,12 +15,12 @@
         "build:force": "turbo run build --force",
         "cpd": "bun --bun jscpd --pattern \"**/*.{ts,tsx}\"",
         "deadcode": "bun --bun knip",
-        "deps:check": "bun dedupe --check && bun run --cwd packages/app expo install --check",
+        "deps:check": "bun dedupe --check && bun run --cwd apps/game-app expo install --check",
         "deps:dedupe": "bun dedupe",
         "format": "bun fmt --no-script",
         "format:check": "bun fmt --no-script --check",
-        "i18n:check": "bun run i18n:sync && git diff --name-only --exit-code HEAD -- packages/app/src/i18n/locales packages/landing/src/i18n/locales",
-        "i18n:sync": "bun run --filter @suuudokuuu/app --filter @suuudokuuu/landing i18n:sync",
+        "i18n:check": "bun run i18n:sync && git diff --name-only --exit-code HEAD -- apps/game-app/src/i18n/locales apps/landing-app/src/i18n/locales",
+        "i18n:sync": "bun run --filter @suuudokuuu/game-app --filter @suuudokuuu/landing-app i18n:sync",
         "lint": "turbo run lint:repo",
         "lint:fix": "bun lint --no-script --type-aware --fix",
         "prepare": "husky",
@@ -29,7 +30,7 @@
         "ts": "turbo run ts",
         "ts:force": "turbo run ts --force",
         "lint:repo": "bun lint --no-script --type-aware && bun run lint:effect",
-        "lint:effect": "p=$(git ls-files '*tsconfig.json' '*tsconfig.effect.json' ':!e2e' ':!packages/landing/tsconfig.json') && [ -n \"$p\" ] && echo \"$p\" | xargs -P 4 -I{} effect-tsgo tsrs --noEmit --incremental false -p {}"
+        "lint:effect": "p=$(git ls-files '*tsconfig.json' '*tsconfig.effect.json' ':!e2e' ':!apps/landing-app/tsconfig.json') && [ -n \"$p\" ] && echo \"$p\" | xargs -P 4 -I{} effect-tsgo tsrs --noEmit --incremental false -p {}"
     },
     "devDependencies": {
         "@babel/core": "7.29.13",

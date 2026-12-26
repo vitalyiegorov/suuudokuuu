@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { HomeScreenSelectors } from '@suuudokuuu/app/src/selectors';
+import { HomeScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
 import type { Page } from '@playwright/test';
 

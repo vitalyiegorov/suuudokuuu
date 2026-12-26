@@ -1,4 +1,4 @@
-import { SCHEMA_CONTEXT } from '@suuudokuuu/landing/src/seo/constants/schema.constant';
+import { SCHEMA_CONTEXT } from '@suuudokuuu/landing-app/src/seo/constants/schema.constant';
 
 const JsonLdScriptPattern = /<script type="application\/ld\+json">(.*?)<\/script>/gsu;
 

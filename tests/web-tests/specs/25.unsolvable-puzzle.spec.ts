@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { HomeScreenSelectors, SharedScreenSelectors } from '@suuudokuuu/app/src/selectors';
+import { HomeScreenSelectors, SharedScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
 import { unsolvableSharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant';
 import { launchHome } from '../src/utils/launch-home.util';

@@ -34,9 +34,9 @@ jobs:
                   filter: blob:none
                   sparse-checkout: |
                       /*
-                      !/packages/app/fastlane/screenshots/variants
-                      !/packages/app/fastlane/metadata/android
-                      !/packages/app/fastlane/creative-assets
+                      !/apps/game-app/fastlane/screenshots/variants
+                      !/apps/game-app/fastlane/metadata/android
+                      !/apps/game-app/fastlane/creative-assets
                   sparse-checkout-cone-mode: false
 
             - name: Setup Bun
@@ -102,11 +102,11 @@ jobs:
               run: |
                   if [ -n "$BASE_SHA" ]; then
                     git fetch --no-tags --depth=1 origin "$BASE_SHA"
-                    if git diff --quiet "$BASE_SHA" "$GITHUB_SHA" -- packages/rating packages/techniques packages/puzzle-forge packages/landing/src/rating; then
+                    if git diff --quiet "$BASE_SHA" "$GITHUB_SHA" -- packages/rating packages/techniques packages/puzzle-forge apps/landing-app/src/rating; then
                       exit 0
                     fi
                   fi
-                  bun run --cwd packages/landing check:tier-reports
+                  bun run --cwd apps/landing-app check:tier-reports
 
             - name: Upload coverage reports to Codecov
               uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1

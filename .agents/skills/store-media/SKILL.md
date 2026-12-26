@@ -1,6 +1,6 @@
 ---
 name: store-media
-description: Regenerate, extend, or publish Suuudokuuu's App Store and Google Play listings - screenshots, creative assets, metadata, keywords, In-App Events, custom pages, experiments, promotional content, release notes, and image-generation briefs. Use when touching packages/app/fastlane/**, store screenshots, store texts, ASO issues (epic #465), release notes, or the capture/compose pipelines.
+description: Regenerate, extend, or publish Suuudokuuu's App Store and Google Play listings - screenshots, creative assets, metadata, keywords, In-App Events, custom pages, experiments, promotional content, release notes, and image-generation briefs. Use when touching apps/game-app/fastlane/**, store screenshots, store texts, ASO issues (epic #465), release notes, or the capture/compose pipelines.
 ---
 
 # Store media and metadata
@@ -36,42 +36,42 @@ before relying on them.
 
 ## File map
 
-Store images and videos under `packages/app/fastlane/` are Git LFS objects: install git-lfs and run `git lfs pull` before working with them.
+Store images and videos under `apps/game-app/fastlane/` are Git LFS objects: install git-lfs and run `git lfs pull` before working with them.
 
-- `packages/app/fastlane/metadata/ios/<locale>/` - 12 App Store locales: ar-SA,
+- `apps/game-app/fastlane/metadata/ios/<locale>/` - 12 App Store locales: ar-SA,
   de-DE, en-US, es-ES, es-MX, fr-FR, hi, id, pt-BR, sv, uk, zh-Hans (no bn/ur, Apple
   does not support them). Files: name, subtitle, keywords, promotional_text,
   description, release_notes, support_url, marketing_url, privacy_url (+ root
   `copyright.txt`). Categories and age-rating config are not present yet.
-- `packages/app/fastlane/metadata/android/<locale>/` - 13 Play locales: ar,
+- `apps/game-app/fastlane/metadata/android/<locale>/` - 13 Play locales: ar,
   bn-BD, de-DE, en-US, es-ES, fr-FR, hi-IN, id, pt-BR, sv-SE, uk, ur, zh-CN.
   Files: title, short_description, full_description, changelogs, and
   `images/phoneScreenshots/`, `sevenInchScreenshots/`, and `tenInchScreenshots/`
   (capture: `tests/app-tests/docs/store-screenshot-capture.md`).
-- `packages/app/fastlane/metadata/release-notes-state.json` - base tag +
+- `apps/game-app/fastlane/metadata/release-notes-state.json` - base tag +
   commit of the last release-notes generation; the publish workflow warns when
   user-facing commits landed after it.
-- `packages/app/fastlane/screenshots/design/` - compose pipeline:
+- `apps/game-app/fastlane/screenshots/design/` - compose pipeline:
   `compose-screenshots.sh` (ImageMagick 7), `<locale>/title.strings` +
   `subtitle.strings` (captions, every iOS locale plus bn-BD and ur), frameit
   `Framefile.json`, README.
-- `packages/app/fastlane/screenshots/raw/{ios,android}/` - gitignored captures.
-- `packages/app/fastlane/screenshots/variants/{dark,light}/ios/<locale>/` -
+- `apps/game-app/fastlane/screenshots/raw/{ios,android}/` - gitignored captures.
+- `apps/game-app/fastlane/screenshots/variants/{dark,light}/ios/<locale>/` -
   committed, framed sets: 10 iPhone (1320x2868) + 6 iPad (2752x2064) per
   locale, one full mirrored set per appearance (only the closing shot flips
   to the opposite appearance).
-- `packages/app/fastlane/metadata/android/<locale>/images/phoneScreenshots/` -
+- `apps/game-app/fastlane/metadata/android/<locale>/images/phoneScreenshots/` -
   committed, framed Play set: 8 shots at 1080x1920 per locale, written by the
   same compose script. One set, mirroring the deployed dark App Store story.
-- `packages/app/fastlane/screenshots/deployed-variant.json` - variant the
+- `apps/game-app/fastlane/screenshots/deployed-variant.json` - variant the
   `ios_screenshots` lane uploads (currently `dark`; dark-first is a user
   decision). `SCREENSHOT_VARIANT=light|dark` overrides it.
-- `packages/app/fastlane/{Fastfile,Appfile}` - lanes `store_preflight`,
+- `apps/game-app/fastlane/{Fastfile,Appfile}` - lanes `store_preflight`,
   `ios_metadata`, `android_metadata`, `ios_screenshots`, `android_screenshots`,
   `ios_creative_assets`
   (address as `fastlane <platform> <lane>`; bare names resolve against
   `default_platform(:ios)`). Lane bodies run from `fastlane/` while actions run
-  from `packages/app/`, so plain-Ruby paths anchor on `FASTLANE_DIR`/`APP_DIR`,
+  from `apps/game-app/`, so plain-Ruby paths anchor on `FASTLANE_DIR`/`APP_DIR`,
   never the working directory. `store_preflight` needs no credentials and gates
   both publish jobs. Android lanes read the track from
   `submit.production.android.track` in `eas.json` and resolve the version code
@@ -86,7 +86,7 @@ Store images and videos under `packages/app/fastlane/` are Git LFS objects: inst
   `--ref v<version>`: it refuses a commit that is not the release tag.
 - `.github/workflows/store-release.yml` - makes an uploaded build public via
   mobile-ci `store-release.yml`: submits the iOS version in
-  `packages/app/package.json` for App Review (released automatically after
+  `apps/game-app/package.json` for App Review (released automatically after
   approval) and promotes the newest Play `internal` release to production.
   Dry run by default; dispatch with `dry_run` unticked only after the user
   confirms. Push screenshots first: they lock once the version is in review.
@@ -107,7 +107,7 @@ Store images and videos under `packages/app/fastlane/` are Git LFS objects: inst
 ## Workflows
 
 Release notes (local-first, never CI): run
-`bun run --cwd packages/app store:notes` in a PR that finishes user-facing
+`bun run --cwd apps/game-app store:notes` in a PR that finishes user-facing
 work, commit the result. With `ANTHROPIC_API_KEY` set it writes model-authored
 notes for all 13 locales (model `claude-opus-5`, override `STORE_NOTES_MODEL`);
 without it, plain English fallback.
@@ -116,9 +116,9 @@ Screenshots, end to end:
 
 1. Capture: the iPhone and Android commands are in
    `tests/app-tests/docs/store-screenshot-capture.md`; copy the raws from
-   `e2e/.e2e/media/raw/` into `packages/app/fastlane/screenshots/raw/`. The
+   `e2e/.e2e/media/raw/` into `apps/game-app/fastlane/screenshots/raw/`. The
    capture does not produce iPad landscape or Play tablet raws yet.
-2. Compose: `bash packages/app/fastlane/screenshots/design/compose-screenshots.sh en-US all`
+2. Compose: `bash apps/game-app/fastlane/screenshots/design/compose-screenshots.sh en-US all`
    (second arg `light|dark|all|android`); mechanics and the never-clear-first
    rule are in the capture doc's "Compose and verify". Scene manifests are
    `SCENES_LIGHT`/`SCENES_DARK`; palettes live in `set_variant_palette`. Keep
@@ -163,7 +163,7 @@ Screenshots, end to end:
 ## Store requirements (learned the hard way, all verified live)
 
 - **App Store campaign links** need the provider token `pt=126397444` (plus `mt=8`) next to `ct=`; the landing site keeps it in `SITE_APP_STORE_PROVIDER_TOKEN`.
-- **The App Store version must exceed the released one.** `packages/app/package.json`
+- **The App Store version must exceed the released one.** `apps/game-app/package.json`
   is the only version that matters: `app.config.js` stamps the binary from it and
   the fastlane lanes pass it to `deliver`. It silently diverged once - the store
   went live on 2.0.0 while the repo kept building 1.74.x - so every metadata push
@@ -229,7 +229,7 @@ Capture-session prerequisites (stale build, deep-link priming, status bar,
 Android emulator) are in the capture doc.
 
 - Store copy must use the app's own translated terms. Audit listing text
-  against `packages/app/src/i18n/locales/<locale>/messages.po` for difficulty
+  against `apps/game-app/src/i18n/locales/<locale>/messages.po` for difficulty
   names (Infinity is translated per locale), technique labels (X-Wing and
   Swordfish stay Latin everywhere; Naked Pair et al. are translated), theme
   names, and the statistics vocabulary ("Hardest solve", "Your arsenal").
@@ -294,7 +294,7 @@ Name 30, short description 50, long description 120; up to 10 live, each at
 most 31 days, promotable up to 14 days ahead. Badges: Challenge, Competition,
 Live Event, Major Update, New Season, Premiere, Special Event. Events are
 indexed in search and appear on the product page and in search.
-The planning-only monthly calendar is in `packages/app/docs/store-event-calendar.md`
+The planning-only monthly calendar is in `apps/game-app/docs/store-event-calendar.md`
 (#476). None of its current feature invitations qualifies as a store event.
 Artwork from the kit (#473) is still pending; media sizes are in the table.
 
@@ -443,7 +443,7 @@ issue body is the brief. Every brief states:
 `ios_creative_assets` uses fastlane 2.240.1's Spaceship API client and file
 uploader for Apple's [Asset Library image API](https://developer.apple.com/documentation/appstoreconnectapi/uploading-and-managing-image-assets).
 Install ImageMagick 7 and put finished PNG/JPEG images in one directory;
-filenames become reference names. From `packages/app`, run:
+filenames become reference names. From `apps/game-app`, run:
 
 ```bash
 bundle exec fastlane ios ios_creative_assets asset_dir:/absolute/path

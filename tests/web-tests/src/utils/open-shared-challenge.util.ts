@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { ChallengeAcceptScreenSelectors } from '@suuudokuuu/app/src/selectors';
+import { ChallengeAcceptScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
 import type { Page } from '@playwright/test';
 

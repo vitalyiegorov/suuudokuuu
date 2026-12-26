@@ -2,7 +2,7 @@
     "install-command": "bun install --frozen-lockfile",
     "ios-target": {
         "name": "production",
-        "appDir": "packages/app",
+        "appDir": "apps/game-app",
         "workspace": "suuudokuuu.xcworkspace",
         "scheme": "suuudokuuu",
         "appId": "com.vitalyiegorov.suuudokuuu",

@@ -4,10 +4,10 @@
 
 A source-available Sudoku game for iOS, Android and the web, built with [React Native](https://reactnative.dev/) and [Expo](https://expo.dev/). The app links to a donation page that supports Ukraine.
 
-| [![Play in your browser](packages/app/assets/chrome.png)](https://www.suuudokuuu.com/) | [![Download on the App Store](packages/app/assets/appstore-badge.png)](https://apps.apple.com/app/suuudokuuu/id6449440933) | [![Get it on Google Play](packages/app/assets/google-play-badge.png)](https://play.google.com/store/apps/details?id=com.vitaliiyehorov.suuudokuuu) |
-| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [![Play in your browser](apps/game-app/assets/chrome.png)](https://www.suuudokuuu.com/) | [![Download on the App Store](apps/game-app/assets/appstore-badge.png)](https://apps.apple.com/app/suuudokuuu/id6449440933) | [![Get it on Google Play](apps/game-app/assets/google-play-badge.png)](https://play.google.com/store/apps/details?id=com.vitaliiyehorov.suuudokuuu) |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 
-![Gameplay](packages/app/assets/gameplay.gif)
+![Gameplay](apps/game-app/assets/gameplay.gif)
 
 ## Features
 
@@ -31,9 +31,9 @@ Requirements: Node 26 (see [`.nvmrc`](.nvmrc)) and Bun 1.5 (pinned in [`package.
 
 ```bash
 bun install
-bun run --cwd packages/app web          # the app in a browser
-bun run --cwd packages/app ios          # or android; needs the native toolchain
-bun run --cwd packages/landing start    # the website
+bun run --cwd apps/game-app web          # the app in a browser
+bun run --cwd apps/game-app ios          # or android; needs the native toolchain
+bun run --cwd apps/landing-app start    # the website
 ```
 
 Common root commands:
@@ -61,11 +61,11 @@ Run `bun run test` as well when you change behaviour, algorithms, serialization,
 
 | Path                                                       | Purpose                                                                              |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| [`packages/app`](packages/app/AGENTS.md)                   | Expo game app: UI, routes, SQLite platform layers, app runtime                       |
+| [`apps/game-app`](apps/game-app/AGENTS.md)                 | Expo game app: UI, routes, SQLite platform layers, app runtime                       |
 | [`packages/ui`](packages/ui/AGENTS.md)                     | Shared React Native components and hooks                                             |
 | [`packages/theme`](packages/theme/AGENTS.md)               | Theme contract, design tokens and colour helpers                                     |
 | [`packages/progress`](packages/progress/AGENTS.md)         | Persisted SQL schema, migrations, repositories and player-progress services (Effect) |
-| [`packages/landing`](packages/landing/AGENTS.md)           | Static Next.js content and SEO site for www.suuudokuuu.com                           |
+| [`apps/landing-app`](apps/landing-app/AGENTS.md)           | Static Next.js content and SEO site for www.suuudokuuu.com                           |
 | [`packages/generator`](packages/generator/AGENTS.md)       | Sudoku generation, gameplay state, navigation and scoring                            |
 | [`packages/solver-core`](packages/solver-core)             | Shared solver contract, grid utilities and conformance helpers                       |
 | [`packages/solver-dlx`](packages/solver-dlx)               | Dancing Links exact-cover solver                                                     |
@@ -91,7 +91,7 @@ Each linked `AGENTS.md` describes that package's rules and structure. The root [
 - **Merges to `main`** ship nothing: no version, no GitHub release and no website deploy.
 - **Releases** ([`release.yml`](.github/workflows/release.yml), manual) open a pull request with the next version and the changelog. Merging it tags the version, creates the GitHub release, runs the checks on that commit and, when they pass, deploys the web app and the website to Vercel ([`deploy-production.yml`](.github/workflows/deploy-production.yml)).
 - **Every night** the website is rebuilt from the latest release for the new daily puzzle.
-- **Store builds** ([`native-publish.yml`](.github/workflows/native-publish.yml), manual, started from the release tag) build the released version with EAS and upload it to App Store Connect and the Google Play internal track, together with the store metadata from [`packages/app/fastlane`](packages/app/fastlane).
+- **Store builds** ([`native-publish.yml`](.github/workflows/native-publish.yml), manual, started from the release tag) build the released version with EAS and upload it to App Store Connect and the Google Play internal track, together with the store metadata from [`apps/game-app/fastlane`](apps/game-app/fastlane).
 - **Store release** ([`store-release.yml`](.github/workflows/store-release.yml), manual, dry run by default) submits the iOS build for App Review and promotes the Android build from internal to production.
 - **Over-the-air updates** ([`ota-production.yml`](.github/workflows/ota-production.yml), manual, dry run by default, started from a release tag or a `hotfix/*` branch) publish an EAS Update to the production channel only when the last store build has the same runtime version.
 

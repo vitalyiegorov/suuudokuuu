@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { AI_CRAWLER_USER_AGENTS } from '@suuudokuuu/landing/src/seo/constants/crawler.constant';
-import { DEFAULT_LOCALE, SITE_ORIGIN, SUPPORTED_LOCALES } from '@suuudokuuu/landing/src/seo/constants/site.constant';
+import { AI_CRAWLER_USER_AGENTS } from '@suuudokuuu/landing-app/src/seo/constants/crawler.constant';
+import { DEFAULT_LOCALE, SITE_ORIGIN, SUPPORTED_LOCALES } from '@suuudokuuu/landing-app/src/seo/constants/site.constant';
 
 const sitemapPath = '/sitemap.xml';
 const robotsPath = '/robots.txt';

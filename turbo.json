@@ -8,7 +8,7 @@
             "outputs": ["node_modules/.cache/tsbuildinfo*.json", "**/node_modules/.cache/tsbuildinfo*.json"]
         },
         "@suuudokuuu/web-tests#ts": {
-            "dependsOn": ["^transit", "@suuudokuuu/app#ts", "@suuudokuuu/landing#ts", "@suuudokuuu/mcp#build"],
+            "dependsOn": ["^transit", "@suuudokuuu/game-app#ts", "@suuudokuuu/landing-app#ts", "@suuudokuuu/mcp-app#build"],
             "outputs": ["node_modules/.cache/tsbuildinfo*.json", "**/node_modules/.cache/tsbuildinfo*.json"]
         },
         "transit": {
@@ -17,15 +17,15 @@
         },
         "export:web": {
             "outputs": ["dist/**"],
-            "dependsOn": ["^transit", "@suuudokuuu/mcp#build"]
+            "dependsOn": ["^transit", "@suuudokuuu/mcp-app#build"]
         },
-        "@suuudokuuu/landing#build": {
+        "@suuudokuuu/landing-app#build": {
             "dependsOn": ["^transit"],
             "env": ["INDEXNOW_KEY", "LANDING_BUILD_DATE", "VERCEL", "VERCEL_ENV"],
             "outputs": ["out/**", ".next/**", "!.next/cache/**", "!.next/dev/**"]
         },
         "//#lint:repo": {
-            "dependsOn": ["@suuudokuuu/mcp#build"]
+            "dependsOn": ["@suuudokuuu/mcp-app#build"]
         },
         "//#test:repo": {
             "inputs": ["scripts/**", "package.json"]
@@ -38,19 +38,19 @@
             "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/test-kit/scripts/**"],
             "outputs": ["coverage/**"]
         },
-        "@suuudokuuu/mcp#build": {
+        "@suuudokuuu/mcp-app#build": {
             "dependsOn": ["^transit"],
             "outputs": ["src/generated/**"],
             "inputs": ["$TURBO_DEFAULT$", "!test/**", "!coverage/**", "!tsconfig.test.json"]
         },
-        "@suuudokuuu/mcp#ts": {
+        "@suuudokuuu/mcp-app#ts": {
             "dependsOn": ["build"],
             "outputs": ["node_modules/.cache/tsbuildinfo*.json", "**/node_modules/.cache/tsbuildinfo*.json"]
         },
-        "@suuudokuuu/mcp#test": {
+        "@suuudokuuu/mcp-app#test": {
             "dependsOn": ["build"]
         },
-        "@suuudokuuu/mcp#test:coverage": {
+        "@suuudokuuu/mcp-app#test:coverage": {
             "dependsOn": ["build"],
             "outputs": ["coverage/**"]
         }

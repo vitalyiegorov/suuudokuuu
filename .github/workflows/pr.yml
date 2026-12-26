@@ -142,9 +142,9 @@ jobs:
                   filter: blob:none
                   sparse-checkout: |
                       /*
-                      !/packages/app/fastlane/screenshots/variants
-                      !/packages/app/fastlane/metadata/android
-                      !/packages/app/fastlane/creative-assets
+                      !/apps/game-app/fastlane/screenshots/variants
+                      !/apps/game-app/fastlane/metadata/android
+                      !/apps/game-app/fastlane/creative-assets
                   sparse-checkout-cone-mode: false
 
             - name: Setup Bun
@@ -169,24 +169,24 @@ jobs:
               run: bun install --frozen-lockfile
 
             - name: Build expo web
-              run: bunx --no-install turbo run export:web --filter=@suuudokuuu/app
+              run: bunx --no-install turbo run export:web --filter=@suuudokuuu/game-app
 
             - name: Build landing export
-              run: bunx --no-install turbo run build --filter=@suuudokuuu/landing
+              run: bunx --no-install turbo run build --filter=@suuudokuuu/landing-app
 
             - name: Pull Vercel project settings
-              working-directory: packages/app
+              working-directory: apps/game-app
               env:
                   VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
               run: bunx --no-install vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
 
             - name: Build Vercel output
-              working-directory: packages/app
+              working-directory: apps/game-app
               run: bun run build:vercel
 
             - name: Deploy Vercel preview
               id: deploy
-              working-directory: packages/app
+              working-directory: apps/game-app
               shell: bash
               env:
                   VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
@@ -234,7 +234,7 @@ jobs:
             pull-requests: write
         uses: rnw-community/mobile-ci/.github/workflows/expo-ota-preview.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
         with:
-            app-dir: packages/app
+            app-dir: apps/game-app
             scheme: suuudokuuu
             ota-backend: eas
             eas-profile: preview
