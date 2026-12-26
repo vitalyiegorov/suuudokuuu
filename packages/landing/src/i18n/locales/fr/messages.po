@@ -10,7 +10,7 @@ msgstr ""
 #. placeholder {0}: countClues(readAt(levels, index))
 #: src/story/components/story-levels/story-levels.tsx
 msgid "{0, plural, one {# clue} other {# clues}}"
-msgstr "{0, plural, one {# donné} other {# donnés}}"
+msgstr "{0, plural, one {# chiffre donné} other {# chiffres donnés}}"
 
 #: src/difficulty/components/hard-sudoku-page/hard-sudoku-page.tsx
 msgid "{clueCount} clues out of 81 cells — only one fewer than Medium, which is exactly why the tier is defined by the techniques it requires rather than by its clue count."

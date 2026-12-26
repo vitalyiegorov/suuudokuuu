@@ -1781,7 +1781,8 @@ body:has(.story) {
     font-size: 0.95rem;
     font-weight: 400;
     font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+    line-height: 1.1;
+    text-align: end;
 }
 
 .story .story__levels a:focus-visible {

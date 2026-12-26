@@ -237,7 +237,7 @@ test.describe('without motion', () => {
 
             await section.scrollIntoViewIfNeeded();
             await expect(section.getByRole('heading', { name: heading })).toBeVisible();
-            await expect(section.locator('.story__still img')).toHaveJSProperty('complete', true);
+            await expect(section.locator('.story__still img')).not.toHaveJSProperty('naturalWidth', 0);
         }
     });
 });
