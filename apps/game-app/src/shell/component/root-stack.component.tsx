@@ -1,9 +1,10 @@
 import { ColorSchemaEnum } from "@suuudokuuu/progress";
 import { Stack } from "expo-router";
-import { use } from "react";
+import { use, useEffect } from "react";
 import { Platform } from "react-native";
 
 import { ThemeContext } from "../../theme/context/theme.context.ts";
+import { routerLatch } from "../constant/router-latch.constant.ts";
 
 const gameOptions = { gestureEnabled: false };
 const webSheetOptions = {
@@ -21,6 +22,14 @@ const modalSheetOptions = Platform.OS === "web" ? webSheetOptions : nativeSheetO
 
 export const RootStack = () => {
   const { colorScheme } = use(ThemeContext);
+
+  useEffect(() => {
+    routerLatch.openUnsafe();
+
+    return () => {
+      routerLatch.closeUnsafe();
+    };
+  }, []);
 
   const stackOptions = {
     headerShown: false,

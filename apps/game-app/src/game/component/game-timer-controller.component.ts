@@ -90,7 +90,6 @@ const gameTimerFocusEffect = (openPauseScreen: () => void) =>
     ).pipe(
       Effect.andThen(leaveOrdinaryRun),
       Effect.repeat({ while: (isBriefAway) => isBriefAway }),
-      Effect.asVoid,
     );
 
     const runOrdinaryTimer = isActiveAtFocus
