@@ -10,16 +10,14 @@ import { UndoButton } from '../../game/component/undo-button.component.tsx';
 import { HiddenFromAccessibilityPropsConstant } from '../../game/constant/hidden-from-accessibility-props.constant.ts';
 import { useCurrentRunValue } from '../../game/hook/use-current-run-value.hook.ts';
 import { useGameSnapshot } from '../../game/hook/use-game-snapshot.hook.ts';
+import { useSettings } from '../../preference/hook/use-settings.hook.ts';
 import { GameInputToolsStyles as styles } from '../style/game-input-tools.style.ts';
 
-interface Props {
-    readonly hideAutoCandidates: boolean;
-    readonly isLeftHanded: boolean;
-}
-
-export const GameInputTools = ({ hideAutoCandidates, isLeftHanded }: Props) => {
+export const GameInputTools = () => {
     const snapshot = useGameSnapshot();
-    const canUseHistoryControls = useCurrentRunValue(({ isChallengeRun, maxMistakes }) => !isChallengeRun && maxMistakes !== 0);
+    const { isLeftHanded } = useSettings();
+    const isHardcoreRun = useCurrentRunValue(currentRun => currentRun.maxMistakes === 0);
+    const canUseHistoryControls = useCurrentRunValue(currentRun => !currentRun.isChallengeRun && currentRun.maxMistakes !== 0);
 
     const areToolsHidden = isDefined(snapshot.stepScript);
     const toolsPointerEvents = areToolsHidden ? 'none' : 'auto';
@@ -37,7 +35,7 @@ export const GameInputTools = ({ hideAutoCandidates, isLeftHanded }: Props) => {
                         <RedoButton sizeStyle={styles.toolButton} />
                     </>
                 ) : null}
-                {hideAutoCandidates ? null : <AutoCandidatesButton sizeStyle={styles.toolButton} />}
+                {isHardcoreRun ? null : <AutoCandidatesButton sizeStyle={styles.toolButton} />}
                 <HintButton sizeStyle={styles.toolButton} />
             </View>
 

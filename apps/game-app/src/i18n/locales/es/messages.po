@@ -242,7 +242,7 @@ msgid "All of a number (1-9)"
 msgstr "Todas las casillas de un número (1-9)"
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
-#: src/play/screen/game.screen.tsx
+#: src/play/hook/use-game-exit.hook.ts
 #: src/play/screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "All progress will be lost"
@@ -439,7 +439,7 @@ msgstr "Juego tranquilo"
 #: src/challenge/screen/shared.screen.tsx
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-share-game.hook.ts
-#: src/play/screen/game.screen.tsx
+#: src/play/hook/use-game-exit.hook.ts
 #: src/play/screen/pause.screen.tsx
 #: src/setting/component/settings-backup-section.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
@@ -1551,7 +1551,7 @@ msgstr "Ofrecer sugerencias también en los sudokus Pesadilla, Infierno e Infini
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-game-creation-runner.hook.ts
-#: src/play/screen/game.screen.tsx
+#: src/play/hook/use-game-exit.hook.ts
 #: src/play/screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "OK"
@@ -2187,7 +2187,7 @@ msgid "Step time"
 msgstr "Tiempo por jugada"
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
-#: src/play/screen/game.screen.tsx
+#: src/play/hook/use-game-exit.hook.ts
 #: src/play/screen/pause.screen.tsx
 msgid "Stop current run?"
 msgstr "¿Terminar la partida actual?"
