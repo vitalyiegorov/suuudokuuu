@@ -17,13 +17,9 @@ import type { ReactNode } from "react";
 
 const CLARITY_PROJECT_ID_ENVIRONMENT_VARIABLE = "NEXT_PUBLIC_CLARITY_PROJECT_ID";
 
-const VERCEL_ENVIRONMENT_VARIABLE = "VERCEL";
+const ANALYTICS_ENVIRONMENT_VARIABLE = "LANDING_ANALYTICS";
 
-const VERCEL_ENVIRONMENT_NAME_VARIABLE = "VERCEL_ENV";
-
-const VERCEL_DEPLOYMENT_FLAG = "1";
-
-const VERCEL_PRODUCTION_ENVIRONMENT_NAME = "production";
+const ANALYTICS_ENABLED_FLAG = "1";
 
 interface Props {
   locale: LocaleType;
@@ -35,10 +31,8 @@ export const SiteDocument = ({ children, locale }: Props) => {
   const comfortScaleInitScript = { __html: buildComfortScaleInitScript() };
   const direction = RIGHT_TO_LEFT_LOCALES.includes(locale) ? "rtl" : "ltr";
   const clarityProjectId = process.env[CLARITY_PROJECT_ID_ENVIRONMENT_VARIABLE];
-  const isVercelDeployment = process.env[VERCEL_ENVIRONMENT_VARIABLE] === VERCEL_DEPLOYMENT_FLAG;
-  const isProductionDeployment =
-    process.env[VERCEL_ENVIRONMENT_NAME_VARIABLE] === VERCEL_PRODUCTION_ENVIRONMENT_NAME;
-  const isClarityEnabled = isProductionDeployment && isNotEmptyString(clarityProjectId);
+  const isAnalyticsEnabled = process.env[ANALYTICS_ENVIRONMENT_VARIABLE] === ANALYTICS_ENABLED_FLAG;
+  const isClarityEnabled = isAnalyticsEnabled && isNotEmptyString(clarityProjectId);
 
   return (
     <html dir={direction} lang={locale}>
@@ -47,8 +41,8 @@ export const SiteDocument = ({ children, locale }: Props) => {
         <SiteHeader locale={locale} />
         {children}
         <SiteFooter />
-        {isVercelDeployment ? <Analytics /> : null}
-        {isProductionDeployment ? <SpeedInsights /> : null}
+        {isAnalyticsEnabled ? <Analytics /> : null}
+        {isAnalyticsEnabled ? <SpeedInsights /> : null}
         {isClarityEnabled ? <MicrosoftClarity projectId={clarityProjectId} /> : null}
       </body>
     </html>

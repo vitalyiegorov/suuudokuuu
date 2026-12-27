@@ -102,6 +102,7 @@ jobs:
       - name: Build landing export
         env:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          LANDING_ANALYTICS: "1"
         run: bunx --no-install turbo run build --filter="./$LANDING_DIR"
 
       - name: Check landing hreflang clusters

@@ -27,8 +27,20 @@
     },
     "@suuudokuuu/landing-app#build": {
       "dependsOn": ["^transit"],
-      "env": ["INDEXNOW_KEY", "LANDING_BUILD_DATE", "VERCEL", "VERCEL_ENV"],
+      "env": ["INDEXNOW_KEY", "LANDING_ANALYTICS", "LANDING_BUILD_DATE"],
       "outputs": ["out/**", ".next/**", "!.next/cache/**", "!.next/dev/**"]
+    },
+    "@suuudokuuu/app-tests#fingerprint:check": {
+      "inputs": [
+        "package.json",
+        "scripts/check-version-fingerprint.ts",
+        "$TURBO_ROOT$/package.json",
+        "$TURBO_ROOT$/bun.lock",
+        "$TURBO_ROOT$/patches/**",
+        "$TURBO_ROOT$/apps/game-app/*.{js,json}",
+        "$TURBO_ROOT$/apps/game-app/assets/**",
+        "$TURBO_ROOT$/apps/game-app/modules/**"
+      ]
     },
     "//#lint:repo": {
       "dependsOn": ["@suuudokuuu/mcp-app#build"]
