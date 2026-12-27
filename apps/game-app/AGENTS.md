@@ -29,7 +29,7 @@ bun run i18n:sync
 
 ## Structure
 
-The app is moving to the standard layout, `src/<module>/<kind>/<name>.<kind>.ts(x)` (root `## Layout`, #936). A module imports only the modules above it in this table, and only routes and `index.ts` import `shell`. Lint checks only that the finished `@generic` folders import no other module. Check the rest in review: the order of the modules always, and `shell` until pull request 5 adds it to `rootModules`.
+The app follows the standard layout, `src/<module>/<kind>/<name>.<kind>.ts(x)` (root `## Layout`). A module imports only the modules above it in this table, and only routes and `index.ts` import `shell`. Lint checks that `@generic` imports no other module and that no module imports `shell`. Check the order of the other modules in review.
 
 | Module       | Holds                                                                                                                 |
 | ------------ | --------------------------------------------------------------------------------------------------------------------- |
@@ -48,7 +48,7 @@ The app is moving to the standard layout, `src/<module>/<kind>/<name>.<kind>.ts(
 | `play`       | Game screen, its settings, pause, winner and loser screens, confetti                                                  |
 | `shell`      | Boot gate, providers, tab bars, home, privacy, beta and store intent screens                                          |
 
-`shell` is the root module: it may import every other module, and none imports it. `src/app` holds the Expo Router routes, `src/i18n/locales` the Lingui catalogs, and `unistyles.config.ts` at the root is the first import of `index.ts`.
+`shell` is the root module: it may import every other module, and none imports it. `src/app` holds the Expo Router routes, `src/i18n/locales` the Lingui catalogs, and `unistyles.config.ts` at the root is the first import of `index.ts`. `metro.config.js` picks a platform file (`.web.ts(x)`, `.ios.ts(x)`) before the shared one, also when only one of them is `.tsx`.
 
 ## React 19 Rules
 
@@ -129,7 +129,7 @@ Persisted state is SQLite owned by Effect v4 services in `@suuudokuuu/progress`.
 
 1. `@suuudokuuu/field-core` owns interactive field state: the `Sudoku` grid of record, the selected cell, notes/candidates, input mode, the auto-candidates flag, mistake counting, and completion detection. `GameProvider` creates the `FieldEngine` and `GameContext` exposes the creation commands, `engine` and `isCreatingGame`, never the snapshot, so a tap does not re-render every context reader.
 2. A component that draws engine state reads it with `useGameSnapshot()` (`field`, `selectedCell`, `inputMode`, `candidates`); an event handler reads `engine.getSnapshot()` when it runs. Predicates come from `engine.Sudoku`. A board cell reads only its own entry of `snapshot.cellStates`: `FieldCell` (press target, label, success animation) subscribes to `cellStates[y][x].content` and `FieldCellSurface` (background, digits, notes) to the whole state. `FieldCell` is wrapped in `memo` because `Field` re-renders for its animation generations and 81 cells would follow. Keep `GameScreen` free of snapshot, clock and run subscriptions: the parts that show them (`GameStatusBlock`, `GameNumpad`, `GameInputTools`, `GameEngineEvents`) read them, `current_run` fields through `useCurrentRunValue(select)`. `engine.Sudoku` is not reference-stable across undo, so never store it in state or a ref.
-3. Board input goes through `engine.selectCell`, `engine.inputValue` and `engine.toggleCandidate`. Scoring, the timeline log, haptics, confetti and routing stay app-side and are driven by the `moveApplied`, `mistake` and `completed` engine events subscribed in `screens/components/game-screen/hooks/use-game-engine-events.hook.ts`.
+3. Board input goes through `engine.selectCell`, `engine.inputValue` and `engine.toggleCandidate`. Scoring, the timeline log, haptics, confetti and routing stay app-side and are driven by the `moveApplied`, `mistake` and `completed` engine events subscribed in `play/hook/use-game-engine-events.hook.ts`.
 4. The `current_run` row keeps `candidates`, `eliminatedCandidates`, `inputMode` and `showAutoCandidates` as a persistence mirror written by the same `CurrentRunService` calls that already carry timeline and scoring data. Every engine mutation that changes one of them calls its matching method in the same handler (`gameToggleInputMode`, `gameToggleAutoCandidates`, `gameToggleCellCandidate` pair the engine call with the write), and the call carries the engine-derived values read off `engine.serialize()`. The service copies that payload instead of recomputing candidate pruning or mode flipping, so there is only one implementation of each rule. `hint` is the exception: it must be called before `engine.applyStepScript()` so the `Hint` timeline event precedes the placement's `Cell` event, so it still applies its own eliminations to the mirror.
 5. `GameProvider` enters a new run with `router.dismissTo('/game')`, never `router.replace('/game')`. A deep link can land on top of a live game screen, and a second mounted game screen would handle every engine event twice: each move saved twice, the run recorded twice, and an unencodable timeline that loses the replay and techniques. `e2e/tests/22.challenge-over-live-game.e2e.ts` covers it. `/game` and `/pause` leave the same way: with no run they render `DismissToHome`, never `<Redirect>`, which would mount a second Home over the one below the board. Quitting only resets the run and lets that guard navigate.
 6. The persisted `sudokuString` format is the unchanged `Sudoku.toString()` grid. Saved games, share links and replays depend on it, so it must never change shape.
@@ -282,7 +282,7 @@ The import sheet offers native document scanning, web camera capture, Photos on 
    `ChromeScrollPage` and `CollapsibleChromePage`, which contains every chrome blur layer of that screen; the
    tab bar keeps its own ref on the existing anchor. Do not introduce a new wrapper View inside the tab
    bar for it, which would change tab bar layout.
-5. The web tab bar follows the ARIA tabs pattern in `floating-tab-list.web.tsx`: one Tab stop on the
+5. The web tab bar follows the ARIA tabs pattern in `shell/component/floating-tab-list.component.web.tsx`: one Tab stop on the
    selected tab, arrow keys, Home and End move focus, and Enter or Space opens the focused tab.
 
 ## Web Initial Load
@@ -290,7 +290,7 @@ The import sheet offers native document scanning, web camera capture, Photos on 
 1. The first paint comes from a static splash in `public/index.html`, not from React. `+html.tsx` is
    only used by static rendering and does not affect the `single` output. Keep the markup, its inline
    CSS, and the `#app-splash` id in sync with
-   `@generic/util/hide-app-splash-screen.util.web.ts`.
+   `shell/util/hide-app-splash-screen.util.web.ts`.
 2. The splash is removed by the `shell/util/hide-app-splash-screen.util(.web).ts` pair. `BootGate`
    calls it once the settings and current-run atoms have loaded or one has failed. Both wait on the
    boot atom in `storage/store/database-boot-atom.store.ts`, which activates the stored

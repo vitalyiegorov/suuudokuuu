@@ -343,7 +343,7 @@ msgstr "Bahasa Indonesia"
 msgid "Balanced digits for most players"
 msgstr "Balanserade siffror för de flesta spelare"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Balanced solve"
 msgstr "Balanserad lösning"
 
@@ -688,7 +688,7 @@ msgstr "Mörkt överlägg"
 msgid "Dead even"
 msgstr "Helt jämnt"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Deep focus"
 msgstr "Djupt fokus"
 
@@ -839,7 +839,7 @@ msgstr "Varje möjlighet i de markerade cellerna leder till {value} i den marker
 msgid "Expert"
 msgstr "Expert"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Expert grid"
 msgstr "Expertrutnät"
 
@@ -892,7 +892,7 @@ msgstr "Följ systemet"
 msgid "Follow the chain {path}. \"=\" is a strong link (at least one end is true) and \"−\" is a weak link (both ends cannot be true), so one end of the chain is always true."
 msgstr "Följ kedjan {path}. ”=” är en stark länk (minst en ände är sann) och ”−” är en svag länk (båda ändarna kan inte vara sanna), så en ände av kedjan är alltid sann."
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Forcing chains"
 msgstr "Tvingande kedjor"
 
@@ -941,7 +941,7 @@ msgstr "Spel, statistik och teman från filen finns nu på den här enheten."
 msgid "General"
 msgstr "Allmänt"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Gentle start"
 msgstr "Mjuk start"
 
@@ -1256,7 +1256,7 @@ msgstr "Ljus"
 msgid "Light overlay"
 msgstr "Ljust överlägg"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Light warm-up"
 msgstr "Lätt uppvärmning"
 
@@ -2636,7 +2636,7 @@ msgstr "Segermarginal"
 msgid "Won"
 msgstr "Vunna"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "World-record puzzles"
 msgstr "Världsrekord"
 

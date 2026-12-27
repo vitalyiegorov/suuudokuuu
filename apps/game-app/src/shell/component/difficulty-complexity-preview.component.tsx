@@ -1,4 +1,6 @@
+import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
+import { DifficultyEnum } from '@suuudokuuu/generator';
 import { use } from 'react';
 import { View } from 'react-native';
 
@@ -8,16 +10,25 @@ import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { DifficultyComplexityPreviewCells } from '../constant/difficulty-complexity-preview-cells.constant.ts';
 import { DifficultyComplexitySliderStyles as styles } from '../style/difficulty-complexity-slider.style.ts';
-import { homeScreenGetDifficultyDescription } from '../util/home-screen-get-difficulty-description.util.ts';
 
 import { DifficultyComplexityPreviewCell } from './difficulty-complexity-preview-cell.component.tsx';
 
-import type { DifficultyEnum } from '@suuudokuuu/generator';
+import type { MessageDescriptor } from '@lingui/core';
 
 const DifficultyComplexitySliderActiveCellBaseCount = 5;
 const DifficultyComplexitySliderActiveCellStep = 4;
 const DifficultyComplexitySliderPreviewCellBaseOpacity = 0.44;
 const DifficultyComplexitySliderPreviewCellOpacityStep = 0.1;
+
+const DifficultyDescriptions: Record<DifficultyEnum, MessageDescriptor> = {
+    [DifficultyEnum.Newbie]: msg`Gentle start`,
+    [DifficultyEnum.Easy]: msg`Light warm-up`,
+    [DifficultyEnum.Medium]: msg`Balanced solve`,
+    [DifficultyEnum.Hard]: msg`Deep focus`,
+    [DifficultyEnum.Nightmare]: msg`Expert grid`,
+    [DifficultyEnum.Hell]: msg`Forcing chains`,
+    [DifficultyEnum.Infinity]: msg`World-record puzzles`
+};
 
 interface Props {
     readonly difficulty: DifficultyEnum;
@@ -62,7 +73,7 @@ export const DifficultyComplexityPreview = ({ difficulty, difficultyLabel, isCha
             </View>
             <View style={styles.previewText}>
                 <BlackText style={titleStyles}>{difficultyLabel}</BlackText>
-                <BlackText style={subtitleStyles}>{t(homeScreenGetDifficultyDescription(difficulty))}</BlackText>
+                <BlackText style={subtitleStyles}>{t(DifficultyDescriptions[difficulty])}</BlackText>
                 {challengeConditions}
             </View>
         </View>

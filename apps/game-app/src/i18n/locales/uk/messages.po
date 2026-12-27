@@ -345,7 +345,7 @@ msgstr "Bahasa Indonesia"
 msgid "Balanced digits for most players"
 msgstr "Збалансовані цифри для більшості гравців"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Balanced solve"
 msgstr "Збалансоване розв’язання"
 
@@ -690,7 +690,7 @@ msgstr "Темне накладання"
 msgid "Dead even"
 msgstr "Нічия"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Deep focus"
 msgstr "Глибока концентрація"
 
@@ -841,7 +841,7 @@ msgstr "Кожна можливість у підсвічених клітинк
 msgid "Expert"
 msgstr "Експерт"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Expert grid"
 msgstr "Сітка для експертів"
 
@@ -894,7 +894,7 @@ msgstr "Як у системі"
 msgid "Follow the chain {path}. \"=\" is a strong link (at least one end is true) and \"−\" is a weak link (both ends cannot be true), so one end of the chain is always true."
 msgstr "Простежте ланцюжок {path}. «=» — сильний зв’язок (принаймні один кінець істинний), а «−» — слабкий зв’язок (обидва кінці не можуть бути істинними), тож один кінець ланцюжка завжди істинний."
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Forcing chains"
 msgstr "Примусові ланцюги"
 
@@ -943,7 +943,7 @@ msgstr "Ігри, статистика й теми з файлу тепер на
 msgid "General"
 msgstr "Загальне"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Gentle start"
 msgstr "М’який старт"
 
@@ -1258,7 +1258,7 @@ msgstr "Світла"
 msgid "Light overlay"
 msgstr "Світле накладання"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Light warm-up"
 msgstr "Легка розминка"
 
@@ -2638,7 +2638,7 @@ msgstr "Перевага в часі"
 msgid "Won"
 msgstr "Перемоги"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "World-record puzzles"
 msgstr "Світові рекорди"
 

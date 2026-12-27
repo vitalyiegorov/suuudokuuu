@@ -4,12 +4,11 @@ import { isNotEmptyString } from '@rnw-community/shared';
 
 import { Alert } from '../../@generic/util/alert.util.ts';
 
-import { useCurrentRun } from './use-current-run.hook.ts';
+import { useCurrentRunValue } from './use-current-run-value.hook.ts';
 
 export const useConfirmRunReplacement = () => {
     const { t } = useLingui();
-    const { sudokuString } = useCurrentRun();
-    const isGameStarted = isNotEmptyString(sudokuString);
+    const isGameStarted = useCurrentRunValue(currentRun => isNotEmptyString(currentRun.sudokuString));
 
     return (startRun: () => void) => {
         if (!isGameStarted) {

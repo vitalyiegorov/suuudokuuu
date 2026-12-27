@@ -343,7 +343,7 @@ msgstr "Bahasa Indonesia"
 msgid "Balanced digits for most players"
 msgstr "अधिकतर खिलाड़ियों के लिए संतुलित अंक"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Balanced solve"
 msgstr "संतुलित हल"
 
@@ -688,7 +688,7 @@ msgstr "गहरा ओवरले"
 msgid "Dead even"
 msgstr "पूरा बराबर"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Deep focus"
 msgstr "गहरा फ़ोकस"
 
@@ -839,7 +839,7 @@ msgstr "हाइलाइट की गई सेल की हर संभा
 msgid "Expert"
 msgstr "विशेषज्ञ"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Expert grid"
 msgstr "विशेषज्ञ ग्रिड"
 
@@ -892,7 +892,7 @@ msgstr "सिस्टम के अनुसार"
 msgid "Follow the chain {path}. \"=\" is a strong link (at least one end is true) and \"−\" is a weak link (both ends cannot be true), so one end of the chain is always true."
 msgstr "श्रृंखला {path} का अनुसरण करें। \"=\" मज़बूत कड़ी है (कम से कम एक सिरा सही है) और \"−\" कमज़ोर कड़ी है (दोनों सिरे एक साथ सही नहीं हो सकते), इसलिए श्रृंखला का एक सिरा हमेशा सही होता है।"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Forcing chains"
 msgstr "बाध्यकारी शृंखलाएँ"
 
@@ -941,7 +941,7 @@ msgstr "फ़ाइल के गेम, आँकड़े और थीम �
 msgid "General"
 msgstr "सामान्य"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Gentle start"
 msgstr "आरामदायक शुरुआत"
 
@@ -1256,7 +1256,7 @@ msgstr "लाइट"
 msgid "Light overlay"
 msgstr "हल्का ओवरले"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Light warm-up"
 msgstr "हल्का वार्म-अप"
 
@@ -2636,7 +2636,7 @@ msgstr "जीत का अंतर"
 msgid "Won"
 msgstr "जीते"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "World-record puzzles"
 msgstr "विश्व रिकॉर्ड सुडोकू"
 

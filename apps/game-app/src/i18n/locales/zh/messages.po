@@ -343,7 +343,7 @@ msgstr "Bahasa Indonesia"
 msgid "Balanced digits for most players"
 msgstr "适合大多数玩家的均衡数字大小"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Balanced solve"
 msgstr "均衡解题"
 
@@ -688,7 +688,7 @@ msgstr "深色叠加层"
 msgid "Dead even"
 msgstr "完全平局"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Deep focus"
 msgstr "深度专注"
 
@@ -839,7 +839,7 @@ msgstr "突出显示的单元格中的每种可能性都会使标记的单元格
 msgid "Expert"
 msgstr "专家"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Expert grid"
 msgstr "专家棋盘"
 
@@ -892,7 +892,7 @@ msgstr "跟随系统"
 msgid "Follow the chain {path}. \"=\" is a strong link (at least one end is true) and \"−\" is a weak link (both ends cannot be true), so one end of the chain is always true."
 msgstr "沿着链 {path} 推理。“=”是强链（至少一端为真），“−”是弱链（两端不能同时为真），所以链的某一端总为真。"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Forcing chains"
 msgstr "强制链"
 
@@ -941,7 +941,7 @@ msgstr "文件中的游戏、统计和主题现已在此设备上。"
 msgid "General"
 msgstr "通用"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Gentle start"
 msgstr "轻松开始"
 
@@ -1256,7 +1256,7 @@ msgstr "浅色"
 msgid "Light overlay"
 msgstr "浅色叠加层"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Light warm-up"
 msgstr "轻度热身"
 
@@ -2636,7 +2636,7 @@ msgstr "获胜差距"
 msgid "Won"
 msgstr "胜利"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "World-record puzzles"
 msgstr "世界纪录数独"
 

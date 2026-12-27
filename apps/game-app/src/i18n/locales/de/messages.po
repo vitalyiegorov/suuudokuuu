@@ -345,7 +345,7 @@ msgstr "Bahasa Indonesia"
 msgid "Balanced digits for most players"
 msgstr "Ausgewogene Zahlen für die meisten Spieler"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Balanced solve"
 msgstr "Ausgewogenes Spiel"
 
@@ -690,7 +690,7 @@ msgstr "Dunkle Überlagerung"
 msgid "Dead even"
 msgstr "Gleichstand"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Deep focus"
 msgstr "Tiefe Konzentration"
 
@@ -841,7 +841,7 @@ msgstr "Jede Möglichkeit in den markierten Zellen führt zu {value} in der mark
 msgid "Expert"
 msgstr "Experte"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Expert grid"
 msgstr "Expertenraster"
 
@@ -894,7 +894,7 @@ msgstr "Dem System folgen"
 msgid "Follow the chain {path}. \"=\" is a strong link (at least one end is true) and \"−\" is a weak link (both ends cannot be true), so one end of the chain is always true."
 msgstr "Folge der Kette {path}. „=“ ist eine starke Verbindung (mindestens ein Ende ist wahr) und „−“ eine schwache Verbindung (beide Enden können nicht zugleich wahr sein), also ist immer ein Ende der Kette wahr."
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Forcing chains"
 msgstr "Zwangsketten"
 
@@ -943,7 +943,7 @@ msgstr "Spiele, Statistiken und Designs aus der Datei sind jetzt auf diesem Ger�
 msgid "General"
 msgstr "Allgemein"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Gentle start"
 msgstr "Sanfter Start"
 
@@ -1258,7 +1258,7 @@ msgstr "Hell"
 msgid "Light overlay"
 msgstr "Helle Überlagerung"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Light warm-up"
 msgstr "Leichtes Aufwärmen"
 
@@ -2638,7 +2638,7 @@ msgstr "Siegvorsprung"
 msgid "Won"
 msgstr "Gewonnen"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "World-record puzzles"
 msgstr "Weltrekord-Rätsel"
 

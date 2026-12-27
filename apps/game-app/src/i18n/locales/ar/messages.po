@@ -343,7 +343,7 @@ msgstr "Bahasa Indonesia"
 msgid "Balanced digits for most players"
 msgstr "أرقام متوازنة لمعظم اللاعبين"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Balanced solve"
 msgstr "حل متوازن"
 
@@ -688,7 +688,7 @@ msgstr "طبقة داكنة"
 msgid "Dead even"
 msgstr "تعادل تام"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Deep focus"
 msgstr "تركيز عميق"
 
@@ -839,7 +839,7 @@ msgstr "كل احتمال في الخلايا المحددة يؤدي إلى {va
 msgid "Expert"
 msgstr "خبير"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Expert grid"
 msgstr "شبكة للخبراء"
 
@@ -892,7 +892,7 @@ msgstr "حسب النظام"
 msgid "Follow the chain {path}. \"=\" is a strong link (at least one end is true) and \"−\" is a weak link (both ends cannot be true), so one end of the chain is always true."
 msgstr "تتبّع السلسلة {path}. \"=\" رابط قوي (طرف واحد على الأقل صحيح) و\"−\" رابط ضعيف (لا يمكن أن يكون الطرفان صحيحين معًا)، لذا فأحد طرفي السلسلة صحيح دائمًا."
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Forcing chains"
 msgstr "سلاسل الإجبار"
 
@@ -941,7 +941,7 @@ msgstr "أصبحت الألعاب والإحصاءات والسمات من ال�
 msgid "General"
 msgstr "عام"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Gentle start"
 msgstr "بداية سهلة"
 
@@ -1256,7 +1256,7 @@ msgstr "فاتح"
 msgid "Light overlay"
 msgstr "طبقة فاتحة"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Light warm-up"
 msgstr "إحماء خفيف"
 
@@ -2636,7 +2636,7 @@ msgstr "هامش الفوز"
 msgid "Won"
 msgstr "فوز"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "World-record puzzles"
 msgstr "ألغاز قياسية عالمية"
 

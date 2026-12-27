@@ -345,7 +345,7 @@ msgstr "Bahasa Indonesia"
 msgid "Balanced digits for most players"
 msgstr "Dígitos equilibrados para la mayoría de jugadores"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Balanced solve"
 msgstr "Resolución equilibrada"
 
@@ -690,7 +690,7 @@ msgstr "Superposición oscura"
 msgid "Dead even"
 msgstr "Empate total"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Deep focus"
 msgstr "Concentración intensa"
 
@@ -841,7 +841,7 @@ msgstr "Cada posibilidad en las celdas destacadas lleva a {value} en la celda ma
 msgid "Expert"
 msgstr "Experto"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Expert grid"
 msgstr "Cuadrícula experta"
 
@@ -894,7 +894,7 @@ msgstr "Seguir al sistema"
 msgid "Follow the chain {path}. \"=\" is a strong link (at least one end is true) and \"−\" is a weak link (both ends cannot be true), so one end of the chain is always true."
 msgstr "Sigue la cadena {path}. «=» es un enlace fuerte (al menos un extremo es verdadero) y «−» es un enlace débil (ambos extremos no pueden ser verdaderos), así que un extremo de la cadena siempre es verdadero."
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Forcing chains"
 msgstr "Cadenas forzadas"
 
@@ -943,7 +943,7 @@ msgstr "Las partidas, estadísticas y temas del archivo ya están en este dispos
 msgid "General"
 msgstr "General"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Gentle start"
 msgstr "Inicio suave"
 
@@ -1258,7 +1258,7 @@ msgstr "Claro"
 msgid "Light overlay"
 msgstr "Superposición clara"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Light warm-up"
 msgstr "Calentamiento ligero"
 
@@ -2638,7 +2638,7 @@ msgstr "Margen de victoria"
 msgid "Won"
 msgstr "Ganadas"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "World-record puzzles"
 msgstr "Récords mundiales"
 

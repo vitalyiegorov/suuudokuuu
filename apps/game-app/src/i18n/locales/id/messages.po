@@ -343,7 +343,7 @@ msgstr "Bahasa Indonesia"
 msgid "Balanced digits for most players"
 msgstr "Angka seimbang untuk sebagian besar pemain"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Balanced solve"
 msgstr "Penyelesaian seimbang"
 
@@ -688,7 +688,7 @@ msgstr "Lapisan gelap"
 msgid "Dead even"
 msgstr "Sama persis"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Deep focus"
 msgstr "Fokus mendalam"
 
@@ -839,7 +839,7 @@ msgstr "Setiap kemungkinan di sel yang disorot mengarah ke {value} di sel yang d
 msgid "Expert"
 msgstr "Ahli"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Expert grid"
 msgstr "Grid ahli"
 
@@ -892,7 +892,7 @@ msgstr "Ikuti sistem"
 msgid "Follow the chain {path}. \"=\" is a strong link (at least one end is true) and \"−\" is a weak link (both ends cannot be true), so one end of the chain is always true."
 msgstr "Ikuti rantai {path}. \"=\" adalah tautan kuat (setidaknya satu ujung benar) dan \"−\" adalah tautan lemah (kedua ujung tidak bisa sama-sama benar), jadi salah satu ujung rantai selalu benar."
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Forcing chains"
 msgstr "Rantai Paksa"
 
@@ -941,7 +941,7 @@ msgstr "Permainan, statistik, dan tema dari file kini ada di perangkat ini."
 msgid "General"
 msgstr "Umum"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Gentle start"
 msgstr "Mulai ringan"
 
@@ -1256,7 +1256,7 @@ msgstr "Terang"
 msgid "Light overlay"
 msgstr "Lapisan terang"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "Light warm-up"
 msgstr "Pemanasan ringan"
 
@@ -2636,7 +2636,7 @@ msgstr "Margin kemenangan"
 msgid "Won"
 msgstr "Menang"
 
-#: src/shell/util/home-screen-get-difficulty-description.util.ts
+#: src/shell/component/difficulty-complexity-preview.component.tsx
 msgid "World-record puzzles"
 msgstr "Sudoku rekor dunia"
 
