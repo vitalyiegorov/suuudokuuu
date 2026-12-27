@@ -1,119 +1,123 @@
-import type { BinaryImageInterface } from '../interface/binary-image.interface.ts';
-import type { ConnectedComponentInterface } from '../interface/connected-component.interface.ts';
+import type { BinaryImageInterface } from "../interface/binary-image.interface.ts";
+import type { ConnectedComponentInterface } from "../interface/connected-component.interface.ts";
 
 interface InkRunsInterface {
-    readonly starts: number[];
-    readonly ends: number[];
-    readonly rows: number[];
-    readonly parents: number[];
+  readonly starts: number[];
+  readonly ends: number[];
+  readonly rows: number[];
+  readonly parents: number[];
 }
 
 const findRoot = (parents: number[], run: number): number => {
-    let root = run;
-    let parent = parents[run] ?? run;
+  let root = run;
+  let parent = parents[run] ?? run;
 
-    while (parent !== root) {
-        const grandparent = parents[parent] ?? parent;
+  while (parent !== root) {
+    const grandparent = parents[parent] ?? parent;
 
-        parents[root] = grandparent;
-        root = grandparent;
-        parent = parents[root] ?? root;
-    }
+    parents[root] = grandparent;
+    root = grandparent;
+    parent = parents[root] ?? root;
+  }
 
-    return root;
+  return root;
 };
 
 const linkRuns = (parents: number[], run: number, above: number): void => {
-    const aboveRoot = findRoot(parents, above);
-    const root = findRoot(parents, run);
+  const aboveRoot = findRoot(parents, above);
+  const root = findRoot(parents, run);
 
-    if (aboveRoot < root) {
-        parents[root] = aboveRoot;
-    } else {
-        parents[aboveRoot] = root;
-    }
+  if (aboveRoot < root) {
+    parents[root] = aboveRoot;
+  } else {
+    parents[aboveRoot] = root;
+  }
 };
 
 const findRuns = ({ width, height, data }: BinaryImageInterface): InkRunsInterface => {
-    const runs: InkRunsInterface = { starts: [], ends: [], rows: [], parents: [] };
-    const { starts, ends, rows, parents } = runs;
-    let count = 0;
-    let previousFirst = 0;
+  const runs: InkRunsInterface = { starts: [], ends: [], rows: [], parents: [] };
+  const { starts, ends, rows, parents } = runs;
+  let count = 0;
+  let previousFirst = 0;
 
-    for (let y = 0; y < height; y += 1) {
-        const offset = y * width;
-        const rowFirst = count;
-        let above = previousFirst;
+  for (let y = 0; y < height; y += 1) {
+    const offset = y * width;
+    const rowFirst = count;
+    let above = previousFirst;
 
-        for (let x = 0; x < width; x += 1) {
-            if (data[offset + x] === 1) {
-                const start = x;
+    for (let x = 0; x < width; x += 1) {
+      if (data[offset + x] === 1) {
+        const start = x;
 
-                while (x + 1 < width && data[offset + x + 1] === 1) {
-                    x += 1;
-                }
-
-                while (above < rowFirst && (ends[above] ?? 0) < start) {
-                    above += 1;
-                }
-
-                const end = x + 1;
-
-                starts[count] = start;
-                ends[count] = end;
-                rows[count] = y;
-                parents[count] = count;
-
-                for (let neighbor = above; neighbor < rowFirst && (starts[neighbor] ?? 0) <= end; neighbor += 1) {
-                    linkRuns(parents, count, neighbor);
-                }
-
-                count += 1;
-            }
+        while (x + 1 < width && data[offset + x + 1] === 1) {
+          x += 1;
         }
 
-        previousFirst = rowFirst;
+        while (above < rowFirst && (ends[above] ?? 0) < start) {
+          above += 1;
+        }
+
+        const end = x + 1;
+
+        starts[count] = start;
+        ends[count] = end;
+        rows[count] = y;
+        parents[count] = count;
+
+        for (
+          let neighbor = above;
+          neighbor < rowFirst && (starts[neighbor] ?? 0) <= end;
+          neighbor += 1
+        ) {
+          linkRuns(parents, count, neighbor);
+        }
+
+        count += 1;
+      }
     }
 
-    return runs;
+    previousFirst = rowFirst;
+  }
+
+  return runs;
 };
 
 export const labelComponents = (mask: BinaryImageInterface) => {
-    const { width } = mask;
-    const labels = new Int32Array(width * mask.height);
-    const { starts, ends, rows, parents } = findRuns(mask);
-    const components: { -readonly [Key in keyof ConnectedComponentInterface]: number }[] = [];
-    const componentByRun: typeof components = [];
+  const { width } = mask;
+  const labels = new Int32Array(width * mask.height);
+  const { starts, ends, rows, parents } = findRuns(mask);
+  const components: { -readonly [Key in keyof ConnectedComponentInterface]: number }[] = [];
+  const componentByRun: typeof components = [];
 
-    for (let run = 0; run < starts.length; run += 1) {
-        const parent = parents[run] ?? run;
-        const start = starts[run] ?? 0;
-        const end = ends[run] ?? 0;
-        const y = rows[run] ?? 0;
-        const component = componentByRun[parent] ?? {
-            label: components.length + 1,
-            area: 0,
-            minX: start,
-            maxX: end - 1,
-            minY: y,
-            maxY: y
-        };
-        const { label } = component;
+  for (let run = 0; run < starts.length; run += 1) {
+    const parent = parents[run] ?? run;
+    const start = starts[run] ?? 0;
+    const end = ends[run] ?? 0;
+    const y = rows[run] ?? 0;
+    const component = componentByRun[parent] ?? {
+      label: components.length + 1,
+      area: 0,
+      minX: start,
+      maxX: end - 1,
+      minY: y,
+      maxY: y,
+    };
+    const { label } = component;
 
-        if (parent === run) {
-            components.push(component);
-        }
-
-        componentByRun[run] = component;
-        component.area += end - start;
-        component.minX = start < component.minX ? start : component.minX;
-        component.maxX = end - 1 > component.maxX ? end - 1 : component.maxX;
-        component.maxY = y;
-
-        for (let index = y * width + start; index < y * width + end; index += 1) {
-            labels[index] = label;
-        }
+    if (parent === run) {
+      components.push(component);
     }
 
-    return { labels, components };
+    componentByRun[run] = component;
+    component.area += end - start;
+    component.minX = start < component.minX ? start : component.minX;
+    component.maxX = end - 1 > component.maxX ? end - 1 : component.maxX;
+    component.maxY = y;
+
+    for (let index = y * width + start; index < y * width + end; index += 1) {
+      labels[index] = label;
+    }
+  }
+
+  return { labels, components };
 };

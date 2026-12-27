@@ -1,4 +1,4 @@
 export enum ReplayTechniqueSelectorsEnum {
-    Technique = 'ReplayTechniqueSelectors.Technique',
-    HintBadge = 'ReplayTechniqueSelectors.HintBadge'
+  Technique = "ReplayTechniqueSelectors.Technique",
+  HintBadge = "ReplayTechniqueSelectors.HintBadge",
 }

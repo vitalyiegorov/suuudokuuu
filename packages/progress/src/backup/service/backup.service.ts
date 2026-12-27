@@ -1,71 +1,84 @@
-import * as Context from 'effect/Context';
-import * as Effect from 'effect/Effect';
-import * as Layer from 'effect/Layer';
-import * as Schema from 'effect/Schema';
+import * as Context from "effect/Context";
+import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
+import * as Schema from "effect/Schema";
 
-import { makeAtomically } from '../../@generic/util/make-atomically.util.ts';
-import { CompletedGameSchema } from '../../completed-game/schema/completed-game.schema.ts';
-import { CompletedGameService } from '../../completed-game/service/completed-game.service.ts';
-import { CustomThemeSchema } from '../../custom-theme/schema/custom-theme.schema.ts';
-import { CustomThemeService } from '../../custom-theme/service/custom-theme.service.ts';
-import { DifficultyStatsSchema } from '../../difficulty-stats/schema/difficulty-stats.schema.ts';
-import { DifficultyStatsService } from '../../difficulty-stats/service/difficulty-stats.service.ts';
-import { PlayerStatsSchema } from '../../player-stats/schema/player-stats.schema.ts';
-import { PlayerStatsService } from '../../player-stats/service/player-stats.service.ts';
+import { makeAtomically } from "../../@generic/util/make-atomically.util.ts";
+import { CompletedGameSchema } from "../../completed-game/schema/completed-game.schema.ts";
+import { CompletedGameService } from "../../completed-game/service/completed-game.service.ts";
+import { CustomThemeSchema } from "../../custom-theme/schema/custom-theme.schema.ts";
+import { CustomThemeService } from "../../custom-theme/service/custom-theme.service.ts";
+import { DifficultyStatsSchema } from "../../difficulty-stats/schema/difficulty-stats.schema.ts";
+import { DifficultyStatsService } from "../../difficulty-stats/service/difficulty-stats.service.ts";
+import { PlayerStatsSchema } from "../../player-stats/schema/player-stats.schema.ts";
+import { PlayerStatsService } from "../../player-stats/service/player-stats.service.ts";
 
 const BackupSchema = Schema.fromJsonString(
-    Schema.Struct({
-        version: Schema.Literal(1),
-        completedGames: Schema.Array(Schema.toType(CompletedGameSchema)),
-        difficultyStats: Schema.Array(Schema.toType(DifficultyStatsSchema)),
-        playerStats: Schema.toType(PlayerStatsSchema),
-        customThemes: Schema.Array(Schema.toType(CustomThemeSchema))
-    })
+  Schema.Struct({
+    version: Schema.Literal(1),
+    completedGames: Schema.Array(Schema.toType(CompletedGameSchema)),
+    difficultyStats: Schema.Array(Schema.toType(DifficultyStatsSchema)),
+    playerStats: Schema.toType(PlayerStatsSchema),
+    customThemes: Schema.Array(Schema.toType(CustomThemeSchema)),
+  }),
 );
 
-export class BackupService extends Context.Service<BackupService>()('@suuudokuuu/progress/BackupService', {
+export class BackupService extends Context.Service<BackupService>()(
+  "@suuudokuuu/progress/BackupService",
+  {
     make: Effect.gen(function* () {
-        const atomically = yield* makeAtomically;
-        const completedGameService = yield* CompletedGameService;
-        const difficultyStatsService = yield* DifficultyStatsService;
-        const playerStatsService = yield* PlayerStatsService;
-        const customThemeService = yield* CustomThemeService;
+      const atomically = yield* makeAtomically;
+      const completedGameService = yield* CompletedGameService;
+      const difficultyStatsService = yield* DifficultyStatsService;
+      const playerStatsService = yield* PlayerStatsService;
+      const customThemeService = yield* CustomThemeService;
 
-        return {
-            exportBackup: Effect.fn('BackupService.exportBackup')(
-                function* () {
-                    const [completedGames, difficultyStats, playerStats, customThemes] = yield* Effect.all(
-                        [completedGameService.findAll, difficultyStatsService.findAll, playerStatsService.get, customThemeService.findAll],
-                        { concurrency: 1 }
-                    );
+      return {
+        exportBackup: Effect.fn("BackupService.exportBackup")(
+          function* () {
+            const [completedGames, difficultyStats, playerStats, customThemes] = yield* Effect.all(
+              [
+                completedGameService.findAll,
+                difficultyStatsService.findAll,
+                playerStatsService.get,
+                customThemeService.findAll,
+              ],
+              { concurrency: 1 },
+            );
 
-                    return yield* Schema.encodeEffect(BackupSchema)({
-                        version: 1,
-                        completedGames,
-                        difficultyStats,
-                        playerStats,
-                        customThemes
-                    });
-                },
-                atomically,
-                Effect.orDie
-            ),
-            importBackup: Effect.fn('BackupService.importBackup')(function* (backupJson: string) {
-                const backup = yield* Schema.decodeEffect(BackupSchema)(backupJson);
+            return yield* Schema.encodeEffect(BackupSchema)({
+              version: 1,
+              completedGames,
+              difficultyStats,
+              playerStats,
+              customThemes,
+            });
+          },
+          atomically,
+          Effect.orDie,
+        ),
+        importBackup: Effect.fn("BackupService.importBackup")(function* (backupJson: string) {
+          const backup = yield* Schema.decodeEffect(BackupSchema)(backupJson);
 
-                yield* Effect.gen(function* () {
-                    yield* completedGameService.merge(backup.completedGames);
-                    yield* difficultyStatsService.merge(backup.difficultyStats);
-                    yield* playerStatsService.merge(backup.playerStats);
-                    yield* customThemeService.merge(backup.customThemes);
-                }).pipe(atomically, Effect.orDie);
-            })
-        };
-    })
-}) {
-    static readonly layer = Layer.effect(BackupService, BackupService.make).pipe(
-        Layer.provide(
-            Layer.mergeAll(CompletedGameService.layer, DifficultyStatsService.layer, PlayerStatsService.layer, CustomThemeService.layer)
-        )
-    );
+          yield* Effect.gen(function* () {
+            yield* completedGameService.merge(backup.completedGames);
+            yield* difficultyStatsService.merge(backup.difficultyStats);
+            yield* playerStatsService.merge(backup.playerStats);
+            yield* customThemeService.merge(backup.customThemes);
+          }).pipe(atomically, Effect.orDie);
+        }),
+      };
+    }),
+  },
+) {
+  static readonly layer = Layer.effect(BackupService, BackupService.make).pipe(
+    Layer.provide(
+      Layer.mergeAll(
+        CompletedGameService.layer,
+        DifficultyStatsService.layer,
+        PlayerStatsService.layer,
+        CustomThemeService.layer,
+      ),
+    ),
+  );
 }

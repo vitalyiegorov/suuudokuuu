@@ -1,81 +1,91 @@
-import { useLingui } from '@lingui/react/macro';
-import { Redirect, router, useLocalSearchParams } from 'expo-router';
-import LucideX from 'lucide-react-native/icons/x';
-import { use, useEffect } from 'react';
-import { Platform, ScrollView, View } from 'react-native';
+import { useLingui } from "@lingui/react/macro";
+import { Redirect, router, useLocalSearchParams } from "expo-router";
+import LucideX from "lucide-react-native/icons/x";
+import { use, useEffect } from "react";
+import { Platform, ScrollView, View } from "react-native";
 
-import { isNotEmptyString } from '@rnw-community/shared';
+import { isNotEmptyString } from "@rnw-community/shared";
 
-import { HomeHrefConstant } from '../../@generic/constant/home-href.constant.ts';
-import { AppIconButton } from '../../chrome/component/app-icon-button.component.tsx';
-import { SheetFrame } from '../../chrome/component/sheet-frame.component.tsx';
-import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { RatingExplainer } from '../component/rating-explainer.component.tsx';
-import { RatingExplainerCeilingParamValue } from '../constant/rating-explainer-ceiling-param-value.constant.ts';
-import { RatingExplainerSheetScreenSelectorsEnum } from '../enum/rating-explainer-sheet-screen-selectors.enum.ts';
-import { useDifficultyStats } from '../hook/use-difficulty-stats.hook.ts';
-import { RatingExplainerSheetScreenStyles as styles } from '../style/rating-explainer-sheet-screen.style.ts';
-import { historyGetBestRating } from '../util/history-get-best-rating.util.ts';
+import { HomeHrefConstant } from "../../@generic/constant/home-href.constant.ts";
+import { AppIconButton } from "../../chrome/component/app-icon-button.component.tsx";
+import { SheetFrame } from "../../chrome/component/sheet-frame.component.tsx";
+import { ThemeContext } from "../../theme/context/theme.context.ts";
+import { RatingExplainer } from "../component/rating-explainer.component.tsx";
+import { RatingExplainerCeilingParamValue } from "../constant/rating-explainer-ceiling-param-value.constant.ts";
+import { RatingExplainerSheetScreenSelectorsEnum } from "../enum/rating-explainer-sheet-screen-selectors.enum.ts";
+import { useDifficultyStats } from "../hook/use-difficulty-stats.hook.ts";
+import { RatingExplainerSheetScreenStyles as styles } from "../style/rating-explainer-sheet-screen.style.ts";
+import { historyGetBestRating } from "../util/history-get-best-rating.util.ts";
 
 const RatingExplainerDetent = 0.75;
 const RatingExplainerDetents = [RatingExplainerDetent];
 
 export const RatingExplainerSheetScreen = () => {
-    const { t } = useLingui();
-    const { theme } = use(ThemeContext);
-    const params = useLocalSearchParams<{ rating?: string | string[]; isCeiling?: string | string[] }>();
-    const ratingParam = Array.isArray(params.rating) ? '' : (params.rating ?? '');
-    const isCeilingParam = Array.isArray(params.isCeiling) ? '' : (params.isCeiling ?? '');
-    const parsedRating = Number(ratingParam);
-    const hasValidRating = isNotEmptyString(ratingParam) && !Number.isNaN(parsedRating);
-    const bestRating = historyGetBestRating(useDifficultyStats());
-    const canGoBack = router.canGoBack();
-    const shouldGoBack = !hasValidRating && canGoBack;
+  const { t } = useLingui();
+  const { theme } = use(ThemeContext);
+  const params = useLocalSearchParams<{
+    rating?: string | string[];
+    isCeiling?: string | string[];
+  }>();
+  const ratingParam = Array.isArray(params.rating) ? "" : (params.rating ?? "");
+  const isCeilingParam = Array.isArray(params.isCeiling) ? "" : (params.isCeiling ?? "");
+  const parsedRating = Number(ratingParam);
+  const hasValidRating = isNotEmptyString(ratingParam) && !Number.isNaN(parsedRating);
+  const bestRating = historyGetBestRating(useDifficultyStats());
+  const canGoBack = router.canGoBack();
+  const shouldGoBack = !hasValidRating && canGoBack;
 
-    useEffect(() => {
-        if (shouldGoBack) {
-            router.back();
-        }
-    }, [shouldGoBack]);
-
-    if (!hasValidRating) {
-        return canGoBack ? null : <Redirect href={HomeHrefConstant} />;
+  useEffect(() => {
+    if (shouldGoBack) {
+      router.back();
     }
+  }, [shouldGoBack]);
 
-    const handleClose = () => {
-        if (router.canGoBack()) {
-            router.back();
-        } else {
-            router.replace(HomeHrefConstant);
-        }
-    };
+  if (!hasValidRating) {
+    return canGoBack ? null : <Redirect href={HomeHrefConstant} />;
+  }
 
-    const sheetTitle = t`The SE difficulty scale`;
-    const webScrollProps = Platform.OS === 'web' ? { accessibilityLabel: sheetTitle, role: 'region' as const, tabIndex: 0 as const } : {};
+  const handleClose = () => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace(HomeHrefConstant);
+    }
+  };
 
-    return (
-        <SheetFrame accessibilityLabel={sheetTitle} detents={RatingExplainerDetents} isContentSized>
-            <ScrollView contentContainerStyle={styles.sheetContent} showsVerticalScrollIndicator={false} {...webScrollProps}>
-                {Platform.OS === 'web' ? null : (
-                    <View style={styles.sheetHeader}>
-                        <AppIconButton
-                            accessibilityLabel={t`Close`}
-                            hitSlop={10}
-                            onPress={handleClose}
-                            testID={RatingExplainerSheetScreenSelectorsEnum.CloseButton}
-                            variant="ghost"
-                        >
-                            <LucideX color={theme.colors.text.primary} />
-                        </AppIconButton>
-                    </View>
-                )}
+  const sheetTitle = t`The SE difficulty scale`;
+  const webScrollProps =
+    Platform.OS === "web"
+      ? { accessibilityLabel: sheetTitle, role: "region" as const, tabIndex: 0 as const }
+      : {};
 
-                <RatingExplainer
-                    bestRating={bestRating}
-                    isCeiling={isCeilingParam === RatingExplainerCeilingParamValue}
-                    rating={parsedRating}
-                />
-            </ScrollView>
-        </SheetFrame>
-    );
+  return (
+    <SheetFrame accessibilityLabel={sheetTitle} detents={RatingExplainerDetents} isContentSized>
+      <ScrollView
+        contentContainerStyle={styles.sheetContent}
+        showsVerticalScrollIndicator={false}
+        {...webScrollProps}
+      >
+        {Platform.OS === "web" ? null : (
+          <View style={styles.sheetHeader}>
+            <AppIconButton
+              accessibilityLabel={t`Close`}
+              hitSlop={10}
+              onPress={handleClose}
+              testID={RatingExplainerSheetScreenSelectorsEnum.CloseButton}
+              variant="ghost"
+            >
+              <LucideX color={theme.colors.text.primary} />
+            </AppIconButton>
+          </View>
+        )}
+
+        <RatingExplainer
+          bestRating={bestRating}
+          isCeiling={isCeilingParam === RatingExplainerCeilingParamValue}
+          rating={parsedRating}
+        />
+      </ScrollView>
+    </SheetFrame>
+  );
 };

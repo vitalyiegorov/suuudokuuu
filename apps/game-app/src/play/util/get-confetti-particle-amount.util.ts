@@ -6,8 +6,8 @@ const minParticleAmount = 80;
 const maxParticleAmount = 250;
 
 export const getConfettiParticleAmount = (screenWidth: number, screenHeight: number): number => {
-    const areaScale = Math.sqrt((screenWidth * screenHeight) / referenceScreenArea);
-    const scaledAmount = Math.round(baseParticleAmount * areaScale);
+  const areaScale = Math.sqrt((screenWidth * screenHeight) / referenceScreenArea);
+  const scaledAmount = Math.round(baseParticleAmount * areaScale);
 
-    return Math.min(maxParticleAmount, Math.max(minParticleAmount, scaledAmount));
+  return Math.min(maxParticleAmount, Math.max(minParticleAmount, scaledAmount));
 };

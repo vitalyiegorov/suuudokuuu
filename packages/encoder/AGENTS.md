@@ -5,7 +5,7 @@ Pure TypeScript package for compact binary encoding and decoding of Sudoku puzzl
 ## Commands
 
 ```bash
-bun run ts
+bun run typecheck
 bun run test
 bun run test:coverage
 ```
@@ -103,7 +103,7 @@ The technique trailer is the fourth generation and sits after the metadata trail
 4. After encoder changes, run:
 
 ```bash
-bun run test && bun run ts
+bun run test && bun run typecheck
 ```
 
 Run the root validation sequence before finishing.

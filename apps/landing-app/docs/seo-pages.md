@@ -44,15 +44,15 @@ Every page has a sidecar `src/<module>/metadata/<page>.metadata.ts` exporting on
 
 ```ts
 export const xWingPageMetadata: PageMetadataInterface = {
-    path: '/techniques/x-wing',
-    ...buildTechniquePageNames(SolutionTechniqueEnum.XWing),
-    metaTitle: 'X-Wing Sudoku Technique — The Two-Line Fish Pattern',
-    metaDescription:
-        'An X-Wing traps a digit in the same two lines across two rows or columns, letting it be erased everywhere else those lines cross.',
-    publishedAt: '2026-08-11T00:00:00.000Z',
-    updatedAt: '2026-08-11T00:00:00.000Z',
-    changeFrequency: 'monthly',
-    priority: 0.7
+  path: "/techniques/x-wing",
+  ...buildTechniquePageNames(SolutionTechniqueEnum.XWing),
+  metaTitle: "X-Wing Sudoku Technique — The Two-Line Fish Pattern",
+  metaDescription:
+    "An X-Wing traps a digit in the same two lines across two rows or columns, letting it be erased everywhere else those lines cross.",
+  publishedAt: "2026-08-11T00:00:00.000Z",
+  updatedAt: "2026-08-11T00:00:00.000Z",
+  changeFrequency: "monthly",
+  priority: 0.7,
 };
 ```
 
@@ -108,10 +108,10 @@ Multi-entry authored content (FAQ entries, how-to steps, feature bullets, breadc
 
 ```tsx
 const FAQ_ENTRIES = [
-    {
-        question: 'Does an X-Wing place a digit directly?',
-        answer: 'No. It only proves that a digit cannot appear in certain cells.'
-    }
+  {
+    question: "Does an X-Wing place a digit directly?",
+    answer: "No. It only proves that a digit cannot appear in certain cells.",
+  },
 ];
 
 const XWingPage = () => <FaqPage entries={FAQ_ENTRIES} heading="X-Wing FAQ" />;
@@ -289,7 +289,7 @@ Treat a rejected submission as a configuration question, not a retry loop: reche
 6. Add the extra schema the page earns: `ArticleSchema` explicitly on article routes, `SoftwareApplicationSchema` for product surfaces and `FaqPage` for questions. Use `HowTo` for visible procedures, and `withSchema` only where the page should publish HowTo JSON-LD. Feed each one an entry list or sidecar fields — never a duplicated string.
 7. Link outward through neighbouring sidecars, and add the inbound link from at least one hub page so the new URL is reachable.
 8. Add prev / next navigation if the page belongs to a chain.
-9. Run `bun run --cwd apps/landing-app ts` and `bun run --cwd apps/landing-app lint`, then the root validation sequence: `bun run format && bun run ts && bun run lint && bun run deadcode && bun run cpd`.
+9. Run the root validation sequence: `bun run format && bun run typecheck && bun run lint && bun run deadcode && bun run cpd`.
 10. Confirm the new URL appears in the built `sitemap.xml`, and that the exported HTML contains the visible copy and the JSON-LD without JavaScript.
 
 ## 6. Generated guide data

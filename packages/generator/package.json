@@ -1,19 +1,19 @@
 {
-    "name": "@suuudokuuu/generator",
-    "version": "2.53.0",
-    "private": true,
-    "sideEffects": false,
-    "exports": {
-        ".": "./src/index.ts"
-    },
-    "scripts": {
-        "test": "bun test --parallel=4 --timeout=60000 ./test",
-        "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts'",
-        "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
-    },
-    "dependencies": {
-        "@rnw-community/shared": "2.29.0",
-        "@suuudokuuu/solver-bitmask": "workspace:*",
-        "@suuudokuuu/solver-core": "workspace:*"
-    }
+  "name": "@suuudokuuu/generator",
+  "version": "2.53.0",
+  "private": true,
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "bun test --parallel=4 --timeout=60000 ./test",
+    "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts'",
+    "typecheck": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
+  },
+  "dependencies": {
+    "@rnw-community/shared": "2.29.0",
+    "@suuudokuuu/solver-bitmask": "workspace:*",
+    "@suuudokuuu/solver-core": "workspace:*"
+  }
 }

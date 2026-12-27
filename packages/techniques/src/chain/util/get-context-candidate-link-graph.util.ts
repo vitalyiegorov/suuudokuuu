@@ -1,80 +1,100 @@
-import { isDefined } from '@rnw-community/shared';
+import { isDefined } from "@rnw-community/shared";
 
-import { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
-import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util.ts';
-import { getPairs } from '../../@generic/util/get-pairs.util.ts';
+import { CandidateContext } from "../../@generic/class/candidate-context.class.ts";
+import { getContextUnitValueIndex } from "../../@generic/util/get-context-unit-value-index.util.ts";
+import { getPairs } from "../../@generic/util/get-pairs.util.ts";
 
-import type { CandidateLinkGraphInterface } from '../interface/candidate-link-graph.interface.ts';
-import type { CandidateNodeInterface } from '../interface/candidate-node.interface.ts';
-import type { CellInterface } from '@suuudokuuu/generator';
+import type { CandidateLinkGraphInterface } from "../interface/candidate-link-graph.interface.ts";
+import type { CandidateNodeInterface } from "../interface/candidate-node.interface.ts";
+import type { CellInterface } from "@suuudokuuu/generator";
 
 interface CandidateLinkGraphBuilderInterface {
-    readonly nodesByKey: Map<string, CandidateNodeInterface>;
-    readonly strongNeighborsByKey: Map<string, Set<string>>;
-    readonly weakNeighborsByKey: Map<string, Set<string>>;
+  readonly nodesByKey: Map<string, CandidateNodeInterface>;
+  readonly strongNeighborsByKey: Map<string, Set<string>>;
+  readonly weakNeighborsByKey: Map<string, Set<string>>;
 }
 
 const graphsByContext = new WeakMap<CandidateContext, CandidateLinkGraphInterface>();
 
-const getNodeKey = (cell: CellInterface, value: number): string => `${CandidateContext.getCellKey(cell)}:${value}`;
+const getNodeKey = (cell: CellInterface, value: number): string =>
+  `${CandidateContext.getCellKey(cell)}:${value}`;
 
-const getOrCreateNode = (builder: CandidateLinkGraphBuilderInterface, cell: CellInterface, value: number): CandidateNodeInterface => {
-    const key = getNodeKey(cell, value);
-    const existingNode = builder.nodesByKey.get(key);
+const getOrCreateNode = (
+  builder: CandidateLinkGraphBuilderInterface,
+  cell: CellInterface,
+  value: number,
+): CandidateNodeInterface => {
+  const key = getNodeKey(cell, value);
+  const existingNode = builder.nodesByKey.get(key);
 
-    if (isDefined(existingNode)) {
-        return existingNode;
-    }
+  if (isDefined(existingNode)) {
+    return existingNode;
+  }
 
-    const node = { cell, index: builder.nodesByKey.size, key, value };
+  const node = { cell, index: builder.nodesByKey.size, key, value };
 
-    builder.nodesByKey.set(key, node);
+  builder.nodesByKey.set(key, node);
 
-    return node;
+  return node;
 };
 
-const addLink = (neighborsByKey: Map<string, Set<string>>, firstNode: CandidateNodeInterface, secondNode: CandidateNodeInterface): void => {
-    const firstNeighbors = neighborsByKey.get(firstNode.key) ?? new Set<string>();
-    const secondNeighbors = neighborsByKey.get(secondNode.key) ?? new Set<string>();
+const addLink = (
+  neighborsByKey: Map<string, Set<string>>,
+  firstNode: CandidateNodeInterface,
+  secondNode: CandidateNodeInterface,
+): void => {
+  const firstNeighbors = neighborsByKey.get(firstNode.key) ?? new Set<string>();
+  const secondNeighbors = neighborsByKey.get(secondNode.key) ?? new Set<string>();
 
-    firstNeighbors.add(secondNode.key);
-    secondNeighbors.add(firstNode.key);
-    neighborsByKey.set(firstNode.key, firstNeighbors);
-    neighborsByKey.set(secondNode.key, secondNeighbors);
+  firstNeighbors.add(secondNode.key);
+  secondNeighbors.add(firstNode.key);
+  neighborsByKey.set(firstNode.key, firstNeighbors);
+  neighborsByKey.set(secondNode.key, secondNeighbors);
 };
 
-const addGroupLinks = (builder: CandidateLinkGraphBuilderInterface, groupNodes: CandidateNodeInterface[]): void => {
-    for (const nodePair of getPairs(groupNodes)) {
-        addLink(builder.weakNeighborsByKey, ...nodePair);
-    }
+const addGroupLinks = (
+  builder: CandidateLinkGraphBuilderInterface,
+  groupNodes: CandidateNodeInterface[],
+): void => {
+  for (const nodePair of getPairs(groupNodes)) {
+    addLink(builder.weakNeighborsByKey, ...nodePair);
+  }
 
-    const [firstNode, secondNode] = groupNodes;
+  const [firstNode, secondNode] = groupNodes;
 
-    if (groupNodes.length === 2 && isDefined(firstNode) && isDefined(secondNode)) {
-        addLink(builder.strongNeighborsByKey, firstNode, secondNode);
-    }
+  if (groupNodes.length === 2 && isDefined(firstNode) && isDefined(secondNode)) {
+    addLink(builder.strongNeighborsByKey, firstNode, secondNode);
+  }
 };
 
-const addCellLinks = (context: CandidateContext, builder: CandidateLinkGraphBuilderInterface): void => {
-    for (const cell of context.getBlankCells()) {
-        addGroupLinks(
-            builder,
-            context.getCandidates(cell).map(value => getOrCreateNode(builder, cell, value))
-        );
-    }
+const addCellLinks = (
+  context: CandidateContext,
+  builder: CandidateLinkGraphBuilderInterface,
+): void => {
+  for (const cell of context.getBlankCells()) {
+    addGroupLinks(
+      builder,
+      context.getCandidates(cell).map((value) => getOrCreateNode(builder, cell, value)),
+    );
+  }
 };
 
-const addUnitLinks = (context: CandidateContext, builder: CandidateLinkGraphBuilderInterface): void => {
-    const index = getContextUnitValueIndex(context);
+const addUnitLinks = (
+  context: CandidateContext,
+  builder: CandidateLinkGraphBuilderInterface,
+): void => {
+  const index = getContextUnitValueIndex(context);
 
-    for (const value of context.getValues()) {
-        for (let unitPosition = 0; unitPosition < index.units.length; unitPosition += 1) {
-            addGroupLinks(
-                builder,
-                index.getUnitValueEntry(unitPosition, value).cells.map(cell => getOrCreateNode(builder, cell, value))
-            );
-        }
+  for (const value of context.getValues()) {
+    for (let unitPosition = 0; unitPosition < index.units.length; unitPosition += 1) {
+      addGroupLinks(
+        builder,
+        index
+          .getUnitValueEntry(unitPosition, value)
+          .cells.map((cell) => getOrCreateNode(builder, cell, value)),
+      );
     }
+  }
 };
 
 const getKeysInSortedOrder = (neighborKeys: Set<string>): string[] => [...neighborKeys].sort();
@@ -82,57 +102,73 @@ const getKeysInSortedOrder = (neighborKeys: Set<string>): string[] => [...neighb
 const getKeysInInsertionOrder = (neighborKeys: Set<string>): string[] => [...neighborKeys];
 
 const getNeighborNodesByIndex = (
-    builder: CandidateLinkGraphBuilderInterface,
-    neighborsByKey: Map<string, Set<string>>,
-    getOrderedKeys: (neighborKeys: Set<string>) => string[]
+  builder: CandidateLinkGraphBuilderInterface,
+  neighborsByKey: Map<string, Set<string>>,
+  getOrderedKeys: (neighborKeys: Set<string>) => string[],
 ): CandidateNodeInterface[][] => {
-    const neighborNodesByIndex: CandidateNodeInterface[][] = [];
+  const neighborNodesByIndex: CandidateNodeInterface[][] = [];
 
-    for (const node of builder.nodesByKey.values()) {
-        neighborNodesByIndex[node.index] = [];
+  for (const node of builder.nodesByKey.values()) {
+    neighborNodesByIndex[node.index] = [];
+  }
+
+  for (const [nodeKey, neighborKeys] of neighborsByKey) {
+    const node = builder.nodesByKey.get(nodeKey);
+    const orderedNeighbors = getOrderedKeys(neighborKeys).map((neighborKey) =>
+      builder.nodesByKey.get(neighborKey),
+    );
+
+    if (isDefined(node)) {
+      neighborNodesByIndex[node.index] = orderedNeighbors.filter(isDefined);
     }
+  }
 
-    for (const [nodeKey, neighborKeys] of neighborsByKey) {
-        const node = builder.nodesByKey.get(nodeKey);
-        const orderedNeighbors = getOrderedKeys(neighborKeys).map(neighborKey => builder.nodesByKey.get(neighborKey));
-
-        if (isDefined(node)) {
-            neighborNodesByIndex[node.index] = orderedNeighbors.filter(isDefined);
-        }
-    }
-
-    return neighborNodesByIndex;
+  return neighborNodesByIndex;
 };
 
 const createGraph = (context: CandidateContext): CandidateLinkGraphInterface => {
-    const builder: CandidateLinkGraphBuilderInterface = {
-        nodesByKey: new Map<string, CandidateNodeInterface>(),
-        strongNeighborsByKey: new Map<string, Set<string>>(),
-        weakNeighborsByKey: new Map<string, Set<string>>()
-    };
+  const builder: CandidateLinkGraphBuilderInterface = {
+    nodesByKey: new Map<string, CandidateNodeInterface>(),
+    strongNeighborsByKey: new Map<string, Set<string>>(),
+    weakNeighborsByKey: new Map<string, Set<string>>(),
+  };
 
-    addCellLinks(context, builder);
-    addUnitLinks(context, builder);
+  addCellLinks(context, builder);
+  addUnitLinks(context, builder);
 
-    return {
-        nodesByKey: builder.nodesByKey,
-        weakNeighborNodesByIndex: getNeighborNodesByIndex(builder, builder.weakNeighborsByKey, getKeysInInsertionOrder),
-        sortedStrongNeighborsByIndex: getNeighborNodesByIndex(builder, builder.strongNeighborsByKey, getKeysInSortedOrder),
-        sortedWeakNeighborsByIndex: getNeighborNodesByIndex(builder, builder.weakNeighborsByKey, getKeysInSortedOrder),
-        nodeCount: builder.nodesByKey.size
-    };
+  return {
+    nodesByKey: builder.nodesByKey,
+    weakNeighborNodesByIndex: getNeighborNodesByIndex(
+      builder,
+      builder.weakNeighborsByKey,
+      getKeysInInsertionOrder,
+    ),
+    sortedStrongNeighborsByIndex: getNeighborNodesByIndex(
+      builder,
+      builder.strongNeighborsByKey,
+      getKeysInSortedOrder,
+    ),
+    sortedWeakNeighborsByIndex: getNeighborNodesByIndex(
+      builder,
+      builder.weakNeighborsByKey,
+      getKeysInSortedOrder,
+    ),
+    nodeCount: builder.nodesByKey.size,
+  };
 };
 
-export const getContextCandidateLinkGraph = (context: CandidateContext): CandidateLinkGraphInterface => {
-    const cachedGraph = graphsByContext.get(context);
+export const getContextCandidateLinkGraph = (
+  context: CandidateContext,
+): CandidateLinkGraphInterface => {
+  const cachedGraph = graphsByContext.get(context);
 
-    if (isDefined(cachedGraph)) {
-        return cachedGraph;
-    }
+  if (isDefined(cachedGraph)) {
+    return cachedGraph;
+  }
 
-    const graph = createGraph(context);
+  const graph = createGraph(context);
 
-    graphsByContext.set(context, graph);
+  graphsByContext.set(context, graph);
 
-    return graph;
+  return graph;
 };

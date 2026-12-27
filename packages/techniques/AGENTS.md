@@ -7,7 +7,7 @@ Sudoku solving-technique detection engine. Given a board state, identifies which
 ```bash
 bun run test              # Unit tests
 bun run test:coverage     # With coverage report
-bun run ts                # TypeScript check
+bun run typecheck         # TypeScript check
 ```
 
 ## Structure
@@ -254,28 +254,28 @@ Hermes, not Node, is the engine that matters here, and it punishes patterns V8 h
 
 ```typescript
 export {
-    SolutionTechniqueEnum,
-    TechniqueManager,
-    interactiveTechniqueOrder,
-    isSolutionTechnique,
-    createTechniqueStrategies,
-    CandidateContext,
-    findPlacementChain,
-    findProgressingStep,
-    TECHNIQUE_NAMES,
-    ChainLinkEnum,
-    ForcingOutcomeKindEnum
+  SolutionTechniqueEnum,
+  TechniqueManager,
+  interactiveTechniqueOrder,
+  isSolutionTechnique,
+  createTechniqueStrategies,
+  CandidateContext,
+  findPlacementChain,
+  findProgressingStep,
+  TECHNIQUE_NAMES,
+  ChainLinkEnum,
+  ForcingOutcomeKindEnum,
 };
 export type {
-    TechniqueResultInterface,
-    ChainCandidateInterface,
-    ForcingBranchInterface,
-    ForcingOutcomeType,
-    ForcingContradictionType,
-    MoveClassificationInterface,
-    TechniqueStrategyInterface,
-    LogicalSolveResultInterface,
-    LogicalSolveOutcomeType
+  TechniqueResultInterface,
+  ChainCandidateInterface,
+  ForcingBranchInterface,
+  ForcingOutcomeType,
+  ForcingContradictionType,
+  MoveClassificationInterface,
+  TechniqueStrategyInterface,
+  LogicalSolveResultInterface,
+  LogicalSolveOutcomeType,
 };
 ```
 

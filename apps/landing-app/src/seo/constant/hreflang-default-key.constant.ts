@@ -1,1 +1,1 @@
-export const HREFLANG_DEFAULT_KEY = 'x-default';
+export const HREFLANG_DEFAULT_KEY = "x-default";

@@ -1,189 +1,224 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from "@playwright/test";
 
-import { SharedLinksConstant } from '../../src/share/constant/shared-links.constant.ts';
-import { fetchPageHtml } from '../../src/website/util/fetch-page-html.util.ts';
+import { SharedLinksConstant } from "../../src/share/constant/shared-links.constant.ts";
+import { fetchPageHtml } from "../../src/website/util/fetch-page-html.util.ts";
 
-const solverPagePath = '/solver';
+const solverPagePath = "/solver";
 
 const entryCellCount = 81;
 const liveBoardGridCellCount = 81;
-const emptyPuzzleEntry = '.'.repeat(entryCellCount);
-const contradictoryPuzzleEntry = `11${'.'.repeat(entryCellCount - 2)}`;
-const pastedPuzzle = '000260701680070090190004500820100040004602900050003028009300074040050036703018000';
+const emptyPuzzleEntry = ".".repeat(entryCellCount);
+const contradictoryPuzzleEntry = `11${".".repeat(entryCellCount - 2)}`;
+const pastedPuzzle =
+  "000260701680070090190004500820100040004602900050003028009300074040050036703018000";
 const sharedPuzzleLink = `https://www.suuudokuuu.com/shared/${SharedLinksConstant.pointingPairHintPuzzle}`;
-const unreadableSharedPuzzleLink = 'https://www.suuudokuuu.com/shared/invalid';
-const sharedPuzzleEntry = '.3.1.......17..63.5..623..1...2...13..38.1..61..3.48..357986142894512367.1.437.8.';
+const unreadableSharedPuzzleLink = "https://www.suuudokuuu.com/shared/invalid";
+const sharedPuzzleEntry =
+  ".3.1.......17..63.5..623..1...2...13..38.1..61..3.48..357986142894512367.1.437.8.";
 const steppedThroughCount = 3;
 const shortPuzzleEntry = pastedPuzzle.slice(1);
 const separatedPuzzleEntry = [
-    '---|26-|7-1',
-    '68-|-7-|-9-',
-    '19-|--4|5--',
-    '---+---+---',
-    '82-|1--|-4-',
-    '--4|6-2|9--',
-    '-5-|--3|-28',
-    '---+---+---',
-    '--9|3--|-74',
-    '-4-|-5-|-36',
-    '7-3|-18|---'
-].join('\n');
+  "---|26-|7-1",
+  "68-|-7-|-9-",
+  "19-|--4|5--",
+  "---+---+---",
+  "82-|1--|-4-",
+  "--4|6-2|9--",
+  "-5-|--3|-28",
+  "---+---+---",
+  "--9|3--|-74",
+  "-4-|-5-|-36",
+  "7-3|-18|---",
+].join("\n");
 
-test('serves the solver shell, the entry grid and the article prose as static markup', async ({ request }) => {
-    const html = await fetchPageHtml(request, solverPagePath);
+test("serves the solver shell, the entry grid and the article prose as static markup", async ({
+  request,
+}) => {
+  const html = await fetchPageHtml(request, solverPagePath);
 
-    expect(html.match(/class="solver-entry__cell"/gu) ?? []).toHaveLength(entryCellCount);
-    expect(html).toContain('<div class="solver-workbench">');
-    expect(html).toContain('Solve step by step');
-    expect(html).toContain('Or paste an 81-cell puzzle');
-    expect(html).toContain('A sudoku solver is a program that takes an unfinished 9×9 grid and returns the completed one.');
+  expect(html.match(/class="solver-entry__cell"/gu) ?? []).toHaveLength(entryCellCount);
+  expect(html).toContain('<div class="solver-workbench">');
+  expect(html).toContain("Solve step by step");
+  expect(html).toContain("Or paste an 81-cell puzzle");
+  expect(html).toContain(
+    "A sudoku solver is a program that takes an unfinished 9×9 grid and returns the completed one.",
+  );
 });
 
-test('narrates a unique puzzle step by step and replays a step on a live board', async ({ page }) => {
-    const consoleErrors: string[] = [];
-    page.on('console', message => {
-        if (message.type() === 'error') {
-            consoleErrors.push(message.text());
-        }
-    });
-    page.on('pageerror', error => consoleErrors.push(error.message));
-
-    await page.goto(solverPagePath);
-    await page.getByRole('button', { name: 'Load a sample puzzle' }).click();
-    await page.getByRole('button', { name: 'Solve step by step' }).click();
-
-    await expect(page.locator('.solver-notice[data-tone="success"]')).toContainText('Verified unique');
-
-    const steps = page.locator('.solver-steps__item');
-
-    await expect(steps.first()).toBeVisible();
-    await expect(steps.first().locator('.solver-steps__technique')).toHaveAttribute('href', /^\/techniques\//u);
-    await expect(page.locator('.solver-result .puzzle-board td.sudoku-cell')).toHaveCount(entryCellCount);
-
-    await steps.first().locator('.solver-steps__toggle').click();
-
-    await expect(steps.first().locator('.solver-preview .field-board').getByRole('gridcell')).toHaveCount(liveBoardGridCellCount);
-    await expect(steps.first().locator('.field-step-player__narration')).toHaveText(/.+/u);
-
-    expect(consoleErrors).toEqual([]);
-});
-
-test('steps through a pasted puzzle from the first move to the finished grid', async ({ page }) => {
-    await page.goto(solverPagePath);
-    await page.locator('.solver-entry__input').fill(pastedPuzzle);
-    await page.getByRole('button', { name: 'Solve step by step' }).click();
-
-    await expect(page.locator('.solver-result .solver-output')).toContainText('SE rating');
-    const originalPuzzlePrompt = `Use Suuudokuuu to play this Sudoku: ${pastedPuzzle.replaceAll('0', '.')}`;
-    await expect(page.getByRole('link', { name: 'Play in ChatGPT' })).toHaveAttribute(
-        'href',
-        `https://chatgpt.com/?q=${encodeURIComponent(originalPuzzlePrompt)}`
-    );
-
-    const steps = page.locator('.solver-steps__item');
-    const stepStatus = page.locator('.solver-step-controls__status');
-
-    await page.getByRole('button', { name: 'Step through from the start' }).click();
-    await expect(stepStatus).toHaveText(/^Step 1 of \d+$/u);
-
-    for (let stepNumber = 2; stepNumber <= steppedThroughCount; stepNumber += 1) {
-        await page.getByRole('button', { name: 'Go to the next step' }).click();
-        await expect(stepStatus).toHaveText(new RegExp(`^Step ${stepNumber} of \\d+$`, 'u'));
+test("narrates a unique puzzle step by step and replays a step on a live board", async ({
+  page,
+}) => {
+  const consoleErrors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") {
+      consoleErrors.push(message.text());
     }
+  });
+  page.on("pageerror", (error) => consoleErrors.push(error.message));
 
-    await steps.last().locator('.solver-steps__toggle').click();
+  await page.goto(solverPagePath);
+  await page.getByRole("button", { name: "Load a sample puzzle" }).click();
+  await page.getByRole("button", { name: "Solve step by step" }).click();
 
-    await expect(stepStatus).toContainText('the last one');
-    await expect(page.getByRole('button', { name: 'Go to the next step' })).toBeDisabled();
-    await expect(steps.last().locator('.solver-preview .field-board').getByRole('gridcell')).toHaveCount(liveBoardGridCellCount);
+  await expect(page.locator('.solver-notice[data-tone="success"]')).toContainText(
+    "Verified unique",
+  );
+
+  const steps = page.locator(".solver-steps__item");
+
+  await expect(steps.first()).toBeVisible();
+  await expect(steps.first().locator(".solver-steps__technique")).toHaveAttribute(
+    "href",
+    /^\/techniques\//u,
+  );
+  await expect(page.locator(".solver-result .puzzle-board td.sudoku-cell")).toHaveCount(
+    entryCellCount,
+  );
+
+  await steps.first().locator(".solver-steps__toggle").click();
+
+  await expect(
+    steps.first().locator(".solver-preview .field-board").getByRole("gridcell"),
+  ).toHaveCount(liveBoardGridCellCount);
+  await expect(steps.first().locator(".field-step-player__narration")).toHaveText(/.+/u);
+
+  expect(consoleErrors).toEqual([]);
 });
 
-test('reports a pasted puzzle that does not hold exactly 81 cells instead of padding it', async ({ page }) => {
-    await page.goto(solverPagePath);
-    await page.locator('.solver-entry__input').fill(shortPuzzleEntry);
+test("steps through a pasted puzzle from the first move to the finished grid", async ({ page }) => {
+  await page.goto(solverPagePath);
+  await page.locator(".solver-entry__input").fill(pastedPuzzle);
+  await page.getByRole("button", { name: "Solve step by step" }).click();
 
-    await expect(page.locator('.solver-notice[data-tone="error"]')).toContainText(
-        'That text holds 80 cells, but a sudoku needs exactly 81'
-    );
-    await expect(page.getByRole('button', { name: 'Solve step by step' })).toBeDisabled();
+  await expect(page.locator(".solver-result .solver-output")).toContainText("SE rating");
+  const originalPuzzlePrompt = `Use Suuudokuuu to play this Sudoku: ${pastedPuzzle.replaceAll("0", ".")}`;
+  await expect(page.getByRole("link", { name: "Play in ChatGPT" })).toHaveAttribute(
+    "href",
+    `https://chatgpt.com/?q=${encodeURIComponent(originalPuzzlePrompt)}`,
+  );
+
+  const steps = page.locator(".solver-steps__item");
+  const stepStatus = page.locator(".solver-step-controls__status");
+
+  await page.getByRole("button", { name: "Step through from the start" }).click();
+  await expect(stepStatus).toHaveText(/^Step 1 of \d+$/u);
+
+  for (let stepNumber = 2; stepNumber <= steppedThroughCount; stepNumber += 1) {
+    await page.getByRole("button", { name: "Go to the next step" }).click();
+    await expect(stepStatus).toHaveText(new RegExp(`^Step ${stepNumber} of \\d+$`, "u"));
+  }
+
+  await steps.last().locator(".solver-steps__toggle").click();
+
+  await expect(stepStatus).toContainText("the last one");
+  await expect(page.getByRole("button", { name: "Go to the next step" })).toBeDisabled();
+  await expect(
+    steps.last().locator(".solver-preview .field-board").getByRole("gridcell"),
+  ).toHaveCount(liveBoardGridCellCount);
 });
 
-test('reads dashes as blanks and ignores box separators in a pasted grid', async ({ page }) => {
-    await page.goto(solverPagePath);
-    await page.locator('.solver-entry__input').fill(separatedPuzzleEntry);
-    await page.getByRole('button', { name: 'Solve step by step' }).click();
+test("reports a pasted puzzle that does not hold exactly 81 cells instead of padding it", async ({
+  page,
+}) => {
+  await page.goto(solverPagePath);
+  await page.locator(".solver-entry__input").fill(shortPuzzleEntry);
 
-    await expect(page.locator('.solver-notice[data-tone="success"]')).toContainText('Verified unique');
+  await expect(page.locator('.solver-notice[data-tone="error"]')).toContainText(
+    "That text holds 80 cells, but a sudoku needs exactly 81",
+  );
+  await expect(page.getByRole("button", { name: "Solve step by step" })).toBeDisabled();
 });
 
-test('imports a puzzle from a Suuudokuuu share link', async ({ page }) => {
-    await page.goto(solverPagePath);
-    await page.locator('.solver-entry__input').fill(sharedPuzzleLink);
+test("reads dashes as blanks and ignores box separators in a pasted grid", async ({ page }) => {
+  await page.goto(solverPagePath);
+  await page.locator(".solver-entry__input").fill(separatedPuzzleEntry);
+  await page.getByRole("button", { name: "Solve step by step" }).click();
 
-    await expect(page.locator('.solver-entry__input')).toHaveValue(sharedPuzzleEntry);
+  await expect(page.locator('.solver-notice[data-tone="success"]')).toContainText(
+    "Verified unique",
+  );
 });
 
-test('refuses to narrate an empty grid because it has more than one solution', async ({ page }) => {
-    await page.goto(solverPagePath);
+test("imports a puzzle from a Suuudokuuu share link", async ({ page }) => {
+  await page.goto(solverPagePath);
+  await page.locator(".solver-entry__input").fill(sharedPuzzleLink);
 
-    await expect(page.locator('.solver-entry__input')).toHaveValue(emptyPuzzleEntry);
-
-    await page.getByRole('button', { name: 'Solve step by step' }).click();
-
-    await expect(page.locator('.solver-notice[data-tone="error"]')).toContainText('More than one solution');
+  await expect(page.locator(".solver-entry__input")).toHaveValue(sharedPuzzleEntry);
 });
 
-test('reports a contradictory grid as having no solution', async ({ page }) => {
-    await page.goto(solverPagePath);
-    await page.locator('.solver-entry__input').fill(contradictoryPuzzleEntry);
-    await page.getByRole('button', { name: 'Solve step by step' }).click();
+test("refuses to narrate an empty grid because it has more than one solution", async ({ page }) => {
+  await page.goto(solverPagePath);
 
-    await expect(page.locator('.solver-notice[data-tone="error"]')).toContainText('No solution — r1c1 and r1c2 both hold 1 in row 1');
+  await expect(page.locator(".solver-entry__input")).toHaveValue(emptyPuzzleEntry);
+
+  await page.getByRole("button", { name: "Solve step by step" }).click();
+
+  await expect(page.locator('.solver-notice[data-tone="error"]')).toContainText(
+    "More than one solution",
+  );
+});
+
+test("reports a contradictory grid as having no solution", async ({ page }) => {
+  await page.goto(solverPagePath);
+  await page.locator(".solver-entry__input").fill(contradictoryPuzzleEntry);
+  await page.getByRole("button", { name: "Solve step by step" }).click();
+
+  await expect(page.locator('.solver-notice[data-tone="error"]')).toContainText(
+    "No solution — r1c1 and r1c2 both hold 1 in row 1",
+  );
 });
 
 for (const previousEntry of [emptyPuzzleEntry, contradictoryPuzzleEntry]) {
-    test(`blocks an unreadable share link after ${previousEntry} and accepts replacement input`, async ({ page }) => {
-        await page.goto(solverPagePath);
-        await page.locator('.solver-entry__input').fill(previousEntry);
-        await page.locator('.solver-entry__input').fill(unreadableSharedPuzzleLink);
+  test(`blocks an unreadable share link after ${previousEntry} and accepts replacement input`, async ({
+    page,
+  }) => {
+    await page.goto(solverPagePath);
+    await page.locator(".solver-entry__input").fill(previousEntry);
+    await page.locator(".solver-entry__input").fill(unreadableSharedPuzzleLink);
 
-        await expect(page.locator('.solver-notice[data-tone="error"]')).toContainText('That share link could not be read');
-        await expect(page.getByRole('button', { name: 'Solve step by step' })).toBeDisabled();
+    await expect(page.locator('.solver-notice[data-tone="error"]')).toContainText(
+      "That share link could not be read",
+    );
+    await expect(page.getByRole("button", { name: "Solve step by step" })).toBeDisabled();
 
-        await page.getByRole('button', { name: 'Solve step by step' }).dispatchEvent('click');
+    await page.getByRole("button", { name: "Solve step by step" }).dispatchEvent("click");
 
-        await expect(page.locator('.solver-result')).toHaveCount(0);
-        await page.locator('.solver-entry__input').fill(pastedPuzzle);
+    await expect(page.locator(".solver-result")).toHaveCount(0);
+    await page.locator(".solver-entry__input").fill(pastedPuzzle);
 
-        await expect(page.getByRole('button', { name: 'Solve step by step' })).toBeEnabled();
-        await expect(page.locator('.solver-notice[data-tone="error"]')).toHaveCount(0);
-        await page.getByRole('button', { name: 'Solve step by step' }).click();
+    await expect(page.getByRole("button", { name: "Solve step by step" })).toBeEnabled();
+    await expect(page.locator('.solver-notice[data-tone="error"]')).toHaveCount(0);
+    await page.getByRole("button", { name: "Solve step by step" }).click();
 
-        await expect(page.locator('.solver-notice[data-tone="success"]')).toContainText('Verified unique');
-        await page.locator('.solver-entry__input').fill(unreadableSharedPuzzleLink);
+    await expect(page.locator('.solver-notice[data-tone="success"]')).toContainText(
+      "Verified unique",
+    );
+    await page.locator(".solver-entry__input").fill(unreadableSharedPuzzleLink);
 
-        await expect(page.locator('.solver-notice[data-tone="error"]')).toContainText('That share link could not be read');
-        await page.locator('.solver-entry__input').fill(sharedPuzzleLink);
+    await expect(page.locator('.solver-notice[data-tone="error"]')).toContainText(
+      "That share link could not be read",
+    );
+    await page.locator(".solver-entry__input").fill(sharedPuzzleLink);
 
-        await expect(page.locator('.solver-entry__input')).toHaveValue(sharedPuzzleEntry);
-        await expect(page.getByRole('button', { name: 'Solve step by step' })).toBeEnabled();
-        await expect(page.locator('.solver-notice[data-tone="error"]')).toHaveCount(0);
-    });
+    await expect(page.locator(".solver-entry__input")).toHaveValue(sharedPuzzleEntry);
+    await expect(page.getByRole("button", { name: "Solve step by step" })).toBeEnabled();
+    await expect(page.locator('.solver-notice[data-tone="error"]')).toHaveCount(0);
+  });
 }
 
-test('blocks solving while a share link is loading', async ({ page }) => {
-    await page.goto(solverPagePath);
-    await page.locator('.solver-entry__input').fill(contradictoryPuzzleEntry);
-    const { promise: scriptsReleased, resolve: releaseScripts } = Promise.withResolvers();
-    await page.route('**/*.js', async route => {
-        await scriptsReleased;
-        await route.continue();
-    });
-    await page.locator('.solver-entry__input').fill(sharedPuzzleLink);
+test("blocks solving while a share link is loading", async ({ page }) => {
+  await page.goto(solverPagePath);
+  await page.locator(".solver-entry__input").fill(contradictoryPuzzleEntry);
+  const { promise: scriptsReleased, resolve: releaseScripts } = Promise.withResolvers();
+  await page.route("**/*.js", async (route) => {
+    await scriptsReleased;
+    await route.continue();
+  });
+  await page.locator(".solver-entry__input").fill(sharedPuzzleLink);
 
-    await expect(page.getByRole('button', { name: 'Solve step by step' })).toBeDisabled();
-    releaseScripts(null);
+  await expect(page.getByRole("button", { name: "Solve step by step" })).toBeDisabled();
+  releaseScripts(null);
 
-    await expect(page.locator('.solver-entry__input')).toHaveValue(sharedPuzzleEntry);
-    await expect(page.getByRole('button', { name: 'Solve step by step' })).toBeEnabled();
+  await expect(page.locator(".solver-entry__input")).toHaveValue(sharedPuzzleEntry);
+  await expect(page.getByRole("button", { name: "Solve step by step" })).toBeEnabled();
 });

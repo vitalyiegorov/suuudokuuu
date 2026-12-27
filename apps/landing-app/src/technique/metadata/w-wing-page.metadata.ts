@@ -1,17 +1,17 @@
-import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
-import { buildTechniquePageNames } from '../util/build-technique-page-names.util.ts';
+import { buildTechniquePageNames } from "../util/build-technique-page-names.util.ts";
 
-import type { PageMetadataInterface } from '../../seo/interface/page-metadata.interface.ts';
+import type { PageMetadataInterface } from "../../seo/interface/page-metadata.interface.ts";
 
 export const wWingPageMetadata: PageMetadataInterface = {
-    path: '/techniques/w-wing',
-    ...buildTechniquePageNames(SolutionTechniqueEnum.WWing),
-    metaTitle: 'W-Wing Sudoku Technique — Two Pairs Joined by a Link',
-    metaDescription:
-        'A W-Wing pairs two identical bivalue cells through a strong link on one candidate, letting the other candidate be erased from cells both cells see.',
-    publishedAt: '2026-08-11T00:00:00.000Z',
-    updatedAt: '2026-10-15T00:00:00.000Z',
-    changeFrequency: 'monthly',
-    priority: 0.7
+  path: "/techniques/w-wing",
+  ...buildTechniquePageNames(SolutionTechniqueEnum.WWing),
+  metaTitle: "W-Wing Sudoku Technique — Two Pairs Joined by a Link",
+  metaDescription:
+    "A W-Wing pairs two identical bivalue cells through a strong link on one candidate, letting the other candidate be erased from cells both cells see.",
+  publishedAt: "2026-08-11T00:00:00.000Z",
+  updatedAt: "2026-10-15T00:00:00.000Z",
+  changeFrequency: "monthly",
+  priority: 0.7,
 };

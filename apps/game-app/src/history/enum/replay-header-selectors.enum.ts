@@ -1,3 +1,3 @@
 export enum ReplayHeaderSelectorsEnum {
-    Level = 'ReplayHeaderSelectors.Level'
+  Level = "ReplayHeaderSelectors.Level",
 }

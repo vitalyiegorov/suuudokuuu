@@ -1,1 +1,1 @@
-export const SCHEMA_CONTEXT = 'https://schema.org';
+export const SCHEMA_CONTEXT = "https://schema.org";

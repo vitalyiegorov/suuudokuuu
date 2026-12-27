@@ -1,18 +1,18 @@
-import { use } from 'react';
+import { use } from "react";
 
-import { BlackText } from '../../chrome/component/black-text.component.tsx';
-import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { ThemeEditorScreenStyles as styles } from '../style/theme-editor-screen.style.ts';
+import { BlackText } from "../../chrome/component/black-text.component.tsx";
+import { ThemeContext } from "../../theme/context/theme.context.ts";
+import { ThemeEditorScreenStyles as styles } from "../style/theme-editor-screen.style.ts";
 
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 interface Props {
-    readonly children: ReactNode;
+  readonly children: ReactNode;
 }
 
 export const ThemeEditorWarning = ({ children }: Props) => {
-    const { theme } = use(ThemeContext);
-    const warningStyles = [styles.warning, { color: theme.colors.danger }];
+  const { theme } = use(ThemeContext);
+  const warningStyles = [styles.warning, { color: theme.colors.danger }];
 
-    return <BlackText style={warningStyles}>{children}</BlackText>;
+  return <BlackText style={warningStyles}>{children}</BlackText>;
 };

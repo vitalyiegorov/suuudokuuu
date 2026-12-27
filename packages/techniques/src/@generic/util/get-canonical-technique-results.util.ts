@@ -1,46 +1,56 @@
-import { compareOrdinal } from './compare-ordinal.util.ts';
+import { compareOrdinal } from "./compare-ordinal.util.ts";
 
-import type { TechniqueResultInterface } from '../interface/technique-result.interface.ts';
+import type { TechniqueResultInterface } from "../interface/technique-result.interface.ts";
 
-const getCandidateKey = (cell: TechniqueResultInterface['cell'], value: number): string => `${cell.y}:${cell.x}:${value}`;
+const getCandidateKey = (cell: TechniqueResultInterface["cell"], value: number): string =>
+  `${cell.y}:${cell.x}:${value}`;
 
 const getDeductionKey = (result: TechniqueResultInterface): string => {
-    if (result.kind === 'placement') {
-        return `${result.technique}:0:${getCandidateKey(result.cell, result.value)}`;
-    }
+  if (result.kind === "placement") {
+    return `${result.technique}:0:${getCandidateKey(result.cell, result.value)}`;
+  }
 
-    const candidateKeys = result.eliminations.map(elimination => getCandidateKey(elimination.cell, elimination.value));
+  const candidateKeys = result.eliminations.map((elimination) =>
+    getCandidateKey(elimination.cell, elimination.value),
+  );
 
-    candidateKeys.sort();
+  candidateKeys.sort();
 
-    return `${result.technique}:1:${candidateKeys.join(',')}`;
+  return `${result.technique}:1:${candidateKeys.join(",")}`;
 };
 
-const getReasonPathKey = (result: TechniqueResultInterface): string => result.reasonCells.map(cell => `${cell.y}:${cell.x}`).join(',');
+const getReasonPathKey = (result: TechniqueResultInterface): string =>
+  result.reasonCells.map((cell) => `${cell.y}:${cell.x}`).join(",");
 
-const compareResults = (firstResult: TechniqueResultInterface, secondResult: TechniqueResultInterface): number => {
-    const reasonCellCountDifference = firstResult.reasonCells.length - secondResult.reasonCells.length;
+const compareResults = (
+  firstResult: TechniqueResultInterface,
+  secondResult: TechniqueResultInterface,
+): number => {
+  const reasonCellCountDifference =
+    firstResult.reasonCells.length - secondResult.reasonCells.length;
 
-    if (reasonCellCountDifference !== 0) {
-        return reasonCellCountDifference;
-    }
+  if (reasonCellCountDifference !== 0) {
+    return reasonCellCountDifference;
+  }
 
-    return compareOrdinal(getReasonPathKey(firstResult), getReasonPathKey(secondResult));
+  return compareOrdinal(getReasonPathKey(firstResult), getReasonPathKey(secondResult));
 };
 
-export const getCanonicalTechniqueResults = (results: TechniqueResultInterface[]): TechniqueResultInterface[] => {
-    const resultsByDeductionKey = new Map<string, TechniqueResultInterface>();
+export const getCanonicalTechniqueResults = (
+  results: TechniqueResultInterface[],
+): TechniqueResultInterface[] => {
+  const resultsByDeductionKey = new Map<string, TechniqueResultInterface>();
 
-    for (const result of results) {
-        const deductionKey = getDeductionKey(result);
-        const existingResult = resultsByDeductionKey.get(deductionKey);
+  for (const result of results) {
+    const deductionKey = getDeductionKey(result);
+    const existingResult = resultsByDeductionKey.get(deductionKey);
 
-        if (!existingResult || compareResults(result, existingResult) < 0) {
-            resultsByDeductionKey.set(deductionKey, result);
-        }
+    if (!existingResult || compareResults(result, existingResult) < 0) {
+      resultsByDeductionKey.set(deductionKey, result);
     }
+  }
 
-    return [...resultsByDeductionKey.entries()]
-        .sort(([firstKey], [secondKey]) => compareOrdinal(firstKey, secondKey))
-        .map(([, result]) => result);
+  return [...resultsByDeductionKey.entries()]
+    .sort(([firstKey], [secondKey]) => compareOrdinal(firstKey, secondKey))
+    .map(([, result]) => result);
 };

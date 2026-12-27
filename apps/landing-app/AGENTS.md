@@ -13,7 +13,7 @@ Read the root `AGENTS.md` first. Every engineering rule there applies here.
 ```bash
 bun run --cwd apps/landing-app start   # next dev
 bun run --cwd apps/landing-app build   # next build -> static export in out/
-bun run --cwd apps/landing-app ts
+bun run --cwd apps/landing-app typecheck
 bun run lint   # from the root, covers every package
 bun run --cwd apps/landing-app generate:rating-sample      # re-forge the committed guide sample, changes every published number
 bun run --cwd apps/landing-app check:tier-reports           # ~65 s, fails when the committed reports drift from the sample
@@ -114,15 +114,15 @@ Every page has a sidecar `src/<module>/metadata/<page>.metadata.ts` exporting a 
 
 ```ts
 export const howToPlayPageMetadata: PageMetadataInterface = {
-    path: '/how-to-play',
-    title: 'How to play Sudoku',
-    headline: 'How to Play Sudoku',
-    metaTitle: 'How to play Sudoku — Suuudokuuu',
-    metaDescription: 'Learn the rules of Sudoku and the solving techniques that get you unstuck.',
-    publishedAt: '2026-08-11T00:00:00.000Z',
-    updatedAt: '2026-08-11T00:00:00.000Z',
-    changeFrequency: 'monthly',
-    priority: 0.8
+  path: "/how-to-play",
+  title: "How to play Sudoku",
+  headline: "How to Play Sudoku",
+  metaTitle: "How to play Sudoku — Suuudokuuu",
+  metaDescription: "Learn the rules of Sudoku and the solving techniques that get you unstuck.",
+  publishedAt: "2026-08-11T00:00:00.000Z",
+  updatedAt: "2026-08-11T00:00:00.000Z",
+  changeFrequency: "monthly",
+  priority: 0.8,
 };
 ```
 
@@ -137,7 +137,9 @@ A shell may own layout, header, footer, breadcrumbs, JSON-LD placement, and spac
 Repeated authored content (FAQ entries, how-to steps, feature lists, breadcrumb items) is a `const` list in the screen, passed to the component that renders it:
 
 ```tsx
-const FAQ_ENTRIES = [{ question: 'Is Suuudokuuu free?', answer: 'Yes. The game is free, ad-free and works offline.' }];
+const FAQ_ENTRIES = [
+  { question: "Is Suuudokuuu free?", answer: "Yes. The game is free, ad-free and works offline." },
+];
 
 const HomePage = () => <FaqPage entries={FAQ_ENTRIES} heading="Suuudokuuu FAQ" />;
 ```
@@ -197,17 +199,17 @@ English is served from the site root. Every other locale is served under `/<loca
 3. Register the sidecar in `src/indexing/constant/page-metadata-registry.constant.ts`.
 4. Write the body copy inline in the screen.
 5. Add JSON-LD with the schema components where it applies.
-6. Run `bun run --cwd apps/landing-app ts` and `bun run --cwd apps/landing-app lint`, then the root validation sequence.
+6. Run the root validation sequence.
 
 ## Technique pages and the worked-example pipeline
 
 Every page under `src/app/(en)/techniques/<slug>` renders a board that comes from the real solver rather than from hand-drawn markup.
 
 ```tsx
-const EXAMPLE_BOARD = '..7..1..2..8..7..1912..3745...';
+const EXAMPLE_BOARD = "..7..1..2..8..7..1912..3745...";
 
 <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.HiddenQuad}>
-    Caption prose describing what the solver found.
+  Caption prose describing what the solver found.
 </TechniqueWorkedExample>;
 ```
 

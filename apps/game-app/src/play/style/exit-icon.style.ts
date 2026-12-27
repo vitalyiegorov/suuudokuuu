@@ -1,5 +1,5 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet } from "react-native";
 
 export const ExitIconStyles = StyleSheet.create({
-    mirrored: { transform: [{ scaleX: -1 }] }
+  mirrored: { transform: [{ scaleX: -1 }] },
 });

@@ -1,1 +1,1 @@
-export const DatabaseFileName = 'suuudokuuu.db';
+export const DatabaseFileName = "suuudokuuu.db";

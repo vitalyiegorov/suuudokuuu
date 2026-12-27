@@ -1,33 +1,35 @@
-import { plural } from '@lingui/core/macro';
-import { useLingui } from '@lingui/react/macro';
-import { use } from 'react';
-import { View } from 'react-native';
+import { plural } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
+import { use } from "react";
+import { View } from "react-native";
 
-import { useTimerText } from '../../@generic/hook/use-timer-text.hook.ts';
-import { BlackText } from '../../chrome/component/black-text.component.tsx';
-import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { DailyRecentSolveResultStyles as styles } from '../style/daily-recent-solve-result.style.ts';
+import { useTimerText } from "../../@generic/hook/use-timer-text.hook.ts";
+import { BlackText } from "../../chrome/component/black-text.component.tsx";
+import { ThemeContext } from "../../theme/context/theme.context.ts";
+import { DailyRecentSolveResultStyles as styles } from "../style/daily-recent-solve-result.style.ts";
 
-import type { DailyResultType } from '@suuudokuuu/progress';
+import type { DailyResultType } from "@suuudokuuu/progress";
 
 interface Props {
-    readonly result: DailyResultType;
+  readonly result: DailyResultType;
 }
 
 export const DailyRecentSolveResult = ({ result }: Props) => {
-    const { t } = useLingui();
-    const { theme } = use(ThemeContext);
-    const elapsedTimeText = useTimerText(result.elapsedTime);
+  const { t } = useLingui();
+  const { theme } = use(ThemeContext);
+  const elapsedTimeText = useTimerText(result.elapsedTime);
 
-    const { score } = result;
-    const timeStyles = [styles.time, { color: theme.colors.text.primary }];
-    const pointsStyles = [styles.points, { color: theme.colors.text.hint }];
+  const { score } = result;
+  const timeStyles = [styles.time, { color: theme.colors.text.primary }];
+  const pointsStyles = [styles.points, { color: theme.colors.text.hint }];
 
-    return (
-        <View style={styles.root}>
-            <BlackText style={timeStyles}>{elapsedTimeText}</BlackText>
+  return (
+    <View style={styles.root}>
+      <BlackText style={timeStyles}>{elapsedTimeText}</BlackText>
 
-            <BlackText style={pointsStyles}>{t({ message: plural(score, { one: '# point', other: '# points' }) })}</BlackText>
-        </View>
-    );
+      <BlackText style={pointsStyles}>
+        {t({ message: plural(score, { one: "# point", other: "# points" }) })}
+      </BlackText>
+    </View>
+  );
 };

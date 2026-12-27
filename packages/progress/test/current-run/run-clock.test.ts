@@ -1,21 +1,22 @@
-import { expect } from 'bun:test';
+import { expect } from "bun:test";
 
-import { describe, it } from '@effect/vitest';
-import { DifficultyEnum, emptyScoredCells } from '@suuudokuuu/generator';
-import * as Deferred from 'effect/Deferred';
-import * as Effect from 'effect/Effect';
-import * as Fiber from 'effect/Fiber';
-import * as Option from 'effect/Option';
-import * as TestClock from 'effect/testing/TestClock';
+import { describe, it } from "@effect/vitest";
+import { DifficultyEnum, emptyScoredCells } from "@suuudokuuu/generator";
+import * as Deferred from "effect/Deferred";
+import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
+import * as Option from "effect/Option";
+import * as TestClock from "effect/testing/TestClock";
 
-import { CompletedGameService } from '../../src/completed-game/service/completed-game.service.ts';
-import { RunPhaseEnum } from '../../src/current-run/enum/run-phase.enum.ts';
-import { CurrentRunService } from '../../src/current-run/service/current-run.service.ts';
-import { SudokuScoring } from '../../src/scoring/class/sudoku-scoring.class.ts';
-import { defaultScoringConfig } from '../../src/scoring/constant/default-scoring-config.constant.ts';
-import { ProgressTestLayer } from '../@generic/layer/progress-test.layer.ts';
+import { CompletedGameService } from "../../src/completed-game/service/completed-game.service.ts";
+import { RunPhaseEnum } from "../../src/current-run/enum/run-phase.enum.ts";
+import { CurrentRunService } from "../../src/current-run/service/current-run.service.ts";
+import { SudokuScoring } from "../../src/scoring/class/sudoku-scoring.class.ts";
+import { defaultScoringConfig } from "../../src/scoring/constant/default-scoring-config.constant.ts";
+import { ProgressTestLayer } from "../@generic/layer/progress-test.layer.ts";
 
-const sudokuString = '530070000600195000098000060800060003400803001700020006060000280000419005000080079';
+const sudokuString =
+  "530070000600195000098000060800060003400803001700020006060000280000419005000080079";
 const placedCell = { x: 2, y: 0, value: 4, group: 0 };
 const scoring = new SudokuScoring(defaultScoringConfig);
 const millisecondsPerSecond = 1000;
@@ -32,142 +33,164 @@ const challengeAwayMs = 42_000;
 
 const setTimeAfterStart = (milliseconds: number) => TestClock.setTime(startMs + milliseconds);
 
-const getElapsedTime = Effect.flatMap(CurrentRunService, currentRunService =>
-    Effect.map(currentRunService.reset, run => Option.getOrThrow(run).elapsedTime)
+const getElapsedTime = Effect.flatMap(CurrentRunService, (currentRunService) =>
+  Effect.map(currentRunService.reset, (run) => Option.getOrThrow(run).elapsedTime),
 );
 
 const startRun = (isChallengeRun: boolean) =>
-    Effect.gen(function* () {
-        const currentRunService = yield* CurrentRunService;
+  Effect.gen(function* () {
+    const currentRunService = yield* CurrentRunService;
 
-        yield* TestClock.setTime(startMs);
-        yield* currentRunService.start({
-            isChallengeRun,
-            sudokuString,
-            difficulty: DifficultyEnum.Medium,
-            rating: 0,
-            isRatingCeiling: false,
-            maxMistakes: 3,
-            dailyDayNumber: 0
-        });
-        yield* currentRunService.focus(true);
-
-        return currentRunService;
+    yield* TestClock.setTime(startMs);
+    yield* currentRunService.start({
+      isChallengeRun,
+      sudokuString,
+      difficulty: DifficultyEnum.Medium,
+      rating: 0,
+      isRatingCeiling: false,
+      maxMistakes: 3,
+      dailyDayNumber: 0,
     });
+    yield* currentRunService.focus(true);
 
-describe('run clock', () => {
-    it.effect('counts wall time across delayed ticks, pause and resume, and scores and records the corrected time', () =>
-        Effect.gen(function* () {
-            const currentRunService = yield* startRun(false);
+    return currentRunService;
+  });
 
-            yield* setTimeAfterStart(firstTickMs);
-            yield* currentRunService.tick;
-            yield* setTimeAfterStart(delayedTickMs);
-            yield* currentRunService.tick;
-            yield* setTimeAfterStart(pausedAtMs);
-            yield* currentRunService.pause();
-            yield* setTimeAfterStart(closedMs);
-            yield* currentRunService.tick;
-            yield* currentRunService.resume;
-            yield* currentRunService.focus(true);
-            yield* setTimeAfterStart(closedMs + placedAfterResumeMs);
-            yield* currentRunService.save({
-                sudokuString,
-                candidates: {},
-                eliminatedCandidates: {},
-                correctCell: placedCell,
-                scoredCells: emptyScoredCells
-            });
-            yield* setTimeAfterStart(closedMs + finishedAfterResumeMs);
-            yield* currentRunService.finish(true, false);
+describe("run clock", () => {
+  it.effect(
+    "counts wall time across delayed ticks, pause and resume, and scores and records the corrected time",
+    () =>
+      Effect.gen(function* () {
+        const currentRunService = yield* startRun(false);
 
-            const [completedGame] = yield* Effect.flatMap(CompletedGameService, service => service.findAll);
-            const finishedElapsedTime = Math.floor((pausedAtMs + finishedAfterResumeMs) / millisecondsPerSecond);
-            const placementScore = scoring.calculate({
-                scoredCells: emptyScoredCells,
-                difficulty: DifficultyEnum.Medium,
-                mistakes: 0,
-                maxMistakes: 3,
-                elapsedTime: Math.floor((pausedAtMs + placedAfterResumeMs) / millisecondsPerSecond)
-            });
+        yield* setTimeAfterStart(firstTickMs);
+        yield* currentRunService.tick;
+        yield* setTimeAfterStart(delayedTickMs);
+        yield* currentRunService.tick;
+        yield* setTimeAfterStart(pausedAtMs);
+        yield* currentRunService.pause();
+        yield* setTimeAfterStart(closedMs);
+        yield* currentRunService.tick;
+        yield* currentRunService.resume;
+        yield* currentRunService.focus(true);
+        yield* setTimeAfterStart(closedMs + placedAfterResumeMs);
+        yield* currentRunService.save({
+          sudokuString,
+          candidates: {},
+          eliminatedCandidates: {},
+          correctCell: placedCell,
+          scoredCells: emptyScoredCells,
+        });
+        yield* setTimeAfterStart(closedMs + finishedAfterResumeMs);
+        yield* currentRunService.finish(true, false);
 
-            expect(completedGame).toMatchObject({ elapsedTime: finishedElapsedTime, score: placementScore });
-            expect(yield* getElapsedTime).toBe(finishedElapsedTime);
-        }).pipe(Effect.provide(ProgressTestLayer))
-    );
+        const [completedGame] = yield* Effect.flatMap(
+          CompletedGameService,
+          (service) => service.findAll,
+        );
+        const finishedElapsedTime = Math.floor(
+          (pausedAtMs + finishedAfterResumeMs) / millisecondsPerSecond,
+        );
+        const placementScore = scoring.calculate({
+          scoredCells: emptyScoredCells,
+          difficulty: DifficultyEnum.Medium,
+          mistakes: 0,
+          maxMistakes: 3,
+          elapsedTime: Math.floor((pausedAtMs + placedAfterResumeMs) / millisecondsPerSecond),
+        });
 
-    it.effect('stops the clock when the run leaves the screen and drops the time a crashed run was closed', () =>
-        Effect.gen(function* () {
-            const currentRunService = yield* startRun(false);
+        expect(completedGame).toMatchObject({
+          elapsedTime: finishedElapsedTime,
+          score: placementScore,
+        });
+        expect(yield* getElapsedTime).toBe(finishedElapsedTime);
+      }).pipe(Effect.provide(ProgressTestLayer)),
+  );
 
-            yield* setTimeAfterStart(stoppedAtMs);
-            yield* currentRunService.stopClock;
-            yield* setTimeAfterStart(closedMs);
-            yield* currentRunService.tick;
-            yield* currentRunService.focus(true);
-            yield* setTimeAfterStart(closedMs + tickAfterReturnMs);
-            yield* currentRunService.tick;
-            yield* setTimeAfterStart(closedMs * 2);
-            yield* currentRunService.focus(true);
-            yield* setTimeAfterStart(closedMs * 2 + tickAfterReturnMs);
-            yield* currentRunService.tick;
+  it.effect(
+    "stops the clock when the run leaves the screen and drops the time a crashed run was closed",
+    () =>
+      Effect.gen(function* () {
+        const currentRunService = yield* startRun(false);
 
-            expect(yield* getElapsedTime).toBe(Math.floor((stoppedAtMs + tickAfterReturnMs * 2) / millisecondsPerSecond));
-        }).pipe(Effect.provide(ProgressTestLayer))
-    );
+        yield* setTimeAfterStart(stoppedAtMs);
+        yield* currentRunService.stopClock;
+        yield* setTimeAfterStart(closedMs);
+        yield* currentRunService.tick;
+        yield* currentRunService.focus(true);
+        yield* setTimeAfterStart(closedMs + tickAfterReturnMs);
+        yield* currentRunService.tick;
+        yield* setTimeAfterStart(closedMs * 2);
+        yield* currentRunService.focus(true);
+        yield* setTimeAfterStart(closedMs * 2 + tickAfterReturnMs);
+        yield* currentRunService.tick;
 
-    it.effect('keeps the clock stopped when the run opens before the app is active', () =>
-        Effect.gen(function* () {
-            const currentRunService = yield* startRun(false);
+        expect(yield* getElapsedTime).toBe(
+          Math.floor((stoppedAtMs + tickAfterReturnMs * 2) / millisecondsPerSecond),
+        );
+      }).pipe(Effect.provide(ProgressTestLayer)),
+  );
 
-            yield* setTimeAfterStart(closedMs);
-            yield* currentRunService.focus(false);
-            yield* setTimeAfterStart(closedMs * 2);
-            yield* currentRunService.tick;
-            yield* currentRunService.focus(true);
-            yield* setTimeAfterStart(closedMs * 2 + tickAfterReturnMs);
-            yield* currentRunService.tick;
+  it.effect("keeps the clock stopped when the run opens before the app is active", () =>
+    Effect.gen(function* () {
+      const currentRunService = yield* startRun(false);
 
-            expect(yield* getElapsedTime).toBe(Math.floor(tickAfterReturnMs / millisecondsPerSecond));
-        }).pipe(Effect.provide(ProgressTestLayer))
-    );
+      yield* setTimeAfterStart(closedMs);
+      yield* currentRunService.focus(false);
+      yield* setTimeAfterStart(closedMs * 2);
+      yield* currentRunService.tick;
+      yield* currentRunService.focus(true);
+      yield* setTimeAfterStart(closedMs * 2 + tickAfterReturnMs);
+      yield* currentRunService.tick;
 
-    it.effect('keeps a challenge clock running while the player is away', () =>
-        Effect.gen(function* () {
-            const currentRunService = yield* startRun(true);
+      expect(yield* getElapsedTime).toBe(Math.floor(tickAfterReturnMs / millisecondsPerSecond));
+    }).pipe(Effect.provide(ProgressTestLayer)),
+  );
 
-            yield* currentRunService.leaveRun;
-            yield* currentRunService.stopClock;
-            yield* setTimeAfterStart(challengeAwayMs);
-            yield* currentRunService.focus(true);
+  it.effect("keeps a challenge clock running while the player is away", () =>
+    Effect.gen(function* () {
+      const currentRunService = yield* startRun(true);
 
-            expect(yield* getElapsedTime).toBe(challengeAwayMs / millisecondsPerSecond);
-        }).pipe(Effect.provide(ProgressTestLayer))
-    );
+      yield* currentRunService.leaveRun;
+      yield* currentRunService.stopClock;
+      yield* setTimeAfterStart(challengeAwayMs);
+      yield* currentRunService.focus(true);
 
-    it.effect('finishes in the background after pending writes and hands the finished run to the reset', () =>
-        Effect.gen(function* () {
-            const currentRunService = yield* startRun(false);
-            const pendingWrites = yield* Deferred.make<boolean>();
-            const finishFiber = yield* Effect.forkChild(currentRunService.finish(true, false, Deferred.await(pendingWrites)));
+      expect(yield* getElapsedTime).toBe(challengeAwayMs / millisecondsPerSecond);
+    }).pipe(Effect.provide(ProgressTestLayer)),
+  );
 
-            yield* Effect.yieldNow;
-            yield* Fiber.interrupt(finishFiber);
+  it.effect(
+    "finishes in the background after pending writes and hands the finished run to the reset",
+    () =>
+      Effect.gen(function* () {
+        const currentRunService = yield* startRun(false);
+        const pendingWrites = yield* Deferred.make<boolean>();
+        const finishFiber = yield* Effect.forkChild(
+          currentRunService.finish(true, false, Deferred.await(pendingWrites)),
+        );
 
-            const resetFiber = yield* Effect.forkChild(currentRunService.reset);
+        yield* Effect.yieldNow;
+        yield* Fiber.interrupt(finishFiber);
 
-            yield* Effect.yieldNow;
+        const resetFiber = yield* Effect.forkChild(currentRunService.reset);
 
-            expect(resetFiber.pollUnsafe()).toBeUndefined();
+        yield* Effect.yieldNow;
 
-            yield* Deferred.succeed(pendingWrites, true);
+        expect(resetFiber.pollUnsafe()).toBeUndefined();
 
-            expect(Option.getOrThrow(yield* Fiber.join(resetFiber))).toMatchObject({
-                phase: RunPhaseEnum.FINISHED,
-                hasNewPersonalBestScore: false
-            });
-            expect(yield* Effect.flatMap(CompletedGameService, service => service.findAll)).toHaveLength(1);
-            expect(Option.isNone(yield* Effect.flatMap(CurrentRunService, service => service.get))).toBe(true);
-        }).pipe(Effect.provide(ProgressTestLayer))
-    );
+        yield* Deferred.succeed(pendingWrites, true);
+
+        expect(Option.getOrThrow(yield* Fiber.join(resetFiber))).toMatchObject({
+          phase: RunPhaseEnum.FINISHED,
+          hasNewPersonalBestScore: false,
+        });
+        expect(
+          yield* Effect.flatMap(CompletedGameService, (service) => service.findAll),
+        ).toHaveLength(1);
+        expect(
+          Option.isNone(yield* Effect.flatMap(CurrentRunService, (service) => service.get)),
+        ).toBe(true);
+      }).pipe(Effect.provide(ProgressTestLayer)),
+  );
 });

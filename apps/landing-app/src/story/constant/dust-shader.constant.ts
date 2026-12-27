@@ -1,5 +1,5 @@
 export const DUST_SHADER = {
-    vertex: `
+  vertex: `
 precision highp float;
 
 uniform mat4 projectionMatrix;
@@ -22,7 +22,7 @@ void main() {
     gl_PointSize = uSize * (1.0 + fract(position.z * 3.7) * 1.6) / gl_Position.w;
 }
 `,
-    fragment: `
+  fragment: `
 precision mediump float;
 
 uniform vec3 uHalo;
@@ -37,5 +37,5 @@ void main() {
 
     outColor = vec4((uHalo * 2.0 + 0.05) * fall * fall * vShine, 1.0);
 }
-`
+`,
 };

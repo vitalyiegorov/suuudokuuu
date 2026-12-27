@@ -1,1 +1,1 @@
-export const SITE_NAME = 'Suuudokuuu';
+export const SITE_NAME = "Suuudokuuu";

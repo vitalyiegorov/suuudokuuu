@@ -1,233 +1,233 @@
 {
-    "version": 1,
-    "skills": {
-        "agent-browser": {
-            "source": "vercel-labs/agent-browser",
-            "sourceType": "github",
-            "computedHash": "2462fa74e41cf41b83ba098a34b316c4ce126e4597da7db39dd8e659cfee9136"
-        },
-        "ai-seo": {
-            "source": "coreyhaines31/marketingskills",
-            "sourceType": "github",
-            "skillPath": "skills/ai-seo/SKILL.md",
-            "computedHash": "d17bcf49642639b1978e59aee3f13a1a5c80198a56c3c33cb7aee34df7b79359"
-        },
-        "animate": {
-            "source": "emilkowalski/skills",
-            "sourceType": "github",
-            "skillPath": "skills/animate/SKILL.md",
-            "computedHash": "609e30351bf518b21a8cfe87cd1111554855527075d6563605bafe61963252f7"
-        },
-        "animate-expo": {
-            "source": "emilkowalski/skills",
-            "sourceType": "github",
-            "skillPath": "skills/animate-expo/SKILL.md",
-            "computedHash": "c9eaf6603b97ca61b05c7561e1045b2f58b6d84cdf8d67565bff23a9ff94ce8a"
-        },
-        "apple-design": {
-            "source": "emilkowalski/skills",
-            "sourceType": "github",
-            "skillPath": "skills/apple-design/SKILL.md",
-            "computedHash": "8b94db67cb9edaad5f1501010804caa610131f1d2dfda0a27664b2e858deade3"
-        },
-        "brainstorming": {
-            "source": "obra/superpowers",
-            "sourceType": "github",
-            "computedHash": "8df9b47092524833138b58682d03f2e153a242e550d1693657afdbee0cc9cdb0"
-        },
-        "content-strategy": {
-            "source": "coreyhaines31/marketingskills",
-            "sourceType": "github",
-            "skillPath": "skills/content-strategy/SKILL.md",
-            "computedHash": "e91fcb1011fb0c165d4b80e7d230f08e9cf702945ab180f2b3fabd84b1877bda"
-        },
-        "copywriting": {
-            "source": "coreyhaines31/marketingskills",
-            "sourceType": "github",
-            "skillPath": "skills/copywriting/SKILL.md",
-            "computedHash": "34095dc1ba236967c7515c62568591008f8ec795e1a5fd4b018f2b127a36b32c"
-        },
-        "dispatching-parallel-agents": {
-            "source": "obra/superpowers",
-            "sourceType": "github",
-            "computedHash": "e21044ae7496fc285f1df9ff3fb518a3a20bea6f5216c1f59f4987e12c769a0a"
-        },
-        "effect-v3-to-v4": {
-            "source": "Effect-TS/skills",
-            "sourceType": "github",
-            "skillPath": "skills/effect-v3-to-v4/SKILL.md",
-            "computedHash": "6b16daab60925a09aa1c4d678cd4a74724410d0ca11d2019ed17d20843a870da"
-        },
-        "emil-design-eng": {
-            "source": "emilkowalski/skills",
-            "sourceType": "github",
-            "skillPath": "skills/emil-design-eng/SKILL.md",
-            "computedHash": "41b0a4dc1a27164fe297845a6c6850a39e9242c42c9be999967fcee9df2c5974"
-        },
-        "executing-plans": {
-            "source": "obra/superpowers",
-            "sourceType": "github",
-            "computedHash": "2f709d1a2c7564f8ce6a9bb707e7f5451117ba80f8e8e2302662c29bc61246a6"
-        },
-        "find-animation-opportunities": {
-            "source": "emilkowalski/skills",
-            "sourceType": "github",
-            "skillPath": "skills/find-animation-opportunities/SKILL.md",
-            "computedHash": "8fb8492eb8fbed1313cb430b5831d925d9b8964ca24f3c41a6244cbd1fd98732"
-        },
-        "finishing-a-development-branch": {
-            "source": "obra/superpowers",
-            "sourceType": "github",
-            "computedHash": "9edba9a38684c060fdc38290f640e1dc0c37de286723ac9be73bacacf7cd6f3d"
-        },
-        "improve-animations": {
-            "source": "emilkowalski/skills",
-            "sourceType": "github",
-            "skillPath": "skills/improve-animations/SKILL.md",
-            "computedHash": "eeb219a407e325b687af88db25771cc3018e3148245604112f5ac6990b6fd79c"
-        },
-        "marketing-psychology": {
-            "source": "coreyhaines31/marketingskills",
-            "sourceType": "github",
-            "skillPath": "skills/marketing-psychology/SKILL.md",
-            "computedHash": "50d735eb0f5c36f379ed2200f21aeacc9b9ad85667b5d33ec6111857352a1340"
-        },
-        "next-browser-initial-load-optimizer": {
-            "source": "vercel/next.js",
-            "sourceType": "github",
-            "skillPath": "skills/next-browser-initial-load-optimizer/SKILL.md",
-            "computedHash": "ce61f4b32f6682b24d607607ba53f3b9eeb4e76addb3b2d4efa7b456410e47b4"
-        },
-        "next-cache-components-adoption": {
-            "source": "vercel/next.js",
-            "ref": "canary",
-            "sourceType": "github",
-            "skillPath": "skills/next-cache-components-adoption/SKILL.md",
-            "computedHash": "38eb3cb9e625b46b54493459a106ac410bc0fe59b124903d55f5090c959d292f"
-        },
-        "next-cache-components-optimizer": {
-            "source": "vercel/next.js",
-            "sourceType": "github",
-            "skillPath": "skills/next-cache-components-optimizer/SKILL.md",
-            "computedHash": "7c1e21574ff39a11fc3874e4df2ab8a355154cc7b6bf4897ad570a2dd9e5a5f2"
-        },
-        "next-dev-loop": {
-            "source": "vercel/next.js",
-            "ref": "canary",
-            "sourceType": "github",
-            "skillPath": "skills/next-dev-loop/SKILL.md",
-            "computedHash": "c305c83b726212e0284930c65cded2c4a4ab85f9bfccfa83b62274247fe3580e"
-        },
-        "next-partial-prefetching-adoption": {
-            "source": "vercel/next.js",
-            "ref": "canary",
-            "sourceType": "github",
-            "skillPath": "skills/next-partial-prefetching-adoption/SKILL.md",
-            "computedHash": "e523f1aec1789b3a1f4ca881898d99416427f9d853b3b1841f0e13657bc38f77"
-        },
-        "next-partial-prefetching-optimizer": {
-            "source": "vercel/next.js",
-            "sourceType": "github",
-            "skillPath": "skills/next-partial-prefetching-optimizer/SKILL.md",
-            "computedHash": "93e27c90ea70107ea500c4f1fe4f10eaaba61847b40b868337f4f748cab6de07"
-        },
-        "playwright-best-practices": {
-            "source": "currents-dev/playwright-best-practices-skill",
-            "sourceType": "github",
-            "computedHash": "320eaf861e3a0a923bfaad0726cb311a3fe30093378f8d26c89b9c5ae5c42b35"
-        },
-        "programmatic-seo": {
-            "source": "coreyhaines31/marketingskills",
-            "sourceType": "github",
-            "skillPath": "skills/programmatic-seo/SKILL.md",
-            "computedHash": "e40eee11a367397e56e304fd646d582e276751ffd6f7275c64ea74b046cf5c22"
-        },
-        "receiving-code-review": {
-            "source": "obra/superpowers",
-            "sourceType": "github",
-            "computedHash": "2760c85d4f4117b0006e7ba755f4bbd61f8f4c185f347999763c97f507274e30"
-        },
-        "requesting-code-review": {
-            "source": "obra/superpowers",
-            "sourceType": "github",
-            "computedHash": "246e65cd72a7e360987d94e6c61564ce6d71c6361d1784d529d70e4cbbe8522d"
-        },
-        "review-animations": {
-            "source": "emilkowalski/skills",
-            "sourceType": "github",
-            "skillPath": "skills/review-animations/SKILL.md",
-            "computedHash": "b9f669af5ae280c19a592a94611520335a81de25c88f225bf60ae4b2d66c8c7c"
-        },
-        "schema": {
-            "source": "coreyhaines31/marketingskills",
-            "sourceType": "github",
-            "skillPath": "skills/schema/SKILL.md",
-            "computedHash": "6809d198493d08931ea1c35ab40d2fca27c6ae63a07a4bc183b75df51243a374"
-        },
-        "seo-audit": {
-            "source": "coreyhaines31/marketingskills",
-            "sourceType": "github",
-            "skillPath": "skills/seo-audit/SKILL.md",
-            "computedHash": "9a94c66cb3098b03037f072b6f561cca75410c6d8611e50646baf9e8a5dabe8f"
-        },
-        "site-architecture": {
-            "source": "coreyhaines31/marketingskills",
-            "sourceType": "github",
-            "skillPath": "skills/site-architecture/SKILL.md",
-            "computedHash": "20ea864cae2d3261fd233dd5175d8aa0b806857447083c175ed9250066efff90"
-        },
-        "subagent-driven-development": {
-            "source": "obra/superpowers",
-            "sourceType": "github",
-            "computedHash": "a197f8e5fba5ea59013e1adbaa90dd42db35de8f074feca200c8038de584a83b"
-        },
-        "systematic-debugging": {
-            "source": "obra/superpowers",
-            "sourceType": "github",
-            "computedHash": "72e9ab72627e4fd8ed26a582e82309a98ecdc4f6e1c99418430ac05682c9e91d"
-        },
-        "test-driven-development": {
-            "source": "obra/superpowers",
-            "sourceType": "github",
-            "computedHash": "126f1ebf6ccd414f42544f6e83d8cc5adb089e1108eaffb7c400701e37eecd9f"
-        },
-        "using-git-worktrees": {
-            "source": "obra/superpowers",
-            "sourceType": "github",
-            "computedHash": "52bbb4b6e80918e83e92a1514f3b3757712154c2a8a42de24919e48a794c54fc"
-        },
-        "vercel-cli-with-tokens": {
-            "source": "vercel-labs/agent-skills",
-            "sourceType": "github",
-            "skillPath": "skills/vercel-cli-with-tokens/SKILL.md",
-            "computedHash": "eb16b20dcbe6ce51e0372083d624e0847af1b09487ec99249227d5a8eddebfc0"
-        },
-        "vercel-optimize": {
-            "source": "vercel-labs/agent-skills",
-            "sourceType": "github",
-            "skillPath": "skills/vercel-optimize/SKILL.md",
-            "computedHash": "9d4ace02972b9b1c462f097c7322eb32c9f04bba6f2fb5cf482086d402eeec33"
-        },
-        "vercel-react-view-transitions": {
-            "source": "vercel-labs/agent-skills",
-            "sourceType": "github",
-            "skillPath": "skills/react-view-transitions/SKILL.md",
-            "computedHash": "2033ef20681c90d4f93deee719e55e019c254e496d9bf80381c27cc539292001"
-        },
-        "verification-before-completion": {
-            "source": "obra/superpowers",
-            "sourceType": "github",
-            "computedHash": "9b446f0c7fe1cfb560b1d34439523b1a76d5f177290007b2c053a1c749a4a8ba"
-        },
-        "writing-plans": {
-            "source": "obra/superpowers",
-            "sourceType": "github",
-            "computedHash": "bfaed11054ad8021c66860244e2d2e0d1eca483ae9f5fbfcb956e99c61f5c3d7"
-        },
-        "writing-skills": {
-            "source": "obra/superpowers",
-            "sourceType": "github",
-            "computedHash": "c0a92e629e39ea91b1f54da67a6aa92723008a8ef5b500c6de078f55485937c7"
-        }
+  "version": 1,
+  "skills": {
+    "agent-browser": {
+      "source": "vercel-labs/agent-browser",
+      "sourceType": "github",
+      "computedHash": "2462fa74e41cf41b83ba098a34b316c4ce126e4597da7db39dd8e659cfee9136"
+    },
+    "ai-seo": {
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github",
+      "skillPath": "skills/ai-seo/SKILL.md",
+      "computedHash": "d17bcf49642639b1978e59aee3f13a1a5c80198a56c3c33cb7aee34df7b79359"
+    },
+    "animate": {
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "skillPath": "skills/animate/SKILL.md",
+      "computedHash": "609e30351bf518b21a8cfe87cd1111554855527075d6563605bafe61963252f7"
+    },
+    "animate-expo": {
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "skillPath": "skills/animate-expo/SKILL.md",
+      "computedHash": "c9eaf6603b97ca61b05c7561e1045b2f58b6d84cdf8d67565bff23a9ff94ce8a"
+    },
+    "apple-design": {
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "skillPath": "skills/apple-design/SKILL.md",
+      "computedHash": "8b94db67cb9edaad5f1501010804caa610131f1d2dfda0a27664b2e858deade3"
+    },
+    "brainstorming": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "8df9b47092524833138b58682d03f2e153a242e550d1693657afdbee0cc9cdb0"
+    },
+    "content-strategy": {
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github",
+      "skillPath": "skills/content-strategy/SKILL.md",
+      "computedHash": "e91fcb1011fb0c165d4b80e7d230f08e9cf702945ab180f2b3fabd84b1877bda"
+    },
+    "copywriting": {
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github",
+      "skillPath": "skills/copywriting/SKILL.md",
+      "computedHash": "34095dc1ba236967c7515c62568591008f8ec795e1a5fd4b018f2b127a36b32c"
+    },
+    "dispatching-parallel-agents": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "e21044ae7496fc285f1df9ff3fb518a3a20bea6f5216c1f59f4987e12c769a0a"
+    },
+    "effect-v3-to-v4": {
+      "source": "Effect-TS/skills",
+      "sourceType": "github",
+      "skillPath": "skills/effect-v3-to-v4/SKILL.md",
+      "computedHash": "6b16daab60925a09aa1c4d678cd4a74724410d0ca11d2019ed17d20843a870da"
+    },
+    "emil-design-eng": {
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
+      "computedHash": "41b0a4dc1a27164fe297845a6c6850a39e9242c42c9be999967fcee9df2c5974"
+    },
+    "executing-plans": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "2f709d1a2c7564f8ce6a9bb707e7f5451117ba80f8e8e2302662c29bc61246a6"
+    },
+    "find-animation-opportunities": {
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "skillPath": "skills/find-animation-opportunities/SKILL.md",
+      "computedHash": "8fb8492eb8fbed1313cb430b5831d925d9b8964ca24f3c41a6244cbd1fd98732"
+    },
+    "finishing-a-development-branch": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "9edba9a38684c060fdc38290f640e1dc0c37de286723ac9be73bacacf7cd6f3d"
+    },
+    "improve-animations": {
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "skillPath": "skills/improve-animations/SKILL.md",
+      "computedHash": "eeb219a407e325b687af88db25771cc3018e3148245604112f5ac6990b6fd79c"
+    },
+    "marketing-psychology": {
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github",
+      "skillPath": "skills/marketing-psychology/SKILL.md",
+      "computedHash": "50d735eb0f5c36f379ed2200f21aeacc9b9ad85667b5d33ec6111857352a1340"
+    },
+    "next-browser-initial-load-optimizer": {
+      "source": "vercel/next.js",
+      "sourceType": "github",
+      "skillPath": "skills/next-browser-initial-load-optimizer/SKILL.md",
+      "computedHash": "ce61f4b32f6682b24d607607ba53f3b9eeb4e76addb3b2d4efa7b456410e47b4"
+    },
+    "next-cache-components-adoption": {
+      "source": "vercel/next.js",
+      "ref": "canary",
+      "sourceType": "github",
+      "skillPath": "skills/next-cache-components-adoption/SKILL.md",
+      "computedHash": "38eb3cb9e625b46b54493459a106ac410bc0fe59b124903d55f5090c959d292f"
+    },
+    "next-cache-components-optimizer": {
+      "source": "vercel/next.js",
+      "sourceType": "github",
+      "skillPath": "skills/next-cache-components-optimizer/SKILL.md",
+      "computedHash": "7c1e21574ff39a11fc3874e4df2ab8a355154cc7b6bf4897ad570a2dd9e5a5f2"
+    },
+    "next-dev-loop": {
+      "source": "vercel/next.js",
+      "ref": "canary",
+      "sourceType": "github",
+      "skillPath": "skills/next-dev-loop/SKILL.md",
+      "computedHash": "c305c83b726212e0284930c65cded2c4a4ab85f9bfccfa83b62274247fe3580e"
+    },
+    "next-partial-prefetching-adoption": {
+      "source": "vercel/next.js",
+      "ref": "canary",
+      "sourceType": "github",
+      "skillPath": "skills/next-partial-prefetching-adoption/SKILL.md",
+      "computedHash": "e523f1aec1789b3a1f4ca881898d99416427f9d853b3b1841f0e13657bc38f77"
+    },
+    "next-partial-prefetching-optimizer": {
+      "source": "vercel/next.js",
+      "sourceType": "github",
+      "skillPath": "skills/next-partial-prefetching-optimizer/SKILL.md",
+      "computedHash": "93e27c90ea70107ea500c4f1fe4f10eaaba61847b40b868337f4f748cab6de07"
+    },
+    "playwright-best-practices": {
+      "source": "currents-dev/playwright-best-practices-skill",
+      "sourceType": "github",
+      "computedHash": "320eaf861e3a0a923bfaad0726cb311a3fe30093378f8d26c89b9c5ae5c42b35"
+    },
+    "programmatic-seo": {
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github",
+      "skillPath": "skills/programmatic-seo/SKILL.md",
+      "computedHash": "e40eee11a367397e56e304fd646d582e276751ffd6f7275c64ea74b046cf5c22"
+    },
+    "receiving-code-review": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "2760c85d4f4117b0006e7ba755f4bbd61f8f4c185f347999763c97f507274e30"
+    },
+    "requesting-code-review": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "246e65cd72a7e360987d94e6c61564ce6d71c6361d1784d529d70e4cbbe8522d"
+    },
+    "review-animations": {
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "skillPath": "skills/review-animations/SKILL.md",
+      "computedHash": "b9f669af5ae280c19a592a94611520335a81de25c88f225bf60ae4b2d66c8c7c"
+    },
+    "schema": {
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github",
+      "skillPath": "skills/schema/SKILL.md",
+      "computedHash": "6809d198493d08931ea1c35ab40d2fca27c6ae63a07a4bc183b75df51243a374"
+    },
+    "seo-audit": {
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github",
+      "skillPath": "skills/seo-audit/SKILL.md",
+      "computedHash": "9a94c66cb3098b03037f072b6f561cca75410c6d8611e50646baf9e8a5dabe8f"
+    },
+    "site-architecture": {
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github",
+      "skillPath": "skills/site-architecture/SKILL.md",
+      "computedHash": "20ea864cae2d3261fd233dd5175d8aa0b806857447083c175ed9250066efff90"
+    },
+    "subagent-driven-development": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "a197f8e5fba5ea59013e1adbaa90dd42db35de8f074feca200c8038de584a83b"
+    },
+    "systematic-debugging": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "72e9ab72627e4fd8ed26a582e82309a98ecdc4f6e1c99418430ac05682c9e91d"
+    },
+    "test-driven-development": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "126f1ebf6ccd414f42544f6e83d8cc5adb089e1108eaffb7c400701e37eecd9f"
+    },
+    "using-git-worktrees": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "52bbb4b6e80918e83e92a1514f3b3757712154c2a8a42de24919e48a794c54fc"
+    },
+    "vercel-cli-with-tokens": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/vercel-cli-with-tokens/SKILL.md",
+      "computedHash": "eb16b20dcbe6ce51e0372083d624e0847af1b09487ec99249227d5a8eddebfc0"
+    },
+    "vercel-optimize": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/vercel-optimize/SKILL.md",
+      "computedHash": "9d4ace02972b9b1c462f097c7322eb32c9f04bba6f2fb5cf482086d402eeec33"
+    },
+    "vercel-react-view-transitions": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/react-view-transitions/SKILL.md",
+      "computedHash": "2033ef20681c90d4f93deee719e55e019c254e496d9bf80381c27cc539292001"
+    },
+    "verification-before-completion": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "9b446f0c7fe1cfb560b1d34439523b1a76d5f177290007b2c053a1c749a4a8ba"
+    },
+    "writing-plans": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "bfaed11054ad8021c66860244e2d2e0d1eca483ae9f5fbfcb956e99c61f5c3d7"
+    },
+    "writing-skills": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "c0a92e629e39ea91b1f54da67a6aa92723008a8ef5b500c6de078f55485937c7"
     }
+  }
 }

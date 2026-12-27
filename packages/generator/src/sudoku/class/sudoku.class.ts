@@ -1,286 +1,313 @@
-import { BitmaskSolver } from '@suuudokuuu/solver-bitmask';
-import { GRID_BLANK_VALUE, GRID_SIZE } from '@suuudokuuu/solver-core';
+import { BitmaskSolver } from "@suuudokuuu/solver-bitmask";
+import { GRID_BLANK_VALUE, GRID_SIZE } from "@suuudokuuu/solver-core";
 
-import { isDefined } from '@rnw-community/shared';
+import { isDefined } from "@rnw-community/shared";
 
-import { defaultSudokuConfig } from '../constant/default-sudoku-config.constant.ts';
-import { emptyScoredCells } from '../constant/empty-scored-cells.constant.ts';
-import { cloneField } from '../util/clone-field.util.ts';
-import { fieldToGrid } from '../util/field-to-grid.util.ts';
-import { getBlankCellCountByConfig } from '../util/get-blank-cell-count-by-config.util.ts';
-import { getFieldCell } from '../util/get-field-cell.util.ts';
-import { shuffle } from '../util/shuffle.util.ts';
+import { defaultSudokuConfig } from "../constant/default-sudoku-config.constant.ts";
+import { emptyScoredCells } from "../constant/empty-scored-cells.constant.ts";
+import { cloneField } from "../util/clone-field.util.ts";
+import { fieldToGrid } from "../util/field-to-grid.util.ts";
+import { getBlankCellCountByConfig } from "../util/get-blank-cell-count-by-config.util.ts";
+import { getFieldCell } from "../util/get-field-cell.util.ts";
+import { shuffle } from "../util/shuffle.util.ts";
 
-import { SerializableSudoku } from './serializable-sudoku.class.ts';
+import { SerializableSudoku } from "./serializable-sudoku.class.ts";
 
-import type { DifficultyEnum } from '../enum/difficulty.enum.ts';
-import type { CellInterface } from '../interface/cell.interface.ts';
-import type { FieldInterface } from '../interface/field.interface.ts';
-import type { ScoredCellsInterface } from '../interface/scored-cells.interface.ts';
-import type { SudokuConfigInterface } from '../interface/sudoku-config.interface.ts';
+import type { DifficultyEnum } from "../enum/difficulty.enum.ts";
+import type { CellInterface } from "../interface/cell.interface.ts";
+import type { FieldInterface } from "../interface/field.interface.ts";
+import type { ScoredCellsInterface } from "../interface/scored-cells.interface.ts";
+import type { SudokuConfigInterface } from "../interface/sudoku-config.interface.ts";
 
 const maxFieldAttempts = 10;
 const maxClueRemovalAttempts = 50;
 
 export class Sudoku extends SerializableSudoku {
-    private readonly fieldFillingValues: number[];
-    private readonly fillingUnavailableValues = Array.from(
-        { length: this.config.fieldSize * this.config.fieldSize },
-        () => new Uint8Array(this.config.fieldSize + 1)
+  private readonly fieldFillingValues: number[];
+  private readonly fillingUnavailableValues = Array.from(
+    { length: this.config.fieldSize * this.config.fieldSize },
+    () => new Uint8Array(this.config.fieldSize + 1),
+  );
+  private readonly cellIndexes: number[];
+  private readonly solver = new BitmaskSolver();
+
+  constructor(config: SudokuConfigInterface = defaultSudokuConfig) {
+    super(config);
+
+    this.fieldFillingValues = Array.from({ length: this.config.fieldSize }, (_, i) => i + 1);
+    this.cellIndexes = Array.from(
+      { length: this.config.fieldSize * this.config.fieldSize },
+      (_, i) => i,
     );
-    private readonly cellIndexes: number[];
-    private readonly solver = new BitmaskSolver();
+  }
 
-    constructor(config: SudokuConfigInterface = defaultSudokuConfig) {
-        super(config);
+  get Config(): SudokuConfigInterface {
+    return { ...this.config, difficultyBlankCells: { ...this.config.difficultyBlankCells } };
+  }
 
-        this.fieldFillingValues = Array.from({ length: this.config.fieldSize }, (_, i) => i + 1);
-        this.cellIndexes = Array.from({ length: this.config.fieldSize * this.config.fieldSize }, (_, i) => i);
+  create(difficulty: DifficultyEnum): void {
+    this.config = { ...this.config, difficulty };
+    const targetBlankCells = getBlankCellCountByConfig(this.config);
+
+    this.createBestField(targetBlankCells);
+    this.calculateAvailableValues();
+  }
+
+  getCorrectValue(cell?: CellInterface): number {
+    return isDefined(cell) ? getFieldCell(this.field, cell).value : this.config.blankCellValue;
+  }
+
+  isCellHighlighted(cell: CellInterface, selectedCell?: CellInterface): boolean {
+    return (
+      isDefined(selectedCell) &&
+      (selectedCell.x === cell.x || selectedCell.y === cell.y || selectedCell.group === cell.group)
+    );
+  }
+
+  isCellWrong(cell: CellInterface, selectedCell?: CellInterface): boolean {
+    return (
+      this.isSameCell(cell, selectedCell) &&
+      !this.isBlankCell(selectedCell) &&
+      !this.isCorrectValue(selectedCell)
+    );
+  }
+
+  getCellRight(selectedCell?: CellInterface): CellInterface | undefined {
+    if (isDefined(selectedCell) && selectedCell.x < this.config.fieldSize - 1) {
+      return this.gameField[selectedCell.y]?.[selectedCell.x + 1];
     }
 
-    get Config(): SudokuConfigInterface {
-        return { ...this.config, difficultyBlankCells: { ...this.config.difficultyBlankCells } };
+    return selectedCell;
+  }
+
+  getCellLeft(selectedCell?: CellInterface): CellInterface | undefined {
+    if (isDefined(selectedCell) && selectedCell.x > 0) {
+      return this.gameField[selectedCell.y]?.[selectedCell.x - 1];
     }
 
-    create(difficulty: DifficultyEnum): void {
-        this.config = { ...this.config, difficulty };
-        const targetBlankCells = getBlankCellCountByConfig(this.config);
+    return selectedCell;
+  }
 
-        this.createBestField(targetBlankCells);
-        this.calculateAvailableValues();
+  getCellUp(selectedCell?: CellInterface): CellInterface | undefined {
+    if (isDefined(selectedCell) && selectedCell.y > 0) {
+      return this.gameField[selectedCell.y - 1]?.[selectedCell.x];
     }
 
-    getCorrectValue(cell?: CellInterface): number {
-        return isDefined(cell) ? getFieldCell(this.field, cell).value : this.config.blankCellValue;
+    return selectedCell;
+  }
+
+  getCellDown(selectedCell?: CellInterface): CellInterface | undefined {
+    if (isDefined(selectedCell) && selectedCell.y < this.config.fieldSize - 1) {
+      return this.gameField[selectedCell.y + 1]?.[selectedCell.x];
     }
 
-    isCellHighlighted(cell: CellInterface, selectedCell?: CellInterface): boolean {
-        return isDefined(selectedCell) && (selectedCell.x === cell.x || selectedCell.y === cell.y || selectedCell.group === cell.group);
+    return selectedCell;
+  }
+
+  isSameCell(cell: CellInterface, selectedCell?: CellInterface): boolean {
+    return isDefined(selectedCell) && cell.x === selectedCell.x && cell.y === selectedCell.y;
+  }
+
+  isSameCellValue(cell: CellInterface, selectedCell?: CellInterface): boolean {
+    return (
+      isDefined(selectedCell) &&
+      cell.value === selectedCell.value &&
+      cell.value !== this.config.blankCellValue
+    );
+  }
+
+  isCorrectValue(cell?: CellInterface): boolean {
+    return isDefined(cell) && getFieldCell(this.field, cell).value === cell.value;
+  }
+
+  isBlankCell(cell?: CellInterface): cell is CellInterface {
+    return (
+      isDefined(cell) && getFieldCell(this.gameField, cell).value === this.config.blankCellValue
+    );
+  }
+
+  isScoredCell(cell: CellInterface, scoredCell: ScoredCellsInterface): boolean {
+    return (
+      scoredCell.isWon ||
+      scoredCell.x === cell.x ||
+      scoredCell.y === cell.y ||
+      scoredCell.group === cell.group ||
+      scoredCell.values.includes(cell.value)
+    );
+  }
+
+  getCellCandidates(cell: CellInterface): number[] {
+    const unavailableValues = this.getUnavailableValues(
+      this.gameField,
+      getFieldCell(this.gameField, cell),
+    );
+
+    return this.fieldFillingValues.filter((value) => unavailableValues[value] === 0);
+  }
+
+  setCellValue(cell: CellInterface): ScoredCellsInterface {
+    if (!this.isCorrectValue(cell)) {
+      throw new Error("Cell value is wrong");
+    }
+    getFieldCell(this.gameField, cell).value = cell.value;
+    const blankCell = { ...cell, value: this.config.blankCellValue };
+    this.calculateAvailableValues();
+    const isWon = this.possibleValues.length === 0;
+    const values = isWon ? [...this.fieldFillingValues] : [];
+    if (!isWon && !this.possibleValues.includes(cell.value)) {
+      values.push(cell.value);
     }
 
-    isCellWrong(cell: CellInterface, selectedCell?: CellInterface): boolean {
-        return this.isSameCell(cell, selectedCell) && !this.isBlankCell(selectedCell) && !this.isCorrectValue(selectedCell);
+    return {
+      x: this.gameField.some((row) => row[cell.x]?.value === this.config.blankCellValue)
+        ? emptyScoredCells.x
+        : cell.x,
+      y: (this.gameField[cell.y] ?? []).some(({ value }) => value === this.config.blankCellValue)
+        ? emptyScoredCells.y
+        : cell.y,
+      group: this.hasValueInGroup(this.gameField, blankCell) ? emptyScoredCells.group : cell.group,
+      values,
+      isWon,
+    };
+  }
+
+  private createBestField(targetBlankCells: number): void {
+    let bestBlankCount = -1;
+    let bestField = this.field;
+    let bestGameField = this.gameField;
+
+    for (let attempt = 0; attempt < maxFieldAttempts; attempt += 1) {
+      const blankCount = this.createAttempt(targetBlankCells);
+      if (blankCount > bestBlankCount) {
+        bestBlankCount = blankCount;
+        bestField = this.field;
+        bestGameField = this.gameField;
+      }
+      if (blankCount >= targetBlankCells) {
+        break;
+      }
     }
 
-    getCellRight(selectedCell?: CellInterface): CellInterface | undefined {
-        if (isDefined(selectedCell) && selectedCell.x < this.config.fieldSize - 1) {
-            return this.gameField[selectedCell.y]?.[selectedCell.x + 1];
+    this.field = bestField;
+    this.gameField = bestGameField;
+  }
+
+  private createAttempt(targetBlankCells: number): number {
+    this.field = cloneField(this.emptyField);
+    this.fillRecursive(0);
+
+    return this.removeClues(targetBlankCells);
+  }
+
+  private getUnavailableValues(
+    field: FieldInterface,
+    cell: Pick<CellInterface, "x" | "y">,
+    unavailableValues = new Uint8Array(this.config.fieldSize + 1),
+  ): Uint8Array {
+    unavailableValues.fill(0);
+    const { blankCellValue } = this.config;
+    const cellRow = field[cell.y];
+    for (let coordinate = 0; coordinate < this.config.fieldSize; coordinate += 1) {
+      unavailableValues[cellRow?.[coordinate]?.value ?? blankCellValue] = 1;
+      unavailableValues[field[coordinate]?.[cell.x]?.value ?? blankCellValue] = 1;
+    }
+    const boxStartY = cell.y - (cell.y % this.config.fieldGroupHeight);
+    const boxStartX = cell.x - (cell.x % this.config.fieldGroupWidth);
+    for (let y = 0; y < this.config.fieldGroupHeight; y += 1) {
+      const boxRow = field[y + boxStartY];
+      for (let x = 0; x < this.config.fieldGroupWidth; x += 1) {
+        unavailableValues[boxRow?.[x + boxStartX]?.value ?? blankCellValue] = 1;
+      }
+    }
+
+    return unavailableValues;
+  }
+
+  private hasValueInGroup(field: FieldInterface, cell: CellInterface): boolean {
+    const boxStartY = cell.y - (cell.y % this.config.fieldGroupHeight);
+    const boxStartX = cell.x - (cell.x % this.config.fieldGroupWidth);
+
+    for (let y = 0; y < this.config.fieldGroupHeight; y += 1) {
+      for (let x = 0; x < this.config.fieldGroupWidth; x += 1) {
+        if (field[y + boxStartY]?.[x + boxStartX]?.value === cell.value) {
+          return true;
         }
-
-        return selectedCell;
+      }
     }
 
-    getCellLeft(selectedCell?: CellInterface): CellInterface | undefined {
-        if (isDefined(selectedCell) && selectedCell.x > 0) {
-            return this.gameField[selectedCell.y]?.[selectedCell.x - 1];
+    return false;
+  }
+
+  private fillRecursive(cellIndex: number): boolean {
+    if (cellIndex === this.config.fieldSize * this.config.fieldSize) {
+      return true;
+    }
+    const cell = getFieldCell(this.field, {
+      x: cellIndex % this.config.fieldSize,
+      y: Math.floor(cellIndex / this.config.fieldSize),
+    });
+    const unavailableValues = this.getUnavailableValues(
+      this.field,
+      cell,
+      this.fillingUnavailableValues[cellIndex],
+    );
+    for (const value of shuffle(this.fieldFillingValues, this.config.random)) {
+      if (unavailableValues[value] === 0) {
+        cell.value = value;
+        if (this.fillRecursive(cellIndex + 1)) {
+          return true;
         }
-
-        return selectedCell;
+        cell.value = this.config.blankCellValue;
+      }
     }
 
-    getCellUp(selectedCell?: CellInterface): CellInterface | undefined {
-        if (isDefined(selectedCell) && selectedCell.y > 0) {
-            return this.gameField[selectedCell.y - 1]?.[selectedCell.x];
-        }
+    return false;
+  }
 
-        return selectedCell;
+  private removeClues(targetBlankCells: number): number {
+    let maxBlanks = 0;
+    const solvedGrid = fieldToGrid(this.field, this.config.blankCellValue);
+    let bestGrid = solvedGrid;
+
+    for (let attempt = 0; attempt < maxClueRemovalAttempts; attempt += 1) {
+      const grid = solvedGrid.slice();
+      const blankCells = this.removeCluesFromGrid(grid, targetBlankCells);
+      if (blankCells > maxBlanks) {
+        maxBlanks = blankCells;
+        bestGrid = grid;
+      }
+      if (maxBlanks >= targetBlankCells) {
+        break;
+      }
+    }
+    this.applyGameGrid(bestGrid);
+
+    return maxBlanks;
+  }
+
+  private removeCluesFromGrid(grid: Uint8Array, targetBlankCells: number): number {
+    let blankCells = 0;
+    for (const cellIndex of shuffle(this.cellIndexes, this.config.random)) {
+      const backup = grid[cellIndex] ?? GRID_BLANK_VALUE;
+      grid[cellIndex] = GRID_BLANK_VALUE;
+      if (this.solver.hasSolutionWithout(grid, cellIndex, backup)) {
+        grid[cellIndex] = backup;
+      } else {
+        blankCells += 1;
+      }
+      if (blankCells >= targetBlankCells) {
+        break;
+      }
     }
 
-    getCellDown(selectedCell?: CellInterface): CellInterface | undefined {
-        if (isDefined(selectedCell) && selectedCell.y < this.config.fieldSize - 1) {
-            return this.gameField[selectedCell.y + 1]?.[selectedCell.x];
-        }
+    return blankCells;
+  }
 
-        return selectedCell;
+  private applyGameGrid(grid: Uint8Array): void {
+    this.gameField = cloneField(this.field);
+    for (const cell of this.gameField.flat()) {
+      const value = grid[cell.y * GRID_SIZE + cell.x] ?? GRID_BLANK_VALUE;
+      cell.value = value === GRID_BLANK_VALUE ? this.config.blankCellValue : value;
     }
-
-    isSameCell(cell: CellInterface, selectedCell?: CellInterface): boolean {
-        return isDefined(selectedCell) && cell.x === selectedCell.x && cell.y === selectedCell.y;
-    }
-
-    isSameCellValue(cell: CellInterface, selectedCell?: CellInterface): boolean {
-        return isDefined(selectedCell) && cell.value === selectedCell.value && cell.value !== this.config.blankCellValue;
-    }
-
-    isCorrectValue(cell?: CellInterface): boolean {
-        return isDefined(cell) && getFieldCell(this.field, cell).value === cell.value;
-    }
-
-    isBlankCell(cell?: CellInterface): cell is CellInterface {
-        return isDefined(cell) && getFieldCell(this.gameField, cell).value === this.config.blankCellValue;
-    }
-
-    isScoredCell(cell: CellInterface, scoredCell: ScoredCellsInterface): boolean {
-        return (
-            scoredCell.isWon ||
-            scoredCell.x === cell.x ||
-            scoredCell.y === cell.y ||
-            scoredCell.group === cell.group ||
-            scoredCell.values.includes(cell.value)
-        );
-    }
-
-    getCellCandidates(cell: CellInterface): number[] {
-        const unavailableValues = this.getUnavailableValues(this.gameField, getFieldCell(this.gameField, cell));
-
-        return this.fieldFillingValues.filter(value => unavailableValues[value] === 0);
-    }
-
-    setCellValue(cell: CellInterface): ScoredCellsInterface {
-        if (!this.isCorrectValue(cell)) {
-            throw new Error('Cell value is wrong');
-        }
-        getFieldCell(this.gameField, cell).value = cell.value;
-        const blankCell = { ...cell, value: this.config.blankCellValue };
-        this.calculateAvailableValues();
-        const isWon = this.possibleValues.length === 0;
-        const values = isWon ? [...this.fieldFillingValues] : [];
-        if (!isWon && !this.possibleValues.includes(cell.value)) {
-            values.push(cell.value);
-        }
-
-        return {
-            x: this.gameField.some(row => row[cell.x]?.value === this.config.blankCellValue) ? emptyScoredCells.x : cell.x,
-            y: (this.gameField[cell.y] ?? []).some(({ value }) => value === this.config.blankCellValue) ? emptyScoredCells.y : cell.y,
-            group: this.hasValueInGroup(this.gameField, blankCell) ? emptyScoredCells.group : cell.group,
-            values,
-            isWon
-        };
-    }
-
-    private createBestField(targetBlankCells: number): void {
-        let bestBlankCount = -1;
-        let bestField = this.field;
-        let bestGameField = this.gameField;
-
-        for (let attempt = 0; attempt < maxFieldAttempts; attempt += 1) {
-            const blankCount = this.createAttempt(targetBlankCells);
-            if (blankCount > bestBlankCount) {
-                bestBlankCount = blankCount;
-                bestField = this.field;
-                bestGameField = this.gameField;
-            }
-            if (blankCount >= targetBlankCells) {
-                break;
-            }
-        }
-
-        this.field = bestField;
-        this.gameField = bestGameField;
-    }
-
-    private createAttempt(targetBlankCells: number): number {
-        this.field = cloneField(this.emptyField);
-        this.fillRecursive(0);
-
-        return this.removeClues(targetBlankCells);
-    }
-
-    private getUnavailableValues(
-        field: FieldInterface,
-        cell: Pick<CellInterface, 'x' | 'y'>,
-        unavailableValues = new Uint8Array(this.config.fieldSize + 1)
-    ): Uint8Array {
-        unavailableValues.fill(0);
-        const { blankCellValue } = this.config;
-        const cellRow = field[cell.y];
-        for (let coordinate = 0; coordinate < this.config.fieldSize; coordinate += 1) {
-            unavailableValues[cellRow?.[coordinate]?.value ?? blankCellValue] = 1;
-            unavailableValues[field[coordinate]?.[cell.x]?.value ?? blankCellValue] = 1;
-        }
-        const boxStartY = cell.y - (cell.y % this.config.fieldGroupHeight);
-        const boxStartX = cell.x - (cell.x % this.config.fieldGroupWidth);
-        for (let y = 0; y < this.config.fieldGroupHeight; y += 1) {
-            const boxRow = field[y + boxStartY];
-            for (let x = 0; x < this.config.fieldGroupWidth; x += 1) {
-                unavailableValues[boxRow?.[x + boxStartX]?.value ?? blankCellValue] = 1;
-            }
-        }
-
-        return unavailableValues;
-    }
-
-    private hasValueInGroup(field: FieldInterface, cell: CellInterface): boolean {
-        const boxStartY = cell.y - (cell.y % this.config.fieldGroupHeight);
-        const boxStartX = cell.x - (cell.x % this.config.fieldGroupWidth);
-
-        for (let y = 0; y < this.config.fieldGroupHeight; y += 1) {
-            for (let x = 0; x < this.config.fieldGroupWidth; x += 1) {
-                if (field[y + boxStartY]?.[x + boxStartX]?.value === cell.value) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
-    }
-
-    private fillRecursive(cellIndex: number): boolean {
-        if (cellIndex === this.config.fieldSize * this.config.fieldSize) {
-            return true;
-        }
-        const cell = getFieldCell(this.field, {
-            x: cellIndex % this.config.fieldSize,
-            y: Math.floor(cellIndex / this.config.fieldSize)
-        });
-        const unavailableValues = this.getUnavailableValues(this.field, cell, this.fillingUnavailableValues[cellIndex]);
-        for (const value of shuffle(this.fieldFillingValues, this.config.random)) {
-            if (unavailableValues[value] === 0) {
-                cell.value = value;
-                if (this.fillRecursive(cellIndex + 1)) {
-                    return true;
-                }
-                cell.value = this.config.blankCellValue;
-            }
-        }
-
-        return false;
-    }
-
-    private removeClues(targetBlankCells: number): number {
-        let maxBlanks = 0;
-        const solvedGrid = fieldToGrid(this.field, this.config.blankCellValue);
-        let bestGrid = solvedGrid;
-
-        for (let attempt = 0; attempt < maxClueRemovalAttempts; attempt += 1) {
-            const grid = solvedGrid.slice();
-            const blankCells = this.removeCluesFromGrid(grid, targetBlankCells);
-            if (blankCells > maxBlanks) {
-                maxBlanks = blankCells;
-                bestGrid = grid;
-            }
-            if (maxBlanks >= targetBlankCells) {
-                break;
-            }
-        }
-        this.applyGameGrid(bestGrid);
-
-        return maxBlanks;
-    }
-
-    private removeCluesFromGrid(grid: Uint8Array, targetBlankCells: number): number {
-        let blankCells = 0;
-        for (const cellIndex of shuffle(this.cellIndexes, this.config.random)) {
-            const backup = grid[cellIndex] ?? GRID_BLANK_VALUE;
-            grid[cellIndex] = GRID_BLANK_VALUE;
-            if (this.solver.hasSolutionWithout(grid, cellIndex, backup)) {
-                grid[cellIndex] = backup;
-            } else {
-                blankCells += 1;
-            }
-            if (blankCells >= targetBlankCells) {
-                break;
-            }
-        }
-
-        return blankCells;
-    }
-
-    private applyGameGrid(grid: Uint8Array): void {
-        this.gameField = cloneField(this.field);
-        for (const cell of this.gameField.flat()) {
-            const value = grid[cell.y * GRID_SIZE + cell.x] ?? GRID_BLANK_VALUE;
-            cell.value = value === GRID_BLANK_VALUE ? this.config.blankCellValue : value;
-        }
-    }
+  }
 }

@@ -1,1 +1,1 @@
-export const RatingExplainerCeilingParamValue = '1';
+export const RatingExplainerCeilingParamValue = "1";

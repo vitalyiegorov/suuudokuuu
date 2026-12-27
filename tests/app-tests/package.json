@@ -1,19 +1,19 @@
 {
-    "name": "@suuudokuuu/app-tests",
-    "version": "1.18.0",
-    "private": true,
-    "scripts": {
-        "seed:check": "bun scripts/seed-database-fixtures.ts --check",
-        "seed:fixtures": "bun scripts/seed-database-fixtures.ts",
-        "ts": "bun check --no-script -p scripts"
-    },
-    "dependencies": {
-        "@rnw-community/shared": "2.29.0",
-        "@suuudokuuu/encoder": "workspace:*",
-        "@suuudokuuu/generator": "workspace:*",
-        "@suuudokuuu/progress": "workspace:*",
-        "@suuudokuuu/techniques": "workspace:*",
-        "@suuudokuuu/test-kit": "workspace:*",
-        "effect": "4.2.1"
-    }
+  "name": "@suuudokuuu/app-tests",
+  "version": "1.18.0",
+  "private": true,
+  "scripts": {
+    "seed:check": "bun scripts/seed-database-fixtures.ts --check",
+    "seed:fixtures": "bun scripts/seed-database-fixtures.ts",
+    "typecheck": "bun check --no-script -p scripts"
+  },
+  "dependencies": {
+    "@rnw-community/shared": "2.29.0",
+    "@suuudokuuu/encoder": "workspace:*",
+    "@suuudokuuu/generator": "workspace:*",
+    "@suuudokuuu/progress": "workspace:*",
+    "@suuudokuuu/techniques": "workspace:*",
+    "@suuudokuuu/test-kit": "workspace:*",
+    "effect": "4.2.1"
+  }
 }

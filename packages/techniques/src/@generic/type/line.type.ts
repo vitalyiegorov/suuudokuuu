@@ -1,1 +1,1 @@
-export type LineType = 'row' | 'column';
+export type LineType = "row" | "column";

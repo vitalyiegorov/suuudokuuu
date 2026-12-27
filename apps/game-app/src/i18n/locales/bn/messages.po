@@ -21,7 +21,7 @@ msgstr "{0, plural, one {#টি ভুল} other {#টি ভুল}}"
 msgid "{appName} · v{version}"
 msgstr "{appName} · v{version}"
 
-#: src/challenge/screen/challenge-accept.screen.tsx
+#: src/challenge/component/challenge-arsenal-header.component.tsx
 msgid "{arsenalCardCount, plural, one {# technique} other {# techniques}}"
 msgstr "{arsenalCardCount, plural, one {#টি কৌশল} other {#টি কৌশল}}"
 
@@ -42,19 +42,19 @@ msgstr "{cell} {values} হতে পারে না"
 msgid "{cellName} sees every highlighted digit except one."
 msgstr "{cellName} ঘরটি একটি ছাড়া বাকি সব হাইলাইট করা সংখ্যা দেখে।"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "{clueCount, plural, one {# clue · more than one solution} other {# clues · more than one solution}}"
 msgstr "{clueCount, plural, one {#টি সূত্র · একাধিক সমাধান} other {#টি সূত্র · একাধিক সমাধান}}"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in box {box}"
 msgstr "{count, plural, =2 {বাক্স {box}-এ দুটি {digit}} other {বাক্স {box}-এ #টি {digit}}}"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in column {column}"
 msgstr "{count, plural, =2 {কলাম {column}-এ দুটি {digit}} other {কলাম {column}-এ #টি {digit}}}"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in row {row}"
 msgstr "{count, plural, =2 {সারি {row}-এ দুটি {digit}} other {সারি {row}-এ #টি {digit}}}"
 
@@ -163,7 +163,7 @@ msgstr "{value, plural, one {# মিনিট} other {# মিনিট}}"
 msgid "{value, plural, one {# second} other {# seconds}}"
 msgstr "{value, plural, one {# সেকেন্ড} other {# সেকেন্ড}}"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "{valueList} অবশ্যই বেস লাইনে থাকবে, তাই {eliminationList}।"
 
@@ -187,7 +187,7 @@ msgstr "✕ {value}-এর জন্য কোনো ঘর নেই"
 msgid "A “+” means this puzzle is at least SE {seRatingCeilingText}. Beyond that point, puzzles can chain into very long solutions, so we cap the displayed number instead of chasing false precision."
 msgstr "“+” চিহ্নের অর্থ এই সুডোকুটি অন্তত SE {seRatingCeilingText}। এর পরে সমাধানের যুক্তি খুব লম্বা শৃঙ্খলে গড়াতে পারে, তাই মিথ্যা নিখুঁততার পেছনে না ছুটে আমরা দেখানো সংখ্যাটিতে সীমা টেনে দিই।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "A chain links the highlighted ends, so {firstEnd} or {lastEnd} is true."
 msgstr "একটি শৃঙ্খল হাইলাইট করা দুই প্রান্তকে যুক্ত করে, তাই {firstEnd} অথবা {lastEnd} সত্য।"
 
@@ -199,7 +199,7 @@ msgstr "সরাসরি প্রকাশ করলে তা প্রয�
 msgid "A little room between cells"
 msgstr "ঘরগুলোর মধ্যে সামান্য ফাঁকা জায়গা"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "একটি পিনসার ঘর সবসময় {valueList} এবং প্রতিটি চিহ্নিত ঘর দুই পিনসারকেই দেখতে পায়, তাই {eliminationList}।"
 
@@ -215,11 +215,11 @@ msgstr "চ্যালেঞ্জ গ্রহণ করুন"
 msgid "Accept challenge?"
 msgstr "চ্যালেঞ্জ গ্রহণ করবেন?"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Add games, statistics, and themes from a backup file"
 msgstr "ব্যাকআপ ফাইল থেকে গেম, পরিসংখ্যান ও থিম যোগ করুন"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Adjust the digits on the Sudoku board"
 msgstr "সুডোকু বোর্ডের সংখ্যাগুলোর আকার বদলান"
 
@@ -270,8 +270,8 @@ msgstr "Android ইনস্টলেশন"
 msgid "Animate completed rows, columns, and boxes"
 msgstr "সম্পূর্ণ সারি, কলাম ও বাক্সে অ্যানিমেশন দেখান"
 
+#: src/setting/component/settings-display-section.component.tsx
 #: src/setting/hook/use-settings-option-sheet-config.hook.ts
-#: src/setting/screen/settings.screen.tsx
 msgid "Animations"
 msgstr "অ্যানিমেশন"
 
@@ -323,15 +323,15 @@ msgstr "ফিরে যান"
 msgid "Backup"
 msgstr "ব্যাকআপ"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Backup imported"
 msgstr "ব্যাকআপ ইমপোর্ট হয়েছে"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-export-row.component.tsx
 msgid "Backup not exported"
 msgstr "ব্যাকআপ এক্সপোর্ট হয়নি"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Backup not imported"
 msgstr "ব্যাকআপ ইমপোর্ট হয়নি"
 
@@ -390,7 +390,7 @@ msgstr "সীমার ওপারে"
 msgid "Board cells"
 msgstr "বোর্ডের ঘর"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Board colors and screen appearance"
 msgstr "বোর্ডের রং ও স্ক্রিনের চেহারা"
 
@@ -402,7 +402,7 @@ msgstr "বোর্ডের অবস্থা রঙের আভা নয�
 msgid "Box (3×3 cells)"
 msgstr "বাক্স (3×3 ঘর)"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "ব্লক {regionNumber}-এ শুধু একটি খালি ঘর বাকি, তাই {value} সেখানেই বসবে।"
 
@@ -439,7 +439,7 @@ msgstr "শান্ত খেলা"
 #: src/game/hook/use-share-game.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
 #: src/play/screen/pause.screen.tsx
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
@@ -462,8 +462,8 @@ msgstr "প্রার্থী"
 msgid "Cell Forcing Chain"
 msgstr "ঘর বাধ্যকারী শৃঙ্খল"
 
+#: src/setting/component/settings-game-section.component.tsx
 #: src/setting/hook/use-settings-option-sheet-config.hook.ts
-#: src/setting/screen/settings.screen.tsx
 msgid "Cell spacing"
 msgstr "ঘরের ফাঁক"
 
@@ -478,7 +478,7 @@ msgstr "চ্যালেঞ্জ"
 msgid "Challenge back"
 msgstr "পাল্টা চ্যালেঞ্জ"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Challenge lost"
 msgstr "চ্যালেঞ্জ হারা"
 
@@ -494,7 +494,7 @@ msgstr "চ্যালেঞ্জ মোড"
 msgid "Challenge runs cannot be paused and record when you leave the app"
 msgstr "চ্যালেঞ্জ রান থামানো যায় না এবং আপনি অ্যাপ ছাড়লে তা রেকর্ড হয়"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Challenge won"
 msgstr "চ্যালেঞ্জ জয়"
 
@@ -518,7 +518,7 @@ msgstr "এই সুডোকুটি দেখুন!"
 msgid "check this digit"
 msgstr "এই অঙ্কটি যাচাই করুন"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "Checking…"
 msgstr "যাচাই করা হচ্ছে…"
 
@@ -576,7 +576,7 @@ msgstr "বর্ণান্ধতা-বান্ধব"
 msgid "Column"
 msgstr "কলাম"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Column {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "কলাম {regionNumber}-এ শুধু একটি খালি ঘর বাকি, তাই {value} সেখানেই বসবে।"
 
@@ -646,7 +646,7 @@ msgstr "থিম তৈরি করুন"
 msgid "Custom theme"
 msgstr "কাস্টম থিম"
 
-#: src/setting/screen/themes.screen.tsx
+#: src/setting/component/theme-list-row.component.tsx
 msgid "Customize"
 msgstr "কাস্টমাইজ করুন"
 
@@ -676,7 +676,7 @@ msgstr "বিপদের অ্যাকসেন্ট রং"
 msgid "Dark"
 msgstr "ডার্ক"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Dark mode"
 msgstr "ডার্ক মোড"
 
@@ -684,7 +684,7 @@ msgstr "ডার্ক মোড"
 msgid "Dark overlay"
 msgstr "গাঢ় ওভারলে"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Dead even"
 msgstr "পুরো সমতা"
 
@@ -727,7 +727,7 @@ msgstr "কঠিনতা"
 msgid "Difficulty rating {ratingLabel}"
 msgstr "কঠিনতার রেটিং {ratingLabel}"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Dim a completed digit in the numpad instead of removing it"
 msgstr "নম্বর প্যাডে সম্পূর্ণ সংখ্যা মুছে ফেলার পরিবর্তে ম্লান করে দিন"
 
@@ -739,7 +739,7 @@ msgstr "পরিবর্তনগুলো বাতিল করবেন?"
 msgid "Dismiss setup spotlight"
 msgstr "সেটআপের এই ঝলকটি বন্ধ করুন"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Display"
 msgstr "ডিসপ্লে"
 
@@ -763,7 +763,7 @@ msgstr "ডুপ্লিকেট করুন"
 msgid "Each correct placement starts with a base value:"
 msgstr "প্রতিটি সঠিক বসানো শুরু হয় একটি মূল মান দিয়ে:"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "Each highlighted group has one more candidate than cells, and the two groups share a digit that only one of them can hold."
 msgstr "হাইলাইট করা প্রতিটি গোষ্ঠীতে ঘরের চেয়ে একটি বেশি প্রার্থী আছে, আর দুটি গোষ্ঠী এমন একটি সংখ্যা ভাগ করে যা শুধু একটি গোষ্ঠীই ধারণ করতে পারে।"
 
@@ -779,11 +779,11 @@ msgstr "প্রতিটি চিহ্নিত ঘর হাইলাইট
 msgid "Easy"
 msgstr "সহজ"
 
-#: src/setting/screen/themes.screen.tsx
+#: src/setting/component/theme-list-row.component.tsx
 msgid "Edit"
 msgstr "সম্পাদনা"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "যেভাবেই হোক, {valueList} এমন একটি ঘরে বসে যা চিহ্নিত ঘরগুলো দেখে, তাই {eliminationList}।"
 
@@ -807,7 +807,7 @@ msgstr "{remaining, plural, one {{value} বসান, আর # বাকি} ot
 msgid "Enter a theme name"
 msgstr "থিমের নাম লিখুন"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "Enter the printed clues"
 msgstr "ছাপা সূত্রের অঙ্কগুলো লিখুন"
 
@@ -819,19 +819,19 @@ msgstr "ত্রুটিপূর্ণ ঘর"
 msgid "Español"
 msgstr "Español"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Evenly matched"
 msgstr "সমানে সমান"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 msgstr "বাকি প্রতিটি ফাঁকা ঘরে দুটি করে প্রার্থী আছে, তাই মারাত্মক প্যাটার্ন এড়াতে {value} চিহ্নিত ঘরে বসবে।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 msgstr "প্রতিটি সম্ভাবনা একটি বৈপরীত্যে বা একই ফলাফলে শেষ হয়, তাই {eliminationList}।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Every possibility in the highlighted cells leads to {value} in the marked cell."
 msgstr "হাইলাইট করা ঘরগুলোর প্রতিটি সম্ভাবনা চিহ্নিত ঘরে {value}-এ পৌঁছায়।"
 
@@ -843,7 +843,7 @@ msgstr "বিশেষজ্ঞ"
 msgid "Expert grid"
 msgstr "বিশেষজ্ঞ গ্রিড"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-export-row.component.tsx
 msgid "Export backup"
 msgstr "ব্যাকআপ এক্সপোর্ট করুন"
 
@@ -904,7 +904,7 @@ msgstr "প্রাথমিক"
 msgid "Français"
 msgstr "Français"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "From the highlighted cells, every possibility is followed until it hits a contradiction or the same result."
 msgstr "হাইলাইট করা ঘরগুলো থেকে প্রতিটি সম্ভাবনা অনুসরণ করা হয় যতক্ষণ না তা বিরোধ বা একই ফলাফলে পৌঁছায়।"
 
@@ -912,7 +912,7 @@ msgstr "হাইলাইট করা ঘরগুলো থেকে প্�
 msgid "Full House"
 msgstr "শেষ খালি ঘর"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Game"
 msgstr "গেম"
 
@@ -929,11 +929,11 @@ msgstr "গেম সেটিংস"
 msgid "Games"
 msgstr "খেলা"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Games, statistics, and themes from the file are added to this device. Nothing here is removed, and your settings stay as they are."
 msgstr "ফাইলের গেম, পরিসংখ্যান ও থিম এই ডিভাইসে যোগ করা হয়। এখান থেকে কিছুই মুছে ফেলা হয় না, এবং আপনার সেটিংস যেমন আছে তেমনই থাকে।"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Games, statistics, and themes from the file are now on this device."
 msgstr "ফাইলের গেম, পরিসংখ্যান ও থিম এখন এই ডিভাইসে আছে।"
 
@@ -1064,7 +1064,7 @@ msgstr "হোম"
 msgid "How difficulty is rated"
 msgstr "কঠিনতার রেটিং কীভাবে হয়"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "How much the board and screens may move"
 msgstr "বোর্ড ও স্ক্রিন কতটা নড়বে"
 
@@ -1093,7 +1093,7 @@ msgstr "যদি {path} → {cell}-কে {value} হতে হবে, যা �
 msgid "If {path} → {value} has no place left in the outlined cells. So {assumptionCell} is not {assumptionValue}."
 msgstr "যদি {path} → ফ্রেম করা ঘরগুলিতে {value}-এর আর কোনো জায়গা থাকে না। তাই {assumptionCell} {assumptionValue} নয়।"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Import"
 msgstr "ইমপোর্ট করুন"
 
@@ -1103,19 +1103,19 @@ msgstr "ইমপোর্ট করুন"
 msgid "Import a puzzle"
 msgstr "ধাঁধা আমদানি করুন"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Import backup"
 msgstr "ব্যাকআপ ইমপোর্ট করুন"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Import backup?"
 msgstr "ব্যাকআপ ইমপোর্ট করবেন?"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in column {columnNumber}."
 msgstr "ব্লক {boxNumber}-এ, {valueList} শুধু হাইলাইট করা ঘরেই বসতে পারে, আর সেগুলো সবই কলাম {columnNumber}-এ।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
 msgstr "ব্লক {boxNumber}-এ, {valueList} শুধু হাইলাইট করা ঘরেই বসতে পারে, আর সেগুলো সবই সারি {rowNumber}-এ।"
 
@@ -1127,11 +1127,11 @@ msgstr "ব্লক {regionNumber}-এ অঙ্ক {digitList} শুধু �
 msgid "In box {regionNumber}, {value} fits in only one cell."
 msgstr "ব্লক {regionNumber}-এ, {value} শুধু একটি ঘরেই বসতে পারে।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "In box {regionNumber}, {value} fits only in the marked cell."
 msgstr "ব্লক {regionNumber}-এ, {value} শুধু চিহ্নিত ঘরেই বসতে পারে।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "কলাম {columnNumber}-এ, {valueList} শুধু হাইলাইট করা ঘরেই বসতে পারে, আর সেগুলো সবই ব্লক {boxNumber}-এ।"
 
@@ -1143,7 +1143,7 @@ msgstr "কলাম {regionNumber}-এ অঙ্ক {digitList} শুধু �
 msgid "In column {regionNumber}, {value} fits in only one cell."
 msgstr "কলাম {regionNumber}-এ, {value} শুধু একটি ঘরেই বসতে পারে।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "In column {regionNumber}, {value} fits only in the marked cell."
 msgstr "কলাম {regionNumber}-এ, {value} শুধু চিহ্নিত ঘরেই বসতে পারে।"
 
@@ -1155,19 +1155,19 @@ msgstr "সারি {regionNumber}-এ অঙ্ক {digitList} শুধু �
 msgid "In row {regionNumber}, {value} fits in only one cell."
 msgstr "সারি {regionNumber}-এ, {value} শুধু একটি ঘরেই বসতে পারে।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "In row {regionNumber}, {value} fits only in the marked cell."
 msgstr "সারি {regionNumber}-এ, {value} শুধু চিহ্নিত ঘরেই বসতে পারে।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In row {rowNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "সারি {rowNumber}-এ, {valueList} শুধু হাইলাইট করা ঘরেই বসতে পারে, আর সেগুলো সবই ব্লক {boxNumber}-এ।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In the highlighted base lines, {valueList} fits only in the highlighted cells, so it is locked into the cover lines."
 msgstr "হাইলাইট করা বেস লাইনে {valueList} শুধু হাইলাইট করা ঘরগুলোতেই বসতে পারে, তাই এটি কভার লাইনে আটকা পড়ে।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In the highlighted box, {valueList} fits only on one row and one column, and the highlighted pair outside the box holds {valueList} at one end or the other."
 msgstr "হাইলাইট করা ব্লকে {valueList} শুধু একটি সারি ও একটি কলামে বসতে পারে, আর ব্লকের বাইরের হাইলাইট করা জোড়া এক প্রান্তে বা অন্য প্রান্তে {valueList} ধারণ করে।"
 
@@ -1219,7 +1219,7 @@ msgstr "Jellyfish"
 msgid "Keep cell selected"
 msgstr "ঘর নির্বাচিত রাখুন"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Keep completed digits"
 msgstr "সম্পূর্ণ সংখ্যা রাখুন"
 
@@ -1231,8 +1231,8 @@ msgstr "সিস্টেম নড়াচড়া কমালেও সব
 msgid "Keep selection after tapping outside the board"
 msgstr "বোর্ডের বাইরে ট্যাপ করলেও নির্বাচন রাখুন"
 
+#: src/setting/component/settings-game-section.component.tsx
 #: src/setting/hook/use-settings-option-sheet-config.hook.ts
-#: src/setting/screen/settings.screen.tsx
 msgid "Language"
 msgstr "ভাষা"
 
@@ -1244,7 +1244,7 @@ msgstr "বড়"
 msgid "Larger digits for easier reading"
 msgstr "সহজে পড়ার জন্য বড় সংখ্যা"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Left-handed layout"
 msgstr "বাঁ-হাতি বিন্যাস"
 
@@ -1353,7 +1353,7 @@ msgstr "হয়তো পরে"
 msgid "Medium"
 msgstr "মাঝারি"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Menus, settings, and game text"
 msgstr "মেনু, সেটিংস ও গেমের লেখা"
 
@@ -1380,11 +1380,11 @@ msgstr "ভুল"
 msgid "Move"
 msgstr "চাল"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Move the landscape controls panel to the left of the board"
 msgstr "ল্যান্ডস্কেপ কন্ট্রোল প্যানেল বোর্ডের বাঁ দিকে সরান"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/hook/use-theme-editor-draft.hook.ts
 msgid "My theme"
 msgstr "আমার থিম"
 
@@ -1489,7 +1489,7 @@ msgstr "বিরতি নেই"
 msgid "No puzzle found on the clipboard"
 msgstr "ক্লিপবোর্ডে কোনো ধাঁধা নেই"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "No solution"
 msgstr "কোনো সমাধান নেই"
 
@@ -1517,8 +1517,8 @@ msgstr "নোট মোড"
 msgid "Number pad"
 msgstr "নম্বর প্যাড"
 
+#: src/setting/component/settings-game-section.component.tsx
 #: src/setting/hook/use-settings-option-sheet-config.hook.ts
-#: src/setting/screen/settings.screen.tsx
 msgid "Number size"
 msgstr "সংখ্যার আকার"
 
@@ -1554,11 +1554,11 @@ msgstr "দুঃস্বপ্ন, নরক ও অসীম সুডোক�
 msgid "OK"
 msgstr "ঠিক আছে"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 msgstr "চেইনের এক প্রান্ত সবসময় সত্য এবং প্রতিটি চিহ্নিত সম্ভাব্য অঙ্ক দুই প্রান্তের সাথেই সংঘাত করে, তাই {eliminationList}।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 msgstr "গোষ্ঠী দুটির একটিতে অবশ্যই {valueList} থাকবে, এবং প্রতিটি চিহ্নিত ঘর দুই গোষ্ঠীর প্রতিটি {valueList} দেখে, তাই {eliminationList}।"
 
@@ -1603,8 +1603,8 @@ msgstr "নিবন্ধিত ডিভাইসের ইনস্টলে�
 msgid "Opens this commit on GitHub"
 msgstr "GitHub-এ এই কমিটটি খোলে"
 
+#: src/challenge/component/challenge-result-headline.component.tsx
 #: src/challenge/component/challenge-result-margin-card.component.tsx
-#: src/challenge/screen/challenge-result.screen.tsx
 msgid "Out of mistakes"
 msgstr "ভুলের সীমা শেষ"
 
@@ -1781,7 +1781,7 @@ msgstr "সুডোকু পড়া হচ্ছে…"
 msgid "Ready for a real challenge"
 msgstr "এবার সত্যিকারের চ্যালেঞ্জের জন্য প্রস্তুত?"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "Ready to play · {difficulty}"
 msgstr "খেলার জন্য প্রস্তুত · {difficulty}"
 
@@ -1872,7 +1872,7 @@ msgstr "প্রতিপক্ষ"
 msgid "Rival challenged you"
 msgstr "প্রতিপক্ষ আপনাকে চ্যালেঞ্জ করেছে"
 
-#: src/challenge/screen/challenge-accept.screen.tsx
+#: src/challenge/component/challenge-arsenal-header.component.tsx
 msgid "Rival's arsenal"
 msgstr "প্রতিপক্ষের অস্ত্রভাণ্ডার"
 
@@ -1888,7 +1888,7 @@ msgstr "প্রতিপক্ষের হারাতে হবে এমন
 msgid "Row"
 msgstr "সারি"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Row {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "সারি {regionNumber}-এ শুধু একটি খালি ঘর বাকি, তাই {value} সেখানেই বসবে।"
 
@@ -1940,7 +1940,7 @@ msgstr "সংরক্ষণ"
 msgid "Save anyway"
 msgstr "তা সত্ত্বেও সংরক্ষণ করুন"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-export-row.component.tsx
 msgid "Save your games, statistics, and themes to a file"
 msgstr "আপনার গেম, পরিসংখ্যান ও থিম একটি ফাইলে সংরক্ষণ করুন"
 
@@ -2006,7 +2006,7 @@ msgid "Send the puzzle to solve from scratch, or hand off your run to continue e
 msgstr "শুরু থেকে সমাধানের জন্য পাজলটি পাঠান, বা অন্য জায়গায় চালিয়ে যেতে আপনার রান হস্তান্তর করুন।"
 
 #: src/setting/component/settings-page-content.component.tsx
-#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-select-setting.hook.ts
 #: src/setting/screen/settings.screen.tsx
 #: src/shell/component/floating-tab-layout.component.tsx
 #: src/shell/component/native-tab-layout.component.tsx
@@ -2138,7 +2138,7 @@ msgstr "সংকেত নিয়ে সমাধান"
 msgid "Some color combinations are hard to read. Save anyway?"
 msgstr "কিছু রঙের সমন্বয় পড়তে কঠিন। তা সত্ত্বেও সংরক্ষণ করবেন?"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Space between Sudoku cells"
 msgstr "সুডোকু ঘরের মধ্যে ফাঁক"
 
@@ -2294,11 +2294,11 @@ msgstr "পূর্ণ নম্বর প্যাড ট্র্যাকে
 msgid "Text on ink"
 msgstr "কালির উপরের লেখা"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "The backup could not be added to this device. Please try again."
 msgstr "ব্যাকআপটি এই ডিভাইসে যোগ করা যায়নি। আবার চেষ্টা করুন।"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-export-row.component.tsx
 msgid "The backup file could not be saved. Please try again."
 msgstr "ব্যাকআপ ফাইলটি সেভ করা যায়নি। আবার চেষ্টা করুন।"
 
@@ -2314,23 +2314,23 @@ msgstr "হাইলাইট করা ঘরগুলোতে ঠিক য�
 msgid "The highlighted cells leave {value} only one place."
 msgstr "হাইলাইট করা ঘরগুলি {value}-এর জন্য শুধু একটি জায়গা রাখে।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "The highlighted cells leave only {value} for the marked cell."
 msgstr "হাইলাইট করা ঘরগুলি চিহ্নিত ঘরের জন্য শুধু {value} রাখে।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 msgstr "হাইলাইট করা ঘরগুলো কোনো সংখ্যা পুনরাবৃত্তি না করে সারি বা কলাম এবং ব্লকের মধ্যে তাদের সংখ্যা ভাগ করে নেয়, তাই {eliminationList}।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "The highlighted cells split into two colors for {valueList}, and exactly one color holds every {valueList}."
 msgstr "চিহ্নিত ঘরগুলো {valueList}-এর জন্য দুটি রঙে ভাগ হয়, এবং ঠিক একটি রঙই সব {valueList} ধারণ করে।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "The highlighted cells would form a deadly pattern of {valueList} that leaves the puzzle with two solutions."
 msgstr "হাইলাইট করা ঘরগুলো {valueList}-এর একটি মারাত্মক প্যাটার্ন গঠন করত, যাতে ধাঁধাটির দুটি সমাধান হতো।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "The highlighted cells would leave a deadly pattern of {valueList}."
 msgstr "হাইলাইট করা ঘরগুলো {valueList}-এর একটি মারাত্মক প্যাটার্ন রেখে যেত।"
 
@@ -2338,11 +2338,11 @@ msgstr "হাইলাইট করা ঘরগুলো {valueList}-এর �
 msgid "The install link could not be opened. Check your browser settings and try again."
 msgstr "ইনস্টল লিংকটি খোলা যায়নি। ব্রাউজারের সেটিংস পরীক্ষা করে আবার চেষ্টা করুন।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "The marked cell sees every highlighted digit except {value}."
 msgstr "চিহ্নিত ঘরটি {value} ছাড়া বাকি সব হাইলাইট করা সংখ্যা দেখে।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "চিহ্নিত ঘরগুলো হয় দুই রংই দেখে, নয়তো এমন একটি রং বহন করে যা নিজের সাথেই বিরোধী, তাই {eliminationList}।"
 
@@ -2356,7 +2356,7 @@ msgid "Their time to beat"
 msgstr "তাদের হারাতে হবে এমন সময়"
 
 #: src/app/settings/themes/index.tsx
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 #: src/setting/screen/themes.screen.tsx
 msgid "Theme"
 msgstr "থিম"
@@ -2370,7 +2370,7 @@ msgstr "থিম এডিটর"
 msgid "Theme name"
 msgstr "থিমের নাম"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "These cells conflict"
 msgstr "এই ঘরগুলো সাংঘর্ষিক"
 
@@ -2378,15 +2378,15 @@ msgstr "এই ঘরগুলো সাংঘর্ষিক"
 msgid "This board did not go your way. The fight for freedom in Ukraine continues. Every $1 makes a difference."
 msgstr "এই বোর্ডটি এবার শেষ হয়নি। ইউক্রেনে স্বাধীনতার লড়াই চলছে। প্রতিটি $1 অনুদান গুরুত্বপূর্ণ।"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "This file is not a {appName} backup, or it was made by a newer version of the app."
 msgstr "এই ফাইলটি {appName} ব্যাকআপ নয়, অথবা অ্যাপের নতুন সংস্করণে তৈরি।"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "This puzzle could not be checked"
 msgstr "এই ধাঁধাটি যাচাই করা যায়নি"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "This puzzle is already complete"
 msgstr "এই ধাঁধাটি ইতিমধ্যেই সম্পূর্ণ"
 
@@ -2437,7 +2437,7 @@ msgstr "ক্ষুদ্র"
 msgid "Tips for high scores"
 msgstr "উচ্চ স্কোরের টিপস"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "মারাত্মক প্যাটার্ন এড়াতে, {eliminationList}।"
 
@@ -2522,7 +2522,7 @@ msgstr "অজানা"
 msgid "Upcoming"
 msgstr "আসন্ন"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Use a dark color scheme"
 msgstr "ডার্ক রঙের স্কিম ব্যবহার করুন"
 
@@ -2602,7 +2602,7 @@ msgstr "আরও উজ্জ্বল বোর্ডের জন্য উ�
 msgid "We could not load the latest development build. Please try again."
 msgstr "সর্বশেষ ডেভেলপমেন্ট বিল্ড লোড করা যায়নি। আবার চেষ্টা করুন।"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "Whichever way the highlighted pivot cell is solved, one of its pincer cells becomes {valueList}."
 msgstr "হাইলাইট করা পিভট ঘর যেভাবেই সমাধান হোক, তার একটি পিনসার ঘর {valueList} হয়ে যায়।"
 
@@ -2671,7 +2671,7 @@ msgstr "XYZ-Wing"
 msgid "You"
 msgstr "আপনি"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "You beat your rival"
 msgstr "আপনি আপনার প্রতিপক্ষকে হারিয়েছেন"
 
@@ -2703,7 +2703,7 @@ msgstr "আপনার সেরা খেলা"
 msgid "Your browser may ask for permission to install unknown apps. Android will also show an operating-system security warning before installation."
 msgstr "আপনার ব্রাউজার অজানা উৎসের অ্যাপ ইনস্টল করার অনুমতি চাইতে পারে। ইনস্টলেশনের আগে Android অপারেটিং সিস্টেমের একটি নিরাপত্তা সতর্কতাও দেখাবে।"
 
-#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-select-setting.hook.ts
 msgid "Your change could not be saved. Please try again."
 msgstr "আপনার পরিবর্তনটি সেভ করা যায়নি। আবার চেষ্টা করুন।"
 
@@ -2724,7 +2724,7 @@ msgstr "আপনার অগ্রগতি"
 msgid "Your recording"
 msgstr "আপনার রেকর্ডিং"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Your rival was faster"
 msgstr "আপনার প্রতিপক্ষ দ্রুততর ছিল"
 

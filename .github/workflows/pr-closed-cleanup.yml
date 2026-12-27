@@ -1,33 +1,33 @@
 name: PR closed cleanup
 
 on:
-    pull_request:
-        types: [closed]
+  pull_request:
+    types: [closed]
 
 permissions:
-    actions: write
+  actions: write
 
 jobs:
-    cleanup:
-        name: Cancel queued/in-progress runs for the closed PR branch
-        permissions:
-            actions: write
-        uses: rnw-community/mobile-ci/.github/workflows/pr-closed-cleanup-reusable.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
-        with:
-            control-runner-labels: '["self-hosted","linux-portable-2x4"]'
-            ota-preview-cleanup-runner-labels: '["self-hosted","linux-portable-2x4"]'
+  cleanup:
+    name: Cancel queued/in-progress runs for the closed PR branch
+    permissions:
+      actions: write
+    uses: rnw-community/mobile-ci/.github/workflows/pr-closed-cleanup-reusable.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
+    with:
+      control-runner-labels: '["self-hosted","linux-portable-2x4"]'
+      ota-preview-cleanup-runner-labels: '["self-hosted","linux-portable-2x4"]'
 
-    eas-channel-cleanup:
-        name: Delete the closed PR's EAS Update channel
-        if: github.event.pull_request.head.repo.full_name == github.repository
-        needs: [cleanup]
-        permissions:
-            contents: read
-        uses: rnw-community/mobile-ci/.github/workflows/eas-channel-cleanup-reusable.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
-        with:
-            app-dir: apps/game-app
-            runner-labels: '["self-hosted","linux-portable-2x4"]'
-            project-id: 4a70028a-5f9e-4ab6-9389-82d8b8b6c833
-            project-slug: suuudokuuu
-        secrets:
-            EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+  eas-channel-cleanup:
+    name: Delete the closed PR's EAS Update channel
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    needs: [cleanup]
+    permissions:
+      contents: read
+    uses: rnw-community/mobile-ci/.github/workflows/eas-channel-cleanup-reusable.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
+    with:
+      app-dir: apps/game-app
+      runner-labels: '["self-hosted","linux-portable-2x4"]'
+      project-id: 4a70028a-5f9e-4ab6-9389-82d8b8b6c833
+      project-slug: suuudokuuu
+    secrets:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}

@@ -1,6 +1,6 @@
-import type { SolutionTechniqueEnum } from '../enum/solution-technique.enum.ts';
+import type { SolutionTechniqueEnum } from "../enum/solution-technique.enum.ts";
 
 export interface SizedTechniqueDescriptorInterface {
-    readonly technique: SolutionTechniqueEnum;
-    readonly size: number;
+  readonly technique: SolutionTechniqueEnum;
+  readonly size: number;
 }

@@ -1,4 +1,4 @@
 export interface SolverDisagreementOptionsInterface {
-    readonly iterations: number;
-    readonly randomSeed: number;
+  readonly iterations: number;
+  readonly randomSeed: number;
 }

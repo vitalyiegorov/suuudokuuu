@@ -1,11 +1,11 @@
-import { DEFAULT_LOCALE } from '../../i18n/constant/default-locale.constant.ts';
+import { DEFAULT_LOCALE } from "../../i18n/constant/default-locale.constant.ts";
 
 export const buildLocalePath = (locale: string, path: string): string => {
-    if (locale === DEFAULT_LOCALE) {
-        return path;
-    }
+  if (locale === DEFAULT_LOCALE) {
+    return path;
+  }
 
-    const localePrefix = `/${locale.toLowerCase()}`;
+  const localePrefix = `/${locale.toLowerCase()}`;
 
-    return path === '/' ? localePrefix : `${localePrefix}${path}`;
+  return path === "/" ? localePrefix : `${localePrefix}${path}`;
 };

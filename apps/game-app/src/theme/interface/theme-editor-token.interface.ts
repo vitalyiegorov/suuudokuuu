@@ -1,9 +1,0 @@
-import type { ThemeInterface } from '@suuudokuuu/theme';
-
-type ThemeColorsType = ThemeInterface['colors'];
-
-export interface ThemeEditorTokenInterface {
-    readonly key: string;
-    readonly getValue: (colors: ThemeColorsType) => string;
-    readonly setValue: (colors: ThemeColorsType, value: string) => ThemeColorsType;
-}

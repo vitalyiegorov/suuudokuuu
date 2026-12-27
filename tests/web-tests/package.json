@@ -1,22 +1,22 @@
 {
-    "name": "@suuudokuuu/web-tests",
-    "version": "1.0.0",
-    "private": true,
-    "scripts": {
-        "test:e2e": "bun --bun playwright test",
-        "ts": "bun check --no-script -p ."
-    },
-    "dependencies": {
-        "@suuudokuuu/game-app": "workspace:*",
-        "@suuudokuuu/landing-app": "workspace:*"
-    },
-    "devDependencies": {
-        "@playwright/test": "1.66.1",
-        "@rnw-community/shared": "2.29.0",
-        "@suuudokuuu/generator": "workspace:*",
-        "@suuudokuuu/mcp-app": "workspace:*",
-        "@suuudokuuu/puzzle-forge": "workspace:*",
-        "effect": "4.2.1",
-        "serve": "14.2.8"
-    }
+  "name": "@suuudokuuu/web-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:e2e": "bun --bun playwright test",
+    "typecheck": "bun check --no-script -p ."
+  },
+  "dependencies": {
+    "@suuudokuuu/game-app": "workspace:*",
+    "@suuudokuuu/landing-app": "workspace:*"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@rnw-community/shared": "2.29.0",
+    "@suuudokuuu/generator": "workspace:*",
+    "@suuudokuuu/mcp-app": "workspace:*",
+    "@suuudokuuu/puzzle-forge": "workspace:*",
+    "effect": "4.2.1",
+    "serve": "14.2.8"
+  }
 }

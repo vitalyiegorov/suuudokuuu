@@ -1,6 +1,6 @@
-import type { ValueGroupInterface } from './value-group.interface.ts';
+import type { ValueGroupInterface } from "./value-group.interface.ts";
 
 export interface AlmostLockedSetInterface {
-    readonly cellIndexes: readonly number[];
-    readonly valueGroups: readonly ValueGroupInterface[];
+  readonly cellIndexes: readonly number[];
+  readonly valueGroups: readonly ValueGroupInterface[];
 }

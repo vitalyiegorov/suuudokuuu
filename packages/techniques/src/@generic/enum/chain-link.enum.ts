@@ -1,4 +1,4 @@
 export enum ChainLinkEnum {
-    STRONG = 'STRONG',
-    WEAK = 'WEAK'
+  STRONG = "STRONG",
+  WEAK = "WEAK",
 }

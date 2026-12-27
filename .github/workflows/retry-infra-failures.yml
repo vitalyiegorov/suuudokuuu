@@ -5,23 +5,23 @@
 name: Retry infra failures
 
 on:
-    workflow_run: # zizmor: ignore[dangerous-triggers] the job reads the triggering run through the API only and checks out or runs none of its code
-        workflows: ['Pull Request', 'Mobile E2E', 'Seed native cache', 'Web E2E']
-        types: [completed]
+  workflow_run: # zizmor: ignore[dangerous-triggers] the job reads the triggering run through the API only and checks out or runs none of its code
+    workflows: ["Pull Request", "Mobile E2E", "Seed native cache", "Web E2E"]
+    types: [completed]
 
 permissions: {}
 
 jobs:
-    retry:
-        if: github.event.workflow_run.conclusion == 'failure'
-        runs-on: [self-hosted, linux-portable-2x4]
-        timeout-minutes: 10
-        permissions:
-            actions: write
-            checks: read
-            contents: read
-            pull-requests: read
-        steps:
-            - uses: rnw-community/mobile-ci/actions/rerun-infra-failures@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
-              with:
-                  run-id: ${{ github.event.workflow_run.id }}
+  retry:
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: [self-hosted, linux-portable-2x4]
+    timeout-minutes: 10
+    permissions:
+      actions: write
+      checks: read
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: rnw-community/mobile-ci/actions/rerun-infra-failures@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
+        with:
+          run-id: ${{ github.event.workflow_run.id }}

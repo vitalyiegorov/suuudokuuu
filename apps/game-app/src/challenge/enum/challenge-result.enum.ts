@@ -1,5 +1,5 @@
 export enum ChallengeResultEnum {
-    LOST = 'LOST',
-    TIED = 'TIED',
-    WON = 'WON'
+  LOST = "LOST",
+  TIED = "TIED",
+  WON = "WON",
 }

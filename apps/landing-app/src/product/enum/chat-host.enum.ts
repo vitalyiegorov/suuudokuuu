@@ -1,4 +1,4 @@
 export enum ChatHostEnum {
-    CHATGPT = 'CHATGPT',
-    CLAUDE = 'CLAUDE'
+  CHATGPT = "CHATGPT",
+  CLAUDE = "CLAUDE",
 }

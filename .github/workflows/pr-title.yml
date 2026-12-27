@@ -1,72 +1,72 @@
 name: PR Title
 
 concurrency:
-    group: pr-title-${{ github.event.pull_request.number }}
-    cancel-in-progress: true
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 on:
-    pull_request:
-        types: [opened, edited, synchronize, reopened, ready_for_review]
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
 
 permissions:
-    contents: read
+  contents: read
 
 jobs:
-    lint-title:
-        name: Lint the PR Title
-        runs-on: [self-hosted, linux-portable-2x4]
-        timeout-minutes: 10
-        permissions:
-            contents: read
-            issues: read
-            pull-requests: read
+  lint-title:
+    name: Lint the PR Title
+    runs-on: [self-hosted, linux-portable-2x4]
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    env:
+      BASE: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/apps/game-app/fastlane/screenshots/variants
+            !/apps/game-app/fastlane/metadata/android
+            !/apps/game-app/fastlane/creative-assets
+          sparse-checkout-cone-mode: false
+
+      - name: Use the base branch's checks once it has them
+        run: |
+          if git rev-parse --verify --quiet "$BASE:scripts/validate-pr.mjs"; then
+            git checkout --detach "$BASE"
+          fi
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+          no-cache: true
+
+      - name: Restore Bun's install cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile --ignore-scripts
+
+      - name: Check the issue links, the description and the commit range
         env:
-            BASE: ${{ github.event.pull_request.base.sha }}
-            HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                  ref: ${{ github.event.pull_request.head.sha }}
-                  fetch-depth: 0
-                  persist-credentials: false
-                  filter: blob:none
-                  sparse-checkout: |
-                      /*
-                      !/apps/game-app/fastlane/screenshots/variants
-                      !/apps/game-app/fastlane/metadata/android
-                      !/apps/game-app/fastlane/creative-assets
-                  sparse-checkout-cone-mode: false
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: bun scripts/validate-pr.mjs > "$RUNNER_TEMP/title"
 
-            - name: Use the base branch's checks once it has them
-              run: |
-                  if git rev-parse --verify --quiet "$BASE:scripts/validate-pr.mjs"; then
-                    git checkout --detach "$BASE"
-                  fi
-
-            - name: Setup Bun
-              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-              with:
-                  bun-version-file: package.json
-                  no-cache: true
-
-            - name: Restore Bun's install cache
-              uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-              with:
-                  path: ~/.bun/install/cache
-                  key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
-                  restore-keys: bun-${{ runner.os }}-
-
-            - name: Install dependencies
-              run: bun install --frozen-lockfile --ignore-scripts
-
-            - name: Check the issue links, the description and the commit range
-              env:
-                  GH_TOKEN: ${{ github.token }}
-                  PR_NUMBER: ${{ github.event.pull_request.number }}
-              run: bun scripts/validate-pr.mjs > "$RUNNER_TEMP/title"
-
-            - name: Lint the PR title and every commit
-              run: |
-                  bunx --bun --no-install commitlint < "$RUNNER_TEMP/title"
-                  bunx --bun --no-install commitlint --from "$BASE" --to "$HEAD_SHA"
+      - name: Lint the PR title and every commit
+        run: |
+          bunx --bun --no-install commitlint < "$RUNNER_TEMP/title"
+          bunx --bun --no-install commitlint --from "$BASE" --to "$HEAD_SHA"

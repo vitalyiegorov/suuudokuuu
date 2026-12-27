@@ -1,17 +1,17 @@
-import { i18n } from '@lingui/core';
-import { I18nProvider } from '@lingui/react';
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
 
-import { LayoutDirectionView } from './layout-direction-view.component.tsx';
-import { LinguiDefaultComponent } from './lingui-default.component.tsx';
+import { LayoutDirectionView } from "./layout-direction-view.component.tsx";
+import { LinguiDefaultComponent } from "./lingui-default.component.tsx";
 
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 interface Props {
-    readonly children: ReactNode;
+  readonly children: ReactNode;
 }
 
 export const AppI18nProvider = ({ children }: Props) => (
-    <I18nProvider i18n={i18n} defaultComponent={LinguiDefaultComponent}>
-        <LayoutDirectionView>{children}</LayoutDirectionView>
-    </I18nProvider>
+  <I18nProvider i18n={i18n} defaultComponent={LinguiDefaultComponent}>
+    <LayoutDirectionView>{children}</LayoutDirectionView>
+  </I18nProvider>
 );

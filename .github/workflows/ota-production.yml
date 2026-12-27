@@ -2,145 +2,145 @@
 name: OTA to production
 
 on:
-    workflow_dispatch:
-        inputs:
-            message:
-                description: 'Update message'
-                type: string
-                required: true
-            platforms:
-                description: 'Platforms to update'
-                type: choice
-                options:
-                    - all
-                    - ios
-                    - android
-                default: all
-            rollout_percentage:
-                description: 'Roll out to this percentage (1-100) of users; empty ships to everyone'
-                type: string
-                default: ''
-            dry_run:
-                description: 'Only compute the runtime versions and show which store builds would receive the update'
-                type: boolean
-                default: true
+  workflow_dispatch:
+    inputs:
+      message:
+        description: "Update message"
+        type: string
+        required: true
+      platforms:
+        description: "Platforms to update"
+        type: choice
+        options:
+          - all
+          - ios
+          - android
+        default: all
+      rollout_percentage:
+        description: "Roll out to this percentage (1-100) of users; empty ships to everyone"
+        type: string
+        default: ""
+      dry_run:
+        description: "Only compute the runtime versions and show which store builds would receive the update"
+        type: boolean
+        default: true
 
 permissions:
-    contents: read
+  contents: read
 
 concurrency:
-    group: suuudokuuu-ota-production
-    cancel-in-progress: false
+  group: suuudokuuu-ota-production
+  cancel-in-progress: false
 
 jobs:
-    ota:
-        name: Publish OTA update
-        runs-on: [self-hosted, trf-linux-amd64-2x4]
-        timeout-minutes: 30
+  ota:
+    name: Publish OTA update
+    runs-on: [self-hosted, trf-linux-amd64-2x4]
+    timeout-minutes: 30
+    env:
+      APP_VARIANT: production
+      EXPO_NO_TELEMETRY: "1"
+    steps:
+      - name: Require the checked release or a hotfix branch for a real publish
+        if: ${{ !inputs.dry_run && !startsWith(github.ref, 'refs/heads/hotfix/') }}
         env:
-            APP_VARIANT: production
-            EXPO_NO_TELEMETRY: '1'
-        steps:
-            - name: Require the checked release or a hotfix branch for a real publish
-              if: ${{ !inputs.dry_run && !startsWith(github.ref, 'refs/heads/hotfix/') }}
-              env:
-                  GH_TOKEN: ${{ github.token }}
-              run: |
-                  latest="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)"
-                  if [[ "$GITHUB_REF" != refs/tags/v* || "$GITHUB_REF_NAME" != "$latest" ]]; then
-                    echo "::error::Publish OTA updates only from a hotfix/* branch or the tag of the release marked as latest (now ${latest}): dispatch with --ref v<version>, or tick dry_run."
-                    exit 1
-                  fi
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)"
+          if [[ "$GITHUB_REF" != refs/tags/v* || "$GITHUB_REF_NAME" != "$latest" ]]; then
+            echo "::error::Publish OTA updates only from a hotfix/* branch or the tag of the release marked as latest (now ${latest}): dispatch with --ref v<version>, or tick dry_run."
+            exit 1
+          fi
 
-            - name: Checkout repository
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                  persist-credentials: false
-                  filter: blob:none
-                  sparse-checkout: |
-                      /*
-                      !/apps/game-app/fastlane/screenshots/variants
-                      !/apps/game-app/fastlane/metadata/android
-                      !/apps/game-app/fastlane/creative-assets
-                  sparse-checkout-cone-mode: false
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/apps/game-app/fastlane/screenshots/variants
+            !/apps/game-app/fastlane/metadata/android
+            !/apps/game-app/fastlane/creative-assets
+          sparse-checkout-cone-mode: false
 
-            - name: Setup Bun
-              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-              with:
-                  bun-version-file: package.json
-                  no-cache: true
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+          no-cache: true
 
-            - name: Restore Bun's install cache
-              uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-              with:
-                  path: ~/.bun/install/cache
-                  key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
-                  restore-keys: bun-${{ runner.os }}-
+      - name: Restore Bun's install cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
 
-            - name: Setup Node
-              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-              with:
-                  node-version-file: .nvmrc
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
 
-            - name: Install dependencies
-              run: bun install --frozen-lockfile
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
 
-            - name: Resolve the runtime versions
-              id: runtime
-              uses: rnw-community/mobile-ci/actions/ota-runtime-version@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
-              with:
-                  app-dir: apps/game-app
-                  eas-profile: production
-                  platform: ${{ inputs.platforms }}
+      - name: Resolve the runtime versions
+        id: runtime
+        uses: rnw-community/mobile-ci/actions/ota-runtime-version@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
+        with:
+          app-dir: apps/game-app
+          eas-profile: production
+          platform: ${{ inputs.platforms }}
 
-            - name: Compare with the last recorded store builds
-              env:
-                  GH_TOKEN: ${{ github.token }}
-                  PLATFORMS: ${{ inputs.platforms == 'all' && 'ios android' || inputs.platforms }}
-                  RUNTIME_VERSIONS: ${{ steps.runtime.outputs.runtime-versions }}
-                  RECORD_ASSET: store-record-packages-app.json
-              run: |
-                  set -euo pipefail
-                  mapfile -t tags < <(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
-                    --jq ".[] | select(.draft | not) | select(any(.assets[]; .name == \"${RECORD_ASSET}\")) | .tag_name")
-                  records="$(mktemp -d)"
-                  for tag in "${tags[@]}"; do
-                    gh release download "$tag" --pattern "$RECORD_ASSET" --output "${records}/${tag}.json"
-                  done
-                  shopt -s nullglob
-                  record_files=("$records"/*.json)
-                  failed=0
-                  for platform in $PLATFORMS; do
-                    current="$(jq -r --arg platform "$platform" '.[$platform]' <<< "$RUNTIME_VERSIONS")"
-                    shipped="$(jq -rs --arg platform "$platform" \
-                      'map(select((.targets[$platform].fingerprint // "") != "")) | max_by(.recordedAt) | .targets[$platform].fingerprint // empty' \
-                      "${record_files[@]}" < /dev/null)"
-                    echo "${platform}: last recorded store build ${shipped:-none}, this commit ${current}."
-                    if [ "$current" != "$shipped" ]; then
-                      echo "::error::The ${platform} runtime ${current} differs from the last recorded store build (${shipped:-none}). A native change needs a store build (Build and Publish to Stores), not an OTA update."
-                      failed=1
-                    fi
-                  done
-                  exit "$failed"
+      - name: Compare with the last recorded store builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLATFORMS: ${{ inputs.platforms == 'all' && 'ios android' || inputs.platforms }}
+          RUNTIME_VERSIONS: ${{ steps.runtime.outputs.runtime-versions }}
+          RECORD_ASSET: store-record-packages-app.json
+        run: |
+          set -euo pipefail
+          mapfile -t tags < <(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
+            --jq ".[] | select(.draft | not) | select(any(.assets[]; .name == \"${RECORD_ASSET}\")) | .tag_name")
+          records="$(mktemp -d)"
+          for tag in "${tags[@]}"; do
+            gh release download "$tag" --pattern "$RECORD_ASSET" --output "${records}/${tag}.json"
+          done
+          shopt -s nullglob
+          record_files=("$records"/*.json)
+          failed=0
+          for platform in $PLATFORMS; do
+            current="$(jq -r --arg platform "$platform" '.[$platform]' <<< "$RUNTIME_VERSIONS")"
+            shipped="$(jq -rs --arg platform "$platform" \
+              'map(select((.targets[$platform].fingerprint // "") != "")) | max_by(.recordedAt) | .targets[$platform].fingerprint // empty' \
+              "${record_files[@]}" < /dev/null)"
+            echo "${platform}: last recorded store build ${shipped:-none}, this commit ${current}."
+            if [ "$current" != "$shipped" ]; then
+              echo "::error::The ${platform} runtime ${current} differs from the last recorded store build (${shipped:-none}). A native change needs a store build (Build and Publish to Stores), not an OTA update."
+              failed=1
+            fi
+          done
+          exit "$failed"
 
-            - name: Report the dry run
-              if: ${{ inputs.dry_run }}
-              env:
-                  RUNTIME_VERSIONS: ${{ steps.runtime.outputs.runtime-versions }}
-              run: |
-                  echo "Dry run: runtime versions ${RUNTIME_VERSIONS} match the last recorded store builds; nothing was published." | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Report the dry run
+        if: ${{ inputs.dry_run }}
+        env:
+          RUNTIME_VERSIONS: ${{ steps.runtime.outputs.runtime-versions }}
+        run: |
+          echo "Dry run: runtime versions ${RUNTIME_VERSIONS} match the last recorded store builds; nothing was published." | tee -a "$GITHUB_STEP_SUMMARY"
 
-            - name: Publish the EAS update
-              if: ${{ !inputs.dry_run }}
-              uses: rnw-community/mobile-ci/actions/eas-update@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
-              with:
-                  app-dir: apps/game-app
-                  channel: production
-                  eas-profile: production
-                  platform: ${{ inputs.platforms }}
-                  message: ${{ inputs.message }}
-                  rollout-percentage: ${{ inputs.rollout_percentage }}
-                  ios-runtime-version: ${{ steps.runtime.outputs.ios-runtime-version }}
-                  android-runtime-version: ${{ steps.runtime.outputs.android-runtime-version }}
-                  skip-if-published: 'false'
-                  expo-token: ${{ secrets.EXPO_TOKEN }}
+      - name: Publish the EAS update
+        if: ${{ !inputs.dry_run }}
+        uses: rnw-community/mobile-ci/actions/eas-update@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
+        with:
+          app-dir: apps/game-app
+          channel: production
+          eas-profile: production
+          platform: ${{ inputs.platforms }}
+          message: ${{ inputs.message }}
+          rollout-percentage: ${{ inputs.rollout_percentage }}
+          ios-runtime-version: ${{ steps.runtime.outputs.ios-runtime-version }}
+          android-runtime-version: ${{ steps.runtime.outputs.android-runtime-version }}
+          skip-if-published: "false"
+          expo-token: ${{ secrets.EXPO_TOKEN }}

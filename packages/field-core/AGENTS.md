@@ -7,7 +7,7 @@ Headless, framework-agnostic sudoku field engine. Owns every piece of interactiv
 ```bash
 bun run test              # Unit tests
 bun run test:coverage     # With coverage report
-bun run ts                # TypeScript check
+bun run typecheck         # TypeScript check
 ```
 
 ## Ownership Boundary
@@ -107,26 +107,26 @@ Results that carry a structured witness get explanation slides before their reve
 
 ```typescript
 export {
-    FieldEngine,
-    HintLevelEnum,
-    HintRegionKindEnum,
-    StepScriptStepKindEnum,
-    buildStepScriptState,
-    findHintStepScript,
-    findRevealStepScript,
-    findStepScript,
-    getBoxNumber,
-    getDeductionRegion,
-    getHintRegion,
-    getCellKey,
-    techniqueResultToStepScript
+  FieldEngine,
+  HintLevelEnum,
+  HintRegionKindEnum,
+  StepScriptStepKindEnum,
+  buildStepScriptState,
+  findHintStepScript,
+  findRevealStepScript,
+  findStepScript,
+  getBoxNumber,
+  getDeductionRegion,
+  getHintRegion,
+  getCellKey,
+  techniqueResultToStepScript,
 };
 export type {
-    FieldSnapshotInterface,
-    FieldMoveResultInterface,
-    HintRegionInterface,
-    StepScriptInterface,
-    StepScriptStateInterface /* ... */
+  FieldSnapshotInterface,
+  FieldMoveResultInterface,
+  HintRegionInterface,
+  StepScriptInterface,
+  StepScriptStateInterface /* ... */,
 };
 ```
 

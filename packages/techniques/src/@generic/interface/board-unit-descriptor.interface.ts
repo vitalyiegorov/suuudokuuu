@@ -1,7 +1,7 @@
-import type { CandidateUnitTypeType } from '../type/candidate-unit-type.type.ts';
+import type { CandidateUnitTypeType } from "../type/candidate-unit-type.type.ts";
 
 export interface BoardUnitDescriptorInterface {
-    type: CandidateUnitTypeType;
-    index: number;
-    cellIndexes: readonly number[];
+  type: CandidateUnitTypeType;
+  index: number;
+  cellIndexes: readonly number[];
 }

@@ -1,3 +1,3 @@
 export enum DailyShareButtonSelectorsEnum {
-    Button = 'DailyShareButtonSelectors.Button'
+  Button = "DailyShareButtonSelectors.Button",
 }

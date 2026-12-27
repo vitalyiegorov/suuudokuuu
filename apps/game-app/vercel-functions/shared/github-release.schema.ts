@@ -1,21 +1,21 @@
-import * as Schema from 'effect/Schema';
+import * as Schema from "effect/Schema";
 
-import { utcDateTimeSchema } from './utc-date-time.schema.ts';
+import { utcDateTimeSchema } from "./utc-date-time.schema.ts";
 
 const githubReleaseAssetSchema = Schema.Struct({
-    browser_download_url: Schema.String,
-    name: Schema.String,
-    size: Schema.Finite
+  browser_download_url: Schema.String,
+  name: Schema.String,
+  size: Schema.Finite,
 });
 
 export const githubReleaseSchema = Schema.Struct({
-    assets: Schema.Array(githubReleaseAssetSchema),
-    body: Schema.NullOr(Schema.String),
-    draft: Schema.Boolean,
-    name: Schema.NullOr(Schema.String),
-    prerelease: Schema.Boolean,
-    published_at: Schema.NullOr(utcDateTimeSchema),
-    tag_name: Schema.String
+  assets: Schema.Array(githubReleaseAssetSchema),
+  body: Schema.NullOr(Schema.String),
+  draft: Schema.Boolean,
+  name: Schema.NullOr(Schema.String),
+  prerelease: Schema.Boolean,
+  published_at: Schema.NullOr(utcDateTimeSchema),
+  tag_name: Schema.String,
 });
 
 export type GithubRelease = typeof githubReleaseSchema.Type;

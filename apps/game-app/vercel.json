@@ -1,81 +1,81 @@
 {
-    "buildCommand": "",
-    "outputDirectory": ".",
-    "routes": [
-        {
-            "src": "^/(?!\\.well-known/)(.*)$",
-            "has": [{ "type": "host", "value": "suuudokuuu.com" }],
-            "status": 308,
-            "headers": {
-                "Location": "https://www.suuudokuuu.com/$1"
-            }
-        },
-        {
-            "src": "^/mcp/?$",
-            "dest": "/api/mcp"
-        },
-        {
-            "src": "^/(.+)/$",
-            "status": 308,
-            "headers": {
-                "Location": "/$1"
-            }
-        },
-        {
-            "src": "^/\\.well-known/apple-app-site-association$",
-            "headers": {
-                "Content-Type": "application/json"
-            },
-            "continue": true
-        },
-        {
-            "src": "^/\\.well-known/openai-apps-challenge$",
-            "headers": {
-                "Content-Type": "text/plain; charset=utf-8"
-            },
-            "continue": true
-        },
-        {
-            "src": "/ota/manifest\\.plist",
-            "dest": "/api/beta/manifest"
-        },
-        {
-            "src": "^/(?:play|game|game-settings|pause|winner|loser|challenge-won|challenge-lost|scoring|beta|daily|import)/?$",
-            "headers": {
-                "X-Robots-Tag": "noindex, follow"
-            },
-            "continue": true
-        },
-        {
-            "src": "^/(?:play|game|game-settings|pause|winner|loser|challenge-won|challenge-lost|scoring|beta|daily|import)/?$",
-            "dest": "/_app/index.html"
-        },
-        {
-            "src": "^/(?:shared|history|settings|start|rating-explainer)(?:/.*)?$",
-            "headers": {
-                "X-Robots-Tag": "noindex, follow"
-            },
-            "continue": true
-        },
-        {
-            "src": "^/campaign(?:/.*)?$",
-            "status": 308,
-            "headers": {
-                "Location": "/play"
-            }
-        },
-        {
-            "src": "^/(?:shared|history|settings|start|rating-explainer)(?:/.*)?$",
-            "dest": "/_app/index.html"
-        },
-        { "handle": "filesystem" },
-        { "src": "/.*", "status": 404, "dest": "/404.html" },
-        { "handle": "hit" },
-        {
-            "src": "^/(?:_expo/static|assets)/.+",
-            "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
-            "important": true,
-            "continue": true
-        }
-    ]
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "routes": [
+    {
+      "src": "^/(?!\\.well-known/)(.*)$",
+      "has": [{ "type": "host", "value": "suuudokuuu.com" }],
+      "status": 308,
+      "headers": {
+        "Location": "https://www.suuudokuuu.com/$1"
+      }
+    },
+    {
+      "src": "^/mcp/?$",
+      "dest": "/api/mcp"
+    },
+    {
+      "src": "^/(.+)/$",
+      "status": 308,
+      "headers": {
+        "Location": "/$1"
+      }
+    },
+    {
+      "src": "^/\\.well-known/apple-app-site-association$",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/\\.well-known/openai-apps-challenge$",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "continue": true
+    },
+    {
+      "src": "/ota/manifest\\.plist",
+      "dest": "/api/beta/manifest"
+    },
+    {
+      "src": "^/(?:play|game|game-settings|pause|winner|loser|challenge-won|challenge-lost|scoring|beta|daily|import)/?$",
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/(?:play|game|game-settings|pause|winner|loser|challenge-won|challenge-lost|scoring|beta|daily|import)/?$",
+      "dest": "/_app/index.html"
+    },
+    {
+      "src": "^/(?:shared|history|settings|start|rating-explainer)(?:/.*)?$",
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/campaign(?:/.*)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/play"
+      }
+    },
+    {
+      "src": "^/(?:shared|history|settings|start|rating-explainer)(?:/.*)?$",
+      "dest": "/_app/index.html"
+    },
+    { "handle": "filesystem" },
+    { "src": "/.*", "status": 404, "dest": "/404.html" },
+    { "handle": "hit" },
+    {
+      "src": "^/(?:_expo/static|assets)/.+",
+      "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
+      "important": true,
+      "continue": true
+    }
+  ]
 }

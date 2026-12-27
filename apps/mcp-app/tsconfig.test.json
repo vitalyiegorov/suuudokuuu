@@ -1,8 +1,8 @@
 {
-    "extends": "./tsconfig.json",
-    "compilerOptions": {
-        "types": ["node", "bun"],
-        "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.test.json"
-    },
-    "include": ["scripts", "test"]
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "bun"],
+    "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.test.json"
+  },
+  "include": ["scripts", "test"]
 }

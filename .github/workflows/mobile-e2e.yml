@@ -19,180 +19,180 @@ name: Mobile E2E
 # `macos-maestro` VMs for iOS and on node-b's `trf-linux-amd64-4x8`
 # containers for Android.
 on:
-    workflow_call:
-        secrets:
-            SIMLOCK_TOKEN:
-                required: true
-    workflow_dispatch:
-    push:
-        branches: [main]
-        # The app's dependency closure: every workspace package except the two
-        # only the website uses (landing, field-dom), the e2e suite and its fixtures, the
-        # test-kit, and the root inputs every build reads. Negations keep a new
-        # package in by default - an over-wide filter costs one run, a missed
-        # path ships an untested app. Docs, reports and agent files never run it.
-        paths:
-            - 'apps/**'
-            - 'packages/**'
-            - '!apps/landing-app/**'
-            - '!packages/field-dom/**'
-            - 'tests/app-tests/**'
-            - 'e2e/**'
-            - 'patches/**'
-            - 'types/**'
-            - 'package.json'
-            - 'bun.lock'
-            - 'bunfig.toml'
-            - 'tsconfig*.json'
-            - 'turbo.json'
-            - '.github/workflows/mobile-e2e.yml'
-            - '.github/workflows/tested-tree.yml'
+  workflow_call:
+    secrets:
+      SIMLOCK_TOKEN:
+        required: true
+  workflow_dispatch:
+  push:
+    branches: [main]
+    # The app's dependency closure: every workspace package except the two
+    # only the website uses (landing, field-dom), the e2e suite and its fixtures, the
+    # test-kit, and the root inputs every build reads. Negations keep a new
+    # package in by default - an over-wide filter costs one run, a missed
+    # path ships an untested app. Docs, reports and agent files never run it.
+    paths:
+      - "apps/**"
+      - "packages/**"
+      - "!apps/landing-app/**"
+      - "!packages/field-dom/**"
+      - "tests/app-tests/**"
+      - "e2e/**"
+      - "patches/**"
+      - "types/**"
+      - "package.json"
+      - "bun.lock"
+      - "bunfig.toml"
+      - "tsconfig*.json"
+      - "turbo.json"
+      - ".github/workflows/mobile-e2e.yml"
+      - ".github/workflows/tested-tree.yml"
 
 permissions:
-    contents: read
+  contents: read
 
 concurrency:
-    group: mobile-e2e-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
-    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: mobile-e2e-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-    tested:
-        name: Tested tree
-        if: ${{ github.event_name == 'push' }}
-        permissions:
-            contents: read
-            actions: read
-            pull-requests: read
-        uses: ./.github/workflows/tested-tree.yml
-        with:
-            suites: '["mobile-e2e / iOS E2E / Plan the build strategy / Plan (e2e)", "mobile-e2e / Android E2E / Plan the build strategy / Plan (e2e)"]'
+  tested:
+    name: Tested tree
+    if: ${{ github.event_name == 'push' }}
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    uses: ./.github/workflows/tested-tree.yml
+    with:
+      suites: '["mobile-e2e / iOS E2E / Plan the build strategy / Plan (e2e)", "mobile-e2e / Android E2E / Plan the build strategy / Plan (e2e)"]'
 
-    ios:
-        name: iOS E2E
-        needs: [tested]
-        if: ${{ !cancelled() && needs.tested.outputs.passed != 'true' }}
-        # A reusable workflow can only narrow the token its caller grants, never
-        # widen it. Without these three scopes the plan job cannot read the base
-        # binary and a main run cannot publish one, so every run silently falls
-        # back to a full native build. pr.yml grants the same three on the job
-        # that calls this workflow - both levels are required.
-        permissions:
-            contents: read
-            packages: write
-            actions: read
-        uses: rnw-community/mobile-ci/.github/workflows/ios-e2e.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
-        with:
-            control-runner-labels: '["self-hosted","linux-portable-2x4"]'
-            install-command: bun install --frozen-lockfile
-            package-manager: bun
-            # Gate pull requests on the turbo graph: the suite runs only when the
-            # app, its workspace dependencies or the e2e suite changed, so a
-            # landing-only PR does not wait on the farm. Non-PR events still
-            # always run (mobile-ci forces always-affected off pull_request).
-            exempt-paths: |
-                docs/**
-                **/*.md
-            trigger-paths: |
-                .github/workflows/mobile-e2e.yml
-                .github/workflows/pr.yml
-                .github/workflows/tested-tree.yml
-                patches/**
-                e2e/**
-            target-packages: |
-                @suuudokuuu/game-app
-                @suuudokuuu/app-tests
-            targets: >-
-                [{"name":"e2e","appDir":"apps/game-app","workspace":"suuudokuuuE2E.xcworkspace","scheme":"suuudokuuuE2E","appId":"com.vitalyiegorov.suuudokuuu.e2e","prebuildCommand":"npx expo prebuild -p ios --clean --no-install"}]
-            xcode-version: '26.4.1'
-            xcode-build: '17E202'
-            build-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
-            rct-use-prebuilt-rncore: true
-            rct-use-rn-dep: true
-            # app.config.js branches on APP_VARIANT for the app name, the bundle
-            # identifier and updates.enabled, so the fingerprint has to be taken
-            # with exactly the variable the build exports - a key computed under
-            # a different environment describes a native surface no build
-            # produces. This block is byte-identical to seed-native-cache.yml's,
-            # which is the only way the warm-up and this workflow address the
-            # same base.
-            fingerprint-env: |
-                APP_VARIANT=e2e
-            # Exported for the re-bundle, so the repacked binary's embedded
-            # app.config carries the e2e identity rather than the production one.
-            repack-env: |
-                APP_VARIANT=e2e
-            # Every identity value the repack rewrites, asserted. A config
-            # rewrite nobody checked is a repack nobody can trust.
-            expect-config: |
-                name=suuudokuuu (E2E)
-                ios.bundleIdentifier=com.vitalyiegorov.suuudokuuu.e2e
-            build-env: |
-                APP_VARIANT=e2e
-            # The tester-army e2e suite (e2e/), run from Linux against simulators
-            # leased from the Mac Studio simlock farm: no macOS test runner is used.
-            e2e-dir: e2e
-            e2e-runner-labels: '["self-hosted","linux-portable-4x8"]'
-            e2e-workers: '8'
-            e2e-retries: '1'
-            e2e-timeout-minutes: 45
-            e2e-in-plan-job: true
-            # The public gateway: only one Linux host shares the farm's LAN.
-            simlock-url: https://simlock.vitaliiyehorov.dev
-        secrets:
-            simlock-token: ${{ secrets.SIMLOCK_TOKEN }}
+  ios:
+    name: iOS E2E
+    needs: [tested]
+    if: ${{ !cancelled() && needs.tested.outputs.passed != 'true' }}
+    # A reusable workflow can only narrow the token its caller grants, never
+    # widen it. Without these three scopes the plan job cannot read the base
+    # binary and a main run cannot publish one, so every run silently falls
+    # back to a full native build. pr.yml grants the same three on the job
+    # that calls this workflow - both levels are required.
+    permissions:
+      contents: read
+      packages: write
+      actions: read
+    uses: rnw-community/mobile-ci/.github/workflows/ios-e2e.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
+    with:
+      control-runner-labels: '["self-hosted","linux-portable-2x4"]'
+      install-command: bun install --frozen-lockfile
+      package-manager: bun
+      # Gate pull requests on the turbo graph: the suite runs only when the
+      # app, its workspace dependencies or the e2e suite changed, so a
+      # landing-only PR does not wait on the farm. Non-PR events still
+      # always run (mobile-ci forces always-affected off pull_request).
+      exempt-paths: |
+        docs/**
+        **/*.md
+      trigger-paths: |
+        .github/workflows/mobile-e2e.yml
+        .github/workflows/pr.yml
+        .github/workflows/tested-tree.yml
+        patches/**
+        e2e/**
+      target-packages: |
+        @suuudokuuu/game-app
+        @suuudokuuu/app-tests
+      targets: >-
+        [{"name":"e2e","appDir":"apps/game-app","workspace":"suuudokuuuE2E.xcworkspace","scheme":"suuudokuuuE2E","appId":"com.vitalyiegorov.suuudokuuu.e2e","prebuildCommand":"npx expo prebuild -p ios --clean --no-install"}]
+      xcode-version: "26.4.1"
+      xcode-build: "17E202"
+      build-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
+      rct-use-prebuilt-rncore: true
+      rct-use-rn-dep: true
+      # app.config.js branches on APP_VARIANT for the app name, the bundle
+      # identifier and updates.enabled, so the fingerprint has to be taken
+      # with exactly the variable the build exports - a key computed under
+      # a different environment describes a native surface no build
+      # produces. This block is byte-identical to seed-native-cache.yml's,
+      # which is the only way the warm-up and this workflow address the
+      # same base.
+      fingerprint-env: |
+        APP_VARIANT=e2e
+      # Exported for the re-bundle, so the repacked binary's embedded
+      # app.config carries the e2e identity rather than the production one.
+      repack-env: |
+        APP_VARIANT=e2e
+      # Every identity value the repack rewrites, asserted. A config
+      # rewrite nobody checked is a repack nobody can trust.
+      expect-config: |
+        name=suuudokuuu (E2E)
+        ios.bundleIdentifier=com.vitalyiegorov.suuudokuuu.e2e
+      build-env: |
+        APP_VARIANT=e2e
+      # The tester-army e2e suite (e2e/), run from Linux against simulators
+      # leased from the Mac Studio simlock farm: no macOS test runner is used.
+      e2e-dir: e2e
+      e2e-runner-labels: '["self-hosted","linux-portable-4x8"]'
+      e2e-workers: "8"
+      e2e-retries: "1"
+      e2e-timeout-minutes: 45
+      e2e-in-plan-job: true
+      # The public gateway: only one Linux host shares the farm's LAN.
+      simlock-url: https://simlock.vitaliiyehorov.dev
+    secrets:
+      simlock-token: ${{ secrets.SIMLOCK_TOKEN }}
 
-    android:
-        name: Android E2E
-        needs: [tested]
-        if: ${{ !cancelled() && needs.tested.outputs.passed != 'true' }}
-        permissions:
-            contents: read
-            packages: write
-            actions: read
-        uses: rnw-community/mobile-ci/.github/workflows/android-e2e.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
-        with:
-            control-runner-labels: '["self-hosted","linux-portable-2x4"]'
-            install-command: bun install --frozen-lockfile
-            package-manager: bun
-            exempt-paths: |
-                docs/**
-                **/*.md
-            trigger-paths: |
-                .github/workflows/mobile-e2e.yml
-                .github/workflows/pr.yml
-                .github/workflows/tested-tree.yml
-                patches/**
-                e2e/**
-            target-packages: |
-                @suuudokuuu/game-app
-                @suuudokuuu/app-tests
-            targets: >-
-                [{"name":"e2e","appDir":"apps/game-app","appId":"com.vitaliiyehorov.suuudokuuu.e2e","prebuildCommand":"npx expo prebuild -p android --clean --no-install"}]
-            # The APK builds on Linux, and 8 GiB is what keeps D8 from being OOM-killed.
-            build-runner-labels: '["self-hosted","trf-linux-amd64-4x8"]'
-            gradle-task: ':app:assembleRelease'
-            gradle-args: '-x lint -x lintVitalAnalyzeRelease -x lintAnalyzeRelease'
-            # The farm's emulators are arm64-v8a. Part of the native key, so
-            # seed-native-cache.yml builds the same ABI.
-            android-abis: arm64-v8a
-            # Byte-identical to the iOS lane above and to seed-native-cache.yml.
-            fingerprint-env: |
-                APP_VARIANT=e2e
-            repack-env: |
-                APP_VARIANT=e2e
-            expect-config: |
-                name=suuudokuuu (E2E)
-                android.package=com.vitaliiyehorov.suuudokuuu.e2e
-            build-env: |
-                APP_VARIANT=e2e
-            # The same e2e suite as iOS, against Pixel 6 emulators leased from
-            # the simlock farm.
-            e2e-dir: e2e
-            e2e-runner-labels: '["self-hosted","linux-portable-4x8"]'
-            e2e-workers: '2'
-            e2e-retries: '1'
-            e2e-timeout-minutes: 45
-            e2e-in-plan-job: true
-            simlock-url: https://simlock.vitaliiyehorov.dev
-        secrets:
-            simlock-token: ${{ secrets.SIMLOCK_TOKEN }}
+  android:
+    name: Android E2E
+    needs: [tested]
+    if: ${{ !cancelled() && needs.tested.outputs.passed != 'true' }}
+    permissions:
+      contents: read
+      packages: write
+      actions: read
+    uses: rnw-community/mobile-ci/.github/workflows/android-e2e.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
+    with:
+      control-runner-labels: '["self-hosted","linux-portable-2x4"]'
+      install-command: bun install --frozen-lockfile
+      package-manager: bun
+      exempt-paths: |
+        docs/**
+        **/*.md
+      trigger-paths: |
+        .github/workflows/mobile-e2e.yml
+        .github/workflows/pr.yml
+        .github/workflows/tested-tree.yml
+        patches/**
+        e2e/**
+      target-packages: |
+        @suuudokuuu/game-app
+        @suuudokuuu/app-tests
+      targets: >-
+        [{"name":"e2e","appDir":"apps/game-app","appId":"com.vitaliiyehorov.suuudokuuu.e2e","prebuildCommand":"npx expo prebuild -p android --clean --no-install"}]
+      # The APK builds on Linux, and 8 GiB is what keeps D8 from being OOM-killed.
+      build-runner-labels: '["self-hosted","trf-linux-amd64-4x8"]'
+      gradle-task: ":app:assembleRelease"
+      gradle-args: "-x lint -x lintVitalAnalyzeRelease -x lintAnalyzeRelease"
+      # The farm's emulators are arm64-v8a. Part of the native key, so
+      # seed-native-cache.yml builds the same ABI.
+      android-abis: arm64-v8a
+      # Byte-identical to the iOS lane above and to seed-native-cache.yml.
+      fingerprint-env: |
+        APP_VARIANT=e2e
+      repack-env: |
+        APP_VARIANT=e2e
+      expect-config: |
+        name=suuudokuuu (E2E)
+        android.package=com.vitaliiyehorov.suuudokuuu.e2e
+      build-env: |
+        APP_VARIANT=e2e
+      # The same e2e suite as iOS, against Pixel 6 emulators leased from
+      # the simlock farm.
+      e2e-dir: e2e
+      e2e-runner-labels: '["self-hosted","linux-portable-4x8"]'
+      e2e-workers: "2"
+      e2e-retries: "1"
+      e2e-timeout-minutes: 45
+      e2e-in-plan-job: true
+      simlock-url: https://simlock.vitaliiyehorov.dev
+    secrets:
+      simlock-token: ${{ secrets.SIMLOCK_TOKEN }}

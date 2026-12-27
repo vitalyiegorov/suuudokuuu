@@ -1,13 +1,13 @@
-import { DailyArchiveDay } from './daily-archive-day.component.tsx';
+import { DailyArchiveDay } from "./daily-archive-day.component.tsx";
 
 interface Props {
-    dates: readonly string[];
+  dates: readonly string[];
 }
 
 export const DailyArchiveList = ({ dates }: Props) => (
-    <ul className="link-list">
-        {dates.map(date => (
-            <DailyArchiveDay date={date} key={date} />
-        ))}
-    </ul>
+  <ul className="link-list">
+    {dates.map((date) => (
+      <DailyArchiveDay date={date} key={date} />
+    ))}
+  </ul>
 );

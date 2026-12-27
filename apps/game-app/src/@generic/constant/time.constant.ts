@@ -4,8 +4,8 @@ const HoursPerDay = 24;
 const SecondsPerHour = SecondsPerMinute * MinutesPerHour;
 
 export const TimeConstant = {
-    millisecondsPerSecond: 1000,
-    secondsPerMinute: SecondsPerMinute,
-    secondsPerHour: SecondsPerHour,
-    secondsPerDay: SecondsPerHour * HoursPerDay
+  millisecondsPerSecond: 1000,
+  secondsPerMinute: SecondsPerMinute,
+  secondsPerHour: SecondsPerHour,
+  secondsPerDay: SecondsPerHour * HoursPerDay,
 };

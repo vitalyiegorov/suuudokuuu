@@ -21,7 +21,7 @@ msgstr "{0, plural, one {# misstag} other {# misstag}}"
 msgid "{appName} · v{version}"
 msgstr "{appName} · v{version}"
 
-#: src/challenge/screen/challenge-accept.screen.tsx
+#: src/challenge/component/challenge-arsenal-header.component.tsx
 msgid "{arsenalCardCount, plural, one {# technique} other {# techniques}}"
 msgstr "{arsenalCardCount, plural, one {# teknik} other {# tekniker}}"
 
@@ -42,19 +42,19 @@ msgstr "{cell} kan inte vara {values}"
 msgid "{cellName} sees every highlighted digit except one."
 msgstr "{cellName} ser alla markerade siffror utom en."
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "{clueCount, plural, one {# clue · more than one solution} other {# clues · more than one solution}}"
 msgstr "{clueCount, plural, one {# ledtråd · mer än en lösning} other {# ledtrådar · mer än en lösning}}"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in box {box}"
 msgstr "{count, plural, =2 {Två {digit}:or i ruta {box}} other {# st {digit} i ruta {box}}}"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in column {column}"
 msgstr "{count, plural, =2 {Två {digit}:or i kolumn {column}} other {# st {digit} i kolumn {column}}}"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in row {row}"
 msgstr "{count, plural, =2 {Två {digit}:or i rad {row}} other {# st {digit} i rad {row}}}"
 
@@ -163,7 +163,7 @@ msgstr "{value, plural, one {# minut} other {# minuter}}"
 msgid "{value, plural, one {# second} other {# seconds}}"
 msgstr "{value, plural, one {# sekund} other {# sekunder}}"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "{valueList} måste ligga i baslinjerna, så {eliminationList}."
 
@@ -187,7 +187,7 @@ msgstr "✕ ingen plats för {value}"
 msgid "A “+” means this puzzle is at least SE {seRatingCeilingText}. Beyond that point, puzzles can chain into very long solutions, so we cap the displayed number instead of chasing false precision."
 msgstr "Ett ”+” betyder att det här sudokut är minst SE {seRatingCeilingText}. Bortom den punkten kan lösningarna kedjas ihop till väldigt långa resonemang, så vi sätter ett tak för det visade talet i stället för att låtsas om en precision som inte finns."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "A chain links the highlighted ends, so {firstEnd} or {lastEnd} is true."
 msgstr "En kedja förbinder de markerade ändarna, så {firstEnd} eller {lastEnd} är sann."
 
@@ -199,7 +199,7 @@ msgstr "Ett direkt avslöjande kostar en nivå först när du använder det."
 msgid "A little room between cells"
 msgstr "Lite utrymme mellan rutorna"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "En tångcell är alltid {valueList} och varje markerad cell ser båda tängerna, så {eliminationList}."
 
@@ -215,11 +215,11 @@ msgstr "Anta utmaningen"
 msgid "Accept challenge?"
 msgstr "Anta utmaningen?"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Add games, statistics, and themes from a backup file"
 msgstr "Lägg till spel, statistik och teman från en säkerhetskopia"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Adjust the digits on the Sudoku board"
 msgstr "Justera siffrorna på sudokubrädet"
 
@@ -270,8 +270,8 @@ msgstr "Android-installation"
 msgid "Animate completed rows, columns, and boxes"
 msgstr "Animera färdiga rader, kolumner och block"
 
+#: src/setting/component/settings-display-section.component.tsx
 #: src/setting/hook/use-settings-option-sheet-config.hook.ts
-#: src/setting/screen/settings.screen.tsx
 msgid "Animations"
 msgstr "Animationer"
 
@@ -323,15 +323,15 @@ msgstr "Tillbaka"
 msgid "Backup"
 msgstr "Säkerhetskopia"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Backup imported"
 msgstr "Säkerhetskopian importerades"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-export-row.component.tsx
 msgid "Backup not exported"
 msgstr "Säkerhetskopian exporterades inte"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Backup not imported"
 msgstr "Säkerhetskopian importerades inte"
 
@@ -390,7 +390,7 @@ msgstr "Bortom taket"
 msgid "Board cells"
 msgstr "Brädets rutor"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Board colors and screen appearance"
 msgstr "Brädets färger och skärmens utseende"
 
@@ -402,7 +402,7 @@ msgstr "Brädets tillstånd skiljs åt med ljushet och konturer, inte med färgt
 msgid "Box (3×3 cells)"
 msgstr "Ruta (3×3 celler)"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "Block {regionNumber} har bara en tom cell kvar, så {value} hamnar där."
 
@@ -439,7 +439,7 @@ msgstr "Lugnt spel"
 #: src/game/hook/use-share-game.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
 #: src/play/screen/pause.screen.tsx
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
@@ -462,8 +462,8 @@ msgstr "Kandidater"
 msgid "Cell Forcing Chain"
 msgstr "Tvingande cellkedja"
 
+#: src/setting/component/settings-game-section.component.tsx
 #: src/setting/hook/use-settings-option-sheet-config.hook.ts
-#: src/setting/screen/settings.screen.tsx
 msgid "Cell spacing"
 msgstr "Rutavstånd"
 
@@ -478,7 +478,7 @@ msgstr "Utmaning"
 msgid "Challenge back"
 msgstr "Utmana tillbaka"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Challenge lost"
 msgstr "Utmaning förlorad"
 
@@ -494,7 +494,7 @@ msgstr "Utmaningsläge"
 msgid "Challenge runs cannot be paused and record when you leave the app"
 msgstr "Utmaningsrundor kan inte pausas och registrerar när du lämnar appen"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Challenge won"
 msgstr "Utmaning vunnen"
 
@@ -518,7 +518,7 @@ msgstr "Kolla in detta sudoku!"
 msgid "check this digit"
 msgstr "kontrollera siffran"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "Checking…"
 msgstr "Kontrollerar…"
 
@@ -576,7 +576,7 @@ msgstr "Färgblindanpassad"
 msgid "Column"
 msgstr "Kolumn"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Column {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "Kolumn {regionNumber} har bara en tom cell kvar, så {value} hamnar där."
 
@@ -646,7 +646,7 @@ msgstr "Skapa tema"
 msgid "Custom theme"
 msgstr "Anpassat tema"
 
-#: src/setting/screen/themes.screen.tsx
+#: src/setting/component/theme-list-row.component.tsx
 msgid "Customize"
 msgstr "Anpassa"
 
@@ -676,7 +676,7 @@ msgstr "Faroaccent"
 msgid "Dark"
 msgstr "Mörk"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Dark mode"
 msgstr "Mörkt läge"
 
@@ -684,7 +684,7 @@ msgstr "Mörkt läge"
 msgid "Dark overlay"
 msgstr "Mörkt överlägg"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Dead even"
 msgstr "Helt jämnt"
 
@@ -727,7 +727,7 @@ msgstr "Svårighetsgrad"
 msgid "Difficulty rating {ratingLabel}"
 msgstr "Svårighetsbetyg {ratingLabel}"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Dim a completed digit in the numpad instead of removing it"
 msgstr "Nedtona en ifylld siffra i sifferpanelen istället för att ta bort den"
 
@@ -739,7 +739,7 @@ msgstr "Ignorera ändringar?"
 msgid "Dismiss setup spotlight"
 msgstr "Stäng introduktionsrutan"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Display"
 msgstr "Visning"
 
@@ -763,7 +763,7 @@ msgstr "Duplicera"
 msgid "Each correct placement starts with a base value:"
 msgstr "Varje korrekt placering börjar med ett grundvärde:"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "Each highlighted group has one more candidate than cells, and the two groups share a digit that only one of them can hold."
 msgstr "Varje framhävd grupp har en kandidat mer än antalet celler, och de två grupperna delar en siffra som bara en av dem kan innehålla."
 
@@ -779,11 +779,11 @@ msgstr "Varje markerad cell ser alla framhävda celler, så {eliminationList}."
 msgid "Easy"
 msgstr "Lätt"
 
-#: src/setting/screen/themes.screen.tsx
+#: src/setting/component/theme-list-row.component.tsx
 msgid "Edit"
 msgstr "Redigera"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "Hur det än går hamnar {valueList} i en cell som de markerade cellerna ser, så {eliminationList}."
 
@@ -807,7 +807,7 @@ msgstr "{remaining, plural, one {Ange {value}, # kvar att placera} other {Ange {
 msgid "Enter a theme name"
 msgstr "Ange ett temanamn"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "Enter the printed clues"
 msgstr "Skriv in de tryckta siffrorna"
 
@@ -819,19 +819,19 @@ msgstr "Felruta"
 msgid "Español"
 msgstr "Español"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Evenly matched"
 msgstr "Jämn match"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 msgstr "Varje annan tom cell har två kandidater, så {value} måste in i den markerade cellen för att undvika ett dödligt mönster."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 msgstr "Varje möjlighet slutar i en motsägelse eller samma resultat, så {eliminationList}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Every possibility in the highlighted cells leads to {value} in the marked cell."
 msgstr "Varje möjlighet i de markerade cellerna leder till {value} i den markerade cellen."
 
@@ -843,7 +843,7 @@ msgstr "Expert"
 msgid "Expert grid"
 msgstr "Expertrutnät"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-export-row.component.tsx
 msgid "Export backup"
 msgstr "Exportera säkerhetskopia"
 
@@ -904,7 +904,7 @@ msgstr "Grundläggande"
 msgid "Français"
 msgstr "Français"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "From the highlighted cells, every possibility is followed until it hits a contradiction or the same result."
 msgstr "Från de markerade cellerna följs varje möjlighet tills den når en motsägelse eller samma resultat."
 
@@ -912,7 +912,7 @@ msgstr "Från de markerade cellerna följs varje möjlighet tills den når en mo
 msgid "Full House"
 msgstr "Sista lediga rutan"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Game"
 msgstr "Spel"
 
@@ -929,11 +929,11 @@ msgstr "Spelinställningar"
 msgid "Games"
 msgstr "Partier"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Games, statistics, and themes from the file are added to this device. Nothing here is removed, and your settings stay as they are."
 msgstr "Spel, statistik och teman från filen läggs till på den här enheten. Inget tas bort och dina inställningar förblir oförändrade."
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Games, statistics, and themes from the file are now on this device."
 msgstr "Spel, statistik och teman från filen finns nu på den här enheten."
 
@@ -1064,7 +1064,7 @@ msgstr "Hem"
 msgid "How difficulty is rated"
 msgstr "Så betygsätts svårighetsgraden"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "How much the board and screens may move"
 msgstr "Hur mycket brädet och skärmarna får röra sig"
 
@@ -1093,7 +1093,7 @@ msgstr "Om {path} → {cell} skulle behöva vara {value}, vilket inte längre ä
 msgid "If {path} → {value} has no place left in the outlined cells. So {assumptionCell} is not {assumptionValue}."
 msgstr "Om {path} → {value} har ingen plats kvar i de inramade cellerna. Alltså är {assumptionCell} inte {assumptionValue}."
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Import"
 msgstr "Importera"
 
@@ -1103,19 +1103,19 @@ msgstr "Importera"
 msgid "Import a puzzle"
 msgstr "Importera ett pussel"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Import backup"
 msgstr "Importera säkerhetskopia"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Import backup?"
 msgstr "Importera säkerhetskopia?"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in column {columnNumber}."
 msgstr "I block {boxNumber} passar {valueList} bara i de framhävda cellerna, och alla ligger i kolumn {columnNumber}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
 msgstr "I block {boxNumber} passar {valueList} bara i de framhävda cellerna, och alla ligger i rad {rowNumber}."
 
@@ -1127,11 +1127,11 @@ msgstr "I block {regionNumber} får siffrorna {digitList} bara plats i cellerna 
 msgid "In box {regionNumber}, {value} fits in only one cell."
 msgstr "I block {regionNumber} passar {value} bara i en cell."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "In box {regionNumber}, {value} fits only in the marked cell."
 msgstr "I block {regionNumber} passar {value} bara i den markerade cellen."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "I kolumn {columnNumber} passar {valueList} bara i de framhävda cellerna, och alla ligger i block {boxNumber}."
 
@@ -1143,7 +1143,7 @@ msgstr "I kolumn {regionNumber} får siffrorna {digitList} bara plats i cellerna
 msgid "In column {regionNumber}, {value} fits in only one cell."
 msgstr "I kolumn {regionNumber} passar {value} bara i en cell."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "In column {regionNumber}, {value} fits only in the marked cell."
 msgstr "I kolumn {regionNumber} passar {value} bara i den markerade cellen."
 
@@ -1155,19 +1155,19 @@ msgstr "I rad {regionNumber} får siffrorna {digitList} bara plats i cellerna {c
 msgid "In row {regionNumber}, {value} fits in only one cell."
 msgstr "I rad {regionNumber} passar {value} bara i en cell."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "In row {regionNumber}, {value} fits only in the marked cell."
 msgstr "I rad {regionNumber} passar {value} bara i den markerade cellen."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In row {rowNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "I rad {rowNumber} passar {valueList} bara i de framhävda cellerna, och alla ligger i block {boxNumber}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In the highlighted base lines, {valueList} fits only in the highlighted cells, so it is locked into the cover lines."
 msgstr "I de markerade baslinjerna passar {valueList} bara i de markerade cellerna, så det är låst i täckningslinjerna."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In the highlighted box, {valueList} fits only on one row and one column, and the highlighted pair outside the box holds {valueList} at one end or the other."
 msgstr "I det framhävda blocket passar {valueList} bara på en rad och i en kolumn, och det framhävda paret utanför blocket innehåller {valueList} i den ena eller andra änden."
 
@@ -1219,7 +1219,7 @@ msgstr "Jellyfish"
 msgid "Keep cell selected"
 msgstr "Behåll vald ruta"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Keep completed digits"
 msgstr "Behåll ifyllda siffror"
 
@@ -1231,8 +1231,8 @@ msgstr "Behåll alla animationer även när systemet begränsar rörelse"
 msgid "Keep selection after tapping outside the board"
 msgstr "Behåll markeringen efter tryck utanför brädet"
 
+#: src/setting/component/settings-game-section.component.tsx
 #: src/setting/hook/use-settings-option-sheet-config.hook.ts
-#: src/setting/screen/settings.screen.tsx
 msgid "Language"
 msgstr "Språk"
 
@@ -1244,7 +1244,7 @@ msgstr "Stor"
 msgid "Larger digits for easier reading"
 msgstr "Större siffror för enklare läsning"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Left-handed layout"
 msgstr "Vänsterhänt layout"
 
@@ -1353,7 +1353,7 @@ msgstr "Kanske senare"
 msgid "Medium"
 msgstr "Medel"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Menus, settings, and game text"
 msgstr "Menyer, inställningar och speltext"
 
@@ -1380,11 +1380,11 @@ msgstr "Misstag"
 msgid "Move"
 msgstr "Drag"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Move the landscape controls panel to the left of the board"
 msgstr "Flytta kontrollpanelen i liggande läge till vänster om brädet"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/hook/use-theme-editor-draft.hook.ts
 msgid "My theme"
 msgstr "Mitt tema"
 
@@ -1489,7 +1489,7 @@ msgstr "ingen paus"
 msgid "No puzzle found on the clipboard"
 msgstr "Inget pussel i urklipp"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "No solution"
 msgstr "Ingen lösning"
 
@@ -1517,8 +1517,8 @@ msgstr "Anteckningsläge"
 msgid "Number pad"
 msgstr "Sifferpanel"
 
+#: src/setting/component/settings-game-section.component.tsx
 #: src/setting/hook/use-settings-option-sheet-config.hook.ts
-#: src/setting/screen/settings.screen.tsx
 msgid "Number size"
 msgstr "Sifferstorlek"
 
@@ -1554,11 +1554,11 @@ msgstr "Erbjud ledtrådar även i sudokun på Mardröm, Helvete och Oändlighet"
 msgid "OK"
 msgstr "OK"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 msgstr "Ena änden av kedjan är alltid sann och varje markerad kandidat krockar med båda ändarna, så {eliminationList}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 msgstr "En av grupperna måste innehålla {valueList}, och varje markerad cell ser alla {valueList} i båda grupperna, så {eliminationList}."
 
@@ -1603,8 +1603,8 @@ msgstr "Öppnar installationsdialogen för den registrerade enheten"
 msgid "Opens this commit on GitHub"
 msgstr "Öppnar denna commit på GitHub"
 
+#: src/challenge/component/challenge-result-headline.component.tsx
 #: src/challenge/component/challenge-result-margin-card.component.tsx
-#: src/challenge/screen/challenge-result.screen.tsx
 msgid "Out of mistakes"
 msgstr "Slut på misstag"
 
@@ -1781,7 +1781,7 @@ msgstr "Läser sudokut…"
 msgid "Ready for a real challenge"
 msgstr "Redo för en riktig utmaning"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "Ready to play · {difficulty}"
 msgstr "Redo att spela · {difficulty}"
 
@@ -1872,7 +1872,7 @@ msgstr "Rival"
 msgid "Rival challenged you"
 msgstr "Rivalen utmanade dig"
 
-#: src/challenge/screen/challenge-accept.screen.tsx
+#: src/challenge/component/challenge-arsenal-header.component.tsx
 msgid "Rival's arsenal"
 msgstr "Rivalens arsenal"
 
@@ -1888,7 +1888,7 @@ msgstr "Rivalens tid att slå"
 msgid "Row"
 msgstr "Rad"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Row {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "Rad {regionNumber} har bara en tom cell kvar, så {value} hamnar där."
 
@@ -1940,7 +1940,7 @@ msgstr "Spara"
 msgid "Save anyway"
 msgstr "Spara ändå"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-export-row.component.tsx
 msgid "Save your games, statistics, and themes to a file"
 msgstr "Spara dina spel, din statistik och dina teman i en fil"
 
@@ -2006,7 +2006,7 @@ msgid "Send the puzzle to solve from scratch, or hand off your run to continue e
 msgstr "Skicka sudokut för att lösas från början, eller lämna över din runda för att fortsätta någon annanstans."
 
 #: src/setting/component/settings-page-content.component.tsx
-#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-select-setting.hook.ts
 #: src/setting/screen/settings.screen.tsx
 #: src/shell/component/floating-tab-layout.component.tsx
 #: src/shell/component/native-tab-layout.component.tsx
@@ -2138,7 +2138,7 @@ msgstr "Löst med ledtrådar"
 msgid "Some color combinations are hard to read. Save anyway?"
 msgstr "Vissa färgkombinationer är svåra att läsa. Spara ändå?"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Space between Sudoku cells"
 msgstr "Avstånd mellan Sudoku-rutor"
 
@@ -2294,11 +2294,11 @@ msgstr "Text på ifylld list i sifferpanelen"
 msgid "Text on ink"
 msgstr "Text på bläck"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "The backup could not be added to this device. Please try again."
 msgstr "Säkerhetskopian kunde inte läggas till på den här enheten. Försök igen."
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-export-row.component.tsx
 msgid "The backup file could not be saved. Please try again."
 msgstr "Säkerhetskopian kunde inte sparas som fil. Försök igen."
 
@@ -2314,23 +2314,23 @@ msgstr "De framhävda cellerna rymmer exakt lika många siffror som det finns ce
 msgid "The highlighted cells leave {value} only one place."
 msgstr "De markerade cellerna lämnar bara en plats åt {value}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "The highlighted cells leave only {value} for the marked cell."
 msgstr "De markerade cellerna lämnar bara {value} för den markerade cellen."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 msgstr "De framhävda cellerna delar sina siffror mellan raden eller kolumnen och blocket utan att upprepa någon, så {eliminationList}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "The highlighted cells split into two colors for {valueList}, and exactly one color holds every {valueList}."
 msgstr "De markerade cellerna delas i två färger för {valueList}, och exakt en färg innehåller varje {valueList}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "The highlighted cells would form a deadly pattern of {valueList} that leaves the puzzle with two solutions."
 msgstr "De markerade cellerna skulle bilda ett dödligt mönster av {valueList} som lämnar pusslet med två lösningar."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "The highlighted cells would leave a deadly pattern of {valueList}."
 msgstr "De markerade cellerna skulle lämna ett dödligt mönster av {valueList}."
 
@@ -2338,11 +2338,11 @@ msgstr "De markerade cellerna skulle lämna ett dödligt mönster av {valueList}
 msgid "The install link could not be opened. Check your browser settings and try again."
 msgstr "Installationslänken kunde inte öppnas. Kontrollera webbläsarens inställningar och försök igen."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "The marked cell sees every highlighted digit except {value}."
 msgstr "Den markerade cellen ser alla markerade siffror utom {value}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "De markerade cellerna ser antingen båda färgerna eller bär en färg som motsäger sig själv, så {eliminationList}."
 
@@ -2356,7 +2356,7 @@ msgid "Their time to beat"
 msgstr "Deras tid att slå"
 
 #: src/app/settings/themes/index.tsx
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 #: src/setting/screen/themes.screen.tsx
 msgid "Theme"
 msgstr "Tema"
@@ -2370,7 +2370,7 @@ msgstr "Temaredigerare"
 msgid "Theme name"
 msgstr "Temanamn"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "These cells conflict"
 msgstr "De här rutorna krockar"
 
@@ -2378,15 +2378,15 @@ msgstr "De här rutorna krockar"
 msgid "This board did not go your way. The fight for freedom in Ukraine continues. Every $1 makes a difference."
 msgstr "Det här brädet blev inte klart den här gången. Kampen för frihet i Ukraina fortsätter. Varje donation på 1 $ gör skillnad."
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "This file is not a {appName} backup, or it was made by a newer version of the app."
 msgstr "Den här filen är ingen säkerhetskopia från {appName}, eller så skapades den av en nyare version av appen."
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "This puzzle could not be checked"
 msgstr "Pusslet kunde inte kontrolleras"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "This puzzle is already complete"
 msgstr "Det här pusslet är redan färdigt"
 
@@ -2437,7 +2437,7 @@ msgstr "Pytteliten"
 msgid "Tips for high scores"
 msgstr "Tips för höga poäng"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "För att undvika det dödliga mönstret gäller {eliminationList}."
 
@@ -2522,7 +2522,7 @@ msgstr "Okänd"
 msgid "Upcoming"
 msgstr "Kommande"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Use a dark color scheme"
 msgstr "Använd ett mörkt färgschema"
 
@@ -2602,7 +2602,7 @@ msgstr "Varma gulddetaljer för ett ljusare bräde"
 msgid "We could not load the latest development build. Please try again."
 msgstr "Den senaste utvecklingsversionen kunde inte läsas in. Försök igen."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "Whichever way the highlighted pivot cell is solved, one of its pincer cells becomes {valueList}."
 msgstr "Hur den markerade pivotcellen än löses blir en av dess tångceller {valueList}."
 
@@ -2671,7 +2671,7 @@ msgstr "XYZ-Wing"
 msgid "You"
 msgstr "Du"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "You beat your rival"
 msgstr "Du besegrade din rival"
 
@@ -2703,7 +2703,7 @@ msgstr "Din bästa runda"
 msgid "Your browser may ask for permission to install unknown apps. Android will also show an operating-system security warning before installation."
 msgstr "Webbläsaren kan be om tillåtelse att installera appar från okända källor. Android visar också en säkerhetsvarning från operativsystemet före installationen."
 
-#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-select-setting.hook.ts
 msgid "Your change could not be saved. Please try again."
 msgstr "Ändringen kunde inte sparas. Försök igen."
 
@@ -2724,7 +2724,7 @@ msgstr "Din utveckling"
 msgid "Your recording"
 msgstr "Din inspelning"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Your rival was faster"
 msgstr "Din rival var snabbare"
 

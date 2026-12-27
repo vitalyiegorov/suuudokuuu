@@ -1,1 +1,1 @@
-export type UkraineSupportCardContextType = 'neutral' | 'winner' | 'loser';
+export type UkraineSupportCardContextType = "neutral" | "winner" | "loser";

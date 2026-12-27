@@ -1,3 +1,3 @@
 export enum DifficultyComplexityOptionSelectorsEnum {
-    Option = 'DifficultyComplexityOptionSelectors.Option'
+  Option = "DifficultyComplexityOptionSelectors.Option",
 }

@@ -1,52 +1,52 @@
-import { isDefined } from '@rnw-community/shared';
+import { isDefined } from "@rnw-community/shared";
 
-import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
+import type { BitInputStream, BitOutputStream } from "@thi.ng/bitstream";
 
 const getPositionBits = (length: number): number => {
-    let bits = 0;
-    let capacity = 1;
+  let bits = 0;
+  let capacity = 1;
 
-    while (capacity < length) {
-        bits += 1;
-        capacity *= 2;
-    }
+  while (capacity < length) {
+    bits += 1;
+    capacity *= 2;
+  }
 
-    return bits;
+  return bits;
 };
 
 const write = (out: BitOutputStream, emptyCells: number[], cellIndexes: number[]): void => {
-    for (const cellIndex of cellIndexes) {
-        const position = emptyCells.indexOf(cellIndex);
+  for (const cellIndex of cellIndexes) {
+    const position = emptyCells.indexOf(cellIndex);
 
-        if (position === -1) {
-            throw new Error('Invalid cell position');
-        }
-
-        const width = getPositionBits(emptyCells.length);
-
-        if (width > 0) {
-            out.write(position, width);
-        }
-
-        emptyCells.splice(position, 1);
+    if (position === -1) {
+      throw new Error("Invalid cell position");
     }
+
+    const width = getPositionBits(emptyCells.length);
+
+    if (width > 0) {
+      out.write(position, width);
+    }
+
+    emptyCells.splice(position, 1);
+  }
 };
 
 const read = (input: BitInputStream, emptyCells: number[], count: number): number[] => {
-    const cellIndexes: number[] = [];
+  const cellIndexes: number[] = [];
 
-    for (let cellIndex = 0; cellIndex < count; cellIndex += 1) {
-        const width = getPositionBits(emptyCells.length);
-        const [emptyCell] = emptyCells.splice(width > 0 ? input.read(width) : 0, 1);
+  for (let cellIndex = 0; cellIndex < count; cellIndex += 1) {
+    const width = getPositionBits(emptyCells.length);
+    const [emptyCell] = emptyCells.splice(width > 0 ? input.read(width) : 0, 1);
 
-        if (!isDefined(emptyCell)) {
-            throw new Error('Invalid cell position');
-        }
-
-        cellIndexes.push(emptyCell);
+    if (!isDefined(emptyCell)) {
+      throw new Error("Invalid cell position");
     }
 
-    return cellIndexes;
+    cellIndexes.push(emptyCell);
+  }
+
+  return cellIndexes;
 };
 
 export const cellPositionsCodec = { read, write } as const;

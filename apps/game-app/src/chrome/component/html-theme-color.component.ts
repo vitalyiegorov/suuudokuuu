@@ -1,5 +1,5 @@
 interface Props {
-    readonly color: string;
+  readonly color: string;
 }
 
 export const HtmlThemeColor = (_props: Props) => null;

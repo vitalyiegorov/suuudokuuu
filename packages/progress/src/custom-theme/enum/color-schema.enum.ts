@@ -1,4 +1,4 @@
 export enum ColorSchemaEnum {
-    Light = 'light',
-    Dark = 'dark'
+  Light = "light",
+  Dark = "dark",
 }

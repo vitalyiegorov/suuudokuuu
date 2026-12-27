@@ -1,3 +1,3 @@
-import { SpacingConstant } from '@suuudokuuu/theme';
+import { SpacingConstant } from "@suuudokuuu/theme";
 
 export const GameNumpadWideGapConstant = SpacingConstant.lg;

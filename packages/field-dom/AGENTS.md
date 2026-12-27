@@ -7,7 +7,7 @@ Lightweight React DOM components that render a `@suuudokuuu/field-core` `FieldEn
 ```bash
 bun run test              # Unit tests
 bun run test:coverage     # With coverage report
-bun run ts                # TypeScript check
+bun run typecheck         # TypeScript check
 ```
 
 ## Ownership Boundary

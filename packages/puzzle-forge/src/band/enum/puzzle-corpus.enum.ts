@@ -1,4 +1,4 @@
 export enum PuzzleCorpusEnum {
-    HELL = 'HELL',
-    INFINITY = 'INFINITY'
+  HELL = "HELL",
+  INFINITY = "INFINITY",
 }

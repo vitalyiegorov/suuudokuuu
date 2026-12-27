@@ -1,26 +1,26 @@
 {
-    "name": "@suuudokuuu/progress",
-    "version": "2.53.0",
-    "private": true,
-    "type": "module",
-    "sideEffects": false,
-    "exports": {
-        ".": "./src/index.ts"
-    },
-    "scripts": {
-        "test": "CI=false bun test --parallel=4 --timeout=60000 ./test",
-        "test:coverage": "CI=false bun test --parallel=4 --timeout=60000 --coverage ./test",
-        "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
-    },
-    "dependencies": {
-        "@suuudokuuu/encoder": "workspace:*",
-        "@suuudokuuu/generator": "workspace:*",
-        "@suuudokuuu/techniques": "workspace:*",
-        "effect": "4.2.1"
-    },
-    "devDependencies": {
-        "@effect/vitest": "4.2.1",
-        "@suuudokuuu/field-core": "workspace:*",
-        "@suuudokuuu/test-kit": "workspace:*"
-    }
+  "name": "@suuudokuuu/progress",
+  "version": "2.53.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "CI=false bun test --parallel=4 --timeout=60000 ./test",
+    "test:coverage": "CI=false bun test --parallel=4 --timeout=60000 --coverage ./test",
+    "typecheck": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
+  },
+  "dependencies": {
+    "@suuudokuuu/encoder": "workspace:*",
+    "@suuudokuuu/generator": "workspace:*",
+    "@suuudokuuu/techniques": "workspace:*",
+    "effect": "4.2.1"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.2.1",
+    "@suuudokuuu/field-core": "workspace:*",
+    "@suuudokuuu/test-kit": "workspace:*"
+  }
 }

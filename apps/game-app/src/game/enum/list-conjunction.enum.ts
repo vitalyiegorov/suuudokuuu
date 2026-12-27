@@ -1,4 +1,4 @@
 export enum ListConjunctionEnum {
-    AND = 'AND',
-    OR = 'OR'
+  AND = "AND",
+  OR = "OR",
 }

@@ -1,43 +1,45 @@
-import { Trans } from '@lingui/react/macro';
-import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
-import * as Effect from 'effect/Effect';
-import { use } from 'react';
-import { Pressable } from 'react-native';
+import { Trans } from "@lingui/react/macro";
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import * as Effect from "effect/Effect";
+import { use } from "react";
+import { Pressable } from "react-native";
 
-import { emptyFn } from '@rnw-community/shared';
+import { emptyFn } from "@rnw-community/shared";
 
-import { BlackText } from '../../chrome/component/black-text.component.tsx';
-import { GameContext } from '../context/game.context.ts';
-import { HintPanelSelectorsEnum } from '../enum/hint-panel-selectors.enum.ts';
-import { HintPanelShowAnswerStyles as styles } from '../style/hint-panel-show-answer.style.ts';
-import { runCurrentRunCommand } from '../util/run-current-run-command.util.ts';
+import { BlackText } from "../../chrome/component/black-text.component.tsx";
+import { GameContext } from "../context/game.context.ts";
+import { HintPanelSelectorsEnum } from "../enum/hint-panel-selectors.enum.ts";
+import { HintPanelShowAnswerStyles as styles } from "../style/hint-panel-show-answer.style.ts";
+import { runCurrentRunCommand } from "../util/run-current-run-command.util.ts";
 
 const showAnswerHitSlop = 12;
 
 export const HintPanelShowAnswer = () => {
-    const { engine } = use(GameContext);
+  const { engine } = use(GameContext);
 
-    const handleShowAnswer = () => {
-        const revealedLevelCount = engine.hintSkipToEnd();
+  const handleShowAnswer = () => {
+    const revealedLevelCount = engine.hintSkipToEnd();
 
-        if (revealedLevelCount > 0) {
-            void runCurrentRunCommand(currentRunService =>
-                Effect.replicateEffect(currentRunService.revealHintLevel, revealedLevelCount, { discard: true })
-            ).catch(emptyFn);
-        }
-    };
+    if (revealedLevelCount > 0) {
+      void runCurrentRunCommand((currentRunService) =>
+        Effect.replicateEffect(currentRunService.revealHintLevel, revealedLevelCount, {
+          discard: true,
+        }),
+      ).catch(emptyFn);
+    }
+  };
 
-    return (
-        <Pressable
-            accessibilityRole="button"
-            hitSlop={showAnswerHitSlop}
-            onPress={handleShowAnswer}
-            style={styles.button}
-            testID={HintPanelSelectorsEnum.SHOW_ANSWER_BUTTON}
-        >
-            <BlackText maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={styles.text}>
-                <Trans>Show answer</Trans>
-            </BlackText>
-        </Pressable>
-    );
+  return (
+    <Pressable
+      accessibilityRole="button"
+      hitSlop={showAnswerHitSlop}
+      onPress={handleShowAnswer}
+      style={styles.button}
+      testID={HintPanelSelectorsEnum.SHOW_ANSWER_BUTTON}
+    >
+      <BlackText maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={styles.text}>
+        <Trans>Show answer</Trans>
+      </BlackText>
+    </Pressable>
+  );
 };

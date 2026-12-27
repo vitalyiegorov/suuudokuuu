@@ -1,23 +1,23 @@
-import { DifficultyEnum } from '@suuudokuuu/generator';
+import { DifficultyEnum } from "@suuudokuuu/generator";
 
-import type { ThemeInterface } from '@suuudokuuu/theme';
+import type { ThemeInterface } from "@suuudokuuu/theme";
 
 export const difficultyComplexityRailOptionGetColor = (
-    theme: Pick<ThemeInterface, 'colors'>,
-    difficulty: DifficultyEnum,
-    isSelected: boolean
+  theme: Pick<ThemeInterface, "colors">,
+  difficulty: DifficultyEnum,
+  isSelected: boolean,
 ): string => {
-    if (isSelected && difficulty === DifficultyEnum.Hell) {
-        return theme.colors.danger;
-    }
+  if (isSelected && difficulty === DifficultyEnum.Hell) {
+    return theme.colors.danger;
+  }
 
-    if (isSelected && difficulty === DifficultyEnum.Infinity) {
-        return theme.colors.accent;
-    }
+  if (isSelected && difficulty === DifficultyEnum.Infinity) {
+    return theme.colors.accent;
+  }
 
-    if (isSelected) {
-        return theme.colors.text.primary;
-    }
+  if (isSelected) {
+    return theme.colors.text.primary;
+  }
 
-    return theme.colors.text.hint;
+  return theme.colors.text.hint;
 };

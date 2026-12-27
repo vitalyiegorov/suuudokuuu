@@ -1,9 +1,9 @@
 {
-    "extends": "../tsconfig.json",
-    "compilerOptions": {
-        "tsBuildInfoFile": "../node_modules/.cache/tsbuildinfo.vercel-functions.json",
-        "types": ["node"]
-    },
-    "include": ["./"],
-    "exclude": []
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "../node_modules/.cache/tsbuildinfo.vercel-functions.json",
+    "types": ["node"]
+  },
+  "include": ["./"],
+  "exclude": []
 }

@@ -15,6 +15,6 @@ https://cs.uwaterloo.ca/~a23gao/cs486686_s19/slides/lec06_csp_backtracking_searc
 ## TODO
 
 - [ ] optimize puzzle generation performance
-    - [ ] Remove clues in the center block first as it is more constrained?
-    - [ ] Use `Minimum Remaining Values`: pick the blank cell with the fewest legal candidates and try those (shuffled) first
+  - [ ] Remove clues in the center block first as it is more constrained?
+  - [ ] Use `Minimum Remaining Values`: pick the blank cell with the fewest legal candidates and try those (shuffled) first
 - [ ] add 90%+ code coverage and extensive test cases

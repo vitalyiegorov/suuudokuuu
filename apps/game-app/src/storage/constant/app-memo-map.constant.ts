@@ -1,3 +1,3 @@
-import * as Layer from 'effect/Layer';
+import * as Layer from "effect/Layer";
 
 export const appMemoMap = Layer.makeMemoMapUnsafe();

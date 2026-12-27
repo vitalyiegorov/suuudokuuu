@@ -1,3 +1,3 @@
 export enum HeaderBackButtonSelectorsEnum {
-    Root = 'HeaderBackButtonSelectors.Root'
+  Root = "HeaderBackButtonSelectors.Root",
 }

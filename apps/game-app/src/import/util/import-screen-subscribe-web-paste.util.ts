@@ -1,4 +1,6 @@
-import { emptyFn } from '@rnw-community/shared';
+import { emptyFn } from "@rnw-community/shared";
 
-export const importScreenSubscribeWebPaste: (onPaste: (text: string) => void, onPasteImage: (uri: string) => void) => () => void = () =>
-    emptyFn;
+export const importScreenSubscribeWebPaste: (
+  onPaste: (text: string) => void,
+  onPasteImage: (uri: string) => void,
+) => () => void = () => emptyFn;

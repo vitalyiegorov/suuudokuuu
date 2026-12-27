@@ -1,41 +1,53 @@
-import { Trans } from '@lingui/react/macro';
-import { Text, View } from 'react-native';
+import { Trans } from "@lingui/react/macro";
+import { Text, View } from "react-native";
 
-import { useTimerText } from '../../@generic/hook/use-timer-text.hook.ts';
-import { BlackText } from '../../chrome/component/black-text.component.tsx';
-import { ReplayControlsStyles as styles } from '../style/replay-controls.style.ts';
+import { useTimerText } from "../../@generic/hook/use-timer-text.hook.ts";
+import { BlackText } from "../../chrome/component/black-text.component.tsx";
+import { ReplayControlsStyles as styles } from "../style/replay-controls.style.ts";
 
-import { ReplayScrubber } from './replay-scrubber.component.tsx';
+import { ReplayScrubber } from "./replay-scrubber.component.tsx";
 
-import type { ChallengeAwayRangeInterface } from '../../challenge/interface/challenge-away-range.interface.ts';
-import type { ReactNode } from 'react';
+import type { ChallengeAwayRangeInterface } from "../../challenge/interface/challenge-away-range.interface.ts";
+import type { ReactNode } from "react";
 
 interface Props {
-    readonly awayRanges: ChallengeAwayRangeInterface[];
-    readonly children: ReactNode;
-    readonly currentStep: number;
-    readonly elapsedTime: number;
-    readonly onScrubStep: (step: number) => void;
-    readonly totalSteps: number;
+  readonly awayRanges: ChallengeAwayRangeInterface[];
+  readonly children: ReactNode;
+  readonly currentStep: number;
+  readonly elapsedTime: number;
+  readonly onScrubStep: (step: number) => void;
+  readonly totalSteps: number;
 }
 
-export const ReplayStepCard = ({ awayRanges, children, currentStep, elapsedTime, onScrubStep, totalSteps }: Props) => {
-    const elapsedTimeText = useTimerText(elapsedTime);
+export const ReplayStepCard = ({
+  awayRanges,
+  children,
+  currentStep,
+  elapsedTime,
+  onScrubStep,
+  totalSteps,
+}: Props) => {
+  const elapsedTimeText = useTimerText(elapsedTime);
 
-    return (
-        <View style={styles.card}>
-            {children}
+  return (
+    <View style={styles.card}>
+      {children}
 
-            <View style={styles.metaRow}>
-                <BlackText style={styles.metaText}>
-                    <Trans>Move</Trans> <Text style={styles.metaValue}>{currentStep}</Text>/{totalSteps}
-                </BlackText>
-                <BlackText style={styles.metaText}>
-                    <Trans>Step time</Trans> <Text style={styles.metaValue}>{elapsedTimeText}</Text>
-                </BlackText>
-            </View>
+      <View style={styles.metaRow}>
+        <BlackText style={styles.metaText}>
+          <Trans>Move</Trans> <Text style={styles.metaValue}>{currentStep}</Text>/{totalSteps}
+        </BlackText>
+        <BlackText style={styles.metaText}>
+          <Trans>Step time</Trans> <Text style={styles.metaValue}>{elapsedTimeText}</Text>
+        </BlackText>
+      </View>
 
-            <ReplayScrubber awayRanges={awayRanges} currentStep={currentStep} onScrubStep={onScrubStep} totalSteps={totalSteps} />
-        </View>
-    );
+      <ReplayScrubber
+        awayRanges={awayRanges}
+        currentStep={currentStep}
+        onScrubStep={onScrubStep}
+        totalSteps={totalSteps}
+      />
+    </View>
+  );
 };

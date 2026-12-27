@@ -1,7 +1,7 @@
-import { StyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from "react-native-unistyles";
 
 export const WinnerScreenActionsStyles = StyleSheet.create(() => ({
-    button: {
-        width: '100%'
-    }
+  button: {
+    width: "100%",
+  },
 }));

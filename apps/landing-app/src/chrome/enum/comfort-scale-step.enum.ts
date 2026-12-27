@@ -1,5 +1,5 @@
 export enum ComfortScaleStepEnum {
-    DEFAULT = 'default',
-    LARGE = 'large',
-    LARGEST = 'largest'
+  DEFAULT = "default",
+  LARGE = "large",
+  LARGEST = "largest",
 }

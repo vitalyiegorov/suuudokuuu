@@ -1,3 +1,3 @@
 export interface FetchEndpoint {
-    fetch: (request: Request) => Promise<Response>;
+  fetch: (request: Request) => Promise<Response>;
 }

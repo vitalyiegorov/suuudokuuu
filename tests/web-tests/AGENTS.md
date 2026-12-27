@@ -11,8 +11,8 @@ bunx --no-install turbo run export:web --filter=@suuudokuuu/game-app
 bun run turbo run build --filter=@suuudokuuu/landing-app
 bun run --cwd tests/web-tests playwright install chromium
 bun run --cwd tests/web-tests test:e2e
-bun run --cwd tests/web-tests ts
-bun run --cwd tests/web-tests lint
+bun run --cwd tests/web-tests typecheck
+bun run lint
 ```
 
 `test:e2e` starts `serve --single` over `apps/game-app/dist` on port 4173 and a plain `serve` over

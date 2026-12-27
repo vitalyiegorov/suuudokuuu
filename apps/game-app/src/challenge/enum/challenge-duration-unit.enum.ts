@@ -1,6 +1,6 @@
 export enum ChallengeDurationUnitEnum {
-    DAY = 'DAY',
-    HOUR = 'HOUR',
-    MINUTE = 'MINUTE',
-    SECOND = 'SECOND'
+  DAY = "DAY",
+  HOUR = "HOUR",
+  MINUTE = "MINUTE",
+  SECOND = "SECOND",
 }

@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from "react-native-unistyles";
 
 const CircleSize = 40;
 const HaloWidth = 4;
@@ -7,65 +7,65 @@ const WeekdayLineHeight = 14;
 const ColumnGap = 7;
 
 export const DailyWeekDayStyles = StyleSheet.create(() => ({
-    circle: {
-        alignItems: 'center',
-        borderRadius: CircleSize / 2,
-        height: CircleSize,
-        justifyContent: 'center',
-        width: CircleSize
-    },
-    column: {
-        alignItems: 'center',
-        flex: 1,
-        gap: ColumnGap
-    },
-    dayOfMonth: {
-        fontSize: 15,
-        fontVariant: ['tabular-nums'],
-        fontWeight: '700',
-        lineHeight: 18
-    },
-    dayOfMonthToday: {
-        fontWeight: '800'
-    },
-    halo: {
-        alignItems: 'center',
-        borderRadius: HaloSize / 2,
-        borderWidth: HaloWidth,
-        height: HaloSize,
-        justifyContent: 'center',
-        margin: -HaloWidth,
-        width: HaloSize
-    },
-    link: {
-        height: CircleSize,
-        position: 'absolute',
-        top: WeekdayLineHeight + ColumnGap
-    },
-    linkToNext: {
-        end: 0,
-        start: '50%'
-    },
-    linkToPrevious: {
-        end: '50%',
-        start: 0
-    },
-    missed: {
-        borderStyle: 'dashed',
-        borderWidth: 1.5
-    },
-    today: {
-        borderWidth: 2.5
-    },
-    upcoming: {
-        borderWidth: 1.5
-    },
-    weekday: {
-        fontSize: 12,
-        fontWeight: '600',
-        lineHeight: WeekdayLineHeight
-    },
-    weekdayToday: {
-        fontWeight: '700'
-    }
+  circle: {
+    alignItems: "center",
+    borderRadius: CircleSize / 2,
+    height: CircleSize,
+    justifyContent: "center",
+    width: CircleSize,
+  },
+  column: {
+    alignItems: "center",
+    flex: 1,
+    gap: ColumnGap,
+  },
+  dayOfMonth: {
+    fontSize: 15,
+    fontVariant: ["tabular-nums"],
+    fontWeight: "700",
+    lineHeight: 18,
+  },
+  dayOfMonthToday: {
+    fontWeight: "800",
+  },
+  halo: {
+    alignItems: "center",
+    borderRadius: HaloSize / 2,
+    borderWidth: HaloWidth,
+    height: HaloSize,
+    justifyContent: "center",
+    margin: -HaloWidth,
+    width: HaloSize,
+  },
+  link: {
+    height: CircleSize,
+    position: "absolute",
+    top: WeekdayLineHeight + ColumnGap,
+  },
+  linkToNext: {
+    end: 0,
+    start: "50%",
+  },
+  linkToPrevious: {
+    end: "50%",
+    start: 0,
+  },
+  missed: {
+    borderStyle: "dashed",
+    borderWidth: 1.5,
+  },
+  today: {
+    borderWidth: 2.5,
+  },
+  upcoming: {
+    borderWidth: 1.5,
+  },
+  weekday: {
+    fontSize: 12,
+    fontWeight: "600",
+    lineHeight: WeekdayLineHeight,
+  },
+  weekdayToday: {
+    fontWeight: "700",
+  },
 }));

@@ -1,13 +1,14 @@
-import { ENTRY_GRID } from '../constant/entry-grid.constant.ts';
+import { ENTRY_GRID } from "../constant/entry-grid.constant.ts";
 
 interface Props {
-    cellCount: number;
+  cellCount: number;
 }
 
 export const SolverEntryCountNotice = ({ cellCount }: Props) => (
-    <p className="solver-notice" data-tone="error" role="status">
-        That text holds {cellCount} cells, but a sudoku needs exactly {ENTRY_GRID.CELL_COUNT}. Each digit 1 to 9 is a given and each ., 0,
-        -, x, * or _ is a blank; spaces, line breaks, | and + are ignored. The grid keeps its last complete puzzle until the text adds up to{' '}
-        {ENTRY_GRID.CELL_COUNT} cells.
-    </p>
+  <p className="solver-notice" data-tone="error" role="status">
+    That text holds {cellCount} cells, but a sudoku needs exactly {ENTRY_GRID.CELL_COUNT}. Each
+    digit 1 to 9 is a given and each ., 0, -, x, * or _ is a blank; spaces, line breaks, | and + are
+    ignored. The grid keeps its last complete puzzle until the text adds up to{" "}
+    {ENTRY_GRID.CELL_COUNT} cells.
+  </p>
 );

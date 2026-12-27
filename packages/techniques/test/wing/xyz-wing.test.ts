@@ -1,41 +1,53 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it } from "bun:test";
 
-import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { Sudoku, defaultSudokuConfig } from "@suuudokuuu/generator";
 
-import { CandidateContext } from '../../src/@generic/class/candidate-context.class.ts';
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
-import { XYZWingTechnique } from '../../src/wing/technique/xyz-wing.technique.ts';
-import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util.ts';
-import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util.ts';
+import { CandidateContext } from "../../src/@generic/class/candidate-context.class.ts";
+import { SolutionTechniqueEnum } from "../../src/@generic/enum/solution-technique.enum.ts";
+import { XYZWingTechnique } from "../../src/wing/technique/xyz-wing.technique.ts";
+import { createCandidateContextFromMap } from "../@generic/util/create-candidate-context-from-map.util.ts";
+import { expectTechniqueResults } from "../@generic/util/expect-technique-results.util.ts";
 
-describe('XYZWingTechnique', () => {
-    it('finds a three-candidate pivot with two restricted pincers', () => {
-        expect.assertions(1);
+describe("XYZWingTechnique", () => {
+  it("finds a three-candidate pivot with two restricted pincers", () => {
+    expect.assertions(1);
 
-        const context = createCandidateContextFromMap([0, 0, [1, 2, 3]], [1, 1, [3, 4]], [0, 1, [1, 3]], [1, 0, [2, 3]]);
+    const context = createCandidateContextFromMap(
+      [0, 0, [1, 2, 3]],
+      [1, 1, [3, 4]],
+      [0, 1, [1, 3]],
+      [1, 0, [2, 3]],
+    );
 
-        expectTechniqueResults(context, new XYZWingTechnique().find(context), [
-            {
-                technique: SolutionTechniqueEnum.XYZWing,
-                kind: 'elimination',
-                result: [1, 1, 3],
-                eliminations: [[1, 1, 3]],
-                reasonCells: [
-                    [0, 0],
-                    [0, 1],
-                    [1, 0]
-                ]
-            }
-        ]);
-    });
+    expectTechniqueResults(context, new XYZWingTechnique().find(context), [
+      {
+        technique: SolutionTechniqueEnum.XYZWing,
+        kind: "elimination",
+        result: [1, 1, 3],
+        eliminations: [[1, 1, 3]],
+        reasonCells: [
+          [0, 0],
+          [0, 1],
+          [1, 0],
+        ],
+      },
+    ]);
+  });
 
-    it('does not eliminate candidates on a real board without a wing', () => {
-        const context = CandidateContext.fromSudoku(
-            Sudoku.fromString('000000051000000023004005000000000600000130000007680000429006500370400000810000000', defaultSudokuConfig)
-        );
+  it("does not eliminate candidates on a real board without a wing", () => {
+    const context = CandidateContext.fromSudoku(
+      Sudoku.fromString(
+        "000000051000000023004005000000000600000130000007680000429006500370400000810000000",
+        defaultSudokuConfig,
+      ),
+    );
 
-        expect(context.getBlankCells().some(cell => context.getCandidates(cell).length === 3)).toBe(true);
-        expect(context.getBlankCells().some(cell => context.getCandidates(cell).length === 2)).toBe(true);
-        expect(new XYZWingTechnique().find(context)).toEqual([]);
-    });
+    expect(context.getBlankCells().some((cell) => context.getCandidates(cell).length === 3)).toBe(
+      true,
+    );
+    expect(context.getBlankCells().some((cell) => context.getCandidates(cell).length === 2)).toBe(
+      true,
+    );
+    expect(new XYZWingTechnique().find(context)).toEqual([]);
+  });
 });

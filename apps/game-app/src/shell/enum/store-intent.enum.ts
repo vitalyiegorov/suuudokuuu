@@ -1,5 +1,5 @@
 export enum StoreIntentEnum {
-    EXPERT = 'expert',
-    QUIET = 'quiet',
-    TECHNIQUES = 'techniques'
+  EXPERT = "expert",
+  QUIET = "quiet",
+  TECHNIQUES = "techniques",
 }

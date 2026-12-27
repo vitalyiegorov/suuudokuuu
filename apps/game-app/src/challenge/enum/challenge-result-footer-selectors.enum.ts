@@ -1,3 +1,3 @@
 export enum ChallengeResultFooterSelectorsEnum {
-    HomeButton = 'ChallengeResultFooterSelectors.HomeButton'
+  HomeButton = "ChallengeResultFooterSelectors.HomeButton",
 }

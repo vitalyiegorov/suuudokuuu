@@ -1,24 +1,24 @@
 {
-    "name": "@suuudokuuu/grid-vision",
-    "version": "2.53.0",
-    "private": true,
-    "type": "module",
-    "sideEffects": false,
-    "exports": {
-        ".": "./src/index.ts"
-    },
-    "scripts": {
-        "capture:fixtures": "bun scripts/capture-app-fixtures.ts",
-        "render:fixtures": "bun scripts/render-synthetic-fixtures.ts",
-        "test": "bun test --parallel=4 --timeout=60000 ./test",
-        "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test",
-        "train": "bun scripts/train-digit-classifier.ts",
-        "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
-    },
-    "devDependencies": {
-        "@expo-google-fonts/inter": "0.4.3",
-        "@napi-rs/canvas": "1.2.1",
-        "@playwright/test": "1.66.1",
-        "jpeg-js": "0.4.4"
-    }
+  "name": "@suuudokuuu/grid-vision",
+  "version": "2.53.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "capture:fixtures": "bun scripts/capture-app-fixtures.ts",
+    "render:fixtures": "bun scripts/render-synthetic-fixtures.ts",
+    "test": "bun test --parallel=4 --timeout=60000 ./test",
+    "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test",
+    "train": "bun scripts/train-digit-classifier.ts",
+    "typecheck": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
+  },
+  "devDependencies": {
+    "@expo-google-fonts/inter": "0.4.3",
+    "@napi-rs/canvas": "1.2.1",
+    "@playwright/test": "1.66.1",
+    "jpeg-js": "0.4.4"
+  }
 }

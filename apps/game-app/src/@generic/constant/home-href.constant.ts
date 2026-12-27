@@ -1,1 +1,1 @@
-export const HomeHrefConstant = '/';
+export const HomeHrefConstant = "/";

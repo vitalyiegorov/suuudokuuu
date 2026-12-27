@@ -1,4 +1,4 @@
-import type { ChallengeAwayRangeInterface } from '../interface/challenge-away-range.interface.ts';
+import type { ChallengeAwayRangeInterface } from "../interface/challenge-away-range.interface.ts";
 
 export const getChallengeAwaySeconds = (ranges: ChallengeAwayRangeInterface[]): number =>
-    ranges.reduce((total, range) => total + range.durationSeconds, 0);
+  ranges.reduce((total, range) => total + range.durationSeconds, 0);

@@ -1,322 +1,322 @@
 name: Pull Request
 env:
-    TURBO_TEAM: vitalyiegorov
-    TURBO_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-    PR_NUMBER: ${{ github.event.pull_request.number }}
-    RCT_USE_PREBUILT_RNCORE: 1
-    RCT_USE_RN_DEP: 1
+  TURBO_TEAM: vitalyiegorov
+  TURBO_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+  PR_NUMBER: ${{ github.event.pull_request.number }}
+  RCT_USE_PREBUILT_RNCORE: 1
+  RCT_USE_RN_DEP: 1
 
 concurrency:
-    group: pr-${{ github.event.pull_request.number || github.ref }}
-    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: pr-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 on:
-    pull_request:
+  pull_request:
 
 permissions:
-    contents: read
+  contents: read
 
 jobs:
-    changes:
-        name: Detect mobile changes
-        runs-on: [self-hosted, linux-portable-2x4]
-        timeout-minutes: 10
-        permissions:
-            contents: read
-        outputs:
-            mobile: ${{ steps.mobile.outputs.mobile }}
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                  persist-credentials: false
-                  filter: blob:none
-                  sparse-checkout: .github
-
-            - name: Classify changed paths
-              id: mobile
-              shell: bash
-              env:
-                  BASE_SHA: ${{ github.event.pull_request.base.sha }}
-              run: |
-                  set -euo pipefail
-                  mobile=true
-                  base_sha="$BASE_SHA"
-                  head_sha="$GITHUB_SHA"
-
-                  if [ -z "$base_sha" ] || [ -z "$head_sha" ]; then
-                    echo '::warning::Missing pull request base or head SHA; mobile E2E remains required.'
-                  elif git fetch --no-tags --depth=1 origin "$base_sha" && changed_paths=$(git diff --name-only --no-renames "$base_sha" "$head_sha"); then
-                    echo 'Changed paths:'
-                    if [ -z "$changed_paths" ]; then
-                      echo '(none)'
-                      echo '::warning::Diff is empty; mobile E2E remains required.'
-                    else
-                      printf '%s\n' "$changed_paths"
-                      only_documentation_changes=true
-                      while IFS= read -r changed_path; do
-                        case "$changed_path" in
-                          docs/*)
-                            ;;
-                          *.md)
-                            ;;
-                          */*)
-                            only_documentation_changes=false
-                            ;;
-                          *)
-                            only_documentation_changes=false
-                            ;;
-                        esac
-                      done <<< "$changed_paths"
-
-                      if [ "$only_documentation_changes" = true ]; then
-                        mobile=false
-                      fi
-                    fi
-                  else
-                    echo '::warning::Unable to compare pull request base to head; mobile E2E remains required.'
-                  fi
-
-                  echo "Mobile impact: $mobile"
-                  echo "mobile=$mobile" >> "$GITHUB_OUTPUT"
-
-    code-quality:
-        name: Code quality
-        permissions:
-            contents: read
-        uses: ./.github/workflows/code-quality.yml
-        secrets:
-            VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-
-    mobile-e2e:
-        # Starts alongside code-quality instead of after it: the e2e plan/build
-        # is the long pole, and Required CI still fails the PR on either. A fork
-        # gets no SIMLOCK_TOKEN, so its iOS suite could not lease a simulator.
-        if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
-        # Each nesting level can only narrow the token, so the scopes mobile-ci's
-        # plan job needs to read a published base binary have to be granted here
-        # as well as on the jobs inside mobile-e2e.yml. Granting them only there
-        # leaves the token at contents: read and every pull request silently
-        # compiles native code instead of repacking.
-        permissions:
-            contents: read
-            packages: write
-            actions: read
-            pull-requests: read
-        uses: ./.github/workflows/mobile-e2e.yml
-        secrets:
-            SIMLOCK_TOKEN: ${{ secrets.SIMLOCK_TOKEN }}
-
-    web-e2e:
-        if: ${{ needs.changes.outputs.mobile == 'true' }}
-        needs: [changes]
-        permissions:
-            contents: read
-            actions: read
-            pull-requests: read
-        uses: ./.github/workflows/web-e2e.yml
-        secrets:
-            VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-
-    web-preview:
-        name: Vercel preview Web
-        if: ${{ needs.changes.outputs.mobile == 'true' && github.event.pull_request.head.repo.full_name == github.repository }}
-        needs: [changes]
-        runs-on: [self-hosted, linux-portable-4x8]
-        timeout-minutes: 30
-        permissions:
-            contents: read
-            deployments: write
-            pull-requests: write
-        environment:
-            name: preview-web-pr-${{ github.event.number }}
-            url: ${{ steps.deploy.outputs.preview_url }}
-        env:
-            VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-            VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                  persist-credentials: false
-                  filter: blob:none
-                  sparse-checkout: |
-                      /*
-                      !/apps/game-app/fastlane/screenshots/variants
-                      !/apps/game-app/fastlane/metadata/android
-                      !/apps/game-app/fastlane/creative-assets
-                  sparse-checkout-cone-mode: false
-
-            - name: Setup Bun
-              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-              with:
-                  bun-version-file: package.json
-                  no-cache: true
-
-            - name: Restore Bun's install cache
-              uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-              with:
-                  path: ~/.bun/install/cache
-                  key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
-                  restore-keys: bun-${{ runner.os }}-
-
-            - name: Setup Node
-              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-              with:
-                  node-version-file: .nvmrc
-
-            - name: Install dependencies
-              run: bun install --frozen-lockfile
-
-            - name: Build expo web
-              run: bunx --no-install turbo run export:web --filter=@suuudokuuu/game-app
-
-            - name: Build landing export
-              run: bunx --no-install turbo run build --filter=@suuudokuuu/landing-app
-
-            - name: Pull Vercel project settings
-              working-directory: apps/game-app
-              env:
-                  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-              run: bunx --no-install vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
-
-            - name: Build Vercel output
-              working-directory: apps/game-app
-              run: bun run build:vercel
-
-            - name: Deploy Vercel preview
-              id: deploy
-              working-directory: apps/game-app
-              shell: bash
-              env:
-                  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-              run: |
-                  set -euo pipefail
-                  preview_url=$(bunx --no-install vercel deploy --prebuilt --archive=tgz --token="$VERCEL_TOKEN" 2>vercel-deploy.log | tail -n1)
-                  if [[ "$preview_url" != https://* ]]; then
-                    echo "::error::Vercel deploy did not return a preview URL. Got: $preview_url"
-                    cat vercel-deploy.log
-                    exit 1
-                  fi
-                  echo "Preview URL: $preview_url"
-                  echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
-
-            - name: Comment preview URL
-              uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-              env:
-                  PREVIEW_URL: ${{ steps.deploy.outputs.preview_url }}
-              with:
-                  script: |
-                      const marker = '<!-- suuudokuuu-web-preview -->';
-                      const body = [
-                          marker,
-                          '### Web preview',
-                          '',
-                          `${process.env.PREVIEW_URL} (commit ${context.payload.pull_request.head.sha.slice(0, 7)})`
-                      ].join('\n');
-                      const { data: comments } = await github.rest.issues.listComments({
-                          ...context.repo,
-                          issue_number: context.issue.number
-                      });
-                      const existingComment = comments.find(comment => comment.body?.startsWith(marker));
-                      if (existingComment) {
-                          await github.rest.issues.updateComment({ ...context.repo, comment_id: existingComment.id, body });
-                      } else {
-                          await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
-                      }
-
-    eas-preview:
-        name: EAS Update preview
-        if: ${{ needs.changes.outputs.mobile == 'true' }}
-        needs: [changes]
-        permissions:
-            contents: write
-            pull-requests: write
-        uses: rnw-community/mobile-ci/.github/workflows/expo-ota-preview.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
+  changes:
+    name: Detect mobile changes
+    runs-on: [self-hosted, linux-portable-2x4]
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      mobile: ${{ steps.mobile.outputs.mobile }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-            app-dir: apps/game-app
-            scheme: suuudokuuu
-            ota-backend: eas
-            eas-profile: preview
-            install-command: bun install --frozen-lockfile
-            package-manager: bun
-            runner-labels: '["self-hosted","trf-linux-amd64-4x8"]'
-        secrets:
-            EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: .github
 
-    lint-workflows:
-        name: Lint workflows
-        runs-on: [self-hosted, linux-portable-2x4]
-        timeout-minutes: 5
-        permissions:
-            contents: read
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                  persist-credentials: false
-                  filter: blob:none
-                  sparse-checkout: .github
+      - name: Classify changed paths
+        id: mobile
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          mobile=true
+          base_sha="$BASE_SHA"
+          head_sha="$GITHUB_SHA"
 
-            - name: Run actionlint
-              shell: bash
-              env:
-                  ACTIONLINT_VERSION: 1.7.12
-                  ACTIONLINT_SHA256_AMD64: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
-                  ACTIONLINT_SHA256_ARM64: 325e971b6ba9bfa504672e29be93c24981eeb1c07576d730e9f7c8805afff0c6
-              run: |
-                  set -euo pipefail
-                  case "$(uname -m)" in
-                    x86_64) arch=amd64; checksum="$ACTIONLINT_SHA256_AMD64" ;;
-                    aarch64|arm64) arch=arm64; checksum="$ACTIONLINT_SHA256_ARM64" ;;
-                    *) echo "::error::No pinned actionlint build for $(uname -m)"; exit 1 ;;
-                  esac
-                  dir="$(mktemp -d)"
-                  archive="actionlint_${ACTIONLINT_VERSION}_linux_${arch}.tar.gz"
-                  curl -fsSL --retry 3 -o "$dir/$archive" "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${archive}"
-                  echo "${checksum}  $dir/$archive" | sha256sum -c -
-                  tar -xzf "$dir/$archive" -C "$dir" actionlint
-                  "$dir/actionlint" -color
+          if [ -z "$base_sha" ] || [ -z "$head_sha" ]; then
+            echo '::warning::Missing pull request base or head SHA; mobile E2E remains required.'
+          elif git fetch --no-tags --depth=1 origin "$base_sha" && changed_paths=$(git diff --name-only --no-renames "$base_sha" "$head_sha"); then
+            echo 'Changed paths:'
+            if [ -z "$changed_paths" ]; then
+              echo '(none)'
+              echo '::warning::Diff is empty; mobile E2E remains required.'
+            else
+              printf '%s\n' "$changed_paths"
+              only_documentation_changes=true
+              while IFS= read -r changed_path; do
+                case "$changed_path" in
+                  docs/*)
+                    ;;
+                  *.md)
+                    ;;
+                  */*)
+                    only_documentation_changes=false
+                    ;;
+                  *)
+                    only_documentation_changes=false
+                    ;;
+                esac
+              done <<< "$changed_paths"
 
-    required-ci:
-        if: ${{ always() }}
-        needs: [changes, lint-workflows, code-quality, mobile-e2e, web-e2e]
-        name: Required CI
-        permissions: {}
-        # Reads needs.* only: the smallest fleet shape, no checkout.
-        runs-on: [self-hosted, linux-portable-2x4]
-        timeout-minutes: 5
-        steps:
-            - name: Verify required jobs
-              env:
-                  CHANGES_RESULT: ${{ needs.changes.result }}
-                  LINT_WORKFLOWS_RESULT: ${{ needs.lint-workflows.result }}
-                  MOBILE_RESULT: ${{ needs.changes.outputs.mobile }}
-                  CODE_QUALITY_RESULT: ${{ needs.code-quality.result }}
-                  MOBILE_E2E_RESULT: ${{ needs.mobile-e2e.result }}
-                  WEB_E2E_RESULT: ${{ needs.web-e2e.result }}
-                  FORK_PULL_REQUEST: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
-              run: |
-                  set -euo pipefail
-                  summary="changes=$CHANGES_RESULT, lint-workflows=$LINT_WORKFLOWS_RESULT, code-quality=$CODE_QUALITY_RESULT, mobile=$MOBILE_RESULT, mobile-e2e=$MOBILE_E2E_RESULT, web-e2e=$WEB_E2E_RESULT"
-                  echo "CI summary: $summary"
-                  if [ "$CHANGES_RESULT" != 'success' ] || [ "$LINT_WORKFLOWS_RESULT" != 'success' ] || [ "$CODE_QUALITY_RESULT" != 'success' ]; then
-                    echo "::error::Required jobs did not succeed: $summary"
-                    exit 1
-                  fi
+              if [ "$only_documentation_changes" = true ]; then
+                mobile=false
+              fi
+            fi
+          else
+            echo '::warning::Unable to compare pull request base to head; mobile E2E remains required.'
+          fi
 
-                  if [ "$MOBILE_RESULT" = 'true' ] && [ "$MOBILE_E2E_RESULT" = 'success' ] && [ "$WEB_E2E_RESULT" = 'success' ]; then
-                    exit 0
-                  fi
+          echo "Mobile impact: $mobile"
+          echo "mobile=$mobile" >> "$GITHUB_OUTPUT"
 
-                  if [ "$MOBILE_RESULT" = 'false' ] && [ "$WEB_E2E_RESULT" = 'skipped' ] && { [ "$MOBILE_E2E_RESULT" = 'success' ] || { [ "$MOBILE_E2E_RESULT" = 'skipped' ] && [ "$FORK_PULL_REQUEST" = 'true' ]; }; }; then
-                    exit 0
-                  fi
+  code-quality:
+    name: Code quality
+    permissions:
+      contents: read
+    uses: ./.github/workflows/code-quality.yml
+    secrets:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
-                  if [ "$MOBILE_RESULT" = 'true' ] && [ "$FORK_PULL_REQUEST" = 'true' ]; then
-                    echo "::error::Mobile E2E needs SIMLOCK_TOKEN, which a fork pull request does not get: push the branch to this repository to run it."
-                    exit 1
-                  fi
+  mobile-e2e:
+    # Starts alongside code-quality instead of after it: the e2e plan/build
+    # is the long pole, and Required CI still fails the PR on either. A fork
+    # gets no SIMLOCK_TOKEN, so its iOS suite could not lease a simulator.
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    # Each nesting level can only narrow the token, so the scopes mobile-ci's
+    # plan job needs to read a published base binary have to be granted here
+    # as well as on the jobs inside mobile-e2e.yml. Granting them only there
+    # leaves the token at contents: read and every pull request silently
+    # compiles native code instead of repacking.
+    permissions:
+      contents: read
+      packages: write
+      actions: read
+      pull-requests: read
+    uses: ./.github/workflows/mobile-e2e.yml
+    secrets:
+      SIMLOCK_TOKEN: ${{ secrets.SIMLOCK_TOKEN }}
 
-                  echo "::error::Required jobs did not succeed: $summary"
-                  exit 1
+  web-e2e:
+    if: ${{ needs.changes.outputs.mobile == 'true' }}
+    needs: [changes]
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    uses: ./.github/workflows/web-e2e.yml
+    secrets:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+  web-preview:
+    name: Vercel preview Web
+    if: ${{ needs.changes.outputs.mobile == 'true' && github.event.pull_request.head.repo.full_name == github.repository }}
+    needs: [changes]
+    runs-on: [self-hosted, linux-portable-4x8]
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      deployments: write
+      pull-requests: write
+    environment:
+      name: preview-web-pr-${{ github.event.number }}
+      url: ${{ steps.deploy.outputs.preview_url }}
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/apps/game-app/fastlane/screenshots/variants
+            !/apps/game-app/fastlane/metadata/android
+            !/apps/game-app/fastlane/creative-assets
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+          no-cache: true
+
+      - name: Restore Bun's install cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build expo web
+        run: bunx --no-install turbo run export:web --filter=@suuudokuuu/game-app
+
+      - name: Build landing export
+        run: bunx --no-install turbo run build --filter=@suuudokuuu/landing-app
+
+      - name: Pull Vercel project settings
+        working-directory: apps/game-app
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: bunx --no-install vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
+
+      - name: Build Vercel output
+        working-directory: apps/game-app
+        run: bun run build:vercel
+
+      - name: Deploy Vercel preview
+        id: deploy
+        working-directory: apps/game-app
+        shell: bash
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          preview_url=$(bunx --no-install vercel deploy --prebuilt --archive=tgz --token="$VERCEL_TOKEN" 2>vercel-deploy.log | tail -n1)
+          if [[ "$preview_url" != https://* ]]; then
+            echo "::error::Vercel deploy did not return a preview URL. Got: $preview_url"
+            cat vercel-deploy.log
+            exit 1
+          fi
+          echo "Preview URL: $preview_url"
+          echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
+
+      - name: Comment preview URL
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          PREVIEW_URL: ${{ steps.deploy.outputs.preview_url }}
+        with:
+          script: |
+            const marker = '<!-- suuudokuuu-web-preview -->';
+            const body = [
+                marker,
+                '### Web preview',
+                '',
+                `${process.env.PREVIEW_URL} (commit ${context.payload.pull_request.head.sha.slice(0, 7)})`
+            ].join('\n');
+            const { data: comments } = await github.rest.issues.listComments({
+                ...context.repo,
+                issue_number: context.issue.number
+            });
+            const existingComment = comments.find(comment => comment.body?.startsWith(marker));
+            if (existingComment) {
+                await github.rest.issues.updateComment({ ...context.repo, comment_id: existingComment.id, body });
+            } else {
+                await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+            }
+
+  eas-preview:
+    name: EAS Update preview
+    if: ${{ needs.changes.outputs.mobile == 'true' }}
+    needs: [changes]
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: rnw-community/mobile-ci/.github/workflows/expo-ota-preview.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
+    with:
+      app-dir: apps/game-app
+      scheme: suuudokuuu
+      ota-backend: eas
+      eas-profile: preview
+      install-command: bun install --frozen-lockfile
+      package-manager: bun
+      runner-labels: '["self-hosted","trf-linux-amd64-4x8"]'
+    secrets:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+
+  lint-workflows:
+    name: Lint workflows
+    runs-on: [self-hosted, linux-portable-2x4]
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: .github
+
+      - name: Run actionlint
+        shell: bash
+        env:
+          ACTIONLINT_VERSION: 1.7.12
+          ACTIONLINT_SHA256_AMD64: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+          ACTIONLINT_SHA256_ARM64: 325e971b6ba9bfa504672e29be93c24981eeb1c07576d730e9f7c8805afff0c6
+        run: |
+          set -euo pipefail
+          case "$(uname -m)" in
+            x86_64) arch=amd64; checksum="$ACTIONLINT_SHA256_AMD64" ;;
+            aarch64|arm64) arch=arm64; checksum="$ACTIONLINT_SHA256_ARM64" ;;
+            *) echo "::error::No pinned actionlint build for $(uname -m)"; exit 1 ;;
+          esac
+          dir="$(mktemp -d)"
+          archive="actionlint_${ACTIONLINT_VERSION}_linux_${arch}.tar.gz"
+          curl -fsSL --retry 3 -o "$dir/$archive" "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${archive}"
+          echo "${checksum}  $dir/$archive" | sha256sum -c -
+          tar -xzf "$dir/$archive" -C "$dir" actionlint
+          "$dir/actionlint" -color
+
+  required-ci:
+    if: ${{ always() }}
+    needs: [changes, lint-workflows, code-quality, mobile-e2e, web-e2e]
+    name: Required CI
+    permissions: {}
+    # Reads needs.* only: the smallest fleet shape, no checkout.
+    runs-on: [self-hosted, linux-portable-2x4]
+    timeout-minutes: 5
+    steps:
+      - name: Verify required jobs
+        env:
+          CHANGES_RESULT: ${{ needs.changes.result }}
+          LINT_WORKFLOWS_RESULT: ${{ needs.lint-workflows.result }}
+          MOBILE_RESULT: ${{ needs.changes.outputs.mobile }}
+          CODE_QUALITY_RESULT: ${{ needs.code-quality.result }}
+          MOBILE_E2E_RESULT: ${{ needs.mobile-e2e.result }}
+          WEB_E2E_RESULT: ${{ needs.web-e2e.result }}
+          FORK_PULL_REQUEST: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          set -euo pipefail
+          summary="changes=$CHANGES_RESULT, lint-workflows=$LINT_WORKFLOWS_RESULT, code-quality=$CODE_QUALITY_RESULT, mobile=$MOBILE_RESULT, mobile-e2e=$MOBILE_E2E_RESULT, web-e2e=$WEB_E2E_RESULT"
+          echo "CI summary: $summary"
+          if [ "$CHANGES_RESULT" != 'success' ] || [ "$LINT_WORKFLOWS_RESULT" != 'success' ] || [ "$CODE_QUALITY_RESULT" != 'success' ]; then
+            echo "::error::Required jobs did not succeed: $summary"
+            exit 1
+          fi
+
+          if [ "$MOBILE_RESULT" = 'true' ] && [ "$MOBILE_E2E_RESULT" = 'success' ] && [ "$WEB_E2E_RESULT" = 'success' ]; then
+            exit 0
+          fi
+
+          if [ "$MOBILE_RESULT" = 'false' ] && [ "$WEB_E2E_RESULT" = 'skipped' ] && { [ "$MOBILE_E2E_RESULT" = 'success' ] || { [ "$MOBILE_E2E_RESULT" = 'skipped' ] && [ "$FORK_PULL_REQUEST" = 'true' ]; }; }; then
+            exit 0
+          fi
+
+          if [ "$MOBILE_RESULT" = 'true' ] && [ "$FORK_PULL_REQUEST" = 'true' ]; then
+            echo "::error::Mobile E2E needs SIMLOCK_TOKEN, which a fork pull request does not get: push the branch to this repository to run it."
+            exit 1
+          fi
+
+          echo "::error::Required jobs did not succeed: $summary"
+          exit 1

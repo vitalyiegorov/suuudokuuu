@@ -1,27 +1,27 @@
 {
-    "name": "@suuudokuuu/puzzle-forge",
-    "version": "2.53.0",
-    "private": true,
-    "sideEffects": false,
-    "exports": {
-        ".": "./src/index.ts"
-    },
-    "scripts": {
-        "test": "CI=false bun test --parallel=4 --timeout=60000 ./test",
-        "test:coverage": "CI=false bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts'",
-        "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
-    },
-    "dependencies": {
-        "@rnw-community/shared": "2.29.0",
-        "@suuudokuuu/generator": "workspace:*",
-        "@suuudokuuu/hell-corpus": "workspace:*",
-        "@suuudokuuu/rating": "workspace:*",
-        "@suuudokuuu/solver-bitmask": "workspace:*",
-        "@suuudokuuu/solver-core": "workspace:*",
-        "@suuudokuuu/techniques": "workspace:*"
-    },
-    "devDependencies": {
-        "@effect/vitest": "4.2.1",
-        "effect": "4.2.1"
-    }
+  "name": "@suuudokuuu/puzzle-forge",
+  "version": "2.53.0",
+  "private": true,
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "CI=false bun test --parallel=4 --timeout=60000 ./test",
+    "test:coverage": "CI=false bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts'",
+    "typecheck": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
+  },
+  "dependencies": {
+    "@rnw-community/shared": "2.29.0",
+    "@suuudokuuu/generator": "workspace:*",
+    "@suuudokuuu/hell-corpus": "workspace:*",
+    "@suuudokuuu/rating": "workspace:*",
+    "@suuudokuuu/solver-bitmask": "workspace:*",
+    "@suuudokuuu/solver-core": "workspace:*",
+    "@suuudokuuu/techniques": "workspace:*"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.2.1",
+    "effect": "4.2.1"
+  }
 }

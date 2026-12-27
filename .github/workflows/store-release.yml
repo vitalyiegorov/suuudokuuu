@@ -2,56 +2,56 @@
 name: Release to Stores
 
 on:
-    workflow_dispatch:
-        inputs:
-            platforms:
-                description: 'Stores to release'
-                type: choice
-                options:
-                    - ios,android
-                    - ios
-                    - android
-                default: ios,android
-            dry_run:
-                description: 'Only print the plan; change nothing in the stores'
-                type: boolean
-                default: true
-            ios_version:
-                description: 'iOS marketing version to submit (empty reads apps/game-app/package.json; set it when the last native build predates later OTA-only version bumps)'
-                type: string
-                default: ''
-            android_rollout:
-                description: 'Google Play rollout fraction (1 completes the release)'
-                type: string
-                default: '1'
+  workflow_dispatch:
+    inputs:
+      platforms:
+        description: "Stores to release"
+        type: choice
+        options:
+          - ios,android
+          - ios
+          - android
+        default: ios,android
+      dry_run:
+        description: "Only print the plan; change nothing in the stores"
+        type: boolean
+        default: true
+      ios_version:
+        description: "iOS marketing version to submit (empty reads apps/game-app/package.json; set it when the last native build predates later OTA-only version bumps)"
+        type: string
+        default: ""
+      android_rollout:
+        description: "Google Play rollout fraction (1 completes the release)"
+        type: string
+        default: "1"
 
 permissions:
-    contents: read
+  contents: read
 
 concurrency:
-    group: suuudokuuu-store-release
-    cancel-in-progress: false
+  group: suuudokuuu-store-release
+  cancel-in-progress: false
 
 jobs:
-    release:
-        name: Release
-        permissions:
-            contents: read
-        uses: rnw-community/mobile-ci/.github/workflows/store-release.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
-        with:
-            control-runner-labels: '["self-hosted","linux-portable-2x4"]'
-            platforms: ${{ inputs.platforms }}
-            dry-run: ${{ inputs.dry_run }}
-            version-file: apps/game-app/package.json
-            ios-app-id: '6449440933'
-            ios-version: ${{ inputs.ios_version }}
-            ios-release-type: AFTER_APPROVAL
-            android-package: com.vitaliiyehorov.suuudokuuu
-            android-from-track: internal
-            android-to-track: production
-            android-rollout: ${{ inputs.android_rollout }}
-        secrets:
-            ASC_API_KEY: ${{ secrets.EXPO_IOS_ASC_API_KEY }}
-            ASC_KEY_ID: ${{ secrets.EXPO_IOS_ASC_KEY_ID }}
-            ASC_ISSUER_ID: ${{ secrets.EXPO_IOS_ASC_ISSUER_ID }}
-            GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+  release:
+    name: Release
+    permissions:
+      contents: read
+    uses: rnw-community/mobile-ci/.github/workflows/store-release.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
+    with:
+      control-runner-labels: '["self-hosted","linux-portable-2x4"]'
+      platforms: ${{ inputs.platforms }}
+      dry-run: ${{ inputs.dry_run }}
+      version-file: apps/game-app/package.json
+      ios-app-id: "6449440933"
+      ios-version: ${{ inputs.ios_version }}
+      ios-release-type: AFTER_APPROVAL
+      android-package: com.vitaliiyehorov.suuudokuuu
+      android-from-track: internal
+      android-to-track: production
+      android-rollout: ${{ inputs.android_rollout }}
+    secrets:
+      ASC_API_KEY: ${{ secrets.EXPO_IOS_ASC_API_KEY }}
+      ASC_KEY_ID: ${{ secrets.EXPO_IOS_ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.EXPO_IOS_ASC_ISSUER_ID }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}

@@ -1,1 +1,1 @@
-export type CelebrationPulseVariantType = 'default' | 'hell' | 'infinity';
+export type CelebrationPulseVariantType = "default" | "hell" | "infinity";

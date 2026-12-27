@@ -1,16 +1,22 @@
 {
-    "compilerOptions": {
-        "target": "ES2023",
-        "module": "NodeNext",
-        "moduleResolution": "NodeNext",
-        "strict": true,
-        "noUncheckedIndexedAccess": true,
-        "exactOptionalPropertyTypes": true,
-        "allowUnusedLabels": false,
-        "noEmit": true,
-        "allowImportingTsExtensions": true,
-        "skipLibCheck": true,
-        "types": ["node"]
-    },
-    "include": ["e2e.config.ts", "media.config.ts", "media/**/*.ts", "support/**/*.ts", "tests/**/*.ts"]
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "allowUnusedLabels": false,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": [
+    "e2e.config.ts",
+    "media.config.ts",
+    "media/**/*.ts",
+    "support/**/*.ts",
+    "tests/**/*.ts"
+  ]
 }

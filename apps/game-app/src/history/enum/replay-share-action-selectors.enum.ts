@@ -1,3 +1,3 @@
 export enum ReplayShareActionSelectorsEnum {
-    Button = 'ReplayShareActionSelectors.Button'
+  Button = "ReplayShareActionSelectors.Button",
 }

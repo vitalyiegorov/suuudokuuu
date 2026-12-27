@@ -1,1 +1,1 @@
-export const HistoryMissingValueText = '—';
+export const HistoryMissingValueText = "—";

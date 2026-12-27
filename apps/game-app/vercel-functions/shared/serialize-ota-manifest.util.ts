@@ -1,44 +1,53 @@
-import type { BetaRelease } from './beta-release.interface.ts';
+import type { BetaRelease } from "./beta-release.interface.ts";
 
-const DevelopmentAppTitle = 'suuudokuuu (Dev)';
+const DevelopmentAppTitle = "suuudokuuu (Dev)";
 const XmlDeclaration = '<?xml version="1.0" encoding="UTF-8"?>';
-const XmlDocumentType = '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">';
+const XmlDocumentType =
+  '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">';
 const PlistOpeningTag = '<plist version="1.0">';
 
 const escapeXmlText = (value: string) =>
-    value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
+  value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
 
-export const serializeOtaManifest = ({ bundleVersion, ipaUrl }: Pick<BetaRelease, 'bundleVersion' | 'ipaUrl'>) =>
-    [
-        XmlDeclaration,
-        XmlDocumentType,
-        PlistOpeningTag,
-        '<dict>',
-        '    <key>items</key>',
-        '    <array>',
-        '        <dict>',
-        '            <key>assets</key>',
-        '            <array>',
-        '                <dict>',
-        '                    <key>kind</key>',
-        '                    <string>software-package</string>',
-        '                    <key>url</key>',
-        `                    <string>${escapeXmlText(ipaUrl)}</string>`,
-        '                </dict>',
-        '            </array>',
-        '            <key>metadata</key>',
-        '            <dict>',
-        '                <key>bundle-identifier</key>',
-        '                <string>com.vitalyiegorov.suuudokuuu.dev</string>',
-        '                <key>bundle-version</key>',
-        `                <string>${escapeXmlText(bundleVersion)}</string>`,
-        '                <key>kind</key>',
-        '                <string>software</string>',
-        '                <key>title</key>',
-        `                <string>${DevelopmentAppTitle}</string>`,
-        '            </dict>',
-        '        </dict>',
-        '    </array>',
-        '</dict>',
-        '</plist>'
-    ].join('\n');
+export const serializeOtaManifest = ({
+  bundleVersion,
+  ipaUrl,
+}: Pick<BetaRelease, "bundleVersion" | "ipaUrl">) =>
+  [
+    XmlDeclaration,
+    XmlDocumentType,
+    PlistOpeningTag,
+    "<dict>",
+    "    <key>items</key>",
+    "    <array>",
+    "        <dict>",
+    "            <key>assets</key>",
+    "            <array>",
+    "                <dict>",
+    "                    <key>kind</key>",
+    "                    <string>software-package</string>",
+    "                    <key>url</key>",
+    `                    <string>${escapeXmlText(ipaUrl)}</string>`,
+    "                </dict>",
+    "            </array>",
+    "            <key>metadata</key>",
+    "            <dict>",
+    "                <key>bundle-identifier</key>",
+    "                <string>com.vitalyiegorov.suuudokuuu.dev</string>",
+    "                <key>bundle-version</key>",
+    `                <string>${escapeXmlText(bundleVersion)}</string>`,
+    "                <key>kind</key>",
+    "                <string>software</string>",
+    "                <key>title</key>",
+    `                <string>${DevelopmentAppTitle}</string>`,
+    "            </dict>",
+    "        </dict>",
+    "    </array>",
+    "</dict>",
+    "</plist>",
+  ].join("\n");

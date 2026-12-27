@@ -1,5 +1,5 @@
-import type { OnEventFn } from '@rnw-community/shared';
+import type { OnEventFn } from "@rnw-community/shared";
 
 export interface AvailableValuesItemRefInterface {
-    readonly triggerAnimation: OnEventFn<void>;
+  readonly triggerAnimation: OnEventFn<void>;
 }

@@ -1,131 +1,131 @@
 name: Build and Publish to Stores
 
 on:
-    workflow_dispatch:
-        inputs:
-            push_screenshots:
-                description: 'Also upload the committed store screenshots'
-                type: boolean
-                default: false
-            platforms:
-                description: 'Stores to build and upload for'
-                type: choice
-                options:
-                    - ios,android
-                    - ios
-                    - android
-                default: ios,android
+  workflow_dispatch:
+    inputs:
+      push_screenshots:
+        description: "Also upload the committed store screenshots"
+        type: boolean
+        default: false
+      platforms:
+        description: "Stores to build and upload for"
+        type: choice
+        options:
+          - ios,android
+          - ios
+          - android
+        default: ios,android
 
 permissions:
-    contents: read
+  contents: read
 
 concurrency:
-    group: suuudokuuu-native-publish
-    cancel-in-progress: false
+  group: suuudokuuu-native-publish
+  cancel-in-progress: false
 
 jobs:
-    checked-release:
-        name: Require the checked release
-        runs-on: [self-hosted, linux-portable-2x4]
-        timeout-minutes: 5
-        steps:
-            - name: Require the tag of the latest checked release
-              env:
-                  GH_TOKEN: ${{ github.token }}
-              run: |
-                  latest="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)"
-                  if [[ "$GITHUB_REF" != refs/tags/v* || "$GITHUB_REF_NAME" != "$latest" ]]; then
-                    echo "::error::Store builds start only from the tag of the release marked as latest (now ${latest}): dispatch with --ref v<version>."
-                    exit 1
-                  fi
+  checked-release:
+    name: Require the checked release
+    runs-on: [self-hosted, linux-portable-2x4]
+    timeout-minutes: 5
+    steps:
+      - name: Require the tag of the latest checked release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)"
+          if [[ "$GITHUB_REF" != refs/tags/v* || "$GITHUB_REF_NAME" != "$latest" ]]; then
+            echo "::error::Store builds start only from the tag of the release marked as latest (now ${latest}): dispatch with --ref v<version>."
+            exit 1
+          fi
 
-    publish:
-        name: Build and submit
-        needs: [checked-release]
-        permissions:
-            contents: write
-        uses: rnw-community/mobile-ci/.github/workflows/native-publish.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
-        with:
-            control-runner-labels: '["self-hosted","linux-portable-2x4"]'
-            install-command: bun install --frozen-lockfile
-            package-manager: bun
-            app-dir: apps/game-app
-            enable-ios: ${{ contains(inputs.platforms, 'ios') }}
-            enable-android: ${{ contains(inputs.platforms, 'android') }}
-            ios-background-modes: none
-            android-lint-gate: true
-            lint-timeout-minutes: 60
-            android-lint-gate-gradle-cache: false
-            # An all-ABI lint run OOMs D8; scope the gate to the shipping variant.
-            android-lint-gate-gradle-args: '-PreactNativeArchitectures=arm64-v8a --no-daemon'
-            ios-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
-            android-runner-labels: '["self-hosted","trf-linux-amd64-4x16"]'
-            node-version: 26.13.0
-            build-profile: production
-            submit-profile: production
-            write-store-record: true
-            # The name of the store records on earlier releases, which ota-production.yml reads.
-            record-scope: packages-app
-            eas-cli-version: '20.5.1'
-            required-android-abi: arm64-v8a
-            # eas.json submit.production.ios.ascApiKeyPath resolves relative to app-dir.
-            asc-key-path: asc_api_key.p8
-            # eas.json submit.production.android.serviceAccountKeyPath resolves
-            # relative to app-dir; the key is written post-build, so it never
-            # enters the eas build archive.
-            google-key-path: google-service-account.json
-            publish-env: |
-                NATIVE_COMPILE_JOBS=2
-                EXPO_NO_TELEMETRY=1
-                APP_VARIANT=production
-                EXPO_APPLE_TEAM_ID=3R8589YV24
-                EXPO_APPLE_TEAM_TYPE=INDIVIDUAL
-                EXPO_USE_PRECOMPILED_MODULES=1
-                RCT_USE_PREBUILT_RNCORE=1
-                RCT_USE_RN_DEP=1
-                EXPO_ASC_KEY_ID=LD57UK43J9
-                EXPO_ASC_ISSUER_ID=76e76b40-770a-4a81-bcdc-1f8346aeed02
-                PUSH_SCREENSHOTS=${{ inputs.push_screenshots }}
-            ios-pre-submit-command: |
-                export PATH="$HOME/.rbenv/shims:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
-                command -v git-lfs >/dev/null || brew install git-lfs
-                git lfs install --local --skip-repo
-                git lfs pull --include='apps/game-app/fastlane/screenshots/variants,apps/game-app/fastlane/metadata'
-                fastlane store_preflight
-            ios-post-submit-command: |
-                export PATH="$HOME/.rbenv/shims:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
-                node scripts/generate-store-release-notes.ts --check
-                fastlane ios ios_metadata
-                if [ "$PUSH_SCREENSHOTS" = 'true' ]; then
-                  fastlane ios ios_screenshots
-                fi
-            # fastlane is pinned by apps/game-app/Gemfile.lock and installed into the job's
-            # temp dir, outside the EAS build archive; Ruby comes from the runner image,
-            # or from apt on an image that predates it.
-            android-pre-submit-command: |
-                if ! command -v bundle >/dev/null; then
-                  sudo apt-get update -qq
-                  sudo apt-get -o DPkg::Lock::Timeout=300 install -y -qq --no-install-recommends ruby ruby-dev ruby-bundler
-                fi
-                if ! command -v git-lfs >/dev/null; then
-                  sudo apt-get update -qq
-                  sudo apt-get -o DPkg::Lock::Timeout=300 install -y -qq --no-install-recommends git-lfs
-                fi
-                git lfs install --local --skip-repo
-                git lfs pull --include='apps/game-app/fastlane/screenshots/variants,apps/game-app/fastlane/metadata'
-                export BUNDLE_PATH="$RUNNER_TEMP/bundle"
-                BUNDLE_JOBS=4 bundle install --quiet
-                bundle exec fastlane store_preflight
-            android-post-submit-command: |
-                export BUNDLE_PATH="$RUNNER_TEMP/bundle"
-                node scripts/generate-store-release-notes.ts --check
-                bundle exec fastlane android android_metadata
-                if [ "$PUSH_SCREENSHOTS" = 'true' ]; then
-                  bundle exec fastlane android android_screenshots
-                fi
-        secrets:
-            EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-            ASC_API_KEY: ${{ secrets.EXPO_IOS_ASC_API_KEY }}
-            ASC_KEY_ID: ${{ secrets.EXPO_IOS_ASC_KEY_ID }}
-            ASC_ISSUER_ID: ${{ secrets.EXPO_IOS_ASC_ISSUER_ID }}
-            GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+  publish:
+    name: Build and submit
+    needs: [checked-release]
+    permissions:
+      contents: write
+    uses: rnw-community/mobile-ci/.github/workflows/native-publish.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
+    with:
+      control-runner-labels: '["self-hosted","linux-portable-2x4"]'
+      install-command: bun install --frozen-lockfile
+      package-manager: bun
+      app-dir: apps/game-app
+      enable-ios: ${{ contains(inputs.platforms, 'ios') }}
+      enable-android: ${{ contains(inputs.platforms, 'android') }}
+      ios-background-modes: none
+      android-lint-gate: true
+      lint-timeout-minutes: 60
+      android-lint-gate-gradle-cache: false
+      # An all-ABI lint run OOMs D8; scope the gate to the shipping variant.
+      android-lint-gate-gradle-args: "-PreactNativeArchitectures=arm64-v8a --no-daemon"
+      ios-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
+      android-runner-labels: '["self-hosted","trf-linux-amd64-4x16"]'
+      node-version: 26.13.0
+      build-profile: production
+      submit-profile: production
+      write-store-record: true
+      # The name of the store records on earlier releases, which ota-production.yml reads.
+      record-scope: packages-app
+      eas-cli-version: "20.5.1"
+      required-android-abi: arm64-v8a
+      # eas.json submit.production.ios.ascApiKeyPath resolves relative to app-dir.
+      asc-key-path: asc_api_key.p8
+      # eas.json submit.production.android.serviceAccountKeyPath resolves
+      # relative to app-dir; the key is written post-build, so it never
+      # enters the eas build archive.
+      google-key-path: google-service-account.json
+      publish-env: |
+        NATIVE_COMPILE_JOBS=2
+        EXPO_NO_TELEMETRY=1
+        APP_VARIANT=production
+        EXPO_APPLE_TEAM_ID=3R8589YV24
+        EXPO_APPLE_TEAM_TYPE=INDIVIDUAL
+        EXPO_USE_PRECOMPILED_MODULES=1
+        RCT_USE_PREBUILT_RNCORE=1
+        RCT_USE_RN_DEP=1
+        EXPO_ASC_KEY_ID=LD57UK43J9
+        EXPO_ASC_ISSUER_ID=76e76b40-770a-4a81-bcdc-1f8346aeed02
+        PUSH_SCREENSHOTS=${{ inputs.push_screenshots }}
+      ios-pre-submit-command: |
+        export PATH="$HOME/.rbenv/shims:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+        command -v git-lfs >/dev/null || brew install git-lfs
+        git lfs install --local --skip-repo
+        git lfs pull --include='apps/game-app/fastlane/screenshots/variants,apps/game-app/fastlane/metadata'
+        fastlane store_preflight
+      ios-post-submit-command: |
+        export PATH="$HOME/.rbenv/shims:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+        bun scripts/generate-store-release-notes.ts --check
+        fastlane ios ios_metadata
+        if [ "$PUSH_SCREENSHOTS" = 'true' ]; then
+          fastlane ios ios_screenshots
+        fi
+      # fastlane is pinned by apps/game-app/Gemfile.lock and installed into the job's
+      # temp dir, outside the EAS build archive; Ruby comes from the runner image,
+      # or from apt on an image that predates it.
+      android-pre-submit-command: |
+        if ! command -v bundle >/dev/null; then
+          sudo apt-get update -qq
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y -qq --no-install-recommends ruby ruby-dev ruby-bundler
+        fi
+        if ! command -v git-lfs >/dev/null; then
+          sudo apt-get update -qq
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y -qq --no-install-recommends git-lfs
+        fi
+        git lfs install --local --skip-repo
+        git lfs pull --include='apps/game-app/fastlane/screenshots/variants,apps/game-app/fastlane/metadata'
+        export BUNDLE_PATH="$RUNNER_TEMP/bundle"
+        BUNDLE_JOBS=4 bundle install --quiet
+        bundle exec fastlane store_preflight
+      android-post-submit-command: |
+        export BUNDLE_PATH="$RUNNER_TEMP/bundle"
+        bun scripts/generate-store-release-notes.ts --check
+        bundle exec fastlane android android_metadata
+        if [ "$PUSH_SCREENSHOTS" = 'true' ]; then
+          bundle exec fastlane android android_screenshots
+        fi
+    secrets:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      ASC_API_KEY: ${{ secrets.EXPO_IOS_ASC_API_KEY }}
+      ASC_KEY_ID: ${{ secrets.EXPO_IOS_ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.EXPO_IOS_ASC_ISSUER_ID }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}

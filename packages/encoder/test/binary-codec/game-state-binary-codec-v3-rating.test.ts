@@ -1,26 +1,26 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it } from "bun:test";
 
-import { BitOutputStream } from '@thi.ng/bitstream';
+import { BitOutputStream } from "@thi.ng/bitstream";
 
-import { GRID_CELL_COUNT } from '../../src/@generic/constant/grid-cell-count.constant.ts';
-import { GRID_EMPTY_CELL } from '../../src/@generic/constant/grid-empty-cell.constant.ts';
-import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum.ts';
-import { GameStateBinaryCodecV3 } from '../../src/binary-codec/class/game-state-binary-codec-v3.class.ts';
-import { AGGREGATE_TRAILER_FORMAT } from '../../src/binary-codec/constant/aggregate-trailer-format.constant.ts';
-import { BYTE_BITS } from '../../src/binary-codec/constant/byte-bits.constant.ts';
-import { METADATA_TRAILER_FORMAT } from '../../src/binary-codec/constant/metadata-trailer-format.constant.ts';
-import { TIMELINE_EVENTS_FORMAT } from '../../src/binary-codec/constant/timeline-events-format.constant.ts';
-import { base64urlCodec } from '../../src/binary-codec/util/base64url-codec.util.ts';
-import { givensCodec } from '../../src/binary-codec/util/givens-codec.util.ts';
-import { headerCodec } from '../../src/binary-codec/util/header-codec.util.ts';
-import { metadataTrailerCodec } from '../../src/binary-codec/util/metadata-trailer-codec.util.ts';
-import { timelineEventsCodec } from '../../src/binary-codec/util/timeline-events-codec.util.ts';
-import { givens } from '../@generic/constant/givens.constant.ts';
-import { buildChallengeState } from '../@generic/util/build-challenge-state.util.ts';
-import { buildMarkerEvents } from '../@generic/util/build-marker-events.util.ts';
+import { GRID_CELL_COUNT } from "../../src/@generic/constant/grid-cell-count.constant.ts";
+import { GRID_EMPTY_CELL } from "../../src/@generic/constant/grid-empty-cell.constant.ts";
+import { SharedPayloadKindEnum } from "../../src/@generic/enum/shared-payload-kind.enum.ts";
+import { GameStateBinaryCodecV3 } from "../../src/binary-codec/class/game-state-binary-codec-v3.class.ts";
+import { AGGREGATE_TRAILER_FORMAT } from "../../src/binary-codec/constant/aggregate-trailer-format.constant.ts";
+import { BYTE_BITS } from "../../src/binary-codec/constant/byte-bits.constant.ts";
+import { METADATA_TRAILER_FORMAT } from "../../src/binary-codec/constant/metadata-trailer-format.constant.ts";
+import { TIMELINE_EVENTS_FORMAT } from "../../src/binary-codec/constant/timeline-events-format.constant.ts";
+import { base64urlCodec } from "../../src/binary-codec/util/base64url-codec.util.ts";
+import { givensCodec } from "../../src/binary-codec/util/givens-codec.util.ts";
+import { headerCodec } from "../../src/binary-codec/util/header-codec.util.ts";
+import { metadataTrailerCodec } from "../../src/binary-codec/util/metadata-trailer-codec.util.ts";
+import { timelineEventsCodec } from "../../src/binary-codec/util/timeline-events-codec.util.ts";
+import { givens } from "../@generic/constant/givens.constant.ts";
+import { buildChallengeState } from "../@generic/util/build-challenge-state.util.ts";
+import { buildMarkerEvents } from "../@generic/util/build-marker-events.util.ts";
 
-import type { EncodableGameStateInterface } from '../../src/@generic/interface/encodable-game-state.interface.ts';
-import type { TimelineEventInterface } from '../../src/@generic/interface/timeline-event.interface.ts';
+import type { EncodableGameStateInterface } from "../../src/@generic/interface/encodable-game-state.interface.ts";
+import type { TimelineEventInterface } from "../../src/@generic/interface/timeline-event.interface.ts";
 
 const { encode: bytesToBase64url } = base64urlCodec;
 const { write: writeGivens } = givensCodec;
@@ -29,205 +29,238 @@ const { hasNonCellEvents, write: writeTimelineEvents } = timelineEventsCodec;
 
 const { minBits: AGGREGATE_TRAILER_MIN_BITS } = AGGREGATE_TRAILER_FORMAT;
 const {
-    difficultyCodeBits: DIFFICULTY_CODE_BITS,
-    difficultyCodeMax: DIFFICULTY_CODE_MAX,
-    v1Bits: METADATA_TRAILER_V1_BITS,
-    v2Bits: METADATA_TRAILER_V2_BITS,
-    versionBits: METADATA_TRAILER_VERSION_BITS,
-    versionV1: METADATA_TRAILER_VERSION_V1,
-    ratingValueMax: RATING_VALUE_MAX
+  difficultyCodeBits: DIFFICULTY_CODE_BITS,
+  difficultyCodeMax: DIFFICULTY_CODE_MAX,
+  v1Bits: METADATA_TRAILER_V1_BITS,
+  v2Bits: METADATA_TRAILER_V2_BITS,
+  versionBits: METADATA_TRAILER_VERSION_BITS,
+  versionV1: METADATA_TRAILER_VERSION_V1,
+  ratingValueMax: RATING_VALUE_MAX,
 } = METADATA_TRAILER_FORMAT;
 const { countBits: EVENT_COUNT_BITS } = TIMELINE_EVENTS_FORMAT;
 
-const buildChallenge = (overrides: Partial<EncodableGameStateInterface>): EncodableGameStateInterface =>
-    buildChallengeState({ pencilCount: null, screenshotCount: null, ...overrides });
+const buildChallenge = (
+  overrides: Partial<EncodableGameStateInterface>,
+): EncodableGameStateInterface =>
+  buildChallengeState({ pencilCount: null, screenshotCount: null, ...overrides });
 
 const buildFieldWithGivenCount = (givenCount: number): string => {
-    let field = '';
+  let field = "";
 
-    for (let cellIndex = 0; cellIndex < GRID_CELL_COUNT; cellIndex += 1) {
-        field += cellIndex < givenCount ? '1' : GRID_EMPTY_CELL;
-    }
+  for (let cellIndex = 0; cellIndex < GRID_CELL_COUNT; cellIndex += 1) {
+    field += cellIndex < givenCount ? "1" : GRID_EMPTY_CELL;
+  }
 
-    return field;
+  return field;
 };
 
 const writeLegacyDifficultyTrailer = (out: BitOutputStream, difficultyCode: number): void => {
-    out.write(METADATA_TRAILER_VERSION_V1, METADATA_TRAILER_VERSION_BITS);
-    out.write(difficultyCode, DIFFICULTY_CODE_BITS);
+  out.write(METADATA_TRAILER_VERSION_V1, METADATA_TRAILER_VERSION_BITS);
+  out.write(difficultyCode, DIFFICULTY_CODE_BITS);
 };
 
-const measureRemainingBitsAtAggregateTrailerStart = (givenCount: number, writeTrailer: (out: BitOutputStream) => void): number => {
-    const out = new BitOutputStream();
+const measureRemainingBitsAtAggregateTrailerStart = (
+  givenCount: number,
+  writeTrailer: (out: BitOutputStream) => void,
+): number => {
+  const out = new BitOutputStream();
 
-    writeGivens(out, buildFieldWithGivenCount(givenCount));
-    out.write(0, EVENT_COUNT_BITS);
-    const positionBeforeAggregateTrailer = out.position;
+  writeGivens(out, buildFieldWithGivenCount(givenCount));
+  out.write(0, EVENT_COUNT_BITS);
+  const positionBeforeAggregateTrailer = out.position;
 
-    writeTrailer(out);
+  writeTrailer(out);
 
-    return out.bytes().length * BYTE_BITS - positionBeforeAggregateTrailer;
+  return out.bytes().length * BYTE_BITS - positionBeforeAggregateTrailer;
 };
 
 const writeCombinedTrailer = (out: BitOutputStream): void =>
-    writeMetadataTrailer(out, { rating: 87, isRatingCeiling: true, difficulty: 5 });
+  writeMetadataTrailer(out, { rating: 87, isRatingCeiling: true, difficulty: 5 });
 
 const findGivenCountForRemainingBits = (targetRemainingBits: number): number => {
-    for (let givenCount = 0; givenCount <= GRID_CELL_COUNT; givenCount += 1) {
-        if (measureRemainingBitsAtAggregateTrailerStart(givenCount, writeCombinedTrailer) === targetRemainingBits) {
-            return givenCount;
-        }
+  for (let givenCount = 0; givenCount <= GRID_CELL_COUNT; givenCount += 1) {
+    if (
+      measureRemainingBitsAtAggregateTrailerStart(givenCount, writeCombinedTrailer) ===
+      targetRemainingBits
+    ) {
+      return givenCount;
     }
+  }
 
-    throw new Error('No given count reaches the requested bit alignment');
+  throw new Error("No given count reaches the requested bit alignment");
 };
 
-const buildChallengePayload = (timelineEvents: TimelineEventInterface[], writeTrailer?: (out: BitOutputStream) => void): string => {
-    const hasTagStream = hasNonCellEvents(timelineEvents);
-    const out = new BitOutputStream();
+const buildChallengePayload = (
+  timelineEvents: TimelineEventInterface[],
+  writeTrailer?: (out: BitOutputStream) => void,
+): string => {
+  const hasTagStream = hasNonCellEvents(timelineEvents);
+  const out = new BitOutputStream();
 
-    headerCodec.write(out, { kind: SharedPayloadKindEnum.Challenge, isChallengeRun: false, maxMistakes: 3 }, hasTagStream);
-    writeGivens(out, givens);
-    writeTimelineEvents(out, givens, timelineEvents);
-    writeTrailer?.(out);
+  headerCodec.write(
+    out,
+    { kind: SharedPayloadKindEnum.Challenge, isChallengeRun: false, maxMistakes: 3 },
+    hasTagStream,
+  );
+  writeGivens(out, givens);
+  writeTimelineEvents(out, givens, timelineEvents);
+  writeTrailer?.(out);
 
-    return bytesToBase64url(out.bytes());
+  return bytesToBase64url(out.bytes());
 };
 
-describe('GameStateBinaryCodecV3 metadata trailer', () => {
-    const codec = new GameStateBinaryCodecV3();
+describe("GameStateBinaryCodecV3 metadata trailer", () => {
+  const codec = new GameStateBinaryCodecV3();
 
-    it('should round-trip a known rating and difficulty', () => {
-        expect.assertions(3);
+  it("should round-trip a known rating and difficulty", () => {
+    expect.assertions(3);
 
-        const decoded = codec.decode(codec.encode(buildChallenge({ rating: 68, isRatingCeiling: false, difficulty: 4 })));
+    const decoded = codec.decode(
+      codec.encode(buildChallenge({ rating: 68, isRatingCeiling: false, difficulty: 4 })),
+    );
 
-        expect(decoded.rating).toBe(68);
-        expect(decoded.isRatingCeiling).toBe(false);
-        expect(decoded.difficulty).toBe(4);
-    });
+    expect(decoded.rating).toBe(68);
+    expect(decoded.isRatingCeiling).toBe(false);
+    expect(decoded.difficulty).toBe(4);
+  });
 
-    it('should round-trip the ceiling flag', () => {
-        expect.assertions(1);
+  it("should round-trip the ceiling flag", () => {
+    expect.assertions(1);
 
-        const decoded = codec.decode(codec.encode(buildChallenge({ rating: 100, isRatingCeiling: true })));
+    const decoded = codec.decode(
+      codec.encode(buildChallenge({ rating: 100, isRatingCeiling: true })),
+    );
 
-        expect(decoded.isRatingCeiling).toBe(true);
-    });
+    expect(decoded.isRatingCeiling).toBe(true);
+  });
 
-    it('should keep the unknown sentinel as a genuine decode result, not an error', () => {
-        expect.assertions(3);
+  it("should keep the unknown sentinel as a genuine decode result, not an error", () => {
+    expect.assertions(3);
 
-        const decoded = codec.decode(codec.encode(buildChallenge({ rating: 0, isRatingCeiling: false, difficulty: null })));
+    const decoded = codec.decode(
+      codec.encode(buildChallenge({ rating: 0, isRatingCeiling: false, difficulty: null })),
+    );
 
-        expect(decoded.rating).toBe(0);
-        expect(decoded.isRatingCeiling).toBe(false);
-        expect(decoded.difficulty).toBeNull();
-    });
+    expect(decoded.rating).toBe(0);
+    expect(decoded.isRatingCeiling).toBe(false);
+    expect(decoded.difficulty).toBeNull();
+  });
 
-    it('should clamp a rating above the encodable ceiling', () => {
-        expect.assertions(1);
+  it("should clamp a rating above the encodable ceiling", () => {
+    expect.assertions(1);
 
-        const decoded = codec.decode(codec.encode(buildChallenge({ rating: RATING_VALUE_MAX + 50 })));
+    const decoded = codec.decode(codec.encode(buildChallenge({ rating: RATING_VALUE_MAX + 50 })));
 
-        expect(decoded.rating).toBe(RATING_VALUE_MAX);
-    });
+    expect(decoded.rating).toBe(RATING_VALUE_MAX);
+  });
 
-    it('should report an unknown difficulty for a code above the encodable ceiling', () => {
-        expect.assertions(1);
+  it("should report an unknown difficulty for a code above the encodable ceiling", () => {
+    expect.assertions(1);
 
-        const decoded = codec.decode(codec.encode(buildChallenge({ difficulty: DIFFICULTY_CODE_MAX + 1 })));
+    const decoded = codec.decode(
+      codec.encode(buildChallenge({ difficulty: DIFFICULTY_CODE_MAX + 1 })),
+    );
 
-        expect(decoded.difficulty).toBeNull();
-    });
+    expect(decoded.difficulty).toBeNull();
+  });
 
-    it('should carry rating and difficulty on puzzle payloads, unlike the aggregate trailer', () => {
-        expect.assertions(3);
+  it("should carry rating and difficulty on puzzle payloads, unlike the aggregate trailer", () => {
+    expect.assertions(3);
 
-        const puzzle = {
-            ...buildChallenge({ rating: 54, isRatingCeiling: true, difficulty: 2 }),
-            kind: SharedPayloadKindEnum.Puzzle,
-            isChallengeRun: false
-        };
-        const decoded = codec.decode(codec.encode(puzzle));
+    const puzzle = {
+      ...buildChallenge({ rating: 54, isRatingCeiling: true, difficulty: 2 }),
+      kind: SharedPayloadKindEnum.Puzzle,
+      isChallengeRun: false,
+    };
+    const decoded = codec.decode(codec.encode(puzzle));
 
-        expect(decoded.rating).toBe(54);
-        expect(decoded.isRatingCeiling).toBe(true);
-        expect(decoded.difficulty).toBe(2);
-    });
+    expect(decoded.rating).toBe(54);
+    expect(decoded.isRatingCeiling).toBe(true);
+    expect(decoded.difficulty).toBe(2);
+  });
 
-    it('should report the unknown rating, difficulty, and aggregate counts for a pre-change payload at every bit alignment', () => {
-        expect.assertions(45);
+  it("should report the unknown rating, difficulty, and aggregate counts for a pre-change payload at every bit alignment", () => {
+    expect.assertions(45);
 
-        for (let eventCount = 0; eventCount < 9; eventCount += 1) {
-            const decoded = codec.decode(buildChallengePayload(buildMarkerEvents(eventCount)));
+    for (let eventCount = 0; eventCount < 9; eventCount += 1) {
+      const decoded = codec.decode(buildChallengePayload(buildMarkerEvents(eventCount)));
 
-            expect(decoded.rating).toBe(0);
-            expect(decoded.isRatingCeiling).toBe(false);
-            expect(decoded.difficulty).toBeNull();
-            expect(decoded.pencilCount).toBeNull();
-            expect(decoded.screenshotCount).toBeNull();
-        }
-    });
+      expect(decoded.rating).toBe(0);
+      expect(decoded.isRatingCeiling).toBe(false);
+      expect(decoded.difficulty).toBeNull();
+      expect(decoded.pencilCount).toBeNull();
+      expect(decoded.screenshotCount).toBeNull();
+    }
+  });
 });
 
-describe('GameStateBinaryCodecV3 metadata trailer vs aggregate trailer decode ambiguity', () => {
-    const codec = new GameStateBinaryCodecV3();
+describe("GameStateBinaryCodecV3 metadata trailer vs aggregate trailer decode ambiguity", () => {
+  const codec = new GameStateBinaryCodecV3();
 
-    it('should exercise the exact remaining-bits collision the aggregate guard used to misparse', () => {
-        expect.assertions(1);
+  it("should exercise the exact remaining-bits collision the aggregate guard used to misparse", () => {
+    expect.assertions(1);
 
-        const collidingGivenCount = findGivenCountForRemainingBits(AGGREGATE_TRAILER_MIN_BITS);
+    const collidingGivenCount = findGivenCountForRemainingBits(AGGREGATE_TRAILER_MIN_BITS);
 
-        expect(measureRemainingBitsAtAggregateTrailerStart(collidingGivenCount, writeCombinedTrailer)).toBe(AGGREGATE_TRAILER_MIN_BITS);
-    });
+    expect(
+      measureRemainingBitsAtAggregateTrailerStart(collidingGivenCount, writeCombinedTrailer),
+    ).toBe(AGGREGATE_TRAILER_MIN_BITS);
+  });
 
-    it('should never leave a v2.4.x difficulty trailer enough bits to look like an aggregate trailer', () => {
-        expect.assertions(GRID_CELL_COUNT + 1);
+  it("should never leave a v2.4.x difficulty trailer enough bits to look like an aggregate trailer", () => {
+    expect.assertions(GRID_CELL_COUNT + 1);
 
-        for (let givenCount = 0; givenCount <= GRID_CELL_COUNT; givenCount += 1) {
-            const remainingBits = measureRemainingBitsAtAggregateTrailerStart(givenCount, out => writeLegacyDifficultyTrailer(out, 5));
+    for (let givenCount = 0; givenCount <= GRID_CELL_COUNT; givenCount += 1) {
+      const remainingBits = measureRemainingBitsAtAggregateTrailerStart(givenCount, (out) =>
+        writeLegacyDifficultyTrailer(out, 5),
+      );
 
-            expect(remainingBits).toBeLessThanOrEqual(METADATA_TRAILER_V1_BITS + BYTE_BITS - 1);
-        }
-    });
+      expect(remainingBits).toBeLessThanOrEqual(METADATA_TRAILER_V1_BITS + BYTE_BITS - 1);
+    }
+  });
 
-    it('should decode a v2.4.x difficulty-only trailer with an unknown rating at every bit alignment', () => {
-        expect.assertions(45);
+  it("should decode a v2.4.x difficulty-only trailer with an unknown rating at every bit alignment", () => {
+    expect.assertions(45);
 
-        for (let eventCount = 0; eventCount < 9; eventCount += 1) {
-            const payload = buildChallengePayload(buildMarkerEvents(eventCount), out => writeLegacyDifficultyTrailer(out, 5));
-            const decoded = codec.decode(payload);
+    for (let eventCount = 0; eventCount < 9; eventCount += 1) {
+      const payload = buildChallengePayload(buildMarkerEvents(eventCount), (out) =>
+        writeLegacyDifficultyTrailer(out, 5),
+      );
+      const decoded = codec.decode(payload);
 
-            expect(decoded.difficulty).toBe(5);
-            expect(decoded.rating).toBe(0);
-            expect(decoded.isRatingCeiling).toBe(false);
-            expect(decoded.pencilCount).toBeNull();
-            expect(decoded.screenshotCount).toBeNull();
-        }
-    });
+      expect(decoded.difficulty).toBe(5);
+      expect(decoded.rating).toBe(0);
+      expect(decoded.isRatingCeiling).toBe(false);
+      expect(decoded.pencilCount).toBeNull();
+      expect(decoded.screenshotCount).toBeNull();
+    }
+  });
 
-    it('should decode null aggregate counts and the real rating at every rating-trailer bit alignment, including the collision case', () => {
-        expect.assertions((AGGREGATE_TRAILER_MIN_BITS - METADATA_TRAILER_V2_BITS + 1) * 3);
+  it("should decode null aggregate counts and the real rating at every rating-trailer bit alignment, including the collision case", () => {
+    expect.assertions((AGGREGATE_TRAILER_MIN_BITS - METADATA_TRAILER_V2_BITS + 1) * 3);
 
-        for (let remainingBits = METADATA_TRAILER_V2_BITS; remainingBits <= AGGREGATE_TRAILER_MIN_BITS; remainingBits += 1) {
-            const givenCount = findGivenCountForRemainingBits(remainingBits);
-            const decoded = codec.decode(
-                codec.encode(
-                    buildChallenge({
-                        field: buildFieldWithGivenCount(givenCount),
-                        pencilCount: null,
-                        screenshotCount: null,
-                        rating: 87,
-                        isRatingCeiling: true,
-                        difficulty: 5
-                    })
-                )
-            );
+    for (
+      let remainingBits = METADATA_TRAILER_V2_BITS;
+      remainingBits <= AGGREGATE_TRAILER_MIN_BITS;
+      remainingBits += 1
+    ) {
+      const givenCount = findGivenCountForRemainingBits(remainingBits);
+      const decoded = codec.decode(
+        codec.encode(
+          buildChallenge({
+            field: buildFieldWithGivenCount(givenCount),
+            pencilCount: null,
+            screenshotCount: null,
+            rating: 87,
+            isRatingCeiling: true,
+            difficulty: 5,
+          }),
+        ),
+      );
 
-            expect(decoded.pencilCount).toBeNull();
-            expect(decoded.screenshotCount).toBeNull();
-            expect(decoded.rating).toBe(87);
-        }
-    });
+      expect(decoded.pencilCount).toBeNull();
+      expect(decoded.screenshotCount).toBeNull();
+      expect(decoded.rating).toBe(87);
+    }
+  });
 });

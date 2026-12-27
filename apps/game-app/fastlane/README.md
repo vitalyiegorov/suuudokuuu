@@ -145,7 +145,7 @@ bun run --cwd apps/game-app store:notes
 Check freshness (the same check the publish workflow runs):
 
 ```bash
-node apps/game-app/scripts/generate-store-release-notes.ts --check
+bun apps/game-app/scripts/generate-store-release-notes.ts --check
 ```
 
 Generate and commit the notes before the release PR is merged: store builds run
@@ -293,54 +293,54 @@ requested.
    media capture, from Linux against the simlock farm: an iPhone 17 Pro Max
    for the 6.9" 1320×2868 store slot and a Pixel 6 for the Play phone set.
 
-    ```bash
-    cd e2e
-    SIMLOCK_URL=https://simlock.vitaliiyehorov.dev SIMLOCK_TOKEN=<token> E2E_APP_PATH=<path>/Base.app \
-        SCREENSHOT_DEVICE='iPhone 17 Pro Max' SCREENSHOT_LOCALES=en SCREENSHOT_APPEARANCES=light,dark \
-        npx e2e run --config media.config.ts --target ios
-    cd .. && rsync -a e2e/.e2e/media/raw/ apps/game-app/fastlane/screenshots/raw/
-    ```
+   ```bash
+   cd e2e
+   SIMLOCK_URL=https://simlock.vitaliiyehorov.dev SIMLOCK_TOKEN=<token> E2E_APP_PATH=<path>/Base.app \
+       SCREENSHOT_DEVICE='iPhone 17 Pro Max' SCREENSHOT_LOCALES=en SCREENSHOT_APPEARANCES=light,dark \
+       npx e2e run --config media.config.ts --target ios
+   cd .. && rsync -a e2e/.e2e/media/raw/ apps/game-app/fastlane/screenshots/raw/
+   ```
 
-    Raw captures land under `e2e/.e2e/media/raw/` at the layout the composer
-    reads from `fastlane/screenshots/raw/` (gitignored). See
-    `tests/app-tests/docs/store-screenshot-capture.md` for the setup, the
-    Android command, the scene selection, and the verification checklist.
+   Raw captures land under `e2e/.e2e/media/raw/` at the layout the composer
+   reads from `fastlane/screenshots/raw/` (gitignored). See
+   `tests/app-tests/docs/store-screenshot-capture.md` for the setup, the
+   Android command, the scene selection, and the verification checklist.
 
 2. Compose the screenshots and Play artwork from the repository root:
 
-    ```bash
-    bash apps/game-app/fastlane/screenshots/design/compose-screenshots.sh en-US all
-    bash apps/game-app/fastlane/screenshots/design/compose-play-artwork.sh
-    ```
+   ```bash
+   bash apps/game-app/fastlane/screenshots/design/compose-screenshots.sh en-US all
+   bash apps/game-app/fastlane/screenshots/design/compose-play-artwork.sh
+   ```
 
-    The screenshot composer requires ImageMagick 7, Inter Black at
-    `apps/game-app/node_modules/@expo-google-fonts/inter/900Black/`,
-    and frameit device frames (download once with
-    `fastlane frameit download_frames`). It composes both iOS variants and the
-    Play phone set; pass `android` as the second argument to compose only the
-    Play phone set. The artwork composer recreates previous feature graphics
-    and the app icon for all Play locales. Preserve the approved #472 feature
-    graphics when refreshing icons; the composer overwrites them.
+   The screenshot composer requires ImageMagick 7, Inter Black at
+   `apps/game-app/node_modules/@expo-google-fonts/inter/900Black/`,
+   and frameit device frames (download once with
+   `fastlane frameit download_frames`). It composes both iOS variants and the
+   Play phone set; pass `android` as the second argument to compose only the
+   Play phone set. The artwork composer recreates previous feature graphics
+   and the app icon for all Play locales. Preserve the approved #472 feature
+   graphics when refreshing icons; the composer overwrites them.
 
 3. Commit the final assets:
-    - iOS: `fastlane/screenshots/variants/<variant>/ios/<ios-locale>/*.png`,
-      9 iPhone images (1320×2868) and 6 landscape iPad images (2752×2064) per
-      locale, in both appearance variants (`light` and `dark`) across 11
-      locales. The
-      `ios_screenshots` lane reads the deployed variant from
-      `fastlane/screenshots/deployed-variant.json` (currently `dark`) and
-      points `deliver`'s `screenshots_path` at that variant's directory;
-      `SCREENSHOT_VARIANT=light|dark` overrides it for a one-off upload.
-    - Android: `fastlane/metadata/android/<locale>/images/` contains 8 phone
-      screenshots at 1080×1920, `featureGraphic.png` at 1024×500, and
-      `icon.png` at 512×512 for each of 13 locales. The screenshot composer
-      frames Pixel 5 captures and fits them to the Play phone canvas. The
-      feature graphics use localized “Know your real level.” / “Rated
-      solves. Tracked techniques.” copy alongside an actual technique and
-      progress statistics crop. Matching localized App Store captures serve
-      eleven locales; Bengali and Urdu use their localized Play captures.
-      The icon is resized from `apps/game-app/assets/icon.png`, preserving the
-      app icon's Ukraine flag colors.
+   - iOS: `fastlane/screenshots/variants/<variant>/ios/<ios-locale>/*.png`,
+     9 iPhone images (1320×2868) and 6 landscape iPad images (2752×2064) per
+     locale, in both appearance variants (`light` and `dark`) across 11
+     locales. The
+     `ios_screenshots` lane reads the deployed variant from
+     `fastlane/screenshots/deployed-variant.json` (currently `dark`) and
+     points `deliver`'s `screenshots_path` at that variant's directory;
+     `SCREENSHOT_VARIANT=light|dark` overrides it for a one-off upload.
+   - Android: `fastlane/metadata/android/<locale>/images/` contains 8 phone
+     screenshots at 1080×1920, `featureGraphic.png` at 1024×500, and
+     `icon.png` at 512×512 for each of 13 locales. The screenshot composer
+     frames Pixel 5 captures and fits them to the Play phone canvas. The
+     feature graphics use localized “Know your real level.” / “Rated
+     solves. Tracked techniques.” copy alongside an actual technique and
+     progress statistics crop. Matching localized App Store captures serve
+     eleven locales; Bengali and Urdu use their localized Play captures.
+     The icon is resized from `apps/game-app/assets/icon.png`, preserving the
+     app icon's Ukraine flag colors.
 4. Upload happens only on request: check "Also upload the committed store
    screenshots" when dispatching the "Build and Publish to Stores" workflow,
    or run the lanes locally:

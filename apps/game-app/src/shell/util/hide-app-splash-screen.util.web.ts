@@ -1,5 +1,5 @@
 export const hideAppSplashScreen = (): Promise<void> => {
-    document.querySelector('#app-splash')?.remove();
+  document.querySelector("#app-splash")?.remove();
 
-    return Promise.resolve();
+  return Promise.resolve();
 };

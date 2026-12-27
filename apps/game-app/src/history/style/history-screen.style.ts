@@ -1,5 +1,5 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet } from "react-native";
 
 export const HistoryScreenStyles = StyleSheet.create({
-    scrollViewContainer: { gap: 14 }
+  scrollViewContainer: { gap: 14 },
 });

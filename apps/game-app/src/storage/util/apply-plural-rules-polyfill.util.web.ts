@@ -1,3 +1,3 @@
-import { emptyFn } from '@rnw-community/shared';
+import { emptyFn } from "@rnw-community/shared";
 
 export const applyPluralRulesPolyfill = emptyFn;

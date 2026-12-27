@@ -1,13 +1,17 @@
-import { TILE_SLOT } from '../constant/tile-slot.constant.ts';
+import { TILE_SLOT } from "../constant/tile-slot.constant.ts";
 
 interface TileMarkInterface {
-    readonly digit: number;
-    readonly ink: number;
-    readonly depth: number;
+  readonly digit: number;
+  readonly ink: number;
+  readonly depth: number;
 }
 
-export const markTile = (frame: Float32Array, offset: number, { depth, digit, ink }: TileMarkInterface): void => {
-    frame[offset + TILE_SLOT.DIGIT] = digit;
-    frame[offset + TILE_SLOT.INK] = ink;
-    frame[offset + TILE_SLOT.DEPTH] = depth;
+export const markTile = (
+  frame: Float32Array,
+  offset: number,
+  { depth, digit, ink }: TileMarkInterface,
+): void => {
+  frame[offset + TILE_SLOT.DIGIT] = digit;
+  frame[offset + TILE_SLOT.INK] = ink;
+  frame[offset + TILE_SLOT.DEPTH] = depth;
 };

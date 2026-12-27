@@ -1,158 +1,174 @@
-import { BitInputStream } from '@thi.ng/bitstream';
-import lzString from 'lz-string';
+import { BitInputStream } from "@thi.ng/bitstream";
+import lzString from "lz-string";
 
-import { isNotEmptyString } from '@rnw-community/shared';
+import { isNotEmptyString } from "@rnw-community/shared";
 
-import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant.ts';
-import { SharedPayloadKindEnum } from '../../@generic/enum/shared-payload-kind.enum.ts';
-import { TimelineEventKindEnum } from '../../@generic/enum/timeline-event-kind.enum.ts';
-import { isValidCellIndex } from '../../@generic/util/is-valid-cell-index.util.ts';
-import { isValidCellValue } from '../../@generic/util/is-valid-cell-value.util.ts';
-import { GameStateBinaryCodecV3 } from '../../binary-codec/class/game-state-binary-codec-v3.class.ts';
-import { BYTE_BITS } from '../../binary-codec/constant/byte-bits.constant.ts';
-import { CODEC_HEADER } from '../../binary-codec/constant/codec-header.constant.ts';
-import { GAME_STATE_V3_FORMAT } from '../../binary-codec/constant/game-state-v3-format.constant.ts';
-import { base64urlCodec } from '../../binary-codec/util/base64url-codec.util.ts';
-import { decodeGameStateV2 } from '../../binary-codec/util/decode-game-state-v2.util.ts';
-import { stringToUint8Array } from '../util/string-to-uint8-array.util.ts';
+import { BIT_ENCODING } from "../../@generic/constant/bit-encoding.constant.ts";
+import { SharedPayloadKindEnum } from "../../@generic/enum/shared-payload-kind.enum.ts";
+import { TimelineEventKindEnum } from "../../@generic/enum/timeline-event-kind.enum.ts";
+import { isValidCellIndex } from "../../@generic/util/is-valid-cell-index.util.ts";
+import { isValidCellValue } from "../../@generic/util/is-valid-cell-value.util.ts";
+import { GameStateBinaryCodecV3 } from "../../binary-codec/class/game-state-binary-codec-v3.class.ts";
+import { BYTE_BITS } from "../../binary-codec/constant/byte-bits.constant.ts";
+import { CODEC_HEADER } from "../../binary-codec/constant/codec-header.constant.ts";
+import { GAME_STATE_V3_FORMAT } from "../../binary-codec/constant/game-state-v3-format.constant.ts";
+import { base64urlCodec } from "../../binary-codec/util/base64url-codec.util.ts";
+import { decodeGameStateV2 } from "../../binary-codec/util/decode-game-state-v2.util.ts";
+import { stringToUint8Array } from "../util/string-to-uint8-array.util.ts";
 
-import { SudokuStringEncoder } from './sudoku-string-encoder.class.ts';
+import { SudokuStringEncoder } from "./sudoku-string-encoder.class.ts";
 
-import type { DecodedGameStateInterface } from '../../@generic/interface/decoded-game-state.interface.ts';
-import type { EncodableGameStateInterface } from '../../@generic/interface/encodable-game-state.interface.ts';
-import type { SolutionStepInterface } from '../../@generic/interface/solution-step.interface.ts';
-import type { TimelineEventInterface } from '../../@generic/interface/timeline-event.interface.ts';
+import type { DecodedGameStateInterface } from "../../@generic/interface/decoded-game-state.interface.ts";
+import type { EncodableGameStateInterface } from "../../@generic/interface/encodable-game-state.interface.ts";
+import type { SolutionStepInterface } from "../../@generic/interface/solution-step.interface.ts";
+import type { TimelineEventInterface } from "../../@generic/interface/timeline-event.interface.ts";
 
-type DecodedTupleType = [field: string, steps: SolutionStepInterface[], maxMistakes: number, isChallenge: boolean, elapsedTime: number];
+type DecodedTupleType = [
+  field: string,
+  steps: SolutionStepInterface[],
+  maxMistakes: number,
+  isChallenge: boolean,
+  elapsedTime: number,
+];
 
 export class GameStateSerializer {
-    private readonly sudokuEncoder = new SudokuStringEncoder();
+  private readonly sudokuEncoder = new SudokuStringEncoder();
 
-    private readonly binaryCodecV3 = new GameStateBinaryCodecV3();
+  private readonly binaryCodecV3 = new GameStateBinaryCodecV3();
 
-    encodeState(state: EncodableGameStateInterface): string {
-        return CODEC_HEADER.prefix + this.binaryCodecV3.encode(state);
+  encodeState(state: EncodableGameStateInterface): string {
+    return CODEC_HEADER.prefix + this.binaryCodecV3.encode(state);
+  }
+
+  decodeState(gameStateString: string): DecodedGameStateInterface {
+    if (gameStateString.startsWith(CODEC_HEADER.prefix)) {
+      const body = gameStateString.slice(CODEC_HEADER.prefix.length);
+
+      if (this.isVersionThree(body)) {
+        return this.binaryCodecV3.decode(body);
+      }
     }
 
-    decodeState(gameStateString: string): DecodedGameStateInterface {
-        if (gameStateString.startsWith(CODEC_HEADER.prefix)) {
-            const body = gameStateString.slice(CODEC_HEADER.prefix.length);
+    return this.fromTuple(this.decode(gameStateString));
+  }
 
-            if (this.isVersionThree(body)) {
-                return this.binaryCodecV3.decode(body);
-            }
-        }
-
-        return this.fromTuple(this.decode(gameStateString));
+  decode(
+    gameStateString: string,
+  ): [
+    field: string,
+    steps: SolutionStepInterface[],
+    maxMistakes: number,
+    isChallenge: boolean,
+    elapsedTime: number,
+  ] {
+    if (gameStateString.startsWith(CODEC_HEADER.prefix)) {
+      return decodeGameStateV2(gameStateString.slice(CODEC_HEADER.prefix.length));
     }
 
-    decode(
-        gameStateString: string
-    ): [field: string, steps: SolutionStepInterface[], maxMistakes: number, isChallenge: boolean, elapsedTime: number] {
-        if (gameStateString.startsWith(CODEC_HEADER.prefix)) {
-            return decodeGameStateV2(gameStateString.slice(CODEC_HEADER.prefix.length));
-        }
-
-        const decompressed = lzString.decompressFromEncodedURIComponent(gameStateString);
-        if (!decompressed) {
-            throw new Error('Failed to decompress game state');
-        }
-
-        const segments = this.parseSegments(decompressed);
-        if (segments.length < 4) {
-            throw new Error('Invalid game state format');
-        }
-
-        const [field = '', steps = '', maxMistakes = '', isChallenge] = segments;
-        const solutionSteps = this.parseLegacySteps(steps);
-
-        return [
-            this.sudokuEncoder.decode(field),
-            solutionSteps,
-            parseInt(maxMistakes, 10) || 0,
-            isChallenge === '1',
-            solutionSteps.reduce((total, step) => total + step.ts, 0)
-        ] as const;
+    const decompressed = lzString.decompressFromEncodedURIComponent(gameStateString);
+    if (!decompressed) {
+      throw new Error("Failed to decompress game state");
     }
 
-    private isVersionThree(body: string): boolean {
-        const [firstByte = 0] = base64urlCodec.decode(body);
-
-        return Math.floor(firstByte / 2 ** (BYTE_BITS - CODEC_HEADER.versionBits)) === GAME_STATE_V3_FORMAT.version;
+    const segments = this.parseSegments(decompressed);
+    if (segments.length < 4) {
+      throw new Error("Invalid game state format");
     }
 
-    private fromTuple(tuple: DecodedTupleType): DecodedGameStateInterface {
-        const [field, steps, maxMistakes, isChallenge, elapsedTime] = tuple;
-        const timelineEvents: TimelineEventInterface[] = steps.map(step => ({
-            kind: TimelineEventKindEnum.Cell,
-            cellIndex: step.cellIndex,
-            value: step.value,
-            ts: step.ts
-        }));
+    const [field = "", steps = "", maxMistakes = "", isChallenge] = segments;
+    const solutionSteps = this.parseLegacySteps(steps);
 
-        return {
-            field,
-            timelineEvents,
-            kind: isChallenge ? SharedPayloadKindEnum.Challenge : SharedPayloadKindEnum.Puzzle,
-            maxMistakes,
-            elapsedTime,
-            isChallengeRun: isChallenge,
-            score: 0,
-            candidates: {},
-            anchorSeconds: 0,
-            pencilCount: null,
-            screenshotCount: null,
-            techniques: null,
-            hints: null,
-            rating: 0,
-            isRatingCeiling: false,
-            difficulty: null
-        };
+    return [
+      this.sudokuEncoder.decode(field),
+      solutionSteps,
+      parseInt(maxMistakes, 10) || 0,
+      isChallenge === "1",
+      solutionSteps.reduce((total, step) => total + step.ts, 0),
+    ] as const;
+  }
+
+  private isVersionThree(body: string): boolean {
+    const [firstByte = 0] = base64urlCodec.decode(body);
+
+    return (
+      Math.floor(firstByte / 2 ** (BYTE_BITS - CODEC_HEADER.versionBits)) ===
+      GAME_STATE_V3_FORMAT.version
+    );
+  }
+
+  private fromTuple(tuple: DecodedTupleType): DecodedGameStateInterface {
+    const [field, steps, maxMistakes, isChallenge, elapsedTime] = tuple;
+    const timelineEvents: TimelineEventInterface[] = steps.map((step) => ({
+      kind: TimelineEventKindEnum.Cell,
+      cellIndex: step.cellIndex,
+      value: step.value,
+      ts: step.ts,
+    }));
+
+    return {
+      field,
+      timelineEvents,
+      kind: isChallenge ? SharedPayloadKindEnum.Challenge : SharedPayloadKindEnum.Puzzle,
+      maxMistakes,
+      elapsedTime,
+      isChallengeRun: isChallenge,
+      score: 0,
+      candidates: {},
+      anchorSeconds: 0,
+      pencilCount: null,
+      screenshotCount: null,
+      techniques: null,
+      hints: null,
+      rating: 0,
+      isRatingCeiling: false,
+      difficulty: null,
+    };
+  }
+
+  private parseLegacySteps(packed: string): SolutionStepInterface[] {
+    if (!isNotEmptyString(packed)) {
+      return [];
     }
 
-    private parseLegacySteps(packed: string): SolutionStepInterface[] {
-        if (!isNotEmptyString(packed)) {
-            return [];
-        }
+    const input = new BitInputStream(stringToUint8Array(packed));
+    const steps: SolutionStepInterface[] = [];
+    const bitsPerStep =
+      BIT_ENCODING.cellIndexBits + BIT_ENCODING.valueBits + BIT_ENCODING.timestampBits;
 
-        const input = new BitInputStream(stringToUint8Array(packed));
-        const steps: SolutionStepInterface[] = [];
-        const bitsPerStep = BIT_ENCODING.cellIndexBits + BIT_ENCODING.valueBits + BIT_ENCODING.timestampBits;
+    while (input.position + bitsPerStep <= input.length) {
+      const cellIndex = input.read(BIT_ENCODING.cellIndexBits);
+      const value = input.read(BIT_ENCODING.valueBits);
+      const ts = input.read(BIT_ENCODING.timestampBits);
 
-        while (input.position + bitsPerStep <= input.length) {
-            const cellIndex = input.read(BIT_ENCODING.cellIndexBits);
-            const value = input.read(BIT_ENCODING.valueBits);
-            const ts = input.read(BIT_ENCODING.timestampBits);
-
-            if (isValidCellIndex(cellIndex) && isValidCellValue(value)) {
-                steps.push({ cellIndex, value, ts });
-            }
-        }
-
-        return steps;
+      if (isValidCellIndex(cellIndex) && isValidCellValue(value)) {
+        steps.push({ cellIndex, value, ts });
+      }
     }
 
-    private parseSegments(packed: string): string[] {
-        const segments: string[] = [];
-        let position = 0;
+    return steps;
+  }
 
-        while (position < packed.length) {
-            const colonIndex = packed.indexOf(':', position);
-            if (colonIndex === -1) {
-                break;
-            }
+  private parseSegments(packed: string): string[] {
+    const segments: string[] = [];
+    let position = 0;
 
-            const length = parseInt(packed.slice(position, colonIndex), 10);
-            if (isNaN(length) || length < 0) {
-                break;
-            }
+    while (position < packed.length) {
+      const colonIndex = packed.indexOf(":", position);
+      if (colonIndex === -1) {
+        break;
+      }
 
-            const start = colonIndex + 1;
+      const length = parseInt(packed.slice(position, colonIndex), 10);
+      if (isNaN(length) || length < 0) {
+        break;
+      }
 
-            segments.push(packed.slice(start, start + length));
-            position = start + length;
-        }
+      const start = colonIndex + 1;
 
-        return segments;
+      segments.push(packed.slice(start, start + length));
+      position = start + length;
     }
+
+    return segments;
+  }
 }

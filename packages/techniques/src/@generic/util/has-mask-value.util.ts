@@ -1,3 +1,4 @@
-import { getValueBit } from './get-value-bit.util.ts';
+import { getValueBit } from "./get-value-bit.util.ts";
 
-export const hasMaskValue = (mask: number, value: number): boolean => (mask & getValueBit(value)) !== 0;
+export const hasMaskValue = (mask: number, value: number): boolean =>
+  (mask & getValueBit(value)) !== 0;

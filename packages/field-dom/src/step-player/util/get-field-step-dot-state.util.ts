@@ -1,9 +1,12 @@
-type FieldStepDotStateType = 'active' | 'done' | 'pending';
+type FieldStepDotStateType = "active" | "done" | "pending";
 
-export const getFieldStepDotState = (dotIndex: number, stepIndex: number): FieldStepDotStateType => {
-    if (dotIndex === stepIndex) {
-        return 'active';
-    }
+export const getFieldStepDotState = (
+  dotIndex: number,
+  stepIndex: number,
+): FieldStepDotStateType => {
+  if (dotIndex === stepIndex) {
+    return "active";
+  }
 
-    return dotIndex < stepIndex ? 'done' : 'pending';
+  return dotIndex < stepIndex ? "done" : "pending";
 };

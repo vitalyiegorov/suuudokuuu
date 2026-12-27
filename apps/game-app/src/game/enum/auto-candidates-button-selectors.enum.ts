@@ -1,3 +1,3 @@
 export enum AutoCandidatesButtonSelectorsEnum {
-    Root = 'GameScreenSelectors.TipsButton'
+  Root = "GameScreenSelectors.TipsButton",
 }

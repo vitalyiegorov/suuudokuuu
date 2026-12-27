@@ -1,9 +1,11 @@
-import { COMFORT_SCALE } from '../constant/comfort-scale.constant.ts';
+import { COMFORT_SCALE } from "../constant/comfort-scale.constant.ts";
 
 export const buildComfortScaleInitScript = (): string => {
-    const scaleByStepId = JSON.stringify(Object.fromEntries(COMFORT_SCALE.STEPS.map(step => [step.id, step.scale])));
+  const scaleByStepId = JSON.stringify(
+    Object.fromEntries(COMFORT_SCALE.STEPS.map((step) => [step.id, step.scale])),
+  );
 
-    return `(function () {
+  return `(function () {
     try {
         var scaleByStepId = ${scaleByStepId};
         var storedStepId = window.localStorage.getItem('${COMFORT_SCALE.STORAGE_KEY}');
