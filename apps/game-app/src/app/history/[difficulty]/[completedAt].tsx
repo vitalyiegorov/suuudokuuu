@@ -1,8 +1,8 @@
 import { Redirect, useLocalSearchParams } from 'expo-router';
 
-import { Page } from '../../../@generic/components/page/page.tsx';
 import { isDifficulty } from '../../../@generic/type-guard/is-difficulty.type-guard.ts';
-import { ReplayScreen } from '../../../screens/components/replay-screen/replay.screen.tsx';
+import { Page } from '../../../chrome/component/page.component.tsx';
+import { ReplayScreen } from '../../../history/screen/replay.screen.tsx';
 
 export default function ReplayGamePage() {
     const { difficulty = '', completedAt = '' } = useLocalSearchParams<{ difficulty?: string; completedAt?: string }>();

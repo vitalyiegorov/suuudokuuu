@@ -1,4 +1,4 @@
-import { RatingExplainerSheetScreen } from '../../screens/components/rating-explainer-sheet-screen/rating-explainer-sheet.screen.tsx';
+import { RatingExplainerSheetScreen } from '../../history/screen/rating-explainer-sheet.screen.tsx';
 
 export default function RatingExplainerSheetPage() {
     return <RatingExplainerSheetScreen />;

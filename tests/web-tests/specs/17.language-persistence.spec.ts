@@ -1,25 +1,25 @@
 import { expect, test } from '@playwright/test';
 import {
-    DailyTodaySummarySelectors,
-    GameScreenSelectors,
-    SettingsOptionSheetSelectors,
-    SettingsScreenSelectors
-} from '@suuudokuuu/game-app/src/selectors';
+    DailyTodaySummarySelectorsEnum,
+    GameScreenSelectorsEnum,
+    SettingsOptionSheetSelectorsEnum,
+    SettingsScreenSelectorsEnum
+} from '@suuudokuuu/game-app/selectors';
 
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { startNewGame } from '../src/utils/start-new-game.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { startNewGame } from '../src/game/util/start-new-game.util.ts';
 
 test('persists cold and loaded languages when reloading immediately after picker dismissal', async ({ page }) => {
     await page.goto('/settings');
-    const settings = page.getByTestId(SettingsScreenSelectors.Root);
-    const sheet = page.getByTestId(SettingsOptionSheetSelectors.Root);
+    const settings = page.getByTestId(SettingsScreenSelectorsEnum.Root);
+    const sheet = page.getByTestId(SettingsOptionSheetSelectorsEnum.Root);
     await expect(settings).toBeVisible();
 
     for (let selection = 0; selection < 2; selection += 1) {
         const language = selection % 2 === 0 ? 'ar' : 'en';
         await settings.getByText(/^(?:Language|اللغة)$/u).click();
         await expect(sheet).toBeVisible();
-        await sheet.getByTestId(`${SettingsOptionSheetSelectors.Option}.${language}`).click();
+        await sheet.getByTestId(`${SettingsOptionSheetSelectorsEnum.Option}.${language}`).click();
         await expect(sheet).not.toBeVisible();
         await page.waitForURL('/settings');
         await page.reload();
@@ -32,13 +32,13 @@ test('persists cold and loaded languages when reloading immediately after picker
 test('writes dates with Latin digits in Bengali', async ({ page }) => {
     await page.goto('/settings');
     await page
-        .getByTestId(SettingsScreenSelectors.Root)
+        .getByTestId(SettingsScreenSelectorsEnum.Root)
         .getByText(/^Language$/u)
         .click();
-    await page.getByTestId(`${SettingsOptionSheetSelectors.Option}.bn`).click();
+    await page.getByTestId(`${SettingsOptionSheetSelectorsEnum.Option}.bn`).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'bn');
     await page.goto('/daily');
-    const summary = page.getByTestId(DailyTodaySummarySelectors.Root);
+    const summary = page.getByTestId(DailyTodaySummarySelectorsEnum.Root);
     await expect(summary).toContainText(/\p{Script=Bengali}/u);
     await expect(summary).toContainText(/\d/u);
 });
@@ -64,11 +64,11 @@ for (const dismiss of [false, true]) {
         });
         await launchHome(page);
         await startNewGame(page);
-        await page.getByTestId(GameScreenSelectors.SettingsButton).click();
-        const settings = page.getByTestId(SettingsScreenSelectors.Root);
+        await page.getByTestId(GameScreenSelectorsEnum.SettingsButton).click();
+        const settings = page.getByTestId(SettingsScreenSelectorsEnum.Root);
         await expect(settings).toBeVisible();
-        await page.getByTestId(SettingsScreenSelectors.CellSpacingOption).click();
-        const sheet = page.getByTestId(SettingsOptionSheetSelectors.Root);
+        await page.getByTestId(SettingsScreenSelectorsEnum.CellSpacingOption).click();
+        const sheet = page.getByTestId(SettingsOptionSheetSelectorsEnum.Root);
         await sheet.getByText('Spacious', { exact: true }).click();
         await expect(page.locator('html')).toHaveAttribute('data-settings-save-pending', 'true');
         if (dismiss) {
@@ -80,7 +80,7 @@ for (const dismiss of [false, true]) {
         await page.evaluate(() => window.dispatchEvent(new Event('release-settings-save')));
         await expect(sheet).not.toBeVisible();
         await expect(settings).toBeVisible();
-        await expect(page.getByTestId(SettingsScreenSelectors.CellSpacingOption)).toContainText('Spacious');
+        await expect(page.getByTestId(SettingsScreenSelectorsEnum.CellSpacingOption)).toContainText('Spacious');
         await page.evaluate(
             () =>
                 new Promise<void>(resolve => {
@@ -92,6 +92,6 @@ for (const dismiss of [false, true]) {
                 })
         );
         await expect(page).toHaveURL('/game-settings');
-        await expect(page.getByTestId(SettingsScreenSelectors.CellSpacingOption)).toContainText('Spacious');
+        await expect(page.getByTestId(SettingsScreenSelectorsEnum.CellSpacingOption)).toContainText('Spacious');
     });
 }

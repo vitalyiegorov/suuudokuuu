@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { GameScreenSelectors, HomeScreenSelectors, PauseScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
+import { GameScreenSelectorsEnum, HomeScreenSelectorsEnum, PauseScreenSelectorsEnum } from '@suuudokuuu/game-app/selectors';
 
-import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util.ts';
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { quitCurrentGame } from '../src/utils/quit-current-game.util.ts';
-import { sendAppToBackground } from '../src/utils/send-app-to-background.util.ts';
-import { startNewGame } from '../src/utils/start-new-game.util.ts';
+import { bringAppToForeground } from '../src/browser/util/bring-app-to-foreground.util.ts';
+import { sendAppToBackground } from '../src/browser/util/send-app-to-background.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { quitCurrentGame } from '../src/game/util/quit-current-game.util.ts';
+import { startNewGame } from '../src/game/util/start-new-game.util.ts';
 
 const pauseScreenTimeoutMilliseconds = 10000;
 const gameScreenTimeoutMilliseconds = 15000;
@@ -25,10 +25,10 @@ test('quits from the pause screen when the app language translates OK', async ({
     await startNewGame(page);
 
     await sendAppToBackground(page);
-    await expect(page.getByTestId(PauseScreenSelectors.Root)).toBeVisible({ timeout: pauseScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(PauseScreenSelectorsEnum.Root)).toBeVisible({ timeout: pauseScreenTimeoutMilliseconds });
     await bringAppToForeground(page);
 
-    await quitCurrentGame(page, PauseScreenSelectors.QuitButton);
+    await quitCurrentGame(page, PauseScreenSelectorsEnum.QuitButton);
     await startNewGame(page);
 });
 
@@ -54,11 +54,11 @@ test('starts another game without a second question when Start is pressed as soo
             startButton.click();
 
             return true;
-        }, `[data-testid="${HomeScreenSelectors.StartButton}"]`),
-        page.getByTestId(GameScreenSelectors.QuitButton).click()
+        }, `[data-testid="${HomeScreenSelectorsEnum.StartButton}"]`),
+        page.getByTestId(GameScreenSelectorsEnum.QuitButton).click()
     ]);
 
     await expect(page).toHaveURL(/\/game$/u, { timeout: gameScreenTimeoutMilliseconds });
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
     expect(questions).toHaveLength(1);
 });

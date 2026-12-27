@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { SITE_ORIGIN } from '@suuudokuuu/landing-app/src/@generic/constant/site-origin.constant';
-import { DAILY_BUILD_DATE } from '@suuudokuuu/landing-app/src/daily/constant/daily-build-date.constant';
+import { DAILY_BUILD_DATE, SITE_ORIGIN } from '@suuudokuuu/landing-app/site';
 
 import { isRecord, isString } from '@rnw-community/shared';
 
-import { fetchPageHtml } from '../../src/utils/fetch-page-html.util.ts';
-import { readJsonLdSchema, readJsonLdSchemas } from '../../src/utils/json-ld.util.ts';
+import { JsonLdScriptPattern } from '../../src/website/constant/json-ld-script-pattern.constant.ts';
+import { fetchPageHtml } from '../../src/website/util/fetch-page-html.util.ts';
+import { readJsonLdSchema } from '../../src/website/util/read-json-ld-schema.util.ts';
 
 const pagePaths = [
     '/',
@@ -18,6 +18,13 @@ const pagePaths = [
     `/daily-sudoku/${DAILY_BUILD_DATE}`,
     '/hardest-sudoku-puzzles'
 ];
+
+const readJsonLdSchemas = (html: string): unknown[] =>
+    Array.from(html.matchAll(JsonLdScriptPattern), match => {
+        const schema: unknown = JSON.parse(match[1] ?? '');
+
+        return schema;
+    });
 
 const collectNodes = (value: unknown): Record<string, unknown>[] => {
     if (Array.isArray(value)) {

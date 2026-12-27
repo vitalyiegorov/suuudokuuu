@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { COMFORT_SCALE } from '@suuudokuuu/landing-app/src/chrome/constant/comfort-scale.constant';
+import { COMFORT_SCALE } from '@suuudokuuu/landing-app/site';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { fetchPageHtml } from '../../src/utils/fetch-page-html.util.ts';
+import { fetchPageHtml } from '../../src/website/util/fetch-page-html.util.ts';
 
 import type { Page } from '@playwright/test';
 

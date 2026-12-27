@@ -1,15 +1,18 @@
 import { expect, test } from '@playwright/test';
-import { CandidateInputItemSelectors, ChallengeResultScreenSelectors, GameScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
-
 import {
-    losingSharedChallengeEncodedConstant,
-    winningSharedChallengeEncodedConstant
-} from '../src/constants/shared-challenge-links.constant.ts';
-import { acceptSharedChallenge } from '../src/utils/accept-shared-challenge.util.ts';
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { openSharedChallenge } from '../src/utils/open-shared-challenge.util.ts';
-import { startNewGame } from '../src/utils/start-new-game.util.ts';
-import { cellTestId, valueButtonTestId } from '../src/utils/test-id.util.ts';
+    AutoCandidatesButtonSelectorsEnum,
+    CandidateInputItemSelectorsEnum,
+    ChallengeResultScreenSelectorsEnum,
+    GameScreenSelectorsEnum
+} from '@suuudokuuu/game-app/selectors';
+
+import { getCellTestId } from '../src/game/util/get-cell-test-id.util.ts';
+import { getValueButtonTestId } from '../src/game/util/get-value-button-test-id.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { startNewGame } from '../src/game/util/start-new-game.util.ts';
+import { SharedLinksConstant } from '../src/share/constant/shared-links.constant.ts';
+import { acceptSharedChallenge } from '../src/share/util/accept-shared-challenge.util.ts';
+import { openSharedChallenge } from '../src/share/util/open-shared-challenge.util.ts';
 
 const winningChallengeResultTimeoutMilliseconds = 5000;
 const wrongCellY = 0;
@@ -17,7 +20,7 @@ const wrongCellX = 4;
 
 test('wins a shared challenge using only the keyboard', async ({ page }) => {
     await launchHome(page);
-    await openSharedChallenge(page, winningSharedChallengeEncodedConstant);
+    await openSharedChallenge(page, SharedLinksConstant.winningChallenge);
     await acceptSharedChallenge(page);
 
     await page.keyboard.press('ArrowDown');
@@ -28,7 +31,7 @@ test('wins a shared challenge using only the keyboard', async ({ page }) => {
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('2');
 
-    await expect(page.getByTestId(ChallengeResultScreenSelectors.Root)).toBeVisible({
+    await expect(page.getByTestId(ChallengeResultScreenSelectorsEnum.Root)).toBeVisible({
         timeout: winningChallengeResultTimeoutMilliseconds
     });
 });
@@ -47,41 +50,41 @@ test('escape opens the quit confirmation instead of silently deselecting', async
     await page.keyboard.press('Escape');
 
     await expect.poll(() => dialogMessage).toContain('Stop current run?');
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
 });
 
 test('toggles pencil mode with Space and the N key, and marks a pencil candidate with Shift+Digit without switching modes', async ({
     page
 }) => {
     await launchHome(page);
-    await openSharedChallenge(page, losingSharedChallengeEncodedConstant);
+    await openSharedChallenge(page, SharedLinksConstant.losingChallenge);
     await acceptSharedChallenge(page);
 
-    await page.getByTestId(cellTestId(wrongCellY, wrongCellX)).click();
+    await page.getByTestId(getCellTestId(wrongCellY, wrongCellX)).click();
 
-    await expect(page.getByTestId(valueButtonTestId(5))).toBeVisible();
-
-    await page.keyboard.press('Space');
-    await expect(page.getByTestId(`${CandidateInputItemSelectors.Button}.5`)).toBeVisible();
+    await expect(page.getByTestId(getValueButtonTestId(5))).toBeVisible();
 
     await page.keyboard.press('Space');
-    await expect(page.getByTestId(valueButtonTestId(5))).toBeVisible();
+    await expect(page.getByTestId(`${CandidateInputItemSelectorsEnum.Button}.5`)).toBeVisible();
+
+    await page.keyboard.press('Space');
+    await expect(page.getByTestId(getValueButtonTestId(5))).toBeVisible();
 
     await page.keyboard.press('n');
-    await expect(page.getByTestId(`${CandidateInputItemSelectors.Button}.5`)).toBeVisible();
+    await expect(page.getByTestId(`${CandidateInputItemSelectorsEnum.Button}.5`)).toBeVisible();
 
     await page.keyboard.press('n');
-    await expect(page.getByTestId(valueButtonTestId(5))).toBeVisible();
+    await expect(page.getByTestId(getValueButtonTestId(5))).toBeVisible();
 
     await page.keyboard.press('Shift+5');
 
     await expect(page.getByText('0/3')).toBeVisible();
-    await expect(page.getByTestId(valueButtonTestId(5))).toBeVisible();
+    await expect(page.getByTestId(getValueButtonTestId(5))).toBeVisible();
 
     await page.keyboard.press('Space');
 
-    const markedCandidate = page.getByTestId(`${CandidateInputItemSelectors.Button}.5`);
-    const unmarkedCandidate = page.getByTestId(`${CandidateInputItemSelectors.Button}.6`);
+    const markedCandidate = page.getByTestId(`${CandidateInputItemSelectorsEnum.Button}.5`);
+    const unmarkedCandidate = page.getByTestId(`${CandidateInputItemSelectorsEnum.Button}.6`);
     await expect(markedCandidate).toBeVisible();
 
     const markedColor = await markedCandidate.evaluate(element => getComputedStyle(element).backgroundColor);
@@ -92,12 +95,12 @@ test('toggles pencil mode with Space and the N key, and marks a pencil candidate
 
 test('toggles auto-candidates with the A key', async ({ page }) => {
     await launchHome(page);
-    await openSharedChallenge(page, losingSharedChallengeEncodedConstant);
+    await openSharedChallenge(page, SharedLinksConstant.losingChallenge);
     await acceptSharedChallenge(page);
 
-    await page.getByTestId(cellTestId(wrongCellY, wrongCellX)).click();
+    await page.getByTestId(getCellTestId(wrongCellY, wrongCellX)).click();
 
-    const tipsButton = page.getByTestId(GameScreenSelectors.TipsButton);
+    const tipsButton = page.getByTestId(AutoCandidatesButtonSelectorsEnum.Root);
     const initialColor = await tipsButton.evaluate(element => getComputedStyle(element).backgroundColor);
 
     await page.keyboard.press('a');
@@ -109,10 +112,10 @@ test('toggles auto-candidates with the A key', async ({ page }) => {
 
 test('leaves browser shortcuts held with Ctrl, Cmd or Alt to the browser', async ({ page }) => {
     await launchHome(page);
-    await openSharedChallenge(page, losingSharedChallengeEncodedConstant);
+    await openSharedChallenge(page, SharedLinksConstant.losingChallenge);
     await acceptSharedChallenge(page);
 
-    const cell = page.getByTestId(cellTestId(wrongCellY, wrongCellX));
+    const cell = page.getByTestId(getCellTestId(wrongCellY, wrongCellX));
     await cell.click();
 
     await page.keyboard.press('Control+5');
@@ -122,7 +125,7 @@ test('leaves browser shortcuts held with Ctrl, Cmd or Alt to the browser', async
     await page.keyboard.press('Control+n');
 
     await expect(cell).toHaveAttribute('aria-label', 'Row 1, column 5, empty');
-    await expect(page.getByTestId(valueButtonTestId(5))).toBeVisible();
+    await expect(page.getByTestId(getValueButtonTestId(5))).toBeVisible();
 
     await page.keyboard.press('Shift+5');
 
@@ -133,14 +136,14 @@ test('keeps the root game screen out of the tab order so Tab and Space never out
     await launchHome(page);
     await startNewGame(page);
 
-    const root = page.getByTestId(GameScreenSelectors.Root);
+    const root = page.getByTestId(GameScreenSelectorsEnum.Root);
     await expect(root).toHaveAttribute('tabindex', '-1');
     await expect(root).toHaveCSS('outline-style', 'none');
 
     await page.keyboard.press('Tab');
 
     const focusedTestId = await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? '');
-    expect(focusedTestId).not.toBe(GameScreenSelectors.Root);
+    expect(focusedTestId).not.toBe(GameScreenSelectorsEnum.Root);
 
     await root.focus();
     const scrollYBeforeSpace = await page.evaluate(() => window.scrollY);

@@ -1,66 +1,63 @@
 import { expect, test } from '@playwright/test';
 import {
-    ChallengeResultFooterSelectors,
-    CompletedGameItemSelectors,
-    CompletedGameTechniqueSummarySelectors,
-    HeaderBackButtonSelectors,
-    HistoryDifficultySelectors,
-    HistoryGamesScreenSelectors,
-    HistoryGamesSummaryBandSelectors,
-    HistoryScreenSelectors,
-    HistorySolverProfileSelectors,
-    HistoryTechniquesSelectors,
-    HomeScreenSelectors,
-    ReplayActionsSelectors,
-    ReplayControlsSelectors,
-    ReplayHeaderSelectors,
-    ReplayScrubberSelectors,
-    ReplayShareActionSelectors
-} from '@suuudokuuu/game-app/src/selectors';
+    ChallengeResultFooterSelectorsEnum,
+    CompletedGameItemSelectorsEnum,
+    CompletedGameTechniqueSummarySelectorsEnum,
+    HeaderBackButtonSelectorsEnum,
+    HistoryDifficultySelectorsEnum,
+    HistoryGamesScreenSelectorsEnum,
+    HistoryGamesSummaryBandSelectorsEnum,
+    HistoryScreenSelectorsEnum,
+    HistorySolverProfileSelectorsEnum,
+    HistoryTechniquesSelectorsEnum,
+    HomeScreenSelectorsEnum,
+    ReplayActionsSelectorsEnum,
+    ReplayControlsSelectorsEnum,
+    ReplayHeaderSelectorsEnum,
+    ReplayScrubberSelectorsEnum,
+    ReplayShareActionSelectorsEnum
+} from '@suuudokuuu/game-app/selectors';
 
-import {
-    ratedWinningSharedChallengeEncodedConstant,
-    winningSharedChallengeEncodedConstant
-} from '../src/constants/shared-challenge-links.constant.ts';
-import { completeWinningSharedChallenge } from '../src/utils/complete-winning-shared-challenge.util.ts';
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { getVisibleByTestId } from '../src/utils/visible-locator.util.ts';
+import { getVisibleByTestId } from '../src/browser/util/get-visible-by-test-id.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { SharedLinksConstant } from '../src/share/constant/shared-links.constant.ts';
+import { completeWinningSharedChallenge } from '../src/share/util/complete-winning-shared-challenge.util.ts';
 
-const newbieDifficultyCardTestId = `${HistoryDifficultySelectors.Card}.Newbie`;
+const newbieDifficultyCardTestId = `${HistoryDifficultySelectorsEnum.Card}.Newbie`;
 const noRatingSuffixPattern = /^[^·]*$/u;
 
 test('reviews and replays a completed game from statistics', async ({ page }) => {
     await launchHome(page);
-    await completeWinningSharedChallenge(page, winningSharedChallengeEncodedConstant);
+    await completeWinningSharedChallenge(page, SharedLinksConstant.winningChallenge);
 
-    await page.getByTestId(ChallengeResultFooterSelectors.HomeButton).scrollIntoViewIfNeeded();
-    await page.getByTestId(ChallengeResultFooterSelectors.HomeButton).click();
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
+    await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).scrollIntoViewIfNeeded();
+    await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).click();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
 
     await page.getByText('Stats').click();
-    const historyScreen = page.getByTestId(HistoryScreenSelectors.Root);
+    const historyScreen = page.getByTestId(HistoryScreenSelectorsEnum.Root);
     await expect(historyScreen).toBeVisible();
     await expect(historyScreen.getByText('Newbie', { exact: true })).toBeVisible();
 
     await page.getByTestId(newbieDifficultyCardTestId).click();
-    const historyGamesScreen = page.getByTestId(HistoryGamesScreenSelectors.Root);
+    const historyGamesScreen = page.getByTestId(HistoryGamesScreenSelectorsEnum.Root);
     await expect(historyGamesScreen).toBeVisible();
-    await expect(historyGamesScreen.getByTestId(HistoryGamesSummaryBandSelectors.Root)).toBeVisible();
-    await expect(page.getByTestId(CompletedGameItemSelectors.ReplayButton)).toBeVisible();
+    await expect(historyGamesScreen.getByTestId(HistoryGamesSummaryBandSelectorsEnum.Root)).toBeVisible();
+    await expect(page.getByTestId(CompletedGameItemSelectorsEnum.ReplayButton)).toBeVisible();
     await expect(historyGamesScreen.getByText('Score', { exact: true })).toBeVisible();
     await expect(historyGamesScreen.getByText('Time', { exact: true })).toBeVisible();
     await expect(historyGamesScreen.getByText('Mistakes', { exact: true })).toBeVisible();
-    await expect(historyGamesScreen.getByTestId(CompletedGameItemSelectors.DifficultyValue)).toHaveText(noRatingSuffixPattern);
-    await expect(page.getByTestId(CompletedGameTechniqueSummarySelectors.Root)).toBeVisible();
+    await expect(historyGamesScreen.getByTestId(CompletedGameItemSelectorsEnum.DifficultyValue)).toHaveText(noRatingSuffixPattern);
+    await expect(page.getByTestId(CompletedGameTechniqueSummarySelectorsEnum.Root)).toBeVisible();
 
-    await page.getByTestId(CompletedGameItemSelectors.ReplayButton).click();
-    await expect(page.getByTestId(ReplayControlsSelectors.Root)).toBeVisible();
-    await expect(page.getByTestId(ReplayHeaderSelectors.Level)).toHaveText(noRatingSuffixPattern);
+    await page.getByTestId(CompletedGameItemSelectorsEnum.ReplayButton).click();
+    await expect(page.getByTestId(ReplayControlsSelectorsEnum.Root)).toBeVisible();
+    await expect(page.getByTestId(ReplayHeaderSelectorsEnum.Level)).toHaveText(noRatingSuffixPattern);
 
-    await page.getByTestId(ReplayControlsSelectors.NextButton).click();
-    await page.getByTestId(ReplayControlsSelectors.PreviousButton).click();
+    await page.getByTestId(ReplayControlsSelectorsEnum.NextButton).click();
+    await page.getByTestId(ReplayControlsSelectorsEnum.PreviousButton).click();
 
-    const scrubber = page.getByTestId(ReplayScrubberSelectors.Root);
+    const scrubber = page.getByTestId(ReplayScrubberSelectorsEnum.Root);
     await expect(scrubber).toHaveAttribute('aria-valuenow', '0');
 
     const scrubberBox = await scrubber.boundingBox();
@@ -77,41 +74,41 @@ test('reviews and replays a completed game from statistics', async ({ page }) =>
     await page.mouse.up();
     await expect(scrubber).toHaveAttribute('aria-valuenow', '0');
 
-    await expect(page.getByTestId(ReplayShareActionSelectors.Button)).toBeVisible();
+    await expect(page.getByTestId(ReplayShareActionSelectorsEnum.Button)).toBeVisible();
 
-    await page.getByTestId(ReplayActionsSelectors.BackButton).click();
-    await expect(page.getByTestId(HistoryGamesScreenSelectors.Root)).toBeVisible();
+    await page.getByTestId(ReplayActionsSelectorsEnum.BackButton).click();
+    await expect(page.getByTestId(HistoryGamesScreenSelectorsEnum.Root)).toBeVisible();
 
-    await getVisibleByTestId(page, HeaderBackButtonSelectors.Root).click();
-    await expect(page.getByTestId(HistoryScreenSelectors.Root)).toBeVisible();
+    await getVisibleByTestId(page, HeaderBackButtonSelectorsEnum.Root).click();
+    await expect(page.getByTestId(HistoryScreenSelectorsEnum.Root)).toBeVisible();
 
     await page.getByText('Play', { exact: true }).click();
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
 });
 
 test('shows the hardest-solve hero, SE spectrum, and best-technique arsenal for a rated completed game', async ({ page }) => {
     await launchHome(page);
-    await completeWinningSharedChallenge(page, ratedWinningSharedChallengeEncodedConstant);
+    await completeWinningSharedChallenge(page, SharedLinksConstant.ratedWinningChallenge);
 
-    await page.getByTestId(ChallengeResultFooterSelectors.HomeButton).scrollIntoViewIfNeeded();
-    await page.getByTestId(ChallengeResultFooterSelectors.HomeButton).click();
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
+    await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).scrollIntoViewIfNeeded();
+    await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).click();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
 
     await page.getByText('Stats').click();
-    const historyScreen = page.getByTestId(HistoryScreenSelectors.Root);
+    const historyScreen = page.getByTestId(HistoryScreenSelectorsEnum.Root);
     await expect(historyScreen).toBeVisible();
 
-    const solverProfile = historyScreen.getByTestId(HistorySolverProfileSelectors.Root);
+    const solverProfile = historyScreen.getByTestId(HistorySolverProfileSelectorsEnum.Root);
     await expect(solverProfile).toBeVisible();
     await expect(solverProfile.getByText('Hardest solve', { exact: true })).toBeVisible();
-    await expect(solverProfile.getByTestId(HistorySolverProfileSelectors.Spectrum)).toBeVisible();
+    await expect(solverProfile.getByTestId(HistorySolverProfileSelectorsEnum.Spectrum)).toBeVisible();
 
-    const techniquesSection = historyScreen.getByTestId(HistoryTechniquesSelectors.Root);
+    const techniquesSection = historyScreen.getByTestId(HistoryTechniquesSelectorsEnum.Root);
     await expect(techniquesSection).toBeVisible();
-    await expect(techniquesSection.getByTestId(HistoryTechniquesSelectors.BestTechnique)).toContainText('Best technique');
+    await expect(techniquesSection.getByTestId(HistoryTechniquesSelectorsEnum.BestTechnique)).toContainText('Best technique');
 
     await page.getByTestId(newbieDifficultyCardTestId).click();
-    const historyGamesScreen = page.getByTestId(HistoryGamesScreenSelectors.Root);
+    const historyGamesScreen = page.getByTestId(HistoryGamesScreenSelectorsEnum.Root);
     await expect(historyGamesScreen).toBeVisible();
-    await expect(historyGamesScreen.getByTestId(CompletedGameItemSelectors.DifficultyValue)).not.toHaveText(noRatingSuffixPattern);
+    await expect(historyGamesScreen.getByTestId(CompletedGameItemSelectorsEnum.DifficultyValue)).not.toHaveText(noRatingSuffixPattern);
 });

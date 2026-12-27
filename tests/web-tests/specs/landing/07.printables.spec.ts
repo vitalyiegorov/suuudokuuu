@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-import { fetchPageHtml } from '../../src/utils/fetch-page-html.util.ts';
-import { readJsonLdSchema } from '../../src/utils/json-ld.util.ts';
+import { fetchPageHtml } from '../../src/website/util/fetch-page-html.util.ts';
+import { readJsonLdSchema } from '../../src/website/util/read-json-ld-schema.util.ts';
 
 import type { APIRequestContext } from '@playwright/test';
 

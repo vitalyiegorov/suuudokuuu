@@ -68,6 +68,7 @@
         "architecture": {
             "workspaceRoots": ["apps", "packages", "tests"],
             "rootModules": {
+                "apps/game-app": "shell",
                 "apps/landing-app": "chrome",
                 "packages/encoder": "game-state",
                 "packages/field-core": "field-engine",
@@ -187,6 +188,8 @@
             ],
             "entryFiles": [
                 "apps/game-app/index.ts",
+                "apps/game-app/src/selectors.ts",
+                "apps/landing-app/src/site.ts",
                 "apps/mcp-app/src/index.ts",
                 "apps/mcp-app/src/widget/board.tsx",
                 "packages/solver-core/src/conformance/index.ts",
@@ -209,6 +212,7 @@
                 "schema",
                 "screen",
                 "service",
+                "store",
                 "style",
                 "technique",
                 "type",
@@ -1126,7 +1130,7 @@
                 "react-native/no-raw-text": [
                     "error",
                     {
-                        "skip": ["Trans", "BlackText", "ListItem"]
+                        "skip": ["Trans", "BlackText", "ScoringListItem"]
                     }
                 ],
                 "react-native/no-single-element-style-arrays": "error",
@@ -1416,7 +1420,6 @@
         },
         {
             "files": [
-                "apps/game-app/src/**/*-screen.tsx",
                 "apps/game-app/src/**/*.screen.tsx",
                 "apps/landing-app/src/*/screen/*.screen.tsx",
                 "apps/landing-app/scripts/generate-printables.ts",
@@ -1477,14 +1480,25 @@
             }
         },
         {
-            "files": ["apps/game-app/**/*.tsx", "packages/ui/**/*.tsx"],
-            "plugins": ["react"],
+            "files": ["apps/game-app/src/selectors.ts", "apps/landing-app/src/site.ts"],
             "rules": {
-                "react/jsx-filename-extension": ["error", { "allow": "always", "extensions": [".tsx"] }]
+                "architecture/no-barrel": ["error", { "packageWorkspaces": ["apps/game-app", "apps/landing-app"] }]
             }
         },
         {
-            "files": ["apps/game-app/src/settings/constant/font-size-multipliers.constant.ts"],
+            "files": ["apps/game-app/src/shell/constant/privacy-policy.constant.ts"],
+            "rules": {
+                "lingui/no-unlocalized-strings": "off"
+            }
+        },
+        {
+            "files": ["apps/game-app/src/@generic/util/alert.util.web.ts"],
+            "rules": {
+                "no-alert": "off"
+            }
+        },
+        {
+            "files": ["apps/game-app/src/game/constant/font-size-multipliers.constant.ts"],
             "rules": {
                 "id-length": "off"
             }
@@ -1555,22 +1569,6 @@
             "files": ["packages/progress/src/database/migration/000[1-9]-*.migration.ts"],
             "rules": {
                 "architecture/export-matches-file-name": "off"
-            }
-        },
-        {
-            "files": ["apps/game-app/**", "tests/web-tests/src/**"],
-            "rules": {
-                "architecture/export-matches-file-name": "off",
-                "architecture/file-layout": "off",
-                "architecture/hook-calls-hook": "off",
-                "architecture/no-barrel": "off",
-                "architecture/one-export-per-file": "off"
-            }
-        },
-        {
-            "files": ["apps/game-app/src/@generic/**", "tests/web-tests/**"],
-            "rules": {
-                "architecture/module-boundaries": "off"
             }
         }
     ]

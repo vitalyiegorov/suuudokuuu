@@ -1,4 +1,4 @@
-import type { ThemeEditorSectionInterface } from '../interface/theme-editor-token.interface.ts';
+import type { ThemeEditorSectionInterface } from '../interface/theme-editor-section.interface.ts';
 
 export const ThemeEditorSections: readonly ThemeEditorSectionInterface[] = [
     {

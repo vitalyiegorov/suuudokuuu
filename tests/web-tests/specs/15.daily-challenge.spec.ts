@@ -1,26 +1,26 @@
 import { expect, test } from '@playwright/test';
 import {
-    DailyWeekCardSelectors,
-    DailyNextPuzzleBarSelectors,
-    DailyRecentSolvesSelectors,
-    DailyScreenSelectors,
-    DailyShareButtonSelectors,
-    DailyStreakPillSelectors,
-    DailyTodayResultSelectors,
-    DailyTodayResultStatsSelectors,
-    DailyTodaySummarySelectors,
-    DailyWeekDaySelectors,
-    GameScreenSelectors,
-    MainTabSelectors,
-    SettingsOptionSheetSelectors,
-    WinnerScreenSelectors
-} from '@suuudokuuu/game-app/src/selectors';
+    DailyWeekCardSelectorsEnum,
+    DailyNextPuzzleBarSelectorsEnum,
+    DailyRecentSolvesSelectorsEnum,
+    DailyScreenSelectorsEnum,
+    DailyShareButtonSelectorsEnum,
+    DailyStreakPillSelectorsEnum,
+    DailyTodayResultSelectorsEnum,
+    DailyTodayResultStatsSelectorsEnum,
+    DailyTodaySummarySelectorsEnum,
+    DailyWeekDaySelectorsEnum,
+    GameScreenSelectorsEnum,
+    MainTabLayoutSelectorsEnum,
+    SettingsOptionSheetSelectorsEnum,
+    WinnerScreenSelectorsEnum
+} from '@suuudokuuu/game-app/selectors';
 import { forgeDailyPuzzle, getDailyDayNumber } from '@suuudokuuu/puzzle-forge';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { cellTestId } from '../src/utils/test-id.util.ts';
+import { getCellTestId } from '../src/game/util/get-cell-test-id.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
 
 import type { Page } from '@playwright/test';
 
@@ -52,12 +52,12 @@ const measureWinnerScreenLatency = (page: Page): Promise<number> =>
                     { capture: true, once: true }
                 );
             }),
-        `[data-testid="${WinnerScreenSelectors.Root}"]`
+        `[data-testid="${WinnerScreenSelectorsEnum.Root}"]`
     );
 
 const openDailyTab = async (page: Page): Promise<void> => {
-    await page.getByTestId(MainTabSelectors.Daily).click();
-    await expect(page.getByTestId(DailyScreenSelectors.Root)).toBeVisible();
+    await page.getByTestId(MainTabLayoutSelectorsEnum.Daily).click();
+    await expect(page.getByTestId(DailyScreenSelectorsEnum.Root)).toBeVisible();
 };
 
 const solveTodaysDaily = async (page: Page): Promise<number> => {
@@ -65,11 +65,11 @@ const solveTodaysDaily = async (page: Page): Promise<number> => {
     const blankCells = sudoku.Field.flat().filter(cell => sudoku.isBlankCell(cell));
     const lastBlankCell = blankCells.pop();
 
-    await page.getByTestId(DailyScreenSelectors.ActionButton).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+    await page.getByTestId(DailyScreenSelectorsEnum.ActionButton).click();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
 
     for (const cell of blankCells) {
-        await page.getByTestId(cellTestId(cell.y, cell.x)).click();
+        await page.getByTestId(getCellTestId(cell.y, cell.x)).click();
         await page.keyboard.press(String(sudoku.getCorrectValue(cell)));
     }
 
@@ -86,10 +86,10 @@ const solveTodaysDaily = async (page: Page): Promise<number> => {
     });
 
     const winnerScreenLatency = measureWinnerScreenLatency(page);
-    await page.getByTestId(cellTestId(lastBlankCell.y, lastBlankCell.x)).click();
+    await page.getByTestId(getCellTestId(lastBlankCell.y, lastBlankCell.x)).click();
     await page.keyboard.press(String(sudoku.getCorrectValue(lastBlankCell)));
 
-    await expect(page.getByTestId(WinnerScreenSelectors.Root)).toBeVisible({ timeout: winnerScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(WinnerScreenSelectorsEnum.Root)).toBeVisible({ timeout: winnerScreenTimeoutMilliseconds });
     expect(lateScriptUrls).toStrictEqual([]);
 
     return winnerScreenLatency;
@@ -103,19 +103,19 @@ test('offers today’s puzzle on a fresh profile', async ({ page }) => {
     await launchHome(page);
     await openDailyTab(page);
 
-    const dailyScreen = page.getByTestId(DailyScreenSelectors.Root);
+    const dailyScreen = page.getByTestId(DailyScreenSelectorsEnum.Root);
 
-    await expect(page.getByTestId(DailyStreakPillSelectors.Streak)).toHaveText('0');
-    await expect(page.getByTestId(DailyStreakPillSelectors.Root)).toHaveAttribute('aria-label', '0 day streak');
-    await expect(dailyScreen.getByTestId(DailyWeekCardSelectors.BestStreak)).toHaveCount(0);
-    await expect(dailyScreen.getByTestId(`${DailyWeekDaySelectors.Root}.${todayDayNumber}`)).toHaveAttribute('aria-label', /Today$/u);
-    await expect(dailyScreen.getByTestId(`${DailyWeekDaySelectors.Root}.${todayDayNumber + 1}`)).toHaveAttribute(
+    await expect(page.getByTestId(DailyStreakPillSelectorsEnum.Streak)).toHaveText('0');
+    await expect(page.getByTestId(DailyStreakPillSelectorsEnum.Root)).toHaveAttribute('aria-label', '0 day streak');
+    await expect(dailyScreen.getByTestId(DailyWeekCardSelectorsEnum.BestStreak)).toHaveCount(0);
+    await expect(dailyScreen.getByTestId(`${DailyWeekDaySelectorsEnum.Root}.${todayDayNumber}`)).toHaveAttribute('aria-label', /Today$/u);
+    await expect(dailyScreen.getByTestId(`${DailyWeekDaySelectorsEnum.Root}.${todayDayNumber + 1}`)).toHaveAttribute(
         'aria-label',
         /Upcoming$/u
     );
-    await expect(dailyScreen.getByTestId(DailyTodaySummarySelectors.Root)).toBeVisible();
-    await expect(dailyScreen.getByTestId(DailyRecentSolvesSelectors.Empty)).toBeVisible();
-    await expect(dailyScreen.getByTestId(DailyScreenSelectors.ActionButton)).toHaveText('Play today');
+    await expect(dailyScreen.getByTestId(DailyTodaySummarySelectorsEnum.Root)).toBeVisible();
+    await expect(dailyScreen.getByTestId(DailyRecentSolvesSelectorsEnum.Empty)).toBeVisible();
+    await expect(dailyScreen.getByTestId(DailyScreenSelectorsEnum.ActionButton)).toHaveText('Play today');
 });
 
 test(
@@ -127,23 +127,23 @@ test(
         await openDailyTab(page);
         expect(await solveTodaysDaily(page)).toBeLessThan(winnerScreenLatencyBudgetMilliseconds);
 
-        await page.getByTestId(WinnerScreenSelectors.HomeButton).click();
+        await page.getByTestId(WinnerScreenSelectorsEnum.HomeButton).click();
         await openDailyTab(page);
 
-        const dailyScreen = page.getByTestId(DailyScreenSelectors.Root);
+        const dailyScreen = page.getByTestId(DailyScreenSelectorsEnum.Root);
 
-        await expect(page.getByTestId(DailyStreakPillSelectors.Streak)).toHaveText('1');
-        await expect(dailyScreen.getByTestId(`${DailyWeekDaySelectors.Root}.${todayDayNumber}`)).toHaveAttribute(
+        await expect(page.getByTestId(DailyStreakPillSelectorsEnum.Streak)).toHaveText('1');
+        await expect(dailyScreen.getByTestId(`${DailyWeekDaySelectorsEnum.Root}.${todayDayNumber}`)).toHaveAttribute(
             'aria-label',
             /Solved today$/u
         );
-        await expect(dailyScreen.getByTestId(DailyTodayResultSelectors.Root)).toBeVisible();
-        await expect(dailyScreen.getByTestId(DailyTodayResultStatsSelectors.Mistakes)).toHaveText('0');
-        await expect(dailyScreen.getByTestId(DailyTodayResultStatsSelectors.Time)).not.toBeEmpty();
-        await expect(dailyScreen.getByTestId(DailyTodayResultStatsSelectors.Score)).not.toBeEmpty();
-        await expect(dailyScreen.getByTestId(DailyNextPuzzleBarSelectors.Countdown)).toHaveText('New puzzle in 14 hr 30 min');
-        await expect(dailyScreen.getByTestId(DailyShareButtonSelectors.Button)).toBeVisible();
-        await expect(dailyScreen.getByTestId(DailyScreenSelectors.ActionButton)).toHaveCount(0);
+        await expect(dailyScreen.getByTestId(DailyTodayResultSelectorsEnum.Root)).toBeVisible();
+        await expect(dailyScreen.getByTestId(DailyTodayResultStatsSelectorsEnum.Mistakes)).toHaveText('0');
+        await expect(dailyScreen.getByTestId(DailyTodayResultStatsSelectorsEnum.Time)).not.toBeEmpty();
+        await expect(dailyScreen.getByTestId(DailyTodayResultStatsSelectorsEnum.Score)).not.toBeEmpty();
+        await expect(dailyScreen.getByTestId(DailyNextPuzzleBarSelectorsEnum.Countdown)).toHaveText('New puzzle in 14 hr 30 min');
+        await expect(dailyScreen.getByTestId(DailyShareButtonSelectorsEnum.Button)).toBeVisible();
+        await expect(dailyScreen.getByTestId(DailyScreenSelectorsEnum.ActionButton)).toHaveCount(0);
     }
 );
 
@@ -153,17 +153,17 @@ test('daily streak labels follow a language switch without a reload', async ({ p
     await openDailyTab(page);
     await solveTodaysDaily(page);
 
-    await page.getByTestId(WinnerScreenSelectors.HomeButton).click();
+    await page.getByTestId(WinnerScreenSelectorsEnum.HomeButton).click();
     await openDailyTab(page);
 
-    const dailyScreen = page.getByTestId(DailyScreenSelectors.Root);
+    const dailyScreen = page.getByTestId(DailyScreenSelectorsEnum.Root);
 
-    await expect(dailyScreen.getByTestId(DailyWeekCardSelectors.BestStreak)).toHaveText('Best streak: 1 day');
+    await expect(dailyScreen.getByTestId(DailyWeekCardSelectorsEnum.BestStreak)).toHaveText('Best streak: 1 day');
 
     await page.getByText('Settings', { exact: true }).click();
     await page.getByText(/^Language/u).click();
-    await page.getByTestId(SettingsOptionSheetSelectors.Root).getByText('Українська', { exact: true }).click();
+    await page.getByTestId(SettingsOptionSheetSelectorsEnum.Root).getByText('Українська', { exact: true }).click();
 
-    await page.getByTestId(MainTabSelectors.Daily).click();
-    await expect(dailyScreen.getByTestId(DailyWeekCardSelectors.BestStreak)).toHaveText('Найкраща серія: 1 день');
+    await page.getByTestId(MainTabLayoutSelectorsEnum.Daily).click();
+    await expect(dailyScreen.getByTestId(DailyWeekCardSelectorsEnum.BestStreak)).toHaveText('Найкраща серія: 1 день');
 });

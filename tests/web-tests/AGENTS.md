@@ -36,7 +36,7 @@ bun run --cwd tests/web-tests lint
    375x667 viewport through `/import?puzzle=` and asserts every page's full text can be read. Do not
    copy this override into other specs.
 5. Prefer positive-state flow control: perform the action, then assert the destination.
-6. Helpers in `src/utils` mirror the mobile suite's shared steps one-to-one and keep a single responsibility.
+6. Helpers in `src/<module>/util` mirror the mobile suite's shared steps one-to-one and keep a single responsibility.
    Do not add thin wrappers that only rename another helper.
 7. Do not change app behavior solely to satisfy these tests. If a control lacks a `data-testid` on
    web, report it back instead of hacking around it with positional or CSS selectors.
@@ -45,28 +45,28 @@ bun run --cwd tests/web-tests lint
    `display: none`, shown/hidden by breakpoint or by tab). Plain `getByText`/`getByTestId` can
    match the hidden copy and either strict-mode-violate or click a non-interactive element. Scope
    text assertions to the current screen's root testid (`page.getByTestId(ScreenSelectors.Root).getByText(...)`),
-   and use `getVisibleByTestId` from `src/utils/visible-locator.util.ts` for controls (such as
-   `HeaderBackButtonSelectors.Root`) that are duplicated across responsive/tab states.
+   and use `getVisibleByTestId` from `src/browser/util/get-visible-by-test-id.util.ts` for controls (such as
+   `HeaderBackButtonSelectorsEnum.Root`) that are duplicated across responsive/tab states.
 
 ## Selector Rules
 
-1. Import selector enums from the app source of truth via the deep import
-   `@suuudokuuu/game-app/src/selectors` (the barrel re-exports only pure-enum `*.selectors.ts` files).
+1. Import selector enums from `@suuudokuuu/game-app/selectors` (it exports only enums of test ids)
+   and website constants from `@suuudokuuu/landing-app/site`. Never import a file inside an app.
    `react-native-web` renders `testID` as `data-testid`, which is Playwright's default
    `testIdAttribute`.
 2. Board cell and value-button test ids are a coordinate/value string convention, not enum
-   members: use `cellTestId(y, x)` and `valueButtonTestId(value)` from `src/utils/test-id.util.ts`
+   members: use `getCellTestId(y, x)` and `getValueButtonTestId(value)` from `src/game/util`
    instead of hand-building the string.
-3. Deep-link fixtures live in `src/constants/shared-challenge-links.constant.ts` and reuse the
+3. Deep-link fixtures live in `src/share/constant/shared-links.constant.ts` and reuse the
    exact encoded payloads from the mobile e2e tests so both suites exercise the same decode path.
 
 ## Fixture Notes
 
-- `winningSharedChallengeEncodedConstant`: exactly one empty cell at `y=6, x=0`; entering value `2`
+- `SharedLinksConstant.winningChallenge`: exactly one empty cell at `y=6, x=0`; entering value `2`
   wins immediately.
-- `losingSharedChallengeEncodedConstant`: cell `y=0, x=4`'s correct value is not `4`; entering `4`
+- `SharedLinksConstant.losingChallenge`: cell `y=0, x=4`'s correct value is not `4`; entering `4`
   three times registers three mistakes and loses the challenge.
-- `infinitySharedPuzzleEncodedConstant`: a `Puzzle`-kind share of a real Infinity-corpus puzzle (21
+- `SharedLinksConstant.infinityPuzzle`: a `Puzzle`-kind share of a real Infinity-corpus puzzle (21
   clues) with the encoder's metadata trailer carrying an explicit `Infinity` difficulty (wire code
   `6`) and its curated SE rating (`11.9`, non-ceiling), so it decodes as Infinity instead of
   colliding with Nightmare's blank-count inference. Generated with `GameStateSerializer.encodeState`
@@ -75,45 +75,45 @@ bun run --cwd tests/web-tests lint
   re-encode the same field through `gameStateToString` with `difficulty: DifficultyEnum.Infinity`,
   `rating: 11.9`, and `SharedPayloadKindEnum.Puzzle`, and keep
   `e2e/tests/14.infinity-difficulty-run.e2e.ts` in sync with the new string.
-- `ratedWinningSharedChallengeEncodedConstant`: the same one-empty-cell win as
-  `winningSharedChallengeEncodedConstant` (cell `y=6, x=0`, value `2`), re-encoded with a real
+- `SharedLinksConstant.ratedWinningChallenge`: the same one-empty-cell win as
+  `SharedLinksConstant.winningChallenge` (cell `y=6, x=0`, value `2`), re-encoded with a real
   `rating`/`isRatingCeiling`/`difficulty` trailer instead of the legacy fixture's unknown rating, so
   completing it produces a genuinely rated Newbie completed game. Regenerate by decoding
-  `winningSharedChallengeEncodedConstant` with `GameStateSerializer.decodeState`, rating its
+  `SharedLinksConstant.winningChallenge` with `GameStateSerializer.decodeState`, rating its
   `field` with `ratePuzzle` from `@suuudokuuu/rating`, then re-encoding the same decoded payload
   through `GameStateSerializer.encodeState` with `rating: Math.round(rated.rating * 10)`,
   `isRatingCeiling: rated.isCeiling`, and `difficulty: 0` (Newbie's wire code). Run the snippet from
   inside `apps/game-app` so the workspace `@suuudokuuu/encoder`/`@suuudokuuu/rating` packages
   resolve, and delete the scratch script afterward instead of committing it.
-- `ratedLosingSharedChallengeEncodedConstant`: the same three-mistake loss as
-  `losingSharedChallengeEncodedConstant` (cell `y=0, x=4`'s correct value is not `4`), re-encoded
-  with the same real rating trailer as `ratedWinningSharedChallengeEncodedConstant` (regenerate the
-  same way, decoding `losingSharedChallengeEncodedConstant` instead).
+- `SharedLinksConstant.ratedLosingChallenge`: the same three-mistake loss as
+  `SharedLinksConstant.losingChallenge` (cell `y=0, x=4`'s correct value is not `4`), re-encoded
+  with the same real rating trailer as `SharedLinksConstant.ratedWinningChallenge` (regenerate the
+  same way, decoding `SharedLinksConstant.losingChallenge` instead).
 
-- `pointingPairHintSharedPuzzleEncodedConstant`: a `Puzzle`-kind share (Medium, rating `2.6`) of a
+- `SharedLinksConstant.pointingPairHintPuzzle`: a `Puzzle`-kind share (Medium, rating `2.6`) of a
   unique 45-clue position whose first hint must chain a pointing pair on `4` into the hidden single
   `4` at `y=2, x=1` (four slides); the next hint is a hidden single `8` (two slides).
   `09.hint-flow.spec.ts` depends on it. Regenerate with `GameStateSerializer.encodeState` over the
   same field string with `SharedPayloadKindEnum.Puzzle`, `difficulty: 2` and the `ratePuzzle` rating.
 
-- `revealHintSharedPuzzleEncodedConstant`: a `Puzzle`-kind share of the 21-clue Inkala puzzle that
+- `SharedLinksConstant.revealHintPuzzle`: a `Puzzle`-kind share of the 21-clue Inkala puzzle that
   carries a Medium difficulty trailer (rating `8.5`, ceiling) so the hint button stays visible.
   No logical chain reaches a placement, so the first hint is the "Reveal" of `9` at
   `y=7, x=6`, the blank cell with the fewest candidates. `09.hint-flow.spec.ts` depends on it.
 
-- `hardcoreHintSharedPuzzleEncodedConstant`: a Hardcore (`maxMistakes: 0`) `Puzzle`-kind share
+- `SharedLinksConstant.hardcoreHintPuzzle`: a Hardcore (`maxMistakes: 0`) `Puzzle`-kind share
   (`difficulty: 2`, rating `0`) of the player-reported board
   `001004800302000045540003090800040300000905410400006002030008600050370000100460000`. Its first hint is
   a lone Pointing Pair ruling out `5` at `y=6, x=7`; the second is a lone ALS-XZ ruling out `2` at
   `y=8, x=6`. Generated with `GameStateSerializer.encodeState` with these fields and empty candidates and
   timeline. `09.hint-flow.spec.ts` applies the first and walks the second.
-- `aicDetourHintSharedPuzzleEncodedConstant`: a Hardcore (`maxMistakes: 0`) `Puzzle`-kind share (rating
+- `SharedLinksConstant.aicDetourHintPuzzle`: a Hardcore (`maxMistakes: 0`) `Puzzle`-kind share (rating
   `8.0`) of the 24-clue board from the AIC hint report. The first six hints are lone eliminations
   (starting with a Pointing Pair), so the seventh hits the six-in-a-row elimination cap and reveals `1` at
   `y=5, x=1`; the hint after it is a Hidden Single. `09.hint-flow.spec.ts` applies them. Regenerate with
   `GameStateSerializer.encodeState` with this field string, `maxMistakes: 0`, `difficulty: 2`,
   `rating: 80` and `isRatingCeiling: false`.
-- `eliminationHintSharedPuzzleEncodedConstant`: a Medium `Puzzle`-kind share of the budget-exhausted
+- `SharedLinksConstant.eliminationHintPuzzle`: a Medium `Puzzle`-kind share of the budget-exhausted
   `longChainBoard` in field-core. After five continued deductions (the last two are ALS-XZ), Nishio rules
   out `6` at `y=1, x=6` through an empty cell, whose last page states that refutation. That is the sixth
   elimination hint in a row, so the seventh hint is a reveal of `1` at `y=0, x=1` (the six-in-a-row
@@ -121,10 +121,10 @@ bun run --cwd tests/web-tests lint
   into the Naked Single `1` at `y=4, x=5` on 9 pages, its 19-link branch revealed four links per page; `09.hint-flow.spec.ts` walks it to prove the
   witness overlay draws branch and outcome slides without changing the board until Apply.
 - `09.hint-flow.spec.ts` presses Show answer on the first walkthrough page of the Nishio elimination card
-  on `eliminationHintSharedPuzzleEncodedConstant` after five eliminations are continued, because gating
+  on `SharedLinksConstant.eliminationHintPuzzle` after five eliminations are continued, because gating
   it to the last slide left the player stuck with a hidden numpad.
 
-- Every hint opens at level one (technique and region). `09.hint-flow.spec.ts` taps `HintPanelSelectors.SHOW_MORE_BUTTON` twice to reach the walkthrough before using Next, Back, or Apply; the Reveal hint has no levels and opens on the walkthrough.
+- Every hint opens at level one (technique and region). `09.hint-flow.spec.ts` taps `HintPanelSelectorsEnum.NextButton` twice to reach the walkthrough before using Next, Back, or Apply; the Reveal hint has no levels and opens on the walkthrough.
 
 - `15.daily-challenge.spec.ts` needs no fixture. It pins the clock with `page.clock.setFixedTime` and
   solves the deterministic board that `forgeDailyPuzzle(dateString)` from `@suuudokuuu/puzzle-forge` (a
@@ -138,15 +138,15 @@ bun run --cwd tests/web-tests lint
   `window.confirm()`), not to cell deselection. `07.keyboard-controls.spec.ts` asserts the actual
   behavior (the dialog opens) rather than the deselection originally assumed during design.
 - The settings option sheets and the rating explainer are `transparentModal` routes on web, drawn
-  by `sheet-frame.web.tsx` as a backdrop and a bottom panel, so they are normal DOM overlays
+  by `sheet-frame.component.web.tsx` as a backdrop and a bottom panel, so they are normal DOM overlays
   reachable with `page.getByTestId` / `page.getByText`.
 - `06.resume-game.spec.ts` reloads the page and re-visits `/play` to prove the in-session pause/resume
-  timer behavior, then asserts the persisted game survives the reload via `HomeScreenSelectors.ResumeButton`.
+  timer behavior, then asserts the persisted game survives the reload via `HomeScreenSelectorsEnum.ResumeButton`.
   This passed reliably in this harness (wa-sqlite/OPFS persistence survives a full page reload), so
   the full scenario is kept. If it proves flaky elsewhere, trim to the in-session pause/resume
   assertions only and update this note.
 - Keyboard navigation (`07.keyboard-controls.spec.ts`) must not click any element before the first
-  arrow-key press. `page.getByTestId(GameScreenSelectors.Root).click()` clicks at the center of that
+  arrow-key press. `page.getByTestId(GameScreenSelectorsEnum.Root).click()` clicks at the center of that
   element's bounding box, which lands on whatever board cell happens to sit there and pre-selects
   it — silently invalidating the "first press starts from Field[0][0]" assumption the keyboard hook
   relies on. Dispatch `page.keyboard.press(...)` directly against the page; the hook's `window`
@@ -163,11 +163,11 @@ bun run --cwd tests/web-tests lint
   clearing and the candidate's `data-present` attribute flipping to `false`, when a spec applies an
   elimination-only technique's step script.
 
-- `openSharedChallengeOverGame` is the web stand-in for a native deep link arriving while a run is live.
+- `pushStackRoute` is the web stand-in for a native deep link arriving while a run is live.
   Browser navigation cannot reproduce it: `page.goto` reloads the app, and an unknown `popstate` entry makes
-  expo-router reset the whole stack instead of pushing. The helper therefore finds the game screen's stack
-  navigation through the React fiber of `GameScreenSelectors.Root` and pushes `shared/[url]` onto it, which is
-  the same stack shape a native deep link produces. `14.challenge-over-live-game.spec.ts` depends on it.
+  expo-router reset the whole stack instead of pushing. The helper therefore finds the stack
+  navigation through the React fiber of the given element and pushes the route onto it. For a shared challenge that is
+  `GameScreenSelectorsEnum.Root` and `shared/[url]`, which is the same stack shape a native deep link produces. `14.challenge-over-live-game.spec.ts` depends on it.
 
 ## Browser Projects
 
@@ -177,7 +177,7 @@ suite gains real WebKit coverage of the browser both bugs were reported on witho
 suite's WebKit gaps. Two existing specs fail on WebKit for reasons unrelated to the code under test,
 and must be resolved before the project can be widened:
 
-- `06.resume-game.spec.ts` — `HomeScreenSelectors.ResumeButton` never appears after `page.reload()`.
+- `06.resume-game.spec.ts` — `HomeScreenSelectorsEnum.ResumeButton` never appears after `page.reload()`.
   wa-sqlite/OPFS persistence does not survive a reload in Playwright's WebKit, unlike Chromium.
 - `08.challenge-hud-layout.spec.ts` — the rival-race HUD's `x` is `0` on the iPhone 14 viewport, so
   the "HUD sits right of the board" geometry assertion does not hold at that breakpoint.
@@ -213,7 +213,7 @@ Rules specific to this scope:
    sitemap, PDFs). Reach for `page` only where hydration or interaction is the behavior under test.
    Half of this scope is a view-source contract, and `page` would hide a regression that only shows
    up before JavaScript runs.
-2. Import landing constants from the source of truth by deep import (`@suuudokuuu/landing-app/src/...`),
+2. Import landing constants from the source of truth, the entry file `@suuudokuuu/landing-app/site`,
    the way `01.technique-embed.spec.ts` imports `SITE_PLAY_URL`. The landing package ships no
    `data-testid` attributes; its stable handles are semantic roles, `aria-label`s and the `class`
    names in `src/app/global.css`, which is why these specs use CSS/role selectors rather than
@@ -222,7 +222,7 @@ Rules specific to this scope:
    Clue counts, SE ranges and technique frequencies are regenerable data: assert that a numeric cell
    renders and that the row count matches the tier count, not the value. Counts that come from
    source enumerations (35 technique pages, 7 difficulty tiers) are fair to pin literally.
-4. `readJsonLdSchema` (`src/utils/json-ld.util.ts`) locates a schema block by its serialized
+4. `readJsonLdSchema` (`src/website/util/read-json-ld-schema.util.ts`) locates a schema block by its serialized
    `{"@context":…,"@type":…}` prefix and returns `null` when the page does not publish it, so a spec
    can assert both presence and absence. Assert against it with `toMatchObject` rather than reading
    properties off the parsed value: the parsed payload is `unknown`, and `toMatchObject` keeps the
@@ -243,7 +243,7 @@ any headless engine (see the note below), so there is no symptom to assert. Inst
 `none` and then came back across frames — proving `useBackdropRecomposite` actually ran. Assert the
 computed value, never the inline one: whether the filter reaches the element inline or through a
 generated class is a styling detail that changes with the chrome implementation. Both tests run on
-Home, so it fails if the hook is unwired from `CollapsibleChromePage` or `FloatingTabBar`. `ChromePage`
+Home, so it fails if the hook is unwired from `CollapsibleChromePage` or `FloatingTabBar`. `ChromeScrollPage`
 wires the same hook but no spec here drives a result screen through a visibility change. Do not rewrite it to assert pixels; headless
 WebKit never reproduces the compositor fault this guards against.
 
@@ -266,7 +266,7 @@ WebKit never reproduces the compositor fault this guards against.
 ## Known App Issues Affecting This Suite
 
 - **The web `Alert` wrapper matched button labels against hardcoded English.**
-  `apps/game-app/src/@generic/components/alert/alert.web.ts` selected its confirm/cancel handlers with
+  `apps/game-app/src/@generic/util/alert.util.web.ts` selected its confirm/cancel handlers with
   `button.text === 'OK'` / `button.text === 'Cancel'`, but every call site builds those labels with the
   Lingui `t` macro. In the six locales that translate "OK" (`ar`, `bn`, `hi`, `uk`, `ur`, `zh`) the
   lookup returned `undefined`, so accepting the browser `confirm()` ran no handler at all and quitting a
@@ -274,12 +274,3 @@ WebKit never reproduces the compositor fault this guards against.
   non-cancel button), which is locale-independent. Because this suite pins `locale: 'en-US'`, the whole
   suite stayed green while the bug shipped — that is exactly why `10.localized-quit-game.spec.ts`
   overrides the locale.
-- **`apps/game-app/src/selectors.ts` was missing an export.** `challenge-result-screen.selectors.ts`
-  existed but was not re-exported from the barrel, so `ChallengeResultScreenSelectors` deep-imported
-  as `undefined`. Added the missing `export *` line; this is a barrel-only change (no runtime
-  behavior change) consistent with `tests/app-tests/AGENTS.md` Selector Rule 5.
-- **Hint selectors were not barrel-exported.** `HintButtonSelectors`, `HintPanelSelectors` and
-  `HintStepNarrationSelectors` exist under `apps/game-app/src/game/components/hint-*/`. Added the
-  three missing `export *` lines to `apps/game-app/src/selectors.ts`, consistent with Selector Rule 5,
-  and switched `09.hint-flow.spec.ts` from deep-importing the three `*.selectors.ts` files to the
-  barrel import.

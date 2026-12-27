@@ -3,20 +3,20 @@ import { join } from 'node:path';
 
 import { expect, test } from '@playwright/test';
 import {
-    GameScreenSelectors,
-    HomeScreenSelectors,
-    ImportScreenSelectors,
-    PauseScreenSelectors,
-    UndoButtonSelectors,
-    WinnerScreenSelectors
-} from '@suuudokuuu/game-app/src/selectors';
+    GameScreenSelectorsEnum,
+    HomeScreenSelectorsEnum,
+    ImportScreenSelectorsEnum,
+    PauseScreenSelectorsEnum,
+    UndoButtonSelectorsEnum,
+    WinnerScreenSelectorsEnum
+} from '@suuudokuuu/game-app/selectors';
 
-import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util.ts';
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { quitCurrentGame } from '../src/utils/quit-current-game.util.ts';
-import { sendAppToBackground } from '../src/utils/send-app-to-background.util.ts';
-import { cellTestId } from '../src/utils/test-id.util.ts';
-import { getVisibleByTestId } from '../src/utils/visible-locator.util.ts';
+import { bringAppToForeground } from '../src/browser/util/bring-app-to-foreground.util.ts';
+import { getVisibleByTestId } from '../src/browser/util/get-visible-by-test-id.util.ts';
+import { sendAppToBackground } from '../src/browser/util/send-app-to-background.util.ts';
+import { getCellTestId } from '../src/game/util/get-cell-test-id.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { quitCurrentGame } from '../src/game/util/quit-current-game.util.ts';
 
 import type { BrowserContext, Locator, Page } from '@playwright/test';
 
@@ -37,8 +37,8 @@ const minimumTouchTargetSize = 44;
 
 const openImportFromPlay = async (page: Page): Promise<void> => {
     await launchHome(page);
-    await getVisibleByTestId(page, HomeScreenSelectors.ImportLink).click();
-    await expect(page.getByTestId(ImportScreenSelectors.Root)).toBeVisible();
+    await getVisibleByTestId(page, HomeScreenSelectorsEnum.ImportLink).click();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Root)).toBeVisible();
 };
 
 const writeClipboard = async (context: BrowserContext, page: Page, text: string): Promise<void> => {
@@ -46,7 +46,7 @@ const writeClipboard = async (context: BrowserContext, page: Page, text: string)
     await page.evaluate(clipboardText => window.navigator.clipboard.writeText(clipboardText), text);
 };
 
-const cell = (page: Page, cellKey: string) => page.getByTestId(`${ImportScreenSelectors.Cell}.${cellKey}`);
+const cell = (page: Page, cellKey: string) => page.getByTestId(`${ImportScreenSelectorsEnum.Cell}.${cellKey}`);
 
 const expectPressTarget = async (control: Locator): Promise<void> => {
     await expect(control).toBeVisible();
@@ -58,29 +58,29 @@ const expectPressTarget = async (control: Locator): Promise<void> => {
 
 test('pastes a puzzle link anywhere on the sheet', async ({ context, page }) => {
     await openImportFromPlay(page);
-    await expect(page.getByTestId(ImportScreenSelectors.Sources)).toBeVisible();
-    await expect(page.getByTestId(ImportScreenSelectors.ScanButton)).toBeVisible();
-    await expect(page.getByTestId(ImportScreenSelectors.PhotosButton)).toBeVisible();
-    await expect(page.getByTestId(ImportScreenSelectors.PasteButton)).toBeVisible();
-    await expect(page.getByTestId(ImportScreenSelectors.TypeButton)).toBeVisible();
-    await expect(page.getByTestId(ImportScreenSelectors.ClearButton)).toBeHidden();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Sources)).toBeVisible();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.ScanButton)).toBeVisible();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.PhotosButton)).toBeVisible();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.PasteButton)).toBeVisible();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.TypeButton)).toBeVisible();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.ClearButton)).toBeHidden();
 
     await writeClipboard(context, page, uniquePuzzleLink);
     await page.keyboard.press('ControlOrMeta+V');
-    await expect(page.getByTestId(ImportScreenSelectors.Status)).toHaveText(uniqueStatus);
-    await expect(page.getByTestId(ImportScreenSelectors.Guidance)).toHaveText('Tap a cell to edit');
-    await expect(page.getByTestId(ImportScreenSelectors.PlayButton)).toBeEnabled();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Status)).toHaveText(uniqueStatus);
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Guidance)).toHaveText('Tap a cell to edit');
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeEnabled();
 });
 
 test('types on the board with the pad and keyboard, names conflicts and closes from the backdrop', async ({ page }) => {
     await openImportFromPlay(page);
 
-    await page.getByTestId(ImportScreenSelectors.TypeButton).click();
-    await expect(page.getByTestId(ImportScreenSelectors.Status)).toHaveText(emptyStatus);
-    await expect(page.getByTestId(ImportScreenSelectors.Guidance)).toHaveCount(0);
+    await page.getByTestId(ImportScreenSelectorsEnum.TypeButton).click();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Status)).toHaveText(emptyStatus);
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Guidance)).toHaveCount(0);
     const padControls = [
-        ...Array.from({ length: 9 }, (_, index) => page.getByTestId(`${ImportScreenSelectors.PadValue}.${index + 1}`)),
-        page.getByTestId(ImportScreenSelectors.ClearButton)
+        ...Array.from({ length: 9 }, (_, index) => page.getByTestId(`${ImportScreenSelectorsEnum.PadValue}.${index + 1}`)),
+        page.getByTestId(ImportScreenSelectorsEnum.ClearButton)
     ];
     for (const control of padControls) {
         await expect(control).toBeVisible();
@@ -91,62 +91,62 @@ test('types on the board with the pad and keyboard, names conflicts and closes f
         await expect(control).toBeVisible();
         await expect(control).toBeDisabled();
     }
-    await expect(page.getByTestId(ImportScreenSelectors.EntryToggleButton)).toHaveCount(0);
-    await expect(page.getByTestId(ImportScreenSelectors.EntryActiveButton)).toHaveCount(0);
-    await expect(page.getByTestId(ImportScreenSelectors.Guidance)).toHaveText('Tap a cell to edit');
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton)).toHaveCount(0);
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton)).toHaveCount(0);
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Guidance)).toHaveText('Tap a cell to edit');
     await cell(page, '0-0').click();
-    await expect(page.getByTestId(ImportScreenSelectors.Guidance)).toHaveCount(0);
-    await expect(page.getByTestId(ImportScreenSelectors.ClearButton)).toBeEnabled();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Guidance)).toHaveCount(0);
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.ClearButton)).toBeEnabled();
     await page.keyboard.press('ControlOrMeta+5');
     await expect(cell(page, '0-0')).toHaveAccessibleName('Row 1, column 1, empty');
-    await page.getByTestId(`${ImportScreenSelectors.PadValue}.5`).click();
-    await expect(page.getByTestId(ImportScreenSelectors.Status)).toHaveText(singleClueStatus);
-    await expect(page.getByTestId(ImportScreenSelectors.EntryToggleButton)).toHaveCount(0);
+    await page.getByTestId(`${ImportScreenSelectorsEnum.PadValue}.5`).click();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Status)).toHaveText(singleClueStatus);
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton)).toHaveCount(0);
 
     await page.keyboard.press('5');
-    await expect(page.getByTestId(ImportScreenSelectors.Status)).toHaveText('Two 5s in row 1');
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Status)).toHaveText('Two 5s in row 1');
     await expect(cell(page, '0-1')).toHaveAccessibleName('Row 1, column 2, 5, wrong');
-    await expect(page.getByTestId(ImportScreenSelectors.PlayButton)).toBeDisabled();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeDisabled();
 
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('Backspace');
-    await expect(page.getByTestId(ImportScreenSelectors.Status)).toHaveText(singleClueStatus);
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Status)).toHaveText(singleClueStatus);
     await expect(cell(page, '0-0')).toHaveAccessibleName('Row 1, column 1, 5');
 
-    await page.getByTestId(ImportScreenSelectors.ResetButton).click();
-    await expect(page.getByTestId(ImportScreenSelectors.Sources)).toBeVisible();
-    await expect(page.getByTestId(ImportScreenSelectors.PasteButton)).toBeVisible();
+    await page.getByTestId(ImportScreenSelectorsEnum.ResetButton).click();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Sources)).toBeVisible();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.PasteButton)).toBeVisible();
 
     await page.getByLabel('Close', { exact: true }).click({ position: sheetBackdropPosition });
-    await expect(getVisibleByTestId(page, HomeScreenSelectors.Root)).toBeVisible();
+    await expect(getVisibleByTestId(page, HomeScreenSelectorsEnum.Root)).toBeVisible();
 });
 
 test('reads the clipboard from the Paste puzzle button and reports text that is not a puzzle', async ({ context, page }) => {
     await openImportFromPlay(page);
 
     await writeClipboard(context, page, 'not a sudoku');
-    await page.getByTestId(ImportScreenSelectors.PasteButton).click();
-    await expect(page.getByTestId(ImportScreenSelectors.Status)).toHaveText('No puzzle found on the clipboard');
-    await expect(page.getByTestId(ImportScreenSelectors.Guidance)).toHaveText('Copy a puzzle link or 81 digits, then paste again');
+    await page.getByTestId(ImportScreenSelectorsEnum.PasteButton).click();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Status)).toHaveText('No puzzle found on the clipboard');
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Guidance)).toHaveText('Copy a puzzle link or 81 digits, then paste again');
 
     await writeClipboard(context, page, uniquePuzzle);
-    await page.getByTestId(ImportScreenSelectors.PasteButton).click();
-    await expect(page.getByTestId(ImportScreenSelectors.Status)).toHaveText(uniqueStatus);
-    await expect(page.getByTestId(ImportScreenSelectors.PlayButton)).toBeEnabled();
+    await page.getByTestId(ImportScreenSelectorsEnum.PasteButton).click();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Status)).toHaveText(uniqueStatus);
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeEnabled();
 });
 
 test('opens an import link and asks before it replaces a game in progress', async ({ page }) => {
-    const playButton = page.getByTestId(ImportScreenSelectors.PlayButton);
+    const playButton = page.getByTestId(ImportScreenSelectorsEnum.PlayButton);
 
     await page.goto(`/import?puzzle=${uniquePuzzle}`);
-    await expect(page.getByTestId(ImportScreenSelectors.Status)).toHaveText(uniqueStatus, { timeout: gameScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Status)).toHaveText(uniqueStatus, { timeout: gameScreenTimeoutMilliseconds });
     await playButton.click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
 
     await sendAppToBackground(page);
-    await expect(page.getByTestId(PauseScreenSelectors.Root)).toBeVisible({ timeout: pauseScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(PauseScreenSelectorsEnum.Root)).toBeVisible({ timeout: pauseScreenTimeoutMilliseconds });
     await bringAppToForeground(page);
-    await expect(page.getByTestId(PauseScreenSelectors.DetailsValue)).toHaveText(/Newbie · 2\.3/u);
+    await expect(page.getByTestId(PauseScreenSelectorsEnum.DetailsValue)).toHaveText(/Newbie · 2\.3/u);
 
     await page.goto(`/import?puzzle=${uniquePuzzle}`);
     await expect(playButton).toBeEnabled({ timeout: gameScreenTimeoutMilliseconds });
@@ -155,11 +155,11 @@ test('opens an import link and asks before it replaces a game in progress', asyn
     page.once('dialog', dialog => void dialog.dismiss());
     await playButton.click();
     expect((await dismissedDialog).message()).toContain('Stop current run?');
-    await expect(page.getByTestId(ImportScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Root)).toBeVisible();
 
     page.once('dialog', dialog => void dialog.accept());
     await playButton.click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
 
     await quitCurrentGame(page);
 });
@@ -168,37 +168,37 @@ test('returns to the play screen it was opened from after quitting an imported p
     await openImportFromPlay(page);
     await writeClipboard(context, page, uniquePuzzleLink);
     await page.keyboard.press('ControlOrMeta+V');
-    await page.getByTestId(ImportScreenSelectors.PlayButton).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+    await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
 
     await quitCurrentGame(page);
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toHaveCount(1);
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toHaveCount(1);
 });
 
 test('rejects a completed grid and lets its one-blank control finish', async ({ page }) => {
     const solution = '534678912672195348198342567859761423426853791713924856961537284287419635345286179';
 
     await page.goto(`/import?puzzle=${solution}`);
-    await expect(page.getByTestId(ImportScreenSelectors.Status)).toHaveText('This puzzle is already complete');
-    await expect(page.getByTestId(ImportScreenSelectors.PlayButton)).toBeDisabled();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Status)).toHaveText('This puzzle is already complete');
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeDisabled();
     await cell(page, '8-8').click();
     await page.keyboard.press('Backspace');
-    await expect(page.getByTestId(ImportScreenSelectors.PlayButton)).toBeEnabled();
-    await page.getByTestId(ImportScreenSelectors.PlayButton).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
-    await page.getByTestId(cellTestId(8, 8)).click();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeEnabled();
+    await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
+    await page.getByTestId(getCellTestId(8, 8)).click();
     await page.keyboard.press('9');
-    await expect(page.getByTestId(WinnerScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(WinnerScreenSelectorsEnum.Root)).toBeVisible();
 });
 
 test('keeps the full assessment above Play at twice the text size', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto(`/import?puzzle=${uniquePuzzle}`);
-    const status = page.getByTestId(ImportScreenSelectors.Status);
+    const status = page.getByTestId(ImportScreenSelectorsEnum.Status);
 
     await expect(status).toHaveText(uniqueStatus);
     await page.addStyleTag({
-        content: `html { font-size: 200%; } [data-testid="${ImportScreenSelectors.Status}"] div { font-size: 1rem !important; }`
+        content: `html { font-size: 200%; } [data-testid="${ImportScreenSelectorsEnum.Status}"] div { font-size: 1rem !important; }`
     });
     await expect
         .poll(() =>
@@ -209,7 +209,7 @@ test('keeps the full assessment above Play at twice the text size', async ({ pag
             })
         )
         .toBe(true);
-    await expect(page.getByTestId(ImportScreenSelectors.PlayButton)).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeInViewport({ ratio: 1 });
 });
 
 for (const viewport of [
@@ -219,7 +219,7 @@ for (const viewport of [
     test(`contains keyboard focus and restores it when closed at ${viewport.width}px`, async ({ page }) => {
         await page.setViewportSize(viewport);
         await launchHome(page);
-        const importLink = getVisibleByTestId(page, HomeScreenSelectors.ImportLink);
+        const importLink = getVisibleByTestId(page, HomeScreenSelectorsEnum.ImportLink);
 
         await importLink.focus();
         await page.keyboard.press('Enter');
@@ -233,14 +233,14 @@ for (const viewport of [
             await expect.poll(() => dialog.evaluate(element => element.contains(document.activeElement))).toBe(true);
         }
         await page.keyboard.press('Escape');
-        await expect(page.getByTestId(ImportScreenSelectors.Root)).toBeHidden();
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.Root)).toBeHidden();
         await expect(importLink).toBeFocused();
     });
 }
 
 const pickPhoto = async (page: Page, name: string): Promise<void> => {
     const fileChooser = page.waitForEvent('filechooser');
-    await page.getByTestId(ImportScreenSelectors.PhotosButton).click();
+    await page.getByTestId(ImportScreenSelectorsEnum.PhotosButton).click();
     await (await fileChooser).setFiles(join(fixtureDirectory, name));
 };
 
@@ -256,9 +256,9 @@ test('recognizes a photo and starts the puzzle', async ({ page }) => {
     await openImportFromPlay(page);
     await pickPhoto(page, 'app-classic-light-390.jpg');
     await expectPhotoDigits(page);
-    await expect(page.getByTestId(ImportScreenSelectors.Status)).toHaveText(/Ready to play/u);
-    await page.getByTestId(ImportScreenSelectors.PlayButton).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Status)).toHaveText(/Ready to play/u);
+    await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
 });
 
 test('recognizes an image pasted onto the sheet', async ({ page }) => {
@@ -271,7 +271,7 @@ test('recognizes an image pasted onto the sheet', async ({ page }) => {
         document.dispatchEvent(new ClipboardEvent('paste', { clipboardData: transfer, bubbles: true }));
     }, image);
     await expectPhotoDigits(page);
-    await expect(page.getByTestId(ImportScreenSelectors.PlayButton)).toBeEnabled();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeEnabled();
 });
 
 test('reviews handwritten digits from a photo', async ({ page }) => {
@@ -279,7 +279,7 @@ test('reviews handwritten digits from a photo', async ({ page }) => {
     await pickPhoto(page, 'handwritten-photo-01.jpg');
     await expect(
         page
-            .getByTestId(ImportScreenSelectors.Root)
+            .getByTestId(ImportScreenSelectorsEnum.Root)
             .getByRole('button', { name: /handwritten/u })
             .first()
     ).toBeVisible();
@@ -288,52 +288,52 @@ test('reviews handwritten digits from a photo', async ({ page }) => {
 test('keeps matching handwritten entries, drops wrong entries and starts with no undo history', async ({ page }) => {
     await openImportFromPlay(page);
     await pickPhoto(page, 'app-classic-light-390.jpg');
-    await expect(page.getByTestId(ImportScreenSelectors.PlayButton)).toBeEnabled();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeEnabled();
     await cell(page, '0-4').click();
-    await page.getByTestId(ImportScreenSelectors.EntryToggleButton).click();
+    await page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton).click();
     await expect(cell(page, '0-4')).toHaveAccessibleName(/7, handwritten/u);
     await cell(page, '0-6').click();
-    await page.getByTestId(`${ImportScreenSelectors.PadValue}.2`).click();
-    await page.getByTestId(ImportScreenSelectors.EntryToggleButton).click();
+    await page.getByTestId(`${ImportScreenSelectorsEnum.PadValue}.2`).click();
+    await page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton).click();
     await expect(cell(page, '0-6')).toHaveAccessibleName(/2, wrong/u);
-    await expect(page.getByTestId(ImportScreenSelectors.Guidance)).toHaveText('Play clears 1 wrong digit in red');
-    await page.getByTestId(ImportScreenSelectors.PlayButton).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
-    await expect(page.getByTestId(cellTestId(0, 4))).toHaveAccessibleName('Row 1, column 5, 7');
-    await expect(page.getByTestId(cellTestId(0, 6))).toHaveAccessibleName('Row 1, column 7, empty');
-    await expect(page.getByTestId(UndoButtonSelectors.Root)).toBeDisabled();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Guidance)).toHaveText('Play clears 1 wrong digit in red');
+    await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
+    await expect(page.getByTestId(getCellTestId(0, 4))).toHaveAccessibleName('Row 1, column 5, 7');
+    await expect(page.getByTestId(getCellTestId(0, 6))).toHaveAccessibleName('Row 1, column 7, empty');
+    await expect(page.getByTestId(UndoButtonSelectorsEnum.Root)).toBeDisabled();
     await page.reload();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
-    await expect(page.getByTestId(cellTestId(0, 4))).toHaveAccessibleName('Row 1, column 5, 7');
-    await expect(page.getByTestId(cellTestId(0, 6))).toHaveAccessibleName('Row 1, column 7, empty');
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
+    await expect(page.getByTestId(getCellTestId(0, 4))).toHaveAccessibleName('Row 1, column 5, 7');
+    await expect(page.getByTestId(getCellTestId(0, 6))).toHaveAccessibleName('Row 1, column 7, empty');
 });
 
 test('reports a photo without a grid and allows another source', async ({ page }) => {
     await openImportFromPlay(page);
     await pickPhoto(page, 'no-grid-01.jpg');
-    await expect(page.getByTestId(ImportScreenSelectors.Status)).toHaveText("Couldn't find a sudoku grid");
-    await expect(page.getByTestId(ImportScreenSelectors.Guidance)).toHaveText('Try a closer, straighter photo');
-    await expect(page.getByTestId(ImportScreenSelectors.Sources)).toBeVisible();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Status)).toHaveText("Couldn't find a sudoku grid");
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Guidance)).toHaveText('Try a closer, straighter photo');
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Sources)).toBeVisible();
 });
 
 test('starts from printed clues when handwritten entries complete the puzzle', async ({ page }) => {
     await openImportFromPlay(page);
     await pickPhoto(page, 'app-classic-light-390.jpg');
-    await expect(page.getByTestId(ImportScreenSelectors.PlayButton)).toBeEnabled();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeEnabled();
     for (const [index, digit] of Array.from(photoSolution).entries()) {
         if (photoPuzzle[index] === '.') {
             await cell(page, `${Math.floor(index / 9)}-${index % 9}`).click();
             await page.keyboard.press(digit);
         }
     }
-    await expect(page.getByTestId(ImportScreenSelectors.Status)).toHaveText('This puzzle is already complete');
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Status)).toHaveText('This puzzle is already complete');
     await cell(page, '0-4').click();
-    await page.getByTestId(ImportScreenSelectors.EntryToggleButton).click();
-    await expect(page.getByTestId(ImportScreenSelectors.Guidance)).toContainText('Play starts from the printed clues');
-    await page.getByTestId(ImportScreenSelectors.PlayButton).click();
+    await page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton).click();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Guidance)).toContainText('Play starts from the printed clues');
+    await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
     await expect(page).toHaveURL(/\/game$/u);
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
-    await expect(page.getByTestId(cellTestId(0, 4))).toHaveAccessibleName('Row 1, column 5, empty');
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
+    await expect(page.getByTestId(getCellTestId(0, 4))).toHaveAccessibleName('Row 1, column 5, empty');
 });
 
 test('rejecting pasted text interrupts recognition and restores the sources', async ({ page }) => {
@@ -341,14 +341,14 @@ test('rejecting pasted text interrupts recognition and restores the sources', as
     await page.clock.install({ time: new Date('2030-01-01T00:00:00Z') });
     await page.clock.pauseAt(new Date('2030-01-01T00:01:00Z'));
     await pickPhoto(page, 'app-classic-light-390.jpg');
-    await expect(page.getByTestId(ImportScreenSelectors.Status)).toHaveText('Reading the puzzle…');
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Status)).toHaveText('Reading the puzzle…');
     await page.evaluate(() => {
         const transfer = new DataTransfer();
         transfer.setData('text/plain', 'not a puzzle');
         document.dispatchEvent(new ClipboardEvent('paste', { clipboardData: transfer, bubbles: true }));
     });
-    await expect(page.getByTestId(ImportScreenSelectors.Status)).toHaveText('No puzzle found on the clipboard');
-    await expect(page.getByTestId(ImportScreenSelectors.Sources)).toBeVisible();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Status)).toHaveText('No puzzle found on the clipboard');
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Sources)).toBeVisible();
 });
 
 test('plays and restores handwritten progress recognized from a photo', async ({ page }) => {
@@ -360,21 +360,21 @@ test('plays and restores handwritten progress recognized from a photo', async ({
     expect([puzzle.length, handwriting.length]).toEqual([gridCellCount, gridCellCount]);
     await openImportFromPlay(page);
     await pickPhoto(page, file);
-    await expect(page.getByTestId(ImportScreenSelectors.PlayButton)).toBeEnabled();
-    await expect(page.getByTestId(ImportScreenSelectors.Guidance)).toHaveText(/^Play keeps your \d+ digits?$/u);
-    await page.getByTestId(ImportScreenSelectors.PlayButton).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeEnabled();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Guidance)).toHaveText(/^Play keeps your \d+ digits?$/u);
+    await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
     for (const [index, mark] of Array.from(handwriting).entries()) {
         if (mark === 'h') {
-            await expect(page.getByTestId(cellTestId(Math.floor(index / 9), index % 9))).toHaveText(puzzle.charAt(index));
+            await expect(page.getByTestId(getCellTestId(Math.floor(index / 9), index % 9))).toHaveText(puzzle.charAt(index));
         }
     }
-    await expect(page.getByTestId(UndoButtonSelectors.Root)).toBeDisabled();
+    await expect(page.getByTestId(UndoButtonSelectorsEnum.Root)).toBeDisabled();
     await page.reload();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
     for (const [index, mark] of Array.from(handwriting).entries()) {
         if (mark === 'h') {
-            await expect(page.getByTestId(cellTestId(Math.floor(index / 9), index % 9))).toHaveText(puzzle.charAt(index));
+            await expect(page.getByTestId(getCellTestId(Math.floor(index / 9), index % 9))).toHaveText(puzzle.charAt(index));
         }
     }
 });
@@ -382,41 +382,41 @@ test('plays and restores handwritten progress recognized from a photo', async ({
 test('reserves the back slot and shows the kind of the selected handwritten entry', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await openImportFromPlay(page);
-    const titleBounds = await page.getByTestId(ImportScreenSelectors.Title).boundingBox();
-    await expect(page.getByTestId(ImportScreenSelectors.ResetButton)).toBeHidden();
+    const titleBounds = await page.getByTestId(ImportScreenSelectorsEnum.Title).boundingBox();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.ResetButton)).toBeHidden();
     await pickPhoto(page, 'handwritten-photo-01.jpg');
-    await expect(page.getByTestId(ImportScreenSelectors.PlayButton)).toBeEnabled();
-    expect(await page.getByTestId(ImportScreenSelectors.Title).boundingBox()).toEqual(titleBounds);
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeEnabled();
+    expect(await page.getByTestId(ImportScreenSelectorsEnum.Title).boundingBox()).toEqual(titleBounds);
     await page
         .getByRole('button', { name: /handwritten/u })
         .first()
         .click();
-    await expect(page.getByTestId(ImportScreenSelectors.EntryToggleButton)).toBeInViewport({ ratio: 1 });
-    await expect(page.getByTestId(ImportScreenSelectors.EntryToggleButton)).toHaveAccessibleName('Given');
-    await expect(page.getByTestId(ImportScreenSelectors.EntryToggleButton)).not.toBeChecked();
-    await expect(page.getByTestId(ImportScreenSelectors.EntryActiveButton)).toHaveAccessibleName('Filled in');
-    await expect(page.getByTestId(ImportScreenSelectors.EntryActiveButton)).toBeChecked();
-    await expect(page.getByTestId(ImportScreenSelectors.Root)).not.toContainText('Play clears 0');
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton)).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton)).toHaveAccessibleName('Given');
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton)).not.toBeChecked();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton)).toHaveAccessibleName('Filled in');
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton)).toBeChecked();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Root)).not.toContainText('Play clears 0');
 });
 
 test('keeps the selected row and pad visible while typing at twice the text size', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await openImportFromPlay(page);
-    await page.getByTestId(ImportScreenSelectors.TypeButton).click();
-    await expect(page.getByTestId(ImportScreenSelectors.PlayButton)).toBeVisible();
-    await expect(page.getByTestId(ImportScreenSelectors.PlayButton)).toBeDisabled();
-    const statusText = page.getByTestId(ImportScreenSelectors.Status).getByText(emptyStatus);
+    await page.getByTestId(ImportScreenSelectorsEnum.TypeButton).click();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeVisible();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeDisabled();
+    const statusText = page.getByTestId(ImportScreenSelectorsEnum.Status).getByText(emptyStatus);
     const initialFontSize = await statusText.evaluate(element => Number.parseFloat(getComputedStyle(element).fontSize));
     await page.addStyleTag({ content: '[dir="auto"] { font-size: 200% !important; }' });
     await expect
         .poll(() => statusText.evaluate(element => Number.parseFloat(getComputedStyle(element).fontSize)))
         .toBeGreaterThan(initialFontSize);
     await expect(cell(page, '0-0')).toBeInViewport({ ratio: 1 });
-    await expect(page.getByTestId(ImportScreenSelectors.ClearButton)).toBeInViewport({ ratio: 1 });
-    const firstKey = await page.getByTestId(`${ImportScreenSelectors.PadValue}.1`).boundingBox();
-    const fifthKey = await page.getByTestId(`${ImportScreenSelectors.PadValue}.5`).boundingBox();
-    const ninthKey = await page.getByTestId(`${ImportScreenSelectors.PadValue}.9`).boundingBox();
-    const clearKey = await page.getByTestId(ImportScreenSelectors.ClearButton).boundingBox();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.ClearButton)).toBeInViewport({ ratio: 1 });
+    const firstKey = await page.getByTestId(`${ImportScreenSelectorsEnum.PadValue}.1`).boundingBox();
+    const fifthKey = await page.getByTestId(`${ImportScreenSelectorsEnum.PadValue}.5`).boundingBox();
+    const ninthKey = await page.getByTestId(`${ImportScreenSelectorsEnum.PadValue}.9`).boundingBox();
+    const clearKey = await page.getByTestId(ImportScreenSelectorsEnum.ClearButton).boundingBox();
 
     expect(firstKey?.width).toBeGreaterThanOrEqual(minimumTouchTargetSize);
     expect(fifthKey?.y).toBe(firstKey?.y);
@@ -424,25 +424,25 @@ test('keeps the selected row and pad visible while typing at twice the text size
     expect(clearKey?.y).toBeGreaterThan(firstKey?.y ?? 0);
     await page.keyboard.press('1');
     await page.keyboard.press('1');
-    await expect(page.getByTestId(ImportScreenSelectors.Status)).toHaveText('Two 1s in row 1');
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Status)).toHaveText('Two 1s in row 1');
     await expect(cell(page, '0-2')).toBeInViewport({ ratio: 1 });
-    await expect(page.getByTestId(ImportScreenSelectors.ClearButton)).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.ClearButton)).toBeInViewport({ ratio: 1 });
     await page.keyboard.press('ArrowUp');
     await expect(cell(page, '8-2')).toBeInViewport({ ratio: 1 });
-    await expect(page.getByTestId(ImportScreenSelectors.ClearButton)).toBeInViewport({ ratio: 1 });
-    await page.getByTestId(ImportScreenSelectors.ResetButton).click();
-    await expect(page.getByTestId(ImportScreenSelectors.ClearButton)).toHaveCount(0);
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.ClearButton)).toBeInViewport({ ratio: 1 });
+    await page.getByTestId(ImportScreenSelectorsEnum.ResetButton).click();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.ClearButton)).toHaveCount(0);
 });
 
 test('pins Play while typing, selecting a cell and loading a unique puzzle', async ({ context, page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await openImportFromPlay(page);
-    await page.getByTestId(ImportScreenSelectors.TypeButton).click();
-    const play = page.getByTestId(ImportScreenSelectors.PlayButton);
+    await page.getByTestId(ImportScreenSelectorsEnum.TypeButton).click();
+    const play = page.getByTestId(ImportScreenSelectorsEnum.PlayButton);
     await expect(play).toBeVisible();
     const typingBounds = await play.boundingBox();
     expect(typingBounds).not.toBeNull();
-    await expect(page.getByTestId(ImportScreenSelectors.ClearButton)).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.ClearButton)).toBeInViewport({ ratio: 1 });
     expect((await play.boundingBox())?.y).toBe(typingBounds?.y);
     await writeClipboard(context, page, uniquePuzzle);
     await page.keyboard.press('ControlOrMeta+V');
@@ -454,14 +454,14 @@ test('keeps the selected row inside the desktop scroll viewport when it fits wit
     await page.setViewportSize({ width: 1440, height: 900 });
     await openImportFromPlay(page);
     await pickPhoto(page, 'handwritten-photo-01.jpg');
-    await expect(page.getByTestId(ImportScreenSelectors.PlayButton)).toBeEnabled();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeEnabled();
     const selectedCell = page.getByRole('button', { name: /Row 5,.*handwritten/u }).first();
     await selectedCell.click();
-    await expect(page.getByTestId(ImportScreenSelectors.EntryToggleButton)).toBeVisible();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton)).toBeVisible();
     await expect
         .poll(async () => {
             const selectedBounds = await selectedCell.boundingBox();
-            const viewportBounds = await page.getByTestId(ImportScreenSelectors.Root).boundingBox();
+            const viewportBounds = await page.getByTestId(ImportScreenSelectorsEnum.Root).boundingBox();
 
             return (
                 selectedBounds !== null &&
@@ -483,7 +483,7 @@ for (const viewport of [
         await page.setViewportSize(viewport);
         await openImportFromPlay(page);
         await pickPhoto(page, 'handwritten-photo-01.jpg');
-        await expect(page.getByTestId(ImportScreenSelectors.PlayButton)).toBeEnabled();
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeEnabled();
         if (viewport.width < viewport.height) {
             await page.addStyleTag({ content: '[dir="auto"] { font-size: 200% !important; }' });
         }
@@ -491,14 +491,14 @@ for (const viewport of [
         await selectedCell.click();
         await expect(selectedCell).toBeInViewport({ ratio: 1 });
         await expect.poll(async () => (await selectedCell.boundingBox())?.width ?? 0).toBeGreaterThanOrEqual(selectedCellSizeMin);
-        await expect(page.getByTestId(ImportScreenSelectors.PlayButton)).toBeInViewport({ ratio: 1 });
-        await expect(page.getByTestId(ImportScreenSelectors.EntryToggleButton)).toBeInViewport({ ratio: 1 });
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeInViewport({ ratio: 1 });
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton)).toBeInViewport({ ratio: 1 });
         await expect
             .poll(async () => {
                 const selected = await selectedCell.boundingBox();
-                const toggle = await page.getByTestId(ImportScreenSelectors.EntryToggleButton).boundingBox();
-                const play = await page.getByTestId(ImportScreenSelectors.PlayButton).boundingBox();
-                const scroll = await page.getByTestId(ImportScreenSelectors.Root).boundingBox();
+                const toggle = await page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton).boundingBox();
+                const play = await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).boundingBox();
+                const scroll = await page.getByTestId(ImportScreenSelectorsEnum.Root).boundingBox();
 
                 return (
                     selected !== null &&
@@ -518,13 +518,13 @@ for (const viewport of [
 test('marks uncertain digits recognized from a photo for review', async ({ page }) => {
     await openImportFromPlay(page);
     await pickPhoto(page, 'handwritten-photo-03.jpg');
-    const reviewStatus = page.getByTestId(ImportScreenSelectors.Status);
+    const reviewStatus = page.getByTestId(ImportScreenSelectorsEnum.Status);
 
     const uncertainCell = page.getByRole('button', { name: /check this digit/u }).first();
 
     await expect(uncertainCell).toBeVisible();
     await uncertainCell.click();
-    await expect(page.getByTestId(ImportScreenSelectors.Legend)).toContainText('Check');
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.Legend)).toContainText('Check');
     await uncertainCell.click();
     await expect(reviewStatus).toContainText('dotted digits');
     const uncertainCellCount = Number.parseInt(((await reviewStatus.textContent()) ?? '').replace(/\D+/u, ''), 10);
@@ -555,8 +555,8 @@ for (const { width, height, textScale } of [
         const emptyCell = cellAt(puzzle.indexOf('.'));
         const clueCell = cellAt(marks.findIndex((mark, index) => mark !== 'h' && puzzle[index] !== '.'));
         const entryCell = cellAt(marks.indexOf('h'));
-        const status = page.getByTestId(ImportScreenSelectors.Status);
-        const play = page.getByTestId(ImportScreenSelectors.PlayButton);
+        const status = page.getByTestId(ImportScreenSelectorsEnum.Status);
+        const play = page.getByTestId(ImportScreenSelectorsEnum.PlayButton);
         const stillElements = [
             cell(page, '0-0').locator('../../..'),
             status.locator('..'),
@@ -564,9 +564,9 @@ for (const { width, height, textScale } of [
             play.locator('../..'),
             cell(page, '0-0'),
             cell(page, '8-8'),
-            page.getByTestId(`${ImportScreenSelectors.PadValue}.1`),
-            page.getByTestId(ImportScreenSelectors.ClearButton),
-            page.getByTestId(ImportScreenSelectors.PlayButton)
+            page.getByTestId(`${ImportScreenSelectorsEnum.PadValue}.1`),
+            page.getByTestId(ImportScreenSelectorsEnum.ClearButton),
+            page.getByTestId(ImportScreenSelectorsEnum.PlayButton)
         ];
         const readStatusFontSize = () =>
             status.locator('[dir="auto"]').evaluate(element => Number.parseFloat(getComputedStyle(element).fontSize));
@@ -589,7 +589,7 @@ for (const { width, height, textScale } of [
         await page.setViewportSize({ width, height });
         await openImportFromPlay(page);
         await pickPhoto(page, file);
-        await expect(page.getByTestId(ImportScreenSelectors.PlayButton)).toBeEnabled();
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeEnabled();
         if (textScale > 1) {
             const fontSize = await readStatusFontSize();
             await page.addStyleTag({ content: `[dir="auto"] { font-size: ${textScale * 100}% !important; }` });
@@ -597,10 +597,10 @@ for (const { width, height, textScale } of [
         }
         await entryCell.click();
         await entryCell.click();
-        await expect(page.getByTestId(ImportScreenSelectors.Legend)).toContainText('Given');
-        await expect(page.getByTestId(ImportScreenSelectors.Legend)).toContainText('Filled in');
-        await expect(page.getByTestId(ImportScreenSelectors.Legend)).not.toContainText('Tap a cell to change it');
-        await expect(page.getByTestId(ImportScreenSelectors.ClearButton)).toBeDisabled();
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.Legend)).toContainText('Given');
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.Legend)).toContainText('Filled in');
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.Legend)).not.toContainText('Tap a cell to change it');
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.ClearButton)).toBeDisabled();
         const boxes = await readSettledBoxes();
 
         expect(boxes).not.toContain(null);
@@ -608,42 +608,42 @@ for (const { width, height, textScale } of [
             await expect(element).toBeInViewport({ ratio: 1 });
         }
         await emptyCell.click();
-        await expect(page.getByTestId(ImportScreenSelectors.Legend)).toBeVisible();
-        await expect(page.getByTestId(ImportScreenSelectors.ClearButton)).toBeEnabled();
-        await expect(page.getByTestId(ImportScreenSelectors.EntryToggleButton)).toHaveCount(0);
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.Legend)).toBeVisible();
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.ClearButton)).toBeEnabled();
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton)).toHaveCount(0);
         for (const value of Array.from({ length: 9 }, (_, index) => index + 1)) {
-            await expectPressTarget(page.getByTestId(`${ImportScreenSelectors.PadValue}.${value}`));
+            await expectPressTarget(page.getByTestId(`${ImportScreenSelectorsEnum.PadValue}.${value}`));
         }
-        await expectPressTarget(page.getByTestId(ImportScreenSelectors.ClearButton));
-        await expectPressTarget(page.getByTestId(ImportScreenSelectors.ResetButton));
+        await expectPressTarget(page.getByTestId(ImportScreenSelectorsEnum.ClearButton));
+        await expectPressTarget(page.getByTestId(ImportScreenSelectorsEnum.ResetButton));
         expect(await readSettledBoxes()).toEqual(boxes);
         await clueCell.click();
-        await expect(page.getByTestId(ImportScreenSelectors.EntryActiveButton)).toHaveAccessibleName('Given');
-        await expect(page.getByTestId(ImportScreenSelectors.EntryActiveButton)).toBeChecked();
-        await expectPressTarget(page.getByTestId(ImportScreenSelectors.EntryActiveButton));
-        await expectPressTarget(page.getByTestId(ImportScreenSelectors.EntryToggleButton));
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton)).toHaveAccessibleName('Given');
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton)).toBeChecked();
+        await expectPressTarget(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton));
+        await expectPressTarget(page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton));
         expect(await readSettledBoxes()).toEqual(boxes);
         await entryCell.click();
-        await expect(page.getByTestId(ImportScreenSelectors.EntryActiveButton)).toHaveAccessibleName('Filled in');
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton)).toHaveAccessibleName('Filled in');
         expect(await readSettledBoxes()).toEqual(boxes);
-        await page.getByTestId(`${ImportScreenSelectors.PadValue}.2`).click();
+        await page.getByTestId(`${ImportScreenSelectorsEnum.PadValue}.2`).click();
         await expect(entryCell).toHaveAccessibleName(/, 2(, |$)/u);
-        await expect(page.getByTestId(ImportScreenSelectors.EntryActiveButton)).toHaveAccessibleName('Filled in');
-        await page.getByTestId(ImportScreenSelectors.EntryToggleButton).click();
-        await expect(page.getByTestId(ImportScreenSelectors.EntryActiveButton)).toHaveAccessibleName('Given');
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton)).toHaveAccessibleName('Filled in');
+        await page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton).click();
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton)).toHaveAccessibleName('Given');
         expect(await readSettledBoxes()).toEqual(boxes);
-        await page.getByTestId(`${ImportScreenSelectors.PadValue}.1`).click();
+        await page.getByTestId(`${ImportScreenSelectorsEnum.PadValue}.1`).click();
         await expect(entryCell).toHaveText('1');
         expect(await readSettledBoxes()).toEqual(boxes);
         await entryCell.click();
-        await expect(page.getByTestId(ImportScreenSelectors.ClearButton)).toBeDisabled();
-        await expect(page.getByTestId(ImportScreenSelectors.EntryToggleButton)).toHaveCount(0);
-        await expect(page.getByTestId(ImportScreenSelectors.Legend)).toBeVisible();
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.ClearButton)).toBeDisabled();
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton)).toHaveCount(0);
+        await expect(page.getByTestId(ImportScreenSelectorsEnum.Legend)).toBeVisible();
         expect(await readSettledBoxes()).toEqual(boxes);
     });
 }
 
-const recordBoardFrames = (selectors: typeof ImportScreenSelectors) => {
+const recordBoardFrames = (selectors: typeof ImportScreenSelectorsEnum) => {
     const frames: string[] = [];
     let firstFrameTime: number | undefined;
     const recordFrame = (time: number) => {
@@ -689,16 +689,16 @@ for (const viewport of [
         }) => {
             await page.setViewportSize(viewport);
             if (source === 'link') {
-                await page.addInitScript(recordBoardFrames, ImportScreenSelectors);
+                await page.addInitScript(recordBoardFrames, ImportScreenSelectorsEnum);
                 await page.goto(`/import?puzzle=${uniquePuzzle}`);
             } else {
                 await openImportFromPlay(page);
-                await page.evaluate(recordBoardFrames, ImportScreenSelectors);
+                await page.evaluate(recordBoardFrames, ImportScreenSelectorsEnum);
                 if (source === 'type') {
-                    await page.getByTestId(ImportScreenSelectors.TypeButton).click();
+                    await page.getByTestId(ImportScreenSelectorsEnum.TypeButton).click();
                 } else if (source === 'paste') {
                     await writeClipboard(context, page, uniquePuzzle);
-                    await page.getByTestId(ImportScreenSelectors.PasteButton).click();
+                    await page.getByTestId(ImportScreenSelectorsEnum.PasteButton).click();
                 } else {
                     await pickPhoto(page, 'handwritten-photo-01.jpg');
                 }
@@ -718,13 +718,13 @@ for (const viewport of [
 
 test('tabs from Back to Play past inert editing controls on an unselected board', async ({ context, page }) => {
     await openImportFromPlay(page);
-    await page.getByTestId(ImportScreenSelectors.TypeButton).click();
+    await page.getByTestId(ImportScreenSelectorsEnum.TypeButton).click();
     await writeClipboard(context, page, uniquePuzzle);
     await page.keyboard.press('ControlOrMeta+V');
-    const play = page.getByTestId(ImportScreenSelectors.PlayButton);
+    const play = page.getByTestId(ImportScreenSelectorsEnum.PlayButton);
     await expect(play).toBeEnabled();
-    await expect(page.getByTestId(ImportScreenSelectors.EntryActiveButton)).toHaveCount(0);
-    await page.getByTestId(ImportScreenSelectors.ResetButton).focus();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton)).toHaveCount(0);
+    await page.getByTestId(ImportScreenSelectorsEnum.ResetButton).focus();
     await page.keyboard.press('Tab');
     await expect(play).toBeFocused();
 });

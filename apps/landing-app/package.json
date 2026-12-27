@@ -3,6 +3,9 @@
     "version": "2.53.0",
     "private": true,
     "description": "Static Next.js content and SEO surface for www.suuudokuuu.com",
+    "exports": {
+        "./site": "./src/site.ts"
+    },
     "scripts": {
         "build": "bun run generate:printables && bun run generate:og-images && bun run generate:indexing && next build && bun scripts/generate-llms-full.ts",
         "clear": "rm -rf .next out node_modules/.cache .turbo",

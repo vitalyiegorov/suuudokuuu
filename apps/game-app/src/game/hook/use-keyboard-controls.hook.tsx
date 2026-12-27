@@ -1,0 +1,60 @@
+import { getFieldCell } from '@suuudokuuu/generator';
+import { use } from 'react';
+
+import { isDefined } from '@rnw-community/shared';
+
+import { KeyboardInput } from '../component/keyboard-input.component.tsx';
+import { GameContext } from '../context/game.context.ts';
+import { gameToggleInputMode } from '../util/game-toggle-input-mode.util.ts';
+
+import type { OnEventFn } from '@rnw-community/shared';
+import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
+import type { NativeSyntheticEvent } from 'react-native';
+
+const ArrowKeysConstant = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
+
+const getNextCellForArrowKey = (key: string, sudoku: Sudoku, selectedCell: CellInterface | undefined): CellInterface | undefined => {
+    const currentCell = selectedCell ?? getFieldCell(sudoku.Field, { x: 0, y: 0 });
+    const lastIndex = sudoku.Config.fieldSize - 1;
+
+    const cellByArrowKey: Record<string, CellInterface | undefined> = {
+        ArrowUp: currentCell.y > 0 ? sudoku.getCellUp(currentCell) : getFieldCell(sudoku.Field, { x: currentCell.x, y: lastIndex }),
+        ArrowDown: currentCell.y < lastIndex ? sudoku.getCellDown(currentCell) : getFieldCell(sudoku.Field, { x: currentCell.x, y: 0 }),
+        ArrowLeft: currentCell.x > 0 ? sudoku.getCellLeft(currentCell) : getFieldCell(sudoku.Field, { x: lastIndex, y: currentCell.y }),
+        ArrowRight: currentCell.x < lastIndex ? sudoku.getCellRight(currentCell) : getFieldCell(sudoku.Field, { x: 0, y: currentCell.y })
+    };
+
+    return cellByArrowKey[key];
+};
+
+export const useKeyboardControls = (
+    onSelectCell: OnEventFn<CellInterface | undefined>,
+    onSelectValue: OnEventFn<number>,
+    onExit: OnEventFn<void>
+) => {
+    const { engine } = use(GameContext);
+    const handleKeyPress = (event: NativeSyntheticEvent<{ readonly key: string }>) => {
+        const { key } = event.nativeEvent;
+        const { selectedCell, stepScript } = engine.getSnapshot();
+
+        if (isDefined(stepScript)) {
+            if (key === 'Escape') {
+                engine.stopStepScript();
+            }
+
+            return;
+        }
+
+        if (ArrowKeysConstant.has(key)) {
+            onSelectCell(getNextCellForArrowKey(key, engine.Sudoku, selectedCell));
+        } else if (key === 'Escape') {
+            onExit();
+        } else if (isDefined(selectedCell) && key === ' ') {
+            gameToggleInputMode(engine);
+        } else if (isDefined(selectedCell) && /^[1-9]$/u.test(key)) {
+            onSelectValue(Number(key));
+        }
+    };
+
+    return <KeyboardInput onKeyPress={handleKeyPress} />;
+};

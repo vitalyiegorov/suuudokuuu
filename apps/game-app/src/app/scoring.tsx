@@ -1,10 +1,10 @@
 import { useLingui } from '@lingui/react/macro';
 
-import { PageHead } from '../@generic/components/page-head/page-head.tsx';
-import { PageHeader } from '../@generic/components/page-header/page-header.tsx';
-import { PageHorizontalSafeAreaEdges } from '../@generic/components/page/constant/page-safe-area-edges.constant.ts';
-import { Page } from '../@generic/components/page/page.tsx';
-import { ScoringScreen } from '../scoring/components/scoring.screen.tsx';
+import { PageHead } from '../chrome/component/page-head.component.tsx';
+import { PageHeader } from '../chrome/component/page-header.component.tsx';
+import { Page } from '../chrome/component/page.component.tsx';
+import { PageHorizontalSafeAreaEdges } from '../chrome/constant/page-horizontal-safe-area-edges.constant.ts';
+import { ScoringScreen } from '../history/screen/scoring.screen.tsx';
 
 export default function ScoringPage() {
     const { t } = useLingui();

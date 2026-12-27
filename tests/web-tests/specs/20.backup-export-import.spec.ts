@@ -1,32 +1,32 @@
 import { expect, test } from '@playwright/test';
 import {
-    ChallengeResultFooterSelectors,
-    CompletedGameItemSelectors,
-    HistoryDifficultySelectors,
-    HomeScreenSelectors,
-    SettingsScreenSelectors
-} from '@suuudokuuu/game-app/src/selectors';
+    ChallengeResultFooterSelectorsEnum,
+    CompletedGameItemSelectorsEnum,
+    HistoryDifficultySelectorsEnum,
+    HomeScreenSelectorsEnum,
+    SettingsScreenSelectorsEnum
+} from '@suuudokuuu/game-app/selectors';
 
-import { winningSharedChallengeEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
-import { completeWinningSharedChallenge } from '../src/utils/complete-winning-shared-challenge.util.ts';
-import { launchHome } from '../src/utils/launch-home.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { SharedLinksConstant } from '../src/share/constant/shared-links.constant.ts';
+import { completeWinningSharedChallenge } from '../src/share/util/complete-winning-shared-challenge.util.ts';
 
 import type { Page } from '@playwright/test';
 
 const openSettings = async (page: Page) => {
     await page.getByText('Settings').click();
-    await expect(page.getByTestId(SettingsScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(SettingsScreenSelectorsEnum.Root)).toBeVisible();
 };
 
 test('exports progress to a file and restores it in a fresh browser', async ({ browser, page }, testInfo) => {
     await launchHome(page);
-    await completeWinningSharedChallenge(page, winningSharedChallengeEncodedConstant);
-    await page.getByTestId(ChallengeResultFooterSelectors.HomeButton).click();
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
+    await completeWinningSharedChallenge(page, SharedLinksConstant.winningChallenge);
+    await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).click();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
     await openSettings(page);
 
     const downloadPromise = page.waitForEvent('download');
-    await page.getByTestId(SettingsScreenSelectors.ExportBackupButton).click();
+    await page.getByTestId(SettingsScreenSelectorsEnum.ExportBackupButton).click();
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toMatch(/^suuudokuuu-backup-\d{4}-\d{2}-\d{2}\.json$/u);
     const backupPath = testInfo.outputPath(download.suggestedFilename());
@@ -43,15 +43,15 @@ test('exports progress to a file and restores it in a fresh browser', async ({ b
     await launchHome(freshPage);
     await openSettings(freshPage);
     const fileChooserPromise = freshPage.waitForEvent('filechooser');
-    await freshPage.getByTestId(SettingsScreenSelectors.ImportBackupButton).click();
+    await freshPage.getByTestId(SettingsScreenSelectorsEnum.ImportBackupButton).click();
     await (await fileChooserPromise).setFiles(backupPath);
     await expect
         .poll(() => dialogMessages)
         .toEqual([expect.stringMatching(/^Import backup\?/u), expect.stringMatching(/^Backup imported/u)]);
 
     await freshPage.getByText('Stats').click();
-    await freshPage.getByTestId(`${HistoryDifficultySelectors.Card}.Newbie`).click();
-    await expect(freshPage.getByTestId(CompletedGameItemSelectors.ReplayButton)).toBeVisible();
+    await freshPage.getByTestId(`${HistoryDifficultySelectorsEnum.Card}.Newbie`).click();
+    await expect(freshPage.getByTestId(CompletedGameItemSelectorsEnum.ReplayButton)).toBeVisible();
 
     await freshContext.close();
 });

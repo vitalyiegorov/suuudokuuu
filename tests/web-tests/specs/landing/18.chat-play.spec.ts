@@ -1,7 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { SITE_LINKS } from '@suuudokuuu/landing-app/src/@generic/constant/site-links.constant';
-import { CHAT_PLAY_LINKS } from '@suuudokuuu/landing-app/src/product/constant/chat-play-links.constant';
-import { ChatHostEnum } from '@suuudokuuu/landing-app/src/product/enum/chat-host.enum';
+import { CHAT_PLAY_LINKS, ChatHostEnum, SITE_LINKS } from '@suuudokuuu/landing-app/site';
 
 const mobileWidth = 390;
 const desktopWidth = 1280;

@@ -1,8 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { TECHNIQUE_PAGE_LADDER } from '@suuudokuuu/landing-app/src/technique/constant/technique-page-ladder.constant';
-import { TECHNIQUE_PAGE_PATHS } from '@suuudokuuu/landing-app/src/technique/constant/technique-page-paths.constant';
+import { TECHNIQUE_PAGE_LADDER, TECHNIQUE_PAGE_PATHS } from '@suuudokuuu/landing-app/site';
 
-import { fetchPageHtml } from '../../src/utils/fetch-page-html.util.ts';
+import { fetchPageHtml } from '../../src/website/util/fetch-page-html.util.ts';
 
 for (const [techniqueIndex, technique] of TECHNIQUE_PAGE_LADDER.entries()) {
     const path = TECHNIQUE_PAGE_PATHS[technique];

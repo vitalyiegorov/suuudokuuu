@@ -1,0 +1,35 @@
+import { Trans } from '@lingui/react/macro';
+import { use } from 'react';
+import { View } from 'react-native';
+
+import { BlackText } from '../../chrome/component/black-text.component.tsx';
+import { ThemeContext } from '../../theme/context/theme.context.ts';
+import { DifficultyComplexitySliderStyles as styles } from '../style/difficulty-complexity-slider.style.ts';
+
+import { DifficultyComplexityRail } from './difficulty-complexity-rail.component.tsx';
+
+import type { DifficultyEnum } from '@suuudokuuu/generator';
+
+interface Props {
+    readonly difficulty: DifficultyEnum;
+    readonly onChange: (difficulty: DifficultyEnum) => void;
+}
+
+export const DifficultyComplexitySlider = ({ difficulty, onChange }: Props) => {
+    const { theme } = use(ThemeContext);
+    const titleStyles = [styles.title, { color: theme.colors.text.primary }];
+
+    return (
+        <View style={styles.panel}>
+            <View style={styles.header}>
+                <View style={styles.difficultySummary}>
+                    <BlackText style={titleStyles}>
+                        <Trans>Difficulty</Trans>
+                    </BlackText>
+                </View>
+            </View>
+
+            <DifficultyComplexityRail difficulty={difficulty} onChange={onChange} />
+        </View>
+    );
+};

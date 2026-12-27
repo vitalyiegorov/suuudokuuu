@@ -1,24 +1,32 @@
-import { BWDarkTheme, BWLightTheme } from '../themes/bw.theme.ts';
-import { ColorblindSafeDarkTheme, ColorblindSafeLightTheme } from '../themes/colorblind-safe.theme.ts';
-import { ColorfulDarkTheme, ColorfulLightTheme } from '../themes/colorful.theme.ts';
-import { HighContrastDarkTheme, HighContrastLightTheme } from '../themes/high-contrast.theme.ts';
-import { NewspaperDarkTheme, NewspaperLightTheme } from '../themes/newspaper.ts';
+import { ColorSchemaEnum } from '@suuudokuuu/progress';
+import { ContentWidthConstant, RadiusConstant, SpacingConstant, TypographyConstant } from '@suuudokuuu/theme';
 
-import { UnistylesSharedTokensConstant } from './unistyles-shared-tokens.constant.ts';
+import { BWTheme } from './bw-theme.constant.ts';
+import { ColorblindSafeTheme } from './colorblind-safe-theme.constant.ts';
+import { ColorfulTheme } from './colorful-theme.constant.ts';
+import { HighContrastTheme } from './high-contrast-theme.constant.ts';
+import { NewspaperTheme } from './newspaper-theme.constant.ts';
 
-export const UnistylesThemesConstant = {
-    bwLight: { colors: BWLightTheme.colors, ...UnistylesSharedTokensConstant },
-    bwDark: { colors: BWDarkTheme.colors, ...UnistylesSharedTokensConstant },
-    colorfulLight: { colors: ColorfulLightTheme.colors, ...UnistylesSharedTokensConstant },
-    colorfulDark: { colors: ColorfulDarkTheme.colors, ...UnistylesSharedTokensConstant },
-    newspaperLight: { colors: NewspaperLightTheme.colors, ...UnistylesSharedTokensConstant },
-    newspaperDark: { colors: NewspaperDarkTheme.colors, ...UnistylesSharedTokensConstant },
-    highContrastLight: { colors: HighContrastLightTheme.colors, ...UnistylesSharedTokensConstant },
-    highContrastDark: { colors: HighContrastDarkTheme.colors, ...UnistylesSharedTokensConstant },
-    colorblindSafeLight: { colors: ColorblindSafeLightTheme.colors, ...UnistylesSharedTokensConstant },
-    colorblindSafeDark: { colors: ColorblindSafeDarkTheme.colors, ...UnistylesSharedTokensConstant },
-    customLight: { colors: BWLightTheme.colors, ...UnistylesSharedTokensConstant },
-    customDark: { colors: BWDarkTheme.colors, ...UnistylesSharedTokensConstant }
+import type { UnistylesThemeInterface } from '@suuudokuuu/theme';
+
+const sharedTokens: Omit<UnistylesThemeInterface, 'colors'> = {
+    spacing: SpacingConstant,
+    typography: TypographyConstant,
+    radius: RadiusConstant,
+    contentWidth: ContentWidthConstant
 };
 
-export type UnistylesThemeNameType = keyof typeof UnistylesThemesConstant;
+export const UnistylesThemesConstant = {
+    bwLight: { colors: BWTheme[ColorSchemaEnum.Light].colors, ...sharedTokens },
+    bwDark: { colors: BWTheme[ColorSchemaEnum.Dark].colors, ...sharedTokens },
+    colorfulLight: { colors: ColorfulTheme[ColorSchemaEnum.Light].colors, ...sharedTokens },
+    colorfulDark: { colors: ColorfulTheme[ColorSchemaEnum.Dark].colors, ...sharedTokens },
+    newspaperLight: { colors: NewspaperTheme[ColorSchemaEnum.Light].colors, ...sharedTokens },
+    newspaperDark: { colors: NewspaperTheme[ColorSchemaEnum.Dark].colors, ...sharedTokens },
+    highContrastLight: { colors: HighContrastTheme[ColorSchemaEnum.Light].colors, ...sharedTokens },
+    highContrastDark: { colors: HighContrastTheme[ColorSchemaEnum.Dark].colors, ...sharedTokens },
+    colorblindSafeLight: { colors: ColorblindSafeTheme[ColorSchemaEnum.Light].colors, ...sharedTokens },
+    colorblindSafeDark: { colors: ColorblindSafeTheme[ColorSchemaEnum.Dark].colors, ...sharedTokens },
+    customLight: { colors: BWTheme[ColorSchemaEnum.Light].colors, ...sharedTokens },
+    customDark: { colors: BWTheme[ColorSchemaEnum.Dark].colors, ...sharedTokens }
+};

@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { UndoButtonSelectors } from '@suuudokuuu/game-app/src/selectors';
+import { UndoButtonSelectorsEnum } from '@suuudokuuu/game-app/selectors';
 
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { startNewGame } from '../src/utils/start-new-game.util.ts';
-import { valueButtonTestId } from '../src/utils/test-id.util.ts';
+import { getValueButtonTestId } from '../src/game/util/get-value-button-test-id.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { startNewGame } from '../src/game/util/start-new-game.util.ts';
 
 for (const { digitSize, ...portrait } of [
     { digitSize: '56px', width: 375, height: 667 },
@@ -13,10 +13,10 @@ for (const { digitSize, ...portrait } of [
         await page.setViewportSize(portrait);
         await launchHome(page);
         await startNewGame(page);
-        const digit = page.getByTestId(valueButtonTestId(9));
+        const digit = page.getByTestId(getValueButtonTestId(9));
         await expect(digit).toHaveCSS('width', digitSize);
         await expect(digit).toHaveCSS('height', digitSize);
-        const undo = page.getByTestId(UndoButtonSelectors.Root);
+        const undo = page.getByTestId(UndoButtonSelectorsEnum.Root);
         const portraitToolSize = await undo.evaluate(element => getComputedStyle(element).width);
         const portraitFontSize = await digit.getByText('9', { exact: true }).evaluate(element => getComputedStyle(element).fontSize);
 
@@ -31,7 +31,7 @@ for (const { digitSize, ...portrait } of [
         await expect(digit).toHaveCSS('height', digitSize);
         await expect(digit.getByText('9', { exact: true })).toHaveCSS('font-size', portraitFontSize);
         for (const value of [1, 2, 3, 4, 5, 6, 7, 8, 9]) {
-            await expect(page.getByTestId(valueButtonTestId(value))).toBeInViewport({ ratio: 1 });
+            await expect(page.getByTestId(getValueButtonTestId(value))).toBeInViewport({ ratio: 1 });
         }
 
         await page.setViewportSize({ width: 1440, height: 900 });

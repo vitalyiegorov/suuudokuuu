@@ -1,6 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { NarrationFamilyEnum } from '../enums/narration-family.enum.ts';
+import { NarrationFamilyEnum } from '../enum/narration-family.enum.ts';
 
 export const techniqueNarrationFamilyConstant: Partial<Record<SolutionTechniqueEnum, NarrationFamilyEnum>> = {
     [SolutionTechniqueEnum.PointingPair]: NarrationFamilyEnum.POINTING,

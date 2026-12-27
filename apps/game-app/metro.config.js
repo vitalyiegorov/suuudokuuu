@@ -10,8 +10,14 @@ const WebPlatform = 'web';
 const SourceFileResolution = 'sourceFile';
 const BrowserFieldPackages = ['@rnw-community/react-native-screen-chrome', '@rnw-community/react-native-collapsible-header'];
 const RelativeTypeScriptModule = /^(?<path>\.{1,2}\/.*)\.tsx?$/u;
+const TypeScriptExtensions = ['.ts', '.tsx'];
 const WaSqliteFactoryModule = '@effect/wa-sqlite/dist/wa-sqlite.mjs';
 const WaSqliteFactoryShimPath = path.resolve(__dirname, 'metro/wa-sqlite-factory.web.js');
+
+const findPlatformFile = (originModulePath, modulePath, platform) =>
+    TypeScriptExtensions.map(extension => path.resolve(path.dirname(originModulePath), `${modulePath}.${platform}${extension}`)).find(
+        filePath => existsSync(filePath)
+    );
 
 config.resolver.assetExts.push('wasm');
 
@@ -22,6 +28,12 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
 
     const isOwnModule = !context.originModulePath.includes('/node_modules/');
     const modulePath = isOwnModule ? moduleName.replace(RelativeTypeScriptModule, '$<path>') : moduleName;
+    const platformFile = modulePath === moduleName ? undefined : findPlatformFile(context.originModulePath, modulePath, platform);
+
+    if (platformFile !== undefined) {
+        return { type: SourceFileResolution, filePath: platformFile };
+    }
+
     const resolution = context.resolveRequest(context, modulePath, platform);
 
     if (platform !== WebPlatform || resolution.type !== SourceFileResolution) {

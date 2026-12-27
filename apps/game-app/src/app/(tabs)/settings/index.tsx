@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 
-import { PageHead } from '../../../@generic/components/page-head/page-head.tsx';
-import { SettingsPageContent } from '../../../settings/component/settings-page-content/settings-page-content.tsx';
+import { PageHead } from '../../../chrome/component/page-head.component.tsx';
+import { SettingsPageContent } from '../../../setting/component/settings-page-content.component.tsx';
 
 export default function SettingsPage() {
     const { t } = useLingui();

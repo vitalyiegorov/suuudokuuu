@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { ChallengeRaceHudSelectors, GameScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
+import { ChallengeRaceHudSelectorsEnum, GameScreenSelectorsEnum } from '@suuudokuuu/game-app/selectors';
 
-import { losingSharedChallengeEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
-import { acceptSharedChallenge } from '../src/utils/accept-shared-challenge.util.ts';
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { openSharedChallenge } from '../src/utils/open-shared-challenge.util.ts';
-import { cellTestId, valueButtonTestId } from '../src/utils/test-id.util.ts';
+import { getCellTestId } from '../src/game/util/get-cell-test-id.util.ts';
+import { getValueButtonTestId } from '../src/game/util/get-value-button-test-id.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { SharedLinksConstant } from '../src/share/constant/shared-links.constant.ts';
+import { acceptSharedChallenge } from '../src/share/util/accept-shared-challenge.util.ts';
+import { openSharedChallenge } from '../src/share/util/open-shared-challenge.util.ts';
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -38,15 +39,15 @@ const getRequiredViewportSize = (page: Page) => {
 
 test('positions the rival-race challenge HUD for the current layout', async ({ page }, testInfo) => {
     await launchHome(page);
-    await openSharedChallenge(page, losingSharedChallengeEncodedConstant);
+    await openSharedChallenge(page, SharedLinksConstant.losingChallenge);
     await acceptSharedChallenge(page);
 
-    const hud = page.getByTestId(ChallengeRaceHudSelectors.Root);
+    const hud = page.getByTestId(ChallengeRaceHudSelectorsEnum.Root);
     await expect(hud).toBeVisible();
 
     const hudBox = await getRequiredBoundingBox(hud);
     const viewportSize = getRequiredViewportSize(page);
-    const boardTopLeftBox = await getRequiredBoundingBox(page.getByTestId(cellTestId(boardTopLeftCellY, boardTopLeftCellX)));
+    const boardTopLeftBox = await getRequiredBoundingBox(page.getByTestId(getCellTestId(boardTopLeftCellY, boardTopLeftCellX)));
 
     const isCompactLayout = testInfo.project.name === compactLayoutProjectName;
 
@@ -54,11 +55,11 @@ test('positions the rival-race challenge HUD for the current layout', async ({ p
         expect(hudBox.y).toBeLessThan(boardTopLeftBox.y);
         expect(hudBox.width / viewportSize.width).toBeGreaterThan(compactHudWidthRatio);
     } else {
-        const statusScoreBox = await getRequiredBoundingBox(page.getByTestId(GameScreenSelectors.Score));
+        const statusScoreBox = await getRequiredBoundingBox(page.getByTestId(GameScreenSelectorsEnum.Score));
         const boardBottomRightBox = await getRequiredBoundingBox(
-            page.getByTestId(cellTestId(boardBottomRightCellY, boardBottomRightCellX))
+            page.getByTestId(getCellTestId(boardBottomRightCellY, boardBottomRightCellX))
         );
-        const numpadFirstButtonBox = await getRequiredBoundingBox(page.getByTestId(valueButtonTestId(firstNumpadValue)));
+        const numpadFirstButtonBox = await getRequiredBoundingBox(page.getByTestId(getValueButtonTestId(firstNumpadValue)));
 
         expect(hudBox.x).toBeGreaterThanOrEqual(boardBottomRightBox.x + boardBottomRightBox.width);
         expect(hudBox.y).toBeGreaterThanOrEqual(statusScoreBox.y + statusScoreBox.height);
