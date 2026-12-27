@@ -190,14 +190,14 @@ jobs:
         run: |
           set -euo pipefail
           status=0
-          preview_url=$(bunx --no-install vercel deploy --prebuilt --archive=tgz --token="$VERCEL_TOKEN" 2>vercel-deploy.log | tail -n1) || status=$?
+          bunx --no-install vercel deploy --prebuilt --archive=tgz --token="$VERCEL_TOKEN" >vercel-deploy.out 2>vercel-deploy.log || status=$?
+          preview_url=$(tail -n1 vercel-deploy.out)
           if [[ $status -ne 0 || ! "$preview_url" =~ ^https://[a-zA-Z0-9.-]+$ ]]; then
             echo "::error::Vercel deploy failed with exit code $status. Its output follows."
             pause_commands=$(cat /proc/sys/kernel/random/uuid)
             echo "::stop-commands::$pause_commands"
-            printf '%s\n' "$preview_url"
-            cat vercel-deploy.log
-            echo "::$pause_commands::"
+            cat vercel-deploy.out vercel-deploy.log
+            printf '\n::%s::\n' "$pause_commands"
             exit "$((status > 0 ? status : 1))"
           fi
           echo "Preview URL: $preview_url"
