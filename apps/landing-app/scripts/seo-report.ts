@@ -1,6 +1,9 @@
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
+import * as DateTime from 'effect/DateTime';
+import * as Effect from 'effect/Effect';
+
 import { getErrorMessage, isDefined, isNotEmptyString } from '@rnw-community/shared';
 
 import { SITE_ORIGIN } from '../src/seo/constants/site.constant';
@@ -8,6 +11,7 @@ import { SITE_ORIGIN } from '../src/seo/constants/site.constant';
 import { collectBing } from './utils/bing-webmaster.util';
 import { collectCoreWebVitals } from './utils/core-web-vitals.util';
 import { buildDateRange, shiftDate, toIsoDay } from './utils/report-date.util';
+import { runHttpScript } from './utils/run-http-script.util';
 import { SERVICE_ACCOUNT_ENVIRONMENT_VARIABLE, collectSearchConsole } from './utils/search-console.util';
 import { buildMarkdown } from './utils/seo-markdown.util';
 
@@ -65,11 +69,11 @@ const writeReport = (report: SeoReportInterface): string => {
     return reportPath;
 };
 
-const generateReport = async (): Promise<void> => {
-    const serviceAccountKey = process.env[SERVICE_ACCOUNT_ENVIRONMENT_VARIABLE];
-    const cruxApiKey = process.env[CRUX_API_KEY_ENVIRONMENT_VARIABLE];
-    const bingApiKey = process.env[BING_API_KEY_ENVIRONMENT_VARIABLE];
+const serviceAccountKey = process.env[SERVICE_ACCOUNT_ENVIRONMENT_VARIABLE];
+const cruxApiKey = process.env[CRUX_API_KEY_ENVIRONMENT_VARIABLE];
+const bingApiKey = process.env[BING_API_KEY_ENVIRONMENT_VARIABLE];
 
+const generateReport = Effect.gen(function* () {
     if (!isNotEmptyString(serviceAccountKey)) {
         log(
             `${SERVICE_ACCOUNT_ENVIRONMENT_VARIABLE} is not set, skipping the Search Console section. See apps/landing-app/docs/indexing.md.`
@@ -92,27 +96,28 @@ const generateReport = async (): Promise<void> => {
         return;
     }
 
-    const currentRange = buildDateRange(shiftDate(new Date(), -DATA_LAG_DAYS));
-    const previousRange = buildDateRange(shiftDate(new Date(currentRange.start), -1));
+    const now = yield* DateTime.nowAsDate;
+    const currentRange = buildDateRange(shiftDate(now, -DATA_LAG_DAYS));
+    const previousRange = buildDateRange(shiftDate(DateTime.toDateUtc(DateTime.makeUnsafe(currentRange.start)), -1));
     const report: SeoReportInterface = {
-        generatedAt: new Date().toISOString(),
+        generatedAt: now.toISOString(),
         origin: SITE_ORIGIN,
         searchConsole: isNotEmptyString(serviceAccountKey)
-            ? await collectSearchConsole(serviceAccountKey, currentRange, previousRange)
+            ? yield* collectSearchConsole(serviceAccountKey, currentRange, previousRange)
             : null,
-        coreWebVitals: isNotEmptyString(cruxApiKey) ? await collectCoreWebVitals(cruxApiKey) : null,
-        bing: isNotEmptyString(bingApiKey) ? await collectBing(bingApiKey, currentRange, previousRange) : 'not configured'
+        coreWebVitals: isNotEmptyString(cruxApiKey) ? yield* collectCoreWebVitals(cruxApiKey) : null,
+        bing: isNotEmptyString(bingApiKey) ? yield* collectBing(bingApiKey, currentRange, previousRange) : 'not configured'
     };
     const reportPath = writeReport(report);
 
     log(`Wrote ${reportPath}`);
     publishMarkdown(buildMarkdown(report, reportPath));
     publishRegression(report, reportPath);
-};
+});
 
 const handleReportError = (error: unknown): void => {
     console.error(`[seo-report] ${getErrorMessage(error)}`);
     process.exitCode = 1;
 };
 
-await generateReport().catch(handleReportError);
+await runHttpScript(generateReport, handleReportError);

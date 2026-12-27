@@ -1,4 +1,9 @@
-import { setTimeout as sleep } from 'node:timers/promises';
+import * as Cause from 'effect/Cause';
+import * as Console from 'effect/Console';
+import * as Effect from 'effect/Effect';
+import * as FetchHttpClient from 'effect/http/FetchHttpClient';
+import * as HttpClient from 'effect/http/HttpClient';
+import * as Schedule from 'effect/Schedule';
 
 import { getErrorMessage } from '@rnw-community/shared';
 
@@ -6,6 +11,7 @@ import { SITE_ORIGIN } from '../src/seo/constants/site.constant';
 
 import { handleGeneratorError } from './utils/handle-generator-error.util';
 import { readCanonical } from './utils/read-canonical.util';
+import { runHttpScript, unwrapHttpError } from './utils/run-http-script.util';
 
 const HTTP_OK = 200;
 const CONCURRENCY = 8;
@@ -22,24 +28,21 @@ const NoindexPattern = /noindex/iu;
 const originFlagIndex = process.argv.indexOf('--origin');
 const fetchOrigin = originFlagIndex === -1 ? SITE_ORIGIN : new URL(process.argv[originFlagIndex + 1] ?? '').origin;
 
-const toFetchUrl = (url: string): string => {
-    const { pathname, search } = new URL(url);
+const fetchLive = Effect.fnUntraced(
+    function* (url: string) {
+        const { pathname, search } = new URL(url);
+        const client = yield* HttpClient.HttpClient;
+        const response = yield* HttpClient.withScope(client).get(new URL(`${pathname}${search}`, fetchOrigin).href);
+        const body = response.status === HTTP_OK ? yield* response.text : '';
 
-    return new URL(`${pathname}${search}`, fetchOrigin).href;
-};
-
-const fetchLive = (url: string): Promise<Response> =>
-    fetch(toFetchUrl(url), { redirect: 'manual', signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
-
-const inspectLive = (url: string, inspectBody: (body: string) => string[]): (() => Promise<string[]>) => {
-    const run = async (): Promise<string[]> => {
-        const response = await fetchLive(url);
-
-        return response.status === HTTP_OK ? inspectBody(await response.text()) : [`${url} answered ${response.status}`];
-    };
-
-    return () => run().catch((error: unknown) => [`${url} failed: ${getErrorMessage(error)}`]);
-};
+        return { status: response.status, body };
+    },
+    Effect.scoped,
+    Effect.timeoutOrElse({
+        duration: REQUEST_TIMEOUT_MS,
+        orElse: () => Effect.die(new DOMException('The operation timed out.', 'TimeoutError'))
+    })
+);
 
 const inspectPage = (url: string, markup: string): string[] => {
     const canonical = readCanonical(markup);
@@ -50,49 +53,35 @@ const inspectPage = (url: string, markup: string): string[] => {
     ];
 };
 
-const retryOnce = async (check: () => Promise<string[]>): Promise<string[]> => {
-    const firstProblems = await check();
+const inspectLive = (url: string, inspectBody: (body: string) => string[]) =>
+    fetchLive(url).pipe(
+        Effect.map(({ status, body }) => (status === HTTP_OK ? inspectBody(body) : [`${url} answered ${status}`])),
+        Effect.catchCause(cause => Effect.succeed([`${url} failed: ${getErrorMessage(unwrapHttpError(Cause.squash(cause)))}`])),
+        Effect.repeat({ times: 1, schedule: Schedule.spaced(RETRY_DELAY_MS), while: problems => problems.length > 0 })
+    );
 
-    if (firstProblems.length === 0) {
-        return [];
+const checkLiveSite = Effect.gen(function* () {
+    const sitemap = yield* fetchLive(`${SITE_ORIGIN}/sitemap.xml`);
+
+    if (sitemap.status !== HTTP_OK) {
+        return yield* Effect.die(new Error(`${fetchOrigin}/sitemap.xml answered ${sitemap.status}`));
     }
 
-    await sleep(RETRY_DELAY_MS);
-
-    return check();
-};
-
-const runInChunks = async (checks: (() => Promise<string[]>)[]): Promise<string[]> => {
-    const problems: string[] = [];
-
-    for (let start = 0; start < checks.length; start += CONCURRENCY) {
-        const chunkProblems = await Promise.all(checks.slice(start, start + CONCURRENCY).map(retryOnce));
-
-        problems.push(...chunkProblems.flat());
-    }
-
-    return problems;
-};
-
-const checkLiveSite = async (): Promise<void> => {
-    const sitemapResponse = await fetchLive(`${SITE_ORIGIN}/sitemap.xml`);
-
-    if (sitemapResponse.status !== HTTP_OK) {
-        throw new Error(`${fetchOrigin}/sitemap.xml answered ${sitemapResponse.status}`);
-    }
-
-    const locations = Array.from((await sitemapResponse.text()).matchAll(SitemapLocationPattern), ([, location = '']) => location);
-
-    const problems = await runInChunks([
-        ...ROOT_FILE_PATHS.map(path => inspectLive(`${SITE_ORIGIN}${path}`, () => [])),
-        ...locations.map(url => inspectLive(url, markup => inspectPage(url, markup)))
-    ]);
+    const locations = Array.from(sitemap.body.matchAll(SitemapLocationPattern), ([, location = '']) => location);
+    const results = yield* Effect.all(
+        [
+            ...ROOT_FILE_PATHS.map(path => inspectLive(`${SITE_ORIGIN}${path}`, () => [])),
+            ...locations.map(url => inspectLive(url, markup => inspectPage(url, markup)))
+        ],
+        { concurrency: CONCURRENCY }
+    );
+    const problems = results.flat();
 
     if (problems.length > 0) {
-        throw new Error(problems.join('\n'));
+        return yield* Effect.die(new Error(problems.join('\n')));
     }
 
-    process.stdout.write(`${locations.length} sitemap URLs live with matching canonicals\n`);
-};
+    return yield* Console.log(`${locations.length} sitemap URLs live with matching canonicals`);
+});
 
-await checkLiveSite().catch(handleGeneratorError);
+await runHttpScript(checkLiveSite.pipe(Effect.provideService(FetchHttpClient.RequestInit, { redirect: 'manual' })), handleGeneratorError);

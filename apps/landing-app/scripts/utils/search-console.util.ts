@@ -1,10 +1,14 @@
 import { createSign } from 'node:crypto';
 
+import * as Effect from 'effect/Effect';
+import * as HttpBody from 'effect/http/HttpBody';
+import * as HttpClient from 'effect/http/HttpClient';
+
 import { getErrorMessage, isDefined, isNotEmptyString } from '@rnw-community/shared';
 
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../../src/seo/constants/site.constant';
 
-import { isJsonRecord, readArray, readJsonResponse, readNumber, readRecord, readRequiredString, readString } from './read-json.util';
+import { isJsonRecord, isOk, readArray, readJsonResponse, readNumber, readRecord, readRequiredString, readString } from './read-json.util';
 
 import type { DateRangeInterface } from './report-date.util';
 
@@ -113,47 +117,44 @@ const signServiceAccountJwt = ({ clientEmail, privateKey }: ServiceAccountInterf
     }
 };
 
-const requestAccessToken = async (serviceAccount: ServiceAccountInterface): Promise<string> => {
-    const response = await fetch(GOOGLE_TOKEN_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ grant_type: GOOGLE_JWT_GRANT_TYPE, assertion: signServiceAccountJwt(serviceAccount) })
+const requestAccessToken = Effect.fnUntraced(function* (serviceAccount: ServiceAccountInterface) {
+    const response = yield* HttpClient.post(GOOGLE_TOKEN_ENDPOINT, {
+        body: HttpBody.urlParams({ grant_type: GOOGLE_JWT_GRANT_TYPE, assertion: signServiceAccountJwt(serviceAccount) })
     });
-    const payload = readRecord(await readJsonResponse(response, 'The Google token endpoint'), 'The Google token response');
+    const json = yield* readJsonResponse(response, 'The Google token endpoint');
+    const payload = readRecord(json, 'The Google token response');
 
-    if (!response.ok) {
+    if (!isOk(response)) {
         const description = readString(payload['error_description']);
         const reason = isNotEmptyString(description) ? description : readString(payload['error']);
 
-        throw new Error(`The Google token endpoint responded ${response.status}: ${reason}`);
+        return yield* Effect.die(new Error(`The Google token endpoint responded ${response.status}: ${reason}`));
     }
 
     return readRequiredString(payload, 'access_token', 'The Google token response');
-};
+});
 
-const requestSearchConsole = async (
-    accessToken: string,
-    path: string,
-    body?: Record<string, unknown>
-): Promise<Record<string, unknown>> => {
+const requestSearchConsole = Effect.fnUntraced(function* (accessToken: string, path: string, body?: Record<string, unknown>) {
     const url = `${SEARCH_CONSOLE_API_ORIGIN}/sites/${encodeURIComponent(SEARCH_CONSOLE_PROPERTY)}${path}`;
-    const response = await fetch(url, {
-        method: isDefined(body) ? 'POST' : 'GET',
-        headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
-        ...(isDefined(body) && { body: JSON.stringify(body) })
-    });
-    const payload = readRecord(await readJsonResponse(response, `Search Console ${path}`), `The Search Console ${path} response`);
+    const headers = { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' };
+    const response = yield* isDefined(body)
+        ? HttpClient.post(url, { headers, body: HttpBody.jsonUnsafe(body) })
+        : HttpClient.get(url, { headers });
+    const json = yield* readJsonResponse(response, `Search Console ${path}`);
+    const payload = readRecord(json, `The Search Console ${path} response`);
 
-    if (!response.ok) {
+    if (!isOk(response)) {
         const errorDetails = readRecord(payload['error'] ?? {}, `The Search Console ${path} error`);
 
-        throw new Error(
-            `Search Console ${path} responded ${response.status}: ${readString(errorDetails['message'])}. Confirm the service account has access to ${SEARCH_CONSOLE_PROPERTY}.`
+        return yield* Effect.die(
+            new Error(
+                `Search Console ${path} responded ${response.status}: ${readString(errorDetails['message'])}. Confirm the service account has access to ${SEARCH_CONSOLE_PROPERTY}.`
+            )
         );
     }
 
     return payload;
-};
+});
 
 const toSearchTotals = (row: Record<string, unknown>): SearchTotalsInterface => ({
     clicks: readNumber(row['clicks']),
@@ -162,15 +163,15 @@ const toSearchTotals = (row: Record<string, unknown>): SearchTotalsInterface => 
     position: readNumber(row['position'])
 });
 
-const querySearchTotals = async (accessToken: string, range: DateRangeInterface): Promise<SearchWindowInterface> => {
-    const payload = await requestSearchConsole(accessToken, '/searchAnalytics/query', { startDate: range.start, endDate: range.end });
+const querySearchTotals = Effect.fnUntraced(function* (accessToken: string, range: DateRangeInterface) {
+    const payload = yield* requestSearchConsole(accessToken, '/searchAnalytics/query', { startDate: range.start, endDate: range.end });
     const [firstRow] = readArray(payload['rows']);
 
     return { range, totals: toSearchTotals(isJsonRecord(firstRow) ? firstRow : {}) };
-};
+});
 
-const querySearchRows = async (accessToken: string, range: DateRangeInterface, dimension: string): Promise<SearchRowInterface[]> => {
-    const payload = await requestSearchConsole(accessToken, '/searchAnalytics/query', {
+const querySearchRows = Effect.fnUntraced(function* (accessToken: string, range: DateRangeInterface, dimension: string) {
+    const payload = yield* requestSearchConsole(accessToken, '/searchAnalytics/query', {
         startDate: range.start,
         endDate: range.end,
         dimensions: [dimension],
@@ -180,10 +181,10 @@ const querySearchRows = async (accessToken: string, range: DateRangeInterface, d
     return readArray(payload['rows'])
         .filter(isJsonRecord)
         .map(row => ({ key: readString(readArray(row['keys'])[0]), ...toSearchTotals(row) }));
-};
+});
 
-const querySitemaps = async (accessToken: string): Promise<SitemapStatusInterface[]> => {
-    const payload = await requestSearchConsole(accessToken, '/sitemaps');
+const querySitemaps = Effect.fnUntraced(function* (accessToken: string) {
+    const payload = yield* requestSearchConsole(accessToken, '/sitemaps');
 
     return readArray(payload['sitemap'])
         .filter(isJsonRecord)
@@ -201,7 +202,7 @@ const querySitemaps = async (accessToken: string): Promise<SitemapStatusInterfac
                 indexed: contents.reduce((total, content) => total + readNumber(content['indexed']), 0)
             };
         });
-};
+});
 
 const findStrikingDistanceQueries = (rows: SearchRowInterface[]): SearchRowInterface[] => {
     const matches = rows.filter(row => row.position >= 4 && row.position <= 20 && row.impressions >= 10);
@@ -253,27 +254,27 @@ const aggregatePages = (rows: SearchRowInterface[], dimension: 'locale' | 'secti
     return aggregatedRows;
 };
 
-export const collectSearchConsole = async (
+export const collectSearchConsole = Effect.fnUntraced(function* (
     rawKey: string,
     currentRange: DateRangeInterface,
     previousRange: DateRangeInterface
-): Promise<SearchConsoleReportInterface> => {
-    const accessToken = await requestAccessToken(parseServiceAccount(rawKey));
-    const queries = await querySearchRows(accessToken, currentRange, 'query');
-    const pages = await querySearchRows(accessToken, currentRange, 'page');
+) {
+    const accessToken = yield* requestAccessToken(parseServiceAccount(rawKey));
+    const queries = yield* querySearchRows(accessToken, currentRange, 'query');
+    const pages = yield* querySearchRows(accessToken, currentRange, 'page');
 
     return {
         property: SEARCH_CONSOLE_PROPERTY,
-        current: await querySearchTotals(accessToken, currentRange),
-        previous: await querySearchTotals(accessToken, previousRange),
+        current: yield* querySearchTotals(accessToken, currentRange),
+        previous: yield* querySearchTotals(accessToken, previousRange),
         topQueries: queries.slice(0, TOP_ROW_LIMIT),
         topPages: pages.slice(0, TOP_ROW_LIMIT),
         strikingDistanceQueries: findStrikingDistanceQueries(queries),
         lowCtrPages: findLowCtrPages(pages),
         byLocale: aggregatePages(pages, 'locale'),
         bySection: aggregatePages(pages, 'section'),
-        countries: (await querySearchRows(accessToken, currentRange, 'country')).slice(0, TOP_ROW_LIMIT),
-        devices: await querySearchRows(accessToken, currentRange, 'device'),
-        sitemaps: await querySitemaps(accessToken)
+        countries: (yield* querySearchRows(accessToken, currentRange, 'country')).slice(0, TOP_ROW_LIMIT),
+        devices: yield* querySearchRows(accessToken, currentRange, 'device'),
+        sitemaps: yield* querySitemaps(accessToken)
     };
-};
+});

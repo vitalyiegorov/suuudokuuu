@@ -1,7 +1,16 @@
-import { isDefined, isNotEmptyString, isNumber, isString } from '@rnw-community/shared';
+import * as Effect from 'effect/Effect';
+import * as Schema from 'effect/Schema';
 
-export const isJsonRecord = (value: unknown): value is Record<string, unknown> =>
-    isDefined(value) && typeof value === 'object' && !Array.isArray(value);
+import { isNotEmptyString, isNumber, isString } from '@rnw-community/shared';
+
+import type * as HttpClientResponse from 'effect/http/HttpClientResponse';
+
+const HTTP_OK = 200;
+const HTTP_REDIRECT = 300;
+
+export const isJsonRecord = Schema.is(Schema.Record(Schema.String, Schema.Unknown));
+
+export const isOk = ({ status }: HttpClientResponse.HttpClientResponse): boolean => status >= HTTP_OK && status < HTTP_REDIRECT;
 
 export const readRecord = (value: unknown, label: string): Record<string, unknown> => {
     if (!isJsonRecord(value)) {
@@ -31,12 +40,10 @@ export const readNumber = (value: unknown): number => {
 
 export const readArray = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 
-export const readJsonResponse = async (response: Response, label: string): Promise<unknown> => {
-    const body = await response.text();
+export const readJsonResponse = Effect.fnUntraced(function* (response: HttpClientResponse.HttpClientResponse, label: string) {
+    const body = yield* response.text;
 
-    try {
-        return JSON.parse(body);
-    } catch {
-        throw new Error(`${label} responded ${response.status} with a non-JSON body.`);
-    }
-};
+    return yield* Schema.decodeEffect(Schema.fromJsonString(Schema.Unknown))(body).pipe(
+        Effect.catch(() => Effect.die(new Error(`${label} responded ${response.status} with a non-JSON body.`)))
+    );
+});

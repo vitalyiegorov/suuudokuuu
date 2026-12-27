@@ -1,8 +1,12 @@
+import * as Effect from 'effect/Effect';
+import * as HttpBody from 'effect/http/HttpBody';
+import * as HttpClient from 'effect/http/HttpClient';
+
 import { isDefined } from '@rnw-community/shared';
 
 import { SITE_ORIGIN } from '../../src/seo/constants/site.constant';
 
-import { isJsonRecord, readArray, readJsonResponse, readNumber, readRecord, readString } from './read-json.util';
+import { isJsonRecord, isOk, readArray, readJsonResponse, readNumber, readRecord, readString } from './read-json.util';
 
 const CRUX_NO_DATA_STATUS = 404;
 const CRUX_ENDPOINT = 'https://chromeuxreport.googleapis.com/v1/records:queryRecord';
@@ -45,26 +49,25 @@ const toWebVital = (metrics: Record<string, unknown>, key: string, label: string
     };
 };
 
-export const collectCoreWebVitals = async (apiKey: string): Promise<CoreWebVitalsReportInterface | null> => {
-    const response = await fetch(`${CRUX_ENDPOINT}?key=${encodeURIComponent(apiKey)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ origin: SITE_ORIGIN })
+export const collectCoreWebVitals = Effect.fnUntraced(function* (apiKey: string) {
+    const response = yield* HttpClient.post(`${CRUX_ENDPOINT}?key=${encodeURIComponent(apiKey)}`, {
+        body: HttpBody.jsonUnsafe({ origin: SITE_ORIGIN })
     });
     if (response.status === CRUX_NO_DATA_STATUS) {
         return null;
     }
 
-    const payload = readRecord(await readJsonResponse(response, 'The CrUX API'), 'The CrUX response');
+    const json = yield* readJsonResponse(response, 'The CrUX API');
+    const payload = readRecord(json, 'The CrUX response');
 
-    if (!response.ok) {
+    if (!isOk(response)) {
         const errorDetails = readRecord(payload['error'] ?? {}, 'The CrUX error');
 
-        throw new Error(`The CrUX API responded ${response.status}: ${readString(errorDetails['message'])}`);
+        return yield* Effect.die(new Error(`The CrUX API responded ${response.status}: ${readString(errorDetails['message'])}`));
     }
 
     const record = readRecord(payload['record'] ?? {}, 'The CrUX record');
     const metrics = readRecord(record['metrics'] ?? {}, 'The CrUX metrics');
 
     return { origin: SITE_ORIGIN, metrics: CRUX_METRICS.map(({ key, label }) => toWebVital(metrics, key, label)) };
-};
+});
