@@ -208,6 +208,7 @@
                 "metadata",
                 "migration",
                 "repository",
+                "rule",
                 "runtime",
                 "schema",
                 "screen",
@@ -253,7 +254,6 @@
         "**/.turbo/**",
         "**/.expo/**",
         "**/node_modules/**",
-        "packages/lint/**",
         "**/dist/**",
         "**/public/**",
         "**/build/**",
@@ -1411,6 +1411,7 @@
                 "apps/game-app/vercel-functions/api/**",
                 "apps/landing-app/src/app/**",
                 "apps/mcp-app/src/index.ts",
+                "packages/lint/src/index.ts",
                 "tests/web-tests/global-setup.ts"
             ],
             "plugins": ["import"],
@@ -1569,6 +1570,31 @@
             "files": ["packages/progress/src/database/migration/000[1-9]-*.migration.ts"],
             "rules": {
                 "architecture/export-matches-file-name": "off"
+            }
+        },
+        {
+            "files": ["packages/lint/**"],
+            "plugins": ["typescript"],
+            "rules": {
+                "@stylistic/padding-line-between-statements": "off",
+                "func-style": "off",
+                "max-statements": "off",
+                "no-comment-slop/no-prose-semicolon": "off",
+                "no-comment-slop/no-trailing-period": "off",
+                "no-comment-slop/prefer-jsdoc-for-members": "off",
+                "no-continue": "off",
+                "no-magic-numbers": "off",
+                "no-restricted-properties": "off",
+                "no-template-curly-in-string": "off",
+                "no-undefined": "off",
+                "prefer-destructuring": "off",
+                "prefer-template": "off",
+                "regexp/no-super-linear-move": "off",
+                "regexp/no-unused-capturing-group": "off",
+                "regexp/prefer-d": "off",
+                "regexp/use-ignore-case": "off",
+                "require-unicode-regexp": "off",
+                "typescript/strict-boolean-expressions": "off"
             }
         }
     ]

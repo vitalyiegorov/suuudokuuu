@@ -202,7 +202,7 @@ const releaseNotesStateSchema = Schema.fromJsonString(
 type ReleaseNotesState = typeof releaseNotesStateSchema.Type;
 
 function writeReleaseNotesState(state: ReleaseNotesState): void {
-    writeFileSync(releaseNotesStatePath, `${JSON.stringify(state, undefined, 4)}\n`, 'utf8');
+    writeFileSync(releaseNotesStatePath, `${JSON.stringify(state, undefined, 2)}\n`, 'utf8');
     console.log(`  ${releaseNotesStatePath}`);
 }
 

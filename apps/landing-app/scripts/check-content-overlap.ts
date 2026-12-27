@@ -79,7 +79,7 @@ const current = Object.fromEntries(
         .map(({ key, score }) => [key, Math.round(score * 1000) / 1000])
 );
 if (process.argv.includes('--write-baseline')) {
-    writeFileSync(BASELINE_FILE, `${JSON.stringify(current, null, 4)}\n`);
+    writeFileSync(BASELINE_FILE, `${JSON.stringify(current, null, 2)}\n`);
 }
 const baseline: unknown = JSON.parse(readFileSync(BASELINE_FILE, 'utf8'));
 if (!isRecord(baseline) || !Object.values(baseline).every(isNumber)) {

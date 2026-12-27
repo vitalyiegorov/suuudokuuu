@@ -1,38 +1,17 @@
 {
-    "singleQuote": true,
-    "printWidth": 140,
-    "tabWidth": 4,
-    "semi": true,
-    "trailingComma": "none",
-    "arrowParens": "avoid",
-    "sortImports": {
-        "customGroups": [
-            {
-                "groupName": "rnw-community",
-                "elementNamePattern": ["@rnw-community/*"],
-                "modifiers": ["value"]
-            }
-        ],
-        "groups": ["builtin", "external", "rnw-community", "parent", "sibling", "index", "type", "unknown"],
-        "ignoreCase": true,
-        "internalPattern": [],
-        "newlinesBetween": true,
-        "order": "asc",
-        "partitionByComment": true,
-        "partitionByNewline": false,
-        "sortSideEffects": false
-    },
-    "sortPackageJson": true,
-    "ignorePatterns": [
-        ".agents/**",
-        ".claude/**",
-        ".release-please-manifest.json",
-        "**/CHANGELOG.md",
-        "apps/mcp-app/store/**/plugin.json",
-        "apps/{game-app,landing-app}/src/i18n/locales/**/messages.ts",
-        "packages/grid-vision/src/glyph/constant/digit-classifier-weights.constant.ts",
-        "packages/hell-corpus/src/corpus/constant/{hell,infinity}-corpus.constant.ts",
-        "apps/landing-app/next-env.d.ts",
-        "packages/lint/**"
-    ]
+  "printWidth": 100,
+  "ignorePatterns": [
+    "**/CHANGELOG.md",
+    ".agents/**",
+    ".claude/**",
+    ".release-please-manifest.json",
+    "apps/game-app/brand.config.js",
+    "apps/game-app/eas.json",
+    "apps/landing-app/next-env.d.ts",
+    "apps/landing-app/src/rating/constant/rating-sample-puzzles.constant.ts",
+    "apps/mcp-app/store/**/plugin.json",
+    "apps/{game-app,landing-app}/src/i18n/locales/**/messages.ts",
+    "packages/grid-vision/src/glyph/constant/digit-classifier-weights.constant.ts",
+    "packages/hell-corpus/src/corpus/constant/{hell,infinity}-corpus.constant.ts"
+  ]
 }
