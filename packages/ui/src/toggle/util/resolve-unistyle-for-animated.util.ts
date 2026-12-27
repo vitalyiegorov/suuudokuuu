@@ -1,7 +1,8 @@
 export const resolveUnistyleForAnimated = <
   StyleType extends object & {
-    readonly backgroundColor?: never;
-    readonly borderColor?: never;
+    readonly [ColorKey in `${string}Color`]: never;
+  } & {
+    readonly boxShadow?: never;
     readonly color?: never;
   },
 >(
