@@ -1,8 +1,7 @@
 import { appLayoutScreenIsWide } from '@suuudokuuu/ui';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { GamePanelHorizontalPaddingConstant } from '../../../game/constant/game-panel-horizontal-padding.constant.ts';
-import { GameSidePanelWidthConstant } from '../../../game/constant/game-side-panel-width.constant.ts';
+import { GamePanelConstant } from '../../../game/constant/game-panel.constant.ts';
 import { gameGetControlsSlackHeight } from '../../../game/util/game-get-controls-slack-height.util.ts';
 import { gameGetNumpadHeight } from '../../../game/util/game-get-numpad-height.util.ts';
 
@@ -73,8 +72,8 @@ export const GameScreenStyles = StyleSheet.create((theme, rt) => ({
             gap: theme.spacing.sm,
             height: isWideLayout ? widePanelAreaHeight : gameGetNumpadHeight(rt.screen.width),
             justifyContent: isWideLayout ? 'space-between' : 'flex-start',
-            paddingHorizontal: GamePanelHorizontalPaddingConstant,
-            width: isWideLayout ? GameSidePanelWidthConstant : '100%'
+            paddingHorizontal: GamePanelConstant.horizontalPadding,
+            width: isWideLayout ? GamePanelConstant.sideWidth : '100%'
         };
     },
     panelInputArea: {

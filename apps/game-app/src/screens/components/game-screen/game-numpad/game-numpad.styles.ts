@@ -2,7 +2,7 @@ import { appLayoutScreenIsWide } from '@suuudokuuu/ui';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { GameNumpadWideGapConstant } from '../../../../game/constant/game-numpad-wide-gap.constant.ts';
-import { GamePanelWideRowWidthConstant } from '../../../../game/constant/game-panel-wide-row-width.constant.ts';
+import { GamePanelConstant } from '../../../../game/constant/game-panel.constant.ts';
 import { gameGetNumpadRowWidth } from '../../../../game/util/game-get-numpad-row-width.util.ts';
 
 export const GameNumpadStyles = StyleSheet.create((theme, rt) => ({
@@ -21,7 +21,7 @@ export const GameNumpadStyles = StyleSheet.create((theme, rt) => ({
         flexWrap: 'wrap',
         gap: appLayoutScreenIsWide(rt.screen) ? GameNumpadWideGapConstant : theme.spacing.sm,
         justifyContent: 'center',
-        maxWidth: appLayoutScreenIsWide(rt.screen) ? GamePanelWideRowWidthConstant : gameGetNumpadRowWidth(rt.screen.width),
+        maxWidth: appLayoutScreenIsWide(rt.screen) ? GamePanelConstant.wideRowWidth : gameGetNumpadRowWidth(rt.screen.width),
         opacity: isNumpadHidden ? 0 : 1
     })
 }));

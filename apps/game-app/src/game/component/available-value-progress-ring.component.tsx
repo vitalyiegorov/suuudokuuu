@@ -3,15 +3,15 @@ import Svg, { Circle } from 'react-native-svg';
 
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { DigitButtonExhaustedProgressConstant } from '../constant/digit-button-exhausted-progress.constant.ts';
-import { PanelControlSizeConstant } from '../constant/panel-control-size.constant.ts';
+import { PanelControlConstant } from '../constant/panel-control.constant.ts';
 import { AvailableValuesItemStyles as styles } from '../style/available-values-item.style.ts';
 
 const StrokeWidth = 3;
-const Center = PanelControlSizeConstant / 2;
+const Center = PanelControlConstant.size / 2;
 const Radius = Center - StrokeWidth / 2;
 const Circumference = 2 * Math.PI * Radius;
 const RingTransform = `rotate(-90,${Center},${Center})`;
-const ViewBox = `0 0 ${PanelControlSizeConstant} ${PanelControlSizeConstant}`;
+const ViewBox = `0 0 ${PanelControlConstant.size} ${PanelControlConstant.size}`;
 const FilledOpacity = 0.65;
 
 interface Props {

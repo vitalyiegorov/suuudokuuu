@@ -19,7 +19,7 @@ import { cs, isDefined } from '@rnw-community/shared';
 import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { DigitButtonExhaustedProgressConstant } from '../constant/digit-button-exhausted-progress.constant.ts';
-import { PanelControlHitSlopConstant } from '../constant/panel-control-hit-slop.constant.ts';
+import { PanelControlConstant } from '../constant/panel-control.constant.ts';
 import { AvailableValueItemSelectorsEnum as selectors } from '../enum/available-value-item-selectors.enum.ts';
 import { useDigitTextStyle } from '../hook/use-digit-text-style.hook.ts';
 import { AvailableValuesItemStyles as styles } from '../style/available-values-item.style.ts';
@@ -111,7 +111,7 @@ export const AvailableValuesItem = (props: Props) => {
                 accessibilityLabel={digitAccessibilityLabel}
                 accessibilityRole="button"
                 accessibilityState={digitAccessibilityState}
-                hitSlop={PanelControlHitSlopConstant}
+                hitSlop={PanelControlConstant.hitSlop}
                 key={value}
                 style={buttonStyles}
                 testID={`${selectors.Button}.${value}`}

@@ -16,7 +16,7 @@ import { ChallengeScreenshotRecorder } from '../../../challenge/components/chall
 import { Field } from '../../../game/component/field.component.tsx';
 import { GameTimerController } from '../../../game/component/game-timer-controller.component.tsx';
 import { HintPanel } from '../../../game/component/hint-panel.component.tsx';
-import { GameToolsSlotReservedHeightConstant } from '../../../game/constant/game-tools-slot-reserved-height.constant.ts';
+import { GamePanelConstant } from '../../../game/constant/game-panel.constant.ts';
 import { GameContext } from '../../../game/context/game.context.tsx';
 import { useBoardGeometry } from '../../../game/hook/use-board-geometry.hook.ts';
 import { useCurrentRunValue } from '../../../game/hook/use-current-run-value.hook.ts';
@@ -59,7 +59,7 @@ export const GameScreen = () => {
     const isWideLayout = sizeClass === 'wide';
     const reservedBoardHeight = isWideLayout
         ? 0
-        : GameToolsSlotReservedHeightConstant + gameGetControlsSlackHeight(fontScale, width, height);
+        : GamePanelConstant.toolsSlotReservedHeight + gameGetControlsSlackHeight(fontScale, width, height);
     const { cellSize: boardCellSize, cellMargin: boardCellMargin, boardSize, onBoardAreaLayout } = useBoardGeometry(reservedBoardHeight);
     const hasRival = useCurrentRunValue(currentRun => isNotEmptyString(currentRun.challengeState));
     const hideAutoCandidates = useCurrentRunValue(currentRun => currentRun.maxMistakes === 0);

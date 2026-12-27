@@ -1,7 +1,7 @@
 import { appLayoutScreenIsWide } from '@suuudokuuu/ui';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { GameSidePanelWidthConstant } from '../../../game/constant/game-side-panel-width.constant.ts';
+import { GamePanelConstant } from '../../../game/constant/game-panel.constant.ts';
 
 const ReplayScreenWidthMultiplier = 2;
 const ReplayScreenEdgeSpacing = 18;
@@ -34,6 +34,6 @@ export const ReplayScreenStyles = StyleSheet.create((theme, rt) => ({
     controlsColumn: {
         flexShrink: 0,
         gap: 18,
-        width: appLayoutScreenIsWide(rt.screen) ? GameSidePanelWidthConstant : '100%'
+        width: appLayoutScreenIsWide(rt.screen) ? GamePanelConstant.sideWidth : '100%'
     }
 }));

@@ -1,7 +1,7 @@
 import { SpacingConstant } from '@suuudokuuu/theme';
 
 import { ShortScreenHeightConstant } from '../../@generic/constant/short-screen-height.constant.ts';
-import { GameToolsSlotReservedHeightConstant } from '../constant/game-tools-slot-reserved-height.constant.ts';
+import { GamePanelConstant } from '../constant/game-panel.constant.ts';
 
 import { gameGetHintFooterHeight } from './game-get-hint-footer-height.util.ts';
 import { gameGetHintMinHeight } from './game-get-hint-min-height.util.ts';
@@ -14,6 +14,6 @@ export const gameGetControlsSlackHeight = (fontScale: number, screenWidth: numbe
             gameGetHintFooterHeight(1),
         gameGetHintMinHeight(fontScale, screenHeight) +
             SpacingConstant.md * 3 -
-            GameToolsSlotReservedHeightConstant -
+            GamePanelConstant.toolsSlotReservedHeight -
             gameGetNumpadHeight(screenWidth)
     );
