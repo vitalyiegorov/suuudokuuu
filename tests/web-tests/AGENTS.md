@@ -163,11 +163,11 @@ bun run --cwd tests/web-tests lint
   clearing and the candidate's `data-present` attribute flipping to `false`, when a spec applies an
   elimination-only technique's step script.
 
-- `openSharedChallengeOverGame` is the web stand-in for a native deep link arriving while a run is live.
+- `pushStackRoute` is the web stand-in for a native deep link arriving while a run is live.
   Browser navigation cannot reproduce it: `page.goto` reloads the app, and an unknown `popstate` entry makes
-  expo-router reset the whole stack instead of pushing. The helper therefore finds the game screen's stack
-  navigation through the React fiber of `GameScreenSelectorsEnum.Root` and pushes `shared/[url]` onto it, which is
-  the same stack shape a native deep link produces. `14.challenge-over-live-game.spec.ts` depends on it.
+  expo-router reset the whole stack instead of pushing. The helper therefore finds the stack
+  navigation through the React fiber of the given element and pushes the route onto it. For a shared challenge that is
+  `GameScreenSelectorsEnum.Root` and `shared/[url]`, which is the same stack shape a native deep link produces. `14.challenge-over-live-game.spec.ts` depends on it.
 
 ## Browser Projects
 
@@ -213,7 +213,7 @@ Rules specific to this scope:
    sitemap, PDFs). Reach for `page` only where hydration or interaction is the behavior under test.
    Half of this scope is a view-source contract, and `page` would hide a regression that only shows
    up before JavaScript runs.
-2. Import landing constants from the source of truth by deep import (`@suuudokuuu/landing-app/src/...`),
+2. Import landing constants from the source of truth, the entry file `@suuudokuuu/landing-app/site`,
    the way `01.technique-embed.spec.ts` imports `SITE_PLAY_URL`. The landing package ships no
    `data-testid` attributes; its stable handles are semantic roles, `aria-label`s and the `class`
    names in `src/app/global.css`, which is why these specs use CSS/role selectors rather than

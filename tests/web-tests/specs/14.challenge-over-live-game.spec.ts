@@ -1,9 +1,11 @@
 import { expect, test } from '@playwright/test';
 import {
+    ChallengeAcceptScreenSelectorsEnum,
     ChallengeResultFooterSelectorsEnum,
     ChallengeResultScreenSelectorsEnum,
     CompletedGameItemSelectorsEnum,
     CompletedGameTechniqueSummarySelectorsEnum,
+    GameScreenSelectorsEnum,
     HistoryDifficultySelectorsEnum,
     HistoryGamesScreenSelectorsEnum,
     HomeScreenSelectorsEnum,
@@ -11,18 +13,19 @@ import {
     ReplayScrubberSelectorsEnum
 } from '@suuudokuuu/game-app/selectors';
 
+import { pushStackRoute } from '../src/browser/util/push-stack-route.util.ts';
 import { getCellTestId } from '../src/game/util/get-cell-test-id.util.ts';
 import { getValueButtonTestId } from '../src/game/util/get-value-button-test-id.util.ts';
 import { launchHome } from '../src/game/util/launch-home.util.ts';
 import { startNewGame } from '../src/game/util/start-new-game.util.ts';
 import { SharedLinksConstant } from '../src/share/constant/shared-links.constant.ts';
 import { acceptSharedChallenge } from '../src/share/util/accept-shared-challenge.util.ts';
-import { openSharedChallengeOverGame } from '../src/share/util/open-shared-challenge-over-game.util.ts';
 
 test('records a challenge accepted over a live game once, with its techniques and a working replay', async ({ page }) => {
     await launchHome(page);
     await startNewGame(page);
-    await openSharedChallengeOverGame(page, SharedLinksConstant.winningChallenge);
+    await pushStackRoute(page.getByTestId(GameScreenSelectorsEnum.Root), 'shared/[url]', { url: SharedLinksConstant.winningChallenge });
+    await expect(page.getByTestId(ChallengeAcceptScreenSelectorsEnum.Root)).toBeVisible();
     await acceptSharedChallenge(page);
 
     await page.getByTestId(getCellTestId(6, 0)).click();

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ThemeEditorScreenSelectorsEnum, ThemesScreenSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
+import { ThemeEditorScreenSelectorsEnum, ThemesScreenSelectorsEnum } from '@suuudokuuu/game-app/selectors';
 
 const contrastWarning = /^Primary text on Screen background: .+ — minimum/u;
 

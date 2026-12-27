@@ -3,9 +3,9 @@ import { DAILY_BUILD_DATE, SITE_ORIGIN } from '@suuudokuuu/landing-app/site';
 
 import { isRecord, isString } from '@rnw-community/shared';
 
+import { JsonLdScriptPattern } from '../../src/website/constant/json-ld-script-pattern.constant.ts';
 import { fetchPageHtml } from '../../src/website/util/fetch-page-html.util.ts';
 import { readJsonLdSchema } from '../../src/website/util/read-json-ld-schema.util.ts';
-import { readJsonLdSchemas } from '../../src/website/util/read-json-ld-schemas.util.ts';
 
 const pagePaths = [
     '/',
@@ -18,6 +18,13 @@ const pagePaths = [
     `/daily-sudoku/${DAILY_BUILD_DATE}`,
     '/hardest-sudoku-puzzles'
 ];
+
+const readJsonLdSchemas = (html: string): unknown[] =>
+    Array.from(html.matchAll(JsonLdScriptPattern), match => {
+        const schema: unknown = JSON.parse(match[1] ?? '');
+
+        return schema;
+    });
 
 const collectNodes = (value: unknown): Record<string, unknown>[] => {
     if (Array.isArray(value)) {
