@@ -4,10 +4,16 @@ import type { CellInterface } from "@suuudokuuu/generator";
 
 const { fieldGroupHeight, fieldGroupWidth, fieldSize } = defaultSudokuConfig;
 
-const isLastInGroup = (position: number, groupSize: number): boolean =>
-  position >= 0 && position < fieldSize - 1 && (position + 1) % groupSize === 0;
+const isInnerBlockEdge = (edge: number, groupSize: number): boolean =>
+  edge > 0 && edge < fieldSize && edge % groupSize === 0;
 
-export const gameGetCellGap = (cell: Pick<CellInterface, "x" | "y">, cellMargin: number) => ({
-  marginBottom: isLastInGroup(cell.y, fieldGroupHeight) ? cellMargin : 0,
-  marginRight: isLastInGroup(cell.x, fieldGroupWidth) ? cellMargin : 0,
-});
+export const gameGetCellGap = ({ x, y }: Pick<CellInterface, "x" | "y">, cellMargin: number) => {
+  const halfGap = cellMargin / 2;
+
+  return {
+    marginBottom: isInnerBlockEdge(y + 1, fieldGroupHeight) ? halfGap : 0,
+    marginLeft: isInnerBlockEdge(x, fieldGroupWidth) ? halfGap : 0,
+    marginRight: isInnerBlockEdge(x + 1, fieldGroupWidth) ? halfGap : 0,
+    marginTop: isInnerBlockEdge(y, fieldGroupHeight) ? halfGap : 0,
+  };
+};

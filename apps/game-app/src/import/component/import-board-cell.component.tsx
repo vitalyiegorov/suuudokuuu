@@ -96,19 +96,20 @@ export const ImportBoardCell = ({
       accessibilityRole="button"
       accessibilityState={accessibilityState}
       onPress={handlePress}
-      style={containerStyles}
       tabIndex={-1}
       testID={`${ImportScreenSelectorsEnum.Cell}.${cell.y}-${cell.x}`}
     >
-      <ImportBoardDigit
-        accentColor={accentColor}
-        cell={cell}
-        cellSize={cellSize}
-        isConflict={isConflict}
-        isEntry={isEntry}
-      />
-      {isUncertain ? <View pointerEvents="none" style={uncertaintyStyles} /> : null}
-      {isSelected ? <View pointerEvents="none" style={ringStyles} /> : null}
+      <View style={containerStyles}>
+        <ImportBoardDigit
+          accentColor={accentColor}
+          cell={cell}
+          cellSize={cellSize}
+          isConflict={isConflict}
+          isEntry={isEntry}
+        />
+        {isUncertain ? <View pointerEvents="none" style={uncertaintyStyles} /> : null}
+        {isSelected ? <View pointerEvents="none" style={ringStyles} /> : null}
+      </View>
     </Pressable>
   );
 };

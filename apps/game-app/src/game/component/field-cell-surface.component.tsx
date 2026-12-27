@@ -10,6 +10,7 @@ import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { GameContext } from "../context/game.context.ts";
 import { CellStyles as styles } from "../style/cell.style.ts";
 import { gameGetCellCornerRadius } from "../util/game-get-cell-corner-radius.util.ts";
+import { gameGetCellGap } from "../util/game-get-cell-gap.util.ts";
 
 import { FieldCellCandidates } from "./field-cell-candidates.component.tsx";
 import { FieldCellText } from "./field-cell-text.component.tsx";
@@ -115,6 +116,7 @@ export const FieldCellSurface = ({
   const surfaceStyles = [
     styles.container(cellSize),
     cornerStyle,
+    gameGetCellGap(position, cellMargin),
     { backgroundColor },
     errorOutlineStyle,
   ];
