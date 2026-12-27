@@ -41,7 +41,7 @@ export const ImportScreen = ({ initialText }: Props) => {
     const onSelectedCell = useEffectEvent(layout.scrollToCell);
 
     const isPlayDisabled = !isDefined(uniqueAssessment) || isRecognizing;
-    const contentStyles = [styles.content, !hasBoard && styles.sourcesContent, { width: columnWidth }];
+    const contentStyles = [styles.content(layout.isCompact), !hasBoard && styles.sourcesContent, { width: columnWidth }];
     const statusSlotStyles = [styles.statusSlot, { height: layout.statusHeight }];
 
     const handlePlay = () => {

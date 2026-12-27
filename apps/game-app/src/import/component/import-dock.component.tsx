@@ -1,8 +1,9 @@
 import { useLingui } from '@lingui/react/macro';
-import { AppButton } from '@suuudokuuu/ui';
+import { AppButton, useAppLayout } from '@suuudokuuu/ui';
 import { use } from 'react';
 import { View } from 'react-native';
 
+import { ShortScreenHeightConstant } from '../../@generic/constant/short-screen-height.constant.ts';
 import { GameContext } from '../../game/context/game.context.ts';
 import { ImportScreenSelectorsEnum } from '../enum/import-screen-selectors.enum.ts';
 import { ImportDockStyles as styles } from '../style/import-dock.style.ts';
@@ -21,8 +22,9 @@ export const ImportDock = ({ children, width, height, isPlayDisabled, onPlay }: 
     const { t } = useLingui();
     const { isCreatingGame } = use(GameContext);
 
+    const isShortScreen = useAppLayout().height < ShortScreenHeightConstant;
     const dockStyles = [styles.dock, { width, height }];
-    const playButtonStyles = [styles.playButton, isPlayDisabled && styles.disabledButton];
+    const playButtonStyles = [styles.playButton(isShortScreen), isPlayDisabled && styles.disabledButton];
 
     return (
         <View style={dockStyles}>

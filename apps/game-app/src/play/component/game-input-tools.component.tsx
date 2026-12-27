@@ -1,3 +1,4 @@
+import { useAppLayout } from '@suuudokuuu/ui';
 import { View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
@@ -16,11 +17,13 @@ import { GameInputToolsStyles as styles } from '../style/game-input-tools.style.
 export const GameInputTools = () => {
     const snapshot = useGameSnapshot();
     const { isLeftHanded } = useSettings();
+    const isWideLayout = useAppLayout().sizeClass === 'wide';
     const isHardcoreRun = useCurrentRunValue(currentRun => currentRun.maxMistakes === 0);
     const canUseHistoryControls = useCurrentRunValue(currentRun => !currentRun.isChallengeRun && currentRun.maxMistakes !== 0);
 
     const areToolsHidden = isDefined(snapshot.stepScript);
     const toolsPointerEvents = areToolsHidden ? 'none' : 'auto';
+    const toolButtonStyle = styles.toolButton(isWideLayout);
 
     return (
         <View
@@ -31,15 +34,15 @@ export const GameInputTools = () => {
             <View style={styles.utilityGroup}>
                 {canUseHistoryControls ? (
                     <>
-                        <UndoButton sizeStyle={styles.toolButton} />
-                        <RedoButton sizeStyle={styles.toolButton} />
+                        <UndoButton sizeStyle={toolButtonStyle} />
+                        <RedoButton sizeStyle={toolButtonStyle} />
                     </>
                 ) : null}
-                {isHardcoreRun ? null : <AutoCandidatesButton sizeStyle={styles.toolButton} />}
-                <HintButton sizeStyle={styles.toolButton} />
+                {isHardcoreRun ? null : <AutoCandidatesButton sizeStyle={toolButtonStyle} />}
+                <HintButton sizeStyle={toolButtonStyle} />
             </View>
 
-            <InputModeButton sizeStyle={styles.primaryToolButton} />
+            <InputModeButton sizeStyle={styles.primaryToolButton(isWideLayout)} />
         </View>
     );
 };

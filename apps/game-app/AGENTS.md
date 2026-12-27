@@ -98,6 +98,7 @@ The app follows the standard layout, `src/<module>/<kind>/<name>.<kind>.ts(x)` (
 5. Keep the test ids of a screen or component in `enum/<name>-selectors.enum.ts` of its module, as `<Name>SelectorsEnum`. `src/selectors.ts` exports the ones the web tests use, by name.
 6. Never transform a theme color inside a unistyles `StyleSheet.create` (for example `applyColorAlpha(theme.colors.ink, 0.4)`). On web the theme values there are CSS variables, so the result is a malformed declaration that truncates every unistyles rule after it. Derive such colors in the component from `ThemeContext` instead.
 7. Board colours form one brightness ladder: empty, filled, highlighted row/column/box, same digit, selected. Each step must stay visible on a dimmed phone in a dark room, so compare the composited colours at low brightness, not only at full. The lines inside a 3x3 box are a translucent `ink`, so they stay visible on every highlight, and the box frame is a mix of `background` and `ink`, softer in dark mode. The accessibility presets (`hasErrorOutline`) use `surface.border` and full `ink` instead.
+8. A style that an element merges with another themed or `rt` style must not read `rt.screen` in `StyleSheet.create`. On web such an element stops following the window (jpudysz/react-native-unistyles#1430, seen in 3.8.1), so it can keep the size of the old layout after a rotation. Make the style a function and pass it the layout from `useAppLayout`. `30.late-window-resize.spec.ts` covers it.
 
 ### Tab screen insets
 

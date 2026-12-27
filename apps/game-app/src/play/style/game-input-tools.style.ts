@@ -40,14 +40,14 @@ export const GameInputToolsStyles = StyleSheet.create((theme, rt) => ({
         flexDirection: 'row',
         gap: theme.spacing.sm
     },
-    toolButton: {
+    toolButton: (isWideLayout: boolean) => ({
         borderRadius: PanelControlConstant.pillRadius,
-        height: appLayoutScreenIsWide(rt.screen) ? GameInputToolsWideSizeConstant : AppIconButtonSize,
-        width: appLayoutScreenIsWide(rt.screen) ? GameInputToolsWideSizeConstant : AppIconButtonSize
-    },
-    primaryToolButton: {
+        height: isWideLayout ? GameInputToolsWideSizeConstant : AppIconButtonSize,
+        width: isWideLayout ? GameInputToolsWideSizeConstant : AppIconButtonSize
+    }),
+    primaryToolButton: (isWideLayout: boolean) => ({
         borderRadius: PanelControlConstant.pillRadius,
-        height: appLayoutScreenIsWide(rt.screen) ? GameInputToolsWideSizeConstant : PanelControlConstant.primarySize,
-        width: appLayoutScreenIsWide(rt.screen) ? GameInputToolsWideSizeConstant : PanelControlConstant.primarySize
-    }
+        height: isWideLayout ? GameInputToolsWideSizeConstant : PanelControlConstant.primarySize,
+        width: isWideLayout ? GameInputToolsWideSizeConstant : PanelControlConstant.primarySize
+    })
 }));

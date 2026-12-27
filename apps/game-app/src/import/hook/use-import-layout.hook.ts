@@ -83,6 +83,7 @@ export const useImportLayout = (hasBoard: boolean) => {
         detents,
         dockHeight,
         handleScroll,
+        isCompact,
         scrollLayoutProps,
         scrollRef,
         scrollToCell,

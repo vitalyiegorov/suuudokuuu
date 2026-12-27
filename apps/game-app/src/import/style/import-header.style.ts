@@ -3,7 +3,6 @@ import { StyleSheet } from 'react-native-unistyles';
 import { ShortScreenHeightConstant } from '../../@generic/constant/short-screen-height.constant.ts';
 import { ImportHeaderHeightConstant } from '../constant/import-header-height.constant.ts';
 
-const narrowFrameWidth = 360;
 const regularTitleSize = 22;
 const resetSize = 44;
 
@@ -31,10 +30,10 @@ export const ImportHeaderStyles = StyleSheet.create((theme, rt) => ({
     resetPressed: {
         opacity: 0.6
     },
-    title: {
+    title: (isNarrowScreen: boolean) => ({
         flex: 1,
-        fontSize: rt.screen.width < narrowFrameWidth ? theme.typography.size.lg : regularTitleSize,
+        fontSize: isNarrowScreen ? theme.typography.size.lg : regularTitleSize,
         marginBottom: 0,
         textAlign: 'center'
-    }
+    })
 }));

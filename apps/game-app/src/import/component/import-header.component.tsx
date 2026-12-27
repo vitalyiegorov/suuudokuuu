@@ -1,4 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
+import { useAppLayout } from '@suuudokuuu/ui';
 import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { use } from 'react';
@@ -12,6 +13,8 @@ import { ImportHeaderStyles as styles } from '../style/import-header.style.ts';
 
 import type { PressableStateCallbackType } from 'react-native';
 
+const NarrowScreenWidthConstant = 360;
+
 interface Props {
     readonly isResetVisible: boolean;
     readonly width: number;
@@ -22,6 +25,7 @@ export const ImportHeader = ({ isResetVisible, width, onReset }: Props) => {
     const { i18n, t } = useLingui();
     const { theme } = use(ThemeContext);
 
+    const isNarrowScreen = useAppLayout().width < NarrowScreenWidthConstant;
     const BackChevron = i18nIsRightToLeftLocale(i18n.locale) ? ChevronRight : ChevronLeft;
     const containerStyles = [styles.container, { width }];
     const getResetStyles = ({ pressed }: PressableStateCallbackType) => [styles.reset, pressed && styles.resetPressed];
@@ -45,7 +49,7 @@ export const ImportHeader = ({ isResetVisible, width, onReset }: Props) => {
                 adjustsFontSizeToFit
                 minimumFontScale={0.7}
                 numberOfLines={1}
-                style={styles.title}
+                style={styles.title(isNarrowScreen)}
                 testID={ImportScreenSelectorsEnum.Title}
                 text={t`Import a puzzle`}
             />
