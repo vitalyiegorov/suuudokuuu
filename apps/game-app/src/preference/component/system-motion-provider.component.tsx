@@ -2,7 +2,7 @@ import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import { useEffect, useState } from "react";
 import { AccessibilityInfo } from "react-native";
-import { ReducedMotionConfig, ReduceMotion, useReducedMotion } from "react-native-reanimated";
+import { useReducedMotion } from "react-native-reanimated";
 
 import { logErrorCause } from "../../@generic/util/log-error-cause.util.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
@@ -35,11 +35,5 @@ export const SystemMotionProvider = ({ children }: Props) => {
     };
   }, []);
 
-  return (
-    <SystemMotionContext value={isSystemMotionReduced}>
-      <ReducedMotionConfig mode={ReduceMotion.Never} />
-
-      {children}
-    </SystemMotionContext>
-  );
+  return <SystemMotionContext value={isSystemMotionReduced}>{children}</SystemMotionContext>;
 };
