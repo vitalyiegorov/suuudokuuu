@@ -14,10 +14,22 @@ import { useCurrentRun } from '../../game/hook/use-current-run.hook.ts';
 import { usePlayerStats } from '../../history/hook/use-player-stats.hook.ts';
 import { useSettings } from '../../preference/hook/use-settings.hook.ts';
 import { appRuntime } from '../../storage/runtime/app.runtime.ts';
-import { dailyGetStatus } from '../util/daily-get-status.util.ts';
 
-import type { DailyStatusType } from '../type/daily-status.type.ts';
 import type { DifficultyEnum } from '@suuudokuuu/generator';
+
+type DailyStatusType = 'available' | 'completed' | 'inProgress';
+
+const dailyGetStatus = (todayDayNumber: number, completedDayNumbers: readonly number[], runDayNumber: number): DailyStatusType => {
+    if (completedDayNumbers.includes(todayDayNumber)) {
+        return 'completed';
+    }
+
+    if (runDayNumber === todayDayNumber) {
+        return 'inProgress';
+    }
+
+    return 'available';
+};
 
 interface DailyChallengeInterface {
     readonly bestStreak: number;

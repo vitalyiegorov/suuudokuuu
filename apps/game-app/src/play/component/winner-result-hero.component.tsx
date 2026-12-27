@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro';
+import { DifficultyEnum } from '@suuudokuuu/generator';
 import { AppSurfaceCard } from '@suuudokuuu/ui';
 import LucideSparkles from 'lucide-react-native/icons/sparkles';
 import LucideTrophy from 'lucide-react-native/icons/trophy';
@@ -9,15 +10,26 @@ import { CelebrationPulse } from '../../chrome/component/celebration-pulse.compo
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { GameResultHeroIconSize } from '../constant/game-result-hero-icon-size.constant.ts';
 import { WinnerResultHeroStyles as styles } from '../style/winner-result-hero.style.ts';
-import { winnerResultHeroGetCelebrationVariant } from '../util/winner-result-hero-get-celebration-variant.util.ts';
 
 import { GameResultHeroValue } from './game-result-hero-value.component.tsx';
 import { GameResultHero } from './game-result-hero.component.tsx';
 
-import type { DifficultyEnum } from '@suuudokuuu/generator';
+import type { CelebrationPulseVariantType } from '../../chrome/type/celebration-pulse-variant.type.ts';
 
 const HeroPulseSize = 96;
 const PersonalBestIconSize = 20;
+
+const winnerResultHeroGetCelebrationVariant = (difficulty: DifficultyEnum): CelebrationPulseVariantType => {
+    if (difficulty === DifficultyEnum.Infinity) {
+        return 'infinity';
+    }
+
+    if (difficulty === DifficultyEnum.Hell) {
+        return 'hell';
+    }
+
+    return 'default';
+};
 
 interface Props {
     readonly descriptorText: string;

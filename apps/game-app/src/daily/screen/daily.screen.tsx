@@ -1,4 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
+import { findDailyDifficulty } from '@suuudokuuu/puzzle-forge';
 import { AppButton } from '@suuudokuuu/ui';
 import { View } from 'react-native';
 
@@ -20,7 +21,27 @@ import { DailyScreenSelectorsEnum } from '../enum/daily-screen-selectors.enum.ts
 import { useDailyChallenge } from '../hook/use-daily-challenge.hook.ts';
 import { useDailyResults } from '../hook/use-daily-results.hook.ts';
 import { DailyScreenStyles as styles } from '../style/daily-screen.style.ts';
-import { dailyGetCompletedDays } from '../util/daily-get-completed-days.util.ts';
+
+import type { DailyCompletedDayInterface } from '../interface/daily-completed-day.interface.ts';
+import type { DailyResultType } from '@suuudokuuu/progress';
+
+const DailyHistoryLength = 10;
+
+const dailyGetCompletedDays = (
+    completedDayNumbers: readonly number[],
+    todayDayNumber: number,
+    dailyResults: readonly DailyResultType[]
+): readonly DailyCompletedDayInterface[] => {
+    const previousDayNumbers = completedDayNumbers.filter(dayNumber => dayNumber !== todayDayNumber);
+
+    previousDayNumbers.sort((firstDayNumber, secondDayNumber) => secondDayNumber - firstDayNumber);
+
+    return previousDayNumbers.slice(0, DailyHistoryLength).map(dayNumber => ({
+        dayNumber,
+        difficulty: findDailyDifficulty(dayNumber),
+        result: dailyResults.find(dailyResult => dailyResult.dailyDayNumber === dayNumber)
+    }));
+};
 
 export const DailyScreen = () => {
     const { t } = useLingui();
