@@ -1,6 +1,6 @@
 {
     "name": "@suuudokuuu/theme",
-    "version": "2.52.0",
+    "version": "2.53.0",
     "private": true,
     "sideEffects": false,
     "exports": {
