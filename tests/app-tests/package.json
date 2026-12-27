@@ -3,6 +3,7 @@
   "version": "1.18.0",
   "private": true,
   "scripts": {
+    "fingerprint:check": "bun scripts/check-version-fingerprint.ts",
     "seed:check": "bun scripts/seed-database-fixtures.ts --check",
     "seed:fixtures": "bun scripts/seed-database-fixtures.ts",
     "typecheck": "bun check --no-script -p scripts"
