@@ -22,45 +22,79 @@ import { isDefined } from "@rnw-community/shared";
 import { getCellTestId } from "../src/game/util/get-cell-test-id.util.ts";
 import { launchHome } from "../src/game/util/launch-home.util.ts";
 
-import type { Page } from "@playwright/test";
+import type { CDPSession, Page } from "@playwright/test";
 
 const todayDateString = "2026-10-05";
+const todayTime = new Date(`${todayDateString}T09:30:00.000Z`);
 const todayDayNumber = getDailyDayNumber(todayDateString);
 const gameScreenTimeoutMilliseconds = 15000;
 const winnerScreenTimeoutMilliseconds = 15000;
 const solveTestTimeoutMilliseconds = 120000;
-const winnerScreenLatencyBudgetMilliseconds = 750;
+const databaseIdleIntervalMilliseconds = 250;
+const winDatabaseMessageCount = 40;
+const winExecutedCodeBudget = 2_500_000;
+const databaseMessagesAttribute = "data-database-messages";
+const appScriptPath = "/_expo/";
 
-const measureWinnerScreenLatency = (page: Page): Promise<number> =>
-  page.evaluate(
-    (winnerScreenSelector) =>
-      new Promise<number>((resolve) => {
-        window.addEventListener(
-          "keydown",
-          () => {
-            const pressedAt = performance.now();
-            const pollWinnerScreen = (): void => {
-              if (document.querySelector(winnerScreenSelector) === null) {
-                requestAnimationFrame(pollWinnerScreen);
+const countDatabaseMessages = (page: Page) =>
+  page.addInitScript((attribute) => {
+    let sentMessages = 0;
 
-                return;
-              }
-              resolve(performance.now() - pressedAt);
-            };
-            pollWinnerScreen();
-          },
-          { capture: true, once: true },
-        );
-      }),
-    `[data-testid="${WinnerScreenSelectorsEnum.Root}"]`,
-  );
+    window.Worker = class extends Worker {
+      override postMessage(message: unknown) {
+        sentMessages += 1;
+        document.documentElement.setAttribute(attribute, String(sentMessages));
+        super.postMessage(message, []);
+      }
+    };
+  }, databaseMessagesAttribute);
+
+const readDatabaseMessages = async (page: Page): Promise<number> =>
+  Number(await page.locator("html").getAttribute(databaseMessagesAttribute));
+
+const waitForIdleDatabase = async (page: Page): Promise<void> => {
+  let previousMessages = 0;
+
+  await expect
+    .poll(
+      async () => {
+        const messages = await readDatabaseMessages(page);
+        const newMessages = messages - previousMessages;
+        previousMessages = messages;
+
+        return newMessages;
+      },
+      {
+        intervals: [databaseIdleIntervalMilliseconds],
+        timeout: gameScreenTimeoutMilliseconds,
+      },
+    )
+    .toBe(0);
+};
+
+const startCountingExecutedCode = async (page: Page): Promise<CDPSession> => {
+  const profiler = await page.context().newCDPSession(page);
+  await profiler.send("Profiler.enable");
+  await profiler.send("Profiler.startPreciseCoverage", { callCount: true, detailed: true });
+
+  return profiler;
+};
+
+const takeExecutedCodeCount = async (profiler: CDPSession): Promise<number> => {
+  const { result: scripts } = await profiler.send("Profiler.takePreciseCoverage");
+
+  return scripts
+    .filter(({ url }) => url.includes(appScriptPath))
+    .flatMap(({ functions }) => functions.flatMap(({ ranges }) => ranges))
+    .reduce((total, { count }) => total + count, 0);
+};
 
 const openDailyTab = async (page: Page): Promise<void> => {
   await page.getByTestId(MainTabLayoutSelectorsEnum.Daily).click();
   await expect(page.getByTestId(DailyScreenSelectorsEnum.Root)).toBeVisible();
 };
 
-const solveTodaysDaily = async (page: Page): Promise<number> => {
+const solveUntilLastDigit = async (page: Page): Promise<string> => {
   const { sudoku } = forgeDailyPuzzle(todayDateString);
   const blankCells = sudoku.Field.flat().filter((cell) => sudoku.isBlankCell(cell));
   const lastBlankCell = blankCells.pop();
@@ -79,6 +113,12 @@ const solveTodaysDaily = async (page: Page): Promise<number> => {
     throw new Error("Today’s daily puzzle has no blank cells");
   }
 
+  await page.getByTestId(getCellTestId(lastBlankCell.y, lastBlankCell.x)).click();
+
+  return String(sudoku.getCorrectValue(lastBlankCell));
+};
+
+const enterLastDigit = async (page: Page, lastDigit: string): Promise<void> => {
   const lateScriptUrls: string[] = [];
 
   page.on("request", (request) => {
@@ -87,20 +127,16 @@ const solveTodaysDaily = async (page: Page): Promise<number> => {
     }
   });
 
-  const winnerScreenLatency = measureWinnerScreenLatency(page);
-  await page.getByTestId(getCellTestId(lastBlankCell.y, lastBlankCell.x)).click();
-  await page.keyboard.press(String(sudoku.getCorrectValue(lastBlankCell)));
+  await page.keyboard.press(lastDigit);
 
   await expect(page.getByTestId(WinnerScreenSelectorsEnum.Root)).toBeVisible({
     timeout: winnerScreenTimeoutMilliseconds,
   });
   expect(lateScriptUrls).toStrictEqual([]);
-
-  return winnerScreenLatency;
 };
 
 test.beforeEach(async ({ page }) => {
-  await page.clock.setFixedTime(new Date(`${todayDateString}T09:30:00.000Z`));
+  await page.clock.setFixedTime(todayTime);
 });
 
 test("offers today’s puzzle on a fresh profile", async ({ page }) => {
@@ -128,43 +164,57 @@ test("offers today’s puzzle on a fresh profile", async ({ page }) => {
   );
 });
 
-test(
-  "solving today’s puzzle records its result and swaps the call to action for the next puzzle countdown",
-  { tag: "@latency" },
-  async ({ page }) => {
-    test.setTimeout(solveTestTimeoutMilliseconds);
-    await launchHome(page);
-    await openDailyTab(page);
-    expect(await solveTodaysDaily(page)).toBeLessThan(winnerScreenLatencyBudgetMilliseconds);
+test("solving today’s puzzle records its result and swaps the call to action for the next puzzle countdown", async ({
+  page,
+}) => {
+  test.setTimeout(solveTestTimeoutMilliseconds);
+  await countDatabaseMessages(page);
+  const profiler = await startCountingExecutedCode(page);
+  await launchHome(page);
+  await openDailyTab(page);
+  const lastDigit = await solveUntilLastDigit(page);
+  await page.clock.pauseAt(todayTime);
+  await waitForIdleDatabase(page);
+  const messagesBeforeWin = await readDatabaseMessages(page);
+  await takeExecutedCodeCount(profiler);
 
-    await page.getByTestId(WinnerScreenSelectorsEnum.HomeButton).click();
-    await openDailyTab(page);
+  await enterLastDigit(page, lastDigit);
+  const executedCode = await takeExecutedCodeCount(profiler);
+  const databaseMessages = (await readDatabaseMessages(page)) - messagesBeforeWin;
 
-    const dailyScreen = page.getByTestId(DailyScreenSelectorsEnum.Root);
+  expect(databaseMessages).toBe(winDatabaseMessageCount);
+  expect(executedCode).toBeGreaterThan(0);
+  expect(executedCode).toBeLessThan(winExecutedCodeBudget);
+  await page.clock.resume();
+  await page.clock.setFixedTime(todayTime);
 
-    await expect(page.getByTestId(DailyStreakPillSelectorsEnum.Streak)).toHaveText("1");
-    await expect(
-      dailyScreen.getByTestId(`${DailyWeekDaySelectorsEnum.Root}.${todayDayNumber}`),
-    ).toHaveAttribute("aria-label", /Solved today$/u);
-    await expect(dailyScreen.getByTestId(DailyTodayResultSelectorsEnum.Root)).toBeVisible();
-    await expect(dailyScreen.getByTestId(DailyTodayResultStatsSelectorsEnum.Mistakes)).toHaveText(
-      "0",
-    );
-    await expect(dailyScreen.getByTestId(DailyTodayResultStatsSelectorsEnum.Time)).not.toBeEmpty();
-    await expect(dailyScreen.getByTestId(DailyTodayResultStatsSelectorsEnum.Score)).not.toBeEmpty();
-    await expect(dailyScreen.getByTestId(DailyNextPuzzleBarSelectorsEnum.Countdown)).toHaveText(
-      "New puzzle in 14 hr 30 min",
-    );
-    await expect(dailyScreen.getByTestId(DailyShareButtonSelectorsEnum.Button)).toBeVisible();
-    await expect(dailyScreen.getByTestId(DailyScreenSelectorsEnum.ActionButton)).toHaveCount(0);
-  },
-);
+  await page.getByTestId(WinnerScreenSelectorsEnum.HomeButton).click();
+  await openDailyTab(page);
+
+  const dailyScreen = page.getByTestId(DailyScreenSelectorsEnum.Root);
+
+  await expect(page.getByTestId(DailyStreakPillSelectorsEnum.Streak)).toHaveText("1");
+  await expect(
+    dailyScreen.getByTestId(`${DailyWeekDaySelectorsEnum.Root}.${todayDayNumber}`),
+  ).toHaveAttribute("aria-label", /Solved today$/u);
+  await expect(dailyScreen.getByTestId(DailyTodayResultSelectorsEnum.Root)).toBeVisible();
+  await expect(dailyScreen.getByTestId(DailyTodayResultStatsSelectorsEnum.Mistakes)).toHaveText(
+    "0",
+  );
+  await expect(dailyScreen.getByTestId(DailyTodayResultStatsSelectorsEnum.Time)).not.toBeEmpty();
+  await expect(dailyScreen.getByTestId(DailyTodayResultStatsSelectorsEnum.Score)).not.toBeEmpty();
+  await expect(dailyScreen.getByTestId(DailyNextPuzzleBarSelectorsEnum.Countdown)).toHaveText(
+    "New puzzle in 14 hr 30 min",
+  );
+  await expect(dailyScreen.getByTestId(DailyShareButtonSelectorsEnum.Button)).toBeVisible();
+  await expect(dailyScreen.getByTestId(DailyScreenSelectorsEnum.ActionButton)).toHaveCount(0);
+});
 
 test("daily streak labels follow a language switch without a reload", async ({ page }) => {
   test.setTimeout(solveTestTimeoutMilliseconds);
   await launchHome(page);
   await openDailyTab(page);
-  await solveTodaysDaily(page);
+  await enterLastDigit(page, await solveUntilLastDigit(page));
 
   await page.getByTestId(WinnerScreenSelectorsEnum.HomeButton).click();
   await openDailyTab(page);

@@ -182,9 +182,15 @@ and must be resolved before the project can be widened:
 - `08.challenge-hud-layout.spec.ts` — the rival-race HUD's `x` is `0` on the iPhone 14 viewport, so
   the "HUD sits right of the board" geometry assertion does not hold at that breakpoint.
 
-## Latency Budget
+## Winner Screen Budget
 
-The daily winner-screen budget (`15.daily-challenge.spec.ts`, tagged `@latency`) is wall-clock time, so it runs only in `chromium-latency` and `mobile-chromium-latency`. Each runs one worker and depends on every other project, so it starts after the parallel run finishes, on a CPU no other browser is using. `chromium` and `mobile-chromium` exclude the tag. A failing dependency skips the latency projects, so the budget runs once the rest of the suite is green. Run it alone with `playwright test --project=chromium-latency --project=mobile-chromium-latency --no-deps --workers=1`. Do not tag another test `@latency` unless it asserts wall-clock time.
+The solving test in `15.daily-challenge.spec.ts` keeps the winner screen from waiting on storage, move classification or timers after the last digit, which once took seconds (#629). It counts work instead of timing it, so a busy runner does not change the result:
+
+- **Database trips**: the app sends exactly 40 messages to its SQLite worker, one after another, so a single extra query fails the test. Change the number only together with a deliberate change to the queries.
+- **Executed code**: how often each block of app code runs, from V8 precise coverage. A win runs about 1.6 million blocks on desktop and phone, and the limit is 2.5 million. Counting starts before the page loads, because V8 counts loops only in code compiled after that. Long work inside one built-in call, such as a huge `JSON.stringify`, is not counted.
+- **Timer waits**: the page clock is paused before the last digit, so a wait on a timer, an animation frame or the clock never ends and the winner screen does not appear.
+
+Let the database go idle before counting: on a slow machine the earlier moves are still being saved. Never assert elapsed time in this suite.
 
 ## Landing Specs
 
@@ -201,7 +207,7 @@ specs at `specs/`.
 | `03.indexing-consistency.spec.ts` | One URL enumeration: every `sitemap.xml` `<loc>` is unique, same-origin and served with 200; `robots.txt` advertises the sitemap; `llms.txt` lists exactly the sitemap set.                                                                                                                                            |
 | `04.comfort-text-size.spec.ts`    | The comfort scale: three steps in the header, `aria-pressed`, root font size and board cell growth, `localStorage` persistence across a reload, and the pre-paint inline script in raw HTML.                                                                                                                           |
 | `05.navigation-chains.spec.ts`    | Header and footer links resolve, the technique prev/next chain navigates both ways, breadcrumbs mark the current page, and the hub's visible list equals its `ItemList` structured data (35 technique pages).                                                                                                          |
-| `06.solver-flow.spec.ts`          | The solver island: static shell in raw HTML, a sample puzzle narrates into technique-linked steps with a live replay board, a pasted puzzle steps from move 1 to the last move with its SE rating, a share link imports its grid, empty grid reports multiple solutions, a repeated given is named, no console errors. |
+| `06.solver-flow.spec.ts`          | The solver island: static shell in raw HTML, a sample puzzle narrates into technique-linked steps with a live replay board, a pasted puzzle steps from move 1 to the last move with its SE rating, a share link imports its grid, the entry box and the solve button stay disabled until the page is hydrated, empty grid reports multiple solutions, a repeated given is named, no console errors. |
 | `07.printables.spec.ts`           | The printable hub lists seven tiers plus the extras, and every `.pdf` link answers 200 with the `%PDF-` magic bytes.                                                                                                                                                                                                   |
 | `08.faq-rendering.spec.ts`        | A `FaqPage` renders one `<details>` per entry and the visible summaries are exactly the `FAQPage` schema questions, in order.                                                                                                                                                                                          |
 | `09.not-found.spec.ts`            | An unknown path answers 404 with the landing 404 document and its site chrome.                                                                                                                                                                                                                                         |
