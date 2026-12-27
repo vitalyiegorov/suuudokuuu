@@ -11,6 +11,8 @@ on:
       VERCEL_TOKEN:
         description: Turbo remote-cache token; the checks still run without it.
         required: false
+  push:
+    branches: [main]
 
 permissions:
   contents: read

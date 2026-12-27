@@ -34,43 +34,34 @@ const databaseIdleIntervalMilliseconds = 250;
 const winDatabaseMessageLimit = 42;
 const winExecutedCodeBudget = 2_500_000;
 const databaseMessagesAttribute = "data-database-messages";
-const pendingDatabaseMessagesAttribute = "data-pending-database-messages";
 const appScriptPath = "/_expo/";
 
 const countDatabaseMessages = (page: Page) =>
-  page.addInitScript(
-    ([messagesAttribute, pendingAttribute]) => {
-      let sentMessages = 0;
-      let pendingMessages = 0;
-      const isQuery = (message: unknown) =>
-        Array.isArray(message) && typeof message[0] === "number";
-      const publishCounts = () => {
-        document.documentElement.setAttribute(messagesAttribute, String(sentMessages));
-        document.documentElement.setAttribute(pendingAttribute, String(pendingMessages));
-      };
+  page.addInitScript((attribute) => {
+    let sentMessages = 0;
+    let pendingMessages = 0;
+    const isQuery = (message: unknown) => Array.isArray(message) && typeof message[0] === "number";
+    const publishCounts = () => {
+      document.documentElement.setAttribute(attribute, `${sentMessages} ${pendingMessages}`);
+    };
 
-      window.Worker = class extends Worker {
-        constructor(url: string | URL, options?: WorkerOptions) {
-          super(url, options);
-          this.addEventListener("message", ({ data }) => {
-            pendingMessages -= Number(isQuery(data));
-            publishCounts();
-          });
-        }
-
-        override postMessage(message: unknown) {
-          sentMessages += 1;
-          pendingMessages += Number(isQuery(message));
+    window.Worker = class extends Worker {
+      constructor(url: string | URL, options?: WorkerOptions) {
+        super(url, options);
+        this.addEventListener("message", ({ data }) => {
+          pendingMessages -= Number(isQuery(data));
           publishCounts();
-          super.postMessage(message, []);
-        }
-      };
-    },
-    [databaseMessagesAttribute, pendingDatabaseMessagesAttribute] as const,
-  );
+        });
+      }
 
-const readCount = async (page: Page, attribute: string): Promise<number> =>
-  Number(await page.locator("html").getAttribute(attribute));
+      override postMessage(message: unknown) {
+        sentMessages += 1;
+        pendingMessages += Number(isQuery(message));
+        publishCounts();
+        super.postMessage(message, []);
+      }
+    };
+  }, databaseMessagesAttribute);
 
 const waitForIdleDatabase = async (page: Page): Promise<number> => {
   let previousMessages = 0;
@@ -78,11 +69,12 @@ const waitForIdleDatabase = async (page: Page): Promise<number> => {
   await expect
     .poll(
       async () => {
-        const messages = await readCount(page, databaseMessagesAttribute);
-        const newMessages = messages - previousMessages;
-        previousMessages = messages;
+        const counts = await page.locator("html").getAttribute(databaseMessagesAttribute);
+        const [sentMessages = 0, pendingMessages = 0] = (counts ?? "").split(" ").map(Number);
+        const newMessages = sentMessages - previousMessages;
+        previousMessages = sentMessages;
 
-        return newMessages + (await readCount(page, pendingDatabaseMessagesAttribute));
+        return newMessages + pendingMessages;
       },
       {
         intervals: [databaseIdleIntervalMilliseconds],
