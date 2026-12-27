@@ -1,4 +1,4 @@
-export enum PauseScreenSelectors {
+export enum PauseScreenSelectorsEnum {
     Root = 'PauseScreenSelectors.Root',
     UkraineCta = 'PauseScreenSelectors.UkraineCta',
     DetailsValue = 'PauseScreenSelectors.DetailsValue',

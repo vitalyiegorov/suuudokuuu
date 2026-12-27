@@ -4,10 +4,11 @@ import { View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { DifficultyComplexitySliderThumbRadius } from '../constant/difficulty-complexity-slider.constant.ts';
 import { DifficultyComplexitySliderStyles as styles } from '../style/difficulty-complexity-slider.style.ts';
 
 import type { SharedValue } from 'react-native-reanimated';
+
+const DifficultyComplexitySliderThumbRadius = 13;
 
 interface Props {
     readonly difficultyProgressValue: SharedValue<number>;

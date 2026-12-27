@@ -7,7 +7,7 @@ import { emptyFn, isDefined } from '@rnw-community/shared';
 import { logErrorCause } from '../../@generic/util/log-error-cause.util.ts';
 import { appRuntime } from '../../storage/runtime/app.runtime.ts';
 import { LoaderPaintDelayMillisecondsConstant } from '../constant/loader-paint-delay-milliseconds.constant.ts';
-import { GameContext } from '../context/game.context.tsx';
+import { GameContext } from '../context/game.context.ts';
 import { gameStartHintStepScript } from '../util/game-start-hint-step-script.util.ts';
 
 import type * as Fiber from 'effect/Fiber';

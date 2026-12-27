@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ChallengeRaceBadgeSelectorsEnum, GameScreenSelectors, SharedScreenSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
+import { ChallengeRaceBadgeSelectorsEnum, GameScreenSelectorsEnum, SharedScreenSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
 
 import { revealHintSharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
 import { launchHome } from '../src/utils/launch-home.util.ts';
@@ -13,7 +13,7 @@ test('shows the technique pill after a correct move in a normal run', async ({ p
     await openSharedPuzzle(page, revealHintSharedPuzzleEncodedConstant);
     await page.getByTestId(SharedScreenSelectorsEnum.ConfirmButton).click();
 
-    const gameScreen = page.getByTestId(GameScreenSelectors.Root);
+    const gameScreen = page.getByTestId(GameScreenSelectorsEnum.Root);
     await expect(gameScreen).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
     await expect(gameScreen.getByTestId(ChallengeRaceBadgeSelectorsEnum.Root)).toHaveCount(0);
 

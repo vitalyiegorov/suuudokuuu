@@ -1,3 +1,3 @@
-export enum DailyWeekStripSelectors {
+export enum DailyWeekStripSelectorsEnum {
     Root = 'DailyWeekStripSelectors.Root'
 }

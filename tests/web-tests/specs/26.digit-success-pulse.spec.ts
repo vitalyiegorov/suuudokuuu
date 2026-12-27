@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { GameScreenSelectors, SharedScreenSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
+import { GameScreenSelectorsEnum, SharedScreenSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
 
 import { revealHintSharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
 import { openSharedPuzzle } from '../src/utils/open-shared-puzzle.util.ts';
@@ -17,7 +17,7 @@ const wrongValue = 4;
 test('pulses only the cell that receives a correct digit and lets it settle again', async ({ page }) => {
     await openSharedPuzzle(page, revealHintSharedPuzzleEncodedConstant);
     await page.getByTestId(SharedScreenSelectorsEnum.ConfirmButton).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
 
     await page.evaluate(() => {
         window.pulsedCells = new Set();

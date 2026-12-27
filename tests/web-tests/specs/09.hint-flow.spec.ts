@@ -3,19 +3,19 @@ import {
     CompletedGameItemSelectorsEnum,
     CompletedGameTechniqueSummarySelectorsEnum,
     FieldWitnessOverlaySelectorsEnum,
-    GameScreenSelectors,
+    GameScreenSelectorsEnum,
     HintButtonSelectorsEnum,
     HintPanelSelectorsEnum,
     HintStepNarrationSelectorsEnum,
     HistoryDifficultySelectorsEnum,
     HistoryGamesScreenSelectorsEnum,
-    HomeScreenSelectors,
+    HomeScreenSelectorsEnum,
     ImportScreenSelectorsEnum,
-    PauseScreenSelectors,
+    PauseScreenSelectorsEnum,
     ReplayControlsSelectorsEnum,
     ReplayTechniqueSelectorsEnum,
     SharedScreenSelectorsEnum,
-    WinnerScreenSelectors
+    WinnerScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
 import {
@@ -204,7 +204,7 @@ const openSharedHintPuzzle = async (page: Page, encodedPuzzle: string): Promise<
     await launchHome(page);
     await openSharedPuzzle(page, encodedPuzzle);
     await page.getByTestId(SharedScreenSelectorsEnum.ConfirmButton).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
 };
 
 test('walks a hint from activation through the stepper, applying and a later dismiss', async ({ page }, testInfo) => {
@@ -269,7 +269,7 @@ test('walks a hint from activation through the stepper, applying and a later dis
 
     await page.getByTestId(HintPanelSelectorsEnum.ApplyButton).click();
     await expect(hintPanel).not.toBeVisible();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
 
     const placedCellLabelPattern = new RegExp(`^Row \\d+, column \\d+, ${hintedDigit ?? ''}$`, 'u');
     const placedLabels = (await findChangedCellLabels(page, labelsBefore)).filter(label => placedCellLabelPattern.test(label));
@@ -281,7 +281,7 @@ test('walks a hint from activation through the stepper, applying and a later dis
 
     await page.getByTestId(HintPanelSelectorsEnum.DismissButton).click();
     await expect(hintPanel).not.toBeVisible();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
 });
 
 test('chains a pointing pair into the hidden single it enables and places the digit on the last page', async ({ page }) => {
@@ -362,13 +362,13 @@ test('replays a reveal hint as a badged Guess and counts it on the history card'
         }
     }
 
-    await expect(page.getByTestId(WinnerScreenSelectors.Root)).toBeVisible({ timeout: winnerScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(WinnerScreenSelectorsEnum.Root)).toBeVisible({ timeout: winnerScreenTimeoutMilliseconds });
     await expect(page.getByTestId(CompletedGameTechniqueSummarySelectorsEnum.Root)).toBeVisible();
     await expect(page.getByTestId(CompletedGameTechniqueSummarySelectorsEnum.HintSummary)).toHaveText('1 reveal');
     await expect(page.getByText(/^Solved with hints/u)).toBeVisible();
     await expect(page.getByText('New personal best')).toHaveCount(0);
-    await page.getByTestId(WinnerScreenSelectors.HomeButton).click();
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
+    await page.getByTestId(WinnerScreenSelectorsEnum.HomeButton).click();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
     await page.getByText('Stats').click();
     await page.getByTestId(`${HistoryDifficultySelectorsEnum.Card}.Medium`).click();
     await expect(page.getByTestId(HistoryGamesScreenSelectorsEnum.Root)).toBeVisible();
@@ -671,7 +671,7 @@ test('keeps the open hint on the same page across pause and resume without charg
     await openSharedHintPuzzle(page, pointingPairHintSharedPuzzleEncodedConstant);
 
     const progress = page.getByTestId(HintPanelSelectorsEnum.Progress);
-    const score = page.getByTestId(GameScreenSelectors.Score);
+    const score = page.getByTestId(GameScreenSelectorsEnum.Score);
 
     await page.getByTestId(HintButtonSelectorsEnum.Root).click();
     await revealHintWalkthrough(page);
@@ -682,10 +682,10 @@ test('keeps the open hint on the same page across pause and resume without charg
     const scoreBefore = await score.textContent();
 
     await sendAppToBackground(page);
-    await expect(page.getByTestId(PauseScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(PauseScreenSelectorsEnum.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
     await bringAppToForeground(page);
-    await page.getByTestId(PauseScreenSelectors.ResumeButton).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+    await page.getByTestId(PauseScreenSelectorsEnum.ResumeButton).click();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
 
     await expect(page.getByTestId(HintPanelSelectorsEnum.Root)).toBeVisible();
     await expect(progress).toHaveAttribute('aria-label', 'Step 4 of 4');
@@ -834,7 +834,7 @@ test.describe('the reported naked pair hint in Ukrainian on a small phone', () =
 
         await page.goto(`/import?puzzle=${nakedPairPuzzle}`);
         await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
-        await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+        await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
         await page.getByTestId(HintButtonSelectorsEnum.Root).click();
         await expect(page.getByTestId(HintStepNarrationSelectorsEnum.TECHNIQUE_CHAIN)).toHaveText('→ Відкритий одинак');
 
@@ -864,7 +864,7 @@ test.describe('localized hint actions on a tablet', () => {
     test('keeps the complete Show answer label readable beside the stepper buttons', async ({ page }) => {
         await page.goto(`/import?puzzle=${nakedPairPuzzle}`);
         await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
-        await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+        await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
         await page.getByTestId(HintButtonSelectorsEnum.Root).click();
         await page.getByTestId(HintPanelSelectorsEnum.NextButton).click();
 

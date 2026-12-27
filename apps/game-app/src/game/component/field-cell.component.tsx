@@ -16,7 +16,7 @@ import { isDefined } from '@rnw-community/shared';
 
 import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
 import { animationDurationConstant } from '../constant/animation-duration.constant.ts';
-import { GameContext } from '../context/game.context.tsx';
+import { GameContext } from '../context/game.context.ts';
 import { gameGetCellAccessibilityLabel } from '../util/game-get-cell-accessibility-label.util.ts';
 import { gameGetCellGap } from '../util/game-get-cell-gap.util.ts';
 import { gameGetCellHitSlop } from '../util/game-get-cell-hit-slop.util.ts';
@@ -29,7 +29,6 @@ import type { FieldCellRefInterface } from '../interface/field-cell-ref.interfac
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const ReanimatedPressable = createAnimatedComponent(Pressable);
-
 const instantAnimationConfig = { duration: 0 };
 const successAnimationConfig = { duration: 3 * animationDurationConstant, easing: Easing.out(Easing.cubic) };
 const successHoldConfig = { duration: 3 * animationDurationConstant };

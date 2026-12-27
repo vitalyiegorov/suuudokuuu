@@ -9,7 +9,7 @@ import { applyColorAlpha } from '../../@generic/util/apply-color-alpha.util.ts';
 import { getDifficultyMessage } from '../../@generic/util/get-difficulty-message.util.ts';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { DailyTodayResultSelectors } from '../enum/daily-today-result-selectors.enum.ts';
+import { DailyTodayResultSelectorsEnum } from '../enum/daily-today-result-selectors.enum.ts';
 import { DailyTodayResultStyles as styles } from '../style/daily-today-result.style.ts';
 
 import { DailyTodayResultStats } from './daily-today-result-stats.component.tsx';
@@ -34,7 +34,7 @@ export const DailyTodayResult = ({ difficulty, result }: Props) => {
     const titleStyles = [styles.title, { color: theme.colors.text.primary }];
 
     return (
-        <View style={styles.root} testID={DailyTodayResultSelectors.Root}>
+        <View style={styles.root} testID={DailyTodayResultSelectorsEnum.Root}>
             <View style={styles.titleRow}>
                 <View style={tickStyles}>
                     <LucideCheck color={theme.colors.background} size={TickIconSize} strokeWidth={TickStrokeWidth} />

@@ -5,8 +5,8 @@ import { use } from 'react';
 import { AppLinkButton } from '../../chrome/component/app-link-button.component.tsx';
 import { GameResultHomeButton } from '../../chrome/component/game-result-home-button.component.tsx';
 import { ScreenActionBar } from '../../chrome/component/screen-action-bar.component.tsx';
-import { GameContext } from '../../game/context/game.context.tsx';
-import { LoserScreenSelectors } from '../enum/loser-screen-selectors.enum.ts';
+import { GameContext } from '../../game/context/game.context.ts';
+import { LoserScreenSelectorsEnum } from '../enum/loser-screen-selectors.enum.ts';
 import { LoserScreenActionsStyles as styles } from '../style/loser-screen-actions.style.ts';
 
 import type { GameSetupInterface } from '../../game/interface/game-setup.interface.ts';
@@ -20,7 +20,7 @@ export const LoserScreenActions = ({ retrySetup }: Props) => {
     const { create, isCreatingGame } = use(GameContext);
 
     const handlePlayAgain = () => create(retrySetup);
-    const homeAction = <GameResultHomeButton accessibilityLabel={t`Home`} testID={LoserScreenSelectors.BackHomeButton} />;
+    const homeAction = <GameResultHomeButton accessibilityLabel={t`Home`} testID={LoserScreenSelectorsEnum.BackHomeButton} />;
 
     return (
         <ScreenActionBar right={homeAction}>
@@ -30,7 +30,7 @@ export const LoserScreenActions = ({ retrySetup }: Props) => {
                 onPress={handlePlayAgain}
                 size="large"
                 style={styles.primaryButton}
-                testID={LoserScreenSelectors.PlayAgainButton}
+                testID={LoserScreenSelectorsEnum.PlayAgainButton}
                 text={t`Play again`}
                 variant="primary"
             />

@@ -48,7 +48,7 @@ The app is moving to the standard layout, `src/<module>/<kind>/<name>.<kind>.ts(
 | `play`       | Game screen, its settings, pause, winner and loser screens, confetti                                                  |
 | `shell`      | Boot gate, providers, tab bars, home, privacy, beta and store intent screens                                          |
 
-The first eleven have moved. The rest still live in `src/@generic/{components,hooks,styles,utils}`, `src/{confetti,daily,screens}` and `src/game/components`, which holds the difficulty slider of `shell`. `src/app` holds the Expo Router routes, `src/i18n/locales` the Lingui catalogs, and `unistyles.config.ts` at the root is the first import of `index.ts`.
+`shell` is the root module: it may import every other module, and none imports it. `src/app` holds the Expo Router routes, `src/i18n/locales` the Lingui catalogs, and `unistyles.config.ts` at the root is the first import of `index.ts`.
 
 ## React 19 Rules
 
@@ -60,9 +60,9 @@ The first eleven have moved. The rest still live in `src/@generic/{components,ho
 
 ## Component Patterns
 
-1. Keep one component per folder: `component-name/component-name.tsx`.
-2. Each component file exports exactly one component. Context files may export context objects, and provider components live in their own component folders.
-3. Keep route files thin. Routes should select and render screen components from `screens/components` or feature modules.
+1. Each file exports exactly one component, `<module>/component/<name>.component.tsx`, or one screen, `<module>/screen/<name>.screen.tsx`.
+2. A context lives in `context/<name>.context.ts` and its provider in `component/<name>-provider.component.tsx`.
+3. Keep route files thin. Routes should select and render screen components from the modules.
 4. Extract repeated JSX rows/items into named components instead of render functions.
 5. Extract complex JSX prop logic to named variables before the return.
 6. Use named `handle*` functions for non-trivial handlers.
@@ -95,7 +95,7 @@ The first eleven have moved. The rest still live in `src/@generic/{components,ho
 2. Keep a component's style objects in `style/<name>.style.ts` of its module.
 3. Use theme tokens from `theme/` and shared generic styles instead of duplicating raw colors.
 4. Preserve the existing theme contract in `ThemeInterface` from `@suuudokuuu/theme`.
-5. Keep the test ids of a screen or component in `enum/<name>-selectors.enum.ts` of its module, as `<Name>SelectorsEnum`. `src/selectors.ts` exports the ones the web tests use, by name. Modules that have not moved still use `*.styles.ts` and `*.selectors.ts` beside the component.
+5. Keep the test ids of a screen or component in `enum/<name>-selectors.enum.ts` of its module, as `<Name>SelectorsEnum`. `src/selectors.ts` exports the ones the web tests use, by name.
 6. Never transform a theme color inside a unistyles `StyleSheet.create` (for example `applyColorAlpha(theme.colors.ink, 0.4)`). On web the theme values there are CSS variables, so the result is a malformed declaration that truncates every unistyles rule after it. Derive such colors in the component from `ThemeContext` instead.
 7. Board colours form one brightness ladder: empty, filled, highlighted row/column/box, same digit, selected. Each step must stay visible on a dimmed phone in a dark room, so compare the composited colours at low brightness, not only at full. The lines inside a 3x3 box are a translucent `ink`, so they stay visible on every highlight, and the box frame is a mix of `background` and `ink`, softer in dark mode. The accessibility presets (`hasErrorOutline`) use `surface.border` and full `ink` instead.
 
@@ -154,9 +154,9 @@ Persisted state is SQLite owned by Effect v4 services in `@suuudokuuu/progress`.
 5. Two different streaks exist on purpose and must not be merged. `playedDayNumbers` counts any game played on a **local** calendar day and feeds the history totals; `dailyCompletedDayNumbers` counts solved dailies on a **UTC** day and feeds the daily screen. `getDayStreak(dayNumbers, todayDayNumber)` of `@suuudokuuu/progress` is the one streak implementation both use, and it takes today's day number rather than a timestamp precisely so each caller supplies its own calendar.
 6. `dailyGetStatus` is the only place the daily screen's three states are decided, and `completed` outranks `inProgress`. That ordering is what stops a finished daily from offering Continue into a run that is already over, and what makes the screen offer a fresh puzzle the moment UTC midnight moves past the day the current run belongs to.
 7. `useDailyChallenge` reads "now" through a lazy `useState` initializer and, while the tab is focused, re-reads it from a `useFocusEffect` fiber (`appRuntime.runFork` of `Clock.currentTimeMillis` repeated on `Schedule.spaced` one minute, interrupted on blur), never during render. The daily screen is a tab, so it can stay mounted across midnight; the focused tick keeps the next-puzzle countdown current and rolls the screen over at UTC midnight.
-8. The daily challenge lives on its own Daily tab (`app/(tabs)/daily.tsx` → `DailyScreen`), not as a card on Home. The winner screen's `DailyStreakSummary` is unchanged.
+8. The daily challenge lives on its own Daily tab (`app/(tabs)/daily.ts` → `DailyScreen`), not as a card on Home. The winner screen's `DailyStreakSummary` is unchanged.
 9. A won daily writes its day number into `completed_games.daily_day_number` (migration `0002`, nullable, `NULL` for every other game). `CompletedGameService.findDailyResults` returns the first result per day, read through `useDailyResults` under `ReactivityKeyEnum.CompletedGames`. Dailies solved before that migration have no row to backfill, so the screen shows their date and difficulty without time or score. The limit of 20 stored games per difficulty counts ordinary games only, so daily results stay.
-10. The screen leads with the title and `DailyStreakPill` (the current streak; the title is one short line), then `DailyTodayCard`: today's summary or result, with the Play button in its bottom row. A solved day puts `DailyNextPuzzleBar` in that same row: the countdown to the next UTC midnight, tomorrow's difficulty, and `DailyShareButton`, which shares the solved board as a `Puzzle` link through `useShareGameState`, the same path the replay share uses. Below it is the week strip (the last five days, today and tomorrow, with a band joining consecutive solves) with the best streak once there is one, then the recent solves list. The title and the streak stay in the fixed header; everything below them scrolls.
+10. The screen leads with the title and `DailyStreakPill` (the current streak; the title is one short line), then `DailyCard`: today's summary or result, with the Play button in its bottom row. A solved day puts `DailyNextPuzzleBar` in that same row: the countdown to the next UTC midnight, tomorrow's difficulty, and `DailyShareButton`, which shares the solved board as a `Puzzle` link through `useShareGameState`, the same path the replay share uses. Below it is the week strip (the last five days, today and tomorrow, with a band joining consecutive solves) with the best streak once there is one, then the recent solves list. The title and the streak stay in the fixed header; everything below them scrolls.
 
 ### Comfort primitives
 
@@ -271,7 +271,7 @@ The import sheet offers native document scanning, web camera capture, Photos on 
    `tabIndex` is the only prop that works. Without it all 81 cells become tab stops. Cells are selected
    by click and arrow keys, and the green selection highlight is their indicator, so the
    `outline: none` rule for `[data-testid^='CellSelectors.Cell.']` in
-   `@generic/utils/game-controls-interactions.css` removes a ring that could never track the real
+   `shell/style/game-controls-interactions.css` removes a ring that could never track the real
    selection anyway. Tab therefore moves between genuine controls (numpad, candidate input), which keep
    their themed `:focus-visible` ring. `tests/web-tests/specs/13.cell-focus-ring-alignment.spec.ts` pins
    both halves of this.

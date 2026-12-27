@@ -11,9 +11,9 @@ export const preloadAppScreens = () => {
                         import('../../app/pause.tsx'),
                         import('../../app/winner.tsx'),
                         import('../../app/loser.tsx'),
-                        import('../../app/challenge-won.tsx'),
-                        import('../../app/challenge-lost.tsx'),
-                        import('../../app/(tabs)/daily.tsx'),
+                        import('../../app/challenge-won.ts'),
+                        import('../../app/challenge-lost.ts'),
+                        import('../../app/(tabs)/daily.ts'),
                         import('../../app/(tabs)/history.tsx'),
                         import('../../app/(tabs)/settings/index.tsx')
                     ])

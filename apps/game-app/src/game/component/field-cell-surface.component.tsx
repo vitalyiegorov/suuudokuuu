@@ -6,7 +6,7 @@ import { isDefined } from '@rnw-community/shared';
 
 import { useSettings } from '../../preference/hook/use-settings.hook.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { GameContext } from '../context/game.context.tsx';
+import { GameContext } from '../context/game.context.ts';
 import { CellStyles as styles } from '../style/cell.style.ts';
 import { fieldCellGetBackgroundColor } from '../util/field-cell-get-background-color.util.ts';
 import { gameGetCellCornerRadius } from '../util/game-get-cell-corner-radius.util.ts';

@@ -7,13 +7,20 @@ import Settings from 'lucide-react-native/icons/settings';
 import { Platform } from 'react-native';
 
 import { TabBarInsetContext } from '../../chrome/context/tab-bar-inset.context.ts';
-import { FloatingTabBarOccupiedHeight } from '../constant/floating-tab-bar.constant.ts';
-import { MainTabSelectors } from '../enum/main-tab-layout-selectors.enum.ts';
+import { FloatingTabBarConstant } from '../constant/floating-tab-bar.constant.ts';
+import { MainTabLayoutSelectorsEnum } from '../enum/main-tab-layout-selectors.enum.ts';
 
 import { FloatingTabBar } from './floating-tab-bar.component.tsx';
 
 import type { BottomTabBarProps } from 'expo-router/tabs';
 import type { ColorValue } from 'react-native';
+
+const FloatingTabBarContentBreathingRoom = 12;
+const FloatingTabBarOccupiedHeight =
+    FloatingTabBarConstant.itemHeight +
+    FloatingTabBarConstant.rowPadding * 2 +
+    FloatingTabBarConstant.bottomMargin +
+    FloatingTabBarContentBreathingRoom;
 
 interface TabBarIconInput {
     readonly color: ColorValue;
@@ -30,22 +37,22 @@ export const FloatingTabLayout = () => {
 
     const playOptions = {
         tabBarIcon: (props: TabBarIconInput) => <Play color={String(props.color)} size={props.size} />,
-        tabBarButtonTestID: MainTabSelectors.Play,
+        tabBarButtonTestID: MainTabLayoutSelectorsEnum.Play,
         title: t`Play`
     };
     const dailyOptions = {
         tabBarIcon: (props: TabBarIconInput) => <CalendarDays color={String(props.color)} size={props.size} />,
-        tabBarButtonTestID: MainTabSelectors.Daily,
+        tabBarButtonTestID: MainTabLayoutSelectorsEnum.Daily,
         title: t`Daily`
     };
     const statsOptions = {
         tabBarIcon: (props: TabBarIconInput) => <BarChart3 color={String(props.color)} size={props.size} />,
-        tabBarButtonTestID: MainTabSelectors.Stats,
+        tabBarButtonTestID: MainTabLayoutSelectorsEnum.Stats,
         title: t`Stats`
     };
     const settingsOptions = {
         tabBarIcon: (props: TabBarIconInput) => <Settings color={String(props.color)} size={props.size} />,
-        tabBarButtonTestID: MainTabSelectors.Settings,
+        tabBarButtonTestID: MainTabLayoutSelectorsEnum.Settings,
         title: t`Settings`
     };
 

@@ -5,7 +5,7 @@ import { Text, View } from 'react-native';
 
 import { AppLinkButton } from '../../chrome/component/app-link-button.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { BetaScreenSelectors } from '../enum/beta-screen-selectors.enum.ts';
+import { BetaScreenSelectorsEnum } from '../enum/beta-screen-selectors.enum.ts';
 import { BetaStatusStyles as styles } from '../style/beta-status.style.ts';
 
 interface Props {
@@ -32,7 +32,7 @@ export const BetaErrorStatus = ({ onRetry }: Props) => {
                 icon={LucideRefreshCw}
                 onPress={onRetry}
                 style={styles.retryButton}
-                testID={BetaScreenSelectors.RetryButton}
+                testID={BetaScreenSelectorsEnum.RetryButton}
                 text={t`Try again`}
             />
         </View>

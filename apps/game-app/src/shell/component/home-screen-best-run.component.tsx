@@ -4,7 +4,7 @@ import { Pressable, View } from 'react-native';
 
 import { useTimerText } from '../../@generic/hook/use-timer-text.hook.ts';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
-import { HomeScreenSelectors } from '../enum/home-screen-selectors.enum.ts';
+import { HomeScreenSelectorsEnum } from '../enum/home-screen-selectors.enum.ts';
 import { HomeScreenStyles as styles } from '../style/home-screen.style.ts';
 
 import { HomeScreenBestRunMetric } from './home-screen-best-run-metric.component.tsx';
@@ -28,7 +28,7 @@ export const HomeScreenBestRun = ({ bestScore, bestTime }: Props) => {
 
                     <View style={styles.bestRunMetrics}>
                         <HomeScreenBestRunMetric label={t`Time`} value={bestTimeText} />
-                        <HomeScreenBestRunMetric label={t`Score`} testID={HomeScreenSelectors.BestScore} value={String(bestScore)} />
+                        <HomeScreenBestRunMetric label={t`Score`} testID={HomeScreenSelectorsEnum.BestScore} value={String(bestScore)} />
                     </View>
                 </View>
             </Pressable>

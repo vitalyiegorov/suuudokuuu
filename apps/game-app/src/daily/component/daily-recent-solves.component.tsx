@@ -4,12 +4,12 @@ import { View } from 'react-native';
 
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { DailyRecentSolvesSelectors } from '../enum/daily-recent-solves-selectors.enum.ts';
+import { DailyRecentSolvesSelectorsEnum } from '../enum/daily-recent-solves-selectors.enum.ts';
 import { DailyRecentSolvesStyles as styles } from '../style/daily-recent-solves.style.ts';
 
 import { DailyRecentSolveRow } from './daily-recent-solve-row.component.tsx';
 
-import type { DailyCompletedDayInterface } from '../util/daily-get-completed-days.util.ts';
+import type { DailyCompletedDayInterface } from '../interface/daily-completed-day.interface.ts';
 
 interface Props {
     readonly days: readonly DailyCompletedDayInterface[];
@@ -24,7 +24,7 @@ export const DailyRecentSolves = ({ days }: Props) => {
     const listStyles = [styles.list, { backgroundColor: theme.colors.surface.group }];
 
     return (
-        <View style={styles.root} testID={DailyRecentSolvesSelectors.Root}>
+        <View style={styles.root} testID={DailyRecentSolvesSelectorsEnum.Root}>
             <BlackText style={eyebrowStyles}>
                 <Trans>Recent solves</Trans>
             </BlackText>
@@ -36,7 +36,7 @@ export const DailyRecentSolves = ({ days }: Props) => {
                     ))}
                 </View>
             ) : (
-                <BlackText style={emptyStyles} testID={DailyRecentSolvesSelectors.Empty}>
+                <BlackText style={emptyStyles} testID={DailyRecentSolvesSelectorsEnum.Empty}>
                     <Trans>No solves yet. Today&rsquo;s puzzle is waiting.</Trans>
                 </BlackText>
             )}

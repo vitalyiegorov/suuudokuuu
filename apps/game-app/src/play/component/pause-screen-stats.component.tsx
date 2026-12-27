@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react/macro';
 import { AppMetricStrip, AppMetricStripSeparator, AppMetricStripValueItem } from '@suuudokuuu/ui';
 
 import { useSettings } from '../../preference/hook/use-settings.hook.ts';
-import { PauseScreenSelectors } from '../enum/pause-screen-selectors.enum.ts';
+import { PauseScreenSelectorsEnum } from '../enum/pause-screen-selectors.enum.ts';
 import { PauseScreenStatsStyles as styles } from '../style/pause-screen-stats.style.ts';
 
 interface Props {
@@ -21,7 +21,7 @@ export const PauseScreenStats = ({ timeText, scoreText, mistakesText }: Props) =
                 label={t`Mistakes`}
                 labelStyle={styles.label}
                 style={styles.item}
-                testID={PauseScreenSelectors.MistakesValue}
+                testID={PauseScreenSelectorsEnum.MistakesValue}
                 value={mistakesText}
                 valueStyle={styles.value}
             />
@@ -30,7 +30,7 @@ export const PauseScreenStats = ({ timeText, scoreText, mistakesText }: Props) =
                 label={t`Time`}
                 labelStyle={styles.label}
                 style={styles.item}
-                testID={PauseScreenSelectors.TimeValue}
+                testID={PauseScreenSelectorsEnum.TimeValue}
                 value={timeText}
                 valueStyle={styles.value}
             />
@@ -41,7 +41,7 @@ export const PauseScreenStats = ({ timeText, scoreText, mistakesText }: Props) =
                         label={t`Score`}
                         labelStyle={styles.label}
                         style={styles.item}
-                        testID={PauseScreenSelectors.ScoreValue}
+                        testID={PauseScreenSelectorsEnum.ScoreValue}
                         value={scoreText}
                         valueStyle={styles.value}
                     />

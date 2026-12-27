@@ -1,7 +1,7 @@
-import { confettiFadeOutFractionConstant } from '../constant/confetti-physics.constant.ts';
-
 import type { ConfettiFrameInterface } from '../interface/confetti-frame.interface.ts';
 import type { ConfettiParticleInterface } from '../interface/confetti-particle.interface.ts';
+
+const fadeOutFraction = 0.15;
 
 export const getConfettiPieceFrame = (particle: ConfettiParticleInterface, elapsedSeconds: number): ConfettiFrameInterface | null => {
     'worklet';
@@ -19,7 +19,7 @@ export const getConfettiPieceFrame = (particle: ConfettiParticleInterface, elaps
     const ballisticX = (particle.initialVelocityX / particle.horizontalDrag) * horizontalDecay;
     const ballisticY =
         terminalVelocity * particleSeconds + ((particle.initialVelocityY - terminalVelocity) / particle.verticalDrag) * verticalDecay;
-    const fadeStartSeconds = particle.lifetimeSeconds * (1 - confettiFadeOutFractionConstant);
+    const fadeStartSeconds = particle.lifetimeSeconds * (1 - fadeOutFraction);
     const fadeProgress = (particleSeconds - fadeStartSeconds) / (particle.lifetimeSeconds - fadeStartSeconds);
     const opacity = particleSeconds < fadeStartSeconds ? 1 : 1 - fadeProgress;
 

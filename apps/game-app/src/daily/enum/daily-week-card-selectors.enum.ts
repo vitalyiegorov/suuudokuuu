@@ -1,3 +1,3 @@
-export enum DailyWeekCardSelectors {
+export enum DailyWeekCardSelectorsEnum {
     BestStreak = 'DailyWeekCardSelectors.BestStreak'
 }

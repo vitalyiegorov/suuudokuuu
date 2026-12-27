@@ -4,19 +4,46 @@ import Animated, { LinearTransition } from 'react-native-reanimated';
 
 import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import {
-    DifficultyComplexitySliderCellRankMultiplier,
-    DifficultyComplexitySliderHardcoreGuardCells,
-    DifficultyComplexitySliderPreviewActiveCellScale,
-    DifficultyComplexitySliderPreviewCellCount,
-    DifficultyComplexitySliderPreviewDecoratedCellOpacity,
-    DifficultyComplexitySliderPreviewInactiveCellOpacity,
-    DifficultyComplexitySliderPreviewInactiveCellScale,
-    DifficultyComplexitySliderPreviewLayoutAnimationDurationMs,
-    DifficultyComplexitySliderRelaxedAccentCells,
-    DifficultyComplexitySliderStandardMistakeCells
-} from '../constant/difficulty-complexity-slider.constant.ts';
+import { DifficultyComplexityPreviewCells } from '../constant/difficulty-complexity-preview-cells.constant.ts';
 import { DifficultyComplexitySliderStyles as styles } from '../style/difficulty-complexity-slider.style.ts';
+
+const DifficultyComplexitySliderCellRankMultiplier = 7;
+const DifficultyComplexitySliderPreviewActiveCellScale = 1;
+const DifficultyComplexitySliderPreviewInactiveCellOpacity = 0.28;
+const DifficultyComplexitySliderPreviewInactiveCellScale = 0.58;
+const DifficultyComplexitySliderPreviewLayoutAnimationDurationMs = 160;
+const DifficultyComplexitySliderPreviewDecoratedCellOpacity = 0.9;
+const DifficultyComplexitySliderPreviewTopLeftCellIndex = 0;
+const DifficultyComplexitySliderPreviewTopRightCellIndex = 4;
+const DifficultyComplexitySliderPreviewStandardMistakeFirstCellIndex = 6;
+const DifficultyComplexitySliderPreviewStandardMistakeSecondCellIndex = 13;
+const DifficultyComplexitySliderPreviewStandardMistakeThirdCellIndex = 21;
+const DifficultyComplexitySliderPreviewRelaxedLeftCellIndex = 10;
+const DifficultyComplexitySliderPreviewRelaxedRightCellIndex = 14;
+const DifficultyComplexitySliderPreviewBottomLeftCellIndex = 20;
+const DifficultyComplexitySliderPreviewBottomRightCellIndex = 24;
+
+const DifficultyComplexitySliderStandardMistakeCells = [
+    DifficultyComplexitySliderPreviewStandardMistakeFirstCellIndex,
+    DifficultyComplexitySliderPreviewStandardMistakeSecondCellIndex,
+    DifficultyComplexitySliderPreviewStandardMistakeThirdCellIndex
+] as const;
+
+const DifficultyComplexitySliderRelaxedAccentCells = [
+    DifficultyComplexitySliderPreviewTopLeftCellIndex,
+    DifficultyComplexitySliderPreviewTopRightCellIndex,
+    DifficultyComplexitySliderPreviewRelaxedLeftCellIndex,
+    DifficultyComplexitySliderPreviewRelaxedRightCellIndex,
+    DifficultyComplexitySliderPreviewBottomLeftCellIndex,
+    DifficultyComplexitySliderPreviewBottomRightCellIndex
+] as const;
+
+const DifficultyComplexitySliderHardcoreGuardCells = [
+    DifficultyComplexitySliderPreviewTopLeftCellIndex,
+    DifficultyComplexitySliderPreviewTopRightCellIndex,
+    DifficultyComplexitySliderPreviewBottomLeftCellIndex,
+    DifficultyComplexitySliderPreviewBottomRightCellIndex
+] as const;
 
 interface Props {
     readonly activeCellCount: number;
@@ -33,7 +60,7 @@ export const DifficultyComplexityPreviewCell = (props: Props) => {
     const isMotionReduced = useReduceMotion();
     const previewLayoutTransition = LinearTransition.duration(DifficultyComplexitySliderPreviewLayoutAnimationDurationMs);
     const layoutTransitionProps = isMotionReduced ? {} : { layout: previewLayoutTransition };
-    const cellRank = (cellIndex * DifficultyComplexitySliderCellRankMultiplier) % DifficultyComplexitySliderPreviewCellCount;
+    const cellRank = (cellIndex * DifficultyComplexitySliderCellRankMultiplier) % DifficultyComplexityPreviewCells.length;
     const isActive = cellRank < activeCellCount;
     const isMistakeCell =
         isStandardMistakes && DifficultyComplexitySliderStandardMistakeCells.some(mistakeCellIndex => mistakeCellIndex === cellIndex);

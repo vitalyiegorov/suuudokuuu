@@ -4,7 +4,7 @@ import { use } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { GameContext } from '../context/game.context.tsx';
+import { GameContext } from '../context/game.context.ts';
 import { RedoButtonSelectorsEnum } from '../enum/redo-button-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { gameGetHistoryControls } from '../util/game-get-history-controls.util.ts';

@@ -1,4 +1,4 @@
-export enum HomeScreenSelectors {
+export enum HomeScreenSelectorsEnum {
     Root = 'HomeScreenSelectors.Root',
     StartButton = 'HomeScreenSelectors.StartButton',
     BestScore = 'HomeScreenSelectors.BestScore',

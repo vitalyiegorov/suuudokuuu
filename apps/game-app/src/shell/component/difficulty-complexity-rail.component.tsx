@@ -8,11 +8,6 @@ import { Difficulties } from '../../@generic/constant/difficulties.constant.ts';
 import { getDifficultyMessage } from '../../@generic/util/get-difficulty-message.util.ts';
 import { i18nIsRightToLeftLocale } from '../../@generic/util/i18n-is-right-to-left-locale.util.ts';
 import { useVibration } from '../../preference/hook/use-vibration.hook.ts';
-import {
-    DifficultyComplexitySliderBottomLabelDifficulties,
-    DifficultyComplexitySliderMaxIndex,
-    DifficultyComplexitySliderTopLabelDifficulties
-} from '../constant/difficulty-complexity-slider.constant.ts';
 import { useDifficultyComplexityRailGesture } from '../hook/use-difficulty-complexity-rail-gesture.hook.ts';
 import { DifficultyComplexitySliderStyles as styles } from '../style/difficulty-complexity-slider.style.ts';
 
@@ -21,6 +16,16 @@ import { DifficultyComplexityRailTrack } from './difficulty-complexity-rail-trac
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 import type { AccessibilityActionEvent } from 'react-native';
+
+const DifficultyComplexitySliderMaxIndex = Difficulties.length - 1;
+
+const DifficultyComplexitySliderTopLabelDifficulties: readonly DifficultyEnum[] = Difficulties.filter(
+    (_unusedDifficulty, slotIndex) => slotIndex % 2 === 1
+);
+
+const DifficultyComplexitySliderBottomLabelDifficulties: readonly DifficultyEnum[] = Difficulties.filter(
+    (_unusedDifficulty, slotIndex) => slotIndex % 2 === 0
+);
 
 interface Props {
     readonly difficulty: DifficultyEnum;

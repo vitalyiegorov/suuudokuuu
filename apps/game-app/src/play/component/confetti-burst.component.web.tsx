@@ -3,12 +3,13 @@ import { StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
-import { ConfettiBurstSelectors } from '../enum/confetti-burst-selectors.enum.ts';
+import { ConfettiBurstSelectorsEnum } from '../enum/confetti-burst-selectors.enum.ts';
 import { ConfettiBurstStyles as styles } from '../style/confetti-burst.style.ts';
-import { getConfettiAverageFrameDuration, isConfettiFrameBudgetExceeded } from '../util/confetti-frame-budget.util.ts';
 import { createConfettiBurst } from '../util/create-confetti-burst.util.ts';
 import { drawConfettiFrame } from '../util/draw-confetti-frame.util.web.ts';
+import { getConfettiAverageFrameDuration } from '../util/get-confetti-average-frame-duration.util.ts';
 import { getConfettiParticleAmount } from '../util/get-confetti-particle-amount.util.ts';
+import { isConfettiFrameBudgetExceeded } from '../util/is-confetti-frame-budget-exceeded.util.ts';
 import { observeConfettiCanvasSize } from '../util/observe-confetti-canvas-size.util.web.ts';
 
 const canvasElementStyle = { display: 'block', height: '100%', width: '100%' } as const;
@@ -70,7 +71,7 @@ export const ConfettiBurst = () => {
     const overlayStyle = [StyleSheet.absoluteFill, styles.overlay];
 
     return (
-        <View accessible={false} aria-hidden style={overlayStyle} testID={ConfettiBurstSelectors.Root}>
+        <View accessible={false} aria-hidden style={overlayStyle} testID={ConfettiBurstSelectorsEnum.Root}>
             <canvas ref={canvasRef} style={canvasElementStyle} />
         </View>
     );

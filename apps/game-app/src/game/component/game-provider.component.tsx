@@ -1,4 +1,4 @@
-import { GameContext } from '../context/game.context.tsx';
+import { GameContext } from '../context/game.context.ts';
 import { useGameCreation } from '../hook/use-game-creation.hook.ts';
 
 import type { ReactNode } from 'react';

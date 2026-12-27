@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 import {
-    GameScreenSelectors,
+    GameScreenSelectorsEnum,
     HeaderBackButtonSelectorsEnum,
-    HomeScreenSelectors,
-    PauseScreenSelectors,
+    HomeScreenSelectorsEnum,
+    PauseScreenSelectorsEnum,
     SettingsScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
@@ -23,17 +23,17 @@ test('pauses the timer in settings and resumes the persisted game after reload',
     await launchHome(page);
     await startNewGame(page);
 
-    const timerLocator = page.getByTestId(GameScreenSelectors.Time);
+    const timerLocator = page.getByTestId(GameScreenSelectorsEnum.Time);
     const pausedText = await timerLocator.textContent();
     const pausedSeconds = parseTimerSeconds(pausedText ?? '0:00');
     const pauseStartedAt = Date.now();
 
-    await page.getByTestId(GameScreenSelectors.SettingsButton).click();
+    await page.getByTestId(GameScreenSelectorsEnum.SettingsButton).click();
     await expect(page.getByTestId(SettingsScreenSelectorsEnum.Root)).toBeVisible();
     await page.waitForTimeout(settingsStayMilliseconds);
 
     await page.getByTestId(HeaderBackButtonSelectorsEnum.Root).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
 
     const returnedText = await timerLocator.textContent();
     const returnedSeconds = parseTimerSeconds(returnedText ?? '0:00');
@@ -49,10 +49,10 @@ test('pauses the timer in settings and resumes the persisted game after reload',
     expect(advancedSeconds).toBeGreaterThan(returnedSeconds);
 
     await page.goto('/play');
-    await expect(page.getByTestId(HomeScreenSelectors.ResumeButton)).toBeVisible();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.ResumeButton)).toBeVisible();
 
-    await page.getByTestId(HomeScreenSelectors.ResumeButton).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await page.getByTestId(HomeScreenSelectorsEnum.ResumeButton).click();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
 
     const resumedText = await timerLocator.textContent();
     const resumedSeconds = parseTimerSeconds(resumedText ?? '0:00');
@@ -67,7 +67,7 @@ test('copies the puzzle link when the browser cannot share', async ({ page }) =>
     });
     await launchHome(page);
     await startNewGame(page);
-    await page.getByTestId(GameScreenSelectors.PauseButton).click();
+    await page.getByTestId(GameScreenSelectorsEnum.PauseButton).click();
 
     const [dialogMessage] = await Promise.all([
         page.waitForEvent('dialog').then(async dialog => {
@@ -75,7 +75,7 @@ test('copies the puzzle link when the browser cannot share', async ({ page }) =>
 
             return dialog.message();
         }),
-        page.getByTestId(PauseScreenSelectors.ShareButton).click()
+        page.getByTestId(PauseScreenSelectorsEnum.ShareButton).click()
     ]);
 
     expect(dialogMessage).toMatch(/^Link copied\n.+\/shared\/.+$/u);

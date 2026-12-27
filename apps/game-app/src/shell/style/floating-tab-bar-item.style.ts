@@ -1,17 +1,17 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-import { FloatingTabBarItemHeight, FloatingTabBarPillRadius } from '../constant/floating-tab-bar.constant.ts';
+import { FloatingTabBarConstant } from '../constant/floating-tab-bar.constant.ts';
 
 export const FloatingTabBarItemStyles = StyleSheet.create(theme => ({
     segment: {
         alignItems: 'center',
-        borderRadius: FloatingTabBarPillRadius,
+        borderRadius: FloatingTabBarConstant.pillRadius,
         flexBasis: 'auto',
         flexGrow: 1,
         flexShrink: 1,
         gap: theme.spacing.xs,
         justifyContent: 'center',
-        minHeight: FloatingTabBarItemHeight,
+        minHeight: FloatingTabBarConstant.itemHeight,
         minWidth: 0,
         _web: {
             cursor: 'pointer',

@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import { use, useEffect } from 'react';
 import { View } from 'react-native';
 
-import { GameContext } from '../../game/context/game.context.tsx';
+import { GameContext } from '../../game/context/game.context.ts';
 import { useCurrentRun } from '../../game/hook/use-current-run.hook.ts';
 import { useElapsedTime } from '../../game/hook/use-elapsed-time.hook.ts';
 import { finishGameOnce } from '../../game/util/finish-game-once.util.ts';

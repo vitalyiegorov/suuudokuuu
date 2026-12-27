@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 import {
-    DifficultyComplexityOptionSelectors,
-    GameScreenSelectors,
-    HomeScreenSelectors,
-    PauseScreenSelectors,
+    DifficultyComplexityOptionSelectorsEnum,
+    GameScreenSelectorsEnum,
+    HomeScreenSelectorsEnum,
+    PauseScreenSelectorsEnum,
     SharedScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
@@ -17,7 +17,7 @@ import { sendAppToBackground } from '../src/utils/send-app-to-background.util.ts
 const gameScreenTimeoutMilliseconds = 15000;
 const pauseScreenTimeoutMilliseconds = 10000;
 const backgroundedMilliseconds = 3000;
-const infinityOptionTestId = `${DifficultyComplexityOptionSelectors.Option}.Infinity`;
+const infinityOptionTestId = `${DifficultyComplexityOptionSelectorsEnum.Option}.Infinity`;
 
 test('starts a curated Infinity puzzle from the home screen with its rating visible on pause', async ({ page }) => {
     const pageErrors: string[] = [];
@@ -25,7 +25,7 @@ test('starts a curated Infinity puzzle from the home screen with its rating visi
 
     await launchHome(page);
 
-    const homeScreen = page.getByTestId(HomeScreenSelectors.Root);
+    const homeScreen = page.getByTestId(HomeScreenSelectorsEnum.Root);
     const slider = page.getByRole('slider', { name: 'Difficulty' });
     await slider.click();
     await expect(homeScreen.getByText('Deep focus', { exact: true })).toBeVisible();
@@ -44,18 +44,18 @@ test('starts a curated Infinity puzzle from the home screen with its rating visi
 
     expect(pageErrors).toEqual([]);
 
-    await page.getByTestId(HomeScreenSelectors.StartButton).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+    await page.getByTestId(HomeScreenSelectorsEnum.StartButton).click();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
 
     await sendAppToBackground(page);
-    await expect(page.getByTestId(PauseScreenSelectors.Root)).toBeVisible({ timeout: pauseScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(PauseScreenSelectorsEnum.Root)).toBeVisible({ timeout: pauseScreenTimeoutMilliseconds });
     await bringAppToForeground(page);
 
-    await expect(page.getByTestId(PauseScreenSelectors.DetailsValue)).toHaveText(/Infinity · \d+\.\d\+? · /u);
+    await expect(page.getByTestId(PauseScreenSelectorsEnum.DetailsValue)).toHaveText(/Infinity · \d+\.\d\+? · /u);
 
     expect(pageErrors).toEqual([]);
 
-    await quitCurrentGame(page, PauseScreenSelectors.QuitButton);
+    await quitCurrentGame(page, PauseScreenSelectorsEnum.QuitButton);
 });
 
 test('round-trips a shared Infinity link end to end with its rating carried onto the pause screen', async ({ page }) => {
@@ -66,14 +66,14 @@ test('round-trips a shared Infinity link end to end with its rating carried onto
     await expect(meta.getByText('Infinity · 11.9', { exact: true })).toBeVisible();
 
     await page.getByTestId(SharedScreenSelectorsEnum.ConfirmButton).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
 
     await sendAppToBackground(page);
-    await expect(page.getByTestId(PauseScreenSelectors.Root)).toBeVisible({ timeout: pauseScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(PauseScreenSelectorsEnum.Root)).toBeVisible({ timeout: pauseScreenTimeoutMilliseconds });
     await bringAppToForeground(page);
-    await expect(page.getByTestId(PauseScreenSelectors.DetailsValue)).toHaveText(/Infinity · 11\.9/u);
+    await expect(page.getByTestId(PauseScreenSelectorsEnum.DetailsValue)).toHaveText(/Infinity · 11\.9/u);
 
-    await quitCurrentGame(page, PauseScreenSelectors.QuitButton);
+    await quitCurrentGame(page, PauseScreenSelectorsEnum.QuitButton);
 });
 
 test('starts the clock of an Infinity run opened in the background when the document returns, then pauses on the next leave', async ({
@@ -82,23 +82,23 @@ test('starts the clock of an Infinity run opened in the background when the docu
     await launchHome(page);
     await page.getByTestId(infinityOptionTestId).click();
     await sendAppToBackground(page);
-    await page.getByTestId(HomeScreenSelectors.StartButton).click();
+    await page.getByTestId(HomeScreenSelectorsEnum.StartButton).click();
 
-    const gameTime = page.getByTestId(GameScreenSelectors.Time);
+    const gameTime = page.getByTestId(GameScreenSelectorsEnum.Time);
     await expect(gameTime).toHaveText('00:00', { timeout: gameScreenTimeoutMilliseconds });
     await page.waitForTimeout(backgroundedMilliseconds);
     await expect(gameTime).toHaveText('00:00');
-    await expect(page.getByTestId(PauseScreenSelectors.Root)).toBeHidden();
+    await expect(page.getByTestId(PauseScreenSelectorsEnum.Root)).toBeHidden();
 
     await bringAppToForeground(page);
     await expect(gameTime).toHaveText(/^00:0[12]$/u);
 
     await sendAppToBackground(page);
-    await expect(page.getByTestId(PauseScreenSelectors.Root)).toBeVisible({ timeout: pauseScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(PauseScreenSelectorsEnum.Root)).toBeVisible({ timeout: pauseScreenTimeoutMilliseconds });
     await bringAppToForeground(page);
 
-    await expect(page.getByTestId(PauseScreenSelectors.DetailsValue)).toHaveText(/Infinity · \d+\.\d\+? · /u);
-    await quitCurrentGame(page, PauseScreenSelectors.QuitButton);
+    await expect(page.getByTestId(PauseScreenSelectorsEnum.DetailsValue)).toHaveText(/Infinity · \d+\.\d\+? · /u);
+    await quitCurrentGame(page, PauseScreenSelectorsEnum.QuitButton);
 });
 
 test('pauses an Infinity run when the document hides right after the game reads it as active', async ({ page }) => {
@@ -119,11 +119,11 @@ test('pauses an Infinity run when the document hides right after the game reads 
 
             return 'visible';
         });
-    }, GameScreenSelectors.Root);
-    await page.getByTestId(HomeScreenSelectors.StartButton).click();
-    await expect(page.getByTestId(PauseScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+    }, GameScreenSelectorsEnum.Root);
+    await page.getByTestId(HomeScreenSelectorsEnum.StartButton).click();
+    await expect(page.getByTestId(PauseScreenSelectorsEnum.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
     await bringAppToForeground(page);
 
-    await expect(page.getByTestId(PauseScreenSelectors.TimeValue)).toHaveText('00:00');
-    await quitCurrentGame(page, PauseScreenSelectors.QuitButton);
+    await expect(page.getByTestId(PauseScreenSelectorsEnum.TimeValue)).toHaveText('00:00');
+    await quitCurrentGame(page, PauseScreenSelectorsEnum.QuitButton);
 });

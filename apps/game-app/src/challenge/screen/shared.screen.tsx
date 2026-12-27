@@ -13,7 +13,7 @@ import { getLevelRatingText } from '../../@generic/util/get-level-rating-text.ut
 import { AppLinkButton } from '../../chrome/component/app-link-button.component.tsx';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { Header } from '../../chrome/component/header.component.tsx';
-import { GameContext } from '../../game/context/game.context.tsx';
+import { GameContext } from '../../game/context/game.context.ts';
 import { decodeSharedGameState } from '../../game/util/decode-shared-game-state.util.ts';
 import { SharedScreenSelectorsEnum } from '../enum/shared-screen-selectors.enum.ts';
 import { SharedScreenStyles as styles } from '../style/shared-screen.style.ts';

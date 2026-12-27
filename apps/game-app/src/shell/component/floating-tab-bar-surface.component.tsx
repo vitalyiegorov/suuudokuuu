@@ -4,10 +4,12 @@ import { use } from 'react';
 
 import { applyColorAlpha } from '../../@generic/util/apply-color-alpha.util.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { FloatingTabBarBlurIntensity, FloatingTabBarWashAlpha } from '../constant/floating-tab-bar.constant.ts';
 import { FloatingTabBarSurfaceStyles as styles } from '../style/floating-tab-bar-surface.style.ts';
 
 import type { ReactNode } from 'react';
+
+const FloatingTabBarBlurIntensity = 80;
+const FloatingTabBarWashAlpha = 0.72;
 
 interface Props {
     readonly children: ReactNode;

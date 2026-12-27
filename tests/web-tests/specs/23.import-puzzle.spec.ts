@@ -3,12 +3,12 @@ import { join } from 'node:path';
 
 import { expect, test } from '@playwright/test';
 import {
-    GameScreenSelectors,
-    HomeScreenSelectors,
+    GameScreenSelectorsEnum,
+    HomeScreenSelectorsEnum,
     ImportScreenSelectorsEnum,
-    PauseScreenSelectors,
+    PauseScreenSelectorsEnum,
     UndoButtonSelectorsEnum,
-    WinnerScreenSelectors
+    WinnerScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
 import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util.ts';
@@ -37,7 +37,7 @@ const minimumTouchTargetSize = 44;
 
 const openImportFromPlay = async (page: Page): Promise<void> => {
     await launchHome(page);
-    await getVisibleByTestId(page, HomeScreenSelectors.ImportLink).click();
+    await getVisibleByTestId(page, HomeScreenSelectorsEnum.ImportLink).click();
     await expect(page.getByTestId(ImportScreenSelectorsEnum.Root)).toBeVisible();
 };
 
@@ -118,7 +118,7 @@ test('types on the board with the pad and keyboard, names conflicts and closes f
     await expect(page.getByTestId(ImportScreenSelectorsEnum.PasteButton)).toBeVisible();
 
     await page.getByLabel('Close', { exact: true }).click({ position: sheetBackdropPosition });
-    await expect(getVisibleByTestId(page, HomeScreenSelectors.Root)).toBeVisible();
+    await expect(getVisibleByTestId(page, HomeScreenSelectorsEnum.Root)).toBeVisible();
 });
 
 test('reads the clipboard from the Paste puzzle button and reports text that is not a puzzle', async ({ context, page }) => {
@@ -141,12 +141,12 @@ test('opens an import link and asks before it replaces a game in progress', asyn
     await page.goto(`/import?puzzle=${uniquePuzzle}`);
     await expect(page.getByTestId(ImportScreenSelectorsEnum.Status)).toHaveText(uniqueStatus, { timeout: gameScreenTimeoutMilliseconds });
     await playButton.click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
 
     await sendAppToBackground(page);
-    await expect(page.getByTestId(PauseScreenSelectors.Root)).toBeVisible({ timeout: pauseScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(PauseScreenSelectorsEnum.Root)).toBeVisible({ timeout: pauseScreenTimeoutMilliseconds });
     await bringAppToForeground(page);
-    await expect(page.getByTestId(PauseScreenSelectors.DetailsValue)).toHaveText(/Newbie · 2\.3/u);
+    await expect(page.getByTestId(PauseScreenSelectorsEnum.DetailsValue)).toHaveText(/Newbie · 2\.3/u);
 
     await page.goto(`/import?puzzle=${uniquePuzzle}`);
     await expect(playButton).toBeEnabled({ timeout: gameScreenTimeoutMilliseconds });
@@ -159,7 +159,7 @@ test('opens an import link and asks before it replaces a game in progress', asyn
 
     page.once('dialog', dialog => void dialog.accept());
     await playButton.click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
 
     await quitCurrentGame(page);
 });
@@ -169,10 +169,10 @@ test('returns to the play screen it was opened from after quitting an imported p
     await writeClipboard(context, page, uniquePuzzleLink);
     await page.keyboard.press('ControlOrMeta+V');
     await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
 
     await quitCurrentGame(page);
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toHaveCount(1);
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toHaveCount(1);
 });
 
 test('rejects a completed grid and lets its one-blank control finish', async ({ page }) => {
@@ -185,10 +185,10 @@ test('rejects a completed grid and lets its one-blank control finish', async ({ 
     await page.keyboard.press('Backspace');
     await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeEnabled();
     await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
     await page.getByTestId(cellTestId(8, 8)).click();
     await page.keyboard.press('9');
-    await expect(page.getByTestId(WinnerScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(WinnerScreenSelectorsEnum.Root)).toBeVisible();
 });
 
 test('keeps the full assessment above Play at twice the text size', async ({ page }) => {
@@ -219,7 +219,7 @@ for (const viewport of [
     test(`contains keyboard focus and restores it when closed at ${viewport.width}px`, async ({ page }) => {
         await page.setViewportSize(viewport);
         await launchHome(page);
-        const importLink = getVisibleByTestId(page, HomeScreenSelectors.ImportLink);
+        const importLink = getVisibleByTestId(page, HomeScreenSelectorsEnum.ImportLink);
 
         await importLink.focus();
         await page.keyboard.press('Enter');
@@ -258,7 +258,7 @@ test('recognizes a photo and starts the puzzle', async ({ page }) => {
     await expectPhotoDigits(page);
     await expect(page.getByTestId(ImportScreenSelectorsEnum.Status)).toHaveText(/Ready to play/u);
     await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
 });
 
 test('recognizes an image pasted onto the sheet', async ({ page }) => {
@@ -298,12 +298,12 @@ test('keeps matching handwritten entries, drops wrong entries and starts with no
     await expect(cell(page, '0-6')).toHaveAccessibleName(/2, wrong/u);
     await expect(page.getByTestId(ImportScreenSelectorsEnum.Guidance)).toHaveText('Play clears 1 wrong digit in red');
     await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
     await expect(page.getByTestId(cellTestId(0, 4))).toHaveAccessibleName('Row 1, column 5, 7');
     await expect(page.getByTestId(cellTestId(0, 6))).toHaveAccessibleName('Row 1, column 7, empty');
     await expect(page.getByTestId(UndoButtonSelectorsEnum.Root)).toBeDisabled();
     await page.reload();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
     await expect(page.getByTestId(cellTestId(0, 4))).toHaveAccessibleName('Row 1, column 5, 7');
     await expect(page.getByTestId(cellTestId(0, 6))).toHaveAccessibleName('Row 1, column 7, empty');
 });
@@ -332,7 +332,7 @@ test('starts from printed clues when handwritten entries complete the puzzle', a
     await expect(page.getByTestId(ImportScreenSelectorsEnum.Guidance)).toContainText('Play starts from the printed clues');
     await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
     await expect(page).toHaveURL(/\/game$/u);
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
     await expect(page.getByTestId(cellTestId(0, 4))).toHaveAccessibleName('Row 1, column 5, empty');
 });
 
@@ -363,7 +363,7 @@ test('plays and restores handwritten progress recognized from a photo', async ({
     await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeEnabled();
     await expect(page.getByTestId(ImportScreenSelectorsEnum.Guidance)).toHaveText(/^Play keeps your \d+ digits?$/u);
     await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
     for (const [index, mark] of Array.from(handwriting).entries()) {
         if (mark === 'h') {
             await expect(page.getByTestId(cellTestId(Math.floor(index / 9), index % 9))).toHaveText(puzzle.charAt(index));
@@ -371,7 +371,7 @@ test('plays and restores handwritten progress recognized from a photo', async ({
     }
     await expect(page.getByTestId(UndoButtonSelectorsEnum.Root)).toBeDisabled();
     await page.reload();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
     for (const [index, mark] of Array.from(handwriting).entries()) {
         if (mark === 'h') {
             await expect(page.getByTestId(cellTestId(Math.floor(index / 9), index % 9))).toHaveText(puzzle.charAt(index));

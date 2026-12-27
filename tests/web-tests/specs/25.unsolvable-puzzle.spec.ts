@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { HomeScreenSelectors, SharedScreenSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
+import { HomeScreenSelectorsEnum, SharedScreenSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
 
 import { unsolvableSharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
 import { launchHome } from '../src/utils/launch-home.util.ts';
@@ -29,8 +29,8 @@ test('reports a shared puzzle without a solution by its title only and returns h
     await page.getByTestId(SharedScreenSelectorsEnum.ConfirmButton).click();
 
     await expect.poll(() => dialogMessages).toEqual([invalidSudokuDialog]);
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
-    await expect(page.getByTestId(HomeScreenSelectors.ResumeButton)).toHaveCount(0);
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.ResumeButton)).toHaveCount(0);
 });
 
 test('reports a saved game that can no longer be opened once and starts without it', async ({ page }) => {
@@ -42,9 +42,9 @@ test('reports a saved game that can no longer be opened once and starts without 
 
     await launchHome(page);
     await expect.poll(() => dialogMessages).toEqual([invalidSudokuDialog]);
-    await expect(page.getByTestId(HomeScreenSelectors.ResumeButton)).toHaveCount(0);
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.ResumeButton)).toHaveCount(0);
 
     await launchHome(page);
-    await expect(page.getByTestId(HomeScreenSelectors.ResumeButton)).toHaveCount(0);
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.ResumeButton)).toHaveCount(0);
     expect(dialogMessages).toHaveLength(1);
 });

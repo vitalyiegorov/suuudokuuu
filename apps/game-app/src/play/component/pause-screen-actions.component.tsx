@@ -8,7 +8,7 @@ import { AppLinkButton } from '../../chrome/component/app-link-button.component.
 import { GlassIconButton } from '../../chrome/component/glass-icon-button.component.tsx';
 import { ScreenActionBar } from '../../chrome/component/screen-action-bar.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { PauseScreenSelectors } from '../enum/pause-screen-selectors.enum.ts';
+import { PauseScreenSelectorsEnum } from '../enum/pause-screen-selectors.enum.ts';
 
 import { ExitIcon } from './exit-icon.component.tsx';
 
@@ -23,19 +23,19 @@ export const PauseScreenActions = ({ onQuit, onResume, onShare }: Props) => {
     const { theme } = use(ThemeContext);
 
     const shareButton = (
-        <GlassIconButton accessibilityLabel={t`Share puzzle`} onPress={onShare} testID={PauseScreenSelectors.ShareButton}>
+        <GlassIconButton accessibilityLabel={t`Share puzzle`} onPress={onShare} testID={PauseScreenSelectorsEnum.ShareButton}>
             <ShareIconConstant color={theme.colors.surface.raisedText} />
         </GlassIconButton>
     );
     const quitButton = (
-        <GlassIconButton accessibilityLabel={t`Quit`} onPress={onQuit} testID={PauseScreenSelectors.QuitButton}>
+        <GlassIconButton accessibilityLabel={t`Quit`} onPress={onQuit} testID={PauseScreenSelectorsEnum.QuitButton}>
             <ExitIcon color={theme.colors.danger} />
         </GlassIconButton>
     );
 
     return (
         <ScreenActionBar left={shareButton} right={quitButton}>
-            <AppLinkButton icon={LucidePlay} onPress={onResume} testID={PauseScreenSelectors.ResumeButton} text={t`Continue`} />
+            <AppLinkButton icon={LucidePlay} onPress={onResume} testID={PauseScreenSelectorsEnum.ResumeButton} text={t`Continue`} />
         </ScreenActionBar>
     );
 };

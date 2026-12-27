@@ -4,7 +4,7 @@ import { use, useEffect } from 'react';
 
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
-import { GameContext } from '../context/game.context.tsx';
+import { GameContext } from '../context/game.context.ts';
 import { gameGetArrowTargetCell } from '../util/game-get-arrow-target-cell.util.ts';
 import { gameToggleAutoCandidates } from '../util/game-toggle-auto-candidates.util.ts';
 import { gameToggleCellCandidate } from '../util/game-toggle-cell-candidate.util.ts';

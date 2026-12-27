@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test';
 import {
     ChallengeResultFooterSelectorsEnum,
     CompletedGameItemSelectorsEnum,
-    GameScreenSelectors,
+    GameScreenSelectorsEnum,
     HistoryDifficultySelectorsEnum,
-    HomeScreenSelectors,
+    HomeScreenSelectorsEnum,
     SettingsOptionSheetSelectorsEnum,
     SettingsScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
@@ -34,7 +34,7 @@ test('keeps one owner and preserves settings, the current game and history acros
     await launchHome(page);
     await completeWinningSharedChallenge(page, winningSharedChallengeEncodedConstant);
     await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).click();
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
     await startNewGame(page);
     const savedGrid = await page.getByTestId(/^CellSelectors\.Cell\./u).allTextContents();
 
@@ -43,26 +43,26 @@ test('keeps one owner and preserves settings, the current game and history acros
     await expect(secondPage.getByRole('alert')).toContainText('another tab');
     await secondPage.getByRole('button', { name: 'Try again' }).click();
     await expect(secondPage.getByRole('alert')).toContainText('another tab');
-    await expect(secondPage.getByTestId(GameScreenSelectors.Root)).toHaveCount(0);
+    await expect(secondPage.getByTestId(GameScreenSelectorsEnum.Root)).toHaveCount(0);
 
-    await page.getByTestId(GameScreenSelectors.SettingsButton).click();
+    await page.getByTestId(GameScreenSelectorsEnum.SettingsButton).click();
     await expect(page.getByTestId(SettingsScreenSelectorsEnum.Root)).toBeVisible();
     await page.getByTestId(SettingsScreenSelectorsEnum.CellSpacingOption).click();
     await page.getByTestId(SettingsOptionSheetSelectorsEnum.Root).getByText('Spacious', { exact: true }).click();
     await expect(page.getByTestId(SettingsOptionSheetSelectorsEnum.Root)).not.toBeVisible();
     await page.goto('/play');
-    await expect(page.getByTestId(HomeScreenSelectors.ResumeButton)).toBeVisible();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.ResumeButton)).toBeVisible();
     await page.close();
 
     await secondPage.getByRole('button', { name: 'Try again' }).click();
-    await expect(secondPage.getByTestId(HomeScreenSelectors.ResumeButton)).toBeVisible();
-    await secondPage.getByTestId(HomeScreenSelectors.ResumeButton).click();
-    await expect(secondPage.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(secondPage.getByTestId(HomeScreenSelectorsEnum.ResumeButton)).toBeVisible();
+    await secondPage.getByTestId(HomeScreenSelectorsEnum.ResumeButton).click();
+    await expect(secondPage.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
     expect(await secondPage.getByTestId(/^CellSelectors\.Cell\./u).allTextContents()).toEqual(savedGrid);
-    await secondPage.getByTestId(GameScreenSelectors.SettingsButton).click();
+    await secondPage.getByTestId(GameScreenSelectorsEnum.SettingsButton).click();
     await expect(secondPage.getByTestId(SettingsScreenSelectorsEnum.CellSpacingOption)).toContainText('Spacious');
     await secondPage.goto('/play');
-    await expect(secondPage.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
+    await expect(secondPage.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
     await secondPage.getByText('Stats', { exact: true }).click();
     await secondPage.getByTestId(`${HistoryDifficultySelectorsEnum.Card}.Newbie`).click();
     await expect(secondPage.getByTestId(CompletedGameItemSelectorsEnum.ReplayButton)).toBeVisible();
@@ -72,10 +72,10 @@ test('keeps one owner and preserves settings, the current game and history acros
     await expect(returningPage.getByRole('alert')).toContainText('another tab');
     await secondPage.close();
     await returningPage.getByRole('button', { name: 'Try again' }).click();
-    await expect(returningPage.getByTestId(HomeScreenSelectors.ResumeButton)).toBeVisible();
+    await expect(returningPage.getByTestId(HomeScreenSelectorsEnum.ResumeButton)).toBeVisible();
     await returningPage.reload();
-    await returningPage.getByTestId(HomeScreenSelectors.ResumeButton).click();
-    await expect(returningPage.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await returningPage.getByTestId(HomeScreenSelectorsEnum.ResumeButton).click();
+    await expect(returningPage.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
     expect(await returningPage.getByTestId(/^CellSelectors\.Cell\./u).allTextContents()).toEqual(savedGrid);
 });
 
@@ -88,7 +88,7 @@ test('surfaces a worker that exits before ready and retries with a fresh runtime
     await recoveryPage.close();
     await page.unroute('**/sqlite-opfs-*.js');
     await page.getByRole('button', { name: 'Try again' }).click();
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
 });
 
 test.describe('localized contention', () => {

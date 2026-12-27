@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 import {
-    DailyScreenSelectors,
+    DailyScreenSelectorsEnum,
     HistoryScreenSelectorsEnum,
-    HomeScreenSelectors,
-    MainTabSelectors,
+    HomeScreenSelectorsEnum,
+    MainTabLayoutSelectorsEnum,
     SettingsScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 import vercelConfig from '@suuudokuuu/game-app/vercel.json';
@@ -13,10 +13,10 @@ import { launchHome } from '../src/utils/launch-home.util.ts';
 import type { Page } from '@playwright/test';
 
 const tabs = [
-    { tab: MainTabSelectors.Daily, path: '/daily', screen: DailyScreenSelectors.Root },
-    { tab: MainTabSelectors.Stats, path: '/history', screen: HistoryScreenSelectorsEnum.Root },
-    { tab: MainTabSelectors.Settings, path: '/settings', screen: SettingsScreenSelectorsEnum.Root },
-    { tab: MainTabSelectors.Play, path: '/play', screen: HomeScreenSelectors.Root }
+    { tab: MainTabLayoutSelectorsEnum.Daily, path: '/daily', screen: DailyScreenSelectorsEnum.Root },
+    { tab: MainTabLayoutSelectorsEnum.Stats, path: '/history', screen: HistoryScreenSelectorsEnum.Root },
+    { tab: MainTabLayoutSelectorsEnum.Settings, path: '/settings', screen: SettingsScreenSelectorsEnum.Root },
+    { tab: MainTabLayoutSelectorsEnum.Play, path: '/play', screen: HomeScreenSelectorsEnum.Root }
 ] as const;
 
 const spaRoutePatterns = vercelConfig.routes.flatMap(route =>
@@ -55,13 +55,13 @@ for (const tab of tabs) {
 test('the arrow keys move focus along the tab bar and Enter opens the focused tab', async ({ page }) => {
     await launchHome(page);
 
-    const playTab = page.getByTestId(MainTabSelectors.Play);
-    const settingsTab = page.getByTestId(MainTabSelectors.Settings);
+    const playTab = page.getByTestId(MainTabLayoutSelectorsEnum.Play);
+    const settingsTab = page.getByTestId(MainTabLayoutSelectorsEnum.Settings);
 
     await expect(page.getByRole('tablist')).toBeVisible();
     await playTab.focus();
     await page.keyboard.press('ArrowRight');
-    await expect(page.getByTestId(MainTabSelectors.Daily)).toBeFocused();
+    await expect(page.getByTestId(MainTabLayoutSelectorsEnum.Daily)).toBeFocused();
     await page.keyboard.press('End');
     await expect(settingsTab).toBeFocused();
     await page.keyboard.press('ArrowRight');

@@ -3,12 +3,13 @@ import { useEffect, useRef, useState } from 'react';
 import { isDefined } from '@rnw-community/shared';
 
 import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
-import { winConfettiCelebrationDurationConstant } from '../constant/win-confetti.constant.ts';
 import { WinConfettiContext } from '../context/win-confetti.context.ts';
 
 import { ConfettiBurst } from './confetti-burst.component.tsx';
 
 import type { ReactNode } from 'react';
+
+const celebrationDuration = 5;
 
 interface Props {
     readonly children: ReactNode;
@@ -28,7 +29,7 @@ export const WinConfettiProvider = ({ children }: Props) => {
 
         setIsCelebrating(true);
 
-        celebrationTimeoutRef.current = setTimeout(() => setIsCelebrating(false), winConfettiCelebrationDurationConstant * 1000);
+        celebrationTimeoutRef.current = setTimeout(() => setIsCelebrating(false), celebrationDuration * 1000);
     };
 
     useEffect(

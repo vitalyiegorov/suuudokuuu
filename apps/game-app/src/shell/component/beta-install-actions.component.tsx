@@ -4,9 +4,11 @@ import LucideDownload from 'lucide-react-native/icons/download';
 import { Alert, View } from 'react-native';
 
 import { AppLinkButton } from '../../chrome/component/app-link-button.component.tsx';
-import { BetaAndroidInstallUrl, BetaIosInstallUrl } from '../constant/beta-url.constant.ts';
-import { BetaScreenSelectors } from '../enum/beta-screen-selectors.enum.ts';
+import { BetaScreenSelectorsEnum } from '../enum/beta-screen-selectors.enum.ts';
 import { BetaInstallActionsStyles as styles } from '../style/beta-install-actions.style.ts';
+
+const BetaIosInstallUrl = 'itms-services://?action=download-manifest&url=https%3A%2F%2Fwww.suuudokuuu.com%2Fota%2Fmanifest.plist';
+const BetaAndroidInstallUrl = 'https://www.suuudokuuu.com/api/beta/apk';
 
 export const BetaInstallActions = () => {
     const { t } = useLingui();
@@ -30,7 +32,7 @@ export const BetaInstallActions = () => {
                 icon={LucideDownload}
                 onPress={handleIosPress}
                 style={styles.button}
-                testID={BetaScreenSelectors.IosInstallButton}
+                testID={BetaScreenSelectorsEnum.IosInstallButton}
                 text={t`Install on iOS`}
             />
             <AppLinkButton
@@ -40,7 +42,7 @@ export const BetaInstallActions = () => {
                 icon={LucideDownload}
                 onPress={handleAndroidPress}
                 style={styles.button}
-                testID={BetaScreenSelectors.AndroidInstallButton}
+                testID={BetaScreenSelectorsEnum.AndroidInstallButton}
                 text={t`Download for Android`}
                 variant="secondary"
             />

@@ -4,7 +4,7 @@ import { use } from 'react';
 
 import { AppIconButton } from '../../chrome/component/app-icon-button.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { GameContext } from '../context/game.context.tsx';
+import { GameContext } from '../context/game.context.ts';
 import { AutoCandidatesButtonSelectorsEnum } from '../enum/auto-candidates-button-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { gameToggleAutoCandidates } from '../util/game-toggle-auto-candidates.util.ts';

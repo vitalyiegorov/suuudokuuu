@@ -1,4 +1,4 @@
-export enum GameScreenSelectors {
+export enum GameScreenSelectorsEnum {
     Root = 'GameScreenSelectors.Root',
     ShareButton = 'GameScreenSelectors.ShareButton',
     SettingsButton = 'GameScreenSelectors.SettingsButton',

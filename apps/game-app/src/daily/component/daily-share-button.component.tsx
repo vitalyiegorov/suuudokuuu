@@ -7,7 +7,7 @@ import { AppLinkButton } from '../../chrome/component/app-link-button.component.
 import { useShareGameState } from '../../game/hook/use-share-game-state.hook.ts';
 import { decodeSharedGameState } from '../../game/util/decode-shared-game-state.util.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { DailyShareButtonSelectors } from '../enum/daily-share-button-selectors.enum.ts';
+import { DailyShareButtonSelectorsEnum } from '../enum/daily-share-button-selectors.enum.ts';
 import { DailyShareButtonStyles as styles } from '../style/daily-share-button.style.ts';
 
 const ShareIconSize = 18;
@@ -26,7 +26,7 @@ export const DailyShareButton = ({ encodedState }: Props) => {
             accessibilityLabel={t`Share puzzle`}
             onPress={handleShare}
             style={styles.button}
-            testID={DailyShareButtonSelectors.Button}
+            testID={DailyShareButtonSelectorsEnum.Button}
             variant="primary"
         >
             <ShareIconConstant color={theme.colors.inkText} size={ShareIconSize} />

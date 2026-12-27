@@ -4,7 +4,7 @@ import { defaultSudokuConfig, isEmptyScoredCells } from '@suuudokuuu/generator';
 import { type Ref, createRef, use, useImperativeHandle, useState } from 'react';
 import { View } from 'react-native';
 
-import { GameContext } from '../context/game.context.tsx';
+import { GameContext } from '../context/game.context.ts';
 import { FieldStyles as styles } from '../style/field.style.ts';
 import { gameGetCellKeysToAnimate } from '../util/game-get-cell-keys-to-animate.util.ts';
 

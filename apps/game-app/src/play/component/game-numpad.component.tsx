@@ -8,7 +8,7 @@ import { CandidateInputItem } from '../../game/component/candidate-input-item.co
 import { DigitButtonExhaustedProgressConstant } from '../../game/constant/digit-button-exhausted-progress.constant.ts';
 import { GameNumpadDigitsConstant } from '../../game/constant/game-numpad-digits.constant.ts';
 import { HiddenFromAccessibilityPropsConstant } from '../../game/constant/hidden-from-accessibility-props.constant.ts';
-import { GameContext } from '../../game/context/game.context.tsx';
+import { GameContext } from '../../game/context/game.context.ts';
 import { useGameSnapshot } from '../../game/hook/use-game-snapshot.hook.ts';
 import { gameGetRemainingDigitCounts } from '../../game/util/game-get-remaining-digit-counts.util.ts';
 import { useSettings } from '../../preference/hook/use-settings.hook.ts';

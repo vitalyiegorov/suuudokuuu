@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import {
     HeaderBackButtonSelectorsEnum,
-    HomeScreenSelectors,
+    HomeScreenSelectorsEnum,
     SettingsAppFooterSelectorsEnum,
     SettingsOptionSheetSelectorsEnum,
     SettingsScreenSelectorsEnum,
@@ -49,7 +49,7 @@ test('navigates settings, changes cell spacing, and opens the privacy policy', a
     await expect(page.getByTestId(SettingsScreenSelectorsEnum.Root)).toBeVisible();
 
     await page.getByText('Play', { exact: true }).click();
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
 });
 
 for (const { dismiss, name } of sheetDismissals) {

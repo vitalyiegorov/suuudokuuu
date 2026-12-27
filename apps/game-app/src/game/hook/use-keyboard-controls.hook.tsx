@@ -3,7 +3,7 @@ import { use } from 'react';
 import { isDefined } from '@rnw-community/shared';
 
 import { KeyboardInput } from '../component/keyboard-input.component.tsx';
-import { GameContext } from '../context/game.context.tsx';
+import { GameContext } from '../context/game.context.ts';
 import { gameToggleInputMode } from '../util/game-toggle-input-mode.util.ts';
 import { keyboardKeyToAction } from '../util/keyboard-key-to-action.util.ts';
 

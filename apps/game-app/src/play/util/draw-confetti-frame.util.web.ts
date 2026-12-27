@@ -1,6 +1,6 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { winConfettiPaletteConstant } from '../constant/win-confetti.constant.ts';
+import { winConfettiPaletteConstant } from '../constant/win-confetti-palette.constant.ts';
 
 import { getConfettiPieceFrame } from './get-confetti-piece-frame.util.ts';
 

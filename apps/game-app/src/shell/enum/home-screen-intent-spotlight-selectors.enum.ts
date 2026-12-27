@@ -1,4 +1,4 @@
-export enum HomeScreenIntentSpotlightSelectors {
+export enum HomeScreenIntentSpotlightSelectorsEnum {
     ROOT = 'HomeScreenIntentSpotlightSelectors.Root',
     DISMISS = 'HomeScreenIntentSpotlightSelectors.Dismiss',
     SETUP = 'HomeScreenIntentSpotlightSelectors.Setup',

@@ -12,12 +12,12 @@ import { Alert } from '../../@generic/util/alert.util.ts';
 import { i18nIsRightToLeftLocale } from '../../@generic/util/i18n-is-right-to-left-locale.util.ts';
 import { ChallengeRaceHud } from '../../challenge/component/challenge-race-hud.component.tsx';
 import { ChallengeRecordHud } from '../../challenge/component/challenge-record-hud.component.tsx';
-import { ChallengeScreenshotRecorder } from '../../challenge/component/challenge-screenshot-recorder.component.tsx';
+import { ChallengeScreenshotRecorder } from '../../challenge/component/challenge-screenshot-recorder.component.ts';
 import { Field } from '../../game/component/field.component.tsx';
-import { GameTimerController } from '../../game/component/game-timer-controller.component.tsx';
+import { GameTimerController } from '../../game/component/game-timer-controller.component.ts';
 import { HintPanel } from '../../game/component/hint-panel.component.tsx';
 import { GamePanelConstant } from '../../game/constant/game-panel.constant.ts';
-import { GameContext } from '../../game/context/game.context.tsx';
+import { GameContext } from '../../game/context/game.context.ts';
 import { useBoardGeometry } from '../../game/hook/use-board-geometry.hook.ts';
 import { useCurrentRunValue } from '../../game/hook/use-current-run-value.hook.ts';
 import { useKeyboardControls } from '../../game/hook/use-keyboard-controls.hook.tsx';
@@ -28,13 +28,13 @@ import { useSettings } from '../../preference/hook/use-settings.hook.ts';
 import { useVibration } from '../../preference/hook/use-vibration.hook.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { GameActions } from '../component/game-actions.component.tsx';
-import { GameEngineEvents } from '../component/game-engine-events.component.tsx';
+import { GameEngineEvents } from '../component/game-engine-events.component.ts';
 import { GameInputTools } from '../component/game-input-tools.component.tsx';
 import { GameNumpad } from '../component/game-numpad.component.tsx';
 import { GameShareButton } from '../component/game-share-button.component.tsx';
 import { GameStatusBlock } from '../component/game-status-block.component.tsx';
 import { GameTechniqueBadge } from '../component/game-technique-badge.component.tsx';
-import { GameScreenSelectors } from '../enum/game-screen-selectors.enum.ts';
+import { GameScreenSelectorsEnum } from '../enum/game-screen-selectors.enum.ts';
 import { GameNumpadStyles as numpadStyles } from '../style/game-numpad.style.ts';
 import { GameScreenStyles as styles } from '../style/game-screen.style.ts';
 
@@ -162,7 +162,7 @@ export const GameScreen = () => {
             {...(!keepActiveCell && { onPress: handleDeselectCell })}
             style={styles.container}
             tabIndex={-1}
-            testID={GameScreenSelectors.Root}
+            testID={GameScreenSelectorsEnum.Root}
         >
             <GameTimerController />
             <GameEngineEvents fieldRef={fieldRef} />

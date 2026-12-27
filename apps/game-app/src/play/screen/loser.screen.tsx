@@ -10,7 +10,7 @@ import { CompletedGameResultDetails } from '../component/completed-game-result-d
 import { GameResultPage } from '../component/game-result-page.component.tsx';
 import { LoserScreenActions } from '../component/loser-screen-actions.component.tsx';
 import { LoserScreenResultHero } from '../component/loser-screen-result-hero.component.tsx';
-import { LoserScreenSelectors } from '../enum/loser-screen-selectors.enum.ts';
+import { LoserScreenSelectorsEnum } from '../enum/loser-screen-selectors.enum.ts';
 import { useCompletedGameResult } from '../hook/use-completed-game-result.hook.ts';
 
 export const LoserScreen = () => {
@@ -34,7 +34,7 @@ export const LoserScreen = () => {
     const footer = <LoserScreenActions retrySetup={retrySetup} />;
 
     return (
-        <GameResultPage footer={footer} testID={LoserScreenSelectors.Root}>
+        <GameResultPage footer={footer} testID={LoserScreenSelectorsEnum.Root}>
             <LoserScreenResultHero detailsText={detailsText} progressPercent={progress.percent} />
 
             <CompletedGameTechniqueSummary encodedState={gameStateToString(gameState, SharedPayloadKindEnum.Handoff)} />
@@ -42,10 +42,10 @@ export const LoserScreen = () => {
             <CompletedGameResultDetails
                 resultContext="loser"
                 mistakes={mistakes}
-                mistakesTestID={LoserScreenSelectors.MistakesValue}
-                timeTestID={LoserScreenSelectors.TimeValue}
+                mistakesTestID={LoserScreenSelectorsEnum.MistakesValue}
+                timeTestID={LoserScreenSelectorsEnum.TimeValue}
                 timeText={timeText}
-                ukraineSupportTestID={LoserScreenSelectors.UkraineCta}
+                ukraineSupportTestID={LoserScreenSelectorsEnum.UkraineCta}
             />
         </GameResultPage>
     );

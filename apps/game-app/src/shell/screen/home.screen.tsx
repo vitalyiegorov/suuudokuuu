@@ -17,7 +17,7 @@ import { ChallengeModeSwitch } from '../../challenge/component/challenge-mode-sw
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { CollapsibleChromePage } from '../../chrome/component/collapsible-chrome-page.component.tsx';
 import { ScreenChromeWashAlphaContext } from '../../chrome/context/screen-chrome-wash-alpha.context.ts';
-import { GameContext } from '../../game/context/game.context.tsx';
+import { GameContext } from '../../game/context/game.context.ts';
 import { useConfirmRunReplacement } from '../../game/hook/use-confirm-run-replacement.hook.ts';
 import { useCurrentRun } from '../../game/hook/use-current-run.hook.ts';
 import { useElapsedTime } from '../../game/hook/use-elapsed-time.hook.ts';
@@ -34,8 +34,8 @@ import { HomeScreenOptionCard } from '../component/home-screen-option-card.compo
 import { HomeScreenPlayActions } from '../component/home-screen-play-actions.component.tsx';
 import { HomeScreenSectionHeader } from '../component/home-screen-section-header.component.tsx';
 import { SupportUkrainePill } from '../component/support-ukraine-pill.component.tsx';
-import { DifficultyComplexitySliderInitialIndex } from '../constant/difficulty-complexity-slider.constant.ts';
-import { HomeScreenSelectors } from '../enum/home-screen-selectors.enum.ts';
+import { DifficultyComplexitySliderInitialIndex } from '../constant/difficulty-complexity-slider-initial-index.constant.ts';
+import { HomeScreenSelectorsEnum } from '../enum/home-screen-selectors.enum.ts';
 import { type HomeScreenOptionCardInterface } from '../interface/home-screen-option-card.interface.ts';
 import { StoreIntentSchema } from '../schema/store-intent.schema.ts';
 import { HomeScreenStyles as styles } from '../style/home-screen.style.ts';
@@ -132,7 +132,7 @@ export const HomeScreen = () => {
             descriptionStyles,
             key: option.maxMistakes,
             onPress: handleMaxMistakes(option.maxMistakes),
-            testID: `${HomeScreenSelectors.MistakeOption}.${option.maxMistakes}`,
+            testID: `${HomeScreenSelectorsEnum.MistakeOption}.${option.maxMistakes}`,
             title: option.title,
             titleStyles
         };
@@ -143,7 +143,7 @@ export const HomeScreen = () => {
             <CollapsibleChromePage
                 contentContainerStyle={contentStackStyles}
                 key={pageKey}
-                testID={HomeScreenSelectors.Root}
+                testID={HomeScreenSelectorsEnum.Root}
                 title={getBrand().appName}
                 trailing={<SupportUkrainePill />}
             >

@@ -9,7 +9,7 @@ import { getDifficultyMessage } from '../../@generic/util/get-difficulty-message
 import { useIridescentColor } from '../../chrome/hook/use-iridescent-color.hook.ts';
 import { BlackTextStyles } from '../../chrome/style/black-text.style.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { DifficultyComplexityOptionSelectors } from '../enum/difficulty-complexity-option-selectors.enum.ts';
+import { DifficultyComplexityOptionSelectorsEnum } from '../enum/difficulty-complexity-option-selectors.enum.ts';
 import { DifficultyComplexitySliderStyles as styles } from '../style/difficulty-complexity-slider.style.ts';
 import { difficultyComplexityRailOptionGetColor } from '../util/difficulty-complexity-rail-option-get-color.util.ts';
 
@@ -38,7 +38,7 @@ export const DifficultyComplexityRailInfinityOption = ({ isSelected, onPress, st
             accessibilityRole="button"
             onPress={onPress}
             style={style}
-            testID={`${DifficultyComplexityOptionSelectors.Option}.${DifficultyEnum.Infinity}`}
+            testID={`${DifficultyComplexityOptionSelectorsEnum.Option}.${DifficultyEnum.Infinity}`}
         >
             <Animated.Text allowFontScaling={false} numberOfLines={1} style={labelStyles}>
                 {t(getDifficultyMessage(DifficultyEnum.Infinity))}

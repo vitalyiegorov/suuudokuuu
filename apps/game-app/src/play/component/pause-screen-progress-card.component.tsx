@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { PauseScreenSelectors } from '../enum/pause-screen-selectors.enum.ts';
+import { PauseScreenSelectorsEnum } from '../enum/pause-screen-selectors.enum.ts';
 import { PauseScreenProgressCardStyles as styles } from '../style/pause-screen-progress-card.style.ts';
 
 import { PauseScreenBoardPreview } from './pause-screen-board-preview.component.tsx';
@@ -41,7 +41,7 @@ export const PauseScreenProgressCard = ({ sudoku, label, meta, progressPercent }
                     minimumFontScale={0.72}
                     numberOfLines={1}
                     style={valueStyles}
-                    testID={PauseScreenSelectors.ProgressValue}
+                    testID={PauseScreenSelectorsEnum.ProgressValue}
                 >
                     {percentText}
                 </BlackText>

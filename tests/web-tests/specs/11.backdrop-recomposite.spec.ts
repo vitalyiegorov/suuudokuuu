@@ -1,5 +1,5 @@
 import { type Page, expect, test } from '@playwright/test';
-import { HomeScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
+import { HomeScreenSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
 
 import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util.ts';
 import { launchHome } from '../src/utils/launch-home.util.ts';
@@ -64,7 +64,7 @@ test('clears and restores the backdrop-filter layers when the app returns to vis
     expect(changes).toContain(firstLayerRestored);
     expect(changes.indexOf(firstLayerCleared)).toBeLessThan(changes.indexOf(firstLayerRestored));
 
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
 });
 
 test('clears and restores the backdrop-filter layers when the page is restored from the bfcache', async ({ page }) => {
@@ -80,5 +80,5 @@ test('clears and restores the backdrop-filter layers when the page is restored f
     expect(changes).toContain(firstLayerCleared);
     expect(changes).toContain(firstLayerRestored);
 
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
 });

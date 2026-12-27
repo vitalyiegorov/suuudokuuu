@@ -10,14 +10,14 @@ import { getDifficultyMessage } from '../../@generic/util/get-difficulty-message
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { DailyTintAlpha } from '../constant/daily-tint-alpha.constant.ts';
-import { DailyRecentSolveRowSelectors } from '../enum/daily-recent-solve-row-selectors.enum.ts';
+import { DailyRecentSolveRowSelectorsEnum } from '../enum/daily-recent-solve-row-selectors.enum.ts';
 import { DailyRecentSolveRowStyles as styles } from '../style/daily-recent-solve-row.style.ts';
 import { dailyGetDateString } from '../util/daily-get-date-string.util.ts';
 
 import { DailyDifficultyBars } from './daily-difficulty-bars.component.tsx';
 import { DailyRecentSolveResult } from './daily-recent-solve-result.component.tsx';
 
-import type { DailyCompletedDayInterface } from '../util/daily-get-completed-days.util.ts';
+import type { DailyCompletedDayInterface } from '../interface/daily-completed-day.interface.ts';
 
 const CheckIconSize = 13;
 const CheckStrokeWidth = 3;
@@ -38,7 +38,7 @@ export const DailyRecentSolveRow = ({ day, hasTopDivider }: Props) => {
     const difficultyTextStyles = [styles.difficultyText, { color: hint }];
 
     return (
-        <View style={styles.row} testID={`${DailyRecentSolveRowSelectors.Root}.${day.dayNumber}`}>
+        <View style={styles.row} testID={`${DailyRecentSolveRowSelectorsEnum.Root}.${day.dayNumber}`}>
             {hasTopDivider ? <View style={dividerStyles} /> : null}
 
             <View style={checkBadgeStyles}>

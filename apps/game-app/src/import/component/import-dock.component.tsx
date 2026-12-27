@@ -3,7 +3,7 @@ import { AppButton } from '@suuudokuuu/ui';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { GameContext } from '../../game/context/game.context.tsx';
+import { GameContext } from '../../game/context/game.context.ts';
 import { ImportScreenSelectorsEnum } from '../enum/import-screen-selectors.enum.ts';
 import { ImportDockStyles as styles } from '../style/import-dock.style.ts';
 

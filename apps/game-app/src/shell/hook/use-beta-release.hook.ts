@@ -7,11 +7,13 @@ import * as Atom from 'effect/reactivity/Atom';
 import * as Schema from 'effect/Schema';
 
 import { logErrorCause } from '../../@generic/util/log-error-cause.util.ts';
-import { BetaReleaseApiUrl } from '../constant/beta-url.constant.ts';
 import { BetaReleaseSchema } from '../schema/beta-release.schema.ts';
 
-import type { BetaReleaseState } from '../type/beta-release-state.type.ts';
+import type { BetaReleaseStateType } from '../type/beta-release-state.type.ts';
 
+const BetaReleaseApiPath = '/api/beta/release';
+const BetaProductionOrigin = 'https://www.suuudokuuu.com';
+const BetaReleaseApiUrl = process.env.EXPO_OS === 'web' ? BetaReleaseApiPath : `${BetaProductionOrigin}${BetaReleaseApiPath}`;
 const HttpOkStatus = 200;
 const HttpNotFoundStatus = 404;
 
@@ -32,7 +34,7 @@ const fetchBetaRelease = Effect.gen(function* () {
     return { release, status: 'ready' } as const;
 }).pipe(
     Effect.tapCause(logErrorCause),
-    Effect.orElseSucceed((): BetaReleaseState => ({ status: 'error' }))
+    Effect.orElseSucceed((): BetaReleaseStateType => ({ status: 'error' }))
 );
 
 const betaReleaseAtom = Atom.runtime(FetchHttpClient.layer).atom(fetchBetaRelease);
@@ -40,7 +42,7 @@ const betaReleaseAtom = Atom.runtime(FetchHttpClient.layer).atom(fetchBetaReleas
 export const useBetaRelease = () => {
     const result = useAtomValue(betaReleaseAtom);
     const retry = useAtomRefresh(betaReleaseAtom);
-    const state: BetaReleaseState = AsyncResult.isSuccess(result) && !result.waiting ? result.value : { status: 'loading' };
+    const state: BetaReleaseStateType = AsyncResult.isSuccess(result) && !result.waiting ? result.value : { status: 'loading' };
 
     return { retry, state };
 };

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import {
-    DailyTodaySummarySelectors,
-    GameScreenSelectors,
+    DailyTodaySummarySelectorsEnum,
+    GameScreenSelectorsEnum,
     SettingsOptionSheetSelectorsEnum,
     SettingsScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
@@ -38,7 +38,7 @@ test('writes dates with Latin digits in Bengali', async ({ page }) => {
     await page.getByTestId(`${SettingsOptionSheetSelectorsEnum.Option}.bn`).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'bn');
     await page.goto('/daily');
-    const summary = page.getByTestId(DailyTodaySummarySelectors.Root);
+    const summary = page.getByTestId(DailyTodaySummarySelectorsEnum.Root);
     await expect(summary).toContainText(/\p{Script=Bengali}/u);
     await expect(summary).toContainText(/\d/u);
 });
@@ -64,7 +64,7 @@ for (const dismiss of [false, true]) {
         });
         await launchHome(page);
         await startNewGame(page);
-        await page.getByTestId(GameScreenSelectors.SettingsButton).click();
+        await page.getByTestId(GameScreenSelectorsEnum.SettingsButton).click();
         const settings = page.getByTestId(SettingsScreenSelectorsEnum.Root);
         await expect(settings).toBeVisible();
         await page.getByTestId(SettingsScreenSelectorsEnum.CellSpacingOption).click();

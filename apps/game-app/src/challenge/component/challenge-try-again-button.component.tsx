@@ -3,7 +3,7 @@ import LucideRotateCcw from 'lucide-react-native/icons/rotate-ccw';
 import { use } from 'react';
 
 import { AppLinkButton } from '../../chrome/component/app-link-button.component.tsx';
-import { GameContext } from '../../game/context/game.context.tsx';
+import { GameContext } from '../../game/context/game.context.ts';
 import { decodeSharedGameState } from '../../game/util/decode-shared-game-state.util.ts';
 import { ChallengeTryAgainButtonSelectorsEnum } from '../enum/challenge-try-again-button-selectors.enum.ts';
 

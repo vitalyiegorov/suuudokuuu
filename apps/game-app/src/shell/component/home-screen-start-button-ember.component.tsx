@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import Animated, { Easing, cancelAnimation, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
-import { HomeScreenStartButtonEmberSelectors } from '../enum/home-screen-start-button-ember-selectors.enum.ts';
+import { HomeScreenStartButtonEmberSelectorsEnum } from '../enum/home-screen-start-button-ember-selectors.enum.ts';
 import { HomeScreenStartButtonEmberStyles as styles } from '../style/home-screen-start-button-ember.style.ts';
 
 import type { ReactNode } from 'react';
@@ -11,7 +11,6 @@ import type { StyleProp, ViewStyle } from 'react-native';
 
 const HomeScreenStartButtonEmberEntranceScale = 0.98;
 const HomeScreenStartButtonEmberEntranceDurationMs = 180;
-
 const HomeScreenStartButtonEmberEntranceEasingFirstX = 0.16;
 const HomeScreenStartButtonEmberEntranceEasingFirstY = 1;
 const HomeScreenStartButtonEmberEntranceEasingSecondX = 0.3;
@@ -55,8 +54,8 @@ export const HomeScreenStartButtonEmber = ({ children, isLoading, onPress, style
     const animatedStyles = reduceMotion ? [] : [entranceStyle];
     const emberWrapperStyle = [resolveUnistyleForAnimated(styles.emberWrapper), ...animatedStyles];
     const emberWrapperTestId = reduceMotion
-        ? HomeScreenStartButtonEmberSelectors.StaticRoot
-        : HomeScreenStartButtonEmberSelectors.AnimatedRoot;
+        ? HomeScreenStartButtonEmberSelectorsEnum.StaticRoot
+        : HomeScreenStartButtonEmberSelectorsEnum.AnimatedRoot;
 
     return (
         <Animated.View style={emberWrapperStyle} testID={emberWrapperTestId}>

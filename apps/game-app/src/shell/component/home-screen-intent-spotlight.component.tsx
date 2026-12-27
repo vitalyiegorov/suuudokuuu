@@ -14,7 +14,7 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { HomeScreenIntentSpotlightSelectors } from '../enum/home-screen-intent-spotlight-selectors.enum.ts';
+import { HomeScreenIntentSpotlightSelectorsEnum } from '../enum/home-screen-intent-spotlight-selectors.enum.ts';
 import { StoreIntentEnum } from '../enum/store-intent.enum.ts';
 import { HomeScreenIntentSpotlightStyles as styles } from '../style/home-screen-intent-spotlight.style.ts';
 
@@ -61,7 +61,11 @@ export const HomeScreenIntentSpotlight = ({ intent, difficultyLabel, mistakesTit
     };
 
     return (
-        <Animated.View style={resolveUnistyleForAnimated(styles.card)} testID={HomeScreenIntentSpotlightSelectors.ROOT} {...animationProps}>
+        <Animated.View
+            style={resolveUnistyleForAnimated(styles.card)}
+            testID={HomeScreenIntentSpotlightSelectorsEnum.ROOT}
+            {...animationProps}
+        >
             <View style={styles.header}>
                 <View accessible={false} style={styles.glyph}>
                     <Icon color={theme.colors.text.primary} size={18} />
@@ -75,7 +79,7 @@ export const HomeScreenIntentSpotlight = ({ intent, difficultyLabel, mistakesTit
                     hitSlop={4}
                     onPress={handleDismiss}
                     style={styles.dismiss}
-                    testID={HomeScreenIntentSpotlightSelectors.DISMISS}
+                    testID={HomeScreenIntentSpotlightSelectorsEnum.DISMISS}
                 >
                     <LucideX color={theme.colors.text.hint} size={18} />
                 </Pressable>
@@ -83,7 +87,7 @@ export const HomeScreenIntentSpotlight = ({ intent, difficultyLabel, mistakesTit
             <BlackText maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={styles.body}>
                 {t(body)}
             </BlackText>
-            <View style={styles.chips} testID={HomeScreenIntentSpotlightSelectors.SETUP}>
+            <View style={styles.chips} testID={HomeScreenIntentSpotlightSelectorsEnum.SETUP}>
                 <HomeScreenIntentChip label={difficultyLabel} />
                 <HomeScreenIntentChip label={mistakesTitle} />
             </View>

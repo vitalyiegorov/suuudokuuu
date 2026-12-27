@@ -8,7 +8,7 @@ import { Page } from '../chrome/component/page.component.tsx';
 import { PageHorizontalSafeAreaEdges } from '../chrome/constant/page-horizontal-safe-area-edges.constant.ts';
 import { useCurrentRun } from '../game/hook/use-current-run.hook.ts';
 import { PauseScreen } from '../play/screen/pause.screen.tsx';
-import { DismissToHome } from '../shell/component/dismiss-to-home.component.tsx';
+import { DismissToHome } from '../shell/component/dismiss-to-home.component.ts';
 
 export default function PausePage() {
     const { t } = useLingui();

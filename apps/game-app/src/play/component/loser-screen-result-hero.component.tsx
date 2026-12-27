@@ -6,7 +6,7 @@ import { View } from 'react-native';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { GameResultHeroIconSize } from '../constant/game-result-hero-icon-size.constant.ts';
-import { LoserScreenSelectors } from '../enum/loser-screen-selectors.enum.ts';
+import { LoserScreenSelectorsEnum } from '../enum/loser-screen-selectors.enum.ts';
 import { LoserScreenResultHeroStyles as styles } from '../style/loser-screen-result-hero.style.ts';
 
 import { GameResultHeroValue } from './game-result-hero-value.component.tsx';
@@ -30,7 +30,11 @@ export const LoserScreenResultHero = ({ detailsText, progressPercent }: Props) =
             icon={<LucideCircleX color={theme.colors.danger} size={GameResultHeroIconSize} strokeWidth={2.2} />}
             titleText={t`Better luck next time!`}
         >
-            <GameResultHeroValue eyebrowText={t`You got to`} testID={LoserScreenSelectors.ProgressValue} valueText={progressPercentText} />
+            <GameResultHeroValue
+                eyebrowText={t`You got to`}
+                testID={LoserScreenSelectorsEnum.ProgressValue}
+                valueText={progressPercentText}
+            />
 
             <View style={reasonPillStyles}>
                 <LucideCircleX color={theme.colors.danger} size={18} strokeWidth={2.6} />

@@ -1,6 +1,6 @@
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
-import { winConfettiPaletteConstant } from '../constant/win-confetti.constant.ts';
+import { winConfettiPaletteConstant } from '../constant/win-confetti-palette.constant.ts';
 import { ConfettiPieceStyles as styles } from '../style/confetti-piece.style.ts';
 import { getConfettiPieceFrame } from '../util/get-confetti-piece-frame.util.ts';
 

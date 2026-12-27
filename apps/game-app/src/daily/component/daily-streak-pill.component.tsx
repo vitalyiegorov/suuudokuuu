@@ -8,7 +8,7 @@ import { applyColorAlpha } from '../../@generic/util/apply-color-alpha.util.ts';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { DailyTintAlpha } from '../constant/daily-tint-alpha.constant.ts';
-import { DailyStreakPillSelectors } from '../enum/daily-streak-pill-selectors.enum.ts';
+import { DailyStreakPillSelectorsEnum } from '../enum/daily-streak-pill-selectors.enum.ts';
 import { DailyStreakPillStyles as styles } from '../style/daily-streak-pill.style.ts';
 
 const FlameIconSize = 20;
@@ -33,11 +33,11 @@ export const DailyStreakPill = ({ isTodaySolved, streak }: Props) => {
             accessibilityRole="text"
             accessible
             style={rootStyles}
-            testID={DailyStreakPillSelectors.Root}
+            testID={DailyStreakPillSelectorsEnum.Root}
         >
             <LucideFlame color={accentColor} fill={flameFill} size={FlameIconSize} />
 
-            <BlackText style={streakStyles} testID={DailyStreakPillSelectors.Streak}>
+            <BlackText style={streakStyles} testID={DailyStreakPillSelectorsEnum.Streak}>
                 {streak}
             </BlackText>
         </View>

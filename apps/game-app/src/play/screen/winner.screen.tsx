@@ -19,7 +19,7 @@ import { GameResultPage } from '../component/game-result-page.component.tsx';
 import { WinnerCalmResultHero } from '../component/winner-calm-result-hero.component.tsx';
 import { WinnerResultHero } from '../component/winner-result-hero.component.tsx';
 import { WinnerScreenActions } from '../component/winner-screen-actions.component.tsx';
-import { WinnerScreenSelectors } from '../enum/winner-screen-selectors.enum.ts';
+import { WinnerScreenSelectorsEnum } from '../enum/winner-screen-selectors.enum.ts';
 import { useCompletedGameResult } from '../hook/use-completed-game-result.hook.ts';
 
 export const WinnerScreen = () => {
@@ -71,7 +71,7 @@ export const WinnerScreen = () => {
     );
 
     return (
-        <GameResultPage footer={footer} testID={WinnerScreenSelectors.Root}>
+        <GameResultPage footer={footer} testID={WinnerScreenSelectorsEnum.Root}>
             {resultHero}
 
             {dailySummary}
@@ -81,10 +81,10 @@ export const WinnerScreen = () => {
             <CompletedGameResultDetails
                 resultContext="winner"
                 mistakes={mistakes}
-                mistakesTestID={WinnerScreenSelectors.MistakesValue}
-                timeTestID={WinnerScreenSelectors.TimeValue}
+                mistakesTestID={WinnerScreenSelectorsEnum.MistakesValue}
+                timeTestID={WinnerScreenSelectorsEnum.TimeValue}
                 timeText={timeText}
-                ukraineSupportTestID={WinnerScreenSelectors.UkraineSupportCta}
+                ukraineSupportTestID={WinnerScreenSelectorsEnum.UkraineSupportCta}
             />
         </GameResultPage>
     );

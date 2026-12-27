@@ -10,9 +10,9 @@ import { GameResultHomeButton } from '../../chrome/component/game-result-home-bu
 import { GlassIconButton } from '../../chrome/component/glass-icon-button.component.tsx';
 import { ScreenActionBar } from '../../chrome/component/screen-action-bar.component.tsx';
 import { PuzzleShareButton } from '../../game/component/puzzle-share-button.component.tsx';
-import { GameContext } from '../../game/context/game.context.tsx';
+import { GameContext } from '../../game/context/game.context.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { WinnerScreenSelectors } from '../enum/winner-screen-selectors.enum.ts';
+import { WinnerScreenSelectorsEnum } from '../enum/winner-screen-selectors.enum.ts';
 import { WinnerScreenActionsStyles as styles } from '../style/winner-screen-actions.style.ts';
 
 import { PlayAgainButton } from './play-again-button.component.tsx';
@@ -34,7 +34,7 @@ export const WinnerScreenActions = ({ gameState, retrySetup }: Props) => {
     const isChallengeShareable = isChallengeRecording(gameState);
     const isPuzzleShareable = !gameState.isChallengeRun && !hasRival;
     const handlePlayAgain = () => create(retrySetup);
-    const homeAction = <GameResultHomeButton accessibilityLabel={t`Home`} testID={WinnerScreenSelectors.HomeButton} />;
+    const homeAction = <GameResultHomeButton accessibilityLabel={t`Home`} testID={WinnerScreenSelectorsEnum.HomeButton} />;
 
     if (isChallengeShareable || isPuzzleShareable) {
         const playAgainAction = (
@@ -42,7 +42,7 @@ export const WinnerScreenActions = ({ gameState, retrySetup }: Props) => {
                 accessibilityLabel={t`Play again`}
                 isLoading={isCreatingGame}
                 onPress={handlePlayAgain}
-                testID={WinnerScreenSelectors.PlayAgainButton}
+                testID={WinnerScreenSelectorsEnum.PlayAgainButton}
             >
                 <LucideRotateCcw color={theme.colors.surface.raisedText} />
             </GlassIconButton>

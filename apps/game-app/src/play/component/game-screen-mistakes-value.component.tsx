@@ -3,7 +3,7 @@ import { use } from 'react';
 import { Text } from 'react-native';
 
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { GameScreenSelectors } from '../enum/game-screen-selectors.enum.ts';
+import { GameScreenSelectorsEnum } from '../enum/game-screen-selectors.enum.ts';
 import { GameScreenMetricsStyles as styles } from '../style/game-screen-metrics.style.ts';
 
 interface Props {
@@ -19,9 +19,9 @@ export const GameScreenMistakesValue = ({ maxMistakes, maxMistakesReached, mista
 
     return (
         <Text maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} numberOfLines={1} style={mistakesTextStyles}>
-            <Text testID={GameScreenSelectors.MistakesCount}>{mistakes}</Text>
+            <Text testID={GameScreenSelectorsEnum.MistakesCount}>{mistakes}</Text>
             <Text>/</Text>
-            <Text testID={GameScreenSelectors.MaxMistakesAllowed}>{maxMistakes}</Text>
+            <Text testID={GameScreenSelectorsEnum.MaxMistakesAllowed}>{maxMistakes}</Text>
         </Text>
     );
 };

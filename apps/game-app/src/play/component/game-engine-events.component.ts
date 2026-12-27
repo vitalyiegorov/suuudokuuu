@@ -4,7 +4,7 @@ import { use } from 'react';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { GameContext } from '../../game/context/game.context.tsx';
+import { GameContext } from '../../game/context/game.context.ts';
 import { useCurrentRun } from '../../game/hook/use-current-run.hook.ts';
 import { useElapsedTime } from '../../game/hook/use-elapsed-time.hook.ts';
 import { useVibration } from '../../preference/hook/use-vibration.hook.ts';

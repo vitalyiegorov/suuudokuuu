@@ -6,7 +6,7 @@ import { View } from 'react-native';
 
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { DailyStreakSummarySelectors } from '../enum/daily-streak-summary-selectors.enum.ts';
+import { DailyStreakSummarySelectorsEnum } from '../enum/daily-streak-summary-selectors.enum.ts';
 import { DailyStreakSummaryStyles as styles } from '../style/daily-streak-summary.style.ts';
 
 interface Props {
@@ -24,17 +24,17 @@ export const DailyStreakSummary = ({ bestStreak, streak }: Props) => {
     const bestStreakText = t({ message: plural(bestStreak, { one: 'Best streak: # day', other: 'Best streak: # days' }) });
 
     return (
-        <AppSurfaceCard size="compact" testID={DailyStreakSummarySelectors.Root}>
+        <AppSurfaceCard size="compact" testID={DailyStreakSummarySelectorsEnum.Root}>
             <View style={styles.content}>
                 <BlackText style={labelStyles}>
                     <Trans>Daily challenge</Trans>
                 </BlackText>
 
-                <BlackText style={valueStyles} testID={DailyStreakSummarySelectors.Streak}>
+                <BlackText style={valueStyles} testID={DailyStreakSummarySelectorsEnum.Streak}>
                     {streakText}
                 </BlackText>
 
-                <BlackText style={labelStyles} testID={DailyStreakSummarySelectors.BestStreak}>
+                <BlackText style={labelStyles} testID={DailyStreakSummarySelectorsEnum.BestStreak}>
                     {bestStreakText}
                 </BlackText>
             </View>

@@ -4,7 +4,7 @@ import { use } from 'react';
 
 import { emptyFn } from '@rnw-community/shared';
 
-import { GameContext } from '../context/game.context.tsx';
+import { GameContext } from '../context/game.context.ts';
 import { HintPanelSelectorsEnum } from '../enum/hint-panel-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { HintPanelStyles as styles } from '../style/hint-panel.style.ts';

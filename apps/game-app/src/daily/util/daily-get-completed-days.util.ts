@@ -1,15 +1,9 @@
 import { findDailyDifficulty } from '@suuudokuuu/puzzle-forge';
 
-import type { DifficultyEnum } from '@suuudokuuu/generator';
+import type { DailyCompletedDayInterface } from '../interface/daily-completed-day.interface.ts';
 import type { DailyResultType } from '@suuudokuuu/progress';
 
 const DailyHistoryLength = 10;
-
-export interface DailyCompletedDayInterface {
-    readonly dayNumber: number;
-    readonly difficulty: DifficultyEnum | undefined;
-    readonly result: DailyResultType | undefined;
-}
 
 export const dailyGetCompletedDays = (
     completedDayNumbers: readonly number[],

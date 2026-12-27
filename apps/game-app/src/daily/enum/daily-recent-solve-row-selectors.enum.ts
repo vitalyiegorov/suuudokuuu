@@ -1,3 +1,3 @@
-export enum DailyRecentSolveRowSelectors {
+export enum DailyRecentSolveRowSelectorsEnum {
     Root = 'DailyRecentSolveRowSelectors.Root'
 }

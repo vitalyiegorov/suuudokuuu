@@ -3,7 +3,7 @@ import { Pressable } from 'react-native';
 
 import { getDifficultyMessage } from '../../@generic/util/get-difficulty-message.util.ts';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
-import { DifficultyComplexityOptionSelectors } from '../enum/difficulty-complexity-option-selectors.enum.ts';
+import { DifficultyComplexityOptionSelectorsEnum } from '../enum/difficulty-complexity-option-selectors.enum.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
@@ -23,7 +23,7 @@ export const DifficultyComplexityOption = ({ difficulty, labelStyle, onPress, st
             accessibilityRole="button"
             onPress={onPress}
             style={style}
-            testID={`${DifficultyComplexityOptionSelectors.Option}.${difficulty}`}
+            testID={`${DifficultyComplexityOptionSelectorsEnum.Option}.${difficulty}`}
         >
             <BlackText numberOfLines={1} style={labelStyle}>
                 {t(getDifficultyMessage(difficulty))}

@@ -7,7 +7,7 @@ import { Pressable, View } from 'react-native';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { useResumeGame } from '../../game/hook/use-resume-game.hook.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { HomeScreenSelectors } from '../enum/home-screen-selectors.enum.ts';
+import { HomeScreenSelectorsEnum } from '../enum/home-screen-selectors.enum.ts';
 import { HomeScreenStyles as styles } from '../style/home-screen.style.ts';
 
 const ContinueIconSize = 18;
@@ -28,7 +28,12 @@ export const HomeScreenContinueRow = ({ currentElapsedTimeText, currentProgressT
     const continueProgressTextStyles = [styles.continueProgressText, { color: theme.colors.inkText }];
 
     return (
-        <Pressable accessibilityRole="button" onPress={handleContinue} style={continueRowStyles} testID={HomeScreenSelectors.ResumeButton}>
+        <Pressable
+            accessibilityRole="button"
+            onPress={handleContinue}
+            style={continueRowStyles}
+            testID={HomeScreenSelectorsEnum.ResumeButton}
+        >
             <View style={styles.continueContent}>
                 <View style={continueIconStyles}>
                     <Play color={theme.colors.ink} fill={theme.colors.ink} size={ContinueIconSize} />

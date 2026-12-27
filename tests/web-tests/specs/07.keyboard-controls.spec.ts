@@ -3,7 +3,7 @@ import {
     AutoCandidatesButtonSelectorsEnum,
     CandidateInputItemSelectorsEnum,
     ChallengeResultScreenSelectorsEnum,
-    GameScreenSelectors
+    GameScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
 import {
@@ -52,7 +52,7 @@ test('escape opens the quit confirmation instead of silently deselecting', async
     await page.keyboard.press('Escape');
 
     await expect.poll(() => dialogMessage).toContain('Stop current run?');
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
 });
 
 test('toggles pencil mode with Space and the N key, and marks a pencil candidate with Shift+Digit without switching modes', async ({
@@ -138,14 +138,14 @@ test('keeps the root game screen out of the tab order so Tab and Space never out
     await launchHome(page);
     await startNewGame(page);
 
-    const root = page.getByTestId(GameScreenSelectors.Root);
+    const root = page.getByTestId(GameScreenSelectorsEnum.Root);
     await expect(root).toHaveAttribute('tabindex', '-1');
     await expect(root).toHaveCSS('outline-style', 'none');
 
     await page.keyboard.press('Tab');
 
     const focusedTestId = await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? '');
-    expect(focusedTestId).not.toBe(GameScreenSelectors.Root);
+    expect(focusedTestId).not.toBe(GameScreenSelectorsEnum.Root);
 
     await root.focus();
     const scrollYBeforeSpace = await page.evaluate(() => window.scrollY);

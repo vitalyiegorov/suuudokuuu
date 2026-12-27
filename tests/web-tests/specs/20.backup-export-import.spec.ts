@@ -3,7 +3,7 @@ import {
     ChallengeResultFooterSelectorsEnum,
     CompletedGameItemSelectorsEnum,
     HistoryDifficultySelectorsEnum,
-    HomeScreenSelectors,
+    HomeScreenSelectorsEnum,
     SettingsScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
@@ -22,7 +22,7 @@ test('exports progress to a file and restores it in a fresh browser', async ({ b
     await launchHome(page);
     await completeWinningSharedChallenge(page, winningSharedChallengeEncodedConstant);
     await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).click();
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
     await openSettings(page);
 
     const downloadPromise = page.waitForEvent('download');

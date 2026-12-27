@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import {
     ChallengeResultFooterSelectorsEnum,
     ChallengeResultScreenSelectorsEnum,
-    HomeScreenSelectors
+    HomeScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
 import {
@@ -25,7 +25,7 @@ test('wins a shared challenge and returns home from the result screen', async ({
     await expect(page.getByTestId(ChallengeResultScreenSelectorsEnum.UkraineSupportCta)).toBeVisible();
 
     await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).click();
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
 });
 
 test('shows the rival rating inline on a rated challenge win', async ({ page }) => {

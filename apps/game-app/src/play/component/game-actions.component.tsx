@@ -6,7 +6,7 @@ import { View } from 'react-native';
 import { isDefined } from '@rnw-community/shared';
 
 import { AppIconButton } from '../../chrome/component/app-icon-button.component.tsx';
-import { GameScreenSelectors } from '../enum/game-screen-selectors.enum.ts';
+import { GameScreenSelectorsEnum } from '../enum/game-screen-selectors.enum.ts';
 import { GameActionsStyles as styles } from '../style/game-actions.style.ts';
 
 import { ExitIcon } from './exit-icon.component.tsx';
@@ -31,7 +31,7 @@ export const GameActions = ({ actionIconColor, onExit, onOpenSettings, onPause, 
                     accessibilityLabel={t`Pause`}
                     hitSlop={10}
                     onPress={onPause}
-                    testID={GameScreenSelectors.PauseButton}
+                    testID={GameScreenSelectorsEnum.PauseButton}
                     variant="inverted"
                 >
                     <LucidePause color={actionIconColor} />
@@ -42,7 +42,7 @@ export const GameActions = ({ actionIconColor, onExit, onOpenSettings, onPause, 
                 accessibilityLabel={t`Game settings`}
                 hitSlop={10}
                 onPress={onOpenSettings}
-                testID={GameScreenSelectors.SettingsButton}
+                testID={GameScreenSelectorsEnum.SettingsButton}
                 variant="inverted"
             >
                 <LucideSettings color={actionIconColor} />
@@ -51,7 +51,7 @@ export const GameActions = ({ actionIconColor, onExit, onOpenSettings, onPause, 
                 accessibilityLabel={t`Stop this run`}
                 hitSlop={10}
                 onPress={onExit}
-                testID={GameScreenSelectors.QuitButton}
+                testID={GameScreenSelectorsEnum.QuitButton}
                 variant="inverted"
             >
                 <ExitIcon color={actionIconColor} />

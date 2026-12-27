@@ -8,7 +8,7 @@ import { BetaInstallActions } from '../component/beta-install-actions.component.
 import { BetaLoadingStatus } from '../component/beta-loading-status.component.tsx';
 import { BetaPlatformInstructions } from '../component/beta-platform-instructions.component.tsx';
 import { BetaReleaseDetails } from '../component/beta-release-details.component.tsx';
-import { BetaScreenSelectors } from '../enum/beta-screen-selectors.enum.ts';
+import { BetaScreenSelectorsEnum } from '../enum/beta-screen-selectors.enum.ts';
 import { useBetaRelease } from '../hook/use-beta-release.hook.ts';
 import { BetaScreenStyles as styles } from '../style/beta-screen.style.ts';
 
@@ -17,7 +17,11 @@ export const BetaScreen = () => {
     const { retry, state } = useBetaRelease();
 
     return (
-        <CollapsibleChromePage contentContainerStyle={styles.scrollContent} testID={BetaScreenSelectors.Root} title={t`Development builds`}>
+        <CollapsibleChromePage
+            contentContainerStyle={styles.scrollContent}
+            testID={BetaScreenSelectorsEnum.Root}
+            title={t`Development builds`}
+        >
             {state.status === 'loading' && <BetaLoadingStatus />}
             {state.status === 'empty' && <BetaEmptyStatus />}
             {state.status === 'error' && <BetaErrorStatus onRetry={retry} />}

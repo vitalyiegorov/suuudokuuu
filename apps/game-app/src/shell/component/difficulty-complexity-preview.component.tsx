@@ -4,16 +4,15 @@ import { View } from 'react-native';
 import { ChallengeConditionsRow } from '../../challenge/component/challenge-conditions-row.component.tsx';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import {
-    DifficultyComplexitySliderActiveCellBaseCount,
-    DifficultyComplexitySliderActiveCellStep,
-    DifficultyComplexitySliderGridCells,
-    DifficultyComplexitySliderPreviewCellBaseOpacity,
-    DifficultyComplexitySliderPreviewCellOpacityStep
-} from '../constant/difficulty-complexity-slider.constant.ts';
+import { DifficultyComplexityPreviewCells } from '../constant/difficulty-complexity-preview-cells.constant.ts';
 import { DifficultyComplexitySliderStyles as styles } from '../style/difficulty-complexity-slider.style.ts';
 
 import { DifficultyComplexityPreviewCell } from './difficulty-complexity-preview-cell.component.tsx';
+
+const DifficultyComplexitySliderActiveCellBaseCount = 5;
+const DifficultyComplexitySliderActiveCellStep = 4;
+const DifficultyComplexitySliderPreviewCellBaseOpacity = 0.44;
+const DifficultyComplexitySliderPreviewCellOpacityStep = 0.1;
 
 interface Props {
     readonly isChallengeMode: boolean;
@@ -54,7 +53,7 @@ export const DifficultyComplexityPreview = (props: Props) => {
     return (
         <View style={previewStyles}>
             <View style={previewGridFrameStyles}>
-                <View style={styles.previewGrid}>{DifficultyComplexitySliderGridCells.map(renderPreviewCell)}</View>
+                <View style={styles.previewGrid}>{DifficultyComplexityPreviewCells.map(renderPreviewCell)}</View>
             </View>
             <View style={styles.previewText}>
                 <BlackText style={titleStyles}>{selectedDifficultyLabel}</BlackText>

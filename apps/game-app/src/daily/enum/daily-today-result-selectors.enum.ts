@@ -1,3 +1,3 @@
-export enum DailyTodayResultSelectors {
+export enum DailyTodayResultSelectorsEnum {
     Root = 'DailyTodayResultSelectors.Root'
 }

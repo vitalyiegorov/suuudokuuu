@@ -11,7 +11,7 @@ import { PageSafeAreaEdges } from '../chrome/constant/page-safe-area-edges.const
 import { useCurrentRun } from '../game/hook/use-current-run.hook.ts';
 import { GameScreen } from '../play/screen/game.screen.tsx';
 import { PauseScreen } from '../play/screen/pause.screen.tsx';
-import { DismissToHome } from '../shell/component/dismiss-to-home.component.tsx';
+import { DismissToHome } from '../shell/component/dismiss-to-home.component.ts';
 
 export default function GamePage() {
     const { t } = useLingui();

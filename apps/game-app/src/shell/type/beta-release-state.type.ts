@@ -1,7 +1,7 @@
-import type { BetaRelease } from '../schema/beta-release.schema.ts';
+import type { BetaReleaseType } from './beta-release.type.ts';
 
-export type BetaReleaseState =
+export type BetaReleaseStateType =
     | { readonly status: 'loading' }
-    | { readonly status: 'ready'; readonly release: BetaRelease }
+    | { readonly status: 'ready'; readonly release: BetaReleaseType }
     | { readonly status: 'empty' }
     | { readonly status: 'error' };

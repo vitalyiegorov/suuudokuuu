@@ -9,7 +9,7 @@ import { use, useCallback, useState } from 'react';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { GameContext } from '../../game/context/game.context.tsx';
+import { GameContext } from '../../game/context/game.context.ts';
 import { useCurrentRun } from '../../game/hook/use-current-run.hook.ts';
 import { usePlayerStats } from '../../history/hook/use-player-stats.hook.ts';
 import { useSettings } from '../../preference/hook/use-settings.hook.ts';

@@ -7,17 +7,18 @@ import { Alert, Text, View } from 'react-native';
 
 import { AppLinkButton } from '../../chrome/component/app-link-button.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { BetaCommitUrlPrefix } from '../constant/beta-url.constant.ts';
-import { BetaScreenSelectors } from '../enum/beta-screen-selectors.enum.ts';
+import { BetaScreenSelectorsEnum } from '../enum/beta-screen-selectors.enum.ts';
 import { BetaReleaseDetailsStyles as styles } from '../style/beta-release-details.style.ts';
 
-import type { BetaRelease } from '../schema/beta-release.schema.ts';
+import type { BetaReleaseType } from '../type/beta-release.type.ts';
+
+const BetaCommitUrlPrefix = 'https://github.com/vitalyiegorov/suuudokuuu/commit/';
 
 const formatBetaDate = (date: string, locale: string): string =>
     new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(date));
 
 interface Props {
-    readonly release: BetaRelease;
+    readonly release: BetaReleaseType;
 }
 
 export const BetaReleaseDetails = ({ release }: Props) => {
@@ -65,7 +66,7 @@ export const BetaReleaseDetails = ({ release }: Props) => {
                     onPress={handleCommitPress}
                     size="compact"
                     style={styles.commitButton}
-                    testID={BetaScreenSelectors.CommitButton}
+                    testID={BetaScreenSelectorsEnum.CommitButton}
                     text={t`Commit ${commitShortSha}`}
                     variant="secondary"
                 />

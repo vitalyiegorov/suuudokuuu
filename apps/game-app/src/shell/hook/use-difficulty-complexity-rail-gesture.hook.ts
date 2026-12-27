@@ -5,9 +5,10 @@ import { useSharedValue, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
-import { DifficultyComplexitySliderProgressAnimationDurationMs } from '../constant/difficulty-complexity-slider.constant.ts';
 
 import type { LayoutChangeEvent } from 'react-native';
+
+const DifficultyComplexitySliderProgressAnimationDurationMs = 220;
 
 interface Parameters {
     readonly difficultyStopFraction: number;

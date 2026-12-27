@@ -6,7 +6,7 @@ import { View } from 'react-native';
 import { Difficulties } from '../../@generic/constant/difficulties.constant.ts';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { DifficultyComplexitySliderInitialIndex } from '../constant/difficulty-complexity-slider.constant.ts';
+import { DifficultyComplexitySliderInitialIndex } from '../constant/difficulty-complexity-slider-initial-index.constant.ts';
 import { DifficultyComplexitySliderStyles as styles } from '../style/difficulty-complexity-slider.style.ts';
 
 import { DifficultyComplexityRail } from './difficulty-complexity-rail.component.tsx';

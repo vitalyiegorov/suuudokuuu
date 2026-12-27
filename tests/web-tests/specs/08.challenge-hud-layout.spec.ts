@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ChallengeRaceHudSelectorsEnum, GameScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
+import { ChallengeRaceHudSelectorsEnum, GameScreenSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
 
 import { losingSharedChallengeEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
 import { acceptSharedChallenge } from '../src/utils/accept-shared-challenge.util.ts';
@@ -54,7 +54,7 @@ test('positions the rival-race challenge HUD for the current layout', async ({ p
         expect(hudBox.y).toBeLessThan(boardTopLeftBox.y);
         expect(hudBox.width / viewportSize.width).toBeGreaterThan(compactHudWidthRatio);
     } else {
-        const statusScoreBox = await getRequiredBoundingBox(page.getByTestId(GameScreenSelectors.Score));
+        const statusScoreBox = await getRequiredBoundingBox(page.getByTestId(GameScreenSelectorsEnum.Score));
         const boardBottomRightBox = await getRequiredBoundingBox(
             page.getByTestId(cellTestId(boardBottomRightCellY, boardBottomRightCellX))
         );

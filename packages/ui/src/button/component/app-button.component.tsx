@@ -7,7 +7,7 @@ import { AppButtonStyles as styles } from '../style/app-button.style.ts';
 import { appButtonGetTextColor } from '../util/app-button-get-text-color.util.ts';
 
 import { AppButtonIcon } from './app-button-icon.component.tsx';
-import { AppButtonLoader } from './app-button-loader.component.tsx';
+import { AppButtonLoader } from './app-button-loader.component.ts';
 
 import type { AppButtonVariantType } from '../type/app-button-variant.type.ts';
 import type { UnistylesThemeInterface } from '@suuudokuuu/theme';

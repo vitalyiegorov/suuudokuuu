@@ -6,10 +6,12 @@ import { cs } from '@rnw-community/shared';
 
 import { applyColorAlpha } from '../../@generic/util/apply-color-alpha.util.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { FloatingTabBarFocusedSegmentAlpha, FloatingTabBarLabelMinimumScale } from '../constant/floating-tab-bar.constant.ts';
 import { FloatingTabBarItemStyles as styles } from '../style/floating-tab-bar-item.style.ts';
 
 import type { ReactNode } from 'react';
+
+const FloatingTabBarFocusedSegmentAlpha = 0.12;
+const FloatingTabBarLabelMinimumScale = 0.8;
 
 interface Props {
     readonly accessibilityLabel: string;

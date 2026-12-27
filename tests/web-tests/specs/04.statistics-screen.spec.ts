@@ -10,7 +10,7 @@ import {
     HistoryScreenSelectorsEnum,
     HistorySolverProfileSelectorsEnum,
     HistoryTechniquesSelectorsEnum,
-    HomeScreenSelectors,
+    HomeScreenSelectorsEnum,
     ReplayActionsSelectorsEnum,
     ReplayControlsSelectorsEnum,
     ReplayHeaderSelectorsEnum,
@@ -35,7 +35,7 @@ test('reviews and replays a completed game from statistics', async ({ page }) =>
 
     await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).scrollIntoViewIfNeeded();
     await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).click();
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
 
     await page.getByText('Stats').click();
     const historyScreen = page.getByTestId(HistoryScreenSelectorsEnum.Root);
@@ -86,7 +86,7 @@ test('reviews and replays a completed game from statistics', async ({ page }) =>
     await expect(page.getByTestId(HistoryScreenSelectorsEnum.Root)).toBeVisible();
 
     await page.getByText('Play', { exact: true }).click();
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
 });
 
 test('shows the hardest-solve hero, SE spectrum, and best-technique arsenal for a rated completed game', async ({ page }) => {
@@ -95,7 +95,7 @@ test('shows the hardest-solve hero, SE spectrum, and best-technique arsenal for 
 
     await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).scrollIntoViewIfNeeded();
     await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).click();
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
 
     await page.getByText('Stats').click();
     const historyScreen = page.getByTestId(HistoryScreenSelectorsEnum.Root);

@@ -14,7 +14,7 @@ import { getMistakesTypeText } from '../../@generic/util/get-mistakes-type-text.
 import { getMistakesValueText } from '../../@generic/util/get-mistakes-value-text.util.ts';
 import { ChromeScrollPage } from '../../chrome/component/chrome-scroll-page.component.tsx';
 import { UkraineSupportCard } from '../../chrome/component/ukraine-support-card.component.tsx';
-import { GameContext } from '../../game/context/game.context.tsx';
+import { GameContext } from '../../game/context/game.context.ts';
 import { useCurrentRun } from '../../game/hook/use-current-run.hook.ts';
 import { useResumeGame } from '../../game/hook/use-resume-game.hook.ts';
 import { useShareGame } from '../../game/hook/use-share-game.hook.ts';
@@ -24,7 +24,7 @@ import { PauseScreenActions } from '../component/pause-screen-actions.component.
 import { PauseScreenHeader } from '../component/pause-screen-header.component.tsx';
 import { PauseScreenProgressCard } from '../component/pause-screen-progress-card.component.tsx';
 import { PauseScreenStats } from '../component/pause-screen-stats.component.tsx';
-import { PauseScreenSelectors } from '../enum/pause-screen-selectors.enum.ts';
+import { PauseScreenSelectorsEnum } from '../enum/pause-screen-selectors.enum.ts';
 import { PauseScreenStyles as styles } from '../style/pause-screen.style.ts';
 
 export const PauseScreen = () => {
@@ -65,11 +65,11 @@ export const PauseScreen = () => {
     const footer = <PauseScreenActions onQuit={handleQuit} onResume={handleResume} onShare={handleShare} />;
 
     return (
-        <View style={containerStyles} testID={PauseScreenSelectors.Root}>
+        <View style={containerStyles} testID={PauseScreenSelectorsEnum.Root}>
             <ChromeScrollPage footer={footer}>
                 <View style={styles.content}>
                     <View style={styles.summaryColumn}>
-                        <PauseScreenHeader detailsText={detailsText} testID={PauseScreenSelectors.DetailsValue} />
+                        <PauseScreenHeader detailsText={detailsText} testID={PauseScreenSelectorsEnum.DetailsValue} />
 
                         <PauseScreenProgressCard
                             label={t`Your progress`}
@@ -82,7 +82,7 @@ export const PauseScreen = () => {
                     </View>
 
                     <View style={styles.asideColumn}>
-                        <UkraineSupportCard testID={PauseScreenSelectors.UkraineCta} />
+                        <UkraineSupportCard testID={PauseScreenSelectorsEnum.UkraineCta} />
                     </View>
                 </View>
             </ChromeScrollPage>

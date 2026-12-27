@@ -44,5 +44,3 @@ export const BetaReleaseSchema = Schema.Struct({
             release.commitShortSha === release.commitSha.slice(0, 7) && release.tagName.startsWith(`development-${release.runNumber}-`)
     )
 );
-
-export type BetaRelease = typeof BetaReleaseSchema.Type;

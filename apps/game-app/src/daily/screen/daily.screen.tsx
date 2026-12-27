@@ -16,7 +16,7 @@ import { DailyStreakPill } from '../component/daily-streak-pill.component.tsx';
 import { DailyTodayResult } from '../component/daily-today-result.component.tsx';
 import { DailyTodaySummary } from '../component/daily-today-summary.component.tsx';
 import { DailyWeekCard } from '../component/daily-week-card.component.tsx';
-import { DailyScreenSelectors } from '../enum/daily-screen-selectors.enum.ts';
+import { DailyScreenSelectorsEnum } from '../enum/daily-screen-selectors.enum.ts';
 import { useDailyChallenge } from '../hook/use-daily-challenge.hook.ts';
 import { useDailyResults } from '../hook/use-daily-results.hook.ts';
 import { DailyScreenStyles as styles } from '../style/daily-screen.style.ts';
@@ -65,7 +65,7 @@ export const DailyScreen = () => {
             onPress={handleActionPress}
             size="large"
             style={styles.actionButton}
-            testID={DailyScreenSelectors.ActionButton}
+            testID={DailyScreenSelectorsEnum.ActionButton}
             text={actionText}
             variant="primary"
         />
@@ -75,7 +75,7 @@ export const DailyScreen = () => {
         <ScreenChromeWashAlphaContext value={1}>
             <CollapsibleChromePage
                 contentContainerStyle={styles.scrollContent}
-                testID={DailyScreenSelectors.Root}
+                testID={DailyScreenSelectorsEnum.Root}
                 title={t`Daily`}
                 trailing={streakPill}
             >

@@ -7,7 +7,7 @@ import { Pressable, View } from 'react-native';
 
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { HomeScreenSelectors } from '../enum/home-screen-selectors.enum.ts';
+import { HomeScreenSelectorsEnum } from '../enum/home-screen-selectors.enum.ts';
 import { HomeScreenStyles as styles } from '../style/home-screen.style.ts';
 
 import { HomeScreenStartButton } from './home-screen-start-button.component.tsx';
@@ -52,7 +52,7 @@ export const HomeScreenPlayActions = (props: Props) => {
                 isLoading={isLoading}
                 onPress={onStart}
                 style={styles.primaryButton}
-                testID={HomeScreenSelectors.StartButton}
+                testID={HomeScreenSelectorsEnum.StartButton}
                 variant={variant}
             >
                 <View style={styles.startButtonContent}>
@@ -62,7 +62,7 @@ export const HomeScreenPlayActions = (props: Props) => {
             </HomeScreenStartButton>
 
             <Link asChild href="/import">
-                <Pressable accessibilityRole="link" style={styles.importLink} testID={HomeScreenSelectors.ImportLink}>
+                <Pressable accessibilityRole="link" style={styles.importLink} testID={HomeScreenSelectorsEnum.ImportLink}>
                     <BlackText style={importLinkTextStyles}>
                         <Trans>Import a puzzle</Trans>
                     </BlackText>

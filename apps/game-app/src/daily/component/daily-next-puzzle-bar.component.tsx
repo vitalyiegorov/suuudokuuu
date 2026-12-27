@@ -11,7 +11,7 @@ import { getDifficultyMessage } from '../../@generic/util/get-difficulty-message
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { DailyTintAlpha } from '../constant/daily-tint-alpha.constant.ts';
-import { DailyNextPuzzleBarSelectors } from '../enum/daily-next-puzzle-bar-selectors.enum.ts';
+import { DailyNextPuzzleBarSelectorsEnum } from '../enum/daily-next-puzzle-bar-selectors.enum.ts';
 import { DailyNextPuzzleBarStyles as styles } from '../style/daily-next-puzzle-bar.style.ts';
 
 import { DailyDifficultyBars } from './daily-difficulty-bars.component.tsx';
@@ -48,11 +48,11 @@ export const DailyNextPuzzleBar = ({ children, nowMs, todayDayNumber }: Props) =
     const tomorrowTextStyles = [styles.tomorrowText, { color: hint }];
 
     return (
-        <View style={rootStyles} testID={DailyNextPuzzleBarSelectors.Root}>
+        <View style={rootStyles} testID={DailyNextPuzzleBarSelectorsEnum.Root}>
             <LucideClock color={applyColorAlpha(primary, DailyTintAlpha.secondaryText)} size={ClockIconSize} />
 
             <View style={styles.texts}>
-                <BlackText numberOfLines={2} style={countdownStyles} testID={DailyNextPuzzleBarSelectors.Countdown}>
+                <BlackText numberOfLines={2} style={countdownStyles} testID={DailyNextPuzzleBarSelectorsEnum.Countdown}>
                     {t`New puzzle in ${hoursText} ${minutesText}`}
                 </BlackText>
 

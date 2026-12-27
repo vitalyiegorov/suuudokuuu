@@ -9,8 +9,8 @@ import { applyColorAlpha } from '../../@generic/util/apply-color-alpha.util.ts';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { DailyTintAlpha } from '../constant/daily-tint-alpha.constant.ts';
-import { DailyWeekCardSelectors } from '../enum/daily-week-card-selectors.enum.ts';
-import { DailyWeekStripSelectors } from '../enum/daily-week-strip-selectors.enum.ts';
+import { DailyWeekCardSelectorsEnum } from '../enum/daily-week-card-selectors.enum.ts';
+import { DailyWeekStripSelectorsEnum } from '../enum/daily-week-strip-selectors.enum.ts';
 import { DailyWeekCardStyles as styles } from '../style/daily-week-card.style.ts';
 import { dailyGetWeekDays } from '../util/daily-get-week-days.util.ts';
 
@@ -32,14 +32,14 @@ export const DailyWeekCard = ({ bestStreak, completedDayNumbers, todayDayNumber 
         { borderTopColor: applyColorAlpha(theme.colors.text.primary, DailyTintAlpha.divider), color: theme.colors.text.hint }
     ];
     const bestStreakLine = isPositiveNumber(bestStreak) ? (
-        <BlackText style={bestStreakStyles} testID={DailyWeekCardSelectors.BestStreak}>
+        <BlackText style={bestStreakStyles} testID={DailyWeekCardSelectorsEnum.BestStreak}>
             {t({ message: plural(bestStreak, { one: 'Best streak: # day', other: 'Best streak: # days' }) })}
         </BlackText>
     ) : null;
 
     return (
         <DailyCard>
-            <View style={styles.strip} testID={DailyWeekStripSelectors.Root}>
+            <View style={styles.strip} testID={DailyWeekStripSelectorsEnum.Root}>
                 {dailyGetWeekDays(todayDayNumber, completedDayNumbers).map(day => (
                     <DailyWeekDay day={day} key={day.dayNumber} />
                 ))}

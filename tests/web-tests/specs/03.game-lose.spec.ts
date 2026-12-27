@@ -4,8 +4,8 @@ import {
     ChallengeResultScreenSelectorsEnum,
     ChallengeTryAgainButtonSelectorsEnum,
     CompletedGameTechniqueSummarySelectorsEnum,
-    GameScreenSelectors,
-    LoserScreenSelectors,
+    GameScreenSelectorsEnum,
+    LoserScreenSelectorsEnum,
     SharedScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
@@ -54,7 +54,7 @@ test('loses a shared challenge after three mistakes and tries again', async ({ p
     await expect(page.getByText('Did not finish the board')).toBeVisible();
 
     await page.getByTestId(ChallengeTryAgainButtonSelectorsEnum.Root).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
 
     await quitCurrentGame(page);
 });
@@ -77,7 +77,7 @@ test('shows the rival rating inline on a rated challenge loss', async ({ page })
     await expect(resultScreen.getByTestId(ChallengeResultScreenSelectorsEnum.OutcomeValue)).toHaveText(/· \d+\.\d\+?/u);
 
     await page.getByTestId(ChallengeTryAgainButtonSelectorsEnum.Root).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
 
     await quitCurrentGame(page);
 });
@@ -86,7 +86,7 @@ test('shows the techniques used on the loser screen of a lost puzzle', async ({ 
     await launchHome(page);
     await openSharedPuzzle(page, revealHintSharedPuzzleEncodedConstant);
     await page.getByTestId(SharedScreenSelectorsEnum.ConfirmButton).click();
-    await expect(page.getByTestId(GameScreenSelectors.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
+    await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
 
     await page.getByTestId(cellTestId(0, 1)).click();
     await page.getByTestId(valueButtonTestId(1)).click();
@@ -98,6 +98,6 @@ test('shows the techniques used on the loser screen of a lost puzzle', async ({ 
     await wrongValueButton.click();
     await wrongValueButton.click();
 
-    await expect(page.getByTestId(LoserScreenSelectors.Root)).toBeVisible({ timeout: challengeResultTimeoutMilliseconds });
+    await expect(page.getByTestId(LoserScreenSelectorsEnum.Root)).toBeVisible({ timeout: challengeResultTimeoutMilliseconds });
     await expect(page.getByTestId(CompletedGameTechniqueSummarySelectorsEnum.Root)).toBeVisible();
 });

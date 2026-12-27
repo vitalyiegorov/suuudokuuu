@@ -6,7 +6,7 @@ import {
     CompletedGameTechniqueSummarySelectorsEnum,
     HistoryDifficultySelectorsEnum,
     HistoryGamesScreenSelectorsEnum,
-    HomeScreenSelectors,
+    HomeScreenSelectorsEnum,
     ReplayControlsSelectorsEnum,
     ReplayScrubberSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
@@ -30,7 +30,7 @@ test('records a challenge accepted over a live game once, with its techniques an
 
     await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).scrollIntoViewIfNeeded();
     await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).click();
-    await expect(page.getByTestId(HomeScreenSelectors.Root)).toBeVisible();
+    await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
 
     await page.getByText('Stats').click();
     await page.getByTestId(`${HistoryDifficultySelectorsEnum.Card}.Newbie`).click();

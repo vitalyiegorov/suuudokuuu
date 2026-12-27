@@ -6,7 +6,7 @@ import { isDefined } from '@rnw-community/shared';
 
 import { HomeHrefConstant } from '../../@generic/constant/home-href.constant.ts';
 import { StoreIntentSchema } from '../../shell/schema/store-intent.schema.ts';
-import { StoreIntentScreen } from '../../shell/screen/store-intent.screen.tsx';
+import { StoreIntentScreen } from '../../shell/screen/store-intent.screen.ts';
 
 export default function StartPage() {
     const params = useLocalSearchParams<{ intent?: string | string[] }>();

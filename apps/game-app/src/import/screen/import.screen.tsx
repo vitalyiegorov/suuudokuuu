@@ -5,7 +5,7 @@ import { ScrollView, View } from 'react-native';
 import { isDefined } from '@rnw-community/shared';
 
 import { SheetFrame } from '../../chrome/component/sheet-frame.component.tsx';
-import { GameContext } from '../../game/context/game.context.tsx';
+import { GameContext } from '../../game/context/game.context.ts';
 import { useConfirmRunReplacement } from '../../game/hook/use-confirm-run-replacement.hook.ts';
 import { ImportBoard } from '../component/import-board.component.tsx';
 import { ImportCellKind } from '../component/import-cell-kind.component.tsx';

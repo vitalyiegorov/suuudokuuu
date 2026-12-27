@@ -3,7 +3,6 @@ import { format } from 'date-fns/format';
 const email = 'vitalyiegorov@gmail.com';
 const date = format(new Date('2023-05-25'), 'dd MMMM yyyy');
 
-// oxlint-disable-next-line lingui/no-unlocalized-strings
 export const privacyPolicyConstant = `
 Privacy Policy Effective Date: ${date}
 

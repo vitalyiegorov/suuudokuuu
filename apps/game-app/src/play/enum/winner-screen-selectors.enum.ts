@@ -1,4 +1,4 @@
-export enum WinnerScreenSelectors {
+export enum WinnerScreenSelectorsEnum {
     HomeButton = 'WinnerScreenSelectors.HomeButton',
     MistakesValue = 'WinnerScreenSelectors.MistakesValue',
     PlayAgainButton = 'WinnerScreenSelectors.PlayAgainButton',

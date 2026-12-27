@@ -7,7 +7,7 @@ import { applyColorAlpha } from '../../@generic/util/apply-color-alpha.util.ts';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { DailyTintAlpha } from '../constant/daily-tint-alpha.constant.ts';
-import { DailyWeekDaySelectors } from '../enum/daily-week-day-selectors.enum.ts';
+import { DailyWeekDaySelectorsEnum } from '../enum/daily-week-day-selectors.enum.ts';
 import { DailyWeekDayStateEnum } from '../enum/daily-week-day-state.enum.ts';
 import { DailyWeekDayStyles as styles } from '../style/daily-week-day.style.ts';
 import { dailyGetDateString } from '../util/daily-get-date-string.util.ts';
@@ -76,7 +76,7 @@ export const DailyWeekDay = ({ day }: Props) => {
             accessibilityLabel={t`${dateText}, ${stateText}`}
             accessible
             style={styles.column}
-            testID={`${DailyWeekDaySelectors.Root}.${day.dayNumber}`}
+            testID={`${DailyWeekDaySelectorsEnum.Root}.${day.dayNumber}`}
         >
             {day.isLinkedToPrevious ? <View style={linkToPreviousStyles} /> : null}
             {day.isLinkedToNext ? <View style={linkToNextStyles} /> : null}

@@ -3,7 +3,7 @@ import { AppMetricStrip, AppMetricStripItem, AppMetricStripSeparator, AppMetricS
 
 import { useTimerText } from '../../@generic/hook/use-timer-text.hook.ts';
 import { useSettings } from '../../preference/hook/use-settings.hook.ts';
-import { GameScreenSelectors } from '../enum/game-screen-selectors.enum.ts';
+import { GameScreenSelectorsEnum } from '../enum/game-screen-selectors.enum.ts';
 import { GameScreenMetricsStyles as styles } from '../style/game-screen-metrics.style.ts';
 
 import { GameScreenMistakesValue } from './game-screen-mistakes-value.component.tsx';
@@ -35,7 +35,7 @@ export const GameScreenMetrics = ({ elapsedTime, hasTimer, maxMistakes, maxMista
                         label={t`Time`}
                         labelStyle={styles.label}
                         style={styles.item}
-                        testID={GameScreenSelectors.Time}
+                        testID={GameScreenSelectorsEnum.Time}
                         value={elapsedTimeText}
                         valueStyle={styles.value}
                     />
@@ -48,7 +48,7 @@ export const GameScreenMetrics = ({ elapsedTime, hasTimer, maxMistakes, maxMista
                         label={t`Score`}
                         labelStyle={styles.label}
                         style={styles.item}
-                        testID={GameScreenSelectors.Score}
+                        testID={GameScreenSelectorsEnum.Score}
                         value={scoreText}
                         valueStyle={styles.value}
                     />
