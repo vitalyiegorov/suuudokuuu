@@ -189,11 +189,16 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           set -euo pipefail
-          preview_url=$(bunx --no-install vercel deploy --prebuilt --archive=tgz --token="$VERCEL_TOKEN" 2>vercel-deploy.log | tail -n1)
-          if [[ "$preview_url" != https://* ]]; then
-            echo "::error::Vercel deploy did not return a preview URL. Got: $preview_url"
+          status=0
+          preview_url=$(bunx --no-install vercel deploy --prebuilt --archive=tgz --token="$VERCEL_TOKEN" 2>vercel-deploy.log | tail -n1) || status=$?
+          if [[ $status -ne 0 || ! "$preview_url" =~ ^https://[a-zA-Z0-9.-]+$ ]]; then
+            echo "::error::Vercel deploy failed with exit code $status. Its output follows."
+            pause_commands=$(cat /proc/sys/kernel/random/uuid)
+            echo "::stop-commands::$pause_commands"
+            printf '%s\n' "$preview_url"
             cat vercel-deploy.log
-            exit 1
+            echo "::$pause_commands::"
+            exit "$((status > 0 ? status : 1))"
           fi
           echo "Preview URL: $preview_url"
           echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
