@@ -18,7 +18,7 @@ const readFingerprint = async (platform: string): Promise<string> => {
       .env({ ...process.env, APP_VARIANT: "production" })
       .text();
 
-  return `${platform} ${Schema.decodeUnknownSync(FingerprintSchema)(output).hash}`;
+  return `${platform} ${Schema.decodeSync(FingerprintSchema)(output).hash}`;
 };
 
 const readFingerprints = async (): Promise<string> =>
