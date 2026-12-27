@@ -1,6 +1,6 @@
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, isAbsolute, join, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { setTimeout as sleep } from 'node:timers/promises';
 
@@ -9,13 +9,7 @@ import { exec, mustExec } from '@mobile-ci/e2e-simlock/exec';
 import { byId } from '@mobile-ci/e2e-simlock/steps';
 import { expect } from 'e2e';
 
-import {
-    AllLocales,
-    AllScenes,
-    DefaultSeedDifficulty,
-    localeIdentifierFor,
-    sceneScreenshotBaseName
-} from '../../../tests/app-tests/scripts/screenshot-scenes.ts';
+import { AllScenes, DefaultSeedDifficulty, localeIdentifierFor } from '../../../tests/app-tests/scripts/screenshot-scenes.ts';
 
 import {
     BUNDLE_IDS,
@@ -32,14 +26,10 @@ import {
     WAIT_SLOW
 } from './core.ts';
 import { acceptSharedChallenge, openSharedChallenge, startNewGame } from './game.ts';
+import { fail, plan } from './plan.ts';
 import { recordPreview } from './preview.ts';
 
-interface Cell {
-    readonly test: string;
-    readonly locale: string;
-    readonly appearance: string;
-    readonly path: string;
-}
+import type { Cell } from './plan.ts';
 
 const SETTLE_MS = 6_000;
 
@@ -182,63 +172,6 @@ function sceneDatabase(cell: Cell, seed: Scene['seed']): Buffer {
     }
 }
 
-const SCENE_NAMES = new Map(AllScenes.map(scene => [scene.name, sceneScreenshotBaseName(scene)]));
-
-const list = (value: string | undefined, fallback: string): string[] =>
-    (value ?? fallback)
-        .split(',')
-        .map(entry => entry.trim())
-        .filter(entry => entry !== '');
-
-function fail(message: string): never {
-    throw new Error(`capture plan: ${message}`);
-}
-
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
-
-function parseCell(value: unknown, index: number): Cell {
-    if (!isRecord(value)) {
-        fail(`cell ${index} is not an object`);
-    }
-    const { test, locale, appearance, path } = value;
-    if (typeof test !== 'string' || !Object.hasOwn(SCENES, test)) {
-        fail(`cell ${index} names no scene test: ${String(test)}`);
-    }
-    if (typeof locale !== 'string' || !AllLocales.includes(locale) || (appearance !== 'light' && appearance !== 'dark')) {
-        fail(`cell ${index} (${test}) needs a locale and a light or dark appearance`);
-    }
-    if (typeof path !== 'string' || !isAbsolute(path) || !path.endsWith('.png')) {
-        fail(`cell ${index} (${test}) path must be an absolute .png path`);
-    }
-
-    return { test, locale, appearance, path };
-}
-
-const rawDirectory = (platform: string, device: string): string[] =>
-    platform === 'android' ? ['android'] : ['ios', device.startsWith('iPad') ? 'ipad' : 'iphone'];
-
-function plan(env: NodeJS.ProcessEnv = process.env): readonly Cell[] {
-    if (env.SCREENSHOT_PLAN !== undefined && env.SCREENSHOT_PLAN !== '') {
-        const parsed: unknown = JSON.parse(readFileSync(env.SCREENSHOT_PLAN, 'utf8'));
-        if (!Array.isArray(parsed) || parsed.length === 0) {
-            fail(`${env.SCREENSHOT_PLAN} holds no cells`);
-        }
-
-        return parsed.map(parseCell);
-    }
-    const scenes = list(env.SCREENSHOT_SCENES, Object.keys(SCENES).join(','));
-    const platform = env.SCREENSHOT_PLATFORM ?? 'ios';
-    const root = resolve(join(import.meta.dirname, '../../.e2e/media/raw'), ...rawDirectory(platform, env.SCREENSHOT_DEVICE ?? ''));
-
-    return scenes.flatMap(test =>
-        list(env.SCREENSHOT_LOCALES, 'en').flatMap(locale =>
-            list(env.SCREENSHOT_APPEARANCES, 'dark').map((appearance, index) =>
-                parseCell({ test, locale, appearance, path: join(root, locale, appearance, `${SCENE_NAMES.get(test) ?? test}.png`) }, index)
-            )
-        )
-    );
-}
-
 const prepared = new Set<string>();
 
 class Media extends Suuudokuuu {
@@ -313,7 +246,7 @@ const test = base.extend<{ media: Media }>({
 const SHARDS = 4;
 
 export function captureShard(shard: number): void {
-    plan().forEach((cell, index) => {
+    plan(Object.keys(SCENES)).forEach((cell, index) => {
         if (index % SHARDS === shard) {
             test(`${cell.test} ${cell.locale} ${cell.appearance}`, async ({ media }) => {
                 await media.capture(cell);

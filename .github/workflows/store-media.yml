@@ -8,6 +8,7 @@ on:
             - e2e/media/**
             - e2e/media.config.ts
             - e2e/support/suuudokuuu/media.ts
+            - e2e/support/suuudokuuu/plan.ts
             - e2e/support/suuudokuuu/preview.ts
             - tests/app-tests/scripts/compose-app-preview.ts
 
