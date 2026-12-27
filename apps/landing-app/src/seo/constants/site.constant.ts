@@ -27,6 +27,8 @@ export const SITE_APP_STORE_URL = `https://apps.apple.com/app/id${SITE_APP_STORE
 
 export const SITE_GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.vitaliiyehorov.suuudokuuu';
 
+export const SITE_CHATGPT_PLUGIN_URL = 'https://chatgpt.com/plugins/plugin_asdk_app_6b167b8bbf1081919129b04713a2ed84';
+
 export const SITE_TAGLINE = 'Free Sudoku for iOS, Android and the web, offline in the apps';
 
 export const SITE_DESCRIPTION =

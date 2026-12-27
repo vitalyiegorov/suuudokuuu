@@ -6,9 +6,9 @@ export const sudokuInChatGptAndClaudePageMetadata: PageMetadataInterface = {
     headline: 'Play Sudoku in ChatGPT and Claude',
     metaTitle: 'Sudoku in ChatGPT and Claude — Suuudokuuu',
     metaDescription:
-        'Add Suuudokuuu as a custom app in ChatGPT or connector in Claude to play Sudoku, get the daily puzzle, solve a grid, or ask for a logical hint.',
+        'Add Suuudokuuu as a ChatGPT plugin or Claude connector to play Sudoku, get the daily puzzle, solve a grid, or ask for a logical hint.',
     publishedAt: '2026-12-02T00:00:00.000Z',
-    updatedAt: '2026-12-03T00:00:00.000Z',
+    updatedAt: '2026-12-27T00:00:00.000Z',
     changeFrequency: 'monthly',
     priority: 0.6
 };
