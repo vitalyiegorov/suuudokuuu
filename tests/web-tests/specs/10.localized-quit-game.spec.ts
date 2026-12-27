@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { GameScreenSelectorsEnum, HomeScreenSelectorsEnum, PauseScreenSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
+import { GameScreenSelectorsEnum, HomeScreenSelectorsEnum, PauseScreenSelectorsEnum } from '@suuudokuuu/game-app/selectors';
 
 import { bringAppToForeground } from '../src/browser/util/bring-app-to-foreground.util.ts';
 import { sendAppToBackground } from '../src/browser/util/send-app-to-background.util.ts';

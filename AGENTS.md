@@ -137,11 +137,11 @@ tests/
 
 ## Layout
 
-The repo is moving to the fleet architecture standard, the `repo-architecture` skill, one package at a time (#917). The lint plugin in `packages/lint` enforces it. The last two entries of `.oxlintrc.json` list the paths that have not moved yet. A PR that moves a package deletes its entries there. Never add one. Only `tests/web-tests` is left, so `packageDirections` is not enforced there yet.
+The repo follows the fleet architecture standard, the `repo-architecture` skill (#917). The lint plugin in `packages/lint` enforces it in every workspace, and no path is exempt from its layout rules.
 
 - Every source file is `src/<module>/<kind>/<name>.<kind>.ts(x)`, at exactly that depth. A module is one capability named by a singular noun. Modules never nest, and `@generic` holds what two or more modules share.
 - Kinds are the closed list in `settings.architecture.kinds`. `class` (a stateful engine or codec) and `technique` (one solving technique) are this repo's additions to the standard.
-- A file exports one entity, named after the file. Names in `enum`, `interface` and `type` files end in `Enum`, `Interface` and `Type`. Only a package's entry files re-export, by name, never with `export *`: `src/index.ts` and, for a declared entry point such as `./testing`, a file listed in `settings.architecture.entryFiles`.
+- A file exports one entity, named after the file. Names in `enum`, `interface` and `type` files end in `Enum`, `Interface` and `Type`. Only a package's entry files re-export, by name, never with `export *`: `src/index.ts` and, for a declared entry point such as `./testing`, a file listed in `settings.architecture.entryFiles`. The apps have one each for the browser tests: `apps/game-app/src/selectors.ts` for test ids and `apps/landing-app/src/site.ts` for website constants.
 - Tests are `test/<module>/<name>.test.ts`, where the module may be `@generic`, and shared fixtures are `test/@generic/<kind>/<name>.<kind>.ts`.
 - A package imports another by its package name, or by an entry point its `exports` declares by name, and only the ones `settings.architecture.packageDirections` allows. A new dependency goes there and in the manifest.
 - A relative import names the real file with its ending: `./card.tsx`, `../type/card.type.ts`. For a file with `.web`, `.ios` or `.android` variants it names the file without the platform, and Metro picks the variant.
@@ -150,7 +150,6 @@ Enums and interfaces stay, and so does Unistyles. Every other difference from th
 
 ## File Organization
 
-- In a package that has not moved to the layout above, follow its existing folders: plural kind folders and one folder per component.
 - Each component file exports one component (lazy wrappers count). Extract sibling JSX helpers, render functions that return JSX, and local subcomponents into their own component files.
 - React component props are named exactly `Props` and declared inline as `interface Props` in the component file. Do not use `type Props` for component props. Use a shared `*PropsInterface` only when the exact same props shape is consumed by multiple components.
 - Use composition and explicit variant components instead of growing boolean prop combinations or opaque object prop bags.

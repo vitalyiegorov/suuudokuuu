@@ -5,7 +5,7 @@ import {
     HomeScreenSelectorsEnum,
     MainTabLayoutSelectorsEnum,
     SettingsScreenSelectorsEnum
-} from '@suuudokuuu/game-app/src/selectors';
+} from '@suuudokuuu/game-app/selectors';
 import vercelConfig from '@suuudokuuu/game-app/vercel.json';
 
 import { launchHome } from '../src/game/util/launch-home.util.ts';

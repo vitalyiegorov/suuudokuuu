@@ -1,4 +1,4 @@
-import { SCHEMA_CONTEXT } from '@suuudokuuu/landing-app/src/seo/constant/schema-context.constant';
+import { SCHEMA_CONTEXT } from '@suuudokuuu/landing-app/site';
 
 import { JsonLdScriptPattern } from '../constant/json-ld-script-pattern.constant.ts';
 

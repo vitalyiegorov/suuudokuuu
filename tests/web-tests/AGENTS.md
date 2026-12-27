@@ -50,8 +50,8 @@ bun run --cwd tests/web-tests lint
 
 ## Selector Rules
 
-1. Import selector enums from the app source of truth via the deep import
-   `@suuudokuuu/game-app/src/selectors` (it exports only enums of test ids).
+1. Import selector enums from `@suuudokuuu/game-app/selectors` (it exports only enums of test ids)
+   and website constants from `@suuudokuuu/landing-app/site`. Never import a file inside an app.
    `react-native-web` renders `testID` as `data-testid`, which is Playwright's default
    `testIdAttribute`.
 2. Board cell and value-button test ids are a coordinate/value string convention, not enum
@@ -222,7 +222,7 @@ Rules specific to this scope:
    Clue counts, SE ranges and technique frequencies are regenerable data: assert that a numeric cell
    renders and that the row count matches the tier count, not the value. Counts that come from
    source enumerations (35 technique pages, 7 difficulty tiers) are fair to pin literally.
-4. `readJsonLdSchema` (`src/utils/json-ld.util.ts`) locates a schema block by its serialized
+4. `readJsonLdSchema` (`src/website/util/read-json-ld-schema.util.ts`) locates a schema block by its serialized
    `{"@context":…,"@type":…}` prefix and returns `null` when the page does not publish it, so a spec
    can assert both presence and absence. Assert against it with `toMatchObject` rather than reading
    properties off the parsed value: the parsed payload is `unknown`, and `toMatchObject` keeps the

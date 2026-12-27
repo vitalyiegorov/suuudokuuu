@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { ChallengeAcceptScreenSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
+import { ChallengeAcceptScreenSelectorsEnum } from '@suuudokuuu/game-app/selectors';
 
 import type { Page } from '@playwright/test';
 

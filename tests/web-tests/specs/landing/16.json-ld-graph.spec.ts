@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { SITE_ORIGIN } from '@suuudokuuu/landing-app/src/@generic/constant/site-origin.constant';
-import { DAILY_BUILD_DATE } from '@suuudokuuu/landing-app/src/daily/constant/daily-build-date.constant';
+import { DAILY_BUILD_DATE, SITE_ORIGIN } from '@suuudokuuu/landing-app/site';
 
 import { isRecord, isString } from '@rnw-community/shared';
 

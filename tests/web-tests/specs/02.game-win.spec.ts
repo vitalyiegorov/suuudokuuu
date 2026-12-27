@@ -3,7 +3,7 @@ import {
     ChallengeResultFooterSelectorsEnum,
     ChallengeResultScreenSelectorsEnum,
     HomeScreenSelectorsEnum
-} from '@suuudokuuu/game-app/src/selectors';
+} from '@suuudokuuu/game-app/selectors';
 
 import { launchHome } from '../src/game/util/launch-home.util.ts';
 import { SharedLinksConstant } from '../src/share/constant/shared-links.constant.ts';

@@ -4,7 +4,7 @@ import {
     HomeScreenIntentSpotlightSelectorsEnum,
     HomeScreenSelectorsEnum,
     RatingExplainerSelectorsEnum
-} from '@suuudokuuu/game-app/src/selectors';
+} from '@suuudokuuu/game-app/selectors';
 
 import { pushStackRoute } from '../src/browser/util/push-stack-route.util.ts';
 import { launchHome } from '../src/game/util/launch-home.util.ts';

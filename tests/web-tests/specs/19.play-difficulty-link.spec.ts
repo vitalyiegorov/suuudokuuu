@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { HomeScreenSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
+import { HomeScreenSelectorsEnum } from '@suuudokuuu/game-app/selectors';
 
 import { getVisibleByTestId } from '../src/browser/util/get-visible-by-test-id.util.ts';
 

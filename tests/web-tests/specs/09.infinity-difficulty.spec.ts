@@ -5,7 +5,7 @@ import {
     HomeScreenSelectorsEnum,
     PauseScreenSelectorsEnum,
     SharedScreenSelectorsEnum
-} from '@suuudokuuu/game-app/src/selectors';
+} from '@suuudokuuu/game-app/selectors';
 
 import { bringAppToForeground } from '../src/browser/util/bring-app-to-foreground.util.ts';
 import { sendAppToBackground } from '../src/browser/util/send-app-to-background.util.ts';

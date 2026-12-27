@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { GameScreenSelectorsEnum, HomeScreenSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
+import { GameScreenSelectorsEnum, HomeScreenSelectorsEnum } from '@suuudokuuu/game-app/selectors';
 
 import { launchHome } from '../src/game/util/launch-home.util.ts';
 import { startNewGame } from '../src/game/util/start-new-game.util.ts';

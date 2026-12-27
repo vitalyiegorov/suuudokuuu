@@ -1,8 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { SITE_ORIGIN } from '@suuudokuuu/landing-app/src/@generic/constant/site-origin.constant';
-import { DEFAULT_LOCALE } from '@suuudokuuu/landing-app/src/i18n/constant/default-locale.constant';
-import { SUPPORTED_LOCALES } from '@suuudokuuu/landing-app/src/i18n/constant/supported-locales.constant';
-import { AI_CRAWLER_USER_AGENTS } from '@suuudokuuu/landing-app/src/seo/constant/ai-crawler-user-agents.constant';
+import { AI_CRAWLER_USER_AGENTS, DEFAULT_LOCALE, SITE_ORIGIN, SUPPORTED_LOCALES } from '@suuudokuuu/landing-app/site';
 
 const sitemapPath = '/sitemap.xml';
 const robotsPath = '/robots.txt';

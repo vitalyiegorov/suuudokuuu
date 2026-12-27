@@ -3,6 +3,10 @@
     "version": "2.53.0",
     "private": true,
     "main": "index.ts",
+    "exports": {
+        "./selectors": "./src/selectors.ts",
+        "./vercel.json": "./vercel.json"
+    },
     "scripts": {
         "android": "expo run:android",
         "build:vercel": "node scripts/build-vercel-output.ts",

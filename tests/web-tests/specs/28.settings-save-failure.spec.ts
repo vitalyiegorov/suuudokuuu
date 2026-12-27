@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { SettingsOptionSheetSelectorsEnum, SettingsScreenSelectorsEnum, SheetFrameSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
+import { SettingsOptionSheetSelectorsEnum, SettingsScreenSelectorsEnum, SheetFrameSelectorsEnum } from '@suuudokuuu/game-app/selectors';
 
 import { rewriteDatabaseMessages } from '../src/browser/util/rewrite-database-messages.util.ts';
 

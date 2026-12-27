@@ -6,7 +6,7 @@ import {
     SettingsOptionSheetSelectorsEnum,
     SettingsScreenSelectorsEnum,
     SheetFrameSelectorsEnum
-} from '@suuudokuuu/game-app/src/selectors';
+} from '@suuudokuuu/game-app/selectors';
 
 import { getVisibleByTestId } from '../src/browser/util/get-visible-by-test-id.util.ts';
 import { launchHome } from '../src/game/util/launch-home.util.ts';

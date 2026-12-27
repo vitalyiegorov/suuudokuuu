@@ -9,7 +9,7 @@ import {
     HomeScreenSelectorsEnum,
     ReplayControlsSelectorsEnum,
     ReplayScrubberSelectorsEnum
-} from '@suuudokuuu/game-app/src/selectors';
+} from '@suuudokuuu/game-app/selectors';
 
 import { getCellTestId } from '../src/game/util/get-cell-test-id.util.ts';
 import { getValueButtonTestId } from '../src/game/util/get-value-button-test-id.util.ts';

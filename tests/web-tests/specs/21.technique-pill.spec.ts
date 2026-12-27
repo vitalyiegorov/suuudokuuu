@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ChallengeRaceBadgeSelectorsEnum, GameScreenSelectorsEnum, SharedScreenSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
+import { ChallengeRaceBadgeSelectorsEnum, GameScreenSelectorsEnum, SharedScreenSelectorsEnum } from '@suuudokuuu/game-app/selectors';
 
 import { getCellTestId } from '../src/game/util/get-cell-test-id.util.ts';
 import { getValueButtonTestId } from '../src/game/util/get-value-button-test-id.util.ts';

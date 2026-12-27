@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { SITE_ORIGIN } from '@suuudokuuu/landing-app/src/@generic/constant/site-origin.constant';
-import { homePageMetadata } from '@suuudokuuu/landing-app/src/home/metadata/home-page.metadata';
+import { SITE_ORIGIN, homePageMetadata } from '@suuudokuuu/landing-app/site';
 
 import { fetchPageHtml } from '../../src/website/util/fetch-page-html.util.ts';
 import { readJsonLdSchema } from '../../src/website/util/read-json-ld-schema.util.ts';

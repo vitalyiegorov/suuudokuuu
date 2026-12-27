@@ -9,7 +9,7 @@ import {
     PauseScreenSelectorsEnum,
     UndoButtonSelectorsEnum,
     WinnerScreenSelectorsEnum
-} from '@suuudokuuu/game-app/src/selectors';
+} from '@suuudokuuu/game-app/selectors';
 
 import { bringAppToForeground } from '../src/browser/util/bring-app-to-foreground.util.ts';
 import { getVisibleByTestId } from '../src/browser/util/get-visible-by-test-id.util.ts';

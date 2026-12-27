@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { UndoButtonSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
+import { UndoButtonSelectorsEnum } from '@suuudokuuu/game-app/selectors';
 
 import { getValueButtonTestId } from '../src/game/util/get-value-button-test-id.util.ts';
 import { launchHome } from '../src/game/util/launch-home.util.ts';

@@ -189,6 +189,7 @@
             "entryFiles": [
                 "apps/game-app/index.ts",
                 "apps/game-app/src/selectors.ts",
+                "apps/landing-app/src/site.ts",
                 "apps/mcp-app/src/index.ts",
                 "apps/mcp-app/src/widget/board.tsx",
                 "packages/solver-core/src/conformance/index.ts",
@@ -1479,9 +1480,9 @@
             }
         },
         {
-            "files": ["apps/game-app/src/selectors.ts"],
+            "files": ["apps/game-app/src/selectors.ts", "apps/landing-app/src/site.ts"],
             "rules": {
-                "architecture/no-barrel": ["error", { "packageWorkspaces": ["apps/game-app"] }]
+                "architecture/no-barrel": ["error", { "packageWorkspaces": ["apps/game-app", "apps/landing-app"] }]
             }
         },
         {
@@ -1568,22 +1569,6 @@
             "files": ["packages/progress/src/database/migration/000[1-9]-*.migration.ts"],
             "rules": {
                 "architecture/export-matches-file-name": "off"
-            }
-        },
-        {
-            "files": ["tests/web-tests/src/**"],
-            "rules": {
-                "architecture/export-matches-file-name": "off",
-                "architecture/file-layout": "off",
-                "architecture/hook-calls-hook": "off",
-                "architecture/no-barrel": "off",
-                "architecture/one-export-per-file": "off"
-            }
-        },
-        {
-            "files": ["tests/web-tests/**"],
-            "rules": {
-                "architecture/module-boundaries": "off"
             }
         }
     ]
