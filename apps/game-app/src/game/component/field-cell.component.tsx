@@ -103,7 +103,7 @@ export const FieldCell = memo(function FieldCell(props: Props) {
   };
 
   const successMarker = isMotionReduced ? (
-    <FieldCellSuccessOutline />
+    <FieldCellSuccessOutline isActive={content.isActive} />
   ) : (
     <FieldCellSuccessRing animation={successAnimation} />
   );
