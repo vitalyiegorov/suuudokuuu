@@ -102,7 +102,6 @@ jobs:
       contents: read
       packages: write
       actions: read
-      pull-requests: read
     uses: ./.github/workflows/mobile-e2e.yml
     secrets:
       SIMLOCK_TOKEN: ${{ secrets.SIMLOCK_TOKEN }}
@@ -112,8 +111,6 @@ jobs:
     needs: [changes]
     permissions:
       contents: read
-      actions: read
-      pull-requests: read
     uses: ./.github/workflows/web-e2e.yml
     secrets:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
