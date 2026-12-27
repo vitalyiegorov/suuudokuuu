@@ -70,15 +70,15 @@ The app follows the standard layout, `src/<module>/<kind>/<name>.<kind>.ts(x)` (
 8. Keep component internals ordered as props, framework hooks, state/refs, external hooks, handlers, derived values, effects, return.
 9. Use composition and explicit variant components instead of boolean-heavy mode props.
 10. Prefer `children` for primary composed content instead of `render*` props or named content props.
-11. Pure helpers used by components live in the owning module's `utils/` folder. Component files may keep module-level data constants, but not named behavior helpers.
+11. A pure helper with several users is a `util` file of the owning module. A single-use helper and module-level data constants stay in the component file.
 12. Component props are always declared inline as `interface Props`. Do not use `type Props`, `*PropsInterface`, or inline object parameter types for a single component. Promote a shared props interface only when the exact same shape is consumed by multiple components.
 
 ## Code Quality Rules (from PR reviews)
 
 1. Context hooks check for a missing provider with `isDefined(context)`, never `context === null`.
 2. Name state shapes. A `useState` whose value is an object type uses a named interface from the module's interface folder, not an inline `useState<{ ... }>`. Interfaces are `readonly` by default, one interface per file.
-3. Derived state computed through if/else chains with mutable `let` variables is extracted to a pure function in the module's `utils/` folder that returns the result; it is not built up in the component body.
-4. A function returning `ReactNode` (such as a `getHeaderRight` helper) becomes a real component in its own folder so it can use hooks.
+3. Derived state computed through if/else chains with mutable `let` variables is extracted to a pure function that returns the result; it is not built up in the component body.
+4. A function returning `ReactNode` (such as a `getHeaderRight` helper) becomes a real component in its own file so it can use hooks.
 5. Do not create named handler constants that only delegate to another call (`const handlePress = () => start()`). Inline the arrow at the call site. Non-trivial handlers stay named `handle*` functions.
 6. Inline trivial constants and locals used once, including `t` strings and derived labels (`<Icon size={20} />`, ``entry.title ?? t`Unknown` ``). Keep a named value only for repeated use, narrowing, or genuinely clearer logic.
 7. Do not inline a `reduce` or similar pattern when a shared util for it already exists in `@generic/util`; reuse it.
