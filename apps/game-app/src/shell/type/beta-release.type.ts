@@ -1,3 +1,3 @@
-import type { BetaReleaseSchema } from '../schema/beta-release.schema.ts';
+import type { BetaReleaseSchema } from "../schema/beta-release.schema.ts";
 
 export type BetaReleaseType = typeof BetaReleaseSchema.Type;

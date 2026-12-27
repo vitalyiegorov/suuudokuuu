@@ -1,21 +1,21 @@
-import { useLingui } from '@lingui/react/macro';
+import { useLingui } from "@lingui/react/macro";
 
-import { PageHead } from '../../chrome/component/page-head.component.tsx';
-import { PageHeader } from '../../chrome/component/page-header.component.tsx';
-import { Page } from '../../chrome/component/page.component.tsx';
-import { PageHorizontalSafeAreaEdges } from '../../chrome/constant/page-horizontal-safe-area-edges.constant.ts';
-import { HomeScreen } from '../../shell/screen/home.screen.tsx';
+import { PageHead } from "../../chrome/component/page-head.component.tsx";
+import { PageHeader } from "../../chrome/component/page-header.component.tsx";
+import { Page } from "../../chrome/component/page.component.tsx";
+import { PageHorizontalSafeAreaEdges } from "../../chrome/constant/page-horizontal-safe-area-edges.constant.ts";
+import { HomeScreen } from "../../shell/screen/home.screen.tsx";
 
 export default function HomePage() {
-    const { t } = useLingui();
-    const description = t`Play free Sudoku online with seven difficulty levels, hints, and no ads. Fast, distraction-free puzzles in your browser.`;
+  const { t } = useLingui();
+  const description = t`Play free Sudoku online with seven difficulty levels, hints, and no ads. Fast, distraction-free puzzles in your browser.`;
 
-    return (
-        <Page edges={PageHorizontalSafeAreaEdges}>
-            <PageHead description={description} title={t`Suuudokuuu — Free Online Sudoku, No Ads`} />
-            <PageHeader title={t`Play`} />
+  return (
+    <Page edges={PageHorizontalSafeAreaEdges}>
+      <PageHead description={description} title={t`Suuudokuuu — Free Online Sudoku, No Ads`} />
+      <PageHeader title={t`Play`} />
 
-            <HomeScreen />
-        </Page>
-    );
+      <HomeScreen />
+    </Page>
+  );
 }

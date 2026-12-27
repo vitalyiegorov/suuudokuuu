@@ -1,52 +1,52 @@
 name: Build Development build
 
 on:
-    workflow_dispatch:
+  workflow_dispatch:
 
 permissions:
-    contents: write
+  contents: write
 
 concurrency:
-    group: development-build-release
-    cancel-in-progress: false
+  group: development-build-release
+  cancel-in-progress: false
 
 jobs:
-    dev-release:
-        name: Development build and release
-        permissions:
-            contents: write
-        uses: rnw-community/mobile-ci/.github/workflows/native-dev-release.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
-        with:
-            control-runner-labels: '["self-hosted","linux-portable-2x4"]'
-            install-command: bun install --frozen-lockfile
-            package-manager: bun
-            app-dir: apps/game-app
-            enable-ios: true
-            enable-android: true
-            ios-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
-            node-version: 26.13.0
-            build-profile: development
-            eas-cli-version: '20.5.1'
-            tag-prefix: development
-            keep-releases: '5'
-            # eas.json pins cli.appVersionSource=remote for the store profiles, so the
-            # dev build must be flipped to local or EAS ignores the run-derived
-            # ios.buildNumber that app.config.js sets from DEVELOPMENT_BUILD_NUMBER.
-            ios-pre-build-command: bun scripts/preflight-development-build.ts
-            # app.config.js sets ios.buildNumber from DEVELOPMENT_BUILD_NUMBER (made
-            # effective by the preflight above); fail before publishing if the .ipa
-            # carries anything else.
-            ios-verify-embedded-build-number: true
-            publish-env: |
-                EXPO_NO_TELEMETRY=1
-                APP_VARIANT=development
-                EXPO_APPLE_TEAM_ID=3R8589YV24
-                EXPO_APPLE_TEAM_TYPE=INDIVIDUAL
-                EXPO_USE_PRECOMPILED_MODULES=1
-                RCT_USE_PREBUILT_RNCORE=1
-                RCT_USE_RN_DEP=1
-        secrets:
-            EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-            ASC_API_KEY: ${{ secrets.EXPO_IOS_ASC_API_KEY }}
-            ASC_KEY_ID: ${{ secrets.EXPO_IOS_ASC_KEY_ID }}
-            ASC_ISSUER_ID: ${{ secrets.EXPO_IOS_ASC_ISSUER_ID }}
+  dev-release:
+    name: Development build and release
+    permissions:
+      contents: write
+    uses: rnw-community/mobile-ci/.github/workflows/native-dev-release.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
+    with:
+      control-runner-labels: '["self-hosted","linux-portable-2x4"]'
+      install-command: bun install --frozen-lockfile
+      package-manager: bun
+      app-dir: apps/game-app
+      enable-ios: true
+      enable-android: true
+      ios-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
+      node-version: 26.13.0
+      build-profile: development
+      eas-cli-version: "20.5.1"
+      tag-prefix: development
+      keep-releases: "5"
+      # eas.json pins cli.appVersionSource=remote for the store profiles, so the
+      # dev build must be flipped to local or EAS ignores the run-derived
+      # ios.buildNumber that app.config.js sets from DEVELOPMENT_BUILD_NUMBER.
+      ios-pre-build-command: bun scripts/preflight-development-build.ts
+      # app.config.js sets ios.buildNumber from DEVELOPMENT_BUILD_NUMBER (made
+      # effective by the preflight above); fail before publishing if the .ipa
+      # carries anything else.
+      ios-verify-embedded-build-number: true
+      publish-env: |
+        EXPO_NO_TELEMETRY=1
+        APP_VARIANT=development
+        EXPO_APPLE_TEAM_ID=3R8589YV24
+        EXPO_APPLE_TEAM_TYPE=INDIVIDUAL
+        EXPO_USE_PRECOMPILED_MODULES=1
+        RCT_USE_PREBUILT_RNCORE=1
+        RCT_USE_RN_DEP=1
+    secrets:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      ASC_API_KEY: ${{ secrets.EXPO_IOS_ASC_API_KEY }}
+      ASC_KEY_ID: ${{ secrets.EXPO_IOS_ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.EXPO_IOS_ASC_ISSUER_ID }}

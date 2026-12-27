@@ -1,4 +1,4 @@
 export interface PuzzleBandMatchInterface {
-    readonly isAboveSimplerLadder: boolean;
-    readonly isWithinBand: boolean;
+  readonly isAboveSimplerLadder: boolean;
+  readonly isWithinBand: boolean;
 }

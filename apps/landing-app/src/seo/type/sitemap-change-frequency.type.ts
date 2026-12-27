@@ -1,3 +1,5 @@
-import type { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
 
-export type SitemapChangeFrequencyType = NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>;
+export type SitemapChangeFrequencyType = NonNullable<
+  MetadataRoute.Sitemap[number]["changeFrequency"]
+>;

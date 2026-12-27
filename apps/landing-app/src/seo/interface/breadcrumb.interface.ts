@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 export interface BreadcrumbInterface {
-    readonly label: ReactNode;
-    readonly path?: string;
+  readonly label: ReactNode;
+  readonly path?: string;
 }

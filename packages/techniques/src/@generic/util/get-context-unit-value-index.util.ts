@@ -1,21 +1,21 @@
-import { isDefined } from '@rnw-community/shared';
+import { isDefined } from "@rnw-community/shared";
 
-import { UnitValueIndex } from '../class/unit-value-index.class.ts';
+import { UnitValueIndex } from "../class/unit-value-index.class.ts";
 
-import type { CandidateContext } from '../class/candidate-context.class.ts';
+import type { CandidateContext } from "../class/candidate-context.class.ts";
 
 const unitValueIndexesByContext = new WeakMap<CandidateContext, UnitValueIndex>();
 
 export const getContextUnitValueIndex = (context: CandidateContext): UnitValueIndex => {
-    const cachedUnitValueIndex = unitValueIndexesByContext.get(context);
+  const cachedUnitValueIndex = unitValueIndexesByContext.get(context);
 
-    if (isDefined(cachedUnitValueIndex)) {
-        return cachedUnitValueIndex;
-    }
+  if (isDefined(cachedUnitValueIndex)) {
+    return cachedUnitValueIndex;
+  }
 
-    const unitValueIndex = new UnitValueIndex(context);
+  const unitValueIndex = new UnitValueIndex(context);
 
-    unitValueIndexesByContext.set(context, unitValueIndex);
+  unitValueIndexesByContext.set(context, unitValueIndex);
 
-    return unitValueIndex;
+  return unitValueIndex;
 };

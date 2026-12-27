@@ -1,3 +1,3 @@
 export enum HistoryGamesSummaryBandSelectorsEnum {
-    Root = 'HistoryGamesSummaryBandSelectors.Root'
+  Root = "HistoryGamesSummaryBandSelectors.Root",
 }

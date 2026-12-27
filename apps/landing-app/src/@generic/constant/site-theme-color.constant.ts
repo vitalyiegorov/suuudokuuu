@@ -1,1 +1,1 @@
-export const SITE_THEME_COLOR = '#000000';
+export const SITE_THEME_COLOR = "#000000";

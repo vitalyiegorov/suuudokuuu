@@ -1,33 +1,35 @@
-import { msg } from '@lingui/core/macro';
+import { msg } from "@lingui/core/macro";
 
-import { isNotEmptyArray } from '@rnw-community/shared';
+import { isNotEmptyArray } from "@rnw-community/shared";
 
-import type { MessageDescriptor } from '@lingui/core';
-import type { FieldCellContentInterface } from '@suuudokuuu/field-core';
+import type { MessageDescriptor } from "@lingui/core";
+import type { FieldCellContentInterface } from "@suuudokuuu/field-core";
 
-export const gameGetCellAccessibilityLabel = (params: Omit<FieldCellContentInterface, 'isActive'>): MessageDescriptor => {
-    const { candidates, cell, eliminatedCandidates, isEmpty, isWrong } = params;
+export const gameGetCellAccessibilityLabel = (
+  params: Omit<FieldCellContentInterface, "isActive">,
+): MessageDescriptor => {
+  const { candidates, cell, eliminatedCandidates, isEmpty, isWrong } = params;
 
-    const row = cell.y + 1;
-    const column = cell.x + 1;
-    const { value } = cell;
+  const row = cell.y + 1;
+  const column = cell.x + 1;
+  const { value } = cell;
 
-    if (isWrong) {
-        return msg`Row ${row}, column ${column}, ${value}, wrong`;
-    }
+  if (isWrong) {
+    return msg`Row ${row}, column ${column}, ${value}, wrong`;
+  }
 
-    if (!isEmpty) {
-        return msg`Row ${row}, column ${column}, ${value}`;
-    }
+  if (!isEmpty) {
+    return msg`Row ${row}, column ${column}, ${value}`;
+  }
 
-    if (isNotEmptyArray(candidates)) {
-        const noteList = candidates.join(', ');
-        const crossedOutList = eliminatedCandidates.join(', ');
+  if (isNotEmptyArray(candidates)) {
+    const noteList = candidates.join(", ");
+    const crossedOutList = eliminatedCandidates.join(", ");
 
-        return isNotEmptyArray(eliminatedCandidates)
-            ? msg`Row ${row}, column ${column}, empty, notes ${noteList}, crossed out ${crossedOutList}`
-            : msg`Row ${row}, column ${column}, empty, notes ${noteList}`;
-    }
+    return isNotEmptyArray(eliminatedCandidates)
+      ? msg`Row ${row}, column ${column}, empty, notes ${noteList}, crossed out ${crossedOutList}`
+      : msg`Row ${row}, column ${column}, empty, notes ${noteList}`;
+  }
 
-    return msg`Row ${row}, column ${column}, empty`;
+  return msg`Row ${row}, column ${column}, empty`;
 };

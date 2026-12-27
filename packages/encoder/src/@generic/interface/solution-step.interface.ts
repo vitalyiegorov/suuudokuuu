@@ -1,5 +1,5 @@
 export interface SolutionStepInterface {
-    readonly cellIndex: number;
-    readonly value: number;
-    readonly ts: number;
+  readonly cellIndex: number;
+  readonly value: number;
+  readonly ts: number;
 }

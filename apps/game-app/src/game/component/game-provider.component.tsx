@@ -1,14 +1,14 @@
-import { GameContext } from '../context/game.context.ts';
-import { useGameCreation } from '../hook/use-game-creation.hook.ts';
+import { GameContext } from "../context/game.context.ts";
+import { useGameCreation } from "../hook/use-game-creation.hook.ts";
 
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 interface Props {
-    readonly children: ReactNode;
+  readonly children: ReactNode;
 }
 
 export const GameProvider = ({ children }: Props) => {
-    const creation = useGameCreation();
+  const creation = useGameCreation();
 
-    return <GameContext value={creation}>{children}</GameContext>;
+  return <GameContext value={creation}>{children}</GameContext>;
 };

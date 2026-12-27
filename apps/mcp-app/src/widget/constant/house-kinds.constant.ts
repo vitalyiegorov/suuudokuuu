@@ -1,3 +1,7 @@
-import { HintRegionKindEnum } from '@suuudokuuu/field-core';
+import { HintRegionKindEnum } from "@suuudokuuu/field-core";
 
-export const houseKinds = [HintRegionKindEnum.BOX, HintRegionKindEnum.ROW, HintRegionKindEnum.COLUMN];
+export const houseKinds = [
+  HintRegionKindEnum.BOX,
+  HintRegionKindEnum.ROW,
+  HintRegionKindEnum.COLUMN,
+];

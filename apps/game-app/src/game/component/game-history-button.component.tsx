@@ -1,36 +1,43 @@
-import { use } from 'react';
+import { use } from "react";
 
-import { AppIconButton } from '../../chrome/component/app-icon-button.component.tsx';
-import { ThemeContext } from '../../theme/context/theme.context.ts';
+import { AppIconButton } from "../../chrome/component/app-icon-button.component.tsx";
+import { ThemeContext } from "../../theme/context/theme.context.ts";
 
-import type { LucideIcon } from 'lucide-react-native';
-import type { StyleProp, ViewStyle } from 'react-native';
+import type { LucideIcon } from "lucide-react-native";
+import type { StyleProp, ViewStyle } from "react-native";
 
 interface Props {
-    readonly accessibilityLabel: string;
-    readonly icon: LucideIcon;
-    readonly isDisabled: boolean;
-    readonly onPress: () => void;
-    readonly sizeStyle: StyleProp<ViewStyle>;
-    readonly testID: string;
+  readonly accessibilityLabel: string;
+  readonly icon: LucideIcon;
+  readonly isDisabled: boolean;
+  readonly onPress: () => void;
+  readonly sizeStyle: StyleProp<ViewStyle>;
+  readonly testID: string;
 }
 
-export const GameHistoryButton = ({ accessibilityLabel, icon: Icon, isDisabled, onPress, sizeStyle, testID }: Props) => {
-    const { theme } = use(ThemeContext);
+export const GameHistoryButton = ({
+  accessibilityLabel,
+  icon: Icon,
+  isDisabled,
+  onPress,
+  sizeStyle,
+  testID,
+}: Props) => {
+  const { theme } = use(ThemeContext);
 
-    const iconColor = isDisabled ? theme.colors.text.hint : theme.colors.surface.raisedText;
+  const iconColor = isDisabled ? theme.colors.text.hint : theme.colors.surface.raisedText;
 
-    return (
-        <AppIconButton
-            accessibilityLabel={accessibilityLabel}
-            disabled={isDisabled}
-            hitSlop={10}
-            onPress={onPress}
-            style={sizeStyle}
-            testID={testID}
-            variant="inverted"
-        >
-            <Icon color={iconColor} />
-        </AppIconButton>
-    );
+  return (
+    <AppIconButton
+      accessibilityLabel={accessibilityLabel}
+      disabled={isDisabled}
+      hitSlop={10}
+      onPress={onPress}
+      style={sizeStyle}
+      testID={testID}
+      variant="inverted"
+    >
+      <Icon color={iconColor} />
+    </AppIconButton>
+  );
 };

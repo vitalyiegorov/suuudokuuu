@@ -1,6 +1,6 @@
-import type { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import type { SolutionTechniqueEnum } from "../../@generic/enum/solution-technique.enum.ts";
 
 export interface MoveClassificationInterface {
-    readonly technique: SolutionTechniqueEnum;
-    readonly value: number;
+  readonly technique: SolutionTechniqueEnum;
+  readonly value: number;
 }

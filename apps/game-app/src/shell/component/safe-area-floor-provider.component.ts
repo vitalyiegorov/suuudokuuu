@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 interface Props {
-    readonly children: ReactNode;
+  readonly children: ReactNode;
 }
 
 export const SafeAreaFloorProvider = ({ children }: Props) => children;

@@ -203,27 +203,32 @@ All effectful logic runs on Effect v4 (`effect`, pinned exactly). API names are 
 - **Tests.** `bun test` with `@effect/vitest`: every test is `it.effect('...', () => Effect.gen(function* () {...}))`, with `it.layer` for shared layers and `makeTestSqlLayer()` from `packages/test-kit` for an in-memory database. No `async` test bodies, no `runPromise` or `try`/`catch` in tests; use `expect` from `bun:test` to check failures with `Effect.flip`/`Effect.exit`. Time-dependent tests use `TestClock`.
 
 ```ts
-import * as Context from 'effect/Context';
-import * as Effect from 'effect/Effect';
-import * as Layer from 'effect/Layer';
-import * as Schema from 'effect/Schema';
+import * as Context from "effect/Context";
+import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
+import * as Schema from "effect/Schema";
 
-export class RunNotFoundError extends Schema.TaggedError<RunNotFoundError, { readonly brand: unique symbol }>()('RunNotFoundError', {}) {}
+export class RunNotFoundError extends Schema.TaggedError<
+  RunNotFoundError,
+  { readonly brand: unique symbol }
+>()("RunNotFoundError", {}) {}
 
-export class RunService extends Context.Service<RunService>()('@suuudokuuu/progress/RunService', {
-    make: Effect.gen(function* () {
-        const runRepository = yield* RunRepository;
+export class RunService extends Context.Service<RunService>()("@suuudokuuu/progress/RunService", {
+  make: Effect.gen(function* () {
+    const runRepository = yield* RunRepository;
 
-        return {
-            resume: Effect.fn('RunService.resume')(function* () {
-                const run = yield* runRepository.findCurrent();
+    return {
+      resume: Effect.fn("RunService.resume")(function* () {
+        const run = yield* runRepository.findCurrent();
 
-                return yield* run ?? new RunNotFoundError();
-            })
-        };
-    })
+        return yield* run ?? new RunNotFoundError();
+      }),
+    };
+  }),
 }) {
-    static readonly layer = Layer.effect(RunService, RunService.make).pipe(Layer.provide(RunRepository.layer));
+  static readonly layer = Layer.effect(RunService, RunService.make).pipe(
+    Layer.provide(RunRepository.layer),
+  );
 }
 ```
 

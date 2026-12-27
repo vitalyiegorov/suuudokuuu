@@ -1,1 +1,1 @@
-export type FieldInputModeType = 'candidate' | 'normal';
+export type FieldInputModeType = "candidate" | "normal";

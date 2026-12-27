@@ -1,6 +1,6 @@
-import { winConfettiPaletteConstant } from '../constant/win-confetti-palette.constant.ts';
+import { winConfettiPaletteConstant } from "../constant/win-confetti-palette.constant.ts";
 
-import type { ConfettiParticleInterface } from '../interface/confetti-particle.interface.ts';
+import type { ConfettiParticleInterface } from "../interface/confetti-particle.interface.ts";
 
 const halfTurnDegrees = 180;
 const radiansPerDegree = Math.PI / halfTurnDegrees;
@@ -34,40 +34,54 @@ const spawnJitterRatio = 0.03;
 const leftCannonDirection = 1;
 const rightCannonDirection = -1;
 const counterClockwiseProbability = 0.5;
-const randomInRange = (minimum: number, maximum: number): number => minimum + Math.random() * (maximum - minimum);
+const randomInRange = (minimum: number, maximum: number): number =>
+  minimum + Math.random() * (maximum - minimum);
 
-const createConfettiParticle = (screenWidth: number, screenHeight: number, index: number): ConfettiParticleInterface => {
-    const cannonDirection = index % 2 === 0 ? leftCannonDirection : rightCannonDirection;
-    const cannonX = cannonDirection === leftCannonDirection ? 0 : screenWidth;
-    const spawnJitter = screenWidth * spawnJitterRatio;
-    const launchAngle = randomInRange(minLaunchAngleDegrees, maxLaunchAngleDegrees) * radiansPerDegree;
-    const speed = screenHeight * randomInRange(minSpeedRatio, maxSpeedRatio);
-    const verticalDrag = randomInRange(minVerticalDrag, maxVerticalDrag);
-    const horizontalDragRatio = randomInRange(minHorizontalDragRatio, maxHorizontalDragRatio);
-    const width = randomInRange(minWidth, maxWidth);
+const createConfettiParticle = (
+  screenWidth: number,
+  screenHeight: number,
+  index: number,
+): ConfettiParticleInterface => {
+  const cannonDirection = index % 2 === 0 ? leftCannonDirection : rightCannonDirection;
+  const cannonX = cannonDirection === leftCannonDirection ? 0 : screenWidth;
+  const spawnJitter = screenWidth * spawnJitterRatio;
+  const launchAngle =
+    randomInRange(minLaunchAngleDegrees, maxLaunchAngleDegrees) * radiansPerDegree;
+  const speed = screenHeight * randomInRange(minSpeedRatio, maxSpeedRatio);
+  const verticalDrag = randomInRange(minVerticalDrag, maxVerticalDrag);
+  const horizontalDragRatio = randomInRange(minHorizontalDragRatio, maxHorizontalDragRatio);
+  const width = randomInRange(minWidth, maxWidth);
 
-    return {
-        colorIndex: Math.floor(Math.random() * winConfettiPaletteConstant.length),
-        emissionDelaySeconds: Math.random() * emissionStaggerSeconds,
-        flipPhase: Math.random() * fullTurnRadians,
-        flipRate: randomInRange(minFlipRate, maxFlipRate),
-        gravity: screenHeight * randomInRange(minGravityRatio, maxGravityRatio),
-        height: width * randomInRange(minAspectRatio, maxAspectRatio),
-        horizontalDrag: (verticalDrag * screenHeight * horizontalDragRatio) / screenWidth,
-        initialVelocityX: cannonDirection * speed * Math.cos(launchAngle),
-        initialVelocityY: -speed * Math.sin(launchAngle),
-        lifetimeSeconds: randomInRange(minLifetimeSeconds, maxLifetimeSeconds),
-        spawnX: cannonX + cannonDirection * Math.random() * spawnJitter,
-        spawnY: screenHeight - Math.random() * spawnJitter,
-        spinPhase: Math.random() * fullTurnRadians,
-        spinRate: (Math.random() < counterClockwiseProbability ? -1 : 1) * randomInRange(minSpinRate, maxSpinRate),
-        swayAmplitude: randomInRange(minSwayAmplitude, maxSwayAmplitude),
-        swayFrequency: randomInRange(minSwayFrequency, maxSwayFrequency),
-        swayPhase: Math.random() * fullTurnRadians,
-        verticalDrag,
-        width
-    };
+  return {
+    colorIndex: Math.floor(Math.random() * winConfettiPaletteConstant.length),
+    emissionDelaySeconds: Math.random() * emissionStaggerSeconds,
+    flipPhase: Math.random() * fullTurnRadians,
+    flipRate: randomInRange(minFlipRate, maxFlipRate),
+    gravity: screenHeight * randomInRange(minGravityRatio, maxGravityRatio),
+    height: width * randomInRange(minAspectRatio, maxAspectRatio),
+    horizontalDrag: (verticalDrag * screenHeight * horizontalDragRatio) / screenWidth,
+    initialVelocityX: cannonDirection * speed * Math.cos(launchAngle),
+    initialVelocityY: -speed * Math.sin(launchAngle),
+    lifetimeSeconds: randomInRange(minLifetimeSeconds, maxLifetimeSeconds),
+    spawnX: cannonX + cannonDirection * Math.random() * spawnJitter,
+    spawnY: screenHeight - Math.random() * spawnJitter,
+    spinPhase: Math.random() * fullTurnRadians,
+    spinRate:
+      (Math.random() < counterClockwiseProbability ? -1 : 1) *
+      randomInRange(minSpinRate, maxSpinRate),
+    swayAmplitude: randomInRange(minSwayAmplitude, maxSwayAmplitude),
+    swayFrequency: randomInRange(minSwayFrequency, maxSwayFrequency),
+    swayPhase: Math.random() * fullTurnRadians,
+    verticalDrag,
+    width,
+  };
 };
 
-export const createConfettiBurst = (screenWidth: number, screenHeight: number, particleAmount: number): ConfettiParticleInterface[] =>
-    Array.from({ length: particleAmount }, (_unused, index) => createConfettiParticle(screenWidth, screenHeight, index));
+export const createConfettiBurst = (
+  screenWidth: number,
+  screenHeight: number,
+  particleAmount: number,
+): ConfettiParticleInterface[] =>
+  Array.from({ length: particleAmount }, (_unused, index) =>
+    createConfettiParticle(screenWidth, screenHeight, index),
+  );

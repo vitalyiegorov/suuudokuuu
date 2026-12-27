@@ -1,3 +1,3 @@
 export enum RedoButtonSelectorsEnum {
-    Root = 'RedoButtonSelectors.Root'
+  Root = "RedoButtonSelectors.Root",
 }

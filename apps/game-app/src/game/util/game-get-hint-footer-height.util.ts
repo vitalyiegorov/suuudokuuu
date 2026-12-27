@@ -1,7 +1,10 @@
-import { MaxFontSizeMultiplierConstant, SpacingConstant } from '@suuudokuuu/theme';
+import { MaxFontSizeMultiplierConstant, SpacingConstant } from "@suuudokuuu/theme";
 
 const compactButtonHeight = 44;
 const twoLineLabelHeight = 40;
 
 export const gameGetHintFooterHeight = (fontScale: number): number =>
-    Math.max(compactButtonHeight, twoLineLabelHeight * Math.min(fontScale, MaxFontSizeMultiplierConstant) + SpacingConstant.sm);
+  Math.max(
+    compactButtonHeight,
+    twoLineLabelHeight * Math.min(fontScale, MaxFontSizeMultiplierConstant) + SpacingConstant.sm,
+  );

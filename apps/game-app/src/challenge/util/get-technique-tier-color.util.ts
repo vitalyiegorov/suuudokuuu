@@ -1,29 +1,32 @@
-import { ChallengeTechniqueTierEnum } from '../enum/challenge-technique-tier.enum.ts';
+import { ChallengeTechniqueTierEnum } from "../enum/challenge-technique-tier.enum.ts";
 
-import type { ThemeInterface } from '@suuudokuuu/theme';
+import type { ThemeInterface } from "@suuudokuuu/theme";
 
-type TierColorSurface = 'default' | 'inverted';
-type TierColorResolver = (theme: Pick<ThemeInterface, 'colors'>) => string;
+type TierColorSurface = "default" | "inverted";
+type TierColorResolver = (theme: Pick<ThemeInterface, "colors">) => string;
 
-const InvertedAdvancedTierColor = 'rgb(128, 138, 255)';
+const InvertedAdvancedTierColor = "rgb(128, 138, 255)";
 
-const tierColorResolvers: Record<TierColorSurface, Record<ChallengeTechniqueTierEnum, TierColorResolver>> = {
-    default: {
-        [ChallengeTechniqueTierEnum.Guess]: theme => theme.colors.danger,
-        [ChallengeTechniqueTierEnum.Advanced]: theme => theme.colors.accent,
-        [ChallengeTechniqueTierEnum.Clever]: theme => theme.colors.text.primary,
-        [ChallengeTechniqueTierEnum.Basic]: theme => theme.colors.text.hint
-    },
-    inverted: {
-        [ChallengeTechniqueTierEnum.Guess]: theme => theme.colors.danger,
-        [ChallengeTechniqueTierEnum.Advanced]: () => InvertedAdvancedTierColor,
-        [ChallengeTechniqueTierEnum.Clever]: theme => theme.colors.inkText,
-        [ChallengeTechniqueTierEnum.Basic]: theme => theme.colors.overlayDark
-    }
+const tierColorResolvers: Record<
+  TierColorSurface,
+  Record<ChallengeTechniqueTierEnum, TierColorResolver>
+> = {
+  default: {
+    [ChallengeTechniqueTierEnum.Guess]: (theme) => theme.colors.danger,
+    [ChallengeTechniqueTierEnum.Advanced]: (theme) => theme.colors.accent,
+    [ChallengeTechniqueTierEnum.Clever]: (theme) => theme.colors.text.primary,
+    [ChallengeTechniqueTierEnum.Basic]: (theme) => theme.colors.text.hint,
+  },
+  inverted: {
+    [ChallengeTechniqueTierEnum.Guess]: (theme) => theme.colors.danger,
+    [ChallengeTechniqueTierEnum.Advanced]: () => InvertedAdvancedTierColor,
+    [ChallengeTechniqueTierEnum.Clever]: (theme) => theme.colors.inkText,
+    [ChallengeTechniqueTierEnum.Basic]: (theme) => theme.colors.overlayDark,
+  },
 };
 
 export const getTechniqueTierColor = (
-    tier: ChallengeTechniqueTierEnum,
-    theme: Pick<ThemeInterface, 'colors'>,
-    surface: TierColorSurface = 'default'
+  tier: ChallengeTechniqueTierEnum,
+  theme: Pick<ThemeInterface, "colors">,
+  surface: TierColorSurface = "default",
 ): string => tierColorResolvers[surface][tier](theme);

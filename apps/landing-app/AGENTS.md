@@ -114,15 +114,15 @@ Every page has a sidecar `src/<module>/metadata/<page>.metadata.ts` exporting a 
 
 ```ts
 export const howToPlayPageMetadata: PageMetadataInterface = {
-    path: '/how-to-play',
-    title: 'How to play Sudoku',
-    headline: 'How to Play Sudoku',
-    metaTitle: 'How to play Sudoku — Suuudokuuu',
-    metaDescription: 'Learn the rules of Sudoku and the solving techniques that get you unstuck.',
-    publishedAt: '2026-08-11T00:00:00.000Z',
-    updatedAt: '2026-08-11T00:00:00.000Z',
-    changeFrequency: 'monthly',
-    priority: 0.8
+  path: "/how-to-play",
+  title: "How to play Sudoku",
+  headline: "How to Play Sudoku",
+  metaTitle: "How to play Sudoku — Suuudokuuu",
+  metaDescription: "Learn the rules of Sudoku and the solving techniques that get you unstuck.",
+  publishedAt: "2026-08-11T00:00:00.000Z",
+  updatedAt: "2026-08-11T00:00:00.000Z",
+  changeFrequency: "monthly",
+  priority: 0.8,
 };
 ```
 
@@ -137,7 +137,9 @@ A shell may own layout, header, footer, breadcrumbs, JSON-LD placement, and spac
 Repeated authored content (FAQ entries, how-to steps, feature lists, breadcrumb items) is a `const` list in the screen, passed to the component that renders it:
 
 ```tsx
-const FAQ_ENTRIES = [{ question: 'Is Suuudokuuu free?', answer: 'Yes. The game is free, ad-free and works offline.' }];
+const FAQ_ENTRIES = [
+  { question: "Is Suuudokuuu free?", answer: "Yes. The game is free, ad-free and works offline." },
+];
 
 const HomePage = () => <FaqPage entries={FAQ_ENTRIES} heading="Suuudokuuu FAQ" />;
 ```
@@ -204,10 +206,10 @@ English is served from the site root. Every other locale is served under `/<loca
 Every page under `src/app/(en)/techniques/<slug>` renders a board that comes from the real solver rather than from hand-drawn markup.
 
 ```tsx
-const EXAMPLE_BOARD = '..7..1..2..8..7..1912..3745...';
+const EXAMPLE_BOARD = "..7..1..2..8..7..1912..3745...";
 
 <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.HiddenQuad}>
-    Caption prose describing what the solver found.
+  Caption prose describing what the solver found.
 </TechniqueWorkedExample>;
 ```
 

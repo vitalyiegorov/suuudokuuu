@@ -1,10 +1,10 @@
-import { mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync } from "node:fs";
+import { join } from "node:path";
 
 export const createPublicDirectory = (...segments: string[]): string => {
-    const directoryPath = join(process.cwd(), 'public', ...segments);
+  const directoryPath = join(process.cwd(), "public", ...segments);
 
-    mkdirSync(directoryPath, { recursive: true });
+  mkdirSync(directoryPath, { recursive: true });
 
-    return directoryPath;
+  return directoryPath;
 };

@@ -1,21 +1,21 @@
 {
-    "name": "@suuudokuuu/techniques",
-    "version": "2.53.0",
-    "private": true,
-    "sideEffects": false,
-    "exports": {
-        ".": "./src/index.ts"
-    },
-    "scripts": {
-        "bench": "bun scripts/benchmark.mjs",
-        "bench:profile": "bun --cpu-prof --cpu-prof-dir=.bench-profiles scripts/benchmark.mjs",
-        "bench:summary": "bun scripts/profile-summary.mjs",
-        "test": "bun test --parallel=4 --timeout=60000 ./test",
-        "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts'",
-        "typecheck": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
-    },
-    "dependencies": {
-        "@rnw-community/shared": "2.29.0",
-        "@suuudokuuu/generator": "workspace:*"
-    }
+  "name": "@suuudokuuu/techniques",
+  "version": "2.53.0",
+  "private": true,
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "bench": "bun scripts/benchmark.mjs",
+    "bench:profile": "bun --cpu-prof --cpu-prof-dir=.bench-profiles scripts/benchmark.mjs",
+    "bench:summary": "bun scripts/profile-summary.mjs",
+    "test": "bun test --parallel=4 --timeout=60000 ./test",
+    "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts'",
+    "typecheck": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
+  },
+  "dependencies": {
+    "@rnw-community/shared": "2.29.0",
+    "@suuudokuuu/generator": "workspace:*"
+  }
 }

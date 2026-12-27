@@ -16,85 +16,85 @@ name: Seed native cache
 # mobile-e2e.yml or the warm-up publishes under an address no pull request ever
 # looks up, and the only symptom is that every pull request keeps building.
 on:
-    workflow_dispatch:
-        inputs:
-            force-base:
-                description: Rebuild and re-publish every base, even a key that already has one.
-                type: boolean
-                default: false
-    push:
-        branches: [main]
-        # Everything a native key can see: the app package (source, assets,
-        # app.config.js, brand.config.js, fingerprint.config.js, package.json),
-        # every workspace package the app can pull into its dependency set, the
-        # lockfile, and the two workflows that define the key's address.
-        # apps/** and packages/** are deliberately whole rather than an enumerated subset: an
-        # over-wide filter costs one Linux plan job that finds the base already
-        # published, while a missed path leaves a moved native key cold and
-        # every pull request pays for a native build until someone notices.
-        # apps/game-app/ios and apps/game-app/android are generated and never
-        # committed, so there is nothing to filter on for them.
-        paths:
-            - 'apps/**'
-            - 'packages/**'
-            - 'patches/**'
-            - 'package.json'
-            - 'bun.lock'
-            - 'bunfig.toml'
-            - '.github/workflows/seed-native-cache.yml'
-            - '.github/workflows/mobile-e2e.yml'
+  workflow_dispatch:
+    inputs:
+      force-base:
+        description: Rebuild and re-publish every base, even a key that already has one.
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    # Everything a native key can see: the app package (source, assets,
+    # app.config.js, brand.config.js, fingerprint.config.js, package.json),
+    # every workspace package the app can pull into its dependency set, the
+    # lockfile, and the two workflows that define the key's address.
+    # apps/** and packages/** are deliberately whole rather than an enumerated subset: an
+    # over-wide filter costs one Linux plan job that finds the base already
+    # published, while a missed path leaves a moved native key cold and
+    # every pull request pays for a native build until someone notices.
+    # apps/game-app/ios and apps/game-app/android are generated and never
+    # committed, so there is nothing to filter on for them.
+    paths:
+      - "apps/**"
+      - "packages/**"
+      - "patches/**"
+      - "package.json"
+      - "bun.lock"
+      - "bunfig.toml"
+      - ".github/workflows/seed-native-cache.yml"
+      - ".github/workflows/mobile-e2e.yml"
 
 permissions:
-    contents: read
+  contents: read
 
 concurrency:
-    group: seed-native-cache
-    cancel-in-progress: false
+  group: seed-native-cache
+  cancel-in-progress: false
 
 jobs:
-    seed:
-        name: Seed E2E native caches
-        # A reusable workflow can only narrow the token its caller grants. Without
-        # packages: write this run plans fine, builds fine, and fails at publish -
-        # which reads as "repacking does not work" rather than as a permissions
-        # problem.
-        permissions:
-            contents: read
-            packages: write
-            actions: read
-        uses: rnw-community/mobile-ci/.github/workflows/seed-native-cache.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
-        with:
-            control-runner-labels: '["self-hosted","linux-portable-2x4"]'
-            install-command: bun install --frozen-lockfile
-            package-manager: bun
-            ios-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
-            android-runner-labels: '["self-hosted","trf-linux-amd64-4x8"]'
-            ios-targets: >-
-                [{"name":"e2e","appDir":"apps/game-app","workspace":"suuudokuuuE2E.xcworkspace","scheme":"suuudokuuuE2E","prebuildCommand":"npx expo prebuild -p ios --clean --no-install"}]
-            android-targets: >-
-                [{"name":"e2e","appDir":"apps/game-app","prebuildCommand":"npx expo prebuild -p android --clean --no-install"}]
-            xcode-version: '26.4.1'
-            xcode-build: '17E202'
-            gradle-task: ':app:assembleRelease'
-            # Byte-identical to mobile-e2e.yml's Android lane, ABIs included
-            # (arm64-v8a, the farm's emulators): gradle-task, gradle-args and the
-            # resolved ABIs are part of the native key's toolchain segment, so a
-            # warm-up that built anything else would publish under an address
-            # the e2e pipeline never looks up.
-            gradle-args: '-x lint -x lintVitalAnalyzeRelease -x lintAnalyzeRelease'
-            android-abis: arm64-v8a
-            ios-cache-profile: suuudokuuu-ios-v2
-            android-cache-profile: suuudokuuu-android-v1
-            rct-use-prebuilt-rncore: true
-            rct-use-rn-dep: true
-            # Byte-identical to both lanes of mobile-e2e.yml. A single differing
-            # byte gives the two a different native key and every pull request
-            # builds natively again.
-            fingerprint-env: |
-                APP_VARIANT=e2e
-            # Publish what this run builds as the base pull requests repack.
-            # Warming a host cache nobody else can reach is half the job.
-            publish-base: true
-            force-base: ${{ inputs.force-base || false }}
-            build-env: |
-                APP_VARIANT=e2e
+  seed:
+    name: Seed E2E native caches
+    # A reusable workflow can only narrow the token its caller grants. Without
+    # packages: write this run plans fine, builds fine, and fails at publish -
+    # which reads as "repacking does not work" rather than as a permissions
+    # problem.
+    permissions:
+      contents: read
+      packages: write
+      actions: read
+    uses: rnw-community/mobile-ci/.github/workflows/seed-native-cache.yml@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
+    with:
+      control-runner-labels: '["self-hosted","linux-portable-2x4"]'
+      install-command: bun install --frozen-lockfile
+      package-manager: bun
+      ios-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
+      android-runner-labels: '["self-hosted","trf-linux-amd64-4x8"]'
+      ios-targets: >-
+        [{"name":"e2e","appDir":"apps/game-app","workspace":"suuudokuuuE2E.xcworkspace","scheme":"suuudokuuuE2E","prebuildCommand":"npx expo prebuild -p ios --clean --no-install"}]
+      android-targets: >-
+        [{"name":"e2e","appDir":"apps/game-app","prebuildCommand":"npx expo prebuild -p android --clean --no-install"}]
+      xcode-version: "26.4.1"
+      xcode-build: "17E202"
+      gradle-task: ":app:assembleRelease"
+      # Byte-identical to mobile-e2e.yml's Android lane, ABIs included
+      # (arm64-v8a, the farm's emulators): gradle-task, gradle-args and the
+      # resolved ABIs are part of the native key's toolchain segment, so a
+      # warm-up that built anything else would publish under an address
+      # the e2e pipeline never looks up.
+      gradle-args: "-x lint -x lintVitalAnalyzeRelease -x lintAnalyzeRelease"
+      android-abis: arm64-v8a
+      ios-cache-profile: suuudokuuu-ios-v2
+      android-cache-profile: suuudokuuu-android-v1
+      rct-use-prebuilt-rncore: true
+      rct-use-rn-dep: true
+      # Byte-identical to both lanes of mobile-e2e.yml. A single differing
+      # byte gives the two a different native key and every pull request
+      # builds natively again.
+      fingerprint-env: |
+        APP_VARIANT=e2e
+      # Publish what this run builds as the base pull requests repack.
+      # Warming a host cache nobody else can reach is half the job.
+      publish-base: true
+      force-base: ${{ inputs.force-base || false }}
+      build-env: |
+        APP_VARIANT=e2e

@@ -1,1 +1,1 @@
-export type CandidateUnitTypeType = 'row' | 'column' | 'group';
+export type CandidateUnitTypeType = "row" | "column" | "group";

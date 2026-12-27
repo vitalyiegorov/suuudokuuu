@@ -1,3 +1,3 @@
 export enum ChallengeRaceBadgeSelectorsEnum {
-    Root = 'ChallengeRaceBadgeSelectors.Root'
+  Root = "ChallengeRaceBadgeSelectors.Root",
 }

@@ -1,25 +1,25 @@
 {
-    "extends": "../../tsconfig.json",
-    "compilerOptions": {
-        "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.json",
-        "allowJs": true,
-        "jsx": "react-native",
-        "lib": [
-            "DOM",
-            "ES2022",
-            "ES2024.Object",
-            "ES2024.Collection",
-            "ES2024.Promise",
-            "ES2024.String",
-            "ESNext.Collection",
-            "ESNext.Iterator",
-            "ESNext.Promise"
-        ],
-        "module": "preserve",
-        "moduleDetection": "force",
-        "moduleResolution": "bundler",
-        "customConditions": ["react-native"]
-    },
-    "exclude": ["dist", "node_modules", "babel.config.js", "metro.config.js"],
-    "include": ["unistyles.config.ts", "src/**/*.ts", "src/**/*.tsx"]
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.json",
+    "allowJs": true,
+    "jsx": "react-native",
+    "lib": [
+      "DOM",
+      "ES2022",
+      "ES2024.Object",
+      "ES2024.Collection",
+      "ES2024.Promise",
+      "ES2024.String",
+      "ESNext.Collection",
+      "ESNext.Iterator",
+      "ESNext.Promise"
+    ],
+    "module": "preserve",
+    "moduleDetection": "force",
+    "moduleResolution": "bundler",
+    "customConditions": ["react-native"]
+  },
+  "exclude": ["dist", "node_modules", "babel.config.js", "metro.config.js"],
+  "include": ["unistyles.config.ts", "src/**/*.ts", "src/**/*.tsx"]
 }

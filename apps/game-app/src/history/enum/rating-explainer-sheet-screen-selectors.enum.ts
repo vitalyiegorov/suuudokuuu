@@ -1,3 +1,3 @@
 export enum RatingExplainerSheetScreenSelectorsEnum {
-    CloseButton = 'RatingExplainerSheetScreenSelectors.CloseButton'
+  CloseButton = "RatingExplainerSheetScreenSelectors.CloseButton",
 }

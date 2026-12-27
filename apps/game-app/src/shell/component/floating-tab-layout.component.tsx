@@ -1,73 +1,79 @@
-import { useLingui } from '@lingui/react/macro';
-import { Tabs } from 'expo-router';
-import CalendarDays from 'lucide-react-native/icons/calendar-days';
-import BarChart3 from 'lucide-react-native/icons/chart-column';
-import Play from 'lucide-react-native/icons/play';
-import Settings from 'lucide-react-native/icons/settings';
-import { Platform } from 'react-native';
+import { useLingui } from "@lingui/react/macro";
+import { Tabs } from "expo-router";
+import CalendarDays from "lucide-react-native/icons/calendar-days";
+import BarChart3 from "lucide-react-native/icons/chart-column";
+import Play from "lucide-react-native/icons/play";
+import Settings from "lucide-react-native/icons/settings";
+import { Platform } from "react-native";
 
-import { TabBarInsetContext } from '../../chrome/context/tab-bar-inset.context.ts';
-import { FloatingTabBarConstant } from '../constant/floating-tab-bar.constant.ts';
-import { MainTabLayoutSelectorsEnum } from '../enum/main-tab-layout-selectors.enum.ts';
+import { TabBarInsetContext } from "../../chrome/context/tab-bar-inset.context.ts";
+import { FloatingTabBarConstant } from "../constant/floating-tab-bar.constant.ts";
+import { MainTabLayoutSelectorsEnum } from "../enum/main-tab-layout-selectors.enum.ts";
 
-import { FloatingTabBar } from './floating-tab-bar.component.tsx';
+import { FloatingTabBar } from "./floating-tab-bar.component.tsx";
 
-import type { BottomTabBarProps } from 'expo-router/tabs';
-import type { ColorValue } from 'react-native';
+import type { BottomTabBarProps } from "expo-router/tabs";
+import type { ColorValue } from "react-native";
 
 const FloatingTabBarContentBreathingRoom = 12;
 const FloatingTabBarOccupiedHeight =
-    FloatingTabBarConstant.itemHeight +
-    FloatingTabBarConstant.rowPadding * 2 +
-    FloatingTabBarConstant.bottomMargin +
-    FloatingTabBarContentBreathingRoom;
+  FloatingTabBarConstant.itemHeight +
+  FloatingTabBarConstant.rowPadding * 2 +
+  FloatingTabBarConstant.bottomMargin +
+  FloatingTabBarContentBreathingRoom;
 
 interface TabBarIconInput {
-    readonly color: ColorValue;
-    readonly size: number;
+  readonly color: ColorValue;
+  readonly size: number;
 }
 
 const screenOptions = { headerShown: false, tabBarHideOnKeyboard: true };
 const hiddenTabOptions = { href: null };
-const isWeb = Platform.OS === 'web';
+const isWeb = Platform.OS === "web";
 const renderTabBar = (props: BottomTabBarProps) => <FloatingTabBar {...props} />;
 
 export const FloatingTabLayout = () => {
-    const { t } = useLingui();
+  const { t } = useLingui();
 
-    const playOptions = {
-        tabBarIcon: (props: TabBarIconInput) => <Play color={String(props.color)} size={props.size} />,
-        tabBarButtonTestID: MainTabLayoutSelectorsEnum.Play,
-        title: t`Play`
-    };
-    const dailyOptions = {
-        tabBarIcon: (props: TabBarIconInput) => <CalendarDays color={String(props.color)} size={props.size} />,
-        tabBarButtonTestID: MainTabLayoutSelectorsEnum.Daily,
-        title: t`Daily`
-    };
-    const statsOptions = {
-        tabBarIcon: (props: TabBarIconInput) => <BarChart3 color={String(props.color)} size={props.size} />,
-        tabBarButtonTestID: MainTabLayoutSelectorsEnum.Stats,
-        title: t`Stats`
-    };
-    const settingsOptions = {
-        tabBarIcon: (props: TabBarIconInput) => <Settings color={String(props.color)} size={props.size} />,
-        tabBarButtonTestID: MainTabLayoutSelectorsEnum.Settings,
-        title: t`Settings`
-    };
+  const playOptions = {
+    tabBarIcon: (props: TabBarIconInput) => <Play color={String(props.color)} size={props.size} />,
+    tabBarButtonTestID: MainTabLayoutSelectorsEnum.Play,
+    title: t`Play`,
+  };
+  const dailyOptions = {
+    tabBarIcon: (props: TabBarIconInput) => (
+      <CalendarDays color={String(props.color)} size={props.size} />
+    ),
+    tabBarButtonTestID: MainTabLayoutSelectorsEnum.Daily,
+    title: t`Daily`,
+  };
+  const statsOptions = {
+    tabBarIcon: (props: TabBarIconInput) => (
+      <BarChart3 color={String(props.color)} size={props.size} />
+    ),
+    tabBarButtonTestID: MainTabLayoutSelectorsEnum.Stats,
+    title: t`Stats`,
+  };
+  const settingsOptions = {
+    tabBarIcon: (props: TabBarIconInput) => (
+      <Settings color={String(props.color)} size={props.size} />
+    ),
+    tabBarButtonTestID: MainTabLayoutSelectorsEnum.Settings,
+    title: t`Settings`,
+  };
 
-    const indexTabOptions = isWeb ? hiddenTabOptions : playOptions;
-    const playTabOptions = isWeb ? playOptions : hiddenTabOptions;
+  const indexTabOptions = isWeb ? hiddenTabOptions : playOptions;
+  const playTabOptions = isWeb ? playOptions : hiddenTabOptions;
 
-    return (
-        <TabBarInsetContext value={FloatingTabBarOccupiedHeight}>
-            <Tabs backBehavior="none" screenOptions={screenOptions} tabBar={renderTabBar}>
-                <Tabs.Screen name="index" options={indexTabOptions} />
-                <Tabs.Screen name="play" options={playTabOptions} />
-                <Tabs.Screen name="daily" options={dailyOptions} />
-                <Tabs.Screen name="history" options={statsOptions} />
-                <Tabs.Screen name="settings" options={settingsOptions} />
-            </Tabs>
-        </TabBarInsetContext>
-    );
+  return (
+    <TabBarInsetContext value={FloatingTabBarOccupiedHeight}>
+      <Tabs backBehavior="none" screenOptions={screenOptions} tabBar={renderTabBar}>
+        <Tabs.Screen name="index" options={indexTabOptions} />
+        <Tabs.Screen name="play" options={playTabOptions} />
+        <Tabs.Screen name="daily" options={dailyOptions} />
+        <Tabs.Screen name="history" options={statsOptions} />
+        <Tabs.Screen name="settings" options={settingsOptions} />
+      </Tabs>
+    </TabBarInsetContext>
+  );
 };

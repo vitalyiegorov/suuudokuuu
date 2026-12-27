@@ -1,9 +1,9 @@
-import { StyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from "react-native-unistyles";
 
-export const ChallengeRunSummaryStyles = StyleSheet.create(theme => ({
-    container: {
-        alignItems: 'stretch',
-        gap: theme.spacing.md,
-        width: '100%'
-    }
+export const ChallengeRunSummaryStyles = StyleSheet.create((theme) => ({
+  container: {
+    alignItems: "stretch",
+    gap: theme.spacing.md,
+    width: "100%",
+  },
 }));

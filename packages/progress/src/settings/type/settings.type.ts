@@ -1,3 +1,3 @@
-import type { SettingsSchema } from '../schema/settings.schema.ts';
+import type { SettingsSchema } from "../schema/settings.schema.ts";
 
 export type SettingsType = typeof SettingsSchema.Type;

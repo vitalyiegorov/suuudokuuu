@@ -1,8 +1,8 @@
-import type { ChallengeTechniqueTierEnum } from '../enum/challenge-technique-tier.enum.ts';
-import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+import type { ChallengeTechniqueTierEnum } from "../enum/challenge-technique-tier.enum.ts";
+import type { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 export interface ChallengeTechniqueEventInterface {
-    cumulativeTime: number;
-    technique: SolutionTechniqueEnum;
-    tier: ChallengeTechniqueTierEnum;
+  cumulativeTime: number;
+  technique: SolutionTechniqueEnum;
+  tier: ChallengeTechniqueTierEnum;
 }

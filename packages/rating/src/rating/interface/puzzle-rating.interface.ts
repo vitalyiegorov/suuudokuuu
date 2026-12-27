@@ -1,7 +1,7 @@
-import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+import type { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 export interface PuzzleRatingInterface {
-    readonly rating: number;
-    readonly hardestTechnique: SolutionTechniqueEnum;
-    readonly isCeiling: boolean;
+  readonly rating: number;
+  readonly hardestTechnique: SolutionTechniqueEnum;
+  readonly isCeiling: boolean;
 }

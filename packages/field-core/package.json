@@ -1,38 +1,38 @@
 {
-    "name": "@suuudokuuu/field-core",
-    "version": "2.53.0",
-    "private": true,
-    "description": "Headless sudoku field engine with a technique step-script player",
-    "sideEffects": false,
-    "exports": {
-        ".": "./src/index.ts",
-        "./react": "./src/field-engine/hook/use-field-snapshot.hook.ts"
-    },
-    "scripts": {
-        "test": "CI=false bun test --parallel=4 --timeout=60000 ./test",
-        "test:coverage": "CI=false bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts' --exclude 'src/field-engine/hook/**'",
-        "typecheck": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
-    },
-    "dependencies": {
-        "@rnw-community/shared": "2.29.0",
-        "@suuudokuuu/generator": "workspace:*",
-        "@suuudokuuu/techniques": "workspace:*"
-    },
-    "devDependencies": {
-        "@effect/vitest": "4.2.1",
-        "@suuudokuuu/hell-corpus": "workspace:*",
-        "@suuudokuuu/rating": "workspace:*",
-        "@suuudokuuu/solver-core": "workspace:*",
-        "@types/react": "19.3.4",
-        "effect": "4.2.1",
-        "react": "19.3.0"
-    },
-    "peerDependencies": {
-        "react": ">=19.0.0"
-    },
-    "peerDependenciesMeta": {
-        "react": {
-            "optional": true
-        }
+  "name": "@suuudokuuu/field-core",
+  "version": "2.53.0",
+  "private": true,
+  "description": "Headless sudoku field engine with a technique step-script player",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/field-engine/hook/use-field-snapshot.hook.ts"
+  },
+  "scripts": {
+    "test": "CI=false bun test --parallel=4 --timeout=60000 ./test",
+    "test:coverage": "CI=false bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts' --exclude 'src/field-engine/hook/**'",
+    "typecheck": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
+  },
+  "dependencies": {
+    "@rnw-community/shared": "2.29.0",
+    "@suuudokuuu/generator": "workspace:*",
+    "@suuudokuuu/techniques": "workspace:*"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.2.1",
+    "@suuudokuuu/hell-corpus": "workspace:*",
+    "@suuudokuuu/rating": "workspace:*",
+    "@suuudokuuu/solver-core": "workspace:*",
+    "@types/react": "19.3.4",
+    "effect": "4.2.1",
+    "react": "19.3.0"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
     }
+  }
 }

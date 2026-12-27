@@ -1,4 +1,4 @@
 export interface UnitPlaceInterface {
-    readonly unitPosition: number;
-    readonly positionBit: number;
+  readonly unitPosition: number;
+  readonly positionBit: number;
 }

@@ -1,68 +1,74 @@
 const PROPS_TYPE_NAME_PATTERN = /^Props$|PropsInterface$/u;
 
-const toPosixPath = filename => filename.split('\\').join('/');
+const toPosixPath = (filename) => filename.split("\\").join("/");
 
-const isPropsTypeName = name => PROPS_TYPE_NAME_PATTERN.test(name);
+const isPropsTypeName = (name) => PROPS_TYPE_NAME_PATTERN.test(name);
 
 const isExemptFile = (filename, allow) => {
-    const normalizedFilename = toPosixPath(filename);
+  const normalizedFilename = toPosixPath(filename);
 
-    return allow.some(allowedPath => normalizedFilename.endsWith(allowedPath));
+  return allow.some((allowedPath) => normalizedFilename.endsWith(allowedPath));
 };
 
-const countOwnMembers = members =>
-    members.filter(member => member.type === 'TSPropertySignature' || member.type === 'TSMethodSignature').length;
+const countOwnMembers = (members) =>
+  members.filter(
+    (member) => member.type === "TSPropertySignature" || member.type === "TSMethodSignature",
+  ).length;
 
 export const maxComponentPropsRule = {
-    meta: {
-        type: 'suggestion',
-        docs: {
-            description:
-                'Disallow component Props types with more than `max` own members. Only counts members declared directly in the body — members brought in through `extends` (interfaces) or intersection (`&`) type members are not counted, so a Props type that re-exports a large shared interface will not trigger this rule.'
-        },
-        schema: [
-            {
-                type: 'object',
-                properties: {
-                    max: { type: 'integer', minimum: 1 },
-                    allow: { type: 'array', items: { type: 'string' } }
-                },
-                additionalProperties: false
-            }
-        ],
-        messages: {
-            tooManyProps:
-                '{{typeName}} has {{count}} members (max {{max}}). Split the component or use composition (children/compound components) instead of prop bags.'
-        }
+  meta: {
+    type: "suggestion",
+    docs: {
+      description:
+        "Disallow component Props types with more than `max` own members. Only counts members declared directly in the body — members brought in through `extends` (interfaces) or intersection (`&`) type members are not counted, so a Props type that re-exports a large shared interface will not trigger this rule.",
     },
-    defaultOptions: [{ max: 10, allow: [] }],
-    create(context) {
-        const [options] = context.options;
-        const max = options?.max ?? 10;
-        const allow = options?.allow ?? [];
+    schema: [
+      {
+        type: "object",
+        properties: {
+          max: { type: "integer", minimum: 1 },
+          allow: { type: "array", items: { type: "string" } },
+        },
+        additionalProperties: false,
+      },
+    ],
+    messages: {
+      tooManyProps:
+        "{{typeName}} has {{count}} members (max {{max}}). Split the component or use composition (children/compound components) instead of prop bags.",
+    },
+  },
+  defaultOptions: [{ max: 10, allow: [] }],
+  create(context) {
+    const [options] = context.options;
+    const max = options?.max ?? 10;
+    const allow = options?.allow ?? [];
 
-        if (isExemptFile(context.filename, allow)) {
-            return {};
-        }
-
-        const checkMembers = (node, members) => {
-            const typeName = node.id.name;
-            const memberCount = countOwnMembers(members);
-
-            if (isPropsTypeName(typeName) && memberCount > max) {
-                context.report({ node, messageId: 'tooManyProps', data: { typeName, count: String(memberCount), max: String(max) } });
-            }
-        };
-
-        return {
-            TSInterfaceDeclaration(node) {
-                checkMembers(node, node.body.body);
-            },
-            TSTypeAliasDeclaration(node) {
-                if (node.typeAnnotation.type === 'TSTypeLiteral') {
-                    checkMembers(node, node.typeAnnotation.members);
-                }
-            }
-        };
+    if (isExemptFile(context.filename, allow)) {
+      return {};
     }
+
+    const checkMembers = (node, members) => {
+      const typeName = node.id.name;
+      const memberCount = countOwnMembers(members);
+
+      if (isPropsTypeName(typeName) && memberCount > max) {
+        context.report({
+          node,
+          messageId: "tooManyProps",
+          data: { typeName, count: String(memberCount), max: String(max) },
+        });
+      }
+    };
+
+    return {
+      TSInterfaceDeclaration(node) {
+        checkMembers(node, node.body.body);
+      },
+      TSTypeAliasDeclaration(node) {
+        if (node.typeAnnotation.type === "TSTypeLiteral") {
+          checkMembers(node, node.typeAnnotation.members);
+        }
+      },
+    };
+  },
 };

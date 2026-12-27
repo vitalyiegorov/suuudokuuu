@@ -1,3 +1,3 @@
 export enum ConfettiBurstSelectorsEnum {
-    Root = 'ConfettiBurstSelectors.Root'
+  Root = "ConfettiBurstSelectors.Root",
 }

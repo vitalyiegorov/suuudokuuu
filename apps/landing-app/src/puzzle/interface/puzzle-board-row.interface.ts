@@ -1,6 +1,6 @@
-import type { PuzzleBoardCellInterface } from './puzzle-board-cell.interface.ts';
+import type { PuzzleBoardCellInterface } from "./puzzle-board-cell.interface.ts";
 
 export interface PuzzleBoardRowInterface {
-    index: number;
-    cells: PuzzleBoardCellInterface[];
+  index: number;
+  cells: PuzzleBoardCellInterface[];
 }

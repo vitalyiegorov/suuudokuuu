@@ -23,15 +23,15 @@
  * @type {import('@expo/fingerprint').Config}
  */
 const config = {
-    ignorePaths: ['ios', 'ios/**', 'android', 'android/**', '**/.DS_Store'],
-    sourceSkips: [
-        'ExpoConfigRuntimeVersionIfString',
-        'ExpoConfigVersions',
-        'PackageJsonAndroidAndIosScriptsIfNotContainRun',
-        'ExpoConfigIosBundleIdentifier',
-        'ExpoConfigAndroidPackage',
-        'ExpoConfigNames'
-    ]
+  ignorePaths: ["ios", "ios/**", "android", "android/**", "**/.DS_Store"],
+  sourceSkips: [
+    "ExpoConfigRuntimeVersionIfString",
+    "ExpoConfigVersions",
+    "PackageJsonAndroidAndIosScriptsIfNotContainRun",
+    "ExpoConfigIosBundleIdentifier",
+    "ExpoConfigAndroidPackage",
+    "ExpoConfigNames",
+  ],
 };
 
 module.exports = config;

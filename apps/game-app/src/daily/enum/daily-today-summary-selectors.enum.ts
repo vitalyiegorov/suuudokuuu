@@ -1,4 +1,4 @@
 export enum DailyTodaySummarySelectorsEnum {
-    Root = 'DailyTodaySummarySelectors.Root',
-    Difficulty = 'DailyTodaySummarySelectors.Difficulty'
+  Root = "DailyTodaySummarySelectors.Root",
+  Difficulty = "DailyTodaySummarySelectors.Difficulty",
 }

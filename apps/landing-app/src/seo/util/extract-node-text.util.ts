@@ -1,40 +1,43 @@
-import { Trans } from '@lingui/react';
-import { getI18n } from '@lingui/react/server';
-import { isValidElement } from 'react';
+import { Trans } from "@lingui/react";
+import { getI18n } from "@lingui/react/server";
+import { isValidElement } from "react";
 
-import { isDefined, isNumber, isString } from '@rnw-community/shared';
+import { isDefined, isNumber, isString } from "@rnw-community/shared";
 
-import type { TransProps } from '@lingui/react';
-import type { ReactNode } from 'react';
+import type { TransProps } from "@lingui/react";
+import type { ReactNode } from "react";
 
 const WhitespacePattern = /\s+/gu;
 
 const TransPlaceholderTagPattern = /<\/?\d+>/gu;
 
-const extractTransText = ({ id, values }: Pick<TransProps, 'id' | 'values'>): string => {
-    const i18n = getI18n();
+const extractTransText = ({ id, values }: Pick<TransProps, "id" | "values">): string => {
+  const i18n = getI18n();
 
-    if (!isDefined(i18n)) {
-        throw new Error(`Rendering the "${id}" message needs an active locale: call activateLocale() in the route first`);
-    }
+  if (!isDefined(i18n)) {
+    throw new Error(
+      `Rendering the "${id}" message needs an active locale: call activateLocale() in the route first`,
+    );
+  }
 
-    return i18n._(id, values).replaceAll(TransPlaceholderTagPattern, '');
+  return i18n._(id, values).replaceAll(TransPlaceholderTagPattern, "");
 };
 
 const collectText = (node: ReactNode): string => {
-    if (isString(node) || isNumber(node)) {
-        return String(node);
-    }
+  if (isString(node) || isNumber(node)) {
+    return String(node);
+  }
 
-    if (Array.isArray(node)) {
-        return node.map(collectText).join('');
-    }
+  if (Array.isArray(node)) {
+    return node.map(collectText).join("");
+  }
 
-    if (isValidElement<TransProps>(node) && node.type === Trans) {
-        return extractTransText(node.props);
-    }
+  if (isValidElement<TransProps>(node) && node.type === Trans) {
+    return extractTransText(node.props);
+  }
 
-    return isValidElement<{ children?: ReactNode }>(node) ? collectText(node.props.children) : '';
+  return isValidElement<{ children?: ReactNode }>(node) ? collectText(node.props.children) : "";
 };
 
-export const extractNodeText = (node: ReactNode): string => collectText(node).replaceAll(WhitespacePattern, ' ').trim();
+export const extractNodeText = (node: ReactNode): string =>
+  collectText(node).replaceAll(WhitespacePattern, " ").trim();

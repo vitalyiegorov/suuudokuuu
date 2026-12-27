@@ -1,32 +1,32 @@
-import { Fragment } from 'react';
+import { Fragment } from "react";
 
-import { TechniqueLink } from './technique-link.component.tsx';
+import { TechniqueLink } from "./technique-link.component.tsx";
 
-import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+import type { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 interface Props {
-    techniques: SolutionTechniqueEnum[];
+  techniques: SolutionTechniqueEnum[];
 }
 
 const resolveSeparator = (index: number, lastIndex: number): string => {
-    if (index === 0) {
-        return '';
-    }
+  if (index === 0) {
+    return "";
+  }
 
-    if (index === lastIndex) {
-        return ' and ';
-    }
+  if (index === lastIndex) {
+    return " and ";
+  }
 
-    return ', ';
+  return ", ";
 };
 
 export const TechniqueLinkList = ({ techniques }: Props) => {
-    const lastIndex = techniques.length - 1;
+  const lastIndex = techniques.length - 1;
 
-    return techniques.map((technique, index) => (
-        <Fragment key={technique}>
-            {resolveSeparator(index, lastIndex)}
-            <TechniqueLink technique={technique} />
-        </Fragment>
-    ));
+  return techniques.map((technique, index) => (
+    <Fragment key={technique}>
+      {resolveSeparator(index, lastIndex)}
+      <TechniqueLink technique={technique} />
+    </Fragment>
+  ));
 };

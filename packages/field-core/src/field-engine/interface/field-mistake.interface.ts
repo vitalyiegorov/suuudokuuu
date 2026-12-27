@@ -1,6 +1,6 @@
-import type { CellInterface } from '@suuudokuuu/generator';
+import type { CellInterface } from "@suuudokuuu/generator";
 
 export interface FieldMistakeInterface {
-    cell: CellInterface;
-    mistakes: number;
+  cell: CellInterface;
+  mistakes: number;
 }

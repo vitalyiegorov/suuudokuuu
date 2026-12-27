@@ -1,109 +1,134 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it } from "bun:test";
 
-import { getFieldCell } from '@suuudokuuu/generator';
+import { getFieldCell } from "@suuudokuuu/generator";
 
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { SolutionTechniqueEnum } from "../../src/@generic/enum/solution-technique.enum.ts";
 
-import { BLANK_FIELD } from './constant/blank-field.constant.ts';
-import { createCandidateContextFromMap } from './util/create-candidate-context-from-map.util.ts';
-import { expectTechniqueResults } from './util/expect-technique-results.util.ts';
+import { BLANK_FIELD } from "./constant/blank-field.constant.ts";
+import { createCandidateContextFromMap } from "./util/create-candidate-context-from-map.util.ts";
+import { expectTechniqueResults } from "./util/expect-technique-results.util.ts";
 
-import type { TechniqueResultInterface } from '../../src/@generic/interface/technique-result.interface.ts';
-import type { TechniqueResultExpectationInterface } from './interface/technique-result-expectation.interface.ts';
+import type { TechniqueResultInterface } from "../../src/@generic/interface/technique-result.interface.ts";
+import type { TechniqueResultExpectationInterface } from "./interface/technique-result-expectation.interface.ts";
 
 const context = createCandidateContextFromMap([1, 3, [4, 7]], [2, 3, [4, 5]], [2, 4, [4, 6]]);
 const cell = getFieldCell(BLANK_FIELD, { x: 3, y: 2 });
 const reasonCell = getFieldCell(BLANK_FIELD, { x: 4, y: 2 });
 const otherReasonCell = getFieldCell(BLANK_FIELD, { x: 3, y: 1 });
 const result: TechniqueResultInterface = {
-    technique: SolutionTechniqueEnum.XWing,
-    cell,
-    value: 5,
-    kind: 'elimination',
-    eliminations: [{ cell, value: 5 }],
-    reasonCells: [reasonCell]
+  technique: SolutionTechniqueEnum.XWing,
+  cell,
+  value: 5,
+  kind: "elimination",
+  eliminations: [{ cell, value: 5 }],
+  reasonCells: [reasonCell],
 };
 const expectation: TechniqueResultExpectationInterface = {
-    technique: SolutionTechniqueEnum.XWing,
-    kind: 'elimination',
-    result: [2, 3, 5],
-    eliminations: [[2, 3, 5]],
-    reasonCells: [[2, 4]]
+  technique: SolutionTechniqueEnum.XWing,
+  kind: "elimination",
+  result: [2, 3, 5],
+  eliminations: [[2, 3, 5]],
+  reasonCells: [[2, 4]],
 };
 
-describe('expectTechniqueResults', () => {
-    it('preserves result-to-elimination pairing regardless of order', () => {
-        const secondResult: TechniqueResultInterface = {
-            ...result,
-            cell: reasonCell,
-            value: 6,
-            eliminations: [{ cell: reasonCell, value: 6 }],
-            reasonCells: [cell]
-        };
-        const secondExpectation: TechniqueResultExpectationInterface = {
+describe("expectTechniqueResults", () => {
+  it("preserves result-to-elimination pairing regardless of order", () => {
+    const secondResult: TechniqueResultInterface = {
+      ...result,
+      cell: reasonCell,
+      value: 6,
+      eliminations: [{ cell: reasonCell, value: 6 }],
+      reasonCells: [cell],
+    };
+    const secondExpectation: TechniqueResultExpectationInterface = {
+      ...expectation,
+      result: [2, 4, 6],
+      eliminations: [[2, 4, 6]],
+      reasonCells: [[2, 3]],
+    };
+
+    expect(() =>
+      expectTechniqueResults(context, [secondResult, result], [expectation, secondExpectation]),
+    ).not.toThrow();
+    expect(() =>
+      expectTechniqueResults(
+        context,
+        [
+          { ...result, eliminations: secondResult.eliminations },
+          { ...secondResult, eliminations: result.eliminations },
+        ],
+        [expectation, secondExpectation],
+      ),
+    ).toThrow();
+  });
+
+  it("rejects extra or wrong reason cells", () => {
+    expect(() =>
+      expectTechniqueResults(
+        context,
+        [{ ...result, reasonCells: [cell, reasonCell] }],
+        [expectation],
+      ),
+    ).toThrow();
+  });
+
+  it("rejects duplicate results even when expectations repeat them", () => {
+    expect(() =>
+      expectTechniqueResults(context, [result, result], [expectation, expectation]),
+    ).toThrow();
+  });
+
+  it("rejects duplicate eliminations even when expectations repeat them", () => {
+    const duplicateResult = {
+      ...result,
+      eliminations: [...result.eliminations, ...result.eliminations],
+    };
+
+    expect(() => expectTechniqueResults(context, [duplicateResult], [expectation])).toThrow();
+    expect(() =>
+      expectTechniqueResults(
+        context,
+        [duplicateResult],
+        [
+          {
             ...expectation,
-            result: [2, 4, 6],
-            eliminations: [[2, 4, 6]],
-            reasonCells: [[2, 3]]
-        };
+            eliminations: [...expectation.eliminations, ...expectation.eliminations],
+          },
+        ],
+      ),
+    ).toThrow();
+  });
 
-        expect(() => expectTechniqueResults(context, [secondResult, result], [expectation, secondExpectation])).not.toThrow();
-        expect(() =>
-            expectTechniqueResults(
-                context,
-                [
-                    { ...result, eliminations: secondResult.eliminations },
-                    { ...secondResult, eliminations: result.eliminations }
-                ],
-                [expectation, secondExpectation]
-            )
-        ).toThrow();
-    });
+  it("allows distinct reason paths and sorts same-primary deductions by full content", () => {
+    const otherResult = { ...result, reasonCells: [otherReasonCell] };
+    const otherExpectation: TechniqueResultExpectationInterface = {
+      ...expectation,
+      reasonCells: [[1, 3]],
+    };
 
-    it('rejects extra or wrong reason cells', () => {
-        expect(() => expectTechniqueResults(context, [{ ...result, reasonCells: [cell, reasonCell] }], [expectation])).toThrow();
-    });
+    expect(() =>
+      expectTechniqueResults(context, [otherResult, result], [expectation, otherExpectation]),
+    ).not.toThrow();
+  });
 
-    it('rejects duplicate results even when expectations repeat them', () => {
-        expect(() => expectTechniqueResults(context, [result, result], [expectation, expectation])).toThrow();
-    });
+  it("asserts exact placement semantics", () => {
+    const placement: TechniqueResultInterface = {
+      ...result,
+      technique: SolutionTechniqueEnum.NakedSingle,
+      kind: "placement",
+      eliminations: [],
+      reasonCells: [cell],
+    };
+    const placementExpectation: TechniqueResultExpectationInterface = {
+      ...expectation,
+      technique: SolutionTechniqueEnum.NakedSingle,
+      kind: "placement",
+      eliminations: [],
+      reasonCells: [[2, 3]],
+    };
 
-    it('rejects duplicate eliminations even when expectations repeat them', () => {
-        const duplicateResult = { ...result, eliminations: [...result.eliminations, ...result.eliminations] };
-
-        expect(() => expectTechniqueResults(context, [duplicateResult], [expectation])).toThrow();
-        expect(() =>
-            expectTechniqueResults(
-                context,
-                [duplicateResult],
-                [{ ...expectation, eliminations: [...expectation.eliminations, ...expectation.eliminations] }]
-            )
-        ).toThrow();
-    });
-
-    it('allows distinct reason paths and sorts same-primary deductions by full content', () => {
-        const otherResult = { ...result, reasonCells: [otherReasonCell] };
-        const otherExpectation: TechniqueResultExpectationInterface = { ...expectation, reasonCells: [[1, 3]] };
-
-        expect(() => expectTechniqueResults(context, [otherResult, result], [expectation, otherExpectation])).not.toThrow();
-    });
-
-    it('asserts exact placement semantics', () => {
-        const placement: TechniqueResultInterface = {
-            ...result,
-            technique: SolutionTechniqueEnum.NakedSingle,
-            kind: 'placement',
-            eliminations: [],
-            reasonCells: [cell]
-        };
-        const placementExpectation: TechniqueResultExpectationInterface = {
-            ...expectation,
-            technique: SolutionTechniqueEnum.NakedSingle,
-            kind: 'placement',
-            eliminations: [],
-            reasonCells: [[2, 3]]
-        };
-
-        expect(() => expectTechniqueResults(context, [placement], [placementExpectation])).not.toThrow();
-    });
+    expect(() =>
+      expectTechniqueResults(context, [placement], [placementExpectation]),
+    ).not.toThrow();
+  });
 });

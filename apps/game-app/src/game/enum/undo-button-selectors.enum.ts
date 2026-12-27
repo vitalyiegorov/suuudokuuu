@@ -1,3 +1,3 @@
 export enum UndoButtonSelectorsEnum {
-    Root = 'UndoButtonSelectors.Root'
+  Root = "UndoButtonSelectors.Root",
 }

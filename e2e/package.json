@@ -1,18 +1,18 @@
 {
-    "name": "suuudokuuu-e2e",
-    "private": true,
-    "type": "module",
-    "scripts": {
-        "typecheck": "bun check --no-script -p .",
-        "test:ios": "e2e run --target ios"
-    },
-    "devDependencies": {
-        "@e2e-dev/mobile": "0.12.5",
-        "@types/node": "26.6.6",
-        "agent-device": "0.21.43",
-        "e2e": "0.22.0"
-    },
-    "overrides": {
-        "agent-device": "$agent-device"
-    }
+  "name": "suuudokuuu-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "bun check --no-script -p .",
+    "test:ios": "e2e run --target ios"
+  },
+  "devDependencies": {
+    "@e2e-dev/mobile": "0.12.5",
+    "@types/node": "26.6.6",
+    "agent-device": "0.21.43",
+    "e2e": "0.22.0"
+  },
+  "overrides": {
+    "agent-device": "$agent-device"
+  }
 }

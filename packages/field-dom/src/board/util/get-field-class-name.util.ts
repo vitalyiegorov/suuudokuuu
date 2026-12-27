@@ -1,4 +1,4 @@
-import { isNotEmptyString } from '@rnw-community/shared';
+import { isNotEmptyString } from "@rnw-community/shared";
 
 export const getFieldClassName = (baseClassName: string, className?: string): string =>
-    isNotEmptyString(className) ? `${baseClassName} ${className}` : baseClassName;
+  isNotEmptyString(className) ? `${baseClassName} ${className}` : baseClassName;

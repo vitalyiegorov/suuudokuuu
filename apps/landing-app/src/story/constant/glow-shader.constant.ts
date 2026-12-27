@@ -1,5 +1,5 @@
 export const GLOW_SHADER = {
-    vertex: `
+  vertex: `
 precision highp float;
 
 uniform mat4 projectionMatrix;
@@ -26,7 +26,7 @@ void main() {
     gl_Position = projectionMatrix * viewMatrix * vec4(world, 1.0);
 }
 `,
-    fragment: `
+  fragment: `
 precision mediump float;
 
 in vec2 vCorner;
@@ -41,5 +41,5 @@ void main() {
 
     outColor = vec4(pow(vColor * fall * fall * fall * hollow, vec3(0.72)), 1.0);
 }
-`
+`,
 };

@@ -1,4 +1,4 @@
 export enum ThemesScreenSelectorsEnum {
-    Root = 'themes-screen',
-    CreateButton = 'themes-screen-create-button'
+  Root = "themes-screen",
+  CreateButton = "themes-screen-create-button",
 }

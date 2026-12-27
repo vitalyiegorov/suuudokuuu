@@ -1,7 +1,7 @@
-import { StyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from "react-native-unistyles";
 
 export const LoserScreenActionsStyles = StyleSheet.create(() => ({
-    primaryButton: {
-        width: '100%'
-    }
+  primaryButton: {
+    width: "100%",
+  },
 }));

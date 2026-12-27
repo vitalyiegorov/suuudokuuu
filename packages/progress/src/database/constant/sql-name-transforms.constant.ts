@@ -1,6 +1,6 @@
-import { camelToSnake, snakeToCamel } from 'effect/String';
+import { camelToSnake, snakeToCamel } from "effect/String";
 
 export const SqlNameTransforms = {
-    transformQueryNames: camelToSnake,
-    transformResultNames: snakeToCamel
+  transformQueryNames: camelToSnake,
+  transformResultNames: snakeToCamel,
 } as const;

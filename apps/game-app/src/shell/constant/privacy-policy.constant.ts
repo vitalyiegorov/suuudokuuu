@@ -1,7 +1,7 @@
-import { format } from 'date-fns/format';
+import { format } from "date-fns/format";
 
-const email = 'vitalyiegorov@gmail.com';
-const date = format(new Date('2023-05-25'), 'dd MMMM yyyy');
+const email = "vitalyiegorov@gmail.com";
+const date = format(new Date("2023-05-25"), "dd MMMM yyyy");
 
 export const privacyPolicyConstant = `
 Privacy Policy Effective Date: ${date}

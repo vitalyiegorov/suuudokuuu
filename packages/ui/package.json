@@ -1,28 +1,28 @@
 {
-    "name": "@suuudokuuu/ui",
-    "version": "2.53.0",
-    "private": true,
-    "sideEffects": false,
-    "exports": {
-        ".": "./src/index.ts"
-    },
-    "scripts": {
-        "test": "bun test --parallel=4 --timeout=60000 ./test",
-        "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../test-kit/scripts/check-coverage.ts --lines 100 --functions 100 --include 'src/**/*.util.ts'",
-        "typecheck": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
-    },
-    "dependencies": {
-        "@rnw-community/shared": "2.29.0",
-        "@suuudokuuu/theme": "workspace:*"
-    },
-    "devDependencies": {
-        "@types/react": "19.3.4"
-    },
-    "peerDependencies": {
-        "lucide-react-native": "^1.59.0",
-        "react": "19.3.0",
-        "react-native": "0.88.1",
-        "react-native-reanimated": "4.7.2",
-        "react-native-unistyles": "^3.5.3"
-    }
+  "name": "@suuudokuuu/ui",
+  "version": "2.53.0",
+  "private": true,
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "bun test --parallel=4 --timeout=60000 ./test",
+    "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../test-kit/scripts/check-coverage.ts --lines 100 --functions 100 --include 'src/**/*.util.ts'",
+    "typecheck": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
+  },
+  "dependencies": {
+    "@rnw-community/shared": "2.29.0",
+    "@suuudokuuu/theme": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4"
+  },
+  "peerDependencies": {
+    "lucide-react-native": "^1.59.0",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-reanimated": "4.7.2",
+    "react-native-unistyles": "^3.5.3"
+  }
 }

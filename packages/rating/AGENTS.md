@@ -49,9 +49,9 @@ The input is always a puzzle string, never a live `Sudoku` instance, so a rating
 
 ```typescript
 interface PuzzleRatingInterface {
-    readonly rating: number;
-    readonly hardestTechnique: SolutionTechniqueEnum;
-    readonly isCeiling: boolean;
+  readonly rating: number;
+  readonly hardestTechnique: SolutionTechniqueEnum;
+  readonly isCeiling: boolean;
 }
 ```
 
@@ -214,7 +214,14 @@ Closing the remaining 3.3% needs a tie-break that does not read cell coordinates
 ## Exports
 
 ```typescript
-export { ratePuzzle, seTechniqueOrder, seTechniqueRatings, SE_RATING_CEILING, SE_CHAIN_LENGTH_INCREMENT, SE_CHAIN_RATING_MINIMUM };
+export {
+  ratePuzzle,
+  seTechniqueOrder,
+  seTechniqueRatings,
+  SE_RATING_CEILING,
+  SE_CHAIN_LENGTH_INCREMENT,
+  SE_CHAIN_RATING_MINIMUM,
+};
 export type { PuzzleRatingInterface };
 ```
 

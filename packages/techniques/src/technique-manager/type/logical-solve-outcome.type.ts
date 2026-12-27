@@ -1,1 +1,1 @@
-export type LogicalSolveOutcomeType = 'solved' | 'stuck' | 'contradiction';
+export type LogicalSolveOutcomeType = "solved" | "stuck" | "contradiction";

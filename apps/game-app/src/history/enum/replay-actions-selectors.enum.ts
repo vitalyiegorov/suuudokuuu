@@ -1,3 +1,3 @@
 export enum ReplayActionsSelectorsEnum {
-    BackButton = 'ReplayActionsSelectors.BackButton'
+  BackButton = "ReplayActionsSelectors.BackButton",
 }

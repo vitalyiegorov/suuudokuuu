@@ -1,10 +1,10 @@
-import * as Arr from 'effect/Array';
-import * as Effect from 'effect/Effect';
-import * as SqlClient from 'effect/sql/SqlClient';
+import * as Arr from "effect/Array";
+import * as Effect from "effect/Effect";
+import * as SqlClient from "effect/sql/SqlClient";
 
 const createSettingsTable = Effect.flatMap(
-    SqlClient.SqlClient,
-    sql => sql`
+  SqlClient.SqlClient,
+  (sql) => sql`
         CREATE TABLE settings (
             id INTEGER PRIMARY KEY CHECK (id = 1),
             has_vibration INTEGER NOT NULL,
@@ -30,12 +30,12 @@ const createSettingsTable = Effect.flatMap(
             last_game_challenge_mode INTEGER NOT NULL,
             last_stats_difficulty TEXT NOT NULL
         )
-    `
+    `,
 );
 
 const createCustomThemesTable = Effect.flatMap(
-    SqlClient.SqlClient,
-    sql => sql`
+  SqlClient.SqlClient,
+  (sql) => sql`
         CREATE TABLE custom_themes (
             id TEXT PRIMARY KEY,
             name TEXT NOT NULL,
@@ -45,12 +45,12 @@ const createCustomThemesTable = Effect.flatMap(
             created_at INTEGER NOT NULL,
             updated_at INTEGER NOT NULL
         )
-    `
+    `,
 );
 
 const createCurrentRunTable = Effect.flatMap(
-    SqlClient.SqlClient,
-    sql => sql`
+  SqlClient.SqlClient,
+  (sql) => sql`
         CREATE TABLE current_run (
             id INTEGER PRIMARY KEY CHECK (id = 1),
             sudoku_string TEXT NOT NULL,
@@ -77,12 +77,12 @@ const createCurrentRunTable = Effect.flatMap(
             daily_day_number INTEGER NOT NULL,
             has_new_personal_best_score INTEGER NOT NULL
         )
-    `
+    `,
 );
 
 const createDifficultyStatsTable = Effect.flatMap(
-    SqlClient.SqlClient,
-    sql => sql`
+  SqlClient.SqlClient,
+  (sql) => sql`
         CREATE TABLE difficulty_stats (
             difficulty TEXT PRIMARY KEY,
             games_completed INTEGER NOT NULL DEFAULT 0,
@@ -98,18 +98,18 @@ const createDifficultyStatsTable = Effect.flatMap(
             challenges_won INTEGER NOT NULL DEFAULT 0,
             challenges_lost INTEGER NOT NULL DEFAULT 0
         )
-    `
+    `,
 );
 
 const seedDifficultyStats = Effect.flatMap(
-    SqlClient.SqlClient,
-    sql =>
-        sql`INSERT INTO difficulty_stats ${sql.insert(Arr.map(Arr.make('Newbie', 'Easy', 'Medium', 'Hard', 'Nightmare', 'Hell', 'Infinity'), difficulty => ({ difficulty })))}`
+  SqlClient.SqlClient,
+  (sql) =>
+    sql`INSERT INTO difficulty_stats ${sql.insert(Arr.map(Arr.make("Newbie", "Easy", "Medium", "Hard", "Nightmare", "Hell", "Infinity"), (difficulty) => ({ difficulty })))}`,
 );
 
 const createCompletedGamesTable = Effect.flatMap(
-    SqlClient.SqlClient,
-    sql => sql`
+  SqlClient.SqlClient,
+  (sql) => sql`
         CREATE TABLE completed_games (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             difficulty TEXT NOT NULL,
@@ -122,17 +122,18 @@ const createCompletedGamesTable = Effect.flatMap(
             max_mistakes INTEGER NOT NULL,
             completed_at INTEGER NOT NULL
         )
-    `
+    `,
 );
 
 const createCompletedGamesIndex = Effect.flatMap(
-    SqlClient.SqlClient,
-    sql => sql`CREATE INDEX completed_games_difficulty_completed_at_index ON completed_games (difficulty, completed_at)`
+  SqlClient.SqlClient,
+  (sql) =>
+    sql`CREATE INDEX completed_games_difficulty_completed_at_index ON completed_games (difficulty, completed_at)`,
 );
 
 const createPlayerStatsTable = Effect.flatMap(
-    SqlClient.SqlClient,
-    sql => sql`
+  SqlClient.SqlClient,
+  (sql) => sql`
         CREATE TABLE player_stats (
             id INTEGER PRIMARY KEY CHECK (id = 1),
             technique_usage_counts TEXT NOT NULL DEFAULT '{}',
@@ -140,22 +141,25 @@ const createPlayerStatsTable = Effect.flatMap(
             played_day_numbers TEXT NOT NULL DEFAULT '[]',
             daily_completed_day_numbers TEXT NOT NULL DEFAULT '[]'
         )
-    `
+    `,
 );
 
-const seedPlayerStats = Effect.flatMap(SqlClient.SqlClient, sql => sql`INSERT INTO player_stats (id) VALUES (1)`);
+const seedPlayerStats = Effect.flatMap(
+  SqlClient.SqlClient,
+  (sql) => sql`INSERT INTO player_stats (id) VALUES (1)`,
+);
 
 export const initialMigration = Effect.all(
-    [
-        createSettingsTable,
-        createCustomThemesTable,
-        createCurrentRunTable,
-        createDifficultyStatsTable,
-        seedDifficultyStats,
-        createCompletedGamesTable,
-        createCompletedGamesIndex,
-        createPlayerStatsTable,
-        seedPlayerStats
-    ],
-    { discard: true }
+  [
+    createSettingsTable,
+    createCustomThemesTable,
+    createCurrentRunTable,
+    createDifficultyStatsTable,
+    seedDifficultyStats,
+    createCompletedGamesTable,
+    createCompletedGamesIndex,
+    createPlayerStatsTable,
+    seedPlayerStats,
+  ],
+  { discard: true },
 );

@@ -1,53 +1,56 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
-import { isDefined } from '@rnw-community/shared';
+import { isDefined } from "@rnw-community/shared";
 
-import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
-import { WinConfettiContext } from '../context/win-confetti.context.ts';
+import { useReduceMotion } from "../../preference/hook/use-reduce-motion.hook.ts";
+import { WinConfettiContext } from "../context/win-confetti.context.ts";
 
-import { ConfettiBurst } from './confetti-burst.component.tsx';
+import { ConfettiBurst } from "./confetti-burst.component.tsx";
 
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 const celebrationDuration = 5;
 
 interface Props {
-    readonly children: ReactNode;
+  readonly children: ReactNode;
 }
 
 export const WinConfettiProvider = ({ children }: Props) => {
-    const isReducedMotion = useReduceMotion();
+  const isReducedMotion = useReduceMotion();
 
-    const [isCelebrating, setIsCelebrating] = useState(false);
+  const [isCelebrating, setIsCelebrating] = useState(false);
 
-    const celebrationTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const celebrationTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    const handleCelebrationStart = () => {
-        if (isDefined(celebrationTimeoutRef.current)) {
-            clearTimeout(celebrationTimeoutRef.current);
-        }
+  const handleCelebrationStart = () => {
+    if (isDefined(celebrationTimeoutRef.current)) {
+      clearTimeout(celebrationTimeoutRef.current);
+    }
 
-        setIsCelebrating(true);
+    setIsCelebrating(true);
 
-        celebrationTimeoutRef.current = setTimeout(() => setIsCelebrating(false), celebrationDuration * 1000);
-    };
-
-    useEffect(
-        () => () => {
-            if (isDefined(celebrationTimeoutRef.current)) {
-                clearTimeout(celebrationTimeoutRef.current);
-            }
-        },
-        []
+    celebrationTimeoutRef.current = setTimeout(
+      () => setIsCelebrating(false),
+      celebrationDuration * 1000,
     );
+  };
 
-    const shouldRenderConfetti = isCelebrating && !isReducedMotion;
-    const confettiOverlay = shouldRenderConfetti ? <ConfettiBurst /> : null;
+  useEffect(
+    () => () => {
+      if (isDefined(celebrationTimeoutRef.current)) {
+        clearTimeout(celebrationTimeoutRef.current);
+      }
+    },
+    [],
+  );
 
-    return (
-        <WinConfettiContext value={handleCelebrationStart}>
-            {children}
-            {confettiOverlay}
-        </WinConfettiContext>
-    );
+  const shouldRenderConfetti = isCelebrating && !isReducedMotion;
+  const confettiOverlay = shouldRenderConfetti ? <ConfettiBurst /> : null;
+
+  return (
+    <WinConfettiContext value={handleCelebrationStart}>
+      {children}
+      {confettiOverlay}
+    </WinConfettiContext>
+  );
 };

@@ -1,1 +1,1 @@
-export type FieldDirectionType = 'down' | 'left' | 'right' | 'up';
+export type FieldDirectionType = "down" | "left" | "right" | "up";

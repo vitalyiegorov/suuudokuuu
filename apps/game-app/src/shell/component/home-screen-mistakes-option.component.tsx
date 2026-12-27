@@ -1,43 +1,50 @@
-import { use } from 'react';
-import { Pressable } from 'react-native';
+import { use } from "react";
+import { Pressable } from "react-native";
 
-import { BlackText } from '../../chrome/component/black-text.component.tsx';
-import { useSettings } from '../../preference/hook/use-settings.hook.ts';
-import { updateSettings } from '../../preference/util/update-settings.util.ts';
-import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { HomeScreenSelectorsEnum } from '../enum/home-screen-selectors.enum.ts';
-import { HomeScreenStyles as styles } from '../style/home-screen.style.ts';
+import { BlackText } from "../../chrome/component/black-text.component.tsx";
+import { useSettings } from "../../preference/hook/use-settings.hook.ts";
+import { updateSettings } from "../../preference/util/update-settings.util.ts";
+import { ThemeContext } from "../../theme/context/theme.context.ts";
+import { HomeScreenSelectorsEnum } from "../enum/home-screen-selectors.enum.ts";
+import { HomeScreenStyles as styles } from "../style/home-screen.style.ts";
 
 interface Props {
-    readonly description: string;
-    readonly maxMistakes: number;
-    readonly title: string;
+  readonly description: string;
+  readonly maxMistakes: number;
+  readonly title: string;
 }
 
 export const HomeScreenMistakesOption = ({ description, maxMistakes, title }: Props) => {
-    const { theme } = use(ThemeContext);
-    const { lastGameMaxMistakes } = useSettings();
-    const { ink, inkText, surface, text } = theme.colors;
+  const { theme } = use(ThemeContext);
+  const { lastGameMaxMistakes } = useSettings();
+  const { ink, inkText, surface, text } = theme.colors;
 
-    const isSelected = lastGameMaxMistakes === maxMistakes;
-    const optionStyles = [
-        styles.optionCard,
-        { backgroundColor: isSelected ? ink : 'transparent', borderColor: isSelected ? ink : surface.border },
-        styles.mistakeOptionCard
-    ];
-    const titleStyles = [styles.optionTitle, { color: isSelected ? inkText : text.primary }];
-    const descriptionStyles = [styles.optionDescription, { color: isSelected ? inkText : text.hint }];
+  const isSelected = lastGameMaxMistakes === maxMistakes;
+  const optionStyles = [
+    styles.optionCard,
+    {
+      backgroundColor: isSelected ? ink : "transparent",
+      borderColor: isSelected ? ink : surface.border,
+    },
+    styles.mistakeOptionCard,
+  ];
+  const titleStyles = [styles.optionTitle, { color: isSelected ? inkText : text.primary }];
+  const descriptionStyles = [styles.optionDescription, { color: isSelected ? inkText : text.hint }];
 
-    const handlePress = () => void updateSettings({ lastGameMaxMistakes: maxMistakes });
+  const handlePress = () => void updateSettings({ lastGameMaxMistakes: maxMistakes });
 
-    return (
-        <Pressable onPress={handlePress} style={optionStyles} testID={`${HomeScreenSelectorsEnum.MistakeOption}.${maxMistakes}`}>
-            <BlackText adjustsFontSizeToFit numberOfLines={1} style={titleStyles}>
-                {title}
-            </BlackText>
-            <BlackText adjustsFontSizeToFit numberOfLines={1} style={descriptionStyles}>
-                {description}
-            </BlackText>
-        </Pressable>
-    );
+  return (
+    <Pressable
+      onPress={handlePress}
+      style={optionStyles}
+      testID={`${HomeScreenSelectorsEnum.MistakeOption}.${maxMistakes}`}
+    >
+      <BlackText adjustsFontSizeToFit numberOfLines={1} style={titleStyles}>
+        {title}
+      </BlackText>
+      <BlackText adjustsFontSizeToFit numberOfLines={1} style={descriptionStyles}>
+        {description}
+      </BlackText>
+    </Pressable>
+  );
 };

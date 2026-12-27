@@ -1,1 +1,1 @@
-export const BOARD_URI = 'ui://suuudokuuu/board.html';
+export const BOARD_URI = "ui://suuudokuuu/board.html";

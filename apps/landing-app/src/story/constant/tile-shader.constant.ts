@@ -1,7 +1,7 @@
-import { BACKDROP_GLSL } from './backdrop-glsl.constant.ts';
+import { BACKDROP_GLSL } from "./backdrop-glsl.constant.ts";
 
 export const TILE_SHADER = {
-    vertex: `
+  vertex: `
 precision highp float;
 
 uniform mat4 projectionMatrix;
@@ -37,7 +37,7 @@ void main() {
     vScreen = gl_Position.xyw;
 }
 `,
-    fragment: `
+  fragment: `
 precision highp float;
 
 ${BACKDROP_GLSL}
@@ -164,5 +164,5 @@ void main() {
     color = mix(clamp(color, 0.0, 1.0), readBackdrop(vScreen.xy / vScreen.z), smoothstep(uFog.x, uFog.y, far));
     outColor = vec4(pow(color, vec3(1.0 / 2.2)), 1.0);
 }
-`
+`,
 };

@@ -1,10 +1,10 @@
-import { performance } from 'node:perf_hooks';
+import { performance } from "node:perf_hooks";
 
-import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
+import { Sudoku, defaultSudokuConfig } from "@suuudokuuu/generator";
 
-import { TechniqueManager, interactiveTechniqueOrder } from '../src/index.ts';
+import { TechniqueManager, interactiveTechniqueOrder } from "../src/index.ts";
 
-import { benchmarkBoards } from './benchmark-boards.mjs';
+import { benchmarkBoards } from "./benchmark-boards.mjs";
 
 const WARMUP_ITERATION_COUNT = 1;
 const MEASURED_ITERATION_COUNT = 3;
@@ -13,214 +13,243 @@ const NAME_COLUMN_WIDTH = 34;
 const NUMBER_COLUMN_WIDTH = 16;
 const COUNT_COLUMN_WIDTH = 8;
 
-const createSudoku = board => Sudoku.fromString(board, defaultSudokuConfig);
+const createSudoku = (board) => Sudoku.fromString(board, defaultSudokuConfig);
 
-const median = values => {
-    const sortedValues = [...values].sort((firstValue, secondValue) => firstValue - secondValue);
-    const middleIndex = Math.floor(sortedValues.length / 2);
-    const isEvenLength = sortedValues.length % 2 === 0;
+const median = (values) => {
+  const sortedValues = [...values].sort((firstValue, secondValue) => firstValue - secondValue);
+  const middleIndex = Math.floor(sortedValues.length / 2);
+  const isEvenLength = sortedValues.length % 2 === 0;
 
-    return isEvenLength ? (sortedValues[middleIndex - 1] + sortedValues[middleIndex]) / 2 : sortedValues[middleIndex];
+  return isEvenLength
+    ? (sortedValues[middleIndex - 1] + sortedValues[middleIndex]) / 2
+    : sortedValues[middleIndex];
 };
 
-const pickMedianIteration = iterations => {
-    const sortedIterations = [...iterations].sort(
-        (firstIteration, secondIteration) => firstIteration.totalDurationMilliseconds - secondIteration.totalDurationMilliseconds
-    );
-    const middleIndex = Math.floor(sortedIterations.length / 2);
+const pickMedianIteration = (iterations) => {
+  const sortedIterations = [...iterations].sort(
+    (firstIteration, secondIteration) =>
+      firstIteration.totalDurationMilliseconds - secondIteration.totalDurationMilliseconds,
+  );
+  const middleIndex = Math.floor(sortedIterations.length / 2);
 
-    return sortedIterations[middleIndex];
+  return sortedIterations[middleIndex];
 };
 
 const runIterations = (iterationCount, unitRunner) => {
-    const iterations = [];
+  const iterations = [];
 
-    for (let iterationIndex = 0; iterationIndex < iterationCount; iterationIndex += 1) {
-        const unitDurationsMilliseconds = [];
-        const startTime = performance.now();
+  for (let iterationIndex = 0; iterationIndex < iterationCount; iterationIndex += 1) {
+    const unitDurationsMilliseconds = [];
+    const startTime = performance.now();
 
-        unitRunner(unitDurationsMilliseconds);
+    unitRunner(unitDurationsMilliseconds);
 
-        const totalDurationMilliseconds = performance.now() - startTime;
+    const totalDurationMilliseconds = performance.now() - startTime;
 
-        iterations.push({ totalDurationMilliseconds, unitDurationsMilliseconds });
-    }
+    iterations.push({ totalDurationMilliseconds, unitDurationsMilliseconds });
+  }
 
-    return iterations;
+  return iterations;
 };
 
 const summarizeWorkload = (name, iterations) => {
-    const totalDurations = iterations.map(iteration => iteration.totalDurationMilliseconds);
-    const medianTotalMilliseconds = median(totalDurations);
-    const medianIteration = pickMedianIteration(iterations);
-    const unitDurationsMilliseconds = medianIteration.unitDurationsMilliseconds;
-    const unitDurationSum = unitDurationsMilliseconds.reduce((sum, duration) => sum + duration, 0);
-    const meanUnitMilliseconds = unitDurationSum / unitDurationsMilliseconds.length;
-    const maxUnitMilliseconds = Math.max(...unitDurationsMilliseconds);
+  const totalDurations = iterations.map((iteration) => iteration.totalDurationMilliseconds);
+  const medianTotalMilliseconds = median(totalDurations);
+  const medianIteration = pickMedianIteration(iterations);
+  const unitDurationsMilliseconds = medianIteration.unitDurationsMilliseconds;
+  const unitDurationSum = unitDurationsMilliseconds.reduce((sum, duration) => sum + duration, 0);
+  const meanUnitMilliseconds = unitDurationSum / unitDurationsMilliseconds.length;
+  const maxUnitMilliseconds = Math.max(...unitDurationsMilliseconds);
 
-    return { name, medianTotalMilliseconds, meanUnitMilliseconds, maxUnitMilliseconds, unitCount: unitDurationsMilliseconds.length };
+  return {
+    name,
+    medianTotalMilliseconds,
+    meanUnitMilliseconds,
+    maxUnitMilliseconds,
+    unitCount: unitDurationsMilliseconds.length,
+  };
 };
 
 const runWorkload = (name, unitRunner) => {
-    runIterations(WARMUP_ITERATION_COUNT, unitRunner);
-    const measuredIterations = runIterations(MEASURED_ITERATION_COUNT, unitRunner);
+  runIterations(WARMUP_ITERATION_COUNT, unitRunner);
+  const measuredIterations = runIterations(MEASURED_ITERATION_COUNT, unitRunner);
 
-    return summarizeWorkload(name, measuredIterations);
+  return summarizeWorkload(name, measuredIterations);
 };
 
-const createBoardScanRunner = scanBoard => unitDurationsMilliseconds => {
-    benchmarkBoards.forEach(board => {
-        const sudoku = createSudoku(board);
-        const startTime = performance.now();
+const createBoardScanRunner = (scanBoard) => (unitDurationsMilliseconds) => {
+  benchmarkBoards.forEach((board) => {
+    const sudoku = createSudoku(board);
+    const startTime = performance.now();
 
-        scanBoard(new TechniqueManager(sudoku));
+    scanBoard(new TechniqueManager(sudoku));
 
-        unitDurationsMilliseconds.push(performance.now() - startTime);
-    });
+    unitDurationsMilliseconds.push(performance.now() - startTime);
+  });
 };
 
 const buildSolvableBoardMoves = () =>
-    benchmarkBoards
-        .map(board => {
-            const solveResult = new TechniqueManager(createSudoku(board)).solveLogically();
-            const placementSteps = solveResult.steps
-                .filter(step => step.kind === 'placement')
-                .map(step => ({ x: step.cell.x, y: step.cell.y, value: step.value }));
+  benchmarkBoards
+    .map((board) => {
+      const solveResult = new TechniqueManager(createSudoku(board)).solveLogically();
+      const placementSteps = solveResult.steps
+        .filter((step) => step.kind === "placement")
+        .map((step) => ({ x: step.cell.x, y: step.cell.y, value: step.value }));
 
-            return { board, outcome: solveResult.outcome, placementSteps };
-        })
-        .filter(solvedBoard => solvedBoard.outcome === 'solved');
+      return { board, outcome: solveResult.outcome, placementSteps };
+    })
+    .filter((solvedBoard) => solvedBoard.outcome === "solved");
 
 const replayPlacements = (board, placementSteps, visitPlacement) => {
-    const sudoku = createSudoku(board);
+  const sudoku = createSudoku(board);
 
-    placementSteps.forEach(placementStep => {
-        const existingCell = sudoku.Field[placementStep.y][placementStep.x];
-        const playedCell = { ...existingCell, value: placementStep.value };
+  placementSteps.forEach((placementStep) => {
+    const existingCell = sudoku.Field[placementStep.y][placementStep.x];
+    const playedCell = { ...existingCell, value: placementStep.value };
 
-        visitPlacement(sudoku, playedCell);
-        sudoku.Field[placementStep.y][placementStep.x] = playedCell;
-    });
+    visitPlacement(sudoku, playedCell);
+    sudoku.Field[placementStep.y][placementStep.x] = playedCell;
+  });
 };
 
-const createIdentifyMoveReplayRunner = (solvableBoards, techniqueOrder) => unitDurationsMilliseconds => {
+const createIdentifyMoveReplayRunner =
+  (solvableBoards, techniqueOrder) => (unitDurationsMilliseconds) => {
     solvableBoards.forEach(({ board, placementSteps }) => {
-        replayPlacements(board, placementSteps, (sudoku, playedCell) => {
-            const startTime = performance.now();
+      replayPlacements(board, placementSteps, (sudoku, playedCell) => {
+        const startTime = performance.now();
 
-            new TechniqueManager(sudoku).identifyMove(playedCell, techniqueOrder);
+        new TechniqueManager(sudoku).identifyMove(playedCell, techniqueOrder);
 
-            unitDurationsMilliseconds.push(performance.now() - startTime);
-        });
+        unitDurationsMilliseconds.push(performance.now() - startTime);
+      });
     });
-};
+  };
 
 const FNV_PRIME = 0x01000193;
 const HEX_RADIX = 16;
 
-const hashString = value => {
-    let hash = 0x811c9dc5;
+const hashString = (value) => {
+  let hash = 0x811c9dc5;
 
-    for (let index = 0; index < value.length; index += 1) {
-        hash ^= value.charCodeAt(index);
-        hash = Math.imul(hash, FNV_PRIME) >>> 0;
-    }
+  for (let index = 0; index < value.length; index += 1) {
+    hash ^= value.charCodeAt(index);
+    hash = Math.imul(hash, FNV_PRIME) >>> 0;
+  }
 
-    return hash.toString(HEX_RADIX).padStart(8, '0');
+  return hash.toString(HEX_RADIX).padStart(8, "0");
 };
 
-const describeSolveStep = step => {
-    const eliminations = step.eliminations
-        .map(elimination => `${elimination.cell.y}.${elimination.cell.x}.${elimination.value}`)
-        .sort()
-        .join(',');
+const describeSolveStep = (step) => {
+  const eliminations = step.eliminations
+    .map((elimination) => `${elimination.cell.y}.${elimination.cell.x}.${elimination.value}`)
+    .sort()
+    .join(",");
 
-    return `${step.technique}|${step.kind}|${step.cell.y}.${step.cell.x}|${step.value}|${eliminations}`;
+  return `${step.technique}|${step.kind}|${step.cell.y}.${step.cell.x}|${step.value}|${eliminations}`;
 };
 
-const buildSolveChecksum = board => {
-    const solveResult = new TechniqueManager(createSudoku(board)).solveLogically();
-    const description = `${solveResult.outcome}|${String(solveResult.wasSearchCapped)}|${solveResult.steps
-        .map(describeSolveStep)
-        .join(';')}`;
+const buildSolveChecksum = (board) => {
+  const solveResult = new TechniqueManager(createSudoku(board)).solveLogically();
+  const description = `${solveResult.outcome}|${String(solveResult.wasSearchCapped)}|${solveResult.steps
+    .map(describeSolveStep)
+    .join(";")}`;
 
-    return `${hashString(description)}:${solveResult.steps.length}`;
+  return `${hashString(description)}:${solveResult.steps.length}`;
 };
 
 const buildIdentifyChecksum = (board, placementSteps) => {
-    const techniques = [];
+  const techniques = [];
 
-    replayPlacements(board, placementSteps, (sudoku, playedCell) => {
-        const classification = new TechniqueManager(sudoku).identifyMove(playedCell);
+  replayPlacements(board, placementSteps, (sudoku, playedCell) => {
+    const classification = new TechniqueManager(sudoku).identifyMove(playedCell);
 
-        techniques.push(`${classification.technique}.${classification.value}`);
-    });
+    techniques.push(`${classification.technique}.${classification.value}`);
+  });
 
-    return `${hashString(techniques.join(','))}:${techniques.length}`;
+  return `${hashString(techniques.join(","))}:${techniques.length}`;
 };
 
-const printBehaviorChecksums = solvableBoards => {
-    console.log('');
-    console.log('Behavior checksums (solveLogically / identifyMove-full-replay)');
+const printBehaviorChecksums = (solvableBoards) => {
+  console.log("");
+  console.log("Behavior checksums (solveLogically / identifyMove-full-replay)");
 
-    benchmarkBoards.forEach((board, boardIndex) => {
-        const solvableBoard = solvableBoards.find(candidateBoard => candidateBoard.board === board);
-        const solveChecksum = buildSolveChecksum(board);
-        const identifyChecksum = solvableBoard === undefined ? 'unsolved' : buildIdentifyChecksum(board, solvableBoard.placementSteps);
+  benchmarkBoards.forEach((board, boardIndex) => {
+    const solvableBoard = solvableBoards.find((candidateBoard) => candidateBoard.board === board);
+    const solveChecksum = buildSolveChecksum(board);
+    const identifyChecksum =
+      solvableBoard === undefined
+        ? "unsolved"
+        : buildIdentifyChecksum(board, solvableBoard.placementSteps);
 
-        console.log(`board-${String(boardIndex).padStart(2, '0')} solve=${solveChecksum} identify=${identifyChecksum}`);
-    });
+    console.log(
+      `board-${String(boardIndex).padStart(2, "0")} solve=${solveChecksum} identify=${identifyChecksum}`,
+    );
+  });
 };
 
-const formatMilliseconds = milliseconds => milliseconds.toFixed(2);
+const formatMilliseconds = (milliseconds) => milliseconds.toFixed(2);
 
-const printTableRow = ({ name, medianTotalMilliseconds, meanUnitMilliseconds, maxUnitMilliseconds, unitCount }) => {
-    const nameCell = name.padEnd(NAME_COLUMN_WIDTH);
-    const medianTotalCell = formatMilliseconds(medianTotalMilliseconds).padStart(NUMBER_COLUMN_WIDTH);
-    const meanUnitCell = formatMilliseconds(meanUnitMilliseconds).padStart(NUMBER_COLUMN_WIDTH);
-    const maxUnitCell = formatMilliseconds(maxUnitMilliseconds).padStart(NUMBER_COLUMN_WIDTH);
-    const unitCountCell = String(unitCount).padStart(COUNT_COLUMN_WIDTH);
+const printTableRow = ({
+  name,
+  medianTotalMilliseconds,
+  meanUnitMilliseconds,
+  maxUnitMilliseconds,
+  unitCount,
+}) => {
+  const nameCell = name.padEnd(NAME_COLUMN_WIDTH);
+  const medianTotalCell = formatMilliseconds(medianTotalMilliseconds).padStart(NUMBER_COLUMN_WIDTH);
+  const meanUnitCell = formatMilliseconds(meanUnitMilliseconds).padStart(NUMBER_COLUMN_WIDTH);
+  const maxUnitCell = formatMilliseconds(maxUnitMilliseconds).padStart(NUMBER_COLUMN_WIDTH);
+  const unitCountCell = String(unitCount).padStart(COUNT_COLUMN_WIDTH);
 
-    console.log(`${nameCell}${medianTotalCell}${meanUnitCell}${maxUnitCell}${unitCountCell}`);
+  console.log(`${nameCell}${medianTotalCell}${meanUnitCell}${maxUnitCell}${unitCountCell}`);
 };
 
-const printSolvabilityReport = solvedBoardCount => {
-    console.log(`Boards: ${benchmarkBoards.length} total, ${solvedBoardCount} solved by solveLogically()`);
-    console.log('');
+const printSolvabilityReport = (solvedBoardCount) => {
+  console.log(
+    `Boards: ${benchmarkBoards.length} total, ${solvedBoardCount} solved by solveLogically()`,
+  );
+  console.log("");
 };
 
 const main = () => {
-    const wallStartTime = performance.now();
-    const solvableBoards = buildSolvableBoardMoves();
+  const wallStartTime = performance.now();
+  const solvableBoards = buildSolvableBoardMoves();
 
-    printSolvabilityReport(solvableBoards.length);
+  printSolvabilityReport(solvableBoards.length);
 
-    const workloadResults = [
-        runWorkload(
-            'solveLogically-full',
-            createBoardScanRunner(manager => manager.solveLogically())
-        ),
-        runWorkload('identifyMove-full-replay', createIdentifyMoveReplayRunner(solvableBoards, undefined)),
-        runWorkload('identifyMove-interactive-replay', createIdentifyMoveReplayRunner(solvableBoards, interactiveTechniqueOrder)),
-        runWorkload(
-            'findNextStep-sweep',
-            createBoardScanRunner(manager => manager.findNextStep())
-        )
-    ];
+  const workloadResults = [
+    runWorkload(
+      "solveLogically-full",
+      createBoardScanRunner((manager) => manager.solveLogically()),
+    ),
+    runWorkload(
+      "identifyMove-full-replay",
+      createIdentifyMoveReplayRunner(solvableBoards, undefined),
+    ),
+    runWorkload(
+      "identifyMove-interactive-replay",
+      createIdentifyMoveReplayRunner(solvableBoards, interactiveTechniqueOrder),
+    ),
+    runWorkload(
+      "findNextStep-sweep",
+      createBoardScanRunner((manager) => manager.findNextStep()),
+    ),
+  ];
 
-    console.log(
-        `${'Workload'.padEnd(NAME_COLUMN_WIDTH)}${'Median Total (ms)'.padStart(NUMBER_COLUMN_WIDTH)}${'Mean/Unit (ms)'.padStart(
-            NUMBER_COLUMN_WIDTH
-        )}${'Max/Unit (ms)'.padStart(NUMBER_COLUMN_WIDTH)}${'Units'.padStart(COUNT_COLUMN_WIDTH)}`
-    );
-    workloadResults.forEach(printTableRow);
+  console.log(
+    `${"Workload".padEnd(NAME_COLUMN_WIDTH)}${"Median Total (ms)".padStart(NUMBER_COLUMN_WIDTH)}${"Mean/Unit (ms)".padStart(
+      NUMBER_COLUMN_WIDTH,
+    )}${"Max/Unit (ms)".padStart(NUMBER_COLUMN_WIDTH)}${"Units".padStart(COUNT_COLUMN_WIDTH)}`,
+  );
+  workloadResults.forEach(printTableRow);
 
-    printBehaviorChecksums(solvableBoards);
+  printBehaviorChecksums(solvableBoards);
 
-    const wallTotalMilliseconds = performance.now() - wallStartTime;
+  const wallTotalMilliseconds = performance.now() - wallStartTime;
 
-    console.log('');
-    console.log(`Total wall time: ${formatMilliseconds(wallTotalMilliseconds)} ms`);
+  console.log("");
+  console.log(`Total wall time: ${formatMilliseconds(wallTotalMilliseconds)} ms`);
 };
 
 main();

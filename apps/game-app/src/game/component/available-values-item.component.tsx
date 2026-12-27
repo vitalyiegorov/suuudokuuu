@@ -1,35 +1,35 @@
-import { plural } from '@lingui/core/macro';
-import { useLingui } from '@lingui/react/macro';
-import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
-import { use, useImperativeHandle } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { plural } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
+import { resolveUnistyleForAnimated } from "@suuudokuuu/ui";
+import { use, useImperativeHandle } from "react";
+import { Pressable, Text, View } from "react-native";
 import {
-    createAnimatedComponent,
-    interpolate,
-    interpolateColor,
-    useAnimatedStyle,
-    useSharedValue,
-    withDelay,
-    withSequence,
-    withTiming
-} from 'react-native-reanimated';
+  createAnimatedComponent,
+  interpolate,
+  interpolateColor,
+  useAnimatedStyle,
+  useSharedValue,
+  withDelay,
+  withSequence,
+  withTiming,
+} from "react-native-reanimated";
 
-import { cs, isDefined } from '@rnw-community/shared';
+import { cs, isDefined } from "@rnw-community/shared";
 
-import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
-import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { DigitButtonExhaustedProgressConstant } from '../constant/digit-button-exhausted-progress.constant.ts';
-import { PanelControlConstant } from '../constant/panel-control.constant.ts';
-import { AvailableValueItemSelectorsEnum as selectors } from '../enum/available-value-item-selectors.enum.ts';
-import { useDigitTextStyle } from '../hook/use-digit-text-style.hook.ts';
-import { AvailableValuesItemStyles as styles } from '../style/available-values-item.style.ts';
-import { DigitButtonStyles } from '../style/digit-button.style.ts';
+import { useReduceMotion } from "../../preference/hook/use-reduce-motion.hook.ts";
+import { ThemeContext } from "../../theme/context/theme.context.ts";
+import { DigitButtonExhaustedProgressConstant } from "../constant/digit-button-exhausted-progress.constant.ts";
+import { PanelControlConstant } from "../constant/panel-control.constant.ts";
+import { AvailableValueItemSelectorsEnum as selectors } from "../enum/available-value-item-selectors.enum.ts";
+import { useDigitTextStyle } from "../hook/use-digit-text-style.hook.ts";
+import { AvailableValuesItemStyles as styles } from "../style/available-values-item.style.ts";
+import { DigitButtonStyles } from "../style/digit-button.style.ts";
 
-import { AvailableValueProgressRing } from './available-value-progress-ring.component.tsx';
+import { AvailableValueProgressRing } from "./available-value-progress-ring.component.tsx";
 
-import type { AvailableValuesItemRefInterface } from '../interface/available-values-item-ref.interface.ts';
-import type { OnEventFn } from '@rnw-community/shared';
-import type { Ref } from 'react';
+import type { AvailableValuesItemRefInterface } from "../interface/available-values-item-ref.interface.ts";
+import type { OnEventFn } from "@rnw-community/shared";
+import type { Ref } from "react";
 
 const ReanimatedPressable = createAnimatedComponent(Pressable);
 
@@ -39,89 +39,93 @@ const InstantAnimationConfig = { duration: 0 };
 const PressAnimationConfig = { duration: PressAnimationDurationMs };
 
 interface Props {
-    readonly value: number;
-    readonly progress: number;
-    readonly remaining: number;
-    readonly isCorrect: boolean;
-    readonly onSelect?: OnEventFn<number>;
-    readonly ref: Ref<AvailableValuesItemRefInterface>;
+  readonly value: number;
+  readonly progress: number;
+  readonly remaining: number;
+  readonly isCorrect: boolean;
+  readonly onSelect?: OnEventFn<number>;
+  readonly ref: Ref<AvailableValuesItemRefInterface>;
 }
 
 export const AvailableValuesItem = (props: Props) => {
-    const { value, onSelect, progress, remaining, isCorrect, ref } = props;
+  const { value, onSelect, progress, remaining, isCorrect, ref } = props;
 
-    const { t } = useLingui();
-    const { theme } = use(ThemeContext);
+  const { t } = useLingui();
+  const { theme } = use(ThemeContext);
 
-    const isMotionReduced = useReduceMotion();
-    const digitTextStyle = useDigitTextStyle();
+  const isMotionReduced = useReduceMotion();
+  const digitTextStyle = useDigitTextStyle();
 
-    const pressAnimatedBgColor = isCorrect ? theme.colors.board.sameValue : theme.colors.board.error;
+  const pressAnimatedBgColor = isCorrect ? theme.colors.board.sameValue : theme.colors.board.error;
 
-    const animated = useSharedValue(0);
-    const animatedStyles = useAnimatedStyle(
-        () => ({
-            backgroundColor: interpolateColor(animated.value, [0, 1], [theme.colors.surface.raised, pressAnimatedBgColor]),
-            ...(!isCorrect &&
-                !isMotionReduced && {
-                    transform: [
-                        { translateX: interpolate(animated.value, [0, 0.5, 1], [0, -10, 10]) },
-                        { rotate: `${interpolate(animated.value, [0, 0.5, 1], [0, -20, 20])}deg` }
-                    ]
-                })
+  const animated = useSharedValue(0);
+  const animatedStyles = useAnimatedStyle(
+    () => ({
+      backgroundColor: interpolateColor(
+        animated.value,
+        [0, 1],
+        [theme.colors.surface.raised, pressAnimatedBgColor],
+      ),
+      ...(!isCorrect &&
+        !isMotionReduced && {
+          transform: [
+            { translateX: interpolate(animated.value, [0, 0.5, 1], [0, -10, 10]) },
+            { rotate: `${interpolate(animated.value, [0, 0.5, 1], [0, -20, 20])}deg` },
+          ],
         }),
-        [pressAnimatedBgColor, isCorrect, isMotionReduced, theme.colors.surface.raised]
+    }),
+    [pressAnimatedBgColor, isCorrect, isMotionReduced, theme.colors.surface.raised],
+  );
+
+  const triggerAnimationFn = () => {
+    animated.set(
+      isMotionReduced
+        ? withSequence(
+            withTiming(1, InstantAnimationConfig),
+            withDelay(ReducedMotionHoldDurationMs, withTiming(0, InstantAnimationConfig)),
+          )
+        : withSequence(withTiming(1, PressAnimationConfig), withTiming(0, PressAnimationConfig)),
     );
+  };
 
-    const triggerAnimationFn = () => {
-        animated.set(
-            isMotionReduced
-                ? withSequence(
-                      withTiming(1, InstantAnimationConfig),
-                      withDelay(ReducedMotionHoldDurationMs, withTiming(0, InstantAnimationConfig))
-                  )
-                : withSequence(withTiming(1, PressAnimationConfig), withTiming(0, PressAnimationConfig))
-        );
-    };
+  useImperativeHandle(ref, () => ({
+    triggerAnimation: triggerAnimationFn,
+  }));
 
-    useImperativeHandle(ref, () => ({
-        triggerAnimation: triggerAnimationFn
-    }));
+  const handlePress = () => {
+    triggerAnimationFn();
+    onSelect?.(value);
+  };
 
-    const handlePress = () => {
-        triggerAnimationFn();
-        onSelect?.(value);
-    };
+  const isExhausted = progress >= DigitButtonExhaustedProgressConstant;
+  const buttonStyles = [
+    resolveUnistyleForAnimated(DigitButtonStyles.button),
+    animatedStyles,
+    cs(isExhausted, resolveUnistyleForAnimated(DigitButtonStyles.exhausted)),
+  ];
+  const textStyles = [styles.text, digitTextStyle, { color: theme.colors.numpad.text }];
+  const canPress = isDefined(onSelect);
+  const isDisabled = !canPress || isExhausted;
+  const digitAccessibilityLabel = t`Enter ${value}, ${plural(remaining, { one: "# left to place", other: "# left to place" })}`;
+  const digitAccessibilityState = { disabled: isDisabled };
 
-    const isExhausted = progress >= DigitButtonExhaustedProgressConstant;
-    const buttonStyles = [
-        resolveUnistyleForAnimated(DigitButtonStyles.button),
-        animatedStyles,
-        cs(isExhausted, resolveUnistyleForAnimated(DigitButtonStyles.exhausted))
-    ];
-    const textStyles = [styles.text, digitTextStyle, { color: theme.colors.numpad.text }];
-    const canPress = isDefined(onSelect);
-    const isDisabled = !canPress || isExhausted;
-    const digitAccessibilityLabel = t`Enter ${value}, ${plural(remaining, { one: '# left to place', other: '# left to place' })}`;
-    const digitAccessibilityState = { disabled: isDisabled };
-
-    return (
-        <View style={DigitButtonStyles.container} testID={selectors.Root}>
-            <ReanimatedPressable
-                accessibilityLabel={digitAccessibilityLabel}
-                accessibilityRole="button"
-                accessibilityState={digitAccessibilityState}
-                hitSlop={PanelControlConstant.hitSlop}
-                key={value}
-                style={buttonStyles}
-                testID={`${selectors.Button}.${value}`}
-                {...(canPress && !isExhausted && { onPress: handlePress })}
-            >
-                <AvailableValueProgressRing progress={progress} />
-                <Text allowFontScaling={false} style={textStyles}>
-                    {value}
-                </Text>
-            </ReanimatedPressable>
-        </View>
-    );
+  return (
+    <View style={DigitButtonStyles.container} testID={selectors.Root}>
+      <ReanimatedPressable
+        accessibilityLabel={digitAccessibilityLabel}
+        accessibilityRole="button"
+        accessibilityState={digitAccessibilityState}
+        hitSlop={PanelControlConstant.hitSlop}
+        key={value}
+        style={buttonStyles}
+        testID={`${selectors.Button}.${value}`}
+        {...(canPress && !isExhausted && { onPress: handlePress })}
+      >
+        <AvailableValueProgressRing progress={progress} />
+        <Text allowFontScaling={false} style={textStyles}>
+          {value}
+        </Text>
+      </ReanimatedPressable>
+    </View>
+  );
 };

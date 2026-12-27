@@ -1,139 +1,152 @@
 import {
-    DevelopmentReleaseApiUrl,
-    MaximumChecksumCandidateAttempts,
-    MaximumChecksumsByteLength,
-    MaximumGithubReleasesByteLength,
-    UpstreamRequestTimeoutMilliseconds
-} from './beta-release.constant.ts';
-import { cancelResponseBody } from './cancel-response-body.util.ts';
-import { readBoundedResponseText } from './read-bounded-response-text.util.ts';
-import { parseBetaReleaseCandidates } from './select-beta-release.util.ts';
+  DevelopmentReleaseApiUrl,
+  MaximumChecksumCandidateAttempts,
+  MaximumChecksumsByteLength,
+  MaximumGithubReleasesByteLength,
+  UpstreamRequestTimeoutMilliseconds,
+} from "./beta-release.constant.ts";
+import { cancelResponseBody } from "./cancel-response-body.util.ts";
+import { readBoundedResponseText } from "./read-bounded-response-text.util.ts";
+import { parseBetaReleaseCandidates } from "./select-beta-release.util.ts";
 
 import type {
-    BetaRelease,
-    BetaReleaseCandidate,
-    ReleaseChecksums,
-    ResolveBetaReleaseDependencies,
-    ResolveBetaReleaseResult
-} from './beta-release.interface.ts';
+  BetaRelease,
+  BetaReleaseCandidate,
+  ReleaseChecksums,
+  ResolveBetaReleaseDependencies,
+  ResolveBetaReleaseResult,
+} from "./beta-release.interface.ts";
 
-const ChecksumsPattern = /^([a-f0-9]{64}) {2}suuudokuuu-development\.ipa\n([a-f0-9]{64}) {2}suuudokuuu-development\.apk\n$/u;
+const ChecksumsPattern =
+  /^([a-f0-9]{64}) {2}suuudokuuu-development\.ipa\n([a-f0-9]{64}) {2}suuudokuuu-development\.apk\n$/u;
 
 const parseChecksums = (checksums: string): ReleaseChecksums | null => {
-    const checksumsMatch = ChecksumsPattern.exec(checksums);
-    const ipa = checksumsMatch?.at(1) ?? null;
-    const apk = checksumsMatch?.at(2) ?? null;
-    if (ipa === null || apk === null) {
-        return null;
-    }
+  const checksumsMatch = ChecksumsPattern.exec(checksums);
+  const ipa = checksumsMatch?.at(1) ?? null;
+  const apk = checksumsMatch?.at(2) ?? null;
+  if (ipa === null || apk === null) {
+    return null;
+  }
 
-    return { apk, ipa };
+  return { apk, ipa };
 };
 
-type GithubReleasesRequestResult = { readonly input: unknown; readonly status: 'success' } | { readonly status: 'failure' };
+type GithubReleasesRequestResult =
+  | { readonly input: unknown; readonly status: "success" }
+  | { readonly status: "failure" };
 
 const createGithubHeaders = (githubToken: string | undefined) => ({
-    Accept: 'application/vnd.github+json',
-    ...(typeof githubToken === 'string' && { Authorization: `Bearer ${githubToken}` }),
-    'User-Agent': 'suuudokuuu-development-release-resolver',
-    'X-GitHub-Api-Version': '2022-11-28'
+  Accept: "application/vnd.github+json",
+  ...(typeof githubToken === "string" && { Authorization: `Bearer ${githubToken}` }),
+  "User-Agent": "suuudokuuu-development-release-resolver",
+  "X-GitHub-Api-Version": "2022-11-28",
 });
 
 const requestGithubReleases = async (
-    dependencies: ResolveBetaReleaseDependencies,
-    signal: AbortSignal
+  dependencies: ResolveBetaReleaseDependencies,
+  signal: AbortSignal,
 ): Promise<GithubReleasesRequestResult> => {
-    try {
-        const response = await dependencies.fetch(DevelopmentReleaseApiUrl, {
-            headers: createGithubHeaders(dependencies.githubToken),
-            method: 'GET',
-            signal
-        });
-        if (!response.ok) {
-            await cancelResponseBody(response.body);
+  try {
+    const response = await dependencies.fetch(DevelopmentReleaseApiUrl, {
+      headers: createGithubHeaders(dependencies.githubToken),
+      method: "GET",
+      signal,
+    });
+    if (!response.ok) {
+      await cancelResponseBody(response.body);
 
-            return { status: 'failure' };
-        }
-
-        const releasesText = await readBoundedResponseText(response, MaximumGithubReleasesByteLength, signal);
-        if (releasesText === null) {
-            return { status: 'failure' };
-        }
-
-        const input: unknown = JSON.parse(releasesText);
-
-        return { input, status: 'success' };
-    } catch {
-        return { status: 'failure' };
+      return { status: "failure" };
     }
+
+    const releasesText = await readBoundedResponseText(
+      response,
+      MaximumGithubReleasesByteLength,
+      signal,
+    );
+    if (releasesText === null) {
+      return { status: "failure" };
+    }
+
+    const input: unknown = JSON.parse(releasesText);
+
+    return { input, status: "success" };
+  } catch {
+    return { status: "failure" };
+  }
 };
 
 const requestChecksums = async (
-    candidate: BetaReleaseCandidate,
-    request: typeof fetch,
-    signal: AbortSignal
+  candidate: BetaReleaseCandidate,
+  request: typeof fetch,
+  signal: AbortSignal,
 ): Promise<ReleaseChecksums | null> => {
-    try {
-        const response = await request(candidate.checksumsUrl, {
-            signal
-        });
-        if (!response.ok) {
-            await cancelResponseBody(response.body);
+  try {
+    const response = await request(candidate.checksumsUrl, {
+      signal,
+    });
+    if (!response.ok) {
+      await cancelResponseBody(response.body);
 
-            return null;
-        }
-
-        const checksumsText = await readBoundedResponseText(response, MaximumChecksumsByteLength, signal);
-        if (checksumsText === null) {
-            return null;
-        }
-
-        return parseChecksums(checksumsText);
-    } catch {
-        return null;
+      return null;
     }
+
+    const checksumsText = await readBoundedResponseText(
+      response,
+      MaximumChecksumsByteLength,
+      signal,
+    );
+    if (checksumsText === null) {
+      return null;
+    }
+
+    return parseChecksums(checksumsText);
+  } catch {
+    return null;
+  }
 };
 
 const resolveFirstValidCandidate = async (
-    candidates: readonly BetaReleaseCandidate[],
-    request: typeof fetch,
-    signal: AbortSignal
+  candidates: readonly BetaReleaseCandidate[],
+  request: typeof fetch,
+  signal: AbortSignal,
 ): Promise<BetaRelease | null> => {
-    const candidate = candidates.at(0) ?? null;
-    if (candidate === null) {
-        return null;
-    }
+  const candidate = candidates.at(0) ?? null;
+  if (candidate === null) {
+    return null;
+  }
 
-    const checksums = await requestChecksums(candidate, request, signal);
-    if (checksums === null) {
-        return resolveFirstValidCandidate(candidates.slice(1), request, signal);
-    }
+  const checksums = await requestChecksums(candidate, request, signal);
+  if (checksums === null) {
+    return resolveFirstValidCandidate(candidates.slice(1), request, signal);
+  }
 
-    const { checksumsUrl: _checksumsUrl, ...release } = candidate;
+  const { checksumsUrl: _checksumsUrl, ...release } = candidate;
 
-    return { ...release, checksums };
+  return { ...release, checksums };
 };
 
-export const resolveBetaRelease = async (dependencies: ResolveBetaReleaseDependencies): Promise<ResolveBetaReleaseResult> => {
-    const signal = AbortSignal.timeout(UpstreamRequestTimeoutMilliseconds);
-    const requestResult = await requestGithubReleases(dependencies, signal);
-    if (requestResult.status === 'failure') {
-        return { status: 'upstream-failure' };
-    }
+export const resolveBetaRelease = async (
+  dependencies: ResolveBetaReleaseDependencies,
+): Promise<ResolveBetaReleaseResult> => {
+  const signal = AbortSignal.timeout(UpstreamRequestTimeoutMilliseconds);
+  const requestResult = await requestGithubReleases(dependencies, signal);
+  if (requestResult.status === "failure") {
+    return { status: "upstream-failure" };
+  }
 
-    const parseResult = parseBetaReleaseCandidates(requestResult.input);
-    if (parseResult.status === 'invalid') {
-        return { status: 'upstream-failure' };
-    }
-    if (parseResult.candidates.length === 0) {
-        return { status: 'not-found' };
-    }
+  const parseResult = parseBetaReleaseCandidates(requestResult.input);
+  if (parseResult.status === "invalid") {
+    return { status: "upstream-failure" };
+  }
+  if (parseResult.candidates.length === 0) {
+    return { status: "not-found" };
+  }
 
-    const release = await resolveFirstValidCandidate(
-        parseResult.candidates.slice(0, MaximumChecksumCandidateAttempts),
-        dependencies.fetch,
-        signal
-    );
+  const release = await resolveFirstValidCandidate(
+    parseResult.candidates.slice(0, MaximumChecksumCandidateAttempts),
+    dependencies.fetch,
+    signal,
+  );
 
-    return release === null ? { status: 'upstream-failure' } : { release, status: 'ready' };
+  return release === null ? { status: "upstream-failure" } : { release, status: "ready" };
 };

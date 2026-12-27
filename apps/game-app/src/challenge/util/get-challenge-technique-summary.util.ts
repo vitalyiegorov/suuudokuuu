@@ -1,34 +1,40 @@
-import { isDefined } from '@rnw-community/shared';
+import { isDefined } from "@rnw-community/shared";
 
-import { ChallengeTechniqueTierEnum } from '../enum/challenge-technique-tier.enum.ts';
+import { ChallengeTechniqueTierEnum } from "../enum/challenge-technique-tier.enum.ts";
 
-import type { ChallengeTechniqueEventInterface } from '../interface/challenge-technique-event.interface.ts';
-import type { ChallengeTechniqueSummaryItemInterface } from '../interface/challenge-technique-summary-item.interface.ts';
-import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+import type { ChallengeTechniqueEventInterface } from "../interface/challenge-technique-event.interface.ts";
+import type { ChallengeTechniqueSummaryItemInterface } from "../interface/challenge-technique-summary-item.interface.ts";
+import type { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 const tierRank: Record<ChallengeTechniqueTierEnum, number> = {
-    [ChallengeTechniqueTierEnum.Advanced]: 4,
-    [ChallengeTechniqueTierEnum.Guess]: 3,
-    [ChallengeTechniqueTierEnum.Clever]: 2,
-    [ChallengeTechniqueTierEnum.Basic]: 1
+  [ChallengeTechniqueTierEnum.Advanced]: 4,
+  [ChallengeTechniqueTierEnum.Guess]: 3,
+  [ChallengeTechniqueTierEnum.Clever]: 2,
+  [ChallengeTechniqueTierEnum.Basic]: 1,
 };
 
-export const getChallengeTechniqueSummary = (events: ChallengeTechniqueEventInterface[]): ChallengeTechniqueSummaryItemInterface[] => {
-    const countByTechnique = new Map<SolutionTechniqueEnum, ChallengeTechniqueSummaryItemInterface>();
+export const getChallengeTechniqueSummary = (
+  events: ChallengeTechniqueEventInterface[],
+): ChallengeTechniqueSummaryItemInterface[] => {
+  const countByTechnique = new Map<SolutionTechniqueEnum, ChallengeTechniqueSummaryItemInterface>();
 
-    for (const event of events) {
-        const existing = countByTechnique.get(event.technique);
+  for (const event of events) {
+    const existing = countByTechnique.get(event.technique);
 
-        if (isDefined(existing)) {
-            existing.count += 1;
-        } else {
-            countByTechnique.set(event.technique, { technique: event.technique, tier: event.tier, count: 1 });
-        }
+    if (isDefined(existing)) {
+      existing.count += 1;
+    } else {
+      countByTechnique.set(event.technique, {
+        technique: event.technique,
+        tier: event.tier,
+        count: 1,
+      });
     }
+  }
 
-    return [...countByTechnique.values()].sort((first, second) => {
-        const tierDifference = tierRank[second.tier] - tierRank[first.tier];
+  return [...countByTechnique.values()].sort((first, second) => {
+    const tierDifference = tierRank[second.tier] - tierRank[first.tier];
 
-        return tierDifference === 0 ? second.count - first.count : tierDifference;
-    });
+    return tierDifference === 0 ? second.count - first.count : tierDifference;
+  });
 };

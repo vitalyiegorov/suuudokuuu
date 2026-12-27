@@ -1,11 +1,11 @@
-import { GRID_BLANK_VALUE, GRID_CELL_COUNT, GRID_SIZE } from '@suuudokuuu/solver-core';
+import { GRID_BLANK_VALUE, GRID_CELL_COUNT, GRID_SIZE } from "@suuudokuuu/solver-core";
 
-import { bitForDigit } from '../util/bit-for-digit.util.ts';
-import { countMaskBits } from '../util/count-mask-bits.util.ts';
+import { bitForDigit } from "../util/bit-for-digit.util.ts";
+import { countMaskBits } from "../util/count-mask-bits.util.ts";
 
-import { BitmaskGridState } from './bitmask-grid-state.class.ts';
+import { BitmaskGridState } from "./bitmask-grid-state.class.ts";
 
-import type { SolverInterface } from '@suuudokuuu/solver-core';
+import type { SolverInterface } from "@suuudokuuu/solver-core";
 
 const NO_CANDIDATES = 0;
 const MRV_EARLY_BREAK_CANDIDATE_COUNT = 2;
@@ -13,116 +13,118 @@ const NO_BLANK_CELL = -1;
 const MISSING_CELL_VALUE = GRID_SIZE + 1;
 
 export class BitmaskSolver implements SolverInterface {
-    private readonly gridState = new BitmaskGridState();
-    private readonly solution = new Uint8Array(GRID_CELL_COUNT);
-    private solutionFound = false;
+  private readonly gridState = new BitmaskGridState();
+  private readonly solution = new Uint8Array(GRID_CELL_COUNT);
+  private solutionFound = false;
 
-    solve(grid: Uint8Array): Uint8Array | null {
-        if (!this.initialize(grid)) {
-            return null;
-        }
-
-        this.search(1);
-
-        return this.solutionFound ? Uint8Array.from(this.solution) : null;
+  solve(grid: Uint8Array): Uint8Array | null {
+    if (!this.initialize(grid)) {
+      return null;
     }
 
-    countSolutions(grid: Uint8Array, limit: number): number {
-        if (!this.initialize(grid)) {
-            return 0;
-        }
+    this.search(1);
 
-        return this.search(limit);
+    return this.solutionFound ? Uint8Array.from(this.solution) : null;
+  }
+
+  countSolutions(grid: Uint8Array, limit: number): number {
+    if (!this.initialize(grid)) {
+      return 0;
     }
 
-    hasSolutionWithout(grid: Uint8Array, cell: number, digit: number): boolean {
-        if (!this.initialize(grid)) {
-            return false;
-        }
+    return this.search(limit);
+  }
 
-        return this.guessAndCount(cell, this.gridState.candidatesFor(cell) & ~bitForDigit(digit), 1) > 0;
+  hasSolutionWithout(grid: Uint8Array, cell: number, digit: number): boolean {
+    if (!this.initialize(grid)) {
+      return false;
     }
 
-    private initialize(grid: Uint8Array): boolean {
-        this.gridState.reset();
-        this.solutionFound = false;
+    return (
+      this.guessAndCount(cell, this.gridState.candidatesFor(cell) & ~bitForDigit(digit), 1) > 0
+    );
+  }
 
-        for (let cell = 0; cell < GRID_CELL_COUNT; cell += 1) {
-            const value = grid[cell] ?? MISSING_CELL_VALUE;
+  private initialize(grid: Uint8Array): boolean {
+    this.gridState.reset();
+    this.solutionFound = false;
 
-            if (value !== GRID_BLANK_VALUE && !this.gridState.place(cell, bitForDigit(value))) {
-                return false;
-            }
-        }
+    for (let cell = 0; cell < GRID_CELL_COUNT; cell += 1) {
+      const value = grid[cell] ?? MISSING_CELL_VALUE;
 
-        return true;
+      if (value !== GRID_BLANK_VALUE && !this.gridState.place(cell, bitForDigit(value))) {
+        return false;
+      }
     }
 
-    private pickMostConstrainedCell(): number {
-        let bestCell = NO_BLANK_CELL;
-        let bestCandidateCount = GRID_SIZE + 1;
+    return true;
+  }
 
-        for (let cell = 0; cell < GRID_CELL_COUNT; cell += 1) {
-            if (this.gridState.isBlank(cell)) {
-                const candidateCount = countMaskBits(this.gridState.candidatesFor(cell));
+  private pickMostConstrainedCell(): number {
+    let bestCell = NO_BLANK_CELL;
+    let bestCandidateCount = GRID_SIZE + 1;
 
-                if (candidateCount < bestCandidateCount) {
-                    bestCandidateCount = candidateCount;
-                    bestCell = cell;
+    for (let cell = 0; cell < GRID_CELL_COUNT; cell += 1) {
+      if (this.gridState.isBlank(cell)) {
+        const candidateCount = countMaskBits(this.gridState.candidatesFor(cell));
 
-                    if (candidateCount <= MRV_EARLY_BREAK_CANDIDATE_COUNT) {
-                        break;
-                    }
-                }
-            }
+        if (candidateCount < bestCandidateCount) {
+          bestCandidateCount = candidateCount;
+          bestCell = cell;
+
+          if (candidateCount <= MRV_EARLY_BREAK_CANDIDATE_COUNT) {
+            break;
+          }
         }
-
-        return bestCell;
+      }
     }
 
-    private guessAndCount(cell: number, candidates: number, limit: number): number {
-        let remainingCandidates = candidates;
-        let count = 0;
+    return bestCell;
+  }
 
-        while (remainingCandidates !== NO_CANDIDATES && count < limit) {
-            const bit = remainingCandidates & -remainingCandidates;
+  private guessAndCount(cell: number, candidates: number, limit: number): number {
+    let remainingCandidates = candidates;
+    let count = 0;
 
-            this.gridState.place(cell, bit);
-            count += this.search(limit - count);
-            this.gridState.remove(cell, bit);
+    while (remainingCandidates !== NO_CANDIDATES && count < limit) {
+      const bit = remainingCandidates & -remainingCandidates;
 
-            remainingCandidates &= ~bit;
-        }
+      this.gridState.place(cell, bit);
+      count += this.search(limit - count);
+      this.gridState.remove(cell, bit);
 
-        return count;
+      remainingCandidates &= ~bit;
     }
 
-    private search(limit: number): number {
-        const mark = this.gridState.trailLength;
+    return count;
+  }
 
-        if (!this.gridState.assignSingles()) {
-            this.gridState.undoTo(mark);
+  private search(limit: number): number {
+    const mark = this.gridState.trailLength;
 
-            return 0;
-        }
+    if (!this.gridState.assignSingles()) {
+      this.gridState.undoTo(mark);
 
-        const cell = this.pickMostConstrainedCell();
-
-        if (cell === NO_BLANK_CELL) {
-            if (!this.solutionFound) {
-                this.gridState.writeSolutionInto(this.solution);
-                this.solutionFound = true;
-            }
-
-            this.gridState.undoTo(mark);
-
-            return 1;
-        }
-
-        const count = this.guessAndCount(cell, this.gridState.candidatesFor(cell), limit);
-
-        this.gridState.undoTo(mark);
-
-        return count;
+      return 0;
     }
+
+    const cell = this.pickMostConstrainedCell();
+
+    if (cell === NO_BLANK_CELL) {
+      if (!this.solutionFound) {
+        this.gridState.writeSolutionInto(this.solution);
+        this.solutionFound = true;
+      }
+
+      this.gridState.undoTo(mark);
+
+      return 1;
+    }
+
+    const count = this.guessAndCount(cell, this.gridState.candidatesFor(cell), limit);
+
+    this.gridState.undoTo(mark);
+
+    return count;
+  }
 }

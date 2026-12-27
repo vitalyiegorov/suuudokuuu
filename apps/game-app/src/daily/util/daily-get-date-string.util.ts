@@ -6,4 +6,4 @@ const DayInMilliseconds = HoursPerDay * MinutesPerHour * SecondsPerMinute * Mill
 const DateStringLength = 10;
 
 export const dailyGetDateString = (dayNumber: number): string =>
-    new Date(dayNumber * DayInMilliseconds).toISOString().slice(0, DateStringLength);
+  new Date(dayNumber * DayInMilliseconds).toISOString().slice(0, DateStringLength);

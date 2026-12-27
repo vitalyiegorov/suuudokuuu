@@ -1,192 +1,205 @@
-import { isDefined } from '@rnw-community/shared';
+import { isDefined } from "@rnw-community/shared";
 
-import { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
-import { createEliminationResults } from '../../@generic/util/create-elimination-results.util.ts';
-import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util.ts';
+import { CandidateContext } from "../../@generic/class/candidate-context.class.ts";
+import { SolutionTechniqueEnum } from "../../@generic/enum/solution-technique.enum.ts";
+import { createEliminationResults } from "../../@generic/util/create-elimination-results.util.ts";
+import { getContextUnitValueIndex } from "../../@generic/util/get-context-unit-value-index.util.ts";
 
-import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface.ts';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
-import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface.ts';
-import type { ColoredComponentInterface } from '../interface/colored-component.interface.ts';
-import type { ColoringScanInterface } from '../interface/coloring-scan.interface.ts';
-import type { ColorType } from '../type/color.type.ts';
-import type { CellInterface } from '@suuudokuuu/generator';
+import type { CandidateEliminationInterface } from "../../@generic/interface/candidate-elimination.interface.ts";
+import type { TechniqueResultInterface } from "../../@generic/interface/technique-result.interface.ts";
+import type { TechniqueStrategyInterface } from "../../@generic/interface/technique-strategy.interface.ts";
+import type { ColoredComponentInterface } from "../interface/colored-component.interface.ts";
+import type { ColoringScanInterface } from "../interface/coloring-scan.interface.ts";
+import type { ColorType } from "../type/color.type.ts";
+import type { CellInterface } from "@suuudokuuu/generator";
 
 export class SimpleColoringTechnique implements TechniqueStrategyInterface {
-    readonly technique = SolutionTechniqueEnum.SimpleColoring;
+  readonly technique = SolutionTechniqueEnum.SimpleColoring;
 
-    find(context: CandidateContext): TechniqueResultInterface[] {
-        const results: TechniqueResultInterface[] = [];
+  find(context: CandidateContext): TechniqueResultInterface[] {
+    const results: TechniqueResultInterface[] = [];
 
-        for (const value of context.getValues()) {
-            for (const component of this.getColoredComponents(context, value)) {
-                const reasonCells = [...component.cellsByKey.values()];
-                const wrapEliminations = this.getColorWrapEliminations(context, value, component);
-                const trapEliminations = this.getColorTrapEliminations(context, value, component);
+    for (const value of context.getValues()) {
+      for (const component of this.getColoredComponents(context, value)) {
+        const reasonCells = [...component.cellsByKey.values()];
+        const wrapEliminations = this.getColorWrapEliminations(context, value, component);
+        const trapEliminations = this.getColorTrapEliminations(context, value, component);
 
-                results.push(
-                    ...createEliminationResults(this.technique, wrapEliminations, reasonCells),
-                    ...createEliminationResults(this.technique, trapEliminations, reasonCells)
-                );
-            }
-        }
-
-        return results;
-    }
-
-    private getColoredComponents(context: CandidateContext, value: number): ColoredComponentInterface[] {
-        const adjacencyByKey = new Map<string, Set<string>>();
-        const cellsByKey = new Map<string, CellInterface>();
-        const index = getContextUnitValueIndex(context);
-
-        for (let unitPosition = 0; unitPosition < index.units.length; unitPosition += 1) {
-            const candidateCells = index.getUnitValueEntry(unitPosition, value).cells;
-
-            if (candidateCells.length === 2) {
-                this.addEdge(adjacencyByKey, cellsByKey, candidateCells);
-            }
-        }
-
-        return this.colorComponents(adjacencyByKey, cellsByKey);
-    }
-
-    private addEdge(
-        adjacencyByKey: Map<string, Set<string>>,
-        cellsByKey: Map<string, CellInterface>,
-        [firstCell, secondCell]: readonly CellInterface[]
-    ): void {
-        if (!isDefined(firstCell) || !isDefined(secondCell)) {
-            return;
-        }
-
-        const firstKey = CandidateContext.getCellKey(firstCell);
-        const secondKey = CandidateContext.getCellKey(secondCell);
-        const firstNeighbors = adjacencyByKey.get(firstKey) ?? new Set<string>();
-        const secondNeighbors = adjacencyByKey.get(secondKey) ?? new Set<string>();
-
-        firstNeighbors.add(secondKey);
-        secondNeighbors.add(firstKey);
-        adjacencyByKey.set(firstKey, firstNeighbors);
-        adjacencyByKey.set(secondKey, secondNeighbors);
-        cellsByKey.set(firstKey, firstCell);
-        cellsByKey.set(secondKey, secondCell);
-    }
-
-    private colorComponents(
-        adjacencyByKey: Map<string, Set<string>>,
-        allCellsByKey: Map<string, CellInterface>
-    ): ColoredComponentInterface[] {
-        const components: ColoredComponentInterface[] = [];
-        const visitedKeys = new Set<string>();
-
-        for (const startKey of adjacencyByKey.keys()) {
-            if (!visitedKeys.has(startKey)) {
-                const scan: ColoringScanInterface = {
-                    adjacencyByKey,
-                    allCellsByKey,
-                    cellsByKey: new Map<string, CellInterface>(),
-                    colorsByKey: new Map<string, ColorType>([[startKey, 0]]),
-                    pendingKeys: [startKey],
-                    visitedKeys
-                };
-
-                visitedKeys.add(startKey);
-
-                for (const pendingKey of scan.pendingKeys) {
-                    this.colorPendingCell(scan, pendingKey);
-                }
-
-                components.push({ colorsByKey: scan.colorsByKey, cellsByKey: scan.cellsByKey });
-            }
-        }
-
-        return components;
-    }
-
-    private colorPendingCell(scan: ColoringScanInterface, currentKey: string): void {
-        const currentColor = scan.colorsByKey.get(currentKey);
-        const currentCell = scan.allCellsByKey.get(currentKey);
-
-        if (isDefined(currentColor) && isDefined(currentCell)) {
-            scan.cellsByKey.set(currentKey, currentCell);
-
-            for (const neighborKey of scan.adjacencyByKey.get(currentKey) ?? []) {
-                if (!scan.colorsByKey.has(neighborKey)) {
-                    scan.colorsByKey.set(neighborKey, this.getOppositeColor(currentColor));
-                    scan.visitedKeys.add(neighborKey);
-                    scan.pendingKeys.push(neighborKey);
-                }
-            }
-        }
-    }
-
-    private getColorWrapEliminations(
-        context: CandidateContext,
-        value: number,
-        component: ColoredComponentInterface
-    ): CandidateEliminationInterface[] {
-        const componentCells = [...component.cellsByKey.values()];
-        const invalidColors = new Set(
-            this.getCellsByColor(component).flatMap((cells, color) =>
-                cells.some(cell => this.seesAnyCell(context, cell, cells)) ? [color] : []
-            )
+        results.push(
+          ...createEliminationResults(this.technique, wrapEliminations, reasonCells),
+          ...createEliminationResults(this.technique, trapEliminations, reasonCells),
         );
-
-        return componentCells
-            .filter(cell => {
-                const color = component.colorsByKey.get(CandidateContext.getCellKey(cell));
-
-                return isDefined(color) && invalidColors.has(color);
-            })
-            .map(cell => ({ cell, value }));
+      }
     }
 
-    private getColorTrapEliminations(
-        context: CandidateContext,
-        value: number,
-        component: ColoredComponentInterface
-    ): CandidateEliminationInterface[] {
-        const coloredCellsByColor = this.getCellsByColor(component);
+    return results;
+  }
 
-        return context
-            .getBlankCells()
-            .filter(cell => context.getCandidates(cell).includes(value))
-            .filter(cell => !component.colorsByKey.has(CandidateContext.getCellKey(cell)))
-            .filter(cell => coloredCellsByColor.every(coloredCells => this.seesAnyCell(context, cell, coloredCells)))
-            .map(cell => ({ cell, value }));
+  private getColoredComponents(
+    context: CandidateContext,
+    value: number,
+  ): ColoredComponentInterface[] {
+    const adjacencyByKey = new Map<string, Set<string>>();
+    const cellsByKey = new Map<string, CellInterface>();
+    const index = getContextUnitValueIndex(context);
+
+    for (let unitPosition = 0; unitPosition < index.units.length; unitPosition += 1) {
+      const candidateCells = index.getUnitValueEntry(unitPosition, value).cells;
+
+      if (candidateCells.length === 2) {
+        this.addEdge(adjacencyByKey, cellsByKey, candidateCells);
+      }
     }
 
-    private seesAnyCell({ geometry }: CandidateContext, cell: CellInterface, otherCells: readonly CellInterface[]): boolean {
-        const cellIndex = geometry.getCellIndex(cell);
+    return this.colorComponents(adjacencyByKey, cellsByKey);
+  }
 
-        return otherCells.some(otherCell => geometry.arePeers(cellIndex, geometry.getCellIndex(otherCell)));
+  private addEdge(
+    adjacencyByKey: Map<string, Set<string>>,
+    cellsByKey: Map<string, CellInterface>,
+    [firstCell, secondCell]: readonly CellInterface[],
+  ): void {
+    if (!isDefined(firstCell) || !isDefined(secondCell)) {
+      return;
     }
 
-    private getCellsByColor(component: ColoredComponentInterface): [CellInterface[], CellInterface[]] {
-        const firstColorCells: CellInterface[] = [];
-        const secondColorCells: CellInterface[] = [];
+    const firstKey = CandidateContext.getCellKey(firstCell);
+    const secondKey = CandidateContext.getCellKey(secondCell);
+    const firstNeighbors = adjacencyByKey.get(firstKey) ?? new Set<string>();
+    const secondNeighbors = adjacencyByKey.get(secondKey) ?? new Set<string>();
 
-        for (const [key, color] of component.colorsByKey) {
-            const cell = component.cellsByKey.get(key);
+    firstNeighbors.add(secondKey);
+    secondNeighbors.add(firstKey);
+    adjacencyByKey.set(firstKey, firstNeighbors);
+    adjacencyByKey.set(secondKey, secondNeighbors);
+    cellsByKey.set(firstKey, firstCell);
+    cellsByKey.set(secondKey, secondCell);
+  }
 
-            if (isDefined(cell)) {
-                if (color === 0) {
-                    firstColorCells.push(cell);
-                } else {
-                    secondColorCells.push(cell);
-                }
-            }
+  private colorComponents(
+    adjacencyByKey: Map<string, Set<string>>,
+    allCellsByKey: Map<string, CellInterface>,
+  ): ColoredComponentInterface[] {
+    const components: ColoredComponentInterface[] = [];
+    const visitedKeys = new Set<string>();
+
+    for (const startKey of adjacencyByKey.keys()) {
+      if (!visitedKeys.has(startKey)) {
+        const scan: ColoringScanInterface = {
+          adjacencyByKey,
+          allCellsByKey,
+          cellsByKey: new Map<string, CellInterface>(),
+          colorsByKey: new Map<string, ColorType>([[startKey, 0]]),
+          pendingKeys: [startKey],
+          visitedKeys,
+        };
+
+        visitedKeys.add(startKey);
+
+        for (const pendingKey of scan.pendingKeys) {
+          this.colorPendingCell(scan, pendingKey);
         }
 
-        return [firstColorCells, secondColorCells];
+        components.push({ colorsByKey: scan.colorsByKey, cellsByKey: scan.cellsByKey });
+      }
     }
 
-    private getOppositeColor(color: ColorType): ColorType {
+    return components;
+  }
+
+  private colorPendingCell(scan: ColoringScanInterface, currentKey: string): void {
+    const currentColor = scan.colorsByKey.get(currentKey);
+    const currentCell = scan.allCellsByKey.get(currentKey);
+
+    if (isDefined(currentColor) && isDefined(currentCell)) {
+      scan.cellsByKey.set(currentKey, currentCell);
+
+      for (const neighborKey of scan.adjacencyByKey.get(currentKey) ?? []) {
+        if (!scan.colorsByKey.has(neighborKey)) {
+          scan.colorsByKey.set(neighborKey, this.getOppositeColor(currentColor));
+          scan.visitedKeys.add(neighborKey);
+          scan.pendingKeys.push(neighborKey);
+        }
+      }
+    }
+  }
+
+  private getColorWrapEliminations(
+    context: CandidateContext,
+    value: number,
+    component: ColoredComponentInterface,
+  ): CandidateEliminationInterface[] {
+    const componentCells = [...component.cellsByKey.values()];
+    const invalidColors = new Set(
+      this.getCellsByColor(component).flatMap((cells, color) =>
+        cells.some((cell) => this.seesAnyCell(context, cell, cells)) ? [color] : [],
+      ),
+    );
+
+    return componentCells
+      .filter((cell) => {
+        const color = component.colorsByKey.get(CandidateContext.getCellKey(cell));
+
+        return isDefined(color) && invalidColors.has(color);
+      })
+      .map((cell) => ({ cell, value }));
+  }
+
+  private getColorTrapEliminations(
+    context: CandidateContext,
+    value: number,
+    component: ColoredComponentInterface,
+  ): CandidateEliminationInterface[] {
+    const coloredCellsByColor = this.getCellsByColor(component);
+
+    return context
+      .getBlankCells()
+      .filter((cell) => context.getCandidates(cell).includes(value))
+      .filter((cell) => !component.colorsByKey.has(CandidateContext.getCellKey(cell)))
+      .filter((cell) =>
+        coloredCellsByColor.every((coloredCells) => this.seesAnyCell(context, cell, coloredCells)),
+      )
+      .map((cell) => ({ cell, value }));
+  }
+
+  private seesAnyCell(
+    { geometry }: CandidateContext,
+    cell: CellInterface,
+    otherCells: readonly CellInterface[],
+  ): boolean {
+    const cellIndex = geometry.getCellIndex(cell);
+
+    return otherCells.some((otherCell) =>
+      geometry.arePeers(cellIndex, geometry.getCellIndex(otherCell)),
+    );
+  }
+
+  private getCellsByColor(
+    component: ColoredComponentInterface,
+  ): [CellInterface[], CellInterface[]] {
+    const firstColorCells: CellInterface[] = [];
+    const secondColorCells: CellInterface[] = [];
+
+    for (const [key, color] of component.colorsByKey) {
+      const cell = component.cellsByKey.get(key);
+
+      if (isDefined(cell)) {
         if (color === 0) {
-            return 1;
+          firstColorCells.push(cell);
+        } else {
+          secondColorCells.push(cell);
         }
-
-        return 0;
+      }
     }
+
+    return [firstColorCells, secondColorCells];
+  }
+
+  private getOppositeColor(color: ColorType): ColorType {
+    if (color === 0) {
+      return 1;
+    }
+
+    return 0;
+  }
 }

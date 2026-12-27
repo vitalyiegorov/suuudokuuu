@@ -1,1 +1,1 @@
-export const MotionPreferences = ['system', 'full', 'reduced'] as const;
+export const MotionPreferences = ["system", "full", "reduced"] as const;

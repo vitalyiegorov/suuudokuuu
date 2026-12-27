@@ -1,3 +1,3 @@
 export enum PrivacyPolicyScreenSelectorsEnum {
-    Root = 'PrivacyPolicyScreenSelectors.Root'
+  Root = "PrivacyPolicyScreenSelectors.Root",
 }

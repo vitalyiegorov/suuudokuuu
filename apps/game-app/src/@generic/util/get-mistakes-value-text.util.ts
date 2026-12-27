@@ -1,4 +1,4 @@
-import { RelaxedMaxMistakesConstant } from '../constant/relaxed-max-mistakes.constant.ts';
+import { RelaxedMaxMistakesConstant } from "../constant/relaxed-max-mistakes.constant.ts";
 
 export const getMistakesValueText = (mistakes: number, maxMistakes: number): string =>
-    maxMistakes >= RelaxedMaxMistakesConstant ? String(mistakes) : `${mistakes}/${maxMistakes}`;
+  maxMistakes >= RelaxedMaxMistakesConstant ? String(mistakes) : `${mistakes}/${maxMistakes}`;

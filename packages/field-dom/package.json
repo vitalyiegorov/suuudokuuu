@@ -1,29 +1,29 @@
 {
-    "name": "@suuudokuuu/field-dom",
-    "version": "2.53.0",
-    "private": true,
-    "description": "React DOM board renderer for the headless sudoku field engine",
-    "sideEffects": [
-        "*.css"
-    ],
-    "exports": {
-        ".": "./src/index.ts",
-        "./styles.css": "./src/game/style/field-dom.css"
-    },
-    "scripts": {
-        "test": "bun test --parallel=4 --timeout=60000 ./test",
-        "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts' --exclude 'src/*/hook/**'",
-        "typecheck": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
-    },
-    "dependencies": {
-        "@rnw-community/shared": "2.29.0",
-        "@suuudokuuu/field-core": "workspace:*"
-    },
-    "devDependencies": {
-        "@types/react": "19.3.4",
-        "react": "19.3.0"
-    },
-    "peerDependencies": {
-        "react": ">=19.0.0"
-    }
+  "name": "@suuudokuuu/field-dom",
+  "version": "2.53.0",
+  "private": true,
+  "description": "React DOM board renderer for the headless sudoku field engine",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/game/style/field-dom.css"
+  },
+  "scripts": {
+    "test": "bun test --parallel=4 --timeout=60000 ./test",
+    "test:coverage": "bun test --parallel=4 --timeout=60000 --coverage ./test && bun ../test-kit/scripts/check-coverage.ts --lines 99 --functions 100 --exclude 'src/index.ts' --exclude 'src/*/hook/**'",
+    "typecheck": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
+  },
+  "dependencies": {
+    "@rnw-community/shared": "2.29.0",
+    "@suuudokuuu/field-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "react": "19.3.0"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0"
+  }
 }

@@ -1,38 +1,38 @@
 name: Dedupe App Store screenshots
 
 on:
-    workflow_dispatch:
+  workflow_dispatch:
 
 permissions:
-    contents: read
+  contents: read
 
 jobs:
-    dedupe:
-        name: Delete duplicate App Store screenshots
-        runs-on: [self-hosted, linux-portable-2x4]
-        timeout-minutes: 15
-        steps:
-            - name: Write ASC API key
-              env:
-                  ASC_API_KEY: ${{ secrets.EXPO_IOS_ASC_API_KEY }}
-              run: |
-                  set -euo pipefail
-                  key_path="$RUNNER_TEMP/asc-dedupe/asc_api_key.p8"
-                  mkdir -p "$(dirname "$key_path")"
-                  printf '%s' "$ASC_API_KEY" > "$key_path"
-                  chmod 600 "$key_path"
-                  echo "ASC_KEY_PATH=$key_path" >> "$GITHUB_ENV"
+  dedupe:
+    name: Delete duplicate App Store screenshots
+    runs-on: [self-hosted, linux-portable-2x4]
+    timeout-minutes: 15
+    steps:
+      - name: Write ASC API key
+        env:
+          ASC_API_KEY: ${{ secrets.EXPO_IOS_ASC_API_KEY }}
+        run: |
+          set -euo pipefail
+          key_path="$RUNNER_TEMP/asc-dedupe/asc_api_key.p8"
+          mkdir -p "$(dirname "$key_path")"
+          printf '%s' "$ASC_API_KEY" > "$key_path"
+          chmod 600 "$key_path"
+          echo "ASC_KEY_PATH=$key_path" >> "$GITHUB_ENV"
 
-            - name: Dedupe screenshots
-              uses: rnw-community/mobile-ci/actions/asc-dedupe-screenshots@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
-              with:
-                  app-id: com.vitalyiegorov.suuudokuuu
-                  asc-key-path: ${{ env.ASC_KEY_PATH }}
-                  asc-key-id: ${{ secrets.EXPO_IOS_ASC_KEY_ID }}
-                  asc-issuer-id: ${{ secrets.EXPO_IOS_ASC_ISSUER_ID }}
-                  # A maintenance dispatch with no version in flight is a no-op, not a failure.
-                  missing-version: skip
+      - name: Dedupe screenshots
+        uses: rnw-community/mobile-ci/actions/asc-dedupe-screenshots@fe0e6d8e15410d8587e9cdd86d471f81a165bff9 # v5.2.0
+        with:
+          app-id: com.vitalyiegorov.suuudokuuu
+          asc-key-path: ${{ env.ASC_KEY_PATH }}
+          asc-key-id: ${{ secrets.EXPO_IOS_ASC_KEY_ID }}
+          asc-issuer-id: ${{ secrets.EXPO_IOS_ASC_ISSUER_ID }}
+          # A maintenance dispatch with no version in flight is a no-op, not a failure.
+          missing-version: skip
 
-            - name: Remove ASC key
-              if: always()
-              run: rm -f "$RUNNER_TEMP/asc-dedupe/asc_api_key.p8"
+      - name: Remove ASC key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/asc-dedupe/asc_api_key.p8"

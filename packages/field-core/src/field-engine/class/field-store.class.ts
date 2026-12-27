@@ -1,46 +1,49 @@
-import { isDefined } from '@rnw-community/shared';
+import { isDefined } from "@rnw-community/shared";
 
-import { TypedEventEmitter } from './typed-event-emitter.class.ts';
+import { TypedEventEmitter } from "./typed-event-emitter.class.ts";
 
-import type { FieldEventMapInterface } from '../interface/field-event-map.interface.ts';
-import type { FieldSnapshotInterface } from '../interface/field-snapshot.interface.ts';
-import type { UnsubscribeType } from '../type/unsubscribe.type.ts';
+import type { FieldEventMapInterface } from "../interface/field-event-map.interface.ts";
+import type { FieldSnapshotInterface } from "../interface/field-snapshot.interface.ts";
+import type { UnsubscribeType } from "../type/unsubscribe.type.ts";
 
 export abstract class FieldStore {
-    protected readonly events = new TypedEventEmitter<FieldEventMapInterface>();
+  protected readonly events = new TypedEventEmitter<FieldEventMapInterface>();
 
-    private readonly listeners = new Set<() => void>();
+  private readonly listeners = new Set<() => void>();
 
-    private snapshot: FieldSnapshotInterface | null = null;
+  private snapshot: FieldSnapshotInterface | null = null;
 
-    readonly subscribe = (listener: () => void): UnsubscribeType => {
-        this.listeners.add(listener);
+  readonly subscribe = (listener: () => void): UnsubscribeType => {
+    this.listeners.add(listener);
 
-        return () => void this.listeners.delete(listener);
-    };
+    return () => void this.listeners.delete(listener);
+  };
 
-    readonly getSnapshot = (): FieldSnapshotInterface => (isDefined(this.snapshot) ? this.snapshot : this.refreshSnapshot());
+  readonly getSnapshot = (): FieldSnapshotInterface =>
+    isDefined(this.snapshot) ? this.snapshot : this.refreshSnapshot();
 
-    on<TEventKey extends keyof FieldEventMapInterface>(
-        event: TEventKey,
-        handler: (payload: FieldEventMapInterface[TEventKey]) => void
-    ): UnsubscribeType {
-        return this.events.on(event, handler);
+  on<TEventKey extends keyof FieldEventMapInterface>(
+    event: TEventKey,
+    handler: (payload: FieldEventMapInterface[TEventKey]) => void,
+  ): UnsubscribeType {
+    return this.events.on(event, handler);
+  }
+
+  protected publish(): void {
+    this.refreshSnapshot();
+
+    for (const listener of Array.from(this.listeners)) {
+      listener();
     }
+  }
 
-    protected publish(): void {
-        this.refreshSnapshot();
+  private refreshSnapshot(): FieldSnapshotInterface {
+    this.snapshot = this.createSnapshot(this.snapshot?.cellStates ?? []);
 
-        for (const listener of Array.from(this.listeners)) {
-            listener();
-        }
-    }
+    return this.snapshot;
+  }
 
-    private refreshSnapshot(): FieldSnapshotInterface {
-        this.snapshot = this.createSnapshot(this.snapshot?.cellStates ?? []);
-
-        return this.snapshot;
-    }
-
-    protected abstract createSnapshot(previousStates: FieldSnapshotInterface['cellStates']): FieldSnapshotInterface;
+  protected abstract createSnapshot(
+    previousStates: FieldSnapshotInterface["cellStates"],
+  ): FieldSnapshotInterface;
 }

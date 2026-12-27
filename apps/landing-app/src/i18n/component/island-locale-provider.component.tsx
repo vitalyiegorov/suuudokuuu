@@ -1,20 +1,20 @@
-import { CLIENT_MESSAGES } from '../constant/client-messages.constant.ts';
-import { getActiveLocale } from '../util/get-active-locale.util.ts';
+import { CLIENT_MESSAGES } from "../constant/client-messages.constant.ts";
+import { getActiveLocale } from "../util/get-active-locale.util.ts";
 
-import { LocaleProvider } from './locale-provider.component.tsx';
+import { LocaleProvider } from "./locale-provider.component.tsx";
 
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 interface Props {
-    children: ReactNode;
+  children: ReactNode;
 }
 
 export const IslandLocaleProvider = ({ children }: Props) => {
-    const locale = getActiveLocale();
+  const locale = getActiveLocale();
 
-    return (
-        <LocaleProvider locale={locale} messages={CLIENT_MESSAGES[locale]}>
-            {children}
-        </LocaleProvider>
-    );
+  return (
+    <LocaleProvider locale={locale} messages={CLIENT_MESSAGES[locale]}>
+      {children}
+    </LocaleProvider>
+  );
 };

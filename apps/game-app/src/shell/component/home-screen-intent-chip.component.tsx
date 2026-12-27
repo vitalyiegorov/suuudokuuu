@@ -1,17 +1,20 @@
-import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
-import { View } from 'react-native';
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import { View } from "react-native";
 
-import { BlackText } from '../../chrome/component/black-text.component.tsx';
-import { HomeScreenIntentSpotlightStyles as styles } from '../style/home-screen-intent-spotlight.style.ts';
+import { BlackText } from "../../chrome/component/black-text.component.tsx";
+import { HomeScreenIntentSpotlightStyles as styles } from "../style/home-screen-intent-spotlight.style.ts";
 
 interface Props {
-    readonly label: string;
+  readonly label: string;
 }
 
 export const HomeScreenIntentChip = ({ label }: Props) => (
-    <View style={styles.chip}>
-        <BlackText maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={styles.chipLabel}>
-            {label}
-        </BlackText>
-    </View>
+  <View style={styles.chip}>
+    <BlackText
+      maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+      style={styles.chipLabel}
+    >
+      {label}
+    </BlackText>
+  </View>
 );

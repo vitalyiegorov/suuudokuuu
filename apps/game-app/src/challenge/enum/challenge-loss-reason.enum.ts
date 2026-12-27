@@ -1,4 +1,4 @@
 export enum ChallengeLossReasonEnum {
-    Time = 'time',
-    Mistakes = 'mistakes'
+  Time = "time",
+  Mistakes = "mistakes",
 }

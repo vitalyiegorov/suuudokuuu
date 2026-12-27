@@ -1,10 +1,10 @@
-import type { DailyWeekDayStateEnum } from '../enum/daily-week-day-state.enum.ts';
-import type { DifficultyEnum } from '@suuudokuuu/generator';
+import type { DailyWeekDayStateEnum } from "../enum/daily-week-day-state.enum.ts";
+import type { DifficultyEnum } from "@suuudokuuu/generator";
 
 export interface DailyWeekDayInterface {
-    readonly dayNumber: number;
-    readonly difficulty: DifficultyEnum | undefined;
-    readonly isLinkedToNext: boolean;
-    readonly isLinkedToPrevious: boolean;
-    readonly state: DailyWeekDayStateEnum;
+  readonly dayNumber: number;
+  readonly difficulty: DifficultyEnum | undefined;
+  readonly isLinkedToNext: boolean;
+  readonly isLinkedToPrevious: boolean;
+  readonly state: DailyWeekDayStateEnum;
 }

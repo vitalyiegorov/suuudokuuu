@@ -44,15 +44,15 @@ Every page has a sidecar `src/<module>/metadata/<page>.metadata.ts` exporting on
 
 ```ts
 export const xWingPageMetadata: PageMetadataInterface = {
-    path: '/techniques/x-wing',
-    ...buildTechniquePageNames(SolutionTechniqueEnum.XWing),
-    metaTitle: 'X-Wing Sudoku Technique — The Two-Line Fish Pattern',
-    metaDescription:
-        'An X-Wing traps a digit in the same two lines across two rows or columns, letting it be erased everywhere else those lines cross.',
-    publishedAt: '2026-08-11T00:00:00.000Z',
-    updatedAt: '2026-08-11T00:00:00.000Z',
-    changeFrequency: 'monthly',
-    priority: 0.7
+  path: "/techniques/x-wing",
+  ...buildTechniquePageNames(SolutionTechniqueEnum.XWing),
+  metaTitle: "X-Wing Sudoku Technique — The Two-Line Fish Pattern",
+  metaDescription:
+    "An X-Wing traps a digit in the same two lines across two rows or columns, letting it be erased everywhere else those lines cross.",
+  publishedAt: "2026-08-11T00:00:00.000Z",
+  updatedAt: "2026-08-11T00:00:00.000Z",
+  changeFrequency: "monthly",
+  priority: 0.7,
 };
 ```
 
@@ -108,10 +108,10 @@ Multi-entry authored content (FAQ entries, how-to steps, feature bullets, breadc
 
 ```tsx
 const FAQ_ENTRIES = [
-    {
-        question: 'Does an X-Wing place a digit directly?',
-        answer: 'No. It only proves that a digit cannot appear in certain cells.'
-    }
+  {
+    question: "Does an X-Wing place a digit directly?",
+    answer: "No. It only proves that a digit cannot appear in certain cells.",
+  },
 ];
 
 const XWingPage = () => <FaqPage entries={FAQ_ENTRIES} heading="X-Wing FAQ" />;

@@ -1,6 +1,6 @@
-import type { CellInterface } from '@suuudokuuu/generator';
+import type { CellInterface } from "@suuudokuuu/generator";
 
 export interface StepScriptCandidateInterface {
-    cell: CellInterface;
-    value: number;
+  cell: CellInterface;
+  value: number;
 }

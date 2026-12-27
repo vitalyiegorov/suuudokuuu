@@ -1,30 +1,30 @@
-import { Stack } from 'expo-router';
-import { use } from 'react';
+import { Stack } from "expo-router";
+import { use } from "react";
 
-import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { getSheetBackgroundColor } from '../util/get-sheet-background-color.util.ts';
+import { ThemeContext } from "../../theme/context/theme.context.ts";
+import { getSheetBackgroundColor } from "../util/get-sheet-background-color.util.ts";
 
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 interface Props {
-    readonly accessibilityLabel: string;
-    readonly children: ReactNode;
-    readonly detents: readonly number[];
-    readonly isContentSized?: boolean;
+  readonly accessibilityLabel: string;
+  readonly children: ReactNode;
+  readonly detents: readonly number[];
+  readonly isContentSized?: boolean;
 }
 
 export const SheetFrame = ({ children, detents }: Props) => {
-    const { colorScheme, theme } = use(ThemeContext);
+  const { colorScheme, theme } = use(ThemeContext);
 
-    const screenOptions = {
-        contentStyle: { backgroundColor: getSheetBackgroundColor(theme, colorScheme) },
-        sheetAllowedDetents: [...detents]
-    };
+  const screenOptions = {
+    contentStyle: { backgroundColor: getSheetBackgroundColor(theme, colorScheme) },
+    sheetAllowedDetents: [...detents],
+  };
 
-    return (
-        <>
-            <Stack.Screen options={screenOptions} />
-            {children}
-        </>
-    );
+  return (
+    <>
+      <Stack.Screen options={screenOptions} />
+      {children}
+    </>
+  );
 };

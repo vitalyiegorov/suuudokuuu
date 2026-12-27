@@ -1,19 +1,19 @@
 {
-    "extends": "../../tsconfig.json",
-    "compilerOptions": {
-        "lib": [
-            "ES2022",
-            "ES2024.Object",
-            "ES2024.Collection",
-            "ES2024.Promise",
-            "ES2024.String",
-            "ESNext.Collection",
-            "ESNext.Iterator",
-            "ESNext.Promise",
-            "DOM"
-        ],
-        "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.test.json",
-        "types": ["node", "bun"]
-    },
-    "include": ["./test"]
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "lib": [
+      "ES2022",
+      "ES2024.Object",
+      "ES2024.Collection",
+      "ES2024.Promise",
+      "ES2024.String",
+      "ESNext.Collection",
+      "ESNext.Iterator",
+      "ESNext.Promise",
+      "DOM"
+    ],
+    "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.test.json",
+    "types": ["node", "bun"]
+  },
+  "include": ["./test"]
 }

@@ -1,7 +1,7 @@
-import { BACKDROP_GLSL } from './backdrop-glsl.constant.ts';
+import { BACKDROP_GLSL } from "./backdrop-glsl.constant.ts";
 
 export const BACKDROP_SHADER = {
-    vertex: `
+  vertex: `
 precision highp float;
 
 in vec3 position;
@@ -13,7 +13,7 @@ void main() {
     gl_Position = vec4(position.xy, 1.0, 1.0);
 }
 `,
-    fragment: `
+  fragment: `
 precision highp float;
 ${BACKDROP_GLSL}
 in vec2 vPoint;
@@ -25,5 +25,5 @@ void main() {
 
     outColor = vec4(pow(readBackdrop(vPoint), vec3(1.0 / 2.2)) + grain / 160.0, 1.0);
 }
-`
+`,
 };

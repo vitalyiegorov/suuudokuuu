@@ -1,7 +1,7 @@
-import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+import type { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 export interface LogicalSolveResultInterface {
-    requiredTechniques: SolutionTechniqueEnum[];
-    hardestTechnique: SolutionTechniqueEnum;
-    isBeyondTechniqueLadder: boolean;
+  requiredTechniques: SolutionTechniqueEnum[];
+  hardestTechnique: SolutionTechniqueEnum;
+  isBeyondTechniqueLadder: boolean;
 }

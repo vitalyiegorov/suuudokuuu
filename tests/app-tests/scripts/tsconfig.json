@@ -1,10 +1,10 @@
 {
-    "extends": "../../../tsconfig.json",
-    "compilerOptions": {
-        "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.json",
-        "target": "es2022",
-        "types": ["node"]
-    },
-    "include": ["./"],
-    "exclude": ["node_modules"]
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.json",
+    "target": "es2022",
+    "types": ["node"]
+  },
+  "include": ["./"],
+  "exclude": ["node_modules"]
 }

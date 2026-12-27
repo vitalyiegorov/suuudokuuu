@@ -1,5 +1,5 @@
 export interface ChallengeAwayRangeInterface {
-    readonly durationSeconds: number;
-    readonly endPercent: number;
-    readonly startPercent: number;
+  readonly durationSeconds: number;
+  readonly endPercent: number;
+  readonly startPercent: number;
 }

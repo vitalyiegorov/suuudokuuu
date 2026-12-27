@@ -75,9 +75,9 @@ that reproduces the default brand exactly:
 
 ```ts
 const fallbackBrand: BrandType = {
-    appName: 'suuudokuuu',
-    defaultTheme: ThemeEnum.BlackAndWhite,
-    links: { donation: 'https://savelife.in.ua/en/donate-en/#donate-army-card-monthly' }
+  appName: "suuudokuuu",
+  defaultTheme: ThemeEnum.BlackAndWhite,
+  links: { donation: "https://savelife.in.ua/en/donate-en/#donate-army-card-monthly" },
 };
 ```
 

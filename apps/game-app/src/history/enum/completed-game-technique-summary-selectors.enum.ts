@@ -1,4 +1,4 @@
 export enum CompletedGameTechniqueSummarySelectorsEnum {
-    Root = 'CompletedGameTechniqueSummarySelectors.Root',
-    HintSummary = 'CompletedGameTechniqueSummarySelectors.HintSummary'
+  Root = "CompletedGameTechniqueSummarySelectors.Root",
+  HintSummary = "CompletedGameTechniqueSummarySelectors.HintSummary",
 }

@@ -1,85 +1,90 @@
-import { useLingui } from '@lingui/react/macro';
-import { SharedPayloadKindEnum } from '@suuudokuuu/encoder';
-import { Redirect } from 'expo-router';
-import { use } from 'react';
-import { View } from 'react-native';
+import { useLingui } from "@lingui/react/macro";
+import { SharedPayloadKindEnum } from "@suuudokuuu/encoder";
+import { Redirect } from "expo-router";
+import { use } from "react";
+import { View } from "react-native";
 
-import { isNotEmptyString } from '@rnw-community/shared';
+import { isNotEmptyString } from "@rnw-community/shared";
 
-import { HomeHrefConstant } from '../../@generic/constant/home-href.constant.ts';
-import { useTimerText } from '../../@generic/hook/use-timer-text.hook.ts';
-import { getDifficultyMessage } from '../../@generic/util/get-difficulty-message.util.ts';
-import { getLevelRatingText } from '../../@generic/util/get-level-rating-text.util.ts';
-import { AppLinkButton } from '../../chrome/component/app-link-button.component.tsx';
-import { BlackText } from '../../chrome/component/black-text.component.tsx';
-import { Header } from '../../chrome/component/header.component.tsx';
-import { GameContext } from '../../game/context/game.context.ts';
-import { decodeSharedGameState } from '../../game/util/decode-shared-game-state.util.ts';
-import { SharedScreenSelectorsEnum } from '../enum/shared-screen-selectors.enum.ts';
-import { SharedScreenStyles as styles } from '../style/shared-screen.style.ts';
+import { HomeHrefConstant } from "../../@generic/constant/home-href.constant.ts";
+import { useTimerText } from "../../@generic/hook/use-timer-text.hook.ts";
+import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
+import { getLevelRatingText } from "../../@generic/util/get-level-rating-text.util.ts";
+import { AppLinkButton } from "../../chrome/component/app-link-button.component.tsx";
+import { BlackText } from "../../chrome/component/black-text.component.tsx";
+import { Header } from "../../chrome/component/header.component.tsx";
+import { GameContext } from "../../game/context/game.context.ts";
+import { decodeSharedGameState } from "../../game/util/decode-shared-game-state.util.ts";
+import { SharedScreenSelectorsEnum } from "../enum/shared-screen-selectors.enum.ts";
+import { SharedScreenStyles as styles } from "../style/shared-screen.style.ts";
 
-import { ChallengeAcceptScreen } from './challenge-accept.screen.tsx';
+import { ChallengeAcceptScreen } from "./challenge-accept.screen.tsx";
 
 interface Props {
-    readonly stateString: string;
+  readonly stateString: string;
 }
 
 export const SharedScreen = ({ stateString }: Props) => {
-    const { t } = useLingui();
-    const { createFromState, isCreatingGame } = use(GameContext);
+  const { t } = useLingui();
+  const { createFromState, isCreatingGame } = use(GameContext);
 
-    const { gameState, kind } = decodeSharedGameState(stateString);
-    const resumeTimeText = useTimerText(gameState.elapsedTime);
+  const { gameState, kind } = decodeSharedGameState(stateString);
+  const resumeTimeText = useTimerText(gameState.elapsedTime);
 
-    if (!isNotEmptyString(gameState.sudokuString)) {
-        return <Redirect href={HomeHrefConstant} />;
-    }
+  if (!isNotEmptyString(gameState.sudokuString)) {
+    return <Redirect href={HomeHrefConstant} />;
+  }
 
-    const { challengeState, challengeTime } = gameState;
+  const { challengeState, challengeTime } = gameState;
 
-    const handleOpenPuzzle = () => {
-        createFromState(gameState);
-    };
+  const handleOpenPuzzle = () => {
+    createFromState(gameState);
+  };
 
-    if (kind === SharedPayloadKindEnum.Challenge && isNotEmptyString(challengeState)) {
-        return (
-            <ChallengeAcceptScreen
-                challengeState={challengeState}
-                isLoading={isCreatingGame}
-                onAccept={handleOpenPuzzle}
-                opponentTotalTime={challengeTime}
-            />
-        );
-    }
-
-    const isHandoff = kind === SharedPayloadKindEnum.Handoff;
-    const headerText = isHandoff ? t`Resume this game?` : t`Open shared puzzle?`;
-    const confirmText = isHandoff ? t`Resume game` : t`Open puzzle`;
-    const resumeSummary = `${resumeTimeText} · ${String(gameState.score)}`;
-    const difficultyText = t(getDifficultyMessage(gameState.difficulty));
-    const levelText = getLevelRatingText(difficultyText, gameState.rating, gameState.isRatingCeiling);
-
+  if (kind === SharedPayloadKindEnum.Challenge && isNotEmptyString(challengeState)) {
     return (
-        <View style={styles.container} testID={SharedScreenSelectorsEnum.Root}>
-            <View style={styles.headerColumn}>
-                <Header text={headerText} />
-
-                {isHandoff ? <Header text={resumeSummary} /> : null}
-
-                <View style={styles.metaRow} testID={SharedScreenSelectorsEnum.Meta}>
-                    <BlackText style={styles.metaText}>{levelText}</BlackText>
-                </View>
-            </View>
-
-            <View style={styles.buttonsWrapper}>
-                <AppLinkButton
-                    isLoading={isCreatingGame}
-                    onPress={handleOpenPuzzle}
-                    testID={SharedScreenSelectorsEnum.ConfirmButton}
-                    text={confirmText}
-                />
-                <AppLinkButton href={HomeHrefConstant} testID={SharedScreenSelectorsEnum.CancelButton} text={t`Cancel`} variant="ghost" />
-            </View>
-        </View>
+      <ChallengeAcceptScreen
+        challengeState={challengeState}
+        isLoading={isCreatingGame}
+        onAccept={handleOpenPuzzle}
+        opponentTotalTime={challengeTime}
+      />
     );
+  }
+
+  const isHandoff = kind === SharedPayloadKindEnum.Handoff;
+  const headerText = isHandoff ? t`Resume this game?` : t`Open shared puzzle?`;
+  const confirmText = isHandoff ? t`Resume game` : t`Open puzzle`;
+  const resumeSummary = `${resumeTimeText} · ${String(gameState.score)}`;
+  const difficultyText = t(getDifficultyMessage(gameState.difficulty));
+  const levelText = getLevelRatingText(difficultyText, gameState.rating, gameState.isRatingCeiling);
+
+  return (
+    <View style={styles.container} testID={SharedScreenSelectorsEnum.Root}>
+      <View style={styles.headerColumn}>
+        <Header text={headerText} />
+
+        {isHandoff ? <Header text={resumeSummary} /> : null}
+
+        <View style={styles.metaRow} testID={SharedScreenSelectorsEnum.Meta}>
+          <BlackText style={styles.metaText}>{levelText}</BlackText>
+        </View>
+      </View>
+
+      <View style={styles.buttonsWrapper}>
+        <AppLinkButton
+          isLoading={isCreatingGame}
+          onPress={handleOpenPuzzle}
+          testID={SharedScreenSelectorsEnum.ConfirmButton}
+          text={confirmText}
+        />
+        <AppLinkButton
+          href={HomeHrefConstant}
+          testID={SharedScreenSelectorsEnum.CancelButton}
+          text={t`Cancel`}
+          variant="ghost"
+        />
+      </View>
+    </View>
+  );
 };

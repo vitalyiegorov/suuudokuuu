@@ -1,6 +1,6 @@
 export enum HintRegionKindEnum {
-    ROW = 'ROW',
-    COLUMN = 'COLUMN',
-    BOX = 'BOX',
-    CELL = 'CELL'
+  ROW = "ROW",
+  COLUMN = "COLUMN",
+  BOX = "BOX",
+  CELL = "CELL",
 }

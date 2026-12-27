@@ -1,1601 +1,1625 @@
 {
-    "$schema": "./node_modules/@effect/tsgo/oxlint-schema.json",
-    "plugins": [],
-    "jsPlugins": [
-        { "name": "@stylistic", "specifier": "@stylistic/eslint-plugin" },
-        {
-            "name": "lingui",
-            "specifier": "eslint-plugin-lingui"
-        },
-        {
-            "name": "n",
-            "specifier": "eslint-plugin-n"
-        },
-        {
-            "name": "@rnw-community",
-            "specifier": "@rnw-community/eslint-plugin"
-        },
-        {
-            "name": "suuudokuuu",
-            "specifier": "./eslint-rules/suuudokuuu.mjs"
-        },
-        "./packages/lint/src/index.ts",
-        {
-            "name": "eslint-react",
-            "specifier": "@eslint-react/eslint-plugin"
-        },
-        {
-            "name": "react-effect",
-            "specifier": "eslint-plugin-react-you-might-not-need-an-effect"
-        },
-        {
-            "name": "react-native",
-            "specifier": "eslint-plugin-react-native"
-        },
-        {
-            "name": "slop",
-            "specifier": "eslint-plugin-slop"
-        },
-        {
-            "name": "no-comment-slop",
-            "specifier": "eslint-plugin-no-comment-slop"
-        },
-        {
-            "name": "regexp",
-            "specifier": "eslint-plugin-regexp"
-        }
-    ],
-    "categories": {
-        "correctness": "error",
-        "suspicious": "error",
-        "pedantic": "error",
-        "perf": "error"
+  "$schema": "./node_modules/@effect/tsgo/oxlint-schema.json",
+  "plugins": [],
+  "jsPlugins": [
+    { "name": "@stylistic", "specifier": "@stylistic/eslint-plugin" },
+    {
+      "name": "lingui",
+      "specifier": "eslint-plugin-lingui"
     },
-    "options": {
-        "typeAware": true,
-        "reportUnusedDisableDirectives": "error"
+    {
+      "name": "n",
+      "specifier": "eslint-plugin-n"
     },
-    "env": {
-        "builtin": true
+    {
+      "name": "@rnw-community",
+      "specifier": "@rnw-community/eslint-plugin"
     },
-    "settings": {
-        "node": {
-            "version": ">=26.13.0"
-        },
-        "react": {
-            "version": "19.3.0"
-        },
-        "architecture": {
-            "workspaceRoots": ["apps", "packages", "tests"],
-            "rootModules": {
-                "apps/game-app": "shell",
-                "apps/landing-app": "chrome",
-                "packages/encoder": "game-state",
-                "packages/field-core": "field-engine",
-                "packages/field-dom": "game",
-                "packages/grid-vision": "grid-recognition",
-                "packages/progress": "progress",
-                "packages/techniques": "technique-manager"
-            },
-            "packageDirections": {
-                "@suuudokuuu/game-app": [
-                    "@suuudokuuu/encoder",
-                    "@suuudokuuu/field-core",
-                    "@suuudokuuu/generator",
-                    "@suuudokuuu/grid-vision",
-                    "@suuudokuuu/mcp-app",
-                    "@suuudokuuu/progress",
-                    "@suuudokuuu/puzzle-forge",
-                    "@suuudokuuu/rating",
-                    "@suuudokuuu/techniques",
-                    "@suuudokuuu/theme",
-                    "@suuudokuuu/ui"
-                ],
-                "@suuudokuuu/app-tests": [
-                    "@suuudokuuu/encoder",
-                    "@suuudokuuu/generator",
-                    "@suuudokuuu/progress",
-                    "@suuudokuuu/techniques",
-                    "@suuudokuuu/test-kit"
-                ],
-                "@suuudokuuu/encoder": [],
-                "@suuudokuuu/field-core": [
-                    "@suuudokuuu/generator",
-                    "@suuudokuuu/hell-corpus",
-                    "@suuudokuuu/rating",
-                    "@suuudokuuu/solver-core",
-                    "@suuudokuuu/techniques"
-                ],
-                "@suuudokuuu/field-dom": ["@suuudokuuu/field-core"],
-                "@suuudokuuu/generator": ["@suuudokuuu/solver-bitmask", "@suuudokuuu/solver-core"],
-                "@suuudokuuu/grid-vision": [],
-                "@suuudokuuu/hell-corpus": [
-                    "@suuudokuuu/rating",
-                    "@suuudokuuu/solver-bitmask",
-                    "@suuudokuuu/solver-core",
-                    "@suuudokuuu/solver-dlx",
-                    "@suuudokuuu/techniques"
-                ],
-                "@suuudokuuu/landing-app": [
-                    "@suuudokuuu/encoder",
-                    "@suuudokuuu/field-core",
-                    "@suuudokuuu/field-dom",
-                    "@suuudokuuu/generator",
-                    "@suuudokuuu/hell-corpus",
-                    "@suuudokuuu/puzzle-forge",
-                    "@suuudokuuu/rating",
-                    "@suuudokuuu/solver-bitmask",
-                    "@suuudokuuu/solver-core",
-                    "@suuudokuuu/solver-dlx",
-                    "@suuudokuuu/techniques"
-                ],
-                "@suuudokuuu/mcp-app": [
-                    "@suuudokuuu/encoder",
-                    "@suuudokuuu/field-core",
-                    "@suuudokuuu/field-dom",
-                    "@suuudokuuu/generator",
-                    "@suuudokuuu/puzzle-forge",
-                    "@suuudokuuu/rating",
-                    "@suuudokuuu/solver-bitmask",
-                    "@suuudokuuu/solver-core",
-                    "@suuudokuuu/techniques"
-                ],
-                "@suuudokuuu/progress": [
-                    "@suuudokuuu/encoder",
-                    "@suuudokuuu/field-core",
-                    "@suuudokuuu/generator",
-                    "@suuudokuuu/techniques",
-                    "@suuudokuuu/test-kit"
-                ],
-                "@suuudokuuu/puzzle-forge": [
-                    "@suuudokuuu/generator",
-                    "@suuudokuuu/hell-corpus",
-                    "@suuudokuuu/rating",
-                    "@suuudokuuu/solver-bitmask",
-                    "@suuudokuuu/solver-core",
-                    "@suuudokuuu/techniques"
-                ],
-                "@suuudokuuu/rating": ["@suuudokuuu/generator", "@suuudokuuu/techniques"],
-                "@suuudokuuu/solver-bitmask": ["@suuudokuuu/solver-core", "@suuudokuuu/solver-dlx"],
-                "@suuudokuuu/solver-core": [],
-                "@suuudokuuu/solver-dlx": ["@suuudokuuu/solver-core"],
-                "@suuudokuuu/techniques": ["@suuudokuuu/generator"],
-                "@suuudokuuu/test-kit": ["@suuudokuuu/progress"],
-                "@suuudokuuu/theme": [],
-                "@suuudokuuu/ui": ["@suuudokuuu/theme"],
-                "@suuudokuuu/web-tests": [
-                    "@suuudokuuu/game-app",
-                    "@suuudokuuu/generator",
-                    "@suuudokuuu/landing-app",
-                    "@suuudokuuu/mcp-app",
-                    "@suuudokuuu/puzzle-forge"
-                ]
-            },
-            "frameworkDirs": ["apps/landing-app/src/app"],
-            "entryDirs": [
-                "apps/game-app/metro",
-                "apps/game-app/scripts",
-                "apps/game-app/src/app",
-                "apps/game-app/vercel-functions",
-                "packages/grid-vision/scripts",
-                "packages/hell-corpus/scripts",
-                "apps/landing-app/scripts",
-                "apps/mcp-app/scripts",
-                "packages/techniques/scripts",
-                "tests/app-tests/scripts",
-                "packages/test-kit/scripts",
-                "tests/web-tests/specs"
-            ],
-            "entryFiles": [
-                "apps/game-app/index.ts",
-                "apps/game-app/src/selectors.ts",
-                "apps/landing-app/src/site.ts",
-                "apps/mcp-app/src/index.ts",
-                "apps/mcp-app/src/widget/board.tsx",
-                "packages/solver-core/src/conformance/index.ts",
-                "tests/web-tests/global-setup.ts"
-            ],
-            "kinds": [
-                "class",
-                "component",
-                "constant",
-                "context",
-                "enum",
-                "error",
-                "hook",
-                "interface",
-                "layer",
-                "metadata",
-                "migration",
-                "repository",
-                "rule",
-                "runtime",
-                "schema",
-                "screen",
-                "service",
-                "store",
-                "style",
-                "technique",
-                "type",
-                "type-guard",
-                "util",
-                "worker"
-            ]
-        }
+    {
+      "name": "suuudokuuu",
+      "specifier": "./eslint-rules/suuudokuuu.mjs"
     },
-    "rules": {
-        "max-params": ["error", 3],
-        "no-restricted-imports": [
-            "error",
-            {
-                "paths": [
-                    { "name": "chai", "message": "Use expect from bun:test." },
-                    { "name": "effect", "message": "Import the Effect module by subpath." },
-                    { "name": "zod", "message": "Effect Schema is the only validator." }
-                ],
-                "patterns": [
-                    { "group": ["chai/**"], "message": "Use expect from bun:test." },
-                    { "group": ["zod/**"], "message": "Effect Schema is the only validator." }
-                ]
-            }
+    "./packages/lint/src/index.ts",
+    {
+      "name": "eslint-react",
+      "specifier": "@eslint-react/eslint-plugin"
+    },
+    {
+      "name": "react-effect",
+      "specifier": "eslint-plugin-react-you-might-not-need-an-effect"
+    },
+    {
+      "name": "react-native",
+      "specifier": "eslint-plugin-react-native"
+    },
+    {
+      "name": "slop",
+      "specifier": "eslint-plugin-slop"
+    },
+    {
+      "name": "no-comment-slop",
+      "specifier": "eslint-plugin-no-comment-slop"
+    },
+    {
+      "name": "regexp",
+      "specifier": "eslint-plugin-regexp"
+    }
+  ],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "pedantic": "error",
+    "perf": "error"
+  },
+  "options": {
+    "typeAware": true,
+    "reportUnusedDisableDirectives": "error"
+  },
+  "env": {
+    "builtin": true
+  },
+  "settings": {
+    "node": {
+      "version": ">=26.13.0"
+    },
+    "react": {
+      "version": "19.3.0"
+    },
+    "architecture": {
+      "workspaceRoots": ["apps", "packages", "tests"],
+      "rootModules": {
+        "apps/game-app": "shell",
+        "apps/landing-app": "chrome",
+        "packages/encoder": "game-state",
+        "packages/field-core": "field-engine",
+        "packages/field-dom": "game",
+        "packages/grid-vision": "grid-recognition",
+        "packages/progress": "progress",
+        "packages/techniques": "technique-manager"
+      },
+      "packageDirections": {
+        "@suuudokuuu/game-app": [
+          "@suuudokuuu/encoder",
+          "@suuudokuuu/field-core",
+          "@suuudokuuu/generator",
+          "@suuudokuuu/grid-vision",
+          "@suuudokuuu/mcp-app",
+          "@suuudokuuu/progress",
+          "@suuudokuuu/puzzle-forge",
+          "@suuudokuuu/rating",
+          "@suuudokuuu/techniques",
+          "@suuudokuuu/theme",
+          "@suuudokuuu/ui"
         ],
-        "architecture/export-matches-file-name": "error",
-        "architecture/file-layout": "error",
-        "architecture/hook-calls-hook": "error",
-        "architecture/module-boundaries": "error",
-        "architecture/no-barrel": "error",
-        "architecture/one-export-per-file": "error",
-        "architecture/workspace-name": "error"
-    },
-    "ignorePatterns": [
-        ".agents/**",
-        ".claude/**",
-        "**/.next/**",
-        "**/.turbo/**",
-        "**/.expo/**",
-        "**/node_modules/**",
-        "**/dist/**",
-        "**/public/**",
-        "**/build/**",
-        "**/*.html",
-        "**/*.json",
-        "**/*.d.ts",
-        "**/messages.po",
-        "**/messages.ts",
-        "**/babel.config.js",
-        "**/fingerprint.config.js",
-        "packages/hell-corpus/src/corpus/constant/{hell,infinity}-corpus.constant.ts",
-        "packages/grid-vision/src/glyph/constant/digit-classifier-weights.constant.ts"
+        "@suuudokuuu/app-tests": [
+          "@suuudokuuu/encoder",
+          "@suuudokuuu/generator",
+          "@suuudokuuu/progress",
+          "@suuudokuuu/techniques",
+          "@suuudokuuu/test-kit"
+        ],
+        "@suuudokuuu/encoder": [],
+        "@suuudokuuu/field-core": [
+          "@suuudokuuu/generator",
+          "@suuudokuuu/hell-corpus",
+          "@suuudokuuu/rating",
+          "@suuudokuuu/solver-core",
+          "@suuudokuuu/techniques"
+        ],
+        "@suuudokuuu/field-dom": ["@suuudokuuu/field-core"],
+        "@suuudokuuu/generator": ["@suuudokuuu/solver-bitmask", "@suuudokuuu/solver-core"],
+        "@suuudokuuu/grid-vision": [],
+        "@suuudokuuu/hell-corpus": [
+          "@suuudokuuu/rating",
+          "@suuudokuuu/solver-bitmask",
+          "@suuudokuuu/solver-core",
+          "@suuudokuuu/solver-dlx",
+          "@suuudokuuu/techniques"
+        ],
+        "@suuudokuuu/landing-app": [
+          "@suuudokuuu/encoder",
+          "@suuudokuuu/field-core",
+          "@suuudokuuu/field-dom",
+          "@suuudokuuu/generator",
+          "@suuudokuuu/hell-corpus",
+          "@suuudokuuu/puzzle-forge",
+          "@suuudokuuu/rating",
+          "@suuudokuuu/solver-bitmask",
+          "@suuudokuuu/solver-core",
+          "@suuudokuuu/solver-dlx",
+          "@suuudokuuu/techniques"
+        ],
+        "@suuudokuuu/mcp-app": [
+          "@suuudokuuu/encoder",
+          "@suuudokuuu/field-core",
+          "@suuudokuuu/field-dom",
+          "@suuudokuuu/generator",
+          "@suuudokuuu/puzzle-forge",
+          "@suuudokuuu/rating",
+          "@suuudokuuu/solver-bitmask",
+          "@suuudokuuu/solver-core",
+          "@suuudokuuu/techniques"
+        ],
+        "@suuudokuuu/progress": [
+          "@suuudokuuu/encoder",
+          "@suuudokuuu/field-core",
+          "@suuudokuuu/generator",
+          "@suuudokuuu/techniques",
+          "@suuudokuuu/test-kit"
+        ],
+        "@suuudokuuu/puzzle-forge": [
+          "@suuudokuuu/generator",
+          "@suuudokuuu/hell-corpus",
+          "@suuudokuuu/rating",
+          "@suuudokuuu/solver-bitmask",
+          "@suuudokuuu/solver-core",
+          "@suuudokuuu/techniques"
+        ],
+        "@suuudokuuu/rating": ["@suuudokuuu/generator", "@suuudokuuu/techniques"],
+        "@suuudokuuu/solver-bitmask": ["@suuudokuuu/solver-core", "@suuudokuuu/solver-dlx"],
+        "@suuudokuuu/solver-core": [],
+        "@suuudokuuu/solver-dlx": ["@suuudokuuu/solver-core"],
+        "@suuudokuuu/techniques": ["@suuudokuuu/generator"],
+        "@suuudokuuu/test-kit": ["@suuudokuuu/progress"],
+        "@suuudokuuu/theme": [],
+        "@suuudokuuu/ui": ["@suuudokuuu/theme"],
+        "@suuudokuuu/web-tests": [
+          "@suuudokuuu/game-app",
+          "@suuudokuuu/generator",
+          "@suuudokuuu/landing-app",
+          "@suuudokuuu/mcp-app",
+          "@suuudokuuu/puzzle-forge"
+        ]
+      },
+      "frameworkDirs": ["apps/landing-app/src/app"],
+      "entryDirs": [
+        "apps/game-app/metro",
+        "apps/game-app/scripts",
+        "apps/game-app/src/app",
+        "apps/game-app/vercel-functions",
+        "packages/grid-vision/scripts",
+        "packages/hell-corpus/scripts",
+        "apps/landing-app/scripts",
+        "apps/mcp-app/scripts",
+        "packages/techniques/scripts",
+        "tests/app-tests/scripts",
+        "packages/test-kit/scripts",
+        "tests/web-tests/specs"
+      ],
+      "entryFiles": [
+        "apps/game-app/index.ts",
+        "apps/game-app/src/selectors.ts",
+        "apps/landing-app/src/site.ts",
+        "apps/mcp-app/src/index.ts",
+        "apps/mcp-app/src/widget/board.tsx",
+        "packages/solver-core/src/conformance/index.ts",
+        "tests/web-tests/global-setup.ts"
+      ],
+      "kinds": [
+        "class",
+        "component",
+        "constant",
+        "context",
+        "enum",
+        "error",
+        "hook",
+        "interface",
+        "layer",
+        "metadata",
+        "migration",
+        "repository",
+        "rule",
+        "runtime",
+        "schema",
+        "screen",
+        "service",
+        "store",
+        "style",
+        "technique",
+        "type",
+        "type-guard",
+        "util",
+        "worker"
+      ]
+    }
+  },
+  "rules": {
+    "max-params": ["error", 3],
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          { "name": "chai", "message": "Use expect from bun:test." },
+          { "name": "effect", "message": "Import the Effect module by subpath." },
+          { "name": "zod", "message": "Effect Schema is the only validator." }
+        ],
+        "patterns": [
+          { "group": ["chai/**"], "message": "Use expect from bun:test." },
+          { "group": ["zod/**"], "message": "Effect Schema is the only validator." }
+        ]
+      }
     ],
-    "overrides": [
-        {
-            "files": ["**/*.{ts,tsx,mts,cts}"],
-            "rules": {
-                "arrow-body-style": ["error", "as-needed"],
-                "complexity": ["error", 25],
-                "curly": "error",
-                "default-case": "error",
-                "default-case-last": "error",
-                "default-param-last": "error",
-                "func-name-matching": "error",
-                "func-names": [
-                    "error",
-                    "always",
-                    {
-                        "generators": "never"
-                    }
-                ],
-                "func-style": "error",
-                "grouped-accessor-pairs": "error",
-                "guard-for-in": "error",
-                "id-denylist": "error",
-                "id-length": [
-                    "error",
-                    {
-                        "exceptions": ["x", "y", "z", "i", "j", "e", "_", "w", "h", "t"],
-                        "checkGeneric": false
-                    }
-                ],
-                "id-match": "error",
-                "logical-assignment-operators": "error",
-                "max-classes-per-file": "error",
-                "max-lines": [
-                    "error",
-                    {
-                        "max": 300,
-                        "skipBlankLines": true,
-                        "skipComments": true
-                    }
-                ],
-                "max-lines-per-function": [
-                    "error",
-                    {
-                        "max": 80,
-                        "skipBlankLines": true,
-                        "skipComments": true
-                    }
-                ],
-                "max-statements": [
-                    "error",
-                    {
-                        "max": 14
-                    },
-                    {
-                        "ignoreTopLevelFunctions": true
-                    }
-                ],
-                "no-alert": "error",
-                "no-await-in-loop": "error",
-                "no-bitwise": "error",
-                "no-console": "error",
-                "no-continue": "error",
-                "no-div-regex": "error",
-                "no-empty": "error",
-                "no-empty-function": [
-                    "error",
-                    {
-                        "allow": ["constructors"]
-                    }
-                ],
-                "no-eq-null": "error",
-                "no-extra-label": "error",
-                "no-implicit-coercion": "error",
-                "no-implicit-globals": "error",
-                "no-label-var": "error",
-                "no-labels": "error",
-                "no-lone-blocks": "error",
-                "no-magic-numbers": [
-                    "error",
-                    {
-                        "ignoreEnums": true,
-                        "ignore": [
-                            -20, -10, -1, 0, 0.05, 0.1, 0.5, 0.7, 0.8, 1, 1.2, 1.3, 1.8, 2, 2.5, 2.9, 3, 3.7, 4, 5, 6, 7, 8, 9, 10, 13, 20,
-                            30, 35, 40, 45, 50, 60, 70, 75, 99, 100, 155, 235, 300, 360, 400, 500, 600, 700, 800, 960, 999, 1000, 1200,
-                            3600, 8191
-                        ]
-                    }
-                ],
-                "no-multi-assign": "error",
-                "no-multi-str": "error",
-                "no-nested-ternary": "error",
-                "no-new-func": "error",
-                "no-param-reassign": "error",
-                "no-plusplus": "error",
-                "no-proto": "error",
-                "no-regex-spaces": "error",
-                "no-restricted-exports": "error",
-                "no-restricted-globals": [
-                    "error",
-                    {
-                        "name": "crypto",
-                        "message": "The Hermes engine the app ships has no global crypto. Generate randomness through a native module such as expo-crypto."
-                    },
-                    {
-                        "name": "SharedArrayBuffer",
-                        "message": "The Hermes engine the app ships has no SharedArrayBuffer."
-                    },
-                    {
-                        "name": "Atomics",
-                        "message": "The Hermes engine the app ships has no Atomics."
-                    }
-                ],
-                "no-restricted-properties": [
-                    "error",
-                    {
-                        "property": "toSorted",
-                        "message": "The Hermes engine the app ships has no Array#toSorted. Sort a copy with [...items].sort()."
-                    },
-                    {
-                        "object": "Reflect",
-                        "property": "get",
-                        "message": "Use typed property access, `in` narrowing, or decode the value with Schema."
-                    },
-                    {
-                        "object": "Reflect",
-                        "property": "apply",
-                        "message": "Call the function directly with typed arguments."
-                    },
-                    {
-                        "object": "globalThis",
-                        "property": "crypto",
-                        "message": "The Hermes engine the app ships has no global crypto."
-                    },
-                    {
-                        "object": "globalThis",
-                        "property": "SharedArrayBuffer",
-                        "message": "The Hermes engine the app ships has no SharedArrayBuffer."
-                    },
-                    {
-                        "object": "globalThis",
-                        "property": "Atomics",
-                        "message": "The Hermes engine the app ships has no Atomics."
-                    },
-                    {
-                        "object": "Intl",
-                        "property": "Segmenter",
-                        "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
-                    },
-                    {
-                        "object": "Intl",
-                        "property": "ListFormat",
-                        "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
-                    },
-                    {
-                        "object": "Intl",
-                        "property": "RelativeTimeFormat",
-                        "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
-                    },
-                    {
-                        "object": "Intl",
-                        "property": "DisplayNames",
-                        "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
-                    },
-                    {
-                        "object": "Intl",
-                        "property": "Locale",
-                        "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
-                    },
-                    {
-                        "object": "Intl",
-                        "property": "supportedValuesOf",
-                        "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
-                    },
-                    {
-                        "object": "vi",
-                        "property": "mock",
-                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
-                    },
-                    {
-                        "object": "vi",
-                        "property": "doMock",
-                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
-                    },
-                    {
-                        "object": "mock",
-                        "property": "module",
-                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
-                    },
-                    {
-                        "object": "jest",
-                        "property": "mock",
-                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
-                    },
-                    {
-                        "object": "jest",
-                        "property": "doMock",
-                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
-                    }
-                ],
-                "no-return-assign": "error",
-                "no-script-url": "error",
-                "no-sequences": "error",
-                "no-template-curly-in-string": "error",
-                "no-undefined": "error",
-                "no-underscore-dangle": "error",
-                "no-unreachable-loop": "error",
-                "no-unused-vars": [
-                    "error",
-                    {
-                        "args": "all",
-                        "argsIgnorePattern": "^_",
-                        "caughtErrors": "all",
-                        "caughtErrorsIgnorePattern": "^_",
-                        "destructuredArrayIgnorePattern": "^_",
-                        "varsIgnorePattern": "(^_)|(Fields$)",
-                        "ignoreRestSiblings": true
-                    }
-                ],
-                "no-use-before-define": "error",
-                "no-useless-assignment": "error",
-                "no-useless-computed-key": "error",
-                "no-var": "error",
-                "no-warning-comments": [
-                    "error",
-                    {
-                        "terms": ["fixme", "xxx"],
-                        "location": "start"
-                    }
-                ],
-                "object-shorthand": "error",
-                "operator-assignment": "error",
-                "prefer-arrow-callback": ["error", { "allowNamedFunctions": true }],
-                "prefer-const": "error",
-                "prefer-destructuring": "error",
-                "prefer-exponentiation-operator": "error",
-                "prefer-numeric-literals": "error",
-                "prefer-object-has-own": "error",
-                "prefer-object-spread": "error",
-                "prefer-regex-literals": "error",
-                "prefer-rest-params": "error",
-                "prefer-spread": "error",
-                "prefer-template": "error",
-                "require-await": "off",
-                "unicode-bom": "error",
-                "vars-on-top": "error",
-                "yoda": "error",
-                "typescript/consistent-type-exports": "error",
-                "typescript/dot-notation": "error",
-                "typescript/ban-ts-comment": ["error", { "ts-expect-error": true }],
-                "typescript/no-confusing-void-expression": [
-                    "error",
-                    {
-                        "ignoreArrowShorthand": true
-                    }
-                ],
-                "typescript/no-deprecated": "error",
-                "typescript/no-dynamic-delete": "error",
-                "typescript/no-empty-object-type": [
-                    "error",
-                    {
-                        "allowInterfaces": "with-single-extends"
-                    }
-                ],
-                "typescript/no-explicit-any": "error",
-                "typescript/no-extraneous-class": [
-                    "error",
-                    {
-                        "allowWithDecorator": true
-                    }
-                ],
-                "typescript/no-floating-promises": [
-                    "error",
-                    {
-                        "ignoreVoid": false
-                    }
-                ],
-                "typescript/no-invalid-void-type": "error",
-                "typescript/no-namespace": "error",
-                "typescript/no-non-null-assertion": "error",
-                "typescript/no-require-imports": "error",
-                "typescript/no-unnecessary-condition": "error",
-                "typescript/no-unnecessary-qualifier": "error",
-                "typescript/prefer-find": "error",
-                "typescript/prefer-literal-enum-member": "error",
-                "typescript/prefer-readonly": "error",
-                "typescript/prefer-readonly-parameter-types": "off",
-                "typescript/prefer-regexp-exec": "error",
-                "typescript/prefer-return-this-type": "error",
-                "typescript/prefer-string-starts-ends-with": "error",
-                "typescript/restrict-plus-operands": [
-                    "error",
-                    {
-                        "allowAny": false,
-                        "allowBoolean": false,
-                        "allowNullish": false,
-                        "allowNumberAndString": false,
-                        "allowRegExp": false
-                    }
-                ],
-                "typescript/restrict-template-expressions": [
-                    "error",
-                    {
-                        "allowNumber": true
-                    }
-                ],
-                "typescript/return-await": ["error", "error-handling-correctness-only"],
-                "typescript/unified-signatures": "error",
-                "typescript/use-unknown-in-catch-callback-variable": "error",
-                "typescript/explicit-member-accessibility": [
-                    "error",
-                    {
-                        "accessibility": "no-public"
-                    }
-                ],
-                "import/export": "error",
-                "no-restricted-syntax": [
-                    "error",
-                    {
-                        "selector": ":matches(ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression, TSImportType)[source.value=/^\\.(?!.*\\.([cm]?tsx?|json|css|ttf)$)/], ImportExpression[source.type!='Literal'], NewExpression[callee.name=/^(Shared)?Worker$/] Literal[value=/^\\.(?!.*\\.([cm]?tsx?|json|css|ttf)$)/]",
-                        "message": "Name the file with its ending, in a plain string."
-                    }
-                ],
-                "import/no-duplicates": "error",
-                "import/no-cycle": "error",
-                "camelcase": [
-                    "error",
-                    {
-                        "properties": "never"
-                    }
-                ],
-                "consistent-this": "error",
-                "@stylistic/padding-line-between-statements": ["error", { "blankLine": "always", "prev": "*", "next": "return" }],
-                "no-undef-init": "error",
-                "require-atomic-updates": "error",
-                "suuudokuuu/enum-member-case": "error",
-                "typescript/member-ordering": [
-                    "error",
-                    {
-                        "classes": [
-                            "signature",
-                            "public-static-field",
-                            "protected-static-field",
-                            "private-static-field",
-                            "public-decorated-field",
-                            "protected-decorated-field",
-                            "private-decorated-field",
-                            "public-instance-field",
-                            "protected-instance-field",
-                            "private-instance-field",
-                            "public-abstract-field",
-                            "protected-abstract-field",
-                            "public-field",
-                            "protected-field",
-                            "private-field",
-                            "static-field",
-                            "instance-field",
-                            "abstract-field",
-                            "decorated-field",
-                            "field",
-                            "public-constructor",
-                            "protected-constructor",
-                            "private-constructor",
-                            "constructor",
-                            "public-static-get",
-                            "protected-static-get",
-                            "private-static-get",
-                            "public-decorated-get",
-                            "protected-decorated-get",
-                            "private-decorated-get",
-                            "public-instance-get",
-                            "protected-instance-get",
-                            "private-instance-get",
-                            "public-abstract-get",
-                            "protected-abstract-get",
-                            "public-get",
-                            "protected-get",
-                            "private-get",
-                            "static-get",
-                            "instance-get",
-                            "abstract-get",
-                            "decorated-get",
-                            "get",
-                            "public-static-set",
-                            "protected-static-set",
-                            "private-static-set",
-                            "public-decorated-set",
-                            "protected-decorated-set",
-                            "private-decorated-set",
-                            "public-instance-set",
-                            "protected-instance-set",
-                            "private-instance-set",
-                            "public-abstract-set",
-                            "protected-abstract-set",
-                            "public-set",
-                            "protected-set",
-                            "private-set",
-                            "static-set",
-                            "instance-set",
-                            "abstract-set",
-                            "decorated-set",
-                            "set",
-                            "public-decorated-method",
-                            "protected-decorated-method",
-                            "private-decorated-method",
-                            "public-instance-method",
-                            "protected-instance-method",
-                            "private-instance-method",
-                            "public-abstract-method",
-                            "protected-abstract-method",
-                            "public-method",
-                            "protected-method",
-                            "private-method",
-                            "public-static-method",
-                            "protected-static-method",
-                            "private-static-method",
-                            "static-method",
-                            "instance-method",
-                            "abstract-method",
-                            "decorated-method",
-                            "method"
-                        ]
-                    }
-                ],
-                "suuudokuuu/max-component-props": [
-                    "error",
-                    {
-                        "max": 6
-                    }
-                ],
-                "slop/no-chained-type-assertions": "error",
-                "slop/no-trivial-type-aliases": "error",
-                "no-comment-slop/max-comment-lines": "error",
-                "no-comment-slop/multiline-jsdoc-format": "error",
-                "no-comment-slop/no-banner-comment": "error",
-                "no-comment-slop/no-em-dash": "error",
-                "no-comment-slop/no-foreign-syntax": "error",
-                "no-comment-slop/no-jargon": "error",
-                "no-comment-slop/no-prose-semicolon": "error",
-                "no-comment-slop/no-trailing-period": "error",
-                "no-comment-slop/prefer-jsdoc-for-exports": "error",
-                "no-comment-slop/prefer-jsdoc-for-members": "error",
-                "regexp/confusing-quantifier": "error",
-                "regexp/control-character-escape": "error",
-                "regexp/match-any": "error",
-                "regexp/negation": "error",
-                "regexp/no-contradiction-with-assertion": "error",
-                "regexp/no-dupe-characters-character-class": "error",
-                "regexp/no-dupe-disjunctions": "error",
-                "regexp/no-empty-alternative": "error",
-                "regexp/no-empty-capturing-group": "error",
-                "regexp/no-empty-group": "error",
-                "regexp/no-empty-lookarounds-assertion": "error",
-                "regexp/no-empty-string-literal": "error",
-                "regexp/no-escape-backspace": "error",
-                "regexp/no-extra-lookaround-assertions": "error",
-                "regexp/no-invisible-character": "error",
-                "regexp/no-lazy-ends": "error",
-                "regexp/no-legacy-features": "error",
-                "regexp/no-misleading-capturing-group": "error",
-                "regexp/no-misleading-unicode-character": "error",
-                "regexp/no-missing-g-flag": "error",
-                "regexp/no-non-standard-flag": "error",
-                "regexp/no-obscure-range": "error",
-                "regexp/no-optional-assertion": "error",
-                "regexp/no-potentially-useless-backreference": "error",
-                "regexp/no-super-linear-backtracking": "error",
-                "regexp/no-trivially-nested-assertion": "error",
-                "regexp/no-trivially-nested-quantifier": "error",
-                "regexp/no-unused-capturing-group": "error",
-                "regexp/no-useless-assertions": "error",
-                "regexp/no-useless-backreference": "error",
-                "regexp/no-useless-character-class": "error",
-                "regexp/no-useless-dollar-replacements": "error",
-                "regexp/no-useless-flag": "error",
-                "regexp/no-useless-lazy": "error",
-                "regexp/no-useless-non-capturing-group": "error",
-                "regexp/no-useless-quantifier": "error",
-                "regexp/no-useless-range": "error",
-                "regexp/no-useless-set-operand": "error",
-                "regexp/no-useless-string-literal": "error",
-                "regexp/no-useless-two-nums-quantifier": "error",
-                "regexp/no-zero-quantifier": "error",
-                "regexp/optimal-lookaround-quantifier": "error",
-                "regexp/optimal-quantifier-concatenation": "error",
-                "regexp/prefer-character-class": "error",
-                "regexp/prefer-d": "error",
-                "regexp/prefer-plus-quantifier": "error",
-                "regexp/prefer-predefined-assertion": "error",
-                "regexp/prefer-question-quantifier": "error",
-                "regexp/prefer-range": "error",
-                "regexp/prefer-set-operation": "error",
-                "regexp/prefer-star-quantifier": "error",
-                "regexp/prefer-unicode-codepoint-escapes": "error",
-                "regexp/prefer-w": "error",
-                "regexp/simplify-set-operations": "error",
-                "regexp/sort-flags": "error",
-                "regexp/strict": "error",
-                "regexp/use-ignore-case": "error",
-                "regexp/no-super-linear-move": "error",
-                "import/first": "error",
-                "import/no-mutable-exports": "error",
-                "typescript/consistent-generic-constructors": "error",
-                "typescript/consistent-indexed-object-style": "error",
-                "typescript/prefer-for-of": "error",
-                "import/max-dependencies": ["error", { "max": 20 }],
-                "import/no-default-export": "error",
-                "typescript/no-unsafe-enum-assignment": "error",
-                "import/no-unassigned-import": "off",
-                "typescript/no-non-null-asserted-nullish-coalescing": "error",
-                "typescript/array-type": [
-                    "error",
-                    {
-                        "default": "array"
-                    }
-                ],
-                "typescript/consistent-type-assertions": [
-                    "error",
-                    {
-                        "assertionStyle": "never"
-                    }
-                ],
-                "typescript/consistent-type-definitions": ["error", "interface"],
-                "typescript/consistent-type-imports": "error",
-                "typescript/triple-slash-reference": [
-                    "error",
-                    {
-                        "path": "never",
-                        "types": "never",
-                        "lib": "always"
-                    }
-                ]
-            },
-            "plugins": ["typescript", "import"],
-            "env": {
-                "es2018": true,
-                "es2026": true
-            }
-        },
-        {
-            "files": ["**/*.{ts,mts,cts}"],
-            "rules": {
-                "n/no-deprecated-api": "error",
-                "n/no-extraneous-import": "error",
-                "n/no-extraneous-require": "error",
-                "n/no-missing-require": "error",
-                "n/no-process-exit": "error",
-                "n/no-unpublished-import": "error",
-                "n/no-unpublished-require": "error",
-                "n/no-unsupported-features/es-builtins": "error",
-                "n/no-unsupported-features/node-builtins": "error",
-                "n/process-exit-as-throw": "error",
-                "n/hashbang": "error"
-            },
-            "globals": {
-                "__dirname": "readonly",
-                "__filename": "readonly",
-                "AbortController": "readonly",
-                "AbortSignal": "readonly",
-                "atob": "readonly",
-                "Blob": "readonly",
-                "BroadcastChannel": "readonly",
-                "btoa": "readonly",
-                "Buffer": "readonly",
-                "ByteLengthQueuingStrategy": "readonly",
-                "clearImmediate": "readonly",
-                "clearInterval": "readonly",
-                "clearTimeout": "readonly",
-                "CloseEvent": "readonly",
-                "CompressionStream": "readonly",
-                "console": "readonly",
-                "CountQueuingStrategy": "readonly",
-                "crypto": "readonly",
-                "Crypto": "readonly",
-                "CryptoKey": "readonly",
-                "CustomEvent": "readonly",
-                "DecompressionStream": "readonly",
-                "DOMException": "readonly",
-                "Event": "readonly",
-                "EventTarget": "readonly",
-                "fetch": "readonly",
-                "File": "readonly",
-                "FormData": "readonly",
-                "Headers": "readonly",
-                "MessageChannel": "readonly",
-                "MessageEvent": "readonly",
-                "MessagePort": "readonly",
-                "navigator": "readonly",
-                "Navigator": "readonly",
-                "performance": "readonly",
-                "Performance": "readonly",
-                "PerformanceEntry": "readonly",
-                "PerformanceMark": "readonly",
-                "PerformanceMeasure": "readonly",
-                "PerformanceObserver": "readonly",
-                "PerformanceObserverEntryList": "readonly",
-                "PerformanceResourceTiming": "readonly",
-                "process": "readonly",
-                "queueMicrotask": "readonly",
-                "ReadableByteStreamController": "readonly",
-                "ReadableStream": "readonly",
-                "ReadableStreamBYOBReader": "readonly",
-                "ReadableStreamBYOBRequest": "readonly",
-                "ReadableStreamDefaultController": "readonly",
-                "ReadableStreamDefaultReader": "readonly",
-                "Request": "readonly",
-                "Response": "readonly",
-                "setImmediate": "readonly",
-                "setInterval": "readonly",
-                "setTimeout": "readonly",
-                "structuredClone": "readonly",
-                "SubtleCrypto": "readonly",
-                "TextDecoder": "readonly",
-                "TextDecoderStream": "readonly",
-                "TextEncoder": "readonly",
-                "TextEncoderStream": "readonly",
-                "TransformStream": "readonly",
-                "TransformStreamDefaultController": "readonly",
-                "URL": "readonly",
-                "URLSearchParams": "readonly",
-                "WebAssembly": "readonly",
-                "WebSocket": "readonly",
-                "WritableStream": "readonly",
-                "WritableStreamDefaultController": "readonly",
-                "WritableStreamDefaultWriter": "readonly"
-            },
-            "plugins": ["node"],
-            "env": {
-                "commonjs": true,
-                "es2024": true
-            }
-        },
-        {
-            "files": ["**/*.{ts,tsx,mts,cts}"],
-            "rules": {
-                "promise/always-return": ["error", { "ignoreLastCallback": true }],
-                "promise/no-return-wrap": "error",
-                "promise/param-names": "error",
-                "promise/catch-or-return": "error",
-                "promise/no-nesting": "error",
-                "promise/no-return-in-finally": "error"
-            },
-            "plugins": ["promise"]
-        },
-        {
-            "files": ["**/*.{ts,tsx,mts,cts}"],
-            "plugins": ["unicorn", "oxc"],
-            "rules": {
-                "unicorn/prefer-object-from-entries": "error",
-                "unicorn/consistent-date-clone": "error",
-                "unicorn/consistent-existence-index-check": "error",
-                "unicorn/custom-error-definition": "error",
-                "unicorn/explicit-timer-delay": "error",
-                "unicorn/no-magic-array-flat-depth": "error",
-                "unicorn/no-useless-collection-argument": "error",
-                "unicorn/prefer-default-parameters": "error",
-                "unicorn/prefer-logical-operator-over-ternary": "error",
-                "unicorn/prefer-modern-math-apis": "error",
-                "unicorn/prefer-node-protocol": "error",
-                "unicorn/require-array-join-separator": "error",
-                "unicorn/require-module-attributes": "error",
-                "oxc/no-const-enum": "error",
-                "oxc/no-map-spread": "off",
-                "unicorn/consistent-function-scoping": "off",
-                "unicorn/no-array-callback-reference": "off",
-                "unicorn/no-document-cookie": "error",
-                "unicorn/prefer-array-index-of": "error",
-                "unicorn/no-array-sort": ["error", { "allowAfterSpread": true }],
-                "unicorn/no-useless-switch-case": "off",
-                "unicorn/no-useless-undefined": ["error", { "checkArguments": false }],
-                "unicorn/prefer-code-point": "off",
-                "unicorn/prefer-number-coercion": "off",
-                "unicorn/prefer-single-call": ["error", { "ignore": ["history.push"] }],
-                "unicorn/prefer-blob-reading-methods": "off",
-                "unicorn/prefer-event-target": "off",
-                "unicorn/no-useless-error-capture-stack-trace": "error",
-                "unicorn/catch-error-name": [
-                    "error",
-                    {
-                        "name": "error"
-                    }
-                ],
-                "unicorn/prefer-negative-index": "error",
-                "unicorn/filename-case": ["error", { "case": "kebabCase" }]
-            }
-        },
-        {
-            "files": ["apps/game-app/**/*.{ts,tsx}"],
-            "rules": {
-                "lingui/no-unlocalized-strings": [
-                    "error",
-                    {
-                        "ignore": [
-                            "^(?![A-Z])\\S+$",
-                            "^[A-Z0-9_-]+$",
-                            "rgba",
-                            "rgb",
-                            "^Inter_[0-9A-Z]+",
-                            "^Arrow[A-Z]+",
-                            "Tab",
-                            "Enter",
-                            "use client",
-                            "^Arrow[A-Z]+",
-                            "^Key[A-Z]+"
-                        ],
-                        "ignoreNames": [
-                            {
-                                "regex": {
-                                    "pattern": "className",
-                                    "flags": "i"
-                                }
-                            },
-                            {
-                                "regex": {
-                                    "pattern": "icon",
-                                    "flags": "i"
-                                }
-                            },
-                            {
-                                "regex": {
-                                    "pattern": "sizes",
-                                    "flags": "i"
-                                }
-                            },
-                            {
-                                "regex": {
-                                    "pattern": "testID",
-                                    "flags": "i"
-                                }
-                            }
-                        ],
-                        "ignoreFunctions": ["format", "cva"]
-                    }
-                ]
-            }
-        },
-        {
-            "files": ["apps/game-app/**/*.{ts,tsx}", "apps/landing-app/src/**/*.{ts,tsx}"],
-            "rules": {
-                "lingui/consistent-plural-format": "error",
-                "lingui/t-call-in-function": "error",
-                "lingui/no-single-tag-to-translate": "error",
-                "lingui/no-single-variables-to-translate": "error",
-                "lingui/no-trans-inside-trans": "error",
-                "lingui/no-expression-in-message": "error",
-                "lingui/no-plural-inside-trans": "error",
-                "lingui/require-directive-reset": "error",
-                "lingui/require-implicit-id": "error"
-            }
-        },
-        {
-            "files": [
-                "apps/landing-app/src/home/{component,screen}/*.tsx",
-                "apps/landing-app/src/story/component/{home-story,story-headline,story-hint,story-levels,story-scene}.component.tsx",
-                "apps/landing-app/src/chrome/component/*.tsx",
-                "apps/landing-app/src/product/component/store-badges.component.tsx",
-                "apps/landing-app/src/difficulty/component/difficulty-{playable,live}-board.component.tsx",
-                "apps/landing-app/src/difficulty/screen/*.tsx",
-                "apps/landing-app/src/lesson/component/how-to-play-faq.component.tsx",
-                "apps/landing-app/src/lesson/screen/how-to-play-page.screen.tsx",
-                "apps/landing-app/src/printable/component/*.tsx",
-                "apps/landing-app/src/printable/screen/printable-*.screen.tsx",
-                "apps/landing-app/src/technique/util/build-field-labels.util.ts"
+    "architecture/export-matches-file-name": "error",
+    "architecture/file-layout": "error",
+    "architecture/hook-calls-hook": "error",
+    "architecture/module-boundaries": "error",
+    "architecture/no-barrel": "error",
+    "architecture/one-export-per-file": "error",
+    "architecture/workspace-name": "error"
+  },
+  "ignorePatterns": [
+    ".agents/**",
+    ".claude/**",
+    "**/.next/**",
+    "**/.turbo/**",
+    "**/.expo/**",
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/public/**",
+    "**/build/**",
+    "**/*.html",
+    "**/*.json",
+    "**/*.d.ts",
+    "**/messages.po",
+    "**/messages.ts",
+    "**/babel.config.js",
+    "**/fingerprint.config.js",
+    "packages/hell-corpus/src/corpus/constant/{hell,infinity}-corpus.constant.ts",
+    "packages/grid-vision/src/glyph/constant/digit-classifier-weights.constant.ts"
+  ],
+  "overrides": [
+    {
+      "files": ["**/*.{ts,tsx,mts,cts}"],
+      "rules": {
+        "arrow-body-style": ["error", "as-needed"],
+        "complexity": ["error", 25],
+        "curly": "error",
+        "default-case": "error",
+        "default-case-last": "error",
+        "default-param-last": "error",
+        "func-name-matching": "error",
+        "func-names": [
+          "error",
+          "always",
+          {
+            "generators": "never"
+          }
+        ],
+        "func-style": "error",
+        "grouped-accessor-pairs": "error",
+        "guard-for-in": "error",
+        "id-denylist": "error",
+        "id-length": [
+          "error",
+          {
+            "exceptions": ["x", "y", "z", "i", "j", "e", "_", "w", "h", "t"],
+            "checkGeneric": false
+          }
+        ],
+        "id-match": "error",
+        "logical-assignment-operators": "error",
+        "max-classes-per-file": "error",
+        "max-lines": [
+          "error",
+          {
+            "max": 300,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ],
+        "max-lines-per-function": [
+          "error",
+          {
+            "max": 80,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ],
+        "max-statements": [
+          "error",
+          {
+            "max": 14
+          },
+          {
+            "ignoreTopLevelFunctions": true
+          }
+        ],
+        "no-alert": "error",
+        "no-await-in-loop": "error",
+        "no-bitwise": "error",
+        "no-console": "error",
+        "no-continue": "error",
+        "no-div-regex": "error",
+        "no-empty": "error",
+        "no-empty-function": [
+          "error",
+          {
+            "allow": ["constructors"]
+          }
+        ],
+        "no-eq-null": "error",
+        "no-extra-label": "error",
+        "no-implicit-coercion": "error",
+        "no-implicit-globals": "error",
+        "no-label-var": "error",
+        "no-labels": "error",
+        "no-lone-blocks": "error",
+        "no-magic-numbers": [
+          "error",
+          {
+            "ignoreEnums": true,
+            "ignore": [
+              -20, -10, -1, 0, 0.05, 0.1, 0.5, 0.7, 0.8, 1, 1.2, 1.3, 1.8, 2, 2.5, 2.9, 3, 3.7, 4,
+              5, 6, 7, 8, 9, 10, 13, 20, 30, 35, 40, 45, 50, 60, 70, 75, 99, 100, 155, 235, 300,
+              360, 400, 500, 600, 700, 800, 960, 999, 1000, 1200, 3600, 8191
+            ]
+          }
+        ],
+        "no-multi-assign": "error",
+        "no-multi-str": "error",
+        "no-nested-ternary": "error",
+        "no-new-func": "error",
+        "no-param-reassign": "error",
+        "no-plusplus": "error",
+        "no-proto": "error",
+        "no-regex-spaces": "error",
+        "no-restricted-exports": "error",
+        "no-restricted-globals": [
+          "error",
+          {
+            "name": "crypto",
+            "message": "The Hermes engine the app ships has no global crypto. Generate randomness through a native module such as expo-crypto."
+          },
+          {
+            "name": "SharedArrayBuffer",
+            "message": "The Hermes engine the app ships has no SharedArrayBuffer."
+          },
+          {
+            "name": "Atomics",
+            "message": "The Hermes engine the app ships has no Atomics."
+          }
+        ],
+        "no-restricted-properties": [
+          "error",
+          {
+            "property": "toSorted",
+            "message": "The Hermes engine the app ships has no Array#toSorted. Sort a copy with [...items].sort()."
+          },
+          {
+            "object": "Reflect",
+            "property": "get",
+            "message": "Use typed property access, `in` narrowing, or decode the value with Schema."
+          },
+          {
+            "object": "Reflect",
+            "property": "apply",
+            "message": "Call the function directly with typed arguments."
+          },
+          {
+            "object": "globalThis",
+            "property": "crypto",
+            "message": "The Hermes engine the app ships has no global crypto."
+          },
+          {
+            "object": "globalThis",
+            "property": "SharedArrayBuffer",
+            "message": "The Hermes engine the app ships has no SharedArrayBuffer."
+          },
+          {
+            "object": "globalThis",
+            "property": "Atomics",
+            "message": "The Hermes engine the app ships has no Atomics."
+          },
+          {
+            "object": "Intl",
+            "property": "Segmenter",
+            "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
+          },
+          {
+            "object": "Intl",
+            "property": "ListFormat",
+            "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
+          },
+          {
+            "object": "Intl",
+            "property": "RelativeTimeFormat",
+            "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
+          },
+          {
+            "object": "Intl",
+            "property": "DisplayNames",
+            "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
+          },
+          {
+            "object": "Intl",
+            "property": "Locale",
+            "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
+          },
+          {
+            "object": "Intl",
+            "property": "supportedValuesOf",
+            "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
+          },
+          {
+            "object": "vi",
+            "property": "mock",
+            "message": "Replace module mocking with a real dependency seam such as a test Layer."
+          },
+          {
+            "object": "vi",
+            "property": "doMock",
+            "message": "Replace module mocking with a real dependency seam such as a test Layer."
+          },
+          {
+            "object": "mock",
+            "property": "module",
+            "message": "Replace module mocking with a real dependency seam such as a test Layer."
+          },
+          {
+            "object": "jest",
+            "property": "mock",
+            "message": "Replace module mocking with a real dependency seam such as a test Layer."
+          },
+          {
+            "object": "jest",
+            "property": "doMock",
+            "message": "Replace module mocking with a real dependency seam such as a test Layer."
+          }
+        ],
+        "no-return-assign": "error",
+        "no-script-url": "error",
+        "no-sequences": "error",
+        "no-template-curly-in-string": "error",
+        "no-undefined": "error",
+        "no-underscore-dangle": "error",
+        "no-unreachable-loop": "error",
+        "no-unused-vars": [
+          "error",
+          {
+            "args": "all",
+            "argsIgnorePattern": "^_",
+            "caughtErrors": "all",
+            "caughtErrorsIgnorePattern": "^_",
+            "destructuredArrayIgnorePattern": "^_",
+            "varsIgnorePattern": "(^_)|(Fields$)",
+            "ignoreRestSiblings": true
+          }
+        ],
+        "no-use-before-define": "error",
+        "no-useless-assignment": "error",
+        "no-useless-computed-key": "error",
+        "no-var": "error",
+        "no-warning-comments": [
+          "error",
+          {
+            "terms": ["fixme", "xxx"],
+            "location": "start"
+          }
+        ],
+        "object-shorthand": "error",
+        "operator-assignment": "error",
+        "prefer-arrow-callback": ["error", { "allowNamedFunctions": true }],
+        "prefer-const": "error",
+        "prefer-destructuring": "error",
+        "prefer-exponentiation-operator": "error",
+        "prefer-numeric-literals": "error",
+        "prefer-object-has-own": "error",
+        "prefer-object-spread": "error",
+        "prefer-regex-literals": "error",
+        "prefer-rest-params": "error",
+        "prefer-spread": "error",
+        "prefer-template": "error",
+        "require-await": "off",
+        "unicode-bom": "error",
+        "vars-on-top": "error",
+        "yoda": "error",
+        "typescript/consistent-type-exports": "error",
+        "typescript/dot-notation": "error",
+        "typescript/ban-ts-comment": ["error", { "ts-expect-error": true }],
+        "typescript/no-confusing-void-expression": [
+          "error",
+          {
+            "ignoreArrowShorthand": true
+          }
+        ],
+        "typescript/no-deprecated": "error",
+        "typescript/no-dynamic-delete": "error",
+        "typescript/no-empty-object-type": [
+          "error",
+          {
+            "allowInterfaces": "with-single-extends"
+          }
+        ],
+        "typescript/no-explicit-any": "error",
+        "typescript/no-extraneous-class": [
+          "error",
+          {
+            "allowWithDecorator": true
+          }
+        ],
+        "typescript/no-floating-promises": [
+          "error",
+          {
+            "ignoreVoid": false
+          }
+        ],
+        "typescript/no-invalid-void-type": "error",
+        "typescript/no-namespace": "error",
+        "typescript/no-non-null-assertion": "error",
+        "typescript/no-require-imports": "error",
+        "typescript/no-unnecessary-condition": "error",
+        "typescript/no-unnecessary-qualifier": "error",
+        "typescript/prefer-find": "error",
+        "typescript/prefer-literal-enum-member": "error",
+        "typescript/prefer-readonly": "error",
+        "typescript/prefer-readonly-parameter-types": "off",
+        "typescript/prefer-regexp-exec": "error",
+        "typescript/prefer-return-this-type": "error",
+        "typescript/prefer-string-starts-ends-with": "error",
+        "typescript/restrict-plus-operands": [
+          "error",
+          {
+            "allowAny": false,
+            "allowBoolean": false,
+            "allowNullish": false,
+            "allowNumberAndString": false,
+            "allowRegExp": false
+          }
+        ],
+        "typescript/restrict-template-expressions": [
+          "error",
+          {
+            "allowNumber": true
+          }
+        ],
+        "typescript/return-await": ["error", "error-handling-correctness-only"],
+        "typescript/unified-signatures": "error",
+        "typescript/use-unknown-in-catch-callback-variable": "error",
+        "typescript/explicit-member-accessibility": [
+          "error",
+          {
+            "accessibility": "no-public"
+          }
+        ],
+        "import/export": "error",
+        "no-restricted-syntax": [
+          "error",
+          {
+            "selector": ":matches(ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression, TSImportType)[source.value=/^\\.(?!.*\\.([cm]?tsx?|json|css|ttf)$)/], ImportExpression[source.type!='Literal'], NewExpression[callee.name=/^(Shared)?Worker$/] Literal[value=/^\\.(?!.*\\.([cm]?tsx?|json|css|ttf)$)/]",
+            "message": "Name the file with its ending, in a plain string."
+          }
+        ],
+        "import/no-duplicates": "error",
+        "import/no-cycle": "error",
+        "camelcase": [
+          "error",
+          {
+            "properties": "never"
+          }
+        ],
+        "consistent-this": "error",
+        "@stylistic/padding-line-between-statements": [
+          "error",
+          { "blankLine": "always", "prev": "*", "next": "return" }
+        ],
+        "no-undef-init": "error",
+        "require-atomic-updates": "error",
+        "suuudokuuu/enum-member-case": "error",
+        "typescript/member-ordering": [
+          "error",
+          {
+            "classes": [
+              "signature",
+              "public-static-field",
+              "protected-static-field",
+              "private-static-field",
+              "public-decorated-field",
+              "protected-decorated-field",
+              "private-decorated-field",
+              "public-instance-field",
+              "protected-instance-field",
+              "private-instance-field",
+              "public-abstract-field",
+              "protected-abstract-field",
+              "public-field",
+              "protected-field",
+              "private-field",
+              "static-field",
+              "instance-field",
+              "abstract-field",
+              "decorated-field",
+              "field",
+              "public-constructor",
+              "protected-constructor",
+              "private-constructor",
+              "constructor",
+              "public-static-get",
+              "protected-static-get",
+              "private-static-get",
+              "public-decorated-get",
+              "protected-decorated-get",
+              "private-decorated-get",
+              "public-instance-get",
+              "protected-instance-get",
+              "private-instance-get",
+              "public-abstract-get",
+              "protected-abstract-get",
+              "public-get",
+              "protected-get",
+              "private-get",
+              "static-get",
+              "instance-get",
+              "abstract-get",
+              "decorated-get",
+              "get",
+              "public-static-set",
+              "protected-static-set",
+              "private-static-set",
+              "public-decorated-set",
+              "protected-decorated-set",
+              "private-decorated-set",
+              "public-instance-set",
+              "protected-instance-set",
+              "private-instance-set",
+              "public-abstract-set",
+              "protected-abstract-set",
+              "public-set",
+              "protected-set",
+              "private-set",
+              "static-set",
+              "instance-set",
+              "abstract-set",
+              "decorated-set",
+              "set",
+              "public-decorated-method",
+              "protected-decorated-method",
+              "private-decorated-method",
+              "public-instance-method",
+              "protected-instance-method",
+              "private-instance-method",
+              "public-abstract-method",
+              "protected-abstract-method",
+              "public-method",
+              "protected-method",
+              "private-method",
+              "public-static-method",
+              "protected-static-method",
+              "private-static-method",
+              "static-method",
+              "instance-method",
+              "abstract-method",
+              "decorated-method",
+              "method"
+            ]
+          }
+        ],
+        "suuudokuuu/max-component-props": [
+          "error",
+          {
+            "max": 6
+          }
+        ],
+        "slop/no-chained-type-assertions": "error",
+        "slop/no-trivial-type-aliases": "error",
+        "no-comment-slop/max-comment-lines": "error",
+        "no-comment-slop/multiline-jsdoc-format": "error",
+        "no-comment-slop/no-banner-comment": "error",
+        "no-comment-slop/no-em-dash": "error",
+        "no-comment-slop/no-foreign-syntax": "error",
+        "no-comment-slop/no-jargon": "error",
+        "no-comment-slop/no-prose-semicolon": "error",
+        "no-comment-slop/no-trailing-period": "error",
+        "no-comment-slop/prefer-jsdoc-for-exports": "error",
+        "no-comment-slop/prefer-jsdoc-for-members": "error",
+        "regexp/confusing-quantifier": "error",
+        "regexp/control-character-escape": "error",
+        "regexp/match-any": "error",
+        "regexp/negation": "error",
+        "regexp/no-contradiction-with-assertion": "error",
+        "regexp/no-dupe-characters-character-class": "error",
+        "regexp/no-dupe-disjunctions": "error",
+        "regexp/no-empty-alternative": "error",
+        "regexp/no-empty-capturing-group": "error",
+        "regexp/no-empty-group": "error",
+        "regexp/no-empty-lookarounds-assertion": "error",
+        "regexp/no-empty-string-literal": "error",
+        "regexp/no-escape-backspace": "error",
+        "regexp/no-extra-lookaround-assertions": "error",
+        "regexp/no-invisible-character": "error",
+        "regexp/no-lazy-ends": "error",
+        "regexp/no-legacy-features": "error",
+        "regexp/no-misleading-capturing-group": "error",
+        "regexp/no-misleading-unicode-character": "error",
+        "regexp/no-missing-g-flag": "error",
+        "regexp/no-non-standard-flag": "error",
+        "regexp/no-obscure-range": "error",
+        "regexp/no-optional-assertion": "error",
+        "regexp/no-potentially-useless-backreference": "error",
+        "regexp/no-super-linear-backtracking": "error",
+        "regexp/no-trivially-nested-assertion": "error",
+        "regexp/no-trivially-nested-quantifier": "error",
+        "regexp/no-unused-capturing-group": "error",
+        "regexp/no-useless-assertions": "error",
+        "regexp/no-useless-backreference": "error",
+        "regexp/no-useless-character-class": "error",
+        "regexp/no-useless-dollar-replacements": "error",
+        "regexp/no-useless-flag": "error",
+        "regexp/no-useless-lazy": "error",
+        "regexp/no-useless-non-capturing-group": "error",
+        "regexp/no-useless-quantifier": "error",
+        "regexp/no-useless-range": "error",
+        "regexp/no-useless-set-operand": "error",
+        "regexp/no-useless-string-literal": "error",
+        "regexp/no-useless-two-nums-quantifier": "error",
+        "regexp/no-zero-quantifier": "error",
+        "regexp/optimal-lookaround-quantifier": "error",
+        "regexp/optimal-quantifier-concatenation": "error",
+        "regexp/prefer-character-class": "error",
+        "regexp/prefer-d": "error",
+        "regexp/prefer-plus-quantifier": "error",
+        "regexp/prefer-predefined-assertion": "error",
+        "regexp/prefer-question-quantifier": "error",
+        "regexp/prefer-range": "error",
+        "regexp/prefer-set-operation": "error",
+        "regexp/prefer-star-quantifier": "error",
+        "regexp/prefer-unicode-codepoint-escapes": "error",
+        "regexp/prefer-w": "error",
+        "regexp/simplify-set-operations": "error",
+        "regexp/sort-flags": "error",
+        "regexp/strict": "error",
+        "regexp/use-ignore-case": "error",
+        "regexp/no-super-linear-move": "error",
+        "import/first": "error",
+        "import/no-mutable-exports": "error",
+        "typescript/consistent-generic-constructors": "error",
+        "typescript/consistent-indexed-object-style": "error",
+        "typescript/prefer-for-of": "error",
+        "import/max-dependencies": ["error", { "max": 20 }],
+        "import/no-default-export": "error",
+        "typescript/no-unsafe-enum-assignment": "error",
+        "import/no-unassigned-import": "off",
+        "typescript/no-non-null-asserted-nullish-coalescing": "error",
+        "typescript/array-type": [
+          "error",
+          {
+            "default": "array"
+          }
+        ],
+        "typescript/consistent-type-assertions": [
+          "error",
+          {
+            "assertionStyle": "never"
+          }
+        ],
+        "typescript/consistent-type-definitions": ["error", "interface"],
+        "typescript/consistent-type-imports": "error",
+        "typescript/triple-slash-reference": [
+          "error",
+          {
+            "path": "never",
+            "types": "never",
+            "lib": "always"
+          }
+        ]
+      },
+      "plugins": ["typescript", "import"],
+      "env": {
+        "es2018": true,
+        "es2026": true
+      }
+    },
+    {
+      "files": ["**/*.{ts,mts,cts}"],
+      "rules": {
+        "n/no-deprecated-api": "error",
+        "n/no-extraneous-import": "error",
+        "n/no-extraneous-require": "error",
+        "n/no-missing-require": "error",
+        "n/no-process-exit": "error",
+        "n/no-unpublished-import": "error",
+        "n/no-unpublished-require": "error",
+        "n/no-unsupported-features/es-builtins": "error",
+        "n/no-unsupported-features/node-builtins": "error",
+        "n/process-exit-as-throw": "error",
+        "n/hashbang": "error"
+      },
+      "globals": {
+        "__dirname": "readonly",
+        "__filename": "readonly",
+        "AbortController": "readonly",
+        "AbortSignal": "readonly",
+        "atob": "readonly",
+        "Blob": "readonly",
+        "BroadcastChannel": "readonly",
+        "btoa": "readonly",
+        "Buffer": "readonly",
+        "ByteLengthQueuingStrategy": "readonly",
+        "clearImmediate": "readonly",
+        "clearInterval": "readonly",
+        "clearTimeout": "readonly",
+        "CloseEvent": "readonly",
+        "CompressionStream": "readonly",
+        "console": "readonly",
+        "CountQueuingStrategy": "readonly",
+        "crypto": "readonly",
+        "Crypto": "readonly",
+        "CryptoKey": "readonly",
+        "CustomEvent": "readonly",
+        "DecompressionStream": "readonly",
+        "DOMException": "readonly",
+        "Event": "readonly",
+        "EventTarget": "readonly",
+        "fetch": "readonly",
+        "File": "readonly",
+        "FormData": "readonly",
+        "Headers": "readonly",
+        "MessageChannel": "readonly",
+        "MessageEvent": "readonly",
+        "MessagePort": "readonly",
+        "navigator": "readonly",
+        "Navigator": "readonly",
+        "performance": "readonly",
+        "Performance": "readonly",
+        "PerformanceEntry": "readonly",
+        "PerformanceMark": "readonly",
+        "PerformanceMeasure": "readonly",
+        "PerformanceObserver": "readonly",
+        "PerformanceObserverEntryList": "readonly",
+        "PerformanceResourceTiming": "readonly",
+        "process": "readonly",
+        "queueMicrotask": "readonly",
+        "ReadableByteStreamController": "readonly",
+        "ReadableStream": "readonly",
+        "ReadableStreamBYOBReader": "readonly",
+        "ReadableStreamBYOBRequest": "readonly",
+        "ReadableStreamDefaultController": "readonly",
+        "ReadableStreamDefaultReader": "readonly",
+        "Request": "readonly",
+        "Response": "readonly",
+        "setImmediate": "readonly",
+        "setInterval": "readonly",
+        "setTimeout": "readonly",
+        "structuredClone": "readonly",
+        "SubtleCrypto": "readonly",
+        "TextDecoder": "readonly",
+        "TextDecoderStream": "readonly",
+        "TextEncoder": "readonly",
+        "TextEncoderStream": "readonly",
+        "TransformStream": "readonly",
+        "TransformStreamDefaultController": "readonly",
+        "URL": "readonly",
+        "URLSearchParams": "readonly",
+        "WebAssembly": "readonly",
+        "WebSocket": "readonly",
+        "WritableStream": "readonly",
+        "WritableStreamDefaultController": "readonly",
+        "WritableStreamDefaultWriter": "readonly"
+      },
+      "plugins": ["node"],
+      "env": {
+        "commonjs": true,
+        "es2024": true
+      }
+    },
+    {
+      "files": ["**/*.{ts,tsx,mts,cts}"],
+      "rules": {
+        "promise/always-return": ["error", { "ignoreLastCallback": true }],
+        "promise/no-return-wrap": "error",
+        "promise/param-names": "error",
+        "promise/catch-or-return": "error",
+        "promise/no-nesting": "error",
+        "promise/no-return-in-finally": "error"
+      },
+      "plugins": ["promise"]
+    },
+    {
+      "files": ["**/*.{ts,tsx,mts,cts}"],
+      "plugins": ["unicorn", "oxc"],
+      "rules": {
+        "unicorn/prefer-object-from-entries": "error",
+        "unicorn/consistent-date-clone": "error",
+        "unicorn/consistent-existence-index-check": "error",
+        "unicorn/custom-error-definition": "error",
+        "unicorn/explicit-timer-delay": "error",
+        "unicorn/no-magic-array-flat-depth": "error",
+        "unicorn/no-useless-collection-argument": "error",
+        "unicorn/prefer-default-parameters": "error",
+        "unicorn/prefer-logical-operator-over-ternary": "error",
+        "unicorn/prefer-modern-math-apis": "error",
+        "unicorn/prefer-node-protocol": "error",
+        "unicorn/require-array-join-separator": "error",
+        "unicorn/require-module-attributes": "error",
+        "oxc/no-const-enum": "error",
+        "oxc/no-map-spread": "off",
+        "unicorn/consistent-function-scoping": "off",
+        "unicorn/no-array-callback-reference": "off",
+        "unicorn/no-document-cookie": "error",
+        "unicorn/prefer-array-index-of": "error",
+        "unicorn/no-array-sort": ["error", { "allowAfterSpread": true }],
+        "unicorn/no-useless-switch-case": "off",
+        "unicorn/no-useless-undefined": ["error", { "checkArguments": false }],
+        "unicorn/prefer-code-point": "off",
+        "unicorn/prefer-number-coercion": "off",
+        "unicorn/prefer-single-call": ["error", { "ignore": ["history.push"] }],
+        "unicorn/prefer-blob-reading-methods": "off",
+        "unicorn/prefer-event-target": "off",
+        "unicorn/no-useless-error-capture-stack-trace": "error",
+        "unicorn/catch-error-name": [
+          "error",
+          {
+            "name": "error"
+          }
+        ],
+        "unicorn/prefer-negative-index": "error",
+        "unicorn/filename-case": ["error", { "case": "kebabCase" }]
+      }
+    },
+    {
+      "files": ["apps/game-app/**/*.{ts,tsx}"],
+      "rules": {
+        "lingui/no-unlocalized-strings": [
+          "error",
+          {
+            "ignore": [
+              "^(?![A-Z])\\S+$",
+              "^[A-Z0-9_-]+$",
+              "rgba",
+              "rgb",
+              "^Inter_[0-9A-Z]+",
+              "^Arrow[A-Z]+",
+              "Tab",
+              "Enter",
+              "use client",
+              "^Arrow[A-Z]+",
+              "^Key[A-Z]+"
             ],
-            "rules": {
-                "lingui/no-unlocalized-strings": [
-                    "error",
-                    {
-                        "ignore": ["^(?![A-Z])\\S+$", "^[A-Z0-9_-]+$", "use client"],
-                        "ignoreNames": [
-                            {
-                                "regex": {
-                                    "pattern": "className",
-                                    "flags": "i"
-                                }
-                            }
-                        ]
-                    }
-                ]
-            }
-        },
-        {
-            "files": ["**/*.{ts,tsx}"],
-            "rules": {
-                "react/no-unknown-property": [
-                    "error",
-                    {
-                        "ignore": ["popover", "popoverTarget", "popoverTargetAction"]
-                    }
-                ],
-                "react/react-in-jsx-scope": "off",
-                "react/require-render-return": "error",
-                "@rnw-community/no-complex-jsx-logic": "error",
-                "react/jsx-filename-extension": [
-                    "error",
-                    {
-                        "allow": "as-needed",
-                        "extensions": [".tsx"]
-                    }
-                ],
-                "react/jsx-max-depth": [
-                    "error",
-                    {
-                        "max": 6
-                    }
-                ],
-                "react/unsupported-syntax": "error",
-                "react/no-multi-comp": "error",
-                "react/jsx-fragments": "error",
-                "react/jsx-boolean-value": "error",
-                "react/jsx-curly-brace-presence": "error",
-                "react/jsx-pascal-case": "error",
-                "react/no-clone-element": "error",
-                "react/no-react-children": "error",
-                "react/prefer-function-component": "error",
-                "react/only-export-components": [
-                    "error",
-                    {
-                        "allowExportNames": ["metadata", "viewport", "generateMetadata", "generateStaticParams", "dynamicParams"]
-                    }
-                ],
-                "eslint-react/no-context-provider": "error",
-                "eslint-react/no-forward-ref": "error",
-                "eslint-react/no-use-context": "error",
-                "eslint-react/use-state": "error",
-                "eslint-react/no-nested-lazy-component-declarations": "error",
-                "eslint-react/jsx-no-key-after-spread": "error",
-                "eslint-react/jsx-no-leaked-dollar": "error",
-                "eslint-react/jsx-no-leaked-semicolon": "error",
-                "eslint-react/web-api-no-leaked-event-listener": "error",
-                "eslint-react/web-api-no-leaked-fetch": "error",
-                "eslint-react/web-api-no-leaked-intersection-observer": "error",
-                "eslint-react/web-api-no-leaked-interval": "error",
-                "eslint-react/web-api-no-leaked-resize-observer": "error",
-                "react-effect/no-event-handler": "error",
-                "react-effect/no-pass-live-state-to-parent": "error",
-                "react-effect/no-external-store-subscription": "error",
-                "react/self-closing-comp": "error",
-                "react/capitalized-calls": "error",
-                "react/exhaustive-effect-dependencies": "off",
-                "react/no-array-index-key": "off",
-                "react/no-unstable-nested-components": ["error", { "allowAsProps": true }],
-                "react-effect/no-adjust-state-on-prop-change": "error",
-                "react-effect/no-chain-state-updates": "error",
-                "react-effect/no-derived-state": "error",
-                "react-effect/no-initialize-state": "error",
-                "react-effect/no-pass-data-to-parent": "error",
-                "react-effect/no-reset-all-state-on-prop-change": "error"
-            },
-            "plugins": ["react"]
-        },
-        {
-            "files": ["**/*.tsx"],
-            "rules": {
-                "suuudokuuu/no-leaked-jsx-and": "error"
-            }
-        },
-        {
-            "files": ["apps/game-app/**/*.tsx", "packages/ui/**/*.tsx"],
-            "rules": {
-                "react-native/no-inline-styles": "error",
-                "react-native/no-raw-text": [
-                    "error",
-                    {
-                        "skip": ["Trans", "BlackText", "ScoringListItem"]
-                    }
-                ],
-                "react-native/no-single-element-style-arrays": "error",
-                "react-native/split-platform-components": "error"
-            }
-        },
-        {
-            "files": ["packages/field-dom/**/*.tsx", "apps/landing-app/**/*.tsx"],
-            "plugins": ["jsx-a11y", "react"],
-            "rules": {
-                "react/button-has-type": "error",
-                "jsx-a11y/control-has-associated-label": "off",
-                "jsx-a11y/interactive-supports-focus": "off",
-                "jsx-a11y/prefer-tag-over-role": "off"
-            }
-        },
-        {
-            "files": ["apps/landing-app/**/*.{ts,tsx}"],
-            "plugins": ["nextjs", "unicorn"],
-            "rules": {
-                "no-restricted-syntax": [
-                    "error",
-                    {
-                        "selector": "CallExpression[callee.name=/^(buildLocalizedPagePath|getActiveLocale)$/]:not(:function *)",
-                        "message": "Runs before a locale is active. Call it inside the component."
-                    },
-                    {
-                        "selector": ":matches(ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression, TSImportType)[source.value=/^\\.(?!.*\\.([cm]?tsx?|json|css|ttf)$)/], ImportExpression[source.type!='Literal'], NewExpression[callee.name=/^(Shared)?Worker$/] Literal[value=/^\\.(?!.*\\.([cm]?tsx?|json|css|ttf)$)/]",
-                        "message": "Name the file with its ending, in a plain string."
-                    }
-                ],
-                "nextjs/no-img-element": "off",
-                "unicorn/prefer-response-static-json": "error"
-            }
-        },
-        {
-            "files": ["**/*.service.ts", "**/*.repository.ts"],
-            "rules": {
-                "max-lines-per-function": "off"
-            }
-        },
-        {
-            "files": ["apps/game-app/{vercel-functions,scripts}/**/*.{ts,tsx}"],
-            "rules": {
-                "lingui/no-unlocalized-strings": "off"
-            }
-        },
-        {
-            "files": ["**/*.spec.ts", "**/*.spec.tsx", "**/test/**/*.test.ts", "**/test/**/*.test.tsx"],
-            "rules": {
-                "vitest/no-identical-title": "error",
-                "vitest/no-import-node-test": "error",
-                "vitest/no-interpolation-in-snapshots": "error",
-                "vitest/no-mocks-import": "error",
-                "vitest/no-unneeded-async-expect-function": "error",
-                "vitest/prefer-called-exactly-once-with": "error",
-                "no-await-in-loop": "off",
-                "lingui/no-unlocalized-strings": "off",
-                "no-undefined": "off",
-                "max-lines-per-function": "off",
-                "max-lines": "off",
-                "max-statements": "off",
-                "vitest/no-conditional-in-test": "off",
-                "bun:test/no-commented-out-tests": "error",
-                "bun:test/no-conditional-expect": "error",
-                "bun:test/no-conditional-tests": "error",
-                "bun:test/no-disabled-tests": "error",
-                "bun:test/no-focused-tests": "error",
-                "bun:test/no-identical-title": "error",
-                "bun:test/no-interpolation-in-snapshots": "error",
-                "bun:test/no-standalone-expect": [
-                    "error",
-                    { "additionalTestBlockFunctions": ["it", "it.effect", "it.effect.each", "it.scoped", "it.live"] }
-                ],
-                "bun:test/no-unneeded-async-expect-function": "error",
-                "bun:test/prefer-snapshot-hint": "error",
-                "bun:test/require-mock-type-parameters": "error",
-                "bun:test/valid-describe-callback": "error",
-                "bun:test/valid-expect": "error",
-                "bun:test/valid-expect-in-promise": "error",
-                "bun:test/valid-title": "error",
-                "bun:test/warn-todo": "error",
-                "no-restricted-properties": [
-                    "error",
-                    {
-                        "property": "toSorted",
-                        "message": "The Hermes engine the app ships has no Array#toSorted. Sort a copy with [...items].sort()."
-                    },
-                    {
-                        "object": "Reflect",
-                        "property": "get",
-                        "message": "Use typed property access, `in` narrowing, or decode the value with Schema."
-                    },
-                    {
-                        "object": "Reflect",
-                        "property": "apply",
-                        "message": "Call the function directly with typed arguments."
-                    },
-                    {
-                        "object": "globalThis",
-                        "property": "crypto",
-                        "message": "The Hermes engine the app ships has no global crypto."
-                    },
-                    {
-                        "object": "globalThis",
-                        "property": "SharedArrayBuffer",
-                        "message": "The Hermes engine the app ships has no SharedArrayBuffer."
-                    },
-                    {
-                        "object": "globalThis",
-                        "property": "Atomics",
-                        "message": "The Hermes engine the app ships has no Atomics."
-                    },
-                    {
-                        "object": "Intl",
-                        "property": "Segmenter",
-                        "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
-                    },
-                    {
-                        "object": "Intl",
-                        "property": "ListFormat",
-                        "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
-                    },
-                    {
-                        "object": "Intl",
-                        "property": "RelativeTimeFormat",
-                        "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
-                    },
-                    {
-                        "object": "Intl",
-                        "property": "DisplayNames",
-                        "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
-                    },
-                    {
-                        "object": "Intl",
-                        "property": "Locale",
-                        "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
-                    },
-                    {
-                        "object": "Intl",
-                        "property": "supportedValuesOf",
-                        "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
-                    },
-                    {
-                        "object": "vi",
-                        "property": "mock",
-                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
-                    },
-                    {
-                        "object": "vi",
-                        "property": "doMock",
-                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
-                    },
-                    {
-                        "object": "mock",
-                        "property": "module",
-                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
-                    },
-                    {
-                        "object": "jest",
-                        "property": "mock",
-                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
-                    },
-                    {
-                        "object": "jest",
-                        "property": "doMock",
-                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
-                    },
-                    {
-                        "property": "only",
-                        "message": "A focused test silently skips every other test."
-                    }
-                ]
-            },
-            "plugins": ["vitest", "promise"]
-        },
-        {
-            "files": [
-                "e2e/**/*.ts",
-                "tests/app-tests/scripts/**/*.{ts,mts,cts,js,mjs,cjs}",
-                "{apps,packages}/*/scripts/**/*.{ts,mts,cts,js,mjs,cjs}",
-                "scripts/**/*.{ts,mts,cts,js,mjs,cjs}"
+            "ignoreNames": [
+              {
+                "regex": {
+                  "pattern": "className",
+                  "flags": "i"
+                }
+              },
+              {
+                "regex": {
+                  "pattern": "icon",
+                  "flags": "i"
+                }
+              },
+              {
+                "regex": {
+                  "pattern": "sizes",
+                  "flags": "i"
+                }
+              },
+              {
+                "regex": {
+                  "pattern": "testID",
+                  "flags": "i"
+                }
+              }
             ],
-            "plugins": ["import"],
-            "env": {
-                "node": true
-            },
-            "rules": {
-                "lingui/no-unlocalized-strings": "off",
-                "no-restricted-globals": "off",
-                "no-restricted-properties": [
-                    "error",
-                    {
-                        "object": "Reflect",
-                        "property": "get",
-                        "message": "Use typed property access, `in` narrowing, or decode the value with Schema."
-                    },
-                    {
-                        "object": "Reflect",
-                        "property": "apply",
-                        "message": "Call the function directly with typed arguments."
-                    },
-                    {
-                        "object": "vi",
-                        "property": "mock",
-                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
-                    },
-                    {
-                        "object": "vi",
-                        "property": "doMock",
-                        "message": "Replace module mocking with a real dependency seam such as a test Layer."
-                    }
-                ],
-                "no-console": "off",
-                "no-await-in-loop": "off",
-                "func-style": "off",
-                "no-undefined": "off",
-                "max-lines": [
-                    "error",
-                    {
-                        "max": 300,
-                        "skipBlankLines": true,
-                        "skipComments": true
-                    }
-                ],
-                "import/max-dependencies": ["error", { "max": 20 }],
-                "max-statements": ["error", 45],
-                "no-unused-vars": "error",
-                "curly": "error",
-                "no-magic-numbers": [
-                    "error",
-                    {
-                        "ignore": [
-                            -20, -10, -1, 0, 0.05, 0.1, 0.5, 0.7, 0.8, 1, 1.2, 1.3, 1.8, 2, 2.5, 2.9, 3, 3.7, 4, 5, 6, 7, 8, 9, 10, 13, 20,
-                            30, 35, 40, 45, 50, 60, 70, 75, 99, 100, 155, 235, 300, 360, 400, 500, 600, 700, 800, 960, 999, 1000, 1200,
-                            3600, 8191, 0.01
-                        ]
-                    }
-                ],
-                "n/no-unsupported-features/node-builtins": [
-                    "error",
-                    {
-                        "allowExperimental": true
-                    }
-                ]
-            }
-        },
-        {
-            "files": ["e2e/**/*.ts", "tests/app-tests/scripts/**/*.{ts,mts,cts}", "apps/game-app/scripts/**/*.{ts,mts,cts}"],
-            "rules": {
-                "n/no-extraneous-import": "off"
-            }
-        },
-        {
-            "files": ["apps/landing-app/src/*/screen/*.screen.tsx"],
-            "rules": {
-                "max-lines-per-function": "off"
-            }
-        },
-        {
-            "files": ["packages/generator/test/sudoku/field-to-grid.test.ts"],
-            "rules": {
-                "oxc/erasing-op": "off"
-            },
-            "plugins": ["oxc"]
-        },
-        {
-            "files": ["**/*.{js,mjs,cjs}"],
-            "rules": {
-                "max-lines-per-function": "off",
-                "no-underscore-dangle": "off"
-            }
-        },
-        {
-            "files": [
-                "**/*.config.ts",
-                "apps/game-app/src/app/**",
-                "apps/game-app/vercel-functions/api/**",
-                "apps/landing-app/src/app/**",
-                "apps/mcp-app/src/index.ts",
-                "packages/lint/src/index.ts",
-                "tests/web-tests/global-setup.ts"
-            ],
-            "plugins": ["import"],
-            "rules": {
-                "import/no-default-export": "off"
-            }
-        },
-        {
-            "files": [
-                "apps/game-app/src/**/*.screen.tsx",
-                "apps/landing-app/src/*/screen/*.screen.tsx",
-                "apps/landing-app/scripts/generate-printables.ts",
-                "apps/landing-app/src/chrome/component/site-footer-nav.component.tsx",
-                "apps/landing-app/src/indexing/constant/page-metadata-registry.constant.ts",
-                "apps/landing-app/src/story/class/story-stage.class.ts",
-                "apps/landing-app/src/story/class/story-tiles.class.ts",
-                "apps/landing-app/src/technique/constant/technique-page-paths.constant.ts",
-                "packages/progress/test/database/migration.test.ts"
-            ],
-            "plugins": ["import"],
-            "rules": {
-                "import/max-dependencies": "off"
-            }
-        },
-        {
-            "files": [
-                "packages/techniques/src/@generic/class/unit-value-index.class.ts",
-                "packages/techniques/src/@generic/util/get-unique-values.util.ts",
-                "packages/techniques/src/almost-locked-set/class/almost-locked-set-scan.class.ts"
-            ],
-            "plugins": ["unicorn"],
-            "rules": {
-                "unicorn/no-new-array": "off"
-            }
-        },
-        {
-            "files": ["tests/web-tests/**"],
-            "plugins": ["unicorn"],
-            "rules": {
-                "unicorn/prefer-dom-node-dataset": "off"
-            }
-        },
-        {
-            "files": [
-                "packages/grid-vision/src/board/util/find-grid-board.util.ts",
-                "packages/grid-vision/src/board/util/find-grid-lattice.util.ts",
-                "packages/grid-vision/src/board/util/find-ridges.util.ts",
-                "packages/grid-vision/src/board/util/has-dark-ink.util.ts",
-                "packages/grid-vision/src/board/util/warp-board.util.ts",
-                "packages/grid-vision/src/glyph/util/extract-cell-glyph.util.ts",
-                "packages/grid-vision/src/glyph/util/read-board-ink.util.ts",
-                "packages/grid-vision/src/glyph/util/run-classifier-layer.util.ts",
-                "packages/grid-vision/src/image/util/adaptive-threshold.util.ts",
-                "packages/grid-vision/src/image/util/downscale-luma.util.ts",
-                "packages/grid-vision/src/image/util/invert-levels.util.ts"
-            ],
-            "plugins": ["typescript"],
-            "rules": {
-                "typescript/no-non-null-assertion": "off"
-            }
-        },
-        {
-            "files": ["packages/techniques/src/chain/technique/aic.technique.ts"],
-            "plugins": ["unicorn"],
-            "rules": {
-                "unicorn/prefer-at": "off"
-            }
-        },
-        {
-            "files": ["apps/game-app/src/selectors.ts", "apps/landing-app/src/site.ts"],
-            "rules": {
-                "architecture/no-barrel": ["error", { "packageWorkspaces": ["apps/game-app", "apps/landing-app"] }]
-            }
-        },
-        {
-            "files": ["apps/game-app/src/shell/constant/privacy-policy.constant.ts"],
-            "rules": {
-                "lingui/no-unlocalized-strings": "off"
-            }
-        },
-        {
-            "files": ["apps/game-app/src/@generic/util/alert.util.web.ts"],
-            "rules": {
-                "no-alert": "off"
-            }
-        },
-        {
-            "files": ["apps/game-app/src/game/constant/font-size-multipliers.constant.ts"],
-            "rules": {
-                "id-length": "off"
-            }
-        },
-        {
-            "files": [
-                "packages/grid-vision/src/glyph/util/extract-cell-glyph.util.ts",
-                "packages/grid-vision/src/glyph/util/read-board-ink.util.ts",
-                "packages/grid-vision/src/glyph/util/run-classifier-layer.util.ts",
-                "packages/grid-vision/src/image/util/label-components.util.ts",
-                "packages/solver-bitmask/src/bitmask/class/bitmask-grid-state.class.ts"
-            ],
-            "rules": {
-                "max-statements": "off"
-            }
-        },
-        {
-            "files": [
-                "packages/hell-corpus/src/corpus/util/decode-base64-bytes.util.ts",
-                "packages/hell-corpus/src/corpus/util/decode-corpus-rating.util.ts",
-                "packages/hell-corpus/src/corpus/util/decode-hell-corpus-record.util.ts",
-                "packages/hell-corpus/test/corpus/decode-hell-corpus-record.test.ts",
-                "packages/puzzle-forge/src/daily/util/get-daily-puzzle-seed.util.ts",
-                "packages/solver-bitmask/src/bitmask/class/bitmask-grid-state.class.ts",
-                "packages/solver-bitmask/src/bitmask/class/bitmask-solver.class.ts",
-                "packages/solver-bitmask/src/bitmask/util/bit-for-digit.util.ts",
-                "packages/solver-core/src/solver/util/create-seeded-random.util.ts",
-                "packages/solver-core/src/solver/util/is-complete-valid-grid.util.ts",
-                "packages/techniques/src/@generic/class/unit-value-index.class.ts",
-                "packages/techniques/src/@generic/util/count-mask-bits.util.ts",
-                "packages/techniques/src/@generic/util/get-position-bit.util.ts",
-                "packages/techniques/src/@generic/util/get-value-bit.util.ts",
-                "packages/techniques/src/@generic/util/has-mask-position.util.ts",
-                "packages/techniques/src/@generic/util/has-mask-value.util.ts",
-                "packages/techniques/src/@generic/util/has-single-bit.util.ts",
-                "packages/techniques/src/almost-locked-set/class/almost-locked-set-scan.class.ts",
-                "packages/techniques/src/almost-locked-set/technique/sue-de-coq.technique.ts",
-                "packages/techniques/src/fish/class/abstract-fish-technique.class.ts",
-                "packages/techniques/src/fish/technique/finned-fish.technique.ts",
-                "packages/techniques/src/forcing-chain/class/hypothesis-propagator.class.ts",
-                "packages/techniques/src/forcing-chain/util/create-forcing-chain-results.util.ts",
-                "packages/techniques/src/subset/technique/hidden-subset.technique.ts",
-                "packages/techniques/src/subset/technique/naked-subset.technique.ts",
-                "packages/techniques/src/technique-manager/class/singles-runner.class.ts"
-            ],
-            "rules": {
-                "no-bitwise": "off"
-            }
-        },
-        {
-            "files": [
-                "packages/encoder/test/**/*.test.ts",
-                "packages/progress/test/current-run/game-state-to-string.test.ts",
-                "packages/solver-core/src/solver/util/create-seeded-random.util.ts"
-            ],
-            "rules": {
-                "no-magic-numbers": "off"
-            }
-        },
-        {
-            "files": ["apps/game-app/src/app/history/[[]difficulty[]]/[[]completedAt[]].tsx"],
-            "plugins": ["unicorn"],
-            "rules": {
-                "unicorn/filename-case": "off"
-            }
-        },
-        {
-            "files": ["packages/progress/src/database/migration/000[1-9]-*.migration.ts"],
-            "rules": {
-                "architecture/export-matches-file-name": "off"
-            }
-        },
-        {
-            "files": ["packages/lint/**"],
-            "plugins": ["typescript"],
-            "rules": {
-                "@stylistic/padding-line-between-statements": "off",
-                "func-style": "off",
-                "max-statements": "off",
-                "no-comment-slop/no-prose-semicolon": "off",
-                "no-comment-slop/no-trailing-period": "off",
-                "no-comment-slop/prefer-jsdoc-for-members": "off",
-                "no-continue": "off",
-                "no-magic-numbers": "off",
-                "no-restricted-properties": "off",
-                "no-template-curly-in-string": "off",
-                "no-undefined": "off",
-                "prefer-destructuring": "off",
-                "prefer-template": "off",
-                "regexp/no-super-linear-move": "off",
-                "regexp/no-unused-capturing-group": "off",
-                "regexp/prefer-d": "off",
-                "regexp/use-ignore-case": "off",
-                "require-unicode-regexp": "off",
-                "typescript/strict-boolean-expressions": "off"
-            }
-        }
-    ]
+            "ignoreFunctions": ["format", "cva"]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/game-app/**/*.{ts,tsx}", "apps/landing-app/src/**/*.{ts,tsx}"],
+      "rules": {
+        "lingui/consistent-plural-format": "error",
+        "lingui/t-call-in-function": "error",
+        "lingui/no-single-tag-to-translate": "error",
+        "lingui/no-single-variables-to-translate": "error",
+        "lingui/no-trans-inside-trans": "error",
+        "lingui/no-expression-in-message": "error",
+        "lingui/no-plural-inside-trans": "error",
+        "lingui/require-directive-reset": "error",
+        "lingui/require-implicit-id": "error"
+      }
+    },
+    {
+      "files": [
+        "apps/landing-app/src/home/{component,screen}/*.tsx",
+        "apps/landing-app/src/story/component/{home-story,story-headline,story-hint,story-levels,story-scene}.component.tsx",
+        "apps/landing-app/src/chrome/component/*.tsx",
+        "apps/landing-app/src/product/component/store-badges.component.tsx",
+        "apps/landing-app/src/difficulty/component/difficulty-{playable,live}-board.component.tsx",
+        "apps/landing-app/src/difficulty/screen/*.tsx",
+        "apps/landing-app/src/lesson/component/how-to-play-faq.component.tsx",
+        "apps/landing-app/src/lesson/screen/how-to-play-page.screen.tsx",
+        "apps/landing-app/src/printable/component/*.tsx",
+        "apps/landing-app/src/printable/screen/printable-*.screen.tsx",
+        "apps/landing-app/src/technique/util/build-field-labels.util.ts"
+      ],
+      "rules": {
+        "lingui/no-unlocalized-strings": [
+          "error",
+          {
+            "ignore": ["^(?![A-Z])\\S+$", "^[A-Z0-9_-]+$", "use client"],
+            "ignoreNames": [
+              {
+                "regex": {
+                  "pattern": "className",
+                  "flags": "i"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["**/*.{ts,tsx}"],
+      "rules": {
+        "react/no-unknown-property": [
+          "error",
+          {
+            "ignore": ["popover", "popoverTarget", "popoverTargetAction"]
+          }
+        ],
+        "react/react-in-jsx-scope": "off",
+        "react/require-render-return": "error",
+        "@rnw-community/no-complex-jsx-logic": "error",
+        "react/jsx-filename-extension": [
+          "error",
+          {
+            "allow": "as-needed",
+            "extensions": [".tsx"]
+          }
+        ],
+        "react/jsx-max-depth": [
+          "error",
+          {
+            "max": 6
+          }
+        ],
+        "react/unsupported-syntax": "error",
+        "react/no-multi-comp": "error",
+        "react/jsx-fragments": "error",
+        "react/jsx-boolean-value": "error",
+        "react/jsx-curly-brace-presence": "error",
+        "react/jsx-pascal-case": "error",
+        "react/no-clone-element": "error",
+        "react/no-react-children": "error",
+        "react/prefer-function-component": "error",
+        "react/only-export-components": [
+          "error",
+          {
+            "allowExportNames": [
+              "metadata",
+              "viewport",
+              "generateMetadata",
+              "generateStaticParams",
+              "dynamicParams"
+            ]
+          }
+        ],
+        "eslint-react/no-context-provider": "error",
+        "eslint-react/no-forward-ref": "error",
+        "eslint-react/no-use-context": "error",
+        "eslint-react/use-state": "error",
+        "eslint-react/no-nested-lazy-component-declarations": "error",
+        "eslint-react/jsx-no-key-after-spread": "error",
+        "eslint-react/jsx-no-leaked-dollar": "error",
+        "eslint-react/jsx-no-leaked-semicolon": "error",
+        "eslint-react/web-api-no-leaked-event-listener": "error",
+        "eslint-react/web-api-no-leaked-fetch": "error",
+        "eslint-react/web-api-no-leaked-intersection-observer": "error",
+        "eslint-react/web-api-no-leaked-interval": "error",
+        "eslint-react/web-api-no-leaked-resize-observer": "error",
+        "react-effect/no-event-handler": "error",
+        "react-effect/no-pass-live-state-to-parent": "error",
+        "react-effect/no-external-store-subscription": "error",
+        "react/self-closing-comp": "error",
+        "react/capitalized-calls": "error",
+        "react/exhaustive-effect-dependencies": "off",
+        "react/no-array-index-key": "off",
+        "react/no-unstable-nested-components": ["error", { "allowAsProps": true }],
+        "react-effect/no-adjust-state-on-prop-change": "error",
+        "react-effect/no-chain-state-updates": "error",
+        "react-effect/no-derived-state": "error",
+        "react-effect/no-initialize-state": "error",
+        "react-effect/no-pass-data-to-parent": "error",
+        "react-effect/no-reset-all-state-on-prop-change": "error"
+      },
+      "plugins": ["react"]
+    },
+    {
+      "files": ["**/*.tsx"],
+      "rules": {
+        "suuudokuuu/no-leaked-jsx-and": "error"
+      }
+    },
+    {
+      "files": ["apps/game-app/**/*.tsx", "packages/ui/**/*.tsx"],
+      "rules": {
+        "react-native/no-inline-styles": "error",
+        "react-native/no-raw-text": [
+          "error",
+          {
+            "skip": ["Trans", "BlackText", "ScoringListItem"]
+          }
+        ],
+        "react-native/no-single-element-style-arrays": "error",
+        "react-native/split-platform-components": "error"
+      }
+    },
+    {
+      "files": ["packages/field-dom/**/*.tsx", "apps/landing-app/**/*.tsx"],
+      "plugins": ["jsx-a11y", "react"],
+      "rules": {
+        "react/button-has-type": "error",
+        "jsx-a11y/control-has-associated-label": "off",
+        "jsx-a11y/interactive-supports-focus": "off",
+        "jsx-a11y/prefer-tag-over-role": "off"
+      }
+    },
+    {
+      "files": ["apps/landing-app/**/*.{ts,tsx}"],
+      "plugins": ["nextjs", "unicorn"],
+      "rules": {
+        "no-restricted-syntax": [
+          "error",
+          {
+            "selector": "CallExpression[callee.name=/^(buildLocalizedPagePath|getActiveLocale)$/]:not(:function *)",
+            "message": "Runs before a locale is active. Call it inside the component."
+          },
+          {
+            "selector": ":matches(ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression, TSImportType)[source.value=/^\\.(?!.*\\.([cm]?tsx?|json|css|ttf)$)/], ImportExpression[source.type!='Literal'], NewExpression[callee.name=/^(Shared)?Worker$/] Literal[value=/^\\.(?!.*\\.([cm]?tsx?|json|css|ttf)$)/]",
+            "message": "Name the file with its ending, in a plain string."
+          }
+        ],
+        "nextjs/no-img-element": "off",
+        "unicorn/prefer-response-static-json": "error"
+      }
+    },
+    {
+      "files": ["**/*.service.ts", "**/*.repository.ts"],
+      "rules": {
+        "max-lines-per-function": "off"
+      }
+    },
+    {
+      "files": ["apps/game-app/{vercel-functions,scripts}/**/*.{ts,tsx}"],
+      "rules": {
+        "lingui/no-unlocalized-strings": "off"
+      }
+    },
+    {
+      "files": ["**/*.spec.ts", "**/*.spec.tsx", "**/test/**/*.test.ts", "**/test/**/*.test.tsx"],
+      "rules": {
+        "vitest/no-identical-title": "error",
+        "vitest/no-import-node-test": "error",
+        "vitest/no-interpolation-in-snapshots": "error",
+        "vitest/no-mocks-import": "error",
+        "vitest/no-unneeded-async-expect-function": "error",
+        "vitest/prefer-called-exactly-once-with": "error",
+        "no-await-in-loop": "off",
+        "lingui/no-unlocalized-strings": "off",
+        "no-undefined": "off",
+        "max-lines-per-function": "off",
+        "max-lines": "off",
+        "max-statements": "off",
+        "vitest/no-conditional-in-test": "off",
+        "bun:test/no-commented-out-tests": "error",
+        "bun:test/no-conditional-expect": "error",
+        "bun:test/no-conditional-tests": "error",
+        "bun:test/no-disabled-tests": "error",
+        "bun:test/no-focused-tests": "error",
+        "bun:test/no-identical-title": "error",
+        "bun:test/no-interpolation-in-snapshots": "error",
+        "bun:test/no-standalone-expect": [
+          "error",
+          {
+            "additionalTestBlockFunctions": [
+              "it",
+              "it.effect",
+              "it.effect.each",
+              "it.scoped",
+              "it.live"
+            ]
+          }
+        ],
+        "bun:test/no-unneeded-async-expect-function": "error",
+        "bun:test/prefer-snapshot-hint": "error",
+        "bun:test/require-mock-type-parameters": "error",
+        "bun:test/valid-describe-callback": "error",
+        "bun:test/valid-expect": "error",
+        "bun:test/valid-expect-in-promise": "error",
+        "bun:test/valid-title": "error",
+        "bun:test/warn-todo": "error",
+        "no-restricted-properties": [
+          "error",
+          {
+            "property": "toSorted",
+            "message": "The Hermes engine the app ships has no Array#toSorted. Sort a copy with [...items].sort()."
+          },
+          {
+            "object": "Reflect",
+            "property": "get",
+            "message": "Use typed property access, `in` narrowing, or decode the value with Schema."
+          },
+          {
+            "object": "Reflect",
+            "property": "apply",
+            "message": "Call the function directly with typed arguments."
+          },
+          {
+            "object": "globalThis",
+            "property": "crypto",
+            "message": "The Hermes engine the app ships has no global crypto."
+          },
+          {
+            "object": "globalThis",
+            "property": "SharedArrayBuffer",
+            "message": "The Hermes engine the app ships has no SharedArrayBuffer."
+          },
+          {
+            "object": "globalThis",
+            "property": "Atomics",
+            "message": "The Hermes engine the app ships has no Atomics."
+          },
+          {
+            "object": "Intl",
+            "property": "Segmenter",
+            "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
+          },
+          {
+            "object": "Intl",
+            "property": "ListFormat",
+            "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
+          },
+          {
+            "object": "Intl",
+            "property": "RelativeTimeFormat",
+            "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
+          },
+          {
+            "object": "Intl",
+            "property": "DisplayNames",
+            "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
+          },
+          {
+            "object": "Intl",
+            "property": "Locale",
+            "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
+          },
+          {
+            "object": "Intl",
+            "property": "supportedValuesOf",
+            "message": "The Hermes engine the app ships implements only Intl.Collator, Intl.DateTimeFormat, Intl.NumberFormat and Intl.getCanonicalLocales."
+          },
+          {
+            "object": "vi",
+            "property": "mock",
+            "message": "Replace module mocking with a real dependency seam such as a test Layer."
+          },
+          {
+            "object": "vi",
+            "property": "doMock",
+            "message": "Replace module mocking with a real dependency seam such as a test Layer."
+          },
+          {
+            "object": "mock",
+            "property": "module",
+            "message": "Replace module mocking with a real dependency seam such as a test Layer."
+          },
+          {
+            "object": "jest",
+            "property": "mock",
+            "message": "Replace module mocking with a real dependency seam such as a test Layer."
+          },
+          {
+            "object": "jest",
+            "property": "doMock",
+            "message": "Replace module mocking with a real dependency seam such as a test Layer."
+          },
+          {
+            "property": "only",
+            "message": "A focused test silently skips every other test."
+          }
+        ]
+      },
+      "plugins": ["vitest", "promise"]
+    },
+    {
+      "files": [
+        "e2e/**/*.ts",
+        "tests/app-tests/scripts/**/*.{ts,mts,cts,js,mjs,cjs}",
+        "{apps,packages}/*/scripts/**/*.{ts,mts,cts,js,mjs,cjs}",
+        "scripts/**/*.{ts,mts,cts,js,mjs,cjs}"
+      ],
+      "plugins": ["import"],
+      "env": {
+        "node": true
+      },
+      "rules": {
+        "lingui/no-unlocalized-strings": "off",
+        "no-restricted-globals": "off",
+        "no-restricted-properties": [
+          "error",
+          {
+            "object": "Reflect",
+            "property": "get",
+            "message": "Use typed property access, `in` narrowing, or decode the value with Schema."
+          },
+          {
+            "object": "Reflect",
+            "property": "apply",
+            "message": "Call the function directly with typed arguments."
+          },
+          {
+            "object": "vi",
+            "property": "mock",
+            "message": "Replace module mocking with a real dependency seam such as a test Layer."
+          },
+          {
+            "object": "vi",
+            "property": "doMock",
+            "message": "Replace module mocking with a real dependency seam such as a test Layer."
+          }
+        ],
+        "no-console": "off",
+        "no-await-in-loop": "off",
+        "func-style": "off",
+        "no-undefined": "off",
+        "max-lines": [
+          "error",
+          {
+            "max": 300,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ],
+        "import/max-dependencies": ["error", { "max": 20 }],
+        "max-statements": ["error", 45],
+        "no-unused-vars": "error",
+        "curly": "error",
+        "no-magic-numbers": [
+          "error",
+          {
+            "ignore": [
+              -20, -10, -1, 0, 0.05, 0.1, 0.5, 0.7, 0.8, 1, 1.2, 1.3, 1.8, 2, 2.5, 2.9, 3, 3.7, 4,
+              5, 6, 7, 8, 9, 10, 13, 20, 30, 35, 40, 45, 50, 60, 70, 75, 99, 100, 155, 235, 300,
+              360, 400, 500, 600, 700, 800, 960, 999, 1000, 1200, 3600, 8191, 0.01
+            ]
+          }
+        ],
+        "n/no-unsupported-features/node-builtins": [
+          "error",
+          {
+            "allowExperimental": true
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "e2e/**/*.ts",
+        "tests/app-tests/scripts/**/*.{ts,mts,cts}",
+        "apps/game-app/scripts/**/*.{ts,mts,cts}"
+      ],
+      "rules": {
+        "n/no-extraneous-import": "off"
+      }
+    },
+    {
+      "files": ["apps/landing-app/src/*/screen/*.screen.tsx"],
+      "rules": {
+        "max-lines-per-function": "off"
+      }
+    },
+    {
+      "files": ["packages/generator/test/sudoku/field-to-grid.test.ts"],
+      "rules": {
+        "oxc/erasing-op": "off"
+      },
+      "plugins": ["oxc"]
+    },
+    {
+      "files": ["**/*.{js,mjs,cjs}"],
+      "rules": {
+        "max-lines-per-function": "off",
+        "no-underscore-dangle": "off"
+      }
+    },
+    {
+      "files": [
+        "**/*.config.ts",
+        "apps/game-app/src/app/**",
+        "apps/game-app/vercel-functions/api/**",
+        "apps/landing-app/src/app/**",
+        "apps/mcp-app/src/index.ts",
+        "packages/lint/src/index.ts",
+        "tests/web-tests/global-setup.ts"
+      ],
+      "plugins": ["import"],
+      "rules": {
+        "import/no-default-export": "off"
+      }
+    },
+    {
+      "files": [
+        "apps/game-app/src/**/*.screen.tsx",
+        "apps/landing-app/src/*/screen/*.screen.tsx",
+        "apps/landing-app/scripts/generate-printables.ts",
+        "apps/landing-app/src/chrome/component/site-footer-nav.component.tsx",
+        "apps/landing-app/src/indexing/constant/page-metadata-registry.constant.ts",
+        "apps/landing-app/src/story/class/story-stage.class.ts",
+        "apps/landing-app/src/story/class/story-tiles.class.ts",
+        "apps/landing-app/src/technique/constant/technique-page-paths.constant.ts",
+        "packages/progress/test/database/migration.test.ts"
+      ],
+      "plugins": ["import"],
+      "rules": {
+        "import/max-dependencies": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/techniques/src/@generic/class/unit-value-index.class.ts",
+        "packages/techniques/src/@generic/util/get-unique-values.util.ts",
+        "packages/techniques/src/almost-locked-set/class/almost-locked-set-scan.class.ts"
+      ],
+      "plugins": ["unicorn"],
+      "rules": {
+        "unicorn/no-new-array": "off"
+      }
+    },
+    {
+      "files": ["tests/web-tests/**"],
+      "plugins": ["unicorn"],
+      "rules": {
+        "unicorn/prefer-dom-node-dataset": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/grid-vision/src/board/util/find-grid-board.util.ts",
+        "packages/grid-vision/src/board/util/find-grid-lattice.util.ts",
+        "packages/grid-vision/src/board/util/find-ridges.util.ts",
+        "packages/grid-vision/src/board/util/has-dark-ink.util.ts",
+        "packages/grid-vision/src/board/util/warp-board.util.ts",
+        "packages/grid-vision/src/glyph/util/extract-cell-glyph.util.ts",
+        "packages/grid-vision/src/glyph/util/read-board-ink.util.ts",
+        "packages/grid-vision/src/glyph/util/run-classifier-layer.util.ts",
+        "packages/grid-vision/src/image/util/adaptive-threshold.util.ts",
+        "packages/grid-vision/src/image/util/downscale-luma.util.ts",
+        "packages/grid-vision/src/image/util/invert-levels.util.ts"
+      ],
+      "plugins": ["typescript"],
+      "rules": {
+        "typescript/no-non-null-assertion": "off"
+      }
+    },
+    {
+      "files": ["packages/techniques/src/chain/technique/aic.technique.ts"],
+      "plugins": ["unicorn"],
+      "rules": {
+        "unicorn/prefer-at": "off"
+      }
+    },
+    {
+      "files": ["apps/game-app/src/selectors.ts", "apps/landing-app/src/site.ts"],
+      "rules": {
+        "architecture/no-barrel": [
+          "error",
+          { "packageWorkspaces": ["apps/game-app", "apps/landing-app"] }
+        ]
+      }
+    },
+    {
+      "files": ["apps/game-app/src/shell/constant/privacy-policy.constant.ts"],
+      "rules": {
+        "lingui/no-unlocalized-strings": "off"
+      }
+    },
+    {
+      "files": ["apps/game-app/src/@generic/util/alert.util.web.ts"],
+      "rules": {
+        "no-alert": "off"
+      }
+    },
+    {
+      "files": ["apps/game-app/src/game/constant/font-size-multipliers.constant.ts"],
+      "rules": {
+        "id-length": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/grid-vision/src/glyph/util/extract-cell-glyph.util.ts",
+        "packages/grid-vision/src/glyph/util/read-board-ink.util.ts",
+        "packages/grid-vision/src/glyph/util/run-classifier-layer.util.ts",
+        "packages/grid-vision/src/image/util/label-components.util.ts",
+        "packages/solver-bitmask/src/bitmask/class/bitmask-grid-state.class.ts"
+      ],
+      "rules": {
+        "max-statements": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/hell-corpus/src/corpus/util/decode-base64-bytes.util.ts",
+        "packages/hell-corpus/src/corpus/util/decode-corpus-rating.util.ts",
+        "packages/hell-corpus/src/corpus/util/decode-hell-corpus-record.util.ts",
+        "packages/hell-corpus/test/corpus/decode-hell-corpus-record.test.ts",
+        "packages/puzzle-forge/src/daily/util/get-daily-puzzle-seed.util.ts",
+        "packages/solver-bitmask/src/bitmask/class/bitmask-grid-state.class.ts",
+        "packages/solver-bitmask/src/bitmask/class/bitmask-solver.class.ts",
+        "packages/solver-bitmask/src/bitmask/util/bit-for-digit.util.ts",
+        "packages/solver-core/src/solver/util/create-seeded-random.util.ts",
+        "packages/solver-core/src/solver/util/is-complete-valid-grid.util.ts",
+        "packages/techniques/src/@generic/class/unit-value-index.class.ts",
+        "packages/techniques/src/@generic/util/count-mask-bits.util.ts",
+        "packages/techniques/src/@generic/util/get-position-bit.util.ts",
+        "packages/techniques/src/@generic/util/get-value-bit.util.ts",
+        "packages/techniques/src/@generic/util/has-mask-position.util.ts",
+        "packages/techniques/src/@generic/util/has-mask-value.util.ts",
+        "packages/techniques/src/@generic/util/has-single-bit.util.ts",
+        "packages/techniques/src/almost-locked-set/class/almost-locked-set-scan.class.ts",
+        "packages/techniques/src/almost-locked-set/technique/sue-de-coq.technique.ts",
+        "packages/techniques/src/fish/class/abstract-fish-technique.class.ts",
+        "packages/techniques/src/fish/technique/finned-fish.technique.ts",
+        "packages/techniques/src/forcing-chain/class/hypothesis-propagator.class.ts",
+        "packages/techniques/src/forcing-chain/util/create-forcing-chain-results.util.ts",
+        "packages/techniques/src/subset/technique/hidden-subset.technique.ts",
+        "packages/techniques/src/subset/technique/naked-subset.technique.ts",
+        "packages/techniques/src/technique-manager/class/singles-runner.class.ts"
+      ],
+      "rules": {
+        "no-bitwise": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/encoder/test/**/*.test.ts",
+        "packages/progress/test/current-run/game-state-to-string.test.ts",
+        "packages/solver-core/src/solver/util/create-seeded-random.util.ts"
+      ],
+      "rules": {
+        "no-magic-numbers": "off"
+      }
+    },
+    {
+      "files": ["apps/game-app/src/app/history/[[]difficulty[]]/[[]completedAt[]].tsx"],
+      "plugins": ["unicorn"],
+      "rules": {
+        "unicorn/filename-case": "off"
+      }
+    },
+    {
+      "files": ["packages/progress/src/database/migration/000[1-9]-*.migration.ts"],
+      "rules": {
+        "architecture/export-matches-file-name": "off"
+      }
+    },
+    {
+      "files": ["packages/lint/**"],
+      "plugins": ["typescript"],
+      "rules": {
+        "@stylistic/padding-line-between-statements": "off",
+        "func-style": "off",
+        "max-statements": "off",
+        "no-comment-slop/no-prose-semicolon": "off",
+        "no-comment-slop/no-trailing-period": "off",
+        "no-comment-slop/prefer-jsdoc-for-members": "off",
+        "no-continue": "off",
+        "no-magic-numbers": "off",
+        "no-restricted-properties": "off",
+        "no-template-curly-in-string": "off",
+        "no-undefined": "off",
+        "prefer-destructuring": "off",
+        "prefer-template": "off",
+        "regexp/no-super-linear-move": "off",
+        "regexp/no-unused-capturing-group": "off",
+        "regexp/prefer-d": "off",
+        "regexp/use-ignore-case": "off",
+        "require-unicode-regexp": "off",
+        "typescript/strict-boolean-expressions": "off"
+      }
+    }
+  ]
 }

@@ -1,5 +1,5 @@
 export interface RatedSamplePuzzleInterface {
-    puzzle: string;
-    rating: number;
-    isRatingCeiling: boolean;
+  puzzle: string;
+  rating: number;
+  isRatingCeiling: boolean;
 }

@@ -1,5 +1,5 @@
-declare module '*.ttf' {
-    const fontSource: number | string;
+declare module "*.ttf" {
+  const fontSource: number | string;
 
-    export default fontSource;
+  export default fontSource;
 }

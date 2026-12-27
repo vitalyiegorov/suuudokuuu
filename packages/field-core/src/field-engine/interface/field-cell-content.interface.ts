@@ -1,10 +1,10 @@
-import type { CellInterface } from '@suuudokuuu/generator';
+import type { CellInterface } from "@suuudokuuu/generator";
 
 export interface FieldCellContentInterface {
-    readonly candidates: readonly number[];
-    readonly cell: CellInterface;
-    readonly eliminatedCandidates: readonly number[];
-    readonly isActive: boolean;
-    readonly isEmpty: boolean;
-    readonly isWrong: boolean;
+  readonly candidates: readonly number[];
+  readonly cell: CellInterface;
+  readonly eliminatedCandidates: readonly number[];
+  readonly isActive: boolean;
+  readonly isEmpty: boolean;
+  readonly isWrong: boolean;
 }

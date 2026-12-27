@@ -1,157 +1,157 @@
 name: Web E2E
 
 on:
-    workflow_call:
-        inputs:
-            ref:
-                description: Commit to test; empty tests the commit that started the run.
-                type: string
-                default: ''
-        secrets:
-            VERCEL_TOKEN:
-                description: Turbo remote-cache token; the build still runs without it.
-                required: false
-    workflow_dispatch:
-    push:
-        branches: [main]
-        # The web export and the landing site together pull in every workspace
-        # package, so only non-code paths (docs, reports, agent files) are left out.
-        paths:
-            - 'apps/**'
-            - 'packages/**'
-            - 'tests/web-tests/**'
-            - 'patches/**'
-            - 'types/**'
-            - 'package.json'
-            - 'bun.lock'
-            - 'bunfig.toml'
-            - 'tsconfig*.json'
-            - 'turbo.json'
-            - '.github/workflows/web-e2e.yml'
-            - '.github/workflows/tested-tree.yml'
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit to test; empty tests the commit that started the run.
+        type: string
+        default: ""
+    secrets:
+      VERCEL_TOKEN:
+        description: Turbo remote-cache token; the build still runs without it.
+        required: false
+  workflow_dispatch:
+  push:
+    branches: [main]
+    # The web export and the landing site together pull in every workspace
+    # package, so only non-code paths (docs, reports, agent files) are left out.
+    paths:
+      - "apps/**"
+      - "packages/**"
+      - "tests/web-tests/**"
+      - "patches/**"
+      - "types/**"
+      - "package.json"
+      - "bun.lock"
+      - "bunfig.toml"
+      - "tsconfig*.json"
+      - "turbo.json"
+      - ".github/workflows/web-e2e.yml"
+      - ".github/workflows/tested-tree.yml"
 
 permissions:
-    contents: read
+  contents: read
 
 concurrency:
-    group: web-e2e-${{ github.workflow }}-${{ github.ref }}
-    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: web-e2e-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-    TURBO_TEAM: vitalyiegorov
-    TURBO_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-    EXPO_NO_TELEMETRY: '1'
-    LANDING_BUILD_DATE: '2026-11-14'
+  TURBO_TEAM: vitalyiegorov
+  TURBO_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+  EXPO_NO_TELEMETRY: "1"
+  LANDING_BUILD_DATE: "2026-11-14"
 
 jobs:
-    tested:
-        name: Tested tree
-        if: ${{ github.event_name == 'push' && !inputs.ref }}
-        permissions:
-            contents: read
-            actions: read
-            pull-requests: read
-        uses: ./.github/workflows/tested-tree.yml
+  tested:
+    name: Tested tree
+    if: ${{ github.event_name == 'push' && !inputs.ref }}
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    uses: ./.github/workflows/tested-tree.yml
+    with:
+      suites: '["web-e2e / Playwright web E2E"]'
+
+  playwright:
+    name: Playwright web E2E
+    needs: [tested]
+    if: ${{ !cancelled() && needs.tested.outputs.passed != 'true' }}
+    runs-on: [self-hosted, linux-portable-4x8]
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-            suites: '["web-e2e / Playwright web E2E"]'
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/apps/game-app/fastlane/screenshots/variants
+            !/apps/game-app/fastlane/metadata/android
+            !/apps/game-app/fastlane/creative-assets
+          sparse-checkout-cone-mode: false
 
-    playwright:
-        name: Playwright web E2E
-        needs: [tested]
-        if: ${{ !cancelled() && needs.tested.outputs.passed != 'true' }}
-        runs-on: [self-hosted, linux-portable-4x8]
-        timeout-minutes: 20
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                  ref: ${{ inputs.ref }}
-                  persist-credentials: false
-                  filter: blob:none
-                  sparse-checkout: |
-                      /*
-                      !/apps/game-app/fastlane/screenshots/variants
-                      !/apps/game-app/fastlane/metadata/android
-                      !/apps/game-app/fastlane/creative-assets
-                  sparse-checkout-cone-mode: false
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+          no-cache: true
 
-            - name: Setup Bun
-              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-              with:
-                  bun-version-file: package.json
-                  no-cache: true
+      - name: Restore Bun's install cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
 
-            - name: Restore Bun's install cache
-              uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-              with:
-                  path: ~/.bun/install/cache
-                  key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
-                  restore-keys: bun-${{ runner.os }}-
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
 
-            - name: Setup Node
-              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-              with:
-                  node-version-file: .nvmrc
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
 
-            - name: Install dependencies
-              run: bun install --frozen-lockfile
+      - name: Export Expo web build
+        run: bunx --no-install turbo run export:web --filter=@suuudokuuu/game-app
 
-            - name: Export Expo web build
-              run: bunx --no-install turbo run export:web --filter=@suuudokuuu/game-app
+      - name: Build landing export
+        run: bunx --no-install turbo run build --filter=@suuudokuuu/landing-app
 
-            - name: Build landing export
-              run: bunx --no-install turbo run build --filter=@suuudokuuu/landing-app
+      - name: Check landing hreflang clusters
+        run: bun run --cwd apps/landing-app check:hreflang
 
-            - name: Check landing hreflang clusters
-              run: bun run --cwd apps/landing-app check:hreflang
+      - name: Check landing content overlap
+        run: bun run --cwd apps/landing-app check:content-overlap
 
-            - name: Check landing content overlap
-              run: bun run --cwd apps/landing-app check:content-overlap
+      - name: Resolve the Playwright version
+        id: playwright-version
+        working-directory: tests/web-tests
+        run: echo "version=$(bunx --no-install playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
 
-            - name: Resolve the Playwright version
-              id: playwright-version
-              working-directory: tests/web-tests
-              run: echo "version=$(bunx --no-install playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright-version.outputs.version }}-chromium-webkit
 
-            - name: Cache Playwright browsers
-              id: playwright-cache
-              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-              with:
-                  path: ~/.cache/ms-playwright
-                  key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright-version.outputs.version }}-chromium-webkit
+      - name: Install Playwright browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        working-directory: tests/web-tests
+        run: bunx --no-install playwright install --with-deps chromium webkit
 
-            - name: Install Playwright browsers
-              if: steps.playwright-cache.outputs.cache-hit != 'true'
-              working-directory: tests/web-tests
-              run: bunx --no-install playwright install --with-deps chromium webkit
+      - name: Install Playwright OS dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        working-directory: tests/web-tests
+        run: bunx --no-install playwright install-deps chromium webkit
 
-            - name: Install Playwright OS dependencies
-              if: steps.playwright-cache.outputs.cache-hit == 'true'
-              working-directory: tests/web-tests
-              run: bunx --no-install playwright install-deps chromium webkit
+      - name: Check landing Lighthouse budgets
+        run: |
+          CHROME_PATH="$(cd tests/web-tests && node -p "require('@playwright/test').chromium.executablePath()")" bun run --cwd apps/landing-app check:lighthouse
 
-            - name: Check landing Lighthouse budgets
-              run: |
-                  CHROME_PATH="$(cd tests/web-tests && node -p "require('@playwright/test').chromium.executablePath()")" bun run --cwd apps/landing-app check:lighthouse
+      - name: Upload Lighthouse reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-report
+          path: apps/landing-app/.lighthouseci
+          include-hidden-files: true
+          retention-days: 7
 
-            - name: Upload Lighthouse reports
-              if: ${{ !cancelled() }}
-              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-              with:
-                  name: lighthouse-report
-                  path: apps/landing-app/.lighthouseci
-                  include-hidden-files: true
-                  retention-days: 7
+      - name: Run Playwright web E2E
+        run: bun run --cwd tests/web-tests test:e2e
 
-            - name: Run Playwright web E2E
-              run: bun run --cwd tests/web-tests test:e2e
-
-            - name: Upload Playwright report
-              if: failure()
-              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-              with:
-                  name: playwright-report
-                  path: |
-                      tests/web-tests/playwright-report
-                      tests/web-tests/test-results
-                  retention-days: 7
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            tests/web-tests/playwright-report
+            tests/web-tests/test-results
+          retention-days: 7

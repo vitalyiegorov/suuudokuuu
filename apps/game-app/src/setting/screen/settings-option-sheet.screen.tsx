@@ -1,13 +1,13 @@
-import { Redirect, router, useLocalSearchParams } from 'expo-router';
-import { useEffect } from 'react';
-import { useWindowDimensions } from 'react-native';
+import { Redirect, router, useLocalSearchParams } from "expo-router";
+import { useEffect } from "react";
+import { useWindowDimensions } from "react-native";
 
-import { isDefined } from '@rnw-community/shared';
+import { isDefined } from "@rnw-community/shared";
 
-import { HomeHrefConstant } from '../../@generic/constant/home-href.constant.ts';
-import { SheetFrame } from '../../chrome/component/sheet-frame.component.tsx';
-import { SettingsOptionSheet } from '../component/settings-option-sheet.component.tsx';
-import { useSettingsOptionSheetConfig } from '../hook/use-settings-option-sheet-config.hook.ts';
+import { HomeHrefConstant } from "../../@generic/constant/home-href.constant.ts";
+import { SheetFrame } from "../../chrome/component/sheet-frame.component.tsx";
+import { SettingsOptionSheet } from "../component/settings-option-sheet.component.tsx";
+import { useSettingsOptionSheetConfig } from "../hook/use-settings-option-sheet-config.hook.ts";
 
 const BaseContentHeight = 147;
 const CompactMaxOptionCount = 4;
@@ -19,40 +19,48 @@ const MinimumScreenHeight = 1;
 const RowMinHeight = 68;
 
 const getAllowedDetents = (optionCount: number, screenHeight: number) => {
-    const contentHeight = BaseContentHeight + RowMinHeight * optionCount;
-    const measuredScreenHeight = Math.max(screenHeight, MinimumScreenHeight);
-    const unclampedDetent = contentHeight / measuredScreenHeight;
-    const boundedDetent = Math.min(Math.max(unclampedDetent, MinInitialDetent), MaxInitialDetent);
-    const initialDetent = Math.ceil(boundedDetent * DetentPrecision) / DetentPrecision;
+  const contentHeight = BaseContentHeight + RowMinHeight * optionCount;
+  const measuredScreenHeight = Math.max(screenHeight, MinimumScreenHeight);
+  const unclampedDetent = contentHeight / measuredScreenHeight;
+  const boundedDetent = Math.min(Math.max(unclampedDetent, MinInitialDetent), MaxInitialDetent);
+  const initialDetent = Math.ceil(boundedDetent * DetentPrecision) / DetentPrecision;
 
-    if (optionCount <= CompactMaxOptionCount) {
-        return [initialDetent];
-    }
+  if (optionCount <= CompactMaxOptionCount) {
+    return [initialDetent];
+  }
 
-    return [initialDetent, ExpandedDetent];
+  return [initialDetent, ExpandedDetent];
 };
 
 export const SettingsOptionSheetScreen = () => {
-    const { height } = useWindowDimensions();
-    const params = useLocalSearchParams<{ setting?: string | string[] }>();
-    const setting = Array.isArray(params.setting) ? null : (params.setting ?? null);
-    const config = useSettingsOptionSheetConfig(setting);
+  const { height } = useWindowDimensions();
+  const params = useLocalSearchParams<{ setting?: string | string[] }>();
+  const setting = Array.isArray(params.setting) ? null : (params.setting ?? null);
+  const config = useSettingsOptionSheetConfig(setting);
 
-    const canGoBack = router.canGoBack();
+  const canGoBack = router.canGoBack();
 
-    useEffect(() => {
-        if (!isDefined(config) && canGoBack) {
-            router.back();
-        }
-    }, [config, canGoBack]);
-
-    if (!isDefined(config)) {
-        return canGoBack ? null : <Redirect href={HomeHrefConstant} />;
+  useEffect(() => {
+    if (!isDefined(config) && canGoBack) {
+      router.back();
     }
+  }, [config, canGoBack]);
 
-    return (
-        <SheetFrame accessibilityLabel={config.title} detents={getAllowedDetents(config.items.length, height)} isContentSized>
-            <SettingsOptionSheet description={config.description} items={config.items} title={config.title} />
-        </SheetFrame>
-    );
+  if (!isDefined(config)) {
+    return canGoBack ? null : <Redirect href={HomeHrefConstant} />;
+  }
+
+  return (
+    <SheetFrame
+      accessibilityLabel={config.title}
+      detents={getAllowedDetents(config.items.length, height)}
+      isContentSized
+    >
+      <SettingsOptionSheet
+        description={config.description}
+        items={config.items}
+        title={config.title}
+      />
+    </SheetFrame>
+  );
 };

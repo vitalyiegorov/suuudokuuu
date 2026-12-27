@@ -1,38 +1,38 @@
-import { useLingui } from '@lingui/react';
-import { use } from 'react';
-import { View } from 'react-native';
+import { useLingui } from "@lingui/react";
+import { use } from "react";
+import { View } from "react-native";
 
-import { techniqueLabelsConstant } from '../../@generic/constant/technique-labels.constant.ts';
-import { BlackText } from '../../chrome/component/black-text.component.tsx';
-import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { HistoryTechniqueChipStyles as styles } from '../style/history-technique-chip.style.ts';
+import { techniqueLabelsConstant } from "../../@generic/constant/technique-labels.constant.ts";
+import { BlackText } from "../../chrome/component/black-text.component.tsx";
+import { ThemeContext } from "../../theme/context/theme.context.ts";
+import { HistoryTechniqueChipStyles as styles } from "../style/history-technique-chip.style.ts";
 
-import { HistoryTechniqueTierGlyph } from './history-technique-tier-glyph.component.tsx';
+import { HistoryTechniqueTierGlyph } from "./history-technique-tier-glyph.component.tsx";
 
-import type { TechniqueUsageInterface } from '../interface/technique-usage.interface.ts';
+import type { TechniqueUsageInterface } from "../interface/technique-usage.interface.ts";
 
 const GlyphSize = 16;
 const GlyphGap = 2;
 
 interface Props {
-    readonly usage: TechniqueUsageInterface;
-    readonly testID?: string;
+  readonly usage: TechniqueUsageInterface;
+  readonly testID?: string;
 }
 
 export const HistoryTechniqueChip = ({ usage, testID }: Props) => {
-    const { _ } = useLingui();
-    const { theme } = use(ThemeContext);
+  const { _ } = useLingui();
+  const { theme } = use(ThemeContext);
 
-    const chipStyles = [styles.chip, { backgroundColor: theme.colors.ink }];
-    const labelStyles = [styles.label, { color: theme.colors.inkText }];
-    const techniqueLabel = _(techniqueLabelsConstant[usage.technique]);
+  const chipStyles = [styles.chip, { backgroundColor: theme.colors.ink }];
+  const labelStyles = [styles.label, { color: theme.colors.inkText }];
+  const techniqueLabel = _(techniqueLabelsConstant[usage.technique]);
 
-    return (
-        <View style={chipStyles} testID={testID}>
-            <HistoryTechniqueTierGlyph gap={GlyphGap} size={GlyphSize} technique={usage.technique} />
-            <BlackText numberOfLines={1} style={labelStyles}>
-                {`${techniqueLabel} ×${usage.count}`}
-            </BlackText>
-        </View>
-    );
+  return (
+    <View style={chipStyles} testID={testID}>
+      <HistoryTechniqueTierGlyph gap={GlyphGap} size={GlyphSize} technique={usage.technique} />
+      <BlackText numberOfLines={1} style={labelStyles}>
+        {`${techniqueLabel} ×${usage.count}`}
+      </BlackText>
+    </View>
+  );
 };

@@ -1,10 +1,10 @@
-import { StyleSheet } from 'react-native-unistyles';
+import { StyleSheet } from "react-native-unistyles";
 
-const whiteColor = '#ffffff';
+const whiteColor = "#ffffff";
 
 export const CandidateInputItemStyles = StyleSheet.create(() => ({
-    button: {
-        backgroundColor: whiteColor,
-        borderWidth: 2
-    }
+  button: {
+    backgroundColor: whiteColor,
+    borderWidth: 2,
+  },
 }));
