@@ -186,11 +186,11 @@ and must be resolved before the project can be widened:
 
 The solving test in `15.daily-challenge.spec.ts` keeps the winner screen from waiting on storage, move classification or timers after the last digit, which once took seconds (#629). It counts work instead of timing it, so a busy runner does not change the result:
 
-- **Database trips**: the app sends exactly 40 messages to its SQLite worker, one after another, so a single extra query fails the test. Change the number only together with a deliberate change to the queries.
+- **Database trips**: the app sends 40 messages to its SQLite worker, one after another, or 42 when the board stops its clock before the run is cleared. More than 42 fails the test. Raise the limit only together with a deliberate change to the queries.
 - **Executed code**: how often each block of app code runs, from V8 precise coverage. A win runs about 1.6 million blocks on desktop and phone, and the limit is 2.5 million. Counting starts before the page loads, because V8 counts loops only in code compiled after that. Long work inside one built-in call, such as a huge `JSON.stringify`, is not counted.
 - **Timer waits**: the page clock is paused before the last digit, so a wait on a timer, an animation frame or the clock never ends and the winner screen does not appear.
 
-Let the database go idle before counting: on a slow machine the earlier moves are still being saved. Never assert elapsed time in this suite.
+Let the database go idle, with no query unanswered, before the last digit and again before reading the count: on a slow machine it is still busy with earlier work. Never assert elapsed time in this suite.
 
 ## Landing Specs
 
