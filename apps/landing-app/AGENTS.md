@@ -156,6 +156,11 @@ Never hand-write `<script type="application/ld+json">`. `JsonLd` rewrites every 
 
 No `headers()`, `cookies()`, `searchParams`-driven branching, route handlers, middleware, or server actions. `output: 'export'` fails on all of them. Everything the site renders must be knowable at build time.
 
+Two differences from the fleet standard are agreed with the owner (2026-12-27, #940):
+
+- **Cache Components stays off.** Next.js refuses it together with a static export, and no page has work to do on request. On the five pages compared, sizes are the same with and without it. A server build on Vercel would start functions for crawlers and unknown addresses.
+- **English and the other languages keep two route folders**, `(en)` and `[locale]`. English at `/` from one `[lang]` folder needs rewrites, which a static export does not support, or moving the built files after every build.
+
 Metadata routes (`sitemap.ts`, `robots.ts`, `manifest.ts`) compile to route handlers, so each one must export `export const dynamic = 'force-static';`. The build fails without it. If one of them ever becomes host- or locale-dependent it must switch to `force-dynamic`; a time-based `revalidate` on a metadata route is never correct.
 
 Root-level files that are not routes — `llms.txt` and the IndexNow key file — are written into `public/` by `scripts/generate-indexing-files.ts` before `next build`, because a static export cannot serve them from a route handler and the key must come from an environment variable rather than the repository. Both are git-ignored.
