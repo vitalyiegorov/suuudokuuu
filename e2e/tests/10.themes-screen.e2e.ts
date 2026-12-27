@@ -23,7 +23,7 @@ test('10 themes screen', async ({ suuudokuuu }) => {
         const name = byId(ctx.screen, 'theme-editor-screen-name-input');
         await name.clear();
         await name.fill('Test theme');
-        await ctx.device.dismissKeyboard();
+        await name.press('Enter');
         await core.expectId(ctx, 'theme-editor-screen-save-button');
         await core.tapId(ctx, 'theme-editor-screen-save-button');
         await core.expectId(ctx, 'themes-screen');
