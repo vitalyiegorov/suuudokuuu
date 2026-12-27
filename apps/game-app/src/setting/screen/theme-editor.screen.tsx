@@ -31,7 +31,7 @@ import { ThemeEditorScreenStyles as styles } from '../style/theme-editor-screen.
 export const ThemeEditorScreen = () => {
     const { t } = useLingui();
     const { isDarkColorSchema, theme: activeThemeId } = useSettings();
-    const { customThemeId, sourceThemeId } = useLocalSearchParams<Record<'customThemeId' | 'sourceThemeId', string | string[]>>();
+    const { customThemeId, sourceThemeId } = useLocalSearchParams<Partial<Record<'customThemeId' | 'sourceThemeId', string | string[]>>>();
     const { changeTheme } = use(ThemeContext);
     const customThemes = useCustomThemes();
 
