@@ -139,10 +139,8 @@ const buildGridMotifRow = (rowIndex: number): ReactElement => {
     return createElement('div', { key: rowIndex, style: { display: 'flex', flexDirection: 'row' } }, cells);
 };
 
-const buildGridMotif = (): ReactElement => {
-    const rows = Array.from({ length: GRID_MOTIF_SIZE }, (_rowValue, rowIndex) => buildGridMotifRow(rowIndex));
-
-    return createElement(
+const buildGridMotif = (): ReactElement =>
+    createElement(
         'div',
         {
             style: {
@@ -152,9 +150,8 @@ const buildGridMotif = (): ReactElement => {
                 borderRadius: 12
             }
         },
-        rows
+        Array.from({ length: GRID_MOTIF_SIZE }, (_rowValue, rowIndex) => buildGridMotifRow(rowIndex))
     );
-};
 
 const buildKicker = (kicker: string): ReactElement =>
     createElement(
@@ -277,8 +274,7 @@ const generateOgImages = async (): Promise<void> => {
     const ownImagePages = PAGE_METADATA_REGISTRY.filter(({ path }) => !hasSharedOgImage(path));
 
     for (const pageMetadata of ownImagePages) {
-        const kicker = getOgImageKicker(pageMetadata.path);
-        const buffer = await renderOgImage(kicker, pageMetadata.title);
+        const buffer = await renderOgImage(getOgImageKicker(pageMetadata.path), pageMetadata.title);
         const fileName = `${getOgImageSlug(pageMetadata.path)}.png`;
 
         writePublicArtifact(OUTPUT_DIRECTORY, fileName, buffer);

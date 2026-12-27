@@ -2,11 +2,10 @@
 
 import { setupI18n } from '@lingui/core';
 import '@suuudokuuu/field-dom/styles.css';
-import { FieldEngine, HintLevelEnum, HintRegionKindEnum, buildStepScriptState, findHintStepScript } from '@suuudokuuu/field-core';
+import { FieldEngine, HintLevelEnum, findHintStepScript } from '@suuudokuuu/field-core';
 import { useFieldSnapshot } from '@suuudokuuu/field-core/react';
 import { FieldBoard, getGivenCellKeys } from '@suuudokuuu/field-dom';
 import { DifficultyEnum } from '@suuudokuuu/generator';
-import { TECHNIQUE_NAMES } from '@suuudokuuu/techniques';
 import { useState } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
@@ -14,36 +13,8 @@ import { isDefined } from '@rnw-community/shared';
 import { SITE_PLAY_URL } from '../../@generic/constant/site-play-url.constant.ts';
 import { CLIENT_MESSAGES } from '../../i18n/constant/client-messages.constant.ts';
 import { buildFieldLabels } from '../../technique/util/build-field-labels.util.ts';
-import { formatCellLabel } from '../../technique/util/format-cell-label.util.ts';
-import { renderTechniqueNarration } from '../../technique/util/render-technique-narration.util.ts';
 
-import type { HintRegionInterface } from '@suuudokuuu/field-core';
-
-const HINT_LEVEL_NAMES: Readonly<Record<HintLevelEnum, string>> = {
-    [HintLevelEnum.TECHNIQUE]: 'Technique',
-    [HintLevelEnum.PATTERN]: 'Pattern',
-    [HintLevelEnum.WALKTHROUGH]: 'Walkthrough'
-};
-
-const describeRegion = (hintRegion: HintRegionInterface | null): string => {
-    if (!isDefined(hintRegion)) {
-        return '';
-    }
-
-    if (hintRegion.kind === HintRegionKindEnum.ROW) {
-        return ` in row ${hintRegion.number}`;
-    }
-
-    if (hintRegion.kind === HintRegionKindEnum.COLUMN) {
-        return ` in column ${hintRegion.number}`;
-    }
-
-    if (hintRegion.kind === HintRegionKindEnum.BOX) {
-        return ` in box ${hintRegion.number}`;
-    }
-
-    return isDefined(hintRegion.cell) ? ` around ${formatCellLabel(hintRegion.cell)}` : '';
-};
+import { HintDemoPanel } from './hint-demo-panel.component.tsx';
 
 interface Props {
     puzzle: string;
@@ -65,14 +36,6 @@ export const HintDemoLiveBoard = ({ puzzle }: Props) => {
         }
     };
 
-    const handleBack = () => engine.hintBack();
-
-    const handleNext = () => void engine.hintNext();
-
-    const handleApply = () => engine.applyStepScript();
-
-    const handleClose = () => engine.stopStepScript();
-
     if (!isDefined(stepScript)) {
         return (
             <div className="technique-embed__live">
@@ -87,43 +50,17 @@ export const HintDemoLiveBoard = ({ puzzle }: Props) => {
         );
     }
 
-    const techniqueName = TECHNIQUE_NAMES[stepScript.technique];
-    const { hintRegion } = buildStepScriptState(stepScript, stepIndex, hintLevel);
-    const currentStep = stepScript.steps.at(stepIndex);
-    const patternCellLabels = stepScript.patternCells.map(formatCellLabel).join(', ');
-    const walkthroughText = isDefined(currentStep) ? renderTechniqueNarration(currentStep) : '';
-    const levelTexts: Readonly<Record<HintLevelEnum, string>> = {
-        [HintLevelEnum.TECHNIQUE]: `Look for a ${techniqueName}${describeRegion(hintRegion)}.`,
-        [HintLevelEnum.PATTERN]: `The ${techniqueName} pattern is highlighted on the board: ${patternCellLabels}.`,
-        [HintLevelEnum.WALKTHROUGH]: walkthroughText
-    };
-    const isLastPage = hintPageIndex >= hintPageCount - 1;
-    const isFirstPage = hintPageIndex === 0;
-    const levelHeading = `Hint level: ${HINT_LEVEL_NAMES[hintLevel]} (${hintPageIndex + 1} of ${hintPageCount})`;
-
     return (
         <div className="technique-embed__live">
             <FieldBoard engine={engine} givenCellKeys={givenCellKeys} labels={fieldLabels.board} />
-            <div className="hint-demo__panel" role="group" aria-label="Hint">
-                <p className="hint-demo__level">{levelHeading}</p>
-                <p aria-live="polite" className="hint-demo__narration">
-                    {levelTexts[hintLevel]}
-                </p>
-                <div className="hint-demo__controls">
-                    <button className="technique-embed__action" disabled={isFirstPage} onClick={handleBack} type="button">
-                        Previous hint
-                    </button>
-                    <button className="technique-embed__action" disabled={isLastPage} onClick={handleNext} type="button">
-                        Next hint
-                    </button>
-                    <button className="technique-embed__action" disabled={!isLastPage} onClick={handleApply} type="button">
-                        Apply to the board
-                    </button>
-                    <button className="technique-embed__action" onClick={handleClose} type="button">
-                        Close hint
-                    </button>
-                </div>
-            </div>
+            <HintDemoPanel
+                engine={engine}
+                hintLevel={hintLevel}
+                hintPageCount={hintPageCount}
+                hintPageIndex={hintPageIndex}
+                stepIndex={stepIndex}
+                stepScript={stepScript}
+            />
         </div>
     );
 };

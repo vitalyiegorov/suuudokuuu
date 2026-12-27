@@ -5,11 +5,12 @@ import { homePageMetadata } from '../../home/metadata/home-page.metadata.ts';
 import { ArticleSchema } from '../../seo/component/article-schema.component.tsx';
 import { FaqPage } from '../../seo/component/faq-page.component.tsx';
 import { PageHeader } from '../../seo/component/page-header.component.tsx';
-import { TechniqueGlossaryEntry } from '../../technique/component/technique-glossary-entry.component.tsx';
 import { TechniqueSummary } from '../../technique/component/technique-summary.component.tsx';
 import { TECHNIQUE_PAGE_LADDER } from '../../technique/constant/technique-page-ladder.constant.ts';
 import { aicPageMetadata } from '../../technique/metadata/aic-page.metadata.ts';
 import { techniquesPageMetadata } from '../../technique/metadata/techniques-page.metadata.ts';
+import { GlossaryEntry } from '../component/glossary-entry.component.tsx';
+import { TechniqueGlossaryEntry } from '../component/technique-glossary-entry.component.tsx';
 import { glossaryPageMetadata } from '../metadata/glossary-page.metadata.ts';
 import { howToPlayPageMetadata } from '../metadata/how-to-play-page.metadata.ts';
 
@@ -50,50 +51,40 @@ export const GlossaryPage = () => (
         <h2>Grid basics</h2>
         <p>The parts of the board that every technique talks about.</p>
         <dl className="glossary-list">
-            <div className="glossary-entry">
-                <dt id="cell">Cell</dt>
-                <dd>One of the 81 positions in the grid, holding either a filled digit or, while blank, a set of candidates.</dd>
-            </div>
-            <div className="glossary-entry">
-                <dt id="row">Row</dt>
-                <dd>One of the nine horizontal lines of nine cells. Every row must contain the digits 1 to 9 exactly once.</dd>
-            </div>
-            <div className="glossary-entry">
-                <dt id="column">Column</dt>
-                <dd>One of the nine vertical lines of nine cells. Every column must contain the digits 1 to 9 exactly once.</dd>
-            </div>
-            <div className="glossary-entry">
-                <dt id="box">Box (unit)</dt>
-                <dd>One of the nine 3×3 blocks of cells. Unit is the general term for any row, column or box.</dd>
-            </div>
-            <div className="glossary-entry">
-                <dt id="candidate">Candidate (pencil mark)</dt>
-                <dd>A digit a blank cell could still legally hold, based on what its row, column and box already contain.</dd>
-            </div>
-            <div className="glossary-entry">
-                <dt id="given">Given (clue)</dt>
-                <dd>A digit printed on the board before solving starts, part of what makes one puzzle different from another.</dd>
-            </div>
+            <GlossaryEntry id="cell" term="Cell">
+                One of the 81 positions in the grid, holding either a filled digit or, while blank, a set of candidates.
+            </GlossaryEntry>
+            <GlossaryEntry id="row" term="Row">
+                One of the nine horizontal lines of nine cells. Every row must contain the digits 1 to 9 exactly once.
+            </GlossaryEntry>
+            <GlossaryEntry id="column" term="Column">
+                One of the nine vertical lines of nine cells. Every column must contain the digits 1 to 9 exactly once.
+            </GlossaryEntry>
+            <GlossaryEntry id="box" term="Box (unit)">
+                One of the nine 3×3 blocks of cells. Unit is the general term for any row, column or box.
+            </GlossaryEntry>
+            <GlossaryEntry id="candidate" term="Candidate (pencil mark)">
+                A digit a blank cell could still legally hold, based on what its row, column and box already contain.
+            </GlossaryEntry>
+            <GlossaryEntry id="given" term="Given (clue)">
+                A digit printed on the board before solving starts, part of what makes one puzzle different from another.
+            </GlossaryEntry>
         </dl>
         <h2>Solving concepts</h2>
         <p>The ideas that explain why a technique works, rather than what it looks like.</p>
         <dl className="glossary-list">
-            <div className="glossary-entry">
-                <dt id="naked-hidden">Naked / hidden</dt>
-                <dd>Naked patterns are visible in a cell’s own candidates; hidden patterns need checking, unit by unit, for a digit.</dd>
-            </div>
-            <div className="glossary-entry">
-                <dt id="elimination">Elimination</dt>
-                <dd>Removing a candidate from a cell because a technique has proven it cannot be the answer, without placing a digit.</dd>
-            </div>
-            <div className="glossary-entry">
-                <dt id="unique-solution">Unique solution</dt>
-                <dd>The property every well-formed Sudoku has: exactly one completed grid satisfies all three rules given its clues.</dd>
-            </div>
-            <div className="glossary-entry">
-                <dt id="minimal-puzzle">Minimal puzzle (17-clue)</dt>
-                <dd>A puzzle with the fewest clues that still has a unique solution — 17 for standard Sudoku.</dd>
-            </div>
+            <GlossaryEntry id="naked-hidden" term="Naked / hidden">
+                Naked patterns are visible in a cell’s own candidates; hidden patterns need checking, unit by unit, for a digit.
+            </GlossaryEntry>
+            <GlossaryEntry id="elimination" term="Elimination">
+                Removing a candidate from a cell because a technique has proven it cannot be the answer, without placing a digit.
+            </GlossaryEntry>
+            <GlossaryEntry id="unique-solution" term="Unique solution">
+                The property every well-formed Sudoku has: exactly one completed grid satisfies all three rules given its clues.
+            </GlossaryEntry>
+            <GlossaryEntry id="minimal-puzzle" term="Minimal puzzle (17-clue)">
+                A puzzle with the fewest clues that still has a unique solution — 17 for standard Sudoku.
+            </GlossaryEntry>
         </dl>
         <h2>Singles and the last cell</h2>
         <p>
@@ -196,12 +187,9 @@ export const GlossaryPage = () => (
             <TechniqueGlossaryEntry technique={SolutionTechniqueEnum.SimpleColoring}>
                 Assigns two alternating colors to a chain of strong links on one digit, then clears candidates seeing both colors.
             </TechniqueGlossaryEntry>
-            <div className="glossary-entry">
-                <dt id="aic">
-                    <Link href={aicPageMetadata.path}>AIC (Alternating Inference Chain)</Link>
-                </dt>
-                <dd>A chain of alternating strong and weak links across candidates, generalising X-Chains, XY-Chains and coloring.</dd>
-            </div>
+            <GlossaryEntry id="aic" term={<Link href={aicPageMetadata.path}>AIC (Alternating Inference Chain)</Link>}>
+                A chain of alternating strong and weak links across candidates, generalising X-Chains, XY-Chains and coloring.
+            </GlossaryEntry>
         </dl>
         <h2>Uniqueness and forcing chains</h2>
         <p>Patterns that lean on the single-solution rule, and trial branches that keep only what every branch agrees on.</p>

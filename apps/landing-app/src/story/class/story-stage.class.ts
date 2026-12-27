@@ -24,6 +24,7 @@ import { BACKDROP_SHADER } from '../constant/backdrop-shader.constant.ts';
 import { DUST_SHADER } from '../constant/dust-shader.constant.ts';
 import { GLOW_SHADER } from '../constant/glow-shader.constant.ts';
 import { LEVEL_COLORS } from '../constant/level-colors.constant.ts';
+import { STORY_MOODS } from '../constant/story-moods.constant.ts';
 import { TILE_COUNT } from '../constant/tile-count.constant.ts';
 import { TILE_SHADER } from '../constant/tile-shader.constant.ts';
 import { TILE_SLOT } from '../constant/tile-slot.constant.ts';
@@ -45,56 +46,10 @@ import type { StoryPositionInterface } from '../interface/story-position.interfa
 import type { StorySizeInterface } from '../interface/story-size.interface.ts';
 import type { Vector2Like } from 'three';
 
-interface StoryMoodInterface {
-    readonly top: StoryColorInterface;
-    readonly bottom: StoryColorInterface;
-    readonly halo: StoryColorInterface;
-    readonly fog: { readonly near: number; readonly far: number };
-}
-
 const LEVEL_HALO = 0.07;
 const TILE_SIZE = 0.95;
 const TILE_BEVEL = 0.1;
 const DUST = { SIZE: 0.075, COUNT: 260, SPREAD: 40 } as const;
-const STORY_MOODS: Readonly<Record<StorySceneEnum, StoryMoodInterface>> = {
-    [StorySceneEnum.FIELD]: {
-        top: { red: 0.001, green: 0.003, blue: 0.012 },
-        bottom: { red: 0.006, green: 0.005, blue: 0.002 },
-        halo: { red: 0.006, green: 0.02, blue: 0.075 },
-        fog: { near: 24, far: 46 }
-    },
-    [StorySceneEnum.CUBE]: {
-        top: { red: 0.001, green: 0.002, blue: 0.008 },
-        bottom: { red: 0.003, green: 0.006, blue: 0.02 },
-        halo: { red: 0.012, green: 0.04, blue: 0.15 },
-        fog: { near: 50, far: 110 }
-    },
-    [StorySceneEnum.BOARD]: {
-        top: { red: 0.001, green: 0.002, blue: 0.007 },
-        bottom: { red: 0.002, green: 0.005, blue: 0.016 },
-        halo: { red: 0.008, green: 0.028, blue: 0.11 },
-        fog: { near: 40, far: 96 }
-    },
-    [StorySceneEnum.HINT]: {
-        top: { red: 0.002, green: 0.002, blue: 0.006 },
-        bottom: { red: 0.004, green: 0.004, blue: 0.01 },
-        halo: { red: 0.03, green: 0.024, blue: 0.05 },
-        fog: { near: 36, far: 90 }
-    },
-    [StorySceneEnum.LEVELS]: {
-        top: { red: 0.001, green: 0.001, blue: 0.003 },
-        bottom: { red: 0.002, green: 0.001, blue: 0.003 },
-        halo: { red: 0.004, green: 0.004, blue: 0.008 },
-        fog: { near: 38, far: 84 }
-    },
-    [StorySceneEnum.DUSK]: {
-        top: { red: 0.001, green: 0.002, blue: 0.01 },
-        bottom: { red: 0.008, green: 0.004, blue: 0.001 },
-        halo: { red: 0.05, green: 0.012, blue: 0.004 },
-        fog: { near: 26, far: 52 }
-    }
-};
-
 const blendedColor = new Vector3();
 
 const blendColor = (from: StoryColorInterface, to: StoryColorInterface, amount: number): Vector3 =>

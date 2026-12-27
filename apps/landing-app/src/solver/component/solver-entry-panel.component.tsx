@@ -5,16 +5,13 @@ import { ENTRY_GRID } from '../constant/entry-grid.constant.ts';
 import { readPuzzleEntryCells } from '../util/read-puzzle-entry-cells.util.ts';
 import { replaceEntryValue } from '../util/replace-entry-value.util.ts';
 
+import { SolverEntryActions } from './solver-entry-actions.component.tsx';
 import { SolverEntryBoard } from './solver-entry-board.component.tsx';
-import { SolverEntryCountNotice } from './solver-entry-count-notice.component.tsx';
-import { SolverEntryLinkNotice } from './solver-entry-link-notice.component.tsx';
 import { SolverEntryPad } from './solver-entry-pad.component.tsx';
-
-import type { ChangeEvent } from 'react';
+import { SolverEntryTextField } from './solver-entry-text-field.component.tsx';
 
 const SAMPLE_PUZZLE_ENTRY = '1.8.46.2..69......2.7.8...9......7.6.....7..3..3..4.5..851.93.23...28.....2.5.19.';
 
-const ENTRY_INPUT_ID = 'solver-entry-string';
 const SHARED_LINK_MARKER = '/shared/';
 
 enum EntryActionTypeEnum {
@@ -93,7 +90,6 @@ interface Props {
 
 export const SolverEntryPanel = ({ isSolving, onEntryChange, onSolve }: Props) => {
     const [{ entry, entryText, selectedIndex, isLinkUnreadable }, dispatch] = useReducer(entryReducer, INITIAL_ENTRY_STATE);
-    const solveLabel = isSolving ? 'Solving…' : 'Solve step by step';
     const entryTextCellCount = readPuzzleEntryCells(entryText).length;
     const isEntryTextLink = entryText.includes(SHARED_LINK_MARKER);
     const isEntryTextIncomplete = !isEntryTextLink && entryTextCellCount !== ENTRY_GRID.CELL_COUNT;
@@ -117,9 +113,7 @@ export const SolverEntryPanel = ({ isSolving, onEntryChange, onSolve }: Props) =
         dispatch({ type: EntryActionTypeEnum.SHARED_LINK_UNREADABLE });
     };
 
-    const handlePasteChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
-        const { value } = event.target;
-
+    const handlePasteChange = (value: string) => {
         dispatch({ type: EntryActionTypeEnum.TEXT_PASTED, value });
         onEntryChange();
 
@@ -146,38 +140,24 @@ export const SolverEntryPanel = ({ isSolving, onEntryChange, onSolve }: Props) =
         }
     };
 
-    const linkNotice = isLinkUnreadable ? <SolverEntryLinkNotice /> : null;
-    const cellCountNotice = isEntryTextIncomplete ? <SolverEntryCountNotice cellCount={entryTextCellCount} /> : null;
-
     return (
         <div className="solver-entry">
             <SolverEntryBoard entry={entry} onEnterValue={handleEnterValue} onSelect={handleSelectCell} selectedIndex={selectedIndex} />
             <SolverEntryPad onEnterValue={handleEnterValue} />
-            <label className="solver-entry__label" htmlFor={ENTRY_INPUT_ID}>
-                Or paste an 81-cell puzzle — digits for givens; dots, zeros, dashes, x, * or _ for blanks — or a Suuudokuuu share link.
-            </label>
-            <textarea
-                autoComplete="off"
-                className="solver-entry__input"
-                id={ENTRY_INPUT_ID}
+            <SolverEntryTextField
+                cellCount={entryTextCellCount}
+                isIncomplete={isEntryTextIncomplete}
+                isLinkUnreadable={isLinkUnreadable}
                 onChange={handlePasteChange}
-                rows={3}
-                spellCheck={false}
                 value={entryText}
             />
-            {linkNotice}
-            {cellCountNotice}
-            <div className="solver-entry__actions">
-                <button className="solver-entry__solve" disabled={isSolveDisabled} onClick={handleSolve} type="button">
-                    {solveLabel}
-                </button>
-                <button className="solver-entry__action" onClick={handleLoadSample} type="button">
-                    Load a sample puzzle
-                </button>
-                <button className="solver-entry__action" onClick={handleClear} type="button">
-                    Clear the grid
-                </button>
-            </div>
+            <SolverEntryActions
+                isSolveDisabled={isSolveDisabled}
+                isSolving={isSolving}
+                onClear={handleClear}
+                onLoadSample={handleLoadSample}
+                onSolve={handleSolve}
+            />
         </div>
     );
 };

@@ -1,4 +1,4 @@
-import { TECHNIQUE_NAMES, SolutionTechniqueEnum } from '@suuudokuuu/techniques';
+import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import Link from 'next/link';
 
 import { homePageMetadata } from '../../home/metadata/home-page.metadata.ts';
@@ -7,21 +7,12 @@ import { ItemListSchema } from '../../seo/component/item-list-schema.component.t
 import { PageHeader } from '../../seo/component/page-header.component.tsx';
 import { TechniqueLink } from '../component/technique-link.component.tsx';
 import { TechniqueSummary } from '../component/technique-summary.component.tsx';
-import { TECHNIQUE_PAGE_LADDER } from '../constant/technique-page-ladder.constant.ts';
-import { TECHNIQUE_PAGE_PATHS } from '../constant/technique-page-paths.constant.ts';
+import { TECHNIQUE_INDEX_ITEMS } from '../constant/technique-index-items.constant.ts';
 import { remotePairPageMetadata } from '../metadata/remote-pair-page.metadata.ts';
 import { skyscraperPageMetadata } from '../metadata/skyscraper-page.metadata.ts';
 import { techniquesPageMetadata } from '../metadata/techniques-page.metadata.ts';
 import { turbotFishPageMetadata } from '../metadata/turbot-fish-page.metadata.ts';
 import { twoStringKitePageMetadata } from '../metadata/two-string-kite-page.metadata.ts';
-
-const TECHNIQUE_INDEX_ITEMS = [
-    ...TECHNIQUE_PAGE_LADDER.map(technique => ({ path: TECHNIQUE_PAGE_PATHS[technique], title: TECHNIQUE_NAMES[technique] })),
-    turbotFishPageMetadata,
-    skyscraperPageMetadata,
-    twoStringKitePageMetadata,
-    remotePairPageMetadata
-];
 
 const BREADCRUMBS = [{ label: 'Home', path: homePageMetadata.path }, { label: 'Sudoku techniques' }];
 
