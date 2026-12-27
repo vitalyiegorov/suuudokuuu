@@ -10,7 +10,7 @@
     --field-border-color: #333333;
     --field-border-strong-color: #ffffff;
     --field-border-width: 1px;
-    --field-border-strong-width: 1px;
+    --field-border-strong-width: 2px;
 
     --field-cell-color: #4da3ff;
     --field-cell-given-color: #ffffff;
@@ -115,23 +115,18 @@
     stroke-width: 0.1;
   }
 
-  .field-board__row:nth-child(3n) .field-cell {
-    border-bottom-color: var(--field-border-strong-color);
-  }
-
-  .field-board__row:last-child .field-cell {
-    border-bottom: 0;
-  }
-
   .field-cell {
+    --field-cell-line-right: calc(var(--field-border-width) * -1);
+    --field-cell-line-bottom: calc(var(--field-border-width) * -1);
+
     display: block;
     width: var(--field-cell-size);
     height: var(--field-cell-size);
     margin: 0;
     padding: 0;
-    border: 0;
-    border-right: var(--field-border-width) solid var(--field-border-color);
-    border-bottom: var(--field-border-width) solid var(--field-border-color);
+    border: 0 solid var(--field-border-strong-color);
+    box-shadow: inset var(--field-cell-line-right) var(--field-cell-line-bottom)
+      var(--field-border-color);
     background-color: var(--field-cell-background-color);
     color: var(--field-cell-color);
     font: inherit;
@@ -141,11 +136,19 @@
   }
 
   .field-cell:nth-child(3n) {
-    border-right-color: var(--field-border-strong-color);
+    --field-cell-line-right: 0px;
   }
 
-  .field-cell:last-child {
-    border-right: 0;
+  .field-cell:nth-child(3n):not(:last-child) {
+    border-right-width: var(--field-border-strong-width);
+  }
+
+  .field-board__row:nth-child(3n) .field-cell {
+    --field-cell-line-bottom: 0px;
+  }
+
+  .field-board__row:nth-child(3n):not(:last-child) .field-cell {
+    border-bottom-width: var(--field-border-strong-width);
   }
 
   .field-cell:focus-visible {
@@ -348,6 +351,13 @@
     display: flex;
     flex-wrap: wrap;
     gap: calc(var(--field-gap) / 3);
+  }
+
+  @media (forced-colors: active) {
+    .field-cell {
+      outline: var(--field-border-width) solid;
+      outline-offset: calc(var(--field-border-width) * -1);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
