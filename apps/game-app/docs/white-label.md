@@ -86,7 +86,7 @@ Runtime consumers call `getBrand()` instead of hardcoding brand values:
 - `@generic/constant/donation-link.constant.ts` sets `donationLinkConstant` from
   `getBrand().links.donation`.
 - `setting/component/settings-app-footer.component.tsx` and
-  `screens/components/home-screen/home.screen.tsx` read
+  `shell/screen/home.screen.tsx` read
   `getBrand().appName` for the version label and the home screen title.
 
 `storage/util/get-default-settings.util.ts` sets the default `theme` from

@@ -56,7 +56,8 @@ export const HomeScreen = () => {
                 title={getBrand().appName}
                 trailing={<SupportUkrainePill />}
             >
-                {isGameStarted ? <HomeScreenContinueRow /> : <HomeScreenBestRun />}
+                {isGameStarted ? <HomeScreenContinueRow /> : null}
+                <HomeScreenBestRun />
 
                 <View style={styles.setupSection}>
                     {hasStoreIntent ? (
