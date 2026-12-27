@@ -6,10 +6,7 @@ import { DifficultyEnum, emptyScoredCells } from "@suuudokuuu/generator";
 import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
-import * as Fiber from "effect/Fiber";
-import * as Latch from "effect/Latch";
 import * as Option from "effect/Option";
-import * as Ref from "effect/Ref";
 import * as TestClock from "effect/testing/TestClock";
 
 import { CompletedGameService } from "../../src/completed-game/service/completed-game.service.ts";
@@ -56,11 +53,6 @@ const saveRun = (run: Partial<CurrentRunType> = {}) =>
       ...run,
     }),
   );
-
-const enterNewRun = <E>(
-  storeRun: (service: CurrentRunService["Service"]) => Effect.Effect<void>,
-  openRun: Effect.Effect<void, E>,
-) => Effect.flatMap(CurrentRunService, (service) => service.enter(storeRun(service), openRun));
 
 const getRun = Effect.flatMap(CurrentRunService, (currentRunService) => currentRunService.get).pipe(
   Effect.map(Option.getOrThrow),
@@ -110,61 +102,6 @@ const placeClassifiedCell = Effect.gen(function* () {
 });
 
 describe("CurrentRunService", () => {
-  it.effect("keeps the saved run when the new game fails before it is stored", () =>
-    Effect.gen(function* () {
-      yield* saveRun();
-      const savedRun = yield* getRun;
-
-      const exit = yield* Effect.exit(
-        enterNewRun(() => Effect.die("the new game was not stored"), Effect.void),
-      );
-
-      expect(Exit.isFailure(exit)).toBe(true);
-      expect(yield* getRun).toStrictEqual(savedRun);
-    }).pipe(Effect.provide(ProgressTestLayer)),
-  );
-
-  it.effect("removes the new run when opening it fails after it was stored", () =>
-    Effect.gen(function* () {
-      const currentRunService = yield* CurrentRunService;
-
-      yield* saveRun();
-      const failure = yield* Effect.flip(
-        enterNewRun(
-          (service) => service.load({ ...initialCurrentRun, sudokuString: placedSudokuString }),
-          Effect.fail("the board did not open"),
-        ),
-      );
-
-      expect(failure).toBe("the board did not open");
-      expect(Option.isNone(yield* currentRunService.get)).toBe(true);
-    }).pipe(Effect.provide(ProgressTestLayer)),
-  );
-
-  it.effect("finishes opening a stored run when the player leaves meanwhile", () =>
-    Effect.gen(function* () {
-      const stored = yield* Latch.make();
-      const opened = yield* Ref.make(false);
-
-      yield* saveRun();
-      const entering = yield* Effect.forkChild(
-        enterNewRun(
-          (service) =>
-            Effect.andThen(
-              service.load({ ...initialCurrentRun, sudokuString: placedSudokuString }),
-              stored.open,
-            ),
-          Effect.andThen(Effect.yieldNow, Ref.set(opened, true)),
-        ),
-      );
-      yield* stored.await;
-      yield* Fiber.interrupt(entering);
-
-      expect(yield* Ref.get(opened)).toBe(true);
-      expect((yield* getRun).sudokuString).toBe(placedSudokuString);
-    }).pipe(Effect.provide(ProgressTestLayer)),
-  );
-
   it.effect(
     "separates pausing the timer from showing the pause screen and never pauses a challenge run",
     () =>

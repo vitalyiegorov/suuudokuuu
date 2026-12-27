@@ -67,17 +67,16 @@ export const ImportBoardCell = ({
     [applyColorAlpha(theme.colors.accent, 1), theme.colors.text.primary],
   );
   const ringStyles = [styles.ring, cornerStyle, { borderColor: accentColor }];
-  const cellLabel = i18n._(
-    gameGetCellAccessibilityLabel({
-      candidates: [],
-      cell,
-      eliminatedCandidates: [],
-      isEmpty,
-      isWrong: isConflict,
-    }),
-  );
   const accessibilityLabel = [
-    cellLabel,
+    i18n._(
+      gameGetCellAccessibilityLabel({
+        candidates: [],
+        cell,
+        eliminatedCandidates: [],
+        isEmpty,
+        isWrong: isConflict,
+      }),
+    ),
     ...(isEntry ? [t`handwritten`] : []),
     ...(isUncertain ? [t`check this digit`] : []),
   ].join(", ");

@@ -15,9 +15,11 @@ import type { Page } from "@playwright/test";
 
 const typeInGapBeforeMiddleBlock = async (page: Page, middleTestId: string): Promise<void> => {
   const middleCell = page.getByTestId(middleTestId);
-  const { height, width, x, y } = await middleCell.evaluate((cell) =>
-    cell.getBoundingClientRect().toJSON(),
-  );
+  const { height, width, x, y } = await middleCell.evaluate((cell) => {
+    const bounds = cell.getBoundingClientRect();
+
+    return { height: bounds.height, width: bounds.width, x: bounds.x, y: bounds.y };
+  });
 
   await page.mouse.click(x - width - 1, y - height - 1);
   await page.keyboard.press("2");

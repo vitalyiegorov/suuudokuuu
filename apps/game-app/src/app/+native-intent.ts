@@ -2,7 +2,7 @@ import * as Effect from "effect/Effect";
 import { clearInitialURL, getLinkingURL } from "expo-linking";
 import { Platform } from "react-native";
 
-import { isDefined } from "@rnw-community/shared";
+import { emptyFn, isDefined } from "@rnw-community/shared";
 
 import { routerLatch } from "../shell/constant/router-latch.constant.ts";
 
@@ -30,7 +30,7 @@ export const redirectSystemPath: NativeIntent["redirectSystemPath"] = ({ initial
 
 const subscribeToEarlyLink: NativeIntent["legacy_subscribe"] = (openLink) => {
   if (Platform.OS !== "android") {
-    return undefined;
+    return emptyFn;
   }
 
   const earlyLinkFiber = Effect.runFork(

@@ -594,6 +594,7 @@
         "camelcase": [
           "error",
           {
+            "allow": ["^legacy_subscribe$"],
             "properties": "never"
           }
         ],

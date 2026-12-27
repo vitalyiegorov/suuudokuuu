@@ -70,25 +70,24 @@ const gameTimerFocusEffect = (openPauseScreen: () => void) =>
 
     const nextActive = Effect.repeat(nextAppState, { until: (appState) => appState === "active" });
 
-    const leaveOrdinaryRun =
-      Platform.OS === "android"
-        ? Effect.uninterruptible(currentRunService.pause(false)).pipe(
-            Effect.andThen(nextActive),
-            Effect.andThen(
-              Effect.uninterruptible(currentRunService.returnFromAway(briefAwayMilliseconds)),
-            ),
-          )
-        : Effect.uninterruptible(currentRunService.pause()).pipe(
-            Effect.andThen(Effect.ignore(awaitCurrentRunRefresh)),
-            Effect.andThen(Effect.sync(openPauseScreen)),
-            Effect.as(false),
-          );
-
     const pauseOnBackground = Effect.raceFirst(
       tickForever,
       Effect.repeat(nextAppState, { until: (appState) => appState !== "active" }),
     ).pipe(
-      Effect.andThen(leaveOrdinaryRun),
+      Effect.andThen(
+        Platform.OS === "android"
+          ? Effect.uninterruptible(currentRunService.pause(false)).pipe(
+              Effect.andThen(nextActive),
+              Effect.andThen(
+                Effect.uninterruptible(currentRunService.returnFromAway(briefAwayMilliseconds)),
+              ),
+            )
+          : Effect.uninterruptible(currentRunService.pause()).pipe(
+              Effect.andThen(Effect.ignore(awaitCurrentRunRefresh)),
+              Effect.andThen(Effect.sync(openPauseScreen)),
+              Effect.as(false),
+            ),
+      ),
       Effect.repeat({ while: (isBriefAway) => isBriefAway }),
     );
 

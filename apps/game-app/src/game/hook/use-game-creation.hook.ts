@@ -32,14 +32,22 @@ type GameRunSetupType = Pick<
   "dailyDayNumber" | "difficulty" | "isChallengeRun" | "maxMistakes"
 >;
 
+const getReplayedCellIndexes = (
+  { sudokuString, solutionString }: SerializedPuzzleInterface,
+  entryString: string,
+): readonly number[] =>
+  isImportedPuzzleCompleted(sudokuString, entryString, solutionString)
+    ? []
+    : getMatchingEntryCellIndexes(entryString, solutionString);
+
 const replayEntries = Effect.fn("replayEntries")(function* (
   nextEngine: FieldEngine,
   entryString: string,
-  matchingEntryCellIndexes: readonly number[],
+  replayedCellIndexes: readonly number[],
 ) {
   const currentRunService = yield* CurrentRunService;
 
-  for (const index of matchingEntryCellIndexes) {
+  for (const index of replayedCellIndexes) {
     const move = nextEngine.placeValue(
       getFieldCell(nextEngine.Sudoku.Field, {
         x: index % defaultSudokuConfig.fieldSize,
@@ -56,6 +64,8 @@ const replayEntries = Effect.fn("replayEntries")(function* (
       });
     }
   }
+
+  return gameCreateEngine(nextEngine.serialize());
 });
 
 const savedGameSetup = Effect.map(
@@ -115,20 +125,12 @@ export const useGameCreation = () => {
         solutionString,
         difficulty: setup.difficulty,
       });
-      const matchingEntryCellIndexes = isImportedPuzzleCompleted(
-        sudokuString,
-        entryString,
-        solutionString,
-      )
-        ? []
-        : getMatchingEntryCellIndexes(entryString, solutionString);
+      const replayedCellIndexes = getReplayedCellIndexes(puzzle, entryString);
 
       return enterRun(
         (service) => service.start({ ...setup, sudokuString, rating, isRatingCeiling }),
-        isNotEmptyArray(matchingEntryCellIndexes)
-          ? Effect.map(replayEntries(nextEngine, entryString, matchingEntryCellIndexes), () =>
-              gameCreateEngine(nextEngine.serialize()),
-            )
+        isNotEmptyArray(replayedCellIndexes)
+          ? replayEntries(nextEngine, entryString, replayedCellIndexes)
           : Effect.succeed(nextEngine),
       );
     });
