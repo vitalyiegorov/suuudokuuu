@@ -19,8 +19,8 @@ import { forgeDailyPuzzle, getDailyDayNumber } from '@suuudokuuu/puzzle-forge';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { cellTestId } from '../src/utils/test-id.util.ts';
+import { getCellTestId } from '../src/game/util/get-cell-test-id.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
 
 import type { Page } from '@playwright/test';
 
@@ -69,7 +69,7 @@ const solveTodaysDaily = async (page: Page): Promise<number> => {
     await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({ timeout: gameScreenTimeoutMilliseconds });
 
     for (const cell of blankCells) {
-        await page.getByTestId(cellTestId(cell.y, cell.x)).click();
+        await page.getByTestId(getCellTestId(cell.y, cell.x)).click();
         await page.keyboard.press(String(sudoku.getCorrectValue(cell)));
     }
 
@@ -86,7 +86,7 @@ const solveTodaysDaily = async (page: Page): Promise<number> => {
     });
 
     const winnerScreenLatency = measureWinnerScreenLatency(page);
-    await page.getByTestId(cellTestId(lastBlankCell.y, lastBlankCell.x)).click();
+    await page.getByTestId(getCellTestId(lastBlankCell.y, lastBlankCell.x)).click();
     await page.keyboard.press(String(sudoku.getCorrectValue(lastBlankCell)));
 
     await expect(page.getByTestId(WinnerScreenSelectorsEnum.Root)).toBeVisible({ timeout: winnerScreenTimeoutMilliseconds });

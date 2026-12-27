@@ -8,7 +8,7 @@ import {
 } from '@suuudokuuu/game-app/src/selectors';
 import vercelConfig from '@suuudokuuu/game-app/vercel.json';
 
-import { launchHome } from '../src/utils/launch-home.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
 
 import type { Page } from '@playwright/test';
 

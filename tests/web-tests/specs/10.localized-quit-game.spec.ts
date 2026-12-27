@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 import { GameScreenSelectorsEnum, HomeScreenSelectorsEnum, PauseScreenSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
 
-import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util.ts';
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { quitCurrentGame } from '../src/utils/quit-current-game.util.ts';
-import { sendAppToBackground } from '../src/utils/send-app-to-background.util.ts';
-import { startNewGame } from '../src/utils/start-new-game.util.ts';
+import { bringAppToForeground } from '../src/browser/util/bring-app-to-foreground.util.ts';
+import { sendAppToBackground } from '../src/browser/util/send-app-to-background.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { quitCurrentGame } from '../src/game/util/quit-current-game.util.ts';
+import { startNewGame } from '../src/game/util/start-new-game.util.ts';
 
 const pauseScreenTimeoutMilliseconds = 10000;
 const gameScreenTimeoutMilliseconds = 15000;

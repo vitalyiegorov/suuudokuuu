@@ -9,11 +9,11 @@ import {
     SettingsScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
-import { winningSharedChallengeEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
-import { completeWinningSharedChallenge } from '../src/utils/complete-winning-shared-challenge.util.ts';
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { rewriteDatabaseMessages } from '../src/utils/rewrite-database-messages.util.ts';
-import { startNewGame } from '../src/utils/start-new-game.util.ts';
+import { rewriteDatabaseMessages } from '../src/browser/util/rewrite-database-messages.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { startNewGame } from '../src/game/util/start-new-game.util.ts';
+import { SharedLinksConstant } from '../src/share/constant/shared-links.constant.ts';
+import { completeWinningSharedChallenge } from '../src/share/util/complete-winning-shared-challenge.util.ts';
 
 const bootTimeoutMilliseconds = 20000;
 
@@ -32,7 +32,7 @@ for (const browserApi of ['storage', 'locks'] as const) {
 
 test('keeps one owner and preserves settings, the current game and history across tab changes', async ({ context, page }) => {
     await launchHome(page);
-    await completeWinningSharedChallenge(page, winningSharedChallengeEncodedConstant);
+    await completeWinningSharedChallenge(page, SharedLinksConstant.winningChallenge);
     await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).click();
     await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
     await startNewGame(page);

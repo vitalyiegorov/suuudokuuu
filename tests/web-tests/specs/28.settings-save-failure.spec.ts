@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { SettingsOptionSheetSelectorsEnum, SettingsScreenSelectorsEnum, SheetFrameSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
 
-import { rewriteDatabaseMessages } from '../src/utils/rewrite-database-messages.util.ts';
+import { rewriteDatabaseMessages } from '../src/browser/util/rewrite-database-messages.util.ts';
 
 const settingOptions = [
     { current: 'English', other: 'Deutsch', title: 'Language' },

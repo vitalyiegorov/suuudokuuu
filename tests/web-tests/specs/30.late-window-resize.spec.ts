@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { GameScreenSelectorsEnum, UndoButtonSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
 
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { startNewGame } from '../src/utils/start-new-game.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { startNewGame } from '../src/game/util/start-new-game.util.ts';
 
 const phone = { width: 360, height: 640 };
 const resizeDelayMilliseconds = 300;

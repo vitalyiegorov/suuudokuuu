@@ -7,12 +7,12 @@ import {
     SharedScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
-import { infinitySharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
-import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util.ts';
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { openSharedPuzzle } from '../src/utils/open-shared-puzzle.util.ts';
-import { quitCurrentGame } from '../src/utils/quit-current-game.util.ts';
-import { sendAppToBackground } from '../src/utils/send-app-to-background.util.ts';
+import { bringAppToForeground } from '../src/browser/util/bring-app-to-foreground.util.ts';
+import { sendAppToBackground } from '../src/browser/util/send-app-to-background.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { quitCurrentGame } from '../src/game/util/quit-current-game.util.ts';
+import { SharedLinksConstant } from '../src/share/constant/shared-links.constant.ts';
+import { openSharedPuzzle } from '../src/share/util/open-shared-puzzle.util.ts';
 
 const gameScreenTimeoutMilliseconds = 15000;
 const pauseScreenTimeoutMilliseconds = 10000;
@@ -60,7 +60,7 @@ test('starts a curated Infinity puzzle from the home screen with its rating visi
 
 test('round-trips a shared Infinity link end to end with its rating carried onto the pause screen', async ({ page }) => {
     await launchHome(page);
-    await openSharedPuzzle(page, infinitySharedPuzzleEncodedConstant);
+    await openSharedPuzzle(page, SharedLinksConstant.infinityPuzzle);
 
     const meta = page.getByTestId(SharedScreenSelectorsEnum.Meta);
     await expect(meta.getByText('Infinity · 11.9', { exact: true })).toBeVisible();

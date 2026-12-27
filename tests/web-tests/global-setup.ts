@@ -1,11 +1,11 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { landingOutDirectory, webAppDistDirectory } from './src/constants/served-build-directories.constant.ts';
+import { ServedBuildDirectoriesConstant } from './src/@generic/constant/served-build-directories.constant.ts';
 
 export default function globalSetup() {
-    const webAppDistEntryPoint = join(webAppDistDirectory, 'index.html');
-    const landingOutEntryPoint = join(landingOutDirectory, 'index.html');
+    const webAppDistEntryPoint = join(ServedBuildDirectoriesConstant.webApp, 'index.html');
+    const landingOutEntryPoint = join(ServedBuildDirectoriesConstant.landing, 'index.html');
 
     if (!existsSync(webAppDistEntryPoint)) {
         throw new Error(

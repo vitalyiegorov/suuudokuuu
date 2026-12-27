@@ -6,9 +6,9 @@ import {
     PauseScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { quitCurrentGame } from '../src/utils/quit-current-game.util.ts';
-import { startNewGame } from '../src/utils/start-new-game.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { quitCurrentGame } from '../src/game/util/quit-current-game.util.ts';
+import { startNewGame } from '../src/game/util/start-new-game.util.ts';
 
 test('starts and quits a new game from the home screen', async ({ page }) => {
     await launchHome(page);

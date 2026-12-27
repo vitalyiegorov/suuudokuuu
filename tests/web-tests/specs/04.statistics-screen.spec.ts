@@ -18,20 +18,17 @@ import {
     ReplayShareActionSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
-import {
-    ratedWinningSharedChallengeEncodedConstant,
-    winningSharedChallengeEncodedConstant
-} from '../src/constants/shared-challenge-links.constant.ts';
-import { completeWinningSharedChallenge } from '../src/utils/complete-winning-shared-challenge.util.ts';
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { getVisibleByTestId } from '../src/utils/visible-locator.util.ts';
+import { getVisibleByTestId } from '../src/browser/util/get-visible-by-test-id.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { SharedLinksConstant } from '../src/share/constant/shared-links.constant.ts';
+import { completeWinningSharedChallenge } from '../src/share/util/complete-winning-shared-challenge.util.ts';
 
 const newbieDifficultyCardTestId = `${HistoryDifficultySelectorsEnum.Card}.Newbie`;
 const noRatingSuffixPattern = /^[^·]*$/u;
 
 test('reviews and replays a completed game from statistics', async ({ page }) => {
     await launchHome(page);
-    await completeWinningSharedChallenge(page, winningSharedChallengeEncodedConstant);
+    await completeWinningSharedChallenge(page, SharedLinksConstant.winningChallenge);
 
     await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).scrollIntoViewIfNeeded();
     await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).click();
@@ -91,7 +88,7 @@ test('reviews and replays a completed game from statistics', async ({ page }) =>
 
 test('shows the hardest-solve hero, SE spectrum, and best-technique arsenal for a rated completed game', async ({ page }) => {
     await launchHome(page);
-    await completeWinningSharedChallenge(page, ratedWinningSharedChallengeEncodedConstant);
+    await completeWinningSharedChallenge(page, SharedLinksConstant.ratedWinningChallenge);
 
     await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).scrollIntoViewIfNeeded();
     await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).click();

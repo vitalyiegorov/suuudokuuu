@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-import { pointingPairHintSharedPuzzleEncodedConstant } from '../../src/constants/shared-challenge-links.constant.ts';
-import { fetchPageHtml } from '../../src/utils/fetch-page-html.util.ts';
+import { SharedLinksConstant } from '../../src/share/constant/shared-links.constant.ts';
+import { fetchPageHtml } from '../../src/website/util/fetch-page-html.util.ts';
 
 const solverPagePath = '/solver';
 
@@ -10,7 +10,7 @@ const liveBoardGridCellCount = 81;
 const emptyPuzzleEntry = '.'.repeat(entryCellCount);
 const contradictoryPuzzleEntry = `11${'.'.repeat(entryCellCount - 2)}`;
 const pastedPuzzle = '000260701680070090190004500820100040004602900050003028009300074040050036703018000';
-const sharedPuzzleLink = `https://www.suuudokuuu.com/shared/${pointingPairHintSharedPuzzleEncodedConstant}`;
+const sharedPuzzleLink = `https://www.suuudokuuu.com/shared/${SharedLinksConstant.pointingPairHintPuzzle}`;
 const unreadableSharedPuzzleLink = 'https://www.suuudokuuu.com/shared/invalid';
 const sharedPuzzleEntry = '.3.1.......17..63.5..623..1...2...13..38.1..61..3.48..357986142894512367.1.437.8.';
 const steppedThroughCount = 3;

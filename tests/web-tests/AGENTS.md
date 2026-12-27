@@ -36,7 +36,7 @@ bun run --cwd tests/web-tests lint
    375x667 viewport through `/import?puzzle=` and asserts every page's full text can be read. Do not
    copy this override into other specs.
 5. Prefer positive-state flow control: perform the action, then assert the destination.
-6. Helpers in `src/utils` mirror the mobile suite's shared steps one-to-one and keep a single responsibility.
+6. Helpers in `src/<module>/util` mirror the mobile suite's shared steps one-to-one and keep a single responsibility.
    Do not add thin wrappers that only rename another helper.
 7. Do not change app behavior solely to satisfy these tests. If a control lacks a `data-testid` on
    web, report it back instead of hacking around it with positional or CSS selectors.
@@ -45,7 +45,7 @@ bun run --cwd tests/web-tests lint
    `display: none`, shown/hidden by breakpoint or by tab). Plain `getByText`/`getByTestId` can
    match the hidden copy and either strict-mode-violate or click a non-interactive element. Scope
    text assertions to the current screen's root testid (`page.getByTestId(ScreenSelectors.Root).getByText(...)`),
-   and use `getVisibleByTestId` from `src/utils/visible-locator.util.ts` for controls (such as
+   and use `getVisibleByTestId` from `src/browser/util/get-visible-by-test-id.util.ts` for controls (such as
    `HeaderBackButtonSelectorsEnum.Root`) that are duplicated across responsive/tab states.
 
 ## Selector Rules
@@ -55,18 +55,18 @@ bun run --cwd tests/web-tests lint
    `react-native-web` renders `testID` as `data-testid`, which is Playwright's default
    `testIdAttribute`.
 2. Board cell and value-button test ids are a coordinate/value string convention, not enum
-   members: use `cellTestId(y, x)` and `valueButtonTestId(value)` from `src/utils/test-id.util.ts`
+   members: use `getCellTestId(y, x)` and `getValueButtonTestId(value)` from `src/game/util`
    instead of hand-building the string.
-3. Deep-link fixtures live in `src/constants/shared-challenge-links.constant.ts` and reuse the
+3. Deep-link fixtures live in `src/share/constant/shared-links.constant.ts` and reuse the
    exact encoded payloads from the mobile e2e tests so both suites exercise the same decode path.
 
 ## Fixture Notes
 
-- `winningSharedChallengeEncodedConstant`: exactly one empty cell at `y=6, x=0`; entering value `2`
+- `SharedLinksConstant.winningChallenge`: exactly one empty cell at `y=6, x=0`; entering value `2`
   wins immediately.
-- `losingSharedChallengeEncodedConstant`: cell `y=0, x=4`'s correct value is not `4`; entering `4`
+- `SharedLinksConstant.losingChallenge`: cell `y=0, x=4`'s correct value is not `4`; entering `4`
   three times registers three mistakes and loses the challenge.
-- `infinitySharedPuzzleEncodedConstant`: a `Puzzle`-kind share of a real Infinity-corpus puzzle (21
+- `SharedLinksConstant.infinityPuzzle`: a `Puzzle`-kind share of a real Infinity-corpus puzzle (21
   clues) with the encoder's metadata trailer carrying an explicit `Infinity` difficulty (wire code
   `6`) and its curated SE rating (`11.9`, non-ceiling), so it decodes as Infinity instead of
   colliding with Nightmare's blank-count inference. Generated with `GameStateSerializer.encodeState`
@@ -75,45 +75,45 @@ bun run --cwd tests/web-tests lint
   re-encode the same field through `gameStateToString` with `difficulty: DifficultyEnum.Infinity`,
   `rating: 11.9`, and `SharedPayloadKindEnum.Puzzle`, and keep
   `e2e/tests/14.infinity-difficulty-run.e2e.ts` in sync with the new string.
-- `ratedWinningSharedChallengeEncodedConstant`: the same one-empty-cell win as
-  `winningSharedChallengeEncodedConstant` (cell `y=6, x=0`, value `2`), re-encoded with a real
+- `SharedLinksConstant.ratedWinningChallenge`: the same one-empty-cell win as
+  `SharedLinksConstant.winningChallenge` (cell `y=6, x=0`, value `2`), re-encoded with a real
   `rating`/`isRatingCeiling`/`difficulty` trailer instead of the legacy fixture's unknown rating, so
   completing it produces a genuinely rated Newbie completed game. Regenerate by decoding
-  `winningSharedChallengeEncodedConstant` with `GameStateSerializer.decodeState`, rating its
+  `SharedLinksConstant.winningChallenge` with `GameStateSerializer.decodeState`, rating its
   `field` with `ratePuzzle` from `@suuudokuuu/rating`, then re-encoding the same decoded payload
   through `GameStateSerializer.encodeState` with `rating: Math.round(rated.rating * 10)`,
   `isRatingCeiling: rated.isCeiling`, and `difficulty: 0` (Newbie's wire code). Run the snippet from
   inside `apps/game-app` so the workspace `@suuudokuuu/encoder`/`@suuudokuuu/rating` packages
   resolve, and delete the scratch script afterward instead of committing it.
-- `ratedLosingSharedChallengeEncodedConstant`: the same three-mistake loss as
-  `losingSharedChallengeEncodedConstant` (cell `y=0, x=4`'s correct value is not `4`), re-encoded
-  with the same real rating trailer as `ratedWinningSharedChallengeEncodedConstant` (regenerate the
-  same way, decoding `losingSharedChallengeEncodedConstant` instead).
+- `SharedLinksConstant.ratedLosingChallenge`: the same three-mistake loss as
+  `SharedLinksConstant.losingChallenge` (cell `y=0, x=4`'s correct value is not `4`), re-encoded
+  with the same real rating trailer as `SharedLinksConstant.ratedWinningChallenge` (regenerate the
+  same way, decoding `SharedLinksConstant.losingChallenge` instead).
 
-- `pointingPairHintSharedPuzzleEncodedConstant`: a `Puzzle`-kind share (Medium, rating `2.6`) of a
+- `SharedLinksConstant.pointingPairHintPuzzle`: a `Puzzle`-kind share (Medium, rating `2.6`) of a
   unique 45-clue position whose first hint must chain a pointing pair on `4` into the hidden single
   `4` at `y=2, x=1` (four slides); the next hint is a hidden single `8` (two slides).
   `09.hint-flow.spec.ts` depends on it. Regenerate with `GameStateSerializer.encodeState` over the
   same field string with `SharedPayloadKindEnum.Puzzle`, `difficulty: 2` and the `ratePuzzle` rating.
 
-- `revealHintSharedPuzzleEncodedConstant`: a `Puzzle`-kind share of the 21-clue Inkala puzzle that
+- `SharedLinksConstant.revealHintPuzzle`: a `Puzzle`-kind share of the 21-clue Inkala puzzle that
   carries a Medium difficulty trailer (rating `8.5`, ceiling) so the hint button stays visible.
   No logical chain reaches a placement, so the first hint is the "Reveal" of `9` at
   `y=7, x=6`, the blank cell with the fewest candidates. `09.hint-flow.spec.ts` depends on it.
 
-- `hardcoreHintSharedPuzzleEncodedConstant`: a Hardcore (`maxMistakes: 0`) `Puzzle`-kind share
+- `SharedLinksConstant.hardcoreHintPuzzle`: a Hardcore (`maxMistakes: 0`) `Puzzle`-kind share
   (`difficulty: 2`, rating `0`) of the player-reported board
   `001004800302000045540003090800040300000905410400006002030008600050370000100460000`. Its first hint is
   a lone Pointing Pair ruling out `5` at `y=6, x=7`; the second is a lone ALS-XZ ruling out `2` at
   `y=8, x=6`. Generated with `GameStateSerializer.encodeState` with these fields and empty candidates and
   timeline. `09.hint-flow.spec.ts` applies the first and walks the second.
-- `aicDetourHintSharedPuzzleEncodedConstant`: a Hardcore (`maxMistakes: 0`) `Puzzle`-kind share (rating
+- `SharedLinksConstant.aicDetourHintPuzzle`: a Hardcore (`maxMistakes: 0`) `Puzzle`-kind share (rating
   `8.0`) of the 24-clue board from the AIC hint report. The first six hints are lone eliminations
   (starting with a Pointing Pair), so the seventh hits the six-in-a-row elimination cap and reveals `1` at
   `y=5, x=1`; the hint after it is a Hidden Single. `09.hint-flow.spec.ts` applies them. Regenerate with
   `GameStateSerializer.encodeState` with this field string, `maxMistakes: 0`, `difficulty: 2`,
   `rating: 80` and `isRatingCeiling: false`.
-- `eliminationHintSharedPuzzleEncodedConstant`: a Medium `Puzzle`-kind share of the budget-exhausted
+- `SharedLinksConstant.eliminationHintPuzzle`: a Medium `Puzzle`-kind share of the budget-exhausted
   `longChainBoard` in field-core. After five continued deductions (the last two are ALS-XZ), Nishio rules
   out `6` at `y=1, x=6` through an empty cell, whose last page states that refutation. That is the sixth
   elimination hint in a row, so the seventh hint is a reveal of `1` at `y=0, x=1` (the six-in-a-row
@@ -121,7 +121,7 @@ bun run --cwd tests/web-tests lint
   into the Naked Single `1` at `y=4, x=5` on 9 pages, its 19-link branch revealed four links per page; `09.hint-flow.spec.ts` walks it to prove the
   witness overlay draws branch and outcome slides without changing the board until Apply.
 - `09.hint-flow.spec.ts` presses Show answer on the first walkthrough page of the Nishio elimination card
-  on `eliminationHintSharedPuzzleEncodedConstant` after five eliminations are continued, because gating
+  on `SharedLinksConstant.eliminationHintPuzzle` after five eliminations are continued, because gating
   it to the last slide left the player stuck with a hidden numpad.
 
 - Every hint opens at level one (technique and region). `09.hint-flow.spec.ts` taps `HintPanelSelectorsEnum.NextButton` twice to reach the walkthrough before using Next, Back, or Apply; the Reveal hint has no levels and opens on the walkthrough.

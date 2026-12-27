@@ -8,8 +8,8 @@ import {
     SheetFrameSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { getVisibleByTestId } from '../src/utils/visible-locator.util.ts';
+import { getVisibleByTestId } from '../src/browser/util/get-visible-by-test-id.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
 
 import type { Page } from '@playwright/test';
 

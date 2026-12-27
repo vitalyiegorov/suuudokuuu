@@ -6,9 +6,9 @@ import {
     RatingExplainerSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { pushStackRoute } from '../src/utils/push-stack-route.util.ts';
-import { startNewGame } from '../src/utils/start-new-game.util.ts';
+import { pushStackRoute } from '../src/browser/util/push-stack-route.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { startNewGame } from '../src/game/util/start-new-game.util.ts';
 
 test('an intent arriving over a scrolled Home brings the spotlight into view', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 667 });

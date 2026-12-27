@@ -1,6 +1,6 @@
 import { SCHEMA_CONTEXT } from '@suuudokuuu/landing-app/src/seo/constant/schema-context.constant';
 
-const JsonLdScriptPattern = /<script type="application\/ld\+json">(.*?)<\/script>/gsu;
+import { JsonLdScriptPattern } from '../constant/json-ld-script-pattern.constant.ts';
 
 const MISSING_SCHEMA_JSON = 'null';
 
@@ -13,10 +13,3 @@ export const readJsonLdSchema = (html: string, schemaType: string): unknown => {
 
     return schema;
 };
-
-export const readJsonLdSchemas = (html: string): unknown[] =>
-    Array.from(html.matchAll(JsonLdScriptPattern), match => {
-        const schema: unknown = JSON.parse(match[1] ?? '');
-
-        return schema;
-    });

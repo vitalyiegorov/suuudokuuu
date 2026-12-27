@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 import { HomeScreenSelectorsEnum, SharedScreenSelectorsEnum } from '@suuudokuuu/game-app/src/selectors';
 
-import { unsolvableSharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { openSharedPuzzle } from '../src/utils/open-shared-puzzle.util.ts';
-import { rewriteDatabaseMessages } from '../src/utils/rewrite-database-messages.util.ts';
-import { startNewGame } from '../src/utils/start-new-game.util.ts';
+import { rewriteDatabaseMessages } from '../src/browser/util/rewrite-database-messages.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { startNewGame } from '../src/game/util/start-new-game.util.ts';
+import { SharedLinksConstant } from '../src/share/constant/shared-links.constant.ts';
+import { openSharedPuzzle } from '../src/share/util/open-shared-puzzle.util.ts';
 
 import type { Page } from '@playwright/test';
 
@@ -25,7 +25,7 @@ const acceptDialogs = (page: Page): string[] => {
 test('reports a shared puzzle without a solution by its title only and returns home', async ({ page }) => {
     const dialogMessages = acceptDialogs(page);
 
-    await openSharedPuzzle(page, unsolvableSharedPuzzleEncodedConstant);
+    await openSharedPuzzle(page, SharedLinksConstant.unsolvablePuzzle);
     await page.getByTestId(SharedScreenSelectorsEnum.ConfirmButton).click();
 
     await expect.poll(() => dialogMessages).toEqual([invalidSudokuDialog]);

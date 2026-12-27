@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { landingOutDirectory, webAppDistDirectory } from './src/constants/served-build-directories.constant.ts';
+import { ServedBuildDirectoriesConstant } from './src/@generic/constant/served-build-directories.constant.ts';
 
 const { CI } = process.env;
 const isCi = isDefined(CI);
@@ -68,12 +68,12 @@ export default defineConfig({
     ],
     webServer: [
         {
-            command: `bun run serve --single --listen ${webServerPort} ${webAppDistDirectory}`,
+            command: `bun run serve --single --listen ${webServerPort} ${ServedBuildDirectoriesConstant.webApp}`,
             port: webServerPort,
             reuseExistingServer: !isCi
         },
         {
-            command: `bun run serve --listen ${landingServerPort} ${landingOutDirectory}`,
+            command: `bun run serve --listen ${landingServerPort} ${ServedBuildDirectoriesConstant.landing}`,
             port: landingServerPort,
             reuseExistingServer: !isCi
         }

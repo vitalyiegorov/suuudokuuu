@@ -11,12 +11,12 @@ import {
     WinnerScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
-import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util.ts';
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { quitCurrentGame } from '../src/utils/quit-current-game.util.ts';
-import { sendAppToBackground } from '../src/utils/send-app-to-background.util.ts';
-import { cellTestId } from '../src/utils/test-id.util.ts';
-import { getVisibleByTestId } from '../src/utils/visible-locator.util.ts';
+import { bringAppToForeground } from '../src/browser/util/bring-app-to-foreground.util.ts';
+import { getVisibleByTestId } from '../src/browser/util/get-visible-by-test-id.util.ts';
+import { sendAppToBackground } from '../src/browser/util/send-app-to-background.util.ts';
+import { getCellTestId } from '../src/game/util/get-cell-test-id.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { quitCurrentGame } from '../src/game/util/quit-current-game.util.ts';
 
 import type { BrowserContext, Locator, Page } from '@playwright/test';
 
@@ -186,7 +186,7 @@ test('rejects a completed grid and lets its one-blank control finish', async ({ 
     await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeEnabled();
     await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
     await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
-    await page.getByTestId(cellTestId(8, 8)).click();
+    await page.getByTestId(getCellTestId(8, 8)).click();
     await page.keyboard.press('9');
     await expect(page.getByTestId(WinnerScreenSelectorsEnum.Root)).toBeVisible();
 });
@@ -299,13 +299,13 @@ test('keeps matching handwritten entries, drops wrong entries and starts with no
     await expect(page.getByTestId(ImportScreenSelectorsEnum.Guidance)).toHaveText('Play clears 1 wrong digit in red');
     await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
     await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
-    await expect(page.getByTestId(cellTestId(0, 4))).toHaveAccessibleName('Row 1, column 5, 7');
-    await expect(page.getByTestId(cellTestId(0, 6))).toHaveAccessibleName('Row 1, column 7, empty');
+    await expect(page.getByTestId(getCellTestId(0, 4))).toHaveAccessibleName('Row 1, column 5, 7');
+    await expect(page.getByTestId(getCellTestId(0, 6))).toHaveAccessibleName('Row 1, column 7, empty');
     await expect(page.getByTestId(UndoButtonSelectorsEnum.Root)).toBeDisabled();
     await page.reload();
     await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
-    await expect(page.getByTestId(cellTestId(0, 4))).toHaveAccessibleName('Row 1, column 5, 7');
-    await expect(page.getByTestId(cellTestId(0, 6))).toHaveAccessibleName('Row 1, column 7, empty');
+    await expect(page.getByTestId(getCellTestId(0, 4))).toHaveAccessibleName('Row 1, column 5, 7');
+    await expect(page.getByTestId(getCellTestId(0, 6))).toHaveAccessibleName('Row 1, column 7, empty');
 });
 
 test('reports a photo without a grid and allows another source', async ({ page }) => {
@@ -333,7 +333,7 @@ test('starts from printed clues when handwritten entries complete the puzzle', a
     await page.getByTestId(ImportScreenSelectorsEnum.PlayButton).click();
     await expect(page).toHaveURL(/\/game$/u);
     await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
-    await expect(page.getByTestId(cellTestId(0, 4))).toHaveAccessibleName('Row 1, column 5, empty');
+    await expect(page.getByTestId(getCellTestId(0, 4))).toHaveAccessibleName('Row 1, column 5, empty');
 });
 
 test('rejecting pasted text interrupts recognition and restores the sources', async ({ page }) => {
@@ -366,7 +366,7 @@ test('plays and restores handwritten progress recognized from a photo', async ({
     await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
     for (const [index, mark] of Array.from(handwriting).entries()) {
         if (mark === 'h') {
-            await expect(page.getByTestId(cellTestId(Math.floor(index / 9), index % 9))).toHaveText(puzzle.charAt(index));
+            await expect(page.getByTestId(getCellTestId(Math.floor(index / 9), index % 9))).toHaveText(puzzle.charAt(index));
         }
     }
     await expect(page.getByTestId(UndoButtonSelectorsEnum.Root)).toBeDisabled();
@@ -374,7 +374,7 @@ test('plays and restores handwritten progress recognized from a photo', async ({
     await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
     for (const [index, mark] of Array.from(handwriting).entries()) {
         if (mark === 'h') {
-            await expect(page.getByTestId(cellTestId(Math.floor(index / 9), index % 9))).toHaveText(puzzle.charAt(index));
+            await expect(page.getByTestId(getCellTestId(Math.floor(index / 9), index % 9))).toHaveText(puzzle.charAt(index));
         }
     }
 });

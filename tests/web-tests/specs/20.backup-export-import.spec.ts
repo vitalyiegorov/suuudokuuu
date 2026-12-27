@@ -7,9 +7,9 @@ import {
     SettingsScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
-import { winningSharedChallengeEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
-import { completeWinningSharedChallenge } from '../src/utils/complete-winning-shared-challenge.util.ts';
-import { launchHome } from '../src/utils/launch-home.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { SharedLinksConstant } from '../src/share/constant/shared-links.constant.ts';
+import { completeWinningSharedChallenge } from '../src/share/util/complete-winning-shared-challenge.util.ts';
 
 import type { Page } from '@playwright/test';
 
@@ -20,7 +20,7 @@ const openSettings = async (page: Page) => {
 
 test('exports progress to a file and restores it in a fresh browser', async ({ browser, page }, testInfo) => {
     await launchHome(page);
-    await completeWinningSharedChallenge(page, winningSharedChallengeEncodedConstant);
+    await completeWinningSharedChallenge(page, SharedLinksConstant.winningChallenge);
     await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).click();
     await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
     await openSettings(page);

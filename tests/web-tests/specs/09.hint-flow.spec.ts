@@ -18,19 +18,14 @@ import {
     WinnerScreenSelectorsEnum
 } from '@suuudokuuu/game-app/src/selectors';
 
-import {
-    aicDetourHintSharedPuzzleEncodedConstant,
-    eliminationHintSharedPuzzleEncodedConstant,
-    hardcoreHintSharedPuzzleEncodedConstant,
-    pointingPairHintSharedPuzzleEncodedConstant,
-    revealHintSharedPuzzleEncodedConstant
-} from '../src/constants/shared-challenge-links.constant.ts';
-import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util.ts';
-import { launchHome } from '../src/utils/launch-home.util.ts';
-import { openSharedPuzzle } from '../src/utils/open-shared-puzzle.util.ts';
-import { sendAppToBackground } from '../src/utils/send-app-to-background.util.ts';
-import { startNewGame } from '../src/utils/start-new-game.util.ts';
-import { cellTestId, valueButtonTestId } from '../src/utils/test-id.util.ts';
+import { bringAppToForeground } from '../src/browser/util/bring-app-to-foreground.util.ts';
+import { sendAppToBackground } from '../src/browser/util/send-app-to-background.util.ts';
+import { getCellTestId } from '../src/game/util/get-cell-test-id.util.ts';
+import { getValueButtonTestId } from '../src/game/util/get-value-button-test-id.util.ts';
+import { launchHome } from '../src/game/util/launch-home.util.ts';
+import { startNewGame } from '../src/game/util/start-new-game.util.ts';
+import { SharedLinksConstant } from '../src/share/constant/shared-links.constant.ts';
+import { openSharedPuzzle } from '../src/share/util/open-shared-puzzle.util.ts';
 
 import type { Page } from '@playwright/test';
 
@@ -131,8 +126,8 @@ const openHintAfter = async (page: Page, appliedHintCount: number): Promise<void
 };
 
 const readBoardBounds = async (page: Page): Promise<readonly (number | undefined)[]> => {
-    const firstCell = await page.getByTestId(cellTestId(0, 0)).boundingBox();
-    const lastCell = await page.getByTestId(cellTestId(8, 8)).boundingBox();
+    const firstCell = await page.getByTestId(getCellTestId(0, 0)).boundingBox();
+    const lastCell = await page.getByTestId(getCellTestId(8, 8)).boundingBox();
 
     return [firstCell?.x, firstCell?.y, lastCell?.x, lastCell?.y, lastCell?.width, lastCell?.height];
 };
@@ -285,7 +280,7 @@ test('walks a hint from activation through the stepper, applying and a later dis
 });
 
 test('chains a pointing pair into the hidden single it enables and places the digit on the last page', async ({ page }) => {
-    await openSharedHintPuzzle(page, pointingPairHintSharedPuzzleEncodedConstant);
+    await openSharedHintPuzzle(page, SharedLinksConstant.pointingPairHintPuzzle);
 
     const hintPanel = page.getByTestId(HintPanelSelectorsEnum.Root);
     const progress = page.getByTestId(HintPanelSelectorsEnum.Progress);
@@ -318,7 +313,7 @@ test('chains a pointing pair into the hidden single it enables and places the di
     await expect(value).toHaveText('4');
     await page.getByTestId(HintPanelSelectorsEnum.ApplyButton).click();
     await expect(hintPanel).not.toBeVisible();
-    await expect(page.getByTestId(cellTestId(2, 1))).toHaveAttribute('aria-label', 'Row 3, column 2, 4');
+    await expect(page.getByTestId(getCellTestId(2, 1))).toHaveAttribute('aria-label', 'Row 3, column 2, 4');
 
     await page.getByTestId(HintButtonSelectorsEnum.Root).click();
     await revealHintWalkthrough(page);
@@ -330,7 +325,7 @@ test('chains a pointing pair into the hidden single it enables and places the di
 });
 
 test('shows a solution reveal as one page with the digit and its placement', async ({ page }, testInfo) => {
-    await openSharedHintPuzzle(page, revealHintSharedPuzzleEncodedConstant);
+    await openSharedHintPuzzle(page, SharedLinksConstant.revealHintPuzzle);
 
     await page.getByTestId(HintButtonSelectorsEnum.Root).click();
 
@@ -344,12 +339,12 @@ test('shows a solution reveal as one page with the digit and its placement', asy
 
     await page.getByTestId(HintPanelSelectorsEnum.ApplyButton).click();
     await expect(page.getByTestId(HintPanelSelectorsEnum.Root)).not.toBeVisible();
-    await expect(page.getByTestId(cellTestId(7, 6))).toHaveAttribute('aria-label', 'Row 8, column 7, 9');
+    await expect(page.getByTestId(getCellTestId(7, 6))).toHaveAttribute('aria-label', 'Row 8, column 7, 9');
 });
 
 test('replays a reveal hint as a badged Guess and counts it on the history card', async ({ page }) => {
     test.setTimeout(longHintTimeoutMilliseconds);
-    await openSharedHintPuzzle(page, revealHintSharedPuzzleEncodedConstant);
+    await openSharedHintPuzzle(page, SharedLinksConstant.revealHintPuzzle);
 
     await page.getByTestId(HintButtonSelectorsEnum.Root).click();
     await page.getByTestId(HintPanelSelectorsEnum.ApplyButton).click();
@@ -357,8 +352,8 @@ test('replays a reveal hint as a badged Guess and counts it on the history card'
 
     for (let cellIndex = 0; cellIndex < revealPuzzle.length; cellIndex += 1) {
         if (revealPuzzle.charAt(cellIndex) === '.' && cellIndex !== revealedCellIndex) {
-            await page.getByTestId(cellTestId(Math.floor(cellIndex / fieldSize), cellIndex % fieldSize)).click();
-            await page.getByTestId(valueButtonTestId(Number(revealPuzzleSolution.charAt(cellIndex)))).click();
+            await page.getByTestId(getCellTestId(Math.floor(cellIndex / fieldSize), cellIndex % fieldSize)).click();
+            await page.getByTestId(getValueButtonTestId(Number(revealPuzzleSolution.charAt(cellIndex)))).click();
         }
     }
 
@@ -385,7 +380,7 @@ test('replays a reveal hint as a badged Guess and counts it on the history card'
 });
 
 test('starts a fresh hint at level one after continuing an elimination', async ({ page }) => {
-    await openSharedHintPuzzle(page, eliminationHintSharedPuzzleEncodedConstant);
+    await openSharedHintPuzzle(page, SharedLinksConstant.eliminationHintPuzzle);
 
     const progress = page.getByTestId(HintPanelSelectorsEnum.Progress);
 
@@ -403,7 +398,7 @@ test('starts a fresh hint at level one after continuing an elimination', async (
 test('walks a long Nishio hint link by link under the header of the technique each page teaches', async ({ page }, testInfo) => {
     test.setTimeout(longHintTimeoutMilliseconds);
     await page.setViewportSize({ width: 360, height: 640 });
-    await openSharedHintPuzzle(page, eliminationHintSharedPuzzleEncodedConstant);
+    await openSharedHintPuzzle(page, SharedLinksConstant.eliminationHintPuzzle);
 
     const apply = page.getByTestId(HintPanelSelectorsEnum.ApplyButton);
     const progress = page.getByTestId(HintPanelSelectorsEnum.Progress);
@@ -476,11 +471,11 @@ test('walks a long Nishio hint link by link under the header of the technique ea
     expect([...narrations].some(text => text.includes('r5c6=9'))).toBe(true);
 
     await apply.click();
-    await expect(page.getByTestId(cellTestId(4, 5))).toHaveAttribute('aria-label', 'Row 5, column 6, 1');
+    await expect(page.getByTestId(getCellTestId(4, 5))).toHaveAttribute('aria-label', 'Row 5, column 6, 1');
 });
 
 test('teaches the reported Hardcore board a lone pointing pair, then the ALS-XZ elimination alone', async ({ page }) => {
-    await openSharedHintPuzzle(page, hardcoreHintSharedPuzzleEncodedConstant);
+    await openSharedHintPuzzle(page, SharedLinksConstant.hardcoreHintPuzzle);
 
     const technique = page.getByTestId(HintStepNarrationSelectorsEnum.Technique);
     const narration = page.getByTestId(HintStepNarrationSelectorsEnum.Narration);
@@ -510,7 +505,7 @@ test('teaches the reported Hardcore board a lone pointing pair, then the ALS-XZ 
 });
 
 test(`reveals a digit on the reported AIC board after ${eliminationStreakLimit} elimination hints in a row`, async ({ page }) => {
-    await openSharedHintPuzzle(page, aicDetourHintSharedPuzzleEncodedConstant);
+    await openSharedHintPuzzle(page, SharedLinksConstant.aicDetourHintPuzzle);
 
     const technique = page.getByTestId(HintStepNarrationSelectorsEnum.Technique);
 
@@ -521,7 +516,7 @@ test(`reveals a digit on the reported AIC board after ${eliminationStreakLimit} 
     await expect(page.getByTestId(HintPanelSelectorsEnum.ApplyButton)).toHaveText('Place 1');
     await page.getByTestId(HintPanelSelectorsEnum.ApplyButton).click();
     await expect(page.getByTestId(HintPanelSelectorsEnum.Root)).toHaveCount(0);
-    await expect(page.getByTestId(cellTestId(5, 1))).toHaveAttribute('aria-label', 'Row 6, column 2, 1');
+    await expect(page.getByTestId(getCellTestId(5, 1))).toHaveAttribute('aria-label', 'Row 6, column 2, 1');
 
     await page.getByTestId(HintButtonSelectorsEnum.Root).click();
     await expect(technique).toHaveText('Hidden Single');
@@ -530,7 +525,7 @@ test(`reveals a digit on the reported AIC board after ${eliminationStreakLimit} 
 test(`continues a forcing-chain elimination hint from its first page into the reveal after ${eliminationStreakLimit} eliminations`, async ({
     page
 }) => {
-    await openSharedHintPuzzle(page, eliminationHintSharedPuzzleEncodedConstant);
+    await openSharedHintPuzzle(page, SharedLinksConstant.eliminationHintPuzzle);
 
     const progress = page.getByTestId(HintPanelSelectorsEnum.Progress);
     const narration = page.getByTestId(HintStepNarrationSelectorsEnum.Narration);
@@ -567,7 +562,7 @@ for (const viewport of [
     const { width, height } = viewport;
     test(`renders the revealed chain links inside the safe-area gap at ${width}x${height}`, async ({ page }, testInfo) => {
         await page.setViewportSize(viewport);
-        await openSharedHintPuzzle(page, eliminationHintSharedPuzzleEncodedConstant);
+        await openSharedHintPuzzle(page, SharedLinksConstant.eliminationHintPuzzle);
 
         const boardBounds = await readBoardBounds(page);
 
@@ -620,7 +615,7 @@ for (const bottomInset of [0, mobileBottomInset]) {
     test(`keeps the stepper row in place across pages with ${bottomInset}px bottom inset`, async ({ page }) => {
         await page.setViewportSize({ width: mobileViewportWidth, height: viewportHeight });
         await page.emulateMedia({ reducedMotion: 'reduce' });
-        await openSharedHintPuzzle(page, pointingPairHintSharedPuzzleEncodedConstant);
+        await openSharedHintPuzzle(page, SharedLinksConstant.pointingPairHintPuzzle);
         const boardBounds = await readBoardBounds(page);
 
         await page.getByTestId(HintButtonSelectorsEnum.Root).click();
@@ -668,7 +663,7 @@ for (const bottomInset of [0, mobileBottomInset]) {
 
 test('keeps the open hint on the same page across pause and resume without charging again', async ({ page }) => {
     await page.setViewportSize({ width: mobileViewportWidth, height: viewportHeight });
-    await openSharedHintPuzzle(page, pointingPairHintSharedPuzzleEncodedConstant);
+    await openSharedHintPuzzle(page, SharedLinksConstant.pointingPairHintPuzzle);
 
     const progress = page.getByTestId(HintPanelSelectorsEnum.Progress);
     const score = page.getByTestId(GameScreenSelectorsEnum.Score);
@@ -694,11 +689,11 @@ test('keeps the open hint on the same page across pause and resume without charg
 });
 
 test('ignores board keys while a hint is open and closes the hint with Escape', async ({ page }) => {
-    await openSharedHintPuzzle(page, pointingPairHintSharedPuzzleEncodedConstant);
+    await openSharedHintPuzzle(page, SharedLinksConstant.pointingPairHintPuzzle);
 
     const hintPanel = page.getByTestId(HintPanelSelectorsEnum.Root);
-    const hintedCell = page.getByTestId(cellTestId(2, 1));
-    const notedCell = page.getByTestId(cellTestId(0, 0));
+    const hintedCell = page.getByTestId(getCellTestId(2, 1));
+    const notedCell = page.getByTestId(getCellTestId(0, 0));
     const dialogMessages: string[] = [];
 
     page.on('dialog', async dialog => {
@@ -738,7 +733,7 @@ test('ignores board keys while a hint is open and closes the hint with Escape', 
 test('moves keyboard focus into the open hint card, never into the hidden controls behind it, and back to the hint button on close', async ({
     page
 }) => {
-    await openSharedHintPuzzle(page, pointingPairHintSharedPuzzleEncodedConstant);
+    await openSharedHintPuzzle(page, SharedLinksConstant.pointingPairHintPuzzle);
 
     const hintPanel = page.getByTestId(HintPanelSelectorsEnum.Root);
     const readFocusedTestId = async (): Promise<string | null> =>
@@ -794,7 +789,7 @@ test('moves keyboard focus into the open hint card, never into the hidden contro
 const lightSelectedTextColor = 'rgb(0, 0, 0)';
 
 test('shows the candidates an elimination hint strikes while candidates are hidden, then removes them on apply', async ({ page }) => {
-    await openSharedHintPuzzle(page, eliminationHintSharedPuzzleEncodedConstant);
+    await openSharedHintPuzzle(page, SharedLinksConstant.eliminationHintPuzzle);
 
     const narration = page.getByTestId(HintStepNarrationSelectorsEnum.Narration);
 
@@ -805,7 +800,7 @@ test('shows the candidates an elimination hint strikes while candidates are hidd
     const row = Number(strikeMatch?.groups?.['row']);
     const column = Number(strikeMatch?.groups?.['column']);
     const value = strikeMatch?.groups?.['value'] ?? '';
-    const struckCell = page.getByTestId(cellTestId(row - 1, column - 1));
+    const struckCell = page.getByTestId(getCellTestId(row - 1, column - 1));
     const notesPattern = new RegExp(
         `^Row ${row}, column ${column}, empty, notes (?:\\d, )*${value}(?:, \\d)*, crossed out (?:\\d, )*${value}(?:, \\d)*$`,
         'u'
@@ -852,9 +847,9 @@ test.describe('the reported naked pair hint in Ukrainian on a small phone', () =
             }
         }
 
-        await expect(page.getByTestId(cellTestId(0, 0))).toHaveAttribute('aria-label', /, закреслено 6, 8$/u);
+        await expect(page.getByTestId(getCellTestId(0, 0))).toHaveAttribute('aria-label', /, закреслено 6, 8$/u);
         await page.getByTestId(HintPanelSelectorsEnum.ApplyButton).click();
-        await expect(page.getByTestId(cellTestId(0, 6))).toHaveAttribute('aria-label', /, 5$/u);
+        await expect(page.getByTestId(getCellTestId(0, 6))).toHaveAttribute('aria-label', /, 5$/u);
     });
 });
 
@@ -896,7 +891,7 @@ test('keeps an open hint below the board when the window is resized', async ({ p
     ];
 
     await page.setViewportSize({ height: 1180, width: 820 });
-    await openSharedHintPuzzle(page, pointingPairHintSharedPuzzleEncodedConstant);
+    await openSharedHintPuzzle(page, SharedLinksConstant.pointingPairHintPuzzle);
     await page.getByTestId(HintButtonSelectorsEnum.Root).click();
 
     const panel = page.getByTestId(HintPanelSelectorsEnum.Root).last();
@@ -908,7 +903,7 @@ test('keeps an open hint below the board when the window is resized', async ({ p
         await page.setViewportSize(size);
         await expect
             .poll(async () => {
-                const [bounds, lastCell] = await Promise.all([panel.boundingBox(), page.getByTestId(cellTestId(8, 8)).boundingBox()]);
+                const [bounds, lastCell] = await Promise.all([panel.boundingBox(), page.getByTestId(getCellTestId(8, 8)).boundingBox()]);
 
                 if (bounds === null || lastCell === null) {
                     return false;

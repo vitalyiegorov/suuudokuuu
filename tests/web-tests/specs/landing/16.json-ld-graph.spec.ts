@@ -4,8 +4,9 @@ import { DAILY_BUILD_DATE } from '@suuudokuuu/landing-app/src/daily/constant/dai
 
 import { isRecord, isString } from '@rnw-community/shared';
 
-import { fetchPageHtml } from '../../src/utils/fetch-page-html.util.ts';
-import { readJsonLdSchema, readJsonLdSchemas } from '../../src/utils/json-ld.util.ts';
+import { fetchPageHtml } from '../../src/website/util/fetch-page-html.util.ts';
+import { readJsonLdSchema } from '../../src/website/util/read-json-ld-schema.util.ts';
+import { readJsonLdSchemas } from '../../src/website/util/read-json-ld-schemas.util.ts';
 
 const pagePaths = [
     '/',

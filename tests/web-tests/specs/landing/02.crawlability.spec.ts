@@ -3,8 +3,8 @@ import { SITE_ORIGIN } from '@suuudokuuu/landing-app/src/@generic/constant/site-
 import { homePageMetadata } from '@suuudokuuu/landing-app/src/home/metadata/home-page.metadata';
 import { resolvePageHeadline } from '@suuudokuuu/landing-app/src/seo/util/resolve-page-headline.util';
 
-import { fetchPageHtml } from '../../src/utils/fetch-page-html.util.ts';
-import { readJsonLdSchema } from '../../src/utils/json-ld.util.ts';
+import { fetchPageHtml } from '../../src/website/util/fetch-page-html.util.ts';
+import { readJsonLdSchema } from '../../src/website/util/read-json-ld-schema.util.ts';
 
 const homePath = '/';
 const techniquePagePath = '/techniques/x-wing';
