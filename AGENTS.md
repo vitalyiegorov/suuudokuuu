@@ -327,7 +327,7 @@ Before step 1, commit store release notes in every language that cover everythin
 - If a job after `Release PR and tag` fails for a reason outside the code, use "Re-run failed jobs". A fresh run finds no pending release and skips the deploy. If the code is wrong, fix it on `main` and release a new version.
 - If `Release PR and tag` failed after it created the tag, re-run it once. It fails again, but clears the `autorelease: pending` label that blocks the next release PR. That version stays undeployed; release a new one.
 - Roll the website back with `gh release edit v<older version> --latest`, then `gh workflow run deploy-production.yml`.
-- PRs are squashed, so only the PR title and description reach the changelog. To force a version, for example when the App Store is ahead, end the description of a PR, after its council section, with a `## Version` section that holds only `Release-As: x.y.z`. Merge it before step 1. Nothing may follow that line: with text below it, release-please ignores the version, opens no release PR and the run only warns. If that happened, add this to the description of the merged PR and repeat step 1:
+- PRs are squashed, so only the PR title and description reach the changelog. To force a version, for example when the App Store is ahead, end the description of a PR, after its council section, with a `## Version` section that holds only `Release-As: x.y.z`. Merge it before step 1. Nothing may follow that line: with text below it, release-please ignores the version. The release PR then has the normal next version, or none opens and the run warns, so check the version it proposes. If it is wrong, add this to the description of the merged PR and repeat step 1:
 
   ```text
   BEGIN_COMMIT_OVERRIDE

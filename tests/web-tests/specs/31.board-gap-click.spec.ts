@@ -15,6 +15,7 @@ import type { Page } from "@playwright/test";
 
 const typeInGapBeforeMiddleBlock = async (page: Page, middleTestId: string): Promise<void> => {
   const middleCell = page.getByTestId(middleTestId);
+  await expect(middleCell).toBeVisible();
   const { height, width, x, y } = await middleCell.evaluate((cell) => {
     const bounds = cell.getBoundingClientRect();
 
