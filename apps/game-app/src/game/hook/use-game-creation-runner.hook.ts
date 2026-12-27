@@ -1,18 +1,18 @@
 import { useLingui } from "@lingui/react/macro";
+import { CurrentRunService } from "@suuudokuuu/progress";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import { usePathname, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { AppState } from "react-native";
 
-import { emptyFn, isDefined } from "@rnw-community/shared";
+import { isDefined } from "@rnw-community/shared";
 
 import { HomeHrefConstant } from "../../@generic/constant/home-href.constant.ts";
 import { Alert } from "../../@generic/util/alert.util.ts";
 import { PuzzleGenerationService } from "../../puzzle/service/puzzle-generation.service.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
 import { LoaderPaintDelayMillisecondsConstant } from "../constant/loader-paint-delay-milliseconds.constant.ts";
-import { runCurrentRunCommand } from "../util/run-current-run-command.util.ts";
 
 import type { AppServicesType } from "../../storage/type/app-services.type.ts";
 import type * as Fiber from "effect/Fiber";
@@ -25,20 +25,23 @@ export const useGameCreationRunner = () => {
   const creationPathnameRef = useRef(pathname);
   const [isCreatingGame, setIsCreatingGame] = useState(false);
 
-  const handleInvalidGameDismiss = () => {
-    void runCurrentRunCommand((currentRunService) => currentRunService.reset).catch(emptyFn);
-    router.replace(HomeHrefConstant);
-  };
-
   const reportInvalidGame = (error: unknown) =>
     Effect.logError("game-creation-failed", error).pipe(
       Effect.andThen(
         Effect.sync(() =>
-          Alert(t`Invalid Sudoku`, "", [{ onPress: handleInvalidGameDismiss, text: t`OK` }]),
+          Alert(t`Invalid Sudoku`, "", [
+            { onPress: () => router.replace(HomeHrefConstant), text: t`OK` },
+          ]),
         ),
       ),
     );
-  const handleInvalidGame = (error: unknown) => void appRuntime.runFork(reportInvalidGame(error));
+  const handleInvalidGame = (error: unknown) =>
+    void appRuntime.runFork(
+      Effect.andThen(
+        Effect.flatMap(CurrentRunService, (service) => service.reset),
+        reportInvalidGame(error),
+      ),
+    );
 
   const runGameCreation = <E>(operation: Effect.Effect<void, E, AppServicesType>) => {
     if (isDefined(creationFiberRef.current)) {

@@ -1,3 +1,4 @@
+import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -90,6 +91,11 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()(
         ),
       );
 
+      const reset = Effect.andThen(
+        FiberSet.awaitEmpty(finishingRuns),
+        atomically(Effect.tap(currentRunRepository.get, () => currentRunRepository.remove)),
+      ).pipe(Effect.orDie);
+
       return {
         get: currentRunRepository.get,
         start: (
@@ -116,10 +122,14 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()(
             ),
           );
         }),
-        reset: Effect.andThen(
-          FiberSet.awaitEmpty(finishingRuns),
-          atomically(Effect.tap(currentRunRepository.get, () => currentRunRepository.remove)),
-        ).pipe(Effect.orDie),
+        enter: <A, E, R>(storeRun: Effect.Effect<void>, openRun: Effect.Effect<A, E, R>) =>
+          Effect.andThen(
+            storeRun,
+            Effect.tapCause(openRun, (cause) =>
+              Cause.hasInterruptsOnly(cause) ? Effect.void : reset,
+            ),
+          ),
+        reset,
         pause: (shouldShowPauseScreen = true) =>
           updateRun((run) => pauseRun(run, shouldShowPauseScreen)),
         resume: Effect.flatMap(Clock.currentTimeMillis, (nowMs) =>

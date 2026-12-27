@@ -54,6 +54,11 @@ const saveRun = (run: Partial<CurrentRunType> = {}) =>
     }),
   );
 
+const enterNewRun = <E>(
+  storeRun: (service: CurrentRunService["Service"]) => Effect.Effect<void>,
+  openRun: Effect.Effect<void, E>,
+) => Effect.flatMap(CurrentRunService, (service) => service.enter(storeRun(service), openRun));
+
 const getRun = Effect.flatMap(CurrentRunService, (currentRunService) => currentRunService.get).pipe(
   Effect.map(Option.getOrThrow),
 );
@@ -102,6 +107,52 @@ const placeClassifiedCell = Effect.gen(function* () {
 });
 
 describe("CurrentRunService", () => {
+  it.effect("keeps the saved run when the new game fails before it is stored", () =>
+    Effect.gen(function* () {
+      yield* saveRun();
+      const savedRun = yield* getRun;
+
+      const exit = yield* Effect.exit(
+        enterNewRun(() => Effect.die("the new game was not stored"), Effect.void),
+      );
+
+      expect(Exit.isFailure(exit)).toBe(true);
+      expect(yield* getRun).toStrictEqual(savedRun);
+    }).pipe(Effect.provide(ProgressTestLayer)),
+  );
+
+  it.effect("removes the new run when opening it fails after it was stored", () =>
+    Effect.gen(function* () {
+      const currentRunService = yield* CurrentRunService;
+
+      yield* saveRun();
+      const failure = yield* Effect.flip(
+        enterNewRun(
+          (service) => service.load({ ...initialCurrentRun, sudokuString: placedSudokuString }),
+          Effect.fail("the board did not open"),
+        ),
+      );
+
+      expect(failure).toBe("the board did not open");
+      expect(Option.isNone(yield* currentRunService.get)).toBe(true);
+    }).pipe(Effect.provide(ProgressTestLayer)),
+  );
+
+  it.effect("keeps the new run when it opens or the player leaves while it opens", () =>
+    Effect.gen(function* () {
+      const loadNewRun = (service: CurrentRunService["Service"]) =>
+        service.load({ ...initialCurrentRun, sudokuString: placedSudokuString });
+
+      yield* saveRun();
+      yield* enterNewRun(loadNewRun, Effect.void);
+      expect((yield* getRun).sudokuString).toBe(placedSudokuString);
+
+      yield* saveRun();
+      yield* Effect.exit(enterNewRun(loadNewRun, Effect.interrupt));
+      expect((yield* getRun).sudokuString).toBe(placedSudokuString);
+    }).pipe(Effect.provide(ProgressTestLayer)),
+  );
+
   it.effect(
     "separates pausing the timer from showing the pause screen and never pauses a challenge run",
     () =>
