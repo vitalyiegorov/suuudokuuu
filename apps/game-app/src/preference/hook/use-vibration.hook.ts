@@ -4,6 +4,7 @@ import { ImpactFeedbackStyle, NotificationFeedbackType } from "expo-haptics";
 
 import { logErrorCause } from "../../@generic/util/log-error-cause.util.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
+import { HapticsError } from "../error/haptics.error.ts";
 
 import { useSettings } from "./use-settings.hook.ts";
 
@@ -18,9 +19,10 @@ export const useVibration = (): [
   ) => {
     if (hasVibration) {
       appRuntime.runFork(
-        Effect.promise(() => Haptics.notificationAsync(type)).pipe(
-          Effect.catchCause(logErrorCause),
-        ),
+        Effect.tryPromise({
+          try: () => Haptics.notificationAsync(type),
+          catch: (cause) => HapticsError.make({ cause }),
+        }).pipe(Effect.catchCause(logErrorCause)),
       );
     }
   };
@@ -28,7 +30,10 @@ export const useVibration = (): [
   const hapticImpact = (style: ImpactFeedbackStyle = ImpactFeedbackStyle.Medium) => {
     if (hasVibration) {
       appRuntime.runFork(
-        Effect.promise(() => Haptics.impactAsync(style)).pipe(Effect.catchCause(logErrorCause)),
+        Effect.tryPromise({
+          try: () => Haptics.impactAsync(style),
+          catch: (cause) => HapticsError.make({ cause }),
+        }).pipe(Effect.catchCause(logErrorCause)),
       );
     }
   };

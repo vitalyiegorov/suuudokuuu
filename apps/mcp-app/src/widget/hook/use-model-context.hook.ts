@@ -4,6 +4,8 @@ import { useEffect } from "react";
 
 import { emptyFn, isDefined } from "@rnw-community/shared";
 
+import { HostRequestError } from "../error/host-request.error.ts";
+
 import type { WidgetPuzzleInterface } from "../interface/widget-puzzle.interface.ts";
 import type { App } from "@modelcontextprotocol/ext-apps";
 import type { FieldSnapshotInterface } from "@suuudokuuu/field-core";
@@ -39,19 +41,21 @@ export const useModelContext = (
 
     const text = describeProgress(puzzle, { isWon, mistakes, sudokuString });
     const fiber = Effect.runFork(
-      Effect.promise(() =>
-        app.updateModelContext({
-          content: [{ type: "text", text }],
-          structuredContent: {
-            difficulty: puzzle.difficulty,
-            ...(isDefined(puzzle.date) && { date: puzzle.date }),
-            puzzle: puzzle.puzzle,
-            progress: sudokuString,
-            mistakes,
-            isSolved: isWon,
-          },
-        }),
-      ).pipe(Effect.delay(MODEL_CONTEXT_DELAY), Effect.ignoreCause),
+      Effect.tryPromise({
+        try: () =>
+          app.updateModelContext({
+            content: [{ type: "text", text }],
+            structuredContent: {
+              difficulty: puzzle.difficulty,
+              ...(isDefined(puzzle.date) && { date: puzzle.date }),
+              puzzle: puzzle.puzzle,
+              progress: sudokuString,
+              mistakes,
+              isSolved: isWon,
+            },
+          }),
+        catch: (cause) => HostRequestError.make({ cause }),
+      }).pipe(Effect.delay(MODEL_CONTEXT_DELAY), Effect.ignoreCause),
     );
 
     return () => void Effect.runFork(Fiber.interrupt(fiber));

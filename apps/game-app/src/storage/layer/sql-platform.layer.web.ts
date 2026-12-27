@@ -10,6 +10,9 @@ import * as SqlClient from "effect/sql/SqlClient";
 import { isDefined } from "@rnw-community/shared";
 
 import { DatabaseInUseError } from "../error/database-in-use.error.ts";
+import { DatabaseLockError } from "../error/database-lock.error.ts";
+import { DatabaseWorkerError } from "../error/database-worker.error.ts";
+import { StorageDirectoryError } from "../error/storage-directory.error.ts";
 
 const databaseInitializationTimeoutMilliseconds = 15000;
 
@@ -18,7 +21,7 @@ const sqliteWorker = Effect.gen(function* () {
   const context = yield* Effect.context();
 
   yield* Effect.addFinalizer(() => Deferred.succeed(released, true));
-  yield* Effect.callback<boolean, DatabaseInUseError>((resume) => {
+  yield* Effect.callback<boolean, DatabaseInUseError | DatabaseLockError>((resume) => {
     window.navigator.locks
       .request("suuudokuuu-opfs", { ifAvailable: true }, (lock) => {
         if (!isDefined(lock)) {
@@ -32,12 +35,15 @@ const sqliteWorker = Effect.gen(function* () {
         return Effect.runPromiseWith(context)(Deferred.await(released));
       })
       .catch((error: unknown) => {
-        resume(Effect.die(error));
+        resume(DatabaseLockError.make({ cause: error }));
       });
   });
 
   return yield* Effect.acquireRelease(
-    Effect.sync(() => new Worker(new URL("../worker/sqlite-opfs.worker.ts", window.location.href))),
+    Effect.try({
+      try: () => new Worker(new URL("../worker/sqlite-opfs.worker.ts", window.location.href)),
+      catch: (cause) => DatabaseWorkerError.make({ cause }),
+    }),
     (worker) =>
       Effect.sync(() => {
         worker.terminate();
@@ -48,9 +54,10 @@ const sqliteWorker = Effect.gen(function* () {
 export const sqlPlatformLayer = Layer.effect(
   SqlClient.SqlClient,
   Effect.gen(function* () {
-    const isOpfsAvailable = yield* Effect.promise(() =>
-      window.navigator.storage.getDirectory(),
-    ).pipe(Effect.exit, Effect.map(Exit.isSuccess));
+    const isOpfsAvailable = yield* Effect.tryPromise({
+      try: () => window.navigator.storage.getDirectory(),
+      catch: (cause) => StorageDirectoryError.make({ cause }),
+    }).pipe(Effect.exit, Effect.map(Exit.isSuccess));
 
     return yield* isOpfsAvailable
       ? SqliteClient.make({ worker: sqliteWorker, ...SqlNameTransforms })

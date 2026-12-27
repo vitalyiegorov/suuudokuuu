@@ -4,6 +4,7 @@ import { gameStateToString } from "@suuudokuuu/progress";
 import * as Effect from "effect/Effect";
 import Share from "react-native-share";
 
+import { ShareError } from "../../@generic/error/share.error.ts";
 import { useTimerText } from "../../@generic/hook/use-timer-text.hook.ts";
 import { logErrorCause } from "../../@generic/util/log-error-cause.util.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
@@ -30,14 +31,16 @@ export const useShareGameState = (kind: SharedPayloadKindEnum, gameState: Curren
 
   return () => {
     appRuntime.runFork(
-      Effect.promise(() =>
-        Share.open({
-          title,
-          message,
-          url: `https://suuudokuuu.com/shared/${gameStateToString(gameState, kind)}`,
-          failOnCancel: false,
-        }),
-      ).pipe(Effect.tapCause(logErrorCause)),
+      Effect.tryPromise({
+        try: () =>
+          Share.open({
+            title,
+            message,
+            url: `https://suuudokuuu.com/shared/${gameStateToString(gameState, kind)}`,
+            failOnCancel: false,
+          }),
+        catch: (cause) => ShareError.make({ cause }),
+      }).pipe(Effect.tapCause(logErrorCause)),
     );
   };
 };

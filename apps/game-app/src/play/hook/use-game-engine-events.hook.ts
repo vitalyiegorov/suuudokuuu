@@ -18,6 +18,7 @@ import { classifyTimelineMove } from "../../challenge/util/classify-timeline-mov
 import { finishGameOnce } from "../../game/util/finish-game-once.util.ts";
 import { gameGetFieldStatePayload } from "../../game/util/game-get-field-state-payload.util.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
+import { StoreReviewError } from "../error/store-review.error.ts";
 
 import type { FieldRefInterface } from "../../game/interface/field-ref.interface.ts";
 import type { GameEventStateInterface } from "../../game/interface/game-event-state.interface.ts";
@@ -28,13 +29,19 @@ import type { RefObject } from "react";
 const requestStoreReview = Effect.gen(function* () {
   if (
     Constants.expoConfig?.extra?.["isE2E"] === true ||
-    !(yield* Effect.promise(() => StoreReview.isAvailableAsync()))
+    !(yield* Effect.tryPromise({
+      try: () => StoreReview.isAvailableAsync(),
+      catch: (cause) => StoreReviewError.make({ cause }),
+    }))
   ) {
     return;
   }
   const storeReviewService = yield* StoreReviewService;
   if (yield* storeReviewService.claimAfterWin(Constants.expoConfig?.version ?? "")) {
-    yield* Effect.promise(() => StoreReview.requestReview());
+    yield* Effect.tryPromise({
+      try: () => StoreReview.requestReview(),
+      catch: (cause) => StoreReviewError.make({ cause }),
+    });
   }
 }).pipe(Effect.tapCause(logErrorCause), Effect.ignoreCause);
 

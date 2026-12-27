@@ -3,6 +3,7 @@ import { File } from "expo-file-system";
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import { decode } from "jpeg-js";
 
+import { FileAccessError } from "../../@generic/error/file-access.error.ts";
 import { ImageReadError } from "../error/image-read.error.ts";
 
 import type { RgbaImageInterface } from "@suuudokuuu/grid-vision";
@@ -12,16 +13,28 @@ const MaxSourceSide = 4096;
 const JpegQuality = 0.9;
 
 export const importScreenOpenImage = Effect.fn("importScreenOpenImage")(function* (uri: string) {
-  yield* Effect.addFinalizer(() => Effect.ignoreCause(Effect.sync(() => new File(uri).delete())));
+  yield* Effect.addFinalizer(() =>
+    Effect.ignoreCause(
+      Effect.try({
+        try: () => new File(uri).delete(),
+        catch: (cause) => FileAccessError.make({ cause }),
+      }),
+    ),
+  );
 
   const sourceContext = yield* Effect.acquireRelease(
-    Effect.sync(() =>
-      ImageManipulator.manipulate(uri, { maxWidth: MaxSourceSide, maxHeight: MaxSourceSide }),
-    ),
+    Effect.try({
+      try: () =>
+        ImageManipulator.manipulate(uri, { maxWidth: MaxSourceSide, maxHeight: MaxSourceSide }),
+      catch: (cause) => ImageReadError.make({ cause }),
+    }),
     (resource) => Effect.sync(() => resource.release()),
   );
   const source = yield* Effect.acquireRelease(
-    Effect.promise(() => sourceContext.renderAsync()),
+    Effect.tryPromise({
+      try: () => sourceContext.renderAsync(),
+      catch: (cause) => ImageReadError.make({ cause }),
+    }),
     (resource) => Effect.sync(() => resource.release()),
   );
   const read = Effect.fn("importScreenOpenImage.read")(function* (
@@ -29,11 +42,13 @@ export const importScreenOpenImage = Effect.fn("importScreenOpenImage")(function
     scale: number,
   ) {
     const context = yield* Effect.acquireRelease(
-      Effect.sync(() =>
-        ImageManipulator.manipulate(source)
-          .crop(crop)
-          .resize({ width: Math.max(1, Math.round(crop.width * scale)) }),
-      ),
+      Effect.try({
+        try: () =>
+          ImageManipulator.manipulate(source)
+            .crop(crop)
+            .resize({ width: Math.max(1, Math.round(crop.width * scale)) }),
+        catch: (cause) => ImageReadError.make({ cause }),
+      }).pipe(Effect.orDie),
       (resource) => Effect.sync(() => resource.release()),
     );
     const image = yield* Effect.acquireRelease(
@@ -49,7 +64,11 @@ export const importScreenOpenImage = Effect.fn("importScreenOpenImage")(function
           image.saveAsync({ base64: true, compress: JpegQuality, format: SaveFormat.JPEG }),
         catch: (cause) => ImageReadError.make({ cause }),
       }),
-      (resource) => Effect.sync(() => new File(resource.uri).delete()),
+      (resource) =>
+        Effect.try({
+          try: () => new File(resource.uri).delete(),
+          catch: (cause) => FileAccessError.make({ cause }),
+        }).pipe(Effect.orDie),
     );
     const pixels = decode(
       Uint8Array.from(atob(saved.base64 ?? ""), (character) => character.charCodeAt(0)),

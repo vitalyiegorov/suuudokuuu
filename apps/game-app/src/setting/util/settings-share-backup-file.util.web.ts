@@ -1,9 +1,14 @@
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 
+import { ObjectUrlError } from "../error/object-url.error.ts";
+
 export const settingsShareBackupFile = (backup: string, fileName: string) =>
   Effect.acquireUseRelease(
-    Effect.sync(() => window.URL.createObjectURL(new Blob([backup], { type: "application/json" }))),
+    Effect.try({
+      try: () => window.URL.createObjectURL(new Blob([backup], { type: "application/json" })),
+      catch: (cause) => ObjectUrlError.make({ cause }),
+    }),
     (url) =>
       Effect.sync(() => {
         const link = document.createElement("a");

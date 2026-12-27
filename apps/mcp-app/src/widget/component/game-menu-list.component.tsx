@@ -5,6 +5,7 @@ import { isDefined } from "@rnw-community/shared";
 
 import { WidgetIconEnum } from "../enum/widget-icon.enum.ts";
 import { HostRequestError } from "../error/host-request.error.ts";
+import { WindowOpenError } from "../error/window-open.error.ts";
 
 import { NewPuzzleMenuItem } from "./new-puzzle-menu-item.component.tsx";
 import { WidgetIcon } from "./widget-icon.component.tsx";
@@ -59,7 +60,12 @@ export const GameMenuList = ({
         catch: (cause) => HostRequestError.make({ cause }),
       }).pipe(
         Effect.flatMap((result) => (result.isError === true ? Effect.fail(result) : Effect.void)),
-        Effect.catch(() => Effect.sync(() => void window.open(playUrl, "_blank", "noopener"))),
+        Effect.catch(() =>
+          Effect.try({
+            try: () => void window.open(playUrl, "_blank", "noopener"),
+            catch: (cause) => WindowOpenError.make({ cause }),
+          }),
+        ),
       ),
     );
   };

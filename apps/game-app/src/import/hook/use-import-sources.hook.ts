@@ -6,8 +6,10 @@ import { useEffect, useEffectEvent } from "react";
 
 import { emptyFn } from "@rnw-community/shared";
 
+import { ClipboardError } from "../../@generic/error/clipboard.error.ts";
 import { logErrorCause } from "../../@generic/util/log-error-cause.util.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
+import { ImagePickError } from "../error/image-pick.error.ts";
 import { importScreenScanImage } from "../util/import-screen-scan-image.util.ts";
 import { importScreenSubscribeWebInput } from "../util/import-screen-subscribe-web-input.util.ts";
 import { importScreenSubscribeWebPaste } from "../util/import-screen-subscribe-web-paste.util.ts";
@@ -30,16 +32,17 @@ export const useImportSources = (review: ReturnType<typeof useImportReview>) => 
   };
   const handlePaste = () =>
     void appRuntime.runFork(
-      Effect.promise(() => Clipboard.getStringAsync()).pipe(
-        Effect.map(handleLoadText),
-        Effect.catchCause(logErrorCause),
-      ),
+      Effect.tryPromise({
+        try: () => Clipboard.getStringAsync(),
+        catch: (cause) => ClipboardError.make({ cause }),
+      }).pipe(Effect.map(handleLoadText), Effect.catchCause(logErrorCause)),
     );
   const handlePhotos = () =>
     handleImageSource(
-      Effect.promise(() => launchImageLibraryAsync({ mediaTypes: ["images"] })).pipe(
-        Effect.map((result) => (result.canceled ? null : (result.assets[0]?.uri ?? null))),
-      ),
+      Effect.tryPromise({
+        try: () => launchImageLibraryAsync({ mediaTypes: ["images"] }),
+        catch: (cause) => ImagePickError.make({ cause }),
+      }).pipe(Effect.map((result) => (result.canceled ? null : (result.assets[0]?.uri ?? null)))),
     );
   const handleScan = () => handleImageSource(importScreenScanImage);
   const handleType = () =>
