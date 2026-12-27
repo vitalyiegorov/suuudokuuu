@@ -3,13 +3,13 @@ import { Fragment, useState } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { ThemeEditorSections } from '../../theme/constant/theme-editor-sections.constant.ts';
+import { ThemeEditorSections } from '../constant/theme-editor-sections.constant.ts';
 import { useThemeTokenLabels } from '../hook/use-theme-token-labels.hook.ts';
 
 import { ThemeEditorColorRow } from './theme-editor-color-row.component.tsx';
 import { ThemeEditorColorSheet } from './theme-editor-color-sheet.component.tsx';
 
-import type { ThemeEditorTokenInterface } from '../../theme/interface/theme-editor-token.interface.ts';
+import type { ThemeEditorTokenInterface } from '../interface/theme-editor-token.interface.ts';
 import type { OnEventFn } from '@rnw-community/shared';
 import type { ThemeInterface } from '@suuudokuuu/theme';
 
