@@ -1,4 +1,10 @@
-export const resolveUnistyleForAnimated = <StyleType extends object>(
+export const resolveUnistyleForAnimated = <
+  StyleType extends object & {
+    readonly backgroundColor?: never;
+    readonly borderColor?: never;
+    readonly color?: never;
+  },
+>(
   style: StyleType,
 ): Partial<StyleType> => {
   const resolvedStyle: Partial<StyleType> = {};

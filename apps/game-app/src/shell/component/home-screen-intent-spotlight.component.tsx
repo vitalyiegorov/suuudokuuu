@@ -58,13 +58,17 @@ export const HomeScreenIntentSpotlight = ({ intent, difficultyLabel, mistakesTit
     ? {}
     : { entering: FadeIn.duration(EnterDurationMs), exiting: FadeOut.duration(ExitDurationMs) };
   const ratingLink = intent === StoreIntentEnum.TECHNIQUES ? <HomeScreenIntentRatingLink /> : null;
+  const cardStyles = [
+    resolveUnistyleForAnimated(styles.card),
+    { backgroundColor: theme.colors.surface.raised, borderColor: theme.colors.surface.border },
+  ];
   const handleDismiss = () => {
     setParams({ intent: void 0 });
   };
 
   return (
     <Animated.View
-      style={resolveUnistyleForAnimated(styles.card)}
+      style={cardStyles}
       testID={HomeScreenIntentSpotlightSelectorsEnum.ROOT}
       {...animationProps}
     >

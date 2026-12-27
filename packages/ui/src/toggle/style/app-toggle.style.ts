@@ -2,7 +2,7 @@ import { StyleSheet } from "react-native-unistyles";
 
 import { APP_TOGGLE_SIZE } from "../constant/app-toggle-size.constant.ts";
 
-export const AppToggleStyles = StyleSheet.create((theme) => ({
+export const AppToggleStyles = StyleSheet.create(() => ({
   knob: {
     borderRadius: APP_TOGGLE_SIZE.KNOB / 2,
     height: APP_TOGGLE_SIZE.KNOB,
@@ -27,7 +27,6 @@ export const AppToggleStyles = StyleSheet.create((theme) => ({
     width: APP_TOGGLE_SIZE.TRACK_WIDTH,
   },
   trackFill: {
-    backgroundColor: theme.colors.text.primary,
     bottom: 0,
     left: 0,
     position: "absolute",
