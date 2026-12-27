@@ -64,26 +64,25 @@ const countDatabaseMessages = (page: Page) =>
   }, databaseMessagesAttribute);
 
 const waitForIdleDatabase = async (page: Page): Promise<number> => {
-  let previousMessages = 0;
+  let previousCounts = "";
 
   await expect
     .poll(
       async () => {
         const counts = await page.locator("html").getAttribute(databaseMessagesAttribute);
-        const [sentMessages = 0, pendingMessages = 0] = (counts ?? "").split(" ").map(Number);
-        const newMessages = sentMessages - previousMessages;
-        previousMessages = sentMessages;
+        const isIdle = counts === previousCounts && counts.endsWith(" 0");
+        previousCounts = counts ?? "";
 
-        return newMessages + pendingMessages;
+        return isIdle;
       },
       {
         intervals: [databaseIdleIntervalMilliseconds],
         timeout: gameScreenTimeoutMilliseconds,
       },
     )
-    .toBe(0);
+    .toBe(true);
 
-  return previousMessages;
+  return Number.parseInt(previousCounts, 10);
 };
 
 const startCountingExecutedCode = async (page: Page): Promise<CDPSession> => {

@@ -8,22 +8,22 @@ const RepositoryRoot = fileURLToPath(new URL("../../../", import.meta.url));
 const AppDirectory = `${RepositoryRoot}apps/game-app`;
 const ManifestPaths = [`${RepositoryRoot}package.json`, `${AppDirectory}/package.json`];
 const ManifestSchema = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
-const FingerprintSchema = Schema.fromJsonString(Schema.Struct({ hash: Schema.String }));
+const RuntimeVersionSchema = Schema.fromJsonString(Schema.Struct({ runtimeVersion: Schema.String }));
 
-const readFingerprint = async (platform: string): Promise<string> => {
+const readRuntimeVersion = async (platform: string): Promise<string> => {
   const output =
-    await $`bunx --no-install expo-updates fingerprint:generate --platform ${platform}`
+    await $`bunx --no-install expo-updates runtimeversion:resolve --platform ${platform}`
       .cwd(AppDirectory)
       .env({ ...process.env, APP_VARIANT: "production" })
       .text();
 
-  return `${platform} ${Schema.decodeSync(FingerprintSchema)(output).hash}`;
+  return `${platform} ${Schema.decodeSync(RuntimeVersionSchema)(output).runtimeVersion}`;
 };
 
-const readFingerprints = async (): Promise<string> =>
-  (await Promise.all(["ios", "android"].map(readFingerprint))).join(", ");
+const readRuntimeVersions = async (): Promise<string> =>
+  (await Promise.all(["ios", "android"].map(readRuntimeVersion))).join(", ");
 
-const readFingerprintsWithProbeVersion = async (): Promise<string> => {
+const readRuntimeVersionsWithProbeVersion = async (): Promise<string> => {
   const manifests = ManifestPaths.map((path) => ({ content: readFileSync(path, "utf8"), path }));
 
   try {
@@ -34,7 +34,7 @@ const readFingerprintsWithProbeVersion = async (): Promise<string> => {
       );
     }
 
-    return await readFingerprints();
+    return await readRuntimeVersions();
   } finally {
     for (const { content, path } of manifests) {
       writeFileSync(path, content);
@@ -42,14 +42,14 @@ const readFingerprintsWithProbeVersion = async (): Promise<string> => {
   }
 };
 
-const currentFingerprints = await readFingerprints();
-const probeFingerprints = await readFingerprintsWithProbeVersion();
+const currentRuntimeVersions = await readRuntimeVersions();
+const probeRuntimeVersions = await readRuntimeVersionsWithProbeVersion();
 
-if (currentFingerprints === probeFingerprints) {
-  console.info(`A new app version keeps the native fingerprint: ${currentFingerprints}.`);
+if (currentRuntimeVersions === probeRuntimeVersions) {
+  console.info(`A new app version keeps the runtime version: ${currentRuntimeVersions}.`);
 } else {
   console.error(
-    `A new app version changes the native fingerprint, so installed apps would get no more updates.\nNow:         ${currentFingerprints}\nNew version: ${probeFingerprints}\nCheck sourceSkips in apps/game-app/fingerprint.config.js.`,
+    `A new app version changes the runtime version, so installed apps would get no more updates.\nNow:         ${currentRuntimeVersions}\nNew version: ${probeRuntimeVersions}\nCheck runtimeVersion in apps/game-app/app.config.js and sourceSkips in apps/game-app/fingerprint.config.js.`,
   );
   process.exitCode = 1;
 }

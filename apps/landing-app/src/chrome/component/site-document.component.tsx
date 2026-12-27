@@ -17,10 +17,6 @@ import type { ReactNode } from "react";
 
 const CLARITY_PROJECT_ID_ENVIRONMENT_VARIABLE = "NEXT_PUBLIC_CLARITY_PROJECT_ID";
 
-const ANALYTICS_ENVIRONMENT_VARIABLE = "LANDING_ANALYTICS";
-
-const ANALYTICS_ENABLED_FLAG = "1";
-
 interface Props {
   locale: LocaleType;
   children: ReactNode;
@@ -31,7 +27,7 @@ export const SiteDocument = ({ children, locale }: Props) => {
   const comfortScaleInitScript = { __html: buildComfortScaleInitScript() };
   const direction = RIGHT_TO_LEFT_LOCALES.includes(locale) ? "rtl" : "ltr";
   const clarityProjectId = process.env[CLARITY_PROJECT_ID_ENVIRONMENT_VARIABLE];
-  const isAnalyticsEnabled = process.env[ANALYTICS_ENVIRONMENT_VARIABLE] === ANALYTICS_ENABLED_FLAG;
+  const isAnalyticsEnabled = process.env["LANDING_ANALYTICS"] === "1";
   const isClarityEnabled = isAnalyticsEnabled && isNotEmptyString(clarityProjectId);
 
   return (
