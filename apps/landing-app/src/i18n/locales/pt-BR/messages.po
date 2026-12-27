@@ -344,6 +344,10 @@ msgstr "Um sudoku bem formado nunca tem. Se um sudoku tem mais de uma solução 
 msgid "About"
 msgstr "Sobre"
 
+#: src/play/utils/build-chat-play-labels.util.ts
+msgid "Add the plugin first"
+msgstr "Adicione o plugin primeiro"
+
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "After that, look at a single blank cell and cross off every digit that already appears in its row, its column and its box. If only one digit survives, that is a <0>naked single</0>, and it can be placed immediately. If a cell still has several candidates left, check whether one of those candidates cannot go anywhere else in the same unit — that is a <1>hidden single</1>, and it is just as safe to place. Together these two patterns solve most of an easy puzzle without any deeper reasoning."
 msgstr "Depois disso, olhe para uma única célula em branco e risque todo dígito que já aparece na linha, na coluna e no bloco dela. Se sobrar só um dígito, é um <0>único nu</0> e ele pode ser colocado na hora. Se a célula ainda tiver vários candidatos, verifique se algum deles não cabe em nenhum outro lugar da mesma unidade: é um <1>único oculto</1>, igualmente seguro de colocar. Juntos, esses dois padrões resolvem a maior parte de um sudoku fácil sem nenhum raciocínio mais profundo."
@@ -1578,14 +1582,6 @@ msgid "Scan for missing units"
 msgstr "Procure unidades incompletas"
 
 #: src/play/utils/build-chat-play-labels.util.ts
-msgid "Set up first"
-msgstr "Configure primeiro"
-
-#: src/play/utils/build-chat-play-labels.util.ts
-msgid "Set up first in ChatGPT"
-msgstr "Configure primeiro no ChatGPT"
-
-#: src/play/utils/build-chat-play-labels.util.ts
 msgid "Set up in Claude"
 msgstr "Configure no Claude"
 
@@ -1779,6 +1775,10 @@ msgstr "As classificações SE são os valores publicados por avaliadores indepe
 #: src/printable/components/printable-newbie-sudoku-page/printable-newbie-sudoku-page.tsx
 msgid "The standard PDF already uses a generous {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}-puzzles-per-page layout. For bigger cells specifically, see the <0>printable Easy sudoku booklet</0>, which is also the source tier for our large-print PDF."
 msgstr "O PDF padrão já usa um layout generoso de {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} sudokus por página. Para células maiores, veja o <0>caderno de sudoku Fácil para imprimir</0>, que também é o nível de origem do nosso PDF em letras grandes."
+
+#: src/chrome/components/site-footer/site-footer.tsx
+msgid "The Suuudokuuu plugin is available in ChatGPT"
+msgstr "O plugin Suuudokuuu está disponível no ChatGPT"
 
 #: src/how-to-play/components/how-to-play-page/how-to-play-page.tsx
 msgid "The three rules of Sudoku"

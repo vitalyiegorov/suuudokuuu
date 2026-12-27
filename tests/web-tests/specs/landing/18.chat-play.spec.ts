@@ -1,12 +1,15 @@
 import { expect, test } from '@playwright/test';
 import { CHAT_PLAY_LINKS } from '@suuudokuuu/landing-app/src/play/constants/chat-play-links.constant';
 import { ChatHostEnum } from '@suuudokuuu/landing-app/src/play/enums/chat-host.enum';
+import { SITE_CHATGPT_PLUGIN_URL } from '@suuudokuuu/landing-app/src/seo/constants/site.constant';
 
 const mobileWidth = 390;
 const desktopWidth = 1280;
 
 test('shares the puzzle currently shown on the daily board', async ({ page }) => {
     await page.goto('/daily-sudoku');
+
+    await expect(page.getByRole('link', { name: 'Add the plugin first' })).toHaveAttribute('href', SITE_CHATGPT_PLUGIN_URL);
 
     const chatGptLink = page.getByRole('link', { name: 'Play in ChatGPT' });
     const originalHref = await chatGptLink.getAttribute('href');

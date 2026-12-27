@@ -1,7 +1,5 @@
-import { DifficultyEnum } from '@suuudokuuu/generator';
 import Link from 'next/link';
 
-import { ChatPlayButtons } from '../../../play/components/chat-play-buttons/chat-play-buttons';
 import { CHAT_PLAY_LINKS } from '../../../play/constants/chat-play-links.constant';
 import { ChatHostEnum } from '../../../play/enums/chat-host.enum';
 import { PuzzleBoard } from '../../../puzzle/components/puzzle-board/puzzle-board';
@@ -9,7 +7,7 @@ import { ArticleSchema } from '../../../seo/components/article-schema/article-sc
 import { FaqPage } from '../../../seo/components/faq-page/faq-page';
 import { HowTo } from '../../../seo/components/how-to/how-to';
 import { PageHeader } from '../../../seo/components/page-header/page-header';
-import { SITE_GITHUB_URL, SITE_NAME, SITE_ORIGIN } from '../../../seo/constants/site.constant';
+import { SITE_CHATGPT_PLUGIN_URL, SITE_GITHUB_URL, SITE_NAME, SITE_ORIGIN } from '../../../seo/constants/site.constant';
 import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
 import { dailySudokuPageMetadata } from '../daily-sudoku/metadata';
 import { homePageMetadata } from '../metadata';
@@ -35,14 +33,14 @@ const HOW_TO_STEPS = [
         name: 'Connect Suuudokuuu',
         text: (
             <>
-                Add <code>{MCP_URL}</code> as a custom app in <a href={`#${chatGptSetupAnchor}`}>ChatGPT</a> or a custom connector in{' '}
-                <a href={`#${claudeSetupAnchor}`}>Claude</a>.
+                Add the Suuudokuuu plugin in <a href={`#${chatGptSetupAnchor}`}>ChatGPT</a>, or add <code>{MCP_URL}</code> as a custom
+                connector in <a href={`#${claudeSetupAnchor}`}>Claude</a>.
             </>
         )
     },
     {
         name: 'Choose a puzzle',
-        text: 'Enable Suuudokuuu in a chat. Ask for a new puzzle, request the daily Sudoku, or paste your own grid.'
+        text: 'Use Suuudokuuu in a chat. Ask for a new puzzle, request the daily Sudoku, or paste your own grid.'
     },
     { name: 'Play in the conversation', text: 'Fill cells and take notes on the board. Ask for a logical hint when you get stuck.' }
 ];
@@ -65,10 +63,11 @@ const FAQ_ENTRIES = [
         answer: 'Newbie, Easy, Medium, Hard, Nightmare, Hell and Infinity. A new puzzle defaults to Medium.'
     },
     {
-        question: 'What address do I use for the connection?',
+        question: 'How do I add Suuudokuuu?',
         answer: (
             <>
-                Use <code>{MCP_URL}</code> in either host. Choose the option for a connection without authentication.
+                In ChatGPT, add the <a href={SITE_CHATGPT_PLUGIN_URL}>Suuudokuuu plugin</a>. In Claude, add <code>{MCP_URL}</code> as a
+                custom connector without authentication.
             </>
         )
     }
@@ -84,7 +83,18 @@ const SudokuInChatGptAndClaudePage = () => (
                     Open an interactive Sudoku board in your conversation. Play today’s puzzle, choose a difficulty, or bring a grid you’re
                     already working on.
                 </p>
-                <ChatPlayButtons difficulty={DifficultyEnum.Medium} />
+                <div className="chat-play-buttons">
+                    <div className="chat-play-buttons__action">
+                        <a className="technique-embed__action" href={SITE_CHATGPT_PLUGIN_URL} rel="noopener noreferrer" target="_blank">
+                            Add to ChatGPT
+                        </a>
+                    </div>
+                    <div className="chat-play-buttons__action">
+                        <a className="technique-embed__action" href={`${sudokuInChatGptAndClaudePageMetadata.path}#${claudeSetupAnchor}`}>
+                            Set up in Claude
+                        </a>
+                    </div>
+                </div>
             </div>
             <figure className="chat-sudoku__preview">
                 <PuzzleBoard givens={SAMPLE_PUZZLE}>Example Sudoku grid</PuzzleBoard>
@@ -153,24 +163,23 @@ const SudokuInChatGptAndClaudePage = () => (
         </div>
 
         <h2>Set up Suuudokuuu</h2>
-        <p>
-            Use the same server address in either host: <code className="chat-sudoku__endpoint">{MCP_URL}</code>
-        </p>
         <div className="chat-sudoku__setup">
             <section id={chatGptSetupAnchor}>
                 <h3>ChatGPT</h3>
-                <p className="chat-sudoku__menu">Plugins → Add → Custom MCP server</p>
                 <p>
-                    On ChatGPT web, name the connection Suuudokuuu, enter the server address, and select <strong>No authentication</strong>.
-                    Create the plugin and enable it in your chat. Availability depends on your account and workspace permissions.
-                </p>
-                <p>
-                    <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT setup help</a>
+                    Open the{' '}
+                    <a href={SITE_CHATGPT_PLUGIN_URL} rel="noopener noreferrer" target="_blank">
+                        Suuudokuuu plugin page
+                    </a>
+                    , add the plugin, and ask ChatGPT for a Sudoku.
                 </p>
             </section>
             <section id={claudeSetupAnchor}>
                 <h3>Claude</h3>
                 <p className="chat-sudoku__menu">Settings → Connectors → Add custom connector</p>
+                <p>
+                    Server address: <code className="chat-sudoku__endpoint">{MCP_URL}</code>
+                </p>
                 <p>
                     Name the connector Suuudokuuu, enter the server address, and choose <strong>No sign in</strong> if prompted. Add the
                     connector, enable it in your chat, and ask Claude for a Sudoku. Menu labels can vary by workspace.

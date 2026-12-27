@@ -185,6 +185,10 @@ strong {
     margin: 1rem 0 0;
 }
 
+.site-footer__brand-block .store-badges + .site-footer__tagline {
+    margin-top: 0.75rem;
+}
+
 .link-list,
 .technique-index {
     margin: 0 0 2rem;

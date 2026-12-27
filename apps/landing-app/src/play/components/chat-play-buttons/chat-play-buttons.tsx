@@ -2,6 +2,7 @@ import { isDefined } from '@rnw-community/shared';
 
 import { sudokuInChatGptAndClaudePageMetadata } from '../../../app/(en)/sudoku-in-chatgpt-and-claude/metadata';
 import { DIFFICULTY_NAMES } from '../../../difficulty/constants/difficulty-name.constant';
+import { SITE_CHATGPT_PLUGIN_URL } from '../../../seo/constants/site.constant';
 import { CHAT_PLAY_LINKS } from '../../constants/chat-play-links.constant';
 
 import type { ChatPlayLabelsInterface } from '../../interfaces/chat-play-labels.interface';
@@ -10,8 +11,7 @@ import type { DifficultyEnum } from '@suuudokuuu/generator';
 const englishLabels: ChatPlayLabelsInterface = {
     playInChatGpt: 'Play in ChatGPT',
     setUpInClaude: 'Set up in Claude',
-    setUpFirst: 'Set up first',
-    setUpFirstInChatGpt: 'Set up first in ChatGPT'
+    addPluginFirst: 'Add the plugin first'
 };
 
 interface Props {
@@ -42,8 +42,13 @@ export const ChatPlayButtons = ({ difficulty, labels = englishLabels, puzzle }: 
                             {label}
                         </a>
                         {hasPrompt && (
-                            <a aria-label={labels.setUpFirstInChatGpt} className="chat-play-buttons__setup" href={setupHref}>
-                                {labels.setUpFirst}
+                            <a
+                                className="chat-play-buttons__setup"
+                                href={SITE_CHATGPT_PLUGIN_URL}
+                                rel="noopener noreferrer"
+                                target="_blank"
+                            >
+                                {labels.addPluginFirst}
                             </a>
                         )}
                     </div>

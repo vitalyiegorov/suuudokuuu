@@ -2,7 +2,7 @@ import { Trans } from '@lingui/react/macro';
 import Link from 'next/link';
 
 import { whySuuudokuuuPageMetadata } from '../../../app/(en)/why-suuudokuuu/metadata';
-import { SITE_GITHUB_URL, SITE_LICENSE, SITE_NAME } from '../../../seo/constants/site.constant';
+import { SITE_CHATGPT_PLUGIN_URL, SITE_GITHUB_URL, SITE_LICENSE, SITE_NAME } from '../../../seo/constants/site.constant';
 import { StoreBadgeCampaignEnum } from '../../enums/store-badge-campaign.enum';
 import { SiteFooterNav } from '../site-footer-nav/site-footer-nav';
 import { StoreBadges } from '../store-badges/store-badges';
@@ -16,6 +16,11 @@ export const SiteFooter = () => (
                     <Trans>Free Sudoku for iOS, Android and the web, offline in the apps</Trans>
                 </p>
                 <StoreBadges campaign={StoreBadgeCampaignEnum.FOOTER} />
+                <p className="site-footer__tagline">
+                    <a href={SITE_CHATGPT_PLUGIN_URL} rel="noopener noreferrer" target="_blank">
+                        <Trans>The Suuudokuuu plugin is available in ChatGPT</Trans>
+                    </a>
+                </p>
             </div>
             <SiteFooterNav />
         </div>
