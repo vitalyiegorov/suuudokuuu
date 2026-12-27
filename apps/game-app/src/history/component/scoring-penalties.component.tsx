@@ -1,32 +1,33 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { defaultScoringConfig } from '@suuudokuuu/progress';
+import { Text } from 'react-native';
+
+import { ScoringScreenStyles as styles } from '../style/scoring-screen.style.ts';
 
 import { ScoringListItem } from './scoring-list-item.component.tsx';
 import { ScoringSection } from './scoring-section.component.tsx';
-import { ScoringText } from './scoring-text.component.tsx';
-import { ScoringValue } from './scoring-value.component.tsx';
 
 export const ScoringPenalties = () => {
     const { t } = useLingui();
 
     return (
         <ScoringSection title={t`Penalties`}>
-            <ScoringText>
+            <Text style={styles.text}>
                 <Trans>Points are deducted for:</Trans>
-            </ScoringText>
+            </Text>
             <ScoringListItem>
-                • <Trans>Time</Trans>: <ScoringValue>{defaultScoringConfig.elapsedCoefficient}</ScoringValue> <Trans>per second</Trans>
+                • <Trans>Time</Trans>: <Text style={styles.value}>{defaultScoringConfig.elapsedCoefficient}</Text> <Trans>per second</Trans>
             </ScoringListItem>
             <ScoringListItem>
-                • <Trans>Mistakes</Trans>: <ScoringValue>{defaultScoringConfig.mistakesCoefficient}</ScoringValue>{' '}
+                • <Trans>Mistakes</Trans>: <Text style={styles.value}>{defaultScoringConfig.mistakesCoefficient}</Text>{' '}
                 <Trans>per mistake</Trans>
             </ScoringListItem>
-            <ScoringText>
+            <Text style={styles.text}>
                 <Trans>Penalty formula</Trans>:{' '}
-                <ScoringValue>
+                <Text style={styles.value}>
                     <Trans>score × coefficient × count</Trans>
-                </ScoringValue>
-            </ScoringText>
+                </Text>
+            </Text>
         </ScoringSection>
     );
 };

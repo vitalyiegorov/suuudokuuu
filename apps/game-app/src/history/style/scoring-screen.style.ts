@@ -12,5 +12,20 @@ export const ScoringScreenStyles = StyleSheet.create(theme => ({
     listItem: {
         marginStart: 12,
         marginVertical: 4
+    },
+    heading: {
+        color: theme.colors.text.primary,
+        fontSize: 16,
+        fontWeight: 'bold',
+        marginBottom: 8,
+        marginTop: 16
+    },
+    text: {
+        color: theme.colors.text.primary
+    },
+    value: {
+        color: theme.colors.text.primary,
+        fontVariant: ['tabular-nums'],
+        fontWeight: 'bold'
     }
 }));
