@@ -124,7 +124,7 @@ bun run --cwd tests/web-tests lint
   on `eliminationHintSharedPuzzleEncodedConstant` after five eliminations are continued, because gating
   it to the last slide left the player stuck with a hidden numpad.
 
-- Every hint opens at level one (technique and region). `09.hint-flow.spec.ts` taps `HintPanelSelectorsEnum.SHOW_MORE_BUTTON` twice to reach the walkthrough before using Next, Back, or Apply; the Reveal hint has no levels and opens on the walkthrough.
+- Every hint opens at level one (technique and region). `09.hint-flow.spec.ts` taps `HintPanelSelectorsEnum.NextButton` twice to reach the walkthrough before using Next, Back, or Apply; the Reveal hint has no levels and opens on the walkthrough.
 
 - `15.daily-challenge.spec.ts` needs no fixture. It pins the clock with `page.clock.setFixedTime` and
   solves the deterministic board that `forgeDailyPuzzle(dateString)` from `@suuudokuuu/puzzle-forge` (a
