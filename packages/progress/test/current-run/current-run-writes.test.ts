@@ -69,6 +69,11 @@ const refreshedKeys = [
   },
   { name: "CurrentRunService.reset", keys: runKeys, write: onRun((service) => service.reset) },
   { name: "CurrentRunService.pause", keys: runKeys, write: onRun((service) => service.pause()) },
+  {
+    name: "CurrentRunService.returnFromAway",
+    keys: runKeys,
+    write: onRun((service) => service.returnFromAway(0)),
+  },
   { name: "CurrentRunService.resume", keys: runKeys, write: onRun((service) => service.resume) },
   { name: "CurrentRunService.tick", keys: [RunClock], write: onRun((service) => service.tick) },
   {

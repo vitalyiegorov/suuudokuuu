@@ -132,6 +132,25 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()(
         reset,
         pause: (shouldShowPauseScreen = true) =>
           updateRun((run) => pauseRun(run, shouldShowPauseScreen)),
+        returnFromAway: Effect.fn("CurrentRunService.returnFromAway")(
+          function* (briefAwayMs: number) {
+            const nowMs = yield* Clock.currentTimeMillis;
+            const isBriefAway = Option.exists(
+              yield* currentRunRepository.get,
+              (run) =>
+                run.phase === RunPhaseEnum.AWAY && nowMs - run.clockCheckpointMs <= briefAwayMs,
+            );
+
+            yield* applyStatsMove((run, counts) => [
+              isBriefAway ? restartRunClock(resumeRun(run), nowMs) : pauseRun(run, true),
+              counts,
+            ]);
+
+            return isBriefAway;
+          },
+          atomically,
+          Effect.orDie,
+        ),
         resume: Effect.flatMap(Clock.currentTimeMillis, (nowMs) =>
           atomically(
             applyStatsMove((run, counts) => [

@@ -30,6 +30,8 @@ const finishedAfterResumeMs = 5200;
 const stoppedAtMs = 3500;
 const tickAfterReturnMs = 1500;
 const challengeAwayMs = 42_000;
+const briefAwayMs = 500;
+const linkDeliveryMs = 15;
 
 const setTimeAfterStart = (milliseconds: number) => TestClock.setTime(startMs + milliseconds);
 
@@ -144,6 +146,31 @@ describe("run clock", () => {
       yield* currentRunService.tick;
 
       expect(yield* getElapsedTime).toBe(Math.floor(tickAfterReturnMs / millisecondsPerSecond));
+    }).pipe(Effect.provide(ProgressTestLayer)),
+  );
+
+  it.effect("keeps playing after a link's brief leave and pauses after a real one", () =>
+    Effect.gen(function* () {
+      const currentRunService = yield* startRun(false);
+      const getPhase = Effect.map(currentRunService.get, (run) => Option.getOrThrow(run).phase);
+
+      yield* setTimeAfterStart(stoppedAtMs);
+      yield* currentRunService.pause(false);
+      yield* setTimeAfterStart(stoppedAtMs + linkDeliveryMs);
+
+      expect(yield* currentRunService.returnFromAway(briefAwayMs)).toBe(true);
+      expect(yield* getPhase).toBe(RunPhaseEnum.PLAYING);
+
+      yield* setTimeAfterStart(stoppedAtMs + linkDeliveryMs + tickAfterReturnMs);
+      yield* currentRunService.pause(false);
+      yield* setTimeAfterStart(closedMs);
+      yield* currentRunService.tick;
+
+      expect(yield* currentRunService.returnFromAway(briefAwayMs)).toBe(false);
+      expect(yield* getPhase).toBe(RunPhaseEnum.PAUSED);
+      expect(yield* getElapsedTime).toBe(
+        Math.floor((stoppedAtMs + tickAfterReturnMs) / millisecondsPerSecond),
+      );
     }).pipe(Effect.provide(ProgressTestLayer)),
   );
 

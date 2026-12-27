@@ -5,13 +5,15 @@ import * as Queue from "effect/Queue";
 import * as Schedule from "effect/Schedule";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback } from "react";
-import { AppState } from "react-native";
+import { AppState, Platform } from "react-native";
 
 import { isDefined } from "@rnw-community/shared";
 
 import { logErrorCause } from "../../@generic/util/log-error-cause.util.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
 import { awaitCurrentRunRefresh } from "../util/await-current-run-refresh.util.ts";
+
+const briefAwayMilliseconds = 500;
 
 const gameTimerFocusEffect = (openPauseScreen: () => void) =>
   Effect.gen(function* () {
@@ -66,18 +68,31 @@ const gameTimerFocusEffect = (openPauseScreen: () => void) =>
         yield* runChallengeTimer(appState === "active");
       });
 
+    const nextActive = Effect.repeat(nextAppState, { until: (appState) => appState === "active" });
+
+    const leaveOrdinaryRun =
+      Platform.OS === "android"
+        ? Effect.uninterruptible(currentRunService.pause(false)).pipe(
+            Effect.andThen(nextActive),
+            Effect.andThen(
+              Effect.uninterruptible(currentRunService.returnFromAway(briefAwayMilliseconds)),
+            ),
+          )
+        : Effect.as(Effect.uninterruptible(currentRunService.pause()), false);
+
     const pauseOnBackground = Effect.raceFirst(
       tickForever,
       Effect.repeat(nextAppState, { until: (appState) => appState !== "active" }),
     ).pipe(
-      Effect.andThen(Effect.uninterruptible(currentRunService.pause())),
+      Effect.andThen(leaveOrdinaryRun),
+      Effect.repeat({ while: (isBriefAway) => isBriefAway }),
       Effect.andThen(Effect.ignore(awaitCurrentRunRefresh)),
       Effect.andThen(Effect.sync(openPauseScreen)),
     );
 
     const runOrdinaryTimer = isActiveAtFocus
       ? pauseOnBackground
-      : Effect.repeat(nextAppState, { until: (appState) => appState === "active" }).pipe(
+      : nextActive.pipe(
           Effect.andThen(Effect.uninterruptible(currentRunService.focus(true))),
           Effect.flatMap((run) => (run.shouldRunTimer ? pauseOnBackground : Effect.void)),
         );
