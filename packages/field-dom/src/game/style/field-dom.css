@@ -147,7 +147,7 @@
     --field-cell-line-bottom: 0px;
   }
 
-  .field-board__row:nth-child(3n):not(:last-child) .field-cell {
+  .field-board__row:nth-child(3n):not(:last-of-type) .field-cell {
     border-bottom-width: var(--field-border-strong-width);
   }
 

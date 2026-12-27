@@ -168,6 +168,12 @@ describe("run clock", () => {
 
       expect(yield* currentRunService.returnFromAway(briefAwayMs)).toBe(false);
       expect(yield* getPhase).toBe(RunPhaseEnum.PAUSED);
+
+      yield* currentRunService.resume;
+
+      expect(yield* currentRunService.returnFromAway(briefAwayMs)).toBe(false);
+      expect(yield* getPhase).toBe(RunPhaseEnum.PLAYING);
+
       expect(yield* getElapsedTime).toBe(
         Math.floor((stoppedAtMs + tickAfterReturnMs) / millisecondsPerSecond),
       );

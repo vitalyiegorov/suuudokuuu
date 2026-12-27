@@ -6,7 +6,10 @@ import { DifficultyEnum, emptyScoredCells } from "@suuudokuuu/generator";
 import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
+import * as Fiber from "effect/Fiber";
+import * as Latch from "effect/Latch";
 import * as Option from "effect/Option";
+import * as Ref from "effect/Ref";
 import * as TestClock from "effect/testing/TestClock";
 
 import { CompletedGameService } from "../../src/completed-game/service/completed-game.service.ts";
@@ -138,17 +141,26 @@ describe("CurrentRunService", () => {
     }).pipe(Effect.provide(ProgressTestLayer)),
   );
 
-  it.effect("keeps the new run when it opens or the player leaves while it opens", () =>
+  it.effect("finishes opening a stored run when the player leaves meanwhile", () =>
     Effect.gen(function* () {
-      const loadNewRun = (service: CurrentRunService["Service"]) =>
-        service.load({ ...initialCurrentRun, sudokuString: placedSudokuString });
+      const stored = yield* Latch.make();
+      const opened = yield* Ref.make(false);
 
       yield* saveRun();
-      yield* enterNewRun(loadNewRun, Effect.void);
-      expect((yield* getRun).sudokuString).toBe(placedSudokuString);
+      const entering = yield* Effect.forkChild(
+        enterNewRun(
+          (service) =>
+            Effect.andThen(
+              service.load({ ...initialCurrentRun, sudokuString: placedSudokuString }),
+              stored.open,
+            ),
+          Effect.andThen(Effect.yieldNow, Ref.set(opened, true)),
+        ),
+      );
+      yield* stored.await;
+      yield* Fiber.interrupt(entering);
 
-      yield* saveRun();
-      yield* Effect.exit(enterNewRun(loadNewRun, Effect.interrupt));
+      expect(yield* Ref.get(opened)).toBe(true);
       expect((yield* getRun).sudokuString).toBe(placedSudokuString);
     }).pipe(Effect.provide(ProgressTestLayer)),
   );

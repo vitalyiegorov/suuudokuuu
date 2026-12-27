@@ -78,7 +78,11 @@ const gameTimerFocusEffect = (openPauseScreen: () => void) =>
               Effect.uninterruptible(currentRunService.returnFromAway(briefAwayMilliseconds)),
             ),
           )
-        : Effect.as(Effect.uninterruptible(currentRunService.pause()), false);
+        : Effect.uninterruptible(currentRunService.pause()).pipe(
+            Effect.andThen(Effect.ignore(awaitCurrentRunRefresh)),
+            Effect.andThen(Effect.sync(openPauseScreen)),
+            Effect.as(false),
+          );
 
     const pauseOnBackground = Effect.raceFirst(
       tickForever,
@@ -86,8 +90,7 @@ const gameTimerFocusEffect = (openPauseScreen: () => void) =>
     ).pipe(
       Effect.andThen(leaveOrdinaryRun),
       Effect.repeat({ while: (isBriefAway) => isBriefAway }),
-      Effect.andThen(Effect.ignore(awaitCurrentRunRefresh)),
-      Effect.andThen(Effect.sync(openPauseScreen)),
+      Effect.asVoid,
     );
 
     const runOrdinaryTimer = isActiveAtFocus

@@ -11,13 +11,11 @@ import {
 } from "@suuudokuuu/puzzle-forge";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
-import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import { isDefined, isNotEmptyArray } from "@rnw-community/shared";
 
 import { PuzzleGenerationService } from "../../puzzle/service/puzzle-generation.service.ts";
-import { appAtomRegistry } from "../../storage/constant/app-atom-registry.constant.ts";
-import { currentRunAtom } from "../store/current-run-atom.store.ts";
+import { awaitCurrentRunRefresh } from "../util/await-current-run-refresh.util.ts";
 import { gameCreateEngine } from "../util/game-create-engine.util.ts";
 import { gameGetFieldStatePayload } from "../util/game-get-field-state-payload.util.ts";
 
@@ -86,28 +84,26 @@ export const useGameCreation = () => {
   const [engine, setEngine] = useGameEngineState(handleInvalidGame);
 
   const enterRun = Effect.fn("enterRun")(function* <E>(
-    nextEngine: FieldEngine,
     storeRun: (service: CurrentRunService["Service"]) => Effect.Effect<void>,
-    prepareEngine: Effect.Effect<FieldEngine, E, CurrentRunService> = Effect.succeed(nextEngine),
+    openEngine: Effect.Effect<FieldEngine, E, CurrentRunService>,
   ) {
     const currentRunService = yield* CurrentRunService;
 
     yield* currentRunService.enter(
       storeRun(currentRunService),
-      prepareEngine.pipe(
-        Effect.tap((preparedEngine) => Effect.sync(() => setEngine(preparedEngine))),
-        Effect.andThen(
-          AtomRegistry.getResult(appAtomRegistry, currentRunAtom, { suspendOnWaiting: true }),
-        ),
-        Effect.andThen(Effect.sync(() => router.dismissTo("/game"))),
+      openEngine.pipe(
+        Effect.tap((nextEngine) => Effect.sync(() => setEngine(nextEngine))),
+        Effect.andThen(awaitCurrentRunRefresh),
       ),
     );
+
+    router.dismissTo("/game");
   });
 
   const createFromState = (newState: CurrentRunType) =>
     runGameCreation(
       Effect.suspend(() =>
-        enterRun(gameCreateEngine(newState), (service) => service.load(newState)),
+        enterRun((service) => service.load(newState), Effect.succeed(gameCreateEngine(newState))),
       ),
     );
 
@@ -128,7 +124,6 @@ export const useGameCreation = () => {
         : getMatchingEntryCellIndexes(entryString, solutionString);
 
       return enterRun(
-        nextEngine,
         (service) => service.start({ ...setup, sudokuString, rating, isRatingCeiling }),
         isNotEmptyArray(matchingEntryCellIndexes)
           ? Effect.map(replayEntries(nextEngine, entryString, matchingEntryCellIndexes), () =>

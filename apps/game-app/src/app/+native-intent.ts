@@ -10,7 +10,10 @@ import type { NativeIntent } from "expo-router";
 
 const takeLatestLink = () => {
   const latestLink = getLinkingURL();
-  clearInitialURL();
+
+  if (isDefined(latestLink)) {
+    clearInitialURL();
+  }
 
   return latestLink;
 };

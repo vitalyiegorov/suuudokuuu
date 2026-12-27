@@ -1,4 +1,3 @@
-import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -123,10 +122,10 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()(
           );
         }),
         enter: <A, E, R>(storeRun: Effect.Effect<void>, openRun: Effect.Effect<A, E, R>) =>
-          Effect.andThen(
-            storeRun,
-            Effect.tapCause(openRun, (cause) =>
-              Cause.hasInterruptsOnly(cause) ? Effect.void : reset,
+          Effect.uninterruptible(
+            Effect.andThen(
+              storeRun,
+              Effect.onError(openRun, () => reset),
             ),
           ),
         reset,
@@ -135,16 +134,19 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()(
         returnFromAway: Effect.fn("CurrentRunService.returnFromAway")(
           function* (briefAwayMs: number) {
             const nowMs = yield* Clock.currentTimeMillis;
-            const isBriefAway = Option.exists(
-              yield* currentRunRepository.get,
-              (run) =>
-                run.phase === RunPhaseEnum.AWAY && nowMs - run.clockCheckpointMs <= briefAwayMs,
-            );
+            const currentRun = yield* currentRunRepository.get;
 
-            yield* applyStatsMove((run, counts) => [
-              isBriefAway ? restartRunClock(resumeRun(run), nowMs) : pauseRun(run, true),
-              counts,
-            ]);
+            if (Option.isNone(currentRun) || currentRun.value.phase !== RunPhaseEnum.AWAY) {
+              return false;
+            }
+
+            const isBriefAway = nowMs - currentRun.value.clockCheckpointMs <= briefAwayMs;
+
+            yield* currentRunRepository.save(
+              isBriefAway
+                ? restartRunClock(resumeRun(currentRun.value), nowMs)
+                : pauseRun(currentRun.value, true),
+            );
 
             return isBriefAway;
           },
