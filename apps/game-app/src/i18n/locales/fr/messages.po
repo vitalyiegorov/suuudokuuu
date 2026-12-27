@@ -988,7 +988,7 @@ msgstr "Difficile est sélectionné. Rejouez les grilles terminées coup par cou
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Hardcore"
 msgstr "Hardcore"
 
@@ -1375,7 +1375,7 @@ msgstr "Score minimum"
 #: src/play/component/completed-game-result-details.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Mistakes"
 msgstr "Erreurs"
 
@@ -1476,7 +1476,7 @@ msgid "No games yet"
 msgstr "Pas encore de parties"
 
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "No limit"
 msgstr "Aucune limite"
 
@@ -1814,7 +1814,7 @@ msgstr "Chaîne forcée de région"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Relaxed"
 msgstr "Détendu"
 
@@ -2152,15 +2152,15 @@ msgstr "Espacé"
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/setting/hook/use-settings-option-labels.hook.ts
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Standard"
 msgstr "Standard"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-play-actions.component.tsx
 msgid "Start new puzzle"
 msgstr "Commencer une nouvelle grille"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-play-actions.component.tsx
 msgid "Start puzzle"
 msgstr "Lancer la grille"
 
@@ -2405,7 +2405,7 @@ msgstr "Ce thème sera supprimé définitivement."
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "Cette valeur est multipliée par le coefficient de difficulté :"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Three mistakes"
 msgstr "Trois erreurs"
 
@@ -2743,7 +2743,7 @@ msgstr "Vos statistiques se construisent à mesure que vous terminez des grilles
 msgid "Your Sudoku Stats — Suuudokuuu"
 msgstr "Vos statistiques de sudoku — Suuudokuuu"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Zero mistakes"
 msgstr "Zéro erreur"
 

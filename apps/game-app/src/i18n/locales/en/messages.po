@@ -988,7 +988,7 @@ msgstr "Hard is set. Replay finished puzzles move by move from History and see t
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Hardcore"
 msgstr "Hardcore"
 
@@ -1375,7 +1375,7 @@ msgstr "Minimum score"
 #: src/play/component/completed-game-result-details.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Mistakes"
 msgstr "Mistakes"
 
@@ -1476,7 +1476,7 @@ msgid "No games yet"
 msgstr "No games yet"
 
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "No limit"
 msgstr "No limit"
 
@@ -1814,7 +1814,7 @@ msgstr "Region Forcing Chain"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Relaxed"
 msgstr "Relaxed"
 
@@ -2152,15 +2152,15 @@ msgstr "Spacious"
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/setting/hook/use-settings-option-labels.hook.ts
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Standard"
 msgstr "Standard"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-play-actions.component.tsx
 msgid "Start new puzzle"
 msgstr "Start new puzzle"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-play-actions.component.tsx
 msgid "Start puzzle"
 msgstr "Start puzzle"
 
@@ -2405,7 +2405,7 @@ msgstr "This theme will be removed permanently."
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "This value is multiplied by the difficulty coefficient:"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Three mistakes"
 msgstr "Three mistakes"
 
@@ -2743,7 +2743,7 @@ msgstr "Your stats will build as you finish puzzles."
 msgid "Your Sudoku Stats — Suuudokuuu"
 msgstr "Your Sudoku Stats — Suuudokuuu"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Zero mistakes"
 msgstr "Zero mistakes"
 

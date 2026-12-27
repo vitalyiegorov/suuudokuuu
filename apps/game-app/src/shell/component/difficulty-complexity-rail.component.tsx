@@ -30,17 +30,15 @@ const DifficultyComplexitySliderBottomLabelDifficulties: readonly DifficultyEnum
 interface Props {
     readonly difficulty: DifficultyEnum;
     readonly onChange: (difficulty: DifficultyEnum) => void;
-    readonly selectedDifficulty: DifficultyEnum;
-    readonly selectedIndex: number;
 }
 
-export const DifficultyComplexityRail = (props: Props) => {
-    const { difficulty, onChange, selectedDifficulty, selectedIndex } = props;
+export const DifficultyComplexityRail = ({ difficulty, onChange }: Props) => {
     const { i18n, t } = useLingui();
     const [, hapticImpact] = useVibration();
     const requestedDifficultyRef = useRef(difficulty);
     const optionCount = Difficulties.length;
     const isRightToLeft = i18nIsRightToLeftLocale(i18n.locale);
+    const selectedIndex = Difficulties.indexOf(difficulty);
     const difficultyStopFraction = (selectedIndex + 0.5) / optionCount;
 
     const setSelectedDifficulty = (newDifficulty: DifficultyEnum) => {
@@ -55,7 +53,7 @@ export const DifficultyComplexityRail = (props: Props) => {
     };
 
     const commitDifficultyIndex = (newDifficultyIndex: number) => {
-        setSelectedDifficulty(Difficulties[newDifficultyIndex] ?? selectedDifficulty);
+        setSelectedDifficulty(Difficulties[newDifficultyIndex] ?? difficulty);
     };
 
     const { difficultyProgressValue, handleRailLayout, railGesture, railWidth } = useDifficultyComplexityRailGesture({
@@ -66,7 +64,7 @@ export const DifficultyComplexityRail = (props: Props) => {
         optionCount
     });
 
-    const currentDifficultyLabel = t(getDifficultyMessage(selectedDifficulty));
+    const currentDifficultyLabel = t(getDifficultyMessage(difficulty));
     const railAccessibilityValue = { max: DifficultyComplexitySliderMaxIndex, min: 0, now: selectedIndex, text: currentDifficultyLabel };
     const railAccessibilityActions = [{ name: 'increment' }, { name: 'decrement' }];
 
@@ -85,7 +83,7 @@ export const DifficultyComplexityRail = (props: Props) => {
             <DifficultyComplexityRailLabelRow
                 labelDifficulties={DifficultyComplexitySliderTopLabelDifficulties}
                 onPressDifficulty={setSelectedDifficulty}
-                selectedDifficulty={selectedDifficulty}
+                selectedDifficulty={difficulty}
             />
 
             <GestureDetector gesture={railGesture}>
@@ -114,7 +112,7 @@ export const DifficultyComplexityRail = (props: Props) => {
             <DifficultyComplexityRailLabelRow
                 labelDifficulties={DifficultyComplexitySliderBottomLabelDifficulties}
                 onPressDifficulty={setSelectedDifficulty}
-                selectedDifficulty={selectedDifficulty}
+                selectedDifficulty={difficulty}
             />
         </View>
     );

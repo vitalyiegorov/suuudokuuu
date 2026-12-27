@@ -1,13 +1,18 @@
+import { useLingui } from '@lingui/react/macro';
 import { use } from 'react';
 import { View } from 'react-native';
 
+import { Difficulties } from '../../@generic/constant/difficulties.constant.ts';
 import { ChallengeConditionsRow } from '../../challenge/component/challenge-conditions-row.component.tsx';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { DifficultyComplexityPreviewCells } from '../constant/difficulty-complexity-preview-cells.constant.ts';
 import { DifficultyComplexitySliderStyles as styles } from '../style/difficulty-complexity-slider.style.ts';
+import { homeScreenGetDifficultyDescription } from '../util/home-screen-get-difficulty-description.util.ts';
 
 import { DifficultyComplexityPreviewCell } from './difficulty-complexity-preview-cell.component.tsx';
+
+import type { DifficultyEnum } from '@suuudokuuu/generator';
 
 const DifficultyComplexitySliderActiveCellBaseCount = 5;
 const DifficultyComplexitySliderActiveCellStep = 4;
@@ -15,16 +20,16 @@ const DifficultyComplexitySliderPreviewCellBaseOpacity = 0.44;
 const DifficultyComplexitySliderPreviewCellOpacityStep = 0.1;
 
 interface Props {
+    readonly difficulty: DifficultyEnum;
+    readonly difficultyLabel: string;
     readonly isChallengeMode: boolean;
     readonly maxMistakes: number;
-    readonly selectedDifficultyDescription: string;
-    readonly selectedDifficultyLabel: string;
-    readonly selectedIndex: number;
 }
 
-export const DifficultyComplexityPreview = (props: Props) => {
-    const { isChallengeMode, maxMistakes, selectedDifficultyDescription, selectedDifficultyLabel, selectedIndex } = props;
+export const DifficultyComplexityPreview = ({ difficulty, difficultyLabel, isChallengeMode, maxMistakes }: Props) => {
+    const { t } = useLingui();
     const { theme } = use(ThemeContext);
+    const selectedIndex = Difficulties.indexOf(difficulty);
     const activeCellCount = DifficultyComplexitySliderActiveCellBaseCount + selectedIndex * DifficultyComplexitySliderActiveCellStep;
     const activeCellOpacity =
         DifficultyComplexitySliderPreviewCellBaseOpacity + selectedIndex * DifficultyComplexitySliderPreviewCellOpacityStep;
@@ -56,8 +61,8 @@ export const DifficultyComplexityPreview = (props: Props) => {
                 <View style={styles.previewGrid}>{DifficultyComplexityPreviewCells.map(renderPreviewCell)}</View>
             </View>
             <View style={styles.previewText}>
-                <BlackText style={titleStyles}>{selectedDifficultyLabel}</BlackText>
-                <BlackText style={subtitleStyles}>{selectedDifficultyDescription}</BlackText>
+                <BlackText style={titleStyles}>{difficultyLabel}</BlackText>
+                <BlackText style={subtitleStyles}>{t(homeScreenGetDifficultyDescription(difficulty))}</BlackText>
                 {challengeConditions}
             </View>
         </View>

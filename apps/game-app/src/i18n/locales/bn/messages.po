@@ -986,7 +986,7 @@ msgstr "কঠিন বেছে নেওয়া হয়েছে। ই�
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Hardcore"
 msgstr "হার্ডকোর"
 
@@ -1373,7 +1373,7 @@ msgstr "ন্যূনতম স্কোর"
 #: src/play/component/completed-game-result-details.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Mistakes"
 msgstr "ভুল"
 
@@ -1474,7 +1474,7 @@ msgid "No games yet"
 msgstr "এখনও কোনো খেলা নেই"
 
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "No limit"
 msgstr "কোনো সীমা নেই"
 
@@ -1812,7 +1812,7 @@ msgstr "অঞ্চল বাধ্যকারী শৃঙ্খল"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Relaxed"
 msgstr "স্বচ্ছন্দ"
 
@@ -2150,15 +2150,15 @@ msgstr "প্রশস্ত"
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/setting/hook/use-settings-option-labels.hook.ts
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Standard"
 msgstr "স্ট্যান্ডার্ড"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-play-actions.component.tsx
 msgid "Start new puzzle"
 msgstr "নতুন ধাঁধা শুরু করুন"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-play-actions.component.tsx
 msgid "Start puzzle"
 msgstr "ধাঁধা শুরু করুন"
 
@@ -2403,7 +2403,7 @@ msgstr "এই থিমটি স্থায়ীভাবে সরিয়
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "এই মানটি কঠিনতার সহগ দিয়ে গুণ করা হয়:"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Three mistakes"
 msgstr "তিনটি ভুল"
 
@@ -2741,7 +2741,7 @@ msgstr "আপনি সুদোকু শেষ করলে আপনার �
 msgid "Your Sudoku Stats — Suuudokuuu"
 msgstr "আপনার সুডোকু পরিসংখ্যান — Suuudokuuu"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Zero mistakes"
 msgstr "শূন্য ভুল"
 

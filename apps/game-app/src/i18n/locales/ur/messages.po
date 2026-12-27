@@ -986,7 +986,7 @@ msgstr "مشکل منتخب ہے۔ تاریخ سے مکمل شدہ پہیلیا�
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Hardcore"
 msgstr "ہارڈکور"
 
@@ -1373,7 +1373,7 @@ msgstr "کم از کم اسکور"
 #: src/play/component/completed-game-result-details.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Mistakes"
 msgstr "غلطیاں"
 
@@ -1474,7 +1474,7 @@ msgid "No games yet"
 msgstr "ابھی کوئی کھیل نہیں"
 
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "No limit"
 msgstr "کوئی حد نہیں"
 
@@ -1812,7 +1812,7 @@ msgstr "خطہ جبری زنجیر"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Relaxed"
 msgstr "آرام دہ"
 
@@ -2150,15 +2150,15 @@ msgstr "کشادہ"
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/setting/hook/use-settings-option-labels.hook.ts
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Standard"
 msgstr "معیاری"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-play-actions.component.tsx
 msgid "Start new puzzle"
 msgstr "نئی پہیلی شروع کریں"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-play-actions.component.tsx
 msgid "Start puzzle"
 msgstr "پہیلی شروع کریں"
 
@@ -2403,7 +2403,7 @@ msgstr "یہ تھیم مستقل طور پر ہٹا دی جائے گی۔"
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "یہ قدر مشکل سطح کے کوفیشنٹ سے ضرب ہوتی ہے:"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Three mistakes"
 msgstr "تین غلطیاں"
 
@@ -2741,7 +2741,7 @@ msgstr "سوڈوکو مکمل کرنے پر آپ کے اعداد و شمار ب�
 msgid "Your Sudoku Stats — Suuudokuuu"
 msgstr "آپ کے سوڈوکو اعدادوشمار — Suuudokuuu"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Zero mistakes"
 msgstr "صفر غلطیاں"
 

@@ -988,7 +988,7 @@ msgstr "Difícil está seleccionado. Repite los sudokus terminados, jugada a jug
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Hardcore"
 msgstr "Hardcore"
 
@@ -1375,7 +1375,7 @@ msgstr "Puntuación mínima"
 #: src/play/component/completed-game-result-details.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Mistakes"
 msgstr "Errores"
 
@@ -1476,7 +1476,7 @@ msgid "No games yet"
 msgstr "Aún no hay partidas"
 
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "No limit"
 msgstr "Sin límite"
 
@@ -1814,7 +1814,7 @@ msgstr "Cadena forzada de región"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Relaxed"
 msgstr "Relajado"
 
@@ -2152,15 +2152,15 @@ msgstr "Amplio"
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/setting/hook/use-settings-option-labels.hook.ts
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Standard"
 msgstr "Estándar"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-play-actions.component.tsx
 msgid "Start new puzzle"
 msgstr "Empezar nuevo puzle"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-play-actions.component.tsx
 msgid "Start puzzle"
 msgstr "Iniciar sudoku"
 
@@ -2405,7 +2405,7 @@ msgstr "Este tema se eliminará de forma permanente."
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "Este valor se multiplica por el coeficiente de dificultad:"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Three mistakes"
 msgstr "Tres errores"
 
@@ -2743,7 +2743,7 @@ msgstr "Tus estadísticas crecerán cuando termines sudokus."
 msgid "Your Sudoku Stats — Suuudokuuu"
 msgstr "Tus estadísticas de sudoku — Suuudokuuu"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Zero mistakes"
 msgstr "Cero errores"
 

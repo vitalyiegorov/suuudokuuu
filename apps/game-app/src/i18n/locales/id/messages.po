@@ -986,7 +986,7 @@ msgstr "Sulit dipilih. Putar ulang teka-teki yang selesai, langkah demi langkah,
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Hardcore"
 msgstr "Hardcore"
 
@@ -1373,7 +1373,7 @@ msgstr "Skor minimum"
 #: src/play/component/completed-game-result-details.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Mistakes"
 msgstr "Kesalahan"
 
@@ -1474,7 +1474,7 @@ msgid "No games yet"
 msgstr "Belum ada game"
 
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "No limit"
 msgstr "Tanpa batas"
 
@@ -1812,7 +1812,7 @@ msgstr "Rantai Paksa Region"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Relaxed"
 msgstr "Santai"
 
@@ -2150,15 +2150,15 @@ msgstr "Lapang"
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/setting/hook/use-settings-option-labels.hook.ts
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Standard"
 msgstr "Standar"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-play-actions.component.tsx
 msgid "Start new puzzle"
 msgstr "Mulai teka-teki baru"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-play-actions.component.tsx
 msgid "Start puzzle"
 msgstr "Mulai teka-teki"
 
@@ -2403,7 +2403,7 @@ msgstr "Tema ini akan dihapus secara permanen."
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "Nilai ini dikalikan dengan koefisien tingkat kesulitan:"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Three mistakes"
 msgstr "Tiga kesalahan"
 
@@ -2741,7 +2741,7 @@ msgstr "Statistikmu akan bertambah saat kamu menyelesaikan Sudoku."
 msgid "Your Sudoku Stats — Suuudokuuu"
 msgstr "Statistik Sudokumu — Suuudokuuu"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Zero mistakes"
 msgstr "Nol kesalahan"
 

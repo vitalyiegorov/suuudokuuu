@@ -1,15 +1,14 @@
 import { Trans } from '@lingui/react/macro';
-import { DifficultyEnum } from '@suuudokuuu/generator';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { Difficulties } from '../../@generic/constant/difficulties.constant.ts';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
-import { DifficultyComplexitySliderInitialIndex } from '../constant/difficulty-complexity-slider-initial-index.constant.ts';
 import { DifficultyComplexitySliderStyles as styles } from '../style/difficulty-complexity-slider.style.ts';
 
 import { DifficultyComplexityRail } from './difficulty-complexity-rail.component.tsx';
+
+import type { DifficultyEnum } from '@suuudokuuu/generator';
 
 interface Props {
     readonly difficulty: DifficultyEnum;
@@ -18,9 +17,6 @@ interface Props {
 
 export const DifficultyComplexitySlider = ({ difficulty, onChange }: Props) => {
     const { theme } = use(ThemeContext);
-    const selectedDifficultyIndex = Difficulties.indexOf(difficulty);
-    const selectedIndex = selectedDifficultyIndex === -1 ? DifficultyComplexitySliderInitialIndex : selectedDifficultyIndex;
-    const selectedDifficulty = Difficulties[selectedIndex] ?? DifficultyEnum.Easy;
     const titleStyles = [styles.title, { color: theme.colors.text.primary }];
 
     return (
@@ -33,12 +29,7 @@ export const DifficultyComplexitySlider = ({ difficulty, onChange }: Props) => {
                 </View>
             </View>
 
-            <DifficultyComplexityRail
-                difficulty={difficulty}
-                onChange={onChange}
-                selectedDifficulty={selectedDifficulty}
-                selectedIndex={selectedIndex}
-            />
+            <DifficultyComplexityRail difficulty={difficulty} onChange={onChange} />
         </View>
     );
 };

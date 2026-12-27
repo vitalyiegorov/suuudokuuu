@@ -986,7 +986,7 @@ msgstr "تم اختيار الصعب. أعد تشغيل الألغاز المك�
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Hardcore"
 msgstr "هاردكور"
 
@@ -1373,7 +1373,7 @@ msgstr "الحد الأدنى للنقاط"
 #: src/play/component/completed-game-result-details.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Mistakes"
 msgstr "أخطاء"
 
@@ -1474,7 +1474,7 @@ msgid "No games yet"
 msgstr "لا توجد ألعاب بعد"
 
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "No limit"
 msgstr "بلا حد"
 
@@ -1812,7 +1812,7 @@ msgstr "سلسلة إجبار المنطقة"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Relaxed"
 msgstr "مريح"
 
@@ -2150,15 +2150,15 @@ msgstr "واسع"
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/setting/hook/use-settings-option-labels.hook.ts
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Standard"
 msgstr "قياسي"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-play-actions.component.tsx
 msgid "Start new puzzle"
 msgstr "ابدأ لغزًا جديدًا"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-play-actions.component.tsx
 msgid "Start puzzle"
 msgstr "ابدأ اللغز"
 
@@ -2403,7 +2403,7 @@ msgstr "ستتم إزالة هذه السمة نهائيًا."
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "تُضرب هذه القيمة في معامل الصعوبة:"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Three mistakes"
 msgstr "ثلاثة أخطاء"
 
@@ -2741,7 +2741,7 @@ msgstr "ستتراكم إحصاءاتك كلما أنهيت ألغاز السو�
 msgid "Your Sudoku Stats — Suuudokuuu"
 msgstr "إحصاءات السودوكو الخاصة بك — Suuudokuuu"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Zero mistakes"
 msgstr "صفر أخطاء"
 

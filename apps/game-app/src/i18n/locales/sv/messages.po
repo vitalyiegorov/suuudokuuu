@@ -986,7 +986,7 @@ msgstr "Svår är valt. Spela upp färdiga pussel drag för drag från Historik 
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Hardcore"
 msgstr "Hardcore"
 
@@ -1373,7 +1373,7 @@ msgstr "Minimipoäng"
 #: src/play/component/completed-game-result-details.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Mistakes"
 msgstr "Misstag"
 
@@ -1474,7 +1474,7 @@ msgid "No games yet"
 msgstr "Inga spel än"
 
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "No limit"
 msgstr "Ingen gräns"
 
@@ -1812,7 +1812,7 @@ msgstr "Tvingande regionkedja"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Relaxed"
 msgstr "Avslappnat"
 
@@ -2150,15 +2150,15 @@ msgstr "Rymlig"
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/setting/hook/use-settings-option-labels.hook.ts
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Standard"
 msgstr "Standard"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-play-actions.component.tsx
 msgid "Start new puzzle"
 msgstr "Starta nytt pussel"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-play-actions.component.tsx
 msgid "Start puzzle"
 msgstr "Starta pussel"
 
@@ -2403,7 +2403,7 @@ msgstr "Det här temat tas bort permanent."
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "Det här värdet multipliceras med svårighetskoefficienten:"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Three mistakes"
 msgstr "Tre misstag"
 
@@ -2741,7 +2741,7 @@ msgstr "Din statistik byggs upp när du slutför sudoku."
 msgid "Your Sudoku Stats — Suuudokuuu"
 msgstr "Din sudokustatistik — Suuudokuuu"
 
-#: src/shell/screen/home.screen.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Zero mistakes"
 msgstr "Noll misstag"
 

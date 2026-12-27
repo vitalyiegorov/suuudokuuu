@@ -2,23 +2,25 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Link } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
+import { isPositiveNumber } from '@rnw-community/shared';
+
 import { useTimerText } from '../../@generic/hook/use-timer-text.hook.ts';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
+import { useDifficultyStats } from '../../history/hook/use-difficulty-stats.hook.ts';
 import { HomeScreenSelectorsEnum } from '../enum/home-screen-selectors.enum.ts';
 import { HomeScreenStyles as styles } from '../style/home-screen.style.ts';
 
 import { HomeScreenBestRunMetric } from './home-screen-best-run-metric.component.tsx';
 
-interface Props {
-    readonly bestScore: number;
-    readonly bestTime: number;
-}
-
-export const HomeScreenBestRun = ({ bestScore, bestTime }: Props) => {
+export const HomeScreenBestRun = () => {
     const { t } = useLingui();
+    const { bestScore, bestTime } = useDifficultyStats().reduce((best, stats) => (stats.bestScore > best.bestScore ? stats : best), {
+        bestScore: 0,
+        bestTime: 0
+    });
     const bestTimeText = useTimerText(bestTime);
 
-    return (
+    return isPositiveNumber(bestScore) ? (
         <Link asChild href="/scoring">
             <Pressable accessibilityRole="button" style={styles.bestRunLink}>
                 <View style={styles.bestRun}>
@@ -33,5 +35,5 @@ export const HomeScreenBestRun = ({ bestScore, bestTime }: Props) => {
                 </View>
             </Pressable>
         </Link>
-    );
+    ) : null;
 };
