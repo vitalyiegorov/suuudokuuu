@@ -1,7 +1,8 @@
+import { expect } from 'bun:test';
+
 import { describe, it } from '@effect/vitest';
 import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
 import { DifficultyEnum } from '@suuudokuuu/generator';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import * as TestClock from 'effect/testing/TestClock';
 
@@ -32,8 +33,7 @@ describe('StoreReviewService', () => {
     it.effect('is not eligible below three won games', () =>
         Effect.gen(function* () {
             yield* finishWonRuns(2);
-
-            assert.isFalse(yield* claimAfterWin('1.0.0'));
+            expect(yield* claimAfterWin('1.0.0')).toBe(false);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -42,7 +42,7 @@ describe('StoreReviewService', () => {
             yield* finishWonRuns(2);
             yield* Effect.flatMap(CurrentRunService, currentRunService => currentRunService.finish(false, false));
 
-            assert.isFalse(yield* claimAfterWin('1.0.0'));
+            expect(yield* claimAfterWin('1.0.0')).toBe(false);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -50,8 +50,8 @@ describe('StoreReviewService', () => {
         Effect.gen(function* () {
             yield* finishWonRuns(3);
 
-            assert.isTrue(yield* claimAfterWin('1.0.0'));
-            assert.isFalse(yield* claimAfterWin('1.0.1'));
+            expect(yield* claimAfterWin('1.0.0')).toBe(true);
+            expect(yield* claimAfterWin('1.0.1')).toBe(false);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -61,11 +61,11 @@ describe('StoreReviewService', () => {
             yield* claimAfterWin('1.0.0');
             yield* TestClock.adjust('119 days');
 
-            assert.isFalse(yield* claimAfterWin('1.1.0'));
+            expect(yield* claimAfterWin('1.1.0')).toBe(false);
 
             yield* TestClock.adjust('1 day');
 
-            assert.isTrue(yield* claimAfterWin('1.1.0'));
+            expect(yield* claimAfterWin('1.1.0')).toBe(true);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -75,7 +75,7 @@ describe('StoreReviewService', () => {
             yield* claimAfterWin('1.0.0');
             yield* TestClock.adjust('365 days');
 
-            assert.isFalse(yield* claimAfterWin('1.0.0'));
+            expect(yield* claimAfterWin('1.0.0')).toBe(false);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -83,7 +83,7 @@ describe('StoreReviewService', () => {
         Effect.gen(function* () {
             yield* finishWonRuns(3, [hintEvent]);
 
-            assert.isFalse(yield* claimAfterWin('1.0.0'));
+            expect(yield* claimAfterWin('1.0.0')).toBe(false);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 
@@ -92,7 +92,7 @@ describe('StoreReviewService', () => {
             yield* finishWonRuns(3);
             yield* Effect.flatMap(CurrentRunService, currentRunService => currentRunService.reset);
 
-            assert.isFalse(yield* claimAfterWin('1.0.0'));
+            expect(yield* claimAfterWin('1.0.0')).toBe(false);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 });

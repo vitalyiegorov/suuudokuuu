@@ -1,7 +1,8 @@
+import { expect } from 'bun:test';
+
 import { describe, it } from '@effect/vitest';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { makeTestSqlLayer } from '@suuudokuuu/test-kit';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 
@@ -43,15 +44,14 @@ describe('CompletedGameRepository', () => {
 
             const allGames = yield* completedGameRepository.findAll;
 
-            assert.deepStrictEqual(
-                allGames.filter(game => game.difficulty === DifficultyEnum.Medium),
+            expect(allGames.filter(game => game.difficulty === DifficultyEnum.Medium)).toStrictEqual(
                 completedAtValues
                     .slice(-maxGamesPerDifficulty)
                     .toReversed()
                     .map(completedAt => makeGame(DifficultyEnum.Medium, completedAt))
             );
-            assert.strictEqual(allGames.length, maxGamesPerDifficulty + 1);
-            assert.deepStrictEqual(allGames.at(-1), makeGame(DifficultyEnum.Hell, 0));
+            expect(allGames.length).toBe(maxGamesPerDifficulty + 1);
+            expect(allGames.at(-1)).toStrictEqual(makeGame(DifficultyEnum.Hell, 0));
         }).pipe(Effect.provide(RepositoryTestLayer))
     );
 
@@ -69,9 +69,9 @@ describe('CompletedGameRepository', () => {
 
             const allGames = yield* completedGameRepository.findAll;
 
-            assert.strictEqual(allGames.length, maxGamesPerDifficulty + 1);
-            assert.deepStrictEqual(allGames.at(-1), dailyGame);
-            assert.strictEqual((yield* completedGameRepository.findDailyResults).length, 1);
+            expect(allGames.length).toBe(maxGamesPerDifficulty + 1);
+            expect(allGames.at(-1)).toStrictEqual(dailyGame);
+            expect((yield* completedGameRepository.findDailyResults).length).toBe(1);
         }).pipe(Effect.provide(RepositoryTestLayer))
     );
 
@@ -89,11 +89,8 @@ describe('CompletedGameRepository', () => {
 
             const allGames = yield* completedGameRepository.findAll;
 
-            assert.strictEqual(allGames.length, maxGamesPerDifficulty + 2);
-            assert.deepStrictEqual(
-                allGames.filter(game => game.dailyDayNumber !== null),
-                [dailyGame]
-            );
+            expect(allGames.length).toBe(maxGamesPerDifficulty + 2);
+            expect(allGames.filter(game => game.dailyDayNumber !== null)).toStrictEqual([dailyGame]);
         }).pipe(Effect.provide(RepositoryTestLayer))
     );
 
@@ -112,7 +109,7 @@ describe('CompletedGameRepository', () => {
                 { concurrency: 1 }
             );
 
-            assert.deepStrictEqual(yield* completedGameRepository.findDailyResults, [
+            expect(yield* completedGameRepository.findDailyResults).toStrictEqual([
                 { dailyDayNumber: firstDailyDayNumber + 1, encodedState: 'Hard-3', elapsedTime: 303, score: 903, mistakes: 0 },
                 { dailyDayNumber: firstDailyDayNumber, encodedState: 'Easy-1', elapsedTime: 301, score: 901, mistakes: 0 }
             ]);

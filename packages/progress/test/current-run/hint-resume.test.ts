@@ -1,7 +1,8 @@
+import { expect } from 'bun:test';
+
 import { describe, it } from '@effect/vitest';
 import { FieldEngine, findHintStepScript } from '@suuudokuuu/field-core';
 import { DifficultyEnum } from '@suuudokuuu/generator';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import * as Option from 'effect/Option';
 import * as Struct from 'effect/Struct';
@@ -32,27 +33,26 @@ describe('committed hint deductions', () => {
 
             yield* service.start({ ...initialCurrentRun, ...engine.serialize() });
 
-            const firstScript = findHintStepScript(engine.Sudoku);
+            const firstScript = findHintStepScript(engine.Sudoku) ?? expect.unreachable('Expected a first hint script');
 
-            assert.isNotNull(firstScript);
-
-            assert.isUndefined(firstScript.placement);
+            expect(firstScript.placement).toBeUndefined();
 
             engine.startStepScript(firstScript);
             yield* service.hint(firstScript.eliminations);
             engine.applyStepScript();
 
             const progressedState = engine.serialize();
-            const nextScript = findHintStepScript(engine.Sudoku, progressedState.eliminatedCandidates);
+            const nextScript =
+                findHintStepScript(engine.Sudoku, progressedState.eliminatedCandidates) ??
+                expect.unreachable('Expected a next hint script');
 
-            assert.isNotNull(nextScript);
-            assert.notDeepEqual(nextScript.eliminations, firstScript.eliminations);
-            assert.deepStrictEqual(Option.getOrThrow(yield* service.get).eliminatedCandidates, progressedState.eliminatedCandidates);
+            expect(nextScript.eliminations).not.toStrictEqual(firstScript.eliminations);
+            expect(Option.getOrThrow(yield* service.get).eliminatedCandidates).toStrictEqual(progressedState.eliminatedCandidates);
 
             engine.undo();
             yield* service.undo(Struct.pick(engine.serialize(), ['sudokuString', 'candidates', 'eliminatedCandidates']));
 
-            assert.deepStrictEqual(Option.getOrThrow(yield* service.get).eliminatedCandidates, {});
+            expect(Option.getOrThrow(yield* service.get).eliminatedCandidates).toStrictEqual({});
 
             engine.redo();
             yield* service.redo(Struct.pick(engine.serialize(), ['sudokuString', 'candidates', 'eliminatedCandidates']));
@@ -66,9 +66,9 @@ describe('committed hint deductions', () => {
                 )
             });
 
-            assert.deepStrictEqual(restored.serialize(), progressedState);
-            assert.isFalse(restored.getSnapshot().canUndo);
-            assert.deepStrictEqual(findHintStepScript(restored.Sudoku, restored.getSnapshot().eliminatedCandidates), nextScript);
+            expect(restored.serialize()).toStrictEqual(progressedState);
+            expect(restored.getSnapshot().canUndo).toBe(false);
+            expect(findHintStepScript(restored.Sudoku, restored.getSnapshot().eliminatedCandidates)).toStrictEqual(nextScript);
         }).pipe(Effect.provide(ProgressTestLayer))
     );
 });

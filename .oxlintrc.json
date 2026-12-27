@@ -217,10 +217,14 @@
             "error",
             {
                 "paths": [
+                    { "name": "chai", "message": "Use expect from bun:test." },
                     { "name": "effect", "message": "Import the Effect module by subpath." },
                     { "name": "zod", "message": "Effect Schema is the only validator." }
                 ],
-                "patterns": [{ "group": ["zod/**"], "message": "Effect Schema is the only validator." }]
+                "patterns": [
+                    { "group": ["chai/**"], "message": "Use expect from bun:test." },
+                    { "group": ["zod/**"], "message": "Effect Schema is the only validator." }
+                ]
             }
         ],
         "architecture/export-matches-file-name": "error",

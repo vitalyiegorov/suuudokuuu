@@ -2,7 +2,6 @@ import { describe, expect, it } from 'bun:test';
 
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum, TechniqueManager, createTechniqueStrategies } from '@suuudokuuu/techniques';
-import { assert } from 'chai';
 
 import { isDefined } from '@rnw-community/shared';
 
@@ -91,8 +90,7 @@ describe('techniqueResultToStepScript', () => {
 
         const result = findResult(hiddenSingleBoard, SolutionTechniqueEnum.HiddenSingle);
         const script = techniqueResultToStepScript(result);
-        const [revealStep, placeStep] = script.steps;
-        assert(isDefined(revealStep) && isDefined(placeStep));
+        const [revealStep = expect.unreachable(), placeStep = expect.unreachable()] = script.steps;
 
         expect(script.technique).toBe(SolutionTechniqueEnum.HiddenSingle);
         expect(script.steps.map(step => step.kind)).toEqual([StepScriptStepKindEnum.RevealCandidates, StepScriptStepKindEnum.PlaceValue]);
@@ -118,8 +116,7 @@ describe('techniqueResultToStepScript', () => {
         expect.assertions(2);
 
         const result = findResult(hiddenSingleBoard, SolutionTechniqueEnum.HiddenSingle);
-        const [revealStep] = techniqueResultToStepScript(result).steps;
-        assert(isDefined(revealStep));
+        const [revealStep = expect.unreachable()] = techniqueResultToStepScript(result).steps;
 
         expect(revealStep.narration).toEqual({
             technique: SolutionTechniqueEnum.HiddenSingle,
@@ -150,8 +147,7 @@ describe('techniqueResultToStepScript', () => {
 
         const result = findResult(pointingPairBoard, SolutionTechniqueEnum.PointingPair);
         const script = techniqueResultToStepScript(result);
-        const [revealStep, strikeStep] = script.steps;
-        assert(isDefined(revealStep) && isDefined(strikeStep));
+        const [revealStep = expect.unreachable(), strikeStep = expect.unreachable()] = script.steps;
 
         expect(script.technique).toBe(SolutionTechniqueEnum.PointingPair);
         expect(revealStep).toEqual({
@@ -167,8 +163,7 @@ describe('techniqueResultToStepScript', () => {
         expect.assertions(3);
 
         const result = findResult(hiddenPairBoard, SolutionTechniqueEnum.HiddenPair);
-        const [revealStep] = techniqueResultToStepScript(result).steps;
-        assert(isDefined(revealStep));
+        const [revealStep = expect.unreachable()] = techniqueResultToStepScript(result).steps;
         const eliminatedValues = new Set(result.eliminations.map(elimination => elimination.value));
 
         expect(revealStep.narration.values).toHaveLength(2);
@@ -180,8 +175,7 @@ describe('techniqueResultToStepScript', () => {
         expect.assertions(2);
 
         const result = findResult(hiddenTripleBoard, SolutionTechniqueEnum.HiddenTriple);
-        const [revealStep] = techniqueResultToStepScript(result).steps;
-        assert(isDefined(revealStep));
+        const [revealStep = expect.unreachable()] = techniqueResultToStepScript(result).steps;
         const revealedByCell =
             revealStep.kind === StepScriptStepKindEnum.RevealCandidates
                 ? revealStep.candidates.map(({ cell, value }) => `${cell.y}-${cell.x}=${value}`)

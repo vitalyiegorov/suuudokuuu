@@ -1,10 +1,11 @@
+import { expect } from 'bun:test';
+
 import { it } from '@effect/vitest';
 import { RESOURCE_MIME_TYPE } from '@modelcontextprotocol/ext-apps/server';
 import { deserializeMessage, isCallToolResult, isJSONRPCResultResponse, isSpecType } from '@modelcontextprotocol/server';
 import { GameStateSerializer } from '@suuudokuuu/encoder';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { GRID_CELL_COUNT } from '@suuudokuuu/solver-core';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import * as Schema from 'effect/Schema';
 
@@ -28,7 +29,7 @@ const gridPattern = /^[.1-9]{81}$/u;
 const record = Schema.decodeUnknownSync(Schema.Record(Schema.String, Schema.Unknown));
 
 const requireType = <Value>(matches: (value: unknown) => value is Value, value: unknown): Value =>
-    matches(value) ? value : assert.fail(`Unexpected MCP response: ${JSON.stringify(value).slice(0, 1000)}`);
+    matches(value) ? value : expect.unreachable(`Unexpected MCP response: ${JSON.stringify(value).slice(0, 1000)}`);
 
 const rpc = (method: string, params: object = {}) =>
     Effect.promise(async () => {
@@ -44,11 +45,10 @@ const rpc = (method: string, params: object = {}) =>
             })
         );
         const message = requireType(isJSONRPCResultResponse, deserializeMessage(await response.text()));
-
-        assert.strictEqual(response.status, ok);
-        assert.strictEqual(response.headers.get('Access-Control-Allow-Origin'), '*');
-        assert.isNull(response.headers.get('MCP-Session-Id'));
-        assert.strictEqual(message.id, 1);
+        expect(response.status).toBe(ok);
+        expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*');
+        expect(response.headers.get('MCP-Session-Id')).toBeNull();
+        expect(message.id).toBe(1);
 
         return message.result;
     });
@@ -68,14 +68,12 @@ const assertPuzzleResult = ({ content, structuredContent, _meta: metadata }: Cal
     const grid = requireType(isString, rawGrid);
     const playUrl = requireType(isString, rawPlayUrl);
     const widgetSolution = requireType(isString, rawSolution);
-
-    assert.match(grid, gridPattern);
-    assert.isNumber(rating);
-    assert.match(playUrl, /^https:\/\/www\.suuudokuuu\.com\/shared\//u);
-    assert.strictEqual(new GameStateSerializer().decodeState(playUrl.split('/').at(-1) ?? '').field, grid);
-
-    assert.match(widgetSolution, /^[1-9]{81}$/u);
-    assert.notInclude(JSON.stringify({ content, structuredContent }), widgetSolution);
+    expect(grid).toMatch(gridPattern);
+    expect(rating).toBeNumber();
+    expect(playUrl).toMatch(/^https:\/\/www\.suuudokuuu\.com\/shared\//u);
+    expect(new GameStateSerializer().decodeState(playUrl.split('/').at(-1) ?? '').field).toBe(grid);
+    expect(widgetSolution).toMatch(/^[1-9]{81}$/u);
+    expect(JSON.stringify({ content, structuredContent })).not.toContain(widgetSolution);
 };
 
 it.effect('initializes without a session', () =>
@@ -87,12 +85,12 @@ it.effect('initializes without a session', () =>
         });
 
         const result = requireType(isSpecType.InitializeResult, response);
-        assert.strictEqual(result.protocolVersion, protocolVersion);
-        assert.include(result.serverInfo, { name: 'suuudokuuu', title: 'Suuudokuuu', websiteUrl: 'https://www.suuudokuuu.com' });
-        assert.match(result.serverInfo.icons?.[0]?.src ?? '', /^data:image\/png;base64,/u);
-        assert.property(result.capabilities, 'tools');
-        assert.property(result.capabilities, 'resources');
-        assert.include(result.instructions ?? '', 'Sudoku');
+        expect(result.protocolVersion).toBe(protocolVersion);
+        expect(result.serverInfo).toMatchObject({ name: 'suuudokuuu', title: 'Suuudokuuu', websiteUrl: 'https://www.suuudokuuu.com' });
+        expect(result.serverInfo.icons?.[0]?.src ?? '').toMatch(/^data:image\/png;base64,/u);
+        expect(result.capabilities).toHaveProperty(['tools']);
+        expect(result.capabilities).toHaveProperty(['resources']);
+        expect(result.instructions ?? '').toContain('Sudoku');
     })
 );
 
@@ -100,24 +98,22 @@ it.effect('lists five read-only tools and links only the board tools to the widg
     Effect.gen(function* () {
         const result = requireType(isSpecType.ListToolsResult, yield* rpc('tools/list'));
 
-        assert.sameMembers(
-            result.tools.map(tool => tool.name),
-            ['new_sudoku', 'daily_sudoku', 'play_sudoku', 'solve_sudoku', 'next_hint']
-        );
+        const toolNames = result.tools.map(tool => tool.name);
+        toolNames.sort();
+        expect(toolNames).toStrictEqual(['daily_sudoku', 'new_sudoku', 'next_hint', 'play_sudoku', 'solve_sudoku']);
 
         for (const { title, annotations, inputSchema, outputSchema, name, _meta: metadata } of result.tools) {
             const { type } = outputSchema ?? {};
             const { ui, 'ui/resourceUri': toolUri } = metadata ?? {};
             const resourceUri = ['new_sudoku', 'daily_sudoku', 'play_sudoku'].includes(name) ? boardUri : undefined;
-
-            assert.isNotEmpty(title ?? '');
-            assert.deepEqual(annotations, { readOnlyHint: true, destructiveHint: false, openWorldHint: false });
-            assert.strictEqual(inputSchema.type, 'object');
-            assert.strictEqual(type, 'object');
-            assert.strictEqual(toolUri, resourceUri);
+            expect(title ?? '').not.toHaveLength(0);
+            expect(annotations).toStrictEqual({ readOnlyHint: true, destructiveHint: false, openWorldHint: false });
+            expect(inputSchema.type).toBe('object');
+            expect(type).toBe('object');
+            expect(toolUri).toBe(resourceUri);
 
             if (resourceUri !== undefined) {
-                assert.deepEqual(ui, { resourceUri });
+                expect(ui).toStrictEqual({ resourceUri });
             }
         }
     })
@@ -125,10 +121,10 @@ it.effect('lists five read-only tools and links only the board tools to the widg
 
 it.effect('keeps the published tool schemas and results', () =>
     Effect.gen(function* () {
-        assert.deepEqual(yield* rpc('tools/list'), { tools: contract.tools });
+        expect(yield* rpc('tools/list')).toStrictEqual({ tools: contract.tools });
 
         for (const { name, arguments: toolArguments, result } of contract.calls) {
-            assert.deepEqual(yield* rpc('tools/call', { name, arguments: toolArguments }), result);
+            expect(yield* rpc('tools/call', { name, arguments: toolArguments })).toStrictEqual(result);
         }
     })
 );
@@ -139,7 +135,7 @@ it.effect('forges a default Medium puzzle and keeps the solution in widget metad
 
         assertPuzzleResult(result);
         const { difficulty } = result.structuredContent;
-        assert.strictEqual(difficulty, DifficultyEnum.Medium);
+        expect(difficulty).toBe(DifficultyEnum.Medium);
     })
 );
 
@@ -149,8 +145,8 @@ it.effect('returns a dated daily puzzle with its solution in widget metadata', (
         const { date, difficulty } = result.structuredContent;
 
         assertPuzzleResult(result);
-        assert.match(requireType(isString, date), /^\d{4}-\d{2}-\d{2}$/u);
-        assert.isTrue(Object.values(DifficultyEnum).some(tier => tier === difficulty));
+        expect(requireType(isString, date)).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
+        expect(Object.values(DifficultyEnum).some(tier => tier === difficulty)).toBe(true);
     })
 );
 
@@ -163,13 +159,13 @@ it.effect('opens a given grid on the board with its rating, derived difficulty, 
         const { difficulty } = structuredContent;
 
         assertPuzzleResult(result);
-        assert.include(structuredContent, { puzzle });
-        assert.deepInclude(metadata, { solution });
-        assert.isTrue(Object.values(DifficultyEnum).some(tier => tier === difficulty));
-        assert.include(chosen.structuredContent, { difficulty: DifficultyEnum.Hard });
-        assert.include(JSON.stringify(result.content), 'do not redraw the grid');
-        assert.include(JSON.stringify(chosen.content), 'invite the player to ask for a hint');
-        assert.notInclude(JSON.stringify(chosen.content), DifficultyEnum.Hard);
+        expect(structuredContent).toMatchObject({ puzzle });
+        expect(metadata).toMatchObject({ solution });
+        expect(Object.values(DifficultyEnum).some(tier => tier === difficulty)).toBe(true);
+        expect(chosen.structuredContent).toMatchObject({ difficulty: DifficultyEnum.Hard });
+        expect(JSON.stringify(result.content)).toContain('do not redraw the grid');
+        expect(JSON.stringify(chosen.content)).toContain('invite the player to ask for a hint');
+        expect(JSON.stringify(chosen.content)).not.toContain(DifficultyEnum.Hard);
     })
 );
 
@@ -177,8 +173,8 @@ it.effect('refuses to open an ambiguous grid on the board', () =>
     Effect.gen(function* () {
         const result = yield* callTool('play_sudoku', { puzzle: `.${puzzle.slice(1, 40)}`.padEnd(GRID_CELL_COUNT, '.') });
 
-        assert.isTrue(result.isError);
-        assert.include(JSON.stringify(result.content), 'more than one solution');
+        expect(result.isError).toBe(true);
+        expect(JSON.stringify(result.content)).toContain('more than one solution');
     })
 );
 
@@ -188,10 +184,10 @@ it.effect('solves a unique grid and links to the original puzzle', () =>
         const { playUrl: rawPlayUrl, rating } = result.structuredContent;
         const playUrl = requireType(isString, rawPlayUrl);
 
-        assert.include(result.structuredContent, { isValid: true, hasUniqueSolution: true, solution });
-        assert.isNumber(rating);
-        assert.notInclude(JSON.stringify(result.content), 'ask for a hint');
-        assert.strictEqual(new GameStateSerializer().decodeState(playUrl.split('/').at(-1) ?? '').field, puzzle);
+        expect(result.structuredContent).toMatchObject({ isValid: true, hasUniqueSolution: true, solution });
+        expect(rating).toBeNumber();
+        expect(JSON.stringify(result.content)).not.toContain('ask for a hint');
+        expect(new GameStateSerializer().decodeState(playUrl.split('/').at(-1) ?? '').field).toBe(puzzle);
     })
 );
 
@@ -202,11 +198,11 @@ it.effect('reports unparseable, contradictory, and ambiguous grids', () =>
         const ambiguous = yield* callTool('solve_sudoku', { puzzle: '.'.repeat(GRID_CELL_COUNT) });
         const oversized = yield* callTool('solve_sudoku', { puzzle: `${' '.repeat(GRID_CELL_COUNT * GRID_CELL_COUNT)}${puzzle}` });
 
-        assert.isTrue(unparseable.isError);
-        assert.include(JSON.stringify(unparseable.content), '81 cells');
-        assert.deepEqual(contradiction.structuredContent, { isValid: false, hasUniqueSolution: false });
-        assert.deepEqual(ambiguous.structuredContent, { isValid: true, hasUniqueSolution: false });
-        assert.isTrue(oversized.isError);
+        expect(unparseable.isError).toBe(true);
+        expect(JSON.stringify(unparseable.content)).toContain('81 cells');
+        expect(contradiction.structuredContent).toStrictEqual({ isValid: false, hasUniqueSolution: false });
+        expect(ambiguous.structuredContent).toStrictEqual({ isValid: true, hasUniqueSolution: false });
+        expect(oversized.isError).toBe(true);
     })
 );
 
@@ -216,10 +212,12 @@ it.effect('explains a logical move and respects the current grid', () =>
         const complete = yield* callTool('next_hint', { puzzle, progress: solution.match(/.{9}/gu)?.join('\n') });
         const changedClues = yield* callTool('next_hint', { puzzle, progress: `1${solution.slice(1)}` });
 
-        assert.deepInclude(result.structuredContent, { technique: 'Naked Single', targets: [{ cell: 'r5c5', digit: 5 }] });
-        assert.include(JSON.stringify(result.content), 'Place 5 at r5c5');
-        assert.deepEqual(complete.structuredContent, { steps: [], explanation: 'The grid is complete.' });
-        assert.isTrue(changedClues.isError);
+        expect(result.structuredContent).toEqual<unknown>(
+            expect.objectContaining({ technique: 'Naked Single', targets: [{ cell: 'r5c5', digit: 5 }] })
+        );
+        expect(JSON.stringify(result.content)).toContain('Place 5 at r5c5');
+        expect(complete.structuredContent).toStrictEqual({ steps: [], explanation: 'The grid is complete.' });
+        expect(changedClues.isError).toBe(true);
     })
 );
 
@@ -229,7 +227,7 @@ it.effect('explains a placement reached through a candidate elimination', () =>
         const result = yield* callTool('next_hint', { puzzle: eliminationPuzzle });
         const { technique, steps, targets } = result.structuredContent;
 
-        assert.deepEqual(steps, [
+        expect(steps).toStrictEqual([
             {
                 technique: 'Pointing Pair',
                 kind: 'elimination',
@@ -248,10 +246,10 @@ it.effect('explains a placement reached through a candidate elimination', () =>
             },
             { technique: 'Hidden Single', kind: 'placement', targets: [{ cell: 'r3c2', digit: 4 }] }
         ]);
-        assert.strictEqual(technique, 'Hidden Single');
-        assert.deepEqual(targets, [{ cell: 'r3c2', digit: 4 }]);
-        assert.include(JSON.stringify(result.content), 'Place 4 at r3c2 using Hidden Single');
-        assert.include(JSON.stringify(result.content), 'Pointing Pair rules out 4 at r1c7');
+        expect(technique).toBe('Hidden Single');
+        expect(targets).toStrictEqual([{ cell: 'r3c2', digit: 4 }]);
+        expect(JSON.stringify(result.content)).toContain('Place 4 at r3c2 using Hidden Single');
+        expect(JSON.stringify(result.content)).toContain('Pointing Pair rules out 4 at r1c7');
     })
 );
 
@@ -260,11 +258,11 @@ it.effect('returns a self-contained board with the resource metadata', () =>
         const result = requireType(isSpecType.ReadResourceResult, yield* rpc('resources/read', { uri: boardUri }));
         const resource = requireType(isSpecType.TextResourceContents, result.contents[0]);
 
-        assert.strictEqual(resource.uri, boardUri);
-        assert.strictEqual(resource.mimeType, RESOURCE_MIME_TYPE);
-        assert.match(resource.text, /^<!doctype html>.*<style>[\s\S]+<script>[\s\S]+<\/script>/u);
+        expect(resource.uri).toBe(boardUri);
+        expect(resource.mimeType).toBe(RESOURCE_MIME_TYPE);
+        expect(resource.text).toMatch(/^<!doctype html>.*<style>[\s\S]+<script>[\s\S]+<\/script>/u);
         const { _meta: metadata } = resource;
-        assert.deepEqual(metadata, {
+        expect(metadata).toStrictEqual({
             ui: { prefersBorder: true, csp: { connectDomains: [], resourceDomains: [] } },
             'openai/widgetDescription': requireType(isString, metadata?.['openai/widgetDescription']),
             'openai/widgetPrefersBorder': true,
@@ -280,11 +278,11 @@ it.effect('supports preflight and rejects GET and DELETE', () =>
         const get = yield* Effect.promise(() => fetch(new Request(endpoint)));
         const deleteResponse = yield* Effect.promise(() => fetch(new Request(endpoint, { method: 'DELETE' })));
 
-        assert.strictEqual(preflight.status, noContent);
-        assert.strictEqual(preflight.headers.get('Access-Control-Allow-Origin'), '*');
-        assert.strictEqual(preflight.headers.get('Access-Control-Allow-Methods'), 'POST, OPTIONS');
-        assert.strictEqual(get.status, methodNotAllowed);
-        assert.strictEqual(get.headers.get('Allow'), 'POST, OPTIONS');
-        assert.strictEqual(deleteResponse.status, methodNotAllowed);
+        expect(preflight.status).toBe(noContent);
+        expect(preflight.headers.get('Access-Control-Allow-Origin')).toBe('*');
+        expect(preflight.headers.get('Access-Control-Allow-Methods')).toBe('POST, OPTIONS');
+        expect(get.status).toBe(methodNotAllowed);
+        expect(get.headers.get('Allow')).toBe('POST, OPTIONS');
+        expect(deleteResponse.status).toBe(methodNotAllowed);
     })
 );

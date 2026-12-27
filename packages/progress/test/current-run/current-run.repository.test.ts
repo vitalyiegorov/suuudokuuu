@@ -1,9 +1,10 @@
+import { expect } from 'bun:test';
+
 import { describe, it } from '@effect/vitest';
 import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import { makeTestSqlLayer } from '@suuudokuuu/test-kit';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import { identity } from 'effect/Function';
 import * as Layer from 'effect/Layer';
@@ -57,12 +58,10 @@ describe('CurrentRunRepository', () => {
     it.effect('round-trips the run and its timeline events', () =>
         Effect.gen(function* () {
             const currentRunRepository = yield* CurrentRunRepository;
-
-            assert.isTrue(Option.isNone(yield* currentRunRepository.get));
+            expect(Option.isNone(yield* currentRunRepository.get)).toBe(true);
 
             yield* currentRunRepository.save(currentRun);
-
-            assert.deepStrictEqual(yield* currentRunRepository.get, Option.some(currentRun));
+            expect(yield* currentRunRepository.get).toStrictEqual(Option.some(currentRun));
         }).pipe(Effect.provide(RepositoryTestLayer))
     );
 
@@ -76,8 +75,7 @@ describe('CurrentRunRepository', () => {
 
             yield* currentRunRepository.tick(currentRun.clockCheckpointMs + firstTickMs);
             yield* currentRunRepository.tick(currentRun.clockCheckpointMs + secondTickMs);
-
-            assert.deepInclude(Option.getOrThrow(yield* currentRunRepository.get), {
+            expect(Option.getOrThrow(yield* currentRunRepository.get)).toMatchObject({
                 elapsedTime: currentRun.elapsedTime + 3,
                 elapsedRemainderMs: 100,
                 clockCheckpointMs: currentRun.clockCheckpointMs + secondTickMs
@@ -86,8 +84,8 @@ describe('CurrentRunRepository', () => {
             yield* currentRunRepository.save({ ...currentRun, phase: RunPhaseEnum.PAUSED });
             yield* currentRunRepository.tick(currentRun.clockCheckpointMs + pausedTickMs);
 
-            assert.deepStrictEqual(yield* currentRunRepository.get, Option.some({ ...currentRun, phase: RunPhaseEnum.PAUSED }));
-            assert.deepStrictEqual(invalidatedKeys, [
+            expect(yield* currentRunRepository.get).toStrictEqual(Option.some({ ...currentRun, phase: RunPhaseEnum.PAUSED }));
+            expect(invalidatedKeys).toStrictEqual([
                 ReactivityKeyEnum.RunClock,
                 ReactivityKeyEnum.RunClock,
                 ReactivityKeyEnum.CurrentRun,

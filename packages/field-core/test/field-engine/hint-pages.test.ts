@@ -1,9 +1,8 @@
-import { describe } from 'bun:test';
+import { expect, describe } from 'bun:test';
 
 import { it } from '@effect/vitest';
 import { DifficultyEnum, getCellKey } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 
 import { isDefined } from '@rnw-community/shared';
@@ -30,13 +29,8 @@ const forcingHintIndex = 4;
 
 const createEngine = (sudokuString: string): FieldEngine => new FieldEngine({ sudokuString, difficulty: DifficultyEnum.Medium });
 
-const requireHint = (engine: FieldEngine): StepScriptInterface => {
-    const script = findHintStepScript(engine.Sudoku, engine.getSnapshot().eliminatedCandidates);
-
-    assert(script !== null, 'Expected a hint script');
-
-    return script;
-};
+const requireHint = (engine: FieldEngine): StepScriptInterface =>
+    findHintStepScript(engine.Sudoku, engine.getSnapshot().eliminatedCandidates) ?? expect.unreachable('Expected a hint script');
 
 const findBranchHint = (): { engine: FieldEngine; script: StepScriptInterface; branch: StepScriptBranchStepInterface } => {
     const engine = new FieldEngine({ sudokuString: forcingBoard, difficulty: DifficultyEnum.Medium, showAutoCandidates: true });
@@ -49,9 +43,8 @@ const findBranchHint = (): { engine: FieldEngine; script: StepScriptInterface; b
         script = requireHint(engine);
     }
 
-    const branch = script.steps.find(step => step.kind === StepScriptStepKindEnum.SHOW_BRANCH);
-
-    assert(branch?.kind === StepScriptStepKindEnum.SHOW_BRANCH, 'Expected a forcing branch');
+    const branch =
+        script.steps.find(step => step.kind === StepScriptStepKindEnum.SHOW_BRANCH) ?? expect.unreachable('Expected a forcing branch');
 
     return { engine, script, branch };
 };
@@ -79,10 +72,10 @@ describe('hint pages', () => {
         Effect.sync(() => {
             const engine = createEngine(chainBoard);
 
-            assert.strictEqual(engine.hintNext(), false);
-            assert.strictEqual(engine.hintSkipToEnd(), 0);
+            expect(engine.hintNext()).toBe(false);
+            expect(engine.hintSkipToEnd()).toBe(0);
             engine.hintBack();
-            assert.deepInclude(engine.getSnapshot(), {
+            expect(engine.getSnapshot()).toMatchObject({
                 hintPageIndex: 0,
                 hintPageCount: 0,
                 revealedImplicationCount: 0,
@@ -99,24 +92,24 @@ describe('hint pages', () => {
 
             engine.startStepScript(script, HintLevelEnum.TECHNIQUE);
 
-            assert.deepEqual(
-                script.steps.slice(0, 2).map(step => step.kind),
-                [StepScriptStepKindEnum.RevealCandidates, StepScriptStepKindEnum.StrikeCandidates]
-            );
-            assert.isAbove(script.steps.length, 3);
-            assert.deepInclude(engine.getSnapshot(), { hintPageIndex: 0, hintPageCount: script.steps.length });
+            expect(script.steps.slice(0, 2).map(step => step.kind)).toStrictEqual([
+                StepScriptStepKindEnum.RevealCandidates,
+                StepScriptStepKindEnum.StrikeCandidates
+            ]);
+            expect(script.steps.length).toBeGreaterThan(3);
+            expect(engine.getSnapshot()).toMatchObject({ hintPageIndex: 0, hintPageCount: script.steps.length });
 
             engine.startStepScript(script, HintLevelEnum.PATTERN);
 
-            assert.deepInclude(engine.getSnapshot(), { hintLevel: HintLevelEnum.PATTERN, hintPageCount: script.steps.length - 1 });
+            expect(engine.getSnapshot()).toMatchObject({ hintLevel: HintLevelEnum.PATTERN, hintPageCount: script.steps.length - 1 });
 
             engine.hintNext();
 
-            assert.deepInclude(engine.getSnapshot(), { hintLevel: HintLevelEnum.WALKTHROUGH, stepIndex: 1 });
+            expect(engine.getSnapshot()).toMatchObject({ hintLevel: HintLevelEnum.WALKTHROUGH, stepIndex: 1 });
 
             engine.startStepScript(script);
 
-            assert.deepInclude(engine.getSnapshot(), {
+            expect(engine.getSnapshot()).toMatchObject({
                 hintLevel: HintLevelEnum.WALKTHROUGH,
                 hintPageCount: script.steps.length,
                 stepIndex: 0
@@ -131,15 +124,12 @@ describe('hint pages', () => {
             const cellName = ({ x, y }: { readonly x: number; readonly y: number }): string => `r${y + 1}c${x + 1}`;
             const readPage = (): [HintLevelEnum, StepScriptStepKindEnum, SolutionTechniqueEnum, number] => {
                 const { hintLevel, revealedImplicationCount, stepIndex } = engine.getSnapshot();
-                const step = script.steps[stepIndex];
-                assert(isDefined(step));
-                const { kind, narration } = step;
+                const { kind, narration } = script.steps[stepIndex] ?? expect.unreachable();
                 const { candidateCellKeys } = revealStepLinks(buildStepScriptState(script, stepIndex, hintLevel), revealedImplicationCount);
 
                 return [hintLevel, kind, narration.technique, candidateCellKeys.size];
             };
-            const [revealStep, strikeStep] = script.steps;
-            assert(isDefined(revealStep) && isDefined(strikeStep));
+            const [revealStep = expect.unreachable(), strikeStep = expect.unreachable()] = script.steps;
 
             engine.startStepScript(script, HintLevelEnum.TECHNIQUE);
 
@@ -150,31 +140,26 @@ describe('hint pages', () => {
                 pages.push(readPage());
             }
 
-            assert.deepStrictEqual(
-                pages.map(([hintLevel, kind, technique]) => [hintLevel, kind, technique]),
-                [
-                    [HintLevelEnum.TECHNIQUE, StepScriptStepKindEnum.RevealCandidates, SolutionTechniqueEnum.NakedPair],
-                    [HintLevelEnum.PATTERN, StepScriptStepKindEnum.RevealCandidates, SolutionTechniqueEnum.NakedPair],
-                    [HintLevelEnum.WALKTHROUGH, StepScriptStepKindEnum.StrikeCandidates, SolutionTechniqueEnum.NakedPair],
-                    [HintLevelEnum.WALKTHROUGH, StepScriptStepKindEnum.PlaceValue, SolutionTechniqueEnum.NakedSingle]
-                ]
-            );
-            assert.deepStrictEqual(
-                pages.slice(0, 3).map(([, , , candidateCellCount]) => candidateCellCount),
-                [9, 9, 9]
-            );
-            assert.deepInclude(buildStepScriptState(script, 0, HintLevelEnum.TECHNIQUE), {
-                hintRegion: { kind: HintRegionKindEnum.ROW, number: 1 }
+            expect(pages.map(([hintLevel, kind, technique]) => [hintLevel, kind, technique])).toStrictEqual([
+                [HintLevelEnum.TECHNIQUE, StepScriptStepKindEnum.RevealCandidates, SolutionTechniqueEnum.NakedPair],
+                [HintLevelEnum.PATTERN, StepScriptStepKindEnum.RevealCandidates, SolutionTechniqueEnum.NakedPair],
+                [HintLevelEnum.WALKTHROUGH, StepScriptStepKindEnum.StrikeCandidates, SolutionTechniqueEnum.NakedPair],
+                [HintLevelEnum.WALKTHROUGH, StepScriptStepKindEnum.PlaceValue, SolutionTechniqueEnum.NakedSingle]
+            ]);
+            expect(pages.slice(0, 3).map(([, , , candidateCellCount]) => candidateCellCount)).toStrictEqual([9, 9, 9]);
+            expect(buildStepScriptState(script, 0, HintLevelEnum.TECHNIQUE).hintRegion).toStrictEqual({
+                kind: HintRegionKindEnum.ROW,
+                number: 1
             });
-            assert.strictEqual(revealStep.narration.cells.map(cellName).join(' '), 'r1c2 r1c8');
-            assert.deepStrictEqual(revealStep.narration.values, [6, 8]);
-            assert(strikeStep.kind === StepScriptStepKindEnum.StrikeCandidates, 'Expected the naked pair strike');
-            assert.deepStrictEqual(
-                strikeStep.eliminations.filter(({ cell }) => cellName(cell) === 'r1c7').map(({ value }) => value),
-                [6, 8]
-            );
-            assert.deepInclude(script.placement, { value: 5 });
-            assert.strictEqual(cellName(script.placement?.cell ?? { x: -1, y: -1 }), 'r1c7');
+            expect(revealStep.narration.cells.map(cellName).join(' ')).toBe('r1c2 r1c8');
+            expect(revealStep.narration.values).toStrictEqual([6, 8]);
+            const strike =
+                strikeStep.kind === StepScriptStepKindEnum.StrikeCandidates
+                    ? strikeStep
+                    : expect.unreachable('Expected the naked pair strike');
+            expect(strike.eliminations.filter(({ cell }) => cellName(cell) === 'r1c7').map(({ value }) => value)).toStrictEqual([6, 8]);
+            expect(script.placement?.value).toBe(5);
+            expect(cellName(script.placement?.cell ?? { x: -1, y: -1 })).toBe('r1c7');
         })
     );
 
@@ -184,9 +169,7 @@ describe('hint pages', () => {
             const script = requireHint(engine);
             const readPage = (): [HintLevelEnum, StepScriptStepKindEnum, SolutionTechniqueEnum] => {
                 const { hintLevel, stepIndex } = engine.getSnapshot();
-                const step = script.steps[stepIndex];
-                assert(isDefined(step));
-                const { kind, narration } = step;
+                const { kind, narration } = script.steps[stepIndex] ?? expect.unreachable();
 
                 return [hintLevel, kind, narration.technique];
             };
@@ -200,7 +183,7 @@ describe('hint pages', () => {
                 pages.push(readPage());
             }
 
-            assert.deepStrictEqual(pages, [
+            expect(pages).toStrictEqual([
                 [HintLevelEnum.TECHNIQUE, StepScriptStepKindEnum.RevealCandidates, SolutionTechniqueEnum.HiddenPair],
                 [HintLevelEnum.PATTERN, StepScriptStepKindEnum.RevealCandidates, SolutionTechniqueEnum.HiddenPair],
                 [HintLevelEnum.WALKTHROUGH, StepScriptStepKindEnum.StrikeCandidates, SolutionTechniqueEnum.HiddenPair],
@@ -212,17 +195,16 @@ describe('hint pages', () => {
     it.effect('moves whole steps past a step whose only page repeats the pattern page', () =>
         Effect.sync(() => {
             const engine = createEngine(chainBoard);
-            const [revealStep, strikeStep, ...laterSteps] = requireHint(engine).steps;
-            assert(isDefined(revealStep) && isDefined(strikeStep));
+            const [revealStep = expect.unreachable(), strikeStep = expect.unreachable(), ...laterSteps] = requireHint(engine).steps;
 
             engine.startStepScript({ ...requireHint(engine), steps: [strikeStep, revealStep, ...laterSteps] }, HintLevelEnum.PATTERN);
             engine.hintNext();
 
-            assert.deepInclude(engine.getSnapshot(), { hintLevel: HintLevelEnum.WALKTHROUGH, stepIndex: 0 });
-            assert.strictEqual(engine.stepScriptNext(), true);
-            assert.deepInclude(engine.getSnapshot(), { hintLevel: HintLevelEnum.WALKTHROUGH, stepIndex: 2 });
-            assert.strictEqual(engine.stepScriptBack(), true);
-            assert.deepInclude(engine.getSnapshot(), { hintLevel: HintLevelEnum.WALKTHROUGH, stepIndex: 0 });
+            expect(engine.getSnapshot()).toMatchObject({ hintLevel: HintLevelEnum.WALKTHROUGH, stepIndex: 0 });
+            expect(engine.stepScriptNext()).toBe(true);
+            expect(engine.getSnapshot()).toMatchObject({ hintLevel: HintLevelEnum.WALKTHROUGH, stepIndex: 2 });
+            expect(engine.stepScriptBack()).toBe(true);
+            expect(engine.getSnapshot()).toMatchObject({ hintLevel: HintLevelEnum.WALKTHROUGH, stepIndex: 0 });
         })
     );
 
@@ -233,37 +215,37 @@ describe('hint pages', () => {
 
             engine.startStepScript(script, HintLevelEnum.TECHNIQUE);
 
-            assert.strictEqual(engine.getSnapshot().isNextPageCharged, true);
-            assert.strictEqual(engine.hintNext(), true);
-            assert.deepInclude(engine.getSnapshot(), { hintLevel: HintLevelEnum.PATTERN, hintPageIndex: 1, isNextPageCharged: true });
-            assert.strictEqual(engine.hintNext(), true);
-            assert.deepInclude(engine.getSnapshot(), {
+            expect(engine.getSnapshot().isNextPageCharged).toBe(true);
+            expect(engine.hintNext()).toBe(true);
+            expect(engine.getSnapshot()).toMatchObject({ hintLevel: HintLevelEnum.PATTERN, hintPageIndex: 1, isNextPageCharged: true });
+            expect(engine.hintNext()).toBe(true);
+            expect(engine.getSnapshot()).toMatchObject({
                 hintLevel: HintLevelEnum.WALKTHROUGH,
                 hintPageIndex: 2,
                 stepIndex: 1,
                 isNextPageCharged: false
             });
-            assert.strictEqual(engine.hintNext(), false);
-            assert.deepInclude(engine.getSnapshot(), { hintLevel: HintLevelEnum.WALKTHROUGH, hintPageIndex: 3, stepIndex: 3 });
+            expect(engine.hintNext()).toBe(false);
+            expect(engine.getSnapshot()).toMatchObject({ hintLevel: HintLevelEnum.WALKTHROUGH, hintPageIndex: 3, stepIndex: 3 });
 
             engine.hintBack();
             engine.hintBack();
             engine.hintBack();
 
-            assert.deepInclude(engine.getSnapshot(), { hintLevel: HintLevelEnum.TECHNIQUE, hintPageIndex: 0, isNextPageCharged: false });
+            expect(engine.getSnapshot()).toMatchObject({ hintLevel: HintLevelEnum.TECHNIQUE, hintPageIndex: 0, isNextPageCharged: false });
 
             engine.hintBack();
 
-            assert.strictEqual(engine.getSnapshot().hintPageIndex, 0);
-            assert.strictEqual(engine.hintNext(), false);
-            assert.strictEqual(engine.hintNext(), false);
-            assert.strictEqual(engine.hintSkipToEnd(), 0);
-            assert.deepInclude(engine.getSnapshot(), {
+            expect(engine.getSnapshot().hintPageIndex).toBe(0);
+            expect(engine.hintNext()).toBe(false);
+            expect(engine.hintNext()).toBe(false);
+            expect(engine.hintSkipToEnd()).toBe(0);
+            expect(engine.getSnapshot()).toMatchObject({
                 hintPageIndex: script.steps.length - 1,
                 stepIndex: script.steps.length - 1
             });
-            assert.strictEqual(engine.hintNext(), false);
-            assert.strictEqual(engine.getSnapshot().hintPageIndex, script.steps.length - 1);
+            expect(engine.hintNext()).toBe(false);
+            expect(engine.getSnapshot().hintPageIndex).toBe(script.steps.length - 1);
         })
     );
 
@@ -274,32 +256,30 @@ describe('hint pages', () => {
 
             engine.startStepScript(script, HintLevelEnum.TECHNIQUE);
 
-            assert.strictEqual(engine.hintSkipToEnd(), 2);
-            assert.strictEqual(engine.hintSkipToEnd(), 0);
+            expect(engine.hintSkipToEnd()).toBe(2);
+            expect(engine.hintSkipToEnd()).toBe(0);
 
             engine.startStepScript(script, HintLevelEnum.PATTERN);
 
-            assert.strictEqual(engine.hintSkipToEnd(), 1);
+            expect(engine.hintSkipToEnd()).toBe(1);
 
             engine.startStepScript(script);
 
-            assert.strictEqual(engine.hintSkipToEnd(), 0);
+            expect(engine.hintSkipToEnd()).toBe(0);
             engine.stopStepScript();
-            assert.deepInclude(engine.getSnapshot(), { hintPageIndex: 0, hintPageCount: 0, hintLevel: HintLevelEnum.WALKTHROUGH });
+            expect(engine.getSnapshot()).toMatchObject({ hintPageIndex: 0, hintPageCount: 0, hintLevel: HintLevelEnum.WALKTHROUGH });
         })
     );
 
     it.effect('shows an explicit reveal on one page without levels', () =>
         Effect.sync(() => {
             const engine = createEngine(chainBoard);
-            const revealScript = findRevealStepScript(engine.Sudoku);
-
-            assert(revealScript !== null, 'Expected a reveal script');
+            const revealScript = findRevealStepScript(engine.Sudoku) ?? expect.unreachable('Expected a reveal script');
             engine.startStepScript(revealScript, HintLevelEnum.TECHNIQUE);
 
-            assert.deepInclude(engine.getSnapshot(), { hintLevel: HintLevelEnum.WALKTHROUGH, hintPageCount: 1, stepIndex: 0 });
-            assert.strictEqual(engine.hintNext(), false);
-            assert.strictEqual(engine.hintSkipToEnd(), 0);
+            expect(engine.getSnapshot()).toMatchObject({ hintLevel: HintLevelEnum.WALKTHROUGH, hintPageCount: 1, stepIndex: 0 });
+            expect(engine.hintNext()).toBe(false);
+            expect(engine.hintSkipToEnd()).toBe(0);
         })
     );
 
@@ -311,25 +291,23 @@ describe('hint pages', () => {
 
             engine.startStepScript(script, HintLevelEnum.TECHNIQUE);
 
-            assert.isAtMost(implicationCount, 6);
-            assert.deepEqual(
-                collectRevealedImplicationCounts(engine, branchIndex),
+            expect(implicationCount).toBeLessThanOrEqual(6);
+            expect(collectRevealedImplicationCounts(engine, branchIndex)).toStrictEqual(
                 Array.from({ length: implicationCount }, (_, index) => index + 1)
             );
 
             const { stepIndex, hintLevel, revealedImplicationCount } = engine.getSnapshot();
             const branchState = buildStepScriptState(script, branchIndex);
 
-            assert.strictEqual(
-                revealStepLinks(buildStepScriptState(script, stepIndex, hintLevel), revealedImplicationCount).revealedImplicationCount,
-                0
-            );
+            expect(
+                revealStepLinks(buildStepScriptState(script, stepIndex, hintLevel), revealedImplicationCount).revealedImplicationCount
+            ).toBe(0);
             const partialState = revealStepLinks(branchState, 2);
 
-            assert.strictEqual(partialState.revealedImplicationCount, 2);
-            assert.deepEqual(partialState.candidateCellKeys, new Set(branch.narration.cells.slice(0, 3).map(getCellKey)));
-            assert.deepEqual(revealStepLinks(partialState, implicationCount + 5), branchState);
-            assert.strictEqual(branchState.revealedImplicationCount, implicationCount);
+            expect(partialState.revealedImplicationCount).toBe(2);
+            expect(partialState.candidateCellKeys).toStrictEqual(new Set(branch.narration.cells.slice(0, 3).map(getCellKey)));
+            expect(revealStepLinks(partialState, implicationCount + 5)).toStrictEqual(branchState);
+            expect(branchState.revealedImplicationCount).toBe(implicationCount);
         })
     );
 
@@ -345,13 +323,13 @@ describe('hint pages', () => {
 
             engine.startStepScript(longScript);
 
-            assert.deepEqual(collectRevealedImplicationCounts(engine, script.steps.indexOf(branch)), [4, 8, 10]);
+            expect(collectRevealedImplicationCounts(engine, script.steps.indexOf(branch))).toStrictEqual([4, 8, 10]);
 
             const sevenLinkBranch = { ...branch, branch: { ...branch.branch, implications: implications.slice(0, firstGroupedLinkCount) } };
 
             engine.startStepScript({ ...script, steps: script.steps.map(step => (step === branch ? sevenLinkBranch : step)) });
 
-            assert.deepEqual(collectRevealedImplicationCounts(engine, script.steps.indexOf(branch)), [4, firstGroupedLinkCount]);
+            expect(collectRevealedImplicationCounts(engine, script.steps.indexOf(branch))).toStrictEqual([4, firstGroupedLinkCount]);
         })
     );
 
@@ -368,12 +346,12 @@ describe('hint pages', () => {
 
             engine.stepScriptBack();
 
-            assert.deepInclude(engine.getSnapshot(), {
+            expect(engine.getSnapshot()).toMatchObject({
                 stepIndex: branchIndex,
                 revealedImplicationCount: branch.branch.implications.length
             });
-            assert.strictEqual(engine.stepScriptReset(), true);
-            assert.deepInclude(engine.getSnapshot(), { hintPageIndex: 0, stepIndex: 0 });
+            expect(engine.stepScriptReset()).toBe(true);
+            expect(engine.getSnapshot()).toMatchObject({ hintPageIndex: 0, stepIndex: 0 });
         })
     );
 });

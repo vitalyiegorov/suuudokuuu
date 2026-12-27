@@ -1,8 +1,9 @@
+import { expect } from 'bun:test';
+
 import { describe, it } from '@effect/vitest';
 import { GameStateSerializer, TimelineEventKindEnum } from '@suuudokuuu/encoder';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 import * as Schema from 'effect/Schema';
 
@@ -30,11 +31,10 @@ describe('Legacy timeline decoding', () => {
                 undoneMoves: JSON.stringify([legacyCellEvent]),
                 challengeTimelineEvents: JSON.stringify([legacyCellEvent])
             });
-
-            assert.deepStrictEqual(decodedRun.timelineEvents, [legacyCellEvent]);
-            assert.deepStrictEqual(decodedRun.undoneMoves, [legacyCellEvent]);
-            assert.deepStrictEqual(decodedRun.challengeTimelineEvents, [legacyCellEvent]);
-            assert.notProperty(decodedRun.timelineEvents[0], 'hinted');
+            expect(decodedRun.timelineEvents).toStrictEqual([legacyCellEvent]);
+            expect(decodedRun.undoneMoves).toStrictEqual([legacyCellEvent]);
+            expect(decodedRun.challengeTimelineEvents).toStrictEqual([legacyCellEvent]);
+            expect(decodedRun.timelineEvents[0]).not.toHaveProperty(['hinted']);
         })
     );
 
@@ -55,10 +55,10 @@ describe('Legacy timeline decoding', () => {
             const decodedState = new GameStateSerializer().decodeState(completedGame.encodedState);
             const timeline = yield* Schema.decodeEffect(Schema.Array(TimelineEventSchema))(decodedState.timelineEvents);
 
-            assert.deepStrictEqual(timeline[0], { kind: TimelineEventKindEnum.Cell, cellIndex: 2, value: 4, ts: 7 });
-            assert.deepStrictEqual(timeline, decodedState.timelineEvents);
-            assert.notProperty(timeline[0], 'hinted');
-            assert.isNull(decodedState.hints);
+            expect(timeline[0]).toStrictEqual({ kind: TimelineEventKindEnum.Cell, cellIndex: 2, value: 4, ts: 7 });
+            expect(timeline).toStrictEqual(decodedState.timelineEvents);
+            expect(timeline[0]).not.toHaveProperty(['hinted']);
+            expect(decodedState.hints).toBeNull();
         })
     );
 });

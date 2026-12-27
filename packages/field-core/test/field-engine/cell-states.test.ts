@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
 import { DifficultyEnum, getFieldCell } from '@suuudokuuu/generator';
-import { assert } from 'chai';
-
-import { isDefined } from '@rnw-community/shared';
 
 import { FieldEngine } from '../../src/field-engine/class/field-engine.class';
 import { findStepScript } from '../../src/step-script/util/find-step-script.util';
@@ -41,12 +38,11 @@ describe('FieldEngine cell states', () => {
     it('keeps the content of a cell that only gains or loses its highlight', () => {
         const engine = createEngine();
         const { field } = engine.getSnapshot();
-        const [, , , , previousState] = getStates(engine);
+        const [, , , , previousState = expect.unreachable()] = getStates(engine);
 
         engine.selectCell(getFieldCell(field, { x: 2, y: 0 }));
-        const [, , , , highlightedState] = getStates(engine);
+        const [, , , , highlightedState = expect.unreachable()] = getStates(engine);
 
-        assert(isDefined(previousState) && isDefined(highlightedState));
         expect(highlightedState).not.toBe(previousState);
         expect(highlightedState.isHighlighted).toBe(true);
         expect(highlightedState.content).toBe(previousState.content);

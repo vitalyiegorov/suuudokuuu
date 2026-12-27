@@ -1,11 +1,10 @@
-import { describe } from 'bun:test';
+import { expect, describe } from 'bun:test';
 
 import { it } from '@effect/vitest';
 import { DifficultyEnum, getCellKey } from '@suuudokuuu/generator';
 import { getHellCorpusRecord, hellCorpusSize } from '@suuudokuuu/hell-corpus';
 import { seTechniqueRatings } from '@suuudokuuu/rating';
 import { CandidateContext, SolutionTechniqueEnum, createTechniqueStrategies } from '@suuudokuuu/techniques';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 
 import { FieldEngine } from '../../src/field-engine/class/field-engine.class';
@@ -132,11 +131,11 @@ describe('hint usefulness over a Hell corpus sample', () => {
                     )
                 );
 
-                assert.isAbove(metrics.hintCount, 0);
-                assert.isAtMost(getMedian(metrics.branchLinkCounts), maxMedianBranchLinks);
-                assert.strictEqual(metrics.fallbackCount, 0);
-                assert.strictEqual(metrics.withinBandCount, metrics.hintCount);
-                assert.isAtMost(Math.max(...metrics.tintedCellCounts), maxTintedCellsPerPage);
+                expect(metrics.hintCount).toBeGreaterThan(0);
+                expect(getMedian(metrics.branchLinkCounts)).toBeLessThanOrEqual(maxMedianBranchLinks);
+                expect(metrics.fallbackCount).toBe(0);
+                expect(metrics.withinBandCount).toBe(metrics.hintCount);
+                expect(Math.max(...metrics.tintedCellCounts)).toBeLessThanOrEqual(maxTintedCellsPerPage);
             }),
         corpusTimeoutMilliseconds
     );

@@ -21,8 +21,6 @@
     "devDependencies": {
         "@effect/vitest": "4.2.1",
         "@suuudokuuu/field-core": "workspace:*",
-        "@suuudokuuu/test-kit": "workspace:*",
-        "@types/chai": "5.2.3",
-        "chai": "6.3.0"
+        "@suuudokuuu/test-kit": "workspace:*"
     }
 }

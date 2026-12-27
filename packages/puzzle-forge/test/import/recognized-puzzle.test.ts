@@ -1,6 +1,7 @@
+import { expect } from 'bun:test';
+
 import { describe, it } from '@effect/vitest';
 import { defaultSudokuConfig } from '@suuudokuuu/generator';
-import { assert } from 'chai';
 import * as Effect from 'effect/Effect';
 
 import { splitRecognizedPuzzle } from '../../src/import/util/split-recognized-puzzle.util';
@@ -61,17 +62,17 @@ describe('recognized puzzle import', () => {
             const solution = '123456789'.repeat(9);
             const clues = `.${solution.slice(1)}`;
             const entries = `1${'.'.repeat(cellCount - 1)}`;
-            assert.isTrue(isImportedPuzzleCompleted(clues, entries, solution));
-            assert.isFalse(isImportedPuzzleCompleted(clues, emptyPuzzle, solution));
-            assert.isFalse(isImportedPuzzleCompleted(clues, `2${entries.slice(1)}`, solution));
-            assert.isFalse(isImportedPuzzleCompleted(`..${solution.slice(2)}`, entries, solution));
-            assert.isFalse(isImportedPuzzleCompleted(solution, emptyPuzzle, solution));
+            expect(isImportedPuzzleCompleted(clues, entries, solution)).toBe(true);
+            expect(isImportedPuzzleCompleted(clues, emptyPuzzle, solution)).toBe(false);
+            expect(isImportedPuzzleCompleted(clues, `2${entries.slice(1)}`, solution)).toBe(false);
+            expect(isImportedPuzzleCompleted(`..${solution.slice(2)}`, entries, solution)).toBe(false);
+            expect(isImportedPuzzleCompleted(solution, emptyPuzzle, solution)).toBe(false);
         })
     );
 
     it.effect('splits printed clues and handwritten entries and applies a strict confidence threshold', () =>
         Effect.sync(() => {
-            assert.deepStrictEqual(splitRecognizedPuzzle(recognized, uncertainConfidence), {
+            expect(splitRecognizedPuzzle(recognized, uncertainConfidence)).toStrictEqual({
                 clueString: `1${'.'.repeat(cellCount - 1)}`,
                 entryString: `.2${'.'.repeat(cellCount - 2)}`,
                 uncertainCellIndexes: [0]
@@ -81,7 +82,7 @@ describe('recognized puzzle import', () => {
 
     it.effect('keeps an empty recognized grid empty', () =>
         Effect.sync(() => {
-            assert.deepStrictEqual(splitRecognizedPuzzle({ ...recognized, puzzleString: emptyPuzzle }, uncertainConfidence), {
+            expect(splitRecognizedPuzzle({ ...recognized, puzzleString: emptyPuzzle }, uncertainConfidence)).toStrictEqual({
                 clueString: emptyPuzzle,
                 entryString: emptyPuzzle,
                 uncertainCellIndexes: []
@@ -91,15 +92,15 @@ describe('recognized puzzle import', () => {
 
     it.effect('rejects recognition arrays with inconsistent lengths', () =>
         Effect.sync(() => {
-            assert.isNull(splitRecognizedPuzzle({ ...recognized, puzzleString: '1' }, uncertainConfidence));
-            assert.isNull(splitRecognizedPuzzle({ ...recognized, confidences: [] }, uncertainConfidence));
-            assert.isNull(splitRecognizedPuzzle({ ...recognized, handwritten: [] }, uncertainConfidence));
+            expect(splitRecognizedPuzzle({ ...recognized, puzzleString: '1' }, uncertainConfidence)).toBeNull();
+            expect(splitRecognizedPuzzle({ ...recognized, confidences: [] }, uncertainConfidence)).toBeNull();
+            expect(splitRecognizedPuzzle({ ...recognized, handwritten: [] }, uncertainConfidence)).toBeNull();
         })
     );
 
     it.effect('repairs a misread clue that duplicates a digit in its column and marks it for review', () =>
         Effect.sync(() => {
-            assert.deepStrictEqual(repairRecognizedPuzzle(misread(easyPuzzle, 0, 3), uncertainConfidence), {
+            expect(repairRecognizedPuzzle(misread(easyPuzzle, 0, 3), uncertainConfidence)).toStrictEqual({
                 clueString: easyPuzzle,
                 entryString: emptyPuzzle,
                 uncertainCellIndexes: [0]
@@ -111,8 +112,8 @@ describe('recognized puzzle import', () => {
         Effect.sync(() => {
             const read = misread(easyPuzzle, 0, 1);
 
-            assert.strictEqual(assessImportedPuzzle(read.puzzleString).kind, ImportedPuzzleAssessmentKindEnum.NO_SOLUTION);
-            assert.strictEqual(repairRecognizedPuzzle(read, uncertainConfidence)?.clueString, easyPuzzle);
+            expect(assessImportedPuzzle(read.puzzleString).kind).toBe(ImportedPuzzleAssessmentKindEnum.NO_SOLUTION);
+            expect(repairRecognizedPuzzle(read, uncertainConfidence)?.clueString).toBe(easyPuzzle);
         })
     );
 
@@ -122,7 +123,7 @@ describe('recognized puzzle import', () => {
             const doubtedCellIndex = 2;
             const digitAlreadyInRow = 9;
 
-            assert.deepStrictEqual(
+            expect(
                 repairRecognizedPuzzle(
                     {
                         ...read,
@@ -136,9 +137,8 @@ describe('recognized puzzle import', () => {
                         )
                     },
                     uncertainConfidence
-                ),
-                { clueString: easyPuzzle, entryString: emptyPuzzle, uncertainCellIndexes: [0, doubtedCellIndex] }
-            );
+                )
+            ).toStrictEqual({ clueString: easyPuzzle, entryString: emptyPuzzle, uncertainCellIndexes: [0, doubtedCellIndex] });
         })
     );
 
@@ -147,7 +147,7 @@ describe('recognized puzzle import', () => {
             const first = misread(easyPuzzle, 0, 3);
             const read = { ...misread(first.puzzleString, 2, 1), probabilities: first.probabilities };
 
-            assert.strictEqual(repairRecognizedPuzzle(read, uncertainConfidence)?.clueString, read.puzzleString);
+            expect(repairRecognizedPuzzle(read, uncertainConfidence)?.clueString).toBe(read.puzzleString);
         })
     );
 
@@ -161,7 +161,7 @@ describe('recognized puzzle import', () => {
                     index + 1 === printedDigit ? misreadProbability.otherDigit : probability
                 ) ?? null;
 
-            assert.strictEqual(repairRecognizedPuzzle(read, uncertainConfidence)?.clueString, read.puzzleString);
+            expect(repairRecognizedPuzzle(read, uncertainConfidence)?.clueString).toBe(read.puzzleString);
         })
     );
 
@@ -175,7 +175,7 @@ describe('recognized puzzle import', () => {
                 handwritten: Array.from(digits, (_, index) => easyPuzzle[index] === '.' && index < digitCount)
             };
 
-            assert.deepStrictEqual(repairRecognizedPuzzle(read, uncertainConfidence), {
+            expect(repairRecognizedPuzzle(read, uncertainConfidence)).toStrictEqual({
                 clueString: easyPuzzle,
                 entryString: Array.from(digits, (digit, index) => (read.handwritten[index] === true ? digit : '.')).join(''),
                 uncertainCellIndexes: []
@@ -194,11 +194,10 @@ describe('recognized puzzle import', () => {
                 handwritten: Array.from(digits, (_, index) => index === neededClueIndex || isEntry(index))
             };
 
-            assert.strictEqual(
-                assessImportedPuzzle(Array.from(digits, (digit, index) => (read.handwritten[index] === true ? '.' : digit)).join('')).kind,
-                ImportedPuzzleAssessmentKindEnum.MULTIPLE_SOLUTIONS
-            );
-            assert.deepStrictEqual(repairRecognizedPuzzle(read, uncertainConfidence), {
+            expect(
+                assessImportedPuzzle(Array.from(digits, (digit, index) => (read.handwritten[index] === true ? '.' : digit)).join('')).kind
+            ).toBe(ImportedPuzzleAssessmentKindEnum.MULTIPLE_SOLUTIONS);
+            expect(repairRecognizedPuzzle(read, uncertainConfidence)).toStrictEqual({
                 clueString: easyPuzzle,
                 entryString: Array.from(digits, (digit, index) => (isEntry(index) ? digit : '.')).join(''),
                 uncertainCellIndexes: [neededClueIndex]
@@ -213,7 +212,7 @@ describe('recognized puzzle import', () => {
                 handwritten: Array.from(easyPuzzle, (digit, index) => digit !== '.' && index < 3 * digitCount)
             };
 
-            assert.deepStrictEqual(repairRecognizedPuzzle(read, uncertainConfidence), {
+            expect(repairRecognizedPuzzle(read, uncertainConfidence)).toStrictEqual({
                 clueString: easyPuzzle,
                 entryString: emptyPuzzle,
                 uncertainCellIndexes: []
@@ -223,16 +222,16 @@ describe('recognized puzzle import', () => {
 
     it.effect('rejects recognition without a probability row per cell', () =>
         Effect.sync(() => {
-            assert.isNull(repairRecognizedPuzzle({ ...readExactly(easyPuzzle), probabilities: [] }, uncertainConfidence));
+            expect(repairRecognizedPuzzle({ ...readExactly(easyPuzzle), probabilities: [] }, uncertainConfidence)).toBeNull();
         })
     );
 
     it.effect('matches only entry digits against the solution', () =>
         Effect.sync(() => {
-            assert.deepStrictEqual(getMatchingEntryCellIndexes(`12${'.'.repeat(cellCount - 2)}`, `13${'.'.repeat(cellCount - 2)}`), [0]);
-            assert.deepStrictEqual(getMatchingEntryCellIndexes(emptyPuzzle, emptyPuzzle), []);
-            assert.deepStrictEqual(getMatchingEntryCellIndexes('1', '1'), []);
-            assert.deepStrictEqual(getMatchingEntryCellIndexes(emptyPuzzle, '1'), []);
+            expect(getMatchingEntryCellIndexes(`12${'.'.repeat(cellCount - 2)}`, `13${'.'.repeat(cellCount - 2)}`)).toStrictEqual([0]);
+            expect(getMatchingEntryCellIndexes(emptyPuzzle, emptyPuzzle)).toStrictEqual([]);
+            expect(getMatchingEntryCellIndexes('1', '1')).toStrictEqual([]);
+            expect(getMatchingEntryCellIndexes(emptyPuzzle, '1')).toStrictEqual([]);
         })
     );
 });

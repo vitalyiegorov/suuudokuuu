@@ -22,8 +22,6 @@
     },
     "devDependencies": {
         "@effect/vitest": "4.2.1",
-        "@types/chai": "5.2.3",
-        "chai": "6.3.0",
         "effect": "4.2.1"
     }
 }
