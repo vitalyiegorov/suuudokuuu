@@ -1,4 +1,6 @@
-import { useReducer } from "react";
+import { useReducer, useSyncExternalStore } from "react";
+
+import { emptyFn } from "@rnw-community/shared";
 
 import { EMPTY_PUZZLE_ENTRY } from "../constant/empty-puzzle-entry.constant.ts";
 import { ENTRY_GRID } from "../constant/entry-grid.constant.ts";
@@ -89,6 +91,10 @@ const entryReducer = (state: EntryState, action: EntryAction): EntryState => {
   }
 };
 
+const subscribeToHydration = () => emptyFn;
+const getClientHydrated = () => true;
+const getServerHydrated = () => false;
+
 interface Props {
   isSolving: boolean;
   onSolve: (entry: string) => void;
@@ -100,10 +106,16 @@ export const SolverEntryPanel = ({ isSolving, onEntryChange, onSolve }: Props) =
     entryReducer,
     INITIAL_ENTRY_STATE,
   );
+  const isHydrated = useSyncExternalStore(
+    subscribeToHydration,
+    getClientHydrated,
+    getServerHydrated,
+  );
   const entryTextCellCount = readPuzzleEntryCells(entryText).length;
   const isEntryTextLink = entryText.includes(SHARED_LINK_MARKER);
   const isEntryTextIncomplete = !isEntryTextLink && entryTextCellCount !== ENTRY_GRID.CELL_COUNT;
-  const isSolveDisabled = isSolving || isEntryTextLink || isLinkUnreadable || isEntryTextIncomplete;
+  const isSolveDisabled =
+    !isHydrated || isSolving || isEntryTextLink || isLinkUnreadable || isEntryTextIncomplete;
 
   const handleSelectCell = (index: number) => {
     dispatch({ type: EntryActionTypeEnum.CELL_SELECTED, index });
@@ -161,6 +173,7 @@ export const SolverEntryPanel = ({ isSolving, onEntryChange, onSolve }: Props) =
       <SolverEntryPad onEnterValue={handleEnterValue} />
       <SolverEntryTextField
         cellCount={entryTextCellCount}
+        isDisabled={!isHydrated}
         isIncomplete={isEntryTextIncomplete}
         isLinkUnreadable={isLinkUnreadable}
         onChange={handlePasteChange}

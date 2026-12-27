@@ -7,6 +7,7 @@ const ENTRY_INPUT_ID = "solver-entry-string";
 
 interface Props {
   cellCount: number;
+  isDisabled: boolean;
   isIncomplete: boolean;
   isLinkUnreadable: boolean;
   onChange: (value: string) => void;
@@ -15,6 +16,7 @@ interface Props {
 
 export const SolverEntryTextField = ({
   cellCount,
+  isDisabled,
   isIncomplete,
   isLinkUnreadable,
   onChange,
@@ -34,6 +36,7 @@ export const SolverEntryTextField = ({
       <textarea
         autoComplete="off"
         className="solver-entry__input"
+        disabled={isDisabled}
         id={ENTRY_INPUT_ID}
         onChange={handleChange}
         rows={3}
