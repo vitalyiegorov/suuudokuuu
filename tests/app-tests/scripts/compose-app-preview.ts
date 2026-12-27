@@ -1,6 +1,7 @@
-import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
+
+import { $ } from 'bun';
 
 interface TapEvent {
     readonly endSeconds: number;
@@ -39,13 +40,10 @@ const readTapEvents = (tapsPath: string): TapEvent[] => {
     return parsed;
 };
 
-const detectFirstSceneChangeSeconds = (recordingPath: string): number => {
-    const result = spawnSync(
-        'ffmpeg',
-        ['-v', 'info', '-i', recordingPath, '-vf', `select='gt(scene,${SceneChangeThreshold})',showinfo`, '-an', '-f', 'null', '-'],
-        { encoding: 'utf8' }
-    );
-    const match = /pts_time:([\d.]+)/u.exec(`${result.stdout}${result.stderr}`);
+const detectFirstSceneChangeSeconds = async (recordingPath: string): Promise<number> => {
+    const sceneFilter = `select='gt(scene,${SceneChangeThreshold})',showinfo`;
+    const { stderr } = await $`ffmpeg -v info -i ${recordingPath} -vf ${sceneFilter} -an -f null -`.nothrow().quiet();
+    const match = /pts_time:([\d.]+)/u.exec(stderr.toString());
 
     if (match === null) {
         throw new Error('No visible change found in the recording');
@@ -100,7 +98,7 @@ const buildFilterGraph = (taps: readonly TapEvent[], videoOffsetSeconds: number)
     ].join(';');
 };
 
-const main = (): void => {
+const main = async (): Promise<void> => {
     const { values } = parseArgs({
         options: {
             output: { type: 'string' },
@@ -120,65 +118,62 @@ const main = (): void => {
         throw new Error(`Expected ${HumanGapsSeconds.length} taps in the tap log, found ${taps.length}`);
     }
 
-    const videoOffsetSeconds = detectFirstSceneChangeSeconds(recordingPath) - (taps[0]?.endSeconds ?? 0);
+    const videoOffsetSeconds = (await detectFirstSceneChangeSeconds(recordingPath)) - (taps[0]?.endSeconds ?? 0);
     const totalSeconds = HoldBeforeFirstTapSeconds + HumanGapsSeconds.reduce((sum, gap) => sum + gap, 0);
     const lastOverlay = `[overlaid${taps.length - 1}]`;
-    const result = spawnSync(
-        'ffmpeg',
-        [
-            '-y',
-            '-i',
-            recordingPath,
-            '-f',
-            'lavfi',
-            '-i',
-            `nullsrc=s=${RingSizePixels}x${RingSizePixels}:r=30,format=rgba`,
-            '-f',
-            'lavfi',
-            '-i',
-            'anullsrc=r=48000:cl=stereo',
-            '-filter_complex',
-            buildFilterGraph(taps, videoOffsetSeconds),
-            '-map',
-            lastOverlay,
-            '-map',
-            '2:a:0',
-            '-t',
-            String(totalSeconds),
-            '-r',
-            '30',
-            '-c:v',
-            'libx264',
-            '-profile:v',
-            'high',
-            '-level:v',
-            '4.0',
-            '-pix_fmt',
-            'yuv420p',
-            '-b:v',
-            '11M',
-            '-minrate',
-            '11M',
-            '-maxrate',
-            '11M',
-            '-bufsize',
-            '22M',
-            '-x264-params',
-            'nal-hrd=cbr:force-cfr=1',
-            '-c:a',
-            'aac',
-            '-b:a',
-            '256k',
-            '-movflags',
-            '+faststart',
-            outputPath
-        ],
-        { encoding: 'utf8' }
-    );
+    const ffmpegArguments = [
+        '-y',
+        '-i',
+        recordingPath,
+        '-f',
+        'lavfi',
+        '-i',
+        `nullsrc=s=${RingSizePixels}x${RingSizePixels}:r=30,format=rgba`,
+        '-f',
+        'lavfi',
+        '-i',
+        'anullsrc=r=48000:cl=stereo',
+        '-filter_complex',
+        buildFilterGraph(taps, videoOffsetSeconds),
+        '-map',
+        lastOverlay,
+        '-map',
+        '2:a:0',
+        '-t',
+        String(totalSeconds),
+        '-r',
+        '30',
+        '-c:v',
+        'libx264',
+        '-profile:v',
+        'high',
+        '-level:v',
+        '4.0',
+        '-pix_fmt',
+        'yuv420p',
+        '-b:v',
+        '11M',
+        '-minrate',
+        '11M',
+        '-maxrate',
+        '11M',
+        '-bufsize',
+        '22M',
+        '-x264-params',
+        'nal-hrd=cbr:force-cfr=1',
+        '-c:a',
+        'aac',
+        '-b:a',
+        '256k',
+        '-movflags',
+        '+faststart',
+        outputPath
+    ];
+    const { exitCode, stderr } = await $`ffmpeg ${ffmpegArguments}`.nothrow().quiet();
 
-    if (result.status !== 0) {
-        throw new Error(result.stderr);
+    if (exitCode !== 0) {
+        throw new Error(stderr.toString());
     }
 };
 
-main();
+await main();

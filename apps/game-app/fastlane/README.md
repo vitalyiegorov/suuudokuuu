@@ -145,7 +145,7 @@ bun run --cwd apps/game-app store:notes
 Check freshness (the same check the publish workflow runs):
 
 ```bash
-node apps/game-app/scripts/generate-store-release-notes.ts --check
+bun apps/game-app/scripts/generate-store-release-notes.ts --check
 ```
 
 Generate and commit the notes before the release PR is merged: store builds run

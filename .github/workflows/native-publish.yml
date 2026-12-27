@@ -94,7 +94,7 @@ jobs:
                 fastlane store_preflight
             ios-post-submit-command: |
                 export PATH="$HOME/.rbenv/shims:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
-                node scripts/generate-store-release-notes.ts --check
+                bun scripts/generate-store-release-notes.ts --check
                 fastlane ios ios_metadata
                 if [ "$PUSH_SCREENSHOTS" = 'true' ]; then
                   fastlane ios ios_screenshots
@@ -118,7 +118,7 @@ jobs:
                 bundle exec fastlane store_preflight
             android-post-submit-command: |
                 export BUNDLE_PATH="$RUNNER_TEMP/bundle"
-                node scripts/generate-store-release-notes.ts --check
+                bun scripts/generate-store-release-notes.ts --check
                 bundle exec fastlane android android_metadata
                 if [ "$PUSH_SCREENSHOTS" = 'true' ]; then
                   bundle exec fastlane android android_screenshots

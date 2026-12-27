@@ -32,7 +32,7 @@ jobs:
             # eas.json pins cli.appVersionSource=remote for the store profiles, so the
             # dev build must be flipped to local or EAS ignores the run-derived
             # ios.buildNumber that app.config.js sets from DEVELOPMENT_BUILD_NUMBER.
-            ios-pre-build-command: node scripts/preflight-development-build.ts
+            ios-pre-build-command: bun scripts/preflight-development-build.ts
             # app.config.js sets ios.buildNumber from DEVELOPMENT_BUILD_NUMBER (made
             # effective by the preflight above); fail before publishing if the .ipa
             # carries anything else.
