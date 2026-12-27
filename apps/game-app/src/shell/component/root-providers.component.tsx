@@ -1,11 +1,11 @@
 import { RegistryContext } from '@effect/atom-react/RegistryContext';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { SystemMotionProvider } from '../../preference/component/system-motion-provider.component.tsx';
 import { appAtomRegistry } from '../../storage/constant/app-atom-registry.constant.ts';
 
 import { BootGate } from './boot-gate.component.tsx';
 import { SafeAreaFloorProvider } from './safe-area-floor-provider.component.ts';
-import { SystemMotionProvider } from './system-motion-provider.component.tsx';
 
 import type { ReactNode } from 'react';
 

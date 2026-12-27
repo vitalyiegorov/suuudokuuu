@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
 import { logErrorCause } from '../../@generic/util/log-error-cause.util.ts';
-import { SystemMotionContext } from '../../preference/context/system-motion.context.ts';
 import { appRuntime } from '../../storage/runtime/app.runtime.ts';
+import { SystemMotionContext } from '../context/system-motion.context.ts';
 
 import type { ReactNode } from 'react';
 
