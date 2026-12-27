@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.53.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.52.0...v2.53.0) (2026-12-27)
+
+
+### Features
+
+* **landing-app:** link the published ChatGPT plugin ([#1045](https://github.com/vitalyiegorov/suuudokuuu/issues/1045)) ([d8fd459](https://github.com/vitalyiegorov/suuudokuuu/commit/d8fd45906dd7f135773dc8f6f6894d17344f0e1c))
+
+
+### Bug Fixes
+
+* **game-app:** fade Home and Daily content under the header like Settings ([#1041](https://github.com/vitalyiegorov/suuudokuuu/issues/1041)) ([146588b](https://github.com/vitalyiegorov/suuudokuuu/commit/146588b23ba968abb8b44932b8fd9eead3254d41))
+
 ## [2.52.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.51.1...v2.52.0) (2026-12-26)
 
 
