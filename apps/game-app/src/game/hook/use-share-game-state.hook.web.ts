@@ -2,8 +2,9 @@ import { useLingui } from "@lingui/react/macro";
 import { gameStateToString } from "@suuudokuuu/progress";
 import * as Effect from "effect/Effect";
 import * as Clipboard from "expo-clipboard";
-import * as Sharing from "expo-sharing";
 import { Share } from "react-native";
+
+import { isDefined } from "@rnw-community/shared";
 
 import { ClipboardError } from "../../@generic/error/clipboard.error.ts";
 import { ShareError } from "../../@generic/error/share.error.ts";
@@ -34,11 +35,7 @@ export const useShareGameState = (kind: SharedPayloadKindEnum, gameState: Curren
     }).pipe(Effect.andThen(Effect.sync(() => Alert(t`Link copied`, url))));
 
     appRuntime.runFork(
-      Effect.gen(function* () {
-        const isAvailable = yield* Effect.promise(() => Sharing.isAvailableAsync());
-
-        yield* isAvailable ? shareLink : copyLink;
-      }).pipe(Effect.tapCause(logErrorCause)),
+      Effect.tapCause(isDefined(window.navigator.share) ? shareLink : copyLink, logErrorCause),
     );
   };
 };

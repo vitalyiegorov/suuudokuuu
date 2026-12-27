@@ -201,6 +201,7 @@ test("solving today’s puzzle records its result and swaps the call to action f
 
   await enterLastDigit(page, lastDigit);
   const executedCode = await takeExecutedCodeCount(profiler);
+  await profiler.detach();
   const databaseMessages = (await waitForIdleDatabase(page)) - messagesBeforeWin;
 
   expect(databaseMessages).toBeGreaterThan(0);

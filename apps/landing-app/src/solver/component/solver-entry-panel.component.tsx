@@ -115,7 +115,7 @@ export const SolverEntryPanel = ({ isSolving, onEntryChange, onSolve }: Props) =
   const isEntryTextLink = entryText.includes(SHARED_LINK_MARKER);
   const isEntryTextIncomplete = !isEntryTextLink && entryTextCellCount !== ENTRY_GRID.CELL_COUNT;
   const isSolveDisabled =
-    !isHydrated || isSolving || isEntryTextLink || isLinkUnreadable || isEntryTextIncomplete;
+    isSolving || isEntryTextLink || isLinkUnreadable || isEntryTextIncomplete;
 
   const handleSelectCell = (index: number) => {
     dispatch({ type: EntryActionTypeEnum.CELL_SELECTED, index });
@@ -163,7 +163,7 @@ export const SolverEntryPanel = ({ isSolving, onEntryChange, onSolve }: Props) =
   };
 
   return (
-    <div className="solver-entry">
+    <fieldset className="solver-entry" disabled={!isHydrated}>
       <SolverEntryBoard
         entry={entry}
         onEnterValue={handleEnterValue}
@@ -173,7 +173,6 @@ export const SolverEntryPanel = ({ isSolving, onEntryChange, onSolve }: Props) =
       <SolverEntryPad onEnterValue={handleEnterValue} />
       <SolverEntryTextField
         cellCount={entryTextCellCount}
-        isDisabled={!isHydrated}
         isIncomplete={isEntryTextIncomplete}
         isLinkUnreadable={isLinkUnreadable}
         onChange={handlePasteChange}
@@ -186,6 +185,6 @@ export const SolverEntryPanel = ({ isSolving, onEntryChange, onSolve }: Props) =
         onLoadSample={handleLoadSample}
         onSolve={handleSolve}
       />
-    </div>
+    </fieldset>
   );
 };

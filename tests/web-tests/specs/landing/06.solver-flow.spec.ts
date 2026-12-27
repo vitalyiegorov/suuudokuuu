@@ -218,13 +218,12 @@ for (const previousEntry of [emptyPuzzleEntry, contradictoryPuzzleEntry]) {
   });
 }
 
-test("keeps the entry box and the solve button disabled until the page can handle them", async ({
-  page,
-}) => {
+test("keeps the puzzle entry disabled until the page can handle it", async ({ page }) => {
   const releaseScripts = await holdScripts(page);
   await page.goto(solverPagePath, { waitUntil: "commit" });
 
   await expect(page.locator(".solver-entry__input")).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Load a sample puzzle" })).toBeDisabled();
   await expect(page.getByRole("button", { name: "Solve step by step" })).toBeDisabled();
   releaseScripts();
 
