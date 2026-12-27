@@ -8,7 +8,7 @@ import { isNotEmptyString } from '@rnw-community/shared';
 
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 
-import { HtmlThemeColor } from './html-theme-color.component.tsx';
+import { HtmlThemeColor } from './html-theme-color.component.ts';
 
 interface Props {
     readonly title?: string;

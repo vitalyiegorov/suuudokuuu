@@ -46,7 +46,7 @@ bun run --cwd tests/web-tests lint
    match the hidden copy and either strict-mode-violate or click a non-interactive element. Scope
    text assertions to the current screen's root testid (`page.getByTestId(ScreenSelectors.Root).getByText(...)`),
    and use `getVisibleByTestId` from `src/utils/visible-locator.util.ts` for controls (such as
-   `HeaderBackButtonSelectors.Root`) that are duplicated across responsive/tab states.
+   `HeaderBackButtonSelectorsEnum.Root`) that are duplicated across responsive/tab states.
 
 ## Selector Rules
 

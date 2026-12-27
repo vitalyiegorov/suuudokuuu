@@ -14,7 +14,6 @@ import Animated, {
 import { useUnistyles } from 'react-native-unistyles';
 
 import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
-import { CelebrationPulseExtraRings } from '../constant/celebration-pulse-extra-rings.constant.ts';
 import { CelebrationPulseRepeatCount } from '../constant/celebration-pulse-repeat-count.constant.ts';
 import { useIridescentColor } from '../hook/use-iridescent-color.hook.ts';
 import { CelebrationPulseStyles as styles } from '../style/celebration-pulse.style.ts';
@@ -35,6 +34,52 @@ const ContentPulsePeak = 1.05;
 const ContentPulseInput = [0, 0.5, 1];
 const ContentPulseOutput = [1, ContentPulsePeak, 1];
 
+const HellExtraRingDelayMs = 260;
+const HellExtraRingOpacityStart = 0.32;
+const HellExtraRingOpacityEnd = 0;
+const HellExtraRingScaleStart = 0.75;
+const HellExtraRingScaleEnd = 1.55;
+const InfinityFirstExtraRingDelayMs = 220;
+const InfinityFirstExtraRingOpacityStart = 0.5;
+const InfinityFirstExtraRingOpacityEnd = 0;
+const InfinityFirstExtraRingScaleStart = 0.7;
+const InfinityFirstExtraRingScaleEnd = 2.05;
+const InfinitySecondExtraRingDelayMs = 440;
+const InfinitySecondExtraRingOpacityStart = 0.4;
+const InfinitySecondExtraRingOpacityEnd = 0;
+const InfinitySecondExtraRingScaleStart = 0.7;
+const InfinitySecondExtraRingScaleEnd = 2.3;
+
+const ExtraRings: Record<
+    CelebrationPulseVariantType,
+    readonly {
+        readonly delayMs: number;
+        readonly opacityOutput: readonly [number, number];
+        readonly scaleOutput: readonly [number, number];
+    }[]
+> = {
+    default: [],
+    hell: [
+        {
+            delayMs: HellExtraRingDelayMs,
+            opacityOutput: [HellExtraRingOpacityStart, HellExtraRingOpacityEnd],
+            scaleOutput: [HellExtraRingScaleStart, HellExtraRingScaleEnd]
+        }
+    ],
+    infinity: [
+        {
+            delayMs: InfinityFirstExtraRingDelayMs,
+            opacityOutput: [InfinityFirstExtraRingOpacityStart, InfinityFirstExtraRingOpacityEnd],
+            scaleOutput: [InfinityFirstExtraRingScaleStart, InfinityFirstExtraRingScaleEnd]
+        },
+        {
+            delayMs: InfinitySecondExtraRingDelayMs,
+            opacityOutput: [InfinitySecondExtraRingOpacityStart, InfinitySecondExtraRingOpacityEnd],
+            scaleOutput: [InfinitySecondExtraRingScaleStart, InfinitySecondExtraRingScaleEnd]
+        }
+    ]
+};
+
 interface Props {
     readonly children: ReactNode;
     readonly color: string;
@@ -51,7 +96,7 @@ export const CelebrationPulse = ({ children, color, size, variant = 'default' }:
     const hellRingColorValue = useDerivedValue(() => theme.colors.danger);
     const infinityRingColorValue = useIridescentColor(theme, isInfinityVariant && !isMotionReduced);
     const extraRingColorValue = isInfinityVariant ? infinityRingColorValue : hellRingColorValue;
-    const extraRingConfigs = isMotionReduced ? [] : CelebrationPulseExtraRings[variant];
+    const extraRingConfigs = isMotionReduced ? [] : ExtraRings[variant];
 
     useEffect(() => {
         appear.set(isMotionReduced ? 1 : withSpring(1, { damping: 12, stiffness: 160 }));
