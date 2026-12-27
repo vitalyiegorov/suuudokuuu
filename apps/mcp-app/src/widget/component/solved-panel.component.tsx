@@ -1,10 +1,7 @@
-import * as Effect from 'effect/Effect';
-import { useState } from 'react';
-
 import { isDefined } from '@rnw-community/shared';
 
 import { WidgetIconEnum } from '../enum/widget-icon.enum.ts';
-import { HostRequestError } from '../error/host-request.error.ts';
+import { useShareMessage } from '../hook/use-share-message.hook.ts';
 import { formatDuration } from '../util/format-duration.util.ts';
 
 import { WidgetIcon } from './widget-icon.component.tsx';
@@ -23,42 +20,16 @@ interface Props {
 }
 
 export const SolvedPanel = ({ app, elapsedSeconds, isPending, mistakes, onNewPuzzle, puzzle: { date, difficulty, rating } }: Props) => {
-    const [isShared, setIsShared] = useState(false);
-    const [isSharing, setIsSharing] = useState(false);
-    const [hasShareFailed, setHasShareFailed] = useState(false);
     const duration = formatDuration(elapsedSeconds);
     const mistakesText = mistakes === 0 ? 'no mistakes' : `${mistakes} ${mistakes === 1 ? 'mistake' : 'mistakes'}`;
     const puzzleName = isDefined(date) ? `the ${date} daily ${difficulty} Sudoku` : `a ${difficulty} Sudoku`;
     const canShare = isDefined(app.getHostCapabilities()?.message);
+    const { handleShare, hasShareFailed, isShared, isSharing } = useShareMessage(
+        app,
+        `I solved ${puzzleName} on Suuudokuuu in ${duration} with ${mistakesText}.`
+    );
     const shareLabel = isShared ? 'Shared' : 'Share result';
     const isShareDisabled = isSharing || isShared;
-
-    const handleShare = () => {
-        setIsSharing(true);
-        setHasShareFailed(false);
-        Effect.runFork(
-            Effect.tryPromise({
-                try: () =>
-                    app.sendMessage({
-                        role: 'user',
-                        content: [{ type: 'text', text: `I solved ${puzzleName} on Suuudokuuu in ${duration} with ${mistakesText}.` }]
-                    }),
-                catch: cause => HostRequestError.make({ cause })
-            }).pipe(
-                Effect.match({
-                    onFailure: () => true,
-                    onSuccess: result => result.isError === true
-                }),
-                Effect.tap(hasFailed =>
-                    Effect.sync(() => {
-                        setHasShareFailed(hasFailed);
-                        setIsShared(!hasFailed);
-                        setIsSharing(false);
-                    })
-                )
-            )
-        );
-    };
 
     return (
         <section aria-labelledby="solved-title" className="solved-panel" tabIndex={-1}>

@@ -64,19 +64,15 @@ export const SudokuGame = ({ app, children, game, isPending, onLoadPuzzle }: Pro
     const elapsedSeconds = useGameProgress(game, snapshot);
     const layoutState = getLayoutState(snapshot);
     const lesson = getHintLesson(snapshot.stepScript, engine.Sudoku, snapshot.eliminatedCandidates);
-    const solvedProps = isDefined(onLoadPuzzle)
-        ? { onNewPuzzle: (event: MouseEvent<HTMLButtonElement>) => onLoadPuzzle(puzzle.difficulty, event.detail === 0) }
-        : {};
+    const handleSameDifficulty = (event: MouseEvent<HTMLButtonElement>) => onLoadPuzzle?.(puzzle.difficulty, event.detail === 0);
     const menuTools = isDefined(onLoadPuzzle)
         ? {
               onDailyPuzzle: (shouldFocusFirst: boolean) => onLoadPuzzle(null, shouldFocusFirst),
               ...(!snapshot.isWon && { onNewPuzzle: onLoadPuzzle })
           }
         : {};
-    const { canErase, hintPageIndex, mistakeCell, setHintPageIndex, onApplyHint, onCloseHint, onDigit, onErase, onHint, onRedo, onUndo } =
-        useGameControls(engine, snapshot, focusFirstEditable === true);
-    const goBack = () => setHintPageIndex(hintPageIndex - 1);
-    const handleHintPrimary = hintPageIndex === lesson.length - 1 ? onApplyHint : () => setHintPageIndex(hintPageIndex + 1);
+    const controls = useGameControls(engine, snapshot, focusFirstEditable === true);
+    const { hintPageIndex, mistakeCell, onDigit } = controls;
 
     useModelContext(app, puzzle, snapshot);
 
@@ -105,28 +101,28 @@ export const SudokuGame = ({ app, children, game, isPending, onLoadPuzzle }: Pro
                             isPending={isPending}
                             mistakes={snapshot.mistakes}
                             puzzle={puzzle}
-                            {...solvedProps}
+                            {...(isDefined(onLoadPuzzle) && { onNewPuzzle: handleSameDifficulty })}
                         />
                     ) : (
                         <HintPanel
                             stepScript={snapshot.stepScript}
                             pageIndex={hintPageIndex}
                             pages={lesson}
-                            onBack={goBack}
-                            onPrimary={handleHintPrimary}
-                            onClose={onCloseHint}
+                            onPageChange={controls.setHintPageIndex}
+                            onApply={controls.onApplyHint}
+                            onClose={controls.onCloseHint}
                         />
                     )}
                 </GamePlayfield>
                 {!snapshot.isWon && (
                     <div className="game__controls">
                         <GameActions
-                            canErase={canErase}
+                            canErase={controls.canErase}
                             engine={engine}
-                            onErase={onErase}
-                            onHint={onHint}
-                            onRedo={onRedo}
-                            onUndo={onUndo}
+                            onErase={controls.onErase}
+                            onHint={controls.onHint}
+                            onRedo={controls.onRedo}
+                            onUndo={controls.onUndo}
                         />
                         <GameKeypad engine={engine} onDigit={onDigit} />
                     </div>

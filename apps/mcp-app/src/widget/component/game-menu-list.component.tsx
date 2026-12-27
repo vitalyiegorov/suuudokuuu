@@ -6,6 +6,7 @@ import { isDefined } from '@rnw-community/shared';
 import { WidgetIconEnum } from '../enum/widget-icon.enum.ts';
 import { HostRequestError } from '../error/host-request.error.ts';
 
+import { NewPuzzleMenuItem } from './new-puzzle-menu-item.component.tsx';
 import { WidgetIcon } from './widget-icon.component.tsx';
 
 import type { WidgetPuzzleInterface } from '../interface/widget-puzzle.interface.ts';
@@ -59,26 +60,9 @@ export const GameMenuList = ({
                     <p aria-hidden="true" className="game-menu__heading">
                         New puzzle
                     </p>
-                    {menuDifficulties.map(difficulty => {
-                        const handleSelect = (event: MouseEvent<HTMLButtonElement>) => {
-                            onClose();
-                            onNewPuzzle(difficulty, event.detail === 0);
-                        };
-
-                        return (
-                            <button
-                                aria-label={`New ${difficulty} puzzle`}
-                                className="game-menu__item"
-                                data-difficulty={difficulty}
-                                key={difficulty}
-                                onClick={handleSelect}
-                                role="menuitem"
-                                type="button"
-                            >
-                                {difficulty}
-                            </button>
-                        );
-                    })}
+                    {menuDifficulties.map(difficulty => (
+                        <NewPuzzleMenuItem difficulty={difficulty} key={difficulty} onClose={onClose} onNewPuzzle={onNewPuzzle} />
+                    ))}
                     <hr className="game-menu__separator" />
                 </>
             )}

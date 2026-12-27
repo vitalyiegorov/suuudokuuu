@@ -1,14 +1,9 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
-import * as Effect from 'effect/Effect';
-import * as Option from 'effect/Option';
-import { useEffect, useRef, useState } from 'react';
 
-import { emptyFn, isDefined } from '@rnw-community/shared';
+import { isDefined } from '@rnw-community/shared';
 
-import { OpenAiWidgetState } from '../class/open-ai-widget-state.class.ts';
 import { WidgetStatusEnum } from '../enum/widget-status.enum.ts';
-import { HostRequestError } from '../error/host-request.error.ts';
-import { decodePuzzleResult } from '../util/decode-puzzle-result.util.ts';
+import { usePuzzleLoader } from '../hook/use-puzzle-loader.hook.ts';
 
 import { DisplayModeButton } from './display-mode-button.component.tsx';
 import { GameSkeleton } from './game-skeleton.component.tsx';
@@ -26,49 +21,10 @@ interface Props {
 }
 
 export const SudokuWidget = ({ app, hostContext, status, toolPuzzle }: Props) => {
-    const [game, setGame] = useState(() => new OpenAiWidgetState().restoreGame(toolPuzzle));
-    const [isPending, setIsPending] = useState(false);
-    const [hasLoadFailed, setHasLoadFailed] = useState(false);
-    const cancelPuzzleLoadRef = useRef<() => void>(emptyFn);
+    const { game, hasLoadFailed, isPending, handleLoadPuzzle } = usePuzzleLoader(app, toolPuzzle);
     const canCallTools = isDefined(app.getHostCapabilities()?.serverTools);
     const displayMode = hostContext.displayMode ?? 'inline';
     const canChangeDisplayMode = hostContext.availableDisplayModes?.includes('fullscreen') === true;
-
-    useEffect(() => () => cancelPuzzleLoadRef.current(), []);
-
-    const finishLoading = (puzzle: Option.Option<WidgetPuzzleInterface>, focusFirstEditable = false) => {
-        setIsPending(false);
-        setHasLoadFailed(Option.isNone(puzzle));
-        if (Option.isSome(puzzle)) {
-            setGame(current => ({ puzzle: puzzle.value, key: (current?.key ?? 0) + 1, focusFirstEditable }));
-        }
-    };
-
-    const loadPuzzle = (name: string, toolArguments: Readonly<Record<string, string>>, focusFirstEditable = false) => {
-        cancelPuzzleLoadRef.current();
-        setIsPending(true);
-        setHasLoadFailed(false);
-        cancelPuzzleLoadRef.current = Effect.runCallback(
-            Effect.tryPromise({
-                try: signal => app.callServerTool({ name, arguments: toolArguments }, { signal }),
-                catch: cause => HostRequestError.make({ cause })
-            }).pipe(
-                Effect.map(result => decodePuzzleResult(result)),
-                Effect.match({
-                    onFailure: () => finishLoading(Option.none()),
-                    onSuccess: puzzle => finishLoading(puzzle, focusFirstEditable)
-                })
-            )
-        );
-    };
-
-    const handleLoadPuzzle = (difficulty: DifficultyEnum | null, focusFirstEditable = false) => {
-        if (isDefined(difficulty)) {
-            loadPuzzle('new_sudoku', { difficulty }, focusFirstEditable);
-        } else {
-            loadPuzzle('daily_sudoku', {}, focusFirstEditable);
-        }
-    };
 
     const handleRetry = () => handleLoadPuzzle(game?.puzzle.difficulty ?? DifficultyEnum.Medium);
 

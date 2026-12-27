@@ -6,6 +6,7 @@ import { emptyFn, isDefined } from '@rnw-community/shared';
 import { WidgetIconEnum } from '../enum/widget-icon.enum.ts';
 
 import { HintNavigation } from './hint-navigation.component.tsx';
+import { HintPageText } from './hint-page-text.component.tsx';
 import { WidgetIcon } from './widget-icon.component.tsx';
 
 import type { HintPageInterface } from '../interface/hint-page.interface.ts';
@@ -13,13 +14,6 @@ import type { StepScriptInterface } from '@suuudokuuu/field-core';
 import type { MouseEventHandler } from 'react';
 
 const compactHintMaxFontSize = 16;
-const wrapCopy = (text: string) =>
-    text
-        .replaceAll(/\b(row|column|box) (?=[1-9])/gu, '$1\u00A0')
-        .replace(/^(\S{1,2}) (\S+)\u00A0/u, '$1\u00A0$2 ')
-        .replace(/^(\S{1,2}) /u, '$1\u00A0')
-        .replace(/ (?=\S+$)/u, '\u00A0');
-
 const scrollToEvidence = (column: HTMLElement, panel: HTMLElement, targetRow: number | undefined) => {
     if (column.clientHeight === 0) {
         return;
@@ -84,12 +78,12 @@ interface Props {
     readonly stepScript: StepScriptInterface | null;
     readonly pages: readonly HintPageInterface[];
     readonly pageIndex: number;
-    readonly onBack: () => void;
-    readonly onPrimary: MouseEventHandler<HTMLButtonElement>;
+    readonly onPageChange: (pageIndex: number) => void;
+    readonly onApply: MouseEventHandler<HTMLButtonElement>;
     readonly onClose: () => void;
 }
 
-export const HintPanel = ({ stepScript, pages, pageIndex, onBack, onPrimary, onClose }: Props) => {
+export const HintPanel = ({ stepScript, pages, pageIndex, onPageChange, onApply, onClose }: Props) => {
     const bodyRef = useRef<HTMLDivElement>(null);
     const page = pages.at(pageIndex);
     const pageNumber = pageIndex + 1;
@@ -98,6 +92,8 @@ export const HintPanel = ({ stepScript, pages, pageIndex, onBack, onPrimary, onC
     const announcement = isDefined(page) ? `${pageLabel}. ${page.announcement}` : '';
     const placement = stepScript?.placement;
     const targetRow = placement?.cell.y;
+    const goBack = () => onPageChange(pageIndex - 1);
+    const handlePrimary = pageNumber === pages.length ? onApply : () => onPageChange(pageIndex + 1);
 
     useLayoutEffect(() => {
         const body = bodyRef.current;
@@ -137,23 +133,15 @@ export const HintPanel = ({ stepScript, pages, pageIndex, onBack, onPrimary, onC
                         <WidgetIcon icon={WidgetIconEnum.CLOSE} />
                     </button>
                     <div className="hint-panel__body" ref={bodyRef}>
-                        {pages.map(({ text }, index) => {
-                            const hasPreviousPage = index > 0;
-                            const isHidden = index !== pageIndex;
-
-                            return (
-                                <p aria-hidden={isHidden} className="hint-panel__text" data-has-back={hasPreviousPage} key={index}>
-                                    <strong className="hint-panel__lead">{techniqueName} · </strong>
-                                    {wrapCopy(text)}
-                                </p>
-                            );
-                        })}
+                        {pages.map(({ text }, index) => (
+                            <HintPageText index={index} key={index} pageIndex={pageIndex} techniqueName={techniqueName} text={text} />
+                        ))}
                         <HintNavigation
                             placementValue={placement?.value}
                             isFirstPage={pageIndex === 0}
                             isLastPage={pageNumber === pages.length}
-                            onBack={onBack}
-                            onPrimary={onPrimary}
+                            onBack={goBack}
+                            onPrimary={handlePrimary}
                         />
                     </div>
                 </section>
