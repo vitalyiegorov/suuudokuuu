@@ -45,6 +45,10 @@ jobs:
           skip-github-pull-request: ${{ github.event_name != 'workflow_dispatch' }}
           skip-github-release: ${{ github.event_name == 'workflow_dispatch' }}
 
+      - name: Warn when there is no release PR
+        if: github.event_name == 'workflow_dispatch' && steps.release.outputs.prs_created != 'true'
+        run: echo "::warning title=No release PR::release-please found nothing to release, so it opened no PR. If a merged PR should have forced a version with Release-As, or the last release job failed, see Releases in AGENTS.md."
+
   code-quality:
     name: Code quality
     needs: [release]

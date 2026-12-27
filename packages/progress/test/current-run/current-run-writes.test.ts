@@ -7,6 +7,7 @@ import * as TestClock from "effect/testing/TestClock";
 import { ReactivityKeyEnum } from "../../src/@generic/enum/reactivity-key.enum.ts";
 import { CompletedGameService } from "../../src/completed-game/service/completed-game.service.ts";
 import { initialCurrentRun } from "../../src/current-run/constant/initial-current-run.constant.ts";
+import { RunPhaseEnum } from "../../src/current-run/enum/run-phase.enum.ts";
 import { CurrentRunService } from "../../src/current-run/service/current-run.service.ts";
 import { describeWriteGuarantees } from "../@generic/util/describe-write-guarantees.util.ts";
 import { makeCompletedGame } from "../@generic/util/make-completed-game.util.ts";
@@ -69,6 +70,12 @@ const refreshedKeys = [
   },
   { name: "CurrentRunService.reset", keys: runKeys, write: onRun((service) => service.reset) },
   { name: "CurrentRunService.pause", keys: runKeys, write: onRun((service) => service.pause()) },
+  {
+    name: "CurrentRunService.returnFromAway",
+    keys: runKeys,
+    run: { phase: RunPhaseEnum.AWAY },
+    write: onRun((service) => service.returnFromAway(0)),
+  },
   { name: "CurrentRunService.resume", keys: runKeys, write: onRun((service) => service.resume) },
   { name: "CurrentRunService.tick", keys: [RunClock], write: onRun((service) => service.tick) },
   {

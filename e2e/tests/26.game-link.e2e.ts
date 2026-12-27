@@ -35,6 +35,11 @@ test("26 game link", async ({ suuudokuuu }) => {
     await game.assertTimerAdvances(ctx);
   });
 
+  await core.phase("link while the board is open", async () => {
+    await openBoardFromLink(ctx);
+    await game.assertTimerAdvances(ctx);
+  });
+
   await core.phase("background still pauses", async () => {
     await game.pauseCurrentGame(ctx);
     await core.expectNoId(ctx, "GameScreenSelectors.Root");

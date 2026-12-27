@@ -2,6 +2,7 @@ import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import { useEffect, useState } from "react";
 import { AccessibilityInfo } from "react-native";
+import { useReducedMotion } from "react-native-reanimated";
 
 import { logErrorCause } from "../../@generic/util/log-error-cause.util.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
@@ -14,7 +15,7 @@ interface Props {
 }
 
 export const SystemMotionProvider = ({ children }: Props) => {
-  const [isSystemMotionReduced, setIsSystemMotionReduced] = useState(false);
+  const [isSystemMotionReduced, setIsSystemMotionReduced] = useState(useReducedMotion());
 
   useEffect(() => {
     const fiber = appRuntime.runFork(

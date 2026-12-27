@@ -90,6 +90,11 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()(
         ),
       );
 
+      const reset = Effect.andThen(
+        FiberSet.awaitEmpty(finishingRuns),
+        atomically(Effect.tap(currentRunRepository.get, () => currentRunRepository.remove)),
+      ).pipe(Effect.orDie);
+
       return {
         get: currentRunRepository.get,
         start: (
@@ -116,12 +121,38 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()(
             ),
           );
         }),
-        reset: Effect.andThen(
-          FiberSet.awaitEmpty(finishingRuns),
-          atomically(Effect.tap(currentRunRepository.get, () => currentRunRepository.remove)),
-        ).pipe(Effect.orDie),
+        enter: <A, E, R>(storeRun: Effect.Effect<void>, openRun: Effect.Effect<A, E, R>) =>
+          Effect.uninterruptible(
+            Effect.andThen(
+              storeRun,
+              Effect.onError(openRun, () => reset),
+            ),
+          ),
+        reset,
         pause: (shouldShowPauseScreen = true) =>
           updateRun((run) => pauseRun(run, shouldShowPauseScreen)),
+        returnFromAway: Effect.fn("CurrentRunService.returnFromAway")(
+          function* (briefAwayMs: number) {
+            const nowMs = yield* Clock.currentTimeMillis;
+            const currentRun = yield* currentRunRepository.get;
+
+            if (Option.isNone(currentRun) || currentRun.value.phase !== RunPhaseEnum.AWAY) {
+              return false;
+            }
+
+            const isBriefAway = nowMs - currentRun.value.clockCheckpointMs <= briefAwayMs;
+
+            yield* currentRunRepository.save(
+              isBriefAway
+                ? restartRunClock(resumeRun(currentRun.value), nowMs)
+                : pauseRun(currentRun.value, true),
+            );
+
+            return isBriefAway;
+          },
+          atomically,
+          Effect.orDie,
+        ),
         resume: Effect.flatMap(Clock.currentTimeMillis, (nowMs) =>
           atomically(
             applyStatsMove((run, counts) => [

@@ -89,6 +89,7 @@ A consumer can pass `onDigit` to share digit input between the board and its key
 - Every component file starts with `'use client'` so a Next.js App Router consumer can import them from a server component. The entry must not carry the directive: the pure utilities it re-exports have to stay callable during prerender.
 - Every interactive element is a real `<button>` and gets its accessible name from the `labels` prop. `labels.cell(cell, view)` also receives the cell view model, so a consumer can name notes and mistakes.
 - CSS lives in one stylesheet, wrapped in `@layer field-dom` so unlayered consumer rules win. Theme only through `--field-*` custom properties and always ship a default.
+- Strong lines are borders of `--field-border-strong-width` on the board and the inner block edges; keep their colour opaque, so a tinted cell cannot change it. Cell lines are inset shadows, so they stop at the strong lines: two border colours on one cell meet in a diagonal cut.
 - Respect `prefers-reduced-motion`: transitions are disabled under the reduce media query.
 
 ## Testing

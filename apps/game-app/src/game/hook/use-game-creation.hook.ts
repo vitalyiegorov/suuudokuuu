@@ -11,13 +11,11 @@ import {
 } from "@suuudokuuu/puzzle-forge";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
-import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
-import { isDefined } from "@rnw-community/shared";
+import { isDefined, isNotEmptyArray } from "@rnw-community/shared";
 
 import { PuzzleGenerationService } from "../../puzzle/service/puzzle-generation.service.ts";
-import { appAtomRegistry } from "../../storage/constant/app-atom-registry.constant.ts";
-import { currentRunAtom } from "../store/current-run-atom.store.ts";
+import { awaitCurrentRunRefresh } from "../util/await-current-run-refresh.util.ts";
 import { gameCreateEngine } from "../util/game-create-engine.util.ts";
 import { gameGetFieldStatePayload } from "../util/game-get-field-state-payload.util.ts";
 
@@ -34,14 +32,22 @@ type GameRunSetupType = Pick<
   "dailyDayNumber" | "difficulty" | "isChallengeRun" | "maxMistakes"
 >;
 
+const getReplayedCellIndexes = (
+  { sudokuString, solutionString }: SerializedPuzzleInterface,
+  entryString: string,
+): readonly number[] =>
+  isImportedPuzzleCompleted(sudokuString, entryString, solutionString)
+    ? []
+    : getMatchingEntryCellIndexes(entryString, solutionString);
+
 const replayEntries = Effect.fn("replayEntries")(function* (
   nextEngine: FieldEngine,
   entryString: string,
-  matchingEntryCellIndexes: readonly number[],
+  replayedCellIndexes: readonly number[],
 ) {
   const currentRunService = yield* CurrentRunService;
 
-  for (const index of matchingEntryCellIndexes) {
+  for (const index of replayedCellIndexes) {
     const move = nextEngine.placeValue(
       getFieldCell(nextEngine.Sudoku.Field, {
         x: index % defaultSudokuConfig.fieldSize,
@@ -58,32 +64,9 @@ const replayEntries = Effect.fn("replayEntries")(function* (
       });
     }
   }
+
+  return gameCreateEngine(nextEngine.serialize());
 });
-
-const startRunEffect = (
-  setup: GameRunSetupType,
-  { sudokuString, solutionString, rating, isRatingCeiling }: SerializedPuzzleInterface,
-  entryString?: string,
-) => {
-  const matchingEntryCellIndexes =
-    isDefined(entryString) && !isImportedPuzzleCompleted(sudokuString, entryString, solutionString)
-      ? getMatchingEntryCellIndexes(entryString, solutionString)
-      : [];
-
-  return (nextEngine: FieldEngine) =>
-    Effect.flatMap(CurrentRunService, (service) =>
-      service.start({ ...setup, sudokuString, rating, isRatingCeiling }),
-    ).pipe(
-      Effect.andThen(
-        isDefined(entryString) && matchingEntryCellIndexes.length > 0
-          ? replayEntries(nextEngine, entryString, matchingEntryCellIndexes)
-          : Effect.void,
-      ),
-      Effect.map(() =>
-        matchingEntryCellIndexes.length > 0 ? gameCreateEngine(nextEngine.serialize()) : nextEngine,
-      ),
-    );
-};
 
 const savedGameSetup = Effect.map(
   Effect.flatMap(SettingsService, (settingsService) => settingsService.get),
@@ -110,44 +93,47 @@ export const useGameCreation = () => {
   const { isCreatingGame, router, runGameCreation, handleInvalidGame } = useGameCreationRunner();
   const [engine, setEngine] = useGameEngineState(handleInvalidGame);
 
-  const enterRun = <E>(
-    createEngine: () => FieldEngine,
-    command: (nextEngine: FieldEngine) => Effect.Effect<FieldEngine, E, CurrentRunService>,
-  ) =>
-    Effect.sync(createEngine).pipe(
-      Effect.flatMap(command),
-      Effect.tap((nextEngine) => Effect.sync(() => setEngine(nextEngine))),
-      Effect.tap(() =>
-        AtomRegistry.getResult(appAtomRegistry, currentRunAtom, { suspendOnWaiting: true }),
+  const enterRun = Effect.fn("enterRun")(function* <E>(
+    storeRun: (service: CurrentRunService["Service"]) => Effect.Effect<void>,
+    openEngine: Effect.Effect<FieldEngine, E, CurrentRunService>,
+  ) {
+    const currentRunService = yield* CurrentRunService;
+
+    yield* currentRunService.enter(
+      storeRun(currentRunService),
+      openEngine.pipe(
+        Effect.tap((nextEngine) => Effect.sync(() => setEngine(nextEngine))),
+        Effect.andThen(awaitCurrentRunRefresh),
       ),
-      Effect.flatMap(() => Effect.sync(() => router.dismissTo("/game"))),
     );
+
+    router.dismissTo("/game");
+  });
 
   const createFromState = (newState: CurrentRunType) =>
     runGameCreation(
-      enterRun(
-        () => gameCreateEngine(newState),
-        (nextEngine) =>
-          Effect.flatMap(CurrentRunService, (service) => service.load(newState)).pipe(
-            Effect.as(nextEngine),
-          ),
+      Effect.suspend(() =>
+        enterRun((service) => service.load(newState), Effect.succeed(gameCreateEngine(newState))),
       ),
     );
 
-  const startRun = (
-    setup: GameRunSetupType,
-    puzzle: SerializedPuzzleInterface,
-    entryString?: string,
-  ) =>
-    enterRun(
-      () =>
-        new FieldEngine({
-          sudokuString: puzzle.sudokuString,
-          solutionString: puzzle.solutionString,
-          difficulty: setup.difficulty,
-        }),
-      startRunEffect(setup, puzzle, entryString),
-    );
+  const startRun = (setup: GameRunSetupType, puzzle: SerializedPuzzleInterface, entryString = "") =>
+    Effect.suspend(() => {
+      const { sudokuString, solutionString, rating, isRatingCeiling } = puzzle;
+      const nextEngine = new FieldEngine({
+        sudokuString,
+        solutionString,
+        difficulty: setup.difficulty,
+      });
+      const replayedCellIndexes = getReplayedCellIndexes(puzzle, entryString);
+
+      return enterRun(
+        (service) => service.start({ ...setup, sudokuString, rating, isRatingCeiling }),
+        isNotEmptyArray(replayedCellIndexes)
+          ? replayEntries(nextEngine, entryString, replayedCellIndexes)
+          : Effect.succeed(nextEngine),
+      );
+    });
 
   const startForgedGame = (setup: GameRunSetupType, seed?: number) =>
     Effect.flatMap(PuzzleGenerationService, (service) =>

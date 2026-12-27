@@ -1,5 +1,6 @@
 import { RegistryContext } from "@effect/atom-react/RegistryContext";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { ReducedMotionConfig, ReduceMotion } from "react-native-reanimated";
 
 import { SystemMotionProvider } from "../../preference/component/system-motion-provider.component.tsx";
 import { appAtomRegistry } from "../../storage/constant/app-atom-registry.constant.ts";
@@ -17,6 +18,8 @@ const rootProvidersStyle = { flex: 1 };
 
 export const RootProviders = ({ children }: Props) => (
   <GestureHandlerRootView style={rootProvidersStyle}>
+    <ReducedMotionConfig mode={ReduceMotion.Never} />
+
     <RegistryContext value={appAtomRegistry}>
       <BootGate>
         <SafeAreaFloorProvider>

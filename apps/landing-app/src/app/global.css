@@ -853,7 +853,7 @@ strong {
   --field-font-family: var(--landing-font-family);
   --field-cell-size: var(--landing-cell-size);
   --field-border-color: var(--landing-border-color);
-  --field-border-strong-color: var(--landing-text-color);
+  --field-border-strong-color: var(--landing-box-line-color);
   --field-cell-color: var(--landing-accent-color);
   --field-cell-given-color: var(--landing-text-color);
   --field-cell-placed-color: var(--landing-placed-color);
@@ -1146,7 +1146,7 @@ strong {
 .solver-entry__board {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--landing-text-color);
+  border: 2px solid var(--landing-box-line-color);
 }
 
 .solver-entry__row {
@@ -1154,10 +1154,15 @@ strong {
 }
 
 .solver-entry__cell {
+  --solver-cell-line-right: -1px;
+  --solver-cell-line-bottom: -1px;
+
   width: var(--landing-cell-size);
   height: var(--landing-cell-size);
   padding: 0;
-  border: 1px solid var(--landing-border-color);
+  border: 0 solid var(--landing-box-line-color);
+  box-shadow: inset var(--solver-cell-line-right) var(--solver-cell-line-bottom)
+    var(--landing-border-color);
   background-color: transparent;
   color: var(--landing-text-color);
   font: inherit;
@@ -1168,11 +1173,26 @@ strong {
 }
 
 .solver-entry__row:nth-child(3n) .solver-entry__cell {
-  border-bottom-color: var(--landing-text-color);
+  --solver-cell-line-bottom: 0px;
+}
+
+.solver-entry__row:nth-child(3n):not(:last-child) .solver-entry__cell {
+  border-bottom-width: 2px;
 }
 
 .solver-entry__cell:nth-child(3n) {
-  border-right-color: var(--landing-text-color);
+  --solver-cell-line-right: 0px;
+}
+
+.solver-entry__cell:nth-child(3n):not(:last-child) {
+  border-right-width: 2px;
+}
+
+@media (forced-colors: active) {
+  .solver-entry__cell {
+    outline: 1px solid;
+    outline-offset: -1px;
+  }
 }
 
 .solver-entry__cell[data-selected="true"] {
@@ -1342,7 +1362,7 @@ strong {
   --field-font-family: var(--landing-font-family);
   --field-cell-size: var(--landing-cell-size);
   --field-border-color: var(--landing-border-color);
-  --field-border-strong-color: var(--landing-text-color);
+  --field-border-strong-color: var(--landing-box-line-color);
   --field-cell-color: var(--landing-accent-color);
   --field-cell-given-color: var(--landing-text-color);
   --field-cell-placed-color: var(--landing-placed-color);

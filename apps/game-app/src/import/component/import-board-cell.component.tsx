@@ -67,17 +67,16 @@ export const ImportBoardCell = ({
     [applyColorAlpha(theme.colors.accent, 1), theme.colors.text.primary],
   );
   const ringStyles = [styles.ring, cornerStyle, { borderColor: accentColor }];
-  const cellLabel = i18n._(
-    gameGetCellAccessibilityLabel({
-      candidates: [],
-      cell,
-      eliminatedCandidates: [],
-      isEmpty,
-      isWrong: isConflict,
-    }),
-  );
   const accessibilityLabel = [
-    cellLabel,
+    i18n._(
+      gameGetCellAccessibilityLabel({
+        candidates: [],
+        cell,
+        eliminatedCandidates: [],
+        isEmpty,
+        isWrong: isConflict,
+      }),
+    ),
     ...(isEntry ? [t`handwritten`] : []),
     ...(isUncertain ? [t`check this digit`] : []),
   ].join(", ");
@@ -96,19 +95,20 @@ export const ImportBoardCell = ({
       accessibilityRole="button"
       accessibilityState={accessibilityState}
       onPress={handlePress}
-      style={containerStyles}
       tabIndex={-1}
       testID={`${ImportScreenSelectorsEnum.Cell}.${cell.y}-${cell.x}`}
     >
-      <ImportBoardDigit
-        accentColor={accentColor}
-        cell={cell}
-        cellSize={cellSize}
-        isConflict={isConflict}
-        isEntry={isEntry}
-      />
-      {isUncertain ? <View pointerEvents="none" style={uncertaintyStyles} /> : null}
-      {isSelected ? <View pointerEvents="none" style={ringStyles} /> : null}
+      <View style={containerStyles}>
+        <ImportBoardDigit
+          accentColor={accentColor}
+          cell={cell}
+          cellSize={cellSize}
+          isConflict={isConflict}
+          isEntry={isEntry}
+        />
+        {isUncertain ? <View pointerEvents="none" style={uncertaintyStyles} /> : null}
+        {isSelected ? <View pointerEvents="none" style={ringStyles} /> : null}
+      </View>
     </Pressable>
   );
 };
