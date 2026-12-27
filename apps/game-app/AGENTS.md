@@ -291,7 +291,7 @@ The import sheet offers native document scanning, web camera capture, Photos on 
    only used by static rendering and does not affect the `single` output. Keep the markup, its inline
    CSS, and the `#app-splash` id in sync with
    `@generic/util/hide-app-splash-screen.util.web.ts`.
-2. The splash is removed by the `@generic/util/hide-app-splash-screen.util(.web).ts` pair. `BootGate`
+2. The splash is removed by the `shell/util/hide-app-splash-screen.util(.web).ts` pair. `BootGate`
    calls it once the settings and current-run atoms have loaded or one has failed. Both wait on the
    boot atom in `storage/store/database-boot-atom.store.ts`, which activates the stored
    `settings.language`, so neither platform renders a frame in the wrong locale. Read the

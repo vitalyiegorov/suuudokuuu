@@ -141,12 +141,12 @@ bun run --cwd tests/web-tests lint
   by `sheet-frame.component.web.tsx` as a backdrop and a bottom panel, so they are normal DOM overlays
   reachable with `page.getByTestId` / `page.getByText`.
 - `06.resume-game.spec.ts` reloads the page and re-visits `/play` to prove the in-session pause/resume
-  timer behavior, then asserts the persisted game survives the reload via `HomeScreenSelectors.ResumeButton`.
+  timer behavior, then asserts the persisted game survives the reload via `HomeScreenSelectorsEnum.ResumeButton`.
   This passed reliably in this harness (wa-sqlite/OPFS persistence survives a full page reload), so
   the full scenario is kept. If it proves flaky elsewhere, trim to the in-session pause/resume
   assertions only and update this note.
 - Keyboard navigation (`07.keyboard-controls.spec.ts`) must not click any element before the first
-  arrow-key press. `page.getByTestId(GameScreenSelectors.Root).click()` clicks at the center of that
+  arrow-key press. `page.getByTestId(GameScreenSelectorsEnum.Root).click()` clicks at the center of that
   element's bounding box, which lands on whatever board cell happens to sit there and pre-selects
   it — silently invalidating the "first press starts from Field[0][0]" assumption the keyboard hook
   relies on. Dispatch `page.keyboard.press(...)` directly against the page; the hook's `window`
@@ -166,7 +166,7 @@ bun run --cwd tests/web-tests lint
 - `openSharedChallengeOverGame` is the web stand-in for a native deep link arriving while a run is live.
   Browser navigation cannot reproduce it: `page.goto` reloads the app, and an unknown `popstate` entry makes
   expo-router reset the whole stack instead of pushing. The helper therefore finds the game screen's stack
-  navigation through the React fiber of `GameScreenSelectors.Root` and pushes `shared/[url]` onto it, which is
+  navigation through the React fiber of `GameScreenSelectorsEnum.Root` and pushes `shared/[url]` onto it, which is
   the same stack shape a native deep link produces. `14.challenge-over-live-game.spec.ts` depends on it.
 
 ## Browser Projects
@@ -177,7 +177,7 @@ suite gains real WebKit coverage of the browser both bugs were reported on witho
 suite's WebKit gaps. Two existing specs fail on WebKit for reasons unrelated to the code under test,
 and must be resolved before the project can be widened:
 
-- `06.resume-game.spec.ts` — `HomeScreenSelectors.ResumeButton` never appears after `page.reload()`.
+- `06.resume-game.spec.ts` — `HomeScreenSelectorsEnum.ResumeButton` never appears after `page.reload()`.
   wa-sqlite/OPFS persistence does not survive a reload in Playwright's WebKit, unlike Chromium.
 - `08.challenge-hud-layout.spec.ts` — the rival-race HUD's `x` is `0` on the iPhone 14 viewport, so
   the "HUD sits right of the board" geometry assertion does not hold at that breakpoint.
@@ -274,12 +274,3 @@ WebKit never reproduces the compositor fault this guards against.
   non-cancel button), which is locale-independent. Because this suite pins `locale: 'en-US'`, the whole
   suite stayed green while the bug shipped — that is exactly why `10.localized-quit-game.spec.ts`
   overrides the locale.
-- **`apps/game-app/src/selectors.ts` was missing an export.** `challenge-result-screen.selectors.ts`
-  existed but was not re-exported from the barrel, so `ChallengeResultScreenSelectors` deep-imported
-  as `undefined`. Added the missing `export *` line; this is a barrel-only change (no runtime
-  behavior change) consistent with `tests/app-tests/AGENTS.md` Selector Rule 5.
-- **Hint selectors were not barrel-exported.** `HintButtonSelectors`, `HintPanelSelectors` and
-  `HintStepNarrationSelectors` existed beside the hint components. Added the
-  three missing `export *` lines to `apps/game-app/src/selectors.ts`, consistent with Selector Rule 5,
-  and switched `09.hint-flow.spec.ts` from deep-importing the three `*.selectors.ts` files to the
-  barrel import.

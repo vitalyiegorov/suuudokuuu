@@ -15,7 +15,7 @@ store screenshots. UI scenarios and the capture itself live in `e2e`.
 
 1. Prefer selector constants from the app: `*-selectors.enum.ts` files, or `*.selectors.ts` in modules that have not moved yet.
 2. When a test needs a new selector, add it in the app next to the component or screen it targets.
-3. Keep selector names stable and descriptive, such as `GameScreenSelectors.Score`. Prefer selectors that uniquely and stably identify an element over positional `index:` matches — a selection/highlight-dependent id (the board cells expose a stable `CellSelectors.Cell.<y>-<x>`, value buttons `AvailableValueItemSelectors.Button.<value>`) makes index-based selection diverge across platforms.
+3. Keep selector names stable and descriptive, such as `GameScreenSelectorsEnum.Score`. Prefer selectors that uniquely and stably identify an element over positional `index:` matches — a selection/highlight-dependent id (the board cells expose a stable `CellSelectors.Cell.<y>-<x>`, value buttons `AvailableValueItemSelectors.Button.<value>`) makes index-based selection diverge across platforms.
 4. Do not assert unrounded internal values when the UI renders rounded text.
 5. Export a selector enum by name from `apps/game-app/src/selectors.ts` when a web test uses it.
 6. Use selectors for app-owned pressable controls and screen roots. Text assertions are acceptable for user-visible copy that is itself the behavior under test.
