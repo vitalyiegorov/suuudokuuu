@@ -1,17 +1,17 @@
 import { useLingui } from '@lingui/react/macro';
 import { View } from 'react-native';
 
-import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page';
+import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page.tsx';
 
-import { BetaScreenSelectors } from './beta-screen.selectors';
-import { BetaScreenStyles as styles } from './beta-screen.styles';
-import { BetaEmptyStatus } from './components/beta-empty-status/beta-empty-status';
-import { BetaErrorStatus } from './components/beta-error-status/beta-error-status';
-import { BetaInstallActions } from './components/beta-install-actions/beta-install-actions';
-import { BetaLoadingStatus } from './components/beta-loading-status/beta-loading-status';
-import { BetaPlatformInstructions } from './components/beta-platform-instructions/beta-platform-instructions';
-import { BetaReleaseDetails } from './components/beta-release-details/beta-release-details';
-import { useBetaRelease } from './hooks/use-beta-release.hook';
+import { BetaScreenSelectors } from './beta-screen.selectors.ts';
+import { BetaScreenStyles as styles } from './beta-screen.styles.ts';
+import { BetaEmptyStatus } from './components/beta-empty-status/beta-empty-status.tsx';
+import { BetaErrorStatus } from './components/beta-error-status/beta-error-status.tsx';
+import { BetaInstallActions } from './components/beta-install-actions/beta-install-actions.tsx';
+import { BetaLoadingStatus } from './components/beta-loading-status/beta-loading-status.tsx';
+import { BetaPlatformInstructions } from './components/beta-platform-instructions/beta-platform-instructions.tsx';
+import { BetaReleaseDetails } from './components/beta-release-details/beta-release-details.tsx';
+import { useBetaRelease } from './hooks/use-beta-release.hook.ts';
 
 export const BetaScreen = () => {
     const { t } = useLingui();

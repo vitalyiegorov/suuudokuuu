@@ -1,11 +1,11 @@
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { CellStyles as cellStyles } from '../../../@generic/styles/cell.styles';
-import { useCellFontSize } from '../../../game/hooks/use-cell-font-size.hook';
-import { gameGetCellCornerRadius } from '../../../game/utils/game-get-cell-corner-radius.util';
-import { gameGetCellGap } from '../../../game/utils/game-get-cell-gap.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { CellStyles as cellStyles } from '../../../@generic/styles/cell.styles.ts';
+import { useCellFontSize } from '../../../game/hooks/use-cell-font-size.hook.ts';
+import { gameGetCellCornerRadius } from '../../../game/utils/game-get-cell-corner-radius.util.ts';
+import { gameGetCellGap } from '../../../game/utils/game-get-cell-gap.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
 import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
 

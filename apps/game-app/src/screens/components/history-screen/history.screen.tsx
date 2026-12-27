@@ -1,14 +1,14 @@
 import { useLingui } from '@lingui/react/macro';
 
-import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page';
-import { ScreenChromeWashAlphaContext } from '../../../@generic/components/screen-chrome-theme-provider/context/screen-chrome-wash-alpha.context';
-import { HistoryOverview } from '../../../history/components/history-overview/history-overview';
-import { useCompletedGames } from '../../../history/query/use-completed-games.query';
-import { useDifficultyStats } from '../../../history/query/use-difficulty-stats.query';
-import { usePlayerStats } from '../../../history/query/use-player-stats.query';
+import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page.tsx';
+import { ScreenChromeWashAlphaContext } from '../../../@generic/components/screen-chrome-theme-provider/context/screen-chrome-wash-alpha.context.ts';
+import { HistoryOverview } from '../../../history/components/history-overview/history-overview.tsx';
+import { useCompletedGames } from '../../../history/query/use-completed-games.query.ts';
+import { useDifficultyStats } from '../../../history/query/use-difficulty-stats.query.ts';
+import { usePlayerStats } from '../../../history/query/use-player-stats.query.ts';
 
-import { HistoryScreenSelectors } from './history-screen.selectors';
-import { HistoryScreenStyles } from './history-screen.styles';
+import { HistoryScreenSelectors } from './history-screen.selectors.ts';
+import { HistoryScreenStyles } from './history-screen.styles.ts';
 
 const HistoryScreenHeaderWashAlpha = 1;
 

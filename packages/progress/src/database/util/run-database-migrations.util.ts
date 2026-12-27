@@ -1,14 +1,14 @@
 import * as Migrator from 'effect/sql/Migrator';
 
-import { initialMigration } from '../migration/0001-initial.migration';
-import { completedGameDailyDayNumberMigration } from '../migration/0002-completed-game-daily-day-number.migration';
-import { storeReviewMigration } from '../migration/0003-store-review.migration';
-import { currentRunEliminatedCandidatesMigration } from '../migration/0004-current-run-eliminated-candidates.migration';
-import { techniqueCampaignMigration } from '../migration/0005-technique-campaign.migration';
-import { hintsOnHardDifficultiesDefaultMigration } from '../migration/0006-hints-on-hard-difficulties-default.migration';
-import { dropTechniqueCampaignMigration } from '../migration/0007-drop-technique-campaign.migration';
-import { currentRunWallClockMigration } from '../migration/0008-current-run-wall-clock.migration';
-import { currentRunPhaseMigration } from '../migration/0009-current-run-phase.migration';
+import { initialMigration } from '../migration/0001-initial.migration.ts';
+import { completedGameDailyDayNumberMigration } from '../migration/0002-completed-game-daily-day-number.migration.ts';
+import { storeReviewMigration } from '../migration/0003-store-review.migration.ts';
+import { currentRunEliminatedCandidatesMigration } from '../migration/0004-current-run-eliminated-candidates.migration.ts';
+import { techniqueCampaignMigration } from '../migration/0005-technique-campaign.migration.ts';
+import { hintsOnHardDifficultiesDefaultMigration } from '../migration/0006-hints-on-hard-difficulties-default.migration.ts';
+import { dropTechniqueCampaignMigration } from '../migration/0007-drop-technique-campaign.migration.ts';
+import { currentRunWallClockMigration } from '../migration/0008-current-run-wall-clock.migration.ts';
+import { currentRunPhaseMigration } from '../migration/0009-current-run-phase.migration.ts';
 
 export const runDatabaseMigrations = Migrator.make({})({
     loader: Migrator.fromRecord({

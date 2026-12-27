@@ -1,7 +1,7 @@
-import { confettiFadeOutFractionConstant } from '../constants/confetti-physics.constant';
+import { confettiFadeOutFractionConstant } from '../constants/confetti-physics.constant.ts';
 
-import type { ConfettiFrameInterface } from '../interfaces/confetti-frame.interface';
-import type { ConfettiParticleInterface } from '../interfaces/confetti-particle.interface';
+import type { ConfettiFrameInterface } from '../interfaces/confetti-frame.interface.ts';
+import type { ConfettiParticleInterface } from '../interfaces/confetti-particle.interface.ts';
 
 export const getConfettiPieceFrame = (particle: ConfettiParticleInterface, elapsedSeconds: number): ConfettiFrameInterface | null => {
     'worklet';

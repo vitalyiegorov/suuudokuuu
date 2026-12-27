@@ -1,11 +1,11 @@
-import { GRID_VISION } from '../../@generic/constant/grid-vision.constant';
-import { LINE_STRIP_LENGTH } from '../constant/line-strip-length.constant';
+import { GRID_VISION } from '../../@generic/constant/grid-vision.constant.ts';
+import { LINE_STRIP_LENGTH } from '../constant/line-strip-length.constant.ts';
 
-import { measureLineProfile } from './measure-line-profile.util';
-import { solveLinearSystem } from './solve-linear-system.util';
+import { measureLineProfile } from './measure-line-profile.util.ts';
+import { solveLinearSystem } from './solve-linear-system.util.ts';
 
-import type { BinaryImageInterface } from '../../image/interface/binary-image.interface';
-import type { PointInterface } from '../interface/point.interface';
+import type { BinaryImageInterface } from '../../image/interface/binary-image.interface.ts';
+import type { PointInterface } from '../interface/point.interface.ts';
 
 const { CELL_SIZE, GRID_SIZE, PIXEL_CENTER, WARPED_GRID_SIZE } = GRID_VISION;
 

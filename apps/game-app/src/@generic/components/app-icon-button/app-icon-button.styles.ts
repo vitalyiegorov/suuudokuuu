@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { AppIconButtonSize } from './constant/app-icon-button-size.constant';
+import { AppIconButtonSize } from './constant/app-icon-button-size.constant.ts';
 
 export const AppIconButtonStyles = StyleSheet.create({
     button: {

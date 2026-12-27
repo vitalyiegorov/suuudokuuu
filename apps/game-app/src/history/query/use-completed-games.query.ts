@@ -3,7 +3,7 @@ import { CompletedGameService, ReactivityKeyEnum } from '@suuudokuuu/progress';
 import * as Effect from 'effect/Effect';
 import * as AsyncResult from 'effect/reactivity/AsyncResult';
 
-import { databaseQueryAtom } from '../../@generic/utils/database-query-atom.util';
+import { databaseQueryAtom } from '../../@generic/utils/database-query-atom.util.ts';
 
 export const completedGamesAtom = databaseQueryAtom(
     [ReactivityKeyEnum.CompletedGames],

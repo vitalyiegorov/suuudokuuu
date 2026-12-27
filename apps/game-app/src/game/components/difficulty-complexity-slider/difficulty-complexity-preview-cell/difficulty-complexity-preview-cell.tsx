@@ -2,8 +2,8 @@ import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
 import { use } from 'react';
 import Animated, { LinearTransition } from 'react-native-reanimated';
 
-import { useReduceMotion } from '../../../../@generic/hooks/use-reduce-motion.hook';
-import { ThemeContext } from '../../../../theme/context/theme.context';
+import { useReduceMotion } from '../../../../@generic/hooks/use-reduce-motion.hook.ts';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
 import {
     DifficultyComplexitySliderCellRankMultiplier,
     DifficultyComplexitySliderHardcoreGuardCells,
@@ -15,8 +15,8 @@ import {
     DifficultyComplexitySliderPreviewLayoutAnimationDurationMs,
     DifficultyComplexitySliderRelaxedAccentCells,
     DifficultyComplexitySliderStandardMistakeCells
-} from '../constant/difficulty-complexity-slider.constant';
-import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles';
+} from '../constant/difficulty-complexity-slider.constant.ts';
+import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles.ts';
 
 interface Props {
     readonly activeCellCount: number;

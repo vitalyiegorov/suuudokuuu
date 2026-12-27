@@ -2,25 +2,25 @@ import { describe, expect, it } from 'bun:test';
 
 import { BitOutputStream } from '@thi.ng/bitstream';
 
-import { GRID_CELL_COUNT } from '../../src/@generic/constant/grid-cell-count.constant';
-import { GRID_EMPTY_CELL } from '../../src/@generic/constant/grid-empty-cell.constant';
-import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum';
-import { GameStateBinaryCodecV3 } from '../../src/binary-codec/class/game-state-binary-codec-v3.class';
-import { AGGREGATE_TRAILER_FORMAT } from '../../src/binary-codec/constant/aggregate-trailer-format.constant';
-import { BYTE_BITS } from '../../src/binary-codec/constant/byte-bits.constant';
-import { METADATA_TRAILER_FORMAT } from '../../src/binary-codec/constant/metadata-trailer-format.constant';
-import { TIMELINE_EVENTS_FORMAT } from '../../src/binary-codec/constant/timeline-events-format.constant';
-import { base64urlCodec } from '../../src/binary-codec/util/base64url-codec.util';
-import { givensCodec } from '../../src/binary-codec/util/givens-codec.util';
-import { headerCodec } from '../../src/binary-codec/util/header-codec.util';
-import { metadataTrailerCodec } from '../../src/binary-codec/util/metadata-trailer-codec.util';
-import { timelineEventsCodec } from '../../src/binary-codec/util/timeline-events-codec.util';
-import { givens } from '../@generic/constant/givens.constant';
-import { buildChallengeState } from '../@generic/util/build-challenge-state.util';
-import { buildMarkerEvents } from '../@generic/util/build-marker-events.util';
+import { GRID_CELL_COUNT } from '../../src/@generic/constant/grid-cell-count.constant.ts';
+import { GRID_EMPTY_CELL } from '../../src/@generic/constant/grid-empty-cell.constant.ts';
+import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum.ts';
+import { GameStateBinaryCodecV3 } from '../../src/binary-codec/class/game-state-binary-codec-v3.class.ts';
+import { AGGREGATE_TRAILER_FORMAT } from '../../src/binary-codec/constant/aggregate-trailer-format.constant.ts';
+import { BYTE_BITS } from '../../src/binary-codec/constant/byte-bits.constant.ts';
+import { METADATA_TRAILER_FORMAT } from '../../src/binary-codec/constant/metadata-trailer-format.constant.ts';
+import { TIMELINE_EVENTS_FORMAT } from '../../src/binary-codec/constant/timeline-events-format.constant.ts';
+import { base64urlCodec } from '../../src/binary-codec/util/base64url-codec.util.ts';
+import { givensCodec } from '../../src/binary-codec/util/givens-codec.util.ts';
+import { headerCodec } from '../../src/binary-codec/util/header-codec.util.ts';
+import { metadataTrailerCodec } from '../../src/binary-codec/util/metadata-trailer-codec.util.ts';
+import { timelineEventsCodec } from '../../src/binary-codec/util/timeline-events-codec.util.ts';
+import { givens } from '../@generic/constant/givens.constant.ts';
+import { buildChallengeState } from '../@generic/util/build-challenge-state.util.ts';
+import { buildMarkerEvents } from '../@generic/util/build-marker-events.util.ts';
 
-import type { EncodableGameStateInterface } from '../../src/@generic/interface/encodable-game-state.interface';
-import type { TimelineEventInterface } from '../../src/@generic/interface/timeline-event.interface';
+import type { EncodableGameStateInterface } from '../../src/@generic/interface/encodable-game-state.interface.ts';
+import type { TimelineEventInterface } from '../../src/@generic/interface/timeline-event.interface.ts';
 
 const { encode: bytesToBase64url } = base64urlCodec;
 const { write: writeGivens } = givensCodec;

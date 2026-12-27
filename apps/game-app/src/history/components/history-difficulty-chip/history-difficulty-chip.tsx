@@ -1,10 +1,10 @@
 import { use } from 'react';
 import { Pressable } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { HistoryDifficultyChipStyles as styles } from './history-difficulty-chip.styles';
+import { HistoryDifficultyChipStyles as styles } from './history-difficulty-chip.styles.ts';
 
 interface Props {
     readonly isSelected: boolean;

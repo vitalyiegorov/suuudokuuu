@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-import { PageHorizontalPaddingConstant } from '../../../@generic/constants/page-horizontal-padding.constant';
+import { PageHorizontalPaddingConstant } from '../../../@generic/constants/page-horizontal-padding.constant.ts';
 
 export const ThemeEditorScreenStyles = StyleSheet.create(theme => ({
     scrollContent: { gap: 16, paddingVertical: 16 },

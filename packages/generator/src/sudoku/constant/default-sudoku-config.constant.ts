@@ -1,6 +1,6 @@
-import { DifficultyEnum } from '../enum/difficulty.enum';
+import { DifficultyEnum } from '../enum/difficulty.enum.ts';
 
-import type { SudokuConfigInterface } from '../interface/sudoku-config.interface';
+import type { SudokuConfigInterface } from '../interface/sudoku-config.interface.ts';
 
 export const defaultSudokuConfig: SudokuConfigInterface = {
     difficulty: DifficultyEnum.Newbie,

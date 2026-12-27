@@ -1,11 +1,11 @@
 import { useLingui } from '@lingui/react/macro';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util';
-import { HistoryMissingValueText } from '../../constants/history-missing-value-text.constant';
-import { HistoryDifficultyMeter } from '../history-difficulty-meter/history-difficulty-meter';
-import { HistoryDifficultyStyles as styles } from '../history-difficulty/history-difficulty.styles';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util.ts';
+import { HistoryMissingValueText } from '../../constants/history-missing-value-text.constant.ts';
+import { HistoryDifficultyMeter } from '../history-difficulty-meter/history-difficulty-meter.tsx';
+import { HistoryDifficultyStyles as styles } from '../history-difficulty/history-difficulty.styles.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 

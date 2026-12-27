@@ -1,4 +1,4 @@
-import type { FieldCellType } from '../type/field-cell.type';
+import type { FieldCellType } from '../type/field-cell.type.ts';
 import type { StepScriptStateInterface } from '@suuudokuuu/field-core';
 
 export interface FieldCellViewContextInterface {

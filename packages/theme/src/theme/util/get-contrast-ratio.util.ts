@@ -1,4 +1,4 @@
-import type { ParsedColorInterface } from '../interface/parsed-color.interface';
+import type { ParsedColorInterface } from '../interface/parsed-color.interface.ts';
 
 const MaxColorChannelValue = 255;
 const SrgbLinearizationThreshold = 0.03928;

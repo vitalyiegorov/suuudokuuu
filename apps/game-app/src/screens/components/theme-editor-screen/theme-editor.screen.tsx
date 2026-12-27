@@ -10,33 +10,33 @@ import { TextInput, View } from 'react-native';
 
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
-import { Alert } from '../../../@generic/components/alert/alert';
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page';
-import { GlassIconButton } from '../../../@generic/components/glass-icon-button/glass-icon-button';
-import { StickyFooterBand } from '../../../@generic/components/sticky-footer-band/sticky-footer-band';
-import { appRuntime } from '../../../@generic/runtime/app.runtime';
-import { logErrorCause } from '../../../@generic/utils/log-error-cause.util';
-import { ThemeEditorColorRow } from '../../../settings/component/theme-editor-color-row/theme-editor-color-row';
-import { ThemeEditorColorSheet } from '../../../settings/component/theme-editor-color-sheet/theme-editor-color-sheet';
-import { ThemePreviewBoard } from '../../../settings/component/theme-preview-board/theme-preview-board';
-import { useThemeTokenLabels } from '../../../settings/hooks/use-theme-token-labels.hook';
-import { useSettings } from '../../../settings/query/use-settings.query';
-import { CustomThemeNameMaxLength } from '../../../theme/constant/custom-theme.constant';
-import { ThemeEditorSections } from '../../../theme/constant/theme-editor-sections.constant';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { useCustomThemes } from '../../../theme/query/use-custom-themes.query';
-import { isCustomThemeId } from '../../../theme/type-guard/is-custom-theme-id.type-guard';
-import { isPresetThemeId } from '../../../theme/type-guard/is-preset-theme-id.type-guard';
-import { cloneThemeColors } from '../../../theme/utils/clone-theme-colors.util';
-import { createCustomTheme } from '../../../theme/utils/create-custom-theme.util';
-import { getTheme } from '../../../theme/utils/get-theme.util';
+import { Alert } from '../../../@generic/components/alert/alert.ts';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page.tsx';
+import { GlassIconButton } from '../../../@generic/components/glass-icon-button/glass-icon-button.tsx';
+import { StickyFooterBand } from '../../../@generic/components/sticky-footer-band/sticky-footer-band.tsx';
+import { appRuntime } from '../../../@generic/runtime/app.runtime.ts';
+import { logErrorCause } from '../../../@generic/utils/log-error-cause.util.ts';
+import { ThemeEditorColorRow } from '../../../settings/component/theme-editor-color-row/theme-editor-color-row.tsx';
+import { ThemeEditorColorSheet } from '../../../settings/component/theme-editor-color-sheet/theme-editor-color-sheet.tsx';
+import { ThemePreviewBoard } from '../../../settings/component/theme-preview-board/theme-preview-board.tsx';
+import { useThemeTokenLabels } from '../../../settings/hooks/use-theme-token-labels.hook.ts';
+import { useSettings } from '../../../settings/query/use-settings.query.ts';
+import { CustomThemeNameMaxLength } from '../../../theme/constant/custom-theme.constant.ts';
+import { ThemeEditorSections } from '../../../theme/constant/theme-editor-sections.constant.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { useCustomThemes } from '../../../theme/query/use-custom-themes.query.ts';
+import { isCustomThemeId } from '../../../theme/type-guard/is-custom-theme-id.type-guard.ts';
+import { isPresetThemeId } from '../../../theme/type-guard/is-preset-theme-id.type-guard.ts';
+import { cloneThemeColors } from '../../../theme/utils/clone-theme-colors.util.ts';
+import { createCustomTheme } from '../../../theme/utils/create-custom-theme.util.ts';
+import { getTheme } from '../../../theme/utils/get-theme.util.ts';
 
-import { ThemeEditorScreenSelectors } from './theme-editor-screen.selectors';
-import { ThemeEditorScreenStyles as styles } from './theme-editor-screen.styles';
+import { ThemeEditorScreenSelectors } from './theme-editor-screen.selectors.ts';
+import { ThemeEditorScreenStyles as styles } from './theme-editor-screen.styles.ts';
 
-import type { ThemeEditorTokenInterface } from '../../../theme/interface/theme-editor-token.interface';
-import type { ThemeIdType } from '../../../theme/types/theme-id.type';
+import type { ThemeEditorTokenInterface } from '../../../theme/interface/theme-editor-token.interface.ts';
+import type { ThemeIdType } from '../../../theme/types/theme-id.type.ts';
 
 // oxlint-disable-next-line max-lines-per-function -- Layout/form component requires many lines
 export const ThemeEditorScreen = () => {

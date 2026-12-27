@@ -2,8 +2,8 @@ import { describe, expect, it } from 'bun:test';
 
 import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
-import { HINT_TRAILER_VERSION_BITS } from '../../src/binary-codec/constant/hint-trailer-version-bits.constant';
-import { hintTrailerCodec } from '../../src/binary-codec/util/hint-trailer-codec.util';
+import { HINT_TRAILER_VERSION_BITS } from '../../src/binary-codec/constant/hint-trailer-version-bits.constant.ts';
+import { hintTrailerCodec } from '../../src/binary-codec/util/hint-trailer-codec.util.ts';
 
 const { read: readHintTrailer, write: writeHintTrailer } = hintTrailerCodec;
 

@@ -14,15 +14,15 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { type OnEventFn, isDefined } from '@rnw-community/shared';
 
-import { animationDurationConstant } from '../../../@generic/constants/animation.constant';
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook';
-import { GameContext } from '../../context/game.context';
-import { gameGetCellAccessibilityLabel } from '../../utils/game-get-cell-accessibility-label.util';
-import { gameGetCellGap } from '../../utils/game-get-cell-gap.util';
-import { gameGetCellHitSlop } from '../../utils/game-get-cell-hit-slop.util';
-import { FieldCellSuccessOutline } from '../field-cell-success-outline/field-cell-success-outline';
-import { FieldCellSuccessRing } from '../field-cell-success-ring/field-cell-success-ring';
-import { FieldCellSurface } from '../field-cell-surface/field-cell-surface';
+import { animationDurationConstant } from '../../../@generic/constants/animation.constant.ts';
+import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
+import { GameContext } from '../../context/game.context.tsx';
+import { gameGetCellAccessibilityLabel } from '../../utils/game-get-cell-accessibility-label.util.ts';
+import { gameGetCellGap } from '../../utils/game-get-cell-gap.util.ts';
+import { gameGetCellHitSlop } from '../../utils/game-get-cell-hit-slop.util.ts';
+import { FieldCellSuccessOutline } from '../field-cell-success-outline/field-cell-success-outline.tsx';
+import { FieldCellSuccessRing } from '../field-cell-success-ring/field-cell-success-ring.tsx';
+import { FieldCellSurface } from '../field-cell-surface/field-cell-surface.tsx';
 
 import type { CellInterface } from '@suuudokuuu/generator';
 

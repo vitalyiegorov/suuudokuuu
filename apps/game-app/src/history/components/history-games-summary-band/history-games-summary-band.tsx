@@ -2,13 +2,13 @@ import { useLingui } from '@lingui/react/macro';
 import { AppMetricStrip, AppMetricStripSeparator } from '@suuudokuuu/ui';
 import { View } from 'react-native';
 
-import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook';
-import { HistoryMissingValueText } from '../../constants/history-missing-value-text.constant';
-import { historyGetWinRate } from '../../utils/history-get-win-rate.util';
-import { HistoryMetric } from '../history-metric/history-metric';
+import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook.ts';
+import { HistoryMissingValueText } from '../../constants/history-missing-value-text.constant.ts';
+import { historyGetWinRate } from '../../utils/history-get-win-rate.util.ts';
+import { HistoryMetric } from '../history-metric/history-metric.tsx';
 
-import { HistoryGamesSummaryBandSelectors } from './history-games-summary-band.selectors';
-import { HistoryGamesSummaryBandStyles as styles } from './history-games-summary-band.styles';
+import { HistoryGamesSummaryBandSelectors } from './history-games-summary-band.selectors.ts';
+import { HistoryGamesSummaryBandStyles as styles } from './history-games-summary-band.styles.ts';
 
 import type { DifficultyStatsType } from '@suuudokuuu/progress';
 

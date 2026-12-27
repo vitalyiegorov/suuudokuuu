@@ -7,19 +7,19 @@ import { useWindowDimensions } from 'react-native';
 
 import { isNotEmptyArray } from '@rnw-community/shared';
 
-import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page';
-import { StickyFooterBand } from '../../../@generic/components/sticky-footer-band/sticky-footer-band';
-import { ThemeListRowEditButton } from '../../../settings/component/theme-list-row-edit-button/theme-list-row-edit-button';
-import { ThemeListRow } from '../../../settings/component/theme-list-row/theme-list-row';
-import { useSettingsOptionDescriptions } from '../../../settings/hooks/use-settings-option-descriptions.hook';
-import { useSettingsOptionLabels } from '../../../settings/hooks/use-settings-option-labels.hook';
-import { useSettings } from '../../../settings/query/use-settings.query';
-import { Themes } from '../../../theme/constant/themes.constant';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { useCustomThemes } from '../../../theme/query/use-custom-themes.query';
+import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page.tsx';
+import { StickyFooterBand } from '../../../@generic/components/sticky-footer-band/sticky-footer-band.tsx';
+import { ThemeListRowEditButton } from '../../../settings/component/theme-list-row-edit-button/theme-list-row-edit-button.tsx';
+import { ThemeListRow } from '../../../settings/component/theme-list-row/theme-list-row.tsx';
+import { useSettingsOptionDescriptions } from '../../../settings/hooks/use-settings-option-descriptions.hook.ts';
+import { useSettingsOptionLabels } from '../../../settings/hooks/use-settings-option-labels.hook.ts';
+import { useSettings } from '../../../settings/query/use-settings.query.ts';
+import { Themes } from '../../../theme/constant/themes.constant.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { useCustomThemes } from '../../../theme/query/use-custom-themes.query.ts';
 
-import { ThemesScreenSelectors } from './themes-screen.selectors';
-import { ThemesScreenStyles as styles } from './themes-screen.styles';
+import { ThemesScreenSelectors } from './themes-screen.selectors.ts';
+import { ThemesScreenStyles as styles } from './themes-screen.styles.ts';
 
 export const ThemesScreen = () => {
     const { t } = useLingui();

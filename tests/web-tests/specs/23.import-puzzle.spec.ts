@@ -11,12 +11,12 @@ import {
     WinnerScreenSelectors
 } from '@suuudokuuu/game-app/src/selectors';
 
-import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util';
-import { launchHome } from '../src/utils/launch-home.util';
-import { quitCurrentGame } from '../src/utils/quit-current-game.util';
-import { sendAppToBackground } from '../src/utils/send-app-to-background.util';
-import { cellTestId } from '../src/utils/test-id.util';
-import { getVisibleByTestId } from '../src/utils/visible-locator.util';
+import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util.ts';
+import { launchHome } from '../src/utils/launch-home.util.ts';
+import { quitCurrentGame } from '../src/utils/quit-current-game.util.ts';
+import { sendAppToBackground } from '../src/utils/send-app-to-background.util.ts';
+import { cellTestId } from '../src/utils/test-id.util.ts';
+import { getVisibleByTestId } from '../src/utils/visible-locator.util.ts';
 
 import type { BrowserContext, Locator, Page } from '@playwright/test';
 

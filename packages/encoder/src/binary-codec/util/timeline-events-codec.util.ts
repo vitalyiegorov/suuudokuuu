@@ -1,18 +1,18 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant';
-import { TimelineEventKindEnum } from '../../@generic/enum/timeline-event-kind.enum';
-import { isValidCellIndex } from '../../@generic/util/is-valid-cell-index.util';
-import { isValidCellValue } from '../../@generic/util/is-valid-cell-value.util';
-import { TIMELINE_EVENTS_FORMAT } from '../constant/timeline-events-format.constant';
+import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant.ts';
+import { TimelineEventKindEnum } from '../../@generic/enum/timeline-event-kind.enum.ts';
+import { isValidCellIndex } from '../../@generic/util/is-valid-cell-index.util.ts';
+import { isValidCellValue } from '../../@generic/util/is-valid-cell-value.util.ts';
+import { TIMELINE_EVENTS_FORMAT } from '../constant/timeline-events-format.constant.ts';
 
-import { cellPositionsCodec } from './cell-positions-codec.util';
-import { collectEmptyCells } from './collect-empty-cells.util';
-import { createVarintCodec } from './create-varint-codec.util';
-import { packedValuesCodec } from './packed-values-codec.util';
+import { cellPositionsCodec } from './cell-positions-codec.util.ts';
+import { collectEmptyCells } from './collect-empty-cells.util.ts';
+import { createVarintCodec } from './create-varint-codec.util.ts';
+import { packedValuesCodec } from './packed-values-codec.util.ts';
 
-import type { SolutionStepInterface } from '../../@generic/interface/solution-step.interface';
-import type { TimelineEventInterface } from '../../@generic/interface/timeline-event.interface';
+import type { SolutionStepInterface } from '../../@generic/interface/solution-step.interface.ts';
+import type { TimelineEventInterface } from '../../@generic/interface/timeline-event.interface.ts';
 import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
 const TIMESTAMP_SMALL_BITS = 6;

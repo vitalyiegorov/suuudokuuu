@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { landingOutDirectory, webAppDistDirectory } from './src/constants/served-build-directories.constant';
+import { landingOutDirectory, webAppDistDirectory } from './src/constants/served-build-directories.constant.ts';
 
 export default function globalSetup() {
     const webAppDistEntryPoint = join(webAppDistDirectory, 'index.html');

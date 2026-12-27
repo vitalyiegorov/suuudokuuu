@@ -4,14 +4,14 @@ import { use } from 'react';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { useVibration } from '../../../../@generic/hooks/use-vibration.hook';
-import { WinConfettiContext } from '../../../../confetti/context/win-confetti.context';
-import { GameContext } from '../../../../game/context/game.context';
-import { useCurrentRun } from '../../../../game/query/use-current-run.query';
-import { useElapsedTime } from '../../../../game/query/use-elapsed-time.query';
-import { useGameEngineEvents } from '../hooks/use-game-engine-events.hook';
+import { useVibration } from '../../../../@generic/hooks/use-vibration.hook.ts';
+import { WinConfettiContext } from '../../../../confetti/context/win-confetti.context.ts';
+import { GameContext } from '../../../../game/context/game.context.tsx';
+import { useCurrentRun } from '../../../../game/query/use-current-run.query.ts';
+import { useElapsedTime } from '../../../../game/query/use-elapsed-time.query.ts';
+import { useGameEngineEvents } from '../hooks/use-game-engine-events.hook.ts';
 
-import type { FieldRef } from '../../../../game/components/field/field';
+import type { FieldRef } from '../../../../game/components/field/field.tsx';
 import type { RefObject } from 'react';
 
 interface Props {

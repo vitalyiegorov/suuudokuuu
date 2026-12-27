@@ -4,10 +4,12 @@ import { isDeepStrictEqual } from 'node:util';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { DEFAULT_LOCALE, HREFLANG_DEFAULT_KEY, SUPPORTED_LOCALES } from '../src/seo/constants/site.constant';
+import { DEFAULT_LOCALE } from '../src/i18n/constant/default-locale.constant.ts';
+import { SUPPORTED_LOCALES } from '../src/i18n/constant/supported-locales.constant.ts';
+import { HREFLANG_DEFAULT_KEY } from '../src/seo/constant/hreflang-default-key.constant.ts';
 
-import { readCanonical } from './utils/read-canonical.util';
-import { readLinkAttributes } from './utils/read-link-attributes.util';
+import { readCanonical } from './utils/read-canonical.util.ts';
+import { readLinkAttributes } from './utils/read-link-attributes.util.ts';
 
 const EXPORT_DIRECTORY = join(import.meta.dirname, '..', 'out');
 

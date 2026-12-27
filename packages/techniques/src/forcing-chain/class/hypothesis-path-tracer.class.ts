@@ -1,13 +1,13 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { getMaskValues } from '../../@generic/util/get-mask-values.util';
-import { getValueBit } from '../../@generic/util/get-value-bit.util';
-import { hasMaskValue } from '../../@generic/util/has-mask-value.util';
-import { HYPOTHESIS_REASON } from '../constant/hypothesis-reason.constant';
+import { getMaskValues } from '../../@generic/util/get-mask-values.util.ts';
+import { getValueBit } from '../../@generic/util/get-value-bit.util.ts';
+import { hasMaskValue } from '../../@generic/util/has-mask-value.util.ts';
+import { HYPOTHESIS_REASON } from '../constant/hypothesis-reason.constant.ts';
 
-import type { HypothesisBoardInterface } from '../interface/hypothesis-board.interface';
-import type { HypothesisPlacementsInterface } from '../interface/hypothesis-placements.interface';
-import type { IndexedCandidateInterface } from '../interface/indexed-candidate.interface';
+import type { HypothesisBoardInterface } from '../interface/hypothesis-board.interface.ts';
+import type { HypothesisPlacementsInterface } from '../interface/hypothesis-placements.interface.ts';
+import type { IndexedCandidateInterface } from '../interface/indexed-candidate.interface.ts';
 
 const NO_CELL = -1;
 const NO_LOCKED_ORDER = -1;

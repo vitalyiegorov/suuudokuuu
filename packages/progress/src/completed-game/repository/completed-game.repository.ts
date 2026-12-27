@@ -7,11 +7,11 @@ import * as Schema from 'effect/Schema';
 import * as SqlClient from 'effect/sql/SqlClient';
 import * as SqlSchema from 'effect/sql/SqlSchema';
 
-import { ReactivityKeyEnum } from '../../@generic/enum/reactivity-key.enum';
-import { CompletedGameSchema } from '../schema/completed-game.schema';
-import { DailyResultSchema } from '../schema/daily-result.schema';
+import { ReactivityKeyEnum } from '../../@generic/enum/reactivity-key.enum.ts';
+import { CompletedGameSchema } from '../schema/completed-game.schema.ts';
+import { DailyResultSchema } from '../schema/daily-result.schema.ts';
 
-import type { CompletedGameType } from '../type/completed-game.type';
+import type { CompletedGameType } from '../type/completed-game.type.ts';
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 
 const maxCompletedGamesPerDifficulty = 20;

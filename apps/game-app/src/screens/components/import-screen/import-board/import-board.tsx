@@ -1,15 +1,15 @@
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 import { View } from 'react-native';
 
-import { BoardLines } from '../../../../game/components/board-lines/board-lines';
-import { FieldStyles as fieldStyles } from '../../../../game/components/field/field.styles';
-import { ImportCellToneEnum } from '../enums/import-cell-tone.enum';
-import { ImportBoardCell } from '../import-board-cell/import-board-cell';
+import { BoardLines } from '../../../../game/components/board-lines/board-lines.tsx';
+import { FieldStyles as fieldStyles } from '../../../../game/components/field/field.styles.ts';
+import { ImportCellToneEnum } from '../enums/import-cell-tone.enum.ts';
+import { ImportBoardCell } from '../import-board-cell/import-board-cell.tsx';
 
-import { ImportBoardStyles as styles } from './import-board.styles';
+import { ImportBoardStyles as styles } from './import-board.styles.ts';
 
-import type { BoardGeometryInterface } from '../../../../game/interface/board-geometry.interface';
-import type { ImportReviewStateInterface } from '../interface/import-review-state.interface';
+import type { BoardGeometryInterface } from '../../../../game/interface/board-geometry.interface.ts';
+import type { ImportReviewStateInterface } from '../interface/import-review-state.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const { fieldSize } = defaultSudokuConfig;

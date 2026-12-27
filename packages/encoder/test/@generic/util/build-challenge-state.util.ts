@@ -1,7 +1,7 @@
-import { SharedPayloadKindEnum } from '../../../src/@generic/enum/shared-payload-kind.enum';
-import { givens } from '../constant/givens.constant';
+import { SharedPayloadKindEnum } from '../../../src/@generic/enum/shared-payload-kind.enum.ts';
+import { givens } from '../constant/givens.constant.ts';
 
-import type { EncodableGameStateInterface } from '../../../src/@generic/interface/encodable-game-state.interface';
+import type { EncodableGameStateInterface } from '../../../src/@generic/interface/encodable-game-state.interface.ts';
 
 export const buildChallengeState = (overrides: Partial<EncodableGameStateInterface>): EncodableGameStateInterface => ({
     field: givens,

@@ -1,4 +1,4 @@
-import { GameNumpadDigitsConstant } from '../constant/game-numpad-digits.constant';
+import { GameNumpadDigitsConstant } from '../constant/game-numpad-digits.constant.ts';
 
 import type { FieldInterface } from '@suuudokuuu/generator';
 

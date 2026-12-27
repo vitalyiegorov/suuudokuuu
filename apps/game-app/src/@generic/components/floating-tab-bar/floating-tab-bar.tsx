@@ -5,15 +5,15 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { EdgeFade } from '@rnw-community/react-native-screen-chrome';
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { useBackdropRecompositeRef } from '../../hooks/use-backdrop-recomposite-ref.hook';
-import { FloatingTabBarItem } from '../floating-tab-bar-item/floating-tab-bar-item';
-import { FloatingTabBarSurface } from '../floating-tab-bar-surface/floating-tab-bar-surface';
-import { FloatingTabList } from '../floating-tab-list/floating-tab-list';
-import { ScreenChromeThemeProvider } from '../screen-chrome-theme-provider/screen-chrome-theme-provider';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { useBackdropRecompositeRef } from '../../hooks/use-backdrop-recomposite-ref.hook.ts';
+import { FloatingTabBarItem } from '../floating-tab-bar-item/floating-tab-bar-item.tsx';
+import { FloatingTabBarSurface } from '../floating-tab-bar-surface/floating-tab-bar-surface.tsx';
+import { FloatingTabList } from '../floating-tab-list/floating-tab-list.tsx';
+import { ScreenChromeThemeProvider } from '../screen-chrome-theme-provider/screen-chrome-theme-provider.tsx';
 
-import { FloatingTabBarBottomMargin, FloatingTabBarEdgeFadeHeight, FloatingTabBarIconSize } from './constant/floating-tab-bar.constant';
-import { FloatingTabBarStyles as styles } from './floating-tab-bar.styles';
+import { FloatingTabBarBottomMargin, FloatingTabBarEdgeFadeHeight, FloatingTabBarIconSize } from './constant/floating-tab-bar.constant.ts';
+import { FloatingTabBarStyles as styles } from './floating-tab-bar.styles.ts';
 
 import type { BottomTabBarProps } from 'expo-router/tabs';
 

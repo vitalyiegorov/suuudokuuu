@@ -1,8 +1,8 @@
 import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { Pressable, Text, View } from 'react-native';
 
-import { ImportCellPadStyles as styles } from '../import-cell-pad/import-cell-pad.styles';
-import { ImportScreenSelectors } from '../import-screen.selectors';
+import { ImportCellPadStyles as styles } from '../import-cell-pad/import-cell-pad.styles.ts';
+import { ImportScreenSelectors } from '../import-screen.selectors.ts';
 
 import type { PressableStateCallbackType } from 'react-native';
 

@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'bun:test';
 
-import { GRID_CELL_COUNT } from '../../src/@generic/constant/grid-cell-count.constant';
-import { GRID_EMPTY_CELL } from '../../src/@generic/constant/grid-empty-cell.constant';
-import { decodeGameStateV2 } from '../../src/binary-codec/util/decode-game-state-v2.util';
-import { GameStateSerializer } from '../../src/game-state/class/game-state-serializer.class';
-import { givens as givensMask } from '../@generic/constant/givens.constant';
-import { solvedBoard } from '../@generic/constant/solved-board.constant';
+import { GRID_CELL_COUNT } from '../../src/@generic/constant/grid-cell-count.constant.ts';
+import { GRID_EMPTY_CELL } from '../../src/@generic/constant/grid-empty-cell.constant.ts';
+import { decodeGameStateV2 } from '../../src/binary-codec/util/decode-game-state-v2.util.ts';
+import { GameStateSerializer } from '../../src/game-state/class/game-state-serializer.class.ts';
+import { givens as givensMask } from '../@generic/constant/givens.constant.ts';
+import { solvedBoard } from '../@generic/constant/solved-board.constant.ts';
 
-import type { SolutionStepInterface } from '../../src/@generic/interface/solution-step.interface';
+import type { SolutionStepInterface } from '../../src/@generic/interface/solution-step.interface.ts';
 
 const buildStepsForEmptyCells = (): SolutionStepInterface[] => {
     const steps: SolutionStepInterface[] = [];

@@ -1,8 +1,8 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { UnitValueIndex } from '../class/unit-value-index.class';
+import { UnitValueIndex } from '../class/unit-value-index.class.ts';
 
-import type { CandidateContext } from '../class/candidate-context.class';
+import type { CandidateContext } from '../class/candidate-context.class.ts';
 
 const unitValueIndexesByContext = new WeakMap<CandidateContext, UnitValueIndex>();
 

@@ -3,24 +3,24 @@ import { expect } from 'bun:test';
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import * as Effect from 'effect/Effect';
 
-import { ReactivityKeyEnum } from '../../src/@generic/enum/reactivity-key.enum';
-import { BackupService } from '../../src/backup/service/backup.service';
-import { CompletedGameService } from '../../src/completed-game/service/completed-game.service';
-import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant';
-import { CurrentRunService } from '../../src/current-run/service/current-run.service';
-import { ThemeEnum } from '../../src/custom-theme/enum/theme.enum';
-import { CustomThemeService } from '../../src/custom-theme/service/custom-theme.service';
-import { DifficultyStatsService } from '../../src/difficulty-stats/service/difficulty-stats.service';
-import { PlayerStatsService } from '../../src/player-stats/service/player-stats.service';
-import { SettingsService } from '../../src/settings/service/settings.service';
-import { StoreReviewService } from '../../src/store-review/service/store-review.service';
+import { ReactivityKeyEnum } from '../../src/@generic/enum/reactivity-key.enum.ts';
+import { BackupService } from '../../src/backup/service/backup.service.ts';
+import { CompletedGameService } from '../../src/completed-game/service/completed-game.service.ts';
+import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant.ts';
+import { CurrentRunService } from '../../src/current-run/service/current-run.service.ts';
+import { ThemeEnum } from '../../src/custom-theme/enum/theme.enum.ts';
+import { CustomThemeService } from '../../src/custom-theme/service/custom-theme.service.ts';
+import { DifficultyStatsService } from '../../src/difficulty-stats/service/difficulty-stats.service.ts';
+import { PlayerStatsService } from '../../src/player-stats/service/player-stats.service.ts';
+import { SettingsService } from '../../src/settings/service/settings.service.ts';
+import { StoreReviewService } from '../../src/store-review/service/store-review.service.ts';
 
-import { initialSettings } from './constant/initial-settings.constant';
-import { themeColors } from './constant/theme-colors.constant';
-import { describeWriteGuarantees } from './util/describe-write-guarantees.util';
-import { makeCompletedGame } from './util/make-completed-game.util';
+import { initialSettings } from './constant/initial-settings.constant.ts';
+import { themeColors } from './constant/theme-colors.constant.ts';
+import { describeWriteGuarantees } from './util/describe-write-guarantees.util.ts';
+import { makeCompletedGame } from './util/make-completed-game.util.ts';
 
-import type { CustomThemeType } from '../../src/custom-theme/type/custom-theme.type';
+import type { CustomThemeType } from '../../src/custom-theme/type/custom-theme.type.ts';
 
 const fullHistoryCount = 20;
 const { CompletedGames, CustomThemes, DifficultyStats, PlayerStats, Settings } = ReactivityKeyEnum;

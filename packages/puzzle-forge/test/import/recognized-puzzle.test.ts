@@ -4,14 +4,14 @@ import { describe, it } from '@effect/vitest';
 import { defaultSudokuConfig } from '@suuudokuuu/generator';
 import * as Effect from 'effect/Effect';
 
-import { splitRecognizedPuzzle } from '../../src/import/util/split-recognized-puzzle.util';
+import { splitRecognizedPuzzle } from '../../src/import/util/split-recognized-puzzle.util.ts';
 import {
     ImportedPuzzleAssessmentKindEnum,
     assessImportedPuzzle,
     getMatchingEntryCellIndexes,
     isImportedPuzzleCompleted,
     repairRecognizedPuzzle
-} from '../../src/index';
+} from '../../src/index.ts';
 
 const cellCount = defaultSudokuConfig.fieldSize ** 2;
 const uncertainConfidence = 0.9;

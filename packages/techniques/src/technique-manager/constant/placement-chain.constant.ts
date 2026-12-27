@@ -1,4 +1,4 @@
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
 
 const scanCosts: Readonly<Partial<Record<SolutionTechniqueEnum, number>>> = {
     [SolutionTechniqueEnum.AIC]: 100,

@@ -1,4 +1,4 @@
-import type { useVibration } from '../../@generic/hooks/use-vibration.hook';
+import type { useVibration } from '../../@generic/hooks/use-vibration.hook.ts';
 import type { useLingui } from '@lingui/react/macro';
 import type { useRouter } from 'expo-router';
 

@@ -1,9 +1,9 @@
 import { getCellKey } from '@suuudokuuu/field-core';
 import { View } from 'react-native';
 
-import { BoardLines } from '../../../game/components/board-lines/board-lines';
-import { FieldStyles as styles } from '../../../game/components/field/field.styles';
-import { ReplayFieldCell } from '../replay-field-cell/replay-field-cell';
+import { BoardLines } from '../../../game/components/board-lines/board-lines.tsx';
+import { FieldStyles as styles } from '../../../game/components/field/field.styles.ts';
+import { ReplayFieldCell } from '../replay-field-cell/replay-field-cell.tsx';
 
 import type { Sudoku } from '@suuudokuuu/generator';
 

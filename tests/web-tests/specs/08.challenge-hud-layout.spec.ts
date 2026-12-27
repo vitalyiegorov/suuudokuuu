@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 import { ChallengeRaceHudSelectors, GameScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
-import { losingSharedChallengeEncodedConstant } from '../src/constants/shared-challenge-links.constant';
-import { acceptSharedChallenge } from '../src/utils/accept-shared-challenge.util';
-import { launchHome } from '../src/utils/launch-home.util';
-import { openSharedChallenge } from '../src/utils/open-shared-challenge.util';
-import { cellTestId, valueButtonTestId } from '../src/utils/test-id.util';
+import { losingSharedChallengeEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
+import { acceptSharedChallenge } from '../src/utils/accept-shared-challenge.util.ts';
+import { launchHome } from '../src/utils/launch-home.util.ts';
+import { openSharedChallenge } from '../src/utils/open-shared-challenge.util.ts';
+import { cellTestId, valueButtonTestId } from '../src/utils/test-id.util.ts';
 
 import type { Locator, Page } from '@playwright/test';
 

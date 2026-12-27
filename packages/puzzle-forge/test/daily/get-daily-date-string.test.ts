@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 
-import { DAILY_MILLISECONDS_PER_DAY } from '../../src/daily/constant/daily-milliseconds-per-day.constant';
-import { getDailyDateString } from '../../src/daily/util/get-daily-date-string.util';
-import { getDailyDayNumber } from '../../src/daily/util/get-daily-day-number.util';
+import { DAILY_MILLISECONDS_PER_DAY } from '../../src/daily/constant/daily-milliseconds-per-day.constant.ts';
+import { getDailyDateString } from '../../src/daily/util/get-daily-date-string.util.ts';
+import { getDailyDayNumber } from '../../src/daily/util/get-daily-day-number.util.ts';
 
 const sampleDateString = '2026-08-23';
 const nextDateString = '2026-08-24';

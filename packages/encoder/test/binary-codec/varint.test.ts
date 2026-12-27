@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 
 import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
-import { createVarintCodec } from '../../src/binary-codec/util/create-varint-codec.util';
+import { createVarintCodec } from '../../src/binary-codec/util/create-varint-codec.util.ts';
 
 const timestampCodec = createVarintCodec(6, 16);
 const scoreCodec = createVarintCodec(12, 24);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { resolveUnistyleForAnimated } from '../../src/toggle/util/resolve-unistyle-for-animated.util';
+import { resolveUnistyleForAnimated } from '../../src/toggle/util/resolve-unistyle-for-animated.util.ts';
 
 describe('resolveUnistyleForAnimated', () => {
     it('keeps every plain style property', () => {

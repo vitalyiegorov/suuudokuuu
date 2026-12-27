@@ -27,10 +27,10 @@ import {
     confettiMinWidthConstant,
     confettiRadiansPerDegreeConstant,
     confettiSpawnJitterRatioConstant
-} from '../constants/confetti-physics.constant';
-import { winConfettiPaletteConstant } from '../constants/win-confetti.constant';
+} from '../constants/confetti-physics.constant.ts';
+import { winConfettiPaletteConstant } from '../constants/win-confetti.constant.ts';
 
-import type { ConfettiParticleInterface } from '../interfaces/confetti-particle.interface';
+import type { ConfettiParticleInterface } from '../interfaces/confetti-particle.interface.ts';
 
 const leftCannonDirection = 1;
 const rightCannonDirection = -1;

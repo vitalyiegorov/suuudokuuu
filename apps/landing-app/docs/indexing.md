@@ -19,7 +19,7 @@ Read this before touching `src/indexing`, `src/app/sitemap.ts`, `src/app/robots.
 
 All six are byte-identical on every request because the site is a fully static export. There is no server.
 
-`robots.txt` names the AI search, assistant and training crawlers (`AI_CRAWLER_USER_AGENTS` in `src/seo/constants/crawler.constant.ts`) explicitly and allows them everywhere, because the site is source-available and ad free and wants to be cited in AI answers. To opt a crawler out, add a `{ userAgent, disallow: ['/'] }` group for it in `src/app/robots.ts`; there is no per-crawler disallow today.
+`robots.txt` names the AI search, assistant and training crawlers (`AI_CRAWLER_USER_AGENTS` in `src/seo/constant/ai-crawler-user-agents.constant.ts`) explicitly and allows them everywhere, because the site is source-available and ad free and wants to be cited in AI answers. To opt a crawler out, add a `{ userAgent, disallow: ['/'] }` group for it in `src/app/robots.ts`; there is no per-crawler disallow today.
 
 ---
 
@@ -41,7 +41,7 @@ These come from `docs/seo-pages.md` §4 and from a production indexing incident 
 
 ### 3.1 Submitted URLs come from the sitemap function, never from a content registry
 
-`src/indexing/utils/build-indexable-pages.util.ts` is the single enumeration of every indexable URL. It carries one entry per page per published locale, with the localized title and description. `src/app/sitemap.ts` maps over it to produce `sitemap.xml`, with each entry's hreflang alternates as `xhtml:link` elements, and `check:hreflang` proves those alternates match the exported pages. `buildLlmsTxt` groups its English subset into `llms.txt`. `scripts/submit-indexnow.ts` submits it.
+`src/indexing/util/build-indexable-pages.util.ts` is the single enumeration of every indexable URL. It carries one entry per page per published locale, with the localized title and description. `src/app/sitemap.ts` maps over it to produce `sitemap.xml`, with each entry's hreflang alternates as `xhtml:link` elements, and `check:hreflang` proves those alternates match the exported pages. `buildLlmsTxt` groups its English subset into `llms.txt`. `scripts/submit-indexnow.ts` submits it.
 
 After building, `bun run --cwd apps/landing-app check:content-overlap` compares five-word shingles from exported `<main>` text between pages with the same HTML language. Dates in paths are keyed as `:date`, so the daily puzzle rollover keeps the same keys; the gate runs in the PR web E2E workflow, not in the production deploy. It rejects new pairs with Jaccard similarity ≥ 0.3 and increases above the committed baseline plus 0.02; resolved pairs are reported without failing. After reviewing intentional overlap changes, run `bun run --cwd apps/landing-app check:content-overlap --write-baseline` and commit `scripts/content-overlap.baseline.json`.
 
@@ -59,7 +59,7 @@ Nothing else may build a submitted or sitemap URL list from `PAGE_METADATA_REGIS
 
 `out/llms.txt` is the agent-readable index of the site, in the `llmstxt.org` shape: an `# <site>` heading, a `>` summary line, an orientation paragraph, then `## <section>` lists of `- [Title](url): description` entries.
 
-It is generated, never authored. Its links are the default-locale (English) entries from `buildIndexablePages()` in registry order, grouped by `resolveLlmsSection`, whose fallback section catches any page whose path does not match a known family — so a newly added route appears in `llms.txt` on the next build without anyone remembering to list it. The one thing to keep true when adding a page family is the section mapping in `src/indexing/utils/build-llms-txt.util.ts`; forgetting it costs a page its section, not its listing.
+It is generated, never authored. Its links are the default-locale (English) entries from `buildIndexablePages()` in registry order, grouped by `resolveLlmsSection`, whose fallback section catches any page whose path does not match a known family — so a newly added route appears in `llms.txt` on the next build without anyone remembering to list it. The one thing to keep true when adding a page family is the section mapping in `src/indexing/util/build-llms-txt.util.ts`; forgetting it costs a page its section, not its listing.
 
 The orientation paragraph links to `sitemap.xml` for every published URL, names the supported locales and their URL pattern, and points to `llms-full.txt` for full English page text. These references are plain text rather than list entries, so the link list equals exactly the English subset of the sitemap. Localized URLs remain in the sitemap and IndexNow submissions.
 

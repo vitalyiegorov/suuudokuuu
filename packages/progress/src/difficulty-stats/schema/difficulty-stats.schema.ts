@@ -1,6 +1,6 @@
 import * as Schema from 'effect/Schema';
 
-import { DifficultySchema } from '../../@generic/schema/difficulty.schema';
+import { DifficultySchema } from '../../@generic/schema/difficulty.schema.ts';
 
 export const DifficultyStatsSchema = Schema.Struct({
     difficulty: DifficultySchema,

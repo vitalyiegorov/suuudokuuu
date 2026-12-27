@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 
-import { solverConformanceCases } from '../../src/conformance/constant/solver-conformance-cases.constant';
-import { collectSolverConformanceFailures } from '../../src/conformance/util/collect-solver-conformance-failures.util';
+import { solverConformanceCases } from '../../src/conformance/constant/solver-conformance-cases.constant.ts';
+import { collectSolverConformanceFailures } from '../../src/conformance/util/collect-solver-conformance-failures.util.ts';
 
-import type { SolverInterface } from '../../src/solver/interface/solver.interface';
+import type { SolverInterface } from '../../src/solver/interface/solver.interface.ts';
 
 const brokenSolver: SolverInterface = { solve: () => null, countSolutions: () => 99 };
 const mutatingSolver: SolverInterface = {

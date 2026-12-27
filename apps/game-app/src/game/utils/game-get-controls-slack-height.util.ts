@@ -1,11 +1,11 @@
 import { SpacingConstant } from '@suuudokuuu/theme';
 
-import { ShortScreenHeightConstant } from '../../@generic/constants/short-screen-height.constant';
-import { GameToolsSlotReservedHeightConstant } from '../constant/board-cell-size.constant';
+import { ShortScreenHeightConstant } from '../../@generic/constants/short-screen-height.constant.ts';
+import { GameToolsSlotReservedHeightConstant } from '../constant/board-cell-size.constant.ts';
 
-import { gameGetHintFooterHeight } from './game-get-hint-footer-height.util';
-import { gameGetHintMinHeight } from './game-get-hint-min-height.util';
-import { gameGetNumpadHeight } from './game-get-numpad-height.util';
+import { gameGetHintFooterHeight } from './game-get-hint-footer-height.util.ts';
+import { gameGetHintMinHeight } from './game-get-hint-min-height.util.ts';
+import { gameGetNumpadHeight } from './game-get-numpad-height.util.ts';
 
 export const gameGetControlsSlackHeight = (fontScale: number, screenWidth: number, screenHeight: number): number =>
     Math.max(

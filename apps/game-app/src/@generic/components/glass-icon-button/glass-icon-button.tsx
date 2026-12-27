@@ -1,8 +1,8 @@
 import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
 
-import { AppIconButton } from '../app-icon-button/app-icon-button';
+import { AppIconButton } from '../app-icon-button/app-icon-button.tsx';
 
-import { GlassIconButtonStyles as styles } from './glass-icon-button.styles';
+import { GlassIconButtonStyles as styles } from './glass-icon-button.styles.ts';
 
 import type { ComponentProps } from 'react';
 

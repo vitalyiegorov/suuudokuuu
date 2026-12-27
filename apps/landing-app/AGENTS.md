@@ -30,93 +30,25 @@ The static export lands in `apps/landing-app/out`. Both `apps/landing-app/.next`
 
 ```text
 src/
-├── analytics/
-│   ├── components/          # the inline Microsoft Clarity script tag
-│   ├── constants/           # analytics environment-variable names and Vercel environment values
-│   └── utils/               # buildMicrosoftClarityScript, the cookieless consentv2 snippet
-├── app/                     # App Router routes and native metadata routes
-│   ├── global.css           # system font stack and every visible class, no next/font network fetches
-│   ├── global-not-found.tsx # the 404 document, needed because the site has two root layouts
-│   ├── manifest.ts          # /manifest.webmanifest
-│   ├── robots.ts            # /robots.txt
-│   ├── sitemap.ts           # /sitemap.xml, built from buildIndexablePages()
-│   ├── (en)/                # English root layout and every English route, served from the site root
-│   │   ├── layout.tsx       # <SiteDocument locale="en">, metadataBase, viewport
-│   │   ├── metadata.ts      # home page metadata sidecar, including its translations
-│   │   ├── page.tsx         # English home route
-│   │   ├── guides/          # long-form guide articles built on generated solve data
-│   │   └── techniques/      # /techniques hub plus one folder per technique page
-│   └── [locale]/            # localized root layout and the localized routes, served from /<locale>
-├── chrome/
-│   ├── components/          # site document, header, footer, language switcher, and the comfort-control text-size stepper
-│   ├── constants/           # comfort-scale steps, storage key, CSS custom property name
-│   ├── interfaces/          # comfort-scale step view model
-│   └── utils/               # buildComfortScaleInitScript, the pre-hydration scale script
-├── daily/
-│   ├── components/          # the shared daily puzzle body and the archive day and month lists
-│   ├── constants/           # archive start, build date and the derived archive dates and months
-│   └── utils/               # UTC date and month labels
-├── difficulty/
-│   ├── components/          # prev/next difficulty chain, the playable tier board and its live-board island
-│   ├── constants/           # difficulty display names, ladder order, difficulty page paths, Infinity corpus facts
-│   ├── types/               # RatedDifficultyType, the tiers the rated sample covers
-│   └── utils/               # clue count per difficulty, derived from DIFFICULTY_BANDS, and the tier deep link into /play
-├── hardest/
-│   ├── components/          # famous-puzzle header, board with facts and app and print links, engine walkthrough
-│   ├── constants/           # the named record grids, also read by the printables script
-│   └── interfaces/          # famous puzzle view model
-├── home/
-│   └── components/          # the home page body, rendered by the English and the localized home routes, its technique tiles and level boards
-├── how-to-play/
-│   └── components/          # the how-to-play page body, rendered by the English and the localized routes
-├── i18n/
-│   ├── components/          # IslandLocaleProvider and LocaleProvider, the Lingui context for the solver island
-│   ├── constants/           # CLIENT_MESSAGES, the compiled live-board catalog per locale
-│   ├── locales/             # Lingui catalogs: messages.po plus the compiled messages.ts per locale
-│   └── utils/               # activateLocale, the server-side Lingui activation, and getActiveLocale
-├── indexing/
-│   ├── constants/           # IndexNow env-var name, endpoint and key pattern, llms.txt section names
-│   ├── interfaces/          # the indexable page view model
-│   └── utils/               # buildIndexablePages (the one URL enumeration), llms.txt builder, IndexNow key helpers
-├── learn/
-│   └── components/          # the hint demo and its intent-gated live board island
-├── play/
-│   └── components/          # the open-in-the-app call to action with store badges
-├── puzzle/
-│   ├── components/          # static puzzle board, its rows and cells, and the playable board wrapper
-│   ├── interfaces/          # puzzle board row and cell view models
-│   └── utils/               # givens parser, clue counter, shared-puzzle URL builder
-├── rating/
-│   ├── components/          # tier-ladder and technique-frequency tables, SE range and tier band renderers
-│   ├── constants/           # committed rated puzzle sample and the technique ladder order
-│   ├── interfaces/          # rated sample entry, logical solve result and per-tier report view models
-│   └── utils/               # solvePuzzleLogically and accessors for the committed tier reports
-├── seo/
-│   ├── components/          # JsonLd, PageHeader, the FAQPage/SoftwareApplication/BreadcrumbList schemas, and the visible Breadcrumbs, UpdatedDate and HowTo renderers
-│   ├── constants/           # site identity and schema.org constants
-│   ├── interfaces/          # page metadata and breadcrumb
-│   ├── registries/          # metadata-only aggregators consumed by sitemap.ts
-│   ├── types/               # sitemap change frequency
-│   └── utils/               # metadata factory, locale URLs, alternates, node text extraction
-├── solver/
-│   ├── classes/             # SolvePathBuilder
-│   ├── components/          # entry grid and pad, outcome notices, solution and step list
-│   ├── constants/           # entry grid size, digits and blank characters
-│   ├── interfaces/          # solve path, step, solution and invalid-grid view models
-│   ├── types/               # solver outcome union
-│   └── utils/               # solving, shared-puzzle decoding, entry selection and replacement
-├── story/                   # the scroll story that opens the home page
-│   ├── classes/             # StoryFollower (scroll, input, frame loop), StoryStage (three.js scene, loaded on demand) and their parts
-│   ├── components/          # home-story copy, scenes, level list and the client shell that owns the follower
-│   ├── constants/           # the scene timeline and colours
-│   ├── enums/               # scene names
-│   ├── interfaces/          # story data, tile state and camera view models
-│   └── utils/               # build-time story data, one writer per scene pose, story state attributes
-└── techniques/
-    ├── components/          # zero-JS example board, the playable-board island, TL;DR box, prev/next chain
-    ├── constants/           # field-dom label contracts and technique display names
-    ├── interfaces/          # example view model
-    └── utils/               # buildTechniqueExample, cell labels, step narration
+├── app/           # App Router routes, the two root layouts, global.css and the metadata routes (sitemap, robots, manifest)
+├── @generic/      # site identity: name, origin, links, colours
+├── analytics/     # the inline Microsoft Clarity script tag and its consentv2 snippet
+├── chrome/        # root module: site document, header, footer, language switcher, text-size control
+├── daily/         # the daily puzzle and its archive
+├── difficulty/    # the tier pages, the playable tier board, tier names, order and clue counts
+├── famous-puzzle/ # the named record grids and their walkthrough pages
+├── home/          # the home page, its technique tiles and level boards
+├── i18n/          # locales, Lingui activation, catalogs under locales/ and the client island's messages
+├── indexing/      # buildIndexablePages (the one URL enumeration), the metadata registry, llms.txt, IndexNow
+├── lesson/        # how to play, learn, hints, replay, tips and glossary
+├── printable/     # the printable pages, booklet sizes and PDF labels
+├── product/       # pages about the app itself, store badges, open-in-app and chat buttons, legal pages
+├── puzzle/        # static puzzle board, givens parser, clue counter, shared-puzzle URL
+├── rating/        # the rating guides, the committed sample, tier reports and their tables
+├── seo/           # JSON-LD, page header, breadcrumbs, FAQ, metadata factory, locale URLs, alternates
+├── solver/        # the solver page: entry grid, outcome, solution steps
+├── story/         # the scroll story that opens the home page
+└── technique/     # the technique pages' metadata, example and playable boards, narration, prev/next chain
 ```
 
 ### CSS
@@ -127,7 +59,7 @@ There are no CSS modules. `noPropertyAccessFromIndexSignature` forces `styles['x
 
 The site carries cookieless, anonymous analytics; the game carries none, and the published copy says exactly that. Do not widen either claim without changing the other.
 
-`SiteDocument` (`src/chrome/components/site-document/site-document.tsx`), rendered by both root layouts, renders `<Analytics />` only when `VERCEL` is `1`, `<SpeedInsights />` only when `VERCEL_ENV` is `production`, and `<MicrosoftClarity />` only when `VERCEL_ENV` is `production` and `NEXT_PUBLIC_CLARITY_PROJECT_ID` is set. Those variables exist only during a Vercel build, so a local, fork or CI export contains no analytics markup at all — grep `out/index.html` for `clarity` or `vercel` to prove it. Clarity is an inline `next/script` snippet from `buildMicrosoftClarityScript`, which denies both `ad_Storage` and `analytics_Storage` through `consentv2`, so it never sets a cookie. There is no consent banner because nothing is stored.
+`SiteDocument` (`src/chrome/component/site-document.component.tsx`), rendered by both root layouts, renders `<Analytics />` only when `VERCEL` is `1`, `<SpeedInsights />` only when `VERCEL_ENV` is `production`, and `<MicrosoftClarity />` only when `VERCEL_ENV` is `production` and `NEXT_PUBLIC_CLARITY_PROJECT_ID` is set. Those variables exist only during a Vercel build, so a local, fork or CI export contains no analytics markup at all — grep `out/index.html` for `clarity` or `vercel` to prove it. Clarity is an inline `next/script` snippet from `buildMicrosoftClarityScript`, which denies both `ad_Storage` and `analytics_Storage` through `consentv2`, so it never sets a cookie. There is no consent banner because nothing is stored.
 
 Funnel events go through `track()` from `@vercel/analytics`, called from client islands that already exist: `island_opened` and `walkthrough_started` from the technique board island, `solver_used` from the solver workbench, `board_opened` from the difficulty board island, `comfort_scale_set` from the comfort control. Never add a `'use client'` boundary just to fire an event, and never send anything a reader typed — the technique name, the difficulty tier, the solver outcome kind and the comfort step id are the whole payload vocabulary.
 
@@ -138,7 +70,7 @@ Funnel events go through `track()` from `@vercel/analytics`, called from client 
 The home page opens with 729 glass tiles that tell one story while the reader scrolls: field, cube, board, hint, levels, dusk.
 
 - `buildStoryData` derives every digit on screen from real puzzles at build time and throws when the opening clues do not match the slice of the cube they come from.
-- `STORY_SCENES` in `src/story/constants/story-timeline.constant.ts` is the only place that sets how long a scene holds. The section height follows from it.
+- `STORY_SCENES` in `src/story/constant/story-scenes.constant.ts` is the only place that sets how long a scene holds. The section height follows from it.
 - `StoryFollower` writes the state to `data-*` attributes on `.story` and `<html>`, and `global.css` reacts to them. Words, header and buttons move with CSS `opacity` and `transform` only, so they stay on the compositor. Do not animate layout properties there.
 - The stacked layout is the default. The sticky story applies only under `(scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 30rem)`, which `global.css` and `StoryShell` repeat, so readers without JavaScript, with Reduce Motion or with a very short screen get every scene as a still picture with the same words.
 - On an iPhone the live picture runs on behind Safari's status bar and address bar. Safari cuts sticky and fixed elements off at those bars, so there the frame is `position: absolute` and a scroll-driven `translate` keeps it in the window, `.story__canvas` reaches `--story-bleed` past the frame, and the header is `absolute` until the story is over. `viewport-fit=cover` in `SITE_VIEWPORT` allows it, and `body` keeps the content out of the notch.
@@ -150,17 +82,17 @@ The home page opens with 729 glass tiles that tell one story while the reader sc
 
 ### Comfort scale
 
-`--landing-scale` (defined in `:root`, default `1`) is the one control point for reader-driven text and board sizing. `html { font-size: calc(100% * var(--landing-scale, 1)); }` scales every `rem`-based size site-wide, and `--landing-cell-size` folds the same variable into its `clamp()` so the board grows with it too. `ComfortControl` (`src/chrome/components/comfort-control/comfort-control.tsx`) is the client-island stepper in `SiteHeader` that writes the chosen step's scale to that custom property via `element.style.setProperty` and persists the step id to `localStorage` under `COMFORT_SCALE_STORAGE_KEY` (`src/chrome/constants/comfort-scale.constant.ts`). `buildComfortScaleInitScript` (`src/chrome/utils/build-comfort-scale-init-script.util.ts`) renders the same steps into a small inline `<script>` placed as the first child of `<body>` in the root layout, so a repeat visitor's saved scale applies before the rest of the page paints, with no flash and no server dependency. Without JavaScript the control renders as inert static buttons and every size falls back to the `1` default, so the exported HTML never changes.
+`--landing-scale` (defined in `:root`, default `1`) is the one control point for reader-driven text and board sizing. `html { font-size: calc(100% * var(--landing-scale, 1)); }` scales every `rem`-based size site-wide, and `--landing-cell-size` folds the same variable into its `clamp()` so the board grows with it too. `ComfortControl` (`src/chrome/component/comfort-control.component.tsx`) is the client-island stepper in `SiteHeader` that writes the chosen step's scale to that custom property via `element.style.setProperty` and persists the step id to `localStorage` under `COMFORT_SCALE.STORAGE_KEY` (`src/chrome/constant/comfort-scale.constant.ts`). `buildComfortScaleInitScript` (`src/chrome/util/build-comfort-scale-init-script.util.ts`) renders the same steps into a small inline `<script>` placed as the first child of `<body>` in the root layout, so a repeat visitor's saved scale applies before the rest of the page paints, with no flash and no server dependency. Without JavaScript the control renders as inert static buttons and every size falls back to the `1` default, so the exported HTML never changes.
 
 ## Hard Rules
 
 ### 1. One static route file per SEO page
 
-Every SEO page lives at its own `src/app/(en)/<route>/page.tsx`. Never collapse content pages into a dynamic `src/app/[slug]/page.tsx`. The `[locale]` segment only selects the language of a route that also exists in English, see Localization below. The daily sudoku archive is the other exception, because its URL set is a function of the build date: `daily-sudoku/[date]` and `daily-sudoku/archive/[month]` enumerate `DAILY_ARCHIVE_DATES` and `DAILY_ARCHIVE_MONTHS` through `generateStaticParams` with `dynamicParams = false`, render one shared body, and build their sidecars with a function in the sibling `metadata.ts`. See The daily sudoku below. Adding a page means adding a route folder; deleting a page means deleting that folder. `sitemap.ts` and future listing pages are the only legitimate enumeration endpoints.
+Every SEO page lives at its own `src/app/(en)/<route>/page.ts`. Never collapse content pages into a dynamic `src/app/[slug]/page.tsx`. The `[locale]` segment only selects the language of a route that also exists in English, see Localization below. The daily sudoku archive is the other exception, because its URL set is a function of the build date: `daily-sudoku/[date]` and `daily-sudoku/archive/[month]` enumerate `DAILY_ARCHIVE_DATES` and `DAILY_ARCHIVE_MONTHS` through `generateStaticParams` with `dynamicParams = false`, render one shared body, and build their sidecars with a function in `src/daily/util`. See The daily sudoku below. A page is its route folder, its screen and its sidecar; add or delete the three together. `sitemap.ts` and future listing pages are the only legitimate enumeration endpoints.
 
-### 2. Copy stays in the page file
+### 2. Copy stays in the screen file
 
-Per-page visible copy — section headings, prose, bullets, FAQ questions and answers, CTA text, legal text — is written inline as JSX in the route `page.tsx`. A reader must be able to grep a visible sentence and land on the route that renders it. A localized page is the exception: its copy is written once with `<Trans>` in a page component under `src/<domain>/components/<page>`, which both the English and the `[locale]` route render, so the grep lands on that component.
+Per-page visible copy — section headings, prose, bullets, FAQ questions and answers, CTA text, legal text — is written inline as JSX in the page's screen, `src/<module>/screen/<page>.screen.tsx`. The route `page.ts` only exports the metadata and the screen, or in a `page.tsx` a one-line component when the screen needs a value from the route, such as the locale or the date. A reader must be able to grep a visible sentence and land on the one file that holds it. A localized page writes its copy with `<Trans>`, and both the English and the `[locale]` route render its screen.
 
 The `<h1>` is the one exception: it lives in the sidecar as `headline` and is rendered by `PageHeader`. On articles it is also the `Article` schema headline. The home route renders a plain `<h1>` using `resolvePageHeadline(homePageMetadata)` so the hero has no updated-date line. Other routes use `PageHeader`.
 
@@ -168,15 +100,15 @@ Do not move body copy into registries, keyed content objects, string arrays, slu
 
 ### 3. Registries hold metadata only
 
-`src/seo/registries/*.registry.ts` aggregates page-owned metadata sidecars for `sitemap.ts` and listing pages. Allowed fields are stable metadata and relationships only: `path`, `title`, `metaTitle`, `metaDescription`, `publishedAt`, `updatedAt`, `changeFrequency`, `priority`, image descriptors, and relationship slugs.
+`src/indexing/constant/page-metadata-registry.constant.ts` aggregates page-owned metadata sidecars for `sitemap.ts` and listing pages. Allowed fields are stable metadata and relationships only: `path`, `title`, `metaTitle`, `metaDescription`, `publishedAt`, `updatedAt`, `changeFrequency`, `priority`, image descriptors, and relationship slugs.
 
 Never allowed in a registry: FAQ bodies, hero bullets, section prose, comparison rows, benefit cards, CTA copy.
 
-A route page never re-discovers itself with `.find(...)` against a registry. It imports its sibling `./metadata` directly.
+A route page never re-discovers itself with `.find(...)` against a registry. It imports its own sidecar directly.
 
 ### 4. Metadata sidecars are required and carry dates
 
-Every `page.tsx` has a sibling `metadata.ts` exporting a `PageMetadataInterface` object. `publishedAt` and `updatedAt` are required by the type, so TypeScript guarantees every page carries a freshness signal into `sitemap.ts`, into the `Article` schema, into the visible `<time>` line and into the Open Graph date tags. There are no fallback dates and no central last-modified map.
+Every page has a sidecar `src/<module>/metadata/<page>.metadata.ts` exporting a `PageMetadataInterface` object. `publishedAt` and `updatedAt` are required by the type, so TypeScript guarantees every page carries a freshness signal into `sitemap.ts`, into the `Article` schema, into the visible `<time>` line and into the Open Graph date tags. There are no fallback dates and no central last-modified map.
 
 `title` is the short name used by breadcrumbs, prev/next chains and `llms.txt`. `headline` is the rendered `<h1>`, optional and falling back to `title`. `PageHeader` renders the `<h1>` and article routes render `ArticleSchema` explicitly with the same resolved value. Home and collection hubs omit `ArticleSchema`, so a page never states its own name twice. See `docs/seo-pages.md` §2.2.
 
@@ -194,7 +126,7 @@ export const howToPlayPageMetadata: PageMetadataInterface = {
 };
 ```
 
-The page exports `export const metadata = buildPageMetadata(howToPlayPageMetadata);` and the registry imports the same sidecar. Metadata is never hand-assembled in a route file.
+The route exports `export const metadata = buildPageMetadata(howToPlayPageMetadata);` and the registry imports the same sidecar. Metadata is never hand-assembled in a route file.
 
 ### 5. Composition shells provide chrome only
 
@@ -202,7 +134,7 @@ A shell may own layout, header, footer, breadcrumbs, JSON-LD placement, and spac
 
 ### 6. Multi-entry content is one typed list
 
-Repeated authored content (FAQ entries, how-to steps, feature lists, breadcrumb items) is a `const` list in the route file, passed to the component that renders it:
+Repeated authored content (FAQ entries, how-to steps, feature lists, breadcrumb items) is a `const` list in the screen, passed to the component that renders it:
 
 ```tsx
 const FAQ_ENTRIES = [{ question: 'Is Suuudokuuu free?', answer: 'Yes. The game is free, ad-free and works offline.' }];
@@ -228,7 +160,7 @@ Root-level files that are not routes — `llms.txt` and the IndexNow key file �
 
 ### 9. One URL enumeration
 
-`buildIndexablePages()` in `src/indexing/utils/build-indexable-pages.util.ts` is the only enumeration of the site's URLs. `sitemap.ts`, `llms.txt` and `scripts/submit-indexnow.ts` all derive from it. Never build a submitted or sitemap URL list from `PAGE_METADATA_REGISTRY`; other registry readers, such as the site header and the Open Graph image generator, do not produce URL lists — two enumerations drift, and a submitted set that no longer matches the crawlable set corrupts search-console signals. See `docs/seo-pages.md` §4 and `docs/indexing.md`.
+`buildIndexablePages()` in `src/indexing/util/build-indexable-pages.util.ts` is the only enumeration of the site's URLs. `sitemap.ts`, `llms.txt` and `scripts/submit-indexnow.ts` all derive from it. Never build a submitted or sitemap URL list from `PAGE_METADATA_REGISTRY`; other registry readers, such as the site header and the Open Graph image generator, do not produce URL lists — two enumerations drift, and a submitted set that no longer matches the crawlable set corrupts search-console signals. See `docs/seo-pages.md` §4 and `docs/indexing.md`.
 
 ### 10. No network fonts
 
@@ -236,7 +168,7 @@ Do not add `next/font/google`. Offline CI builds must not depend on font downloa
 
 ### 11. Brand constants live in one module
 
-Site name, origin, locales, tagline, description and theme colors live in `src/seo/constants/site.constant.ts`. Do not re-declare the origin or the site name anywhere else. URLs are built with `buildLocaleUrl`, canonical and hreflang with `buildAlternates` / `buildLanguageAlternates`.
+Site name, origin, description and theme color live in `src/@generic/constant/site-*.constant.ts`, the locales in `src/i18n/constant`. Do not re-declare the origin or the site name anywhere else. URLs are built with `buildLocaleUrl`, canonical and hreflang with `buildAlternates` / `buildLanguageAlternates`.
 
 ### 12. A localized page is published only when it is fully translated
 
@@ -246,24 +178,24 @@ There is no English fallback under a locale URL. See Localization below.
 
 English is served from the site root. Every other locale is served under `/<locale>`, where the segment is the lowercase BCP 47 tag and the hreflang value is the tag itself: `es` is `/es`, `pt-BR` is `/pt-br`. The codes follow the app's thirteen languages: `uk`, `ar`, `bn`, `zh`, `en`, `fr`, `de`, `hi`, `id`, `pt-BR` (the app's `pt` catalog), `es`, `sv` and `ur`.
 
-- `SUPPORTED_LOCALES` in `site.constant.ts` lists only the locales that have a landing catalog. Adding a locale means appending its code there and to `LOCALE_NAMES`, running `i18n:sync`, and translating its `messages.po`.
+- `SUPPORTED_LOCALES` in `src/i18n/constant/supported-locales.constant.ts` lists only the locales that have a landing catalog. Adding a locale means appending its code there and to `LOCALE_NAMES`, running `i18n:sync`, and translating its `messages.po`.
 - A page is published in a locale when its sidecar has a `translations.<locale>` entry carrying the translated `title`, `headline`, `metaTitle` and `metaDescription`. `getPageLocales` turns that into the page's locale list, which drives `generateStaticParams` in the `[locale]` route, the hreflang alternates, the sitemap, `llms.txt`, IndexNow and the header's `LanguageSwitcher`. Sidecars stay plain strings, because scripts and Playwright specs import them without the Lingui macro transform.
-- Body copy goes through Lingui macros. `lingui compile --strict` (run by `i18n:sync`, so by `bun run i18n:check` in CI) fails on any untranslated message, and `lingui/no-unlocalized-strings` lints the localized modules listed in the root `.oxlintrc.json`; add a page's component folder there when localizing it. One catalog per locale means every catalog locale translates every macro message; split the catalog per page once two localized pages need different locale sets.
+- Body copy goes through Lingui macros. `lingui compile --strict` (run by `i18n:sync`, so by `bun run i18n:check` in CI) fails on any untranslated message, and `lingui/no-unlocalized-strings` lints the localized modules listed in the root `.oxlintrc.json`; add a page's screen and components there when localizing it. One catalog per locale means every catalog locale translates every macro message; split the catalog per page once two localized pages need different locale sets.
 - `SiteDocument` renders `<html lang dir>`, with `dir="rtl"` for `RIGHT_TO_LEFT_LOCALES` (`ar`, `ur`), and activates the locale for server components through `activateLocale`. A localized page component calls `activateLocale` too, because Next renders layouts and pages independently. `extractNodeText` resolves `<Trans>` children through the active locale, so FAQ and feature JSON-LD stay in the page's language.
 - Strings are resolved on the server wherever a client component can take them as props (header controls, the board's play button). Only the live boards translate on the client: their strings live in the files listed as `CLIENT_MESSAGE_SOURCES` in `lingui.config.ts`, which compile into a separate `client/messages` catalog. The difficulty and technique live boards import `CLIENT_MESSAGES` themselves and build their own `setupI18n` instance for the document's `lang`, so the Lingui runtime and every client catalog load with the on-demand live-board chunk and never with the page. The solver workbench, which renders eagerly, is wrapped in `IslandLocaleProvider` instead. Pages without a live board ship no Lingui runtime and no messages.
 - `bun run --cwd apps/landing-app check:hreflang` reads `out/` after a build and fails unless every page lists itself and an `x-default` that points to its English URL, every alternate exists in the export and declares the same cluster, and `sitemap.xml` carries exactly the same clusters. The web E2E workflow and the production deploy run it after the landing build.
-- Localized today, in every app locale: the home page, the `/sudoku` hub and its seven tier landers, `/how-to-play`, and the `/printable` hub and its seven tier pages. Their bodies live in `src/home`, `src/difficulty/components/*-page`, `src/how-to-play` and `src/printable/components/printable-*-page`.
+- Localized today, in every app locale: the home page, the `/sudoku` hub and its seven tier landers, `/how-to-play`, and the `/printable` hub and its seven tier pages. Their screens are the ones the `lingui/no-unlocalized-strings` override in the root `.oxlintrc.json` lists; English-only screens share the `lesson` and `printable` folders.
 - Shared primitives localize themselves from the active locale (`getActiveLocale`): `PageHeader`, `ArticleSchema`, `ItemListSchema` and `PageChainLink` take the English sidecar and read its translation, and every internal link goes through `buildLocalizedPagePath(pageMetadata)`, which points at the reader's locale when that page is published in it and at the English page otherwise.
-- `scripts/generate-printables.ts` writes a tier booklet set per entry in `PRINTABLE_PDF_LABELS` (`src/printable/constants/printable-pdf-labels.constant.ts`): English under `/printable`, the others under `/<locale>/printable`. Latin-script locales use the standard PDF fonts. The page drawing lives in `scripts/utils/create-printable-document.util.ts`, and the locales in its `EMBEDDED_FONTS` (`ar`, `uk`) embed a subset of an `@expo-google-fonts` family instead; Inter, Noto Sans, PT Sans and Arimo lose glyphs when `@pdf-lib/fontkit` subsets them, so render a new family before you use it. Arabic is shaped by `@pdf-lib/fontkit`, which reverses the whole line, so the script reverses Latin and digit runs first; GPOS positioning is not applied, so an Arabic font must carry its letters with their dots as whole glyphs and labels stay free of vowel marks. `PrintableDownloadCard` links the localized file when it exists and the English one otherwise.
+- `scripts/generate-printables.ts` writes a tier booklet set per entry in `PRINTABLE_PDF_LABELS` (`src/printable/constant/printable-pdf-labels.constant.ts`): English under `/printable`, the others under `/<locale>/printable`. Latin-script locales use the standard PDF fonts. The page drawing lives in `scripts/utils/create-printable-document.util.ts`, and the locales in its `EMBEDDED_FONTS` (`ar`, `uk`) embed a subset of an `@expo-google-fonts` family instead; Inter, Noto Sans, PT Sans and Arimo lose glyphs when `@pdf-lib/fontkit` subsets them, so render a new family before you use it. Arabic is shaped by `@pdf-lib/fontkit`, which reverses the whole line, so the script reverses Latin and digit runs first; GPOS positioning is not applied, so an Arabic font must carry its letters with their dots as whole glyphs and labels stay free of vowel marks. `PrintableDownloadCard` links the localized file when it exists and the English one otherwise.
 - `LanguageSwitcher` is a `<details>` disclosure inside the `Language` navigation, so thirteen languages fit the header and the menu works without JavaScript.
 - Not localized yet: the technique pages, guides, solver and the other English-only pages; Open Graph images (a localized page reuses the English image); the technique and solver step narration; technique names in links; the large-print and blank-grid PDFs and the `bn`, `hi`, `ur` and `zh` booklets; and the store badge artwork.
 
 ## Adding a page
 
-1. Create `src/app/(en)/<route>/page.tsx` and its sibling `metadata.ts`.
-2. Export `metadata` from the page with `buildPageMetadata(<page>Metadata)`.
-3. Register the sidecar in `src/seo/registries/page-metadata.registry.ts`.
-4. Write the body copy inline in the page.
+1. Create the sidecar `src/<module>/metadata/<page>.metadata.ts`, the screen `src/<module>/screen/<page>.screen.tsx` and the route `src/app/(en)/<route>/page.ts`.
+2. Export `metadata` from the route with `buildPageMetadata(<page>Metadata)`, and the screen as its default export.
+3. Register the sidecar in `src/indexing/constant/page-metadata-registry.constant.ts`.
+4. Write the body copy inline in the screen.
 5. Add JSON-LD with the schema components where it applies.
 6. Run `bun run --cwd apps/landing-app ts` and `bun run --cwd apps/landing-app lint`, then the root validation sequence.
 
@@ -288,11 +220,11 @@ Filtering the registry matters. `findNextStep` returns the first strategy in the
 To add a technique page:
 
 1. Find a board where the technique fires. Boards from `packages/techniques/test/**/*.test.ts` work, and so does any real solve position.
-2. Create `src/app/(en)/techniques/<slug>/metadata.ts` with `...buildTechniquePageNames(SolutionTechniqueEnum.<Member>)` in place of `title` and `headline` and a keyword-first `metaTitle`, and register it in `page-metadata.registry.ts`.
+2. Create `src/technique/metadata/<slug>-page.metadata.ts` with `...buildTechniquePageNames(SolutionTechniqueEnum.<Member>)` in place of `title` and `headline` and a keyword-first `metaTitle`, and register it in `page-metadata-registry.constant.ts`.
 3. Copy the structure of an existing technique page: `TechniquePageHeader metadata=`, a definition-first opening sentence, `TechniqueSummary`, prose sections, `TechniqueWorkedExample`, `HowTo` with its `steps`, a mistakes list, `FaqPage` with its `entries`, and `TechniqueNavigation`.
 4. Pass the page’s `SolutionTechniqueEnum` member as the `technique` prop to `TechniqueNavigation`. Its previous and next links derive from `TECHNIQUE_PAGE_LADDER`; never hand-wire neighbouring sidecars.
 5. Write 600 to 900 words of copy inline. Use typographic apostrophes; `react/no-unescaped-entities` rejects raw `'` in JSX text.
-6. Keep the `max-lines-per-function` disable on the page component. Long-form copy in a route file is the reason it is there.
+6. A screen may be long: `max-lines-per-function` is off for screens, because a page is one long piece of text and markup.
 
 ## The playable-board island
 
@@ -301,7 +233,7 @@ To add a technique page:
 - The static `<table class="sudoku-board">`, its candidate grid, and the `solver-output` list are always in the exported HTML, inside the static panel of an ARIA tablist. The panel stays in the DOM after the island mounts, and switching tabs only changes its visibility. View-source is the crawlability contract; never move the table behind a client-only render.
 - The island mounts on user intent, not on visibility. `TechniquePlayableBoard` ships the tablist and its view/loading state; the engine arrives through `next/dynamic(..., { ssr: false })` when the reader presses “Try it on a live board”. On-visible gating would charge every scrolling reader the full `field-core` + `field-dom` + `techniques` + `generator` payload for a widget most readers never touch, so intent gating is the rule here. The island chunk must never appear in the page's script or preload list.
 - `TechniqueLiveBoard` owns the engine: `new FieldEngine({ sudokuString: board, difficulty, showAutoCandidates: true })`, `getGivenCellKeys(board)`, and `findStepScript(engine.Sudoku, createTechniqueStrategies().filter(...))` narrowed to the page's technique — the same narrowing `buildTechniqueExample` uses, which is why the walkthrough reproduces the static solver output exactly.
-- `field-dom` ships no strings. `FIELD_LABELS` in `src/techniques/constants/field-labels.constant.ts` supplies every control label, and `renderTechniqueNarration` turns the structured `{ technique, cells, values }` payload into prose generically for all 31 pages. Do not hand-write per-technique narration.
+- `field-dom` ships no strings. `buildFieldLabels` in `src/technique/util/build-field-labels.util.ts` supplies every control label, and `renderTechniqueNarration` turns the structured `{ technique, cells, values }` payload into prose generically for all 31 pages. Do not hand-write per-technique narration.
 - Theming happens by overriding `--field-*` custom properties on `.technique-embed__live` in `global.css`. The packaged stylesheet is wrapped in `@layer field-dom`, so the unlayered landing rules win. Map every colour to the existing `--landing-*` token so the live board matches the static table.
 
 ## The difficulty board island
@@ -314,17 +246,17 @@ Every `/sudoku/<tier>` lander renders `DifficultyBoard difficulty=` directly und
 
 ## The daily sudoku
 
-`/daily-sudoku` shows the build day's puzzle and `/daily-sudoku/<YYYY-MM-DD>` keeps every day from `DAILY_ARCHIVE_START_DATE` (`src/daily/constants/daily-archive.constant.ts`) up to the build date, paginated by `/daily-sudoku/archive/<YYYY-MM>`. Every board comes from `forgeSerializablePuzzle(getDailyDifficulty(date), getDailyPuzzleSeed(date))`, the exact call the app's daily challenge makes, so the page and the app show the same grid for a UTC date. The archive is derived, never stored: a past day renders the same board on every build.
+`/daily-sudoku` shows the build day's puzzle and `/daily-sudoku/<YYYY-MM-DD>` keeps every day from `DAILY_ARCHIVE_START_DATE` (`src/daily/constant/daily-archive-dates.constant.ts`) up to the build date, paginated by `/daily-sudoku/archive/<YYYY-MM>`. Every board comes from `forgeSerializablePuzzle(getDailyDifficulty(date), getDailyPuzzleSeed(date))`, the exact call the app's daily challenge makes, so the page and the app show the same grid for a UTC date. The archive is derived, never stored: a past day renders the same board on every build.
 
 The build date is `LANDING_BUILD_DATE` when it is a `YYYY-MM-DD` string, else today in UTC. The production workflow sets it and turbo hashes it, so a cached landing build is never replayed on a later day, and a daily `schedule` trigger on `deploy-production.yml` rebuilds and deploys the latest release. Web E2E pins `LANDING_BUILD_DATE` to a fixed day (build with the same value to reproduce `check:content-overlap` locally), so the content-overlap baseline, the daily JSON-LD spec and the cached build do not change with the calendar; to move it, change the date there, rebuild the landing export with the same `LANDING_BUILD_DATE`, and rerun `check:content-overlap --write-baseline` in the same commit. Each day page runs one `SolvePathBuilder` solve at build time; the month and recent-day lists read only the date and the tier.
 
 ## Guide pages and the generated solve data
 
-The guides under `src/app/(en)/guides` publish measured numbers, never hand-written ones. `TierLadderTable` and `TechniqueFrequencyTable` call `getTierTechniqueReports()` during static generation; the reports are committed in `tier-technique-reports.constant.ts` and both guides read that same data.
+The guides under `src/app/(en)/guides` publish measured numbers, never hand-written ones. `TierLadderTable` and `TechniqueFrequencyTable` read `TIER_TECHNIQUE_REPORTS` during static generation; the reports are committed in `tier-technique-reports.constant.ts` and both guides read that same data.
 
-`RATING_SAMPLE_PUZZLES` in `src/rating/constants/rating-sample.constant.ts` is a committed, fixed sample of `RATING_SAMPLE_SIZE` rated puzzles per difficulty, each entry a `{ puzzle, rating, isRatingCeiling }` record. Sourcing is random and the Hell corpus is large, so the sample is frozen in source to keep every build deterministic and every published number reproducible. The file is written by `scripts/generate-rating-sample.ts` (`bun run --cwd apps/landing-app generate:rating-sample`): the five generated tiers come from `forgePuzzle(difficulty)` in `@suuudokuuu/puzzle-forge`, retried until the board is in band so the sample proves the tier contract; the Hell entries are spread evenly across `@suuudokuuu/hell-corpus`, which carry a verified rating. The same script writes the derived reports, and `check:tier-reports` checks them against the fixed sample. Regenerating the sample changes every number on both guides, the six rated difficulty landers and their printable booklets, so treat it as data, not as code to tidy.
+`RATING_SAMPLE_PUZZLES` in `src/rating/constant/rating-sample-puzzles.constant.ts` is a committed, fixed sample of `RATING_SAMPLE_SIZE` rated puzzles per difficulty, each entry a `{ puzzle, rating, isRatingCeiling }` record. Sourcing is random and the Hell corpus is large, so the sample is frozen in source to keep every build deterministic and every published number reproducible. The file is written by `scripts/generate-rating-sample.ts` (`bun run --cwd apps/landing-app generate:rating-sample`): the five generated tiers come from `forgePuzzle(difficulty)` in `@suuudokuuu/puzzle-forge`, retried until the board is in band so the sample proves the tier contract; the Hell entries are spread evenly across `@suuudokuuu/hell-corpus`, which carry a verified rating. The same script writes the derived reports, and `check:tier-reports` checks them against the fixed sample. Regenerating the sample changes every number on both guides, the six rated difficulty landers and their printable booklets, so treat it as data, not as code to tidy.
 
-The sample, the tier reports and both guide tables cover the six tiers in `RATED_DIFFICULTY_LADDER`, typed `RatedDifficultyType`; `DIFFICULTY_LADDER`, `DIFFICULTY_NAMES` and `DIFFICULTY_PAGE_PATHS` cover every `DifficultyEnum` member. Infinity is deliberately outside the rated sample: its puzzles carry the SE ratings independent raters publish, above `SE_RATING_CEILING`, and our technique ladder cannot finish any of them, so they would put unmeasured numbers into tables that promise measured ones. The Infinity lander and booklet read their facts from `src/difficulty/constants/infinity-corpus.constant.ts`, which derives the rating and clue ranges from `@suuudokuuu/hell-corpus`, and the booklet prints the first `PRINTABLE_BOOKLET_SIZE` records of that corpus unchanged. Keep each entry on one line: the generator emits tier arrays at top level precisely so a full entry fits inside the 140-column print width and the file stays under the `max-lines` limit.
+The sample, the tier reports and both guide tables cover the six tiers in `RATED_DIFFICULTY_LADDER`, typed `RatedDifficultyType`; `DIFFICULTY_LADDER`, `DIFFICULTY_NAMES` and `DIFFICULTY_PAGE_PATHS` cover every `DifficultyEnum` member. Infinity is deliberately outside the rated sample: its puzzles carry the SE ratings independent raters publish, above `SE_RATING_CEILING`, and our technique ladder cannot finish any of them, so they would put unmeasured numbers into tables that promise measured ones. The Infinity lander and booklet read their facts from `src/difficulty/constant/infinity-*.constant.ts`, which derive the rating and clue ranges from `@suuudokuuu/hell-corpus`, and the booklet prints the first `PRINTABLE_BOOKLET_SIZE` records of that corpus unchanged. Keep each entry on one line: the generator emits tier arrays at top level precisely so a full entry fits inside the 140-column print width and the file stays under the `max-lines` limit.
 
 Clue counts come from `DIFFICULTY_BANDS` in `@suuudokuuu/puzzle-forge` via `getDifficultyClueCount`. Never read `defaultSudokuConfig.difficultyBlankCells` for a published number: that table is frozen legacy inference for pre-band shared links and no longer describes generated puzzles.
 

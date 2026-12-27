@@ -1,7 +1,7 @@
-import { GRID_CELL_COUNT } from '../../solver/constant/grid-cell-count.constant';
-import { UNIQUENESS_COUNT_LIMIT } from '../../solver/constant/uniqueness-count-limit.constant';
+import { GRID_CELL_COUNT } from '../../solver/constant/grid-cell-count.constant.ts';
+import { UNIQUENESS_COUNT_LIMIT } from '../../solver/constant/uniqueness-count-limit.constant.ts';
 
-import type { SolverConformanceCaseInterface } from '../interface/solver-conformance-case.interface';
+import type { SolverConformanceCaseInterface } from '../interface/solver-conformance-case.interface.ts';
 
 const VALID_FULL_GRID = '123456789456789123789123456214365897365897214897214365531642978642978531978531642';
 const ROYLE_17 = '000000010400000000020000000000050407008000300001090000300400200050100000000806000';

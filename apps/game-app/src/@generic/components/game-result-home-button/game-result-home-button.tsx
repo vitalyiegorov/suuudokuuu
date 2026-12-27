@@ -1,9 +1,9 @@
 import LucideHouse from 'lucide-react-native/icons/house';
 import { use } from 'react';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { HomeHrefConstant } from '../../constants/home-href.constant';
-import { GlassIconButton } from '../glass-icon-button/glass-icon-button';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { HomeHrefConstant } from '../../constants/home-href.constant.ts';
+import { GlassIconButton } from '../glass-icon-button/glass-icon-button.tsx';
 
 import type { ComponentProps } from 'react';
 

@@ -1,4 +1,4 @@
-import type { BetaRelease } from './beta-release.interface.js';
+import type { BetaRelease } from './beta-release.interface.ts';
 
 const DevelopmentAppTitle = 'suuudokuuu (Dev)';
 const XmlDeclaration = '<?xml version="1.0" encoding="UTF-8"?>';

@@ -1,16 +1,16 @@
 import { createCanvas } from '@napi-rs/canvas';
 import jpeg from 'jpeg-js';
 
-import { GRID_VISION } from '../../src/@generic/constant/grid-vision.constant';
-import { findGridBoard } from '../../src/board/util/find-grid-board.util';
-import { readGridGlyphs } from '../../src/glyph/util/read-grid-glyphs.util';
+import { GRID_VISION } from '../../src/@generic/constant/grid-vision.constant.ts';
+import { findGridBoard } from '../../src/board/util/find-grid-board.util.ts';
+import { readGridGlyphs } from '../../src/glyph/util/read-grid-glyphs.util.ts';
 
-import { WHOLE_IMAGE_REGION, drawCanvasRegion, readCanvasImage } from './read-canvas-region';
-import { createPhoneScreenshotRenderer } from './render-phone-screenshot';
-import { createFlatGridRenderer, photographCanvas } from './render-synthetic-photo';
-import { SeededRandom } from './seeded-random';
+import { WHOLE_IMAGE_REGION, drawCanvasRegion, readCanvasImage } from './read-canvas-region.ts';
+import { createPhoneScreenshotRenderer } from './render-phone-screenshot.ts';
+import { createFlatGridRenderer, photographCanvas } from './render-synthetic-photo.ts';
+import { SeededRandom } from './seeded-random.ts';
 
-import type { RgbaImageInterface } from '../../src/image/interface/rgba-image.interface';
+import type { RgbaImageInterface } from '../../src/image/interface/rgba-image.interface.ts';
 
 const { GRID_SIZE } = GRID_VISION;
 export const TRAINING = { seed: 606, photoCount: 1500, flatCount: 700, screenshotCount: 240 };

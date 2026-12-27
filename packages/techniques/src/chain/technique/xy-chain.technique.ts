@@ -1,15 +1,15 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { CandidateContext } from '../../@generic/class/candidate-context.class';
-import { ChainLinkEnum } from '../../@generic/enum/chain-link.enum';
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import { compareCells } from '../../@generic/util/compare-cells.util';
-import { getBivalueCells } from '../../@generic/util/get-bivalue-cells.util';
-import { isBivalueCell } from '../../@generic/util/is-bivalue-cell.util';
-import { AbstractShortestChainTechnique } from '../class/abstract-shortest-chain-technique.class';
+import { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import { ChainLinkEnum } from '../../@generic/enum/chain-link.enum.ts';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import { compareCells } from '../../@generic/util/compare-cells.util.ts';
+import { getBivalueCells } from '../../@generic/util/get-bivalue-cells.util.ts';
+import { isBivalueCell } from '../../@generic/util/is-bivalue-cell.util.ts';
+import { AbstractShortestChainTechnique } from '../class/abstract-shortest-chain-technique.class.ts';
 
-import type { ChainCandidateInterface } from '../../@generic/interface/chain-candidate.interface';
-import type { XYChainNodeInterface } from '../interface/xy-chain-node.interface';
+import type { ChainCandidateInterface } from '../../@generic/interface/chain-candidate.interface.ts';
+import type { XYChainNodeInterface } from '../interface/xy-chain-node.interface.ts';
 
 const XY_CHAIN_MIN_CELLS = 3;
 

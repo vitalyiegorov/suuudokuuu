@@ -2,14 +2,14 @@ import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant';
-import { GRID_CELL_COUNT } from '../../@generic/constant/grid-cell-count.constant';
-import { GRID_EMPTY_CELL } from '../../@generic/constant/grid-empty-cell.constant';
-import { isValidCellIndex } from '../../@generic/util/is-valid-cell-index.util';
-import { isValidCellValue } from '../../@generic/util/is-valid-cell-value.util';
-import { stringToUint8Array } from '../util/string-to-uint8-array.util';
+import { BIT_ENCODING } from '../../@generic/constant/bit-encoding.constant.ts';
+import { GRID_CELL_COUNT } from '../../@generic/constant/grid-cell-count.constant.ts';
+import { GRID_EMPTY_CELL } from '../../@generic/constant/grid-empty-cell.constant.ts';
+import { isValidCellIndex } from '../../@generic/util/is-valid-cell-index.util.ts';
+import { isValidCellValue } from '../../@generic/util/is-valid-cell-value.util.ts';
+import { stringToUint8Array } from '../util/string-to-uint8-array.util.ts';
 
-import type { SolutionStepInterface } from '../../@generic/interface/solution-step.interface';
+import type { SolutionStepInterface } from '../../@generic/interface/solution-step.interface.ts';
 
 export class SudokuStringEncoder {
     private readonly bitsPerClue = BIT_ENCODING.cellIndexBits + BIT_ENCODING.valueBits;

@@ -5,17 +5,17 @@ import { View } from 'react-native';
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant';
-import { dailyGetWeekDays } from '../../utils/daily-get-week-days.util';
-import { DailyCard } from '../daily-card/daily-card';
-import { DailyWeekDay } from '../daily-week-day/daily-week-day';
-import { DailyWeekStripSelectors } from '../daily-week-strip/daily-week-strip.selectors';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant.ts';
+import { dailyGetWeekDays } from '../../utils/daily-get-week-days.util.ts';
+import { DailyCard } from '../daily-card/daily-card.tsx';
+import { DailyWeekDay } from '../daily-week-day/daily-week-day.tsx';
+import { DailyWeekStripSelectors } from '../daily-week-strip/daily-week-strip.selectors.ts';
 
-import { DailyWeekCardSelectors } from './daily-week-card.selectors';
-import { DailyWeekCardStyles as styles } from './daily-week-card.styles';
+import { DailyWeekCardSelectors } from './daily-week-card.selectors.ts';
+import { DailyWeekCardStyles as styles } from './daily-week-card.styles.ts';
 
 interface Props {
     readonly bestStreak: number;

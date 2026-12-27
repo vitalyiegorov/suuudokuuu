@@ -1,11 +1,11 @@
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
-import { winConfettiPaletteConstant } from '../../constants/win-confetti.constant';
-import { getConfettiPieceFrame } from '../../utils/get-confetti-piece-frame.util';
+import { winConfettiPaletteConstant } from '../../constants/win-confetti.constant.ts';
+import { getConfettiPieceFrame } from '../../utils/get-confetti-piece-frame.util.ts';
 
-import { ConfettiPieceStyles as styles } from './confetti-piece.styles';
+import { ConfettiPieceStyles as styles } from './confetti-piece.styles.ts';
 
-import type { ConfettiParticleInterface } from '../../interfaces/confetti-particle.interface';
+import type { ConfettiParticleInterface } from '../../interfaces/confetti-particle.interface.ts';
 import type { SharedValue } from 'react-native-reanimated';
 
 interface Props {

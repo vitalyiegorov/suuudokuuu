@@ -2,14 +2,14 @@ import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { HintRegionKindEnum } from '../enum/hint-region-kind.enum';
-import { StepScriptStepKindEnum } from '../enum/step-script-step-kind.enum';
+import { HintRegionKindEnum } from '../enum/hint-region-kind.enum.ts';
+import { StepScriptStepKindEnum } from '../enum/step-script-step-kind.enum.ts';
 
-import { getBoxNumber } from './get-box-number.util';
-import { getHintRegion } from './get-hint-region.util';
+import { getBoxNumber } from './get-box-number.util.ts';
+import { getHintRegion } from './get-hint-region.util.ts';
 
-import type { HintRegionInterface } from '../interface/hint-region.interface';
-import type { StepScriptStepType } from '../type/step-script-step.type';
+import type { HintRegionInterface } from '../interface/hint-region.interface.ts';
+import type { StepScriptStepType } from '../type/step-script-step.type.ts';
 
 const pointingTechniques: ReadonlySet<SolutionTechniqueEnum> = new Set([
     SolutionTechniqueEnum.PointingPair,

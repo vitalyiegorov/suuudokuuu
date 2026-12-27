@@ -3,10 +3,10 @@ import { GRID_BLANK_VALUE, UNIQUENESS_COUNT_LIMIT, parseGridString } from '@suuu
 
 import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
-import { getConflictingCellIndexes } from './get-conflicting-cell-indexes.util';
-import { splitRecognizedPuzzle } from './split-recognized-puzzle.util';
+import { getConflictingCellIndexes } from './get-conflicting-cell-indexes.util.ts';
+import { splitRecognizedPuzzle } from './split-recognized-puzzle.util.ts';
 
-import type { RecognizedPuzzleInterface } from '../interface/recognized-puzzle.interface';
+import type { RecognizedPuzzleInterface } from '../interface/recognized-puzzle.interface.ts';
 
 const blankCell = '.';
 const repairAttemptLimit = 200;

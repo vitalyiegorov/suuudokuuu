@@ -3,11 +3,11 @@ import * as Linking from 'expo-linking';
 import LucideDownload from 'lucide-react-native/icons/download';
 import { Alert, View } from 'react-native';
 
-import { AppLinkButton } from '../../../../../@generic/components/app-link-button/app-link-button';
-import { BetaScreenSelectors } from '../../beta-screen.selectors';
-import { BetaAndroidInstallUrl, BetaIosInstallUrl } from '../../constant/beta-url.constant';
+import { AppLinkButton } from '../../../../../@generic/components/app-link-button/app-link-button.tsx';
+import { BetaScreenSelectors } from '../../beta-screen.selectors.ts';
+import { BetaAndroidInstallUrl, BetaIosInstallUrl } from '../../constant/beta-url.constant.ts';
 
-import { BetaInstallActionsStyles as styles } from './beta-install-actions.styles';
+import { BetaInstallActionsStyles as styles } from './beta-install-actions.styles.ts';
 
 export const BetaInstallActions = () => {
     const { t } = useLingui();

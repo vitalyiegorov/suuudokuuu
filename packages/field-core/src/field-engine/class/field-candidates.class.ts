@@ -1,13 +1,13 @@
 import { getCellKey } from '@suuudokuuu/generator';
 
-import { getCellCandidates } from '../util/get-cell-candidates.util';
+import { getCellCandidates } from '../util/get-cell-candidates.util.ts';
 
-import type { FieldCandidatesType } from '../../@generic/type/field-candidates.type';
-import type { StepScriptCandidateInterface } from '../../step-script/interface/step-script-candidate.interface';
-import type { FieldCandidateStateInterface } from '../interface/field-candidate-state.interface';
-import type { FieldEngineOptionsInterface } from '../interface/field-engine-options.interface';
-import type { FieldSnapshotInterface } from '../interface/field-snapshot.interface';
-import type { FieldInputModeType } from '../type/field-input-mode.type';
+import type { FieldCandidatesType } from '../../@generic/type/field-candidates.type.ts';
+import type { StepScriptCandidateInterface } from '../../step-script/interface/step-script-candidate.interface.ts';
+import type { FieldCandidateStateInterface } from '../interface/field-candidate-state.interface.ts';
+import type { FieldEngineOptionsInterface } from '../interface/field-engine-options.interface.ts';
+import type { FieldSnapshotInterface } from '../interface/field-snapshot.interface.ts';
+import type { FieldInputModeType } from '../type/field-input-mode.type.ts';
 import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
 
 const withoutValue = (candidates: FieldCandidatesType, cell: CellInterface, value: number): FieldCandidatesType => {

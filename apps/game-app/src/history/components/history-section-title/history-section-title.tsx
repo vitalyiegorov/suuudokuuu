@@ -1,6 +1,6 @@
-import { BlackText } from '../../../@generic/components/black-text/black-text';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
 
-import { HistorySectionTitleStyles as styles } from './history-section-title.styles';
+import { HistorySectionTitleStyles as styles } from './history-section-title.styles.ts';
 
 import type { ReactNode } from 'react';
 

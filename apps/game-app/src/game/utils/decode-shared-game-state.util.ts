@@ -5,7 +5,7 @@ import { initialCurrentRun } from '@suuudokuuu/progress';
 
 import { isDefined, isNumber } from '@rnw-community/shared';
 
-import { withTimelineCellMetadata } from './with-timeline-cell-metadata.util';
+import { withTimelineCellMetadata } from './with-timeline-cell-metadata.util.ts';
 
 import type { CurrentRunType } from '@suuudokuuu/progress';
 

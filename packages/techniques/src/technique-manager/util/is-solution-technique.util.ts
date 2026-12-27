@@ -1,6 +1,6 @@
 import { isNumber } from '@rnw-community/shared';
 
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
 
 const solutionTechniques = Object.values(SolutionTechniqueEnum).filter(isNumber);
 

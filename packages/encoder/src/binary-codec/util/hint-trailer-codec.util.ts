@@ -1,6 +1,6 @@
-import { HINT_TRAILER_VERSION_BITS } from '../constant/hint-trailer-version-bits.constant';
+import { HINT_TRAILER_VERSION_BITS } from '../constant/hint-trailer-version-bits.constant.ts';
 
-import type { DecodedGameStateInterface } from '../../@generic/interface/decoded-game-state.interface';
+import type { DecodedGameStateInterface } from '../../@generic/interface/decoded-game-state.interface.ts';
 import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
 const HINT_TRAILER_VERSION_V1 = 1;

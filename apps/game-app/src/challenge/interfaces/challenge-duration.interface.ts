@@ -1,4 +1,4 @@
-import type { ChallengeDurationUnit } from '../enums/challenge-duration-unit.enum';
+import type { ChallengeDurationUnit } from '../enums/challenge-duration-unit.enum.ts';
 
 export interface ChallengeDurationPartInterface {
     readonly unit: ChallengeDurationUnit;

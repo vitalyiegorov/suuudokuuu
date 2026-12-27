@@ -4,9 +4,9 @@ import * as Effect from 'effect/Effect';
 import * as Option from 'effect/Option';
 import * as AsyncResult from 'effect/reactivity/AsyncResult';
 
-import { databaseQueryAtom } from '../../@generic/utils/database-query-atom.util';
+import { databaseQueryAtom } from '../../@generic/utils/database-query-atom.util.ts';
 
-import { useCurrentRun } from './use-current-run.query';
+import { useCurrentRun } from './use-current-run.query.ts';
 
 const elapsedTimeAtom = databaseQueryAtom(
     [ReactivityKeyEnum.RunClock],

@@ -2,11 +2,11 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Link } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text';
-import { useTimerText } from '../../../../@generic/hooks/use-timer-text.hook';
-import { HomeScreenBestRunMetric } from '../home-screen-best-run-metric/home-screen-best-run-metric';
-import { HomeScreenSelectors } from '../home-screen.selectors';
-import { HomeScreenStyles as styles } from '../home-screen.styles';
+import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { useTimerText } from '../../../../@generic/hooks/use-timer-text.hook.ts';
+import { HomeScreenBestRunMetric } from '../home-screen-best-run-metric/home-screen-best-run-metric.tsx';
+import { HomeScreenSelectors } from '../home-screen.selectors.ts';
+import { HomeScreenStyles as styles } from '../home-screen.styles.ts';
 
 interface Props {
     readonly bestScore: number;

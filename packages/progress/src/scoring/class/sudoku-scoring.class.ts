@@ -1,6 +1,6 @@
 import { emptyScoredCells } from '@suuudokuuu/generator';
 
-import type { ScoringConfigInterface } from '../interface/scoring-config.interface';
+import type { ScoringConfigInterface } from '../interface/scoring-config.interface.ts';
 import type { DifficultyEnum, ScoredCellsInterface } from '@suuudokuuu/generator';
 
 interface CalculateScoreParams {

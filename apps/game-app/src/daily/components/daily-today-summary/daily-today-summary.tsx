@@ -2,15 +2,15 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util';
-import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant';
-import { DailyDifficultyBars } from '../daily-difficulty-bars/daily-difficulty-bars';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util.ts';
+import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant.ts';
+import { DailyDifficultyBars } from '../daily-difficulty-bars/daily-difficulty-bars.tsx';
 
-import { DailyTodaySummarySelectors } from './daily-today-summary.selectors';
-import { DailyTodaySummaryStyles as styles } from './daily-today-summary.styles';
+import { DailyTodaySummarySelectors } from './daily-today-summary.selectors.ts';
+import { DailyTodaySummaryStyles as styles } from './daily-today-summary.styles.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 
@@ -37,7 +37,9 @@ export const DailyTodaySummary = ({ difficulty, todayDateString }: Props) => {
                 </BlackText>
 
                 <BlackText numberOfLines={1} style={dateStyles}>
-                    {i18n.date(todayDateString, { day: 'numeric', month: 'long', timeZone: 'UTC', weekday: 'long' })}
+                    {new Intl.DateTimeFormat(i18n.locales, { day: 'numeric', month: 'long', timeZone: 'UTC', weekday: 'long' }).format(
+                        new Date(todayDateString)
+                    )}
                 </BlackText>
             </View>
 

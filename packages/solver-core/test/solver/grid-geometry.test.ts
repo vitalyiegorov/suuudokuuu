@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { BOX_BY_CELL, COLUMN_BY_CELL, GRID_CELL_COUNT, GRID_SIZE, ROW_BY_CELL } from '../../src/index';
+import { BOX_BY_CELL, COLUMN_BY_CELL, GRID_CELL_COUNT, GRID_SIZE, ROW_BY_CELL } from '../../src/index.ts';
 
 describe('grid geometry', () => {
     it('assigns every cell to its row, column and row-major box', () => {

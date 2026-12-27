@@ -5,10 +5,10 @@ import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { use } from 'react';
 import { Pressable } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text';
-import { ThemeContext } from '../../../../theme/context/theme.context';
-import { HomeScreenIntentSpotlightSelectors } from '../home-screen-intent-spotlight/home-screen-intent-spotlight.selectors';
-import { HomeScreenIntentSpotlightStyles as styles } from '../home-screen-intent-spotlight/home-screen-intent-spotlight.styles';
+import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { HomeScreenIntentSpotlightSelectors } from '../home-screen-intent-spotlight/home-screen-intent-spotlight.selectors.ts';
+import { HomeScreenIntentSpotlightStyles as styles } from '../home-screen-intent-spotlight/home-screen-intent-spotlight.styles.ts';
 
 export const HomeScreenIntentRatingLink = () => {
     const { theme } = use(ThemeContext);

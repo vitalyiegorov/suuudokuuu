@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 
-import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum';
-import { GameStateSerializer } from '../../src/game-state/class/game-state-serializer.class';
-import { encodeSharedPuzzle } from '../../src/game-state/util/encode-shared-puzzle.util';
-import { givens } from '../@generic/constant/givens.constant';
+import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum.ts';
+import { GameStateSerializer } from '../../src/game-state/class/game-state-serializer.class.ts';
+import { encodeSharedPuzzle } from '../../src/game-state/util/encode-shared-puzzle.util.ts';
+import { givens } from '../@generic/constant/givens.constant.ts';
 
 describe('encodeSharedPuzzle', () => {
     it('should encode a puzzle payload that decodes back to the givens, difficulty and rating', () => {

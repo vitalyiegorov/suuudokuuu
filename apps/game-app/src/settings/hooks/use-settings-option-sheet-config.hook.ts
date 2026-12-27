@@ -6,18 +6,18 @@ import { useRef } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { Alert } from '../../@generic/components/alert/alert';
-import { appRuntime } from '../../@generic/runtime/app.runtime';
-import { i18nActivateLanguage } from '../../@generic/utils/i18n-catalogs';
-import { logErrorCause } from '../../@generic/utils/log-error-cause.util';
-import { SettingsOptionSheetSelectors } from '../component/settings-option-sheet/settings-option-sheet.selectors';
-import { useSettings } from '../query/use-settings.query';
-import { updateSettings } from '../utils/update-settings.util';
+import { Alert } from '../../@generic/components/alert/alert.ts';
+import { appRuntime } from '../../@generic/runtime/app.runtime.ts';
+import { i18nActivateLanguage } from '../../@generic/utils/i18n-catalogs.ts';
+import { logErrorCause } from '../../@generic/utils/log-error-cause.util.ts';
+import { SettingsOptionSheetSelectors } from '../component/settings-option-sheet/settings-option-sheet.selectors.ts';
+import { useSettings } from '../query/use-settings.query.ts';
+import { updateSettings } from '../utils/update-settings.util.ts';
 
-import { useSettingsOptionDescriptions } from './use-settings-option-descriptions.hook';
-import { useSettingsOptionLabels } from './use-settings-option-labels.hook';
+import { useSettingsOptionDescriptions } from './use-settings-option-descriptions.hook.ts';
+import { useSettingsOptionLabels } from './use-settings-option-labels.hook.ts';
 
-import type { SettingsOptionSheetItemInterface } from '../interface/settings-option-sheet-item.interface';
+import type { SettingsOptionSheetItemInterface } from '../interface/settings-option-sheet-item.interface.ts';
 import type { SettingsType } from '@suuudokuuu/progress';
 
 interface SettingsOptionSheetConfig {

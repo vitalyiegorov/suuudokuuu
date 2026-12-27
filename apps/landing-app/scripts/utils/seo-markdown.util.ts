@@ -1,12 +1,12 @@
 import { isDefined, isString } from '@rnw-community/shared';
 
-import { BING_SITE_URL } from './bing-webmaster.util';
-import { toIsoDay } from './report-date.util';
-import { TOP_ROW_LIMIT } from './search-console.util';
+import { BING_SITE_URL } from './bing-webmaster.util.ts';
+import { toIsoDay } from './report-date.util.ts';
+import { TOP_ROW_LIMIT } from './search-console.util.ts';
 
-import type { BingReportInterface } from './bing-webmaster.util';
-import type { CoreWebVitalsReportInterface } from './core-web-vitals.util';
-import type { SearchConsoleReportInterface, SearchRowInterface } from './search-console.util';
+import type { BingReportInterface } from './bing-webmaster.util.ts';
+import type { CoreWebVitalsReportInterface } from './core-web-vitals.util.ts';
+import type { SearchConsoleReportInterface, SearchRowInterface } from './search-console.util.ts';
 
 const PERCENT_SCALE = 100;
 

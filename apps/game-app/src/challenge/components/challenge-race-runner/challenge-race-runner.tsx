@@ -2,10 +2,10 @@ import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
 import { use, useEffect } from 'react';
 import Animated, { Easing, interpolate, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook';
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { ChallengeRaceRunnerStyles as styles } from './challenge-race-runner.styles';
+import { ChallengeRaceRunnerStyles as styles } from './challenge-race-runner.styles.ts';
 
 import type { SharedValue } from 'react-native-reanimated';
 

@@ -3,9 +3,9 @@ import { View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util';
+import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util.ts';
 
-import { DailyDifficultyBarsStyles as styles } from './daily-difficulty-bars.styles';
+import { DailyDifficultyBarsStyles as styles } from './daily-difficulty-bars.styles.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 

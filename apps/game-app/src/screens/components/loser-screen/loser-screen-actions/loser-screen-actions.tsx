@@ -2,15 +2,15 @@ import { useLingui } from '@lingui/react/macro';
 import LucideRotateCcw from 'lucide-react-native/icons/rotate-ccw';
 import { use } from 'react';
 
-import { AppLinkButton } from '../../../../@generic/components/app-link-button/app-link-button';
-import { GameResultHomeButton } from '../../../../@generic/components/game-result-home-button/game-result-home-button';
-import { ScreenActionBar } from '../../../../@generic/components/screen-action-bar/screen-action-bar';
-import { GameContext } from '../../../../game/context/game.context';
-import { LoserScreenSelectors } from '../loser-screen.selectors';
+import { AppLinkButton } from '../../../../@generic/components/app-link-button/app-link-button.tsx';
+import { GameResultHomeButton } from '../../../../@generic/components/game-result-home-button/game-result-home-button.tsx';
+import { ScreenActionBar } from '../../../../@generic/components/screen-action-bar/screen-action-bar.tsx';
+import { GameContext } from '../../../../game/context/game.context.tsx';
+import { LoserScreenSelectors } from '../loser-screen.selectors.ts';
 
-import { LoserScreenActionsStyles as styles } from './loser-screen-actions.styles';
+import { LoserScreenActionsStyles as styles } from './loser-screen-actions.styles.ts';
 
-import type { GameSetupInterface } from '../../../../game/interface/game-setup.interface';
+import type { GameSetupInterface } from '../../../../game/interface/game-setup.interface.ts';
 
 interface Props {
     readonly retrySetup: GameSetupInterface;

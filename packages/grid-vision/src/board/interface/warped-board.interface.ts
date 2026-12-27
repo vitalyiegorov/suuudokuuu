@@ -1,6 +1,6 @@
-import type { BinaryImageInterface } from '../../image/interface/binary-image.interface';
-import type { GrayImageInterface } from '../../image/interface/gray-image.interface';
-import type { PointInterface } from './point.interface';
+import type { BinaryImageInterface } from '../../image/interface/binary-image.interface.ts';
+import type { GrayImageInterface } from '../../image/interface/gray-image.interface.ts';
+import type { PointInterface } from './point.interface.ts';
 
 export interface WarpedBoardInterface {
     readonly corners: readonly PointInterface[];

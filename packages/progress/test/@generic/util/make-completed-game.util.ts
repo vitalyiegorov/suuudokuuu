@@ -1,6 +1,6 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 
-import type { CompletedGameType } from '../../../src/completed-game/type/completed-game.type';
+import type { CompletedGameType } from '../../../src/completed-game/type/completed-game.type.ts';
 
 export const makeCompletedGame = (completedAt: number): CompletedGameType => ({
     difficulty: DifficultyEnum.Medium,

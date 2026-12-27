@@ -1,6 +1,6 @@
 import { msg } from '@lingui/core/macro';
 
-import { ListConjunctionEnum } from '../enums/list-conjunction.enum';
+import { ListConjunctionEnum } from '../enums/list-conjunction.enum.ts';
 
 import type { I18n, MessageDescriptor } from '@lingui/core';
 

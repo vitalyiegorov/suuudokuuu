@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'bun:test';
 
-import { SudokuStringEncoder } from '../../src/game-state/class/sudoku-string-encoder.class';
-import { solvedBoard } from '../@generic/constant/solved-board.constant';
+import { SudokuStringEncoder } from '../../src/game-state/class/sudoku-string-encoder.class.ts';
+import { solvedBoard } from '../@generic/constant/solved-board.constant.ts';
 
 describe('SudokuStringEncoder', () => {
     let encoder: SudokuStringEncoder;

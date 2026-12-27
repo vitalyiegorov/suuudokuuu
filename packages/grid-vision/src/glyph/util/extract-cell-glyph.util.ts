@@ -1,15 +1,15 @@
-import { GRID_VISION } from '../../@generic/constant/grid-vision.constant';
-import { dilateMask } from '../../image/util/dilate-mask.util';
-import { invertLevels } from '../../image/util/invert-levels.util';
-import { CROP_SIZE } from '../constant/crop-size.constant';
-import { GLYPH_SIZE } from '../constant/glyph-size.constant';
+import { GRID_VISION } from '../../@generic/constant/grid-vision.constant.ts';
+import { dilateMask } from '../../image/util/dilate-mask.util.ts';
+import { invertLevels } from '../../image/util/invert-levels.util.ts';
+import { CROP_SIZE } from '../constant/crop-size.constant.ts';
+import { GLYPH_SIZE } from '../constant/glyph-size.constant.ts';
 
-import { stripCrossingStrokes } from './strip-crossing-strokes.util';
+import { stripCrossingStrokes } from './strip-crossing-strokes.util.ts';
 
-import type { WarpedBoardInterface } from '../../board/interface/warped-board.interface';
-import type { BinaryImageInterface } from '../../image/interface/binary-image.interface';
-import type { ConnectedComponentInterface } from '../../image/interface/connected-component.interface';
-import type { GrayImageInterface } from '../../image/interface/gray-image.interface';
+import type { WarpedBoardInterface } from '../../board/interface/warped-board.interface.ts';
+import type { BinaryImageInterface } from '../../image/interface/binary-image.interface.ts';
+import type { ConnectedComponentInterface } from '../../image/interface/connected-component.interface.ts';
+import type { GrayImageInterface } from '../../image/interface/gray-image.interface.ts';
 
 const { CELL_SIZE, GRID_SIZE, PIXEL_CENTER } = GRID_VISION;
 const CELL_MARGIN = (CELL_SIZE - CROP_SIZE) / 2;

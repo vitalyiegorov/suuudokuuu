@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { SimpleColoringTechnique } from '../../src/chain/technique/simple-coloring.technique';
-import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util';
-import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { SimpleColoringTechnique } from '../../src/chain/technique/simple-coloring.technique.ts';
+import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util.ts';
+import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util.ts';
 
 describe('SimpleColoringTechnique', () => {
     it('uses a color trap to eliminate a candidate that sees both colors', () => {

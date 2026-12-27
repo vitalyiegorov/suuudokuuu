@@ -1,7 +1,7 @@
 import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
 import * as Schema from 'effect/Schema';
 
-import { CellTimelineEventSchema } from './cell-timeline-event.schema';
+import { CellTimelineEventSchema } from './cell-timeline-event.schema.ts';
 
 export const TimelineEventSchema = Schema.Union([
     CellTimelineEventSchema,

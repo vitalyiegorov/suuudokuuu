@@ -1,5 +1,5 @@
-import type { GridRegionInterface } from '../../board/interface/grid-region.interface';
-import type { GridRecognitionKindEnum } from '../enum/grid-recognition-kind.enum';
+import type { GridRegionInterface } from '../../board/interface/grid-region.interface.ts';
+import type { GridRecognitionKindEnum } from '../enum/grid-recognition-kind.enum.ts';
 
 interface GridNotFoundInterface {
     readonly kind: GridRecognitionKindEnum.GRID_NOT_FOUND;

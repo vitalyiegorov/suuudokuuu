@@ -2,10 +2,10 @@ import { describe, expect, it } from 'bun:test';
 
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 
-import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { HiddenSingleTechnique } from '../../src/single/technique/hidden-single.technique';
-import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util';
+import { CandidateContext } from '../../src/@generic/class/candidate-context.class.ts';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { HiddenSingleTechnique } from '../../src/single/technique/hidden-single.technique.ts';
+import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util.ts';
 
 describe('HiddenSingleTechnique', () => {
     it('finds a value that only one cell can hold in a unit', () => {

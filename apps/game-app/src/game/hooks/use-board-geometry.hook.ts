@@ -3,10 +3,10 @@ import { useState } from 'react';
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { useSettings } from '../../settings/query/use-settings.query';
-import { gameGetBoardGeometry } from '../utils/game-get-board-geometry.util';
+import { useSettings } from '../../settings/query/use-settings.query.ts';
+import { gameGetBoardGeometry } from '../utils/game-get-board-geometry.util.ts';
 
-import type { BoardAreaGeometryInterface } from '../interface/board-area-geometry.interface';
+import type { BoardAreaGeometryInterface } from '../interface/board-area-geometry.interface.ts';
 import type { LayoutChangeEvent } from 'react-native';
 
 export const useBoardGeometry = (reservedHeight: number): BoardAreaGeometryInterface => {

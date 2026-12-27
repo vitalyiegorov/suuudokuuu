@@ -1,10 +1,10 @@
 import * as Schema from 'effect/Schema';
 
-import { DifficultySchema } from '../../@generic/schema/difficulty.schema';
-import { RunPhaseEnum } from '../enum/run-phase.enum';
+import { DifficultySchema } from '../../@generic/schema/difficulty.schema.ts';
+import { RunPhaseEnum } from '../enum/run-phase.enum.ts';
 
-import { CellTimelineEventSchema } from './cell-timeline-event.schema';
-import { TimelineEventSchema } from './timeline-event.schema';
+import { CellTimelineEventSchema } from './cell-timeline-event.schema.ts';
+import { TimelineEventSchema } from './timeline-event.schema.ts';
 
 const TimelineEventsSchema = Schema.fromJsonString(Schema.Array(TimelineEventSchema));
 

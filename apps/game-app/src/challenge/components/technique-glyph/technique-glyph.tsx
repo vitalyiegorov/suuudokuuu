@@ -1,8 +1,8 @@
 import { View } from 'react-native';
 
-import { techniqueGlyphConstant } from '../../constants/technique-glyph.constant';
+import { techniqueGlyphConstant } from '../../constants/technique-glyph.constant.ts';
 
-import { TechniqueGlyphStyles as styles } from './technique-glyph.styles';
+import { TechniqueGlyphStyles as styles } from './technique-glyph.styles.ts';
 
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import type { ViewStyle } from 'react-native';

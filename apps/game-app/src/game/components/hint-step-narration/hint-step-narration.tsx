@@ -5,15 +5,15 @@ import { AccessibilityInfo, ScrollView, type ScrollViewInstance, View } from 're
 
 import { isDefined } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
-import { gameGetStepNarration } from '../../utils/game-get-step-narration.util';
-import { HintChainBlocks } from '../hint-chain-blocks/hint-chain-blocks';
-import { HintChainSentence } from '../hint-chain-sentence/hint-chain-sentence';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook.ts';
+import { gameGetStepNarration } from '../../utils/game-get-step-narration.util.ts';
+import { HintChainBlocks } from '../hint-chain-blocks/hint-chain-blocks.tsx';
+import { HintChainSentence } from '../hint-chain-sentence/hint-chain-sentence.tsx';
 
-import { HintStepNarrationSelectors } from './hint-step-narration.selectors';
-import { HintStepNarrationStyles as styles } from './hint-step-narration.styles';
+import { HintStepNarrationSelectors } from './hint-step-narration.selectors.ts';
+import { HintStepNarrationStyles as styles } from './hint-step-narration.styles.ts';
 
 import type { StepScriptStepType } from '@suuudokuuu/field-core';
 

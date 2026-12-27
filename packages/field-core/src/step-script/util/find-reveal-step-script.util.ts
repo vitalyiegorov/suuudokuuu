@@ -3,10 +3,10 @@ import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { techniqueResultToStepScript } from './technique-result-to-step-script.util';
+import { techniqueResultToStepScript } from './technique-result-to-step-script.util.ts';
 
-import type { FieldCandidatesType } from '../../@generic/type/field-candidates.type';
-import type { StepScriptInterface } from '../interface/step-script.interface';
+import type { FieldCandidatesType } from '../../@generic/type/field-candidates.type.ts';
+import type { StepScriptInterface } from '../interface/step-script.interface.ts';
 import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
 
 export const findRevealStepScript = (

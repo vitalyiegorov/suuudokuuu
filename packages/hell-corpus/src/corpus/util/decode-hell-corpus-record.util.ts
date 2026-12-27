@@ -1,8 +1,8 @@
 import { GRID_CELL_COUNT, formatGridString } from '@suuudokuuu/solver-core';
 
-import { decodeCorpusRating } from './decode-corpus-rating.util';
+import { decodeCorpusRating } from './decode-corpus-rating.util.ts';
 
-import type { DecodedCorpusRecordInterface } from '../interface/decoded-corpus-record.interface';
+import type { DecodedCorpusRecordInterface } from '../interface/decoded-corpus-record.interface.ts';
 
 const POSITION_MASK_BYTE_COUNT = 11;
 const BITS_PER_BYTE = 8;

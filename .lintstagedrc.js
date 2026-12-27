@@ -13,7 +13,7 @@ module.exports = {
         const targets = quoteFileNames(lintTargets);
         const lintCommands =
             lintTargets.length > 0
-                ? [`bun lint --no-script --type-aware --no-error-on-unmatched-pattern ${targets}`, 'bun run lint:effect']
+                ? [`bun lint --no-script --type-aware --deny-warnings --no-error-on-unmatched-pattern ${targets}`, 'bun run lint:effect']
                 : [];
 
         return [...lintCommands, `bun fmt --no-script --no-error-on-unmatched-pattern ${quoteFileNames(fileNames)}`];

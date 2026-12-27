@@ -1,9 +1,9 @@
 import { expect } from '@playwright/test';
 import { ChallengeResultScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
-import { acceptSharedChallenge } from './accept-shared-challenge.util';
-import { openSharedChallenge } from './open-shared-challenge.util';
-import { cellTestId, valueButtonTestId } from './test-id.util';
+import { acceptSharedChallenge } from './accept-shared-challenge.util.ts';
+import { openSharedChallenge } from './open-shared-challenge.util.ts';
+import { cellTestId, valueButtonTestId } from './test-id.util.ts';
 
 import type { Page } from '@playwright/test';
 

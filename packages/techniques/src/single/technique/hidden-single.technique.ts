@@ -1,15 +1,15 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import { canSee } from '../../@generic/util/can-see.util';
-import { createPlacementResult } from '../../@generic/util/create-placement-result.util';
-import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util';
-import { hasSingleBit } from '../../@generic/util/has-single-bit.util';
-import { isSameCell } from '../../@generic/util/is-same-cell.util';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import { canSee } from '../../@generic/util/can-see.util.ts';
+import { createPlacementResult } from '../../@generic/util/create-placement-result.util.ts';
+import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util.ts';
+import { hasSingleBit } from '../../@generic/util/has-single-bit.util.ts';
+import { isSameCell } from '../../@generic/util/is-same-cell.util.ts';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const countSeenCells = (cell: CellInterface, cells: readonly CellInterface[]): number =>

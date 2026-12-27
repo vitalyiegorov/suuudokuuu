@@ -1,4 +1,4 @@
-import type { UnistylesThemeNameType } from '../constant/unistyles-themes.constant';
+import type { UnistylesThemeNameType } from '../constant/unistyles-themes.constant.ts';
 
 interface UnistylesThemeRuntime {
     readonly themeName?: UnistylesThemeNameType;

@@ -2,7 +2,7 @@ import { removeCellEventsFromField } from '@suuudokuuu/encoder';
 
 import { isNotEmptyArray } from '@rnw-community/shared';
 
-import type { ReplayTimelineInterface } from '../interfaces/replay-timeline.interface';
+import type { ReplayTimelineInterface } from '../interfaces/replay-timeline.interface.ts';
 import type { CurrentRunType } from '@suuudokuuu/progress';
 
 export const getReplayTimeline = (gameState: CurrentRunType): ReplayTimelineInterface => {

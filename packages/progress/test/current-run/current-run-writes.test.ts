@@ -4,14 +4,14 @@ import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import * as Effect from 'effect/Effect';
 import * as TestClock from 'effect/testing/TestClock';
 
-import { ReactivityKeyEnum } from '../../src/@generic/enum/reactivity-key.enum';
-import { CompletedGameService } from '../../src/completed-game/service/completed-game.service';
-import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant';
-import { CurrentRunService } from '../../src/current-run/service/current-run.service';
-import { describeWriteGuarantees } from '../@generic/util/describe-write-guarantees.util';
-import { makeCompletedGame } from '../@generic/util/make-completed-game.util';
+import { ReactivityKeyEnum } from '../../src/@generic/enum/reactivity-key.enum.ts';
+import { CompletedGameService } from '../../src/completed-game/service/completed-game.service.ts';
+import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant.ts';
+import { CurrentRunService } from '../../src/current-run/service/current-run.service.ts';
+import { describeWriteGuarantees } from '../@generic/util/describe-write-guarantees.util.ts';
+import { makeCompletedGame } from '../@generic/util/make-completed-game.util.ts';
 
-import type { CurrentRunType } from '../../src/current-run/type/current-run.type';
+import type { CurrentRunType } from '../../src/current-run/type/current-run.type.ts';
 
 const startedSudokuString = '530070000600195000098000060800060003400803001700020006060000280000419005000080079';
 const placedSudokuString = `534${startedSudokuString.slice(3)}`;

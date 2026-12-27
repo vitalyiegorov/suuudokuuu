@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 
 import { GRID_BOX_SIZE, GRID_CELL_COUNT, GRID_SIZE } from '@suuudokuuu/solver-core';
 
-import { ALL_UNIT_CELLS } from '../../src/bitmask/constant/all-unit-cells.constant';
+import { ALL_UNIT_CELLS } from '../../src/bitmask/constant/all-unit-cells.constant.ts';
 
 describe('unit-cells constant', () => {
     it('lists all 27 row, column, and box units in that order', () => {

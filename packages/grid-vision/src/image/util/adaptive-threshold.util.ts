@@ -1,5 +1,5 @@
-import type { BinaryImageInterface } from '../interface/binary-image.interface';
-import type { GrayImageInterface } from '../interface/gray-image.interface';
+import type { BinaryImageInterface } from '../interface/binary-image.interface.ts';
+import type { GrayImageInterface } from '../interface/gray-image.interface.ts';
 
 const buildIntegralImage = ({ width, height, data }: GrayImageInterface): Float64Array => {
     const stride = width + 1;

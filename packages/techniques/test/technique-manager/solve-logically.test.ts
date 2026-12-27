@@ -4,12 +4,12 @@ import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { TechniqueManager } from '../../src/technique-manager/class/technique-manager.class';
+import { CandidateContext } from '../../src/@generic/class/candidate-context.class.ts';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { TechniqueManager } from '../../src/technique-manager/class/technique-manager.class.ts';
 
-import type { CandidateEliminationInterface } from '../../src/@generic/interface/candidate-elimination.interface';
-import type { TechniqueStrategyInterface } from '../../src/@generic/interface/technique-strategy.interface';
+import type { CandidateEliminationInterface } from '../../src/@generic/interface/candidate-elimination.interface.ts';
+import type { TechniqueStrategyInterface } from '../../src/@generic/interface/technique-strategy.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const xWingBoard = '...6.......6......57.3.1.86125973648698.1.732437268.5.86..5..1..5182649..4.13.865';

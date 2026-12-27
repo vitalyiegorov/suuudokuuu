@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { GameScreenSelectors, HomeScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
-import { launchHome } from '../src/utils/launch-home.util';
-import { startNewGame } from '../src/utils/start-new-game.util';
+import { launchHome } from '../src/utils/launch-home.util.ts';
+import { startNewGame } from '../src/utils/start-new-game.util.ts';
 
 test('redirects a cold /game entry with no active game back to home', async ({ page }) => {
     await page.goto('/game');

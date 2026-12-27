@@ -6,17 +6,17 @@ import { Platform, ScrollView, View } from 'react-native';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button';
-import { RatingExplainer } from '../../../@generic/components/rating-explainer/rating-explainer';
-import { SheetFrame } from '../../../@generic/components/sheet-frame/sheet-frame';
-import { HomeHrefConstant } from '../../../@generic/constants/home-href.constant';
-import { RatingExplainerCeilingParamValue } from '../../../@generic/utils/get-rating-explainer-href.util';
-import { useDifficultyStats } from '../../../history/query/use-difficulty-stats.query';
-import { historyGetBestRating } from '../../../history/utils/history-get-best-rating.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button.tsx';
+import { RatingExplainer } from '../../../@generic/components/rating-explainer/rating-explainer.tsx';
+import { SheetFrame } from '../../../@generic/components/sheet-frame/sheet-frame.tsx';
+import { HomeHrefConstant } from '../../../@generic/constants/home-href.constant.ts';
+import { RatingExplainerCeilingParamValue } from '../../../@generic/utils/get-rating-explainer-href.util.ts';
+import { useDifficultyStats } from '../../../history/query/use-difficulty-stats.query.ts';
+import { historyGetBestRating } from '../../../history/utils/history-get-best-rating.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { RatingExplainerSheetScreenSelectors } from './rating-explainer-sheet-screen.selectors';
-import { RatingExplainerSheetScreenStyles as styles } from './rating-explainer-sheet.screen.styles';
+import { RatingExplainerSheetScreenSelectors } from './rating-explainer-sheet-screen.selectors.ts';
+import { RatingExplainerSheetScreenStyles as styles } from './rating-explainer-sheet.screen.styles.ts';
 
 const RatingExplainerDetent = 0.75;
 const RatingExplainerDetents = [RatingExplainerDetent];

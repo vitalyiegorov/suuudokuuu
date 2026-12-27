@@ -1,10 +1,10 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { isProgressingResult } from './is-progressing-result.util';
+import { isProgressingResult } from './is-progressing-result.util.ts';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface.ts';
 
 export const findProgressingStep = (
     context: CandidateContext,

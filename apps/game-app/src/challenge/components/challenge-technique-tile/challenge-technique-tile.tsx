@@ -1,13 +1,13 @@
 import { useLingui } from '@lingui/react';
 import { use } from 'react';
 
-import { techniqueLabelsConstant } from '../../../@generic/constants/technique-labels.constant';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { getTechniqueTierColor } from '../../utils/get-technique-tier-color.util';
-import { ChallengeStatTile } from '../challenge-stat-tile/challenge-stat-tile';
-import { TechniqueGlyph } from '../technique-glyph/technique-glyph';
+import { techniqueLabelsConstant } from '../../../@generic/constants/technique-labels.constant.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { getTechniqueTierColor } from '../../utils/get-technique-tier-color.util.ts';
+import { ChallengeStatTile } from '../challenge-stat-tile/challenge-stat-tile.tsx';
+import { TechniqueGlyph } from '../technique-glyph/technique-glyph.tsx';
 
-import type { ChallengeTechniqueSummaryItemInterface } from '../../utils/get-challenge-technique-summary.util';
+import type { ChallengeTechniqueSummaryItemInterface } from '../../utils/get-challenge-technique-summary.util.ts';
 
 const GLYPH_SIZE = 34;
 const GLYPH_GAP = 4;

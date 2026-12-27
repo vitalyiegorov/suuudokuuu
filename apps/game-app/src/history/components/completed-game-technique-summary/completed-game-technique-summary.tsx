@@ -6,16 +6,16 @@ import { View } from 'react-native';
 
 import { isNotEmptyArray, isNotEmptyString } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { appRuntime } from '../../../@generic/runtime/app.runtime';
-import { logErrorCause } from '../../../@generic/utils/log-error-cause.util';
-import { getCompletedGameTechniqueSummary } from '../../utils/get-completed-game-technique-summary.util';
-import { HistoryTechniqueChip } from '../history-technique-chip/history-technique-chip';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { appRuntime } from '../../../@generic/runtime/app.runtime.ts';
+import { logErrorCause } from '../../../@generic/utils/log-error-cause.util.ts';
+import { getCompletedGameTechniqueSummary } from '../../utils/get-completed-game-technique-summary.util.ts';
+import { HistoryTechniqueChip } from '../history-technique-chip/history-technique-chip.tsx';
 
-import { CompletedGameTechniqueSummarySelectors } from './completed-game-technique-summary.selectors';
-import { CompletedGameTechniqueSummaryStyles as styles } from './completed-game-technique-summary.styles';
+import { CompletedGameTechniqueSummarySelectors } from './completed-game-technique-summary.selectors.ts';
+import { CompletedGameTechniqueSummaryStyles as styles } from './completed-game-technique-summary.styles.ts';
 
-import type { CompletedGameSummaryInterface } from '../../interfaces/completed-game-summary.interface';
+import type { CompletedGameSummaryInterface } from '../../interfaces/completed-game-summary.interface.ts';
 
 interface Props {
     readonly encodedState: string;

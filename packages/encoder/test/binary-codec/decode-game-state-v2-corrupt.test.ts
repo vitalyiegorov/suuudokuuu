@@ -2,13 +2,13 @@ import { describe, expect, it } from 'bun:test';
 
 import { BitOutputStream } from '@thi.ng/bitstream';
 
-import { BIT_ENCODING } from '../../src/@generic/constant/bit-encoding.constant';
-import { GRID_CELL_COUNT } from '../../src/@generic/constant/grid-cell-count.constant';
-import { CODEC_HEADER } from '../../src/binary-codec/constant/codec-header.constant';
-import { GAME_STATE_V2_FORMAT } from '../../src/binary-codec/constant/game-state-v2-format.constant';
-import { PACKED_VALUES_FORMAT } from '../../src/binary-codec/constant/packed-values-format.constant';
-import { base64urlCodec } from '../../src/binary-codec/util/base64url-codec.util';
-import { decodeGameStateV2 } from '../../src/binary-codec/util/decode-game-state-v2.util';
+import { BIT_ENCODING } from '../../src/@generic/constant/bit-encoding.constant.ts';
+import { GRID_CELL_COUNT } from '../../src/@generic/constant/grid-cell-count.constant.ts';
+import { CODEC_HEADER } from '../../src/binary-codec/constant/codec-header.constant.ts';
+import { GAME_STATE_V2_FORMAT } from '../../src/binary-codec/constant/game-state-v2-format.constant.ts';
+import { PACKED_VALUES_FORMAT } from '../../src/binary-codec/constant/packed-values-format.constant.ts';
+import { base64urlCodec } from '../../src/binary-codec/util/base64url-codec.util.ts';
+import { decodeGameStateV2 } from '../../src/binary-codec/util/decode-game-state-v2.util.ts';
 
 const { encode: bytesToBase64url } = base64urlCodec;
 

@@ -3,7 +3,7 @@ import { PlayerStatsService, ReactivityKeyEnum } from '@suuudokuuu/progress';
 import * as Effect from 'effect/Effect';
 import * as AsyncResult from 'effect/reactivity/AsyncResult';
 
-import { databaseQueryAtom } from '../../@generic/utils/database-query-atom.util';
+import { databaseQueryAtom } from '../../@generic/utils/database-query-atom.util.ts';
 
 import type { PlayerStatsType } from '@suuudokuuu/progress';
 

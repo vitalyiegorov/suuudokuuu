@@ -5,12 +5,12 @@ import { HELL_CORPUS_MINIMUM_RATING, INFINITY_CORPUS_MINIMUM_RATING } from '@suu
 import { SE_RATING_CEILING } from '@suuudokuuu/rating';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { DIFFICULTY_BANDS } from '../../src/band/constant/difficulty-bands.constant';
-import { PUZZLE_FORGE_MAX_ATTEMPTS } from '../../src/forge/constant/puzzle-forge-max-attempts.constant';
-import { forgePuzzle } from '../../src/forge/util/forge-puzzle.util';
-import { isSolvableWithLadder } from '../@generic/util/is-solvable-with-ladder.util';
+import { DIFFICULTY_BANDS } from '../../src/band/constant/difficulty-bands.constant.ts';
+import { PUZZLE_FORGE_MAX_ATTEMPTS } from '../../src/forge/constant/puzzle-forge-max-attempts.constant.ts';
+import { forgePuzzle } from '../../src/forge/util/forge-puzzle.util.ts';
+import { isSolvableWithLadder } from '../@generic/util/is-solvable-with-ladder.util.ts';
 
-import type { DifficultyBandInterface } from '../../src/band/interface/difficulty-band.interface';
+import type { DifficultyBandInterface } from '../../src/band/interface/difficulty-band.interface.ts';
 
 const generatedDifficulties = [
     DifficultyEnum.Newbie,

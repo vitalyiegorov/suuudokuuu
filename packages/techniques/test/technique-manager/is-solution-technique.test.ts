@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { isSolutionTechnique } from '../../src/technique-manager/util/is-solution-technique.util';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { isSolutionTechnique } from '../../src/technique-manager/util/is-solution-technique.util.ts';
 
 describe('isSolutionTechnique', () => {
     it('should accept every registered technique ordinal', () => {

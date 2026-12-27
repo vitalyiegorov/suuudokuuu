@@ -1,5 +1,5 @@
-import type { FieldInterface } from '../interface/field.interface';
-import type { SudokuConfigInterface } from '../interface/sudoku-config.interface';
+import type { FieldInterface } from '../interface/field.interface.ts';
+import type { SudokuConfigInterface } from '../interface/sudoku-config.interface.ts';
 
 export const createEmptyField = (config: SudokuConfigInterface): FieldInterface =>
     Array.from({ length: config.fieldSize }, (_, y) =>

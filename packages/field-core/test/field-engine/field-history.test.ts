@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { FieldHistory } from '../../src/field-engine/class/field-history.class';
+import { FieldHistory } from '../../src/field-engine/class/field-history.class.ts';
 
 const initialState = { sudokuString: 'initial', candidates: {}, eliminatedCandidates: {}, hintEliminationStreak: 0 };
 const firstState = { ...initialState, sudokuString: 'first' };

@@ -3,7 +3,7 @@ import {
     winConfettiMaxParticleAmountConstant,
     winConfettiMinParticleAmountConstant,
     winConfettiReferenceScreenAreaConstant
-} from '../constants/win-confetti.constant';
+} from '../constants/win-confetti.constant.ts';
 
 export const getConfettiParticleAmount = (screenWidth: number, screenHeight: number): number => {
     const areaScale = Math.sqrt((screenWidth * screenHeight) / winConfettiReferenceScreenAreaConstant);

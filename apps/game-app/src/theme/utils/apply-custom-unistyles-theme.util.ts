@@ -1,6 +1,6 @@
 import { ColorSchemaEnum } from '@suuudokuuu/progress';
 
-import type { UnistylesThemeNameType, UnistylesThemesConstant } from '../constant/unistyles-themes.constant';
+import type { UnistylesThemeNameType, UnistylesThemesConstant } from '../constant/unistyles-themes.constant.ts';
 import type { CustomThemeType } from '@suuudokuuu/progress';
 
 type UnistylesThemeType = (typeof UnistylesThemesConstant)['customLight'];

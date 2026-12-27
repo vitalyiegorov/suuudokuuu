@@ -1,7 +1,7 @@
-import { labelComponents } from '../../image/util/label-components.util';
-import { CROP_SIZE } from '../constant/crop-size.constant';
+import { labelComponents } from '../../image/util/label-components.util.ts';
+import { CROP_SIZE } from '../constant/crop-size.constant.ts';
 
-import type { ConnectedComponentInterface } from '../../image/interface/connected-component.interface';
+import type { ConnectedComponentInterface } from '../../image/interface/connected-component.interface.ts';
 
 const CROSSING_EDGE = 1;
 const STROKE_HALF_WIDTH = 3;

@@ -2,10 +2,10 @@ import { expect } from 'bun:test';
 
 import { isDefined } from '@rnw-community/shared';
 
-import type { CandidateContext } from '../../../src/@generic/class/candidate-context.class';
-import type { TechniqueResultInterface } from '../../../src/@generic/interface/technique-result.interface';
-import type { TechniqueResultExpectationInterface } from '../interface/technique-result-expectation.interface';
-import type { CandidateCoordinateSpecType } from '../type/candidate-coordinate-spec.type';
+import type { CandidateContext } from '../../../src/@generic/class/candidate-context.class.ts';
+import type { TechniqueResultInterface } from '../../../src/@generic/interface/technique-result.interface.ts';
+import type { TechniqueResultExpectationInterface } from '../interface/technique-result-expectation.interface.ts';
+import type { CandidateCoordinateSpecType } from '../type/candidate-coordinate-spec.type.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const sortCoordinates = <Coordinate extends number[]>(coordinates: Coordinate[]): Coordinate[] =>

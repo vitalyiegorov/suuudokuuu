@@ -1,11 +1,11 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import { AlmostLockedSetScan } from '../class/almost-locked-set-scan.class';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import { AlmostLockedSetScan } from '../class/almost-locked-set-scan.class.ts';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface.ts';
 
 export class AlsXzTechnique implements TechniqueStrategyInterface {
     readonly technique = SolutionTechniqueEnum.ALSXZ;

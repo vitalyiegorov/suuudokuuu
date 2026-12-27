@@ -1,11 +1,11 @@
 import { View } from 'react-native';
 
-import { useCurrentRun } from '../../../../game/query/use-current-run.query';
-import { useElapsedTime } from '../../../../game/query/use-elapsed-time.query';
-import { useSettings } from '../../../../settings/query/use-settings.query';
-import { GameScreenMetrics } from '../game-screen-metrics/game-screen-metrics';
+import { useCurrentRun } from '../../../../game/query/use-current-run.query.ts';
+import { useElapsedTime } from '../../../../game/query/use-elapsed-time.query.ts';
+import { useSettings } from '../../../../settings/query/use-settings.query.ts';
+import { GameScreenMetrics } from '../game-screen-metrics/game-screen-metrics.tsx';
 
-import { GameStatusBlockStyles as styles } from './game-status-block.styles';
+import { GameStatusBlockStyles as styles } from './game-status-block.styles.ts';
 
 export const GameStatusBlock = () => {
     const { maxMistakes, mistakes, score } = useCurrentRun();

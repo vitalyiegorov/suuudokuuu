@@ -6,16 +6,16 @@ import { useEffect, useRef } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { getFieldClassName } from '../util/get-field-class-name.util';
-import { getKeyDigit } from '../util/get-key-digit.util';
-import { getKeyDirection } from '../util/get-key-direction.util';
+import { getFieldClassName } from '../util/get-field-class-name.util.ts';
+import { getKeyDigit } from '../util/get-key-digit.util.ts';
+import { getKeyDirection } from '../util/get-key-direction.util.ts';
 
-import { FieldBoardRow } from './field-board-row.component';
-import { FieldWitnessOverlay } from './field-witness-overlay.component';
+import { FieldBoardRow } from './field-board-row.component.tsx';
+import { FieldWitnessOverlay } from './field-witness-overlay.component.tsx';
 
-import type { FieldBoardLabelsInterface } from '../interface/field-board-labels.interface';
-import type { FieldCellViewContextInterface } from '../interface/field-cell-view-context.interface';
-import type { FieldCellType } from '../type/field-cell.type';
+import type { FieldBoardLabelsInterface } from '../interface/field-board-labels.interface.ts';
+import type { FieldCellViewContextInterface } from '../interface/field-cell-view-context.interface.ts';
+import type { FieldCellType } from '../type/field-cell.type.ts';
 import type { FieldEngine } from '@suuudokuuu/field-core';
 import type { KeyboardEvent } from 'react';
 

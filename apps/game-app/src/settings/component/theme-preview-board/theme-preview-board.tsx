@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native';
 
-import { ThemePreviewBoardStyles as styles } from './theme-preview-board.styles';
+import { ThemePreviewBoardStyles as styles } from './theme-preview-board.styles.ts';
 
 import type { ThemeInterface } from '@suuudokuuu/theme';
 

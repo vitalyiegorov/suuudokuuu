@@ -1,6 +1,6 @@
-import { StepScriptStepKindEnum } from '../enum/step-script-step-kind.enum';
+import { StepScriptStepKindEnum } from '../enum/step-script-step-kind.enum.ts';
 
-import type { StepScriptStepType } from '../type/step-script-step.type';
+import type { StepScriptStepType } from '../type/step-script-step.type.ts';
 
 export const getStepLinkCount = (step: StepScriptStepType): number => {
     if (step.kind === StepScriptStepKindEnum.SHOW_BRANCH) {

@@ -5,11 +5,11 @@ import { useWindowDimensions } from 'react-native';
 
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text';
-import { ShortScreenHeightConstant } from '../../../../@generic/constants/short-screen-height.constant';
-import { ImportScreenSelectors } from '../import-screen.selectors';
+import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { ShortScreenHeightConstant } from '../../../../@generic/constants/short-screen-height.constant.ts';
+import { ImportScreenSelectors } from '../import-screen.selectors.ts';
 
-import { ImportReviewGuidanceStyles as styles } from './import-review-guidance.styles';
+import { ImportReviewGuidanceStyles as styles } from './import-review-guidance.styles.ts';
 
 import type { SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';
 

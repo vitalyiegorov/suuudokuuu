@@ -1,8 +1,7 @@
-import { NightmareSudokuPage } from '../../../../difficulty/components/nightmare-sudoku-page/nightmare-sudoku-page';
-import { DEFAULT_LOCALE } from '../../../../seo/constants/site.constant';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
-
-import { nightmareSudokuPageMetadata } from './metadata';
+import { nightmareSudokuPageMetadata } from '../../../../difficulty/metadata/nightmare-sudoku-page.metadata.ts';
+import { NightmareSudokuPage } from '../../../../difficulty/screen/nightmare-sudoku-page.screen.tsx';
+import { DEFAULT_LOCALE } from '../../../../i18n/constant/default-locale.constant.ts';
+import { buildPageMetadata } from '../../../../seo/util/build-page-metadata.util.ts';
 
 import type { Metadata } from 'next';
 

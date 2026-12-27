@@ -8,9 +8,9 @@ import {
     ROW_BY_CELL
 } from '@suuudokuuu/solver-core';
 
-import { ALL_UNIT_CELLS } from '../constant/all-unit-cells.constant';
-import { bitForDigit } from '../util/bit-for-digit.util';
-import { digitForBit } from '../util/digit-for-bit.util';
+import { ALL_UNIT_CELLS } from '../constant/all-unit-cells.constant.ts';
+import { bitForDigit } from '../util/bit-for-digit.util.ts';
+import { digitForBit } from '../util/digit-for-bit.util.ts';
 
 const NO_CANDIDATES = 0;
 const UNIT_COUNT = GRID_SIZE * 3;

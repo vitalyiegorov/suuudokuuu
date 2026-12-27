@@ -1,6 +1,6 @@
 import { AppMetricStripValueItem } from '@suuudokuuu/ui';
 
-import { HistoryMetricStyles as styles } from './history-metric.styles';
+import { HistoryMetricStyles as styles } from './history-metric.styles.ts';
 
 interface Props {
     readonly label: string;

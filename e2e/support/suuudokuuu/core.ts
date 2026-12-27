@@ -77,6 +77,15 @@ async function acceptOpenInPrompt({ screen, device }: Ctx): Promise<void> {
     }
 }
 
+export async function dragToEnd(ctx: Ctx, slider: Locator): Promise<void> {
+    const box = await slider.boundingBox();
+    if (box === null) {
+        throw new Error('The slider has no bounds');
+    }
+    const middle = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    await ctx.screen.swipe({ from: middle, to: { x: box.x + box.width - 1, y: middle.y }, duration: 400 });
+}
+
 export async function openLink(ctx: Ctx, url: string): Promise<void> {
     await ctx.device.openLink(url);
     await sleep(500);

@@ -5,14 +5,14 @@ import * as Clock from 'effect/Clock';
 import * as Effect from 'effect/Effect';
 import * as Option from 'effect/Option';
 
-import { Alert } from '../../../@generic/components/alert/alert';
-import { appRuntime } from '../../../@generic/runtime/app.runtime';
-import { getBrand } from '../../../@generic/utils/get-brand.util';
-import { logErrorCause } from '../../../@generic/utils/log-error-cause.util';
-import { SettingsScreenSelectors } from '../../../screens/components/settings-screen/settings-screen.selectors';
-import { settingsPickBackupFile } from '../../utils/settings-pick-backup-file.util';
-import { settingsShareBackupFile } from '../../utils/settings-share-backup-file.util';
-import { SettingsActionRow } from '../settings-action-row/settings-action-row';
+import { Alert } from '../../../@generic/components/alert/alert.ts';
+import { appRuntime } from '../../../@generic/runtime/app.runtime.ts';
+import { getBrand } from '../../../@generic/utils/get-brand.util.ts';
+import { logErrorCause } from '../../../@generic/utils/log-error-cause.util.ts';
+import { SettingsScreenSelectors } from '../../../screens/components/settings-screen/settings-screen.selectors.ts';
+import { settingsPickBackupFile } from '../../utils/settings-pick-backup-file.util.ts';
+import { settingsShareBackupFile } from '../../utils/settings-share-backup-file.util.ts';
+import { SettingsActionRow } from '../settings-action-row/settings-action-row.tsx';
 
 export const SettingsBackupSection = () => {
     const { t } = useLingui();

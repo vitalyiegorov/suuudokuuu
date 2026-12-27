@@ -6,12 +6,12 @@ import { use, useEffect } from 'react';
 import { View } from 'react-native';
 import Animated, { interpolate, useAnimatedStyle, useDerivedValue, useSharedValue, withSpring } from 'react-native-reanimated';
 
-import { CelebrationPulse } from '../../../@generic/components/celebration-pulse/celebration-pulse';
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { ChallengeResultEnum } from '../../enums/challenge-result.enum';
+import { CelebrationPulse } from '../../../@generic/components/celebration-pulse/celebration-pulse.tsx';
+import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ChallengeResultEnum } from '../../enums/challenge-result.enum.ts';
 
-import { ChallengeResultMedallionStyles as styles } from './challenge-result-medallion.styles';
+import { ChallengeResultMedallionStyles as styles } from './challenge-result-medallion.styles.ts';
 
 const MedallionSize = 72;
 const AppearInput = [0, 1];

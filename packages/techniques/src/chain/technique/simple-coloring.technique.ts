@@ -1,16 +1,16 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { CandidateContext } from '../../@generic/class/candidate-context.class';
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
-import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util';
+import { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import { createEliminationResults } from '../../@generic/util/create-elimination-results.util.ts';
+import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util.ts';
 
-import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface';
-import type { ColoredComponentInterface } from '../interface/colored-component.interface';
-import type { ColoringScanInterface } from '../interface/coloring-scan.interface';
-import type { ColorType } from '../type/color.type';
+import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface.ts';
+import type { ColoredComponentInterface } from '../interface/colored-component.interface.ts';
+import type { ColoringScanInterface } from '../interface/coloring-scan.interface.ts';
+import type { ColorType } from '../type/color.type.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 export class SimpleColoringTechnique implements TechniqueStrategyInterface {

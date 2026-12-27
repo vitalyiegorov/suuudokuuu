@@ -1,8 +1,7 @@
-import { HomePage } from '../../home/components/home-page/home-page';
-import { DEFAULT_LOCALE } from '../../seo/constants/site.constant';
-import { buildPageMetadata } from '../../seo/utils/build-page-metadata.util';
-
-import { homePageMetadata } from './metadata';
+import { homePageMetadata } from '../../home/metadata/home-page.metadata.ts';
+import { HomePage } from '../../home/screen/home-page.screen.tsx';
+import { DEFAULT_LOCALE } from '../../i18n/constant/default-locale.constant.ts';
+import { buildPageMetadata } from '../../seo/util/build-page-metadata.util.ts';
 
 import type { Metadata } from 'next';
 

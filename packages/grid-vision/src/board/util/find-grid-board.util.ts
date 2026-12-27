@@ -1,23 +1,23 @@
-import { GRID_VISION } from '../../@generic/constant/grid-vision.constant';
-import { adaptiveThreshold } from '../../image/util/adaptive-threshold.util';
-import { downscaleLuma } from '../../image/util/downscale-luma.util';
-import { invertLevels } from '../../image/util/invert-levels.util';
-import { keepThinInk } from '../../image/util/keep-thin-ink.util';
+import { GRID_VISION } from '../../@generic/constant/grid-vision.constant.ts';
+import { adaptiveThreshold } from '../../image/util/adaptive-threshold.util.ts';
+import { downscaleLuma } from '../../image/util/downscale-luma.util.ts';
+import { invertLevels } from '../../image/util/invert-levels.util.ts';
+import { keepThinInk } from '../../image/util/keep-thin-ink.util.ts';
 
-import { findCloserRegion } from './find-closer-region.util';
-import { findGridCorners } from './find-grid-corners.util';
-import { findGridLattice } from './find-grid-lattice.util';
-import { fitGridCorners } from './fit-grid-corners.util';
-import { hasDarkInk } from './has-dark-ink.util';
-import { refineGridCorners } from './refine-grid-corners.util';
-import { solveHomography } from './solve-homography.util';
-import { warpBoard } from './warp-board.util';
+import { findCloserRegion } from './find-closer-region.util.ts';
+import { findGridCorners } from './find-grid-corners.util.ts';
+import { findGridLattice } from './find-grid-lattice.util.ts';
+import { fitGridCorners } from './fit-grid-corners.util.ts';
+import { hasDarkInk } from './has-dark-ink.util.ts';
+import { refineGridCorners } from './refine-grid-corners.util.ts';
+import { solveHomography } from './solve-homography.util.ts';
+import { warpBoard } from './warp-board.util.ts';
 
-import type { BinaryImageInterface } from '../../image/interface/binary-image.interface';
-import type { GrayImageInterface } from '../../image/interface/gray-image.interface';
-import type { RgbaImageInterface } from '../../image/interface/rgba-image.interface';
-import type { PointInterface } from '../interface/point.interface';
-import type { WarpedBoardInterface } from '../interface/warped-board.interface';
+import type { BinaryImageInterface } from '../../image/interface/binary-image.interface.ts';
+import type { GrayImageInterface } from '../../image/interface/gray-image.interface.ts';
+import type { RgbaImageInterface } from '../../image/interface/rgba-image.interface.ts';
+import type { PointInterface } from '../interface/point.interface.ts';
+import type { WarpedBoardInterface } from '../interface/warped-board.interface.ts';
 
 const {
     BLUE_LUMA_WEIGHT,

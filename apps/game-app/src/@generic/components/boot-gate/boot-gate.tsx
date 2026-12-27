@@ -1,4 +1,4 @@
-import '../../utils/i18n-catalogs';
+import '../../utils/i18n-catalogs.ts';
 import { useAtomValue } from '@effect/atom-react/Hooks';
 import { i18n } from '@lingui/core';
 import { I18nProvider } from '@lingui/react';
@@ -9,11 +9,11 @@ import { useEffect } from 'react';
 
 import { emptyFn } from '@rnw-community/shared';
 
-import { currentRunAtom } from '../../../game/query/use-current-run.query';
-import { settingsAtom } from '../../../settings/query/use-settings.query';
-import { hideAppSplashScreen } from '../../utils/hide-app-splash-screen';
-import { logErrorCause } from '../../utils/log-error-cause.util';
-import { BootFailure } from '../boot-failure/boot-failure';
+import { currentRunAtom } from '../../../game/query/use-current-run.query.ts';
+import { settingsAtom } from '../../../settings/query/use-settings.query.ts';
+import { hideAppSplashScreen } from '../../utils/hide-app-splash-screen.ts';
+import { logErrorCause } from '../../utils/log-error-cause.util.ts';
+import { BootFailure } from '../boot-failure/boot-failure.tsx';
 
 import type { ReactNode } from 'react';
 

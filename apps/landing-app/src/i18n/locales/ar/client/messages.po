@@ -7,90 +7,90 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ar\n"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "{cellLabel}, empty"
 msgstr "{cellLabel}، فارغة"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Apply to the board"
 msgstr "طبّق على اللوحة"
 
-#: src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx
+#: src/difficulty/component/difficulty-live-board.component.tsx
 msgid "Easy"
 msgstr "سهل"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Enter {value}, {remaining} still missing"
 msgstr "أدخل {value}، وما زال {remaining} ناقصًا"
 
-#: src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx
+#: src/difficulty/component/difficulty-live-board.component.tsx
 msgid "Hard"
 msgstr "صعب"
 
-#: src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx
+#: src/difficulty/component/difficulty-live-board.component.tsx
 msgid "Hell"
 msgstr "جحيم"
 
-#: src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx
+#: src/difficulty/component/difficulty-live-board.component.tsx
 msgid "Infinity"
 msgstr "لانهاية"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Interactive Sudoku board"
 msgstr "لوحة سودوكو تفاعلية"
 
-#: src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx
+#: src/difficulty/component/difficulty-live-board.component.tsx
 msgid "Medium"
 msgstr "متوسط"
 
-#: src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx
+#: src/difficulty/component/difficulty-live-board.component.tsx
 msgid "New {difficultyName} puzzle"
 msgstr "لغز {difficultyName} جديد"
 
-#: src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx
+#: src/difficulty/component/difficulty-live-board.component.tsx
 msgid "Newbie"
 msgstr "مبتدئ"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Next step"
 msgstr "الخطوة التالية"
 
-#: src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx
+#: src/difficulty/component/difficulty-live-board.component.tsx
 msgid "Nightmare"
 msgstr "كابوس"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Notes"
 msgstr "الملاحظات"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Number pad"
 msgstr "لوحة الأرقام"
 
-#: src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx
+#: src/difficulty/component/difficulty-live-board.component.tsx
 msgid "Play {difficultyName} in the full app"
 msgstr "العب {difficultyName} في التطبيق الكامل"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Previous step"
 msgstr "الخطوة السابقة"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Redo"
 msgstr "إعادة"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Restart walkthrough"
 msgstr "أعد الشرح من البداية"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Step {step} of {stepCount}"
 msgstr "الخطوة {step} من {stepCount}"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Technique walkthrough"
 msgstr "شرح التقنية خطوة بخطوة"
 
-#: src/techniques/utils/build-field-labels.util.ts
+#: src/technique/util/build-field-labels.util.ts
 msgid "Undo"
 msgstr "تراجع"

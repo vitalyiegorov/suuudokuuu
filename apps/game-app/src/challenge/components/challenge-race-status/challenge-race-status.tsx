@@ -4,9 +4,9 @@ import LucideUser from 'lucide-react-native/icons/user';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { ChallengeRaceStatusStyles as styles } from './challenge-race-status.styles';
+import { ChallengeRaceStatusStyles as styles } from './challenge-race-status.styles.ts';
 
 const AVATAR_ICON_SIZE = 16;
 const LEAD_MARGIN = 0.02;

@@ -2,7 +2,7 @@ import { ContentWidthConstant } from '@suuudokuuu/theme';
 
 import { SCREEN_CHROME_DEFAULT_CONFIG } from '@rnw-community/react-native-screen-chrome';
 
-import { PageHorizontalPaddingConstant } from './page-horizontal-padding.constant';
+import { PageHorizontalPaddingConstant } from './page-horizontal-padding.constant.ts';
 
 export const AppScreenChromeWashAlpha = 0.85;
 

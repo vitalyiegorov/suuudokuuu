@@ -2,11 +2,11 @@ import { ThemeEnum } from '@suuudokuuu/progress';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { isCustomThemeId } from '../type-guard/is-custom-theme-id.type-guard';
+import { isCustomThemeId } from '../type-guard/is-custom-theme-id.type-guard.ts';
 
-import { getTheme } from './get-theme.util';
+import { getTheme } from './get-theme.util.ts';
 
-import type { ThemeIdType } from '../types/theme-id.type';
+import type { ThemeIdType } from '../types/theme-id.type.ts';
 import type { ColorSchemaEnum, CustomThemeType } from '@suuudokuuu/progress';
 import type { ThemeInterface } from '@suuudokuuu/theme';
 

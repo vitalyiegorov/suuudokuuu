@@ -1,6 +1,6 @@
 import { SpacingConstant } from '@suuudokuuu/theme';
 
-import { GamePanelWideRowWidthConstant } from './board-cell-size.constant';
+import { GamePanelWideRowWidthConstant } from './board-cell-size.constant.ts';
 
 const gameNumpadWideColumns = 3;
 

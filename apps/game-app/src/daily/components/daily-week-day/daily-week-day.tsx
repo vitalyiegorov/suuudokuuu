@@ -3,18 +3,18 @@ import LucideCheck from 'lucide-react-native/icons/check';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant';
-import { DailyWeekDayStateEnum } from '../../enums/daily-week-day-state.enum';
-import { dailyGetDateString } from '../../utils/daily-get-date-string.util';
-import { DailyDifficultyBars } from '../daily-difficulty-bars/daily-difficulty-bars';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant.ts';
+import { DailyWeekDayStateEnum } from '../../enums/daily-week-day-state.enum.ts';
+import { dailyGetDateString } from '../../utils/daily-get-date-string.util.ts';
+import { DailyDifficultyBars } from '../daily-difficulty-bars/daily-difficulty-bars.tsx';
 
-import { DailyWeekDaySelectors } from './daily-week-day.selectors';
-import { DailyWeekDayStyles as styles } from './daily-week-day.styles';
+import { DailyWeekDaySelectors } from './daily-week-day.selectors.ts';
+import { DailyWeekDayStyles as styles } from './daily-week-day.styles.ts';
 
-import type { DailyWeekDayInterface } from '../../interfaces/daily-week-day.interface';
+import type { DailyWeekDayInterface } from '../../interfaces/daily-week-day.interface.ts';
 import type { StyleProp, ViewStyle } from 'react-native';
 
 const CheckIconSize = 18;
@@ -56,7 +56,9 @@ export const DailyWeekDay = ({ day }: Props) => {
     const isSolved = day.state === DailyWeekDayStateEnum.SOLVED || day.state === DailyWeekDayStateEnum.TODAY_SOLVED;
     const isDimmed = day.state === DailyWeekDayStateEnum.MISSED || day.state === DailyWeekDayStateEnum.UPCOMING;
     const date = new Date(dailyGetDateString(day.dayNumber));
-    const dateText = i18n.date(date, { day: 'numeric', month: 'short', timeZone: 'UTC', weekday: 'short' });
+    const dateText = new Intl.DateTimeFormat(i18n.locales, { day: 'numeric', month: 'short', timeZone: 'UTC', weekday: 'short' }).format(
+        date
+    );
     const stateText = stateTextByState[day.state];
     const contentColor = contentColorByState[day.state];
     const linkColor = applyColorAlpha(theme.colors.accent, DailyTintAlpha.link);
@@ -79,7 +81,9 @@ export const DailyWeekDay = ({ day }: Props) => {
             {day.isLinkedToPrevious ? <View style={linkToPreviousStyles} /> : null}
             {day.isLinkedToNext ? <View style={linkToNextStyles} /> : null}
 
-            <BlackText style={weekdayStyles}>{i18n.date(date, { timeZone: 'UTC', weekday: 'short' })}</BlackText>
+            <BlackText style={weekdayStyles}>
+                {new Intl.DateTimeFormat(i18n.locales, { timeZone: 'UTC', weekday: 'short' }).format(date)}
+            </BlackText>
 
             <View style={haloStyles}>
                 <View style={circleStyles}>

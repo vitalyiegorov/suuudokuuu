@@ -1,10 +1,10 @@
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { seRatingBands } from '../constants/se-rating-band.constant';
+import { seRatingBands } from '../constants/se-rating-band.constant.ts';
 
-import { getSeRatingBand } from './get-se-rating-band.util';
+import { getSeRatingBand } from './get-se-rating-band.util.ts';
 
-import type { SeRatingBandCountInterface } from '../interfaces/se-rating-band-count.interface';
+import type { SeRatingBandCountInterface } from '../interfaces/se-rating-band-count.interface.ts';
 import type { CompletedGameType } from '@suuudokuuu/progress';
 
 export const historyGetRatingBandCounts = (completedGames: readonly CompletedGameType[]): readonly SeRatingBandCountInterface[] =>

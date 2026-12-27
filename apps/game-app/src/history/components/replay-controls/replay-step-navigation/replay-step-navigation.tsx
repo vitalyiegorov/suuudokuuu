@@ -6,10 +6,10 @@ import { View } from 'react-native';
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { AppIconButton } from '../../../../@generic/components/app-icon-button/app-icon-button';
-import { ThemeContext } from '../../../../theme/context/theme.context';
-import { ReplayControlsSelectors } from '../replay-controls.selectors';
-import { ReplayControlsStyles as styles } from '../replay-controls.styles';
+import { AppIconButton } from '../../../../@generic/components/app-icon-button/app-icon-button.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { ReplayControlsSelectors } from '../replay-controls.selectors.ts';
+import { ReplayControlsStyles as styles } from '../replay-controls.styles.ts';
 
 import type { EmptyFn } from '@rnw-community/shared';
 

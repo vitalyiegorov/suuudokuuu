@@ -7,12 +7,12 @@ import { createRoot } from 'react-dom/client';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { SudokuWidget } from './components/sudoku-widget/sudoku-widget.js';
-import { WidgetStatusEnum } from './enums/widget-status.enum.js';
-import { HostRequestError } from './errors/host-request.error';
-import { decodePuzzleResult } from './utils/decode-puzzle-result.util.js';
+import { SudokuWidget } from './component/sudoku-widget.component.tsx';
+import { WidgetStatusEnum } from './enum/widget-status.enum.ts';
+import { HostRequestError } from './error/host-request.error.ts';
+import { decodePuzzleResult } from './util/decode-puzzle-result.util.ts';
 
-import type { WidgetPuzzleInterface } from './interfaces/widget-puzzle.interface.js';
+import type { WidgetPuzzleInterface } from './interface/widget-puzzle.interface.ts';
 import type { McpUiHostContext } from '@modelcontextprotocol/ext-apps';
 
 const container = document.querySelector('#board');

@@ -5,10 +5,10 @@ import * as Clipboard from 'expo-clipboard';
 import * as Sharing from 'expo-sharing';
 import { Share } from 'react-native';
 
-import { Alert } from '../../../@generic/components/alert/alert';
-import { appRuntime } from '../../../@generic/runtime/app.runtime';
-import { logErrorCause } from '../../../@generic/utils/log-error-cause.util';
-import { ShareLinkError } from '../../error/share-link.error';
+import { Alert } from '../../../@generic/components/alert/alert.ts';
+import { appRuntime } from '../../../@generic/runtime/app.runtime.ts';
+import { logErrorCause } from '../../../@generic/utils/log-error-cause.util.ts';
+import { ShareLinkError } from '../../error/share-link.error.ts';
 
 import type { SharedPayloadKindEnum } from '@suuudokuuu/encoder';
 import type { CurrentRunType } from '@suuudokuuu/progress';

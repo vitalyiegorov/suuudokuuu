@@ -3,14 +3,14 @@ import { describe, expect, it } from 'bun:test';
 import { BitOutputStream } from '@thi.ng/bitstream';
 import { compressToEncodedURIComponent } from 'lz-string';
 
-import { BIT_ENCODING } from '../../src/@generic/constant/bit-encoding.constant';
-import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum';
-import { TimelineEventKindEnum } from '../../src/@generic/enum/timeline-event-kind.enum';
-import { GameStateSerializer } from '../../src/game-state/class/game-state-serializer.class';
-import { SudokuStringEncoder } from '../../src/game-state/class/sudoku-string-encoder.class';
-import { givens } from '../@generic/constant/givens.constant';
+import { BIT_ENCODING } from '../../src/@generic/constant/bit-encoding.constant.ts';
+import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum.ts';
+import { TimelineEventKindEnum } from '../../src/@generic/enum/timeline-event-kind.enum.ts';
+import { GameStateSerializer } from '../../src/game-state/class/game-state-serializer.class.ts';
+import { SudokuStringEncoder } from '../../src/game-state/class/sudoku-string-encoder.class.ts';
+import { givens } from '../@generic/constant/givens.constant.ts';
 
-import type { TimelineEventInterface } from '../../src/@generic/interface/timeline-event.interface';
+import type { TimelineEventInterface } from '../../src/@generic/interface/timeline-event.interface.ts';
 
 const { cellIndexBits: CELL_INDEX_BITS, timestampBits: TIMESTAMP_BITS, valueBits: VALUE_BITS } = BIT_ENCODING;
 

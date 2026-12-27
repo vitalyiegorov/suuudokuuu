@@ -3,15 +3,15 @@ import { DifficultyEnum } from '@suuudokuuu/generator';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
 import {
     DifficultyComplexitySliderDifficulties,
     DifficultyComplexitySliderInitialIndex
-} from './constant/difficulty-complexity-slider.constant';
-import { DifficultyComplexityRail } from './difficulty-complexity-rail/difficulty-complexity-rail';
-import { DifficultyComplexitySliderStyles as styles } from './difficulty-complexity-slider.styles';
+} from './constant/difficulty-complexity-slider.constant.ts';
+import { DifficultyComplexityRail } from './difficulty-complexity-rail/difficulty-complexity-rail.tsx';
+import { DifficultyComplexitySliderStyles as styles } from './difficulty-complexity-slider.styles.ts';
 
 interface Props {
     readonly difficulty: DifficultyEnum;

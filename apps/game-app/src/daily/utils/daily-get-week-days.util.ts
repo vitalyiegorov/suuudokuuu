@@ -1,8 +1,8 @@
 import { findDailyDifficulty } from '@suuudokuuu/puzzle-forge';
 
-import { DailyWeekDayStateEnum } from '../enums/daily-week-day-state.enum';
+import { DailyWeekDayStateEnum } from '../enums/daily-week-day-state.enum.ts';
 
-import type { DailyWeekDayInterface } from '../interfaces/daily-week-day.interface';
+import type { DailyWeekDayInterface } from '../interfaces/daily-week-day.interface.ts';
 
 const DailyWeekPastDaysCount = 5;
 const DailyWeekLength = 7;

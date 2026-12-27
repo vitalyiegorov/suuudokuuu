@@ -3,9 +3,9 @@ import Check from 'lucide-react-native/icons/check';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { ThemeListRowStyles as styles } from './theme-list-row.styles';
+import { ThemeListRowStyles as styles } from './theme-list-row.styles.ts';
 
 import type { OnEventFn } from '@rnw-community/shared';
 import type { ReactNode } from 'react';

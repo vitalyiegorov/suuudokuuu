@@ -1,21 +1,21 @@
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import { SimpleColoringTechnique } from '../../chain/technique/simple-coloring.technique';
-import { XChainTechnique } from '../../chain/technique/x-chain.technique';
-import { XYChainTechnique } from '../../chain/technique/xy-chain.technique';
-import { BasicFishTechnique } from '../../fish/technique/basic-fish.technique';
-import { FinnedFishTechnique } from '../../fish/technique/finned-fish.technique';
-import { BoxLineReductionTechnique } from '../../intersection/technique/box-line-reduction.technique';
-import { PointingTechnique } from '../../intersection/technique/pointing.technique';
-import { FullHouseTechnique } from '../../single/technique/full-house.technique';
-import { HiddenSingleTechnique } from '../../single/technique/hidden-single.technique';
-import { NakedSingleTechnique } from '../../single/technique/naked-single.technique';
-import { HiddenSubsetTechnique } from '../../subset/technique/hidden-subset.technique';
-import { NakedSubsetTechnique } from '../../subset/technique/naked-subset.technique';
-import { WWingTechnique } from '../../wing/technique/w-wing.technique';
-import { XYWingTechnique } from '../../wing/technique/xy-wing.technique';
-import { XYZWingTechnique } from '../../wing/technique/xyz-wing.technique';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import { SimpleColoringTechnique } from '../../chain/technique/simple-coloring.technique.ts';
+import { XChainTechnique } from '../../chain/technique/x-chain.technique.ts';
+import { XYChainTechnique } from '../../chain/technique/xy-chain.technique.ts';
+import { BasicFishTechnique } from '../../fish/technique/basic-fish.technique.ts';
+import { FinnedFishTechnique } from '../../fish/technique/finned-fish.technique.ts';
+import { BoxLineReductionTechnique } from '../../intersection/technique/box-line-reduction.technique.ts';
+import { PointingTechnique } from '../../intersection/technique/pointing.technique.ts';
+import { FullHouseTechnique } from '../../single/technique/full-house.technique.ts';
+import { HiddenSingleTechnique } from '../../single/technique/hidden-single.technique.ts';
+import { NakedSingleTechnique } from '../../single/technique/naked-single.technique.ts';
+import { HiddenSubsetTechnique } from '../../subset/technique/hidden-subset.technique.ts';
+import { NakedSubsetTechnique } from '../../subset/technique/naked-subset.technique.ts';
+import { WWingTechnique } from '../../wing/technique/w-wing.technique.ts';
+import { XYWingTechnique } from '../../wing/technique/xy-wing.technique.ts';
+import { XYZWingTechnique } from '../../wing/technique/xyz-wing.technique.ts';
 
-import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface';
+import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface.ts';
 
 export const createInteractiveStrategies = (): TechniqueStrategyInterface[] => [
     new FullHouseTechnique(),

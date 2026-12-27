@@ -2,7 +2,7 @@ import { View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { ScreenActionBarStyles as styles } from './screen-action-bar.styles';
+import { ScreenActionBarStyles as styles } from './screen-action-bar.styles.ts';
 
 import type { ReactNode } from 'react';
 

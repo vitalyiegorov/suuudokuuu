@@ -1,4 +1,4 @@
-import { BLANK_CELL_VALUE } from '../../board/constant/blank-cell-value.constant';
+import { BLANK_CELL_VALUE } from '../../board/constant/blank-cell-value.constant.ts';
 
 import type { FieldSnapshotInterface } from '@suuudokuuu/field-core';
 

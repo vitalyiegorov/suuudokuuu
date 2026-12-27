@@ -3,7 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 
 import { emptyFn } from '@rnw-community/shared';
 
-import { ImportEntryKindSegmentStyles as styles } from './import-entry-kind-segment.styles';
+import { ImportEntryKindSegmentStyles as styles } from './import-entry-kind-segment.styles.ts';
 
 interface Props {
     readonly text: string;

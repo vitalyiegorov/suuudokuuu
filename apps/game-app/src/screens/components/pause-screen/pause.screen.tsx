@@ -6,27 +6,27 @@ import { View } from 'react-native';
 
 import { emptyFn, isNotEmptyString } from '@rnw-community/shared';
 
-import { Alert } from '../../../@generic/components/alert/alert';
-import { ChromeScrollPage } from '../../../@generic/components/chrome-scroll-page/chrome-scroll-page';
-import { UkraineSupportCard } from '../../../@generic/components/ukraine-support-card/ukraine-support-card';
-import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook';
-import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util';
-import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util';
-import { getMistakesTypeText } from '../../../@generic/utils/get-mistakes-type-text.util';
-import { getMistakesValueText } from '../../../@generic/utils/get-mistakes-value-text.util';
-import { GameContext } from '../../../game/context/game.context';
-import { useResumeGame } from '../../../game/hooks/use-resume-game.hook';
-import { useShareGame } from '../../../game/hooks/use-share-game.hook';
-import { useCurrentRun } from '../../../game/query/use-current-run.query';
-import { runCurrentRunCommand } from '../../../game/utils/run-current-run-command.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { Alert } from '../../../@generic/components/alert/alert.ts';
+import { ChromeScrollPage } from '../../../@generic/components/chrome-scroll-page/chrome-scroll-page.tsx';
+import { UkraineSupportCard } from '../../../@generic/components/ukraine-support-card/ukraine-support-card.tsx';
+import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook.ts';
+import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util.ts';
+import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util.ts';
+import { getMistakesTypeText } from '../../../@generic/utils/get-mistakes-type-text.util.ts';
+import { getMistakesValueText } from '../../../@generic/utils/get-mistakes-value-text.util.ts';
+import { GameContext } from '../../../game/context/game.context.tsx';
+import { useResumeGame } from '../../../game/hooks/use-resume-game.hook.ts';
+import { useShareGame } from '../../../game/hooks/use-share-game.hook.ts';
+import { useCurrentRun } from '../../../game/query/use-current-run.query.ts';
+import { runCurrentRunCommand } from '../../../game/utils/run-current-run-command.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { PauseScreenActions } from './pause-screen-actions/pause-screen-actions';
-import { PauseScreenHeader } from './pause-screen-header/pause-screen-header';
-import { PauseScreenProgressCard } from './pause-screen-progress-card/pause-screen-progress-card';
-import { PauseScreenStats } from './pause-screen-stats/pause-screen-stats';
-import { PauseScreenSelectors } from './pause-screen.selectors';
-import { PauseScreenStyles as styles } from './pause-screen.styles';
+import { PauseScreenActions } from './pause-screen-actions/pause-screen-actions.tsx';
+import { PauseScreenHeader } from './pause-screen-header/pause-screen-header.tsx';
+import { PauseScreenProgressCard } from './pause-screen-progress-card/pause-screen-progress-card.tsx';
+import { PauseScreenStats } from './pause-screen-stats/pause-screen-stats.tsx';
+import { PauseScreenSelectors } from './pause-screen.selectors.ts';
+import { PauseScreenStyles as styles } from './pause-screen.styles.ts';
 
 export const PauseScreen = () => {
     const { engine } = use(GameContext);

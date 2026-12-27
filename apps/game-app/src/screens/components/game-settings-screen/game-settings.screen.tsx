@@ -5,11 +5,11 @@ import { useCallback } from 'react';
 
 import { emptyFn, isNotEmptyString } from '@rnw-community/shared';
 
-import { PageHead } from '../../../@generic/components/page-head/page-head';
-import { appRuntime } from '../../../@generic/runtime/app.runtime';
-import { logErrorCause } from '../../../@generic/utils/log-error-cause.util';
-import { useCurrentRun } from '../../../game/query/use-current-run.query';
-import { SettingsPageContent } from '../../../settings/component/settings-page-content/settings-page-content';
+import { PageHead } from '../../../@generic/components/page-head/page-head.tsx';
+import { appRuntime } from '../../../@generic/runtime/app.runtime.ts';
+import { logErrorCause } from '../../../@generic/utils/log-error-cause.util.ts';
+import { useCurrentRun } from '../../../game/query/use-current-run.query.ts';
+import { SettingsPageContent } from '../../../settings/component/settings-page-content/settings-page-content.tsx';
 
 export const GameSettingsScreen = () => {
     const { phase, sudokuString } = useCurrentRun();

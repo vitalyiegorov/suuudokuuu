@@ -1,18 +1,18 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
-import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
-import { getMaskValues } from '../../@generic/util/get-mask-values.util';
-import { isSameCell } from '../../@generic/util/is-same-cell.util';
-import { AbstractForcingChainTechnique } from '../class/abstract-forcing-chain-technique.class';
-import { HypothesisPathTracer } from '../class/hypothesis-path-tracer.class';
-import { FORCING_CHAIN_MIN_CELLS } from '../constant/forcing-chain-min-cells.constant';
-import { getHypothesisReasonCells } from '../util/get-hypothesis-reason-cells.util';
-import { hasForcingChainScanBudget } from '../util/has-forcing-chain-scan-budget.util';
-import { propagateForScan } from '../util/propagate-for-scan.util';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import { createEliminationResults } from '../../@generic/util/create-elimination-results.util.ts';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util.ts';
+import { getMaskValues } from '../../@generic/util/get-mask-values.util.ts';
+import { isSameCell } from '../../@generic/util/is-same-cell.util.ts';
+import { AbstractForcingChainTechnique } from '../class/abstract-forcing-chain-technique.class.ts';
+import { HypothesisPathTracer } from '../class/hypothesis-path-tracer.class.ts';
+import { FORCING_CHAIN_MIN_CELLS } from '../constant/forcing-chain-min-cells.constant.ts';
+import { getHypothesisReasonCells } from '../util/get-hypothesis-reason-cells.util.ts';
+import { hasForcingChainScanBudget } from '../util/has-forcing-chain-scan-budget.util.ts';
+import { propagateForScan } from '../util/propagate-for-scan.util.ts';
 
-import type { ForcingChainScanInterface } from '../interface/forcing-chain-scan.interface';
+import type { ForcingChainScanInterface } from '../interface/forcing-chain-scan.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 export class NishioForcingChainTechnique extends AbstractForcingChainTechnique {

@@ -9,15 +9,15 @@ import { interpolateColor } from 'react-native-reanimated';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text';
-import { getDifficultyMessage } from '../../../../@generic/utils/get-difficulty-message.util';
-import { ThemeContext } from '../../../../theme/context/theme.context';
-import { ImportReviewGuidance } from '../import-review-guidance/import-review-guidance';
-import { ImportScreenSelectors } from '../import-screen.selectors';
+import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { getDifficultyMessage } from '../../../../@generic/utils/get-difficulty-message.util.ts';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { ImportReviewGuidance } from '../import-review-guidance/import-review-guidance.tsx';
+import { ImportScreenSelectors } from '../import-screen.selectors.ts';
 
-import { ImportStatusStyles as styles } from './import-status.styles';
+import { ImportStatusStyles as styles } from './import-status.styles.ts';
 
-import type { ImportReviewStateInterface } from '../interface/import-review-state.interface';
+import type { ImportReviewStateInterface } from '../interface/import-review-state.interface.ts';
 import type { MessageDescriptor } from '@lingui/core';
 import type { ImportedPuzzleAssessmentType, SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';
 

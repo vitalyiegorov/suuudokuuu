@@ -1,10 +1,10 @@
-import { GRID_VISION } from '../../@generic/constant/grid-vision.constant';
+import { GRID_VISION } from '../../@generic/constant/grid-vision.constant.ts';
 
-import { eraseAnnotationStrokes } from './erase-annotation-strokes.util';
-import { readBoardInk } from './read-board-ink.util';
+import { eraseAnnotationStrokes } from './erase-annotation-strokes.util.ts';
+import { readBoardInk } from './read-board-ink.util.ts';
 
-import type { WarpedBoardInterface } from '../../board/interface/warped-board.interface';
-import type { RgbaImageInterface } from '../../image/interface/rgba-image.interface';
+import type { WarpedBoardInterface } from '../../board/interface/warped-board.interface.ts';
+import type { RgbaImageInterface } from '../../image/interface/rgba-image.interface.ts';
 
 const { MAXIMUM_GRAY } = GRID_VISION;
 const PENCIL_MARK_HEIGHT_RATIO = 0.6;

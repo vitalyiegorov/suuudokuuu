@@ -2,8 +2,8 @@ import { TechniqueManager, createTechniqueStrategies } from '@suuudokuuu/techniq
 
 import { isDefined } from '@rnw-community/shared';
 
-import type { DifficultyBandInterface } from '../interface/difficulty-band.interface';
-import type { PuzzleBandMatchInterface } from '../interface/puzzle-band-match.interface';
+import type { DifficultyBandInterface } from '../interface/difficulty-band.interface.ts';
+import type { PuzzleBandMatchInterface } from '../interface/puzzle-band-match.interface.ts';
 import type { Sudoku } from '@suuudokuuu/generator';
 
 export const createPuzzleBandMatcher = (band: DifficultyBandInterface): ((sudoku: Sudoku) => PuzzleBandMatchInterface) => {

@@ -3,9 +3,9 @@ import * as Option from 'effect/Option';
 import * as Schema from 'effect/Schema';
 import Constants from 'expo-constants';
 
-import { BrandSchema } from '../schema/brand.schema';
+import { BrandSchema } from '../schema/brand.schema.ts';
 
-import type { BrandType } from '../schema/brand.schema';
+import type { BrandType } from '../schema/brand.schema.ts';
 
 const fallbackBrand: BrandType = {
     appName: 'suuudokuuu',

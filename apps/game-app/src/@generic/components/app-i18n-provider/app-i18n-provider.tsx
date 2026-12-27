@@ -1,8 +1,8 @@
 import { i18n } from '@lingui/core';
 import { I18nProvider } from '@lingui/react';
 
-import { LayoutDirectionView } from '../layout-direction-view/layout-direction-view';
-import { LinguiDefaultComponent } from '../lingui-default-component/lingui-default-component';
+import { LayoutDirectionView } from '../layout-direction-view/layout-direction-view.tsx';
+import { LinguiDefaultComponent } from '../lingui-default-component/lingui-default-component.tsx';
 
 import type { ReactNode } from 'react';
 

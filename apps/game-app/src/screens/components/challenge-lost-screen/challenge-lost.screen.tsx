@@ -3,15 +3,15 @@ import { useLocalSearchParams } from 'expo-router';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { PageHead } from '../../../@generic/components/page-head/page-head';
-import { PageHeader } from '../../../@generic/components/page-header/page-header';
-import { PageHorizontalSafeAreaEdges } from '../../../@generic/components/page/constant/page-safe-area-edges.constant';
-import { Page } from '../../../@generic/components/page/page';
-import { useResetGame } from '../../../@generic/hooks/use-reset-game.hook';
-import { ChallengeResultScreen } from '../../../challenge/components/challenge-result-screen/challenge-result-screen';
-import { ChallengeTryAgainButton } from '../../../challenge/components/challenge-try-again-button/challenge-try-again-button';
-import { ChallengeLossReason } from '../../../challenge/enums/challenge-loss-reason.enum';
-import { ChallengeResultEnum } from '../../../challenge/enums/challenge-result.enum';
+import { PageHead } from '../../../@generic/components/page-head/page-head.tsx';
+import { PageHeader } from '../../../@generic/components/page-header/page-header.tsx';
+import { PageHorizontalSafeAreaEdges } from '../../../@generic/components/page/constant/page-safe-area-edges.constant.ts';
+import { Page } from '../../../@generic/components/page/page.tsx';
+import { useResetGame } from '../../../@generic/hooks/use-reset-game.hook.ts';
+import { ChallengeResultScreen } from '../../../challenge/components/challenge-result-screen/challenge-result-screen.tsx';
+import { ChallengeTryAgainButton } from '../../../challenge/components/challenge-try-again-button/challenge-try-again-button.tsx';
+import { ChallengeLossReason } from '../../../challenge/enums/challenge-loss-reason.enum.ts';
+import { ChallengeResultEnum } from '../../../challenge/enums/challenge-result.enum.ts';
 
 export const ChallengeLostScreen = () => {
     const { t } = useLingui();

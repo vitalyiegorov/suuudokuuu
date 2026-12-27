@@ -1,5 +1,5 @@
-import type { CandidateContext } from '../class/candidate-context.class';
-import type { TechniqueSearchTargetInterface } from '../interface/technique-search-target.interface';
+import type { CandidateContext } from '../class/candidate-context.class.ts';
+import type { TechniqueSearchTargetInterface } from '../interface/technique-search-target.interface.ts';
 
 export const getSearchEliminationValues = (context: CandidateContext, target?: TechniqueSearchTargetInterface): readonly number[] => {
     if (!target) {

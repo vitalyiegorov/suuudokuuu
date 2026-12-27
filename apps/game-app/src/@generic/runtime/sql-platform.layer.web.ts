@@ -9,7 +9,7 @@ import * as SqlClient from 'effect/sql/SqlClient';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { DatabaseInUseError } from '../error/database-in-use.error';
+import { DatabaseInUseError } from '../error/database-in-use.error.ts';
 
 const databaseInitializationTimeoutMilliseconds = 15000;
 
@@ -37,7 +37,7 @@ const sqliteWorker = Effect.gen(function* () {
     });
 
     return yield* Effect.acquireRelease(
-        Effect.sync(() => new Worker(new URL('./sqlite-opfs.worker', window.location.href))),
+        Effect.sync(() => new Worker(new URL('./sqlite-opfs.worker.ts', window.location.href))),
         worker =>
             Effect.sync(() => {
                 worker.terminate();

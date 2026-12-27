@@ -11,15 +11,15 @@ import { use } from 'react';
 import { Pressable, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text';
-import { useReduceMotion } from '../../../../@generic/hooks/use-reduce-motion.hook';
-import { ThemeContext } from '../../../../theme/context/theme.context';
-import { StoreIntentEnum } from '../../../enum/store-intent.enum';
-import { HomeScreenIntentChip } from '../home-screen-intent-chip/home-screen-intent-chip';
-import { HomeScreenIntentRatingLink } from '../home-screen-intent-rating-link/home-screen-intent-rating-link';
+import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { useReduceMotion } from '../../../../@generic/hooks/use-reduce-motion.hook.ts';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { StoreIntentEnum } from '../../../enum/store-intent.enum.ts';
+import { HomeScreenIntentChip } from '../home-screen-intent-chip/home-screen-intent-chip.tsx';
+import { HomeScreenIntentRatingLink } from '../home-screen-intent-rating-link/home-screen-intent-rating-link.tsx';
 
-import { HomeScreenIntentSpotlightSelectors } from './home-screen-intent-spotlight.selectors';
-import { HomeScreenIntentSpotlightStyles as styles } from './home-screen-intent-spotlight.styles';
+import { HomeScreenIntentSpotlightSelectors } from './home-screen-intent-spotlight.selectors.ts';
+import { HomeScreenIntentSpotlightStyles as styles } from './home-screen-intent-spotlight.styles.ts';
 
 const IntentContent = {
     [StoreIntentEnum.EXPERT]: {

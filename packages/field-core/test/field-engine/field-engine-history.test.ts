@@ -2,8 +2,8 @@ import { describe, expect, it } from 'bun:test';
 
 import { DifficultyEnum, getFieldCell } from '@suuudokuuu/generator';
 
-import { FieldEngine } from '../../src/field-engine/class/field-engine.class';
-import { findStepScript } from '../../src/step-script/util/find-step-script.util';
+import { FieldEngine } from '../../src/field-engine/class/field-engine.class.ts';
+import { findStepScript } from '../../src/step-script/util/find-step-script.util.ts';
 
 const sudokuString = '.3.678912672195348198342567.59761423426853791713924856961537284287419635345286179';
 

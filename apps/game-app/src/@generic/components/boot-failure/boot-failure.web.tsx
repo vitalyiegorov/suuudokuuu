@@ -10,13 +10,13 @@ import { Button, Text, View } from 'react-native';
 
 import { emptyFn } from '@rnw-community/shared';
 
-import { settingsAtom } from '../../../settings/query/use-settings.query';
-import { getDefaultSettings } from '../../../settings/utils/get-default-settings.util';
-import { DatabaseInUseError } from '../../error/database-in-use.error';
-import { i18nActivateLanguage } from '../../utils/i18n-catalogs';
-import { logErrorCause } from '../../utils/log-error-cause.util';
+import { settingsAtom } from '../../../settings/query/use-settings.query.ts';
+import { getDefaultSettings } from '../../../settings/utils/get-default-settings.util.ts';
+import { DatabaseInUseError } from '../../error/database-in-use.error.ts';
+import { i18nActivateLanguage } from '../../utils/i18n-catalogs.ts';
+import { logErrorCause } from '../../utils/log-error-cause.util.ts';
 
-import { BootFailureStyles as styles } from './boot-failure.styles';
+import { BootFailureStyles as styles } from './boot-failure.styles.ts';
 
 export const BootFailure = () => {
     const { t } = useLingui();

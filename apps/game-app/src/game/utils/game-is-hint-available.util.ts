@@ -1,6 +1,6 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 
-import type { GameHintAvailabilityInterface } from '../interface/game-hint-availability.interface';
+import type { GameHintAvailabilityInterface } from '../interface/game-hint-availability.interface.ts';
 
 const gatedDifficulties = new Set<DifficultyEnum>([DifficultyEnum.Nightmare, DifficultyEnum.Hell, DifficultyEnum.Infinity]);
 

@@ -6,7 +6,7 @@ import * as Layer from 'effect/Layer';
 import * as Semaphore from 'effect/Semaphore';
 import { createWorkletRuntime, runOnRuntimeAsync } from 'react-native-worklets';
 
-import { PuzzleWorkerError } from '../error/puzzle-worker.error';
+import { PuzzleWorkerError } from '../error/puzzle-worker.error.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 import type { WorkletRuntime } from 'react-native-worklets';

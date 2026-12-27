@@ -3,9 +3,9 @@ import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 import * as SqlClient from 'effect/sql/SqlClient';
 
-import { CompletedGameRepository } from '../repository/completed-game.repository';
+import { CompletedGameRepository } from '../repository/completed-game.repository.ts';
 
-import type { CompletedGameType } from '../type/completed-game.type';
+import type { CompletedGameType } from '../type/completed-game.type.ts';
 
 const getCompletedGameKey = (game: CompletedGameType) => `${game.difficulty}:${game.completedAt}:${game.encodedState}`;
 

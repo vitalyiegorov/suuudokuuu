@@ -8,16 +8,16 @@ import { View } from 'react-native';
 
 import { isDefined, isEmptyArray, isPositiveNumber } from '@rnw-community/shared';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { MAX_TECHNIQUE_TILES, TILES_PER_ROW } from '../../constants/challenge-run-stats.constant';
-import { getChallengeTechniqueSummary } from '../../utils/get-challenge-technique-summary.util';
-import { ChallengeStatTile } from '../challenge-stat-tile/challenge-stat-tile';
-import { ChallengeTechniqueTile } from '../challenge-technique-tile/challenge-technique-tile';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { MAX_TECHNIQUE_TILES, TILES_PER_ROW } from '../../constants/challenge-run-stats.constant.ts';
+import { getChallengeTechniqueSummary } from '../../utils/get-challenge-technique-summary.util.ts';
+import { ChallengeStatTile } from '../challenge-stat-tile/challenge-stat-tile.tsx';
+import { ChallengeTechniqueTile } from '../challenge-technique-tile/challenge-technique-tile.tsx';
 
-import { ChallengeRunStatsSelectors } from './challenge-run-stats.selectors';
-import { ChallengeRunStatsStyles as styles } from './challenge-run-stats.styles';
+import { ChallengeRunStatsSelectors } from './challenge-run-stats.selectors.ts';
+import { ChallengeRunStatsStyles as styles } from './challenge-run-stats.styles.ts';
 
-import type { ChallengeRunSummaryInterface } from '../../interfaces/challenge-run-summary.interface';
+import type { ChallengeRunSummaryInterface } from '../../interfaces/challenge-run-summary.interface.ts';
 import type { ReactNode } from 'react';
 
 const ICON_SIZE = 28;

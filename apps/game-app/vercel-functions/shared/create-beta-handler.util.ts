@@ -9,12 +9,12 @@ import {
     HttpMethodNotAllowedStatus,
     HttpNotFoundStatus,
     HttpOkStatus
-} from './beta-release.constant.js';
-import { createBetaHeadResponse, createBetaJsonResponse, createBetaRedirectResponse, createBetaXmlResponse } from './beta-response.util.js';
-import { resolveBetaRelease } from './resolve-beta-release.util.js';
-import { serializeOtaManifest } from './serialize-ota-manifest.util.js';
+} from './beta-release.constant.ts';
+import { createBetaHeadResponse, createBetaJsonResponse, createBetaRedirectResponse, createBetaXmlResponse } from './beta-response.util.ts';
+import { resolveBetaRelease } from './resolve-beta-release.util.ts';
+import { serializeOtaManifest } from './serialize-ota-manifest.util.ts';
 
-import type { BetaRelease, ResolveBetaReleaseResult } from './beta-release.interface.js';
+import type { BetaRelease, ResolveBetaReleaseResult } from './beta-release.interface.ts';
 
 type BetaEndpointKind = 'release' | 'ipa' | 'apk' | 'manifest';
 type BetaReleaseResolver = () => Promise<ResolveBetaReleaseResult>;

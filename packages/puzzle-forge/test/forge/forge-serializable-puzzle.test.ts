@@ -2,10 +2,10 @@ import { describe, expect, it } from 'bun:test';
 
 import { DifficultyEnum, Sudoku } from '@suuudokuuu/generator';
 
-import { forgeDailyPuzzle } from '../../src/daily/util/forge-daily-puzzle.util';
-import { getDailyDifficulty } from '../../src/daily/util/get-daily-difficulty.util';
-import { getDailyPuzzleSeed } from '../../src/daily/util/get-daily-puzzle-seed.util';
-import { forgeSerializablePuzzle } from '../../src/forge/util/forge-serializable-puzzle.util';
+import { forgeDailyPuzzle } from '../../src/daily/util/forge-daily-puzzle.util.ts';
+import { getDailyDifficulty } from '../../src/daily/util/get-daily-difficulty.util.ts';
+import { getDailyPuzzleSeed } from '../../src/daily/util/get-daily-puzzle-seed.util.ts';
+import { forgeSerializablePuzzle } from '../../src/forge/util/forge-serializable-puzzle.util.ts';
 
 const corpusSeed = 172_000;
 

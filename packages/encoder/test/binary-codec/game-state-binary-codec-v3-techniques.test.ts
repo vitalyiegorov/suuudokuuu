@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'bun:test';
 
-import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum';
-import { TimelineEventKindEnum } from '../../src/@generic/enum/timeline-event-kind.enum';
-import { GameStateBinaryCodecV3 } from '../../src/binary-codec/class/game-state-binary-codec-v3.class';
-import { buildChallengeState } from '../@generic/util/build-challenge-state.util';
+import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum.ts';
+import { TimelineEventKindEnum } from '../../src/@generic/enum/timeline-event-kind.enum.ts';
+import { GameStateBinaryCodecV3 } from '../../src/binary-codec/class/game-state-binary-codec-v3.class.ts';
+import { buildChallengeState } from '../@generic/util/build-challenge-state.util.ts';
 
-import type { EncodableGameStateInterface } from '../../src/@generic/interface/encodable-game-state.interface';
-import type { TimelineEventInterface } from '../../src/@generic/interface/timeline-event.interface';
+import type { EncodableGameStateInterface } from '../../src/@generic/interface/encodable-game-state.interface.ts';
+import type { TimelineEventInterface } from '../../src/@generic/interface/timeline-event.interface.ts';
 
 const emptyCellIndexes = [2, 3, 5, 6, 7, 8, 10, 11, 15, 16, 17, 19, 22, 23, 24, 26];
 

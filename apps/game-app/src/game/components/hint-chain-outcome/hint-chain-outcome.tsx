@@ -1,9 +1,9 @@
 import { ForcingOutcomeKindEnum } from '@suuudokuuu/techniques';
 import { View } from 'react-native';
 
-import { HintChainBlock } from '../hint-chain-block/hint-chain-block';
-import { HintChainBlocksStyles as styles } from '../hint-chain-blocks/hint-chain-blocks.styles';
-import { HintChainContradiction } from '../hint-chain-contradiction/hint-chain-contradiction';
+import { HintChainBlock } from '../hint-chain-block/hint-chain-block.tsx';
+import { HintChainBlocksStyles as styles } from '../hint-chain-blocks/hint-chain-blocks.styles.ts';
+import { HintChainContradiction } from '../hint-chain-contradiction/hint-chain-contradiction.tsx';
 
 import type { ForcingOutcomeType } from '@suuudokuuu/techniques';
 

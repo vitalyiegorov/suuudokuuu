@@ -2,10 +2,10 @@ import { describe, expect, it } from 'bun:test';
 
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 
-import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { BivalueUniversalGraveTechnique } from '../../src/uniqueness/technique/bivalue-universal-grave.technique';
-import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util';
+import { CandidateContext } from '../../src/@generic/class/candidate-context.class.ts';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { BivalueUniversalGraveTechnique } from '../../src/uniqueness/technique/bivalue-universal-grave.technique.ts';
+import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util.ts';
 
 describe('BivalueUniversalGraveTechnique', () => {
     it('places the candidate that appears three times in the units of the only non bivalue cell', () => {

@@ -3,9 +3,9 @@ import { AppButton } from '@suuudokuuu/ui';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { ThemeContext } from '../../../../theme/context/theme.context';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
 
-import { ImportSourceChipStyles as styles } from './import-source-chip.styles';
+import { ImportSourceChipStyles as styles } from './import-source-chip.styles.ts';
 
 import type { LucideIcon } from 'lucide-react-native';
 

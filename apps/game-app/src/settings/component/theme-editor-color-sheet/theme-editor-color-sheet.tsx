@@ -8,11 +8,11 @@ import { Preview } from 'reanimated-color-picker/lib/module/components/Preview';
 import { HueSlider } from 'reanimated-color-picker/lib/module/components/Sliders/Hue/HueSlider';
 import { OpacitySlider } from 'reanimated-color-picker/lib/module/components/Sliders/OpacitySlider';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { ThemeEditorColorSheetStyles as styles } from './theme-editor-color-sheet.styles';
+import { ThemeEditorColorSheetStyles as styles } from './theme-editor-color-sheet.styles.ts';
 
 import type { OnEventFn } from '@rnw-community/shared';
 

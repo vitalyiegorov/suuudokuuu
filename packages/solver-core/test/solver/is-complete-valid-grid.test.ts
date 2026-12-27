@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 
-import { GRID_CELL_COUNT } from '../../src/solver/constant/grid-cell-count.constant';
-import { isCompleteValidGrid } from '../../src/solver/util/is-complete-valid-grid.util';
-import { parseGridString } from '../../src/solver/util/parse-grid-string.util';
+import { GRID_CELL_COUNT } from '../../src/solver/constant/grid-cell-count.constant.ts';
+import { isCompleteValidGrid } from '../../src/solver/util/is-complete-valid-grid.util.ts';
+import { parseGridString } from '../../src/solver/util/parse-grid-string.util.ts';
 
 const VALID_GRID = '123456789456789123789123456214365897365897214897214365531642978642978531978531642';
 

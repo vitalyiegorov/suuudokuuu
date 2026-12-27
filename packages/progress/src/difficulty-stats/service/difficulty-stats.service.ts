@@ -2,10 +2,10 @@ import * as Context from 'effect/Context';
 import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 
-import { makeAtomically } from '../../@generic/util/make-atomically.util';
-import { DifficultyStatsRepository } from '../repository/difficulty-stats.repository';
+import { makeAtomically } from '../../@generic/util/make-atomically.util.ts';
+import { DifficultyStatsRepository } from '../repository/difficulty-stats.repository.ts';
 
-import type { DifficultyStatsType } from '../type/difficulty-stats.type';
+import type { DifficultyStatsType } from '../type/difficulty-stats.type.ts';
 
 const mergeBestTime = (local: number, imported: number) => {
     if (local === 0 || imported === 0) {

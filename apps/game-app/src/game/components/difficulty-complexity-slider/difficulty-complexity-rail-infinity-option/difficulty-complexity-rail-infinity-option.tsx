@@ -5,13 +5,13 @@ import { use } from 'react';
 import { Pressable } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
-import { BlackTextStyles } from '../../../../@generic/components/black-text/black-text.styles';
-import { useIridescentColor } from '../../../../@generic/hooks/use-iridescent-color.hook';
-import { getDifficultyMessage } from '../../../../@generic/utils/get-difficulty-message.util';
-import { ThemeContext } from '../../../../theme/context/theme.context';
-import { DifficultyComplexityOptionSelectors } from '../difficulty-complexity-option/difficulty-complexity-option.selectors';
-import { difficultyComplexityRailOptionGetColor } from '../difficulty-complexity-rail-option/utils/difficulty-complexity-rail-option-get-color.util';
-import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles';
+import { BlackTextStyles } from '../../../../@generic/components/black-text/black-text.styles.ts';
+import { useIridescentColor } from '../../../../@generic/hooks/use-iridescent-color.hook.ts';
+import { getDifficultyMessage } from '../../../../@generic/utils/get-difficulty-message.util.ts';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { DifficultyComplexityOptionSelectors } from '../difficulty-complexity-option/difficulty-complexity-option.selectors.ts';
+import { difficultyComplexityRailOptionGetColor } from '../difficulty-complexity-rail-option/utils/difficulty-complexity-rail-option-get-color.util.ts';
+import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles.ts';
 
 import type { StyleProp, ViewStyle } from 'react-native';
 

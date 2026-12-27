@@ -1,10 +1,10 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { winConfettiPaletteConstant } from '../constants/win-confetti.constant';
+import { winConfettiPaletteConstant } from '../constants/win-confetti.constant.ts';
 
-import { getConfettiPieceFrame } from './get-confetti-piece-frame.util';
+import { getConfettiPieceFrame } from './get-confetti-piece-frame.util.ts';
 
-import type { ConfettiParticleInterface } from '../interfaces/confetti-particle.interface';
+import type { ConfettiParticleInterface } from '../interfaces/confetti-particle.interface.ts';
 
 export const drawConfettiFrame = (
     context: CanvasRenderingContext2D,

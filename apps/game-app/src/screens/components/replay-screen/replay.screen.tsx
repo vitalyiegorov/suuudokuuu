@@ -7,22 +7,22 @@ import { View } from 'react-native';
 
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
-import { getChallengeAwayRanges } from '../../../challenge/utils/get-challenge-away-ranges.util';
-import { useBoardGeometry } from '../../../game/hooks/use-board-geometry.hook';
-import { decodeSharedGameState } from '../../../game/utils/decode-shared-game-state.util';
-import { getTimelineCellSteps } from '../../../game/utils/get-timeline-cell-steps.util';
-import { ReplayActions } from '../../../history/components/replay-actions/replay-actions';
-import { ReplayControls } from '../../../history/components/replay-controls/replay-controls';
-import { ReplayStepCard } from '../../../history/components/replay-controls/replay-step-card/replay-step-card';
-import { ReplayStepNavigation } from '../../../history/components/replay-controls/replay-step-navigation/replay-step-navigation';
-import { ReplayField } from '../../../history/components/replay-field/replay-field';
-import { ReplayHeader } from '../../../history/components/replay-header/replay-header';
-import { ReplayTechnique } from '../../../history/components/replay-technique/replay-technique';
-import { completedGamesAtom } from '../../../history/query/use-completed-games.query';
-import { getReplayTimeline } from '../../../history/utils/get-replay-timeline.util';
-import { getSudokuAtStep } from '../../../history/utils/get-sudoku-at-step.util';
+import { getChallengeAwayRanges } from '../../../challenge/utils/get-challenge-away-ranges.util.ts';
+import { useBoardGeometry } from '../../../game/hooks/use-board-geometry.hook.ts';
+import { decodeSharedGameState } from '../../../game/utils/decode-shared-game-state.util.ts';
+import { getTimelineCellSteps } from '../../../game/utils/get-timeline-cell-steps.util.ts';
+import { ReplayActions } from '../../../history/components/replay-actions/replay-actions.tsx';
+import { ReplayControls } from '../../../history/components/replay-controls/replay-controls.tsx';
+import { ReplayStepCard } from '../../../history/components/replay-controls/replay-step-card/replay-step-card.tsx';
+import { ReplayStepNavigation } from '../../../history/components/replay-controls/replay-step-navigation/replay-step-navigation.tsx';
+import { ReplayField } from '../../../history/components/replay-field/replay-field.tsx';
+import { ReplayHeader } from '../../../history/components/replay-header/replay-header.tsx';
+import { ReplayTechnique } from '../../../history/components/replay-technique/replay-technique.tsx';
+import { completedGamesAtom } from '../../../history/query/use-completed-games.query.ts';
+import { getReplayTimeline } from '../../../history/utils/get-replay-timeline.util.ts';
+import { getSudokuAtStep } from '../../../history/utils/get-sudoku-at-step.util.ts';
 
-import { ReplayScreenStyles as styles } from './replay-screen.styles';
+import { ReplayScreenStyles as styles } from './replay-screen.styles.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 

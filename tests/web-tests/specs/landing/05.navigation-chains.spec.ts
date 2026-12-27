@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { SITE_ORIGIN } from '@suuudokuuu/landing-app/src/seo/constants/site.constant';
+import { SITE_ORIGIN } from '@suuudokuuu/landing-app/src/@generic/constant/site-origin.constant';
 
-import { fetchPageHtml } from '../../src/utils/fetch-page-html.util';
-import { readJsonLdSchema } from '../../src/utils/json-ld.util';
+import { fetchPageHtml } from '../../src/utils/fetch-page-html.util.ts';
+import { readJsonLdSchema } from '../../src/utils/json-ld.util.ts';
 
 const homePath = '/';
 const techniqueHubPath = '/techniques';

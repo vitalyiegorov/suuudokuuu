@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { ChallengeRaceBadgeSelectors, GameScreenSelectors, SharedScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
-import { revealHintSharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant';
-import { launchHome } from '../src/utils/launch-home.util';
-import { openSharedPuzzle } from '../src/utils/open-shared-puzzle.util';
-import { cellTestId, valueButtonTestId } from '../src/utils/test-id.util';
+import { revealHintSharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
+import { launchHome } from '../src/utils/launch-home.util.ts';
+import { openSharedPuzzle } from '../src/utils/open-shared-puzzle.util.ts';
+import { cellTestId, valueButtonTestId } from '../src/utils/test-id.util.ts';
 
 const gameScreenTimeoutMilliseconds = 15000;
 

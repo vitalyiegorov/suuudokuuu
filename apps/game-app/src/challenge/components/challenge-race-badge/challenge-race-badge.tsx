@@ -6,15 +6,15 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { techniqueLabelsConstant } from '../../../@generic/constants/technique-labels.constant';
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { TechniqueGlyph } from '../technique-glyph/technique-glyph';
+import { techniqueLabelsConstant } from '../../../@generic/constants/technique-labels.constant.ts';
+import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { TechniqueGlyph } from '../technique-glyph/technique-glyph.tsx';
 
-import { ChallengeRaceBadgeSelectors } from './challenge-race-badge.selectors';
-import { ChallengeRaceBadgeStyles as styles } from './challenge-race-badge.styles';
+import { ChallengeRaceBadgeSelectors } from './challenge-race-badge.selectors.ts';
+import { ChallengeRaceBadgeStyles as styles } from './challenge-race-badge.styles.ts';
 
-import type { ChallengeTechniqueEventInterface } from '../../interfaces/challenge-technique-event.interface';
+import type { ChallengeTechniqueEventInterface } from '../../interfaces/challenge-technique-event.interface.ts';
 
 const GLYPH_SIZE = 15;
 const GLYPH_GAP = 1.5;

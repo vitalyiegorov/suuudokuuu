@@ -1,10 +1,10 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { TypedEventEmitter } from './typed-event-emitter.class';
+import { TypedEventEmitter } from './typed-event-emitter.class.ts';
 
-import type { FieldEventMapInterface } from '../interface/field-event-map.interface';
-import type { FieldSnapshotInterface } from '../interface/field-snapshot.interface';
-import type { UnsubscribeType } from '../type/unsubscribe.type';
+import type { FieldEventMapInterface } from '../interface/field-event-map.interface.ts';
+import type { FieldSnapshotInterface } from '../interface/field-snapshot.interface.ts';
+import type { UnsubscribeType } from '../type/unsubscribe.type.ts';
 
 export abstract class FieldStore {
     protected readonly events = new TypedEventEmitter<FieldEventMapInterface>();

@@ -6,10 +6,10 @@ import { useEffect, useEffectEvent, useState } from 'react';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { appAtomRegistry } from '../../@generic/constants/app-atom-registry.constant';
-import { GameEmptySudokuOptionsConstant } from '../constant/empty-sudoku-string.constant';
-import { currentRunAtom } from '../query/use-current-run.query';
-import { gameCreateEngine } from '../utils/game-create-engine.util';
+import { appAtomRegistry } from '../../@generic/constants/app-atom-registry.constant.ts';
+import { GameEmptySudokuOptionsConstant } from '../constant/empty-sudoku-string.constant.ts';
+import { currentRunAtom } from '../query/use-current-run.query.ts';
+import { gameCreateEngine } from '../utils/game-create-engine.util.ts';
 
 import type { OnEventFn } from '@rnw-community/shared';
 import type { Dispatch, SetStateAction } from 'react';

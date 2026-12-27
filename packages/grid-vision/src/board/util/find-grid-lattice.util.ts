@@ -1,10 +1,10 @@
-import { GRID_VISION } from '../../@generic/constant/grid-vision.constant';
-import { RIDGE } from '../constant/ridge.constant';
+import { GRID_VISION } from '../../@generic/constant/grid-vision.constant.ts';
+import { RIDGE } from '../constant/ridge.constant.ts';
 
-import { findRidges } from './find-ridges.util';
+import { findRidges } from './find-ridges.util.ts';
 
-import type { GrayImageInterface } from '../../image/interface/gray-image.interface';
-import type { PointInterface } from '../interface/point.interface';
+import type { GrayImageInterface } from '../../image/interface/gray-image.interface.ts';
+import type { PointInterface } from '../interface/point.interface.ts';
 
 const { GRID_SIZE, PIXEL_CENTER } = GRID_VISION;
 const LINE_COUNT = GRID_SIZE + 1;

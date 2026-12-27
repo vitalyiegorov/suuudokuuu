@@ -1,4 +1,4 @@
-import type { UnistylesThemeInterface } from '../interface/unistyles-theme.interface';
+import type { UnistylesThemeInterface } from '../interface/unistyles-theme.interface.ts';
 
 export const ContentWidthConstant: UnistylesThemeInterface['contentWidth'] = {
     narrow: 200,

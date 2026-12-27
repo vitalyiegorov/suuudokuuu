@@ -1,8 +1,8 @@
 import { useLingui } from '@lingui/react/macro';
 import { AppSettingsDivider, AppSettingsSection } from '@suuudokuuu/ui';
 
-import { SettingsScreenSelectors } from '../../../screens/components/settings-screen/settings-screen.selectors';
-import { SettingsSwitch } from '../settings-switch/settings-switch';
+import { SettingsScreenSelectors } from '../../../screens/components/settings-screen/settings-screen.selectors.ts';
+import { SettingsSwitch } from '../settings-switch/settings-switch.tsx';
 
 export const SettingsFeedbackSection = () => {
     const { t } = useLingui();

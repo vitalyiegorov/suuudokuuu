@@ -4,14 +4,14 @@ import { CompactMaxFontSizeMultiplierConstant, MaxFontSizeMultiplierConstant } f
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { ChallengeResultEnum } from '../../enums/challenge-result.enum';
-import { useChallengeResultMarginText } from '../../hooks/use-challenge-result-margin-text.hook';
-import { ChallengeResultScreenSelectors } from '../challenge-result-screen/challenge-result-screen.selectors';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ChallengeResultEnum } from '../../enums/challenge-result.enum.ts';
+import { useChallengeResultMarginText } from '../../hooks/use-challenge-result-margin-text.hook.ts';
+import { ChallengeResultScreenSelectors } from '../challenge-result-screen/challenge-result-screen.selectors.ts';
 
-import { ChallengeResultMarginCardStyles as styles } from './challenge-result-margin-card.styles';
+import { ChallengeResultMarginCardStyles as styles } from './challenge-result-margin-card.styles.ts';
 
-import type { ChallengeDurationPartsInterface } from '../../interfaces/challenge-duration.interface';
+import type { ChallengeDurationPartsInterface } from '../../interfaces/challenge-duration.interface.ts';
 
 interface Props {
     readonly durationParts: ChallengeDurationPartsInterface;

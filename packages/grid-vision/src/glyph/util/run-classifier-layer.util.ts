@@ -1,7 +1,7 @@
-import { measureLayerOutputSize } from './measure-layer-output-size.util';
+import { measureLayerOutputSize } from './measure-layer-output-size.util.ts';
 
-import type { ClassifierLayerInterface } from '../interface/classifier-layer.interface';
-import type { ClassifierParametersInterface } from '../interface/classifier-parameters.interface';
+import type { ClassifierLayerInterface } from '../interface/classifier-layer.interface.ts';
+import type { ClassifierParametersInterface } from '../interface/classifier-parameters.interface.ts';
 
 const UNROLLED_CHANNEL_COUNT = 4;
 

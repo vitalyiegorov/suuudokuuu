@@ -1,13 +1,13 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { GRID_BLANK_VALUE } from '../../solver/constant/grid-blank-value.constant';
-import { UNIQUENESS_COUNT_LIMIT } from '../../solver/constant/uniqueness-count-limit.constant';
-import { isCompleteValidGrid } from '../../solver/util/is-complete-valid-grid.util';
-import { parseGridString } from '../../solver/util/parse-grid-string.util';
-import { solverConformanceCases } from '../constant/solver-conformance-cases.constant';
+import { GRID_BLANK_VALUE } from '../../solver/constant/grid-blank-value.constant.ts';
+import { UNIQUENESS_COUNT_LIMIT } from '../../solver/constant/uniqueness-count-limit.constant.ts';
+import { isCompleteValidGrid } from '../../solver/util/is-complete-valid-grid.util.ts';
+import { parseGridString } from '../../solver/util/parse-grid-string.util.ts';
+import { solverConformanceCases } from '../constant/solver-conformance-cases.constant.ts';
 
-import type { SolverInterface } from '../../solver/interface/solver.interface';
-import type { SolverConformanceCaseInterface } from '../interface/solver-conformance-case.interface';
+import type { SolverInterface } from '../../solver/interface/solver.interface.ts';
+import type { SolverConformanceCaseInterface } from '../interface/solver-conformance-case.interface.ts';
 
 const describeCountFailure = (
     conformanceCase: SolverConformanceCaseInterface,

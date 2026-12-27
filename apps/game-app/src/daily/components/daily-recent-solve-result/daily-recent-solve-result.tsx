@@ -3,11 +3,11 @@ import { useLingui } from '@lingui/react/macro';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook';
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { DailyRecentSolveResultStyles as styles } from './daily-recent-solve-result.styles';
+import { DailyRecentSolveResultStyles as styles } from './daily-recent-solve-result.styles.ts';
 
 import type { DailyResultType } from '@suuudokuuu/progress';
 

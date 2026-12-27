@@ -1,10 +1,10 @@
 import { isNumber } from '@rnw-community/shared';
 
-import { METADATA_TRAILER_FORMAT } from '../constant/metadata-trailer-format.constant';
+import { METADATA_TRAILER_FORMAT } from '../constant/metadata-trailer-format.constant.ts';
 
-import { clampToRange } from './clamp-to-range.util';
+import { clampToRange } from './clamp-to-range.util.ts';
 
-import type { DecodedGameStateInterface } from '../../@generic/interface/decoded-game-state.interface';
+import type { DecodedGameStateInterface } from '../../@generic/interface/decoded-game-state.interface.ts';
 import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
 const DIFFICULTY_CODE_UNKNOWN = 2 ** METADATA_TRAILER_FORMAT.difficultyCodeBits - 1;

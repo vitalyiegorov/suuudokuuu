@@ -2,10 +2,10 @@ import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { type ReactNode, use } from 'react';
 import { Text, View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { Header } from '../header/header';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { Header } from '../header/header.tsx';
 
-import { GameResultHeroStyles as styles } from './game-result-hero.styles';
+import { GameResultHeroStyles as styles } from './game-result-hero.styles.ts';
 
 interface Props {
     readonly children?: ReactNode;

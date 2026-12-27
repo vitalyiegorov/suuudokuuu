@@ -2,13 +2,13 @@ import { describe, expect, it } from 'bun:test';
 
 import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 
-import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { TechniqueManager } from '../../src/technique-manager/class/technique-manager.class';
-import { interactiveTechniqueOrder } from '../../src/technique-manager/constant/interactive-technique-order.constant';
+import { CandidateContext } from '../../src/@generic/class/candidate-context.class.ts';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { TechniqueManager } from '../../src/technique-manager/class/technique-manager.class.ts';
+import { interactiveTechniqueOrder } from '../../src/technique-manager/constant/interactive-technique-order.constant.ts';
 
-import type { TechniqueSearchTargetInterface } from '../../src/@generic/interface/technique-search-target.interface';
-import type { TechniqueStrategyInterface } from '../../src/@generic/interface/technique-strategy.interface';
+import type { TechniqueSearchTargetInterface } from '../../src/@generic/interface/technique-search-target.interface.ts';
+import type { TechniqueStrategyInterface } from '../../src/@generic/interface/technique-strategy.interface.ts';
 
 const createEmptyStrategy = (): TechniqueStrategyInterface => ({
     find: () => [],

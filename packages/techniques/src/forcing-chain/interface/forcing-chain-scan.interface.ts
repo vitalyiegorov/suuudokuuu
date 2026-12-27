@@ -1,7 +1,7 @@
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { TechniqueSearchScopeInterface } from '../../@generic/interface/technique-search-scope.interface';
-import type { HypothesisPropagator } from '../class/hypothesis-propagator.class';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { TechniqueSearchScopeInterface } from '../../@generic/interface/technique-search-scope.interface.ts';
+import type { HypothesisPropagator } from '../class/hypothesis-propagator.class.ts';
 
 export interface ForcingChainScanInterface {
     readonly context: CandidateContext;

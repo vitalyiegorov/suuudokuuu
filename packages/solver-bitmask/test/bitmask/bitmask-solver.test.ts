@@ -3,7 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import { GRID_CELL_COUNT, GRID_SIZE, parseGridString } from '@suuudokuuu/solver-core';
 import { collectSolverConformanceFailures } from '@suuudokuuu/solver-core/testing';
 
-import { BitmaskSolver } from '../../src/bitmask/class/bitmask-solver.class';
+import { BitmaskSolver } from '../../src/bitmask/class/bitmask-solver.class.ts';
 
 const TWENTY_TWO_GIVEN_BLANK_CELL_COUNT = 59;
 const NAKED_SINGLE_CONTRADICTION_FILLED_ROWS = '123456780000000009';

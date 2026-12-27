@@ -1,4 +1,4 @@
-import type { ColoredComponentInterface } from './colored-component.interface';
+import type { ColoredComponentInterface } from './colored-component.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 export interface ColoringScanInterface extends ColoredComponentInterface {

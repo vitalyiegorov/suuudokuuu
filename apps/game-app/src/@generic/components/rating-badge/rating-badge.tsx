@@ -5,13 +5,13 @@ import { useUnistyles } from 'react-native-unistyles';
 
 import { isDefined, isPositiveNumber } from '@rnw-community/shared';
 
-import { applyColorAlpha } from '../../utils/apply-color-alpha.util';
-import { formatSeRatingValue } from '../../utils/format-se-rating-value.util';
-import { BlackTextStyles } from '../black-text/black-text.styles';
+import { applyColorAlpha } from '../../utils/apply-color-alpha.util.ts';
+import { formatSeRatingValue } from '../../utils/format-se-rating-value.util.ts';
+import { BlackTextStyles } from '../black-text/black-text.styles.ts';
 
-import { RatingBadgeSelectors } from './rating-badge.selectors';
-import { RatingBadgeStyles as styles } from './rating-badge.styles';
-import { ratingBadgeGetColor } from './utils/rating-badge-get-color.util';
+import { RatingBadgeSelectors } from './rating-badge.selectors.ts';
+import { RatingBadgeStyles as styles } from './rating-badge.styles.ts';
+import { ratingBadgeGetColor } from './utils/rating-badge-get-color.util.ts';
 
 interface Props {
     readonly isCeiling: boolean;

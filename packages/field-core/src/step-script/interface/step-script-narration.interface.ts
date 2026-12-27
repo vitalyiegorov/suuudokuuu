@@ -1,4 +1,4 @@
-import type { StepScriptCandidateInterface } from './step-script-candidate.interface';
+import type { StepScriptCandidateInterface } from './step-script-candidate.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 

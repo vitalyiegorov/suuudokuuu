@@ -4,17 +4,17 @@ import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator
 
 import { isDefined } from '@rnw-community/shared';
 
-import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
-import { ForcingOutcomeKindEnum } from '../../src/@generic/enum/forcing-outcome-kind.enum';
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { TechniqueManager } from '../../src/technique-manager/class/technique-manager.class';
-import { PLACEMENT_CHAIN } from '../../src/technique-manager/constant/placement-chain.constant';
-import { createTechniqueStrategies } from '../../src/technique-manager/util/create-technique-strategies.util';
-import { findPlacementChain } from '../../src/technique-manager/util/find-placement-chain.util';
+import { CandidateContext } from '../../src/@generic/class/candidate-context.class.ts';
+import { ForcingOutcomeKindEnum } from '../../src/@generic/enum/forcing-outcome-kind.enum.ts';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { TechniqueManager } from '../../src/technique-manager/class/technique-manager.class.ts';
+import { PLACEMENT_CHAIN } from '../../src/technique-manager/constant/placement-chain.constant.ts';
+import { createTechniqueStrategies } from '../../src/technique-manager/util/create-technique-strategies.util.ts';
+import { findPlacementChain } from '../../src/technique-manager/util/find-placement-chain.util.ts';
 
-import type { CandidateEliminationInterface } from '../../src/@generic/interface/candidate-elimination.interface';
-import type { TechniqueResultInterface } from '../../src/@generic/interface/technique-result.interface';
-import type { TechniqueStrategyInterface } from '../../src/@generic/interface/technique-strategy.interface';
+import type { CandidateEliminationInterface } from '../../src/@generic/interface/candidate-elimination.interface.ts';
+import type { TechniqueResultInterface } from '../../src/@generic/interface/technique-result.interface.ts';
+import type { TechniqueStrategyInterface } from '../../src/@generic/interface/technique-strategy.interface.ts';
 
 const pointingPairBoard = '.3.1.......17..63.5..623..1...2...13..38.1..61..3.48..357986142894512367.1.437.8.';
 const guessBoard = '800000000003600000070090200050007000000045700000100030001000068008500010090000400';

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 
-import { TimelineEventKindEnum } from '../../src/@generic/enum/timeline-event-kind.enum';
-import { applyCellEventsToField } from '../../src/binary-codec/util/apply-cell-events-to-field.util';
-import { removeCellEventsFromField } from '../../src/binary-codec/util/remove-cell-events-from-field.util';
+import { TimelineEventKindEnum } from '../../src/@generic/enum/timeline-event-kind.enum.ts';
+import { applyCellEventsToField } from '../../src/binary-codec/util/apply-cell-events-to-field.util.ts';
+import { removeCellEventsFromField } from '../../src/binary-codec/util/remove-cell-events-from-field.util.ts';
 
-import type { TimelineEventInterface } from '../../src/@generic/interface/timeline-event.interface';
+import type { TimelineEventInterface } from '../../src/@generic/interface/timeline-event.interface.ts';
 
 const field = '.'.repeat(81);
 

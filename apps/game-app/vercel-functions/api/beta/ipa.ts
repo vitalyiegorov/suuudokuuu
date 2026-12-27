@@ -1,4 +1,4 @@
-import { createBetaHandler } from '../../shared/create-beta-handler.util.js';
+import { createBetaHandler } from '../../shared/create-beta-handler.util.ts';
 
 const handler = createBetaHandler('ipa');
 

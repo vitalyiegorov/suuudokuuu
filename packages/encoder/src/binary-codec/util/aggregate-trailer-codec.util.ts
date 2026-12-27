@@ -1,8 +1,8 @@
-import { AGGREGATE_TRAILER_FORMAT } from '../constant/aggregate-trailer-format.constant';
+import { AGGREGATE_TRAILER_FORMAT } from '../constant/aggregate-trailer-format.constant.ts';
 
-import { createVarintCodec } from './create-varint-codec.util';
+import { createVarintCodec } from './create-varint-codec.util.ts';
 
-import type { DecodedGameStateInterface } from '../../@generic/interface/decoded-game-state.interface';
+import type { DecodedGameStateInterface } from '../../@generic/interface/decoded-game-state.interface.ts';
 import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
 type AggregateTrailerInterface = Pick<DecodedGameStateInterface, 'pencilCount' | 'screenshotCount'>;

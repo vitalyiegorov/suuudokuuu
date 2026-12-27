@@ -1,21 +1,21 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { canSee } from '../../@generic/util/can-see.util';
-import { compareCells } from '../../@generic/util/compare-cells.util';
-import { compareChainLengths } from '../../@generic/util/compare-chain-lengths.util';
-import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
-import { getCanonicalTechniqueResults } from '../../@generic/util/get-canonical-technique-results.util';
-import { getSearchScope } from '../../@generic/util/get-search-scope.util';
-import { isSameCell } from '../../@generic/util/is-same-cell.util';
+import { canSee } from '../../@generic/util/can-see.util.ts';
+import { compareCells } from '../../@generic/util/compare-cells.util.ts';
+import { compareChainLengths } from '../../@generic/util/compare-chain-lengths.util.ts';
+import { createEliminationResults } from '../../@generic/util/create-elimination-results.util.ts';
+import { getCanonicalTechniqueResults } from '../../@generic/util/get-canonical-technique-results.util.ts';
+import { getSearchScope } from '../../@generic/util/get-search-scope.util.ts';
+import { isSameCell } from '../../@generic/util/is-same-cell.util.ts';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface';
-import type { ChainCandidateInterface } from '../../@generic/interface/chain-candidate.interface';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { TechniqueSearchTargetInterface } from '../../@generic/interface/technique-search-target.interface';
-import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface';
-import type { ChainNodeInterface } from '../interface/chain-node.interface';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface.ts';
+import type { ChainCandidateInterface } from '../../@generic/interface/chain-candidate.interface.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { TechniqueSearchTargetInterface } from '../../@generic/interface/technique-search-target.interface.ts';
+import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface.ts';
+import type { ChainNodeInterface } from '../interface/chain-node.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 interface ChainScanInterface<NodeType> {

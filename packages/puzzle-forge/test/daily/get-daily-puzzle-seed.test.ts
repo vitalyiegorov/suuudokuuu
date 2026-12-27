@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 
-import { DAILY_DIFFICULTY_LADDER } from '../../src/daily/constant/daily-difficulty-ladder.constant';
-import { DAILY_MILLISECONDS_PER_DAY } from '../../src/daily/constant/daily-milliseconds-per-day.constant';
-import { findDailyDifficulty } from '../../src/daily/util/find-daily-difficulty.util';
-import { getDailyDayNumber } from '../../src/daily/util/get-daily-day-number.util';
-import { getDailyDifficulty } from '../../src/daily/util/get-daily-difficulty.util';
-import { getDailyPuzzleSeed } from '../../src/daily/util/get-daily-puzzle-seed.util';
+import { DAILY_DIFFICULTY_LADDER } from '../../src/daily/constant/daily-difficulty-ladder.constant.ts';
+import { DAILY_MILLISECONDS_PER_DAY } from '../../src/daily/constant/daily-milliseconds-per-day.constant.ts';
+import { findDailyDifficulty } from '../../src/daily/util/find-daily-difficulty.util.ts';
+import { getDailyDayNumber } from '../../src/daily/util/get-daily-day-number.util.ts';
+import { getDailyDifficulty } from '../../src/daily/util/get-daily-difficulty.util.ts';
+import { getDailyPuzzleSeed } from '../../src/daily/util/get-daily-puzzle-seed.util.ts';
 
 const sampleDateString = '2026-08-23';
 const sampleDayCount = 400;

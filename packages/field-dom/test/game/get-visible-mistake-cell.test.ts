@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { getVisibleMistakeCell } from '../../src/game/util/get-visible-mistake-cell.util';
+import { getVisibleMistakeCell } from '../../src/game/util/get-visible-mistake-cell.util.ts';
 
 const mistakeCell = { x: 4, y: 2, value: 6, group: 1 };
 const notes = [3];

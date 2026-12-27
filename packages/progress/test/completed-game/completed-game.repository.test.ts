@@ -6,7 +6,7 @@ import { makeTestSqlLayer } from '@suuudokuuu/test-kit';
 import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 
-import { CompletedGameRepository } from '../../src/completed-game/repository/completed-game.repository';
+import { CompletedGameRepository } from '../../src/completed-game/repository/completed-game.repository.ts';
 
 const insertedGamesCount = 25;
 const maxGamesPerDifficulty = 20;

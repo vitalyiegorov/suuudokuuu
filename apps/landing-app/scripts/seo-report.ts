@@ -6,16 +6,16 @@ import * as Effect from 'effect/Effect';
 
 import { getErrorMessage, isDefined, isNotEmptyString } from '@rnw-community/shared';
 
-import { SITE_ORIGIN } from '../src/seo/constants/site.constant';
+import { SITE_ORIGIN } from '../src/@generic/constant/site-origin.constant.ts';
 
-import { collectBing } from './utils/bing-webmaster.util';
-import { collectCoreWebVitals } from './utils/core-web-vitals.util';
-import { buildDateRange, shiftDate, toIsoDay } from './utils/report-date.util';
-import { runHttpScript } from './utils/run-http-script.util';
-import { SERVICE_ACCOUNT_ENVIRONMENT_VARIABLE, collectSearchConsole } from './utils/search-console.util';
-import { buildMarkdown } from './utils/seo-markdown.util';
+import { collectBing } from './utils/bing-webmaster.util.ts';
+import { collectCoreWebVitals } from './utils/core-web-vitals.util.ts';
+import { buildDateRange, shiftDate, toIsoDay } from './utils/report-date.util.ts';
+import { runHttpScript } from './utils/run-http-script.util.ts';
+import { SERVICE_ACCOUNT_ENVIRONMENT_VARIABLE, collectSearchConsole } from './utils/search-console.util.ts';
+import { buildMarkdown } from './utils/seo-markdown.util.ts';
 
-import type { SeoReportInterface } from './utils/seo-markdown.util';
+import type { SeoReportInterface } from './utils/seo-markdown.util.ts';
 
 const CRUX_API_KEY_ENVIRONMENT_VARIABLE = 'CRUX_API_KEY';
 const BING_API_KEY_ENVIRONMENT_VARIABLE = 'BING_WEBMASTER_API_KEY';

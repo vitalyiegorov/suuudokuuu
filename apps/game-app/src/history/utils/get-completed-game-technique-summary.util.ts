@@ -1,13 +1,13 @@
 import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { getRunTechniqueEvents } from '../../challenge/utils/get-run-technique-events.util';
-import { decodeSharedGameState } from '../../game/utils/decode-shared-game-state.util';
+import { getRunTechniqueEvents } from '../../challenge/utils/get-run-technique-events.util.ts';
+import { decodeSharedGameState } from '../../game/utils/decode-shared-game-state.util.ts';
 
-import { getReplayTimeline } from './get-replay-timeline.util';
-import { historyGetTechniqueUsageList } from './history-get-technique-usage.util';
+import { getReplayTimeline } from './get-replay-timeline.util.ts';
+import { historyGetTechniqueUsageList } from './history-get-technique-usage.util.ts';
 
-import type { CompletedGameSummaryInterface } from '../interfaces/completed-game-summary.interface';
+import type { CompletedGameSummaryInterface } from '../interfaces/completed-game-summary.interface.ts';
 
 const CompletedGameTechniqueSummaryLimit = 3;
 

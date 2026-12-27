@@ -3,15 +3,15 @@ import { GRID_BLANK_VALUE, GRID_CELL_COUNT, GRID_SIZE, isCompleteValidGrid } fro
 
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
-import { defaultSudokuConfig } from '../constant/default-sudoku-config.constant';
-import { DifficultyEnum } from '../enum/difficulty.enum';
-import { createEmptyField } from '../util/create-empty-field.util';
-import { fieldToGrid } from '../util/field-to-grid.util';
-import { getFieldCell } from '../util/get-field-cell.util';
+import { defaultSudokuConfig } from '../constant/default-sudoku-config.constant.ts';
+import { DifficultyEnum } from '../enum/difficulty.enum.ts';
+import { createEmptyField } from '../util/create-empty-field.util.ts';
+import { fieldToGrid } from '../util/field-to-grid.util.ts';
+import { getFieldCell } from '../util/get-field-cell.util.ts';
 
-import type { CellInterface } from '../interface/cell.interface';
-import type { FieldInterface } from '../interface/field.interface';
-import type { SudokuConfigInterface } from '../interface/sudoku-config.interface';
+import type { CellInterface } from '../interface/cell.interface.ts';
+import type { FieldInterface } from '../interface/field.interface.ts';
+import type { SudokuConfigInterface } from '../interface/sudoku-config.interface.ts';
 
 /** HINT: Serialization inspired from https://github.com/robatron/sudoku.js */
 export class SerializableSudoku {

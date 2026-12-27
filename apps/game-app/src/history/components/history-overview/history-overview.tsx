@@ -3,17 +3,17 @@ import { View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { DifficultyComplexitySliderDifficulties } from '../../../game/components/difficulty-complexity-slider/constant/difficulty-complexity-slider.constant';
-import { historyGetSeProfile } from '../../utils/history-get-se-profile.util';
-import { HistoryDifficultyUnplayed } from '../history-difficulty-unplayed/history-difficulty-unplayed';
-import { HistoryDifficulty } from '../history-difficulty/history-difficulty';
-import { HistoryEmptyState } from '../history-empty-state/history-empty-state';
-import { HistoryProgressBox } from '../history-progress-box/history-progress-box';
-import { HistorySectionTitle } from '../history-section-title/history-section-title';
-import { HistorySolverProfile } from '../history-solver-profile/history-solver-profile';
-import { HistoryTechniques } from '../history-techniques/history-techniques';
+import { DifficultyComplexitySliderDifficulties } from '../../../game/components/difficulty-complexity-slider/constant/difficulty-complexity-slider.constant.ts';
+import { historyGetSeProfile } from '../../utils/history-get-se-profile.util.ts';
+import { HistoryDifficultyUnplayed } from '../history-difficulty-unplayed/history-difficulty-unplayed.tsx';
+import { HistoryDifficulty } from '../history-difficulty/history-difficulty.tsx';
+import { HistoryEmptyState } from '../history-empty-state/history-empty-state.tsx';
+import { HistoryProgressBox } from '../history-progress-box/history-progress-box.tsx';
+import { HistorySectionTitle } from '../history-section-title/history-section-title.tsx';
+import { HistorySolverProfile } from '../history-solver-profile/history-solver-profile.tsx';
+import { HistoryTechniques } from '../history-techniques/history-techniques.tsx';
 
-import { HistoryOverviewStyles as styles } from './history-overview.styles';
+import { HistoryOverviewStyles as styles } from './history-overview.styles.ts';
 
 import type { CompletedGameType, DifficultyStatsType } from '@suuudokuuu/progress';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';

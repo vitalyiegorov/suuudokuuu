@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 
-import { formatGridString } from '../../src/solver/util/format-grid-string.util';
-import { parseGridString } from '../../src/solver/util/parse-grid-string.util';
+import { formatGridString } from '../../src/solver/util/format-grid-string.util.ts';
+import { parseGridString } from '../../src/solver/util/parse-grid-string.util.ts';
 
 describe('formatGridString', () => {
     it('round-trips with parseGridString', () => {

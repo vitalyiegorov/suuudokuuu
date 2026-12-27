@@ -1,4 +1,4 @@
-import { hasMaskValue } from './has-mask-value.util';
+import { hasMaskValue } from './has-mask-value.util.ts';
 
 export const getMaskValues = (mask: number, valueCount: number): number[] => {
     const values: number[] = [];

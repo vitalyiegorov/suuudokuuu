@@ -3,7 +3,7 @@ import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 import { emptyFn } from '@rnw-community/shared';
 
-import { runCurrentRunCommand } from './run-current-run-command.util';
+import { runCurrentRunCommand } from './run-current-run-command.util.ts';
 
 import type { FieldEngine, StepScriptInterface } from '@suuudokuuu/field-core';
 

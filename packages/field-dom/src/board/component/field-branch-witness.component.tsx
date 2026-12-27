@@ -1,8 +1,8 @@
 'use client';
 
-import { getWitnessPoint } from '../util/get-witness-point.util';
+import { getWitnessPoint } from '../util/get-witness-point.util.ts';
 
-import { FieldWitnessCandidate } from './field-witness-candidate.component';
+import { FieldWitnessCandidate } from './field-witness-candidate.component.tsx';
 
 import type { StepScriptBranchStepInterface } from '@suuudokuuu/field-core';
 

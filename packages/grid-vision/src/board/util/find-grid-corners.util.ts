@@ -1,12 +1,12 @@
-import { adaptiveThreshold } from '../../image/util/adaptive-threshold.util';
-import { dilateMask } from '../../image/util/dilate-mask.util';
-import { keepThinInk } from '../../image/util/keep-thin-ink.util';
-import { labelComponents } from '../../image/util/label-components.util';
+import { adaptiveThreshold } from '../../image/util/adaptive-threshold.util.ts';
+import { dilateMask } from '../../image/util/dilate-mask.util.ts';
+import { keepThinInk } from '../../image/util/keep-thin-ink.util.ts';
+import { labelComponents } from '../../image/util/label-components.util.ts';
 
-import type { BinaryImageInterface } from '../../image/interface/binary-image.interface';
-import type { ConnectedComponentInterface } from '../../image/interface/connected-component.interface';
-import type { GrayImageInterface } from '../../image/interface/gray-image.interface';
-import type { PointInterface } from '../interface/point.interface';
+import type { BinaryImageInterface } from '../../image/interface/binary-image.interface.ts';
+import type { ConnectedComponentInterface } from '../../image/interface/connected-component.interface.ts';
+import type { GrayImageInterface } from '../../image/interface/gray-image.interface.ts';
+import type { PointInterface } from '../interface/point.interface.ts';
 
 const GRID_THRESHOLD_RADIUS_RATIO = 0.025;
 const GRID_THRESHOLD_SENSITIVITY = 0.1;

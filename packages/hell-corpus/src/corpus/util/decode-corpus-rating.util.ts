@@ -1,4 +1,4 @@
-import type { DecodedCorpusRatingInterface } from '../interface/decoded-corpus-rating.interface';
+import type { DecodedCorpusRatingInterface } from '../interface/decoded-corpus-rating.interface.ts';
 
 const RATING_SCALE = 10;
 const RATING_VALUE_MASK = 0x7f;

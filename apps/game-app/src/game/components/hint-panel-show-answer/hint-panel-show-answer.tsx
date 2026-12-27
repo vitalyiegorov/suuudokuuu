@@ -6,12 +6,12 @@ import { Pressable } from 'react-native';
 
 import { emptyFn } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { GameContext } from '../../context/game.context';
-import { runCurrentRunCommand } from '../../utils/run-current-run-command.util';
-import { HintPanelSelectors } from '../hint-panel/hint-panel.selectors';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { GameContext } from '../../context/game.context.tsx';
+import { runCurrentRunCommand } from '../../utils/run-current-run-command.util.ts';
+import { HintPanelSelectors } from '../hint-panel/hint-panel.selectors.ts';
 
-import { HintPanelShowAnswerStyles as styles } from './hint-panel-show-answer.styles';
+import { HintPanelShowAnswerStyles as styles } from './hint-panel-show-answer.styles.ts';
 
 const showAnswerHitSlop = 12;
 

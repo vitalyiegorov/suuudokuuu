@@ -1,13 +1,13 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { View } from 'react-native';
 
-import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook';
-import { HistoryMissingValueText } from '../../constants/history-missing-value-text.constant';
-import { historyGetTotals } from '../../utils/history-get-totals.util';
-import { HistoryProgressBoxCell } from '../history-progress-box-cell/history-progress-box-cell';
-import { HistorySectionTitle } from '../history-section-title/history-section-title';
+import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook.ts';
+import { HistoryMissingValueText } from '../../constants/history-missing-value-text.constant.ts';
+import { historyGetTotals } from '../../utils/history-get-totals.util.ts';
+import { HistoryProgressBoxCell } from '../history-progress-box-cell/history-progress-box-cell.tsx';
+import { HistorySectionTitle } from '../history-section-title/history-section-title.tsx';
 
-import { HistoryProgressBoxStyles as styles } from './history-progress-box.styles';
+import { HistoryProgressBoxStyles as styles } from './history-progress-box.styles.ts';
 
 import type { DifficultyStatsType } from '@suuudokuuu/progress';
 

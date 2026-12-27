@@ -1,8 +1,8 @@
-import { hellSudokuPageMetadata } from '../../../(en)/sudoku/hell/metadata';
-import { HellSudokuPage } from '../../../../difficulty/components/hell-sudoku-page/hell-sudoku-page';
-import { buildLocaleStaticParams } from '../../../../seo/utils/build-locale-static-params.util';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
-import { resolveLocaleSegment } from '../../../../seo/utils/resolve-locale-segment.util';
+import { hellSudokuPageMetadata } from '../../../../difficulty/metadata/hell-sudoku-page.metadata.ts';
+import { HellSudokuPage } from '../../../../difficulty/screen/hell-sudoku-page.screen.tsx';
+import { buildLocaleStaticParams } from '../../../../seo/util/build-locale-static-params.util.ts';
+import { buildPageMetadata } from '../../../../seo/util/build-page-metadata.util.ts';
+import { resolveLocaleSegment } from '../../../../seo/util/resolve-locale-segment.util.ts';
 
 import type { Metadata } from 'next';
 

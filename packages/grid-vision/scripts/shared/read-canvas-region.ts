@@ -1,8 +1,8 @@
 import { createCanvas } from '@napi-rs/canvas';
 import jpeg from 'jpeg-js';
 
-import type { GridRegionInterface } from '../../src/board/interface/grid-region.interface';
-import type { RgbaImageInterface } from '../../src/image/interface/rgba-image.interface';
+import type { GridRegionInterface } from '../../src/board/interface/grid-region.interface.ts';
+import type { RgbaImageInterface } from '../../src/image/interface/rgba-image.interface.ts';
 import type { Canvas } from '@napi-rs/canvas';
 
 const MAXIMUM_READ_SIDE = 768;

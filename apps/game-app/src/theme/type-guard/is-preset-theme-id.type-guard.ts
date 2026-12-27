@@ -1,4 +1,4 @@
-import { Themes } from '../constant/themes.constant';
+import { Themes } from '../constant/themes.constant.ts';
 
 import type { ThemeEnum } from '@suuudokuuu/progress';
 

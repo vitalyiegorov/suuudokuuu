@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { getVisibleMistakeCell } from '../util/get-visible-mistake-cell.util';
+import { getVisibleMistakeCell } from '../util/get-visible-mistake-cell.util.ts';
 
-import type { FieldCellType } from '../../board/type/field-cell.type';
-import type { FieldMistakeRecordInterface } from '../interface/field-mistake-record.interface';
+import type { FieldCellType } from '../../board/type/field-cell.type.ts';
+import type { FieldMistakeRecordInterface } from '../interface/field-mistake-record.interface.ts';
 import type { FieldEngine, FieldSnapshotInterface } from '@suuudokuuu/field-core';
 
 export const useFieldMistakeCell = (engine: FieldEngine, snapshot: FieldSnapshotInterface): FieldCellType | null => {

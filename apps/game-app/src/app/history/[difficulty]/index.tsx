@@ -1,11 +1,11 @@
 import { useLingui } from '@lingui/react/macro';
 import { Redirect, useLocalSearchParams } from 'expo-router';
 
-import { PageHeader } from '../../../@generic/components/page-header/page-header';
-import { PageHorizontalSafeAreaEdges } from '../../../@generic/components/page/constant/page-safe-area-edges.constant';
-import { Page } from '../../../@generic/components/page/page';
-import { isDifficulty } from '../../../@generic/type-guard/is-difficulty.type-guard';
-import { HistoryGamesScreen } from '../../../screens/components/history-games-screen/history-games.screen';
+import { PageHeader } from '../../../@generic/components/page-header/page-header.tsx';
+import { PageHorizontalSafeAreaEdges } from '../../../@generic/components/page/constant/page-safe-area-edges.constant.ts';
+import { Page } from '../../../@generic/components/page/page.tsx';
+import { isDifficulty } from '../../../@generic/type-guard/is-difficulty.type-guard.ts';
+import { HistoryGamesScreen } from '../../../screens/components/history-games-screen/history-games.screen.tsx';
 
 export default function HistoryGamesPage() {
     const { difficulty } = useLocalSearchParams<{ difficulty: string | string[] }>();

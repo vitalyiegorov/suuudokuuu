@@ -1,11 +1,11 @@
 import { useLingui } from '@lingui/react/macro';
 import { SharedPayloadKindEnum } from '@suuudokuuu/encoder';
 
-import { Alert } from '../../@generic/components/alert/alert';
-import { useCurrentRun } from '../query/use-current-run.query';
-import { useElapsedTime } from '../query/use-elapsed-time.query';
+import { Alert } from '../../@generic/components/alert/alert.ts';
+import { useCurrentRun } from '../query/use-current-run.query.ts';
+import { useElapsedTime } from '../query/use-elapsed-time.query.ts';
 
-import { useShareGameState } from './use-share-game-state/use-share-game-state.hook';
+import { useShareGameState } from './use-share-game-state/use-share-game-state.hook.ts';
 
 export const useShareGame = () => {
     const { t } = useLingui();

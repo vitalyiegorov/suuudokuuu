@@ -3,9 +3,9 @@ import { AppSettingsRow } from '@suuudokuuu/ui';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { ThemeEditorColorRowStyles as styles } from './theme-editor-color-row.styles';
+import { ThemeEditorColorRowStyles as styles } from './theme-editor-color-row.styles.ts';
 
 import type { OnEventFn } from '@rnw-community/shared';
 

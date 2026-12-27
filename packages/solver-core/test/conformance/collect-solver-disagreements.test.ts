@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 
-import { collectSolverDisagreements } from '../../src/conformance/util/collect-solver-disagreements.util';
-import { GRID_CELL_COUNT } from '../../src/solver/constant/grid-cell-count.constant';
+import { collectSolverDisagreements } from '../../src/conformance/util/collect-solver-disagreements.util.ts';
+import { GRID_CELL_COUNT } from '../../src/solver/constant/grid-cell-count.constant.ts';
 
-import type { SolverInterface } from '../../src/solver/interface/solver.interface';
+import type { SolverInterface } from '../../src/solver/interface/solver.interface.ts';
 
 const options = { iterations: 5, randomSeed: 11 };
 const solvable: SolverInterface = { solve: () => new Uint8Array(GRID_CELL_COUNT), countSolutions: () => 1 };

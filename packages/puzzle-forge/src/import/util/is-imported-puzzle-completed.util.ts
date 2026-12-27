@@ -1,6 +1,6 @@
 import { defaultSudokuConfig } from '@suuudokuuu/generator';
 
-import { getMatchingEntryCellIndexes } from './get-matching-entry-cell-indexes.util';
+import { getMatchingEntryCellIndexes } from './get-matching-entry-cell-indexes.util.ts';
 
 export const isImportedPuzzleCompleted = (clueString: string, entryString: string, solutionString: string): boolean => {
     const matchingIndexes = getMatchingEntryCellIndexes(entryString, solutionString);

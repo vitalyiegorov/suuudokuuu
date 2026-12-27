@@ -9,6 +9,7 @@ const config = getDefaultConfig(__dirname);
 const WebPlatform = 'web';
 const SourceFileResolution = 'sourceFile';
 const BrowserFieldPackages = ['@rnw-community/react-native-screen-chrome', '@rnw-community/react-native-collapsible-header'];
+const RelativeTypeScriptModule = /^(?<path>\.{1,2}\/.*)\.tsx?$/u;
 const WaSqliteFactoryModule = '@effect/wa-sqlite/dist/wa-sqlite.mjs';
 const WaSqliteFactoryShimPath = path.resolve(__dirname, 'metro/wa-sqlite-factory.web.js');
 
@@ -19,7 +20,9 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
         return { type: SourceFileResolution, filePath: WaSqliteFactoryShimPath };
     }
 
-    const resolution = context.resolveRequest(context, moduleName, platform);
+    const isOwnModule = !context.originModulePath.includes('/node_modules/');
+    const modulePath = isOwnModule ? moduleName.replace(RelativeTypeScriptModule, '$<path>') : moduleName;
+    const resolution = context.resolveRequest(context, modulePath, platform);
 
     if (platform !== WebPlatform || resolution.type !== SourceFileResolution) {
         return resolution;

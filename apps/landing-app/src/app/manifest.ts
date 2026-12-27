@@ -1,6 +1,10 @@
-import { SITE_BACKGROUND_COLOR, SITE_DESCRIPTION, SITE_NAME, SITE_THEME_COLOR } from '../seo/constants/site.constant';
+import { SITE_DESCRIPTION } from '../@generic/constant/site-description.constant.ts';
+import { SITE_NAME } from '../@generic/constant/site-name.constant.ts';
+import { SITE_THEME_COLOR } from '../@generic/constant/site-theme-color.constant.ts';
 
 import type { MetadataRoute } from 'next';
+
+const SITE_BACKGROUND_COLOR = '#000000';
 
 export const dynamic = 'force-static';
 

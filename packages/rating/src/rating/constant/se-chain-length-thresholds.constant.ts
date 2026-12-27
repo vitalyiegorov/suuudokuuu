@@ -1,6 +1,6 @@
-import { SE_BAND_MAXIMUM } from './se-band-maximum.constant';
-import { SE_CHAIN_LENGTH_INCREMENT } from './se-chain-length-increment.constant';
-import { SE_CHAIN_RATING_MINIMUM } from './se-chain-rating-minimum.constant';
+import { SE_BAND_MAXIMUM } from './se-band-maximum.constant.ts';
+import { SE_CHAIN_LENGTH_INCREMENT } from './se-chain-length-increment.constant.ts';
+import { SE_CHAIN_RATING_MINIMUM } from './se-chain-rating-minimum.constant.ts';
 
 const SE_CHAIN_LENGTH_FIRST_THRESHOLD = 4;
 const SE_CHAIN_LENGTH_EVEN_GROWTH_FACTOR = 4 / 3;

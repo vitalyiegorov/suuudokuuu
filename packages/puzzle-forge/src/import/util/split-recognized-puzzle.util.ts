@@ -1,6 +1,6 @@
 import { defaultSudokuConfig } from '@suuudokuuu/generator';
 
-import type { RecognizedPuzzleInterface } from '../interface/recognized-puzzle.interface';
+import type { RecognizedPuzzleInterface } from '../interface/recognized-puzzle.interface.ts';
 
 const cellCount = defaultSudokuConfig.fieldSize ** 2;
 

@@ -2,14 +2,14 @@ import { describe, expect, it } from 'bun:test';
 
 import { BitOutputStream } from '@thi.ng/bitstream';
 
-import { GRID_CELL_COUNT } from '../../src/@generic/constant/grid-cell-count.constant';
-import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum';
-import { GameStateBinaryCodecV3 } from '../../src/binary-codec/class/game-state-binary-codec-v3.class';
-import { CODEC_HEADER } from '../../src/binary-codec/constant/codec-header.constant';
-import { GAME_STATE_V3_FORMAT } from '../../src/binary-codec/constant/game-state-v3-format.constant';
-import { METADATA_TRAILER_FORMAT } from '../../src/binary-codec/constant/metadata-trailer-format.constant';
-import { TIMELINE_EVENTS_FORMAT } from '../../src/binary-codec/constant/timeline-events-format.constant';
-import { base64urlCodec } from '../../src/binary-codec/util/base64url-codec.util';
+import { GRID_CELL_COUNT } from '../../src/@generic/constant/grid-cell-count.constant.ts';
+import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum.ts';
+import { GameStateBinaryCodecV3 } from '../../src/binary-codec/class/game-state-binary-codec-v3.class.ts';
+import { CODEC_HEADER } from '../../src/binary-codec/constant/codec-header.constant.ts';
+import { GAME_STATE_V3_FORMAT } from '../../src/binary-codec/constant/game-state-v3-format.constant.ts';
+import { METADATA_TRAILER_FORMAT } from '../../src/binary-codec/constant/metadata-trailer-format.constant.ts';
+import { TIMELINE_EVENTS_FORMAT } from '../../src/binary-codec/constant/timeline-events-format.constant.ts';
+import { base64urlCodec } from '../../src/binary-codec/util/base64url-codec.util.ts';
 
 const { encode: bytesToBase64url } = base64urlCodec;
 

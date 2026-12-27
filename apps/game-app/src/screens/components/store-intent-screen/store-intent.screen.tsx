@@ -5,12 +5,12 @@ import * as AtomRegistry from 'effect/reactivity/AtomRegistry';
 import { useNavigation, useRouter } from 'expo-router';
 import { useEffect } from 'react';
 
-import { appAtomRegistry } from '../../../@generic/constants/app-atom-registry.constant';
-import { HomeHrefConstant } from '../../../@generic/constants/home-href.constant';
-import { appRuntime } from '../../../@generic/runtime/app.runtime';
-import { RelaxedMaxMistakesConstant } from '../../../settings/constant/max-mistakes.constant';
-import { settingsAtom } from '../../../settings/query/use-settings.query';
-import { StoreIntentEnum } from '../../enum/store-intent.enum';
+import { appAtomRegistry } from '../../../@generic/constants/app-atom-registry.constant.ts';
+import { HomeHrefConstant } from '../../../@generic/constants/home-href.constant.ts';
+import { appRuntime } from '../../../@generic/runtime/app.runtime.ts';
+import { RelaxedMaxMistakesConstant } from '../../../settings/constant/max-mistakes.constant.ts';
+import { settingsAtom } from '../../../settings/query/use-settings.query.ts';
+import { StoreIntentEnum } from '../../enum/store-intent.enum.ts';
 
 import type { SettingsType } from '@suuudokuuu/progress';
 

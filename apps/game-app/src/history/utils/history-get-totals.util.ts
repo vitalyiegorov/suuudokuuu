@@ -2,7 +2,7 @@ import { getDayNumber, getDayStreak } from '@suuudokuuu/progress';
 
 import { isNotEmptyArray, isPositiveNumber } from '@rnw-community/shared';
 
-import { historyGetWinRate } from './history-get-win-rate.util';
+import { historyGetWinRate } from './history-get-win-rate.util.ts';
 
 import type { DifficultyStatsType } from '@suuudokuuu/progress';
 

@@ -4,13 +4,13 @@ import { AppSurfaceCard } from '@suuudokuuu/ui';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { donationLinkConstant } from '../../constants/donation.constant';
-import { AppLinkButton } from '../app-link-button/app-link-button';
-import { BlackText } from '../black-text/black-text';
-import { UkraineFlagIcon } from '../ukraine-flag-icon/ukraine-flag-icon';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { donationLinkConstant } from '../../constants/donation.constant.ts';
+import { AppLinkButton } from '../app-link-button/app-link-button.tsx';
+import { BlackText } from '../black-text/black-text.tsx';
+import { UkraineFlagIcon } from '../ukraine-flag-icon/ukraine-flag-icon.tsx';
 
-import { UkraineSupportCardStyles as styles } from './ukraine-support-card.styles';
+import { UkraineSupportCardStyles as styles } from './ukraine-support-card.styles.ts';
 
 export type UkraineSupportCardContext = 'neutral' | 'winner' | 'loser';
 type UkraineSupportCardVariant = 'bordered' | 'filled';

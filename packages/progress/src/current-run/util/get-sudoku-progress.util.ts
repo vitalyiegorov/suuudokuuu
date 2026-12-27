@@ -1,6 +1,6 @@
 import { removeCellEventsFromField } from '@suuudokuuu/encoder';
 
-import type { CurrentRunType } from '../type/current-run.type';
+import type { CurrentRunType } from '../type/current-run.type.ts';
 
 const SudokuBlankCell = '.';
 

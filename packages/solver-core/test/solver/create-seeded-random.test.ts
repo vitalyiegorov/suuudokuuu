@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { createSeededRandom } from '../../src/solver/util/create-seeded-random.util';
+import { createSeededRandom } from '../../src/solver/util/create-seeded-random.util.ts';
 
 const SEED = 42;
 

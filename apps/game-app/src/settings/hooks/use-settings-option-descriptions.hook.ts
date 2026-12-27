@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 import { ThemeEnum } from '@suuudokuuu/progress';
 
-import { isCustomThemeId } from '../../theme/type-guard/is-custom-theme-id.type-guard';
+import { isCustomThemeId } from '../../theme/type-guard/is-custom-theme-id.type-guard.ts';
 
 import type { SettingsType } from '@suuudokuuu/progress';
 

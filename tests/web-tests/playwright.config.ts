@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { landingOutDirectory, webAppDistDirectory } from './src/constants/served-build-directories.constant';
+import { landingOutDirectory, webAppDistDirectory } from './src/constants/served-build-directories.constant.ts';
 
 const { CI } = process.env;
 const isCi = isDefined(CI);

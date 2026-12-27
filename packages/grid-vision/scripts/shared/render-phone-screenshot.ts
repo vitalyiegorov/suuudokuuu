@@ -1,6 +1,6 @@
 import { createCanvas } from '@napi-rs/canvas';
 
-import type { SeededRandom } from './seeded-random';
+import type { SeededRandom } from './seeded-random.ts';
 import type { Canvas, SKRSContext2D } from '@napi-rs/canvas';
 
 const GRID_SIZE = 9;

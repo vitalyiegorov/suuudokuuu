@@ -2,11 +2,11 @@ import { describe, expect, it } from 'bun:test';
 
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 
-import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { NakedSubsetTechnique } from '../../src/subset/technique/naked-subset.technique';
-import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util';
-import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util';
+import { CandidateContext } from '../../src/@generic/class/candidate-context.class.ts';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { NakedSubsetTechnique } from '../../src/subset/technique/naked-subset.technique.ts';
+import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util.ts';
+import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util.ts';
 
 describe('NakedPairTechnique', () => {
     it('finds a pair whose candidates can be removed from peers', () => {

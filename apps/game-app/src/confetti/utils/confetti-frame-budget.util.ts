@@ -2,7 +2,7 @@ import {
     winConfettiDegradationDelayMillisecondsConstant,
     winConfettiFrameBudgetMillisecondsConstant,
     winConfettiFrameSmoothingConstant
-} from '../constants/win-confetti.constant';
+} from '../constants/win-confetti.constant.ts';
 
 export const getConfettiAverageFrameDuration = (previousAverage: number, frameDurationMilliseconds: number): number => {
     'worklet';

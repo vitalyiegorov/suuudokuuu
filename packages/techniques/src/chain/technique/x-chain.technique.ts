@@ -1,15 +1,15 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { CandidateContext } from '../../@generic/class/candidate-context.class';
-import { ChainLinkEnum } from '../../@generic/enum/chain-link.enum';
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import { compareCells } from '../../@generic/util/compare-cells.util';
-import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util';
-import { getUniqueCells } from '../../@generic/util/get-unique-cells.util';
-import { AbstractShortestChainTechnique } from '../class/abstract-shortest-chain-technique.class';
+import { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import { ChainLinkEnum } from '../../@generic/enum/chain-link.enum.ts';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import { compareCells } from '../../@generic/util/compare-cells.util.ts';
+import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util.ts';
+import { getUniqueCells } from '../../@generic/util/get-unique-cells.util.ts';
+import { AbstractShortestChainTechnique } from '../class/abstract-shortest-chain-technique.class.ts';
 
-import type { ChainCandidateInterface } from '../../@generic/interface/chain-candidate.interface';
-import type { ChainNodeInterface } from '../interface/chain-node.interface';
+import type { ChainCandidateInterface } from '../../@generic/interface/chain-candidate.interface.ts';
+import type { ChainNodeInterface } from '../interface/chain-node.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const X_CHAIN_MIN_CELLS = 4;

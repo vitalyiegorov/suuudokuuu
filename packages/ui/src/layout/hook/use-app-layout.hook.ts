@@ -1,8 +1,8 @@
 import { useUnistyles } from 'react-native-unistyles';
 
-import { appLayoutScreenIsWide } from '../util/app-layout-screen-is-wide.util';
+import { appLayoutScreenIsWide } from '../util/app-layout-screen-is-wide.util.ts';
 
-import type { AppLayoutInterface } from '../interface/app-layout.interface';
+import type { AppLayoutInterface } from '../interface/app-layout.interface.ts';
 
 export const useAppLayout = (): AppLayoutInterface => {
     const { rt } = useUnistyles();

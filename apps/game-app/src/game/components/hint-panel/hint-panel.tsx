@@ -6,19 +6,19 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { animationEaseOutCurveConstant } from '../../../@generic/constants/animation.constant';
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { HintPanelEnterDurationMillisecondsConstant } from '../../constant/hint-panel-enter-duration.constant';
-import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
-import { HintLevelNarration } from '../hint-level-narration/hint-level-narration';
-import { HintPanelApplyButton } from '../hint-panel-apply-button/hint-panel-apply-button';
-import { HintPanelHeader } from '../hint-panel-header/hint-panel-header';
-import { HintStepNarration } from '../hint-step-narration/hint-step-narration';
-import { HintStepper } from '../hint-stepper/hint-stepper';
+import { animationEaseOutCurveConstant } from '../../../@generic/constants/animation.constant.ts';
+import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { HintPanelEnterDurationMillisecondsConstant } from '../../constant/hint-panel-enter-duration.constant.ts';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook.ts';
+import { HintLevelNarration } from '../hint-level-narration/hint-level-narration.tsx';
+import { HintPanelApplyButton } from '../hint-panel-apply-button/hint-panel-apply-button.tsx';
+import { HintPanelHeader } from '../hint-panel-header/hint-panel-header.tsx';
+import { HintStepNarration } from '../hint-step-narration/hint-step-narration.tsx';
+import { HintStepper } from '../hint-stepper/hint-stepper.tsx';
 
-import { HintPanelSelectors } from './hint-panel.selectors';
-import { HintPanelStyles as styles } from './hint-panel.styles';
+import { HintPanelSelectors } from './hint-panel.selectors.ts';
+import { HintPanelStyles as styles } from './hint-panel.styles.ts';
 
 const panelEaseOut = Easing.bezier(...animationEaseOutCurveConstant);
 const panelEnterOffset = 8;
@@ -29,7 +29,7 @@ const pageFadeDurationMs = 150;
 const panelEntering =
     Platform.OS === 'web'
         ? FadeIn.duration(HintPanelEnterDurationMillisecondsConstant).easing(panelEaseOut)
-        : FadeInUp.withInitialValues({ opacity: 0, transform: [{ translateY: panelEnterOffset }] })
+        : FadeInUp.withInitialValues({ opacity: 0, translateY: panelEnterOffset })
               .duration(HintPanelEnterDurationMillisecondsConstant)
               .easing(panelEaseOut);
 const panelReducedEntering = FadeIn.duration(pageFadeDurationMs);

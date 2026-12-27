@@ -1,9 +1,9 @@
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { DailyCardStyles as styles } from './daily-card.styles';
+import { DailyCardStyles as styles } from './daily-card.styles.ts';
 
 import type { ReactNode } from 'react';
 

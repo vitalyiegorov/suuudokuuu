@@ -6,16 +6,16 @@ import { Pressable, View } from 'react-native';
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { Header } from '../../../@generic/components/header/header';
-import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook';
-import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util';
-import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util';
-import { getMistakesValueText } from '../../../@generic/utils/get-mistakes-value-text.util';
-import { getRatingExplainerHref } from '../../../@generic/utils/get-rating-explainer-href.util';
-import { ReplayShareAction } from '../replay-share-action/replay-share-action';
+import { Header } from '../../../@generic/components/header/header.tsx';
+import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook.ts';
+import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util.ts';
+import { getLevelRatingText } from '../../../@generic/utils/get-level-rating-text.util.ts';
+import { getMistakesValueText } from '../../../@generic/utils/get-mistakes-value-text.util.ts';
+import { getRatingExplainerHref } from '../../../@generic/utils/get-rating-explainer-href.util.ts';
+import { ReplayShareAction } from '../replay-share-action/replay-share-action.tsx';
 
-import { ReplayHeaderSelectors } from './replay-header.selectors';
-import { ReplayHeaderStyles as styles } from './replay-header.styles';
+import { ReplayHeaderSelectors } from './replay-header.selectors.ts';
+import { ReplayHeaderStyles as styles } from './replay-header.styles.ts';
 
 import type { CompletedGameType, CurrentRunType } from '@suuudokuuu/progress';
 import type { ReactNode } from 'react';

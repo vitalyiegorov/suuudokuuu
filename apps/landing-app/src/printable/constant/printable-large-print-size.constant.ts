@@ -1,0 +1,1 @@
+export const PRINTABLE_LARGE_PRINT_SIZE = 12;

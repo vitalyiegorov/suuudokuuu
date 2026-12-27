@@ -2,10 +2,10 @@ import { describe, expect, it } from 'bun:test';
 
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 
-import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { HiddenSubsetTechnique } from '../../src/subset/technique/hidden-subset.technique';
-import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util';
+import { CandidateContext } from '../../src/@generic/class/candidate-context.class.ts';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { HiddenSubsetTechnique } from '../../src/subset/technique/hidden-subset.technique.ts';
+import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util.ts';
 
 describe('HiddenQuadTechnique', () => {
     it('finds a quad hidden inside four cells', () => {

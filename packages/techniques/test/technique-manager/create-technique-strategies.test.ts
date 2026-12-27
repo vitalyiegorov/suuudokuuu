@@ -2,8 +2,8 @@ import { describe, expect, it } from 'bun:test';
 
 import { isNumber } from '@rnw-community/shared';
 
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { createTechniqueStrategies } from '../../src/technique-manager/util/create-technique-strategies.util';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { createTechniqueStrategies } from '../../src/technique-manager/util/create-technique-strategies.util.ts';
 
 const nonStrategyTechniques = new Set<SolutionTechniqueEnum>([SolutionTechniqueEnum.Guess]);
 

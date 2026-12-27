@@ -1,4 +1,4 @@
-import { BYTE_BITS } from '../constant/byte-bits.constant';
+import { BYTE_BITS } from '../constant/byte-bits.constant.ts';
 
 const BASE64URL_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 const BASE64URL_CHAR_BITS = 6;

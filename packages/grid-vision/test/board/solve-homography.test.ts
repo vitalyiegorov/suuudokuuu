@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 
-import { solveHomography } from '../../src/board/util/solve-homography.util';
+import { solveHomography } from '../../src/board/util/solve-homography.util.ts';
 
-import type { PointInterface } from '../../src/board/interface/point.interface';
+import type { PointInterface } from '../../src/board/interface/point.interface.ts';
 
 const PRECISION_DIGITS = 6;
 const SQUARE: readonly PointInterface[] = [

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 
-import { buildFieldCellView } from '../../src/board/util/build-field-cell-view.util';
+import { buildFieldCellView } from '../../src/board/util/build-field-cell-view.util.ts';
 
-import type { FieldCellViewContextInterface } from '../../src/board/interface/field-cell-view-context.interface';
+import type { FieldCellViewContextInterface } from '../../src/board/interface/field-cell-view-context.interface.ts';
 
 const createCell = (y: number, x: number, value = 0) => ({ x, y, value, group: Math.floor(y / 3) * 3 + Math.floor(x / 3) });
 

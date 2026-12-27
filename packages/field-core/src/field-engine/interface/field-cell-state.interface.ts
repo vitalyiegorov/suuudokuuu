@@ -1,4 +1,4 @@
-import type { FieldCellContentInterface } from './field-cell-content.interface';
+import type { FieldCellContentInterface } from './field-cell-content.interface.ts';
 
 export interface FieldCellStateInterface {
     readonly activeCandidate?: number;

@@ -1,6 +1,6 @@
-import { compareOrdinal } from './compare-ordinal.util';
+import { compareOrdinal } from './compare-ordinal.util.ts';
 
-import type { TechniqueResultInterface } from '../interface/technique-result.interface';
+import type { TechniqueResultInterface } from '../interface/technique-result.interface.ts';
 
 const getCandidateKey = (cell: TechniqueResultInterface['cell'], value: number): string => `${cell.y}:${cell.x}:${value}`;
 

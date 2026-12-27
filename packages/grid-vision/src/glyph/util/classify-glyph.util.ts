@@ -1,6 +1,6 @@
-import { DIGIT_CLASSIFIER_WEIGHTS } from '../constant/digit-classifier-weights.constant';
+import { DIGIT_CLASSIFIER_WEIGHTS } from '../constant/digit-classifier-weights.constant.ts';
 
-import { runClassifierLayer } from './run-classifier-layer.util';
+import { runClassifierLayer } from './run-classifier-layer.util.ts';
 
 const BASE64_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 const BASE64_RADIX = 64;

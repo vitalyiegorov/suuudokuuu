@@ -2,11 +2,11 @@ import { describe, expect, it } from 'bun:test';
 
 import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 
-import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { EmptyRectangleTechnique } from '../../src/fish/technique/empty-rectangle.technique';
-import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util';
-import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util';
+import { CandidateContext } from '../../src/@generic/class/candidate-context.class.ts';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { EmptyRectangleTechnique } from '../../src/fish/technique/empty-rectangle.technique.ts';
+import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util.ts';
+import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util.ts';
 
 const createSolvePathContext = (): CandidateContext => {
     const sudoku = Sudoku.fromString(

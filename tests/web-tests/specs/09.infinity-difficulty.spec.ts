@@ -7,12 +7,12 @@ import {
     SharedScreenSelectors
 } from '@suuudokuuu/game-app/src/selectors';
 
-import { infinitySharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant';
-import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util';
-import { launchHome } from '../src/utils/launch-home.util';
-import { openSharedPuzzle } from '../src/utils/open-shared-puzzle.util';
-import { quitCurrentGame } from '../src/utils/quit-current-game.util';
-import { sendAppToBackground } from '../src/utils/send-app-to-background.util';
+import { infinitySharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
+import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util.ts';
+import { launchHome } from '../src/utils/launch-home.util.ts';
+import { openSharedPuzzle } from '../src/utils/open-shared-puzzle.util.ts';
+import { quitCurrentGame } from '../src/utils/quit-current-game.util.ts';
+import { sendAppToBackground } from '../src/utils/send-app-to-background.util.ts';
 
 const gameScreenTimeoutMilliseconds = 15000;
 const pauseScreenTimeoutMilliseconds = 10000;
@@ -25,8 +25,21 @@ test('starts a curated Infinity puzzle from the home screen with its rating visi
 
     await launchHome(page);
 
-    await page.getByTestId(infinityOptionTestId).click();
     const homeScreen = page.getByTestId(HomeScreenSelectors.Root);
+    const slider = page.getByRole('slider', { name: 'Difficulty' });
+    await slider.click();
+    await expect(homeScreen.getByText('Deep focus', { exact: true })).toBeVisible();
+
+    const sliderBox = await slider.boundingBox();
+    if (sliderBox === null) {
+        throw new Error('Difficulty slider has no bounding box');
+    }
+
+    const sliderMiddle = sliderBox.y + sliderBox.height / 2;
+    await page.mouse.move(sliderBox.x + sliderBox.width / 2, sliderMiddle);
+    await page.mouse.down();
+    await page.mouse.move(sliderBox.x + sliderBox.width - 1, sliderMiddle, { steps: 5 });
+    await page.mouse.up();
     await expect(homeScreen.getByText('World-record puzzles', { exact: true })).toBeVisible();
 
     expect(pageErrors).toEqual([]);

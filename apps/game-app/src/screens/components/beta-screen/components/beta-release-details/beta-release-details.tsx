@@ -5,14 +5,14 @@ import LucideExternalLink from 'lucide-react-native/icons/external-link';
 import { use } from 'react';
 import { Alert, Text, View } from 'react-native';
 
-import { AppLinkButton } from '../../../../../@generic/components/app-link-button/app-link-button';
-import { ThemeContext } from '../../../../../theme/context/theme.context';
-import { BetaScreenSelectors } from '../../beta-screen.selectors';
-import { BetaCommitUrlPrefix } from '../../constant/beta-url.constant';
+import { AppLinkButton } from '../../../../../@generic/components/app-link-button/app-link-button.tsx';
+import { ThemeContext } from '../../../../../theme/context/theme.context.tsx';
+import { BetaScreenSelectors } from '../../beta-screen.selectors.ts';
+import { BetaCommitUrlPrefix } from '../../constant/beta-url.constant.ts';
 
-import { BetaReleaseDetailsStyles as styles } from './beta-release-details.styles';
+import { BetaReleaseDetailsStyles as styles } from './beta-release-details.styles.ts';
 
-import type { BetaRelease } from '../../schema/beta-release.schema';
+import type { BetaRelease } from '../../schema/beta-release.schema.ts';
 
 const formatBetaDate = (date: string, locale: string): string =>
     new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(date));

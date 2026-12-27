@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 import { HomeScreenSelectors, SharedScreenSelectors } from '@suuudokuuu/game-app/src/selectors';
 
-import { unsolvableSharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant';
-import { launchHome } from '../src/utils/launch-home.util';
-import { openSharedPuzzle } from '../src/utils/open-shared-puzzle.util';
-import { rewriteDatabaseMessages } from '../src/utils/rewrite-database-messages.util';
-import { startNewGame } from '../src/utils/start-new-game.util';
+import { unsolvableSharedPuzzleEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
+import { launchHome } from '../src/utils/launch-home.util.ts';
+import { openSharedPuzzle } from '../src/utils/open-shared-puzzle.util.ts';
+import { rewriteDatabaseMessages } from '../src/utils/rewrite-database-messages.util.ts';
+import { startNewGame } from '../src/utils/start-new-game.util.ts';
 
 import type { Page } from '@playwright/test';
 

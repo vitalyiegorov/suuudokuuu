@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
-import { fetchPageHtml } from '../../src/utils/fetch-page-html.util';
+import { fetchPageHtml } from '../../src/utils/fetch-page-html.util.ts';
 
 const sceneHeadings = [
     { scene: 'CUBE', heading: 'Nine by nine. One answer.' },

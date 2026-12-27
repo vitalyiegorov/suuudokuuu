@@ -6,10 +6,10 @@ import { DLXSolver } from '@suuudokuuu/solver-dlx';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { HELL_CORPUS_MAXIMUM_GIVEN_COUNT } from '../../src/corpus/constant/hell-corpus-maximum-given-count.constant';
-import { HELL_CORPUS_MINIMUM_GIVEN_COUNT } from '../../src/corpus/constant/hell-corpus-minimum-given-count.constant';
-import { HELL_CORPUS_SIZE } from '../../src/corpus/constant/hell-corpus-size.constant';
-import { getHellCorpusRecord } from '../../src/corpus/util/get-hell-corpus-record.util';
+import { HELL_CORPUS_MAXIMUM_GIVEN_COUNT } from '../../src/corpus/constant/hell-corpus-maximum-given-count.constant.ts';
+import { HELL_CORPUS_MINIMUM_GIVEN_COUNT } from '../../src/corpus/constant/hell-corpus-minimum-given-count.constant.ts';
+import { HELL_CORPUS_SIZE } from '../../src/corpus/constant/hell-corpus-size.constant.ts';
+import { getHellCorpusRecord } from '../../src/corpus/util/get-hell-corpus-record.util.ts';
 
 const SAMPLE_COUNT = 200;
 const CROSS_CHECK_SAMPLE_COUNT = 25;

@@ -1,8 +1,8 @@
 import { useLingui } from '@lingui/react/macro';
 
-import { AppLinkButton } from '../app-link-button/app-link-button';
+import { AppLinkButton } from '../app-link-button/app-link-button.tsx';
 
-import { PlayAgainButtonSelectors } from './play-again-button.selectors';
+import { PlayAgainButtonSelectors } from './play-again-button.selectors.ts';
 
 import type { PressableProps, StyleProp, ViewStyle } from 'react-native';
 

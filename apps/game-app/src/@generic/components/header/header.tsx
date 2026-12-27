@@ -3,9 +3,9 @@ import { FitText } from '@suuudokuuu/ui';
 import { use } from 'react';
 import { type TextProps } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { HeaderStyles as styles } from './header.styles';
+import { HeaderStyles as styles } from './header.styles.ts';
 
 const NonInterScriptPattern = /[\u0590-\u1CFF\u2E80-\uFFFF]/u;
 

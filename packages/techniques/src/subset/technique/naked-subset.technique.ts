@@ -1,15 +1,15 @@
-import { AbstractSizedTechnique } from '../../@generic/class/abstract-sized-technique.class';
-import { countMaskBits } from '../../@generic/util/count-mask-bits.util';
-import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
-import { forEachCombination } from '../../@generic/util/for-each-combination.util';
-import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util';
-import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
-import { getMaskValues } from '../../@generic/util/get-mask-values.util';
-import { isSameCell } from '../../@generic/util/is-same-cell.util';
+import { AbstractSizedTechnique } from '../../@generic/class/abstract-sized-technique.class.ts';
+import { countMaskBits } from '../../@generic/util/count-mask-bits.util.ts';
+import { createEliminationResults } from '../../@generic/util/create-elimination-results.util.ts';
+import { forEachCombination } from '../../@generic/util/for-each-combination.util.ts';
+import { getContextUnitValueIndex } from '../../@generic/util/get-context-unit-value-index.util.ts';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util.ts';
+import { getMaskValues } from '../../@generic/util/get-mask-values.util.ts';
+import { isSameCell } from '../../@generic/util/is-same-cell.util.ts';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
 
 export class NakedSubsetTechnique extends AbstractSizedTechnique {
     find(context: CandidateContext): TechniqueResultInterface[] {

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 
-import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum';
-import { GameStateBinaryCodecV3 } from '../../src/binary-codec/class/game-state-binary-codec-v3.class';
-import { AGGREGATE_TRAILER_FORMAT } from '../../src/binary-codec/constant/aggregate-trailer-format.constant';
-import { buildChallengeState } from '../@generic/util/build-challenge-state.util';
-import { buildMarkerEvents } from '../@generic/util/build-marker-events.util';
+import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum.ts';
+import { GameStateBinaryCodecV3 } from '../../src/binary-codec/class/game-state-binary-codec-v3.class.ts';
+import { AGGREGATE_TRAILER_FORMAT } from '../../src/binary-codec/constant/aggregate-trailer-format.constant.ts';
+import { buildChallengeState } from '../@generic/util/build-challenge-state.util.ts';
+import { buildMarkerEvents } from '../@generic/util/build-marker-events.util.ts';
 
 const { countLargeBits: AGGREGATE_COUNT_LARGE_BITS } = AGGREGATE_TRAILER_FORMAT;
 

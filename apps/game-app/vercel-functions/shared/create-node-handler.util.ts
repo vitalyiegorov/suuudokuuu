@@ -1,6 +1,6 @@
 import { buffer } from 'node:stream/consumers';
 
-import type { FetchEndpoint } from './fetch-endpoint.interface.js';
+import type { FetchEndpoint } from './fetch-endpoint.interface.ts';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
 const RequestOriginScheme = 'https://';

@@ -1,4 +1,4 @@
-import type { HintLevelEnum } from '../../step-script/enum/hint-level.enum';
+import type { HintLevelEnum } from '../../step-script/enum/hint-level.enum.ts';
 
 export interface HintPageInterface {
     readonly hintLevel: HintLevelEnum;

@@ -2,14 +2,14 @@ import { useLingui } from '@lingui/react';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { techniqueLabelsConstant } from '../../../@generic/constants/technique-labels.constant';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { HistoryTechniqueTierGlyph } from '../history-technique-tier-glyph/history-technique-tier-glyph';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { techniqueLabelsConstant } from '../../../@generic/constants/technique-labels.constant.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { HistoryTechniqueTierGlyph } from '../history-technique-tier-glyph/history-technique-tier-glyph.tsx';
 
-import { HistoryTechniqueChipStyles as styles } from './history-technique-chip.styles';
+import { HistoryTechniqueChipStyles as styles } from './history-technique-chip.styles.ts';
 
-import type { TechniqueUsageInterface } from '../../interfaces/technique-usage.interface';
+import type { TechniqueUsageInterface } from '../../interfaces/technique-usage.interface.ts';
 
 const GlyphSize = 16;
 const GlyphGap = 2;

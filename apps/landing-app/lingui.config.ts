@@ -1,11 +1,12 @@
 import { defineConfig } from '@lingui/cli';
 import { formatter } from '@lingui/format-po';
 
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from './src/seo/constants/site.constant';
+import { DEFAULT_LOCALE } from './src/i18n/constant/default-locale.constant.ts';
+import { SUPPORTED_LOCALES } from './src/i18n/constant/supported-locales.constant.ts';
 
 const CLIENT_MESSAGE_SOURCES = [
-    '<rootDir>/src/difficulty/components/difficulty-live-board/difficulty-live-board.tsx',
-    '<rootDir>/src/techniques/utils/build-field-labels.util.ts'
+    '<rootDir>/src/difficulty/component/difficulty-live-board.component.tsx',
+    '<rootDir>/src/technique/util/build-field-labels.util.ts'
 ];
 
 export default defineConfig({

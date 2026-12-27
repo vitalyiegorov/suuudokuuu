@@ -1,6 +1,6 @@
-import { isSameCell } from '../../@generic/util/is-same-cell.util';
+import { isSameCell } from '../../@generic/util/is-same-cell.util.ts';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 export const isForcedPlacement = (context: CandidateContext, cell: CellInterface, value: number): boolean => {

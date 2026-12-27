@@ -2,8 +2,8 @@ import { describe, expect, it } from 'bun:test';
 
 import { getFieldCell } from '@suuudokuuu/generator';
 
-import { BLANK_FIELD } from './constant/blank-field.constant';
-import { createCandidateContextFromMap } from './util/create-candidate-context-from-map.util';
+import { BLANK_FIELD } from './constant/blank-field.constant.ts';
+import { createCandidateContextFromMap } from './util/create-candidate-context-from-map.util.ts';
 
 describe('createCandidateContextFromMap', () => {
     it('creates a candidate context from row and column candidate entries', () => {

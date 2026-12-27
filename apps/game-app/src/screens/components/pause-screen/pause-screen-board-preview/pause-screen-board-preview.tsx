@@ -1,9 +1,9 @@
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { ThemeContext } from '../../../../theme/context/theme.context';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
 
-import { PauseScreenBoardPreviewStyles as styles } from './pause-screen-board-preview.styles';
+import { PauseScreenBoardPreviewStyles as styles } from './pause-screen-board-preview.styles.ts';
 
 import type { Sudoku } from '@suuudokuuu/generator';
 

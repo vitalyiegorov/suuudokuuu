@@ -1,6 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { SE_BAND_MAXIMUM } from './se-band-maximum.constant';
+import { SE_BAND_MAXIMUM } from './se-band-maximum.constant.ts';
 
 export const seLengthPricedBandMaximums = new Map<SolutionTechniqueEnum, number>([
     [SolutionTechniqueEnum.XChain, SE_BAND_MAXIMUM.chain],

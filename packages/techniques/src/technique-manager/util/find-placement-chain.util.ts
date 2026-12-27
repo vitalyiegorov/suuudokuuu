@@ -1,17 +1,17 @@
 import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
-import { CandidateContext } from '../../@generic/class/candidate-context.class';
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import { isSameCell } from '../../@generic/util/is-same-cell.util';
-import { PLACEMENT_CHAIN } from '../constant/placement-chain.constant';
+import { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import { isSameCell } from '../../@generic/util/is-same-cell.util.ts';
+import { PLACEMENT_CHAIN } from '../constant/placement-chain.constant.ts';
 
-import { applyTechniqueStep } from './apply-technique-step.util';
-import { createTechniqueStrategies } from './create-technique-strategies.util';
-import { findProgressingStep } from './find-progressing-step.util';
-import { isProgressingResult } from './is-progressing-result.util';
+import { applyTechniqueStep } from './apply-technique-step.util.ts';
+import { createTechniqueStrategies } from './create-technique-strategies.util.ts';
+import { findProgressingStep } from './find-progressing-step.util.ts';
+import { isProgressingResult } from './is-progressing-result.util.ts';
 
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface.ts';
 import type { Sudoku } from '@suuudokuuu/generator';
 
 const isSingleValueElimination = (step: TechniqueResultInterface): boolean =>

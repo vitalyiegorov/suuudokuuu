@@ -3,8 +3,8 @@ import { join } from 'node:path';
 
 import { isDefined, isNumber, isRecord } from '@rnw-community/shared';
 
-import { readCanonical } from './utils/read-canonical.util';
-import { readMainText } from './utils/read-main-text.util';
+import { readCanonical } from './utils/read-canonical.util.ts';
+import { readMainText } from './utils/read-main-text.util.ts';
 
 const EXPORT_DIRECTORY = join(import.meta.dirname, '..', 'out');
 const BASELINE_FILE = join(import.meta.dirname, 'content-overlap.baseline.json');

@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles';
 
-import { APP_TOGGLE_SIZE } from '../constant/app-toggle-size.constant';
+import { APP_TOGGLE_SIZE } from '../constant/app-toggle-size.constant.ts';
 
 export const AppToggleStyles = StyleSheet.create(theme => ({
     knob: {

@@ -1,5 +1,5 @@
-import type { FieldHistoryEntryInterface } from '../interface/field-history-entry.interface';
-import type { FieldHistoryStateInterface } from '../interface/field-history-state.interface';
+import type { FieldHistoryEntryInterface } from '../interface/field-history-entry.interface.ts';
+import type { FieldHistoryStateInterface } from '../interface/field-history-state.interface.ts';
 
 export class FieldHistory {
     private readonly states: FieldHistoryStateInterface[] = [];

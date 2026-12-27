@@ -1,9 +1,9 @@
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import { hasMaskValue } from '../../@generic/util/has-mask-value.util';
-import { AbstractForcingChainTechnique } from '../class/abstract-forcing-chain-technique.class';
-import { propagateForScan } from '../util/propagate-for-scan.util';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import { hasMaskValue } from '../../@generic/util/has-mask-value.util.ts';
+import { AbstractForcingChainTechnique } from '../class/abstract-forcing-chain-technique.class.ts';
+import { propagateForScan } from '../util/propagate-for-scan.util.ts';
 
-import type { ForcingChainScanInterface } from '../interface/forcing-chain-scan.interface';
+import type { ForcingChainScanInterface } from '../interface/forcing-chain-scan.interface.ts';
 
 export class RegionForcingChainTechnique extends AbstractForcingChainTechnique {
     readonly technique = SolutionTechniqueEnum.RegionForcingChain;

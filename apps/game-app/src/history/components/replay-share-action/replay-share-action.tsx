@@ -3,13 +3,13 @@ import { SharedPayloadKindEnum } from '@suuudokuuu/encoder';
 import LucideSwords from 'lucide-react-native/icons/swords';
 import { use } from 'react';
 
-import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button';
-import { ShareIconConstant } from '../../../@generic/constants/share-icon.constant';
-import { useShareGameState } from '../../../game/hooks/use-share-game-state/use-share-game-state.hook';
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { AppIconButton } from '../../../@generic/components/app-icon-button/app-icon-button.tsx';
+import { ShareIconConstant } from '../../../@generic/constants/share-icon.constant.ts';
+import { useShareGameState } from '../../../game/hooks/use-share-game-state/use-share-game-state.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { ReplayShareActionSelectors } from './replay-share-action.selectors';
-import { ReplayShareActionStyles as styles } from './replay-share-action.styles';
+import { ReplayShareActionSelectors } from './replay-share-action.selectors.ts';
+import { ReplayShareActionStyles as styles } from './replay-share-action.styles.ts';
 
 import type { CurrentRunType } from '@suuudokuuu/progress';
 

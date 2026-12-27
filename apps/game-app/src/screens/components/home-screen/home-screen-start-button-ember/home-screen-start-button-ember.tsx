@@ -2,10 +2,10 @@ import { AppButton, type AppButtonVariantType, resolveUnistyleForAnimated } from
 import { useEffect } from 'react';
 import Animated, { Easing, cancelAnimation, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
-import { useReduceMotion } from '../../../../@generic/hooks/use-reduce-motion.hook';
+import { useReduceMotion } from '../../../../@generic/hooks/use-reduce-motion.hook.ts';
 
-import { HomeScreenStartButtonEmberSelectors } from './home-screen-start-button-ember.selectors';
-import { HomeScreenStartButtonEmberStyles as styles } from './home-screen-start-button-ember.styles';
+import { HomeScreenStartButtonEmberSelectors } from './home-screen-start-button-ember.selectors.ts';
+import { HomeScreenStartButtonEmberStyles as styles } from './home-screen-start-button-ember.styles.ts';
 
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';

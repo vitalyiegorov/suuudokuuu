@@ -3,11 +3,11 @@ import { use } from 'react';
 
 import { ScreenChromeProvider } from '@rnw-community/react-native-screen-chrome';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { AppScreenChromeConfig } from '../../constants/screen-chrome-config.constant';
-import { applyColorAlpha } from '../../utils/apply-color-alpha.util';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { AppScreenChromeConfig } from '../../constants/screen-chrome-config.constant.ts';
+import { applyColorAlpha } from '../../utils/apply-color-alpha.util.ts';
 
-import { ScreenChromeWashAlphaContext } from './context/screen-chrome-wash-alpha.context';
+import { ScreenChromeWashAlphaContext } from './context/screen-chrome-wash-alpha.context.ts';
 
 import type { ScreenChromeColorScheme, ScreenChromeConfigOverridesInterface } from '@rnw-community/react-native-screen-chrome';
 import type { ReactNode } from 'react';

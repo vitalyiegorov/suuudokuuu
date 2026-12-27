@@ -10,12 +10,12 @@ import { identity } from 'effect/Function';
 import * as Layer from 'effect/Layer';
 import * as Option from 'effect/Option';
 
-import { ReactivityKeyEnum } from '../../src/@generic/enum/reactivity-key.enum';
-import { RunPhaseEnum } from '../../src/current-run/enum/run-phase.enum';
-import { CurrentRunRepository } from '../../src/current-run/repository/current-run.repository';
-import { trackInvalidations } from '../@generic/util/track-invalidations.util';
+import { ReactivityKeyEnum } from '../../src/@generic/enum/reactivity-key.enum.ts';
+import { RunPhaseEnum } from '../../src/current-run/enum/run-phase.enum.ts';
+import { CurrentRunRepository } from '../../src/current-run/repository/current-run.repository.ts';
+import { trackInvalidations } from '../@generic/util/track-invalidations.util.ts';
 
-import type { CurrentRunType } from '../../src/current-run/type/current-run.type';
+import type { CurrentRunType } from '../../src/current-run/type/current-run.type.ts';
 
 const currentRun: CurrentRunType = {
     sudokuString: '530070000600195000098000060800060003400803001700020006060000280000419005000080079',

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 
-import { DIFFICULTY_BANDS } from '../../src/band/constant/difficulty-bands.constant';
-import { DAILY_DIFFICULTY_LADDER } from '../../src/daily/constant/daily-difficulty-ladder.constant';
-import { forgeDailyPuzzle } from '../../src/daily/util/forge-daily-puzzle.util';
-import { getDailyDifficulty } from '../../src/daily/util/get-daily-difficulty.util';
+import { DIFFICULTY_BANDS } from '../../src/band/constant/difficulty-bands.constant.ts';
+import { DAILY_DIFFICULTY_LADDER } from '../../src/daily/constant/daily-difficulty-ladder.constant.ts';
+import { forgeDailyPuzzle } from '../../src/daily/util/forge-daily-puzzle.util.ts';
+import { getDailyDifficulty } from '../../src/daily/util/get-daily-difficulty.util.ts';
 
 const generousAttemptBudget = 200;
 const seededDailyFixtures = [

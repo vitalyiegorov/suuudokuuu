@@ -13,13 +13,13 @@ import {
     losingSharedChallengeEncodedConstant,
     ratedLosingSharedChallengeEncodedConstant,
     revealHintSharedPuzzleEncodedConstant
-} from '../src/constants/shared-challenge-links.constant';
-import { acceptSharedChallenge } from '../src/utils/accept-shared-challenge.util';
-import { launchHome } from '../src/utils/launch-home.util';
-import { openSharedChallenge } from '../src/utils/open-shared-challenge.util';
-import { openSharedPuzzle } from '../src/utils/open-shared-puzzle.util';
-import { quitCurrentGame } from '../src/utils/quit-current-game.util';
-import { cellTestId, valueButtonTestId } from '../src/utils/test-id.util';
+} from '../src/constants/shared-challenge-links.constant.ts';
+import { acceptSharedChallenge } from '../src/utils/accept-shared-challenge.util.ts';
+import { launchHome } from '../src/utils/launch-home.util.ts';
+import { openSharedChallenge } from '../src/utils/open-shared-challenge.util.ts';
+import { openSharedPuzzle } from '../src/utils/open-shared-puzzle.util.ts';
+import { quitCurrentGame } from '../src/utils/quit-current-game.util.ts';
+import { cellTestId, valueButtonTestId } from '../src/utils/test-id.util.ts';
 
 const wrongCellY = 0;
 const wrongCellX = 4;

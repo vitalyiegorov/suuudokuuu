@@ -2,8 +2,8 @@ import { describe, expect, it } from 'bun:test';
 
 import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
-import { METADATA_TRAILER_FORMAT } from '../../src/binary-codec/constant/metadata-trailer-format.constant';
-import { metadataTrailerCodec } from '../../src/binary-codec/util/metadata-trailer-codec.util';
+import { METADATA_TRAILER_FORMAT } from '../../src/binary-codec/constant/metadata-trailer-format.constant.ts';
+import { metadataTrailerCodec } from '../../src/binary-codec/util/metadata-trailer-codec.util.ts';
 
 const { empty: emptyMetadataTrailer, read: readMetadataTrailer, write: writeMetadataTrailer } = metadataTrailerCodec;
 

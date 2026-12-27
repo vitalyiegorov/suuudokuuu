@@ -1,6 +1,6 @@
-import { GRID_VISION } from '../../@generic/constant/grid-vision.constant';
+import { GRID_VISION } from '../../@generic/constant/grid-vision.constant.ts';
 
-import type { GrayImageInterface } from '../../image/interface/gray-image.interface';
+import type { GrayImageInterface } from '../../image/interface/gray-image.interface.ts';
 
 const { PIXEL_CENTER, WARPED_GRID_SIZE } = GRID_VISION;
 

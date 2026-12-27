@@ -24,13 +24,13 @@ import {
     hardcoreHintSharedPuzzleEncodedConstant,
     pointingPairHintSharedPuzzleEncodedConstant,
     revealHintSharedPuzzleEncodedConstant
-} from '../src/constants/shared-challenge-links.constant';
-import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util';
-import { launchHome } from '../src/utils/launch-home.util';
-import { openSharedPuzzle } from '../src/utils/open-shared-puzzle.util';
-import { sendAppToBackground } from '../src/utils/send-app-to-background.util';
-import { startNewGame } from '../src/utils/start-new-game.util';
-import { cellTestId, valueButtonTestId } from '../src/utils/test-id.util';
+} from '../src/constants/shared-challenge-links.constant.ts';
+import { bringAppToForeground } from '../src/utils/bring-app-to-foreground.util.ts';
+import { launchHome } from '../src/utils/launch-home.util.ts';
+import { openSharedPuzzle } from '../src/utils/open-shared-puzzle.util.ts';
+import { sendAppToBackground } from '../src/utils/send-app-to-background.util.ts';
+import { startNewGame } from '../src/utils/start-new-game.util.ts';
+import { cellTestId, valueButtonTestId } from '../src/utils/test-id.util.ts';
 
 import type { Page } from '@playwright/test';
 

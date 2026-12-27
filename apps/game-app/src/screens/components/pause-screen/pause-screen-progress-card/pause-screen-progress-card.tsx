@@ -2,12 +2,12 @@ import { AppProgressBar, AppSurfaceCard } from '@suuudokuuu/ui';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text';
-import { ThemeContext } from '../../../../theme/context/theme.context';
-import { PauseScreenBoardPreview } from '../pause-screen-board-preview/pause-screen-board-preview';
-import { PauseScreenSelectors } from '../pause-screen.selectors';
+import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { PauseScreenBoardPreview } from '../pause-screen-board-preview/pause-screen-board-preview.tsx';
+import { PauseScreenSelectors } from '../pause-screen.selectors.ts';
 
-import { PauseScreenProgressCardStyles as styles } from './pause-screen-progress-card.styles';
+import { PauseScreenProgressCardStyles as styles } from './pause-screen-progress-card.styles.ts';
 
 import type { Sudoku } from '@suuudokuuu/generator';
 

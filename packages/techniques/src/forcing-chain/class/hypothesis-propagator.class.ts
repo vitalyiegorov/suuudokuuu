@@ -1,26 +1,26 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { ForcingOutcomeKindEnum } from '../../@generic/enum/forcing-outcome-kind.enum';
-import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
-import { getMaskValues } from '../../@generic/util/get-mask-values.util';
-import { getPositionBit } from '../../@generic/util/get-position-bit.util';
-import { getValueBit } from '../../@generic/util/get-value-bit.util';
-import { hasMaskPosition } from '../../@generic/util/has-mask-position.util';
-import { hasMaskValue } from '../../@generic/util/has-mask-value.util';
-import { hasSingleBit } from '../../@generic/util/has-single-bit.util';
-import { HYPOTHESIS_REASON } from '../constant/hypothesis-reason.constant';
-import { getPropagationKey } from '../util/get-propagation-key.util';
+import { ForcingOutcomeKindEnum } from '../../@generic/enum/forcing-outcome-kind.enum.ts';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util.ts';
+import { getMaskValues } from '../../@generic/util/get-mask-values.util.ts';
+import { getPositionBit } from '../../@generic/util/get-position-bit.util.ts';
+import { getValueBit } from '../../@generic/util/get-value-bit.util.ts';
+import { hasMaskPosition } from '../../@generic/util/has-mask-position.util.ts';
+import { hasMaskValue } from '../../@generic/util/has-mask-value.util.ts';
+import { hasSingleBit } from '../../@generic/util/has-single-bit.util.ts';
+import { HYPOTHESIS_REASON } from '../constant/hypothesis-reason.constant.ts';
+import { getPropagationKey } from '../util/get-propagation-key.util.ts';
 
-import { HypothesisPathTracer } from './hypothesis-path-tracer.class';
+import { HypothesisPathTracer } from './hypothesis-path-tracer.class.ts';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface';
-import type { ForcingBranchInterface } from '../../@generic/interface/forcing-branch.interface';
-import type { ForcingContradictionType } from '../../@generic/type/forcing-contradiction.type';
-import type { HypothesisBoardInterface } from '../interface/hypothesis-board.interface';
-import type { HypothesisPlacementsInterface } from '../interface/hypothesis-placements.interface';
-import type { HypothesisPropagationInterface } from '../interface/hypothesis-propagation.interface';
-import type { IndexedCandidateInterface } from '../interface/indexed-candidate.interface';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface.ts';
+import type { ForcingBranchInterface } from '../../@generic/interface/forcing-branch.interface.ts';
+import type { ForcingContradictionType } from '../../@generic/type/forcing-contradiction.type.ts';
+import type { HypothesisBoardInterface } from '../interface/hypothesis-board.interface.ts';
+import type { HypothesisPlacementsInterface } from '../interface/hypothesis-placements.interface.ts';
+import type { HypothesisPropagationInterface } from '../interface/hypothesis-propagation.interface.ts';
+import type { IndexedCandidateInterface } from '../interface/indexed-candidate.interface.ts';
 
 const INTEGER_BIT_WIDTH = 32;
 

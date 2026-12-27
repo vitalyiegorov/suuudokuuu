@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { TextInput } from 'react-native';
 
-import { KeyboardInputStyles as styles } from './keyboard-input.styles';
+import { KeyboardInputStyles as styles } from './keyboard-input.styles.ts';
 
 import type { OnEventFn } from '@rnw-community/shared';
 import type { NativeSyntheticEvent, TextInputInstance } from 'react-native';

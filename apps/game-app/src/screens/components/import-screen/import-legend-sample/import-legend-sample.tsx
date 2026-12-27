@@ -3,12 +3,12 @@ import { use } from 'react';
 import { Text, View } from 'react-native';
 import { interpolateColor } from 'react-native-reanimated';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text';
-import { applyColorAlpha } from '../../../../@generic/utils/apply-color-alpha.util';
-import { ThemeContext } from '../../../../theme/context/theme.context';
-import { ImportCellToneEnum } from '../enums/import-cell-tone.enum';
+import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { applyColorAlpha } from '../../../../@generic/utils/apply-color-alpha.util.ts';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
+import { ImportCellToneEnum } from '../enums/import-cell-tone.enum.ts';
 
-import { ImportLegendSampleStyles as styles } from './import-legend-sample.styles';
+import { ImportLegendSampleStyles as styles } from './import-legend-sample.styles.ts';
 
 const sampleDigit = '5';
 const accentForegroundBlend = 0.25;

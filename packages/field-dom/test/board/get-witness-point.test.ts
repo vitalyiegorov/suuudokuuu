@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { getWitnessPoint } from '../../src/board/util/get-witness-point.util';
+import { getWitnessPoint } from '../../src/board/util/get-witness-point.util.ts';
 
 describe('getWitnessPoint', () => {
     it('centers a candidate inside its cell on the 27 by 27 witness grid', () => {

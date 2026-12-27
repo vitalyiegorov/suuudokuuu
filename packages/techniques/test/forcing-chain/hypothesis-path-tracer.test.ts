@@ -2,20 +2,20 @@ import { describe, expect, it } from 'bun:test';
 
 import { Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 
-import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
-import { ForcingOutcomeKindEnum } from '../../src/@generic/enum/forcing-outcome-kind.enum';
-import { getValueBit } from '../../src/@generic/util/get-value-bit.util';
-import { hasMaskValue } from '../../src/@generic/util/has-mask-value.util';
-import { HypothesisPathTracer } from '../../src/forcing-chain/class/hypothesis-path-tracer.class';
-import { HypothesisPropagator } from '../../src/forcing-chain/class/hypothesis-propagator.class';
-import { CellForcingChainTechnique } from '../../src/forcing-chain/technique/cell-forcing-chain.technique';
-import { NishioForcingChainTechnique } from '../../src/forcing-chain/technique/nishio-forcing-chain.technique';
-import { RegionForcingChainTechnique } from '../../src/forcing-chain/technique/region-forcing-chain.technique';
+import { CandidateContext } from '../../src/@generic/class/candidate-context.class.ts';
+import { ForcingOutcomeKindEnum } from '../../src/@generic/enum/forcing-outcome-kind.enum.ts';
+import { getValueBit } from '../../src/@generic/util/get-value-bit.util.ts';
+import { hasMaskValue } from '../../src/@generic/util/has-mask-value.util.ts';
+import { HypothesisPathTracer } from '../../src/forcing-chain/class/hypothesis-path-tracer.class.ts';
+import { HypothesisPropagator } from '../../src/forcing-chain/class/hypothesis-propagator.class.ts';
+import { CellForcingChainTechnique } from '../../src/forcing-chain/technique/cell-forcing-chain.technique.ts';
+import { NishioForcingChainTechnique } from '../../src/forcing-chain/technique/nishio-forcing-chain.technique.ts';
+import { RegionForcingChainTechnique } from '../../src/forcing-chain/technique/region-forcing-chain.technique.ts';
 
-import type { CandidateEliminationInterface } from '../../src/@generic/interface/candidate-elimination.interface';
-import type { ForcingBranchInterface } from '../../src/@generic/interface/forcing-branch.interface';
-import type { TechniqueStrategyInterface } from '../../src/@generic/interface/technique-strategy.interface';
-import type { HypothesisBoardInterface } from '../../src/forcing-chain/interface/hypothesis-board.interface';
+import type { CandidateEliminationInterface } from '../../src/@generic/interface/candidate-elimination.interface.ts';
+import type { ForcingBranchInterface } from '../../src/@generic/interface/forcing-branch.interface.ts';
+import type { TechniqueStrategyInterface } from '../../src/@generic/interface/technique-strategy.interface.ts';
+import type { HypothesisBoardInterface } from '../../src/forcing-chain/interface/hypothesis-board.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const reportedBoard = '001004800302000045540003090800040300000905410400006002030008600050370000100460000';

@@ -3,19 +3,19 @@ import { View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { AvailableValuesItem } from '../../../../game/components/available-values-item/available-values-item';
-import { CandidateInputItem } from '../../../../game/components/candidate-input-item/candidate-input-item';
-import { DigitButtonExhaustedProgressConstant } from '../../../../game/constant/digit-button-exhausted-progress.constant';
-import { GameNumpadDigitsConstant } from '../../../../game/constant/game-numpad-digits.constant';
-import { HiddenFromAccessibilityPropsConstant } from '../../../../game/constant/hidden-from-accessibility-props.constant';
-import { GameContext } from '../../../../game/context/game.context';
-import { useGameSnapshot } from '../../../../game/hooks/use-game-snapshot.hook';
-import { gameGetRemainingDigitCounts } from '../../../../game/utils/game-get-remaining-digit-counts.util';
-import { useSettings } from '../../../../settings/query/use-settings.query';
+import { AvailableValuesItem } from '../../../../game/components/available-values-item/available-values-item.tsx';
+import { CandidateInputItem } from '../../../../game/components/candidate-input-item/candidate-input-item.tsx';
+import { DigitButtonExhaustedProgressConstant } from '../../../../game/constant/digit-button-exhausted-progress.constant.ts';
+import { GameNumpadDigitsConstant } from '../../../../game/constant/game-numpad-digits.constant.ts';
+import { HiddenFromAccessibilityPropsConstant } from '../../../../game/constant/hidden-from-accessibility-props.constant.ts';
+import { GameContext } from '../../../../game/context/game.context.tsx';
+import { useGameSnapshot } from '../../../../game/hooks/use-game-snapshot.hook.ts';
+import { gameGetRemainingDigitCounts } from '../../../../game/utils/game-get-remaining-digit-counts.util.ts';
+import { useSettings } from '../../../../settings/query/use-settings.query.ts';
 
-import { GameNumpadStyles as styles } from './game-numpad.styles';
+import { GameNumpadStyles as styles } from './game-numpad.styles.ts';
 
-import type { AvailableValuesItemRef } from '../../../../game/components/available-values-item/available-values-item';
+import type { AvailableValuesItemRef } from '../../../../game/components/available-values-item/available-values-item.tsx';
 
 interface Props {
     readonly availableValuesRefsHandler: (value: number) => (ref: AvailableValuesItemRef | null) => void;

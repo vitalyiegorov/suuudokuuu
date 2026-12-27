@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 
-import { TimelineEventKindEnum } from '../../src/@generic/enum/timeline-event-kind.enum';
-import { GameStateBinaryCodecV3 } from '../../src/binary-codec/class/game-state-binary-codec-v3.class';
-import { buildChallengeState } from '../@generic/util/build-challenge-state.util';
+import { TimelineEventKindEnum } from '../../src/@generic/enum/timeline-event-kind.enum.ts';
+import { GameStateBinaryCodecV3 } from '../../src/binary-codec/class/game-state-binary-codec-v3.class.ts';
+import { buildChallengeState } from '../@generic/util/build-challenge-state.util.ts';
 
-import type { EncodableGameStateInterface } from '../../src/@generic/interface/encodable-game-state.interface';
+import type { EncodableGameStateInterface } from '../../src/@generic/interface/encodable-game-state.interface.ts';
 
 const timelineEvents = [2, 3, 5].map((cellIndex, index) => ({
     kind: TimelineEventKindEnum.Cell,

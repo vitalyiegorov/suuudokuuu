@@ -1,6 +1,6 @@
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { ChallengeTechniqueTierEnum } from '../enums/challenge-technique-tier.enum';
+import { ChallengeTechniqueTierEnum } from '../enums/challenge-technique-tier.enum.ts';
 
 const basicTechniques = new Set<SolutionTechniqueEnum>([
     SolutionTechniqueEnum.FullHouse,

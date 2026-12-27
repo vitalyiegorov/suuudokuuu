@@ -5,19 +5,19 @@ import { View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util';
-import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant';
-import { dailyGetDateString } from '../../utils/daily-get-date-string.util';
-import { DailyDifficultyBars } from '../daily-difficulty-bars/daily-difficulty-bars';
-import { DailyRecentSolveResult } from '../daily-recent-solve-result/daily-recent-solve-result';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util.ts';
+import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant.ts';
+import { dailyGetDateString } from '../../utils/daily-get-date-string.util.ts';
+import { DailyDifficultyBars } from '../daily-difficulty-bars/daily-difficulty-bars.tsx';
+import { DailyRecentSolveResult } from '../daily-recent-solve-result/daily-recent-solve-result.tsx';
 
-import { DailyRecentSolveRowSelectors } from './daily-recent-solve-row.selectors';
-import { DailyRecentSolveRowStyles as styles } from './daily-recent-solve-row.styles';
+import { DailyRecentSolveRowSelectors } from './daily-recent-solve-row.selectors.ts';
+import { DailyRecentSolveRowStyles as styles } from './daily-recent-solve-row.styles.ts';
 
-import type { DailyCompletedDayInterface } from '../../utils/daily-get-completed-days.util';
+import type { DailyCompletedDayInterface } from '../../utils/daily-get-completed-days.util.ts';
 
 const CheckIconSize = 13;
 const CheckStrokeWidth = 3;
@@ -47,12 +47,12 @@ export const DailyRecentSolveRow = ({ day, hasTopDivider }: Props) => {
 
             <View style={styles.details}>
                 <BlackText numberOfLines={1} style={dateStyles}>
-                    {i18n.date(new Date(dailyGetDateString(day.dayNumber)), {
+                    {new Intl.DateTimeFormat(i18n.locales, {
                         day: 'numeric',
                         month: 'short',
                         timeZone: 'UTC',
                         weekday: 'short'
-                    })}
+                    }).format(new Date(dailyGetDateString(day.dayNumber)))}
                 </BlackText>
 
                 <View style={styles.difficulty}>

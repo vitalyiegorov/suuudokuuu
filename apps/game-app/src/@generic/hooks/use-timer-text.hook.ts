@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
 
-import { SecondsPerDay, SecondsPerHour, SecondsPerMinute } from '../constants/time.constant';
+import { SecondsPerDay, SecondsPerHour, SecondsPerMinute } from '../constants/time.constant.ts';
 
 export const useTimerText = (timeInSeconds: number): string => {
     const { t } = useLingui();

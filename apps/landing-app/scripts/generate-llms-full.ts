@@ -3,9 +3,9 @@ import { join } from 'node:path';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { SITE_NAME } from '../src/seo/constants/site.constant';
+import { SITE_NAME } from '../src/@generic/constant/site-name.constant.ts';
 
-import { readMainText } from './utils/read-main-text.util';
+import { readMainText } from './utils/read-main-text.util.ts';
 
 const EXPORT_DIRECTORY = join(import.meta.dirname, '..', 'out');
 const lines = [

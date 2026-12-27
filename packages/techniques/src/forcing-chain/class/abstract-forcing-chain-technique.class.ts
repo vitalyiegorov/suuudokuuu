@@ -1,21 +1,21 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { compareChainLengths } from '../../@generic/util/compare-chain-lengths.util';
-import { getCanonicalTechniqueResults } from '../../@generic/util/get-canonical-technique-results.util';
-import { getSearchScope } from '../../@generic/util/get-search-scope.util';
-import { FORCING_CHAIN_MIN_BRANCHES } from '../constant/forcing-chain-min-branches.constant';
-import { createForcingChainResults } from '../util/create-forcing-chain-results.util';
-import { hasForcingChainScanBudget } from '../util/has-forcing-chain-scan-budget.util';
+import { compareChainLengths } from '../../@generic/util/compare-chain-lengths.util.ts';
+import { getCanonicalTechniqueResults } from '../../@generic/util/get-canonical-technique-results.util.ts';
+import { getSearchScope } from '../../@generic/util/get-search-scope.util.ts';
+import { FORCING_CHAIN_MIN_BRANCHES } from '../constant/forcing-chain-min-branches.constant.ts';
+import { createForcingChainResults } from '../util/create-forcing-chain-results.util.ts';
+import { hasForcingChainScanBudget } from '../util/has-forcing-chain-scan-budget.util.ts';
 
-import { HypothesisPropagator } from './hypothesis-propagator.class';
+import { HypothesisPropagator } from './hypothesis-propagator.class.ts';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { TechniqueSearchTargetInterface } from '../../@generic/interface/technique-search-target.interface';
-import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface';
-import type { ForcingChainScanInterface } from '../interface/forcing-chain-scan.interface';
-import type { HypothesisPropagationInterface } from '../interface/hypothesis-propagation.interface';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { TechniqueSearchTargetInterface } from '../../@generic/interface/technique-search-target.interface.ts';
+import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface.ts';
+import type { ForcingChainScanInterface } from '../interface/forcing-chain-scan.interface.ts';
+import type { HypothesisPropagationInterface } from '../interface/hypothesis-propagation.interface.ts';
 
 const propagatorsByContext = new WeakMap<CandidateContext, HypothesisPropagator>();
 

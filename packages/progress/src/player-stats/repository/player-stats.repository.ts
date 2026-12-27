@@ -6,10 +6,10 @@ import * as Schema from 'effect/Schema';
 import * as SqlClient from 'effect/sql/SqlClient';
 import * as SqlSchema from 'effect/sql/SqlSchema';
 
-import { ReactivityKeyEnum } from '../../@generic/enum/reactivity-key.enum';
-import { PlayerStatsSchema } from '../schema/player-stats.schema';
+import { ReactivityKeyEnum } from '../../@generic/enum/reactivity-key.enum.ts';
+import { PlayerStatsSchema } from '../schema/player-stats.schema.ts';
 
-import type { PlayerStatsType } from '../type/player-stats.type';
+import type { PlayerStatsType } from '../type/player-stats.type.ts';
 
 export class PlayerStatsRepository extends Context.Service<PlayerStatsRepository>()('@suuudokuuu/progress/PlayerStatsRepository', {
     make: Effect.gen(function* () {

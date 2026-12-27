@@ -3,18 +3,18 @@ import { AppSettingsDivider, AppSettingsSection } from '@suuudokuuu/ui';
 import Constants from 'expo-constants';
 import { View } from 'react-native';
 
-import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page';
-import { SettingsAppFooter } from '../../../settings/component/settings-app-footer/settings-app-footer';
-import { SettingsBackupSection } from '../../../settings/component/settings-backup-section/settings-backup-section';
-import { SettingsFeedbackSection } from '../../../settings/component/settings-feedback-section/settings-feedback-section';
-import { SettingsGuidanceSection } from '../../../settings/component/settings-guidance-section/settings-guidance-section';
-import { SettingsOptionLink } from '../../../settings/component/settings-option-link/settings-option-link';
-import { SettingsSwitch } from '../../../settings/component/settings-switch/settings-switch';
-import { useSettingsOptionLabels } from '../../../settings/hooks/use-settings-option-labels.hook';
-import { useSettings } from '../../../settings/query/use-settings.query';
+import { CollapsibleChromePage } from '../../../@generic/components/collapsible-chrome-page/collapsible-chrome-page.tsx';
+import { SettingsAppFooter } from '../../../settings/component/settings-app-footer/settings-app-footer.tsx';
+import { SettingsBackupSection } from '../../../settings/component/settings-backup-section/settings-backup-section.tsx';
+import { SettingsFeedbackSection } from '../../../settings/component/settings-feedback-section/settings-feedback-section.tsx';
+import { SettingsGuidanceSection } from '../../../settings/component/settings-guidance-section/settings-guidance-section.tsx';
+import { SettingsOptionLink } from '../../../settings/component/settings-option-link/settings-option-link.tsx';
+import { SettingsSwitch } from '../../../settings/component/settings-switch/settings-switch.tsx';
+import { useSettingsOptionLabels } from '../../../settings/hooks/use-settings-option-labels.hook.ts';
+import { useSettings } from '../../../settings/query/use-settings.query.ts';
 
-import { SettingsScreenSelectors } from './settings-screen.selectors';
-import { SettingsScreenStyles as styles } from './settings-screen.styles';
+import { SettingsScreenSelectors } from './settings-screen.selectors.ts';
+import { SettingsScreenStyles as styles } from './settings-screen.styles.ts';
 
 export const SettingsScreen = () => {
     const { t } = useLingui();

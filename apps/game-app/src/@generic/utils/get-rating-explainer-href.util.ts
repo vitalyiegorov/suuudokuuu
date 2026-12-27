@@ -1,4 +1,4 @@
-import { formatSeRatingValue } from './format-se-rating-value.util';
+import { formatSeRatingValue } from './format-se-rating-value.util.ts';
 
 export const RatingExplainerCeilingParamValue = '1';
 const NotCeilingParamValue = '0';

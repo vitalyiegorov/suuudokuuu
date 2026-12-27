@@ -3,9 +3,9 @@ import { DisplayMaxFontSizeMultiplierConstant, MaxFontSizeMultiplierConstant } f
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
 
-import { ChallengeResultRivalTimeCardStyles as styles } from './challenge-result-rival-time-card.styles';
+import { ChallengeResultRivalTimeCardStyles as styles } from './challenge-result-rival-time-card.styles.ts';
 
 interface Props {
     readonly rivalTimeText: string;

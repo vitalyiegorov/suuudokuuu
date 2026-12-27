@@ -1,4 +1,4 @@
-import type { CandidateNodeInterface } from './candidate-node.interface';
+import type { CandidateNodeInterface } from './candidate-node.interface.ts';
 
 export interface CandidateLinkGraphInterface {
     readonly nodesByKey: Map<string, CandidateNodeInterface>;

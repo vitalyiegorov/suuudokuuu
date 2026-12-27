@@ -4,11 +4,11 @@ import { readFileSync } from 'node:fs';
 import { createCanvas } from '@napi-rs/canvas';
 import jpeg from 'jpeg-js';
 
-import { createFlatGridRenderer } from '../../scripts/shared/render-synthetic-photo';
-import { SeededRandom } from '../../scripts/shared/seeded-random';
-import { GridRecognitionKindEnum, recognizeGrid } from '../../src/index';
+import { createFlatGridRenderer } from '../../scripts/shared/render-synthetic-photo.ts';
+import { SeededRandom } from '../../scripts/shared/seeded-random.ts';
+import { GridRecognitionKindEnum, recognizeGrid } from '../../src/index.ts';
 
-import type { GridRecognitionType } from '../../src/index';
+import type { GridRecognitionType } from '../../src/index.ts';
 import type { Canvas } from '@napi-rs/canvas';
 
 const FIXTURE_DIRECTORY = new URL('../fixtures/', import.meta.url);

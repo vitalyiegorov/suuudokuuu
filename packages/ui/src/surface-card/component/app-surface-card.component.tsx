@@ -1,6 +1,6 @@
 import { type StyleProp, View, type ViewStyle } from 'react-native';
 
-import { AppSurfaceCardStyles as styles } from '../style/app-surface-card.style';
+import { AppSurfaceCardStyles as styles } from '../style/app-surface-card.style.ts';
 
 import type { ReactNode } from 'react';
 

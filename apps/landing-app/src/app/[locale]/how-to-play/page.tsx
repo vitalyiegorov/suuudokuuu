@@ -1,8 +1,8 @@
-import { howToPlayPageMetadata } from '../../(en)/how-to-play/metadata';
-import { HowToPlayPage } from '../../../how-to-play/components/how-to-play-page/how-to-play-page';
-import { buildLocaleStaticParams } from '../../../seo/utils/build-locale-static-params.util';
-import { buildPageMetadata } from '../../../seo/utils/build-page-metadata.util';
-import { resolveLocaleSegment } from '../../../seo/utils/resolve-locale-segment.util';
+import { howToPlayPageMetadata } from '../../../lesson/metadata/how-to-play-page.metadata.ts';
+import { HowToPlayPage } from '../../../lesson/screen/how-to-play-page.screen.tsx';
+import { buildLocaleStaticParams } from '../../../seo/util/build-locale-static-params.util.ts';
+import { buildPageMetadata } from '../../../seo/util/build-page-metadata.util.ts';
+import { resolveLocaleSegment } from '../../../seo/util/resolve-locale-segment.util.ts';
 
 import type { Metadata } from 'next';
 

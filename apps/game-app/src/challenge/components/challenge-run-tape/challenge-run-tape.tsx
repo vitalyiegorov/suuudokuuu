@@ -2,13 +2,13 @@ import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { ChallengeTechniquePreview } from '../challenge-technique-preview/challenge-technique-preview';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ChallengeTechniquePreview } from '../challenge-technique-preview/challenge-technique-preview.tsx';
 
-import { ChallengeRunTapeStyles as styles } from './challenge-run-tape.styles';
+import { ChallengeRunTapeStyles as styles } from './challenge-run-tape.styles.ts';
 
-import type { ChallengeAwayRangeInterface } from '../../interfaces/challenge-away-range.interface';
-import type { ChallengeTechniqueEventInterface } from '../../interfaces/challenge-technique-event.interface';
+import type { ChallengeAwayRangeInterface } from '../../interfaces/challenge-away-range.interface.ts';
+import type { ChallengeTechniqueEventInterface } from '../../interfaces/challenge-technique-event.interface.ts';
 
 interface Props {
     readonly awayRanges: ChallengeAwayRangeInterface[];

@@ -1,4 +1,4 @@
-import { DAILY_DIFFICULTY_LADDER } from '../constant/daily-difficulty-ladder.constant';
+import { DAILY_DIFFICULTY_LADDER } from '../constant/daily-difficulty-ladder.constant.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 

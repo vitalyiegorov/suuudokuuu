@@ -1,4 +1,4 @@
-import type { ColorType } from '../type/color.type';
+import type { ColorType } from '../type/color.type.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 export interface ColoredComponentInterface {

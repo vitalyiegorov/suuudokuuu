@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { homePageMetadata } from '@suuudokuuu/landing-app/src/app/(en)/metadata';
-import { SITE_ORIGIN } from '@suuudokuuu/landing-app/src/seo/constants/site.constant';
+import { SITE_ORIGIN } from '@suuudokuuu/landing-app/src/@generic/constant/site-origin.constant';
+import { homePageMetadata } from '@suuudokuuu/landing-app/src/home/metadata/home-page.metadata';
 
-import { fetchPageHtml } from '../../src/utils/fetch-page-html.util';
-import { readJsonLdSchema } from '../../src/utils/json-ld.util';
+import { fetchPageHtml } from '../../src/utils/fetch-page-html.util.ts';
+import { readJsonLdSchema } from '../../src/utils/json-ld.util.ts';
 
 const spanishHomePath = '/es';
 const englishOnlyPagePath = '/techniques/x-wing';

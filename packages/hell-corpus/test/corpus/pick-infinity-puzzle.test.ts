@@ -3,8 +3,8 @@ import { describe, expect, it } from 'bun:test';
 import { BitmaskSolver } from '@suuudokuuu/solver-bitmask';
 import { GRID_CELL_COUNT, UNIQUENESS_COUNT_LIMIT, createSeededRandom, parseGridString } from '@suuudokuuu/solver-core';
 
-import { INFINITY_CORPUS_MINIMUM_RATING } from '../../src/corpus/constant/infinity-corpus-minimum-rating.constant';
-import { pickInfinityPuzzle } from '../../src/corpus/util/pick-infinity-puzzle.util';
+import { INFINITY_CORPUS_MINIMUM_RATING } from '../../src/corpus/constant/infinity-corpus-minimum-rating.constant.ts';
+import { pickInfinityPuzzle } from '../../src/corpus/util/pick-infinity-puzzle.util.ts';
 
 const DETERMINISM_SEED = 2026;
 const SEED_SAMPLE_COUNT = 20;

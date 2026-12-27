@@ -4,11 +4,11 @@ import { GameStateSerializer, SharedPayloadKindEnum, TimelineEventKindEnum } fro
 import { DifficultyEnum } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant';
-import { gameStateToString } from '../../src/current-run/util/game-state-to-string.util';
+import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant.ts';
+import { gameStateToString } from '../../src/current-run/util/game-state-to-string.util.ts';
 
-import type { CurrentRunType } from '../../src/current-run/type/current-run.type';
-import type { TimelineEventType } from '../../src/current-run/type/timeline-event.type';
+import type { CurrentRunType } from '../../src/current-run/type/current-run.type.ts';
+import type { TimelineEventType } from '../../src/current-run/type/timeline-event.type.ts';
 
 const solvedBoard = '534678912672195348198342567859761423426853791713924856961537284287419635345286179';
 const givensMask = '53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79';

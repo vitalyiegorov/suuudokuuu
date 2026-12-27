@@ -1,6 +1,6 @@
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { formatSeRatingValue } from './format-se-rating-value.util';
+import { formatSeRatingValue } from './format-se-rating-value.util.ts';
 
 const LevelRatingSeparator = ' · ';
 

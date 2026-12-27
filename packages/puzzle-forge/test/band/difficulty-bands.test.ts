@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 
 import { DifficultyEnum, Sudoku, defaultSudokuConfig } from '@suuudokuuu/generator';
 
-import { DIFFICULTY_BANDS } from '../../src/band/constant/difficulty-bands.constant';
+import { DIFFICULTY_BANDS } from '../../src/band/constant/difficulty-bands.constant.ts';
 
 const legacyDifficultyOrder = ['Newbie', 'Easy', 'Medium', 'Hard', 'Nightmare', 'Hell', 'Infinity'];
 const legacyInferenceBlankCells: Record<string, number> = {

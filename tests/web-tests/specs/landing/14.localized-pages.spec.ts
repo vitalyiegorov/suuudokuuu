@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { easySudokuPageMetadata } from '@suuudokuuu/landing-app/src/app/(en)/sudoku/easy/metadata';
-import { SITE_ORIGIN } from '@suuudokuuu/landing-app/src/seo/constants/site.constant';
+import { SITE_ORIGIN } from '@suuudokuuu/landing-app/src/@generic/constant/site-origin.constant';
+import { easySudokuPageMetadata } from '@suuudokuuu/landing-app/src/difficulty/metadata/easy-sudoku-page.metadata';
 
-import { fetchPageHtml } from '../../src/utils/fetch-page-html.util';
+import { fetchPageHtml } from '../../src/utils/fetch-page-html.util.ts';
 
 const arabicEasyPath = '/ar/sudoku/easy';
 const spanishEasyPath = '/es/sudoku/easy';

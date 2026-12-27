@@ -3,11 +3,11 @@ import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { classifyTimelineMove } from './classify-timeline-move.util';
-import { getTapeTechniqueEvents } from './get-tape-technique-events.util';
-import { getTechniqueTier } from './get-technique-tier.util';
+import { classifyTimelineMove } from './classify-timeline-move.util.ts';
+import { getTapeTechniqueEvents } from './get-tape-technique-events.util.ts';
+import { getTechniqueTier } from './get-technique-tier.util.ts';
 
-import type { ChallengeTechniqueEventInterface } from '../interfaces/challenge-technique-event.interface';
+import type { ChallengeTechniqueEventInterface } from '../interfaces/challenge-technique-event.interface.ts';
 import type { TimelineEventType } from '@suuudokuuu/progress';
 
 export const getRunTechniqueEvents = (events: readonly TimelineEventType[], givens: string): ChallengeTechniqueEventInterface[] => {

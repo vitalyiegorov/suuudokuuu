@@ -3,7 +3,7 @@ import { HintRegionKindEnum } from '@suuudokuuu/field-core';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { gameFindSubset } from './game-find-subset.util';
+import { gameFindSubset } from './game-find-subset.util.ts';
 
 import type { MessageDescriptor } from '@lingui/core';
 import type { StepScriptStepType } from '@suuudokuuu/field-core';

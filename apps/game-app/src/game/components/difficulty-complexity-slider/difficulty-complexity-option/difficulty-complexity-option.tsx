@@ -1,10 +1,10 @@
 import { useLingui } from '@lingui/react/macro';
 import { Pressable } from 'react-native';
 
-import { BlackText } from '../../../../@generic/components/black-text/black-text';
-import { getDifficultyMessage } from '../../../../@generic/utils/get-difficulty-message.util';
+import { BlackText } from '../../../../@generic/components/black-text/black-text.tsx';
+import { getDifficultyMessage } from '../../../../@generic/utils/get-difficulty-message.util.ts';
 
-import { DifficultyComplexityOptionSelectors } from './difficulty-complexity-option.selectors';
+import { DifficultyComplexityOptionSelectors } from './difficulty-complexity-option.selectors.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 import type { StyleProp, TextStyle, ViewStyle } from 'react-native';

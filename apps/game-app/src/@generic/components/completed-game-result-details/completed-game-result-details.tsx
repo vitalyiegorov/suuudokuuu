@@ -1,11 +1,11 @@
 import { useLingui } from '@lingui/react/macro';
 import { AppMetricStrip, AppMetricStripSeparator, AppMetricStripValueItem } from '@suuudokuuu/ui';
 
-import { UkraineSupportCard } from '../ukraine-support-card/ukraine-support-card';
+import { UkraineSupportCard } from '../ukraine-support-card/ukraine-support-card.tsx';
 
-import { CompletedGameResultDetailsStyles as styles } from './completed-game-result-details.styles';
+import { CompletedGameResultDetailsStyles as styles } from './completed-game-result-details.styles.ts';
 
-import type { UkraineSupportCardContext } from '../ukraine-support-card/ukraine-support-card';
+import type { UkraineSupportCardContext } from '../ukraine-support-card/ukraine-support-card.tsx';
 
 interface Props {
     readonly mistakes: number;

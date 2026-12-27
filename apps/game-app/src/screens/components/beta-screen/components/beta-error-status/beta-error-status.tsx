@@ -3,10 +3,10 @@ import LucideRefreshCw from 'lucide-react-native/icons/refresh-cw';
 import { use } from 'react';
 import { Text, View } from 'react-native';
 
-import { AppLinkButton } from '../../../../../@generic/components/app-link-button/app-link-button';
-import { ThemeContext } from '../../../../../theme/context/theme.context';
-import { BetaScreenSelectors } from '../../beta-screen.selectors';
-import { BetaStatusStyles as styles } from '../beta-status/beta-status.styles';
+import { AppLinkButton } from '../../../../../@generic/components/app-link-button/app-link-button.tsx';
+import { ThemeContext } from '../../../../../theme/context/theme.context.tsx';
+import { BetaScreenSelectors } from '../../beta-screen.selectors.ts';
+import { BetaStatusStyles as styles } from '../beta-status/beta-status.styles.ts';
 
 interface Props {
     readonly onRetry: () => void;

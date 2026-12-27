@@ -4,10 +4,10 @@ import { Text, View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { ChallengeStatCountBadge } from '../challenge-stat-count-badge/challenge-stat-count-badge';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ChallengeStatCountBadge } from '../challenge-stat-count-badge/challenge-stat-count-badge.tsx';
 
-import { ChallengeStatTileStyles as styles } from './challenge-stat-tile.styles';
+import { ChallengeStatTileStyles as styles } from './challenge-stat-tile.styles.ts';
 
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';

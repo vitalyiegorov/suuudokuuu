@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import { Defs, G, Mask, Rect } from 'react-native-svg';
 
-import { gameGetCellCenter } from '../../utils/game-get-cell-center.util';
+import { gameGetCellCenter } from '../../utils/game-get-cell-center.util.ts';
 
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { ReactNode } from 'react';

@@ -1,10 +1,10 @@
 import { useLingui } from '@lingui/react';
 import { View } from 'react-native';
 
-import { i18nIsRightToLeftLocale } from '../../../../@generic/utils/i18n-is-right-to-left-locale.util';
-import { DifficultyComplexitySliderDifficulties } from '../constant/difficulty-complexity-slider.constant';
-import { DifficultyComplexityRailOption } from '../difficulty-complexity-rail-option/difficulty-complexity-rail-option';
-import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles';
+import { i18nIsRightToLeftLocale } from '../../../../@generic/utils/i18n-is-right-to-left-locale.util.ts';
+import { DifficultyComplexitySliderDifficulties } from '../constant/difficulty-complexity-slider.constant.ts';
+import { DifficultyComplexityRailOption } from '../difficulty-complexity-rail-option/difficulty-complexity-rail-option.tsx';
+import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 import type { ViewStyle } from 'react-native';

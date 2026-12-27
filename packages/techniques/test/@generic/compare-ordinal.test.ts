@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { compareOrdinal } from '../../src/@generic/util/compare-ordinal.util';
+import { compareOrdinal } from '../../src/@generic/util/compare-ordinal.util.ts';
 
 describe('compareOrdinal', () => {
     it('orders by UTF-16 code unit instead of locale collation', () => {

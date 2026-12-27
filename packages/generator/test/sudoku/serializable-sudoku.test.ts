@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 
-import { SerializableSudoku } from '../../src/sudoku/class/serializable-sudoku.class';
-import { defaultSudokuConfig } from '../../src/sudoku/constant/default-sudoku-config.constant';
-import { DifficultyEnum } from '../../src/sudoku/enum/difficulty.enum';
+import { SerializableSudoku } from '../../src/sudoku/class/serializable-sudoku.class.ts';
+import { defaultSudokuConfig } from '../../src/sudoku/constant/default-sudoku-config.constant.ts';
+import { DifficultyEnum } from '../../src/sudoku/enum/difficulty.enum.ts';
 
 class ExtendedSerializableSudoku extends SerializableSudoku {
     get marker(): string {

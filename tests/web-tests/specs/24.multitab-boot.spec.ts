@@ -9,11 +9,11 @@ import {
     SettingsScreenSelectors
 } from '@suuudokuuu/game-app/src/selectors';
 
-import { winningSharedChallengeEncodedConstant } from '../src/constants/shared-challenge-links.constant';
-import { completeWinningSharedChallenge } from '../src/utils/complete-winning-shared-challenge.util';
-import { launchHome } from '../src/utils/launch-home.util';
-import { rewriteDatabaseMessages } from '../src/utils/rewrite-database-messages.util';
-import { startNewGame } from '../src/utils/start-new-game.util';
+import { winningSharedChallengeEncodedConstant } from '../src/constants/shared-challenge-links.constant.ts';
+import { completeWinningSharedChallenge } from '../src/utils/complete-winning-shared-challenge.util.ts';
+import { launchHome } from '../src/utils/launch-home.util.ts';
+import { rewriteDatabaseMessages } from '../src/utils/rewrite-database-messages.util.ts';
+import { startNewGame } from '../src/utils/start-new-game.util.ts';
 
 const bootTimeoutMilliseconds = 20000;
 

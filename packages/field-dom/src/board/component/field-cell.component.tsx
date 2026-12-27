@@ -1,11 +1,11 @@
 'use client';
 
-import { BLANK_CELL_VALUE } from '../constant/blank-cell-value.constant';
+import { BLANK_CELL_VALUE } from '../constant/blank-cell-value.constant.ts';
 
-import { FieldCellCandidates } from './field-cell-candidates.component';
+import { FieldCellCandidates } from './field-cell-candidates.component.tsx';
 
-import type { FieldCellViewInterface } from '../interface/field-cell-view.interface';
-import type { FieldCellType } from '../type/field-cell.type';
+import type { FieldCellViewInterface } from '../interface/field-cell-view.interface.ts';
+import type { FieldCellType } from '../type/field-cell.type.ts';
 import type { FocusEvent, Ref } from 'react';
 
 interface Props {

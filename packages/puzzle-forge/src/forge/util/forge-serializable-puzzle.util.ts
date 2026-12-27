@@ -1,8 +1,8 @@
-import { PUZZLE_FORGE_MAX_ATTEMPTS } from '../constant/puzzle-forge-max-attempts.constant';
+import { PUZZLE_FORGE_MAX_ATTEMPTS } from '../constant/puzzle-forge-max-attempts.constant.ts';
 
-import { forgePuzzle } from './forge-puzzle.util';
+import { forgePuzzle } from './forge-puzzle.util.ts';
 
-import type { SerializedPuzzleInterface } from '../interface/serialized-puzzle.interface';
+import type { SerializedPuzzleInterface } from '../interface/serialized-puzzle.interface.ts';
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 
 export const forgeSerializablePuzzle = (difficulty: DifficultyEnum, seed?: number): SerializedPuzzleInterface => {

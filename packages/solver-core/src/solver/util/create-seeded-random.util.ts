@@ -1,4 +1,4 @@
-import type { SeededRandomType } from '../type/seeded-random.type';
+import type { SeededRandomType } from '../type/seeded-random.type.ts';
 
 export const createSeededRandom = (seed: number): SeededRandomType => {
     let state = seed >>> 0;

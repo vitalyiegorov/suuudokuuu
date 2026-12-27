@@ -6,13 +6,13 @@ import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { FieldEngine } from '../../src/field-engine/class/field-engine.class';
-import { StepScriptStepKindEnum } from '../../src/step-script/enum/step-script-step-kind.enum';
-import { findHintStepScript } from '../../src/step-script/util/find-hint-step-script.util';
-import { findRevealStepScript } from '../../src/step-script/util/find-reveal-step-script.util';
+import { FieldEngine } from '../../src/field-engine/class/field-engine.class.ts';
+import { StepScriptStepKindEnum } from '../../src/step-script/enum/step-script-step-kind.enum.ts';
+import { findHintStepScript } from '../../src/step-script/util/find-hint-step-script.util.ts';
+import { findRevealStepScript } from '../../src/step-script/util/find-reveal-step-script.util.ts';
 
-import type { FieldCandidatesType } from '../../src/@generic/type/field-candidates.type';
-import type { StepScriptInterface } from '../../src/step-script/interface/step-script.interface';
+import type { FieldCandidatesType } from '../../src/@generic/type/field-candidates.type.ts';
+import type { StepScriptInterface } from '../../src/step-script/interface/step-script.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const pointingPairBoard = '.3.1.......17..63.5..623..1...2...13..38.1..61..3.48..357986142894512367.1.437.8.';

@@ -4,9 +4,9 @@ This package serves the Suuudokuuu MCP Apps endpoint and its playable Sudoku wid
 
 - Keep Streamable HTTP stateless. Build a server and transport for each POST and keep puzzle progress in the widget: its field engine, mirrored without the solution into ChatGPT's `window.openai` widget state so a reload resumes the game.
 - Keep generated solutions in tool result `_meta` for the board. The solver tool returns its solution explicitly.
-- Use the existing puzzle forge, solver, rating, and technique engines. Tool schemas are Effect Schemas, passed to the MCP SDK through `src/utils/tool-schema.util.ts`.
+- Use the existing puzzle forge, solver, rating, and technique engines. Tool schemas are Effect Schemas, passed to the MCP SDK through `src/sudoku-server/util/tool-schema.util.ts`.
 - `bun run build` bundles the inline widget into a generated module. Run it before `bun run ts` or `bun run test` when running those commands directly in this package.
-- Each tool handler lives in `src/tools`, one file per tool named after it, except `new_sudoku`, `daily_sudoku`, and `play_sudoku`, which open the board and share `register-puzzle-tools.ts`; shared result helpers live in `src/utils` as `*.util.ts`.
+- The `sudoku-server` module holds the server, its tools and their schemas; `widget` holds the board and is bundled on its own from `src/widget/board.tsx`. They share only `@generic`. Each tool handler is one `sudoku-server` util named after the tool, except `new_sudoku`, `daily_sudoku`, and `play_sudoku`, which open the board and share `register-puzzle-tools.util.ts`.
 - Keep `store/chatgpt/plugin.json` `version` equal to `package.json`; `bun run store:chatgpt` fails when they differ.
 - Keep generated files under `src/generated` out of Git.
 - The widget builds hint pages from the engine’s structured step script. Hidden singles name the witnessed rows, columns, and boxes, show struck digits and a dashed preview ring, then place the digit inside a solid ring. Pointing lessons show the candidates and struck digits in the source box before striking candidates in the destination line. Full houses and naked singles go directly to Place. Every surface and live announcement uses the same page text at the user's font size.

@@ -1,8 +1,8 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 
-import { ThemeEnum } from '../../../src/custom-theme/enum/theme.enum';
+import { ThemeEnum } from '../../../src/custom-theme/enum/theme.enum.ts';
 
-import type { SettingsType } from '../../../src/settings/type/settings.type';
+import type { SettingsType } from '../../../src/settings/type/settings.type.ts';
 
 export const initialSettings: SettingsType = {
     allowHintsOnHardDifficulties: false,

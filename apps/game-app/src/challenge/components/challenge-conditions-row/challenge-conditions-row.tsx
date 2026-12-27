@@ -4,11 +4,11 @@ import Zap from 'lucide-react-native/icons/zap';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useUnistyles } from 'react-native-unistyles';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
 
-import { ChallengeConditionsRowSelectors } from './challenge-conditions-row.selectors';
-import { ChallengeConditionsRowStyles as styles } from './challenge-conditions-row.styles';
+import { ChallengeConditionsRowSelectors } from './challenge-conditions-row.selectors.ts';
+import { ChallengeConditionsRowStyles as styles } from './challenge-conditions-row.styles.ts';
 
 const GlyphSize = 12;
 const EnterDurationMs = 220;

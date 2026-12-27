@@ -6,17 +6,17 @@ import * as FiberSet from 'effect/FiberSet';
 import * as Layer from 'effect/Layer';
 import * as Option from 'effect/Option';
 
-import { makeAtomically } from '../../@generic/util/make-atomically.util';
-import { PlayerStatsService } from '../../player-stats/service/player-stats.service';
-import { RunTimeline } from '../class/run-timeline.class';
-import { initialCurrentRun } from '../constant/initial-current-run.constant';
-import { RunPhaseEnum } from '../enum/run-phase.enum';
-import { CurrentRunRepository } from '../repository/current-run.repository';
+import { makeAtomically } from '../../@generic/util/make-atomically.util.ts';
+import { PlayerStatsService } from '../../player-stats/service/player-stats.service.ts';
+import { RunTimeline } from '../class/run-timeline.class.ts';
+import { initialCurrentRun } from '../constant/initial-current-run.constant.ts';
+import { RunPhaseEnum } from '../enum/run-phase.enum.ts';
+import { CurrentRunRepository } from '../repository/current-run.repository.ts';
 
-import { FinishedRunService } from './finished-run.service';
+import { FinishedRunService } from './finished-run.service.ts';
 
-import type { PlayerStatsType } from '../../player-stats/type/player-stats.type';
-import type { CurrentRunType } from '../type/current-run.type';
+import type { PlayerStatsType } from '../../player-stats/type/player-stats.type.ts';
+import type { CurrentRunType } from '../type/current-run.type.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 

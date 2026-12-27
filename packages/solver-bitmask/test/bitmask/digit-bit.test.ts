@@ -2,8 +2,8 @@ import { describe, expect, it } from 'bun:test';
 
 import { GRID_SIZE } from '@suuudokuuu/solver-core';
 
-import { bitForDigit } from '../../src/bitmask/util/bit-for-digit.util';
-import { digitForBit } from '../../src/bitmask/util/digit-for-bit.util';
+import { bitForDigit } from '../../src/bitmask/util/bit-for-digit.util.ts';
+import { digitForBit } from '../../src/bitmask/util/digit-for-bit.util.ts';
 
 describe('digit-bit conversions', () => {
     it('round-trips every digit from one through nine', () => {

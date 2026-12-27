@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useFrameCallback, useSharedValue } from 'react-native-reanimated';
 
-import { getConfettiAverageFrameDuration, isConfettiFrameBudgetExceeded } from '../../utils/confetti-frame-budget.util';
-import { createConfettiBurst } from '../../utils/create-confetti-burst.util';
-import { getConfettiParticleAmount } from '../../utils/get-confetti-particle-amount.util';
-import { ConfettiPiece } from '../confetti-piece/confetti-piece';
+import { getConfettiAverageFrameDuration, isConfettiFrameBudgetExceeded } from '../../utils/confetti-frame-budget.util.ts';
+import { createConfettiBurst } from '../../utils/create-confetti-burst.util.ts';
+import { getConfettiParticleAmount } from '../../utils/get-confetti-particle-amount.util.ts';
+import { ConfettiPiece } from '../confetti-piece/confetti-piece.tsx';
 
-import { ConfettiBurstSelectors } from './confetti-burst.selectors';
-import { ConfettiBurstStyles as styles } from './confetti-burst.styles';
+import { ConfettiBurstSelectors } from './confetti-burst.selectors.ts';
+import { ConfettiBurstStyles as styles } from './confetti-burst.styles.ts';
 
 export const ConfettiBurst = () => {
     const { height: screenHeight, width: screenWidth } = useWindowDimensions();

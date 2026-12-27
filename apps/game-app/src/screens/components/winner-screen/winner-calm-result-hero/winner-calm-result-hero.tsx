@@ -3,11 +3,11 @@ import { useLingui } from '@lingui/react/macro';
 import LucideCheck from 'lucide-react-native/icons/check';
 import { use } from 'react';
 
-import { CelebrationPulse } from '../../../../@generic/components/celebration-pulse/celebration-pulse';
-import { GameResultHeroIconSize } from '../../../../@generic/components/game-result-hero/constant/game-result-hero-icon-size.constant';
-import { GameResultHero } from '../../../../@generic/components/game-result-hero/game-result-hero';
-import { GameResultHeroValue } from '../../../../@generic/components/game-result-hero/game-result-hero-value/game-result-hero-value';
-import { ThemeContext } from '../../../../theme/context/theme.context';
+import { CelebrationPulse } from '../../../../@generic/components/celebration-pulse/celebration-pulse.tsx';
+import { GameResultHeroIconSize } from '../../../../@generic/components/game-result-hero/constant/game-result-hero-icon-size.constant.ts';
+import { GameResultHeroValue } from '../../../../@generic/components/game-result-hero/game-result-hero-value/game-result-hero-value.tsx';
+import { GameResultHero } from '../../../../@generic/components/game-result-hero/game-result-hero.tsx';
+import { ThemeContext } from '../../../../theme/context/theme.context.tsx';
 
 const HeroPulseSize = 96;
 

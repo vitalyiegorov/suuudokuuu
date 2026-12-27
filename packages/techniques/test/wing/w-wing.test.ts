@@ -2,12 +2,12 @@ import { describe, expect, it } from 'bun:test';
 
 import { Sudoku, defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 
-import { CandidateContext } from '../../src/@generic/class/candidate-context.class';
-import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum';
-import { WWingTechnique } from '../../src/wing/technique/w-wing.technique';
-import { BLANK_FIELD } from '../@generic/constant/blank-field.constant';
-import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util';
-import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util';
+import { CandidateContext } from '../../src/@generic/class/candidate-context.class.ts';
+import { SolutionTechniqueEnum } from '../../src/@generic/enum/solution-technique.enum.ts';
+import { WWingTechnique } from '../../src/wing/technique/w-wing.technique.ts';
+import { BLANK_FIELD } from '../@generic/constant/blank-field.constant.ts';
+import { createCandidateContextFromMap } from '../@generic/util/create-candidate-context-from-map.util.ts';
+import { expectTechniqueResults } from '../@generic/util/expect-technique-results.util.ts';
 
 describe('WWingTechnique', () => {
     it('finds matching bivalue cells connected by a strong link', () => {

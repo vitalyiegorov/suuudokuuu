@@ -1,10 +1,10 @@
 import { useLingui } from '@lingui/react/macro';
 import { View } from 'react-native';
 
-import { ImportEntryKindSegment } from '../import-entry-kind-segment/import-entry-kind-segment';
-import { ImportScreenSelectors } from '../import-screen.selectors';
+import { ImportEntryKindSegment } from '../import-entry-kind-segment/import-entry-kind-segment.tsx';
+import { ImportScreenSelectors } from '../import-screen.selectors.ts';
 
-import { ImportEntryKindStyles as styles } from './import-entry-kind.styles';
+import { ImportEntryKindStyles as styles } from './import-entry-kind.styles.ts';
 
 interface Props {
     readonly isEntry: boolean;

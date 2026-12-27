@@ -3,14 +3,14 @@ import { describe, expect, it, vi } from 'bun:test';
 import { defaultSudokuConfig, DifficultyEnum, getFieldCell, Sudoku } from '@suuudokuuu/generator';
 import { SolutionTechniqueEnum, TechniqueManager, createTechniqueStrategies } from '@suuudokuuu/techniques';
 
-import { FieldEngine } from '../../src/field-engine/class/field-engine.class';
-import { findRevealStepScript } from '../../src/step-script/util/find-reveal-step-script.util';
-import { findStepScript } from '../../src/step-script/util/find-step-script.util';
-import { techniqueResultToStepScript } from '../../src/step-script/util/technique-result-to-step-script.util';
+import { FieldEngine } from '../../src/field-engine/class/field-engine.class.ts';
+import { findRevealStepScript } from '../../src/step-script/util/find-reveal-step-script.util.ts';
+import { findStepScript } from '../../src/step-script/util/find-step-script.util.ts';
+import { techniqueResultToStepScript } from '../../src/step-script/util/technique-result-to-step-script.util.ts';
 
-import type { FieldEngineOptionsInterface } from '../../src/field-engine/interface/field-engine-options.interface';
-import type { FieldMoveResultInterface } from '../../src/field-engine/interface/field-move-result.interface';
-import type { StepScriptInterface } from '../../src/step-script/interface/step-script.interface';
+import type { FieldEngineOptionsInterface } from '../../src/field-engine/interface/field-engine-options.interface.ts';
+import type { FieldMoveResultInterface } from '../../src/field-engine/interface/field-move-result.interface.ts';
+import type { StepScriptInterface } from '../../src/step-script/interface/step-script.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { TechniqueResultInterface } from '@suuudokuuu/techniques';
 

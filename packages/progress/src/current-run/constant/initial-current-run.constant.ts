@@ -1,8 +1,8 @@
 import { DifficultyEnum } from '@suuudokuuu/generator';
 
-import { RunPhaseEnum } from '../enum/run-phase.enum';
+import { RunPhaseEnum } from '../enum/run-phase.enum.ts';
 
-import type { CurrentRunType } from '../type/current-run.type';
+import type { CurrentRunType } from '../type/current-run.type.ts';
 
 export const initialCurrentRun: CurrentRunType = {
     sudokuString: '',

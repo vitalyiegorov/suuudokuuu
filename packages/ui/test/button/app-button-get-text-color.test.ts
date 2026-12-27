@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { appButtonGetTextColor } from '../../src/button/util/app-button-get-text-color.util';
+import { appButtonGetTextColor } from '../../src/button/util/app-button-get-text-color.util.ts';
 
 const theme = {
     colors: {

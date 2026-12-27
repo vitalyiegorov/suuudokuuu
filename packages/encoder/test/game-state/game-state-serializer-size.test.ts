@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'bun:test';
 
-import { GRID_CELL_COUNT } from '../../src/@generic/constant/grid-cell-count.constant';
-import { GRID_EMPTY_CELL } from '../../src/@generic/constant/grid-empty-cell.constant';
-import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum';
-import { TimelineEventKindEnum } from '../../src/@generic/enum/timeline-event-kind.enum';
-import { METADATA_TRAILER_FORMAT } from '../../src/binary-codec/constant/metadata-trailer-format.constant';
-import { GameStateSerializer } from '../../src/game-state/class/game-state-serializer.class';
-import { givens as givensMask } from '../@generic/constant/givens.constant';
-import { solvedBoard } from '../@generic/constant/solved-board.constant';
+import { GRID_CELL_COUNT } from '../../src/@generic/constant/grid-cell-count.constant.ts';
+import { GRID_EMPTY_CELL } from '../../src/@generic/constant/grid-empty-cell.constant.ts';
+import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum.ts';
+import { TimelineEventKindEnum } from '../../src/@generic/enum/timeline-event-kind.enum.ts';
+import { METADATA_TRAILER_FORMAT } from '../../src/binary-codec/constant/metadata-trailer-format.constant.ts';
+import { GameStateSerializer } from '../../src/game-state/class/game-state-serializer.class.ts';
+import { givens as givensMask } from '../@generic/constant/givens.constant.ts';
+import { solvedBoard } from '../@generic/constant/solved-board.constant.ts';
 
-import type { SolutionStepInterface } from '../../src/@generic/interface/solution-step.interface';
-import type { TimelineEventInterface } from '../../src/@generic/interface/timeline-event.interface';
+import type { SolutionStepInterface } from '../../src/@generic/interface/solution-step.interface.ts';
+import type { TimelineEventInterface } from '../../src/@generic/interface/timeline-event.interface.ts';
 
 const { difficultyCodeMax: DIFFICULTY_CODE_MAX } = METADATA_TRAILER_FORMAT;
 

@@ -4,11 +4,11 @@ import { Pressable, View } from 'react-native';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { SettingsOptionSheetSelectors } from '../settings-option-sheet/settings-option-sheet.selectors';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { SettingsOptionSheetSelectors } from '../settings-option-sheet/settings-option-sheet.selectors.ts';
 
-import { SettingsOptionSheetRowStyles as styles } from './settings-option-sheet-row.styles';
+import { SettingsOptionSheetRowStyles as styles } from './settings-option-sheet-row.styles.ts';
 
 interface Props {
     readonly description?: string | undefined;

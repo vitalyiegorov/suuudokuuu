@@ -3,12 +3,12 @@ import * as HttpClient from 'effect/http/HttpClient';
 
 import { isDefined, isNumber, isString } from '@rnw-community/shared';
 
-import { isOk, readJsonResponse, readRecord, readRequiredString } from './read-json.util';
-import { toIsoDay } from './report-date.util';
-import { TOP_ROW_LIMIT } from './search-console.util';
+import { isOk, readJsonResponse, readRecord, readRequiredString } from './read-json.util.ts';
+import { toIsoDay } from './report-date.util.ts';
+import { TOP_ROW_LIMIT } from './search-console.util.ts';
 
-import type { DateRangeInterface } from './report-date.util';
-import type { SearchRowInterface, SearchTotalsInterface } from './search-console.util';
+import type { DateRangeInterface } from './report-date.util.ts';
+import type { SearchRowInterface, SearchTotalsInterface } from './search-console.util.ts';
 
 const BING_API_ORIGIN = 'https://ssl.bing.com/webmaster/api.svc/json';
 export const BING_SITE_URL = 'https://suuudokuuu.com/';

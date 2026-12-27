@@ -1,8 +1,7 @@
-import { PrintableHellSudokuPage } from '../../../../printable/components/printable-hell-sudoku-page/printable-hell-sudoku-page';
-import { DEFAULT_LOCALE } from '../../../../seo/constants/site.constant';
-import { buildPageMetadata } from '../../../../seo/utils/build-page-metadata.util';
-
-import { printableHellSudokuPageMetadata } from './metadata';
+import { DEFAULT_LOCALE } from '../../../../i18n/constant/default-locale.constant.ts';
+import { printableHellSudokuPageMetadata } from '../../../../printable/metadata/printable-hell-sudoku-page.metadata.ts';
+import { PrintableHellSudokuPage } from '../../../../printable/screen/printable-hell-sudoku-page.screen.tsx';
+import { buildPageMetadata } from '../../../../seo/util/build-page-metadata.util.ts';
 
 import type { Metadata } from 'next';
 

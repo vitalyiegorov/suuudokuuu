@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 
-import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum';
-import { TimelineEventKindEnum } from '../../src/@generic/enum/timeline-event-kind.enum';
-import { GameStateSerializer } from '../../src/game-state/class/game-state-serializer.class';
-import { givens } from '../@generic/constant/givens.constant';
+import { SharedPayloadKindEnum } from '../../src/@generic/enum/shared-payload-kind.enum.ts';
+import { TimelineEventKindEnum } from '../../src/@generic/enum/timeline-event-kind.enum.ts';
+import { GameStateSerializer } from '../../src/game-state/class/game-state-serializer.class.ts';
+import { givens } from '../@generic/constant/givens.constant.ts';
 
 const FROZEN_PUZZLE_PAYLOAD = '_MAPIThhRGUxFDDkJq4zrJuyYhUEGSYmTqA';
 const FROZEN_CHALLENGE_PAYLOAD = '_OwPIThhRGUxFDDkJq4zrJuyYhUEGSYmTqAalQDDhYCWCCwEA';

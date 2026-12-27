@@ -1,7 +1,7 @@
 import * as Effect from 'effect/Effect';
 import * as Reactivity from 'effect/reactivity/Reactivity';
 
-import { ReactivityKeyEnum } from '../../../src/@generic/enum/reactivity-key.enum';
+import { ReactivityKeyEnum } from '../../../src/@generic/enum/reactivity-key.enum.ts';
 
 export const trackInvalidations = <Seen>(onInvalidate: (key: ReactivityKeyEnum) => Seen) =>
     Effect.gen(function* () {

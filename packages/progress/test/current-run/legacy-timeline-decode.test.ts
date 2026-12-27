@@ -7,10 +7,10 @@ import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import * as Effect from 'effect/Effect';
 import * as Schema from 'effect/Schema';
 
-import { CompletedGameSchema } from '../../src/completed-game/schema/completed-game.schema';
-import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant';
-import { CurrentRunSchema } from '../../src/current-run/schema/current-run.schema';
-import { TimelineEventSchema } from '../../src/current-run/schema/timeline-event.schema';
+import { CompletedGameSchema } from '../../src/completed-game/schema/completed-game.schema.ts';
+import { initialCurrentRun } from '../../src/current-run/constant/initial-current-run.constant.ts';
+import { CurrentRunSchema } from '../../src/current-run/schema/current-run.schema.ts';
+import { TimelineEventSchema } from '../../src/current-run/schema/timeline-event.schema.ts';
 
 const legacyCellEvent = {
     kind: TimelineEventKindEnum.Cell,

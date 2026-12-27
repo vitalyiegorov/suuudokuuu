@@ -2,11 +2,11 @@ import { describe, expect, it } from 'bun:test';
 
 import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 
-import { HintLevelEnum } from '../../src/step-script/enum/hint-level.enum';
-import { StepScriptStepKindEnum } from '../../src/step-script/enum/step-script-step-kind.enum';
-import { buildStepScriptState } from '../../src/step-script/util/build-step-script-state.util';
+import { HintLevelEnum } from '../../src/step-script/enum/hint-level.enum.ts';
+import { StepScriptStepKindEnum } from '../../src/step-script/enum/step-script-step-kind.enum.ts';
+import { buildStepScriptState } from '../../src/step-script/util/build-step-script-state.util.ts';
 
-import type { StepScriptInterface } from '../../src/step-script/interface/step-script.interface';
+import type { StepScriptInterface } from '../../src/step-script/interface/step-script.interface.ts';
 
 const createCell = (y: number, x: number, value = 0) => ({ x, y, value, group: Math.floor(y / 3) * 3 + Math.floor(x / 3) });
 

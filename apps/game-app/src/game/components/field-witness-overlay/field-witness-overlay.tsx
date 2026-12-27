@@ -4,13 +4,13 @@ import Svg from 'react-native-svg';
 
 import { isDefined, isPositiveNumber } from '@rnw-community/shared';
 
-import { HintVisibleLinkCountConstant } from '../../constant/hint-visible-link-count.constant';
-import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook';
-import { FieldBranchWitness } from '../field-branch-witness/field-branch-witness';
-import { FieldChainWitness } from '../field-chain-witness/field-chain-witness';
+import { HintVisibleLinkCountConstant } from '../../constant/hint-visible-link-count.constant.ts';
+import { useGameSnapshot } from '../../hooks/use-game-snapshot.hook.ts';
+import { FieldBranchWitness } from '../field-branch-witness/field-branch-witness.tsx';
+import { FieldChainWitness } from '../field-chain-witness/field-chain-witness.tsx';
 
-import { FieldWitnessOverlaySelectors } from './field-witness-overlay.selectors';
-import { FieldWitnessOverlayStyles as styles } from './field-witness-overlay.styles';
+import { FieldWitnessOverlaySelectors } from './field-witness-overlay.selectors.ts';
+import { FieldWitnessOverlayStyles as styles } from './field-witness-overlay.styles.ts';
 
 interface Props {
     readonly cellMargin: number;

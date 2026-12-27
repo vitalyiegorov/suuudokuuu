@@ -2,7 +2,7 @@ import { getFieldCell } from '@suuudokuuu/generator';
 
 import { isDefined } from '@rnw-community/shared';
 
-import type { KeyboardActionInterface } from '../interface/keyboard-action.interface';
+import type { KeyboardActionInterface } from '../interface/keyboard-action.interface.ts';
 import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
 
 const ArrowKeysConstant = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);

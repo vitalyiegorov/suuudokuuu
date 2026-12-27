@@ -2,10 +2,10 @@ import { PixelRatio, Platform } from 'react-native';
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { BoardCellSizeCapConstant } from '../constant/board-cell-size.constant';
+import { BoardCellSizeCapConstant } from '../constant/board-cell-size.constant.ts';
 
-import type { BoardGeometryInterface } from '../interface/board-geometry.interface';
-import type { GameGetBoardGeometryOptionsInterface } from '../interface/game-get-board-geometry-options.interface';
+import type { BoardGeometryInterface } from '../interface/board-geometry.interface.ts';
+import type { GameGetBoardGeometryOptionsInterface } from '../interface/game-get-board-geometry-options.interface.ts';
 
 const referenceBoardSize = 400;
 

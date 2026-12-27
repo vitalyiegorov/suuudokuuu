@@ -2,8 +2,8 @@ import { BOX_BY_CELL, COLUMN_BY_CELL, GRID_BLANK_VALUE, GRID_CELL_COUNT, GRID_SI
 
 import { isDefined } from '@rnw-community/shared';
 
-import { DLXColumnNode } from './dlx-column-node.class';
-import { DLXNode } from './dlx-node.class';
+import { DLXColumnNode } from './dlx-column-node.class.ts';
+import { DLXNode } from './dlx-node.class.ts';
 
 import type { SolverInterface } from '@suuudokuuu/solver-core';
 

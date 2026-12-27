@@ -4,16 +4,16 @@ import { use } from 'react';
 import { Text, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { getChallengeTimelineMarks } from '../../utils/get-challenge-timeline-marks.util';
-import { getTechniqueTierColor } from '../../utils/get-technique-tier-color.util';
-import { ChallengeAwayBands } from '../challenge-away-bands/challenge-away-bands';
+import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { getChallengeTimelineMarks } from '../../utils/get-challenge-timeline-marks.util.ts';
+import { getTechniqueTierColor } from '../../utils/get-technique-tier-color.util.ts';
+import { ChallengeAwayBands } from '../challenge-away-bands/challenge-away-bands.tsx';
 
-import { ChallengeTechniquePreviewStyles as styles } from './challenge-technique-preview.styles';
+import { ChallengeTechniquePreviewStyles as styles } from './challenge-technique-preview.styles.ts';
 
-import type { ChallengeAwayRangeInterface } from '../../interfaces/challenge-away-range.interface';
-import type { ChallengeTechniqueEventInterface } from '../../interfaces/challenge-technique-event.interface';
+import type { ChallengeAwayRangeInterface } from '../../interfaces/challenge-away-range.interface.ts';
+import type { ChallengeTechniqueEventInterface } from '../../interfaces/challenge-technique-event.interface.ts';
 import type { ViewStyle } from 'react-native';
 
 const MINIMUM_EVENT_COUNT = 3;

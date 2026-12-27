@@ -4,14 +4,14 @@ import { useFieldSnapshot } from '@suuudokuuu/field-core/react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { FieldBoard } from '../../board/component/field-board.component';
-import { FieldStepPlayer } from '../../step-player/component/field-step-player.component';
-import { useFieldMistakeCell } from '../hook/use-field-mistake-cell.hook';
+import { FieldBoard } from '../../board/component/field-board.component.tsx';
+import { FieldStepPlayer } from '../../step-player/component/field-step-player.component.tsx';
+import { useFieldMistakeCell } from '../hook/use-field-mistake-cell.hook.ts';
 
-import { FieldNumberPad } from './field-number-pad.component';
+import { FieldNumberPad } from './field-number-pad.component.tsx';
 
-import type { FieldNarrationRendererType } from '../../step-player/type/field-narration-renderer.type';
-import type { FieldGameLabelsInterface } from '../interface/field-game-labels.interface';
+import type { FieldNarrationRendererType } from '../../step-player/type/field-narration-renderer.type.ts';
+import type { FieldGameLabelsInterface } from '../interface/field-game-labels.interface.ts';
 import type { FieldEngine } from '@suuudokuuu/field-core';
 
 interface Props {

@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 import { AppSettingsDivider, AppSettingsSection } from '@suuudokuuu/ui';
 
-import { SettingsSwitch } from '../settings-switch/settings-switch';
+import { SettingsSwitch } from '../settings-switch/settings-switch.tsx';
 
 export const SettingsGuidanceSection = () => {
     const { t } = useLingui();

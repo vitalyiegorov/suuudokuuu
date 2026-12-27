@@ -1,4 +1,4 @@
-import type { AppButtonVariantType } from '../type/app-button-variant.type';
+import type { AppButtonVariantType } from '../type/app-button-variant.type.ts';
 import type { ThemeInterface } from '@suuudokuuu/theme';
 
 export const appButtonGetTextColor = (theme: Pick<ThemeInterface, 'colors'>, variant: AppButtonVariantType) => {

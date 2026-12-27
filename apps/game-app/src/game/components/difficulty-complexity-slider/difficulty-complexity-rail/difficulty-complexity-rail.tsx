@@ -4,20 +4,20 @@ import { useRef } from 'react';
 import { View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 
-import { useVibration } from '../../../../@generic/hooks/use-vibration.hook';
-import { getDifficultyMessage } from '../../../../@generic/utils/get-difficulty-message.util';
-import { i18nIsRightToLeftLocale } from '../../../../@generic/utils/i18n-is-right-to-left-locale.util';
+import { useVibration } from '../../../../@generic/hooks/use-vibration.hook.ts';
+import { getDifficultyMessage } from '../../../../@generic/utils/get-difficulty-message.util.ts';
+import { i18nIsRightToLeftLocale } from '../../../../@generic/utils/i18n-is-right-to-left-locale.util.ts';
 import {
     DifficultyComplexitySliderBottomLabelDifficulties,
     DifficultyComplexitySliderDifficulties,
     DifficultyComplexitySliderMaxIndex,
     DifficultyComplexitySliderTopLabelDifficulties
-} from '../constant/difficulty-complexity-slider.constant';
-import { DifficultyComplexityRailLabelRow } from '../difficulty-complexity-rail-label-row/difficulty-complexity-rail-label-row';
-import { DifficultyComplexityRailTrack } from '../difficulty-complexity-rail-track/difficulty-complexity-rail-track';
-import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles';
+} from '../constant/difficulty-complexity-slider.constant.ts';
+import { DifficultyComplexityRailLabelRow } from '../difficulty-complexity-rail-label-row/difficulty-complexity-rail-label-row.tsx';
+import { DifficultyComplexityRailTrack } from '../difficulty-complexity-rail-track/difficulty-complexity-rail-track.tsx';
+import { DifficultyComplexitySliderStyles as styles } from '../difficulty-complexity-slider.styles.ts';
 
-import { useDifficultyComplexityRailGesture } from './hooks/use-difficulty-complexity-rail-gesture.hook';
+import { useDifficultyComplexityRailGesture } from './hooks/use-difficulty-complexity-rail-gesture.hook.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 import type { AccessibilityActionEvent } from 'react-native';

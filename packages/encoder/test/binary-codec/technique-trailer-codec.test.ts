@@ -2,8 +2,8 @@ import { describe, expect, it } from 'bun:test';
 
 import { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
-import { TECHNIQUE_TRAILER_FORMAT } from '../../src/binary-codec/constant/technique-trailer-format.constant';
-import { techniqueTrailerCodec } from '../../src/binary-codec/util/technique-trailer-codec.util';
+import { TECHNIQUE_TRAILER_FORMAT } from '../../src/binary-codec/constant/technique-trailer-format.constant.ts';
+import { techniqueTrailerCodec } from '../../src/binary-codec/util/technique-trailer-codec.util.ts';
 
 const { getBits: getTechniqueTrailerBits, read: readTechniqueTrailer, write: writeTechniqueTrailer } = techniqueTrailerCodec;
 

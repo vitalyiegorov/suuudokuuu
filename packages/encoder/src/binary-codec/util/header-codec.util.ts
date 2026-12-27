@@ -1,12 +1,12 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { SharedPayloadKindEnum } from '../../@generic/enum/shared-payload-kind.enum';
-import { CODEC_HEADER } from '../constant/codec-header.constant';
-import { GAME_STATE_V3_FORMAT } from '../constant/game-state-v3-format.constant';
+import { SharedPayloadKindEnum } from '../../@generic/enum/shared-payload-kind.enum.ts';
+import { CODEC_HEADER } from '../constant/codec-header.constant.ts';
+import { GAME_STATE_V3_FORMAT } from '../constant/game-state-v3-format.constant.ts';
 
-import { clampToRange } from './clamp-to-range.util';
+import { clampToRange } from './clamp-to-range.util.ts';
 
-import type { DecodedGameStateInterface } from '../../@generic/interface/decoded-game-state.interface';
+import type { DecodedGameStateInterface } from '../../@generic/interface/decoded-game-state.interface.ts';
 import type { BitInputStream, BitOutputStream } from '@thi.ng/bitstream';
 
 type HeaderInterface = Pick<DecodedGameStateInterface, 'isChallengeRun' | 'kind' | 'maxMistakes'>;

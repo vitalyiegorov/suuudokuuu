@@ -5,14 +5,14 @@ import { View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util';
-import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { DailyTodayResultStats } from '../daily-today-result-stats/daily-today-result-stats';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util.ts';
+import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { DailyTodayResultStats } from '../daily-today-result-stats/daily-today-result-stats.tsx';
 
-import { DailyTodayResultSelectors } from './daily-today-result.selectors';
-import { DailyTodayResultStyles as styles } from './daily-today-result.styles';
+import { DailyTodayResultSelectors } from './daily-today-result.selectors.ts';
+import { DailyTodayResultStyles as styles } from './daily-today-result.styles.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 import type { DailyResultType } from '@suuudokuuu/progress';

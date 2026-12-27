@@ -1,10 +1,10 @@
 import { useLingui } from '@lingui/react/macro';
 import { View } from 'react-native';
 
-import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util';
-import { HistoryDifficultyChip } from '../history-difficulty-chip/history-difficulty-chip';
+import { getDifficultyMessage } from '../../../@generic/utils/get-difficulty-message.util.ts';
+import { HistoryDifficultyChip } from '../history-difficulty-chip/history-difficulty-chip.tsx';
 
-import { HistoryDifficultyFilterStyles as styles } from './history-difficulty-filter.styles';
+import { HistoryDifficultyFilterStyles as styles } from './history-difficulty-filter.styles.ts';
 
 import type { DifficultyEnum } from '@suuudokuuu/generator';
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { getCellKey } from '../../src/sudoku/util/get-cell-key.util';
+import { getCellKey } from '../../src/sudoku/util/get-cell-key.util.ts';
 
 describe('getCellKey', () => {
     it('keys a cell by row then column', () => {

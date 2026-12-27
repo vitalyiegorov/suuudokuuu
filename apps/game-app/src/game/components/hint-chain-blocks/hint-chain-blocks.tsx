@@ -5,14 +5,14 @@ import { View } from 'react-native';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { BlackText } from '../../../@generic/components/black-text/black-text';
-import { HintVisibleLinkCountConstant } from '../../constant/hint-visible-link-count.constant';
-import { HintChainBlock } from '../hint-chain-block/hint-chain-block';
-import { HintChainOutcome } from '../hint-chain-outcome/hint-chain-outcome';
-import { HintStepNarrationSelectors } from '../hint-step-narration/hint-step-narration.selectors';
-import { HintStepNarrationStyles as narrationStyles } from '../hint-step-narration/hint-step-narration.styles';
+import { BlackText } from '../../../@generic/components/black-text/black-text.tsx';
+import { HintVisibleLinkCountConstant } from '../../constant/hint-visible-link-count.constant.ts';
+import { HintChainBlock } from '../hint-chain-block/hint-chain-block.tsx';
+import { HintChainOutcome } from '../hint-chain-outcome/hint-chain-outcome.tsx';
+import { HintStepNarrationSelectors } from '../hint-step-narration/hint-step-narration.selectors.ts';
+import { HintStepNarrationStyles as narrationStyles } from '../hint-step-narration/hint-step-narration.styles.ts';
 
-import { HintChainBlocksStyles as styles } from './hint-chain-blocks.styles';
+import { HintChainBlocksStyles as styles } from './hint-chain-blocks.styles.ts';
 
 import type { StepScriptBranchStepInterface, StepScriptChainStepInterface } from '@suuudokuuu/field-core';
 import type { ChainCandidateInterface } from '@suuudokuuu/techniques';

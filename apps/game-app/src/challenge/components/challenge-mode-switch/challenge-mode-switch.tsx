@@ -17,13 +17,13 @@ import { useUnistyles } from 'react-native-unistyles';
 
 import { emptyFn } from '@rnw-community/shared';
 
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook';
-import { useVibration } from '../../../@generic/hooks/use-vibration.hook';
-import { useSettings } from '../../../settings/query/use-settings.query';
-import { updateSettings } from '../../../settings/utils/update-settings.util';
+import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
+import { useVibration } from '../../../@generic/hooks/use-vibration.hook.ts';
+import { useSettings } from '../../../settings/query/use-settings.query.ts';
+import { updateSettings } from '../../../settings/utils/update-settings.util.ts';
 
-import { ChallengeModeSwitchSelectors } from './challenge-mode-switch.selectors';
-import { ChallengeModeSwitchStyles as styles } from './challenge-mode-switch.styles';
+import { ChallengeModeSwitchSelectors } from './challenge-mode-switch.selectors.ts';
+import { ChallengeModeSwitchStyles as styles } from './challenge-mode-switch.styles.ts';
 
 const AnimatedPressable = createAnimatedComponent(Pressable);
 

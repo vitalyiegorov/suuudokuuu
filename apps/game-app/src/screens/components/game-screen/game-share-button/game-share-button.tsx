@@ -1,9 +1,9 @@
 import { useLingui } from '@lingui/react/macro';
 
-import { AppIconButton } from '../../../../@generic/components/app-icon-button/app-icon-button';
-import { ShareIconConstant } from '../../../../@generic/constants/share-icon.constant';
-import { useShareGame } from '../../../../game/hooks/use-share-game.hook';
-import { GameScreenSelectors } from '../game-screen.selectors';
+import { AppIconButton } from '../../../../@generic/components/app-icon-button/app-icon-button.tsx';
+import { ShareIconConstant } from '../../../../@generic/constants/share-icon.constant.ts';
+import { useShareGame } from '../../../../game/hooks/use-share-game.hook.ts';
+import { GameScreenSelectors } from '../game-screen.selectors.ts';
 
 interface Props {
     readonly iconColor: string;

@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 
-import { UkraineFlagIconStyles as styles } from './ukraine-flag-icon.styles';
+import { UkraineFlagIconStyles as styles } from './ukraine-flag-icon.styles.ts';
 
 export const UkraineFlagIcon = () => (
     <View accessibilityElementsHidden importantForAccessibility="no" style={styles.container}>

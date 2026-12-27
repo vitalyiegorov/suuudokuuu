@@ -3,10 +3,10 @@ import { DifficultyEnum, defaultSudokuConfig } from '@suuudokuuu/generator';
 import { isNotNull, isNotUndefined } from 'effect/Predicate';
 import * as Result from 'effect/Result';
 
-import { getTimelineCellTechniques } from './get-timeline-cell-techniques.util';
+import { getTimelineCellTechniques } from './get-timeline-cell-techniques.util.ts';
 
-import type { CurrentRunType } from '../type/current-run.type';
-import type { TimelineEventType } from '../type/timeline-event.type';
+import type { CurrentRunType } from '../type/current-run.type.ts';
+import type { TimelineEventType } from '../type/timeline-event.type.ts';
 
 const RatingWireScale = 10;
 const MillisecondsPerSecond = 1000;

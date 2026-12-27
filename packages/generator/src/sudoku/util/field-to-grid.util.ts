@@ -1,8 +1,8 @@
 import { GRID_BLANK_VALUE, GRID_CELL_COUNT, GRID_SIZE } from '@suuudokuuu/solver-core';
 
-import { getFieldCell } from './get-field-cell.util';
+import { getFieldCell } from './get-field-cell.util.ts';
 
-import type { FieldInterface } from '../interface/field.interface';
+import type { FieldInterface } from '../interface/field.interface.ts';
 
 export const fieldToGrid = (field: FieldInterface, blankCellValue = GRID_BLANK_VALUE): Uint8Array => {
     const grid = new Uint8Array(GRID_CELL_COUNT);

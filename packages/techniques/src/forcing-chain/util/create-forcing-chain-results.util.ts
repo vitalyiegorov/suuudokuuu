@@ -1,24 +1,24 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { ForcingOutcomeKindEnum } from '../../@generic/enum/forcing-outcome-kind.enum';
-import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
-import { createPlacementResult } from '../../@generic/util/create-placement-result.util';
-import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
-import { getMaskValues } from '../../@generic/util/get-mask-values.util';
-import { isSameCell } from '../../@generic/util/is-same-cell.util';
-import { HypothesisPathTracer } from '../class/hypothesis-path-tracer.class';
-import { FORCING_CHAIN_MIN_BRANCHES } from '../constant/forcing-chain-min-branches.constant';
-import { FORCING_CHAIN_MIN_CELLS } from '../constant/forcing-chain-min-cells.constant';
+import { ForcingOutcomeKindEnum } from '../../@generic/enum/forcing-outcome-kind.enum.ts';
+import { createEliminationResults } from '../../@generic/util/create-elimination-results.util.ts';
+import { createPlacementResult } from '../../@generic/util/create-placement-result.util.ts';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util.ts';
+import { getMaskValues } from '../../@generic/util/get-mask-values.util.ts';
+import { isSameCell } from '../../@generic/util/is-same-cell.util.ts';
+import { HypothesisPathTracer } from '../class/hypothesis-path-tracer.class.ts';
+import { FORCING_CHAIN_MIN_BRANCHES } from '../constant/forcing-chain-min-branches.constant.ts';
+import { FORCING_CHAIN_MIN_CELLS } from '../constant/forcing-chain-min-cells.constant.ts';
 
-import { getHypothesisReasonCells } from './get-hypothesis-reason-cells.util';
+import { getHypothesisReasonCells } from './get-hypothesis-reason-cells.util.ts';
 
-import type { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { TechniqueSearchScopeInterface } from '../../@generic/interface/technique-search-scope.interface';
-import type { ForcingChainScanInterface } from '../interface/forcing-chain-scan.interface';
-import type { HypothesisBoardInterface } from '../interface/hypothesis-board.interface';
-import type { HypothesisPropagationInterface } from '../interface/hypothesis-propagation.interface';
-import type { IndexedCandidateInterface } from '../interface/indexed-candidate.interface';
+import type { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { TechniqueSearchScopeInterface } from '../../@generic/interface/technique-search-scope.interface.ts';
+import type { ForcingChainScanInterface } from '../interface/forcing-chain-scan.interface.ts';
+import type { HypothesisBoardInterface } from '../interface/hypothesis-board.interface.ts';
+import type { HypothesisPropagationInterface } from '../interface/hypothesis-propagation.interface.ts';
+import type { IndexedCandidateInterface } from '../interface/indexed-candidate.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const isScopedPlacement = (cell: CellInterface, value: number, scope: TechniqueSearchScopeInterface): boolean =>

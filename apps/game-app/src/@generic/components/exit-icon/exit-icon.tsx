@@ -1,9 +1,9 @@
 import { useLingui } from '@lingui/react';
 import LucideLogOut from 'lucide-react-native/icons/log-out';
 
-import { i18nIsRightToLeftLocale } from '../../utils/i18n-is-right-to-left-locale.util';
+import { i18nIsRightToLeftLocale } from '../../utils/i18n-is-right-to-left-locale.util.ts';
 
-import { ExitIconStyles as styles } from './exit-icon.styles';
+import { ExitIconStyles as styles } from './exit-icon.styles.ts';
 
 interface Props {
     readonly color: string;

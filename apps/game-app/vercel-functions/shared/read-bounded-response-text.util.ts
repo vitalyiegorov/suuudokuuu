@@ -1,4 +1,4 @@
-import { cancelResponseBody } from './cancel-response-body.util.js';
+import { cancelResponseBody } from './cancel-response-body.util.ts';
 
 export const readBoundedResponseText = async (
     response: Pick<Response, 'body'>,

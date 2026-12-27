@@ -8,13 +8,13 @@ import {
     AppScreenChromeConfig,
     AppScreenChromeLayoutConfig,
     AppScreenChromeTopFadeScrollAnimation
-} from '../../constants/screen-chrome-config.constant';
-import { ShortScreenHeightConstant } from '../../constants/short-screen-height.constant';
-import { ChromePage } from '../chrome-page/chrome-page';
-import { ScreenChromeWashAlphaContext } from '../screen-chrome-theme-provider/context/screen-chrome-wash-alpha.context';
-import { StickyFooterBand } from '../sticky-footer-band/sticky-footer-band';
+} from '../../constants/screen-chrome-config.constant.ts';
+import { ShortScreenHeightConstant } from '../../constants/short-screen-height.constant.ts';
+import { ChromePage } from '../chrome-page/chrome-page.tsx';
+import { ScreenChromeWashAlphaContext } from '../screen-chrome-theme-provider/context/screen-chrome-wash-alpha.context.ts';
+import { StickyFooterBand } from '../sticky-footer-band/sticky-footer-band.tsx';
 
-import { ChromeScrollPageStyles as styles } from './chrome-scroll-page.styles';
+import { ChromeScrollPageStyles as styles } from './chrome-scroll-page.styles.ts';
 
 import type { ReactNode } from 'react';
 import type { LayoutChangeEvent } from 'react-native';

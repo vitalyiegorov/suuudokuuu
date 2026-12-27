@@ -1,4 +1,4 @@
-import type { ThemeColorsSchema } from '../../../src/custom-theme/schema/theme-colors.schema';
+import type { ThemeColorsSchema } from '../../../src/custom-theme/schema/theme-colors.schema.ts';
 
 const white = '#ffffff';
 

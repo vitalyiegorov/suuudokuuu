@@ -1,4 +1,4 @@
-import type { TimelineEventKindEnum } from '../enum/timeline-event-kind.enum';
+import type { TimelineEventKindEnum } from '../enum/timeline-event-kind.enum.ts';
 
 interface CellTimelineEventInterface {
     readonly kind: TimelineEventKindEnum.Cell;

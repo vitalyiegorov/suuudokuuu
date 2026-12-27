@@ -4,15 +4,15 @@ import Reanimated, { type AnimatedStyle } from 'react-native-reanimated';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { CellStyles as styles } from '../../../@generic/styles/cell.styles';
-import { useSettings } from '../../../settings/query/use-settings.query';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { GameContext } from '../../context/game.context';
-import { gameGetCellCornerRadius } from '../../utils/game-get-cell-corner-radius.util';
-import { FieldCellCandidates } from '../field-cell-candidates/field-cell-candidates';
-import { FieldCellText } from '../field-cell-text/field-cell-text';
+import { CellStyles as styles } from '../../../@generic/styles/cell.styles.ts';
+import { useSettings } from '../../../settings/query/use-settings.query.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { GameContext } from '../../context/game.context.tsx';
+import { gameGetCellCornerRadius } from '../../utils/game-get-cell-corner-radius.util.ts';
+import { FieldCellCandidates } from '../field-cell-candidates/field-cell-candidates.tsx';
+import { FieldCellText } from '../field-cell-text/field-cell-text.tsx';
 
-import { fieldCellGetBackgroundColor } from './utils/field-cell-get-background-color.util';
+import { fieldCellGetBackgroundColor } from './utils/field-cell-get-background-color.util.ts';
 
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { ReactNode } from 'react';

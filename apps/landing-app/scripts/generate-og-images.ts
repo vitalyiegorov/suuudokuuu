@@ -5,25 +5,31 @@ import { createElement } from 'react';
 
 import { isDefined, isNotEmptyString } from '@rnw-community/shared';
 
-import {
-    OG_IMAGE_ACCENT_COLOR,
-    OG_IMAGE_BACKGROUND_COLOR,
-    OG_IMAGE_BORDER_COLOR,
-    OG_IMAGE_GRID_LINE_COLOR,
-    OG_IMAGE_HEIGHT,
-    OG_IMAGE_MUTED_COLOR,
-    OG_IMAGE_TEXT_COLOR,
-    OG_IMAGE_WIDTH
-} from '../src/seo/constants/og-image.constant';
-import { SITE_NAME, SITE_TAGLINE } from '../src/seo/constants/site.constant';
-import { PAGE_METADATA_REGISTRY } from '../src/seo/registries/page-metadata.registry';
-import { getOgImageSlug, hasSharedOgImage } from '../src/seo/utils/get-og-image-path.util';
+import { SITE_NAME } from '../src/@generic/constant/site-name.constant.ts';
+import { PAGE_METADATA_REGISTRY } from '../src/indexing/constant/page-metadata-registry.constant.ts';
+import { OG_IMAGE_SIZE } from '../src/seo/constant/og-image-size.constant.ts';
+import { getOgImageSlug } from '../src/seo/util/get-og-image-slug.util.ts';
+import { hasSharedOgImage } from '../src/seo/util/has-shared-og-image.util.ts';
 
-import { createPublicDirectory } from './utils/create-public-directory.util';
-import { handleGeneratorError } from './utils/handle-generator-error.util';
-import { writePublicArtifact } from './utils/write-public-artifact.util';
+import { createPublicDirectory } from './utils/create-public-directory.util.ts';
+import { handleGeneratorError } from './utils/handle-generator-error.util.ts';
+import { writePublicArtifact } from './utils/write-public-artifact.util.ts';
 
 import type { ReactElement } from 'react';
+
+const OG_IMAGE_BACKGROUND_COLOR = '#000000';
+
+const OG_IMAGE_BORDER_COLOR = '#333333';
+
+const OG_IMAGE_TEXT_COLOR = '#ffffff';
+
+const OG_IMAGE_MUTED_COLOR = '#b3b3b3';
+
+const OG_IMAGE_ACCENT_COLOR = '#4da3ff';
+
+const OG_IMAGE_GRID_LINE_COLOR = '#1c3a5c';
+
+const SITE_TAGLINE = 'Free Sudoku for iOS, Android and the web, offline in the apps';
 
 const OG_IMAGE_TOP_LEVEL_KICKER: Readonly<Record<string, string>> = {
     '': SITE_NAME,
@@ -93,7 +99,7 @@ const TITLE_MEDIUM_LENGTH = 46;
 const OG_IMAGE_PADDING = 64;
 const OG_IMAGE_MAIN_ROW_GAP = 48;
 const OG_IMAGE_MOTIF_WIDTH = GRID_MOTIF_SIZE * GRID_MOTIF_CELL_PIXELS + 4;
-const OG_IMAGE_COPY_WIDTH = OG_IMAGE_WIDTH - OG_IMAGE_PADDING * 2 - OG_IMAGE_MOTIF_WIDTH - OG_IMAGE_MAIN_ROW_GAP;
+const OG_IMAGE_COPY_WIDTH = OG_IMAGE_SIZE.WIDTH - OG_IMAGE_PADDING * 2 - OG_IMAGE_MOTIF_WIDTH - OG_IMAGE_MAIN_ROW_GAP;
 
 const getTitleFontSize = (title: string): number => {
     if (title.length <= TITLE_SHORT_LENGTH) {
@@ -259,8 +265,8 @@ const buildOgImageElement = (kicker: string, title: string): ReactElement =>
 
 const renderOgImage = async (kicker: string, title: string): Promise<Buffer> => {
     const response = new ImageResponse(buildOgImageElement(kicker, title), {
-        width: OG_IMAGE_WIDTH,
-        height: OG_IMAGE_HEIGHT,
+        width: OG_IMAGE_SIZE.WIDTH,
+        height: OG_IMAGE_SIZE.HEIGHT,
         fonts: OG_IMAGE_FONTS
     });
 

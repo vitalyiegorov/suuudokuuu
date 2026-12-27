@@ -1,7 +1,7 @@
-import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util';
+import { getIndexedCell } from '../../@generic/util/get-indexed-cell.util.ts';
 
-import type { HypothesisBoardInterface } from '../interface/hypothesis-board.interface';
-import type { HypothesisPropagationInterface } from '../interface/hypothesis-propagation.interface';
+import type { HypothesisBoardInterface } from '../interface/hypothesis-board.interface.ts';
+import type { HypothesisPropagationInterface } from '../interface/hypothesis-propagation.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 export const getHypothesisReasonCells = (

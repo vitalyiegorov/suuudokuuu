@@ -1,16 +1,16 @@
 import { writeFileSync } from 'node:fs';
 
-import { GLYPH_SIZE } from '../src/glyph/constant/glyph-size.constant';
-import { measureLayerOutputSize } from '../src/glyph/util/measure-layer-output-size.util';
-import { runClassifierLayer } from '../src/glyph/util/run-classifier-layer.util';
+import { GLYPH_SIZE } from '../src/glyph/constant/glyph-size.constant.ts';
+import { measureLayerOutputSize } from '../src/glyph/util/measure-layer-output-size.util.ts';
+import { runClassifierLayer } from '../src/glyph/util/run-classifier-layer.util.ts';
 
-import { HELD_OUT, TRAINING, collectGlyphs } from './shared/collect-training-glyphs';
-import { registerDigitFonts } from './shared/register-digit-fonts';
-import { SeededRandom } from './shared/seeded-random';
+import { HELD_OUT, TRAINING, collectGlyphs } from './shared/collect-training-glyphs.ts';
+import { registerDigitFonts } from './shared/register-digit-fonts.ts';
+import { SeededRandom } from './shared/seeded-random.ts';
 
-import type { ClassifierLayerInterface } from '../src/glyph/interface/classifier-layer.interface';
-import type { ClassifierParametersInterface } from '../src/glyph/interface/classifier-parameters.interface';
-import type { GlyphSetInterface } from './shared/collect-training-glyphs';
+import type { ClassifierLayerInterface } from '../src/glyph/interface/classifier-layer.interface.ts';
+import type { ClassifierParametersInterface } from '../src/glyph/interface/classifier-parameters.interface.ts';
+import type { GlyphSetInterface } from './shared/collect-training-glyphs.ts';
 
 const DIGIT_COUNT = 9;
 const LAYERS: readonly ClassifierLayerInterface[] = [

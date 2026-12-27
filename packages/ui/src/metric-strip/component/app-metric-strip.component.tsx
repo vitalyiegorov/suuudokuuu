@@ -1,6 +1,6 @@
 import { type StyleProp, View, type ViewStyle } from 'react-native';
 
-import { AppMetricStripStyles as styles } from '../style/app-metric-strip.style';
+import { AppMetricStripStyles as styles } from '../style/app-metric-strip.style.ts';
 
 import type { ReactNode } from 'react';
 

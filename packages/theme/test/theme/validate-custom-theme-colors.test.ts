@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 
-import { validateCustomThemeColors } from '../../src/theme/util/validate-custom-theme-colors.util';
+import { validateCustomThemeColors } from '../../src/theme/util/validate-custom-theme-colors.util.ts';
 
-import type { ThemeInterface } from '../../src/theme/interface/theme.interface';
+import type { ThemeInterface } from '../../src/theme/interface/theme.interface.ts';
 
 const MinimumBodyTextContrast = 4.5;
 const TranslucentGrayContrast = 2.1683043518;

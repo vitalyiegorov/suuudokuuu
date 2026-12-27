@@ -2,7 +2,7 @@ import { defaultSudokuConfig } from '@suuudokuuu/generator';
 
 import { isPositiveNumber } from '@rnw-community/shared';
 
-import { gameGetBlockRadius } from './game-get-block-radius.util';
+import { gameGetBlockRadius } from './game-get-block-radius.util.ts';
 
 import type { CellInterface } from '@suuudokuuu/generator';
 import type { ViewStyle } from 'react-native';

@@ -2,15 +2,15 @@ import { getCellKey } from '@suuudokuuu/generator';
 
 import { isDefined, isNotEmptyArray } from '@rnw-community/shared';
 
-import { buildStepScriptState } from '../../step-script/util/build-step-script-state.util';
-import { revealStepLinks } from '../../step-script/util/reveal-step-links.util';
+import { buildStepScriptState } from '../../step-script/util/build-step-script-state.util.ts';
+import { revealStepLinks } from '../../step-script/util/reveal-step-links.util.ts';
 
-import { getCellCandidates } from './get-cell-candidates.util';
+import { getCellCandidates } from './get-cell-candidates.util.ts';
 
-import type { StepScriptStateInterface } from '../../step-script/interface/step-script-state.interface';
-import type { FieldCellContentInterface } from '../interface/field-cell-content.interface';
-import type { FieldCellStateInterface } from '../interface/field-cell-state.interface';
-import type { FieldSnapshotInterface } from '../interface/field-snapshot.interface';
+import type { StepScriptStateInterface } from '../../step-script/interface/step-script-state.interface.ts';
+import type { FieldCellContentInterface } from '../interface/field-cell-content.interface.ts';
+import type { FieldCellStateInterface } from '../interface/field-cell-state.interface.ts';
+import type { FieldSnapshotInterface } from '../interface/field-snapshot.interface.ts';
 import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
 
 const noCandidates: readonly number[] = [];

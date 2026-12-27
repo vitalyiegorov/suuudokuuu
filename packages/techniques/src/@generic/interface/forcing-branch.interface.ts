@@ -1,5 +1,5 @@
-import type { ForcingOutcomeType } from '../type/forcing-outcome.type';
-import type { CandidateEliminationInterface } from './candidate-elimination.interface';
+import type { ForcingOutcomeType } from '../type/forcing-outcome.type.ts';
+import type { CandidateEliminationInterface } from './candidate-elimination.interface.ts';
 
 export interface ForcingBranchInterface {
     readonly assumption: CandidateEliminationInterface;

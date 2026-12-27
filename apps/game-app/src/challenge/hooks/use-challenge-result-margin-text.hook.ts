@@ -3,10 +3,10 @@ import { useLingui } from '@lingui/react/macro';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { ChallengeDurationUnit } from '../enums/challenge-duration-unit.enum';
-import { ChallengeResultEnum } from '../enums/challenge-result.enum';
+import { ChallengeDurationUnit } from '../enums/challenge-duration-unit.enum.ts';
+import { ChallengeResultEnum } from '../enums/challenge-result.enum.ts';
 
-import type { ChallengeDurationPartInterface, ChallengeDurationPartsInterface } from '../interfaces/challenge-duration.interface';
+import type { ChallengeDurationPartInterface, ChallengeDurationPartsInterface } from '../interfaces/challenge-duration.interface.ts';
 import type { MessageDescriptor } from '@lingui/core';
 
 const getChallengeDurationPartMessage = (part: ChallengeDurationPartInterface): MessageDescriptor => {

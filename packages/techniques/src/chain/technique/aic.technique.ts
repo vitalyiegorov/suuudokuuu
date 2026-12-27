@@ -1,23 +1,23 @@
 import { isDefined } from '@rnw-community/shared';
 
-import { ChainLinkEnum } from '../../@generic/enum/chain-link.enum';
-import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum';
-import { compareOrdinal } from '../../@generic/util/compare-ordinal.util';
-import { createEliminationResults } from '../../@generic/util/create-elimination-results.util';
-import { getCanonicalTechniqueResults } from '../../@generic/util/get-canonical-technique-results.util';
-import { getSearchScope } from '../../@generic/util/get-search-scope.util';
-import { getUniqueCells } from '../../@generic/util/get-unique-cells.util';
-import { isSameCell } from '../../@generic/util/is-same-cell.util';
-import { getContextCandidateLinkGraph } from '../util/get-context-candidate-link-graph.util';
+import { ChainLinkEnum } from '../../@generic/enum/chain-link.enum.ts';
+import { SolutionTechniqueEnum } from '../../@generic/enum/solution-technique.enum.ts';
+import { compareOrdinal } from '../../@generic/util/compare-ordinal.util.ts';
+import { createEliminationResults } from '../../@generic/util/create-elimination-results.util.ts';
+import { getCanonicalTechniqueResults } from '../../@generic/util/get-canonical-technique-results.util.ts';
+import { getSearchScope } from '../../@generic/util/get-search-scope.util.ts';
+import { getUniqueCells } from '../../@generic/util/get-unique-cells.util.ts';
+import { isSameCell } from '../../@generic/util/is-same-cell.util.ts';
+import { getContextCandidateLinkGraph } from '../util/get-context-candidate-link-graph.util.ts';
 
-import type { CandidateContext } from '../../@generic/class/candidate-context.class';
-import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface';
-import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface';
-import type { TechniqueSearchTargetInterface } from '../../@generic/interface/technique-search-target.interface';
-import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface';
-import type { AICScanInterface } from '../interface/aic-scan.interface';
-import type { CandidateLinkGraphInterface } from '../interface/candidate-link-graph.interface';
-import type { CandidateNodeInterface } from '../interface/candidate-node.interface';
+import type { CandidateContext } from '../../@generic/class/candidate-context.class.ts';
+import type { CandidateEliminationInterface } from '../../@generic/interface/candidate-elimination.interface.ts';
+import type { TechniqueResultInterface } from '../../@generic/interface/technique-result.interface.ts';
+import type { TechniqueSearchTargetInterface } from '../../@generic/interface/technique-search-target.interface.ts';
+import type { TechniqueStrategyInterface } from '../../@generic/interface/technique-strategy.interface.ts';
+import type { AICScanInterface } from '../interface/aic-scan.interface.ts';
+import type { CandidateLinkGraphInterface } from '../interface/candidate-link-graph.interface.ts';
+import type { CandidateNodeInterface } from '../interface/candidate-node.interface.ts';
 
 type AICScanBaseType = Pick<
     AICScanInterface,

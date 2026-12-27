@@ -3,18 +3,18 @@ import { use, useEffect } from 'react';
 import { View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
-import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { ChallengeTimelineTickCount } from '../../constants/challenge-timeline-tick-count.constant';
-import { getChallengeTimelineMarks } from '../../utils/get-challenge-timeline-marks.util';
-import { ChallengeAwayBands } from '../challenge-away-bands/challenge-away-bands';
-import { ChallengeRaceRunner } from '../challenge-race-runner/challenge-race-runner';
-import { ChallengeTimelineTrack } from '../challenge-timeline-track/challenge-timeline-track';
+import { useReduceMotion } from '../../../@generic/hooks/use-reduce-motion.hook.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { ChallengeTimelineTickCount } from '../../constants/challenge-timeline-tick-count.constant.ts';
+import { getChallengeTimelineMarks } from '../../utils/get-challenge-timeline-marks.util.ts';
+import { ChallengeAwayBands } from '../challenge-away-bands/challenge-away-bands.tsx';
+import { ChallengeRaceRunner } from '../challenge-race-runner/challenge-race-runner.tsx';
+import { ChallengeTimelineTrack } from '../challenge-timeline-track/challenge-timeline-track.tsx';
 
-import { ChallengeRaceTimelineStyles as styles } from './challenge-race-timeline.styles';
+import { ChallengeRaceTimelineStyles as styles } from './challenge-race-timeline.styles.ts';
 
-import type { ChallengeAwayRangeInterface } from '../../interfaces/challenge-away-range.interface';
-import type { ChallengeTechniqueEventInterface } from '../../interfaces/challenge-technique-event.interface';
+import type { ChallengeAwayRangeInterface } from '../../interfaces/challenge-away-range.interface.ts';
+import type { ChallengeTechniqueEventInterface } from '../../interfaces/challenge-technique-event.interface.ts';
 
 const PERCENT = 100;
 const ANIMATION_DURATION_MS = 300;

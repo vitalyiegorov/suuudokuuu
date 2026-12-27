@@ -2,14 +2,14 @@ import { useLingui } from '@lingui/react/macro';
 import { use } from 'react';
 import { View } from 'react-native';
 
-import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook';
-import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util';
-import { ThemeContext } from '../../../theme/context/theme.context';
-import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant';
-import { DailyResultStat } from '../daily-result-stat/daily-result-stat';
+import { useTimerText } from '../../../@generic/hooks/use-timer-text.hook.ts';
+import { applyColorAlpha } from '../../../@generic/utils/apply-color-alpha.util.ts';
+import { ThemeContext } from '../../../theme/context/theme.context.tsx';
+import { DailyTintAlpha } from '../../constants/daily-tint-alpha.constant.ts';
+import { DailyResultStat } from '../daily-result-stat/daily-result-stat.tsx';
 
-import { DailyTodayResultStatsSelectors } from './daily-today-result-stats.selectors';
-import { DailyTodayResultStatsStyles as styles } from './daily-today-result-stats.styles';
+import { DailyTodayResultStatsSelectors } from './daily-today-result-stats.selectors.ts';
+import { DailyTodayResultStatsStyles as styles } from './daily-today-result-stats.styles.ts';
 
 import type { DailyResultType } from '@suuudokuuu/progress';
 
@@ -30,7 +30,11 @@ export const DailyTodayResultStats = ({ result }: Props) => {
 
             <View style={dividerStyles} />
 
-            <DailyResultStat label={t`Score`} testID={DailyTodayResultStatsSelectors.Score} value={i18n.number(result.score)} />
+            <DailyResultStat
+                label={t`Score`}
+                testID={DailyTodayResultStatsSelectors.Score}
+                value={new Intl.NumberFormat(i18n.locales).format(result.score)}
+            />
 
             <View style={dividerStyles} />
 
