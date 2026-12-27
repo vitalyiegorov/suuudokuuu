@@ -14,6 +14,7 @@ import { WinConfettiProvider } from "../play/component/win-confetti-provider.com
 import { AppI18nProvider } from "../shell/component/app-i18n-provider.component.tsx";
 import { RootProviders } from "../shell/component/root-providers.component.tsx";
 import { RootStack } from "../shell/component/root-stack.component.tsx";
+import { RouterReadySignal } from "../shell/component/router-ready-signal.component.ts";
 import { applyGameControlsInteractions } from "../shell/util/apply-game-controls-interactions.util.ts";
 import { preloadAppScreens } from "../shell/util/preload-app-screens.util.ts";
 import { ThemeProvider } from "../theme/component/theme-provider.component.tsx";
@@ -47,6 +48,7 @@ export default function RootLayout() {
           <GameProvider>
             <WinConfettiProvider>
               <RootStack />
+              <RouterReadySignal />
             </WinConfettiProvider>
           </GameProvider>
         </AppI18nProvider>
