@@ -279,7 +279,7 @@ The import sheet offers native document scanning, web camera capture, Photos on 
    is recomposited by `useBackdropRecompositeRef` from `chrome/hook/use-backdrop-recomposite-ref.hook.ts`,
    which attaches `backdropRecompositeRef` from `chrome/util/backdrop-recomposite-ref.util(.web).ts`. The
    published chrome primitives own no such hook, so the page ref lives on the outer `View` of
-   `ChromePage` and `CollapsibleChromePage`, which contains every chrome blur layer of that screen; the
+   `ChromeScrollPage` and `CollapsibleChromePage`, which contains every chrome blur layer of that screen; the
    tab bar keeps its own ref on the existing anchor. Do not introduce a new wrapper View inside the tab
    bar for it, which would change tab bar layout.
 5. The web tab bar follows the ARIA tabs pattern in `floating-tab-list.web.tsx`: one Tab stop on the

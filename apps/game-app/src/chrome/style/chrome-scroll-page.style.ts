@@ -4,15 +4,19 @@ import { StyleSheet } from 'react-native';
 import { PageHorizontalPaddingConstant } from '../../@generic/constant/page-horizontal-padding.constant.ts';
 
 export const ChromeScrollPageStyles = StyleSheet.create({
-    chromeContent: {
-        alignItems: 'center'
+    content: {
+        alignItems: 'center',
+        flex: 1,
+        width: '100%'
     },
     footer: {
         paddingHorizontal: PageHorizontalPaddingConstant,
         paddingTop: 12
     },
-    inlineChromeContent: {
-        alignItems: 'center',
+    frame: {
+        flex: 1
+    },
+    inlineContent: {
         justifyContent: 'center'
     },
     inlineFooter: {
