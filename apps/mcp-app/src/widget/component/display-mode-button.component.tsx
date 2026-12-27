@@ -1,6 +1,7 @@
-import { emptyFn } from "@rnw-community/shared";
+import * as Effect from "effect/Effect";
 
 import { WidgetIconEnum } from "../enum/widget-icon.enum.ts";
+import { HostRequestError } from "../error/host-request.error.ts";
 
 import { WidgetIcon } from "./widget-icon.component.tsx";
 
@@ -17,7 +18,12 @@ export const DisplayModeButton = ({ app, displayMode }: Props) => {
   const icon = isFullscreen ? WidgetIconEnum.COLLAPSE : WidgetIconEnum.EXPAND;
 
   const handleToggle = () => {
-    app.requestDisplayMode({ mode: isFullscreen ? "inline" : "fullscreen" }).catch(emptyFn);
+    Effect.runFork(
+      Effect.tryPromise({
+        try: () => app.requestDisplayMode({ mode: isFullscreen ? "inline" : "fullscreen" }),
+        catch: (cause) => HostRequestError.make({ cause }),
+      }).pipe(Effect.ignore),
+    );
   };
 
   return (

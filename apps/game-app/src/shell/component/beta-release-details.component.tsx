@@ -1,6 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { AppSurfaceCard } from "@suuudokuuu/ui";
-import * as Linking from "expo-linking";
 import LucideExternalLink from "lucide-react-native/icons/external-link";
 import { use } from "react";
 import { Alert, Text, View } from "react-native";
@@ -9,6 +8,7 @@ import { AppLinkButton } from "../../chrome/component/app-link-button.component.
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { BetaScreenSelectorsEnum } from "../enum/beta-screen-selectors.enum.ts";
 import { BetaReleaseDetailsStyles as styles } from "../style/beta-release-details.style.ts";
+import { openBetaLink } from "../util/open-beta-link.util.ts";
 
 import type { BetaReleaseType } from "../type/beta-release.type.ts";
 
@@ -43,7 +43,7 @@ export const BetaReleaseDetails = ({ release }: Props) => {
     Alert.alert(t`Unable to open link`, t`The commit link could not be opened on this device.`);
   };
   const handleCommitPress = () => {
-    Linking.openURL(commitUrl).catch(handleOpenError);
+    openBetaLink(commitUrl, handleOpenError);
   };
 
   return (

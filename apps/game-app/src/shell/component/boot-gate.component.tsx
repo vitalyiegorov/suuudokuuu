@@ -37,7 +37,7 @@ export const BootGate = ({ children }: Props) => {
 
     const fiber = Effect.runFork(
       Effect.tryPromise({
-        try: () => hideAppSplashScreen(),
+        try: hideAppSplashScreen,
         catch: (cause) => SplashScreenError.make({ cause }),
       }).pipe(Effect.tapCause(logErrorCause), Effect.ignoreCause),
     );

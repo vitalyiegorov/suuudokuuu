@@ -1,8 +1,8 @@
 import * as Schema from "effect/Schema";
 
-export class ObjectUrlError extends Schema.TaggedError<
-  ObjectUrlError,
+export class LinkOpenError extends Schema.TaggedError<
+  LinkOpenError,
   { readonly brand: unique symbol }
->()("OBJECT_URL", {
+>()("LINK_OPEN", {
   cause: Schema.Defect(),
 }) {}
