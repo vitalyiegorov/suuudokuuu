@@ -38,6 +38,7 @@
         "$TURBO_ROOT$/bun.lock",
         "$TURBO_ROOT$/patches/**",
         "$TURBO_ROOT$/apps/game-app/*.{js,json}",
+        "$TURBO_ROOT$/apps/game-app/.fingerprintignore",
         "$TURBO_ROOT$/apps/game-app/assets/**",
         "$TURBO_ROOT$/apps/game-app/modules/**"
       ]
