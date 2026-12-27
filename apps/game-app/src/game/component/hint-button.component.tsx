@@ -14,18 +14,9 @@ import { useCurrentRunValue } from '../hook/use-current-run-value.hook.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { useHintSearch } from '../hook/use-hint-search.hook.ts';
 
-import type { GameHintAvailabilityInterface } from '../interface/game-hint-availability.interface.ts';
 import type { HostInstance, StyleProp, ViewStyle } from 'react-native';
 
 const gatedDifficulties = new Set<DifficultyEnum>([DifficultyEnum.Nightmare, DifficultyEnum.Hell, DifficultyEnum.Infinity]);
-
-const gameIsHintAvailable = ({ difficulty, isChallengeRun, allowHintsOnHardDifficulties }: GameHintAvailabilityInterface): boolean => {
-    if (isChallengeRun) {
-        return false;
-    }
-
-    return allowHintsOnHardDifficulties || !gatedDifficulties.has(difficulty);
-};
 
 interface Props {
     readonly sizeStyle: StyleProp<ViewStyle>;
@@ -60,7 +51,7 @@ export const HintButton = ({ sizeStyle }: Props) => {
         wasHintOpenRef.current = isHintOpen;
     }, [isHintOpen]);
 
-    if (!gameIsHintAvailable({ difficulty, isChallengeRun, allowHintsOnHardDifficulties })) {
+    if (isChallengeRun || (gatedDifficulties.has(difficulty) && !allowHintsOnHardDifficulties)) {
         return null;
     }
 

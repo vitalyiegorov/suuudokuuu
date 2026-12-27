@@ -16,50 +16,20 @@ import { isCustomThemeId } from '../type-guard/is-custom-theme-id.type-guard.ts'
 import { getTheme } from '../util/get-theme.util.ts';
 import { getUnistylesThemeName } from '../util/get-unistyles-theme-name.util.ts';
 
-import type { UnistylesThemesConstant } from '../constant/unistyles-themes.constant.ts';
 import type { ThemeIdType } from '../type/theme-id.type.ts';
-import type { UnistylesThemeNameType } from '../type/unistyles-theme-name.type.ts';
 import type { SettingsType, CustomThemeType } from '@suuudokuuu/progress';
 import type { ThemeInterface } from '@suuudokuuu/theme';
 import type { ReactNode } from 'react';
 
-type UnistylesThemeType = (typeof UnistylesThemesConstant)['customLight'];
-
-const resolveTheme = (themeId: ThemeIdType, colorSchema: ColorSchemaEnum, customThemes: readonly CustomThemeType[]): ThemeInterface => {
-    if (isCustomThemeId(themeId)) {
-        const customTheme = customThemes.find(theme => theme.id === themeId);
-
-        if (isDefined(customTheme)) {
-            return {
-                hasErrorOutline: getTheme(customTheme.sourceTheme, colorSchema).hasErrorOutline,
-                colors: customTheme.colors[colorSchema]
-            };
-        }
-
-        return getTheme(ThemeEnum.BlackAndWhite, colorSchema);
+const resolveTheme = (themeId: ThemeIdType, colorSchema: ColorSchemaEnum, customTheme: CustomThemeType | undefined): ThemeInterface => {
+    if (isDefined(customTheme)) {
+        return {
+            hasErrorOutline: getTheme(customTheme.sourceTheme, colorSchema).hasErrorOutline,
+            colors: customTheme.colors[colorSchema]
+        };
     }
 
-    return getTheme(themeId, colorSchema);
-};
-
-interface UnistylesThemeRuntime {
-    readonly themeName?: UnistylesThemeNameType;
-    readonly setTheme: (themeName: UnistylesThemeNameType) => void;
-}
-
-const synchronizeUnistylesTheme = (runtime: UnistylesThemeRuntime, themeName: UnistylesThemeNameType) => {
-    if (runtime.themeName !== themeName) {
-        runtime.setTheme(themeName);
-    }
-};
-
-interface UnistylesUpdateRuntime {
-    readonly updateTheme: (themeName: UnistylesThemeNameType, updater: (currentTheme: UnistylesThemeType) => UnistylesThemeType) => void;
-}
-
-const applyCustomUnistylesTheme = (runtime: UnistylesUpdateRuntime, customTheme: CustomThemeType): void => {
-    runtime.updateTheme('customLight', currentTheme => ({ ...currentTheme, colors: customTheme.colors[ColorSchemaEnum.Light] }));
-    runtime.updateTheme('customDark', currentTheme => ({ ...currentTheme, colors: customTheme.colors[ColorSchemaEnum.Dark] }));
+    return getTheme(isCustomThemeId(themeId) ? ThemeEnum.BlackAndWhite : themeId, colorSchema);
 };
 
 interface Props {
@@ -77,10 +47,19 @@ export const ThemeProvider = ({ children }: Props) => {
 
     useEffect(() => {
         if (isDefined(activeCustomTheme)) {
-            applyCustomUnistylesTheme(UnistylesRuntime, activeCustomTheme);
+            UnistylesRuntime.updateTheme('customLight', currentTheme => ({
+                ...currentTheme,
+                colors: activeCustomTheme.colors[ColorSchemaEnum.Light]
+            }));
+            UnistylesRuntime.updateTheme('customDark', currentTheme => ({
+                ...currentTheme,
+                colors: activeCustomTheme.colors[ColorSchemaEnum.Dark]
+            }));
         }
 
-        synchronizeUnistylesTheme(UnistylesRuntime, unistylesThemeName);
+        if (UnistylesRuntime.themeName !== unistylesThemeName) {
+            UnistylesRuntime.setTheme(unistylesThemeName);
+        }
     }, [activeCustomTheme, unistylesThemeName]);
     useEffect(() => {
         if (Platform.OS === 'web') {
@@ -96,7 +75,7 @@ export const ThemeProvider = ({ children }: Props) => {
         void updateSettings({ theme }).catch(emptyFn);
     };
 
-    const theme = resolveTheme(selectedTheme, colorScheme, customThemes);
+    const theme = resolveTheme(selectedTheme, colorScheme, activeCustomTheme);
     const navigationTheme = colorScheme === ColorSchemaEnum.Light ? DefaultTheme : DarkTheme;
     const fullNavigationTheme = {
         ...navigationTheme,

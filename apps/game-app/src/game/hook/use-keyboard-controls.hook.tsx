@@ -7,7 +7,6 @@ import { KeyboardInput } from '../component/keyboard-input.component.tsx';
 import { GameContext } from '../context/game.context.ts';
 import { gameToggleInputMode } from '../util/game-toggle-input-mode.util.ts';
 
-import type { KeyboardActionInterface } from '../interface/keyboard-action.interface.ts';
 import type { OnEventFn } from '@rnw-community/shared';
 import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
 import type { NativeSyntheticEvent } from 'react-native';
@@ -28,26 +27,6 @@ const getNextCellForArrowKey = (key: string, sudoku: Sudoku, selectedCell: CellI
     return cellByArrowKey[key];
 };
 
-const keyboardKeyToAction = (key: string, sudoku: Sudoku, selectedCell: CellInterface | undefined): KeyboardActionInterface => {
-    if (ArrowKeysConstant.has(key)) {
-        return { type: 'select-cell', cell: getNextCellForArrowKey(key, sudoku, selectedCell) };
-    }
-
-    if (key === ' ' && isDefined(selectedCell)) {
-        return { type: 'toggle-input-mode' };
-    }
-
-    if (key === 'Escape') {
-        return { type: 'exit' };
-    }
-
-    if (isDefined(selectedCell) && /^[1-9]$/u.test(key)) {
-        return { type: 'select-value', value: Number(key) };
-    }
-
-    return { type: 'noop' };
-};
-
 export const useKeyboardControls = (
     onSelectCell: OnEventFn<CellInterface | undefined>,
     onSelectValue: OnEventFn<number>,
@@ -55,24 +34,25 @@ export const useKeyboardControls = (
 ) => {
     const { engine } = use(GameContext);
     const handleKeyPress = (event: NativeSyntheticEvent<{ readonly key: string }>) => {
-        const action = keyboardKeyToAction(event.nativeEvent.key, engine.Sudoku, engine.getSnapshot().selectedCell);
+        const { key } = event.nativeEvent;
+        const { selectedCell, stepScript } = engine.getSnapshot();
 
-        if (isDefined(engine.getSnapshot().stepScript)) {
-            if (action.type === 'exit') {
+        if (isDefined(stepScript)) {
+            if (key === 'Escape') {
                 engine.stopStepScript();
             }
 
             return;
         }
 
-        if (action.type === 'select-cell') {
-            onSelectCell(action.cell);
-        } else if (action.type === 'toggle-input-mode') {
-            gameToggleInputMode(engine);
-        } else if (action.type === 'exit') {
+        if (ArrowKeysConstant.has(key)) {
+            onSelectCell(getNextCellForArrowKey(key, engine.Sudoku, selectedCell));
+        } else if (key === 'Escape') {
             onExit();
-        } else if (action.type === 'select-value') {
-            onSelectValue(action.value);
+        } else if (isDefined(selectedCell) && key === ' ') {
+            gameToggleInputMode(engine);
+        } else if (isDefined(selectedCell) && /^[1-9]$/u.test(key)) {
+            onSelectValue(Number(key));
         }
     };
 

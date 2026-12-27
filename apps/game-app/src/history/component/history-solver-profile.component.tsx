@@ -19,10 +19,9 @@ import { getSeRatingBand } from '../util/get-se-rating-band.util.ts';
 import { HistoryRatingBandSegment } from './history-rating-band-segment.component.tsx';
 
 import type { HistorySeProfileInterface } from '../interface/history-se-profile.interface.ts';
-import type { SeRatingBandCountInterface } from '../interface/se-rating-band-count.interface.ts';
 import type { CompletedGameType } from '@suuudokuuu/progress';
 
-const historyGetRatingBandCounts = (completedGames: readonly CompletedGameType[]): readonly SeRatingBandCountInterface[] =>
+const historyGetRatingBandCounts = (completedGames: readonly CompletedGameType[]) =>
     SeRatingBandsConstant.map(band => ({
         band,
         count: completedGames.filter(
