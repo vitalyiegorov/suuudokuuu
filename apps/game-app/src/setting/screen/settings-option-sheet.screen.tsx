@@ -8,7 +8,29 @@ import { HomeHrefConstant } from '../../@generic/constant/home-href.constant.ts'
 import { SheetFrame } from '../../chrome/component/sheet-frame.component.tsx';
 import { SettingsOptionSheet } from '../component/settings-option-sheet.component.tsx';
 import { useSettingsOptionSheetConfig } from '../hook/use-settings-option-sheet-config.hook.ts';
-import { settingsOptionSheetGetAllowedDetents } from '../util/settings-option-sheet-get-allowed-detents.util.ts';
+
+const BaseContentHeight = 147;
+const CompactMaxOptionCount = 4;
+const DetentPrecision = 100;
+const ExpandedDetent = 0.88;
+const MaxInitialDetent = 0.64;
+const MinInitialDetent = 0.32;
+const MinimumScreenHeight = 1;
+const RowMinHeight = 68;
+
+const getAllowedDetents = (optionCount: number, screenHeight: number) => {
+    const contentHeight = BaseContentHeight + RowMinHeight * optionCount;
+    const measuredScreenHeight = Math.max(screenHeight, MinimumScreenHeight);
+    const unclampedDetent = contentHeight / measuredScreenHeight;
+    const boundedDetent = Math.min(Math.max(unclampedDetent, MinInitialDetent), MaxInitialDetent);
+    const initialDetent = Math.ceil(boundedDetent * DetentPrecision) / DetentPrecision;
+
+    if (optionCount <= CompactMaxOptionCount) {
+        return [initialDetent];
+    }
+
+    return [initialDetent, ExpandedDetent];
+};
 
 export const SettingsOptionSheetScreen = () => {
     const { height } = useWindowDimensions();
@@ -29,11 +51,7 @@ export const SettingsOptionSheetScreen = () => {
     }
 
     return (
-        <SheetFrame
-            accessibilityLabel={config.title}
-            detents={settingsOptionSheetGetAllowedDetents(config.items.length, height)}
-            isContentSized
-        >
+        <SheetFrame accessibilityLabel={config.title} detents={getAllowedDetents(config.items.length, height)} isContentSized>
             <SettingsOptionSheet description={config.description} items={config.items} title={config.title} />
         </SheetFrame>
     );

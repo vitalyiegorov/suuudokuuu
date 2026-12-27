@@ -22,15 +22,9 @@ export const ThemeEditorVariantSwitch = ({ onChange, variant }: Props) => {
     const darkButtonVariant = variant === ColorSchemaEnum.Dark ? 'primary' : 'secondary';
 
     return (
-        <View style={styles.variantRow}>
-            <AppButton
-                onPress={handleSelectLight}
-                size="compact"
-                style={styles.variantButton}
-                text={t`Light`}
-                variant={lightButtonVariant}
-            />
-            <AppButton onPress={handleSelectDark} size="compact" style={styles.variantButton} text={t`Dark`} variant={darkButtonVariant} />
+        <View style={styles.buttonRow}>
+            <AppButton onPress={handleSelectLight} size="compact" style={styles.button} text={t`Light`} variant={lightButtonVariant} />
+            <AppButton onPress={handleSelectDark} size="compact" style={styles.button} text={t`Dark`} variant={darkButtonVariant} />
         </View>
     );
 };

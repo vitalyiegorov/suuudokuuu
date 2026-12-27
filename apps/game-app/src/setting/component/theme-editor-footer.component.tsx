@@ -26,7 +26,7 @@ export const ThemeEditorFooter = ({ onReset, onSave }: Props) => {
             <GlassIconButton accessibilityLabel={t`Reset`} onPress={onReset}>
                 <RotateCcw color={theme.colors.surface.raisedText} />
             </GlassIconButton>
-            <View style={styles.saveButton}>
+            <View style={styles.button}>
                 <AppButton onPress={onSave} size="large" testID={ThemeEditorScreenSelectorsEnum.SaveButton} text={t`Save`} />
             </View>
         </StickyFooterBand>

@@ -64,12 +64,12 @@ export const ThemeEditorActions = ({ draftTheme, onLeave }: Props) => {
     };
 
     return (
-        <View style={styles.actionsRow}>
-            <AppButton onPress={handleDuplicate} size="compact" style={styles.actionButton} text={t`Duplicate`} variant="secondary" />
+        <View style={styles.buttonRow}>
+            <AppButton onPress={handleDuplicate} size="compact" style={styles.button} text={t`Duplicate`} variant="secondary" />
             <AppButton
                 onPress={handleDelete}
                 size="compact"
-                style={styles.actionButton}
+                style={styles.button}
                 testID={ThemeEditorScreenSelectorsEnum.DeleteButton}
                 text={t`Delete`}
                 variant="secondary"
