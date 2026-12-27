@@ -37,4 +37,4 @@ Every effectful line is Effect. No Promise/async logic, `try`/`throw`, `new Prom
 
 ## Before finishing
 
-`bun run typecheck && bun run lint`; check no `async`, `await`, `try`, `throw`, `new Promise`, `Effect.runPromise`/`runSync` in services.
+Run the checks as the "Commands" section of the root `AGENTS.md` says; check no `async`, `await`, `try`, `throw`, `new Promise`, `Effect.runPromise`/`runSync` in services.
