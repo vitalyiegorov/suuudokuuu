@@ -88,7 +88,7 @@ export const AppToggle = ({
   const trackStyles = [styles.track, { opacity: disabled ? AppToggleDisabledOpacity : 1 }];
   const trackFillStyles = [
     resolveUnistyleForAnimated(styles.trackFill),
-    { backgroundColor: theme.colors.text.primary },
+    { backgroundColor: knobOffColor },
     trackFillAnimatedStyles,
   ];
   const knobStyles = [resolveUnistyleForAnimated(styles.knob), knobAnimatedStyles];

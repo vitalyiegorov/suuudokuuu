@@ -70,10 +70,14 @@ export const importScreenOpenImage = Effect.fn("importScreenOpenImage")(function
           catch: (cause) => FileAccessError.make({ cause }),
         }).pipe(Effect.orDie),
     );
-    const pixels = decode(
-      Uint8Array.from(atob(saved.base64 ?? ""), (character) => character.charCodeAt(0)),
-      { useTArray: true, formatAsRGBA: true },
-    );
+    const pixels = yield* Effect.try({
+      try: () =>
+        decode(
+          Uint8Array.from(atob(saved.base64 ?? ""), (character) => character.charCodeAt(0)),
+          { useTArray: true, formatAsRGBA: true },
+        ),
+      catch: (cause) => ImageReadError.make({ cause }),
+    }).pipe(Effect.orDie);
 
     return {
       width: pixels.width,

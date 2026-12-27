@@ -192,7 +192,7 @@ jobs:
           status=0
           bunx --no-install vercel deploy --prebuilt --archive=tgz --token="$VERCEL_TOKEN" >vercel-deploy.out 2>vercel-deploy.log || status=$?
           preview_url=$(tail -n1 vercel-deploy.out)
-          if [[ $status -ne 0 || ! "$preview_url" =~ ^https://[a-zA-Z0-9.-]+$ ]]; then
+          if [[ $status -ne 0 || ! "$preview_url" =~ ^https://[a-z0-9-]+\.vercel\.app$ ]]; then
             echo "::error::Vercel deploy failed with exit code $status. Its output follows."
             pause_commands=$(cat /proc/sys/kernel/random/uuid)
             echo "::stop-commands::$pause_commands"

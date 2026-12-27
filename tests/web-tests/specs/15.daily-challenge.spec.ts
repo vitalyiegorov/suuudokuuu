@@ -34,35 +34,55 @@ const databaseIdleIntervalMilliseconds = 250;
 const winDatabaseMessageCount = 40;
 const winExecutedCodeBudget = 2_500_000;
 const databaseMessagesAttribute = "data-database-messages";
+const pendingDatabaseMessagesAttribute = "data-pending-database-messages";
 const appScriptPath = "/_expo/";
 
 const countDatabaseMessages = (page: Page) =>
-  page.addInitScript((attribute) => {
-    let sentMessages = 0;
+  page.addInitScript(
+    ([messagesAttribute, pendingAttribute]) => {
+      let sentMessages = 0;
+      let pendingMessages = 0;
+      const isQuery = (message: unknown) =>
+        Array.isArray(message) && typeof message[0] === "number";
+      const publishCounts = () => {
+        document.documentElement.setAttribute(messagesAttribute, String(sentMessages));
+        document.documentElement.setAttribute(pendingAttribute, String(pendingMessages));
+      };
 
-    window.Worker = class extends Worker {
-      override postMessage(message: unknown) {
-        sentMessages += 1;
-        document.documentElement.setAttribute(attribute, String(sentMessages));
-        super.postMessage(message, []);
-      }
-    };
-  }, databaseMessagesAttribute);
+      window.Worker = class extends Worker {
+        constructor(url: string | URL, options?: WorkerOptions) {
+          super(url, options);
+          this.addEventListener("message", ({ data }) => {
+            pendingMessages -= Number(isQuery(data));
+            publishCounts();
+          });
+        }
 
-const readDatabaseMessages = async (page: Page): Promise<number> =>
-  Number(await page.locator("html").getAttribute(databaseMessagesAttribute));
+        override postMessage(message: unknown) {
+          sentMessages += 1;
+          pendingMessages += Number(isQuery(message));
+          publishCounts();
+          super.postMessage(message, []);
+        }
+      };
+    },
+    [databaseMessagesAttribute, pendingDatabaseMessagesAttribute] as const,
+  );
 
-const waitForIdleDatabase = async (page: Page): Promise<void> => {
+const readCount = async (page: Page, attribute: string): Promise<number> =>
+  Number(await page.locator("html").getAttribute(attribute));
+
+const waitForIdleDatabase = async (page: Page): Promise<number> => {
   let previousMessages = 0;
 
   await expect
     .poll(
       async () => {
-        const messages = await readDatabaseMessages(page);
+        const messages = await readCount(page, databaseMessagesAttribute);
         const newMessages = messages - previousMessages;
         previousMessages = messages;
 
-        return newMessages;
+        return newMessages + (await readCount(page, pendingDatabaseMessagesAttribute));
       },
       {
         intervals: [databaseIdleIntervalMilliseconds],
@@ -70,6 +90,8 @@ const waitForIdleDatabase = async (page: Page): Promise<void> => {
       },
     )
     .toBe(0);
+
+  return previousMessages;
 };
 
 const startCountingExecutedCode = async (page: Page): Promise<CDPSession> => {
@@ -174,13 +196,12 @@ test("solving today’s puzzle records its result and swaps the call to action f
   await openDailyTab(page);
   const lastDigit = await solveUntilLastDigit(page);
   await page.clock.pauseAt(todayTime);
-  await waitForIdleDatabase(page);
-  const messagesBeforeWin = await readDatabaseMessages(page);
+  const messagesBeforeWin = await waitForIdleDatabase(page);
   await takeExecutedCodeCount(profiler);
 
   await enterLastDigit(page, lastDigit);
   const executedCode = await takeExecutedCodeCount(profiler);
-  const databaseMessages = (await readDatabaseMessages(page)) - messagesBeforeWin;
+  const databaseMessages = (await waitForIdleDatabase(page)) - messagesBeforeWin;
 
   expect(databaseMessages).toBe(winDatabaseMessageCount);
   expect(executedCode).toBeGreaterThan(0);

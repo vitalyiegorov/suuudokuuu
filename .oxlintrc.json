@@ -167,13 +167,10 @@
         "@suuudokuuu/test-kit": ["@suuudokuuu/progress"],
         "@suuudokuuu/theme": [],
         "@suuudokuuu/ui": ["@suuudokuuu/theme"],
-        "@suuudokuuu/web-tests": [
-          "@suuudokuuu/game-app",
-          "@suuudokuuu/generator",
-          "@suuudokuuu/landing-app",
-          "@suuudokuuu/mcp-app",
-          "@suuudokuuu/puzzle-forge"
-        ]
+        "@suuudokuuu/web-tests": {
+          "src": ["@suuudokuuu/game-app", "@suuudokuuu/landing-app"],
+          "test": ["@suuudokuuu/generator", "@suuudokuuu/mcp-app", "@suuudokuuu/puzzle-forge"]
+        }
       },
       "frameworkDirs": ["apps/landing-app/src/app"],
       "entryDirs": [
