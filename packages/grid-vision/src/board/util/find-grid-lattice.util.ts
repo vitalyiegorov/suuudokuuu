@@ -1,13 +1,18 @@
 import { GRID_VISION } from '../../@generic/constant/grid-vision.constant.ts';
+import { LATTICE } from '../constant/lattice.constant.ts';
 import { RIDGE } from '../constant/ridge.constant.ts';
 
 import { findRidges } from './find-ridges.util.ts';
+import { refineComb } from './refine-comb.util.ts';
 
 import type { GrayImageInterface } from '../../image/interface/gray-image.interface.ts';
+import type { CombInterface } from '../interface/comb.interface.ts';
+import type { LineProfileInterface } from '../interface/line-profile.interface.ts';
 import type { PointInterface } from '../interface/point.interface.ts';
 
 const { GRID_SIZE, PIXEL_CENTER } = GRID_VISION;
 const LINE_COUNT = GRID_SIZE + 1;
+const { LINE_REACH, PITCH_TOLERANCE } = LATTICE;
 const BOX_SIZE = 3;
 const BOX_LINE_WEIGHT = 2;
 const CELL_LINE_WEIGHT = 0.5;
@@ -15,7 +20,6 @@ const CELL_CENTER_WEIGHT = 0.75;
 const MINIMUM_SIDE_RATIO = 0.25;
 const MAXIMUM_SIDE_RATIO = 1.05;
 const PITCH_STEP = 0.25;
-const PITCH_TOLERANCE = 0.08;
 const CANDIDATE_COUNT = 3;
 const SMALLER_PITCH_MARGIN = 0.05;
 const MINIMUM_CONTRAST = 0.3;
@@ -24,21 +28,6 @@ const MINIMUM_VISIBLE_RATIO = 0.65;
 const VISIBLE_LINE_QUANTILE = 0.75;
 const OUTSIDE_LINE_PENALTY = 1;
 const VISIBLE_SIDE_BONUS = 0.2;
-const LINE_REACH = 1;
-const REFINE_WINDOW_RATIO = 0.2;
-const REFINE_MINIMUM_WEIGHT = 0.3;
-const REFINE_PASSES = 2;
-
-interface ProfileInterface {
-    readonly lines: Float32Array;
-    readonly frame: Float32Array;
-}
-
-interface CombInterface {
-    readonly start: number;
-    readonly pitch: number;
-    readonly score: number;
-}
 
 const readBand = (profile: Float32Array, position: number, reach = 1): number => {
     const center = Math.round(position);
@@ -63,7 +52,7 @@ const spreadBands = (profile: Float32Array): Float32Array => {
     return bands;
 };
 
-const scoreComb = ({ lines, frame }: ProfileInterface, start: number, pitch: number): number => {
+const scoreComb = ({ lines, frame }: LineProfileInterface, start: number, pitch: number): number => {
     const { round } = Math;
     const { length } = lines;
     let score = 0;
@@ -104,7 +93,7 @@ const findSimilarComb = (combs: readonly CombInterface[], start: number, pitch: 
     return -1;
 };
 
-const findCombs = (profile: ProfileInterface, minimumPitch: number, maximumPitch: number): CombInterface[] => {
+const findCombs = (profile: LineProfileInterface, minimumPitch: number, maximumPitch: number): CombInterface[] => {
     const { length } = profile.lines;
     const banded = { lines: spreadBands(profile.lines), frame: spreadBands(profile.frame) };
     const combs: CombInterface[] = [];
@@ -127,44 +116,7 @@ const findCombs = (profile: ProfileInterface, minimumPitch: number, maximumPitch
     return combs;
 };
 
-const sightLines = (profile: Float32Array, comb: CombInterface) => {
-    const window = Math.max(LINE_REACH + 1, Math.round(comb.pitch * REFINE_WINDOW_RATIO));
-
-    return Array.from({ length: LINE_COUNT }, (_, line) => {
-        const center = Math.round(comb.start + line * comb.pitch);
-        let weight = 0;
-        let moment = 0;
-
-        for (let position = center - window; position <= center + window; position += 1) {
-            weight += profile[position] ?? 0;
-            moment += (profile[position] ?? 0) * position;
-        }
-
-        return { line, weight, centroid: moment / Math.max(weight, Number.EPSILON) };
-    }).filter(sighting => sighting.weight >= REFINE_MINIMUM_WEIGHT);
-};
-
-const refineComb = ({ lines: profile }: ProfileInterface, comb: CombInterface): CombInterface => {
-    let refined = comb;
-
-    for (let pass = 0; pass < REFINE_PASSES; pass += 1) {
-        const sightings = sightLines(profile, refined);
-        const weightSum = sightings.reduce((total, sighting) => total + sighting.weight, 0);
-        const lineSum = sightings.reduce((total, sighting) => total + sighting.weight * sighting.line, 0);
-        const positionSum = sightings.reduce((total, sighting) => total + sighting.weight * sighting.centroid, 0);
-        const lineSquareSum = sightings.reduce((total, sighting) => total + sighting.weight * sighting.line * sighting.line, 0);
-        const linePositionSum = sightings.reduce((total, sighting) => total + sighting.weight * sighting.line * sighting.centroid, 0);
-        const spread = weightSum * lineSquareSum - lineSum * lineSum;
-        const pitch = spread > 0 ? (weightSum * linePositionSum - lineSum * positionSum) / spread : refined.pitch;
-        const isPlausible = weightSum > 0 && Math.abs(pitch - comb.pitch) <= comb.pitch * PITCH_TOLERANCE;
-
-        refined = isPlausible ? { ...refined, pitch, start: (positionSum - pitch * lineSum) / weightSum } : refined;
-    }
-
-    return refined;
-};
-
-const measureContrast = (profile: ProfileInterface, comb: CombInterface): number => {
+const measureContrast = (profile: LineProfileInterface, comb: CombInterface): number => {
     let lines = 0;
     let centers = 0;
 
@@ -181,7 +133,7 @@ const measureContrast = (profile: ProfileInterface, comb: CombInterface): number
     return lines - centers;
 };
 
-const measureLineVisibility = ({ lines: profile }: ProfileInterface, across: CombInterface): number => {
+const measureLineVisibility = ({ lines: profile }: LineProfileInterface, across: CombInterface): number => {
     const levels = Array.from({ length: LINE_COUNT }, (_, line) => readBand(profile, across.start + line * across.pitch));
 
     levels.sort((first, second) => first - second);
@@ -207,7 +159,7 @@ class GridRidges {
         this.ridges = findRidges(gray, isRows);
     }
 
-    measureProfile(span: Pick<CombInterface, 'pitch' | 'start'>): ProfileInterface {
+    measureProfile(span: Pick<CombInterface, 'pitch' | 'start'>): LineProfileInterface {
         const first = Math.max(0, Math.floor(span.start));
         const last = Math.min(this.length, Math.ceil(span.start + GRID_SIZE * span.pitch));
         const profile = { lines: new Float32Array(this.lineCount), frame: new Float32Array(this.lineCount) };
@@ -217,7 +169,7 @@ class GridRidges {
         return profile;
     }
 
-    private countRidges({ lines, frame }: ProfileInterface, first: number, last: number): void {
+    private countRidges({ lines, frame }: LineProfileInterface, first: number, last: number): void {
         const { lineCount, ridges, alongStep, lineStep } = this;
         const spanLength = Math.max(1, last - first);
 

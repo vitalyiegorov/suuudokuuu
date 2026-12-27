@@ -1,13 +1,13 @@
 import { createCanvas } from '@napi-rs/canvas';
-import jpeg from 'jpeg-js';
 
 import { GRID_VISION } from '../../src/@generic/constant/grid-vision.constant.ts';
 import { findGridBoard } from '../../src/board/util/find-grid-board.util.ts';
 import { readGridGlyphs } from '../../src/glyph/util/read-grid-glyphs.util.ts';
 
 import { WHOLE_IMAGE_REGION, drawCanvasRegion, readCanvasImage } from './read-canvas-region.ts';
+import { createFlatGridRenderer } from './render-flat-grid.ts';
 import { createPhoneScreenshotRenderer } from './render-phone-screenshot.ts';
-import { createFlatGridRenderer, photographCanvas } from './render-synthetic-photo.ts';
+import { photographCanvas } from './render-synthetic-photo.ts';
 import { SeededRandom } from './seeded-random.ts';
 
 import type { RgbaImageInterface } from '../../src/image/interface/rgba-image.interface.ts';
@@ -50,13 +50,9 @@ export const collectGlyphs = (set: typeof TRAINING, families: readonly string[])
 
     for (let photo = 0; photo < set.photoCount; photo += 1) {
         const puzzle = random.puzzle(PHOTO_CLUE_PROBABILITY);
-        const encoded = photographCanvas(random, renderFlatGrid(puzzle, random.pick(families))).encodeSync(
-            'jpeg',
-            random.integer(PHOTO_JPEG_QUALITY)
-        );
-        const decoded = jpeg.decode(encoded, { useTArray: true });
+        const photograph = photographCanvas(random, renderFlatGrid(puzzle, random.pick(families)));
 
-        collect({ width: decoded.width, height: decoded.height, data: new Uint8ClampedArray(decoded.data.buffer) }, puzzle);
+        collect(readCanvasImage(photograph, random.integer(PHOTO_JPEG_QUALITY)), puzzle);
     }
 
     for (let flat = 0; flat < set.flatCount; flat += 1) {

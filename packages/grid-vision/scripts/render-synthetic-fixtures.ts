@@ -1,7 +1,8 @@
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 
 import { registerDigitFonts } from './shared/register-digit-fonts.ts';
-import { createFlatGridRenderer, photographCanvas } from './shared/render-synthetic-photo.ts';
+import { createFlatGridRenderer } from './shared/render-flat-grid.ts';
+import { photographCanvas } from './shared/render-synthetic-photo.ts';
 import { SeededRandom } from './shared/seeded-random.ts';
 import { FIXTURE_DIRECTORY, readFixtureManifest, writeFixture } from './shared/write-fixture.ts';
 

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createCanvas } from '@napi-rs/canvas';
 import jpeg from 'jpeg-js';
 
-import { createFlatGridRenderer } from '../../scripts/shared/render-synthetic-photo.ts';
+import { createFlatGridRenderer } from '../../scripts/shared/render-flat-grid.ts';
 import { SeededRandom } from '../../scripts/shared/seeded-random.ts';
 import { GridRecognitionKindEnum, recognizeGrid } from '../../src/index.ts';
 
