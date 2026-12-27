@@ -9,7 +9,13 @@ import * as Schema from 'effect/Schema';
 import { logErrorCause } from '../../@generic/util/log-error-cause.util.ts';
 import { BetaReleaseSchema } from '../schema/beta-release.schema.ts';
 
-import type { BetaReleaseStateType } from '../type/beta-release-state.type.ts';
+import type { BetaReleaseType } from '../type/beta-release.type.ts';
+
+type BetaReleaseStateType =
+    | { readonly status: 'loading' }
+    | { readonly status: 'ready'; readonly release: BetaReleaseType }
+    | { readonly status: 'empty' }
+    | { readonly status: 'error' };
 
 const BetaReleaseApiPath = '/api/beta/release';
 const BetaProductionOrigin = 'https://www.suuudokuuu.com';
