@@ -6,7 +6,6 @@ import { TILES } from '../constants/tiles.constant';
 import { StoryFlightEnum } from '../enums/story-flight.enum';
 import { StorySceneEnum } from '../enums/story-scene.enum';
 import { addAt } from '../utils/add-at.util';
-import { blendTiles } from '../utils/blend-tiles.util';
 import { readAt } from '../utils/read-at.util';
 import { readLevel } from '../utils/read-level.util';
 import { bell, clampUnit, smoothBetween } from '../utils/story-math.util';
@@ -16,11 +15,13 @@ import { writeField } from '../utils/write-field.util';
 import { writeHint } from '../utils/write-hint.util';
 import { writeLevels } from '../utils/write-levels.util';
 
+import { TileBlend } from './tile-blend.class';
+
 import type { StoryDataInterface } from '../interfaces/story-data.interface';
 import type { StoryInputInterface } from '../interfaces/story-input.interface';
 import type { StoryMomentInterface } from '../interfaces/story-moment.interface';
 import type { StoryPositionInterface } from '../interfaces/story-position.interface';
-import type { Matrix4 } from 'three';
+import type { Matrix4, Vector2Like } from 'three';
 
 const FRAME_LENGTH = TILE_COUNT * TILE_STRIDE;
 const FLIGHTS = {
@@ -48,9 +49,9 @@ const SUNRISE = 0.82;
 const TOUCH_INK = 2.5;
 const BOARD_SCENE = STORY_SCENES.findIndex(({ scene }) => scene === StorySceneEnum.BOARD);
 
-const readTouch = (screenX: number, screenY: number, aspect: number, input: StoryInputInterface): number => {
-    const touch = bell(Math.hypot((screenX - input.pointerX) * aspect, screenY - input.pointerY), TOUCH_WIDTH) * input.pointerForce;
-    const pulseDistance = Math.hypot((screenX - input.pulseX) * aspect, screenY - input.pulseY);
+const readTouch = (screen: Vector2Like, aspect: number, input: StoryInputInterface): number => {
+    const touch = bell(Math.hypot((screen.x - input.pointerX) * aspect, screen.y - input.pointerY), TOUCH_WIDTH) * input.pointerForce;
+    const pulseDistance = Math.hypot((screen.x - input.pulseX) * aspect, screen.y - input.pulseY);
     const pulse =
         input.pulseAge < PULSE.LIFE
             ? bell(pulseDistance - input.pulseAge * PULSE.SPEED, PULSE.WIDTH) * PULSE.STRENGTH * clampUnit(1 - input.pulseAge / PULSE.LIFE)
@@ -59,14 +60,15 @@ const readTouch = (screenX: number, screenY: number, aspect: number, input: Stor
     return Math.max(touch, pulse);
 };
 
-const readMoment = (hold: number, input: StoryInputInterface): StoryMomentInterface => ({
+const readMoment = (hold: number, arrival: number, input: StoryInputInterface): StoryMomentInterface => ({
     time: input.time,
     hold,
     level: readLevel(hold),
     placed: input.placed,
     lean: input.pointerX,
     nod: -input.pointerY,
-    spin: input.spin
+    spin: input.spin,
+    sun: smoothBetween(SUNRISE, 1, arrival)
 });
 
 export class StoryTiles {
@@ -90,19 +92,19 @@ export class StoryTiles {
         this.isOpenField = transit === 0 && scene === StorySceneEnum.FIELD;
 
         if (transit === 0) {
-            this.write(this.frame, scene, readMoment(hold, input));
+            this.write(this.frame, scene, readMoment(hold, 1, input));
 
             return;
         }
 
-        this.write(this.from, scene, readMoment(1, input));
-        this.write(this.to, next, readMoment(0, input), transit);
-        blendTiles(this.frame, {
+        this.write(this.from, scene, readMoment(1, 1, input));
+        this.write(this.to, next, readMoment(0, transit, input));
+        new TileBlend(this.frame, {
             from: this.from,
             to: this.to,
             amount: transit,
             flight: FLIGHTS[scene]
-        });
+        }).apply();
     }
 
     warm(viewProjection: Matrix4, aspect: number, input: StoryInputInterface): void {
@@ -111,7 +113,7 @@ export class StoryTiles {
 
         for (const { index, offset } of TILES) {
             const screen = this.project(viewProjection, offset);
-            const target = readTouch(screen.x, screen.y, aspect, input);
+            const target = readTouch(screen, aspect, input);
             const last = readAt(this.heat, index);
 
             const heat = target > last ? last + (target - last) * heating : last * cooling;
@@ -125,7 +127,7 @@ export class StoryTiles {
         }
     }
 
-    findCell(viewProjection: Matrix4, x: number, y: number, aspect: number): number {
+    findCell(viewProjection: Matrix4, aspect: number, { x, y }: Vector2Like): number {
         let best = 0;
         let bestDistance = Infinity;
 
@@ -157,7 +159,7 @@ export class StoryTiles {
         }
     }
 
-    private write(frame: Float32Array, scene: StorySceneEnum, moment: StoryMomentInterface, arrival = 1): void {
+    private write(frame: Float32Array, scene: StorySceneEnum, moment: StoryMomentInterface): void {
         switch (scene) {
             case StorySceneEnum.CUBE:
                 writeCube(frame, moment);
@@ -177,7 +179,7 @@ export class StoryTiles {
                 writeField(frame, {
                     time: moment.time,
                     dusk: Number(scene === StorySceneEnum.DUSK),
-                    sun: smoothBetween(SUNRISE, 1, arrival)
+                    sun: moment.sun
                 });
         }
     }

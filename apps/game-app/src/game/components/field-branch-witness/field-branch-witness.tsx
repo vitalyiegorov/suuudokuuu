@@ -5,9 +5,9 @@ import { isDefined } from '@rnw-community/shared';
 
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { HintVisibleLinkCountConstant } from '../../constant/hint-visible-link-count.constant';
+import { gameGetCellCenter } from '../../utils/game-get-cell-center.util';
 import { gameGetWitnessBadgeColors } from '../../utils/game-get-witness-badge-colors.util';
 import { gameGetWitnessBadges } from '../../utils/game-get-witness-badges.util';
-import { gameGetWitnessPoint } from '../../utils/game-get-witness-point.util';
 import { FieldWitnessCandidate } from '../field-witness-candidate/field-witness-candidate';
 import { FieldWitnessOverlaySelectors } from '../field-witness-overlay/field-witness-overlay.selectors';
 
@@ -15,7 +15,6 @@ import type { StepScriptBranchStepInterface } from '@suuudokuuu/field-core';
 
 const outlineWidthRatio = 0.06;
 const outlineMinimumWidth = 2;
-const centerCandidateValue = 5;
 const conflictRadiusScale = 1.05;
 
 interface Props {
@@ -54,7 +53,7 @@ export const FieldBranchWitness = ({ cellMargin, cellSize, revealedImplicationCo
     return (
         <>
             {outlinedCells.map(({ cell, stroke, testID }, index) => {
-                const center = gameGetWitnessPoint(cell, centerCandidateValue, cellSize, cellMargin);
+                const center = gameGetCellCenter(cell, cellSize, cellMargin);
                 const originX = center.x - outlineOffset;
                 const originY = center.y - outlineOffset;
 

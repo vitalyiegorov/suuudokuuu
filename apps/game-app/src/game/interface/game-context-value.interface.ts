@@ -11,7 +11,6 @@ export interface GameContextValueInterface {
     readonly createFromImport: (
         sudokuString: string,
         assessment: Extract<ImportedPuzzleAssessmentType, { readonly kind: ImportedPuzzleAssessmentKindEnum.UNIQUE }>,
-        maxMistakes: number,
         entryString: string
     ) => void;
     readonly engine: FieldEngine;

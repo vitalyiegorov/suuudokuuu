@@ -107,9 +107,9 @@ const hasExactAssets = (release: GithubRelease) => {
 const createCandidate = (
     release: GithubRelease,
     tag: Pick<NumberedBetaReleaseCandidate, 'artifactAttempt' | 'tagNumber'>,
-    assets: CandidateAssets,
-    parsedMetadata: ReturnType<typeof parseReleaseMetadata>
+    assets: CandidateAssets
 ): BetaReleaseCandidate | null => {
+    const parsedMetadata = release.body === null ? null : parseReleaseMetadata(release.body);
     if (parsedMetadata === null || release.name === null || release.published_at === null) {
         return null;
     }
@@ -143,13 +143,11 @@ const createCandidate = (
 const createNumberedCandidate = (release: GithubRelease): NumberedBetaReleaseCandidate | null => {
     const tag = parseTagNumber(release.tag_name);
     const assets = getCandidateAssets(release);
-    if (release.draft || !release.prerelease || tag === null || release.body === null || assets === null || !hasExactAssets(release)) {
+    if (release.draft || !release.prerelease || tag === null || assets === null || !hasExactAssets(release)) {
         return null;
     }
 
-    const parsedMetadata = parseReleaseMetadata(release.body);
-
-    const candidate = createCandidate(release, tag, assets, parsedMetadata);
+    const candidate = createCandidate(release, tag, assets);
     if (candidate === null) {
         return null;
     }

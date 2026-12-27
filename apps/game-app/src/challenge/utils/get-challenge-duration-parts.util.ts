@@ -5,44 +5,31 @@ import { ChallengeDurationUnit } from '../enums/challenge-duration-unit.enum';
 
 import type { ChallengeDurationPartsInterface } from '../interfaces/challenge-duration.interface';
 
-const getPartsWithSecondary = (
-    primaryUnit: ChallengeDurationUnit,
-    primaryValue: number,
-    secondaryUnit: ChallengeDurationUnit,
-    secondaryValue: number
-): ChallengeDurationPartsInterface => ({
-    primary: { unit: primaryUnit, value: primaryValue },
-    ...(isPositiveNumber(secondaryValue) && { secondary: { unit: secondaryUnit, value: secondaryValue } })
-});
+const getSecondaryPart = (unit: ChallengeDurationUnit, value: number): Pick<ChallengeDurationPartsInterface, 'secondary'> =>
+    isPositiveNumber(value) ? { secondary: { unit, value } } : {};
 
 export const getChallengeDurationParts = (seconds: number): ChallengeDurationPartsInterface => {
     const normalizedSeconds = Math.max(0, Math.floor(seconds));
 
     if (normalizedSeconds >= SecondsPerDay) {
-        return getPartsWithSecondary(
-            ChallengeDurationUnit.DAY,
-            Math.floor(normalizedSeconds / SecondsPerDay),
-            ChallengeDurationUnit.HOUR,
-            Math.floor((normalizedSeconds % SecondsPerDay) / SecondsPerHour)
-        );
+        return {
+            primary: { unit: ChallengeDurationUnit.DAY, value: Math.floor(normalizedSeconds / SecondsPerDay) },
+            ...getSecondaryPart(ChallengeDurationUnit.HOUR, Math.floor((normalizedSeconds % SecondsPerDay) / SecondsPerHour))
+        };
     }
 
     if (normalizedSeconds >= SecondsPerHour) {
-        return getPartsWithSecondary(
-            ChallengeDurationUnit.HOUR,
-            Math.floor(normalizedSeconds / SecondsPerHour),
-            ChallengeDurationUnit.MINUTE,
-            Math.floor((normalizedSeconds % SecondsPerHour) / SecondsPerMinute)
-        );
+        return {
+            primary: { unit: ChallengeDurationUnit.HOUR, value: Math.floor(normalizedSeconds / SecondsPerHour) },
+            ...getSecondaryPart(ChallengeDurationUnit.MINUTE, Math.floor((normalizedSeconds % SecondsPerHour) / SecondsPerMinute))
+        };
     }
 
     if (normalizedSeconds >= SecondsPerMinute) {
-        return getPartsWithSecondary(
-            ChallengeDurationUnit.MINUTE,
-            Math.floor(normalizedSeconds / SecondsPerMinute),
-            ChallengeDurationUnit.SECOND,
-            normalizedSeconds % SecondsPerMinute
-        );
+        return {
+            primary: { unit: ChallengeDurationUnit.MINUTE, value: Math.floor(normalizedSeconds / SecondsPerMinute) },
+            ...getSecondaryPart(ChallengeDurationUnit.SECOND, normalizedSeconds % SecondsPerMinute)
+        };
     }
 
     return { primary: { unit: ChallengeDurationUnit.SECOND, value: normalizedSeconds } };

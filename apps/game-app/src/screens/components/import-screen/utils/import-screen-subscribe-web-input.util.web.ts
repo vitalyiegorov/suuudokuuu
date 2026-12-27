@@ -1,6 +1,6 @@
 import { defaultSudokuConfig } from '@suuudokuuu/generator';
 
-import { isDefined, isNotEmptyString } from '@rnw-community/shared';
+import { isDefined } from '@rnw-community/shared';
 
 import type { Dispatch, SetStateAction } from 'react';
 
@@ -21,31 +21,7 @@ const getArrowTarget = (cellIndex: number, key: string): number | null => {
     return arrowTargets[key] ?? null;
 };
 
-export const importScreenSubscribeWebInput = (
-    onPaste: (text: string) => void,
-    onSelectCell: Dispatch<SetStateAction<number | null>>,
-    onInput: (value: number) => void,
-    onPasteImage: (uri: string) => void
-) => {
-    const imageUris = new Set<string>();
-    const handlePaste = (event: ClipboardEvent) => {
-        const file = event.clipboardData?.files[0];
-        if (isDefined(file) && file.type.startsWith('image/')) {
-            event.preventDefault();
-            const uri = window.URL.createObjectURL(file);
-            imageUris.add(uri);
-            onPasteImage(uri);
-
-            return;
-        }
-        const text = event.clipboardData?.getData('text/plain') ?? '';
-
-        if (isNotEmptyString(text)) {
-            event.preventDefault();
-            onPaste(text);
-        }
-    };
-
+export const importScreenSubscribeWebInput = (onSelectCell: Dispatch<SetStateAction<number | null>>, onInput: (value: number) => void) => {
     const handleKeyDown = (event: KeyboardEvent) => {
         const digitMatch = digitCodePattern.exec(event.code);
 
@@ -65,12 +41,7 @@ export const importScreenSubscribeWebInput = (
         }
     };
 
-    document.addEventListener('paste', handlePaste);
     window.addEventListener('keydown', handleKeyDown);
 
-    return () => {
-        imageUris.forEach(uri => window.URL.revokeObjectURL(uri));
-        document.removeEventListener('paste', handlePaste);
-        window.removeEventListener('keydown', handleKeyDown);
-    };
+    return () => window.removeEventListener('keydown', handleKeyDown);
 };

@@ -43,31 +43,6 @@ const markAwayRange = (marks: ChallengeTapeMarkInterface[], startSlot: number, e
     }
 };
 
-const applyEvent = (
-    marks: ChallengeTapeMarkInterface[],
-    event: TimelineEventType,
-    slot: number,
-    awayStartSlot: number | null
-): number | null => {
-    if (event.kind === TimelineEventKindEnum.Cell) {
-        markPlacement(marks, slot, event.technique);
-
-        return awayStartSlot;
-    }
-
-    if (event.kind === TimelineEventKindEnum.Away) {
-        return slot;
-    }
-
-    if (event.kind === TimelineEventKindEnum.Return && isDefined(awayStartSlot)) {
-        markAwayRange(marks, awayStartSlot, slot);
-
-        return null;
-    }
-
-    return awayStartSlot;
-};
-
 export const getChallengeTapeMarks = (
     events: readonly TimelineEventType[],
     elapsedTime: number,
@@ -84,10 +59,19 @@ export const getChallengeTapeMarks = (
 
     for (const event of events) {
         cumulativeTime += event.ts;
-        awayStartSlot = applyEvent(marks, event, getChallengeTimelineSlot(cumulativeTime, elapsedTime, tickCount), awayStartSlot);
+        const slot = getChallengeTimelineSlot(cumulativeTime, elapsedTime, tickCount);
+
+        if (event.kind === TimelineEventKindEnum.Cell) {
+            markPlacement(marks, slot, event.technique);
+        } else if (event.kind === TimelineEventKindEnum.Away) {
+            awayStartSlot = slot;
+        } else if (event.kind === TimelineEventKindEnum.Return && awayStartSlot !== null) {
+            markAwayRange(marks, awayStartSlot, slot);
+            awayStartSlot = null;
+        }
     }
 
-    if (isDefined(awayStartSlot)) {
+    if (awayStartSlot !== null) {
         markAwayRange(marks, awayStartSlot, tickCount - 1);
     }
 

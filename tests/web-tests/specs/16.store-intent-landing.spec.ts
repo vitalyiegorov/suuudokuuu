@@ -13,17 +13,18 @@ import { startNewGame } from '../src/utils/start-new-game.util';
 test('an intent arriving over a scrolled Home brings the spotlight into view', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 667 });
     await launchHome(page);
+    const home = page.getByTestId(HomeScreenSelectors.Root);
     const openIntentOverHome = async () => {
-        await page.getByTestId(HomeScreenSelectors.Root).evaluate(homeScreen => {
+        await home.evaluate(homeScreen => {
             homeScreen.scrollTop = homeScreen.scrollHeight;
         });
-        await pushStackRoute(page, HomeScreenSelectors.Root, 'start/[intent]', { intent: 'expert' });
+        await pushStackRoute(home, 'start/[intent]', { intent: 'expert' });
     };
     await openIntentOverHome();
     await expect(page.getByTestId(HomeScreenIntentSpotlightSelectors.ROOT)).toBeVisible();
-    await expect.poll(() => page.getByTestId(HomeScreenSelectors.Root).evaluate(homeScreen => homeScreen.scrollTop)).toBe(0);
+    await expect.poll(() => home.evaluate(homeScreen => homeScreen.scrollTop)).toBe(0);
     await openIntentOverHome();
-    await expect.poll(() => page.getByTestId(HomeScreenSelectors.Root).evaluate(homeScreen => homeScreen.scrollTop)).toBe(0);
+    await expect.poll(() => home.evaluate(homeScreen => homeScreen.scrollTop)).toBe(0);
 });
 
 test('the techniques landing keeps Start above the tab bar on a small phone', async ({ page }) => {

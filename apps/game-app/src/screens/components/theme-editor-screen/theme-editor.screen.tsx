@@ -55,7 +55,7 @@ export const ThemeEditorScreen = () => {
             ? sourceThemeId
             : activeThemeId;
 
-    const [savedTheme] = useState(() => existingTheme ?? createCustomTheme(t`My theme`, resolvedSourceThemeId, customThemes, Date.now()));
+    const [savedTheme] = useState(() => existingTheme ?? createCustomTheme(t`My theme`, resolvedSourceThemeId, customThemes));
     const [draftTheme, setDraftTheme] = useState(savedTheme);
     const [variant, setVariant] = useState<ColorSchemaEnum>(initialVariant);
     const [editedToken, setEditedToken] = useState<ThemeEditorTokenInterface | null>(null);
@@ -161,7 +161,7 @@ export const ThemeEditorScreen = () => {
 
         appRuntime.runFork(
             Effect.flatMap(CustomThemeService, customThemeService =>
-                customThemeService.upsert(createCustomTheme(duplicateName, draftTheme.id, customThemes, Date.now()))
+                customThemeService.upsert(createCustomTheme(duplicateName, draftTheme.id, customThemes))
             ).pipe(
                 Effect.tap(() => Effect.sync(leaveEditor)),
                 Effect.tapCause(logErrorCause)

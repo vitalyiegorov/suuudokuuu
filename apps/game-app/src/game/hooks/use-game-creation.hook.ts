@@ -29,36 +29,31 @@ import type { GameSetupInterface } from '../interface/game-setup.interface';
 import type { CurrentRunType } from '@suuudokuuu/progress';
 import type { SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';
 
-const replayEntries = (
-    currentRunService: CurrentRunService['Service'],
+const replayEntries = Effect.fn('replayEntries')(function* (
     nextEngine: FieldEngine,
     entryString: string,
     matchingEntryCellIndexes: readonly number[]
-) =>
-    Effect.forEach(
-        matchingEntryCellIndexes,
-        index =>
-            Effect.sync(() =>
-                nextEngine.placeValue(
-                    getFieldCell(nextEngine.Sudoku.Field, {
-                        x: index % defaultSudokuConfig.fieldSize,
-                        y: Math.floor(index / defaultSudokuConfig.fieldSize)
-                    }),
-                    Number(entryString[index])
-                )
-            ).pipe(
-                Effect.flatMap(move =>
-                    isDefined(move)
-                        ? currentRunService.save({
-                              ...gameGetFieldStatePayload(nextEngine),
-                              correctCell: move.cell,
-                              scoredCells: move.scoredCells
-                          })
-                        : Effect.void
-                )
-            ),
-        { concurrency: 1, discard: true }
-    );
+) {
+    const currentRunService = yield* CurrentRunService;
+
+    for (const index of matchingEntryCellIndexes) {
+        const move = nextEngine.placeValue(
+            getFieldCell(nextEngine.Sudoku.Field, {
+                x: index % defaultSudokuConfig.fieldSize,
+                y: Math.floor(index / defaultSudokuConfig.fieldSize)
+            }),
+            Number(entryString[index])
+        );
+
+        if (isDefined(move)) {
+            yield* currentRunService.save({
+                ...gameGetFieldStatePayload(nextEngine),
+                correctCell: move.cell,
+                scoredCells: move.scoredCells
+            });
+        }
+    }
+});
 
 const savedGameSetup = Effect.map(
     Effect.flatMap(SettingsService, settingsService => settingsService.get),
@@ -76,10 +71,10 @@ export const useGameCreation = () => {
 
     const enterRun = <E>(
         createEngine: () => FieldEngine,
-        command: (currentRunService: CurrentRunService['Service'], nextEngine: FieldEngine) => Effect.Effect<FieldEngine, E>
+        command: (nextEngine: FieldEngine) => Effect.Effect<FieldEngine, E, CurrentRunService>
     ) =>
         Effect.sync(createEngine).pipe(
-            Effect.flatMap(nextEngine => Effect.flatMap(CurrentRunService, service => command(service, nextEngine))),
+            Effect.flatMap(command),
             Effect.tap(nextEngine => Effect.sync(() => setEngine(nextEngine))),
             Effect.tap(() => AtomRegistry.getResult(appAtomRegistry, currentRunAtom, { suspendOnWaiting: true })),
             Effect.flatMap(() => Effect.sync(() => router.dismissTo('/game')))
@@ -89,7 +84,7 @@ export const useGameCreation = () => {
         runGameCreation(
             enterRun(
                 () => gameCreateEngine(newState),
-                (currentRunService, nextEngine) => currentRunService.load(newState).pipe(Effect.as(nextEngine))
+                nextEngine => Effect.flatMap(CurrentRunService, service => service.load(newState)).pipe(Effect.as(nextEngine))
             )
         );
 
@@ -105,11 +100,11 @@ export const useGameCreation = () => {
 
         return enterRun(
             () => new FieldEngine({ sudokuString, solutionString, difficulty: setup.difficulty }),
-            (currentRunService, nextEngine) =>
-                currentRunService.start({ ...setup, sudokuString, rating, isRatingCeiling }).pipe(
+            nextEngine =>
+                Effect.flatMap(CurrentRunService, service => service.start({ ...setup, sudokuString, rating, isRatingCeiling })).pipe(
                     Effect.andThen(
                         isDefined(entryString) && matchingEntryCellIndexes.length > 0
-                            ? replayEntries(currentRunService, nextEngine, entryString, matchingEntryCellIndexes)
+                            ? replayEntries(nextEngine, entryString, matchingEntryCellIndexes)
                             : Effect.void
                     ),
                     Effect.map(() => (matchingEntryCellIndexes.length > 0 ? gameCreateEngine(nextEngine.serialize()) : nextEngine))
@@ -125,14 +120,11 @@ export const useGameCreation = () => {
             Effect.flatMap(puzzle => startRun(setup, puzzle))
         );
 
-    const createFromImport: GameContextValueInterface['createFromImport'] = (
-        sudokuString,
-        { difficulty, ...puzzle },
-        maxMistakes,
-        entryString
-    ) =>
+    const createFromImport: GameContextValueInterface['createFromImport'] = (sudokuString, { difficulty, ...puzzle }, entryString) =>
         runGameCreation(
-            startRun({ difficulty, maxMistakes, isChallengeRun: false, dailyDayNumber: 0 }, { ...puzzle, sudokuString }, entryString)
+            Effect.flatMap(savedGameSetup, setup =>
+                startRun({ ...setup, difficulty, isChallengeRun: false }, { ...puzzle, sudokuString }, entryString)
+            )
         );
 
     const create = ({ difficulty, isChallengeRun, maxMistakes }: GameSetupInterface) =>

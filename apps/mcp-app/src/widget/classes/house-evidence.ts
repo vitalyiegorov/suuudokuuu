@@ -17,11 +17,9 @@ export class HouseEvidence {
     private readonly witnessUnits = new Map<HintRegionKindEnum, Set<number>>();
     private readonly hasEarlierEliminations: boolean;
 
-    constructor(field: readonly CellInterface[], value: number, allowedCellKeys: ReadonlySet<string>, region: HintRegionInterface) {
-        const witnesses = field.filter(cell => cell.value === value);
-        this.ruledOutCells = field.filter(
-            cell => cell.value === 0 && unitNumber(cell, region.kind) === region.number && !allowedCellKeys.has(getCellKey(cell))
-        );
+    constructor(otherCells: readonly CellInterface[], value: number, region: HintRegionInterface) {
+        const witnesses = otherCells.filter(cell => cell.value === value);
+        this.ruledOutCells = otherCells.filter(cell => cell.value === 0 && unitNumber(cell, region.kind) === region.number);
         const witnessedCount = this.ruledOutCells.filter(cell => {
             this.eliminatedCandidates.set(getCellKey(cell), [value]);
 

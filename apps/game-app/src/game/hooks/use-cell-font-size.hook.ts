@@ -9,5 +9,5 @@ export const useCellFontSize = (boardCellSize: number) => {
     const fontSizeMultiplier = fontSizeMultipliers[useSettings().fontSize];
     const { fontScale } = useWindowDimensions();
 
-    return getFittedFontSize(boardCellSize / CellFontSizeDivider, boardCellSize / CellFontSizeCapDivider, fontSizeMultiplier, fontScale);
+    return getFittedFontSize((boardCellSize / CellFontSizeDivider) * fontSizeMultiplier, boardCellSize / CellFontSizeCapDivider, fontScale);
 };

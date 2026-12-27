@@ -6,6 +6,6 @@ import { pushStackRoute } from './push-stack-route.util';
 import type { Page } from '@playwright/test';
 
 export const openSharedChallengeOverGame = async (page: Page, encodedChallenge: string): Promise<void> => {
-    await pushStackRoute(page, GameScreenSelectors.Root, 'shared/[url]', { url: encodedChallenge });
+    await pushStackRoute(page.getByTestId(GameScreenSelectors.Root), 'shared/[url]', { url: encodedChallenge });
     await expect(page.getByTestId(ChallengeAcceptScreenSelectors.Root)).toBeVisible();
 };

@@ -212,6 +212,7 @@
         }
     },
     "rules": {
+        "max-params": ["error", 3],
         "no-restricted-imports": [
             "error",
             {
@@ -299,7 +300,6 @@
                         "skipComments": true
                     }
                 ],
-                "max-params": ["error", 3],
                 "max-statements": [
                     "error",
                     {
@@ -1278,12 +1278,6 @@
             "plugins": ["vitest", "promise"]
         },
         {
-            "files": ["apps/**", "tests/web-tests/**"],
-            "rules": {
-                "max-params": ["error", 4]
-            }
-        },
-        {
             "files": [
                 "e2e/**/*.ts",
                 "tests/app-tests/scripts/**/*.{ts,mts,cts,js,mjs,cjs}",
@@ -1334,7 +1328,6 @@
                 ],
                 "import/max-dependencies": ["error", { "max": 20 }],
                 "max-statements": ["error", 45],
-                "max-params": ["error", 3],
                 "no-unused-vars": "error",
                 "curly": "error",
                 "no-magic-numbers": [

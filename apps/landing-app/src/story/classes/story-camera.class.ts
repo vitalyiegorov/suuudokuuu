@@ -124,7 +124,8 @@ export class StoryCamera {
         const to = transit > 0 ? this.frame(next, 0, this.rooms[index + 1]) : from;
         const amount = MathUtils.smootherstep(transit, 0, 1);
 
-        this.move(from.eye, to.eye, amount, input);
+        this.camera.position.lerpVectors(from.eye, to.eye, amount);
+        this.sway(input);
         this.center.x = MathUtils.lerp(from.shiftX, to.shiftX, amount);
         const centering =
             (STORY_SHOTS[next].isCover ? GROUND_CENTERING : TRANSIT_CENTERING) * Math.sin(Math.min(1, transit / CENTERED_UNTIL) * Math.PI);
@@ -134,10 +135,9 @@ export class StoryCamera {
         this.project();
     }
 
-    private move(from: Vector3, to: Vector3, amount: number, { pointerX, pointerY }: StoryInputInterface): void {
+    private sway({ pointerX, pointerY }: StoryInputInterface): void {
         const { position } = this.camera;
 
-        position.lerpVectors(from, to, amount);
         position.x += pointerX * SWAY.ACROSS;
         position.y += pointerY * SWAY.UP;
     }

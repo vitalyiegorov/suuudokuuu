@@ -1,7 +1,7 @@
-import type { Page } from '@playwright/test';
+import type { Locator } from '@playwright/test';
 
-export const pushStackRoute = (page: Page, screenTestId: string, route: string, params: Record<string, string>): Promise<void> =>
-    page.getByTestId(screenTestId).evaluate(
+export const pushStackRoute = (screenLocator: Locator, route: string, params: Record<string, string>): Promise<void> =>
+    screenLocator.evaluate(
         (screen, destination) => {
             let fiber: unknown = Object.entries(screen).find(([key]) => key.startsWith('__reactFiber$'))?.[1] ?? null;
 

@@ -9,7 +9,7 @@ import { BlackText } from '../../../@generic/components/black-text/black-text';
 import { ThemeContext } from '../../../theme/context/theme.context';
 import { gameGetCellName } from '../../utils/game-get-cell-name.util';
 import { gameGetPatternNarration } from '../../utils/game-get-pattern-narration.util';
-import { gameGetSubsetNarration } from '../../utils/game-get-subset-narration.util';
+import { gameGetSubsetNudge } from '../../utils/game-get-subset-nudge.util';
 import { HintStepNarrationSelectors } from '../hint-step-narration/hint-step-narration.selectors';
 import { HintStepNarrationStyles as styles } from '../hint-step-narration/hint-step-narration.styles';
 
@@ -29,7 +29,7 @@ export const HintLevelNarration = ({ hintLevel, hintRegion, stepScript }: Props)
     const regionNumber = hintRegion?.number;
     const regionCell = hintRegion?.cell;
 
-    const subsetNudge = gameGetSubsetNarration(stepScript.steps, 0, i18n, HintLevelEnum.TECHNIQUE);
+    const subsetNudge = gameGetSubsetNudge(stepScript.steps);
 
     const getNarrationText = () => {
         if (hintLevel === HintLevelEnum.PATTERN) {

@@ -271,9 +271,9 @@ export class StoryFollower {
             this.place();
             control.parentElement?.querySelector('a')?.focus({ preventScroll: true });
         } else if (!isDefined(control)) {
-            const { x, y } = this.touch.ripple(event);
+            const point = this.touch.ripple(event);
 
-            if (this.isAt(StorySceneEnum.BOARD) && this.stage?.findCell(x, y) === this.data.opening.target) {
+            if (this.isAt(StorySceneEnum.BOARD) && this.stage?.findCell(point) === this.data.opening.target) {
                 this.place();
             }
         }

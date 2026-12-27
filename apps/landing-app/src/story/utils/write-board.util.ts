@@ -1,8 +1,8 @@
 import { Euler, MathUtils } from 'three';
 
-import { BOARD_CELLS, BOARD_SIZE, BOX_SIZE, OPENING_LAYER, TILE_STRIDE } from '../constants/tile-layout.constant';
+import { BOARD_CELLS, BOARD_SIZE, BOX_SIZE, OPENING_LAYER, TILE_STRIDE, TILE_SLOT } from '../constants/tile-layout.constant';
 
-import { combineColors } from './combine-colors.util';
+import { addColors } from './add-colors.util';
 import { getBoardPoint } from './get-board-point.util';
 import { lightTile } from './light-tile.util';
 import { markTile } from './mark-tile.util';
@@ -10,6 +10,7 @@ import { parkTiles } from './park-tiles.util';
 import { pitchTile } from './pitch-tile.util';
 import { placeTile } from './place-tile.util';
 import { readBand } from './read-band.util';
+import { scaleColor } from './scale-color.util';
 import { bell, clampUnit, smoothBetween } from './story-math.util';
 import { turnTiles } from './turn-tiles.util';
 
@@ -82,7 +83,7 @@ const readBase = (plain: StoryColorInterface, isProof: boolean, line: number): S
     const dip = 1 - TURN.DIP * Math.sin(line * Math.PI) * Number(line < KEPT);
     const [lead, rest] = isProof ? [turned * MathUtils.lerp(dip, line ** 2, turned), (1 - turned) * dip] : [line ** 2, (1 - line) ** 2];
 
-    return combineColors(plain, rest, isProof ? PROOF : LINE, lead);
+    return addColors(scaleColor(plain, rest), scaleColor(isProof ? PROOF : LINE, lead));
 };
 
 const writeTarget = (frame: Float32Array, cell: number, { beat, hold, opening: { digit }, placed }: BoardMomentInterface): void => {
@@ -94,13 +95,10 @@ const writeTarget = (frame: Float32Array, cell: number, { beat, hold, opening: {
         : TARGET.HOVER + beat * TARGET.HOVER_BEAT;
     const lit = smoothBetween(0, TARGET.LIT_AT, hold);
 
-    placeTile(frame, offset, [x, y, rise], 1);
-    lightTile(
-        frame,
-        offset,
-        combineColors(BLANK, (1 - lit) ** 2, GOLD, lit),
-        (hasPlaced ? TARGET.PLACED_GLOW : TARGET.GLOW + beat * TARGET.BEAT_GLOW) * lit
-    );
+    placeTile(frame, offset, [x, y, rise]);
+    frame[offset + TILE_SLOT.SCALE] = 1;
+    lightTile(frame, offset, addColors(scaleColor(BLANK, (1 - lit) ** 2), scaleColor(GOLD, lit)));
+    frame[offset + TILE_SLOT.GLOW] = (hasPlaced ? TARGET.PLACED_GLOW : TARGET.GLOW + beat * TARGET.BEAT_GLOW) * lit;
     markTile(frame, offset, { digit, ink: smoothBetween(0, DROP_DONE_AT, placed), depth: DIGIT_DEPTH });
 };
 
@@ -120,13 +118,10 @@ const writeClue = (frame: Float32Array, cell: number, moment: BoardMomentInterfa
     const isProof = opening.proof.includes(cell);
     const base = readBase(value > 0 ? GIVEN : BLANK, isProof, readLine(cell, clue, moment));
 
-    placeTile(frame, offset, [x, y, ring * RING.LIFT], 1);
-    lightTile(
-        frame,
-        offset,
-        combineColors(base, 1 - wake, WAKE, wake),
-        ring * RING.GLOW + wake * RIPPLE.GLOW + (isProof ? clue * CLUE.GLOW : 0)
-    );
+    placeTile(frame, offset, [x, y, ring * RING.LIFT]);
+    frame[offset + TILE_SLOT.SCALE] = 1;
+    lightTile(frame, offset, addColors(scaleColor(base, 1 - wake), scaleColor(WAKE, wake)));
+    frame[offset + TILE_SLOT.GLOW] = ring * RING.GLOW + wake * RIPPLE.GLOW + (isProof ? clue * CLUE.GLOW : 0);
     markTile(frame, offset, { digit: value, ink: value > 0 ? 1 : 0, depth: DIGIT_DEPTH });
 };
 

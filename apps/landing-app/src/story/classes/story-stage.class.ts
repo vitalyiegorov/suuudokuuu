@@ -46,6 +46,7 @@ import type { StoryDataInterface } from '../interfaces/story-data.interface';
 import type { StoryInputInterface } from '../interfaces/story-input.interface';
 import type { StoryPositionInterface } from '../interfaces/story-position.interface';
 import type { StorySizeInterface } from '../interfaces/story-size.interface';
+import type { Vector2Like } from 'three';
 
 interface StoryMoodInterface {
     readonly top: StoryColorInterface;
@@ -97,13 +98,14 @@ const STORY_MOODS: Readonly<Record<StorySceneEnum, StoryMoodInterface>> = {
     }
 };
 
-const blendColor = (target: Vector3, from: StoryColorInterface, to: StoryColorInterface, amount: number): void => {
-    target.set(
+const blendedColor = new Vector3();
+
+const blendColor = (from: StoryColorInterface, to: StoryColorInterface, amount: number): Vector3 =>
+    blendedColor.set(
         MathUtils.lerp(from.red, to.red, amount),
         MathUtils.lerp(from.green, to.green, amount),
         MathUtils.lerp(from.blue, to.blue, amount)
     );
-};
 
 export class StoryStage {
     private readonly renderer: WebGLRenderer;
@@ -190,8 +192,8 @@ export class StoryStage {
         this.renderer.render(this.scene, camera);
     }
 
-    findCell(x: number, y: number): number {
-        return this.tiles.findCell(this.viewProjection, x, y, this.shared.uAspect.value);
+    findCell(point: Vector2Like): number {
+        return this.tiles.findCell(this.viewProjection, this.shared.uAspect.value, point);
     }
 
     dispose(): void {
@@ -206,9 +208,9 @@ export class StoryStage {
         const amount = MathUtils.smootherstep(transit, 0, 1);
         const { uBottom, uFog, uHalo, uTop } = this.shared;
 
-        blendColor(uTop.value, from.top, to.top, amount);
-        blendColor(uBottom.value, from.bottom, to.bottom, amount);
-        blendColor(uHalo.value, from.halo, to.halo, amount);
+        uTop.value.copy(blendColor(from.top, to.top, amount));
+        uBottom.value.copy(blendColor(from.bottom, to.bottom, amount));
+        uHalo.value.copy(blendColor(from.halo, to.halo, amount));
         this.addLevelHalo(
             scene === StorySceneEnum.LEVELS ? 1 - amount : Number(next === StorySceneEnum.LEVELS) * amount,
             scene === StorySceneEnum.LEVELS ? hold : 0
@@ -223,10 +225,7 @@ export class StoryStage {
         const from = readAt(LEVEL_COLORS, index);
         const to = readAt(LEVEL_COLORS, Math.min(index + 1, LEVEL_COLORS.length - 1));
 
-        const halo = new Vector3();
-
-        blendColor(halo, from, to, level - index);
-        this.shared.uHalo.value.addScaledVector(halo, amount * LEVEL_HALO);
+        this.shared.uHalo.value.addScaledVector(blendColor(from, to, level - index), amount * LEVEL_HALO);
     }
 
     private add(object: Mesh | Points, order: number): void {

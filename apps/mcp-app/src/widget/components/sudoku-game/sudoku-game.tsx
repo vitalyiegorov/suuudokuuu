@@ -4,9 +4,9 @@ import { useState } from 'react';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { useElapsedSeconds } from '../../hooks/use-elapsed-seconds.hook';
 import { useGameControls } from '../../hooks/use-game-controls.hook';
-import { useGameSync } from '../../hooks/use-game-sync.hook';
+import { useGameProgress } from '../../hooks/use-game-progress.hook';
+import { useModelContext } from '../../hooks/use-model-context.hook';
 import { getHintLesson } from '../../utils/get-hint-lesson.util';
 import { GameActions } from '../game-actions/game-actions';
 import { GameBoard } from '../game-board/game-board';
@@ -57,10 +57,10 @@ const createGameEngine = ({ progress, puzzle }: WidgetGameInterface): FieldEngin
     });
 
 export const SudokuGame = ({ app, children, game, isPending, onLoadPuzzle }: Props) => {
-    const { focusFirstEditable, progress, puzzle } = game;
+    const { focusFirstEditable, puzzle } = game;
     const [engine] = useState(() => createGameEngine(game));
     const snapshot = useFieldSnapshot(engine);
-    const elapsedSeconds = useElapsedSeconds(progress?.elapsedSeconds ?? 0, !snapshot.isWon);
+    const elapsedSeconds = useGameProgress(game, snapshot);
     const layoutState = getLayoutState(snapshot);
     const lesson = getHintLesson(snapshot.stepScript, engine.Sudoku, snapshot.eliminatedCandidates);
     const solvedProps = isDefined(onLoadPuzzle)
@@ -77,7 +77,7 @@ export const SudokuGame = ({ app, children, game, isPending, onLoadPuzzle }: Pro
     const goBack = () => setHintPageIndex(hintPageIndex - 1);
     const handleHintPrimary = hintPageIndex === lesson.length - 1 ? onApplyHint : () => setHintPageIndex(hintPageIndex + 1);
 
-    useGameSync(app, puzzle, snapshot, elapsedSeconds);
+    useModelContext(app, puzzle, snapshot);
 
     return (
         <div className="game" data-state={layoutState}>

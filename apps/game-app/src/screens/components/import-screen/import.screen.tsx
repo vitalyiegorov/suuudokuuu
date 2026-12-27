@@ -39,6 +39,7 @@ import { ImportStatus } from './import-status/import-status';
 import { importScreenReadGrid } from './utils/import-screen-read-grid.util';
 import { importScreenScanImage } from './utils/import-screen-scan-image.util';
 import { importScreenSubscribeWebInput } from './utils/import-screen-subscribe-web-input.util';
+import { importScreenSubscribeWebPaste } from './utils/import-screen-subscribe-web-paste.util';
 
 import type * as Fiber from 'effect/Fiber';
 import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent, ScrollViewInstance } from 'react-native';
@@ -69,7 +70,7 @@ export const ImportScreen = ({ initialText }: Props) => {
     const window = useWindowDimensions();
     const { rt } = useUnistyles();
     const { createFromImport } = use(GameContext);
-    const { cellMargin, lastGameMaxMistakes } = useSettings();
+    const { cellMargin } = useSettings();
     const confirmRunReplacement = useConfirmRunReplacement();
     const [hapticNotification] = useVibration();
     const { state, puzzleAtom, puzzleString, reset, loadText, loadGrid, input, toggleEntry, moveSelection, update, selectCell } =
@@ -177,7 +178,7 @@ export const ImportScreen = ({ initialText }: Props) => {
 
     const handlePlay = () => {
         if (isDefined(uniqueAssessment)) {
-            confirmRunReplacement(() => createFromImport(puzzleString, uniqueAssessment, lastGameMaxMistakes, entryString));
+            confirmRunReplacement(() => createFromImport(puzzleString, uniqueAssessment, entryString));
         }
     };
 
@@ -204,10 +205,8 @@ export const ImportScreen = ({ initialText }: Props) => {
         []
     );
 
-    useEffect(
-        () => (isFocused ? importScreenSubscribeWebInput(onPastedText, onMoveSelection, onKeyboardInput, onPastedImage) : emptyFn),
-        [isFocused]
-    );
+    useEffect(() => (isFocused ? importScreenSubscribeWebPaste(onPastedText, onPastedImage) : emptyFn), [isFocused]);
+    useEffect(() => (isFocused ? importScreenSubscribeWebInput(onMoveSelection, onKeyboardInput) : emptyFn), [isFocused]);
 
     useEffect(() => {
         if (isDefined(selectedCellIndex)) {

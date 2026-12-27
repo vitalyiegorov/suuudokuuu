@@ -1,7 +1,8 @@
+import { SharedPayloadKindEnum } from '@suuudokuuu/encoder';
 import LucideSwords from 'lucide-react-native/icons/swords';
 
 import { AppLinkButton } from '../../../@generic/components/app-link-button/app-link-button';
-import { useShareChallenge } from '../../../game/hooks/use-share-challenge/use-share-challenge.hook';
+import { useShareGameState } from '../../../game/hooks/use-share-game-state/use-share-game-state.hook';
 
 import type { CurrentRunType } from '@suuudokuuu/progress';
 import type { StyleProp, ViewStyle } from 'react-native';
@@ -14,7 +15,7 @@ interface Props {
 }
 
 export const ChallengeShareButton = ({ gameState, style, testID, text }: Props) => {
-    const handlePress = useShareChallenge(gameState);
+    const handlePress = useShareGameState(SharedPayloadKindEnum.Challenge, gameState);
 
     return <AppLinkButton icon={LucideSwords} onPress={handlePress} style={style} testID={testID} text={text} />;
 };

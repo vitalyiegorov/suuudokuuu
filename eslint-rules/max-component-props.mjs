@@ -13,14 +13,6 @@ const isExemptFile = (filename, allow) => {
 const countOwnMembers = members =>
     members.filter(member => member.type === 'TSPropertySignature' || member.type === 'TSMethodSignature').length;
 
-const reportIfTooManyMembers = (context, node, typeName, members, max) => {
-    const memberCount = countOwnMembers(members);
-
-    if (memberCount > max) {
-        context.report({ node, messageId: 'tooManyProps', data: { typeName, count: String(memberCount), max: String(max) } });
-    }
-};
-
 export const maxComponentPropsRule = {
     meta: {
         type: 'suggestion',
@@ -53,15 +45,22 @@ export const maxComponentPropsRule = {
             return {};
         }
 
+        const checkMembers = (node, members) => {
+            const typeName = node.id.name;
+            const memberCount = countOwnMembers(members);
+
+            if (isPropsTypeName(typeName) && memberCount > max) {
+                context.report({ node, messageId: 'tooManyProps', data: { typeName, count: String(memberCount), max: String(max) } });
+            }
+        };
+
         return {
             TSInterfaceDeclaration(node) {
-                if (isPropsTypeName(node.id.name)) {
-                    reportIfTooManyMembers(context, node, node.id.name, node.body.body, max);
-                }
+                checkMembers(node, node.body.body);
             },
             TSTypeAliasDeclaration(node) {
-                if (isPropsTypeName(node.id.name) && node.typeAnnotation.type === 'TSTypeLiteral') {
-                    reportIfTooManyMembers(context, node, node.id.name, node.typeAnnotation.members, max);
+                if (node.typeAnnotation.type === 'TSTypeLiteral') {
+                    checkMembers(node, node.typeAnnotation.members);
                 }
             }
         };

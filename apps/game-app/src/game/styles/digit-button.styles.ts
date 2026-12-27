@@ -27,9 +27,8 @@ export const DigitButtonStyles = StyleSheet.create((_theme, rt) => ({
     },
     digitText: (fontSizeMultiplier: number, fontScale: number) => ({
         fontSize: getFittedFontSize(
-            getDigitSize(rt.screen.width, rt.screen.height) / DigitButtonFontSizeDivider,
+            (getDigitSize(rt.screen.width, rt.screen.height) / DigitButtonFontSizeDivider) * fontSizeMultiplier,
             getDigitSize(rt.screen.width, rt.screen.height) / DigitButtonFontSizeCapDivider,
-            fontSizeMultiplier,
             fontScale
         )
     }),

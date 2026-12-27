@@ -68,7 +68,7 @@ msgstr "{dateText}, {stateText}"
 msgid "{difficultyLabel} games"
 msgstr "Партії: {difficultyLabel}"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "Цифри {digitList} мають стояти в клітинках {cellList}: ці клітинки можуть містити лише {digitChoice}."
 
@@ -1077,7 +1077,7 @@ msgstr "Наскільки можуть рухатися дошка та екр�
 msgid "How scoring works"
 msgstr "Як рахуються бали"
 
-#: src/game/hooks/use-share-challenge/use-share-challenge.hook.ts
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
 msgid "I completed this Sudoku in {elapsedTimeString}. Can you beat me?"
 msgstr "Мій результат у цьому судоку: {elapsedTimeString}. Зможеш краще?"
 
@@ -1123,7 +1123,7 @@ msgstr "У блоці {boxNumber} цифра {valueList} може стояти �
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
 msgstr "У блоці {boxNumber} цифра {valueList} може стояти лише в підсвічених клітинках, і всі вони лежать у рядку {rowNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "У блоці {regionNumber} цифри {digitList} можуть стояти лише в клітинках {cellList}."
 
@@ -1139,7 +1139,7 @@ msgstr "У блоці {regionNumber} цифра {value} може стояти л
 msgid "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "У стовпці {columnNumber} цифра {valueList} може стояти лише в підсвічених клітинках, і всі вони лежать у блоці {boxNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "У стовпці {regionNumber} цифри {digitList} можуть стояти лише в клітинках {cellList}."
 
@@ -1151,7 +1151,7 @@ msgstr "У стовпці {regionNumber} цифра {value} може стоят�
 msgid "In column {regionNumber}, {value} fits only in the marked cell."
 msgstr "У стовпці {regionNumber} цифра {value} може стояти лише в позначеній клітинці."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "У рядку {regionNumber} цифри {digitList} можуть стояти лише в клітинках {cellList}."
 
@@ -1285,11 +1285,11 @@ msgstr "Завантаження найновішої збірки для роз
 msgid "Look around cell {cellName}."
 msgstr "Подивіться навколо клітинки {cellName}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Подивіться на блок {regionNumber}: # клітинка там може містити лише ту саму # цифру.} few {Подивіться на блок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.} many {Подивіться на блок {regionNumber}: # клітинок там можуть містити лише ті самі # цифр.} other {Подивіться на блок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.}}"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Подивіться на блок {regionNumber}: # цифра там може стояти лише в # клітинці.} few {Подивіться на блок {regionNumber}: # цифри там можуть стояти лише в # клітинках.} many {Подивіться на блок {regionNumber}: # цифр там можуть стояти лише в # клітинках.} other {Подивіться на блок {regionNumber}: # цифри там можуть стояти лише в # клітинках.}}"
 
@@ -1297,11 +1297,11 @@ msgstr "{subsetSize, plural, one {Подивіться на блок {regionNumb
 msgid "Look at box {regionNumber}."
 msgstr "Подивіться на блок {regionNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Подивіться на стовпець {regionNumber}: # клітинка там може містити лише ту саму # цифру.} few {Подивіться на стовпець {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.} many {Подивіться на стовпець {regionNumber}: # клітинок там можуть містити лише ті самі # цифр.} other {Подивіться на стовпець {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.}}"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Подивіться на стовпець {regionNumber}: # цифра там може стояти лише в # клітинці.} few {Подивіться на стовпець {regionNumber}: # цифри там можуть стояти лише в # клітинках.} many {Подивіться на стовпець {regionNumber}: # цифр там можуть стояти лише в # клітинках.} other {Подивіться на стовпець {regionNumber}: # цифри там можуть стояти лише в # клітинках.}}"
 
@@ -1309,11 +1309,11 @@ msgstr "{subsetSize, plural, one {Подивіться на стовпець {re
 msgid "Look at column {regionNumber}."
 msgstr "Подивіться на стовпець {regionNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Подивіться на рядок {regionNumber}: # клітинка там може містити лише ту саму # цифру.} few {Подивіться на рядок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.} many {Подивіться на рядок {regionNumber}: # клітинок там можуть містити лише ті самі # цифр.} other {Подивіться на рядок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.}}"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Подивіться на рядок {regionNumber}: # цифра там може стояти лише в # клітинці.} few {Подивіться на рядок {regionNumber}: # цифри там можуть стояти лише в # клітинках.} many {Подивіться на рядок {regionNumber}: # цифр там можуть стояти лише в # клітинках.} other {Подивіться на рядок {regionNumber}: # цифри там можуть стояти лише в # клітинках.}}"
 
@@ -2098,19 +2098,19 @@ msgstr "Менші цифри, щоб лишити більше місця на 
 msgid "Smallest digits for compact boards"
 msgstr "Найменші цифри для компактних дошок"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {cellList} can hold only {digitList}."
 msgstr "Тож клітинки {cellList} можуть містити лише {digitList}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in box {regionNumber}."
 msgstr "Тож цифри {digitList} не можуть стояти більше ніде в блоці {regionNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in column {regionNumber}."
 msgstr "Тож цифри {digitList} не можуть стояти більше ніде в стовпці {regionNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in row {regionNumber}."
 msgstr "Тож цифри {digitList} не можуть стояти більше ніде в рядку {regionNumber}."
 
@@ -2243,7 +2243,7 @@ msgstr "Поверхні"
 msgid "Suuudokuuu — Free Online Sudoku, No Ads"
 msgstr "Suuudokuuu — безкоштовне судоку онлайн без реклами"
 
-#: src/game/hooks/use-share-challenge/use-share-challenge.hook.ts
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
 msgid "SuuudokuuU Challenge"
 msgstr "Виклик SuuudokuuU"
 

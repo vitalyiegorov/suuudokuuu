@@ -97,21 +97,16 @@ const requestChecksums = async (
 const resolveFirstValidCandidate = async (
     candidates: readonly BetaReleaseCandidate[],
     request: typeof fetch,
-    signal: AbortSignal,
-    candidateIndex = 0
+    signal: AbortSignal
 ): Promise<BetaRelease | null> => {
-    if (candidateIndex >= MaximumChecksumCandidateAttempts) {
-        return null;
-    }
-
-    const candidate = candidates.at(candidateIndex) ?? null;
+    const candidate = candidates.at(0) ?? null;
     if (candidate === null) {
         return null;
     }
 
     const checksums = await requestChecksums(candidate, request, signal);
     if (checksums === null) {
-        return resolveFirstValidCandidate(candidates, request, signal, candidateIndex + 1);
+        return resolveFirstValidCandidate(candidates.slice(1), request, signal);
     }
 
     const { checksumsUrl: _checksumsUrl, ...release } = candidate;
@@ -134,7 +129,11 @@ export const resolveBetaRelease = async (dependencies: ResolveBetaReleaseDepende
         return { status: 'not-found' };
     }
 
-    const release = await resolveFirstValidCandidate(parseResult.candidates, dependencies.fetch, signal);
+    const release = await resolveFirstValidCandidate(
+        parseResult.candidates.slice(0, MaximumChecksumCandidateAttempts),
+        dependencies.fetch,
+        signal
+    );
 
     return release === null ? { status: 'upstream-failure' } : { release, status: 'ready' };
 };

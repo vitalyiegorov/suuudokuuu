@@ -6,4 +6,5 @@ export interface StoryMomentInterface {
     readonly lean: number;
     readonly nod: number;
     readonly spin: number;
+    readonly sun: number;
 }

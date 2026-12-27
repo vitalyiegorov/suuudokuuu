@@ -1,9 +1,10 @@
 import { getFieldCell } from '@suuudokuuu/generator';
 import { useIsFocused } from 'expo-router';
-import { useEffect } from 'react';
+import { use, useEffect } from 'react';
 
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
+import { GameContext } from '../../context/game.context';
 import { useCurrentRunValue } from '../../query/use-current-run.query';
 import { gameGetArrowTargetCell } from '../../utils/game-get-arrow-target-cell.util';
 import { gameToggleAutoCandidates } from '../../utils/game-toggle-auto-candidates.util';
@@ -13,7 +14,6 @@ import { gameToggleInputMode } from '../../utils/game-toggle-input-mode.util';
 import { useHistoryShortcut } from './use-history-shortcut.hook';
 
 import type { OnEventFn } from '@rnw-community/shared';
-import type { FieldEngine } from '@suuudokuuu/field-core';
 import type { CellInterface } from '@suuudokuuu/generator';
 
 const ARROW_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
@@ -29,11 +29,11 @@ const isBoardCellTarget = (target: EventTarget | null): boolean =>
     target instanceof HTMLElement && isDefined(target.closest('[role="grid"]'));
 
 export const useKeyboardControls = (
-    engine: FieldEngine,
     onSelectCell: OnEventFn<CellInterface | undefined>,
     onSelectValue: OnEventFn<number>,
     onExit: OnEventFn<void>
 ) => {
+    const { engine } = use(GameContext);
     const isFocused = useIsFocused();
     const canToggleAutoCandidates = useCurrentRunValue(({ maxMistakes }) => maxMistakes > 0);
 

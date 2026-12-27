@@ -68,7 +68,7 @@ msgstr "{dateText}, {stateText}"
 msgid "{difficultyLabel} games"
 msgstr "Spiele: {difficultyLabel}"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "{digitList} must go in {cellList}: those cells can only be {digitChoice}."
 msgstr "Die Ziffern {digitList} müssen in die Zellen {cellList}: Diese Zellen können nur {digitChoice} sein."
 
@@ -1077,7 +1077,7 @@ msgstr "Wie stark sich Brett und Bildschirme bewegen dürfen"
 msgid "How scoring works"
 msgstr "So zählen die Punkte"
 
-#: src/game/hooks/use-share-challenge/use-share-challenge.hook.ts
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
 msgid "I completed this Sudoku in {elapsedTimeString}. Can you beat me?"
 msgstr "Ich habe dieses Sudoku in {elapsedTimeString} gelöst. Kannst du mich schlagen?"
 
@@ -1123,7 +1123,7 @@ msgstr "In Block {boxNumber} passt {valueList} nur in die hervorgehobenen Zellen
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
 msgstr "In Block {boxNumber} passt {valueList} nur in die hervorgehobenen Zellen, und sie liegen alle in Zeile {rowNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "In Block {regionNumber} passen die Ziffern {digitList} nur in die Zellen {cellList}."
 
@@ -1139,7 +1139,7 @@ msgstr "In Block {regionNumber} passt {value} nur in die markierte Zelle."
 msgid "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "In Spalte {columnNumber} passt {valueList} nur in die hervorgehobenen Zellen, und sie liegen alle in Block {boxNumber}."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "In Spalte {regionNumber} passen die Ziffern {digitList} nur in die Zellen {cellList}."
 
@@ -1151,7 +1151,7 @@ msgstr "In Spalte {regionNumber} passt {value} nur in eine Zelle."
 msgid "In column {regionNumber}, {value} fits only in the marked cell."
 msgstr "In Spalte {regionNumber} passt {value} nur in die markierte Zelle."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "In Zeile {regionNumber} passen die Ziffern {digitList} nur in die Zellen {cellList}."
 
@@ -1285,11 +1285,11 @@ msgstr "Neuester Entwicklungs-Build wird geladen…"
 msgid "Look around cell {cellName}."
 msgstr "Sieh dir die Umgebung der Zelle {cellName} an."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Sieh dir Block {regionNumber} an: Dort kann # Zelle nur # Ziffer enthalten.} other {Sieh dir Block {regionNumber} an: Dort können # Zellen nur dieselben # Ziffern enthalten.}}"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Sieh dir Block {regionNumber} an: Dort passt # Ziffer nur in # Zelle.} other {Sieh dir Block {regionNumber} an: Dort passen # Ziffern nur in # Zellen.}}"
 
@@ -1297,11 +1297,11 @@ msgstr "{subsetSize, plural, one {Sieh dir Block {regionNumber} an: Dort passt #
 msgid "Look at box {regionNumber}."
 msgstr "Sieh dir Block {regionNumber} an."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Sieh dir Spalte {regionNumber} an: Dort kann # Zelle nur # Ziffer enthalten.} other {Sieh dir Spalte {regionNumber} an: Dort können # Zellen nur dieselben # Ziffern enthalten.}}"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Sieh dir Spalte {regionNumber} an: Dort passt # Ziffer nur in # Zelle.} other {Sieh dir Spalte {regionNumber} an: Dort passen # Ziffern nur in # Zellen.}}"
 
@@ -1309,11 +1309,11 @@ msgstr "{subsetSize, plural, one {Sieh dir Spalte {regionNumber} an: Dort passt 
 msgid "Look at column {regionNumber}."
 msgstr "Sieh dir Spalte {regionNumber} an."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Sieh dir Zeile {regionNumber} an: Dort kann # Zelle nur # Ziffer enthalten.} other {Sieh dir Zeile {regionNumber} an: Dort können # Zellen nur dieselben # Ziffern enthalten.}}"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-subset-nudge.util.ts
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Sieh dir Zeile {regionNumber} an: Dort passt # Ziffer nur in # Zelle.} other {Sieh dir Zeile {regionNumber} an: Dort passen # Ziffern nur in # Zellen.}}"
 
@@ -2098,19 +2098,19 @@ msgstr "Kleinere Zahlen für mehr Platz auf dem Brett"
 msgid "Smallest digits for compact boards"
 msgstr "Kleinste Zahlen für kompakte Bretter"
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {cellList} can hold only {digitList}."
 msgstr "Also können die Zellen {cellList} nur {digitList} enthalten."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in box {regionNumber}."
 msgstr "Also können die Ziffern {digitList} nirgends sonst in Block {regionNumber} stehen."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in column {regionNumber}."
 msgstr "Also können die Ziffern {digitList} nirgends sonst in Spalte {regionNumber} stehen."
 
-#: src/game/utils/game-get-subset-narration.util.ts
+#: src/game/utils/game-get-step-narration.util.ts
 msgid "So {digitList} cannot go anywhere else in row {regionNumber}."
 msgstr "Also können die Ziffern {digitList} nirgends sonst in Zeile {regionNumber} stehen."
 
@@ -2243,7 +2243,7 @@ msgstr "Oberflächen"
 msgid "Suuudokuuu — Free Online Sudoku, No Ads"
 msgstr "Suuudokuuu — kostenloses Online-Sudoku ohne Werbung"
 
-#: src/game/hooks/use-share-challenge/use-share-challenge.hook.ts
+#: src/game/hooks/use-share-game-state/use-share-game-state.hook.ts
 msgid "SuuudokuuU Challenge"
 msgstr "SuuudokuuU-Duell"
 

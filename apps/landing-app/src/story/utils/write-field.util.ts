@@ -1,6 +1,6 @@
 import { MathUtils } from 'three';
 
-import { FIELD_CENTER } from '../constants/tile-layout.constant';
+import { FIELD_CENTER, TILE_SLOT } from '../constants/tile-layout.constant';
 import { TILES } from '../constants/tiles.constant';
 
 import { lightTile } from './light-tile.util';
@@ -92,6 +92,10 @@ const SURFACE = {
     GROUND_SCALE: 0.94
 } as const;
 
+interface TileLightInterface extends StoryColorInterface {
+    readonly glow: number;
+}
+
 interface FieldMomentInterface {
     readonly time: number;
     readonly dusk: number;
@@ -109,7 +113,7 @@ const readWind = (across: number, reach: number, time: number): number =>
 
 const readCrest = (wind: number): number => clampUnit(wind * WIND.CREST_GAIN + WIND.CREST_BASE);
 
-const writeWheat = (frame: Float32Array, { color, offset, row, seeds }: TileInterface, wind: number, dusk: number): void => {
+const readWheat = ({ color, row, seeds }: TileInterface, wind: number, dusk: number): TileLightInterface => {
     const crest = readCrest(wind);
     const near = 1 - WHEAT.FAR_FADE * smoothBetween(WHEAT.FADE_FROM, WHEAT.ROWS, row - HORIZON);
     const shade =
@@ -117,24 +121,19 @@ const writeWheat = (frame: Float32Array, { color, offset, row, seeds }: TileInte
 
     const grain = (LEAST_AMBER + color.red * WHEAT.GRAIN) * shade;
 
-    lightTile(
-        frame,
-        offset,
-        {
-            red: AMBER.red * grain,
-            green: AMBER.green * grain * MathUtils.lerp(WHEAT.DAY_GREEN + color.green * WHEAT.DAY_GREEN_GRAIN, WHEAT.DUSK_GREEN, dusk),
-            blue: AMBER.blue * grain
-        },
-        crest * crest * MathUtils.lerp(WHEAT.DAY_GLOW, WHEAT.DUSK_GLOW, dusk) * (WHEAT.LEAST_GLOW + seeds[1]) * near
-    );
+    return {
+        red: AMBER.red * grain,
+        green: AMBER.green * grain * MathUtils.lerp(WHEAT.DAY_GREEN + color.green * WHEAT.DAY_GREEN_GRAIN, WHEAT.DUSK_GREEN, dusk),
+        blue: AMBER.blue * grain,
+        glow: crest * crest * MathUtils.lerp(WHEAT.DAY_GLOW, WHEAT.DUSK_GLOW, dusk) * (WHEAT.LEAST_GLOW + seeds[1]) * near
+    };
 };
 
-const writeSky = (
-    frame: Float32Array,
-    { color, offset, seeds }: TileInterface,
+const readSky = (
+    { color, seeds }: TileInterface,
     { dusk, sun, time }: FieldMomentInterface,
     point: SkyPointInterface
-): void => {
+): TileLightInterface => {
     const shimmer = Math.max(0, Math.sin(time * (SHIMMER.SPEED + seeds[2] * SHIMMER.SPEED_VARIANCE) + seeds[0] * SHIMMER.PHASE_SPAN)) ** 3;
     const deep = 1 - clampUnit(point.height / SKY_HEIGHT);
     const shade = MathUtils.lerp(
@@ -152,16 +151,16 @@ const writeSky = (
             clampUnit(disc + halo * halo * SUNSET.CORE)
         );
 
-    lightTile(
-        frame,
-        offset,
-        { red: readTone('red'), green: readTone('green'), blue: readTone('blue') },
-        MathUtils.lerp(
+    return {
+        red: readTone('red'),
+        green: readTone('green'),
+        blue: readTone('blue'),
+        glow: MathUtils.lerp(
             shimmer * SHIMMER.GLOW,
             halo * SUNSET.HALO_GLOW + disc * sun * (SUNSET.DISC_GLOW + SUNSET.HEART_GLOW * bell(point.sun, SUNSET.HEART_WIDTH)),
             dusk
         )
-    );
+    };
 };
 
 export const writeField = (frame: Float32Array, moment: FieldMomentInterface): void => {
@@ -181,24 +180,20 @@ export const writeField = (frame: Float32Array, moment: FieldMomentInterface): v
             wind * ground * (SURFACE.LIFT + reach * SURFACE.LIFT_REACH) +
             (1 - ground) * Math.sin(time * SURFACE.SWELL_SPEED + seeds[0] * SURFACE.SWELL_PHASE_SPAN) * SURFACE.SWELL;
         const isWheat = along < 0;
+        const light = isWheat
+            ? readWheat(tile, wind, dusk)
+            : readSky(tile, moment, { height: along, sun: Math.hypot(across - SUN.x, along - SUN.y) });
 
-        placeTile(
-            frame,
-            offset,
-            [
-                across * SURFACE.SPACING,
-                BEND_RADIUS * (1 - ground) + height * SURFACE.SPACING + lift * ground,
-                reach * SURFACE.SPACING - BEND_RADIUS * wall + across * across * SKY_BEND * wall + lift * wall
-            ],
-            MathUtils.lerp(1, SURFACE.GROUND_SCALE, ground)
-        );
+        placeTile(frame, offset, [
+            across * SURFACE.SPACING,
+            BEND_RADIUS * (1 - ground) + height * SURFACE.SPACING + lift * ground,
+            reach * SURFACE.SPACING - BEND_RADIUS * wall + across * across * SKY_BEND * wall + lift * wall
+        ]);
+        frame[offset + TILE_SLOT.SCALE] = MathUtils.lerp(1, SURFACE.GROUND_SCALE, ground);
         pitchTile(frame, offset, bend - Math.PI / 2);
 
-        if (isWheat) {
-            writeWheat(frame, tile, wind, dusk);
-        } else {
-            writeSky(frame, tile, moment, { height: along, sun: Math.hypot(across - SUN.x, along - SUN.y) });
-        }
+        lightTile(frame, offset, light);
+        frame[offset + TILE_SLOT.GLOW] = light.glow;
 
         markTile(frame, offset, {
             digit: readCubeDigit(x, y, layer),
