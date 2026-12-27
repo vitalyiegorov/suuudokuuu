@@ -1,10 +1,21 @@
 import { useState } from 'react';
 import { useCompetingGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
 
+import { isPositiveNumber } from '@rnw-community/shared';
+
 import { ReplayScrubberThumbSizeConstant } from '../constant/replay-scrubber-thumb-size.constant.ts';
-import { replayGetStepFromPosition } from '../util/replay-get-step-from-position.util.ts';
 
 import type { LayoutChangeEvent } from 'react-native';
+
+const replayGetStepFromPosition = (positionX: number, railWidth: number, totalSteps: number): number => {
+    if (!isPositiveNumber(railWidth) || !isPositiveNumber(totalSteps)) {
+        return 0;
+    }
+
+    const clampedPositionX = Math.min(Math.max(positionX, 0), railWidth);
+
+    return Math.round((clampedPositionX / railWidth) * totalSteps);
+};
 
 interface Parameters {
     readonly onScrubStep: (step: number) => void;

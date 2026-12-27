@@ -1,5 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
-import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
+import { SE_RATING_CEILING } from '@suuudokuuu/rating';
+import { CompactMaxFontSizeMultiplierConstant, mixColors } from '@suuudokuuu/theme';
 import { Pressable, Text, View } from 'react-native';
 import { useUnistyles } from 'react-native-unistyles';
 
@@ -10,7 +11,25 @@ import { formatSeRatingValue } from '../../@generic/util/format-se-rating-value.
 import { BlackTextStyles } from '../../chrome/style/black-text.style.ts';
 import { RatingBadgeSelectorsEnum } from '../enum/rating-badge-selectors.enum.ts';
 import { RatingBadgeStyles as styles } from '../style/rating-badge.style.ts';
-import { ratingBadgeGetColor } from '../util/rating-badge-get-color.util.ts';
+
+import type { ThemeInterface } from '@suuudokuuu/theme';
+
+const RatingRampMinRating = 1;
+const RatingRampMaxRating = 12;
+
+const ratingBadgeGetColor = (theme: Pick<ThemeInterface, 'colors'>, rating: number): string => {
+    const clampedRating = Math.min(Math.max(rating, RatingRampMinRating), RatingRampMaxRating);
+
+    if (clampedRating <= SE_RATING_CEILING) {
+        const progress = (clampedRating - RatingRampMinRating) / (SE_RATING_CEILING - RatingRampMinRating);
+
+        return mixColors(theme.colors.text.hint, theme.colors.accent, progress);
+    }
+
+    const progress = (clampedRating - SE_RATING_CEILING) / (RatingRampMaxRating - SE_RATING_CEILING);
+
+    return mixColors(theme.colors.accent, theme.colors.danger, progress);
+};
 
 interface Props {
     readonly isCeiling: boolean;

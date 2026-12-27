@@ -6,7 +6,6 @@ import { View } from 'react-native';
 
 import { GameContext } from '../context/game.context.ts';
 import { FieldStyles as styles } from '../style/field.style.ts';
-import { gameGetCellKeysToAnimate } from '../util/game-get-cell-keys-to-animate.util.ts';
 
 import { BoardLines } from './board-lines.component.tsx';
 import { FieldCell } from './field-cell.component.tsx';
@@ -14,7 +13,21 @@ import { FieldWitnessOverlay } from './field-witness-overlay.component.tsx';
 
 import type { FieldCellRefInterface } from '../interface/field-cell-ref.interface.ts';
 import type { FieldRefInterface } from '../interface/field-ref.interface.ts';
-import type { CellInterface, ScoredCellsInterface } from '@suuudokuuu/generator';
+import type { CellInterface, ScoredCellsInterface, Sudoku } from '@suuudokuuu/generator';
+
+const gameGetCellKeysToAnimate = (sudoku: Sudoku, scored: ScoredCellsInterface) => {
+    const newAnimatedCells = new Set<string>();
+
+    sudoku.Field.forEach(row => {
+        row.forEach(cell => {
+            if (sudoku.isScoredCell(cell, scored)) {
+                newAnimatedCells.add(getCellKey(cell));
+            }
+        });
+    });
+
+    return newAnimatedCells;
+};
 
 interface Props {
     readonly cellSize: number;

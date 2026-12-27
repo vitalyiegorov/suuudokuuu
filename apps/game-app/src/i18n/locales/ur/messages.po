@@ -38,7 +38,7 @@ msgstr "{bestStreak, plural, one {بہترین تسلسل: # دن} other {بہت
 msgid "{cell} cannot be {values}"
 msgstr "{cell} {values} نہیں ہو سکتا"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "{cellName} sees every highlighted digit except one."
 msgstr "{cellName} ایک کے سوا تمام نمایاں ہندسے دیکھتا ہے۔"
 
@@ -110,11 +110,11 @@ msgstr "{hours, plural, one {# گھنٹہ} other {# گھنٹے}}"
 msgid "{keptCount, plural, one {Play keeps your # digit} other {Play keeps your # digits}}"
 msgstr "{keptCount, plural, one {کھیل آپ کا # ہندسہ رکھے گا} other {کھیل آپ کے # ہندسے رکھے گا}}"
 
-#: src/game/util/game-format-list.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{leadingItems} and {lastItem}"
 msgstr "{leadingItems} اور {lastItem}"
 
-#: src/game/util/game-format-list.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{leadingItems} or {lastItem}"
 msgstr "{leadingItems} یا {lastItem}"
 
@@ -287,7 +287,7 @@ msgstr "لاگو کریں اور آگے"
 msgid "Assists"
 msgstr "مددگار سہولتیں"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Assume {cellName} is {value} and follow what it forces."
 msgstr "فرض کریں کہ {cellName} میں {value} ہے اور دیکھیں کہ اس سے کیا کیا لازم آتا ہے۔"
 
@@ -406,7 +406,7 @@ msgstr "بلاک (3×3 خانے)"
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "بلاک {regionNumber} میں صرف ایک خالی خانہ بچا ہے، اس لیے {value} وہیں جائے گا۔"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Box {regionNumber} has one empty cell left."
 msgstr "بلاک {regionNumber} میں صرف ایک خالی خانہ بچا ہے۔"
 
@@ -580,7 +580,7 @@ msgstr "کالم"
 msgid "Column {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "کالم {regionNumber} میں صرف ایک خالی خانہ بچا ہے، اس لیے {value} وہیں جائے گا۔"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Column {regionNumber} has one empty cell left."
 msgstr "کالم {regionNumber} میں صرف ایک خالی خانہ بچا ہے۔"
 
@@ -1123,7 +1123,7 @@ msgstr "بلاک {boxNumber} میں، {valueList} صرف نمایاں خانوں
 msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "بلاک {regionNumber} میں ہندسے {digitList} صرف خانوں {cellList} میں آ سکتے ہیں۔"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In box {regionNumber}, {value} fits in only one cell."
 msgstr "بلاک {regionNumber} میں، {value} صرف ایک خانے میں ہی آ سکتا ہے۔"
 
@@ -1139,7 +1139,7 @@ msgstr "کالم {columnNumber} میں، {valueList} صرف نمایاں خان�
 msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "کالم {regionNumber} میں ہندسے {digitList} صرف خانوں {cellList} میں آ سکتے ہیں۔"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In column {regionNumber}, {value} fits in only one cell."
 msgstr "کالم {regionNumber} میں، {value} صرف ایک خانے میں ہی آ سکتا ہے۔"
 
@@ -1151,7 +1151,7 @@ msgstr "کالم {regionNumber} میں، {value} صرف نشان زدہ خانے
 msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "قطار {regionNumber} میں ہندسے {digitList} صرف خانوں {cellList} میں آ سکتے ہیں۔"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In row {regionNumber}, {value} fits in only one cell."
 msgstr "قطار {regionNumber} میں، {value} صرف ایک خانے میں ہی آ سکتا ہے۔"
 
@@ -1280,11 +1280,11 @@ msgstr "تازہ ترین ڈیولپمنٹ بِلڈ لوڈ ہو رہا ہے…"
 msgid "Look around cell {cellName}."
 msgstr "خانہ {cellName} کے اردگرد دیکھیں۔"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {بلاک {regionNumber} دیکھیں: وہاں # خانہ صرف # ہندسہ رکھ سکتا ہے۔} other {بلاک {regionNumber} دیکھیں: وہاں # خانے صرف انہی # ہندسوں کو رکھ سکتے ہیں۔}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {بلاک {regionNumber} دیکھیں: وہاں # ہندسہ صرف # خانے میں آ سکتا ہے۔} other {بلاک {regionNumber} دیکھیں: وہاں # ہندسے صرف # خانوں میں آ سکتے ہیں۔}}"
 
@@ -1292,11 +1292,11 @@ msgstr "{subsetSize, plural, one {بلاک {regionNumber} دیکھیں: وہاں
 msgid "Look at box {regionNumber}."
 msgstr "بلاک {regionNumber} دیکھیں۔"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {کالم {regionNumber} دیکھیں: وہاں # خانہ صرف # ہندسہ رکھ سکتا ہے۔} other {کالم {regionNumber} دیکھیں: وہاں # خانے صرف انہی # ہندسوں کو رکھ سکتے ہیں۔}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {کالم {regionNumber} دیکھیں: وہاں # ہندسہ صرف # خانے میں آ سکتا ہے۔} other {کالم {regionNumber} دیکھیں: وہاں # ہندسے صرف # خانوں میں آ سکتے ہیں۔}}"
 
@@ -1304,11 +1304,11 @@ msgstr "{subsetSize, plural, one {کالم {regionNumber} دیکھیں: وہاں
 msgid "Look at column {regionNumber}."
 msgstr "کالم {regionNumber} دیکھیں۔"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {قطار {regionNumber} دیکھیں: وہاں # خانہ صرف # ہندسہ رکھ سکتا ہے۔} other {قطار {regionNumber} دیکھیں: وہاں # خانے صرف انہی # ہندسوں کو رکھ سکتے ہیں۔}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {قطار {regionNumber} دیکھیں: وہاں # ہندسہ صرف # خانے میں آ سکتا ہے۔} other {قطار {regionNumber} دیکھیں: وہاں # ہندسے صرف # خانوں میں آ سکتے ہیں۔}}"
 
@@ -1317,7 +1317,6 @@ msgid "Look at row {regionNumber}."
 msgstr "قطار {regionNumber} دیکھیں۔"
 
 #: src/game/component/hint-level-narration.component.tsx
-#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Look at the highlighted cells."
 msgstr "نمایاں خانے دیکھیں۔"
 
@@ -1893,7 +1892,7 @@ msgstr "قطار"
 msgid "Row {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "قطار {regionNumber} میں صرف ایک خالی خانہ بچا ہے، اس لیے {value} وہیں جائے گا۔"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Row {regionNumber} has one empty cell left."
 msgstr "قطار {regionNumber} میں صرف ایک خالی خانہ بچا ہے۔"
 
@@ -2311,7 +2310,7 @@ msgstr "اس ڈیوائس پر کمیٹ کا لنک نہیں کھولا جا س�
 msgid "The highlighted cells hold exactly as many digits as there are cells, so {valueList} can only go in these cells."
 msgstr "نمایاں خانوں میں بالکل اتنے ہی ہندسے ہیں جتنے خانے ہیں، اس لیے {valueList} صرف انہی خانوں میں آ سکتا ہے۔"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "The highlighted cells leave {value} only one place."
 msgstr "نمایاں کردہ خانے {value} کے لیے صرف ایک جگہ چھوڑتے ہیں۔"
 
@@ -2473,7 +2472,7 @@ msgstr "دوبارہ کوشش کریں"
 msgid "Try Again"
 msgstr "دوبارہ کوشش کریں"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Try each highlighted possibility in turn and follow what it forces."
 msgstr "ہر نمایاں امکان کو باری باری آزمائیں اور دیکھیں کہ اس سے کیا کیا لازم آتا ہے۔"
 

@@ -38,7 +38,7 @@ msgstr "{bestStreak, plural, zero {أفضل تتابع: # يوم} one {أفضل 
 msgid "{cell} cannot be {values}"
 msgstr "لا يمكن أن تكون {cell} {values}"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "{cellName} sees every highlighted digit except one."
 msgstr "الخلية {cellName} ترى كل الأرقام المحددة ما عدا رقماً واحداً."
 
@@ -110,11 +110,11 @@ msgstr "{hours, plural, zero {# ساعة} one {# ساعة} two {# ساعتان} 
 msgid "{keptCount, plural, one {Play keeps your # digit} other {Play keeps your # digits}}"
 msgstr "{keptCount, plural, zero {لن تحتفظ اللعبة بأي رقم} one {ستحتفظ اللعبة برقم واحد من أرقامك} two {ستحتفظ اللعبة برقمين من أرقامك} few {ستحتفظ اللعبة بـ # أرقام من أرقامك} many {ستحتفظ اللعبة بـ # رقمًا من أرقامك} other {ستحتفظ اللعبة بـ # رقم من أرقامك}}"
 
-#: src/game/util/game-format-list.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{leadingItems} and {lastItem}"
 msgstr "{leadingItems} و {lastItem}"
 
-#: src/game/util/game-format-list.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{leadingItems} or {lastItem}"
 msgstr "{leadingItems} أو {lastItem}"
 
@@ -287,7 +287,7 @@ msgstr "تطبيق والتالي"
 msgid "Assists"
 msgstr "المساعدات"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Assume {cellName} is {value} and follow what it forces."
 msgstr "افترض أن {cellName} هي {value} وتتبّع ما يفرضه ذلك."
 
@@ -406,7 +406,7 @@ msgstr "مربع (3×3 خانات)"
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "بقي في المربع {regionNumber} خلية فارغة واحدة، لذا توضع {value} هناك."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Box {regionNumber} has one empty cell left."
 msgstr "بقي في المربع {regionNumber} خلية فارغة واحدة."
 
@@ -580,7 +580,7 @@ msgstr "عمود"
 msgid "Column {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "بقي في العمود {regionNumber} خلية فارغة واحدة، لذا توضع {value} هناك."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Column {regionNumber} has one empty cell left."
 msgstr "بقي في العمود {regionNumber} خلية فارغة واحدة."
 
@@ -1123,7 +1123,7 @@ msgstr "في المربع {boxNumber}، لا يمكن لـ {valueList} أن يو
 msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "في المربع {regionNumber}، لا تناسب الأرقام {digitList} إلا الخلايا {cellList}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In box {regionNumber}, {value} fits in only one cell."
 msgstr "في المربع {regionNumber}، لا يمكن لـ {value} أن يوضع إلا في خلية واحدة."
 
@@ -1139,7 +1139,7 @@ msgstr "في العمود {columnNumber}، لا يمكن لـ {valueList} أن �
 msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "في العمود {regionNumber}، لا تناسب الأرقام {digitList} إلا الخلايا {cellList}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In column {regionNumber}, {value} fits in only one cell."
 msgstr "في العمود {regionNumber}، لا يمكن لـ {value} أن يوضع إلا في خلية واحدة."
 
@@ -1151,7 +1151,7 @@ msgstr "في العمود {regionNumber}، لا يمكن لـ {value} أن يو�
 msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "في الصف {regionNumber}، لا تناسب الأرقام {digitList} إلا الخلايا {cellList}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In row {regionNumber}, {value} fits in only one cell."
 msgstr "في الصف {regionNumber}، لا يمكن لـ {value} أن يوضع إلا في خلية واحدة."
 
@@ -1280,11 +1280,11 @@ msgstr "جارٍ تحميل أحدث إصدار تطوير…"
 msgid "Look around cell {cellName}."
 msgstr "انظر حول الخلية {cellName}."
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, zero {انظر إلى المربع {regionNumber}: لا توجد خلايا هناك تحمل أرقامًا محددة (#).} one {انظر إلى المربع {regionNumber}: خلية واحدة هناك لا تحمل إلا رقمًا واحدًا.} two {انظر إلى المربع {regionNumber}: خليتان هناك لا تحملان إلا الرقمين نفسيهما.} few {انظر إلى المربع {regionNumber}: # خلايا هناك لا تحمل إلا الأرقام نفسها، وعددها #.} many {انظر إلى المربع {regionNumber}: # خلية هناك لا تحمل إلا الأرقام نفسها، وعددها #.} other {انظر إلى المربع {regionNumber}: # خلية هناك لا تحمل إلا الأرقام نفسها، وعددها #.}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, zero {انظر إلى المربع {regionNumber}: لا توجد أرقام هناك تناسب خلايا محددة (#).} one {انظر إلى المربع {regionNumber}: رقم واحد هناك لا يناسب إلا خلية واحدة.} two {انظر إلى المربع {regionNumber}: رقمان هناك لا يناسبان إلا خليتين.} few {انظر إلى المربع {regionNumber}: # أرقام هناك لا تناسب إلا # خلايا.} many {انظر إلى المربع {regionNumber}: # رقمًا هناك لا تناسب إلا # خلية.} other {انظر إلى المربع {regionNumber}: # رقم هناك لا تناسب إلا # خلية.}}"
 
@@ -1292,11 +1292,11 @@ msgstr "{subsetSize, plural, zero {انظر إلى المربع {regionNumber}: 
 msgid "Look at box {regionNumber}."
 msgstr "انظر إلى المربع {regionNumber}."
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, zero {انظر إلى العمود {regionNumber}: لا توجد خلايا هناك تحمل أرقامًا محددة (#).} one {انظر إلى العمود {regionNumber}: خلية واحدة هناك لا تحمل إلا رقمًا واحدًا.} two {انظر إلى العمود {regionNumber}: خليتان هناك لا تحملان إلا الرقمين نفسيهما.} few {انظر إلى العمود {regionNumber}: # خلايا هناك لا تحمل إلا الأرقام نفسها، وعددها #.} many {انظر إلى العمود {regionNumber}: # خلية هناك لا تحمل إلا الأرقام نفسها، وعددها #.} other {انظر إلى العمود {regionNumber}: # خلية هناك لا تحمل إلا الأرقام نفسها، وعددها #.}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, zero {انظر إلى العمود {regionNumber}: لا توجد أرقام هناك تناسب خلايا محددة (#).} one {انظر إلى العمود {regionNumber}: رقم واحد هناك لا يناسب إلا خلية واحدة.} two {انظر إلى العمود {regionNumber}: رقمان هناك لا يناسبان إلا خليتين.} few {انظر إلى العمود {regionNumber}: # أرقام هناك لا تناسب إلا # خلايا.} many {انظر إلى العمود {regionNumber}: # رقمًا هناك لا تناسب إلا # خلية.} other {انظر إلى العمود {regionNumber}: # رقم هناك لا تناسب إلا # خلية.}}"
 
@@ -1304,11 +1304,11 @@ msgstr "{subsetSize, plural, zero {انظر إلى العمود {regionNumber}: 
 msgid "Look at column {regionNumber}."
 msgstr "انظر إلى العمود {regionNumber}."
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, zero {انظر إلى الصف {regionNumber}: لا توجد خلايا هناك تحمل أرقامًا محددة (#).} one {انظر إلى الصف {regionNumber}: خلية واحدة هناك لا تحمل إلا رقمًا واحدًا.} two {انظر إلى الصف {regionNumber}: خليتان هناك لا تحملان إلا الرقمين نفسيهما.} few {انظر إلى الصف {regionNumber}: # خلايا هناك لا تحمل إلا الأرقام نفسها، وعددها #.} many {انظر إلى الصف {regionNumber}: # خلية هناك لا تحمل إلا الأرقام نفسها، وعددها #.} other {انظر إلى الصف {regionNumber}: # خلية هناك لا تحمل إلا الأرقام نفسها، وعددها #.}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, zero {انظر إلى الصف {regionNumber}: لا توجد أرقام هناك تناسب خلايا محددة (#).} one {انظر إلى الصف {regionNumber}: رقم واحد هناك لا يناسب إلا خلية واحدة.} two {انظر إلى الصف {regionNumber}: رقمان هناك لا يناسبان إلا خليتين.} few {انظر إلى الصف {regionNumber}: # أرقام هناك لا تناسب إلا # خلايا.} many {انظر إلى الصف {regionNumber}: # رقمًا هناك لا تناسب إلا # خلية.} other {انظر إلى الصف {regionNumber}: # رقم هناك لا تناسب إلا # خلية.}}"
 
@@ -1317,7 +1317,6 @@ msgid "Look at row {regionNumber}."
 msgstr "انظر إلى الصف {regionNumber}."
 
 #: src/game/component/hint-level-narration.component.tsx
-#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Look at the highlighted cells."
 msgstr "انظر إلى الخلايا المحددة."
 
@@ -1893,7 +1892,7 @@ msgstr "صف"
 msgid "Row {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "بقي في الصف {regionNumber} خلية فارغة واحدة، لذا توضع {value} هناك."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Row {regionNumber} has one empty cell left."
 msgstr "بقي في الصف {regionNumber} خلية فارغة واحدة."
 
@@ -2311,7 +2310,7 @@ msgstr "تعذّر فتح رابط الالتزام على هذا الجهاز."
 msgid "The highlighted cells hold exactly as many digits as there are cells, so {valueList} can only go in these cells."
 msgstr "تحتوي الخلايا المحددة على عدد من الأرقام يساوي عدد الخلايا تماماً، لذا لا يمكن أن يوضع {valueList} إلا في هذه الخلايا."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "The highlighted cells leave {value} only one place."
 msgstr "الخلايا المحددة لا تترك لـ {value} إلا مكاناً واحداً."
 
@@ -2473,7 +2472,7 @@ msgstr "حاول مجددًا"
 msgid "Try Again"
 msgstr "حاول مجددًا"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Try each highlighted possibility in turn and follow what it forces."
 msgstr "جرّب كل احتمال محدد بدوره وتتبّع ما يفرضه."
 

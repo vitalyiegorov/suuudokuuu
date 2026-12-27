@@ -1,4 +1,5 @@
-import { findHintStepScript } from '@suuudokuuu/field-core';
+import { findHintStepScript, HintLevelEnum } from '@suuudokuuu/field-core';
+import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import * as Effect from 'effect/Effect';
 import { use, useEffect, useRef, useState } from 'react';
 
@@ -8,9 +9,20 @@ import { logErrorCause } from '../../@generic/util/log-error-cause.util.ts';
 import { appRuntime } from '../../storage/runtime/app.runtime.ts';
 import { LoaderPaintDelayMillisecondsConstant } from '../constant/loader-paint-delay-milliseconds.constant.ts';
 import { GameContext } from '../context/game.context.ts';
-import { gameStartHintStepScript } from '../util/game-start-hint-step-script.util.ts';
+import { runCurrentRunCommand } from '../util/run-current-run-command.util.ts';
 
+import type { FieldEngine, StepScriptInterface } from '@suuudokuuu/field-core';
 import type * as Fiber from 'effect/Fiber';
+
+const gameStartHintStepScript = (engine: FieldEngine, stepScript: StepScriptInterface): void => {
+    if (stepScript.technique === SolutionTechniqueEnum.Guess) {
+        engine.startStepScript(stepScript);
+    } else {
+        engine.startStepScript(stepScript, HintLevelEnum.TECHNIQUE);
+    }
+
+    void runCurrentRunCommand(currentRunService => currentRunService.openHint(stepScript.technique)).catch(emptyFn);
+};
 
 export const useHintSearch = () => {
     const { engine } = use(GameContext);

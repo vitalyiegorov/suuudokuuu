@@ -1,5 +1,7 @@
 import { plural } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
+import { TimelineEventKindEnum } from '@suuudokuuu/encoder';
+import { SolutionTechniqueEnum } from '@suuudokuuu/techniques';
 import * as Effect from 'effect/Effect';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
@@ -7,15 +9,41 @@ import { View } from 'react-native';
 import { isNotEmptyArray, isNotEmptyString } from '@rnw-community/shared';
 
 import { logErrorCause } from '../../@generic/util/log-error-cause.util.ts';
+import { getRunTechniqueEvents } from '../../challenge/util/get-run-technique-events.util.ts';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
+import { decodeSharedGameState } from '../../game/util/decode-shared-game-state.util.ts';
 import { appRuntime } from '../../storage/runtime/app.runtime.ts';
 import { CompletedGameTechniqueSummarySelectorsEnum } from '../enum/completed-game-technique-summary-selectors.enum.ts';
 import { CompletedGameTechniqueSummaryStyles as styles } from '../style/completed-game-technique-summary.style.ts';
-import { getCompletedGameTechniqueSummary } from '../util/get-completed-game-technique-summary.util.ts';
+import { getReplayTimeline } from '../util/get-replay-timeline.util.ts';
+import { historyGetTechniqueUsageList } from '../util/history-get-technique-usage-list.util.ts';
 
 import { HistoryTechniqueChip } from './history-technique-chip.component.tsx';
 
 import type { CompletedGameSummaryInterface } from '../interface/completed-game-summary.interface.ts';
+
+const CompletedGameTechniqueSummaryLimit = 3;
+
+const getCompletedGameTechniqueSummary = (encodedState: string): CompletedGameSummaryInterface => {
+    const { gameState } = decodeSharedGameState(encodedState);
+    const timeline = getReplayTimeline(gameState);
+    const hintedTechniques = timeline.events.flatMap(event =>
+        event.kind === TimelineEventKindEnum.Cell && event.hinted === true ? [event.technique] : []
+    );
+    const revealCount = hintedTechniques.filter(technique => technique === SolutionTechniqueEnum.Guess).length;
+    const hintMarkerCount = gameState.timelineEvents.filter(event => event.kind === TimelineEventKindEnum.Hint).length;
+    const usageCounts: Partial<Record<SolutionTechniqueEnum, number>> = {};
+
+    for (const event of getRunTechniqueEvents(timeline.events, timeline.givens)) {
+        usageCounts[event.technique] = (usageCounts[event.technique] ?? 0) + 1;
+    }
+
+    return {
+        techniqueUsageList: historyGetTechniqueUsageList(usageCounts).slice(0, CompletedGameTechniqueSummaryLimit),
+        hintCount: Math.max(hintMarkerCount, hintedTechniques.length) - revealCount,
+        revealCount
+    };
+};
 
 interface Props {
     readonly encodedState: string;

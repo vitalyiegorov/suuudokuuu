@@ -38,7 +38,7 @@ msgstr "{bestStreak, plural, other {最长连续：# 天}}"
 msgid "{cell} cannot be {values}"
 msgstr "{cell} 不可能是 {values}"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "{cellName} sees every highlighted digit except one."
 msgstr "{cellName} 已看到除一个之外的所有突出显示的数字。"
 
@@ -110,11 +110,11 @@ msgstr "{hours, plural, other {# 小时}}"
 msgid "{keptCount, plural, one {Play keeps your # digit} other {Play keeps your # digits}}"
 msgstr "{keptCount, plural, other {游戏将保留你填写的 # 个数字}}"
 
-#: src/game/util/game-format-list.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{leadingItems} and {lastItem}"
 msgstr "{leadingItems} 和 {lastItem}"
 
-#: src/game/util/game-format-list.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{leadingItems} or {lastItem}"
 msgstr "{leadingItems} 或 {lastItem}"
 
@@ -287,7 +287,7 @@ msgstr "应用并继续"
 msgid "Assists"
 msgstr "辅助操作"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Assume {cellName} is {value} and follow what it forces."
 msgstr "假设 {cellName} 是 {value}，然后推演它迫使出的结果。"
 
@@ -406,7 +406,7 @@ msgstr "宫（3×3 格）"
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "宫 {regionNumber} 只剩一个空格，{value} 应填在那里。"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Box {regionNumber} has one empty cell left."
 msgstr "宫 {regionNumber} 只剩一个空格。"
 
@@ -580,7 +580,7 @@ msgstr "列"
 msgid "Column {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "第 {regionNumber} 列只剩一个空格，{value} 应填在那里。"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Column {regionNumber} has one empty cell left."
 msgstr "第 {regionNumber} 列只剩一个空格。"
 
@@ -1123,7 +1123,7 @@ msgstr "在宫 {boxNumber} 中，{valueList} 只能填入突出显示的单元�
 msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "在宫 {regionNumber} 中，数字 {digitList} 只能填入单元格 {cellList}。"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In box {regionNumber}, {value} fits in only one cell."
 msgstr "在宫 {regionNumber} 中，{value} 只能填入一个单元格。"
 
@@ -1139,7 +1139,7 @@ msgstr "在第 {columnNumber} 列中，{valueList} 只能填入突出显示的�
 msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "在第 {regionNumber} 列中，数字 {digitList} 只能填入单元格 {cellList}。"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In column {regionNumber}, {value} fits in only one cell."
 msgstr "在第 {regionNumber} 列中，{value} 只能填入一个单元格。"
 
@@ -1151,7 +1151,7 @@ msgstr "在第 {regionNumber} 列中，{value} 只能填入标记的单元格。
 msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "在第 {regionNumber} 行中，数字 {digitList} 只能填入单元格 {cellList}。"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In row {regionNumber}, {value} fits in only one cell."
 msgstr "在第 {regionNumber} 行中，{value} 只能填入一个单元格。"
 
@@ -1280,11 +1280,11 @@ msgstr "正在加载最新开发版本…"
 msgid "Look around cell {cellName}."
 msgstr "请看单元格 {cellName} 周围。"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, other {请看第 {regionNumber} 宫：其中 # 个单元格只能填入相同的 # 个数字。}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, other {请看第 {regionNumber} 宫：其中 # 个数字只能填入 # 个单元格。}}"
 
@@ -1292,11 +1292,11 @@ msgstr "{subsetSize, plural, other {请看第 {regionNumber} 宫：其中 # 个�
 msgid "Look at box {regionNumber}."
 msgstr "请看第 {regionNumber} 宫。"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, other {请看第 {regionNumber} 列：其中 # 个单元格只能填入相同的 # 个数字。}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, other {请看第 {regionNumber} 列：其中 # 个数字只能填入 # 个单元格。}}"
 
@@ -1304,11 +1304,11 @@ msgstr "{subsetSize, plural, other {请看第 {regionNumber} 列：其中 # 个�
 msgid "Look at column {regionNumber}."
 msgstr "请看第 {regionNumber} 列。"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, other {请看第 {regionNumber} 行：其中 # 个单元格只能填入相同的 # 个数字。}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, other {请看第 {regionNumber} 行：其中 # 个数字只能填入 # 个单元格。}}"
 
@@ -1317,7 +1317,6 @@ msgid "Look at row {regionNumber}."
 msgstr "请看第 {regionNumber} 行。"
 
 #: src/game/component/hint-level-narration.component.tsx
-#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Look at the highlighted cells."
 msgstr "请看突出显示的单元格。"
 
@@ -1893,7 +1892,7 @@ msgstr "行"
 msgid "Row {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "第 {regionNumber} 行只剩一个空格，{value} 应填在那里。"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Row {regionNumber} has one empty cell left."
 msgstr "第 {regionNumber} 行只剩一个空格。"
 
@@ -2311,7 +2310,7 @@ msgstr "无法在此设备上打开提交链接。"
 msgid "The highlighted cells hold exactly as many digits as there are cells, so {valueList} can only go in these cells."
 msgstr "突出显示的单元格中数字的个数恰好等于单元格的个数，因此 {valueList} 只能填入这些单元格。"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "The highlighted cells leave {value} only one place."
 msgstr "突出显示的单元格只给 {value} 留下一个位置。"
 
@@ -2473,7 +2472,7 @@ msgstr "重试"
 msgid "Try Again"
 msgstr "重试"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Try each highlighted possibility in turn and follow what it forces."
 msgstr "依次尝试每种突出显示的可能性，并推演它迫使出的结果。"
 

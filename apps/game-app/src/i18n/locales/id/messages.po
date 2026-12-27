@@ -38,7 +38,7 @@ msgstr "{bestStreak, plural, one {Rentetan terbaik: # hari} other {Rentetan terb
 msgid "{cell} cannot be {values}"
 msgstr "{cell} tidak bisa {values}"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "{cellName} sees every highlighted digit except one."
 msgstr "{cellName} melihat semua angka yang disorot kecuali satu."
 
@@ -110,11 +110,11 @@ msgstr "{hours, plural, one {# jam} other {# jam}}"
 msgid "{keptCount, plural, one {Play keeps your # digit} other {Play keeps your # digits}}"
 msgstr "{keptCount, plural, other {Permainan menyimpan # angka Anda}}"
 
-#: src/game/util/game-format-list.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{leadingItems} and {lastItem}"
 msgstr "{leadingItems} dan {lastItem}"
 
-#: src/game/util/game-format-list.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{leadingItems} or {lastItem}"
 msgstr "{leadingItems} atau {lastItem}"
 
@@ -287,7 +287,7 @@ msgstr "Terapkan & berikutnya"
 msgid "Assists"
 msgstr "Bantuan"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Assume {cellName} is {value} and follow what it forces."
 msgstr "Anggap {cellName} adalah {value} dan ikuti apa yang dipaksakannya."
 
@@ -406,7 +406,7 @@ msgstr "Kotak (3×3 sel)"
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "Kotak {regionNumber} hanya menyisakan satu sel kosong, jadi {value} ditempatkan di sana."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Box {regionNumber} has one empty cell left."
 msgstr "Kotak {regionNumber} hanya menyisakan satu sel kosong."
 
@@ -580,7 +580,7 @@ msgstr "Kolom"
 msgid "Column {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "Kolom {regionNumber} hanya menyisakan satu sel kosong, jadi {value} ditempatkan di sana."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Column {regionNumber} has one empty cell left."
 msgstr "Kolom {regionNumber} hanya menyisakan satu sel kosong."
 
@@ -1123,7 +1123,7 @@ msgstr "Di kotak {boxNumber}, {valueList} hanya muat di sel yang disorot, dan se
 msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "Di kotak {regionNumber}, angka {digitList} hanya muat di sel {cellList}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In box {regionNumber}, {value} fits in only one cell."
 msgstr "Di kotak {regionNumber}, {value} hanya muat di satu sel."
 
@@ -1139,7 +1139,7 @@ msgstr "Di kolom {columnNumber}, {valueList} hanya muat di sel yang disorot, dan
 msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "Di kolom {regionNumber}, angka {digitList} hanya muat di sel {cellList}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In column {regionNumber}, {value} fits in only one cell."
 msgstr "Di kolom {regionNumber}, {value} hanya muat di satu sel."
 
@@ -1151,7 +1151,7 @@ msgstr "Di kolom {regionNumber}, {value} hanya muat di sel yang ditandai."
 msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "Di baris {regionNumber}, angka {digitList} hanya muat di sel {cellList}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In row {regionNumber}, {value} fits in only one cell."
 msgstr "Di baris {regionNumber}, {value} hanya muat di satu sel."
 
@@ -1280,11 +1280,11 @@ msgstr "Memuat build pengembangan terbaru…"
 msgid "Look around cell {cellName}."
 msgstr "Lihat sekitar sel {cellName}."
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, other {Lihat kotak {regionNumber}: # sel di sana hanya bisa berisi # angka yang sama.}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, other {Lihat kotak {regionNumber}: # angka di sana hanya muat di # sel.}}"
 
@@ -1292,11 +1292,11 @@ msgstr "{subsetSize, plural, other {Lihat kotak {regionNumber}: # angka di sana 
 msgid "Look at box {regionNumber}."
 msgstr "Lihat kotak {regionNumber}."
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, other {Lihat kolom {regionNumber}: # sel di sana hanya bisa berisi # angka yang sama.}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, other {Lihat kolom {regionNumber}: # angka di sana hanya muat di # sel.}}"
 
@@ -1304,11 +1304,11 @@ msgstr "{subsetSize, plural, other {Lihat kolom {regionNumber}: # angka di sana 
 msgid "Look at column {regionNumber}."
 msgstr "Lihat kolom {regionNumber}."
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, other {Lihat baris {regionNumber}: # sel di sana hanya bisa berisi # angka yang sama.}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, other {Lihat baris {regionNumber}: # angka di sana hanya muat di # sel.}}"
 
@@ -1317,7 +1317,6 @@ msgid "Look at row {regionNumber}."
 msgstr "Lihat baris {regionNumber}."
 
 #: src/game/component/hint-level-narration.component.tsx
-#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Look at the highlighted cells."
 msgstr "Lihat sel yang disorot."
 
@@ -1893,7 +1892,7 @@ msgstr "Baris"
 msgid "Row {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "Baris {regionNumber} hanya menyisakan satu sel kosong, jadi {value} ditempatkan di sana."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Row {regionNumber} has one empty cell left."
 msgstr "Baris {regionNumber} hanya menyisakan satu sel kosong."
 
@@ -2311,7 +2310,7 @@ msgstr "Tautan commit tidak dapat dibuka di perangkat ini."
 msgid "The highlighted cells hold exactly as many digits as there are cells, so {valueList} can only go in these cells."
 msgstr "Sel yang disorot memuat angka sebanyak jumlah selnya, sehingga {valueList} hanya bisa berada di sel-sel ini."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "The highlighted cells leave {value} only one place."
 msgstr "Sel yang disorot hanya menyisakan satu tempat untuk {value}."
 
@@ -2473,7 +2472,7 @@ msgstr "Coba lagi"
 msgid "Try Again"
 msgstr "Coba lagi"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Try each highlighted possibility in turn and follow what it forces."
 msgstr "Coba setiap kemungkinan yang disorot satu per satu dan ikuti apa yang dipaksakannya."
 

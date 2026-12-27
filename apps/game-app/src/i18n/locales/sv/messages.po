@@ -38,7 +38,7 @@ msgstr "{bestStreak, plural, one {Bästa svit: # dag} other {Bästa svit: # daga
 msgid "{cell} cannot be {values}"
 msgstr "{cell} kan inte vara {values}"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "{cellName} sees every highlighted digit except one."
 msgstr "{cellName} ser alla markerade siffror utom en."
 
@@ -110,11 +110,11 @@ msgstr "{hours, plural, one {# tim} other {# tim}}"
 msgid "{keptCount, plural, one {Play keeps your # digit} other {Play keeps your # digits}}"
 msgstr "{keptCount, plural, one {Spela behåller din # siffra} other {Spela behåller dina # siffror}}"
 
-#: src/game/util/game-format-list.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{leadingItems} and {lastItem}"
 msgstr "{leadingItems} och {lastItem}"
 
-#: src/game/util/game-format-list.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{leadingItems} or {lastItem}"
 msgstr "{leadingItems} eller {lastItem}"
 
@@ -287,7 +287,7 @@ msgstr "Använd och nästa"
 msgid "Assists"
 msgstr "Hjälpmedel"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Assume {cellName} is {value} and follow what it forces."
 msgstr "Anta att {cellName} är {value} och följ vad det tvingar fram."
 
@@ -406,7 +406,7 @@ msgstr "Ruta (3×3 celler)"
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "Block {regionNumber} har bara en tom cell kvar, så {value} hamnar där."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Box {regionNumber} has one empty cell left."
 msgstr "Block {regionNumber} har bara en tom cell kvar."
 
@@ -580,7 +580,7 @@ msgstr "Kolumn"
 msgid "Column {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "Kolumn {regionNumber} har bara en tom cell kvar, så {value} hamnar där."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Column {regionNumber} has one empty cell left."
 msgstr "Kolumn {regionNumber} har bara en tom cell kvar."
 
@@ -1123,7 +1123,7 @@ msgstr "I block {boxNumber} passar {valueList} bara i de framhävda cellerna, oc
 msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "I block {regionNumber} får siffrorna {digitList} bara plats i cellerna {cellList}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In box {regionNumber}, {value} fits in only one cell."
 msgstr "I block {regionNumber} passar {value} bara i en cell."
 
@@ -1139,7 +1139,7 @@ msgstr "I kolumn {columnNumber} passar {valueList} bara i de framhävda cellerna
 msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "I kolumn {regionNumber} får siffrorna {digitList} bara plats i cellerna {cellList}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In column {regionNumber}, {value} fits in only one cell."
 msgstr "I kolumn {regionNumber} passar {value} bara i en cell."
 
@@ -1151,7 +1151,7 @@ msgstr "I kolumn {regionNumber} passar {value} bara i den markerade cellen."
 msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "I rad {regionNumber} får siffrorna {digitList} bara plats i cellerna {cellList}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In row {regionNumber}, {value} fits in only one cell."
 msgstr "I rad {regionNumber} passar {value} bara i en cell."
 
@@ -1280,11 +1280,11 @@ msgstr "Läser in den senaste utvecklingsversionen…"
 msgid "Look around cell {cellName}."
 msgstr "Titta runt cellen {cellName}."
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Titta på ruta {regionNumber}: # cell där kan bara innehålla # siffra.} other {Titta på ruta {regionNumber}: # celler där kan bara innehålla samma # siffror.}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Titta på ruta {regionNumber}: # siffra får bara plats i # cell.} other {Titta på ruta {regionNumber}: # siffror får bara plats i # celler.}}"
 
@@ -1292,11 +1292,11 @@ msgstr "{subsetSize, plural, one {Titta på ruta {regionNumber}: # siffra får b
 msgid "Look at box {regionNumber}."
 msgstr "Titta på ruta {regionNumber}."
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Titta på kolumn {regionNumber}: # cell där kan bara innehålla # siffra.} other {Titta på kolumn {regionNumber}: # celler där kan bara innehålla samma # siffror.}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Titta på kolumn {regionNumber}: # siffra får bara plats i # cell.} other {Titta på kolumn {regionNumber}: # siffror får bara plats i # celler.}}"
 
@@ -1304,11 +1304,11 @@ msgstr "{subsetSize, plural, one {Titta på kolumn {regionNumber}: # siffra får
 msgid "Look at column {regionNumber}."
 msgstr "Titta på kolumn {regionNumber}."
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Titta på rad {regionNumber}: # cell där kan bara innehålla # siffra.} other {Titta på rad {regionNumber}: # celler där kan bara innehålla samma # siffror.}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Titta på rad {regionNumber}: # siffra får bara plats i # cell.} other {Titta på rad {regionNumber}: # siffror får bara plats i # celler.}}"
 
@@ -1317,7 +1317,6 @@ msgid "Look at row {regionNumber}."
 msgstr "Titta på rad {regionNumber}."
 
 #: src/game/component/hint-level-narration.component.tsx
-#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Look at the highlighted cells."
 msgstr "Titta på de framhävda cellerna."
 
@@ -1893,7 +1892,7 @@ msgstr "Rad"
 msgid "Row {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "Rad {regionNumber} har bara en tom cell kvar, så {value} hamnar där."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Row {regionNumber} has one empty cell left."
 msgstr "Rad {regionNumber} har bara en tom cell kvar."
 
@@ -2311,7 +2310,7 @@ msgstr "Commit-länken kunde inte öppnas på den här enheten."
 msgid "The highlighted cells hold exactly as many digits as there are cells, so {valueList} can only go in these cells."
 msgstr "De framhävda cellerna rymmer exakt lika många siffror som det finns celler, så {valueList} kan bara stå i dessa celler."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "The highlighted cells leave {value} only one place."
 msgstr "De markerade cellerna lämnar bara en plats åt {value}."
 
@@ -2473,7 +2472,7 @@ msgstr "Försök igen"
 msgid "Try Again"
 msgstr "Försök igen"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Try each highlighted possibility in turn and follow what it forces."
 msgstr "Pröva varje markerad möjlighet i tur och ordning och följ vad den tvingar fram."
 

@@ -40,7 +40,7 @@ msgstr "{bestStreak, plural, one {Найкраща серія: # день} few {
 msgid "{cell} cannot be {values}"
 msgstr "{cell} не може бути {values}"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "{cellName} sees every highlighted digit except one."
 msgstr "{cellName} бачить усі підсвічені цифри, крім однієї."
 
@@ -112,11 +112,11 @@ msgstr "{hours, plural, one {# год} few {# год} many {# год} other {# �
 msgid "{keptCount, plural, one {Play keeps your # digit} other {Play keeps your # digits}}"
 msgstr "{keptCount, plural, one {Гра збереже # вашу цифру} few {Гра збереже ваші # цифри} many {Гра збереже ваших # цифр} other {Гра збереже # вашої цифри}}"
 
-#: src/game/util/game-format-list.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{leadingItems} and {lastItem}"
 msgstr "{leadingItems} і {lastItem}"
 
-#: src/game/util/game-format-list.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{leadingItems} or {lastItem}"
 msgstr "{leadingItems} або {lastItem}"
 
@@ -289,7 +289,7 @@ msgstr "Застосувати й далі"
 msgid "Assists"
 msgstr "Допоміжні дії"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Assume {cellName} is {value} and follow what it forces."
 msgstr "Припустіть, що в {cellName} стоїть {value}, і простежте, що з цього випливає."
 
@@ -408,7 +408,7 @@ msgstr "Блок (3×3 клітинки)"
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "У блоці {regionNumber} лишилась одна порожня клітинка — там стоїть {value}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Box {regionNumber} has one empty cell left."
 msgstr "У блоці {regionNumber} лишилась одна порожня клітинка."
 
@@ -582,7 +582,7 @@ msgstr "Стовпець"
 msgid "Column {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "У стовпці {regionNumber} лишилась одна порожня клітинка — там стоїть {value}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Column {regionNumber} has one empty cell left."
 msgstr "У стовпці {regionNumber} лишилась одна порожня клітинка."
 
@@ -1125,7 +1125,7 @@ msgstr "У блоці {boxNumber} цифра {valueList} може стояти �
 msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "У блоці {regionNumber} цифри {digitList} можуть стояти лише в клітинках {cellList}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In box {regionNumber}, {value} fits in only one cell."
 msgstr "У блоці {regionNumber} цифра {value} може стояти лише в одній клітинці."
 
@@ -1141,7 +1141,7 @@ msgstr "У стовпці {columnNumber} цифра {valueList} може сто�
 msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "У стовпці {regionNumber} цифри {digitList} можуть стояти лише в клітинках {cellList}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In column {regionNumber}, {value} fits in only one cell."
 msgstr "У стовпці {regionNumber} цифра {value} може стояти лише в одній клітинці."
 
@@ -1153,7 +1153,7 @@ msgstr "У стовпці {regionNumber} цифра {value} може стоят�
 msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "У рядку {regionNumber} цифри {digitList} можуть стояти лише в клітинках {cellList}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In row {regionNumber}, {value} fits in only one cell."
 msgstr "У рядку {regionNumber} цифра {value} може стояти лише в одній клітинці."
 
@@ -1282,11 +1282,11 @@ msgstr "Завантаження найновішої збірки для роз
 msgid "Look around cell {cellName}."
 msgstr "Подивіться навколо клітинки {cellName}."
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Подивіться на блок {regionNumber}: # клітинка там може містити лише ту саму # цифру.} few {Подивіться на блок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.} many {Подивіться на блок {regionNumber}: # клітинок там можуть містити лише ті самі # цифр.} other {Подивіться на блок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Подивіться на блок {regionNumber}: # цифра там може стояти лише в # клітинці.} few {Подивіться на блок {regionNumber}: # цифри там можуть стояти лише в # клітинках.} many {Подивіться на блок {regionNumber}: # цифр там можуть стояти лише в # клітинках.} other {Подивіться на блок {regionNumber}: # цифри там можуть стояти лише в # клітинках.}}"
 
@@ -1294,11 +1294,11 @@ msgstr "{subsetSize, plural, one {Подивіться на блок {regionNumb
 msgid "Look at box {regionNumber}."
 msgstr "Подивіться на блок {regionNumber}."
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Подивіться на стовпець {regionNumber}: # клітинка там може містити лише ту саму # цифру.} few {Подивіться на стовпець {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.} many {Подивіться на стовпець {regionNumber}: # клітинок там можуть містити лише ті самі # цифр.} other {Подивіться на стовпець {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Подивіться на стовпець {regionNumber}: # цифра там може стояти лише в # клітинці.} few {Подивіться на стовпець {regionNumber}: # цифри там можуть стояти лише в # клітинках.} many {Подивіться на стовпець {regionNumber}: # цифр там можуть стояти лише в # клітинках.} other {Подивіться на стовпець {regionNumber}: # цифри там можуть стояти лише в # клітинках.}}"
 
@@ -1306,11 +1306,11 @@ msgstr "{subsetSize, plural, one {Подивіться на стовпець {re
 msgid "Look at column {regionNumber}."
 msgstr "Подивіться на стовпець {regionNumber}."
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Подивіться на рядок {regionNumber}: # клітинка там може містити лише ту саму # цифру.} few {Подивіться на рядок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.} many {Подивіться на рядок {regionNumber}: # клітинок там можуть містити лише ті самі # цифр.} other {Подивіться на рядок {regionNumber}: # клітинки там можуть містити лише ті самі # цифри.}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Подивіться на рядок {regionNumber}: # цифра там може стояти лише в # клітинці.} few {Подивіться на рядок {regionNumber}: # цифри там можуть стояти лише в # клітинках.} many {Подивіться на рядок {regionNumber}: # цифр там можуть стояти лише в # клітинках.} other {Подивіться на рядок {regionNumber}: # цифри там можуть стояти лише в # клітинках.}}"
 
@@ -1319,7 +1319,6 @@ msgid "Look at row {regionNumber}."
 msgstr "Подивіться на рядок {regionNumber}."
 
 #: src/game/component/hint-level-narration.component.tsx
-#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Look at the highlighted cells."
 msgstr "Подивіться на підсвічені клітинки."
 
@@ -1895,7 +1894,7 @@ msgstr "Рядок"
 msgid "Row {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "У рядку {regionNumber} лишилась одна порожня клітинка — там стоїть {value}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Row {regionNumber} has one empty cell left."
 msgstr "У рядку {regionNumber} лишилась одна порожня клітинка."
 
@@ -2313,7 +2312,7 @@ msgstr "Не вдалося відкрити посилання на коміт 
 msgid "The highlighted cells hold exactly as many digits as there are cells, so {valueList} can only go in these cells."
 msgstr "Підсвічені клітинки містять рівно стільки цифр, скільки є клітинок, тож {valueList} може стояти лише в цих клітинках."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "The highlighted cells leave {value} only one place."
 msgstr "Підсвічені клітинки залишають цифрі {value} лише одне місце."
 
@@ -2475,7 +2474,7 @@ msgstr "Спробувати ще раз"
 msgid "Try Again"
 msgstr "Спробувати ще раз"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Try each highlighted possibility in turn and follow what it forces."
 msgstr "Спробуйте по черзі кожну підсвічену можливість і простежте, що з неї випливає."
 

@@ -10,7 +10,6 @@ import { ListConjunctionEnum } from '../enum/list-conjunction.enum.ts';
 import { NarrationFamilyEnum } from '../enum/narration-family.enum.ts';
 
 import { gameFindSubset } from './game-find-subset.util.ts';
-import { gameFormatList } from './game-format-list.util.ts';
 import { gameGetCellName } from './game-get-cell-name.util.ts';
 
 import type { I18n, MessageDescriptor } from '@lingui/core';
@@ -35,6 +34,18 @@ const nakedStrikes: Partial<Record<HintRegionKindEnum, RegionSentenceType>> = {
     [HintRegionKindEnum.ROW]: (regionNumber, digitList) => msg`So ${digitList} cannot go anywhere else in row ${regionNumber}.`,
     [HintRegionKindEnum.COLUMN]: (regionNumber, digitList) => msg`So ${digitList} cannot go anywhere else in column ${regionNumber}.`,
     [HintRegionKindEnum.BOX]: (regionNumber, digitList) => msg`So ${digitList} cannot go anywhere else in box ${regionNumber}.`
+};
+
+const conjunctionMessages: Record<ListConjunctionEnum, (leadingItems: string, lastItem: string) => MessageDescriptor> = {
+    [ListConjunctionEnum.AND]: (leadingItems, lastItem) => msg`${leadingItems} and ${lastItem}`,
+    [ListConjunctionEnum.OR]: (leadingItems, lastItem) => msg`${leadingItems} or ${lastItem}`
+};
+
+const gameFormatList = (items: readonly (number | string)[], conjunction: ListConjunctionEnum, i18n: I18n): string => {
+    const itemNames = items.map(String);
+    const lastItem = itemNames.at(-1) ?? '';
+
+    return itemNames.length < 2 ? lastItem : i18n._(conjunctionMessages[conjunction](itemNames.slice(0, -1).join(', '), lastItem));
 };
 
 const formatCandidate = ({ cell, value }: Pick<ChainCandidateInterface, 'cell' | 'value'>): string => `${gameGetCellName(cell)}=${value}`;

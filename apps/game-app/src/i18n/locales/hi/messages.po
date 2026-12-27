@@ -38,7 +38,7 @@ msgstr "{bestStreak, plural, one {सबसे लंबा सिलसिल�
 msgid "{cell} cannot be {values}"
 msgstr "{cell} {values} नहीं हो सकती"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "{cellName} sees every highlighted digit except one."
 msgstr "{cellName} एक को छोड़कर हर हाइलाइट किया गया अंक देखता है।"
 
@@ -110,11 +110,11 @@ msgstr "{hours, plural, one {# घंटा} other {# घंटे}}"
 msgid "{keptCount, plural, one {Play keeps your # digit} other {Play keeps your # digits}}"
 msgstr "{keptCount, plural, one {खेल आपका # अंक रखेगा} other {खेल आपके # अंक रखेगा}}"
 
-#: src/game/util/game-format-list.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{leadingItems} and {lastItem}"
 msgstr "{leadingItems} और {lastItem}"
 
-#: src/game/util/game-format-list.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{leadingItems} or {lastItem}"
 msgstr "{leadingItems} या {lastItem}"
 
@@ -287,7 +287,7 @@ msgstr "लागू करें और आगे बढ़ें"
 msgid "Assists"
 msgstr "सहायताएँ"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Assume {cellName} is {value} and follow what it forces."
 msgstr "मान लें कि {cellName} में {value} है और देखें कि इससे क्या-क्या तय होता है।"
 
@@ -406,7 +406,7 @@ msgstr "ब्लॉक (3×3 कोशिकाएँ)"
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "ब्लॉक {regionNumber} में केवल एक खाली सेल बची है, इसलिए {value} वहीं जाएगा।"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Box {regionNumber} has one empty cell left."
 msgstr "ब्लॉक {regionNumber} में केवल एक खाली सेल बची है।"
 
@@ -580,7 +580,7 @@ msgstr "स्तंभ"
 msgid "Column {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "कॉलम {regionNumber} में केवल एक खाली सेल बची है, इसलिए {value} वहीं जाएगा।"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Column {regionNumber} has one empty cell left."
 msgstr "कॉलम {regionNumber} में केवल एक खाली सेल बची है।"
 
@@ -1123,7 +1123,7 @@ msgstr "ब्लॉक {boxNumber} में, {valueList} केवल हा�
 msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "ब्लॉक {regionNumber} में अंक {digitList} केवल सेल {cellList} में आ सकते हैं।"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In box {regionNumber}, {value} fits in only one cell."
 msgstr "ब्लॉक {regionNumber} में, {value} केवल एक सेल में ही आ सकता है।"
 
@@ -1139,7 +1139,7 @@ msgstr "स्तंभ {columnNumber} में, {valueList} केवल ह�
 msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "कॉलम {regionNumber} में अंक {digitList} केवल सेल {cellList} में आ सकते हैं।"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In column {regionNumber}, {value} fits in only one cell."
 msgstr "कॉलम {regionNumber} में, {value} केवल एक सेल में ही आ सकता है।"
 
@@ -1151,7 +1151,7 @@ msgstr "कॉलम {regionNumber} में, {value} केवल चिह्
 msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "पंक्ति {regionNumber} में अंक {digitList} केवल सेल {cellList} में आ सकते हैं।"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In row {regionNumber}, {value} fits in only one cell."
 msgstr "पंक्ति {regionNumber} में, {value} केवल एक सेल में ही आ सकता है।"
 
@@ -1280,11 +1280,11 @@ msgstr "नवीनतम डेवलपमेंट बिल्ड लोड
 msgid "Look around cell {cellName}."
 msgstr "सेल {cellName} के आसपास देखें।"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {बॉक्स {regionNumber} देखें: वहाँ # सेल केवल # अंक रख सकता है।} other {बॉक्स {regionNumber} देखें: वहाँ # सेल केवल उन्हीं # अंकों को रख सकते हैं।}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {बॉक्स {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकता है।} other {बॉक्स {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकते हैं।}}"
 
@@ -1292,11 +1292,11 @@ msgstr "{subsetSize, plural, one {बॉक्स {regionNumber} देखें
 msgid "Look at box {regionNumber}."
 msgstr "बॉक्स {regionNumber} देखें।"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {स्तंभ {regionNumber} देखें: वहाँ # सेल केवल # अंक रख सकता है।} other {स्तंभ {regionNumber} देखें: वहाँ # सेल केवल उन्हीं # अंकों को रख सकते हैं।}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {स्तंभ {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकता है।} other {स्तंभ {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकते हैं।}}"
 
@@ -1304,11 +1304,11 @@ msgstr "{subsetSize, plural, one {स्तंभ {regionNumber} देखें
 msgid "Look at column {regionNumber}."
 msgstr "स्तंभ {regionNumber} देखें।"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {पंक्ति {regionNumber} देखें: वहाँ # सेल केवल # अंक रख सकता है।} other {पंक्ति {regionNumber} देखें: वहाँ # सेल केवल उन्हीं # अंकों को रख सकते हैं।}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {पंक्ति {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकता है।} other {पंक्ति {regionNumber} देखें: वहाँ # अंक केवल # सेल में आ सकते हैं।}}"
 
@@ -1317,7 +1317,6 @@ msgid "Look at row {regionNumber}."
 msgstr "पंक्ति {regionNumber} देखें।"
 
 #: src/game/component/hint-level-narration.component.tsx
-#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Look at the highlighted cells."
 msgstr "हाइलाइट की गई सेल देखें।"
 
@@ -1893,7 +1892,7 @@ msgstr "पंक्ति"
 msgid "Row {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "पंक्ति {regionNumber} में केवल एक खाली सेल बची है, इसलिए {value} वहीं जाएगा।"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Row {regionNumber} has one empty cell left."
 msgstr "पंक्ति {regionNumber} में केवल एक खाली सेल बची है।"
 
@@ -2311,7 +2310,7 @@ msgstr "इस डिवाइस पर कमिट लिंक नहीं 
 msgid "The highlighted cells hold exactly as many digits as there are cells, so {valueList} can only go in these cells."
 msgstr "हाइलाइट की गई सेल में ठीक उतने ही अंक हैं जितनी सेल हैं, इसलिए {valueList} केवल इन्हीं सेल में आ सकता है।"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "The highlighted cells leave {value} only one place."
 msgstr "हाइलाइट किए गए सेल {value} के लिए केवल एक जगह छोड़ते हैं।"
 
@@ -2473,7 +2472,7 @@ msgstr "फिर कोशिश करें"
 msgid "Try Again"
 msgstr "फिर कोशिश करें"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Try each highlighted possibility in turn and follow what it forces."
 msgstr "हर हाइलाइट की गई संभावना को बारी-बारी से आज़माएँ और देखें कि इससे क्या-क्या तय होता है।"
 

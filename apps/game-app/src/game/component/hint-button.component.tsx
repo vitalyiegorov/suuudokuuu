@@ -1,4 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
+import { DifficultyEnum } from '@suuudokuuu/generator';
 import LucideLightbulb from 'lucide-react-native/icons/lightbulb';
 import { use, useEffect, useRef } from 'react';
 import { Platform } from 'react-native';
@@ -12,9 +13,19 @@ import { HintButtonSelectorsEnum } from '../enum/hint-button-selectors.enum.ts';
 import { useCurrentRunValue } from '../hook/use-current-run-value.hook.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
 import { useHintSearch } from '../hook/use-hint-search.hook.ts';
-import { gameIsHintAvailable } from '../util/game-is-hint-available.util.ts';
 
+import type { GameHintAvailabilityInterface } from '../interface/game-hint-availability.interface.ts';
 import type { HostInstance, StyleProp, ViewStyle } from 'react-native';
+
+const gatedDifficulties = new Set<DifficultyEnum>([DifficultyEnum.Nightmare, DifficultyEnum.Hell, DifficultyEnum.Infinity]);
+
+const gameIsHintAvailable = ({ difficulty, isChallengeRun, allowHintsOnHardDifficulties }: GameHintAvailabilityInterface): boolean => {
+    if (isChallengeRun) {
+        return false;
+    }
+
+    return allowHintsOnHardDifficulties || !gatedDifficulties.has(difficulty);
+};
 
 interface Props {
     readonly sizeStyle: StyleProp<ViewStyle>;

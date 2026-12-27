@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { isDefined } from '@rnw-community/shared';
+import { isDefined, isPositiveNumber } from '@rnw-community/shared';
 
 import { formatSeRatingValue } from '../../@generic/util/format-se-rating-value.util.ts';
 import { getDifficultyMessage } from '../../@generic/util/get-difficulty-message.util.ts';
@@ -14,12 +14,21 @@ import { SeRatingBandsConstant } from '../constant/se-rating-bands.constant.ts';
 import { HistorySolverProfileSelectorsEnum } from '../enum/history-solver-profile-selectors.enum.ts';
 import { HistorySolverProfileStyles as styles } from '../style/history-solver-profile.style.ts';
 import { getRatingExplainerHref } from '../util/get-rating-explainer-href.util.ts';
-import { historyGetRatingBandCounts } from '../util/history-get-rating-band-counts.util.ts';
+import { getSeRatingBand } from '../util/get-se-rating-band.util.ts';
 
 import { HistoryRatingBandSegment } from './history-rating-band-segment.component.tsx';
 
 import type { HistorySeProfileInterface } from '../interface/history-se-profile.interface.ts';
+import type { SeRatingBandCountInterface } from '../interface/se-rating-band-count.interface.ts';
 import type { CompletedGameType } from '@suuudokuuu/progress';
+
+const historyGetRatingBandCounts = (completedGames: readonly CompletedGameType[]): readonly SeRatingBandCountInterface[] =>
+    SeRatingBandsConstant.map(band => ({
+        band,
+        count: completedGames.filter(
+            completedGame => isPositiveNumber(completedGame.rating) && getSeRatingBand(completedGame.rating)?.id === band.id
+        ).length
+    }));
 
 interface Props {
     readonly profile: HistorySeProfileInterface;

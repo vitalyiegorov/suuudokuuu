@@ -19,7 +19,6 @@ import { animationDurationConstant } from '../constant/animation-duration.consta
 import { GameContext } from '../context/game.context.ts';
 import { gameGetCellAccessibilityLabel } from '../util/game-get-cell-accessibility-label.util.ts';
 import { gameGetCellGap } from '../util/game-get-cell-gap.util.ts';
-import { gameGetCellHitSlop } from '../util/game-get-cell-hit-slop.util.ts';
 
 import { FieldCellSuccessOutline } from './field-cell-success-outline.component.tsx';
 import { FieldCellSuccessRing } from './field-cell-success-ring.component.tsx';
@@ -27,6 +26,7 @@ import { FieldCellSurface } from './field-cell-surface.component.tsx';
 
 import type { FieldCellRefInterface } from '../interface/field-cell-ref.interface.ts';
 import type { CellInterface } from '@suuudokuuu/generator';
+import type { Insets } from 'react-native';
 
 const ReanimatedPressable = createAnimatedComponent(Pressable);
 const instantAnimationConfig = { duration: 0 };
@@ -35,6 +35,14 @@ const successHoldConfig = { duration: 3 * animationDurationConstant };
 const SUCCESS_POP_PEAK = 1.25;
 const SUCCESS_POP_INPUT = [0, 0.5, 1];
 const SUCCESS_POP_OUTPUT = [1, SUCCESS_POP_PEAK, 1];
+
+const gameGetCellHitSlop = ({ x, y }: Pick<CellInterface, 'x' | 'y'>, cellMargin: number): Insets => {
+    const gapReach = cellMargin / 2;
+    const gapAfter = gameGetCellGap({ x, y }, gapReach);
+    const gapBefore = gameGetCellGap({ x: x - 1, y: y - 1 }, gapReach);
+
+    return { bottom: gapAfter.marginBottom, left: gapBefore.marginRight, right: gapAfter.marginRight, top: gapBefore.marginBottom };
+};
 
 interface Props {
     readonly cellMargin: number;

@@ -40,7 +40,7 @@ msgstr "{bestStreak, plural, one {Meilleure série : # jour} other {Meilleure s�
 msgid "{cell} cannot be {values}"
 msgstr "{cell} ne peut pas valoir {values}"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "{cellName} sees every highlighted digit except one."
 msgstr "{cellName} voit tous les chiffres surlignés sauf un."
 
@@ -112,11 +112,11 @@ msgstr "{hours, plural, one {# h} other {# h}}"
 msgid "{keptCount, plural, one {Play keeps your # digit} other {Play keeps your # digits}}"
 msgstr "{keptCount, plural, one {Jouer garde votre # chiffre} other {Jouer garde vos # chiffres}}"
 
-#: src/game/util/game-format-list.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{leadingItems} and {lastItem}"
 msgstr "{leadingItems} et {lastItem}"
 
-#: src/game/util/game-format-list.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{leadingItems} or {lastItem}"
 msgstr "{leadingItems} ou {lastItem}"
 
@@ -289,7 +289,7 @@ msgstr "Appliquer et suivant"
 msgid "Assists"
 msgstr "Aides"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Assume {cellName} is {value} and follow what it forces."
 msgstr "Supposez que {cellName} vaut {value} et suivez ce que cela impose."
 
@@ -408,7 +408,7 @@ msgstr "Région (3×3 cases)"
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "Il ne reste qu’une case vide dans le bloc {regionNumber}, donc {value} va là."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Box {regionNumber} has one empty cell left."
 msgstr "Il ne reste qu’une case vide dans le bloc {regionNumber}."
 
@@ -582,7 +582,7 @@ msgstr "Colonne"
 msgid "Column {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "Il ne reste qu’une case vide dans la colonne {regionNumber}, donc {value} va là."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Column {regionNumber} has one empty cell left."
 msgstr "Il ne reste qu’une case vide dans la colonne {regionNumber}."
 
@@ -1125,7 +1125,7 @@ msgstr "Dans le bloc {boxNumber}, {valueList} ne peut aller que dans les cases s
 msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "Dans le bloc {regionNumber}, les chiffres {digitList} ne tiennent que dans les cases {cellList}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In box {regionNumber}, {value} fits in only one cell."
 msgstr "Dans le bloc {regionNumber}, {value} ne peut aller que dans une seule case."
 
@@ -1141,7 +1141,7 @@ msgstr "Dans la colonne {columnNumber}, {valueList} ne peut aller que dans les c
 msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "Dans la colonne {regionNumber}, les chiffres {digitList} ne tiennent que dans les cases {cellList}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In column {regionNumber}, {value} fits in only one cell."
 msgstr "Dans la colonne {regionNumber}, {value} ne peut aller que dans une seule case."
 
@@ -1153,7 +1153,7 @@ msgstr "Dans la colonne {regionNumber}, {value} ne peut aller que dans la case m
 msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "Dans la ligne {regionNumber}, les chiffres {digitList} ne tiennent que dans les cases {cellList}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In row {regionNumber}, {value} fits in only one cell."
 msgstr "Dans la ligne {regionNumber}, {value} ne peut aller que dans une seule case."
 
@@ -1282,11 +1282,11 @@ msgstr "Chargement de la dernière version de développement…"
 msgid "Look around cell {cellName}."
 msgstr "Regardez autour de la case {cellName}."
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Regardez région {regionNumber} : # case ne peut contenir que # chiffre.} other {Regardez région {regionNumber} : # cases ne peuvent contenir que les mêmes # chiffres.}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Regardez région {regionNumber} : # chiffre ne tient que dans # case.} other {Regardez région {regionNumber} : # chiffres ne tiennent que dans # cases.}}"
 
@@ -1294,11 +1294,11 @@ msgstr "{subsetSize, plural, one {Regardez région {regionNumber} : # chiffre n
 msgid "Look at box {regionNumber}."
 msgstr "Regardez région {regionNumber}."
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Regardez colonne {regionNumber} : # case ne peut contenir que # chiffre.} other {Regardez colonne {regionNumber} : # cases ne peuvent contenir que les mêmes # chiffres.}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Regardez colonne {regionNumber} : # chiffre ne tient que dans # case.} other {Regardez colonne {regionNumber} : # chiffres ne tiennent que dans # cases.}}"
 
@@ -1306,11 +1306,11 @@ msgstr "{subsetSize, plural, one {Regardez colonne {regionNumber} : # chiffre n
 msgid "Look at column {regionNumber}."
 msgstr "Regardez colonne {regionNumber}."
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Regardez ligne {regionNumber} : # case ne peut contenir que # chiffre.} other {Regardez ligne {regionNumber} : # cases ne peuvent contenir que les mêmes # chiffres.}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Regardez ligne {regionNumber} : # chiffre ne tient que dans # case.} other {Regardez ligne {regionNumber} : # chiffres ne tiennent que dans # cases.}}"
 
@@ -1319,7 +1319,6 @@ msgid "Look at row {regionNumber}."
 msgstr "Regardez ligne {regionNumber}."
 
 #: src/game/component/hint-level-narration.component.tsx
-#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Look at the highlighted cells."
 msgstr "Regardez les cases surlignées."
 
@@ -1895,7 +1894,7 @@ msgstr "Ligne"
 msgid "Row {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "Il ne reste qu’une case vide dans la ligne {regionNumber}, donc {value} va là."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Row {regionNumber} has one empty cell left."
 msgstr "Il ne reste qu’une case vide dans la ligne {regionNumber}."
 
@@ -2313,7 +2312,7 @@ msgstr "Impossible d’ouvrir le lien du commit sur cet appareil."
 msgid "The highlighted cells hold exactly as many digits as there are cells, so {valueList} can only go in these cells."
 msgstr "Les cases surlignées contiennent exactement autant de chiffres qu'il y a de cases, donc {valueList} ne peut aller que dans ces cases."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "The highlighted cells leave {value} only one place."
 msgstr "Les cases surlignées ne laissent qu’une place à {value}."
 
@@ -2475,7 +2474,7 @@ msgstr "Réessayer"
 msgid "Try Again"
 msgstr "Réessayer"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Try each highlighted possibility in turn and follow what it forces."
 msgstr "Essayez tour à tour chaque possibilité surlignée et suivez ce qu’elle impose."
 

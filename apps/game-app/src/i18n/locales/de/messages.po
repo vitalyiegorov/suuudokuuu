@@ -40,7 +40,7 @@ msgstr "{bestStreak, plural, one {Beste Serie: # Tag} other {Beste Serie: # Tage
 msgid "{cell} cannot be {values}"
 msgstr "{cell} kann nicht {values} sein"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "{cellName} sees every highlighted digit except one."
 msgstr "{cellName} sieht alle markierten Ziffern außer einer."
 
@@ -112,11 +112,11 @@ msgstr "{hours, plural, one {# Std.} other {# Std.}}"
 msgid "{keptCount, plural, one {Play keeps your # digit} other {Play keeps your # digits}}"
 msgstr "{keptCount, plural, one {Spielen übernimmt deine # Ziffer} other {Spielen übernimmt deine # Ziffern}}"
 
-#: src/game/util/game-format-list.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{leadingItems} and {lastItem}"
 msgstr "{leadingItems} und {lastItem}"
 
-#: src/game/util/game-format-list.util.ts
+#: src/game/util/game-get-step-narration.util.ts
 msgid "{leadingItems} or {lastItem}"
 msgstr "{leadingItems} oder {lastItem}"
 
@@ -289,7 +289,7 @@ msgstr "Anwenden & weiter"
 msgid "Assists"
 msgstr "Hilfestellungen"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Assume {cellName} is {value} and follow what it forces."
 msgstr "Nimm an, {cellName} ist {value}, und verfolge, was daraus folgt."
 
@@ -408,7 +408,7 @@ msgstr "Block (3×3 Zellen)"
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "In Block {regionNumber} bleibt nur eine leere Zelle, dorthin gehört {value}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Box {regionNumber} has one empty cell left."
 msgstr "In Block {regionNumber} bleibt nur eine leere Zelle."
 
@@ -582,7 +582,7 @@ msgstr "Spalte"
 msgid "Column {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "In Spalte {regionNumber} bleibt nur eine leere Zelle, dorthin gehört {value}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Column {regionNumber} has one empty cell left."
 msgstr "In Spalte {regionNumber} bleibt nur eine leere Zelle."
 
@@ -1125,7 +1125,7 @@ msgstr "In Block {boxNumber} passt {valueList} nur in die hervorgehobenen Zellen
 msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "In Block {regionNumber} passen die Ziffern {digitList} nur in die Zellen {cellList}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In box {regionNumber}, {value} fits in only one cell."
 msgstr "In Block {regionNumber} passt {value} nur in eine Zelle."
 
@@ -1141,7 +1141,7 @@ msgstr "In Spalte {columnNumber} passt {valueList} nur in die hervorgehobenen Ze
 msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "In Spalte {regionNumber} passen die Ziffern {digitList} nur in die Zellen {cellList}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In column {regionNumber}, {value} fits in only one cell."
 msgstr "In Spalte {regionNumber} passt {value} nur in eine Zelle."
 
@@ -1153,7 +1153,7 @@ msgstr "In Spalte {regionNumber} passt {value} nur in die markierte Zelle."
 msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
 msgstr "In Zeile {regionNumber} passen die Ziffern {digitList} nur in die Zellen {cellList}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "In row {regionNumber}, {value} fits in only one cell."
 msgstr "In Zeile {regionNumber} passt {value} nur in eine Zelle."
 
@@ -1282,11 +1282,11 @@ msgstr "Neuester Entwicklungs-Build wird geladen…"
 msgid "Look around cell {cellName}."
 msgstr "Sieh dir die Umgebung der Zelle {cellName} an."
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Sieh dir Block {regionNumber} an: Dort kann # Zelle nur # Ziffer enthalten.} other {Sieh dir Block {regionNumber} an: Dort können # Zellen nur dieselben # Ziffern enthalten.}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at box {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Sieh dir Block {regionNumber} an: Dort passt # Ziffer nur in # Zelle.} other {Sieh dir Block {regionNumber} an: Dort passen # Ziffern nur in # Zellen.}}"
 
@@ -1294,11 +1294,11 @@ msgstr "{subsetSize, plural, one {Sieh dir Block {regionNumber} an: Dort passt #
 msgid "Look at box {regionNumber}."
 msgstr "Sieh dir Block {regionNumber} an."
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Sieh dir Spalte {regionNumber} an: Dort kann # Zelle nur # Ziffer enthalten.} other {Sieh dir Spalte {regionNumber} an: Dort können # Zellen nur dieselben # Ziffern enthalten.}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at column {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Sieh dir Spalte {regionNumber} an: Dort passt # Ziffer nur in # Zelle.} other {Sieh dir Spalte {regionNumber} an: Dort passen # Ziffern nur in # Zellen.}}"
 
@@ -1306,11 +1306,11 @@ msgstr "{subsetSize, plural, one {Sieh dir Spalte {regionNumber} an: Dort passt 
 msgid "Look at column {regionNumber}."
 msgstr "Sieh dir Spalte {regionNumber} an."
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# cells there can hold only the same # digits.}}"
 msgstr "{subsetSize, plural, one {Sieh dir Zeile {regionNumber} an: Dort kann # Zelle nur # Ziffer enthalten.} other {Sieh dir Zeile {regionNumber} an: Dort können # Zellen nur dieselben # Ziffern enthalten.}}"
 
-#: src/game/util/game-get-subset-nudge.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Look at row {regionNumber}: {subsetSize, plural, other {# digits there fit in only # cells.}}"
 msgstr "{subsetSize, plural, one {Sieh dir Zeile {regionNumber} an: Dort passt # Ziffer nur in # Zelle.} other {Sieh dir Zeile {regionNumber} an: Dort passen # Ziffern nur in # Zellen.}}"
 
@@ -1319,7 +1319,6 @@ msgid "Look at row {regionNumber}."
 msgstr "Sieh dir Zeile {regionNumber} an."
 
 #: src/game/component/hint-level-narration.component.tsx
-#: src/game/util/game-get-pattern-narration.util.ts
 msgid "Look at the highlighted cells."
 msgstr "Sieh dir die hervorgehobenen Zellen an."
 
@@ -1895,7 +1894,7 @@ msgstr "Zeile"
 msgid "Row {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "In Zeile {regionNumber} bleibt nur eine leere Zelle, dorthin gehört {value}."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Row {regionNumber} has one empty cell left."
 msgstr "In Zeile {regionNumber} bleibt nur eine leere Zelle."
 
@@ -2313,7 +2312,7 @@ msgstr "Der Commit-Link konnte auf diesem Gerät nicht geöffnet werden."
 msgid "The highlighted cells hold exactly as many digits as there are cells, so {valueList} can only go in these cells."
 msgstr "Die hervorgehobenen Zellen enthalten genau so viele Ziffern, wie es Zellen sind, daher kann {valueList} nur in diesen Zellen stehen."
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "The highlighted cells leave {value} only one place."
 msgstr "Die markierten Zellen lassen {value} nur einen Platz."
 
@@ -2475,7 +2474,7 @@ msgstr "Erneut versuchen"
 msgid "Try Again"
 msgstr "Erneut versuchen"
 
-#: src/game/util/game-get-pattern-narration.util.ts
+#: src/game/component/hint-level-narration.component.tsx
 msgid "Try each highlighted possibility in turn and follow what it forces."
 msgstr "Probiere jede markierte Möglichkeit der Reihe nach aus und verfolge, was daraus folgt."
 

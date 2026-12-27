@@ -5,7 +5,6 @@ import { use, useEffect } from 'react';
 import { emptyFn, isDefined } from '@rnw-community/shared';
 
 import { GameContext } from '../context/game.context.ts';
-import { gameGetArrowTargetCell } from '../util/game-get-arrow-target-cell.util.ts';
 import { gameToggleAutoCandidates } from '../util/game-toggle-auto-candidates.util.ts';
 import { gameToggleCellCandidate } from '../util/game-toggle-cell-candidate.util.ts';
 import { gameToggleInputMode } from '../util/game-toggle-input-mode.util.ts';
@@ -14,7 +13,7 @@ import { useCurrentRunValue } from './use-current-run-value.hook.ts';
 import { useHistoryShortcut } from './use-history-shortcut.hook.ts';
 
 import type { OnEventFn } from '@rnw-community/shared';
-import type { CellInterface } from '@suuudokuuu/generator';
+import type { CellInterface, Sudoku } from '@suuudokuuu/generator';
 
 const ARROW_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
 const DIGIT_CODE_PATTERN = /^(?:Digit|Numpad)([1-9])$/u;
@@ -27,6 +26,20 @@ const isIgnoredKeyDown = (event: KeyboardEvent): boolean =>
 
 const isBoardCellTarget = (target: EventTarget | null): boolean =>
     target instanceof HTMLElement && isDefined(target.closest('[role="grid"]'));
+
+const gameGetArrowTargetCell = (sudoku: Sudoku, currentCell: CellInterface, key: string): CellInterface | undefined => {
+    if (key === 'ArrowUp') {
+        return sudoku.getCellUp(currentCell);
+    }
+    if (key === 'ArrowDown') {
+        return sudoku.getCellDown(currentCell);
+    }
+    if (key === 'ArrowLeft') {
+        return sudoku.getCellLeft(currentCell);
+    }
+
+    return sudoku.getCellRight(currentCell);
+};
 
 export const useKeyboardControls = (
     onSelectCell: OnEventFn<CellInterface | undefined>,

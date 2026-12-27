@@ -3,15 +3,27 @@ import { use } from 'react';
 import { View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 
+import { isPositiveNumber } from '@rnw-community/shared';
+
 import { ChallengeAwayBands } from '../../challenge/component/challenge-away-bands.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { ReplayScrubberSelectorsEnum } from '../enum/replay-scrubber-selectors.enum.ts';
 import { useReplayScrubberGesture } from '../hook/use-replay-scrubber-gesture.hook.ts';
 import { ReplayScrubberStyles as styles } from '../style/replay-scrubber.style.ts';
-import { replayGetStepProgress } from '../util/replay-get-step-progress.util.ts';
 
 import type { ChallengeAwayRangeInterface } from '../../challenge/interface/challenge-away-range.interface.ts';
 import type { AccessibilityActionEvent } from 'react-native';
+
+const replayGetStepProgress = (currentStep: number, totalSteps: number): number => {
+    if (!isPositiveNumber(totalSteps)) {
+        return 0;
+    }
+
+    const lowerBoundedStep = Math.max(currentStep, 0);
+    const boundedStep = Math.min(lowerBoundedStep, totalSteps);
+
+    return boundedStep / totalSteps;
+};
 
 interface Props {
     readonly awayRanges: ChallengeAwayRangeInterface[];

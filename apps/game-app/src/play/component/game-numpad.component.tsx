@@ -10,11 +10,23 @@ import { GameNumpadDigitsConstant } from '../../game/constant/game-numpad-digits
 import { HiddenFromAccessibilityPropsConstant } from '../../game/constant/hidden-from-accessibility-props.constant.ts';
 import { GameContext } from '../../game/context/game.context.ts';
 import { useGameSnapshot } from '../../game/hook/use-game-snapshot.hook.ts';
-import { gameGetRemainingDigitCounts } from '../../game/util/game-get-remaining-digit-counts.util.ts';
 import { useSettings } from '../../preference/hook/use-settings.hook.ts';
 import { GameNumpadStyles as styles } from '../style/game-numpad.style.ts';
 
 import type { AvailableValuesItemRefInterface } from '../../game/interface/available-values-item-ref.interface.ts';
+import type { FieldInterface } from '@suuudokuuu/generator';
+
+const gameGetRemainingDigitCounts = (field: FieldInterface): Map<number, number> => {
+    const placedCounts = new Map<number, number>();
+
+    for (const row of field) {
+        for (const cell of row) {
+            placedCounts.set(cell.value, (placedCounts.get(cell.value) ?? 0) + 1);
+        }
+    }
+
+    return new Map(GameNumpadDigitsConstant.map(digit => [digit, GameNumpadDigitsConstant.length - (placedCounts.get(digit) ?? 0)]));
+};
 
 interface Props {
     readonly availableValuesRefsHandler: (value: number) => (ref: AvailableValuesItemRefInterface | null) => void;
