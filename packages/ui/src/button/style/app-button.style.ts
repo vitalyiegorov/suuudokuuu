@@ -45,12 +45,8 @@ export const AppButtonStyles = StyleSheet.create(theme => ({
     contentHidden: { opacity: 0 },
     loaderOverlay: {
         alignItems: 'center',
-        bottom: 0,
-        justifyContent: 'center',
-        left: 0,
-        position: 'absolute',
-        right: 0,
-        top: 0
+        ...StyleSheet.absoluteFill,
+        justifyContent: 'center'
     },
     pressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
     text: {
