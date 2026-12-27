@@ -2,7 +2,8 @@ import { View, useWindowDimensions } from 'react-native';
 
 import { HintPanelSelectorsEnum } from '../enum/hint-panel-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
-import { HintPanelStyles as styles } from '../style/hint-panel.style.ts';
+import { HintPanelStyles as panelStyles } from '../style/hint-panel.style.ts';
+import { HintStepperStyles as styles } from '../style/hint-stepper.style.ts';
 
 import { HintPanelApplyButton } from './hint-panel-apply-button.component.tsx';
 import { HintStepperBack } from './hint-stepper-back.component.tsx';
@@ -17,7 +18,7 @@ export const HintStepper = () => {
     const isLargeText = fontScale > 1;
 
     return (
-        <View style={styles.actions} testID={HintPanelSelectorsEnum.FOOTER}>
+        <View style={panelStyles.actions} testID={HintPanelSelectorsEnum.FOOTER}>
             {isLargeText ? <HintStepperProgress /> : null}
             <View style={styles.stepperControls}>
                 <HintStepperBack />

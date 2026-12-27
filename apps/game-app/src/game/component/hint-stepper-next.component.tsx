@@ -7,7 +7,7 @@ import { emptyFn } from '@rnw-community/shared';
 import { GameContext } from '../context/game.context.ts';
 import { HintPanelSelectorsEnum } from '../enum/hint-panel-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
-import { HintPanelStyles as styles } from '../style/hint-panel.style.ts';
+import { HintStepperStyles as styles } from '../style/hint-stepper.style.ts';
 import { runCurrentRunCommand } from '../util/run-current-run-command.util.ts';
 
 export const HintStepperNext = () => {

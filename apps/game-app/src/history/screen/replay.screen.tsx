@@ -74,25 +74,6 @@ export const ReplayScreen = ({ difficulty, completedAt }: Props) => {
             <ReplayActions />
         </ReplayHeader>
     );
-    const replayControls = (
-        <ReplayControls>
-            <ReplayStepCard
-                awayRanges={awayRanges}
-                currentStep={currentStep}
-                elapsedTime={elapsedTime}
-                onScrubStep={handleScrubStep}
-                totalSteps={totalSteps}
-            >
-                <ReplayTechnique classification={moveClassification} isHinted={isHintedMove} />
-            </ReplayStepCard>
-            <ReplayStepNavigation
-                currentStep={currentStep}
-                onNextStep={handleNextStep}
-                onPrevStep={handlePrevStep}
-                totalSteps={totalSteps}
-            />
-        </ReplayControls>
-    );
 
     return (
         <View style={styles.container}>
@@ -111,7 +92,23 @@ export const ReplayScreen = ({ difficulty, completedAt }: Props) => {
                 <View style={styles.controlsColumn}>
                     {isWideLayout ? headerRow : null}
 
-                    {replayControls}
+                    <ReplayControls>
+                        <ReplayStepCard
+                            awayRanges={awayRanges}
+                            currentStep={currentStep}
+                            elapsedTime={elapsedTime}
+                            onScrubStep={handleScrubStep}
+                            totalSteps={totalSteps}
+                        >
+                            <ReplayTechnique classification={moveClassification} isHinted={isHintedMove} />
+                        </ReplayStepCard>
+                        <ReplayStepNavigation
+                            currentStep={currentStep}
+                            onNextStep={handleNextStep}
+                            onPrevStep={handlePrevStep}
+                            totalSteps={totalSteps}
+                        />
+                    </ReplayControls>
                 </View>
             </View>
         </View>

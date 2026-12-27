@@ -5,7 +5,7 @@ import { use } from 'react';
 import { GameContext } from '../context/game.context.ts';
 import { HintPanelSelectorsEnum } from '../enum/hint-panel-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
-import { HintPanelStyles as styles } from '../style/hint-panel.style.ts';
+import { HintStepperStyles as styles } from '../style/hint-stepper.style.ts';
 
 export const HintStepperBack = () => {
     const { t } = useLingui();

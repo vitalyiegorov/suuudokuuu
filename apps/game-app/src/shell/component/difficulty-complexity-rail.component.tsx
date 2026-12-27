@@ -19,6 +19,8 @@ import type { AccessibilityActionEvent } from 'react-native';
 
 const DifficultyComplexitySliderMaxIndex = Difficulties.length - 1;
 
+const DifficultyComplexityRailAccessibilityActions = [{ name: 'increment' }, { name: 'decrement' }];
+
 const DifficultyComplexitySliderTopLabelDifficulties: readonly DifficultyEnum[] = Difficulties.filter(
     (_unusedDifficulty, slotIndex) => slotIndex % 2 === 1
 );
@@ -65,8 +67,12 @@ export const DifficultyComplexityRail = ({ difficulty, onChange }: Props) => {
     });
 
     const currentDifficultyLabel = t(getDifficultyMessage(difficulty));
-    const railAccessibilityValue = { max: DifficultyComplexitySliderMaxIndex, min: 0, now: selectedIndex, text: currentDifficultyLabel };
-    const railAccessibilityActions = [{ name: 'increment' }, { name: 'decrement' }];
+    const railAccessibilityValue = {
+        max: DifficultyComplexitySliderMaxIndex,
+        min: 0,
+        now: selectedIndex,
+        text: currentDifficultyLabel
+    };
 
     const handleAccessibilityAction = (event: AccessibilityActionEvent) => {
         if (event.nativeEvent.actionName === 'increment') {
@@ -88,7 +94,7 @@ export const DifficultyComplexityRail = ({ difficulty, onChange }: Props) => {
 
             <GestureDetector gesture={railGesture}>
                 <View
-                    accessibilityActions={railAccessibilityActions}
+                    accessibilityActions={DifficultyComplexityRailAccessibilityActions}
                     accessibilityLabel={t`Difficulty`}
                     accessibilityRole="adjustable"
                     accessibilityValue={railAccessibilityValue}

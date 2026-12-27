@@ -21,7 +21,7 @@ msgstr "{0, plural, zero {# أخطاء} one {# خطأ} two {# خطآن} few {# �
 msgid "{appName} · v{version}"
 msgstr "{appName} · v{version}"
 
-#: src/challenge/screen/challenge-accept.screen.tsx
+#: src/challenge/component/challenge-arsenal-header.component.tsx
 msgid "{arsenalCardCount, plural, one {# technique} other {# techniques}}"
 msgstr "{arsenalCardCount, plural, zero {# تقنيات} one {# تقنية} two {# تقنيتان} few {# تقنيات} many {# تقنية} other {# تقنية}}"
 
@@ -42,19 +42,19 @@ msgstr "لا يمكن أن تكون {cell} {values}"
 msgid "{cellName} sees every highlighted digit except one."
 msgstr "الخلية {cellName} ترى كل الأرقام المحددة ما عدا رقماً واحداً."
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "{clueCount, plural, one {# clue · more than one solution} other {# clues · more than one solution}}"
 msgstr "{clueCount, plural, zero {# أدلة · أكثر من حل} one {دليل واحد · أكثر من حل} two {دليلان · أكثر من حل} few {# أدلة · أكثر من حل} many {# دليلًا · أكثر من حل} other {# دليل · أكثر من حل}}"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in box {box}"
 msgstr "{count, plural, =2 {رقمان {digit} في المربع {box}} other {# من الرقم {digit} في المربع {box}}}"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in column {column}"
 msgstr "{count, plural, =2 {رقمان {digit} في العمود {column}} other {# من الرقم {digit} في العمود {column}}}"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in row {row}"
 msgstr "{count, plural, =2 {رقمان {digit} في الصف {row}} other {# من الرقم {digit} في الصف {row}}}"
 
@@ -163,7 +163,7 @@ msgstr "{value, plural, zero {# دقيقة} one {# دقيقة} two {# دقيقت
 msgid "{value, plural, one {# second} other {# seconds}}"
 msgstr "{value, plural, zero {# ثانية} one {# ثانية} two {# ثانيتين} few {# ثوانٍ} many {# ثانية} other {# ثانية}}"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "يجب أن يقع {valueList} في خطوط الأساس، لذا {eliminationList}."
 
@@ -187,7 +187,7 @@ msgstr "✕ لا موضع للرقم {value}"
 msgid "A “+” means this puzzle is at least SE {seRatingCeilingText}. Beyond that point, puzzles can chain into very long solutions, so we cap the displayed number instead of chasing false precision."
 msgstr "علامة «+» تعني أن هذا اللغز يبلغ على الأقل SE {seRatingCeilingText}. بعد هذه النقطة قد تتشعب الحلول إلى سلاسل طويلة جدًا، لذلك نضع حدًا أقصى للرقم المعروض بدل ادعاء دقة زائفة."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "A chain links the highlighted ends, so {firstEnd} or {lastEnd} is true."
 msgstr "تربط سلسلة بين الطرفين المحددين، لذا فإما {firstEnd} صحيح أو {lastEnd} صحيح."
 
@@ -199,7 +199,7 @@ msgstr "تكلف عملية الكشف المباشر مستوى واحدًا ف
 msgid "A little room between cells"
 msgstr "مسافة قليلة بين الخلايا"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "إحدى خليتي الكماشة هي دائماً {valueList} وكل خلية مميَّزة ترى الخليتين معاً، لذا {eliminationList}."
 
@@ -215,11 +215,11 @@ msgstr "قبول التحدي"
 msgid "Accept challenge?"
 msgstr "قبول التحدي؟"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Add games, statistics, and themes from a backup file"
 msgstr "أضف الألعاب والإحصاءات والسمات من ملف نسخة احتياطية"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Adjust the digits on the Sudoku board"
 msgstr "اضبط حجم الأرقام على لوحة السودوكو"
 
@@ -270,8 +270,8 @@ msgstr "تثبيت Android"
 msgid "Animate completed rows, columns, and boxes"
 msgstr "تحريك الصفوف والأعمدة والمربعات المكتملة"
 
+#: src/setting/component/settings-display-section.component.tsx
 #: src/setting/hook/use-settings-option-sheet-config.hook.ts
-#: src/setting/screen/settings.screen.tsx
 msgid "Animations"
 msgstr "الحركات"
 
@@ -323,15 +323,15 @@ msgstr "رجوع"
 msgid "Backup"
 msgstr "النسخ الاحتياطي"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Backup imported"
 msgstr "تم استيراد النسخة الاحتياطية"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-export-row.component.tsx
 msgid "Backup not exported"
 msgstr "لم يتم تصدير النسخة الاحتياطية"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Backup not imported"
 msgstr "لم يتم استيراد النسخة الاحتياطية"
 
@@ -390,7 +390,7 @@ msgstr "ما بعد الحد الأقصى"
 msgid "Board cells"
 msgstr "خلايا اللوحة"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Board colors and screen appearance"
 msgstr "ألوان اللوحة ومظهر الشاشات"
 
@@ -402,7 +402,7 @@ msgstr "تُميَّز حالات اللوحة بالإضاءة والحدود،
 msgid "Box (3×3 cells)"
 msgstr "مربع (3×3 خانات)"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "بقي في المربع {regionNumber} خلية فارغة واحدة، لذا توضع {value} هناك."
 
@@ -439,7 +439,7 @@ msgstr "لعب هادئ"
 #: src/game/hook/use-share-game.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
 #: src/play/screen/pause.screen.tsx
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
@@ -462,8 +462,8 @@ msgstr "المرشحات"
 msgid "Cell Forcing Chain"
 msgstr "سلسلة إجبار الخانة"
 
+#: src/setting/component/settings-game-section.component.tsx
 #: src/setting/hook/use-settings-option-sheet-config.hook.ts
-#: src/setting/screen/settings.screen.tsx
 msgid "Cell spacing"
 msgstr "تباعد الخلايا"
 
@@ -478,7 +478,7 @@ msgstr "التحدي"
 msgid "Challenge back"
 msgstr "رد التحدي"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Challenge lost"
 msgstr "خسرت التحدي"
 
@@ -494,7 +494,7 @@ msgstr "وضع التحدي"
 msgid "Challenge runs cannot be paused and record when you leave the app"
 msgstr "لا يمكن إيقاف جولات التحدي مؤقتًا، وهي تسجّل خروجك من التطبيق"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Challenge won"
 msgstr "فزت بالتحدي"
 
@@ -518,7 +518,7 @@ msgstr "جرّب لغز السودوكو هذا!"
 msgid "check this digit"
 msgstr "تحقق من هذا الرقم"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "Checking…"
 msgstr "جارٍ التحقق…"
 
@@ -576,7 +576,7 @@ msgstr "مناسب لعمى الألوان"
 msgid "Column"
 msgstr "عمود"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Column {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "بقي في العمود {regionNumber} خلية فارغة واحدة، لذا توضع {value} هناك."
 
@@ -646,7 +646,7 @@ msgstr "إنشاء سمة"
 msgid "Custom theme"
 msgstr "سمة مخصصة"
 
-#: src/setting/screen/themes.screen.tsx
+#: src/setting/component/theme-list-row.component.tsx
 msgid "Customize"
 msgstr "تخصيص"
 
@@ -676,7 +676,7 @@ msgstr "لون تمييز الخطر"
 msgid "Dark"
 msgstr "داكن"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Dark mode"
 msgstr "الوضع الداكن"
 
@@ -684,7 +684,7 @@ msgstr "الوضع الداكن"
 msgid "Dark overlay"
 msgstr "طبقة داكنة"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Dead even"
 msgstr "تعادل تام"
 
@@ -727,7 +727,7 @@ msgstr "مستوى الصعوبة"
 msgid "Difficulty rating {ratingLabel}"
 msgstr "تقييم الصعوبة {ratingLabel}"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Dim a completed digit in the numpad instead of removing it"
 msgstr "تعتيم الرقم المكتمل في لوحة الأرقام بدلاً من إزالته"
 
@@ -739,7 +739,7 @@ msgstr "تجاهل التغييرات؟"
 msgid "Dismiss setup spotlight"
 msgstr "إغلاق تلميح الإعداد"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Display"
 msgstr "العرض"
 
@@ -763,7 +763,7 @@ msgstr "تكرار"
 msgid "Each correct placement starts with a base value:"
 msgstr "كل إدخال صحيح يبدأ بقيمة أساسية:"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "Each highlighted group has one more candidate than cells, and the two groups share a digit that only one of them can hold."
 msgstr "لكل مجموعة محددة احتمال واحد زائد عن عدد خلاياها، وتشترك المجموعتان في رقم لا يمكن أن تحمله إلا إحداهما."
 
@@ -779,11 +779,11 @@ msgstr "كل خلية مميَّزة ترى جميع الخلايا المحدد
 msgid "Easy"
 msgstr "سهل"
 
-#: src/setting/screen/themes.screen.tsx
+#: src/setting/component/theme-list-row.component.tsx
 msgid "Edit"
 msgstr "تعديل"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "في الحالتين يقع {valueList} في خلية ترى الخلايا المميَّزة، لذا {eliminationList}."
 
@@ -807,7 +807,7 @@ msgstr "{remaining, plural, zero {أدخل {value}، المتبقي #} one {أد
 msgid "Enter a theme name"
 msgstr "أدخل اسم السمة"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "Enter the printed clues"
 msgstr "أدخل الأرقام المطبوعة"
 
@@ -819,19 +819,19 @@ msgstr "خلية الخطأ"
 msgid "Español"
 msgstr "Español"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Evenly matched"
 msgstr "تعادل متقارب"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 msgstr "لكل خلية فارغة أخرى مرشحان فقط، لذا يجب وضع {value} في الخلية المميَّزة لتجنب نمط قاتل."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 msgstr "كل احتمال ينتهي بتناقض أو بالنتيجة نفسها، لذا {eliminationList}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Every possibility in the highlighted cells leads to {value} in the marked cell."
 msgstr "كل احتمال في الخلايا المحددة يؤدي إلى {value} في الخلية المميَّزة."
 
@@ -843,7 +843,7 @@ msgstr "خبير"
 msgid "Expert grid"
 msgstr "شبكة للخبراء"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-export-row.component.tsx
 msgid "Export backup"
 msgstr "تصدير نسخة احتياطية"
 
@@ -904,7 +904,7 @@ msgstr "تأسيسي"
 msgid "Français"
 msgstr "Français"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "From the highlighted cells, every possibility is followed until it hits a contradiction or the same result."
 msgstr "انطلاقاً من الخلايا المحددة، يُتتبع كل احتمال حتى يصل إلى تناقض أو إلى النتيجة نفسها."
 
@@ -912,7 +912,7 @@ msgstr "انطلاقاً من الخلايا المحددة، يُتتبع كل 
 msgid "Full House"
 msgstr "آخر خانة فارغة"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Game"
 msgstr "اللعبة"
 
@@ -929,11 +929,11 @@ msgstr "إعدادات اللعبة"
 msgid "Games"
 msgstr "الألعاب"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Games, statistics, and themes from the file are added to this device. Nothing here is removed, and your settings stay as they are."
 msgstr "تُضاف الألعاب والإحصاءات والسمات من الملف إلى هذا الجهاز. لا يُحذف أي شيء، وتبقى إعداداتك كما هي."
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Games, statistics, and themes from the file are now on this device."
 msgstr "أصبحت الألعاب والإحصاءات والسمات من الملف على هذا الجهاز."
 
@@ -1064,7 +1064,7 @@ msgstr "الرئيسية"
 msgid "How difficulty is rated"
 msgstr "كيف تُقيَّم الصعوبة"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "How much the board and screens may move"
 msgstr "مقدار حركة اللوحة والشاشات"
 
@@ -1093,7 +1093,7 @@ msgstr "إذا {path} → يجب أن تكون {cell} هي {value}، وهذا ل
 msgid "If {path} → {value} has no place left in the outlined cells. So {assumptionCell} is not {assumptionValue}."
 msgstr "إذا {path} → لا يبقى مكان للرقم {value} في الخلايا المؤطرة. إذن {assumptionCell} ليست {assumptionValue}."
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Import"
 msgstr "استيراد"
 
@@ -1103,19 +1103,19 @@ msgstr "استيراد"
 msgid "Import a puzzle"
 msgstr "استيراد لغز"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Import backup"
 msgstr "استيراد نسخة احتياطية"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Import backup?"
 msgstr "استيراد النسخة الاحتياطية؟"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in column {columnNumber}."
 msgstr "في المربع {boxNumber}، لا يمكن لـ {valueList} أن يوضع إلا في الخلايا المحددة، وكلها تقع في العمود {columnNumber}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
 msgstr "في المربع {boxNumber}، لا يمكن لـ {valueList} أن يوضع إلا في الخلايا المحددة، وكلها تقع في الصف {rowNumber}."
 
@@ -1127,11 +1127,11 @@ msgstr "في المربع {regionNumber}، لا تناسب الأرقام {digit
 msgid "In box {regionNumber}, {value} fits in only one cell."
 msgstr "في المربع {regionNumber}، لا يمكن لـ {value} أن يوضع إلا في خلية واحدة."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "In box {regionNumber}, {value} fits only in the marked cell."
 msgstr "في المربع {regionNumber}، لا يمكن لـ {value} أن يوضع إلا في الخلية المميَّزة."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "في العمود {columnNumber}، لا يمكن لـ {valueList} أن يوضع إلا في الخلايا المحددة، وكلها تقع في المربع {boxNumber}."
 
@@ -1143,7 +1143,7 @@ msgstr "في العمود {regionNumber}، لا تناسب الأرقام {digit
 msgid "In column {regionNumber}, {value} fits in only one cell."
 msgstr "في العمود {regionNumber}، لا يمكن لـ {value} أن يوضع إلا في خلية واحدة."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "In column {regionNumber}, {value} fits only in the marked cell."
 msgstr "في العمود {regionNumber}، لا يمكن لـ {value} أن يوضع إلا في الخلية المميَّزة."
 
@@ -1155,19 +1155,19 @@ msgstr "في الصف {regionNumber}، لا تناسب الأرقام {digitList
 msgid "In row {regionNumber}, {value} fits in only one cell."
 msgstr "في الصف {regionNumber}، لا يمكن لـ {value} أن يوضع إلا في خلية واحدة."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "In row {regionNumber}, {value} fits only in the marked cell."
 msgstr "في الصف {regionNumber}، لا يمكن لـ {value} أن يوضع إلا في الخلية المميَّزة."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In row {rowNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "في الصف {rowNumber}، لا يمكن لـ {valueList} أن يوضع إلا في الخلايا المحددة، وكلها تقع في المربع {boxNumber}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In the highlighted base lines, {valueList} fits only in the highlighted cells, so it is locked into the cover lines."
 msgstr "في خطوط الأساس المحددة، لا يمكن لـ {valueList} أن يوضع إلا في الخلايا المحددة، لذا فهو محصور في خطوط التغطية."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In the highlighted box, {valueList} fits only on one row and one column, and the highlighted pair outside the box holds {valueList} at one end or the other."
 msgstr "في المربع المحدد، لا يناسب {valueList} إلا صفاً واحداً وعموداً واحداً، ويحمل الزوج المحدد خارج المربع {valueList} في أحد طرفيه."
 
@@ -1219,7 +1219,7 @@ msgstr "Jellyfish"
 msgid "Keep cell selected"
 msgstr "إبقاء الخلية محددة"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Keep completed digits"
 msgstr "إبقاء الأرقام المكتملة"
 
@@ -1231,8 +1231,8 @@ msgstr "الإبقاء على كل الحركات حتى عندما يقلّل �
 msgid "Keep selection after tapping outside the board"
 msgstr "الحفاظ على التحديد بعد النقر خارج اللوحة"
 
+#: src/setting/component/settings-game-section.component.tsx
 #: src/setting/hook/use-settings-option-sheet-config.hook.ts
-#: src/setting/screen/settings.screen.tsx
 msgid "Language"
 msgstr "اللغة"
 
@@ -1244,7 +1244,7 @@ msgstr "كبير"
 msgid "Larger digits for easier reading"
 msgstr "أرقام أكبر لقراءة أسهل"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Left-handed layout"
 msgstr "تخطيط لليد اليسرى"
 
@@ -1353,7 +1353,7 @@ msgstr "ربما لاحقًا"
 msgid "Medium"
 msgstr "متوسط"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Menus, settings, and game text"
 msgstr "القوائم والإعدادات ونصوص اللعبة"
 
@@ -1380,11 +1380,11 @@ msgstr "أخطاء"
 msgid "Move"
 msgstr "النقلة"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Move the landscape controls panel to the left of the board"
 msgstr "انقل لوحة التحكم في الوضع الأفقي إلى يسار اللوحة"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/hook/use-theme-editor-draft.hook.ts
 msgid "My theme"
 msgstr "سمتي"
 
@@ -1489,7 +1489,7 @@ msgstr "بلا إيقاف"
 msgid "No puzzle found on the clipboard"
 msgstr "لا يوجد لغز في الحافظة"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "No solution"
 msgstr "لا يوجد حل"
 
@@ -1517,8 +1517,8 @@ msgstr "وضع الملاحظات"
 msgid "Number pad"
 msgstr "لوحة الأرقام"
 
+#: src/setting/component/settings-game-section.component.tsx
 #: src/setting/hook/use-settings-option-sheet-config.hook.ts
-#: src/setting/screen/settings.screen.tsx
 msgid "Number size"
 msgstr "حجم الأرقام"
 
@@ -1554,11 +1554,11 @@ msgstr "تقديم التلميحات أيضًا في ألغاز كابوس وج
 msgid "OK"
 msgstr "حسنًا"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 msgstr "أحد طرفي السلسلة صحيح دائماً وكل مرشح مميَّز يتعارض مع الطرفين، لذا {eliminationList}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 msgstr "يجب أن تحمل إحدى المجموعتين {valueList}، وكل خلية مميَّزة ترى كل {valueList} في المجموعتين، لذا {eliminationList}."
 
@@ -1603,8 +1603,8 @@ msgstr "يفتح مطالبة التثبيت للجهاز المسجّل"
 msgid "Opens this commit on GitHub"
 msgstr "يفتح هذا الالتزام على GitHub"
 
+#: src/challenge/component/challenge-result-headline.component.tsx
 #: src/challenge/component/challenge-result-margin-card.component.tsx
-#: src/challenge/screen/challenge-result.screen.tsx
 msgid "Out of mistakes"
 msgstr "نفدت الأخطاء المسموحة"
 
@@ -1781,7 +1781,7 @@ msgstr "جارٍ قراءة السودوكو…"
 msgid "Ready for a real challenge"
 msgstr "مستعد لتحدٍ حقيقي"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "Ready to play · {difficulty}"
 msgstr "جاهز للعب · {difficulty}"
 
@@ -1872,7 +1872,7 @@ msgstr "المنافس"
 msgid "Rival challenged you"
 msgstr "تحداك المنافس"
 
-#: src/challenge/screen/challenge-accept.screen.tsx
+#: src/challenge/component/challenge-arsenal-header.component.tsx
 msgid "Rival's arsenal"
 msgstr "ترسانة المنافس"
 
@@ -1888,7 +1888,7 @@ msgstr "وقت المنافس الذي عليك التغلب عليه"
 msgid "Row"
 msgstr "صف"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Row {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "بقي في الصف {regionNumber} خلية فارغة واحدة، لذا توضع {value} هناك."
 
@@ -1940,7 +1940,7 @@ msgstr "حفظ"
 msgid "Save anyway"
 msgstr "حفظ على أي حال"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-export-row.component.tsx
 msgid "Save your games, statistics, and themes to a file"
 msgstr "احفظ ألعابك وإحصاءاتك وسماتك في ملف"
 
@@ -2006,7 +2006,7 @@ msgid "Send the puzzle to solve from scratch, or hand off your run to continue e
 msgstr "أرسل اللغز ليُحل من البداية، أو سلّم جولتك لمتابعتها في مكان آخر."
 
 #: src/setting/component/settings-page-content.component.tsx
-#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-select-setting.hook.ts
 #: src/setting/screen/settings.screen.tsx
 #: src/shell/component/floating-tab-layout.component.tsx
 #: src/shell/component/native-tab-layout.component.tsx
@@ -2138,7 +2138,7 @@ msgstr "حُلّت بتلميحات"
 msgid "Some color combinations are hard to read. Save anyway?"
 msgstr "بعض تركيبات الألوان يصعب قراءتها. حفظ على أي حال؟"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Space between Sudoku cells"
 msgstr "المسافة بين خلايا السودوكو"
 
@@ -2294,11 +2294,11 @@ msgstr "النص على شريط لوحة الأرقام الممتلئ"
 msgid "Text on ink"
 msgstr "النص على الحبر"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "The backup could not be added to this device. Please try again."
 msgstr "تعذّرت إضافة النسخة الاحتياطية إلى هذا الجهاز. يُرجى المحاولة مرة أخرى."
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-export-row.component.tsx
 msgid "The backup file could not be saved. Please try again."
 msgstr "تعذّر حفظ ملف النسخة الاحتياطية. يُرجى المحاولة مرة أخرى."
 
@@ -2314,23 +2314,23 @@ msgstr "تحتوي الخلايا المحددة على عدد من الأرقا
 msgid "The highlighted cells leave {value} only one place."
 msgstr "الخلايا المحددة لا تترك لـ {value} إلا مكاناً واحداً."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "The highlighted cells leave only {value} for the marked cell."
 msgstr "الخلايا المحددة تترك {value} فقط للخلية المميَّزة."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 msgstr "تتقاسم الخلايا المحددة أرقامها بين الخط والمربع دون تكرار أي رقم، لذا {eliminationList}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "The highlighted cells split into two colors for {valueList}, and exactly one color holds every {valueList}."
 msgstr "تنقسم الخلايا المميزة إلى لونين للرقم {valueList}، ولون واحد فقط يحمل كل {valueList}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "The highlighted cells would form a deadly pattern of {valueList} that leaves the puzzle with two solutions."
 msgstr "ستشكل الخلايا المحددة نمطاً قاتلاً من {valueList} يترك للأحجية حلين."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "The highlighted cells would leave a deadly pattern of {valueList}."
 msgstr "ستترك الخلايا المحددة نمطاً قاتلاً من {valueList}."
 
@@ -2338,11 +2338,11 @@ msgstr "ستترك الخلايا المحددة نمطاً قاتلاً من {v
 msgid "The install link could not be opened. Check your browser settings and try again."
 msgstr "تعذّر فتح رابط التثبيت. تحقق من إعدادات المتصفح وحاول مرة أخرى."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "The marked cell sees every highlighted digit except {value}."
 msgstr "الخلية المميَّزة ترى كل الأرقام المحددة ما عدا {value}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "الخلايا المميَّزة إما ترى اللونين أو تحمل لوناً يناقض نفسه، لذا {eliminationList}."
 
@@ -2356,7 +2356,7 @@ msgid "Their time to beat"
 msgstr "وقتهم الذي عليك التغلب عليه"
 
 #: src/app/settings/themes/index.tsx
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 #: src/setting/screen/themes.screen.tsx
 msgid "Theme"
 msgstr "السمة"
@@ -2370,7 +2370,7 @@ msgstr "محرر السمة"
 msgid "Theme name"
 msgstr "اسم السمة"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "These cells conflict"
 msgstr "هذه الخلايا متعارضة"
 
@@ -2378,15 +2378,15 @@ msgstr "هذه الخلايا متعارضة"
 msgid "This board did not go your way. The fight for freedom in Ukraine continues. Every $1 makes a difference."
 msgstr "لم تكتمل هذه اللوحة هذه المرة. يستمر الكفاح من أجل الحرية في أوكرانيا. كل تبرع بقيمة $1 يحدث فرقًا."
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "This file is not a {appName} backup, or it was made by a newer version of the app."
 msgstr "هذا الملف ليس نسخة احتياطية من {appName}، أو أنه أُنشئ بإصدار أحدث من التطبيق."
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "This puzzle could not be checked"
 msgstr "تعذّر التحقق من هذا اللغز"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "This puzzle is already complete"
 msgstr "هذا اللغز مكتمل بالفعل"
 
@@ -2437,7 +2437,7 @@ msgstr "صغير جدًا"
 msgid "Tips for high scores"
 msgstr "نصائح لنتائج أعلى"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "لتجنب النمط القاتل، {eliminationList}."
 
@@ -2522,7 +2522,7 @@ msgstr "غير معروف"
 msgid "Upcoming"
 msgstr "قادم"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Use a dark color scheme"
 msgstr "استخدام نظام ألوان داكن"
 
@@ -2602,7 +2602,7 @@ msgstr "لمسات ذهبية دافئة للوحة أكثر إشراقًا"
 msgid "We could not load the latest development build. Please try again."
 msgstr "تعذّر تحميل أحدث إصدار تطوير. يُرجى المحاولة مرة أخرى."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "Whichever way the highlighted pivot cell is solved, one of its pincer cells becomes {valueList}."
 msgstr "مهما كان حل خلية المحور المحددة، تصبح إحدى خليتي الكماشة التابعتين لها {valueList}."
 
@@ -2671,7 +2671,7 @@ msgstr "XYZ-Wing"
 msgid "You"
 msgstr "أنت"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "You beat your rival"
 msgstr "لقد هزمت منافسك"
 
@@ -2703,7 +2703,7 @@ msgstr "أفضل جولة لك"
 msgid "Your browser may ask for permission to install unknown apps. Android will also show an operating-system security warning before installation."
 msgstr "قد يطلب متصفحك إذنًا لتثبيت تطبيقات من مصادر غير معروفة. سيعرض Android أيضًا تحذير أمان من نظام التشغيل قبل التثبيت."
 
-#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-select-setting.hook.ts
 msgid "Your change could not be saved. Please try again."
 msgstr "تعذّر حفظ التغيير. يُرجى المحاولة مرة أخرى."
 
@@ -2724,7 +2724,7 @@ msgstr "تقدمك"
 msgid "Your recording"
 msgstr "تسجيلك"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Your rival was faster"
 msgstr "كان منافسك أسرع"
 

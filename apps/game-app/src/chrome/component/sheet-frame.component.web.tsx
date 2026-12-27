@@ -33,6 +33,27 @@ const dialogStyle = {
 
 const focusableSelector = 'button,[href],input,select,textarea,[tabindex]';
 
+const handleKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
+    if (event.key !== 'Tab' || event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+    }
+
+    const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(focusableSelector)).filter(
+        element =>
+            element.tabIndex >= 0 &&
+            !element.matches(':disabled,[aria-disabled="true"]') &&
+            element.closest('[inert]') === null &&
+            element.getClientRects().length > 0
+    );
+    const elements: readonly Element[] = controls;
+    const { activeElement } = document;
+    const currentIndex = activeElement === null ? -1 : elements.indexOf(activeElement);
+    const nextIndex = event.shiftKey ? Math.max(currentIndex, 0) - 1 : currentIndex + 1;
+
+    event.preventDefault();
+    controls[(nextIndex + controls.length) % controls.length]?.focus();
+};
+
 export const SheetFrame = ({ accessibilityLabel, children, detents, isContentSized = false }: Props) => {
     const { t } = useLingui();
     const { colorScheme, theme } = use(ThemeContext);
@@ -64,27 +85,6 @@ export const SheetFrame = ({ accessibilityLabel, children, detents, isContentSiz
     const handleCancel = (event: SyntheticEvent<HTMLDialogElement>) => {
         event.preventDefault();
         handleClose();
-    };
-
-    const handleKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
-        if (event.key !== 'Tab' || event.ctrlKey || event.metaKey || event.altKey) {
-            return;
-        }
-
-        const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(focusableSelector)).filter(
-            element =>
-                element.tabIndex >= 0 &&
-                !element.matches(':disabled,[aria-disabled="true"]') &&
-                element.closest('[inert]') === null &&
-                element.getClientRects().length > 0
-        );
-        const elements: readonly Element[] = controls;
-        const { activeElement } = document;
-        const currentIndex = activeElement === null ? -1 : elements.indexOf(activeElement);
-        const nextIndex = event.shiftKey ? Math.max(currentIndex, 0) - 1 : currentIndex + 1;
-
-        event.preventDefault();
-        controls[(nextIndex + controls.length) % controls.length]?.focus();
     };
 
     const [initialDetent = 1] = detents;

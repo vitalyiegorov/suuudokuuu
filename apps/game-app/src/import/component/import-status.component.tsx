@@ -1,6 +1,5 @@
 import { msg, plural } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
-import { defaultSudokuConfig } from '@suuudokuuu/generator';
 import { ImportedPuzzleAssessmentKindEnum } from '@suuudokuuu/puzzle-forge';
 import LucideCircleExclamationPoint from 'lucide-react-native/icons/circle-exclamation-point';
 import { use } from 'react';
@@ -9,54 +8,19 @@ import { interpolateColor } from 'react-native-reanimated';
 
 import { isDefined } from '@rnw-community/shared';
 
-import { getDifficultyMessage } from '../../@generic/util/get-difficulty-message.util.ts';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { ImportScreenSelectorsEnum } from '../enum/import-screen-selectors.enum.ts';
+import { useImportBoardText } from '../hook/use-import-board-text.hook.ts';
 import { ImportStatusStyles as styles } from '../style/import-status.style.ts';
 
 import { ImportReviewGuidance } from './import-review-guidance.component.tsx';
 
+import type { useImportAssessment } from '../hook/use-import-assessment.hook.ts';
 import type { ImportReviewStateInterface } from '../interface/import-review-state.interface.ts';
 import type { MessageDescriptor } from '@lingui/core';
-import type { ImportedPuzzleAssessmentType, SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';
 
-const { fieldGroupHeight, fieldGroupWidth, fieldSize } = defaultSudokuConfig;
 const digitPattern = /[1-9]/u;
-
-const conflictUnits = [
-    {
-        getUnit: (cellIndex: number) => Math.floor(cellIndex / fieldSize),
-        describe: (digit: string, count: number, row: number) => msg`${plural(count, { 2: 'Two', other: '#' })} ${digit}s in row ${row}`
-    },
-    {
-        getUnit: (cellIndex: number) => cellIndex % fieldSize,
-        describe: (digit: string, count: number, column: number) =>
-            msg`${plural(count, { 2: 'Two', other: '#' })} ${digit}s in column ${column}`
-    },
-    {
-        getUnit: (cellIndex: number) =>
-            Math.floor(cellIndex / fieldSize / fieldGroupHeight) * fieldGroupHeight + Math.floor((cellIndex % fieldSize) / fieldGroupWidth),
-        describe: (digit: string, count: number, box: number) => msg`${plural(count, { 2: 'Two', other: '#' })} ${digit}s in box ${box}`
-    }
-];
-
-const getConflictMessage = (puzzleString: string, cellIndexes: readonly number[]): MessageDescriptor => {
-    const conflict = conflictUnits
-        .flatMap(unit => cellIndexes.map(cellIndex => ({ cellIndex, unit })))
-        .map(({ cellIndex, unit }) => ({
-            cellIndex,
-            count: cellIndexes.filter(
-                otherIndex => puzzleString[otherIndex] === puzzleString[cellIndex] && unit.getUnit(otherIndex) === unit.getUnit(cellIndex)
-            ).length,
-            unit
-        }))
-        .find(({ count }) => count > 1);
-
-    return isDefined(conflict)
-        ? conflict.unit.describe(puzzleString.charAt(conflict.cellIndex), conflict.count, conflict.unit.getUnit(conflict.cellIndex) + 1)
-        : msg`These cells conflict`;
-};
 
 const getSourceMessage = ({ isGridMissed, isPasteMissed, isRecognizing }: Props['review']): MessageDescriptor | null => {
     if (isRecognizing) {
@@ -77,10 +41,8 @@ const getSourceDetailMessage = ({ isGridMissed, isPasteMissed, isRecognizing }: 
     return isPasteMissed ? msg`Copy a puzzle link or 81 digits, then paste again` : null;
 };
 
-const getClueCount = (text: string) => Array.from(text).filter(cell => digitPattern.test(cell)).length;
-
-const isEditHintVisible = (review: Props['review'], puzzleString: string, assessmentKind?: ImportedPuzzleAssessmentKindEnum | null) =>
-    (assessmentKind === ImportedPuzzleAssessmentKindEnum.UNIQUE || getClueCount(puzzleString) === 0) &&
+const isEditHintVisible = (review: Props['review'], hasDigits: boolean, assessmentKind?: ImportedPuzzleAssessmentKindEnum | null) =>
+    (assessmentKind === ImportedPuzzleAssessmentKindEnum.UNIQUE || !hasDigits) &&
     !isDefined(getSourceMessage(review)) &&
     !isDefined(review.selectedCellIndex) &&
     !digitPattern.test(review.entryString);
@@ -88,9 +50,7 @@ const isEditHintVisible = (review: Props['review'], puzzleString: string, assess
 const errorForegroundBlend = 0.25;
 
 interface Props {
-    readonly assessed: { readonly assessment: ImportedPuzzleAssessmentType; readonly puzzleString: string } | null;
-    readonly uniqueAssessment: Pick<SerializedPuzzleInterface, 'solutionString'> | null;
-    readonly isCheckFailed: boolean;
+    readonly assessment: Pick<ReturnType<typeof useImportAssessment>, 'boardAssessed' | 'hasDigits' | 'isCheckFailed' | 'uniqueAssessment'>;
     readonly review: Pick<
         ImportReviewStateInterface,
         'entryString' | 'isGridMissed' | 'isPasteMissed' | 'isRecognizing' | 'selectedCellIndex' | 'uncertainCellIndexes'
@@ -98,48 +58,17 @@ interface Props {
     readonly puzzleString: string;
 }
 
-export const ImportStatus = ({ assessed, uniqueAssessment, isCheckFailed, puzzleString, review }: Props) => {
+export const ImportStatus = ({ assessment, puzzleString, review }: Props) => {
+    const { boardAssessed: assessed, hasDigits, isCheckFailed, uniqueAssessment } = assessment;
     const { entryString, isRecognizing } = review;
     const uncertainCellCount = review.uncertainCellIndexes.length;
     const { t } = useLingui();
     const { theme } = use(ThemeContext);
 
-    const getAssessmentText = ({
-        assessment: settledAssessment,
-        puzzleString: assessedPuzzleString
-    }: NonNullable<Props['assessed']>): string => {
-        if (settledAssessment.kind === ImportedPuzzleAssessmentKindEnum.CONFLICT) {
-            return t(getConflictMessage(assessedPuzzleString, settledAssessment.cellIndexes));
-        }
-        if (settledAssessment.kind === ImportedPuzzleAssessmentKindEnum.UNIQUE) {
-            const difficulty = t(getDifficultyMessage(settledAssessment.difficulty));
-
-            return t`Ready to play · ${difficulty}`;
-        }
-        if (settledAssessment.kind === ImportedPuzzleAssessmentKindEnum.COMPLETE) {
-            return t`This puzzle is already complete`;
-        }
-        const clueCount = getClueCount(assessedPuzzleString);
-
-        return settledAssessment.kind === ImportedPuzzleAssessmentKindEnum.NO_SOLUTION
-            ? t`No solution`
-            : t({ message: plural(clueCount, { one: '# clue · more than one solution', other: '# clues · more than one solution' }) });
-    };
-    const getBoardText = (): string => {
-        if (getClueCount(puzzleString) === 0) {
-            return t`Enter the printed clues`;
-        }
-        if (isCheckFailed) {
-            return t`This puzzle could not be checked`;
-        }
-
-        return isDefined(assessed) ? getAssessmentText(assessed) : t`Checking…`;
-    };
-
     const sourceMessage = getSourceMessage(review);
     const sourceDetailMessage = getSourceDetailMessage(review);
     const sourceText = isDefined(sourceMessage) ? t(sourceMessage) : null;
-    const boardText = getBoardText();
+    const boardText = useImportBoardText(assessment);
     const assessmentKind = isCheckFailed ? null : assessed?.assessment.kind;
     const uncertainText =
         uncertainCellCount > 0
@@ -150,7 +79,7 @@ export const ImportStatus = ({ assessed, uniqueAssessment, isCheckFailed, puzzle
     const statusText = sourceText ?? reviewText ?? boardText;
     const sourceDetail = isDefined(sourceDetailMessage) ? t(sourceDetailMessage) : null;
     const sourceAssessment = isDefined(sourceText) ? null : uniqueAssessment;
-    const editDetail = isEditHintVisible(review, puzzleString, assessmentKind) ? t`Tap a cell to edit` : null;
+    const editDetail = isEditHintVisible(review, hasDigits, assessmentKind) ? t`Tap a cell to edit` : null;
     const detailLead = sourceDetail ?? (isDefined(reviewText) ? null : uncertainText) ?? editDetail;
     const isError =
         (isDefined(sourceText) && !isRecognizing) ||

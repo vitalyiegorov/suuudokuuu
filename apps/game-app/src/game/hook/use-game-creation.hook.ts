@@ -2,12 +2,12 @@ import { FieldEngine } from '@suuudokuuu/field-core';
 import { defaultSudokuConfig, getFieldCell } from '@suuudokuuu/generator';
 import { CurrentRunService, SettingsService } from '@suuudokuuu/progress';
 import {
-    getMatchingEntryCellIndexes,
-    isImportedPuzzleCompleted,
     getDailyDateString,
     getDailyDayNumber,
     getDailyDifficulty,
-    getDailyPuzzleSeed
+    getDailyPuzzleSeed,
+    getMatchingEntryCellIndexes,
+    isImportedPuzzleCompleted
 } from '@suuudokuuu/puzzle-forge';
 import * as Clock from 'effect/Clock';
 import * as Effect from 'effect/Effect';
@@ -28,6 +28,8 @@ import type { GameContextValueInterface } from '../interface/game-context-value.
 import type { GameSetupInterface } from '../interface/game-setup.interface.ts';
 import type { CurrentRunType } from '@suuudokuuu/progress';
 import type { SerializedPuzzleInterface } from '@suuudokuuu/puzzle-forge';
+
+type GameRunSetupType = Pick<CurrentRunType, 'dailyDayNumber' | 'difficulty' | 'isChallengeRun' | 'maxMistakes'>;
 
 const replayEntries = Effect.fn('replayEntries')(function* (
     nextEngine: FieldEngine,
@@ -55,6 +57,27 @@ const replayEntries = Effect.fn('replayEntries')(function* (
     }
 });
 
+const startRunEffect = (
+    setup: GameRunSetupType,
+    { sudokuString, solutionString, rating, isRatingCeiling }: SerializedPuzzleInterface,
+    entryString?: string
+) => {
+    const matchingEntryCellIndexes =
+        isDefined(entryString) && !isImportedPuzzleCompleted(sudokuString, entryString, solutionString)
+            ? getMatchingEntryCellIndexes(entryString, solutionString)
+            : [];
+
+    return (nextEngine: FieldEngine) =>
+        Effect.flatMap(CurrentRunService, service => service.start({ ...setup, sudokuString, rating, isRatingCeiling })).pipe(
+            Effect.andThen(
+                isDefined(entryString) && matchingEntryCellIndexes.length > 0
+                    ? replayEntries(nextEngine, entryString, matchingEntryCellIndexes)
+                    : Effect.void
+            ),
+            Effect.map(() => (matchingEntryCellIndexes.length > 0 ? gameCreateEngine(nextEngine.serialize()) : nextEngine))
+        );
+};
+
 const savedGameSetup = Effect.map(
     Effect.flatMap(SettingsService, settingsService => settingsService.get),
     ({ lastGameChallengeMode, lastGameDifficulty, lastGameMaxMistakes }) => ({
@@ -64,6 +87,17 @@ const savedGameSetup = Effect.map(
         maxMistakes: lastGameMaxMistakes
     })
 );
+
+const dailyGame = Effect.map(Clock.currentTimeMillis, milliseconds => {
+    const dateString = getDailyDateString(milliseconds);
+
+    return {
+        dailyDayNumber: getDailyDayNumber(dateString),
+        difficulty: getDailyDifficulty(dateString),
+        isChallengeRun: false,
+        seed: getDailyPuzzleSeed(dateString)
+    };
+});
 
 export const useGameCreation = () => {
     const { isCreatingGame, router, runGameCreation, handleInvalidGame } = useGameCreationRunner();
@@ -88,34 +122,18 @@ export const useGameCreation = () => {
             )
         );
 
-    const startRun = (
-        setup: Pick<CurrentRunType, 'dailyDayNumber' | 'difficulty' | 'isChallengeRun' | 'maxMistakes'>,
-        { sudokuString, solutionString, rating, isRatingCeiling }: SerializedPuzzleInterface,
-        entryString?: string
-    ) => {
-        const matchingEntryCellIndexes =
-            isDefined(entryString) && !isImportedPuzzleCompleted(sudokuString, entryString, solutionString)
-                ? getMatchingEntryCellIndexes(entryString, solutionString)
-                : [];
-
-        return enterRun(
-            () => new FieldEngine({ sudokuString, solutionString, difficulty: setup.difficulty }),
-            nextEngine =>
-                Effect.flatMap(CurrentRunService, service => service.start({ ...setup, sudokuString, rating, isRatingCeiling })).pipe(
-                    Effect.andThen(
-                        isDefined(entryString) && matchingEntryCellIndexes.length > 0
-                            ? replayEntries(nextEngine, entryString, matchingEntryCellIndexes)
-                            : Effect.void
-                    ),
-                    Effect.map(() => (matchingEntryCellIndexes.length > 0 ? gameCreateEngine(nextEngine.serialize()) : nextEngine))
-                )
+    const startRun = (setup: GameRunSetupType, puzzle: SerializedPuzzleInterface, entryString?: string) =>
+        enterRun(
+            () =>
+                new FieldEngine({
+                    sudokuString: puzzle.sudokuString,
+                    solutionString: puzzle.solutionString,
+                    difficulty: setup.difficulty
+                }),
+            startRunEffect(setup, puzzle, entryString)
         );
-    };
 
-    const startForgedGame = (
-        setup: Pick<CurrentRunType, 'dailyDayNumber' | 'difficulty' | 'isChallengeRun' | 'maxMistakes'>,
-        seed?: number
-    ) =>
+    const startForgedGame = (setup: GameRunSetupType, seed?: number) =>
         Effect.flatMap(PuzzleGenerationService, service => service.generate(setup.difficulty, seed)).pipe(
             Effect.flatMap(puzzle => startRun(setup, puzzle))
         );
@@ -133,22 +151,7 @@ export const useGameCreation = () => {
     const createFromSettings = () => runGameCreation(Effect.flatMap(savedGameSetup, setup => startForgedGame(setup)));
 
     const createDaily = (maxMistakes: number) =>
-        runGameCreation(
-            Clock.currentTimeMillis.pipe(
-                Effect.map(getDailyDateString),
-                Effect.flatMap(dateString =>
-                    startForgedGame(
-                        {
-                            difficulty: getDailyDifficulty(dateString),
-                            isChallengeRun: false,
-                            maxMistakes,
-                            dailyDayNumber: getDailyDayNumber(dateString)
-                        },
-                        getDailyPuzzleSeed(dateString)
-                    )
-                )
-            )
-        );
+        runGameCreation(Effect.flatMap(dailyGame, ({ seed, ...setup }) => startForgedGame({ ...setup, maxMistakes }, seed)));
 
     return { create, createDaily, createFromImport, createFromSettings, createFromState, engine, isCreatingGame };
 };

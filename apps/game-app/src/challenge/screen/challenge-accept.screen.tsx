@@ -1,10 +1,9 @@
-import { plural } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
 import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import LucideSwords from 'lucide-react-native/icons/swords';
 import LucideX from 'lucide-react-native/icons/x';
 import { use } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { HomeHrefConstant } from '../../@generic/constant/home-href.constant.ts';
 import { useTimerText } from '../../@generic/hook/use-timer-text.hook.ts';
@@ -19,14 +18,13 @@ import { ScreenActionBar } from '../../chrome/component/screen-action-bar.compon
 import { decodeSharedGameState } from '../../game/util/decode-shared-game-state.util.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { ChallengeAcceptTimeBlock } from '../component/challenge-accept-time-block.component.tsx';
+import { ChallengeArsenalHeader } from '../component/challenge-arsenal-header.component.tsx';
 import { ChallengeRivalChip } from '../component/challenge-rival-chip.component.tsx';
 import { ChallengeRunStats } from '../component/challenge-run-stats.component.tsx';
 import { ChallengeTechniquePreview } from '../component/challenge-technique-preview.component.tsx';
-import { ChallengeMaxTechniqueTilesConstant } from '../constant/challenge-max-technique-tiles.constant.ts';
 import { ChallengeAcceptScreenSelectorsEnum } from '../enum/challenge-accept-screen-selectors.enum.ts';
 import { ChallengeAcceptScreenStyles as styles } from '../style/challenge-accept-screen.style.ts';
 import { getChallengeRivalRunSummary } from '../util/get-challenge-rival-run-summary.util.ts';
-import { getChallengeTechniqueSummary } from '../util/get-challenge-technique-summary.util.ts';
 
 const MEDALLION_ICON_SIZE = 40;
 
@@ -49,12 +47,7 @@ export const ChallengeAcceptScreen = ({ opponentTotalTime, challengeState, isLoa
     const levelText = getLevelRatingText(difficultyText, rivalGameState.rating, rivalGameState.isRatingCeiling);
     const mistakesText = t(getMistakesTypeText(rivalGameState.maxMistakes));
     const chipText = `${t`Rival challenged you`} · ${levelText} · ${mistakesText}`;
-    const arsenalCardCount = Math.min(getChallengeTechniqueSummary(techniqueEvents).length, ChallengeMaxTechniqueTilesConstant);
-    const arsenalTagText = t({ message: plural(arsenalCardCount, { one: '# technique', other: '# techniques' }) });
-
     const medallionStyle = [styles.medallion, { backgroundColor: theme.colors.ink }];
-    const arsenalLabelStyle = [styles.arsenalLabel, { color: theme.colors.text.hint }];
-    const arsenalTagStyle = [styles.arsenalTag, { color: theme.colors.text.hint }];
 
     const maybeLaterButton = (
         <GlassIconButton
@@ -94,14 +87,7 @@ export const ChallengeAcceptScreen = ({ opponentTotalTime, challengeState, isLoa
                     <ChallengeTechniquePreview awayRanges={awayRanges} events={techniqueEvents} totalTime={opponentTotalTime} />
                 </View>
 
-                <View style={styles.arsenalHeader}>
-                    <Text maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={arsenalLabelStyle}>
-                        {t`Rival's arsenal`}
-                    </Text>
-                    <Text maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={arsenalTagStyle}>
-                        {arsenalTagText}
-                    </Text>
-                </View>
+                <ChallengeArsenalHeader events={techniqueEvents} />
 
                 <ChallengeRunStats summary={rivalSummary} />
             </View>

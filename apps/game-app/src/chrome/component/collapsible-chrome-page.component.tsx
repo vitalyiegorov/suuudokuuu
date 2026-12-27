@@ -36,7 +36,7 @@ interface Props {
     readonly trailing?: ReactNode;
 }
 
-const CollapsibleChromePageFooterContentInset = 96;
+const FooterContentInset = 96;
 const HeaderBackdropScrollAnimation = {
     opacityInputRange: [SCREEN_CHROME_DEFAULT_CONFIG.collapseStart, SCREEN_CHROME_DEFAULT_CONFIG.smallTitleStart]
 } as const;
@@ -49,8 +49,7 @@ export const CollapsibleChromePage = (props: Props) => {
     const tabBarInset = use(TabBarInsetContext);
     const { width } = useWindowDimensions();
 
-    const footerInset = isDefined(footer) ? CollapsibleChromePageFooterContentInset : 0;
-    const contentInsetBottom = footerInset + tabBarInset;
+    const contentInsetBottom = (isDefined(footer) ? FooterContentInset : 0) + tabBarInset;
     const isTabRoot = tabBarInset > 0;
     const backButton = isTabRoot ? null : <HeaderBackButton />;
     const contentColumnStyle = { marginHorizontal: Math.max(0, (width - CollapsibleChromePageCapWidth) / 2) };

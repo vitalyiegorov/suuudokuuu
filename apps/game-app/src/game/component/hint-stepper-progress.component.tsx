@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import { BlackText } from '../../chrome/component/black-text.component.tsx';
 import { HintPanelSelectorsEnum } from '../enum/hint-panel-selectors.enum.ts';
 import { useGameSnapshot } from '../hook/use-game-snapshot.hook.ts';
-import { HintPanelStyles as styles } from '../style/hint-panel.style.ts';
+import { HintStepperStyles as styles } from '../style/hint-stepper.style.ts';
 
 import { HintPanelShowAnswer } from './hint-panel-show-answer.component.tsx';
 

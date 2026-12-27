@@ -1,23 +1,16 @@
 import { useLingui } from '@lingui/react/macro';
-import { CompactMaxFontSizeMultiplierConstant } from '@suuudokuuu/theme';
 import { Redirect } from 'expo-router';
-import { use } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { isNotEmptyString, isPositiveNumber } from '@rnw-community/shared';
 
 import { HomeHrefConstant } from '../../@generic/constant/home-href.constant.ts';
 import { TimeConstant } from '../../@generic/constant/time.constant.ts';
 import { useTimerText } from '../../@generic/hook/use-timer-text.hook.ts';
-import { getDifficultyMessage } from '../../@generic/util/get-difficulty-message.util.ts';
-import { getLevelRatingText } from '../../@generic/util/get-level-rating-text.util.ts';
-import { getMistakesTypeText } from '../../@generic/util/get-mistakes-type-text.util.ts';
 import { ChromeScrollPage } from '../../chrome/component/chrome-scroll-page.component.tsx';
-import { Header } from '../../chrome/component/header.component.tsx';
 import { ScreenActionBar } from '../../chrome/component/screen-action-bar.component.tsx';
 import { UkraineSupportCard } from '../../chrome/component/ukraine-support-card.component.tsx';
-import { decodeSharedGameState } from '../../game/util/decode-shared-game-state.util.ts';
-import { ThemeContext } from '../../theme/context/theme.context.ts';
+import { ChallengeResultHeadline } from '../component/challenge-result-headline.component.tsx';
 import { ChallengeResultHomeButton } from '../component/challenge-result-home-button.component.tsx';
 import { ChallengeResultMarginCard } from '../component/challenge-result-margin-card.component.tsx';
 import { ChallengeResultMedallion } from '../component/challenge-result-medallion.component.tsx';
@@ -83,7 +76,6 @@ export const ChallengeResultScreen = (props: Props) => {
     const { elapsedTime, challengeTime, sudokuString, challengeState, mistakes, maxMistakes, timelineEvents } = gameState;
 
     const { t } = useLingui();
-    const { theme } = use(ThemeContext);
     const elapsedTimeText = useTimerText(elapsedTime);
     const challengeTimeText = useTimerText(challengeTime);
 
@@ -95,29 +87,10 @@ export const ChallengeResultScreen = (props: Props) => {
     const durationParts = getChallengeDurationParts(marginSeconds);
     const playerSummary = getChallengeRecordingSummary(timelineEvents, elapsedTime);
     const rivalSummary = getChallengeRivalRunSummary(challengeState, challengeTime);
-    const rivalGameState = decodeSharedGameState(challengeState).gameState;
     const lostByMistakes = result === ChallengeResultEnum.LOST && lossReason === ChallengeLossReasonEnum.Mistakes;
     const lostByTime = result === ChallengeResultEnum.LOST && lossReason === ChallengeLossReasonEnum.Time;
 
-    let title = t`Dead even`;
-    let flavorText = t`Evenly matched`;
-    if (result === ChallengeResultEnum.WON) {
-        title = t`Challenge won`;
-        flavorText = t`You beat your rival`;
-    }
-    if (result === ChallengeResultEnum.LOST) {
-        title = t`Challenge lost`;
-        flavorText = lostByMistakes ? t`Out of mistakes` : t`Your rival was faster`;
-    }
-
-    const difficultyText = t(getDifficultyMessage(rivalGameState.difficulty));
-    const levelText = getLevelRatingText(difficultyText, rivalGameState.rating, rivalGameState.isRatingCeiling);
-    const mistakesText = t(getMistakesTypeText(maxMistakes));
-    const badgeText = `${flavorText} · ${levelText} · ${mistakesText}`;
-
     const ukraineSupportContext = result === ChallengeResultEnum.LOST ? 'loser' : 'winner';
-    const pillStyle = [styles.pill, { backgroundColor: theme.colors.ink }];
-    const pillTextStyle = [styles.pillText, { color: theme.colors.inkText }];
 
     return (
         <ChromeScrollPage
@@ -127,17 +100,12 @@ export const ChallengeResultScreen = (props: Props) => {
             <View style={styles.content}>
                 <ChallengeResultMedallion result={result} />
 
-                <Header maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={styles.title} text={title} />
-
-                <View style={pillStyle}>
-                    <Text
-                        maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
-                        style={pillTextStyle}
-                        testID={ChallengeResultScreenSelectorsEnum.OutcomeValue}
-                    >
-                        {badgeText}
-                    </Text>
-                </View>
+                <ChallengeResultHeadline
+                    challengeState={challengeState}
+                    lossReason={lossReason}
+                    maxMistakes={maxMistakes}
+                    result={result}
+                />
 
                 {lostByTime ? (
                     <ChallengeResultRivalTimeCard rivalTimeText={challengeTimeText} />

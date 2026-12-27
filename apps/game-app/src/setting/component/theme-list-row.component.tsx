@@ -1,26 +1,35 @@
-import { AppSettingsRow } from '@suuudokuuu/ui';
+import { useLingui } from '@lingui/react/macro';
+import { AppButton, AppSettingsRow } from '@suuudokuuu/ui';
+import { router } from 'expo-router';
 import Check from 'lucide-react-native/icons/check';
+import Pencil from 'lucide-react-native/icons/pencil';
 import { use } from 'react';
 import { Pressable, View } from 'react-native';
 
+import { useSettings } from '../../preference/hook/use-settings.hook.ts';
 import { ThemeContext } from '../../theme/context/theme.context.ts';
+import { isCustomThemeId } from '../../theme/type-guard/is-custom-theme-id.type-guard.ts';
 import { ThemeListRowStyles as styles } from '../style/theme-list-row.style.ts';
 
-import type { OnEventFn } from '@rnw-community/shared';
-import type { ReactNode } from 'react';
+import type { ThemeIdType } from '../../theme/type/theme-id.type.ts';
 
 interface Props {
-    readonly children?: ReactNode;
     readonly description?: string;
-    readonly isSelected: boolean;
-    readonly onPress: OnEventFn;
-    readonly testID?: string;
+    readonly themeId: ThemeIdType;
     readonly title: string;
 }
 
-export const ThemeListRow = ({ children, description, isSelected, onPress, testID, title }: Props) => {
-    const { theme } = use(ThemeContext);
+export const ThemeListRow = ({ description, themeId, title }: Props) => {
+    const { t } = useLingui();
+    const { changeTheme, theme } = use(ThemeContext);
+    const isSelected = useSettings().theme === themeId;
+    const isCustom = isCustomThemeId(themeId);
 
+    const handlePress = () => changeTheme(themeId);
+    const handleEdit = () =>
+        router.push({ pathname: '/settings/themes/editor', params: isCustom ? { customThemeId: themeId } : { sourceThemeId: themeId } });
+
+    const editLabel = isCustom ? t`Edit` : t`Customize`;
     const accessibilityState = { selected: isSelected };
 
     const trailing = (
@@ -28,7 +37,7 @@ export const ThemeListRow = ({ children, description, isSelected, onPress, testI
             <View style={styles.checkSlot}>
                 {isSelected && <Check color={theme.colors.text.primary} height={22} strokeWidth={2.25} width={22} />}
             </View>
-            {children}
+            <AppButton accessibilityLabel={editLabel} icon={Pencil} onPress={handleEdit} size="compact" variant="secondary" />
         </View>
     );
 
@@ -37,9 +46,8 @@ export const ThemeListRow = ({ children, description, isSelected, onPress, testI
             accessibilityLabel={title}
             accessibilityRole="button"
             accessibilityState={accessibilityState}
-            onPress={onPress}
+            onPress={handlePress}
             style={styles.pressable}
-            testID={testID}
         >
             <AppSettingsRow description={description} title={title} trailing={trailing} />
         </Pressable>

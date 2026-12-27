@@ -12,8 +12,6 @@ const hintPanelMaxWidth = 480;
 const hintPanelControlSize = 44;
 const hintPanelWideNarrationMinHeight = 66;
 
-const hintPanelStepperButtonMinWidth = 80;
-
 const getWideNarrationMinHeight = (fontScale: number): number =>
     hintPanelWideNarrationMinHeight * Math.min(fontScale, MaxFontSizeMultiplierConstant);
 
@@ -75,21 +73,5 @@ export const HintPanelStyles = StyleSheet.create((theme, rt) => ({
         borderRadius: theme.radius.pill,
         flex: 1,
         height: gameGetHintFooterHeight(rt.fontScale)
-    },
-    stepperButton: {
-        borderRadius: theme.radius.pill,
-        height: gameGetHintFooterHeight(rt.fontScale),
-        minWidth: hintPanelStepperButtonMinWidth,
-        ...(rt.fontScale > 1 && { flex: 1 })
-    },
-    disabledButton: { opacity: 0.4 },
-    stepperCenter: { alignItems: 'center', ...(rt.fontScale <= 1 && { flex: 1 }) },
-    stepperControls: { alignItems: 'center', flexDirection: 'row', gap: theme.spacing.sm },
-    stepperLabel: {
-        color: theme.colors.text.hint,
-        fontSize: theme.typography.size.sm,
-        fontVariant: ['tabular-nums'],
-        fontWeight: '700',
-        textAlign: 'center'
     }
 }));

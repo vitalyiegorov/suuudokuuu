@@ -23,7 +23,7 @@ msgstr "{0, plural, one {# mistake} other {# mistakes}}"
 msgid "{appName} · v{version}"
 msgstr "{appName} · v{version}"
 
-#: src/challenge/screen/challenge-accept.screen.tsx
+#: src/challenge/component/challenge-arsenal-header.component.tsx
 msgid "{arsenalCardCount, plural, one {# technique} other {# techniques}}"
 msgstr "{arsenalCardCount, plural, one {# technique} other {# techniques}}"
 
@@ -44,19 +44,19 @@ msgstr "{cell} cannot be {values}"
 msgid "{cellName} sees every highlighted digit except one."
 msgstr "{cellName} sees every highlighted digit except one."
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "{clueCount, plural, one {# clue · more than one solution} other {# clues · more than one solution}}"
 msgstr "{clueCount, plural, one {# clue · more than one solution} other {# clues · more than one solution}}"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in box {box}"
 msgstr "{count, plural, =2 {Two} other {#}} {digit}s in box {box}"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in column {column}"
 msgstr "{count, plural, =2 {Two} other {#}} {digit}s in column {column}"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in row {row}"
 msgstr "{count, plural, =2 {Two} other {#}} {digit}s in row {row}"
 
@@ -165,7 +165,7 @@ msgstr "{value, plural, one {# minute} other {# minutes}}"
 msgid "{value, plural, one {# second} other {# seconds}}"
 msgstr "{value, plural, one {# second} other {# seconds}}"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "{valueList} must sit in the base lines, so {eliminationList}."
 
@@ -189,7 +189,7 @@ msgstr "✕ no place for {value}"
 msgid "A “+” means this puzzle is at least SE {seRatingCeilingText}. Beyond that point, puzzles can chain into very long solutions, so we cap the displayed number instead of chasing false precision."
 msgstr "A “+” means this puzzle is at least SE {seRatingCeilingText}. Beyond that point, puzzles can chain into very long solutions, so we cap the displayed number instead of chasing false precision."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "A chain links the highlighted ends, so {firstEnd} or {lastEnd} is true."
 msgstr "A chain links the highlighted ends, so {firstEnd} or {lastEnd} is true."
 
@@ -201,7 +201,7 @@ msgstr "A direct Reveal costs one level only when you apply it."
 msgid "A little room between cells"
 msgstr "A little room between cells"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 msgstr "A pincer cell is always {valueList} and each marked cell sees both pincers, so {eliminationList}."
 
@@ -217,11 +217,11 @@ msgstr "Accept challenge"
 msgid "Accept challenge?"
 msgstr "Accept challenge?"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Add games, statistics, and themes from a backup file"
 msgstr "Add games, statistics, and themes from a backup file"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Adjust the digits on the Sudoku board"
 msgstr "Adjust the digits on the Sudoku board"
 
@@ -272,8 +272,8 @@ msgstr "Android installation"
 msgid "Animate completed rows, columns, and boxes"
 msgstr "Animate completed rows, columns, and boxes"
 
+#: src/setting/component/settings-display-section.component.tsx
 #: src/setting/hook/use-settings-option-sheet-config.hook.ts
-#: src/setting/screen/settings.screen.tsx
 msgid "Animations"
 msgstr "Animations"
 
@@ -325,15 +325,15 @@ msgstr "Back"
 msgid "Backup"
 msgstr "Backup"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Backup imported"
 msgstr "Backup imported"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-export-row.component.tsx
 msgid "Backup not exported"
 msgstr "Backup not exported"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Backup not imported"
 msgstr "Backup not imported"
 
@@ -392,7 +392,7 @@ msgstr "Beyond the ceiling"
 msgid "Board cells"
 msgstr "Board cells"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Board colors and screen appearance"
 msgstr "Board colors and screen appearance"
 
@@ -404,7 +404,7 @@ msgstr "Board states told apart by lightness and outlines, not hue"
 msgid "Box (3×3 cells)"
 msgstr "Box (3×3 cells)"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Box {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "Box {regionNumber} has one empty cell left, so {value} goes there."
 
@@ -441,7 +441,7 @@ msgstr "Calm play"
 #: src/game/hook/use-share-game.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
 #: src/play/screen/pause.screen.tsx
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
@@ -464,8 +464,8 @@ msgstr "Candidates"
 msgid "Cell Forcing Chain"
 msgstr "Cell Forcing Chain"
 
+#: src/setting/component/settings-game-section.component.tsx
 #: src/setting/hook/use-settings-option-sheet-config.hook.ts
-#: src/setting/screen/settings.screen.tsx
 msgid "Cell spacing"
 msgstr "Cell spacing"
 
@@ -480,7 +480,7 @@ msgstr "Challenge"
 msgid "Challenge back"
 msgstr "Challenge back"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Challenge lost"
 msgstr "Challenge lost"
 
@@ -496,7 +496,7 @@ msgstr "Challenge mode"
 msgid "Challenge runs cannot be paused and record when you leave the app"
 msgstr "Challenge runs cannot be paused and record when you leave the app"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Challenge won"
 msgstr "Challenge won"
 
@@ -520,7 +520,7 @@ msgstr "Check out this Sudoku puzzle!"
 msgid "check this digit"
 msgstr "check this digit"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "Checking…"
 msgstr "Checking…"
 
@@ -578,7 +578,7 @@ msgstr "Colorblind safe"
 msgid "Column"
 msgstr "Column"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Column {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "Column {regionNumber} has one empty cell left, so {value} goes there."
 
@@ -648,7 +648,7 @@ msgstr "Create theme"
 msgid "Custom theme"
 msgstr "Custom theme"
 
-#: src/setting/screen/themes.screen.tsx
+#: src/setting/component/theme-list-row.component.tsx
 msgid "Customize"
 msgstr "Customize"
 
@@ -678,7 +678,7 @@ msgstr "Danger accent"
 msgid "Dark"
 msgstr "Dark"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Dark mode"
 msgstr "Dark mode"
 
@@ -686,7 +686,7 @@ msgstr "Dark mode"
 msgid "Dark overlay"
 msgstr "Dark overlay"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Dead even"
 msgstr "Dead even"
 
@@ -729,7 +729,7 @@ msgstr "Difficulty"
 msgid "Difficulty rating {ratingLabel}"
 msgstr "Difficulty rating {ratingLabel}"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Dim a completed digit in the numpad instead of removing it"
 msgstr "Dim a completed digit in the numpad instead of removing it"
 
@@ -741,7 +741,7 @@ msgstr "Discard changes?"
 msgid "Dismiss setup spotlight"
 msgstr "Dismiss setup spotlight"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Display"
 msgstr "Display"
 
@@ -765,7 +765,7 @@ msgstr "Duplicate"
 msgid "Each correct placement starts with a base value:"
 msgstr "Each correct placement starts with a base value:"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "Each highlighted group has one more candidate than cells, and the two groups share a digit that only one of them can hold."
 msgstr "Each highlighted group has one more candidate than cells, and the two groups share a digit that only one of them can hold."
 
@@ -781,11 +781,11 @@ msgstr "Each marked cell sees all the highlighted cells, so {eliminationList}."
 msgid "Easy"
 msgstr "Easy"
 
-#: src/setting/screen/themes.screen.tsx
+#: src/setting/component/theme-list-row.component.tsx
 msgid "Edit"
 msgstr "Edit"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 msgstr "Either way, {valueList} lands in a cell the marked cells see, so {eliminationList}."
 
@@ -809,7 +809,7 @@ msgstr "Enter {value}, {remaining, plural, one {# left to place} other {# left t
 msgid "Enter a theme name"
 msgstr "Enter a theme name"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "Enter the printed clues"
 msgstr "Enter the printed clues"
 
@@ -821,19 +821,19 @@ msgstr "Error cell"
 msgid "Español"
 msgstr "Español"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Evenly matched"
 msgstr "Evenly matched"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 msgstr "Every other empty cell has two candidates, so {value} must go in the marked cell to avoid a deadly pattern."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 msgstr "Every possibility ends in a contradiction or the same result, so {eliminationList}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Every possibility in the highlighted cells leads to {value} in the marked cell."
 msgstr "Every possibility in the highlighted cells leads to {value} in the marked cell."
 
@@ -845,7 +845,7 @@ msgstr "Expert"
 msgid "Expert grid"
 msgstr "Expert grid"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-export-row.component.tsx
 msgid "Export backup"
 msgstr "Export backup"
 
@@ -906,7 +906,7 @@ msgstr "Foundational"
 msgid "Français"
 msgstr "Français"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "From the highlighted cells, every possibility is followed until it hits a contradiction or the same result."
 msgstr "From the highlighted cells, every possibility is followed until it hits a contradiction or the same result."
 
@@ -914,7 +914,7 @@ msgstr "From the highlighted cells, every possibility is followed until it hits 
 msgid "Full House"
 msgstr "Full House"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Game"
 msgstr "Game"
 
@@ -931,11 +931,11 @@ msgstr "Game settings"
 msgid "Games"
 msgstr "Games"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Games, statistics, and themes from the file are added to this device. Nothing here is removed, and your settings stay as they are."
 msgstr "Games, statistics, and themes from the file are added to this device. Nothing here is removed, and your settings stay as they are."
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Games, statistics, and themes from the file are now on this device."
 msgstr "Games, statistics, and themes from the file are now on this device."
 
@@ -1066,7 +1066,7 @@ msgstr "Home"
 msgid "How difficulty is rated"
 msgstr "How difficulty is rated"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "How much the board and screens may move"
 msgstr "How much the board and screens may move"
 
@@ -1095,7 +1095,7 @@ msgstr "If {path} → {cell} would have to be {value}, which is no longer possib
 msgid "If {path} → {value} has no place left in the outlined cells. So {assumptionCell} is not {assumptionValue}."
 msgstr "If {path} → {value} has no place left in the outlined cells. So {assumptionCell} is not {assumptionValue}."
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Import"
 msgstr "Import"
 
@@ -1105,19 +1105,19 @@ msgstr "Import"
 msgid "Import a puzzle"
 msgstr "Import a puzzle"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Import backup"
 msgstr "Import backup"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "Import backup?"
 msgstr "Import backup?"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in column {columnNumber}."
 msgstr "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in column {columnNumber}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
 msgstr "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
 
@@ -1129,11 +1129,11 @@ msgstr "In box {regionNumber}, {digitList} fit only in {cellList}."
 msgid "In box {regionNumber}, {value} fits in only one cell."
 msgstr "In box {regionNumber}, {value} fits in only one cell."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "In box {regionNumber}, {value} fits only in the marked cell."
 msgstr "In box {regionNumber}, {value} fits only in the marked cell."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 
@@ -1145,7 +1145,7 @@ msgstr "In column {regionNumber}, {digitList} fit only in {cellList}."
 msgid "In column {regionNumber}, {value} fits in only one cell."
 msgstr "In column {regionNumber}, {value} fits in only one cell."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "In column {regionNumber}, {value} fits only in the marked cell."
 msgstr "In column {regionNumber}, {value} fits only in the marked cell."
 
@@ -1157,19 +1157,19 @@ msgstr "In row {regionNumber}, {digitList} fit only in {cellList}."
 msgid "In row {regionNumber}, {value} fits in only one cell."
 msgstr "In row {regionNumber}, {value} fits in only one cell."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "In row {regionNumber}, {value} fits only in the marked cell."
 msgstr "In row {regionNumber}, {value} fits only in the marked cell."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In row {rowNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "In row {rowNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In the highlighted base lines, {valueList} fits only in the highlighted cells, so it is locked into the cover lines."
 msgstr "In the highlighted base lines, {valueList} fits only in the highlighted cells, so it is locked into the cover lines."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In the highlighted box, {valueList} fits only on one row and one column, and the highlighted pair outside the box holds {valueList} at one end or the other."
 msgstr "In the highlighted box, {valueList} fits only on one row and one column, and the highlighted pair outside the box holds {valueList} at one end or the other."
 
@@ -1221,7 +1221,7 @@ msgstr "Jellyfish"
 msgid "Keep cell selected"
 msgstr "Keep cell selected"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Keep completed digits"
 msgstr "Keep completed digits"
 
@@ -1233,8 +1233,8 @@ msgstr "Keep every animation even when the system reduces motion"
 msgid "Keep selection after tapping outside the board"
 msgstr "Keep selection after tapping outside the board"
 
+#: src/setting/component/settings-game-section.component.tsx
 #: src/setting/hook/use-settings-option-sheet-config.hook.ts
-#: src/setting/screen/settings.screen.tsx
 msgid "Language"
 msgstr "Language"
 
@@ -1246,7 +1246,7 @@ msgstr "Large"
 msgid "Larger digits for easier reading"
 msgstr "Larger digits for easier reading"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Left-handed layout"
 msgstr "Left-handed layout"
 
@@ -1355,7 +1355,7 @@ msgstr "Maybe later"
 msgid "Medium"
 msgstr "Medium"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Menus, settings, and game text"
 msgstr "Menus, settings, and game text"
 
@@ -1382,11 +1382,11 @@ msgstr "Mistakes"
 msgid "Move"
 msgstr "Move"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Move the landscape controls panel to the left of the board"
 msgstr "Move the landscape controls panel to the left of the board"
 
-#: src/setting/screen/theme-editor.screen.tsx
+#: src/setting/hook/use-theme-editor-draft.hook.ts
 msgid "My theme"
 msgstr "My theme"
 
@@ -1491,7 +1491,7 @@ msgstr "no pause"
 msgid "No puzzle found on the clipboard"
 msgstr "No puzzle found on the clipboard"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "No solution"
 msgstr "No solution"
 
@@ -1519,8 +1519,8 @@ msgstr "Notes mode"
 msgid "Number pad"
 msgstr "Number pad"
 
+#: src/setting/component/settings-game-section.component.tsx
 #: src/setting/hook/use-settings-option-sheet-config.hook.ts
-#: src/setting/screen/settings.screen.tsx
 msgid "Number size"
 msgstr "Number size"
 
@@ -1556,11 +1556,11 @@ msgstr "Offer hints on Nightmare, Hell, and Infinity puzzles too"
 msgid "OK"
 msgstr "OK"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 msgstr "One end of the chain is always true and each marked candidate clashes with both ends, so {eliminationList}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 msgstr "One of the groups must hold {valueList}, and each marked cell sees every {valueList} in both groups, so {eliminationList}."
 
@@ -1605,8 +1605,8 @@ msgstr "Opens the registered-device installation prompt"
 msgid "Opens this commit on GitHub"
 msgstr "Opens this commit on GitHub"
 
+#: src/challenge/component/challenge-result-headline.component.tsx
 #: src/challenge/component/challenge-result-margin-card.component.tsx
-#: src/challenge/screen/challenge-result.screen.tsx
 msgid "Out of mistakes"
 msgstr "Out of mistakes"
 
@@ -1783,7 +1783,7 @@ msgstr "Reading the puzzle…"
 msgid "Ready for a real challenge"
 msgstr "Ready for a real challenge"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "Ready to play · {difficulty}"
 msgstr "Ready to play · {difficulty}"
 
@@ -1874,7 +1874,7 @@ msgstr "Rival"
 msgid "Rival challenged you"
 msgstr "Rival challenged you"
 
-#: src/challenge/screen/challenge-accept.screen.tsx
+#: src/challenge/component/challenge-arsenal-header.component.tsx
 msgid "Rival's arsenal"
 msgstr "Rival's arsenal"
 
@@ -1890,7 +1890,7 @@ msgstr "Rival's time to beat"
 msgid "Row"
 msgstr "Row"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "Row {regionNumber} has one empty cell left, so {value} goes there."
 msgstr "Row {regionNumber} has one empty cell left, so {value} goes there."
 
@@ -1942,7 +1942,7 @@ msgstr "Save"
 msgid "Save anyway"
 msgstr "Save anyway"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-export-row.component.tsx
 msgid "Save your games, statistics, and themes to a file"
 msgstr "Save your games, statistics, and themes to a file"
 
@@ -2008,7 +2008,7 @@ msgid "Send the puzzle to solve from scratch, or hand off your run to continue e
 msgstr "Send the puzzle to solve from scratch, or hand off your run to continue elsewhere."
 
 #: src/setting/component/settings-page-content.component.tsx
-#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-select-setting.hook.ts
 #: src/setting/screen/settings.screen.tsx
 #: src/shell/component/floating-tab-layout.component.tsx
 #: src/shell/component/native-tab-layout.component.tsx
@@ -2140,7 +2140,7 @@ msgstr "Solved with hints"
 msgid "Some color combinations are hard to read. Save anyway?"
 msgstr "Some color combinations are hard to read. Save anyway?"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-game-section.component.tsx
 msgid "Space between Sudoku cells"
 msgstr "Space between Sudoku cells"
 
@@ -2296,11 +2296,11 @@ msgstr "Text on filled numpad track"
 msgid "Text on ink"
 msgstr "Text on ink"
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "The backup could not be added to this device. Please try again."
 msgstr "The backup could not be added to this device. Please try again."
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-export-row.component.tsx
 msgid "The backup file could not be saved. Please try again."
 msgstr "The backup file could not be saved. Please try again."
 
@@ -2316,23 +2316,23 @@ msgstr "The highlighted cells hold exactly as many digits as there are cells, so
 msgid "The highlighted cells leave {value} only one place."
 msgstr "The highlighted cells leave {value} only one place."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "The highlighted cells leave only {value} for the marked cell."
 msgstr "The highlighted cells leave only {value} for the marked cell."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 msgstr "The highlighted cells share their digits between the line and the box without repeating one, so {eliminationList}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "The highlighted cells split into two colors for {valueList}, and exactly one color holds every {valueList}."
 msgstr "The highlighted cells split into two colors for {valueList}, and exactly one color holds every {valueList}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "The highlighted cells would form a deadly pattern of {valueList} that leaves the puzzle with two solutions."
 msgstr "The highlighted cells would form a deadly pattern of {valueList} that leaves the puzzle with two solutions."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "The highlighted cells would leave a deadly pattern of {valueList}."
 msgstr "The highlighted cells would leave a deadly pattern of {valueList}."
 
@@ -2340,11 +2340,11 @@ msgstr "The highlighted cells would leave a deadly pattern of {valueList}."
 msgid "The install link could not be opened. Check your browser settings and try again."
 msgstr "The install link could not be opened. Check your browser settings and try again."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/util/game-get-placement-reveal-narration.util.ts
 msgid "The marked cell sees every highlighted digit except {value}."
 msgstr "The marked cell sees every highlighted digit except {value}."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 
@@ -2358,7 +2358,7 @@ msgid "Their time to beat"
 msgstr "Their time to beat"
 
 #: src/app/settings/themes/index.tsx
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 #: src/setting/screen/themes.screen.tsx
 msgid "Theme"
 msgstr "Theme"
@@ -2372,7 +2372,7 @@ msgstr "Theme editor"
 msgid "Theme name"
 msgstr "Theme name"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "These cells conflict"
 msgstr "These cells conflict"
 
@@ -2380,15 +2380,15 @@ msgstr "These cells conflict"
 msgid "This board did not go your way. The fight for freedom in Ukraine continues. Every $1 makes a difference."
 msgstr "This board did not go your way. The fight for freedom in Ukraine continues. Every $1 makes a difference."
 
-#: src/setting/component/settings-backup-section.component.tsx
+#: src/setting/component/settings-backup-import-row.component.tsx
 msgid "This file is not a {appName} backup, or it was made by a newer version of the app."
 msgstr "This file is not a {appName} backup, or it was made by a newer version of the app."
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "This puzzle could not be checked"
 msgstr "This puzzle could not be checked"
 
-#: src/import/component/import-status.component.tsx
+#: src/import/hook/use-import-board-text.hook.ts
 msgid "This puzzle is already complete"
 msgstr "This puzzle is already complete"
 
@@ -2439,7 +2439,7 @@ msgstr "Tiny"
 msgid "Tips for high scores"
 msgstr "Tips for high scores"
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-strike-narrations.constant.ts
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "To avoid the deadly pattern, {eliminationList}."
 
@@ -2524,7 +2524,7 @@ msgstr "Unknown"
 msgid "Upcoming"
 msgstr "Upcoming"
 
-#: src/setting/screen/settings.screen.tsx
+#: src/setting/component/settings-display-section.component.tsx
 msgid "Use a dark color scheme"
 msgstr "Use a dark color scheme"
 
@@ -2604,7 +2604,7 @@ msgstr "Warm gold accents for a brighter board"
 msgid "We could not load the latest development build. Please try again."
 msgstr "We could not load the latest development build. Please try again."
 
-#: src/game/util/game-get-step-narration.util.ts
+#: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "Whichever way the highlighted pivot cell is solved, one of its pincer cells becomes {valueList}."
 msgstr "Whichever way the highlighted pivot cell is solved, one of its pincer cells becomes {valueList}."
 
@@ -2673,7 +2673,7 @@ msgstr "XYZ-Wing"
 msgid "You"
 msgstr "You"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "You beat your rival"
 msgstr "You beat your rival"
 
@@ -2705,7 +2705,7 @@ msgstr "Your best run"
 msgid "Your browser may ask for permission to install unknown apps. Android will also show an operating-system security warning before installation."
 msgstr "Your browser may ask for permission to install unknown apps. Android will also show an operating-system security warning before installation."
 
-#: src/setting/hook/use-settings-option-sheet-config.hook.ts
+#: src/setting/hook/use-select-setting.hook.ts
 msgid "Your change could not be saved. Please try again."
 msgstr "Your change could not be saved. Please try again."
 
@@ -2726,7 +2726,7 @@ msgstr "Your progress"
 msgid "Your recording"
 msgstr "Your recording"
 
-#: src/challenge/screen/challenge-result.screen.tsx
+#: src/challenge/component/challenge-result-headline.component.tsx
 msgid "Your rival was faster"
 msgstr "Your rival was faster"
 

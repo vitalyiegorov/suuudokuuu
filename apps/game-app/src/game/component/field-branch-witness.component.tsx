@@ -1,22 +1,21 @@
 import { use } from 'react';
-import { Circle, Rect } from 'react-native-svg';
 
 import { isDefined } from '@rnw-community/shared';
 
 import { ThemeContext } from '../../theme/context/theme.context.ts';
 import { HintVisibleLinkCountConstant } from '../constant/hint-visible-link-count.constant.ts';
 import { FieldWitnessOverlaySelectorsEnum } from '../enum/field-witness-overlay-selectors.enum.ts';
-import { gameGetCellCenter } from '../util/game-get-cell-center.util.ts';
 import { gameGetWitnessBadgeColors } from '../util/game-get-witness-badge-colors.util.ts';
 import { gameGetWitnessBadges } from '../util/game-get-witness-badges.util.ts';
 
 import { FieldWitnessCandidate } from './field-witness-candidate.component.tsx';
+import { FieldWitnessConflict } from './field-witness-conflict.component.tsx';
+import { FieldWitnessOutline } from './field-witness-outline.component.tsx';
 
 import type { StepScriptBranchStepInterface } from '@suuudokuuu/field-core';
 
 const outlineWidthRatio = 0.06;
 const outlineMinimumWidth = 2;
-const conflictRadiusScale = 1.05;
 
 interface Props {
     readonly step: StepScriptBranchStepInterface;
@@ -35,8 +34,6 @@ export const FieldBranchWitness = ({ cellMargin, cellSize, revealedImplicationCo
     );
     const isOutcomeVisible = revealedImplicationCount >= step.branch.implications.length;
     const outlineWidth = Math.max(outlineMinimumWidth, cellSize * outlineWidthRatio);
-    const outlineSize = cellSize - outlineWidth;
-    const outlineOffset = outlineSize / 2;
     const outlinedCells = [
         { cell: assumption.cell, stroke: badgeColors.fill, testID: FieldWitnessOverlaySelectorsEnum.Assumption },
         ...(isOutcomeVisible ? step.outcomeCells : []).map(cell => ({
@@ -49,29 +46,20 @@ export const FieldBranchWitness = ({ cellMargin, cellSize, revealedImplicationCo
     const badges = gameGetWitnessBadges([...implications, assumption, ...outcomeCandidates], cellSize, cellMargin);
     const implicationBadges = badges.slice(0, implications.length);
     const assumptionBadge = badges[implications.length];
-    const outcomeBadges = badges.slice(implications.length + 1);
 
     return (
         <>
-            {outlinedCells.map(({ cell, stroke, testID }, index) => {
-                const center = gameGetCellCenter(cell, cellSize, cellMargin);
-                const originX = center.x - outlineOffset;
-                const originY = center.y - outlineOffset;
-
-                return (
-                    <Rect
-                        fill="none"
-                        height={outlineSize}
-                        key={`outlined-cell-${index}`}
-                        stroke={stroke}
-                        strokeWidth={outlineWidth}
-                        testID={testID}
-                        width={outlineSize}
-                        x={originX}
-                        y={originY}
-                    />
-                );
-            })}
+            {outlinedCells.map(({ cell, stroke, testID }, index) => (
+                <FieldWitnessOutline
+                    cell={cell}
+                    cellMargin={cellMargin}
+                    cellSize={cellSize}
+                    key={`outlined-cell-${index}`}
+                    stroke={stroke}
+                    strokeWidth={outlineWidth}
+                    testID={testID}
+                />
+            ))}
             {implicationBadges.map((badge, index) => {
                 const isNewest = index === implicationBadges.length - 1;
                 const fill = isNewest ? badgeColors.fill : theme.colors.surface.raised;
@@ -90,22 +78,9 @@ export const FieldBranchWitness = ({ cellMargin, cellSize, revealedImplicationCo
             {isDefined(assumptionBadge) ? (
                 <FieldWitnessCandidate badge={assumptionBadge} cellSize={cellSize} fill={badgeColors.fill} textColor={badgeColors.text} />
             ) : null}
-            {outcomeBadges.map((badge, index) => {
-                const conflictRadius = badge.radius * conflictRadiusScale;
-
-                return (
-                    <Circle
-                        cx={badge.x}
-                        cy={badge.y}
-                        fill="none"
-                        key={`outcome-candidate-${index}`}
-                        r={conflictRadius}
-                        stroke={theme.colors.danger}
-                        strokeWidth={outlineWidth}
-                        testID={FieldWitnessOverlaySelectorsEnum.Outcome}
-                    />
-                );
-            })}
+            {badges.slice(implications.length + 1).map((badge, index) => (
+                <FieldWitnessConflict badge={badge} key={`outcome-candidate-${index}`} strokeWidth={outlineWidth} />
+            ))}
         </>
     );
 };

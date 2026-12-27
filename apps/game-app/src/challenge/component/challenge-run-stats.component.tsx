@@ -14,6 +14,7 @@ import { ChallengeRunStatsSelectorsEnum } from '../enum/challenge-run-stats-sele
 import { ChallengeRunStatsStyles as styles } from '../style/challenge-run-stats.style.ts';
 import { getChallengeTechniqueSummary } from '../util/get-challenge-technique-summary.util.ts';
 
+import { ChallengeRunStatsRow } from './challenge-run-stats-row.component.tsx';
 import { ChallengeStatTile } from './challenge-stat-tile.component.tsx';
 import { ChallengeTechniqueTile } from './challenge-technique-tile.component.tsx';
 
@@ -86,18 +87,9 @@ export const ChallengeRunStats = ({ summary }: Props) => {
 
     return (
         <View style={styles.grid} testID={ChallengeRunStatsSelectorsEnum.Root}>
-            {rows.map((row, rowIndex) => {
-                const spacers = Array.from({ length: TILES_PER_ROW - row.length }, (_unused, spacerIndex) => (
-                    <View key={`spacer-${spacerIndex}`} style={styles.spacer} />
-                ));
-
-                return (
-                    <View key={`run-stats-row-${rowIndex}`} style={styles.row}>
-                        {row}
-                        {spacers}
-                    </View>
-                );
-            })}
+            {rows.map((row, rowIndex) => (
+                <ChallengeRunStatsRow columnCount={TILES_PER_ROW} key={`run-stats-row-${rowIndex}`} tiles={row} />
+            ))}
         </View>
     );
 };

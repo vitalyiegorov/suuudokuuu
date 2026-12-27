@@ -1,6 +1,6 @@
 import { defaultSudokuConfig } from '@suuudokuuu/generator';
 import { MaxFontSizeMultiplierConstant, SpacingConstant } from '@suuudokuuu/theme';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Platform, useWindowDimensions } from 'react-native';
 import { useUnistyles } from 'react-native-unistyles';
 
@@ -11,7 +11,7 @@ import { ImportCompactPressHeightConstant } from '../constant/import-compact-pre
 import { ImportHeaderHeightConstant } from '../constant/import-header-height.constant.ts';
 import { ImportRegularPressHeightConstant } from '../constant/import-regular-press-height.constant.ts';
 
-import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent, ScrollViewInstance } from 'react-native';
+import type { LayoutChangeEvent } from 'react-native';
 
 const ImportWebDetent = 0.975;
 const ImportDetent = Platform.OS === 'web' ? ImportWebDetent : 1;
@@ -34,8 +34,6 @@ export const useImportLayout = (hasBoard: boolean) => {
     const { rt } = useUnistyles();
     const { cellMargin } = useSettings();
     const [measuredSheetHeight, setMeasuredSheetHeight] = useState<number>();
-    const scrollRef = useRef<ScrollViewInstance>(null);
-    const scrollOffset = useRef(0);
 
     const fontScale = Math.min(window.fontScale, MaxFontSizeMultiplierConstant);
     const isCompact = rt.screen.height < ShortScreenHeightConstant;
@@ -64,29 +62,15 @@ export const useImportLayout = (hasBoard: boolean) => {
         }
     };
     const scrollLayoutProps = Platform.OS !== 'web' && { onLayout: handleScrollLayout };
-    const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-        scrollOffset.current = event.nativeEvent.contentOffset.y;
-    };
-    const scrollToCell = (cellIndex: number) => {
-        const rowHeight = boardGeometry.boardSize / defaultSudokuConfig.fieldSize;
-        const rowTop = Math.floor(cellIndex / defaultSudokuConfig.fieldSize) * rowHeight;
-        const offset = Math.max(0, Math.ceil(rowTop + rowHeight - areaHeight), Math.min(rowTop, scrollOffset.current));
-
-        if (offset !== scrollOffset.current) {
-            scrollRef.current?.scrollTo({ y: offset, animated: false });
-        }
-    };
 
     return {
+        areaHeight,
         boardGeometry,
         columnWidth,
         detents,
         dockHeight,
-        handleScroll,
         isCompact,
         scrollLayoutProps,
-        scrollRef,
-        scrollToCell,
         statusHeight
     };
 };

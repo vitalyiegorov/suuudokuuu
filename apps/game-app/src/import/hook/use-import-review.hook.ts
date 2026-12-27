@@ -27,13 +27,49 @@ const replaceAt = (text: string, index: number, digit: string): string => `${tex
 const findFilledCellIndexes = (clueString: string, entryString: string): number[] =>
     Array.from(clueString).flatMap((digit, index) => (/[1-9]/u.test(digit + entryString.charAt(index)) ? [index] : []));
 
+const mergeState = (current: ImportReviewStateInterface, patch: Partial<ImportReviewStateInterface>) => ({ ...current, ...patch });
+
+const getInputEdit = (state: ImportReviewStateInterface, puzzleString: string, value: number) => {
+    const index = state.selectedCellIndex;
+    if (!isDefined(index)) {
+        return null;
+    }
+    const uncertainCellIndexes = state.uncertainCellIndexes.filter(cellIndex => cellIndex !== index);
+    const restCellIndex =
+        isNotEmptyArray(state.scannedCellIndexes) || value === 0 ? index : Math.min(index + 1, GameEmptySudokuStringConstant.length - 1);
+    const isEntry = state.entryString[index] !== '.' && value !== 0;
+    const digit = value === 0 ? '.' : String(value);
+
+    return {
+        puzzleString: replaceAt(puzzleString, index, isEntry ? '.' : digit),
+        patch: {
+            isPasteMissed: false,
+            entryString: replaceAt(state.entryString, index, isEntry ? digit : '.'),
+            uncertainCellIndexes,
+            selectedCellIndex: uncertainCellIndexes.find(cellIndex => cellIndex > index) ?? uncertainCellIndexes.at(0) ?? restCellIndex
+        }
+    };
+};
+
+const getToggleEdit = (state: ImportReviewStateInterface, puzzleString: string) => {
+    const index = state.selectedCellIndex;
+    if (!isDefined(index)) {
+        return null;
+    }
+    const isEntry = state.entryString[index] !== '.';
+
+    return {
+        puzzleString: replaceAt(puzzleString, index, isEntry ? state.entryString.charAt(index) : '.'),
+        patch: {
+            entryString: replaceAt(state.entryString, index, isEntry ? '.' : puzzleString.charAt(index))
+        }
+    };
+};
+
 export const useImportReview = (initialText: string) => {
     const [puzzleAtom] = useState(() => Atom.make(parsePuzzleText(initialText) ?? GameEmptySudokuStringConstant));
     const [puzzleString, setPuzzleString] = useAtom(puzzleAtom);
-    const [state, update] = useReducer(
-        (current: ImportReviewStateInterface, patch: Partial<ImportReviewStateInterface>) => ({ ...current, ...patch }),
-        initialState
-    );
+    const [state, update] = useReducer(mergeState, initialState);
     const reset = () => {
         setPuzzleString(GameEmptySudokuStringConstant);
         update(initialState);
@@ -58,35 +94,14 @@ export const useImportReview = (initialText: string) => {
             scannedCellIndexes: findFilledCellIndexes(clueString, entryString)
         });
     };
-    const input = (value: number) => {
-        const index = state.selectedCellIndex;
-        if (!isDefined(index)) {
-            return;
+    const applyEdit = (edit: ReturnType<typeof getInputEdit | typeof getToggleEdit>) => {
+        if (isDefined(edit)) {
+            setPuzzleString(edit.puzzleString);
+            update(edit.patch);
         }
-        const uncertainCellIndexes = state.uncertainCellIndexes.filter(cellIndex => cellIndex !== index);
-        const restCellIndex =
-            isNotEmptyArray(state.scannedCellIndexes) || value === 0
-                ? index
-                : Math.min(index + 1, GameEmptySudokuStringConstant.length - 1);
-        const isEntry = state.entryString[index] !== '.' && value !== 0;
-        const digit = value === 0 ? '.' : String(value);
-        setPuzzleString(replaceAt(puzzleString, index, isEntry ? '.' : digit));
-        update({
-            isPasteMissed: false,
-            entryString: replaceAt(state.entryString, index, isEntry ? digit : '.'),
-            uncertainCellIndexes,
-            selectedCellIndex: uncertainCellIndexes.find(cellIndex => cellIndex > index) ?? uncertainCellIndexes.at(0) ?? restCellIndex
-        });
     };
-    const toggleEntry = () => {
-        const index = state.selectedCellIndex;
-        if (!isDefined(index)) {
-            return;
-        }
-        const isEntry = state.entryString[index] !== '.';
-        setPuzzleString(replaceAt(puzzleString, index, isEntry ? state.entryString.charAt(index) : '.'));
-        update({ entryString: replaceAt(state.entryString, index, isEntry ? '.' : puzzleString.charAt(index)) });
-    };
+    const input = (value: number) => applyEdit(getInputEdit(state, puzzleString, value));
+    const toggleEntry = () => applyEdit(getToggleEdit(state, puzzleString));
     const moveSelection = (selection: SetStateAction<number | null>) =>
         update({
             selectedCellIndex: typeof selection === 'function' ? selection(state.selectedCellIndex) : selection,
