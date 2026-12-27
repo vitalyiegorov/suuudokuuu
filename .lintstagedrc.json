@@ -1,0 +1,7 @@
+{
+  "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}": [
+    "bun lint --no-script --fix --deny-warnings --no-error-on-unmatched-pattern",
+    "bun fmt --no-script --no-error-on-unmatched-pattern"
+  ],
+  "*.{json,jsonc,json5,yaml,yml,toml,html,vue,css,scss,less,md,mdx,graphql,hbs,handlebars}": "bun fmt --no-script --no-error-on-unmatched-pattern"
+}

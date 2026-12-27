@@ -17,7 +17,19 @@ export const OPTIONS_SCHEMA: readonly object[] = [
       platforms: stringList,
       privateKinds: stringList,
       rootModules: { type: "object", additionalProperties: { type: "string" } },
-      packageDirections: { type: "object", additionalProperties: stringList },
+      packageDirections: {
+        type: "object",
+        additionalProperties: {
+          anyOf: [
+            stringList,
+            {
+              type: "object",
+              properties: { src: stringList, test: stringList },
+              additionalProperties: false,
+            },
+          ],
+        },
+      },
     },
     additionalProperties: false,
   },
