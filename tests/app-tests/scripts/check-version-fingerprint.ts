@@ -7,8 +7,7 @@ import * as Schema from "effect/Schema";
 const RepositoryRoot = fileURLToPath(new URL("../../../", import.meta.url));
 const AppDirectory = `${RepositoryRoot}apps/game-app`;
 const ManifestPaths = [`${RepositoryRoot}package.json`, `${AppDirectory}/package.json`];
-const VersionFieldPattern = /"version": "[^"]+"/u;
-const ProbeVersionField = '"version": "999.0.0"';
+const ManifestSchema = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
 const FingerprintSchema = Schema.fromJsonString(Schema.Struct({ hash: Schema.String }));
 
 const readFingerprint = async (platform: string): Promise<string> => {
@@ -29,7 +28,10 @@ const readFingerprintsWithProbeVersion = async (): Promise<string> => {
 
   try {
     for (const { content, path } of manifests) {
-      writeFileSync(path, content.replace(VersionFieldPattern, ProbeVersionField));
+      writeFileSync(
+        path,
+        JSON.stringify({ ...Schema.decodeSync(ManifestSchema)(content), version: "999.0.0" }),
+      );
     }
 
     return await readFingerprints();
