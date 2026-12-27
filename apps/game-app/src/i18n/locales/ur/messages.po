@@ -29,8 +29,8 @@ msgstr "{arsenalCardCount, plural, one {# تکنیک} other {# تکنیکیں}}"
 msgid "{awaySeconds}s away"
 msgstr "{awaySeconds}s غیر حاضر"
 
-#: src/daily/components/daily-streak-summary/daily-streak-summary.tsx
-#: src/daily/components/daily-week-card/daily-week-card.tsx
+#: src/daily/component/daily-streak-summary.component.tsx
+#: src/daily/component/daily-week-card.component.tsx
 msgid "{bestStreak, plural, one {Best streak: # day} other {Best streak: # days}}"
 msgstr "{bestStreak, plural, one {بہترین تسلسل: # دن} other {بہترین تسلسل: # دن}}"
 
@@ -58,7 +58,7 @@ msgstr "{count, plural, =2 {کالم {column} میں دو {digit}} other {کال
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in row {row}"
 msgstr "{count, plural, =2 {قطار {row} میں دو {digit}} other {قطار {row} میں # بار {digit}}}"
 
-#: src/daily/components/daily-week-day/daily-week-day.tsx
+#: src/daily/component/daily-week-day.component.tsx
 msgid "{dateText}, {stateText}"
 msgstr "{dateText}، {stateText}"
 
@@ -86,7 +86,7 @@ msgstr "{durationText} تیز تر"
 msgid "{durationText} slower"
 msgstr "{durationText} سست"
 
-#: src/screens/components/pause-screen/pause.screen.tsx
+#: src/play/screen/pause.screen.tsx
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} پُر"
 
@@ -102,7 +102,7 @@ msgstr "{gamesCompleted, plural, one {# کھیل کھیلا گیا} other {# ک�
 msgid "{hintCount, plural, one {# hint} other {# hints}}"
 msgstr "{hintCount, plural, one {# اشارہ} other {# اشارے}}"
 
-#: src/daily/components/daily-next-puzzle-bar/daily-next-puzzle-bar.tsx
+#: src/daily/component/daily-next-puzzle-bar.component.tsx
 msgid "{hours, plural, one {# hr} other {# hr}}"
 msgstr "{hours, plural, one {# گھنٹہ} other {# گھنٹے}}"
 
@@ -118,7 +118,7 @@ msgstr "{leadingItems} اور {lastItem}"
 msgid "{leadingItems} or {lastItem}"
 msgstr "{leadingItems} یا {lastItem}"
 
-#: src/daily/components/daily-next-puzzle-bar/daily-next-puzzle-bar.tsx
+#: src/daily/component/daily-next-puzzle-bar.component.tsx
 msgid "{minutes, plural, one {# min} other {# min}}"
 msgstr "{minutes, plural, one {# منٹ} other {# منٹ}}"
 
@@ -126,7 +126,7 @@ msgstr "{minutes, plural, one {# منٹ} other {# منٹ}}"
 msgid "{mistakes, plural, one {# mistake} other {# mistakes}}"
 msgstr "{mistakes, plural, one {# غلطی} other {# غلطیاں}}"
 
-#: src/screens/components/winner-screen/winner-calm-result-hero/winner-calm-result-hero.tsx
+#: src/play/component/winner-calm-result-hero.component.tsx
 msgid "{moveCount, plural, one {# move} other {# moves}}"
 msgstr "{moveCount, plural, one {# چال} other {# چالیں}}"
 
@@ -134,12 +134,12 @@ msgstr "{moveCount, plural, one {# چال} other {# چالیں}}"
 msgid "{revealCount, plural, one {# reveal} other {# reveals}}"
 msgstr "{revealCount, plural, one {# انکشاف} other {# انکشافات}}"
 
-#: src/daily/components/daily-recent-solve-result/daily-recent-solve-result.tsx
+#: src/daily/component/daily-recent-solve-result.component.tsx
 msgid "{score, plural, one {# point} other {# points}}"
 msgstr "{score, plural, one {# پوائنٹ} other {# پوائنٹس}}"
 
-#: src/daily/components/daily-streak-pill/daily-streak-pill.tsx
-#: src/daily/components/daily-streak-summary/daily-streak-summary.tsx
+#: src/daily/component/daily-streak-pill.component.tsx
+#: src/daily/component/daily-streak-summary.component.tsx
 msgid "{streak, plural, one {# day streak} other {# day streak}}"
 msgstr "{streak, plural, one {# دن کا تسلسل} other {# دن کا تسلسل}}"
 
@@ -167,7 +167,7 @@ msgstr "{value, plural, one {# سیکنڈ} other {# سیکنڈ}}"
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "{valueList} کو بنیادی لائنوں میں ہی ہونا ہے، اس لیے {eliminationList}۔"
 
-#: src/screens/components/beta-screen/components/beta-platform-instructions/beta-platform-instructions.tsx
+#: src/shell/component/beta-platform-instructions.component.tsx
 msgid "<0>Development client required</0><1>Development clients need Metro, the launch URL configured in <2>EXPO_DEV_CLIENT_DEFAULT_LAUNCH_URL</2>, or a compatible update on the <3>development</3> channel. This install flow does not publish an update.</1>"
 msgstr "<0>ڈیولپمنٹ کلائنٹ درکار ہے</0><1>ڈیولپمنٹ کلائنٹس کو Metro، <2>EXPO_DEV_CLIENT_DEFAULT_LAUNCH_URL</2> میں کنفیگر کردہ لانچ URL، یا <3>development</3> چینل پر کسی ہم آہنگ اپ ڈیٹ کی ضرورت ہوتی ہے۔ انسٹالیشن کا یہ عمل کوئی اپ ڈیٹ شائع نہیں کرتا۔</1>"
 
@@ -240,8 +240,8 @@ msgid "All of a number (1-9)"
 msgstr "کسی نمبر کے تمام خانے (1-9)"
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
-#: src/screens/components/game-screen/game.screen.tsx
-#: src/screens/components/pause-screen/pause.screen.tsx
+#: src/play/screen/game.screen.tsx
+#: src/play/screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "All progress will be lost"
 msgstr "تمام پیش رفت ضائع ہو جائے گی"
@@ -262,7 +262,7 @@ msgstr "ہمیشہ چالو"
 msgid "An assist is charged once, as a fraction of one plain placement at your difficulty and mistake limit:"
 msgstr "مدد صرف ایک بار شمار ہوتی ہے — آپ کی مشکل اور غلطیوں کی حد کے مطابق ایک عام درست خانے کے ایک حصے کے برابر:"
 
-#: src/screens/components/beta-screen/components/beta-platform-instructions/beta-platform-instructions.tsx
+#: src/shell/component/beta-platform-instructions.component.tsx
 msgid "Android installation"
 msgstr "Android انسٹالیشن"
 
@@ -295,7 +295,7 @@ msgstr "فرض کریں کہ {cellName} میں {value} ہے اور دیکھیں 
 msgid "At least one end of this chain must be true."
 msgstr "اس سلسلے کا کم از کم ایک سرا درست ہونا چاہیے۔"
 
-#: src/screens/components/beta-screen/components/beta-error-status/beta-error-status.tsx
+#: src/shell/component/beta-error-status.component.tsx
 msgid "Attempts to load the latest development build again"
 msgstr "تازہ ترین ڈیولپمنٹ بِلڈ دوبارہ لوڈ کرنے کی کوشش کرتا ہے"
 
@@ -343,7 +343,7 @@ msgstr "Bahasa Indonesia"
 msgid "Balanced digits for most players"
 msgstr "زیادہ تر کھلاڑیوں کے لیے متوازن ہندسے"
 
-#: src/screens/components/home-screen/utils/home-screen-get-difficulty-description.util.ts
+#: src/shell/util/home-screen-get-difficulty-description.util.ts
 msgid "Balanced solve"
 msgstr "متوازن حل"
 
@@ -378,7 +378,7 @@ msgid "Best time"
 msgstr "بہترین وقت"
 
 #: src/app/loser.tsx
-#: src/screens/components/loser-screen/loser-screen-result-hero/loser-screen-result-hero.tsx
+#: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Better luck next time!"
 msgstr "اگلی بار قسمت بہتر ہو!"
 
@@ -426,7 +426,7 @@ msgstr "شاخ {branchNumber} از {branchCount}: اگر {path}۔ یہ شاخ {e
 msgid "BUG+1"
 msgstr "BUG+1"
 
-#: src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx
+#: src/shell/component/beta-release-details.component.tsx
 msgid "Built:"
 msgstr "تیار کیا گیا:"
 
@@ -437,8 +437,8 @@ msgstr "پُرسکون کھیل"
 #: src/challenge/screen/shared.screen.tsx
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-share-game.hook.ts
-#: src/screens/components/game-screen/game.screen.tsx
-#: src/screens/components/pause-screen/pause.screen.tsx
+#: src/play/screen/game.screen.tsx
+#: src/play/screen/pause.screen.tsx
 #: src/setting/component/settings-backup-section.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
@@ -469,8 +469,8 @@ msgstr "خانوں کا فاصلہ"
 
 #: src/challenge/component/challenge-mode-switch.component.tsx
 #: src/history/component/replay-share-action.component.tsx
-#: src/screens/components/home-screen/home.screen.tsx
-#: src/screens/components/winner-screen/winner-screen-actions/winner-screen-actions.tsx
+#: src/play/component/winner-screen-actions.component.tsx
+#: src/shell/screen/home.screen.tsx
 msgid "Challenge"
 msgstr "چیلنج"
 
@@ -551,7 +551,7 @@ msgstr "بغیر غلطی"
 msgid "Clean black-and-white board"
 msgstr "صاف سیاہ و سفید بورڈ"
 
-#: src/screens/components/winner-screen/winner.screen.tsx
+#: src/play/screen/winner.screen.tsx
 msgid "Clean win"
 msgstr "شاندار جیت"
 
@@ -588,7 +588,7 @@ msgstr "کالم {regionNumber} میں صرف ایک خالی خانہ بچا ہ
 msgid "Comfortable"
 msgstr "آرام دہ"
 
-#: src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx
+#: src/shell/component/beta-release-details.component.tsx
 msgid "Commit {commitShortSha}"
 msgstr "کمیٹ {commitShortSha}"
 
@@ -596,7 +596,7 @@ msgstr "کمیٹ {commitShortSha}"
 msgid "Complete rows, columns, and boxes for huge bonuses"
 msgstr "بڑے بونس کے لیے قطاریں، کالم اور بلاک مکمل کریں"
 
-#: src/screens/components/winner-screen/winner.screen.tsx
+#: src/play/screen/winner.screen.tsx
 msgid "Completed"
 msgstr "مکمل"
 
@@ -612,9 +612,9 @@ msgstr "تکمیل کی اینیمیشنز"
 msgid "Completion bonuses"
 msgstr "مکمل کرنے کے بونس"
 
-#: src/screens/components/daily-screen/daily.screen.tsx
-#: src/screens/components/home-screen/home-screen-continue-row/home-screen-continue-row.tsx
-#: src/screens/components/pause-screen/pause-screen-actions/pause-screen-actions.tsx
+#: src/daily/screen/daily.screen.tsx
+#: src/play/component/pause-screen-actions.component.tsx
+#: src/shell/component/home-screen-continue-row.component.tsx
 msgid "Continue"
 msgstr "جاری رکھیں"
 
@@ -658,13 +658,13 @@ msgstr "اپنا سوڈوکو تجربہ اپنی پسند سے ترتیب دی�
 msgid "d"
 msgstr "d"
 
-#: src/@generic/components/floating-tab-layout/floating-tab-layout.tsx
-#: src/@generic/components/native-tab-layout/native-tab-layout.tsx
-#: src/screens/components/daily-screen/daily.screen.tsx
+#: src/daily/screen/daily.screen.tsx
+#: src/shell/component/floating-tab-layout.component.tsx
+#: src/shell/component/native-tab-layout.component.tsx
 msgid "Daily"
 msgstr "روزانہ"
 
-#: src/daily/components/daily-streak-summary/daily-streak-summary.tsx
+#: src/daily/component/daily-streak-summary.component.tsx
 msgid "Daily challenge"
 msgstr "روزانہ چیلنج"
 
@@ -688,7 +688,7 @@ msgstr "گہری تہہ"
 msgid "Dead even"
 msgstr "مکمل برابری"
 
-#: src/screens/components/home-screen/utils/home-screen-get-difficulty-description.util.ts
+#: src/shell/util/home-screen-get-difficulty-description.util.ts
 msgid "Deep focus"
 msgstr "گہری توجہ"
 
@@ -704,12 +704,12 @@ msgstr "تھیم حذف کریں"
 msgid "Deutsch"
 msgstr "Deutsch"
 
-#: src/screens/components/beta-screen/components/beta-error-status/beta-error-status.tsx
+#: src/shell/component/beta-error-status.component.tsx
 msgid "Development build unavailable"
 msgstr "ڈیولپمنٹ بِلڈ دستیاب نہیں"
 
 #: src/app/beta.tsx
-#: src/screens/components/beta-screen/beta.screen.tsx
+#: src/shell/screen/beta.screen.tsx
 msgid "Development builds"
 msgstr "ڈیولپمنٹ بِلڈز"
 
@@ -717,9 +717,9 @@ msgstr "ڈیولپمنٹ بِلڈز"
 msgid "Did not finish the board"
 msgstr "بورڈ مکمل نہیں ہوا"
 
-#: src/game/components/difficulty-complexity-slider/difficulty-complexity-rail/difficulty-complexity-rail.tsx
-#: src/game/components/difficulty-complexity-slider/difficulty-complexity-slider.tsx
 #: src/history/component/history-overview.component.tsx
+#: src/shell/component/difficulty-complexity-rail.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Difficulty"
 msgstr "مشکل"
 
@@ -735,7 +735,7 @@ msgstr "مکمل ہندسے کو ہٹانے کے بجائے نمبر پیڈ می
 msgid "Discard changes?"
 msgstr "تبدیلیاں رد کریں؟"
 
-#: src/screens/components/home-screen/home-screen-intent-spotlight/home-screen-intent-spotlight.tsx
+#: src/shell/component/home-screen-intent-spotlight.component.tsx
 msgid "Dismiss setup spotlight"
 msgstr "سیٹ اپ کی جھلک بند کریں"
 
@@ -743,15 +743,15 @@ msgstr "سیٹ اپ کی جھلک بند کریں"
 msgid "Display"
 msgstr "ڈسپلے"
 
-#: src/screens/components/beta-screen/components/beta-install-actions/beta-install-actions.tsx
+#: src/shell/component/beta-install-actions.component.tsx
 msgid "Download for Android"
 msgstr "Android کے لیے ڈاؤن لوڈ کریں"
 
-#: src/screens/components/beta-screen/components/beta-install-actions/beta-install-actions.tsx
+#: src/shell/component/beta-install-actions.component.tsx
 msgid "Download the Android development build"
 msgstr "Android ڈیولپمنٹ بِلڈ ڈاؤن لوڈ کریں"
 
-#: src/screens/components/beta-screen/components/beta-install-actions/beta-install-actions.tsx
+#: src/shell/component/beta-install-actions.component.tsx
 msgid "Downloads the Android development APK"
 msgstr "Android ڈیولپمنٹ APK ڈاؤن لوڈ کرتا ہے"
 
@@ -839,7 +839,7 @@ msgstr "نمایاں کردہ خانوں میں ہر امکان نشان زدہ 
 msgid "Expert"
 msgstr "ماہر"
 
-#: src/screens/components/home-screen/utils/home-screen-get-difficulty-description.util.ts
+#: src/shell/util/home-screen-get-difficulty-description.util.ts
 msgid "Expert grid"
 msgstr "ماہر گرڈ"
 
@@ -864,7 +864,7 @@ msgstr "بھرا ہوا خانہ"
 msgid "Filled in"
 msgstr "بھرا گیا"
 
-#: src/screens/components/winner-screen/winner-result-hero/winner-result-hero.tsx
+#: src/play/component/winner-result-hero.component.tsx
 msgid "Final score"
 msgstr "حتمی اسکور"
 
@@ -892,7 +892,7 @@ msgstr "سسٹم کے مطابق"
 msgid "Follow the chain {path}. \"=\" is a strong link (at least one end is true) and \"−\" is a weak link (both ends cannot be true), so one end of the chain is always true."
 msgstr "زنجیر {path} کی پیروی کریں۔ \"=\" ایک مضبوط ربط ہے (کم از کم ایک سرا درست ہے) اور \"−\" ایک کمزور ربط ہے (دونوں سرے ایک ساتھ درست نہیں ہو سکتے)، اس لیے زنجیر کا ایک سرا ہمیشہ درست ہوتا ہے۔"
 
-#: src/screens/components/home-screen/utils/home-screen-get-difficulty-description.util.ts
+#: src/shell/util/home-screen-get-difficulty-description.util.ts
 msgid "Forcing chains"
 msgstr "جبری زنجیریں"
 
@@ -921,7 +921,7 @@ msgstr "گیم"
 msgid "Game paused"
 msgstr "گیم موقوف ہے"
 
-#: src/screens/components/game-screen/game-actions/game-actions.tsx
+#: src/play/component/game-actions.component.tsx
 msgid "Game settings"
 msgstr "گیم سیٹنگز"
 
@@ -941,7 +941,7 @@ msgstr "فائل کے گیمز، اعداد و شمار اور تھیمز اب �
 msgid "General"
 msgstr "عمومی"
 
-#: src/screens/components/home-screen/utils/home-screen-get-difficulty-description.util.ts
+#: src/shell/util/home-screen-get-difficulty-description.util.ts
 msgid "Gentle start"
 msgstr "آسان آغاز"
 
@@ -978,7 +978,7 @@ msgstr "ہاتھ سے لکھا ہوا"
 msgid "Hard"
 msgstr "مشکل"
 
-#: src/screens/components/home-screen/home-screen-intent-spotlight/home-screen-intent-spotlight.tsx
+#: src/shell/component/home-screen-intent-spotlight.component.tsx
 msgid "Hard is set. Replay finished puzzles move by move from History and see the techniques used."
 msgstr "مشکل منتخب ہے۔ تاریخ سے مکمل شدہ پہیلیاں چال بہ چال دوبارہ چلائیں اور استعمال شدہ تکنیکیں دیکھیں۔"
 
@@ -986,7 +986,7 @@ msgstr "مشکل منتخب ہے۔ تاریخ سے مکمل شدہ پہیلیا�
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/screens/components/home-screen/home.screen.tsx
+#: src/shell/screen/home.screen.tsx
 msgid "Hardcore"
 msgstr "ہارڈکور"
 
@@ -1055,12 +1055,12 @@ msgid "Hints on the hardest puzzles"
 msgstr "سب سے مشکل سوڈوکو میں اشارے"
 
 #: src/challenge/component/challenge-result-home-button.component.tsx
-#: src/screens/components/loser-screen/loser-screen-actions/loser-screen-actions.tsx
-#: src/screens/components/winner-screen/winner-screen-actions/winner-screen-actions.tsx
+#: src/play/component/loser-screen-actions.component.tsx
+#: src/play/component/winner-screen-actions.component.tsx
 msgid "Home"
 msgstr "ہوم"
 
-#: src/screens/components/home-screen/home-screen-intent-rating-link/home-screen-intent-rating-link.tsx
+#: src/shell/component/home-screen-intent-rating-link.component.tsx
 msgid "How difficulty is rated"
 msgstr "مشکل کی درجہ بندی کیسے ہوتی ہے"
 
@@ -1099,7 +1099,7 @@ msgstr "امپورٹ کریں"
 
 #: src/import/component/import-header.component.tsx
 #: src/import/screen/import.screen.tsx
-#: src/screens/components/home-screen/home-screen-play-actions/home-screen-play-actions.tsx
+#: src/shell/component/home-screen-play-actions.component.tsx
 msgid "Import a puzzle"
 msgstr "پہیلی درآمد کریں"
 
@@ -1171,7 +1171,7 @@ msgstr "نمایاں کردہ بنیادی لائنوں میں {valueList} صر�
 msgid "In the highlighted box, {valueList} fits only on one row and one column, and the highlighted pair outside the box holds {valueList} at one end or the other."
 msgstr "نمایاں بلاک میں {valueList} صرف ایک قطار اور ایک کالم میں آ سکتا ہے، اور بلاک سے باہر نمایاں جوڑا ایک سرے پر یا دوسرے سرے پر {valueList} رکھتا ہے۔"
 
-#: src/screens/components/loser-screen/loser.screen.tsx
+#: src/play/screen/loser.screen.tsx
 msgid "Incomplete"
 msgstr "نامکمل"
 
@@ -1183,11 +1183,11 @@ msgstr "لامحدود"
 msgid "Ink"
 msgstr "روشنائی"
 
-#: src/screens/components/beta-screen/components/beta-install-actions/beta-install-actions.tsx
+#: src/shell/component/beta-install-actions.component.tsx
 msgid "Install on iOS"
 msgstr "iOS پر انسٹال کریں"
 
-#: src/screens/components/beta-screen/components/beta-install-actions/beta-install-actions.tsx
+#: src/shell/component/beta-install-actions.component.tsx
 msgid "Install the iOS development build"
 msgstr "iOS ڈیولپمنٹ بِلڈ انسٹال کریں"
 
@@ -1199,7 +1199,7 @@ msgstr "درمیانی"
 msgid "Invalid Sudoku"
 msgstr "غلط سوڈوکو"
 
-#: src/screens/components/beta-screen/components/beta-platform-instructions/beta-platform-instructions.tsx
+#: src/shell/component/beta-platform-instructions.component.tsx
 msgid "iOS installation"
 msgstr "iOS انسٹالیشن"
 
@@ -1256,7 +1256,7 @@ msgstr "لائٹ"
 msgid "Light overlay"
 msgstr "ہلکی تہہ"
 
-#: src/screens/components/home-screen/utils/home-screen-get-difficulty-description.util.ts
+#: src/shell/util/home-screen-get-difficulty-description.util.ts
 msgid "Light warm-up"
 msgstr "ہلکی وارم اَپ"
 
@@ -1268,11 +1268,11 @@ msgstr "ربط {revealedLinkCount} از {linkCount}"
 msgid "Link copied"
 msgstr "لنک کاپی ہو گیا"
 
-#: src/screens/components/beta-screen/components/beta-loading-status/beta-loading-status.tsx
+#: src/shell/component/beta-loading-status.component.tsx
 msgid "Loading development build"
 msgstr "ڈیولپمنٹ بِلڈ لوڈ ہو رہا ہے"
 
-#: src/screens/components/beta-screen/components/beta-loading-status/beta-loading-status.tsx
+#: src/shell/component/beta-loading-status.component.tsx
 msgid "Loading the latest development build…"
 msgstr "تازہ ترین ڈیولپمنٹ بِلڈ لوڈ ہو رہا ہے…"
 
@@ -1366,14 +1366,14 @@ msgstr "کم از کم {minimumHintPenalty} پوائنٹس"
 msgid "Minimum score"
 msgstr "کم از کم اسکور"
 
-#: src/@generic/components/completed-game-result-details/completed-game-result-details.tsx
-#: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
+#: src/daily/component/daily-today-result-stats.component.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
-#: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
-#: src/screens/components/home-screen/home.screen.tsx
-#: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
+#: src/play/component/completed-game-result-details.component.tsx
+#: src/play/component/game-screen-metrics.component.tsx
+#: src/play/component/pause-screen-stats.component.tsx
+#: src/shell/screen/home.screen.tsx
 msgid "Mistakes"
 msgstr "غلطیاں"
 
@@ -1413,15 +1413,15 @@ msgstr "کھلا تہرا"
 msgid "neck & neck"
 msgstr "کانٹے کا مقابلہ"
 
-#: src/screens/components/home-screen/home-screen-section-header/home-screen-section-header.tsx
+#: src/shell/component/home-screen-section-header.component.tsx
 msgid "New game"
 msgstr "نیا کھیل"
 
-#: src/screens/components/winner-screen/winner-result-hero/winner-result-hero.tsx
+#: src/play/component/winner-result-hero.component.tsx
 msgid "New personal best"
 msgstr "نیا ذاتی ریکارڈ"
 
-#: src/daily/components/daily-next-puzzle-bar/daily-next-puzzle-bar.tsx
+#: src/daily/component/daily-next-puzzle-bar.component.tsx
 msgid "New puzzle in {hoursText} {minutesText}"
 msgstr "نیا سوڈوکو {hoursText} {minutesText} میں"
 
@@ -1449,7 +1449,7 @@ msgstr "اگلی چال"
 msgid "Nightmare"
 msgstr "ڈراؤنا خواب"
 
-#: src/screens/components/home-screen/home-screen-intent-spotlight/home-screen-intent-spotlight.tsx
+#: src/shell/component/home-screen-intent-spotlight.component.tsx
 msgid "Nightmare is set. See every puzzle's SE rating; Hell and Infinity go further."
 msgstr "ڈراؤنا خواب منتخب ہے۔ ہر پہیلی کی SE درجہ بندی دیکھیں؛ جہنم اور لامحدود اس سے بھی آگے ہیں۔"
 
@@ -1457,11 +1457,11 @@ msgstr "ڈراؤنا خواب منتخب ہے۔ ہر پہیلی کی SE درجہ
 msgid "Nishio Forcing Chain"
 msgstr "نیشیو جبری زنجیر"
 
-#: src/screens/components/beta-screen/components/beta-empty-status/beta-empty-status.tsx
+#: src/shell/component/beta-empty-status.component.tsx
 msgid "No complete development build has been published yet. Please check again later."
 msgstr "ابھی تک کوئی مکمل ڈیولپمنٹ بِلڈ شائع نہیں ہوا۔ براہ کرم بعد میں دوبارہ چیک کریں۔"
 
-#: src/screens/components/beta-screen/components/beta-empty-status/beta-empty-status.tsx
+#: src/shell/component/beta-empty-status.component.tsx
 msgid "No development build is available"
 msgstr "کوئی ڈیولپمنٹ بِلڈ دستیاب نہیں"
 
@@ -1474,7 +1474,7 @@ msgid "No games yet"
 msgstr "ابھی کوئی کھیل نہیں"
 
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/screens/components/home-screen/home.screen.tsx
+#: src/shell/screen/home.screen.tsx
 msgid "No limit"
 msgstr "کوئی حد نہیں"
 
@@ -1494,7 +1494,7 @@ msgstr "کلپ بورڈ میں کوئی پہیلی نہیں ملی"
 msgid "No solution"
 msgstr "کوئی حل نہیں"
 
-#: src/daily/components/daily-recent-solves/daily-recent-solves.tsx
+#: src/daily/component/daily-recent-solves.component.tsx
 msgid "No solves yet. Today’s puzzle is waiting."
 msgstr "ابھی کوئی حل نہیں۔ آج کا سوڈوکو انتظار کر رہا ہے۔"
 
@@ -1502,7 +1502,7 @@ msgstr "ابھی کوئی حل نہیں۔ آج کا سوڈوکو انتظار ک
 msgid "No stats yet"
 msgstr "ابھی کوئی شماریات نہیں"
 
-#: src/daily/components/daily-week-day/daily-week-day.tsx
+#: src/daily/component/daily-week-day.component.tsx
 msgid "Not solved"
 msgstr "حل نہیں ہوا"
 
@@ -1549,8 +1549,8 @@ msgstr "ڈراؤنا خواب، جہنم اور لامحدود سوڈوکو می
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-game-creation-runner.hook.ts
-#: src/screens/components/game-screen/game.screen.tsx
-#: src/screens/components/pause-screen/pause.screen.tsx
+#: src/play/screen/game.screen.tsx
+#: src/play/screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "OK"
 msgstr "ٹھیک ہے"
@@ -1567,7 +1567,7 @@ msgstr "ایک گروپ میں {valueList} ہونا لازم ہے، اور ہر 
 msgid "Only {value} is left for {cellName}, with {removedList} gone."
 msgstr "{removedList} ہٹنے کے بعد خانہ {cellName} کے لیے صرف {value} باقی رہتا ہے۔"
 
-#: src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx
+#: src/shell/component/beta-release-details.component.tsx
 msgid "Open commit {commitShortSha} on GitHub"
 msgstr "GitHub پر کمیٹ {commitShortSha} کھولیں"
 
@@ -1580,7 +1580,7 @@ msgstr "سوڈوکو کھولیں"
 msgid "Open shared puzzle?"
 msgstr "شیئر کیا گیا سوڈوکو کھولیں؟"
 
-#: src/screens/components/beta-screen/components/beta-platform-instructions/beta-platform-instructions.tsx
+#: src/shell/component/beta-platform-instructions.component.tsx
 msgid "Open this page in Safari on a physical iPhone or iPad. The device must already be registered in the Ad Hoc provisioning profile."
 msgstr "یہ صفحہ کسی حقیقی iPhone یا iPad پر Safari میں کھولیں۔ ڈیوائس کا Ad Hoc پروویژننگ پروفائل میں پہلے سے رجسٹرڈ ہونا ضروری ہے۔"
 
@@ -1596,11 +1596,11 @@ msgstr "یہ ترتیب بدلنے کے لیے فہرست کھولتا ہے"
 msgid "Opens the completed games for this difficulty"
 msgstr "اس درجے کے مکمل کھیل کھولتا ہے"
 
-#: src/screens/components/beta-screen/components/beta-install-actions/beta-install-actions.tsx
+#: src/shell/component/beta-install-actions.component.tsx
 msgid "Opens the registered-device installation prompt"
 msgstr "رجسٹرڈ ڈیوائس کی انسٹالیشن پرامپٹ کھولتا ہے"
 
-#: src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx
+#: src/shell/component/beta-release-details.component.tsx
 msgid "Opens this commit on GitHub"
 msgstr "اس کمیٹ کو GitHub پر کھولتا ہے"
 
@@ -1613,11 +1613,11 @@ msgstr "غلطیوں کی حد ختم"
 msgid "Paste"
 msgstr "پیسٹ کریں"
 
-#: src/screens/components/game-screen/game-actions/game-actions.tsx
+#: src/play/component/game-actions.component.tsx
 msgid "Pause"
 msgstr "وقفہ"
 
-#: src/screens/components/pause-screen/pause-screen-header/pause-screen-header.tsx
+#: src/play/component/pause-screen-header.component.tsx
 msgid "Paused"
 msgstr "روکا گیا"
 
@@ -1653,17 +1653,17 @@ msgstr "{placementValue} رکھیں"
 msgid "Place {valueList} in the marked cell."
 msgstr "{valueList} کو نشان زدہ خانے میں رکھیں۔"
 
-#: src/@generic/components/floating-tab-layout/floating-tab-layout.tsx
-#: src/@generic/components/native-tab-layout/native-tab-layout.tsx
 #: src/app/(tabs)/index.tsx
 #: src/app/(tabs)/play.tsx
 #: src/import/component/import-dock.component.tsx
+#: src/shell/component/floating-tab-layout.component.tsx
+#: src/shell/component/native-tab-layout.component.tsx
 msgid "Play"
 msgstr "کھیلیں"
 
-#: src/@generic/components/play-again-button/play-again-button.tsx
-#: src/screens/components/loser-screen/loser-screen-actions/loser-screen-actions.tsx
-#: src/screens/components/winner-screen/winner-screen-actions/winner-screen-actions.tsx
+#: src/play/component/loser-screen-actions.component.tsx
+#: src/play/component/play-again-button.component.tsx
+#: src/play/component/winner-screen-actions.component.tsx
 msgid "Play again"
 msgstr "دوبارہ کھیلیں"
 
@@ -1688,7 +1688,7 @@ msgstr "کھیل کا تسلسل"
 msgid "Play Sudoku — Suuudokuuu"
 msgstr "سوڈوکو کھیلیں — Suuudokuuu"
 
-#: src/screens/components/daily-screen/daily.screen.tsx
+#: src/daily/screen/daily.screen.tsx
 msgid "Play today"
 msgstr "آج کھیلیں"
 
@@ -1720,7 +1720,7 @@ msgstr "ہر درست جگہ پر پوائنٹس۔"
 msgid "Português"
 msgstr "Português"
 
-#: src/screens/components/home-screen/home-screen-intent-spotlight/home-screen-intent-spotlight.tsx
+#: src/shell/component/home-screen-intent-spotlight.component.tsx
 msgid "Practice harder logic"
 msgstr "مزید مشکل منطق کی مشق کریں"
 
@@ -1737,8 +1737,8 @@ msgid "Primary text"
 msgstr "بنیادی متن"
 
 #: src/app/privacy-policy.tsx
-#: src/screens/components/privacy-policy-screen/privacy-policy.screen.tsx
 #: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/screen/privacy-policy.screen.tsx
 msgid "Privacy policy"
 msgstr "پرائیویسی پالیسی"
 
@@ -1746,19 +1746,19 @@ msgstr "پرائیویسی پالیسی"
 msgid "Privacy Policy — Suuudokuuu"
 msgstr "پرائیویسی پالیسی — Suuudokuuu"
 
-#: src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx
+#: src/shell/component/beta-release-details.component.tsx
 msgid "Published:"
 msgstr "شائع شدہ:"
 
-#: src/screens/components/winner-screen/winner-calm-result-hero/winner-calm-result-hero.tsx
+#: src/play/component/winner-calm-result-hero.component.tsx
 msgid "Puzzle complete"
 msgstr "سوڈوکو مکمل"
 
-#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
+#: src/play/hook/use-game-engine-events.hook.ts
 msgid "Puzzle solved."
 msgstr "سوڈوکو حل ہو گیا۔"
 
-#: src/screens/components/pause-screen/pause-screen-actions/pause-screen-actions.tsx
+#: src/play/component/pause-screen-actions.component.tsx
 msgid "Quit"
 msgstr "چھوڑیں"
 
@@ -1778,7 +1778,7 @@ msgstr "ڈیٹا جمع کرنے، محفوظ رکھنے اور آپ کے حقو
 msgid "Reading the puzzle…"
 msgstr "سڈوکو پڑھ رہے ہیں…"
 
-#: src/screens/components/home-screen/home-screen-intent-spotlight/home-screen-intent-spotlight.tsx
+#: src/shell/component/home-screen-intent-spotlight.component.tsx
 msgid "Ready for a real challenge"
 msgstr "حقیقی چیلنج کے لیے تیار؟"
 
@@ -1786,7 +1786,7 @@ msgstr "حقیقی چیلنج کے لیے تیار؟"
 msgid "Ready to play · {difficulty}"
 msgstr "کھیلنے کے لیے تیار · {difficulty}"
 
-#: src/daily/components/daily-recent-solves/daily-recent-solves.tsx
+#: src/daily/component/daily-recent-solves.component.tsx
 msgid "Recent solves"
 msgstr "حالیہ حل"
 
@@ -1812,15 +1812,15 @@ msgstr "خطہ جبری زنجیر"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/screens/components/home-screen/home.screen.tsx
+#: src/shell/screen/home.screen.tsx
 msgid "Relaxed"
 msgstr "آرام دہ"
 
-#: src/screens/components/home-screen/home-screen-intent-spotlight/home-screen-intent-spotlight.tsx
+#: src/shell/component/home-screen-intent-spotlight.component.tsx
 msgid "Relaxed mistakes are on, with no limit. Works offline."
 msgstr "آرام دہ موڈ میں غلطیوں کی کوئی حد نہیں۔ آف لائن بھی کام کرتا ہے۔"
 
-#: src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx
+#: src/shell/component/beta-release-details.component.tsx
 msgid "Release notes"
 msgstr "ریلیز نوٹس"
 
@@ -1852,7 +1852,7 @@ msgstr "گیم جاری رکھیں"
 msgid "Resume this game?"
 msgstr "یہ گیم جاری رکھیں؟"
 
-#: src/screens/components/beta-screen/components/beta-error-status/beta-error-status.tsx
+#: src/shell/component/beta-error-status.component.tsx
 msgid "Retry loading development build"
 msgstr "ڈیولپمنٹ بِلڈ دوبارہ لوڈ کریں"
 
@@ -1949,12 +1949,12 @@ msgstr "اپنے گیمز، اعداد و شمار اور تھیمز ایک فا
 msgid "Scan a puzzle"
 msgstr "سڈوکو اسکین کریں"
 
-#: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
+#: src/daily/component/daily-today-result-stats.component.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
-#: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
-#: src/screens/components/home-screen/home-screen-best-run/home-screen-best-run.tsx
-#: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
+#: src/play/component/game-screen-metrics.component.tsx
+#: src/play/component/pause-screen-stats.component.tsx
+#: src/shell/component/home-screen-best-run.component.tsx
 msgid "Score"
 msgstr "اسکور"
 
@@ -2006,11 +2006,11 @@ msgstr "منتخب ہندسہ"
 msgid "Send the puzzle to solve from scratch, or hand off your run to continue elsewhere."
 msgstr "پہیلی شروع سے حل کرنے کے لیے بھیجیں، یا کہیں اور جاری رکھنے کے لیے اپنا گیم منتقل کریں۔"
 
-#: src/@generic/components/floating-tab-layout/floating-tab-layout.tsx
-#: src/@generic/components/native-tab-layout/native-tab-layout.tsx
 #: src/setting/component/settings-page-content.component.tsx
 #: src/setting/hook/use-settings-option-sheet-config.hook.ts
 #: src/setting/screen/settings.screen.tsx
+#: src/shell/component/floating-tab-layout.component.tsx
+#: src/shell/component/native-tab-layout.component.tsx
 msgid "Settings"
 msgstr "سیٹنگز"
 
@@ -2018,7 +2018,7 @@ msgstr "سیٹنگز"
 msgid "Settings — Suuudokuuu"
 msgstr "سیٹنگز — Suuudokuuu"
 
-#: src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx
+#: src/shell/component/beta-release-details.component.tsx
 msgid "SHA-256 checksums"
 msgstr "SHA-256 چیک سمز"
 
@@ -2026,11 +2026,11 @@ msgstr "SHA-256 چیک سمز"
 msgid "Shade cells that already have a number"
 msgstr "جن خانوں میں پہلے سے نمبر ہے انہیں شیڈ کریں"
 
-#: src/daily/components/daily-share-button/daily-share-button.tsx
+#: src/daily/component/daily-share-button.component.tsx
 #: src/game/hook/use-share-game.hook.ts
 #: src/history/component/replay-share-action.component.tsx
-#: src/screens/components/pause-screen/pause-screen-actions/pause-screen-actions.tsx
-#: src/screens/components/winner-screen/winner-screen-actions/winner-screen-actions.tsx
+#: src/play/component/pause-screen-actions.component.tsx
+#: src/play/component/winner-screen-actions.component.tsx
 msgid "Share puzzle"
 msgstr "سوڈوکو شیئر کریں"
 
@@ -2038,7 +2038,7 @@ msgstr "سوڈوکو شیئر کریں"
 msgid "Share this game"
 msgstr "یہ گیم شیئر کریں"
 
-#: src/screens/components/game-screen/game-share-button/game-share-button.tsx
+#: src/play/component/game-share-button.component.tsx
 msgid "Share this puzzle"
 msgstr "یہ سوڈوکو شیئر کریں"
 
@@ -2114,24 +2114,24 @@ msgstr "کاغذ جیسا احساس رکھنے والا نرم سرمئی بو�
 msgid "Solve a Sudoku puzzle online with hints, notes, and mistake tracking."
 msgstr "اشاروں، نوٹس اور غلطیوں کی گنتی کے ساتھ آن لائن سوڈوکو حل کریں۔"
 
-#: src/daily/components/daily-week-day/daily-week-day.tsx
-#: src/screens/components/winner-screen/winner.screen.tsx
+#: src/daily/component/daily-week-day.component.tsx
+#: src/play/screen/winner.screen.tsx
 msgid "Solved"
 msgstr "حل ہو گیا"
 
-#: src/screens/components/winner-screen/winner-calm-result-hero/winner-calm-result-hero.tsx
+#: src/play/component/winner-calm-result-hero.component.tsx
 msgid "Solved in"
 msgstr "حل ہونے کا وقت"
 
-#: src/daily/components/daily-week-day/daily-week-day.tsx
+#: src/daily/component/daily-week-day.component.tsx
 msgid "Solved today"
 msgstr "آج حل ہو گیا"
 
-#: src/daily/components/daily-today-result/daily-today-result.tsx
+#: src/daily/component/daily-today-result.component.tsx
 msgid "Solved today · {difficultyLabel}"
 msgstr "آج حل ہوا · {difficultyLabel}"
 
-#: src/screens/components/winner-screen/winner.screen.tsx
+#: src/play/screen/winner.screen.tsx
 msgid "Solved with hints"
 msgstr "اشاروں سے حل"
 
@@ -2149,16 +2149,16 @@ msgstr "کشادہ"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/screens/components/home-screen/home.screen.tsx
 #: src/setting/hook/use-settings-option-labels.hook.ts
+#: src/shell/screen/home.screen.tsx
 msgid "Standard"
 msgstr "معیاری"
 
-#: src/screens/components/home-screen/home.screen.tsx
+#: src/shell/screen/home.screen.tsx
 msgid "Start new puzzle"
 msgstr "نئی پہیلی شروع کریں"
 
-#: src/screens/components/home-screen/home.screen.tsx
+#: src/shell/screen/home.screen.tsx
 msgid "Start puzzle"
 msgstr "پہیلی شروع کریں"
 
@@ -2166,9 +2166,9 @@ msgstr "پہیلی شروع کریں"
 msgid "Statistics"
 msgstr "اعدادوشمار"
 
-#: src/@generic/components/floating-tab-layout/floating-tab-layout.tsx
-#: src/@generic/components/native-tab-layout/native-tab-layout.tsx
 #: src/app/(tabs)/history.tsx
+#: src/shell/component/floating-tab-layout.component.tsx
+#: src/shell/component/native-tab-layout.component.tsx
 msgid "Stats"
 msgstr "شماریات"
 
@@ -2185,12 +2185,12 @@ msgid "Step time"
 msgstr "چال کا وقت"
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
-#: src/screens/components/game-screen/game.screen.tsx
-#: src/screens/components/pause-screen/pause.screen.tsx
+#: src/play/screen/game.screen.tsx
+#: src/play/screen/pause.screen.tsx
 msgid "Stop current run?"
 msgstr "موجودہ گیم ختم کریں؟"
 
-#: src/screens/components/game-screen/game-actions/game-actions.tsx
+#: src/play/component/game-actions.component.tsx
 msgid "Stop this run"
 msgstr "یہ گیم ختم کریں"
 
@@ -2214,12 +2214,12 @@ msgstr "سوڈوکو بورڈ، 9 ضرب 9 خانے"
 msgid "Sue de Coq"
 msgstr "سو ڈی کوک"
 
-#: src/@generic/components/support-ukraine-pill/support-ukraine-pill.tsx
+#: src/shell/component/support-ukraine-pill.component.tsx
 msgid "Support"
 msgstr "حمایت"
 
-#: src/@generic/components/support-ukraine-pill/support-ukraine-pill.tsx
 #: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-pill.component.tsx
 msgid "Support Ukraine"
 msgstr "یوکرین کی حمایت کریں"
 
@@ -2243,7 +2243,7 @@ msgstr "SuuudokuuU چیلنج"
 msgid "SuuudokuuU game handoff"
 msgstr "SuuudokuuU گیم منتقلی"
 
-#: src/@generic/components/boot-failure/boot-failure.web.tsx
+#: src/shell/component/boot-failure.component.web.tsx
 msgid "Suuudokuuu is open in another tab. Close that tab, then try again here. Your saved progress is safe."
 msgstr "Suuudokuuu ایک اور ٹیب میں کھلا ہے۔ وہ ٹیب بند کریں، پھر یہاں دوبارہ کوشش کریں۔ آپ کی محفوظ کردہ پیش رفت محفوظ ہے۔"
 
@@ -2267,7 +2267,7 @@ msgstr "Svenska"
 msgid "Swordfish"
 msgstr "Swordfish"
 
-#: src/screens/components/home-screen/home-screen-intent-spotlight/home-screen-intent-spotlight.tsx
+#: src/shell/component/home-screen-intent-spotlight.component.tsx
 msgid "Take it slow"
 msgstr "آرام سے کھیلیں"
 
@@ -2303,7 +2303,7 @@ msgstr "بیک اپ اس ڈیوائس میں شامل نہیں کیا جا سک�
 msgid "The backup file could not be saved. Please try again."
 msgstr "بیک اپ فائل محفوظ نہیں کی جا سکی۔ براہ کرم دوبارہ کوشش کریں۔"
 
-#: src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx
+#: src/shell/component/beta-release-details.component.tsx
 msgid "The commit link could not be opened on this device."
 msgstr "اس ڈیوائس پر کمیٹ کا لنک نہیں کھولا جا سکا۔"
 
@@ -2335,7 +2335,7 @@ msgstr "نمایاں کردہ خانے {valueList} کا ایک مہلک نمون
 msgid "The highlighted cells would leave a deadly pattern of {valueList}."
 msgstr "نمایاں کردہ خانے {valueList} کا ایک مہلک نمونہ چھوڑ دیتے۔"
 
-#: src/screens/components/beta-screen/components/beta-install-actions/beta-install-actions.tsx
+#: src/shell/component/beta-install-actions.component.tsx
 msgid "The install link could not be opened. Check your browser settings and try again."
 msgstr "انسٹالیشن کا لنک نہیں کھولا جا سکا۔ اپنے براؤزر کی ترتیبات چیک کریں اور دوبارہ کوشش کریں۔"
 
@@ -2403,7 +2403,7 @@ msgstr "یہ تھیم مستقل طور پر ہٹا دی جائے گی۔"
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "یہ قدر مشکل سطح کے کوفیشنٹ سے ضرب ہوتی ہے:"
 
-#: src/screens/components/home-screen/home.screen.tsx
+#: src/shell/screen/home.screen.tsx
 msgid "Three mistakes"
 msgstr "تین غلطیاں"
 
@@ -2411,14 +2411,14 @@ msgstr "تین غلطیاں"
 msgid "Tight"
 msgstr "تنگ"
 
-#: src/@generic/components/completed-game-result-details/completed-game-result-details.tsx
-#: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
+#: src/daily/component/daily-today-result-stats.component.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
-#: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
-#: src/screens/components/home-screen/home-screen-best-run/home-screen-best-run.tsx
-#: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
+#: src/play/component/completed-game-result-details.component.tsx
+#: src/play/component/game-screen-metrics.component.tsx
+#: src/play/component/pause-screen-stats.component.tsx
+#: src/shell/component/home-screen-best-run.component.tsx
 msgid "Time"
 msgstr "وقت"
 
@@ -2442,16 +2442,16 @@ msgstr "ہائی اسکور کے مشورے"
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "مہلک نمونے سے بچنے کے لیے، {eliminationList}۔"
 
-#: src/daily/components/daily-today-summary/daily-today-summary.tsx
-#: src/daily/components/daily-week-day/daily-week-day.tsx
+#: src/daily/component/daily-today-summary.component.tsx
+#: src/daily/component/daily-week-day.component.tsx
 msgid "Today"
 msgstr "آج"
 
-#: src/daily/components/daily-next-puzzle-bar/daily-next-puzzle-bar.tsx
+#: src/daily/component/daily-next-puzzle-bar.component.tsx
 msgid "Tomorrow:"
 msgstr "کل:"
 
-#: src/screens/components/loser-screen/loser-screen-result-hero/loser-screen-result-hero.tsx
+#: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Too many mistakes"
 msgstr "بہت زیادہ غلطیاں"
 
@@ -2463,9 +2463,9 @@ msgstr "ہر مشکل درجے پر اپنے حل کیے گئے سوڈوکو، �
 msgid "Try a closer, straighter photo"
 msgstr "قریب سے سیدھی تصویر لیں"
 
-#: src/@generic/components/boot-failure/boot-failure.tsx
-#: src/@generic/components/boot-failure/boot-failure.web.tsx
-#: src/screens/components/beta-screen/components/beta-error-status/beta-error-status.tsx
+#: src/shell/component/beta-error-status.component.tsx
+#: src/shell/component/boot-failure.component.tsx
+#: src/shell/component/boot-failure.component.web.tsx
 msgid "Try again"
 msgstr "دوبارہ کوشش کریں"
 
@@ -2485,16 +2485,16 @@ msgstr "خود لکھیں"
 msgid "Ukraine keeps fighting"
 msgstr "یوکرین لڑتا رہتا ہے"
 
-#: src/@generic/components/boot-failure/boot-failure.tsx
-#: src/@generic/components/boot-failure/boot-failure.web.tsx
+#: src/shell/component/boot-failure.component.tsx
+#: src/shell/component/boot-failure.component.web.tsx
 msgid "Unable to load your game"
 msgstr "آپ کا کھیل لوڈ نہیں ہو سکا"
 
-#: src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx
+#: src/shell/component/beta-release-details.component.tsx
 msgid "Unable to open link"
 msgstr "لنک نہیں کھولا جا سکا"
 
-#: src/screens/components/beta-screen/components/beta-install-actions/beta-install-actions.tsx
+#: src/shell/component/beta-install-actions.component.tsx
 msgid "Unable to start installation"
 msgstr "انسٹالیشن شروع نہیں کی جا سکی"
 
@@ -2519,7 +2519,7 @@ msgstr "منفرد مستطیل"
 msgid "Unknown"
 msgstr "نامعلوم"
 
-#: src/daily/components/daily-week-day/daily-week-day.tsx
+#: src/daily/component/daily-week-day.component.tsx
 msgid "Upcoming"
 msgstr "آنے والا"
 
@@ -2599,7 +2599,7 @@ msgstr "W-Wing"
 msgid "Warm gold accents for a brighter board"
 msgstr "زیادہ روشن بورڈ کے لیے گرم سنہری جھلکیاں"
 
-#: src/screens/components/beta-screen/components/beta-error-status/beta-error-status.tsx
+#: src/shell/component/beta-error-status.component.tsx
 msgid "We could not load the latest development build. Please try again."
 msgstr "تازہ ترین ڈیولپمنٹ بِلڈ لوڈ نہیں کیا جا سکا۔ براہ کرم دوبارہ کوشش کریں۔"
 
@@ -2620,7 +2620,7 @@ msgstr "آسان ٹیپنگ کے لیے زیادہ چوڑے فاصلے"
 msgid "Win rate"
 msgstr "جیت کی شرح"
 
-#: src/screens/components/winner-screen/winner-result-hero/winner-result-hero.tsx
+#: src/play/component/winner-result-hero.component.tsx
 msgid "Winner, winner!"
 msgstr "آپ جیت گئے!"
 
@@ -2636,15 +2636,15 @@ msgstr "جیت کا فرق"
 msgid "Won"
 msgstr "جیتے"
 
-#: src/screens/components/home-screen/utils/home-screen-get-difficulty-description.util.ts
+#: src/shell/util/home-screen-get-difficulty-description.util.ts
 msgid "World-record puzzles"
 msgstr "عالمی ریکارڈ سوڈوکو"
 
-#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
+#: src/play/hook/use-game-engine-events.hook.ts
 msgid "Wrong value. Mistake {mistakeCount} of {maxMistakes}."
 msgstr "غلط قدر۔ {maxMistakes} میں سے {mistakeCount} غلطی۔"
 
-#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
+#: src/play/hook/use-game-engine-events.hook.ts
 msgid "Wrong value. Too many mistakes, the run is over."
 msgstr "غلط قدر۔ بہت زیادہ غلطیاں، گیم ختم۔"
 
@@ -2680,7 +2680,7 @@ msgstr "آپ نے اپنے حریف کو ہرا دیا"
 msgid "You finished your puzzle. The fight for freedom in Ukraine continues. Every $1 makes a difference."
 msgstr "آپ نے اپنا سوڈوکو مکمل کر لیا۔ یوکرین میں آزادی کی جنگ جاری ہے۔ ہر $1 عطیہ معنی رکھتا ہے۔"
 
-#: src/screens/components/loser-screen/loser-screen-result-hero/loser-screen-result-hero.tsx
+#: src/play/component/loser-screen-result-hero.component.tsx
 msgid "You got to"
 msgstr "آپ پہنچے"
 
@@ -2696,11 +2696,11 @@ msgstr "آپ آگے ہیں"
 msgid "Your arsenal"
 msgstr "آپ کا اسلحہ خانہ"
 
-#: src/screens/components/home-screen/home-screen-best-run/home-screen-best-run.tsx
+#: src/shell/component/home-screen-best-run.component.tsx
 msgid "Your best run"
 msgstr "آپ کی بہترین گیم"
 
-#: src/screens/components/beta-screen/components/beta-platform-instructions/beta-platform-instructions.tsx
+#: src/shell/component/beta-platform-instructions.component.tsx
 msgid "Your browser may ask for permission to install unknown apps. Android will also show an operating-system security warning before installation."
 msgstr "آپ کا براؤزر نامعلوم ایپس انسٹال کرنے کی اجازت مانگ سکتا ہے۔ انسٹالیشن سے پہلے Android آپریٹنگ سسٹم کی سیکیورٹی وارننگ بھی دکھائے گا۔"
 
@@ -2717,11 +2717,11 @@ msgid "Your hardest solve"
 msgstr "آپ کا سب سے مشکل حل"
 
 #: src/history/component/history-progress-box.component.tsx
-#: src/screens/components/pause-screen/pause.screen.tsx
+#: src/play/screen/pause.screen.tsx
 msgid "Your progress"
 msgstr "آپ کی پیش رفت"
 
-#: src/screens/components/winner-screen/winner.screen.tsx
+#: src/play/screen/winner.screen.tsx
 msgid "Your recording"
 msgstr "آپ کی ریکارڈنگ"
 
@@ -2741,7 +2741,7 @@ msgstr "سوڈوکو مکمل کرنے پر آپ کے اعداد و شمار ب�
 msgid "Your Sudoku Stats — Suuudokuuu"
 msgstr "آپ کے سوڈوکو اعدادوشمار — Suuudokuuu"
 
-#: src/screens/components/home-screen/home.screen.tsx
+#: src/shell/screen/home.screen.tsx
 msgid "Zero mistakes"
 msgstr "صفر غلطیاں"
 

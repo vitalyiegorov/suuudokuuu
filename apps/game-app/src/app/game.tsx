@@ -3,15 +3,15 @@ import { RunPhaseEnum } from '@suuudokuuu/progress';
 
 import { isNotEmptyString } from '@rnw-community/shared';
 
-import { DismissToHome } from '../@generic/components/dismiss-to-home/dismiss-to-home.tsx';
 import { PageHead } from '../chrome/component/page-head.component.tsx';
 import { PageHeader } from '../chrome/component/page-header.component.tsx';
 import { Page } from '../chrome/component/page.component.tsx';
 import { PageHorizontalSafeAreaEdges } from '../chrome/constant/page-horizontal-safe-area-edges.constant.ts';
 import { PageSafeAreaEdges } from '../chrome/constant/page-safe-area-edges.constant.ts';
 import { useCurrentRun } from '../game/hook/use-current-run.hook.ts';
-import { GameScreen } from '../screens/components/game-screen/game.screen.tsx';
-import { PauseScreen } from '../screens/components/pause-screen/pause.screen.tsx';
+import { GameScreen } from '../play/screen/game.screen.tsx';
+import { PauseScreen } from '../play/screen/pause.screen.tsx';
+import { DismissToHome } from '../shell/component/dismiss-to-home.component.tsx';
 
 export default function GamePage() {
     const { t } = useLingui();

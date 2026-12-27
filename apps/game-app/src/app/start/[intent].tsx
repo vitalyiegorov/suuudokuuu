@@ -5,8 +5,8 @@ import { Redirect, useLocalSearchParams } from 'expo-router';
 import { isDefined } from '@rnw-community/shared';
 
 import { HomeHrefConstant } from '../../@generic/constant/home-href.constant.ts';
-import { StoreIntentScreen } from '../../screens/components/store-intent-screen/store-intent.screen.tsx';
-import { StoreIntentSchema } from '../../screens/schema/store-intent.schema.ts';
+import { StoreIntentSchema } from '../../shell/schema/store-intent.schema.ts';
+import { StoreIntentScreen } from '../../shell/screen/store-intent.screen.tsx';
 
 export default function StartPage() {
     const params = useLocalSearchParams<{ intent?: string | string[] }>();

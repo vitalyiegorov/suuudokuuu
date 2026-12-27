@@ -9,13 +9,13 @@ import { isDefined } from '@rnw-community/shared';
 
 import inter500Medium from '../../assets/fonts/Inter_500Medium.ttf';
 import inter700Bold from '../../assets/fonts/Inter_700Bold.ttf';
-import { AppI18nProvider } from '../@generic/components/app-i18n-provider/app-i18n-provider.tsx';
-import { RootProviders } from '../@generic/components/root-providers/root-providers.tsx';
 import { logErrorCause } from '../@generic/util/log-error-cause.util.ts';
-import { applyGameControlsInteractions } from '../@generic/utils/apply-game-controls-interactions.ts';
-import { preloadAppScreens } from '../@generic/utils/preload-app-screens.util.ts';
-import { WinConfettiProvider } from '../confetti/components/win-confetti-provider/win-confetti-provider.tsx';
 import { GameProvider } from '../game/component/game-provider.component.tsx';
+import { WinConfettiProvider } from '../play/component/win-confetti-provider.component.tsx';
+import { AppI18nProvider } from '../shell/component/app-i18n-provider.component.tsx';
+import { RootProviders } from '../shell/component/root-providers.component.tsx';
+import { applyGameControlsInteractions } from '../shell/util/apply-game-controls-interactions.util.ts';
+import { preloadAppScreens } from '../shell/util/preload-app-screens.util.ts';
 import { ThemeProvider } from '../theme/component/theme-provider.component.tsx';
 
 if (Platform.OS !== 'web') {

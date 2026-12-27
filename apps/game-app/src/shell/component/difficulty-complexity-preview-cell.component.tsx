@@ -1,0 +1,85 @@
+import { resolveUnistyleForAnimated } from '@suuudokuuu/ui';
+import { use } from 'react';
+import Animated, { LinearTransition } from 'react-native-reanimated';
+
+import { useReduceMotion } from '../../preference/hook/use-reduce-motion.hook.ts';
+import { ThemeContext } from '../../theme/context/theme.context.ts';
+import {
+    DifficultyComplexitySliderCellRankMultiplier,
+    DifficultyComplexitySliderHardcoreGuardCells,
+    DifficultyComplexitySliderPreviewActiveCellScale,
+    DifficultyComplexitySliderPreviewCellCount,
+    DifficultyComplexitySliderPreviewDecoratedCellOpacity,
+    DifficultyComplexitySliderPreviewInactiveCellOpacity,
+    DifficultyComplexitySliderPreviewInactiveCellScale,
+    DifficultyComplexitySliderPreviewLayoutAnimationDurationMs,
+    DifficultyComplexitySliderRelaxedAccentCells,
+    DifficultyComplexitySliderStandardMistakeCells
+} from '../constant/difficulty-complexity-slider.constant.ts';
+import { DifficultyComplexitySliderStyles as styles } from '../style/difficulty-complexity-slider.style.ts';
+
+interface Props {
+    readonly activeCellCount: number;
+    readonly activeCellOpacity: number;
+    readonly cellIndex: number;
+    readonly isHardcoreMistakes: boolean;
+    readonly isRelaxedMistakes: boolean;
+    readonly isStandardMistakes: boolean;
+}
+
+export const DifficultyComplexityPreviewCell = (props: Props) => {
+    const { activeCellCount, activeCellOpacity, cellIndex, isHardcoreMistakes, isRelaxedMistakes, isStandardMistakes } = props;
+    const { theme } = use(ThemeContext);
+    const isMotionReduced = useReduceMotion();
+    const previewLayoutTransition = LinearTransition.duration(DifficultyComplexitySliderPreviewLayoutAnimationDurationMs);
+    const layoutTransitionProps = isMotionReduced ? {} : { layout: previewLayoutTransition };
+    const cellRank = (cellIndex * DifficultyComplexitySliderCellRankMultiplier) % DifficultyComplexitySliderPreviewCellCount;
+    const isActive = cellRank < activeCellCount;
+    const isMistakeCell =
+        isStandardMistakes && DifficultyComplexitySliderStandardMistakeCells.some(mistakeCellIndex => mistakeCellIndex === cellIndex);
+    const isRelaxedAccentCell =
+        isRelaxedMistakes && DifficultyComplexitySliderRelaxedAccentCells.some(accentCellIndex => accentCellIndex === cellIndex);
+    const isHardcoreGuardCell =
+        isHardcoreMistakes && DifficultyComplexitySliderHardcoreGuardCells.some(guardCellIndex => guardCellIndex === cellIndex);
+    const isDecoratedCell = isMistakeCell || isRelaxedAccentCell || isHardcoreGuardCell;
+    let cellOpacity = DifficultyComplexitySliderPreviewInactiveCellOpacity;
+    let cellScale = DifficultyComplexitySliderPreviewInactiveCellScale;
+    let cellBackgroundColor = theme.colors.text.hint;
+
+    if (isActive) {
+        cellOpacity = activeCellOpacity;
+        cellScale = DifficultyComplexitySliderPreviewActiveCellScale;
+        cellBackgroundColor = theme.colors.text.primary;
+    }
+
+    if (isDecoratedCell) {
+        cellOpacity = DifficultyComplexitySliderPreviewDecoratedCellOpacity;
+        cellScale = DifficultyComplexitySliderPreviewActiveCellScale;
+    }
+
+    if (isHardcoreGuardCell) {
+        cellBackgroundColor = theme.colors.candidate.fill;
+    }
+
+    if (isRelaxedAccentCell) {
+        cellBackgroundColor = theme.colors.accent;
+    }
+
+    if (isMistakeCell) {
+        cellBackgroundColor = theme.colors.danger;
+    }
+
+    const cellBorderColor = isHardcoreGuardCell ? theme.colors.text.primary : cellBackgroundColor;
+    const cellStyles = [
+        resolveUnistyleForAnimated(styles.previewCell),
+        {
+            backgroundColor: cellBackgroundColor,
+            borderColor: cellBorderColor,
+            borderWidth: isHardcoreGuardCell ? 1 : 0,
+            opacity: cellOpacity,
+            transform: [{ scale: cellScale }]
+        }
+    ];
+
+    return <Animated.View style={cellStyles} {...layoutTransitionProps} />;
+};

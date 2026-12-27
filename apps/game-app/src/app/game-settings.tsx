@@ -1,3 +1,3 @@
-import { GameSettingsScreen } from '../screens/components/game-settings-screen/game-settings.screen.tsx';
+import { GameSettingsScreen } from '../play/screen/game-settings.screen.tsx';
 
 export default GameSettingsScreen;

@@ -1565,13 +1565,7 @@
             }
         },
         {
-            "files": [
-                "apps/game-app/src/@generic/{components,hooks,styles,utils}/**",
-                "apps/game-app/src/{confetti,daily,screens}/**",
-                "apps/game-app/src/game/components/**",
-                "apps/game-app/src/selectors.ts",
-                "tests/web-tests/src/**"
-            ],
+            "files": ["apps/game-app/src/{daily,play,shell}/**", "apps/game-app/src/selectors.ts", "tests/web-tests/src/**"],
             "rules": {
                 "architecture/export-matches-file-name": "off",
                 "architecture/file-layout": "off",
@@ -1581,7 +1575,7 @@
             }
         },
         {
-            "files": ["apps/game-app/src/@generic/{components,hooks,styles,utils}/**", "tests/web-tests/**"],
+            "files": ["tests/web-tests/**"],
             "rules": {
                 "architecture/module-boundaries": "off"
             }

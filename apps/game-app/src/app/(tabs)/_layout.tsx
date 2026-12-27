@@ -1,3 +1,3 @@
-import { MainTabLayout } from '../../@generic/components/main-tab-layout/main-tab-layout.tsx';
+import { MainTabLayout } from '../../shell/component/main-tab-layout.component.tsx';
 
 export default MainTabLayout;

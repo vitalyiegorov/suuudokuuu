@@ -1,0 +1,59 @@
+import { useLingui } from '@lingui/react/macro';
+import { AppMetricStrip, AppMetricStripItem, AppMetricStripSeparator, AppMetricStripValueItem } from '@suuudokuuu/ui';
+
+import { useTimerText } from '../../@generic/hook/use-timer-text.hook.ts';
+import { useSettings } from '../../preference/hook/use-settings.hook.ts';
+import { GameScreenSelectors } from '../enum/game-screen-selectors.enum.ts';
+import { GameScreenMetricsStyles as styles } from '../style/game-screen-metrics.style.ts';
+
+import { GameScreenMistakesValue } from './game-screen-mistakes-value.component.tsx';
+
+interface Props {
+    readonly elapsedTime: number;
+    readonly hasTimer: boolean;
+    readonly maxMistakes: number;
+    readonly maxMistakesReached: boolean;
+    readonly mistakes: number;
+    readonly score: number;
+}
+
+export const GameScreenMetrics = ({ elapsedTime, hasTimer, maxMistakes, maxMistakesReached, mistakes, score }: Props) => {
+    const { t } = useLingui();
+    const isCalmMode = useSettings().calmMode;
+    const elapsedTimeText = useTimerText(elapsedTime);
+    const scoreText = String(score);
+
+    return (
+        <AppMetricStrip style={styles.container}>
+            <AppMetricStripItem label={t`Mistakes`} labelStyle={styles.label} style={styles.item}>
+                <GameScreenMistakesValue maxMistakes={maxMistakes} maxMistakesReached={maxMistakesReached} mistakes={mistakes} />
+            </AppMetricStripItem>
+            {hasTimer && (
+                <>
+                    <AppMetricStripSeparator style={styles.separator} />
+                    <AppMetricStripValueItem
+                        label={t`Time`}
+                        labelStyle={styles.label}
+                        style={styles.item}
+                        testID={GameScreenSelectors.Time}
+                        value={elapsedTimeText}
+                        valueStyle={styles.value}
+                    />
+                </>
+            )}
+            {!isCalmMode && (
+                <>
+                    <AppMetricStripSeparator style={styles.separator} />
+                    <AppMetricStripValueItem
+                        label={t`Score`}
+                        labelStyle={styles.label}
+                        style={styles.item}
+                        testID={GameScreenSelectors.Score}
+                        value={scoreText}
+                        valueStyle={styles.value}
+                    />
+                </>
+            )}
+        </AppMetricStrip>
+    );
+};

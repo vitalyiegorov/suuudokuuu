@@ -29,8 +29,8 @@ msgstr "{arsenalCardCount, plural, one {# teknik} other {# teknik}}"
 msgid "{awaySeconds}s away"
 msgstr "{awaySeconds}s di luar aplikasi"
 
-#: src/daily/components/daily-streak-summary/daily-streak-summary.tsx
-#: src/daily/components/daily-week-card/daily-week-card.tsx
+#: src/daily/component/daily-streak-summary.component.tsx
+#: src/daily/component/daily-week-card.component.tsx
 msgid "{bestStreak, plural, one {Best streak: # day} other {Best streak: # days}}"
 msgstr "{bestStreak, plural, one {Rentetan terbaik: # hari} other {Rentetan terbaik: # hari}}"
 
@@ -58,7 +58,7 @@ msgstr "{count, plural, =2 {Dua {digit} di kolom {column}} other {# angka {digit
 msgid "{count, plural, =2 {Two} other {#}} {digit}s in row {row}"
 msgstr "{count, plural, =2 {Dua {digit} di baris {row}} other {# angka {digit} di baris {row}}}"
 
-#: src/daily/components/daily-week-day/daily-week-day.tsx
+#: src/daily/component/daily-week-day.component.tsx
 msgid "{dateText}, {stateText}"
 msgstr "{dateText}, {stateText}"
 
@@ -86,7 +86,7 @@ msgstr "{durationText} lebih cepat"
 msgid "{durationText} slower"
 msgstr "{durationText} lebih lambat"
 
-#: src/screens/components/pause-screen/pause.screen.tsx
+#: src/play/screen/pause.screen.tsx
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} terisi"
 
@@ -102,7 +102,7 @@ msgstr "{gamesCompleted, plural, one {# game dimainkan} other {# game dimainkan}
 msgid "{hintCount, plural, one {# hint} other {# hints}}"
 msgstr "{hintCount, plural, other {# petunjuk}}"
 
-#: src/daily/components/daily-next-puzzle-bar/daily-next-puzzle-bar.tsx
+#: src/daily/component/daily-next-puzzle-bar.component.tsx
 msgid "{hours, plural, one {# hr} other {# hr}}"
 msgstr "{hours, plural, one {# jam} other {# jam}}"
 
@@ -118,7 +118,7 @@ msgstr "{leadingItems} dan {lastItem}"
 msgid "{leadingItems} or {lastItem}"
 msgstr "{leadingItems} atau {lastItem}"
 
-#: src/daily/components/daily-next-puzzle-bar/daily-next-puzzle-bar.tsx
+#: src/daily/component/daily-next-puzzle-bar.component.tsx
 msgid "{minutes, plural, one {# min} other {# min}}"
 msgstr "{minutes, plural, one {# mnt} other {# mnt}}"
 
@@ -126,7 +126,7 @@ msgstr "{minutes, plural, one {# mnt} other {# mnt}}"
 msgid "{mistakes, plural, one {# mistake} other {# mistakes}}"
 msgstr "{mistakes, plural, one {# kesalahan} other {# kesalahan}}"
 
-#: src/screens/components/winner-screen/winner-calm-result-hero/winner-calm-result-hero.tsx
+#: src/play/component/winner-calm-result-hero.component.tsx
 msgid "{moveCount, plural, one {# move} other {# moves}}"
 msgstr "{moveCount, plural, one {# langkah} other {# langkah}}"
 
@@ -134,12 +134,12 @@ msgstr "{moveCount, plural, one {# langkah} other {# langkah}}"
 msgid "{revealCount, plural, one {# reveal} other {# reveals}}"
 msgstr "{revealCount, plural, other {# pengungkapan}}"
 
-#: src/daily/components/daily-recent-solve-result/daily-recent-solve-result.tsx
+#: src/daily/component/daily-recent-solve-result.component.tsx
 msgid "{score, plural, one {# point} other {# points}}"
 msgstr "{score, plural, one {# poin} other {# poin}}"
 
-#: src/daily/components/daily-streak-pill/daily-streak-pill.tsx
-#: src/daily/components/daily-streak-summary/daily-streak-summary.tsx
+#: src/daily/component/daily-streak-pill.component.tsx
+#: src/daily/component/daily-streak-summary.component.tsx
 msgid "{streak, plural, one {# day streak} other {# day streak}}"
 msgstr "{streak, plural, one {Rentetan # hari} other {Rentetan # hari}}"
 
@@ -167,7 +167,7 @@ msgstr "{value, plural, one {# detik} other {# detik}}"
 msgid "{valueList} must sit in the base lines, so {eliminationList}."
 msgstr "{valueList} harus berada di garis dasar, sehingga {eliminationList}."
 
-#: src/screens/components/beta-screen/components/beta-platform-instructions/beta-platform-instructions.tsx
+#: src/shell/component/beta-platform-instructions.component.tsx
 msgid "<0>Development client required</0><1>Development clients need Metro, the launch URL configured in <2>EXPO_DEV_CLIENT_DEFAULT_LAUNCH_URL</2>, or a compatible update on the <3>development</3> channel. This install flow does not publish an update.</1>"
 msgstr "<0>Klien pengembangan diperlukan</0><1>Klien pengembangan memerlukan Metro, URL peluncuran yang dikonfigurasi di <2>EXPO_DEV_CLIENT_DEFAULT_LAUNCH_URL</2>, atau pembaruan kompatibel pada saluran <3>development</3>. Alur penginstalan ini tidak menerbitkan pembaruan.</1>"
 
@@ -240,8 +240,8 @@ msgid "All of a number (1-9)"
 msgstr "Semua kotak dengan satu angka (1-9)"
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
-#: src/screens/components/game-screen/game.screen.tsx
-#: src/screens/components/pause-screen/pause.screen.tsx
+#: src/play/screen/game.screen.tsx
+#: src/play/screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "All progress will be lost"
 msgstr "Semua progres akan hilang"
@@ -262,7 +262,7 @@ msgstr "Selalu aktif"
 msgid "An assist is charged once, as a fraction of one plain placement at your difficulty and mistake limit:"
 msgstr "Bantuan dihitung sekali saja, sebagai bagian dari satu penempatan biasa pada tingkat kesulitan dan batas kesalahanmu:"
 
-#: src/screens/components/beta-screen/components/beta-platform-instructions/beta-platform-instructions.tsx
+#: src/shell/component/beta-platform-instructions.component.tsx
 msgid "Android installation"
 msgstr "Penginstalan Android"
 
@@ -295,7 +295,7 @@ msgstr "Anggap {cellName} adalah {value} dan ikuti apa yang dipaksakannya."
 msgid "At least one end of this chain must be true."
 msgstr "Setidaknya satu ujung rantai ini harus benar."
 
-#: src/screens/components/beta-screen/components/beta-error-status/beta-error-status.tsx
+#: src/shell/component/beta-error-status.component.tsx
 msgid "Attempts to load the latest development build again"
 msgstr "Mencoba memuat kembali build pengembangan terbaru"
 
@@ -343,7 +343,7 @@ msgstr "Bahasa Indonesia"
 msgid "Balanced digits for most players"
 msgstr "Angka seimbang untuk sebagian besar pemain"
 
-#: src/screens/components/home-screen/utils/home-screen-get-difficulty-description.util.ts
+#: src/shell/util/home-screen-get-difficulty-description.util.ts
 msgid "Balanced solve"
 msgstr "Penyelesaian seimbang"
 
@@ -378,7 +378,7 @@ msgid "Best time"
 msgstr "Waktu terbaik"
 
 #: src/app/loser.tsx
-#: src/screens/components/loser-screen/loser-screen-result-hero/loser-screen-result-hero.tsx
+#: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Better luck next time!"
 msgstr "Semoga lebih beruntung lain kali!"
 
@@ -426,7 +426,7 @@ msgstr "Cabang {branchNumber} dari {branchCount}: jika {path}. Cabang ini menyin
 msgid "BUG+1"
 msgstr "BUG+1"
 
-#: src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx
+#: src/shell/component/beta-release-details.component.tsx
 msgid "Built:"
 msgstr "Dibuat:"
 
@@ -437,8 +437,8 @@ msgstr "Permainan tenang"
 #: src/challenge/screen/shared.screen.tsx
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-share-game.hook.ts
-#: src/screens/components/game-screen/game.screen.tsx
-#: src/screens/components/pause-screen/pause.screen.tsx
+#: src/play/screen/game.screen.tsx
+#: src/play/screen/pause.screen.tsx
 #: src/setting/component/settings-backup-section.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
@@ -469,8 +469,8 @@ msgstr "Jarak sel"
 
 #: src/challenge/component/challenge-mode-switch.component.tsx
 #: src/history/component/replay-share-action.component.tsx
-#: src/screens/components/home-screen/home.screen.tsx
-#: src/screens/components/winner-screen/winner-screen-actions/winner-screen-actions.tsx
+#: src/play/component/winner-screen-actions.component.tsx
+#: src/shell/screen/home.screen.tsx
 msgid "Challenge"
 msgstr "Tantangan"
 
@@ -551,7 +551,7 @@ msgstr "Tanpa salah"
 msgid "Clean black-and-white board"
 msgstr "Papan hitam-putih yang bersih"
 
-#: src/screens/components/winner-screen/winner.screen.tsx
+#: src/play/screen/winner.screen.tsx
 msgid "Clean win"
 msgstr "Kemenangan bersih"
 
@@ -588,7 +588,7 @@ msgstr "Kolom {regionNumber} hanya menyisakan satu sel kosong."
 msgid "Comfortable"
 msgstr "Nyaman"
 
-#: src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx
+#: src/shell/component/beta-release-details.component.tsx
 msgid "Commit {commitShortSha}"
 msgstr "Commit {commitShortSha}"
 
@@ -596,7 +596,7 @@ msgstr "Commit {commitShortSha}"
 msgid "Complete rows, columns, and boxes for huge bonuses"
 msgstr "Selesaikan baris, kolom, dan kotak untuk bonus besar"
 
-#: src/screens/components/winner-screen/winner.screen.tsx
+#: src/play/screen/winner.screen.tsx
 msgid "Completed"
 msgstr "Selesai"
 
@@ -612,9 +612,9 @@ msgstr "Animasi penyelesaian"
 msgid "Completion bonuses"
 msgstr "Bonus penyelesaian"
 
-#: src/screens/components/daily-screen/daily.screen.tsx
-#: src/screens/components/home-screen/home-screen-continue-row/home-screen-continue-row.tsx
-#: src/screens/components/pause-screen/pause-screen-actions/pause-screen-actions.tsx
+#: src/daily/screen/daily.screen.tsx
+#: src/play/component/pause-screen-actions.component.tsx
+#: src/shell/component/home-screen-continue-row.component.tsx
 msgid "Continue"
 msgstr "Lanjutkan"
 
@@ -658,13 +658,13 @@ msgstr "Sesuaikan pengalaman sudokumu: tema, tingkat kesulitan, dan preferensi p
 msgid "d"
 msgstr "d"
 
-#: src/@generic/components/floating-tab-layout/floating-tab-layout.tsx
-#: src/@generic/components/native-tab-layout/native-tab-layout.tsx
-#: src/screens/components/daily-screen/daily.screen.tsx
+#: src/daily/screen/daily.screen.tsx
+#: src/shell/component/floating-tab-layout.component.tsx
+#: src/shell/component/native-tab-layout.component.tsx
 msgid "Daily"
 msgstr "Harian"
 
-#: src/daily/components/daily-streak-summary/daily-streak-summary.tsx
+#: src/daily/component/daily-streak-summary.component.tsx
 msgid "Daily challenge"
 msgstr "Tantangan harian"
 
@@ -688,7 +688,7 @@ msgstr "Lapisan gelap"
 msgid "Dead even"
 msgstr "Sama persis"
 
-#: src/screens/components/home-screen/utils/home-screen-get-difficulty-description.util.ts
+#: src/shell/util/home-screen-get-difficulty-description.util.ts
 msgid "Deep focus"
 msgstr "Fokus mendalam"
 
@@ -704,12 +704,12 @@ msgstr "Hapus tema"
 msgid "Deutsch"
 msgstr "Deutsch"
 
-#: src/screens/components/beta-screen/components/beta-error-status/beta-error-status.tsx
+#: src/shell/component/beta-error-status.component.tsx
 msgid "Development build unavailable"
 msgstr "Build pengembangan tidak tersedia"
 
 #: src/app/beta.tsx
-#: src/screens/components/beta-screen/beta.screen.tsx
+#: src/shell/screen/beta.screen.tsx
 msgid "Development builds"
 msgstr "Build pengembangan"
 
@@ -717,9 +717,9 @@ msgstr "Build pengembangan"
 msgid "Did not finish the board"
 msgstr "Papan belum selesai"
 
-#: src/game/components/difficulty-complexity-slider/difficulty-complexity-rail/difficulty-complexity-rail.tsx
-#: src/game/components/difficulty-complexity-slider/difficulty-complexity-slider.tsx
 #: src/history/component/history-overview.component.tsx
+#: src/shell/component/difficulty-complexity-rail.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Difficulty"
 msgstr "Tingkat kesulitan"
 
@@ -735,7 +735,7 @@ msgstr "Redupkan angka yang sudah lengkap di numpad, bukan menghapusnya"
 msgid "Discard changes?"
 msgstr "Buang perubahan?"
 
-#: src/screens/components/home-screen/home-screen-intent-spotlight/home-screen-intent-spotlight.tsx
+#: src/shell/component/home-screen-intent-spotlight.component.tsx
 msgid "Dismiss setup spotlight"
 msgstr "Tutup sorotan penyiapan"
 
@@ -743,15 +743,15 @@ msgstr "Tutup sorotan penyiapan"
 msgid "Display"
 msgstr "Tampilan"
 
-#: src/screens/components/beta-screen/components/beta-install-actions/beta-install-actions.tsx
+#: src/shell/component/beta-install-actions.component.tsx
 msgid "Download for Android"
 msgstr "Unduh untuk Android"
 
-#: src/screens/components/beta-screen/components/beta-install-actions/beta-install-actions.tsx
+#: src/shell/component/beta-install-actions.component.tsx
 msgid "Download the Android development build"
 msgstr "Unduh build pengembangan Android"
 
-#: src/screens/components/beta-screen/components/beta-install-actions/beta-install-actions.tsx
+#: src/shell/component/beta-install-actions.component.tsx
 msgid "Downloads the Android development APK"
 msgstr "Mengunduh APK pengembangan Android"
 
@@ -839,7 +839,7 @@ msgstr "Setiap kemungkinan di sel yang disorot mengarah ke {value} di sel yang d
 msgid "Expert"
 msgstr "Ahli"
 
-#: src/screens/components/home-screen/utils/home-screen-get-difficulty-description.util.ts
+#: src/shell/util/home-screen-get-difficulty-description.util.ts
 msgid "Expert grid"
 msgstr "Grid ahli"
 
@@ -864,7 +864,7 @@ msgstr "Sel terisi"
 msgid "Filled in"
 msgstr "Diisi"
 
-#: src/screens/components/winner-screen/winner-result-hero/winner-result-hero.tsx
+#: src/play/component/winner-result-hero.component.tsx
 msgid "Final score"
 msgstr "Skor akhir"
 
@@ -892,7 +892,7 @@ msgstr "Ikuti sistem"
 msgid "Follow the chain {path}. \"=\" is a strong link (at least one end is true) and \"−\" is a weak link (both ends cannot be true), so one end of the chain is always true."
 msgstr "Ikuti rantai {path}. \"=\" adalah tautan kuat (setidaknya satu ujung benar) dan \"−\" adalah tautan lemah (kedua ujung tidak bisa sama-sama benar), jadi salah satu ujung rantai selalu benar."
 
-#: src/screens/components/home-screen/utils/home-screen-get-difficulty-description.util.ts
+#: src/shell/util/home-screen-get-difficulty-description.util.ts
 msgid "Forcing chains"
 msgstr "Rantai Paksa"
 
@@ -921,7 +921,7 @@ msgstr "Permainan"
 msgid "Game paused"
 msgstr "Permainan dijeda"
 
-#: src/screens/components/game-screen/game-actions/game-actions.tsx
+#: src/play/component/game-actions.component.tsx
 msgid "Game settings"
 msgstr "Pengaturan permainan"
 
@@ -941,7 +941,7 @@ msgstr "Permainan, statistik, dan tema dari file kini ada di perangkat ini."
 msgid "General"
 msgstr "Umum"
 
-#: src/screens/components/home-screen/utils/home-screen-get-difficulty-description.util.ts
+#: src/shell/util/home-screen-get-difficulty-description.util.ts
 msgid "Gentle start"
 msgstr "Mulai ringan"
 
@@ -978,7 +978,7 @@ msgstr "tulisan tangan"
 msgid "Hard"
 msgstr "Sulit"
 
-#: src/screens/components/home-screen/home-screen-intent-spotlight/home-screen-intent-spotlight.tsx
+#: src/shell/component/home-screen-intent-spotlight.component.tsx
 msgid "Hard is set. Replay finished puzzles move by move from History and see the techniques used."
 msgstr "Sulit dipilih. Putar ulang teka-teki yang selesai, langkah demi langkah, dari Riwayat dan lihat teknik yang digunakan."
 
@@ -986,7 +986,7 @@ msgstr "Sulit dipilih. Putar ulang teka-teki yang selesai, langkah demi langkah,
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/screens/components/home-screen/home.screen.tsx
+#: src/shell/screen/home.screen.tsx
 msgid "Hardcore"
 msgstr "Hardcore"
 
@@ -1055,12 +1055,12 @@ msgid "Hints on the hardest puzzles"
 msgstr "Petunjuk di sudoku tersulit"
 
 #: src/challenge/component/challenge-result-home-button.component.tsx
-#: src/screens/components/loser-screen/loser-screen-actions/loser-screen-actions.tsx
-#: src/screens/components/winner-screen/winner-screen-actions/winner-screen-actions.tsx
+#: src/play/component/loser-screen-actions.component.tsx
+#: src/play/component/winner-screen-actions.component.tsx
 msgid "Home"
 msgstr "Beranda"
 
-#: src/screens/components/home-screen/home-screen-intent-rating-link/home-screen-intent-rating-link.tsx
+#: src/shell/component/home-screen-intent-rating-link.component.tsx
 msgid "How difficulty is rated"
 msgstr "Cara tingkat kesulitan dinilai"
 
@@ -1099,7 +1099,7 @@ msgstr "Impor"
 
 #: src/import/component/import-header.component.tsx
 #: src/import/screen/import.screen.tsx
-#: src/screens/components/home-screen/home-screen-play-actions/home-screen-play-actions.tsx
+#: src/shell/component/home-screen-play-actions.component.tsx
 msgid "Import a puzzle"
 msgstr "Impor teka-teki"
 
@@ -1171,7 +1171,7 @@ msgstr "Di garis dasar yang disorot, {valueList} hanya muat di sel yang disorot,
 msgid "In the highlighted box, {valueList} fits only on one row and one column, and the highlighted pair outside the box holds {valueList} at one end or the other."
 msgstr "Di kotak yang disorot, {valueList} hanya muat di satu baris dan satu kolom, dan pasangan yang disorot di luar kotak memuat {valueList} di salah satu ujungnya."
 
-#: src/screens/components/loser-screen/loser.screen.tsx
+#: src/play/screen/loser.screen.tsx
 msgid "Incomplete"
 msgstr "Belum selesai"
 
@@ -1183,11 +1183,11 @@ msgstr "Tak Terhingga"
 msgid "Ink"
 msgstr "Tinta"
 
-#: src/screens/components/beta-screen/components/beta-install-actions/beta-install-actions.tsx
+#: src/shell/component/beta-install-actions.component.tsx
 msgid "Install on iOS"
 msgstr "Instal di iOS"
 
-#: src/screens/components/beta-screen/components/beta-install-actions/beta-install-actions.tsx
+#: src/shell/component/beta-install-actions.component.tsx
 msgid "Install the iOS development build"
 msgstr "Instal build pengembangan iOS"
 
@@ -1199,7 +1199,7 @@ msgstr "Menengah"
 msgid "Invalid Sudoku"
 msgstr "Sudoku tidak valid"
 
-#: src/screens/components/beta-screen/components/beta-platform-instructions/beta-platform-instructions.tsx
+#: src/shell/component/beta-platform-instructions.component.tsx
 msgid "iOS installation"
 msgstr "Penginstalan iOS"
 
@@ -1256,7 +1256,7 @@ msgstr "Terang"
 msgid "Light overlay"
 msgstr "Lapisan terang"
 
-#: src/screens/components/home-screen/utils/home-screen-get-difficulty-description.util.ts
+#: src/shell/util/home-screen-get-difficulty-description.util.ts
 msgid "Light warm-up"
 msgstr "Pemanasan ringan"
 
@@ -1268,11 +1268,11 @@ msgstr "Tautan {revealedLinkCount} dari {linkCount}"
 msgid "Link copied"
 msgstr "Tautan disalin"
 
-#: src/screens/components/beta-screen/components/beta-loading-status/beta-loading-status.tsx
+#: src/shell/component/beta-loading-status.component.tsx
 msgid "Loading development build"
 msgstr "Memuat build pengembangan"
 
-#: src/screens/components/beta-screen/components/beta-loading-status/beta-loading-status.tsx
+#: src/shell/component/beta-loading-status.component.tsx
 msgid "Loading the latest development build…"
 msgstr "Memuat build pengembangan terbaru…"
 
@@ -1366,14 +1366,14 @@ msgstr "minimal {minimumHintPenalty} poin"
 msgid "Minimum score"
 msgstr "Skor minimum"
 
-#: src/@generic/components/completed-game-result-details/completed-game-result-details.tsx
-#: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
+#: src/daily/component/daily-today-result-stats.component.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
-#: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
-#: src/screens/components/home-screen/home.screen.tsx
-#: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
+#: src/play/component/completed-game-result-details.component.tsx
+#: src/play/component/game-screen-metrics.component.tsx
+#: src/play/component/pause-screen-stats.component.tsx
+#: src/shell/screen/home.screen.tsx
 msgid "Mistakes"
 msgstr "Kesalahan"
 
@@ -1413,15 +1413,15 @@ msgstr "Tripel Telanjang"
 msgid "neck & neck"
 msgstr "berimbang ketat"
 
-#: src/screens/components/home-screen/home-screen-section-header/home-screen-section-header.tsx
+#: src/shell/component/home-screen-section-header.component.tsx
 msgid "New game"
 msgstr "Game baru"
 
-#: src/screens/components/winner-screen/winner-result-hero/winner-result-hero.tsx
+#: src/play/component/winner-result-hero.component.tsx
 msgid "New personal best"
 msgstr "Rekor pribadi baru"
 
-#: src/daily/components/daily-next-puzzle-bar/daily-next-puzzle-bar.tsx
+#: src/daily/component/daily-next-puzzle-bar.component.tsx
 msgid "New puzzle in {hoursText} {minutesText}"
 msgstr "Sudoku baru dalam {hoursText} {minutesText}"
 
@@ -1449,7 +1449,7 @@ msgstr "Langkah berikutnya"
 msgid "Nightmare"
 msgstr "Mimpi buruk"
 
-#: src/screens/components/home-screen/home-screen-intent-spotlight/home-screen-intent-spotlight.tsx
+#: src/shell/component/home-screen-intent-spotlight.component.tsx
 msgid "Nightmare is set. See every puzzle's SE rating; Hell and Infinity go further."
 msgstr "Mimpi buruk dipilih. Lihat peringkat SE setiap teka-teki; Neraka dan Tak Terhingga lebih menantang lagi."
 
@@ -1457,11 +1457,11 @@ msgstr "Mimpi buruk dipilih. Lihat peringkat SE setiap teka-teki; Neraka dan Tak
 msgid "Nishio Forcing Chain"
 msgstr "Rantai Paksa Nishio"
 
-#: src/screens/components/beta-screen/components/beta-empty-status/beta-empty-status.tsx
+#: src/shell/component/beta-empty-status.component.tsx
 msgid "No complete development build has been published yet. Please check again later."
 msgstr "Belum ada build pengembangan lengkap yang diterbitkan. Silakan periksa lagi nanti."
 
-#: src/screens/components/beta-screen/components/beta-empty-status/beta-empty-status.tsx
+#: src/shell/component/beta-empty-status.component.tsx
 msgid "No development build is available"
 msgstr "Tidak ada build pengembangan yang tersedia"
 
@@ -1474,7 +1474,7 @@ msgid "No games yet"
 msgstr "Belum ada game"
 
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/screens/components/home-screen/home.screen.tsx
+#: src/shell/screen/home.screen.tsx
 msgid "No limit"
 msgstr "Tanpa batas"
 
@@ -1494,7 +1494,7 @@ msgstr "Tidak ada teka-teki di papan klip"
 msgid "No solution"
 msgstr "Tidak ada solusi"
 
-#: src/daily/components/daily-recent-solves/daily-recent-solves.tsx
+#: src/daily/component/daily-recent-solves.component.tsx
 msgid "No solves yet. Today’s puzzle is waiting."
 msgstr "Belum ada solusi. Sudoku hari ini menunggu."
 
@@ -1502,7 +1502,7 @@ msgstr "Belum ada solusi. Sudoku hari ini menunggu."
 msgid "No stats yet"
 msgstr "Belum ada statistik"
 
-#: src/daily/components/daily-week-day/daily-week-day.tsx
+#: src/daily/component/daily-week-day.component.tsx
 msgid "Not solved"
 msgstr "Belum terpecahkan"
 
@@ -1549,8 +1549,8 @@ msgstr "Tawarkan petunjuk juga di sudoku Mimpi buruk, Neraka, dan Tak Terhingga"
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-game-creation-runner.hook.ts
-#: src/screens/components/game-screen/game.screen.tsx
-#: src/screens/components/pause-screen/pause.screen.tsx
+#: src/play/screen/game.screen.tsx
+#: src/play/screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "OK"
 msgstr "OK"
@@ -1567,7 +1567,7 @@ msgstr "Salah satu grup harus memuat {valueList}, dan setiap sel yang ditandai m
 msgid "Only {value} is left for {cellName}, with {removedList} gone."
 msgstr "Hanya {value} yang tersisa untuk {cellName}, karena {removedList} sudah dicoret."
 
-#: src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx
+#: src/shell/component/beta-release-details.component.tsx
 msgid "Open commit {commitShortSha} on GitHub"
 msgstr "Buka commit {commitShortSha} di GitHub"
 
@@ -1580,7 +1580,7 @@ msgstr "Buka sudoku"
 msgid "Open shared puzzle?"
 msgstr "Buka sudoku yang dibagikan?"
 
-#: src/screens/components/beta-screen/components/beta-platform-instructions/beta-platform-instructions.tsx
+#: src/shell/component/beta-platform-instructions.component.tsx
 msgid "Open this page in Safari on a physical iPhone or iPad. The device must already be registered in the Ad Hoc provisioning profile."
 msgstr "Buka halaman ini di Safari pada iPhone atau iPad fisik. Perangkat harus sudah terdaftar dalam profil provisioning Ad Hoc."
 
@@ -1596,11 +1596,11 @@ msgstr "Membuka pilihan untuk mengubah pengaturan ini"
 msgid "Opens the completed games for this difficulty"
 msgstr "Membuka permainan selesai untuk tingkat ini"
 
-#: src/screens/components/beta-screen/components/beta-install-actions/beta-install-actions.tsx
+#: src/shell/component/beta-install-actions.component.tsx
 msgid "Opens the registered-device installation prompt"
 msgstr "Membuka dialog penginstalan untuk perangkat yang terdaftar"
 
-#: src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx
+#: src/shell/component/beta-release-details.component.tsx
 msgid "Opens this commit on GitHub"
 msgstr "Membuka commit ini di GitHub"
 
@@ -1613,11 +1613,11 @@ msgstr "Kesalahan sudah habis"
 msgid "Paste"
 msgstr "Tempel"
 
-#: src/screens/components/game-screen/game-actions/game-actions.tsx
+#: src/play/component/game-actions.component.tsx
 msgid "Pause"
 msgstr "Jeda"
 
-#: src/screens/components/pause-screen/pause-screen-header/pause-screen-header.tsx
+#: src/play/component/pause-screen-header.component.tsx
 msgid "Paused"
 msgstr "Dijeda"
 
@@ -1653,17 +1653,17 @@ msgstr "Tempatkan {placementValue}"
 msgid "Place {valueList} in the marked cell."
 msgstr "Tempatkan {valueList} di sel yang ditandai."
 
-#: src/@generic/components/floating-tab-layout/floating-tab-layout.tsx
-#: src/@generic/components/native-tab-layout/native-tab-layout.tsx
 #: src/app/(tabs)/index.tsx
 #: src/app/(tabs)/play.tsx
 #: src/import/component/import-dock.component.tsx
+#: src/shell/component/floating-tab-layout.component.tsx
+#: src/shell/component/native-tab-layout.component.tsx
 msgid "Play"
 msgstr "Main"
 
-#: src/@generic/components/play-again-button/play-again-button.tsx
-#: src/screens/components/loser-screen/loser-screen-actions/loser-screen-actions.tsx
-#: src/screens/components/winner-screen/winner-screen-actions/winner-screen-actions.tsx
+#: src/play/component/loser-screen-actions.component.tsx
+#: src/play/component/play-again-button.component.tsx
+#: src/play/component/winner-screen-actions.component.tsx
 msgid "Play again"
 msgstr "Main lagi"
 
@@ -1688,7 +1688,7 @@ msgstr "Beruntun main"
 msgid "Play Sudoku — Suuudokuuu"
 msgstr "Main Sudoku — Suuudokuuu"
 
-#: src/screens/components/daily-screen/daily.screen.tsx
+#: src/daily/screen/daily.screen.tsx
 msgid "Play today"
 msgstr "Main hari ini"
 
@@ -1720,7 +1720,7 @@ msgstr "poin per penempatan benar."
 msgid "Português"
 msgstr "Português"
 
-#: src/screens/components/home-screen/home-screen-intent-spotlight/home-screen-intent-spotlight.tsx
+#: src/shell/component/home-screen-intent-spotlight.component.tsx
 msgid "Practice harder logic"
 msgstr "Latih logika yang lebih sulit"
 
@@ -1737,8 +1737,8 @@ msgid "Primary text"
 msgstr "Teks utama"
 
 #: src/app/privacy-policy.tsx
-#: src/screens/components/privacy-policy-screen/privacy-policy.screen.tsx
 #: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/screen/privacy-policy.screen.tsx
 msgid "Privacy policy"
 msgstr "Kebijakan privasi"
 
@@ -1746,19 +1746,19 @@ msgstr "Kebijakan privasi"
 msgid "Privacy Policy — Suuudokuuu"
 msgstr "Kebijakan Privasi — Suuudokuuu"
 
-#: src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx
+#: src/shell/component/beta-release-details.component.tsx
 msgid "Published:"
 msgstr "Diterbitkan:"
 
-#: src/screens/components/winner-screen/winner-calm-result-hero/winner-calm-result-hero.tsx
+#: src/play/component/winner-calm-result-hero.component.tsx
 msgid "Puzzle complete"
 msgstr "Sudoku selesai"
 
-#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
+#: src/play/hook/use-game-engine-events.hook.ts
 msgid "Puzzle solved."
 msgstr "Sudoku terpecahkan."
 
-#: src/screens/components/pause-screen/pause-screen-actions/pause-screen-actions.tsx
+#: src/play/component/pause-screen-actions.component.tsx
 msgid "Quit"
 msgstr "Keluar"
 
@@ -1778,7 +1778,7 @@ msgstr "Baca kebijakan privasi Suuudokuuu tentang pengumpulan data, penyimpanan,
 msgid "Reading the puzzle…"
 msgstr "Membaca sudoku…"
 
-#: src/screens/components/home-screen/home-screen-intent-spotlight/home-screen-intent-spotlight.tsx
+#: src/shell/component/home-screen-intent-spotlight.component.tsx
 msgid "Ready for a real challenge"
 msgstr "Siap menghadapi tantangan sesungguhnya"
 
@@ -1786,7 +1786,7 @@ msgstr "Siap menghadapi tantangan sesungguhnya"
 msgid "Ready to play · {difficulty}"
 msgstr "Siap dimainkan · {difficulty}"
 
-#: src/daily/components/daily-recent-solves/daily-recent-solves.tsx
+#: src/daily/component/daily-recent-solves.component.tsx
 msgid "Recent solves"
 msgstr "Solusi terbaru"
 
@@ -1812,15 +1812,15 @@ msgstr "Rantai Paksa Region"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/screens/components/home-screen/home.screen.tsx
+#: src/shell/screen/home.screen.tsx
 msgid "Relaxed"
 msgstr "Santai"
 
-#: src/screens/components/home-screen/home-screen-intent-spotlight/home-screen-intent-spotlight.tsx
+#: src/shell/component/home-screen-intent-spotlight.component.tsx
 msgid "Relaxed mistakes are on, with no limit. Works offline."
 msgstr "Mode santai mengizinkan kesalahan tanpa batas. Bisa dimainkan tanpa internet."
 
-#: src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx
+#: src/shell/component/beta-release-details.component.tsx
 msgid "Release notes"
 msgstr "Catatan rilis"
 
@@ -1852,7 +1852,7 @@ msgstr "Lanjutkan permainan"
 msgid "Resume this game?"
 msgstr "Lanjutkan permainan ini?"
 
-#: src/screens/components/beta-screen/components/beta-error-status/beta-error-status.tsx
+#: src/shell/component/beta-error-status.component.tsx
 msgid "Retry loading development build"
 msgstr "Coba lagi memuat build pengembangan"
 
@@ -1949,12 +1949,12 @@ msgstr "Simpan permainan, statistik, dan tema Anda ke file"
 msgid "Scan a puzzle"
 msgstr "Pindai sudoku"
 
-#: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
+#: src/daily/component/daily-today-result-stats.component.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
-#: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
-#: src/screens/components/home-screen/home-screen-best-run/home-screen-best-run.tsx
-#: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
+#: src/play/component/game-screen-metrics.component.tsx
+#: src/play/component/pause-screen-stats.component.tsx
+#: src/shell/component/home-screen-best-run.component.tsx
 msgid "Score"
 msgstr "Skor"
 
@@ -2006,11 +2006,11 @@ msgstr "Angka terpilih"
 msgid "Send the puzzle to solve from scratch, or hand off your run to continue elsewhere."
 msgstr "Kirim teka-teki untuk diselesaikan dari awal, atau serahkan permainanmu untuk dilanjutkan di tempat lain."
 
-#: src/@generic/components/floating-tab-layout/floating-tab-layout.tsx
-#: src/@generic/components/native-tab-layout/native-tab-layout.tsx
 #: src/setting/component/settings-page-content.component.tsx
 #: src/setting/hook/use-settings-option-sheet-config.hook.ts
 #: src/setting/screen/settings.screen.tsx
+#: src/shell/component/floating-tab-layout.component.tsx
+#: src/shell/component/native-tab-layout.component.tsx
 msgid "Settings"
 msgstr "Pengaturan"
 
@@ -2018,7 +2018,7 @@ msgstr "Pengaturan"
 msgid "Settings — Suuudokuuu"
 msgstr "Pengaturan — Suuudokuuu"
 
-#: src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx
+#: src/shell/component/beta-release-details.component.tsx
 msgid "SHA-256 checksums"
 msgstr "Checksum SHA-256"
 
@@ -2026,11 +2026,11 @@ msgstr "Checksum SHA-256"
 msgid "Shade cells that already have a number"
 msgstr "Beri bayangan pada sel yang sudah berisi angka"
 
-#: src/daily/components/daily-share-button/daily-share-button.tsx
+#: src/daily/component/daily-share-button.component.tsx
 #: src/game/hook/use-share-game.hook.ts
 #: src/history/component/replay-share-action.component.tsx
-#: src/screens/components/pause-screen/pause-screen-actions/pause-screen-actions.tsx
-#: src/screens/components/winner-screen/winner-screen-actions/winner-screen-actions.tsx
+#: src/play/component/pause-screen-actions.component.tsx
+#: src/play/component/winner-screen-actions.component.tsx
 msgid "Share puzzle"
 msgstr "Bagikan sudoku"
 
@@ -2038,7 +2038,7 @@ msgstr "Bagikan sudoku"
 msgid "Share this game"
 msgstr "Bagikan permainan ini"
 
-#: src/screens/components/game-screen/game-share-button/game-share-button.tsx
+#: src/play/component/game-share-button.component.tsx
 msgid "Share this puzzle"
 msgstr "Bagikan sudoku ini"
 
@@ -2114,24 +2114,24 @@ msgstr "Papan abu-abu lembut seperti kertas"
 msgid "Solve a Sudoku puzzle online with hints, notes, and mistake tracking."
 msgstr "Selesaikan sudoku online dengan petunjuk, catatan, dan pelacakan kesalahan."
 
-#: src/daily/components/daily-week-day/daily-week-day.tsx
-#: src/screens/components/winner-screen/winner.screen.tsx
+#: src/daily/component/daily-week-day.component.tsx
+#: src/play/screen/winner.screen.tsx
 msgid "Solved"
 msgstr "Terpecahkan"
 
-#: src/screens/components/winner-screen/winner-calm-result-hero/winner-calm-result-hero.tsx
+#: src/play/component/winner-calm-result-hero.component.tsx
 msgid "Solved in"
 msgstr "Terpecahkan dalam"
 
-#: src/daily/components/daily-week-day/daily-week-day.tsx
+#: src/daily/component/daily-week-day.component.tsx
 msgid "Solved today"
 msgstr "Selesai hari ini"
 
-#: src/daily/components/daily-today-result/daily-today-result.tsx
+#: src/daily/component/daily-today-result.component.tsx
 msgid "Solved today · {difficultyLabel}"
 msgstr "Terpecahkan hari ini · {difficultyLabel}"
 
-#: src/screens/components/winner-screen/winner.screen.tsx
+#: src/play/screen/winner.screen.tsx
 msgid "Solved with hints"
 msgstr "Selesai dengan petunjuk"
 
@@ -2149,16 +2149,16 @@ msgstr "Lapang"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/scoring-mistakes-bonus.component.tsx
-#: src/screens/components/home-screen/home.screen.tsx
 #: src/setting/hook/use-settings-option-labels.hook.ts
+#: src/shell/screen/home.screen.tsx
 msgid "Standard"
 msgstr "Standar"
 
-#: src/screens/components/home-screen/home.screen.tsx
+#: src/shell/screen/home.screen.tsx
 msgid "Start new puzzle"
 msgstr "Mulai teka-teki baru"
 
-#: src/screens/components/home-screen/home.screen.tsx
+#: src/shell/screen/home.screen.tsx
 msgid "Start puzzle"
 msgstr "Mulai teka-teki"
 
@@ -2166,9 +2166,9 @@ msgstr "Mulai teka-teki"
 msgid "Statistics"
 msgstr "Statistik"
 
-#: src/@generic/components/floating-tab-layout/floating-tab-layout.tsx
-#: src/@generic/components/native-tab-layout/native-tab-layout.tsx
 #: src/app/(tabs)/history.tsx
+#: src/shell/component/floating-tab-layout.component.tsx
+#: src/shell/component/native-tab-layout.component.tsx
 msgid "Stats"
 msgstr "Statistik"
 
@@ -2185,12 +2185,12 @@ msgid "Step time"
 msgstr "Waktu langkah"
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
-#: src/screens/components/game-screen/game.screen.tsx
-#: src/screens/components/pause-screen/pause.screen.tsx
+#: src/play/screen/game.screen.tsx
+#: src/play/screen/pause.screen.tsx
 msgid "Stop current run?"
 msgstr "Hentikan permainan saat ini?"
 
-#: src/screens/components/game-screen/game-actions/game-actions.tsx
+#: src/play/component/game-actions.component.tsx
 msgid "Stop this run"
 msgstr "Hentikan permainan"
 
@@ -2214,12 +2214,12 @@ msgstr "Papan sudoku, 9 kali 9 sel"
 msgid "Sue de Coq"
 msgstr "Sue de Coq"
 
-#: src/@generic/components/support-ukraine-pill/support-ukraine-pill.tsx
+#: src/shell/component/support-ukraine-pill.component.tsx
 msgid "Support"
 msgstr "Dukung"
 
-#: src/@generic/components/support-ukraine-pill/support-ukraine-pill.tsx
 #: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-pill.component.tsx
 msgid "Support Ukraine"
 msgstr "Dukung Ukraina"
 
@@ -2243,7 +2243,7 @@ msgstr "Tantangan SuuudokuuU"
 msgid "SuuudokuuU game handoff"
 msgstr "Serah terima permainan SuuudokuuU"
 
-#: src/@generic/components/boot-failure/boot-failure.web.tsx
+#: src/shell/component/boot-failure.component.web.tsx
 msgid "Suuudokuuu is open in another tab. Close that tab, then try again here. Your saved progress is safe."
 msgstr "Suuudokuuu terbuka di tab lain. Tutup tab tersebut, lalu coba lagi di sini. Progres tersimpan Anda aman."
 
@@ -2267,7 +2267,7 @@ msgstr "Svenska"
 msgid "Swordfish"
 msgstr "Swordfish"
 
-#: src/screens/components/home-screen/home-screen-intent-spotlight/home-screen-intent-spotlight.tsx
+#: src/shell/component/home-screen-intent-spotlight.component.tsx
 msgid "Take it slow"
 msgstr "Santai saja"
 
@@ -2303,7 +2303,7 @@ msgstr "Cadangan tidak dapat ditambahkan ke perangkat ini. Silakan coba lagi."
 msgid "The backup file could not be saved. Please try again."
 msgstr "File cadangan tidak dapat disimpan. Silakan coba lagi."
 
-#: src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx
+#: src/shell/component/beta-release-details.component.tsx
 msgid "The commit link could not be opened on this device."
 msgstr "Tautan commit tidak dapat dibuka di perangkat ini."
 
@@ -2335,7 +2335,7 @@ msgstr "Sel yang disorot akan membentuk pola mematikan dari {valueList} yang mem
 msgid "The highlighted cells would leave a deadly pattern of {valueList}."
 msgstr "Sel yang disorot akan menyisakan pola mematikan dari {valueList}."
 
-#: src/screens/components/beta-screen/components/beta-install-actions/beta-install-actions.tsx
+#: src/shell/component/beta-install-actions.component.tsx
 msgid "The install link could not be opened. Check your browser settings and try again."
 msgstr "Tautan penginstalan tidak dapat dibuka. Periksa pengaturan browsermu dan coba lagi."
 
@@ -2403,7 +2403,7 @@ msgstr "Tema ini akan dihapus secara permanen."
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "Nilai ini dikalikan dengan koefisien tingkat kesulitan:"
 
-#: src/screens/components/home-screen/home.screen.tsx
+#: src/shell/screen/home.screen.tsx
 msgid "Three mistakes"
 msgstr "Tiga kesalahan"
 
@@ -2411,14 +2411,14 @@ msgstr "Tiga kesalahan"
 msgid "Tight"
 msgstr "Rapat"
 
-#: src/@generic/components/completed-game-result-details/completed-game-result-details.tsx
-#: src/daily/components/daily-today-result-stats/daily-today-result-stats.tsx
+#: src/daily/component/daily-today-result-stats.component.tsx
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
-#: src/screens/components/game-screen/game-screen-metrics/game-screen-metrics.tsx
-#: src/screens/components/home-screen/home-screen-best-run/home-screen-best-run.tsx
-#: src/screens/components/pause-screen/pause-screen-stats/pause-screen-stats.tsx
+#: src/play/component/completed-game-result-details.component.tsx
+#: src/play/component/game-screen-metrics.component.tsx
+#: src/play/component/pause-screen-stats.component.tsx
+#: src/shell/component/home-screen-best-run.component.tsx
 msgid "Time"
 msgstr "Waktu"
 
@@ -2442,16 +2442,16 @@ msgstr "Tips skor tinggi"
 msgid "To avoid the deadly pattern, {eliminationList}."
 msgstr "Untuk menghindari pola mematikan, {eliminationList}."
 
-#: src/daily/components/daily-today-summary/daily-today-summary.tsx
-#: src/daily/components/daily-week-day/daily-week-day.tsx
+#: src/daily/component/daily-today-summary.component.tsx
+#: src/daily/component/daily-week-day.component.tsx
 msgid "Today"
 msgstr "Hari ini"
 
-#: src/daily/components/daily-next-puzzle-bar/daily-next-puzzle-bar.tsx
+#: src/daily/component/daily-next-puzzle-bar.component.tsx
 msgid "Tomorrow:"
 msgstr "Besok:"
 
-#: src/screens/components/loser-screen/loser-screen-result-hero/loser-screen-result-hero.tsx
+#: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Too many mistakes"
 msgstr "Terlalu banyak kesalahan"
 
@@ -2463,9 +2463,9 @@ msgstr "Pantau sudoku yang sudah kamu selesaikan, waktu terbaik, dan skor di sem
 msgid "Try a closer, straighter photo"
 msgstr "Ambil foto lebih dekat dan lurus"
 
-#: src/@generic/components/boot-failure/boot-failure.tsx
-#: src/@generic/components/boot-failure/boot-failure.web.tsx
-#: src/screens/components/beta-screen/components/beta-error-status/beta-error-status.tsx
+#: src/shell/component/beta-error-status.component.tsx
+#: src/shell/component/boot-failure.component.tsx
+#: src/shell/component/boot-failure.component.web.tsx
 msgid "Try again"
 msgstr "Coba lagi"
 
@@ -2485,16 +2485,16 @@ msgstr "Ketik manual"
 msgid "Ukraine keeps fighting"
 msgstr "Ukraina terus berjuang"
 
-#: src/@generic/components/boot-failure/boot-failure.tsx
-#: src/@generic/components/boot-failure/boot-failure.web.tsx
+#: src/shell/component/boot-failure.component.tsx
+#: src/shell/component/boot-failure.component.web.tsx
 msgid "Unable to load your game"
 msgstr "Tidak dapat memuat permainan Anda"
 
-#: src/screens/components/beta-screen/components/beta-release-details/beta-release-details.tsx
+#: src/shell/component/beta-release-details.component.tsx
 msgid "Unable to open link"
 msgstr "Tidak dapat membuka tautan"
 
-#: src/screens/components/beta-screen/components/beta-install-actions/beta-install-actions.tsx
+#: src/shell/component/beta-install-actions.component.tsx
 msgid "Unable to start installation"
 msgstr "Tidak dapat memulai penginstalan"
 
@@ -2519,7 +2519,7 @@ msgstr "Persegi Panjang Unik"
 msgid "Unknown"
 msgstr "Tidak diketahui"
 
-#: src/daily/components/daily-week-day/daily-week-day.tsx
+#: src/daily/component/daily-week-day.component.tsx
 msgid "Upcoming"
 msgstr "Mendatang"
 
@@ -2599,7 +2599,7 @@ msgstr "W-Wing"
 msgid "Warm gold accents for a brighter board"
 msgstr "Aksen emas hangat untuk papan yang lebih cerah"
 
-#: src/screens/components/beta-screen/components/beta-error-status/beta-error-status.tsx
+#: src/shell/component/beta-error-status.component.tsx
 msgid "We could not load the latest development build. Please try again."
 msgstr "Build pengembangan terbaru tidak dapat dimuat. Silakan coba lagi."
 
@@ -2620,7 +2620,7 @@ msgstr "Jarak lebih lebar agar lebih mudah diketuk"
 msgid "Win rate"
 msgstr "Menang"
 
-#: src/screens/components/winner-screen/winner-result-hero/winner-result-hero.tsx
+#: src/play/component/winner-result-hero.component.tsx
 msgid "Winner, winner!"
 msgstr "Menang telak!"
 
@@ -2636,15 +2636,15 @@ msgstr "Margin kemenangan"
 msgid "Won"
 msgstr "Menang"
 
-#: src/screens/components/home-screen/utils/home-screen-get-difficulty-description.util.ts
+#: src/shell/util/home-screen-get-difficulty-description.util.ts
 msgid "World-record puzzles"
 msgstr "Sudoku rekor dunia"
 
-#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
+#: src/play/hook/use-game-engine-events.hook.ts
 msgid "Wrong value. Mistake {mistakeCount} of {maxMistakes}."
 msgstr "Nilai salah. Kesalahan {mistakeCount} dari {maxMistakes}."
 
-#: src/screens/components/game-screen/hooks/use-game-engine-events.hook.ts
+#: src/play/hook/use-game-engine-events.hook.ts
 msgid "Wrong value. Too many mistakes, the run is over."
 msgstr "Nilai salah. Terlalu banyak kesalahan, permainan berakhir."
 
@@ -2680,7 +2680,7 @@ msgstr "Kamu mengalahkan lawanmu"
 msgid "You finished your puzzle. The fight for freedom in Ukraine continues. Every $1 makes a difference."
 msgstr "Kamu telah menyelesaikan sudokumu. Perjuangan untuk kebebasan di Ukraina terus berlanjut. Setiap donasi $1 berarti."
 
-#: src/screens/components/loser-screen/loser-screen-result-hero/loser-screen-result-hero.tsx
+#: src/play/component/loser-screen-result-hero.component.tsx
 msgid "You got to"
 msgstr "Kamu mencapai"
 
@@ -2696,11 +2696,11 @@ msgstr "kamu unggul"
 msgid "Your arsenal"
 msgstr "Arsenalmu"
 
-#: src/screens/components/home-screen/home-screen-best-run/home-screen-best-run.tsx
+#: src/shell/component/home-screen-best-run.component.tsx
 msgid "Your best run"
 msgstr "Permainan terbaikmu"
 
-#: src/screens/components/beta-screen/components/beta-platform-instructions/beta-platform-instructions.tsx
+#: src/shell/component/beta-platform-instructions.component.tsx
 msgid "Your browser may ask for permission to install unknown apps. Android will also show an operating-system security warning before installation."
 msgstr "Browsermu mungkin meminta izin untuk menginstal aplikasi dari sumber tidak dikenal. Android juga akan menampilkan peringatan keamanan sistem operasi sebelum penginstalan."
 
@@ -2717,11 +2717,11 @@ msgid "Your hardest solve"
 msgstr "Sudoku tersulitmu"
 
 #: src/history/component/history-progress-box.component.tsx
-#: src/screens/components/pause-screen/pause.screen.tsx
+#: src/play/screen/pause.screen.tsx
 msgid "Your progress"
 msgstr "Progresmu"
 
-#: src/screens/components/winner-screen/winner.screen.tsx
+#: src/play/screen/winner.screen.tsx
 msgid "Your recording"
 msgstr "Rekamanmu"
 
@@ -2741,7 +2741,7 @@ msgstr "Statistikmu akan bertambah saat kamu menyelesaikan Sudoku."
 msgid "Your Sudoku Stats — Suuudokuuu"
 msgstr "Statistik Sudokumu — Suuudokuuu"
 
-#: src/screens/components/home-screen/home.screen.tsx
+#: src/shell/screen/home.screen.tsx
 msgid "Zero mistakes"
 msgstr "Nol kesalahan"
 

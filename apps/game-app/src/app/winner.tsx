@@ -4,7 +4,7 @@ import { PageHead } from '../chrome/component/page-head.component.tsx';
 import { PageHeader } from '../chrome/component/page-header.component.tsx';
 import { Page } from '../chrome/component/page.component.tsx';
 import { PageHorizontalSafeAreaEdges } from '../chrome/constant/page-horizontal-safe-area-edges.constant.ts';
-import { WinnerScreen } from '../screens/components/winner-screen/winner.screen.tsx';
+import { WinnerScreen } from '../play/screen/winner.screen.tsx';
 
 export default function WinnerPage() {
     const { t } = useLingui();

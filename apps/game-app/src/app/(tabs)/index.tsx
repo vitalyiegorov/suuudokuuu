@@ -4,7 +4,7 @@ import { PageHead } from '../../chrome/component/page-head.component.tsx';
 import { PageHeader } from '../../chrome/component/page-header.component.tsx';
 import { Page } from '../../chrome/component/page.component.tsx';
 import { PageHorizontalSafeAreaEdges } from '../../chrome/constant/page-horizontal-safe-area-edges.constant.ts';
-import { HomeScreen } from '../../screens/components/home-screen/home.screen.tsx';
+import { HomeScreen } from '../../shell/screen/home.screen.tsx';
 
 export default function HomePage() {
     const { t } = useLingui();

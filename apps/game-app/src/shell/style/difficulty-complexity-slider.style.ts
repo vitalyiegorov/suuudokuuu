@@ -1,0 +1,136 @@
+import { StyleSheet } from 'react-native-unistyles';
+
+import { ShortScreenHeightConstant } from '../../@generic/constant/short-screen-height.constant.ts';
+
+const DifficultyComplexitySliderStaticStyles = {
+    header: {
+        alignItems: 'flex-start',
+        flexDirection: 'row',
+        gap: 14,
+        justifyContent: 'space-between',
+        width: '100%'
+    },
+    labelRow: {
+        height: 24,
+        width: '100%'
+    },
+    optionLabel: {
+        fontSize: 11,
+        fontWeight: '700',
+        lineHeight: 14,
+        textAlign: 'center'
+    },
+    panel: {
+        gap: 11,
+        width: '100%'
+    },
+    previewCell: {
+        borderRadius: 3.5,
+        height: 12,
+        width: 12
+    },
+    previewGrid: {
+        direction: 'ltr',
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        gap: 3,
+        width: 72
+    },
+    previewText: {
+        flex: 1,
+        gap: 3
+    },
+    previewTitle: {
+        fontSize: 22,
+        fontWeight: '800',
+        letterSpacing: 0,
+        lineHeight: 27,
+        textAlign: 'start'
+    },
+    sliderRail: {
+        height: 40,
+        justifyContent: 'center',
+        width: '100%'
+    },
+    sliderThumb: {
+        borderRadius: 13,
+        height: 26,
+        left: 0,
+        position: 'absolute',
+        padding: 4,
+        top: 7,
+        width: 26
+    },
+    sliderThumbCore: {
+        borderRadius: 9,
+        flex: 1
+    },
+    subtitle: {
+        fontSize: 13,
+        lineHeight: 18,
+        textAlign: 'start'
+    }
+} as const;
+
+export const DifficultyComplexitySliderStyles = StyleSheet.create((theme, rt) => ({
+    ...DifficultyComplexitySliderStaticStyles,
+    difficultyName: {
+        fontSize: theme.typography.size.xl,
+        fontWeight: '800',
+        letterSpacing: 0,
+        lineHeight: 29,
+        textAlign: 'start'
+    },
+    difficultySummary: {
+        flex: 1,
+        gap: theme.spacing.xs
+    },
+    preview: (isChallengeMode: boolean) => ({
+        alignItems: 'center',
+        borderCurve: 'continuous',
+        borderRadius: 14,
+        borderWidth: 1,
+        display: rt.screen.height < ShortScreenHeightConstant && !isChallengeMode ? 'none' : 'flex',
+        flexDirection: 'row',
+        gap: 14,
+        paddingHorizontal: 13,
+        paddingVertical: theme.spacing.md,
+        width: '100%'
+    }),
+    previewGridFrame: {
+        alignItems: 'center',
+        borderCurve: 'continuous',
+        borderRadius: 12,
+        borderWidth: 1,
+        justifyContent: 'center',
+        padding: theme.spacing.sm
+    },
+    sliderFill: (isRightToLeft: boolean) => ({
+        borderRadius: theme.radius.pill,
+        height: 4,
+        position: 'absolute',
+        top: 18,
+        ...(isRightToLeft ? { right: 0 } : { left: 0 })
+    }),
+    sliderTrack: {
+        borderRadius: theme.radius.pill,
+        height: 4,
+        left: 0,
+        opacity: 0.35,
+        position: 'absolute',
+        right: 0,
+        top: 18
+    },
+    sliderWrap: {
+        direction: 'ltr',
+        gap: theme.spacing.xs,
+        width: '100%'
+    },
+    title: {
+        fontSize: theme.typography.size.sm,
+        fontWeight: '800',
+        letterSpacing: 0,
+        lineHeight: 18,
+        textAlign: 'start'
+    }
+}));
