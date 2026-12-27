@@ -682,11 +682,10 @@ For each human review comment:
 1. **Read the file** at the specified path
 2. **Understand the context** around the line number
 3. **Implement the requested change**
-4. **Run validation** (`bun run format && bun run typecheck && bun run lint && bun run deadcode && bun run cpd`)
 
 ### 5. Commit and Push
 
-After addressing all comments:
+After addressing all comments, run the validation sequence of the root `AGENTS.md` once, then commit:
 
 ```bash
 git add <changed files>

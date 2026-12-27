@@ -34,7 +34,7 @@ bun run deps:check
 bun run deps:dedupe
 ```
 
-Before finishing code changes, run this validation sequence from the root:
+Council rounds come first: while a code or UI/UX council iterates, nobody runs lint, type checks, tests or proof builds, and only what visibly doesn't work gets fixed on the way. When the final judge ships, or when the work needs no council and is complete, run this validation sequence once from the root, before the push:
 
 ```bash
 bun run format && bun run typecheck && bun run lint && bun run deadcode && bun run cpd
@@ -297,7 +297,7 @@ Never mention AI tools, bots, generated output, co-authors, or automation servic
 
 ## Workflow
 
-- Commit after every accepted change. Each user-approved fix or feature increment gets its own focused Conventional Commit, validated first, instead of batching unrelated changes or leaving approved work uncommitted.
+- Commit after every accepted change. Each user-approved fix or feature increment gets its own focused Conventional Commit, validated once at the end (see Commands), instead of batching unrelated changes or leaving approved work uncommitted.
 - A non-trivial PR needs a passing `code-council` review of its whole diff before it merges. The council also looks for overengineering, so there are no separate simplification passes.
 - Never commit agent-written plan, note, or report Markdown unless explicitly requested. Keep session notes untracked and ignored (`docs/plans`, `.scratch`).
 
