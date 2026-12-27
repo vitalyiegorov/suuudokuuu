@@ -64,6 +64,8 @@ export * from './screens/components/rating-explainer-sheet-screen/rating-explain
 export * from './screens/components/privacy-policy-screen/privacy-policy-screen.selectors.ts';
 export * from './screens/components/beta-screen/beta-screen.selectors.ts';
 export { SettingsScreenSelectorsEnum } from './setting/enum/settings-screen-selectors.enum.ts';
+export { ThemeEditorScreenSelectorsEnum } from './setting/enum/theme-editor-screen-selectors.enum.ts';
+export { ThemesScreenSelectorsEnum } from './setting/enum/themes-screen-selectors.enum.ts';
 export * from './screens/components/shared-screen/shared-screen.selectors.ts';
 export * from './screens/components/winner-screen/winner-screen.selectors.ts';
 export { SettingsAppFooterSelectorsEnum } from './setting/enum/settings-app-footer-selectors.enum.ts';
