@@ -31,12 +31,15 @@ import { ThemeEditorScreenStyles as styles } from '../style/theme-editor-screen.
 export const ThemeEditorScreen = () => {
     const { t } = useLingui();
     const { isDarkColorSchema, theme: activeThemeId } = useSettings();
-    const { customThemeId, sourceThemeId = activeThemeId } = useLocalSearchParams<{ customThemeId?: string; sourceThemeId?: string }>();
+    const { customThemeId, sourceThemeId } = useLocalSearchParams<Record<'customThemeId' | 'sourceThemeId', string | string[]>>();
     const { changeTheme } = use(ThemeContext);
     const customThemes = useCustomThemes();
 
     const existingTheme = customThemes.find(customTheme => customTheme.id === customThemeId);
-    const resolvedSourceThemeId = isCustomThemeId(sourceThemeId) || isPresetThemeId(sourceThemeId) ? sourceThemeId : activeThemeId;
+    const resolvedSourceThemeId =
+        isNotEmptyString(sourceThemeId) && (isCustomThemeId(sourceThemeId) || isPresetThemeId(sourceThemeId))
+            ? sourceThemeId
+            : activeThemeId;
 
     const [savedTheme] = useState(() => existingTheme ?? createCustomTheme(t`My theme`, resolvedSourceThemeId, customThemes));
     const [draftTheme, setDraftTheme] = useState(savedTheme);
@@ -93,9 +96,7 @@ export const ThemeEditorScreen = () => {
             persistDraft();
         }
     };
-    const handleReset = () => {
-        setDraftTheme(currentDraft => ({ ...currentDraft, colors: getPresetThemeColors(currentDraft.sourceTheme) }));
-    };
+    const handleReset = () => setDraftTheme(currentDraft => ({ ...currentDraft, colors: getPresetThemeColors(currentDraft.sourceTheme) }));
 
     return (
         <CollapsibleChromePage

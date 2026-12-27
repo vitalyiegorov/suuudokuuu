@@ -1,11 +1,28 @@
+import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
 import { ThemeEnum } from '@suuudokuuu/progress';
 
 import { useCustomThemes } from '../../theme/hook/use-custom-themes.hook.ts';
 import { isCustomThemeId } from '../../theme/type-guard/is-custom-theme-id.type-guard.ts';
-import { LanguageLabels } from '../constant/language-labels.constant.ts';
 
-import type { SettingsType } from '@suuudokuuu/progress';
+import type { MessageDescriptor } from '@lingui/core';
+import type { Languages, SettingsType } from '@suuudokuuu/progress';
+
+const LanguageLabels: Record<(typeof Languages)[number], MessageDescriptor> = {
+    ar: msg`العربية`,
+    bn: msg`বাংলা`,
+    de: msg`Deutsch`,
+    en: msg`English`,
+    es: msg`Español`,
+    fr: msg`Français`,
+    hi: msg`हिन्दी`,
+    id: msg`Bahasa Indonesia`,
+    pt: msg`Português`,
+    sv: msg`Svenska`,
+    uk: msg`Українська`,
+    ur: msg`اردو`,
+    zh: msg`中文`
+};
 
 export const useSettingsOptionLabels = () => {
     const { i18n, t } = useLingui();

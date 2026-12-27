@@ -337,7 +337,7 @@ msgstr "Copia de seguridad no exportada"
 msgid "Backup not imported"
 msgstr "Copia de seguridad no importada"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Bahasa Indonesia"
 msgstr "Bahasa Indonesia"
 
@@ -702,7 +702,7 @@ msgstr "Eliminar"
 msgid "Delete theme"
 msgstr "Eliminar tema"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Deutsch"
 msgstr "Deutsch"
 
@@ -798,7 +798,7 @@ msgstr "Texto de la celda vacía"
 msgid "Empty Rectangle"
 msgstr "Rectángulo vacío"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "English"
 msgstr "English"
 
@@ -818,7 +818,7 @@ msgstr "Introduce las pistas impresas"
 msgid "Error cell"
 msgstr "Celda con error"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Español"
 msgstr "Español"
 
@@ -903,7 +903,7 @@ msgstr "Cadenas forzadas"
 msgid "Foundational"
 msgstr "Básico"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Français"
 msgstr "Français"
 
@@ -1725,7 +1725,7 @@ msgstr "Los puntos se deducen por:"
 msgid "points per correct placement."
 msgstr "puntos por cada número correcto."
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Português"
 msgstr "Português"
 
@@ -2268,7 +2268,7 @@ msgstr "Sudoku de SuuudokuuU"
 msgid "SuuudokuuU The Game"
 msgstr "SuuudokuuU: el juego"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Svenska"
 msgstr "Svenska"
 
@@ -2754,26 +2754,26 @@ msgstr "Tus estadísticas de sudoku — Suuudokuuu"
 msgid "Zero mistakes"
 msgstr "Cero errores"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Українська"
 msgstr "Українська"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "اردو"
 msgstr "اردو"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "العربية"
 msgstr "العربية"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "हिन्दी"
 msgstr "हिन्दी"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "বাংলা"
 msgstr "বাংলা"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "中文"
 msgstr "中文"

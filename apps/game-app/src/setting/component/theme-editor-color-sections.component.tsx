@@ -54,7 +54,6 @@ export const ThemeEditorColorSections = ({ colors, onChange }: Props) => {
             {isDefined(editedToken) && (
                 <ThemeEditorColorSheet
                     initialValue={editedToken.getValue(colors)}
-                    isVisible
                     label={getTokenLabel(editedToken.key)}
                     onCancel={handleCancel}
                     onConfirm={handleConfirm}

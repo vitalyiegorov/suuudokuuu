@@ -335,7 +335,7 @@ msgstr "बैकअप एक्सपोर्ट नहीं हुआ"
 msgid "Backup not imported"
 msgstr "बैकअप इम्पोर्ट नहीं हुआ"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Bahasa Indonesia"
 msgstr "Bahasa Indonesia"
 
@@ -700,7 +700,7 @@ msgstr "हटाएं"
 msgid "Delete theme"
 msgstr "थीम हटाएं"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Deutsch"
 msgstr "Deutsch"
 
@@ -796,7 +796,7 @@ msgstr "खाली सेल का टेक्स्ट"
 msgid "Empty Rectangle"
 msgstr "खाली आयत"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "English"
 msgstr "English"
 
@@ -816,7 +816,7 @@ msgstr "छपे हुए संकेत अंक दर्ज करें"
 msgid "Error cell"
 msgstr "त्रुटि वाली सेल"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Español"
 msgstr "Español"
 
@@ -901,7 +901,7 @@ msgstr "बाध्यकारी शृंखलाएँ"
 msgid "Foundational"
 msgstr "बुनियादी"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Français"
 msgstr "Français"
 
@@ -1723,7 +1723,7 @@ msgstr "इन पर अंक कटते हैं:"
 msgid "points per correct placement."
 msgstr "प्रति सही स्थान अंक।"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Português"
 msgstr "Português"
 
@@ -2266,7 +2266,7 @@ msgstr "SuuudokuuU सुडोकू"
 msgid "SuuudokuuU The Game"
 msgstr "SuuudokuuU: गेम"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Svenska"
 msgstr "Svenska"
 
@@ -2752,26 +2752,26 @@ msgstr "आपके सुडोकू आँकड़े — Suuudokuuu"
 msgid "Zero mistakes"
 msgstr "शून्य गलतियाँ"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Українська"
 msgstr "Українська"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "اردو"
 msgstr "اردو"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "العربية"
 msgstr "العربية"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "हिन्दी"
 msgstr "हिन्दी"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "বাংলা"
 msgstr "বাংলা"
 
-#: src/setting/constant/language-labels.constant.ts
+#: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "中文"
 msgstr "中文"

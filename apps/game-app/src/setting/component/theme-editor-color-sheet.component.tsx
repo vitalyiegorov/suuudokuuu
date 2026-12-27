@@ -17,13 +17,12 @@ import type { OnEventFn } from '@rnw-community/shared';
 
 interface Props {
     readonly initialValue: string;
-    readonly isVisible: boolean;
     readonly label: string;
     readonly onCancel: OnEventFn;
     readonly onConfirm: OnEventFn<string>;
 }
 
-export const ThemeEditorColorSheet = ({ initialValue, isVisible, label, onCancel, onConfirm }: Props) => {
+export const ThemeEditorColorSheet = ({ initialValue, label, onCancel, onConfirm }: Props) => {
     const { theme } = use(ThemeContext);
     const { t } = useLingui();
     const [selectedColor, setSelectedColor] = useState(initialValue);
@@ -40,7 +39,7 @@ export const ThemeEditorColorSheet = ({ initialValue, isVisible, label, onCancel
     const titleStyles = [styles.title, { color: theme.colors.surface.raisedText }];
 
     return (
-        <Modal animationType="fade" onRequestClose={onCancel} transparent visible={isVisible}>
+        <Modal animationType="fade" onRequestClose={onCancel} transparent>
             <View style={backdropStyles}>
                 <View style={cardStyles}>
                     <BlackText style={titleStyles}>{label}</BlackText>
