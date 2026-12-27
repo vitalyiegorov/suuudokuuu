@@ -23,7 +23,7 @@ bun run build:force
 
 bun run format
 bun run format:check
-bun run ts
+bun run typecheck
 bun run lint
 bun run lint:fix
 bun run deadcode
@@ -37,12 +37,12 @@ bun run deps:dedupe
 Before finishing code changes, run this validation sequence from the root:
 
 ```bash
-bun run format && bun run ts && bun run lint && bun run deadcode && bun run cpd
+bun run format && bun run typecheck && bun run lint && bun run deadcode && bun run cpd
 ```
 
 Run `bun run test` when behavior, algorithms, serialization, persistence, scoring, or app flows change. Run package-specific tests when the blast radius is narrow.
 
-Tooling: Bun 1.5 (`packageManager` and `engines.bun`) installs, runs scripts, tests, lints, type-checks and formats; Node 26 (`.nvmrc`) still runs Expo, Metro, Next.js and the script entrypoints invoked with `node`. Every dependency is pinned exactly except Expo-managed packages, which keep the range `expo install` writes, and `bunfig.toml` delays new releases by one day. `bun run lint` goes through Turborepo, so an unchanged second run comes from the cache, and runs two passes: `bun lint --type-aware` over the whole repo from `.oxlintrc.json`, then `bun run lint:effect`, which type-checks every `tsconfig.json` with `effect-tsgo tsrs --noEmit` and reports the `@effect/tsgo` rules listed in `tsconfig.effect-rules.json`. There is no ESLint or Oxlint package. React and React Compiler rules run natively (write Reanimated shared values with `.set()` so the compiler rules understand them), and rules without a native port run as JS plugins (ESLint plugins, plus local rules in `eslint-rules/`). Type-aware rules cover `.ts`, `.tsx`, `.mts`, and `.cts` files. `void` does not bypass promise rejection checks, and unused suppressions are errors. `bun run format` runs `bun fmt` from `.oxfmtrc.json`, which also sorts imports and `package.json` files. `bun run ts` type-checks with `bun check`. Workspace packages have no build: `exports` points at `src`, and Metro, Next.js, esbuild and Bun compile it. Rules that are off are recorded in `docs/lint-rejected-rules.md`. The `typescript` package name resolves to `@typescript/typescript6` so tools that load the compiler JS API keep working.
+Tooling: Bun 1.5 (`packageManager` and `engines.bun`) installs, runs scripts, tests, lints, type-checks and formats; Node 26 (`.nvmrc`) still runs Expo, Metro, Next.js and the script entrypoints invoked with `node`. Every dependency is pinned exactly except Expo-managed packages, which keep the range `expo install` writes, and `bunfig.toml` delays new releases by one day. `bun run lint` goes through Turborepo, so an unchanged second run comes from the cache, and runs two passes: `bun lint --type-aware` over the whole repo from `.oxlintrc.json`, then `bun run lint:effect`, which type-checks every `tsconfig.json` with `effect-tsgo tsrs --noEmit` and reports the `@effect/tsgo` rules listed in `tsconfig.effect-rules.json`. There is no ESLint or Oxlint package. React and React Compiler rules run natively (write Reanimated shared values with `.set()` so the compiler rules understand them), and rules without a native port run as JS plugins (ESLint plugins, plus local rules in `eslint-rules/`). Type-aware rules cover `.ts`, `.tsx`, `.mts`, and `.cts` files. `void` does not bypass promise rejection checks, and unused suppressions are errors. `bun run format` runs `bun fmt` from `.oxfmtrc.json`, which also sorts imports and `package.json` files. `bun run typecheck` type-checks with `bun check`. Workspace packages have no build: `exports` points at `src`, and Metro, Next.js, esbuild and Bun compile it. Rules that are off are recorded in `docs/lint-rejected-rules.md`. The `typescript` package name resolves to `@typescript/typescript6` so tools that load the compiler JS API keep working.
 
 Node script entrypoints under `apps/*/scripts`, `packages/*/scripts` and `tests/app-tests/scripts` are runtime edges. Their lint override permits Node globals and CLI logging, sequential IO, experimental APIs supported by the minimum Node version, and larger orchestration functions. App-source Hermes checks remain unchanged. The nested script `package.json` files only select ESM, so `n/no-extraneous-import` cannot see the owning workspace dependencies there; Knip remains the dependency check.
 
@@ -92,7 +92,7 @@ tests/
 - Read `packages/puzzle-forge/AGENTS.md` before changing what a difficulty tier means: the per-tier technique bands, blank-cell targets, the attempt budget, or how the app asks for a new board.
 - Read `packages/hell-corpus/AGENTS.md` before changing the bundled Hell and Infinity puzzles, their build scripts, or the packed record format.
 - Read `packages/grid-vision/AGENTS.md` before changing grid detection, glyph extraction, the digit classifier or its training script, or the recognition fixtures.
-- Read `packages/lint/AGENTS.md` before changing the layout rules or `settings.architecture` in `.oxlintrc.json`. Type-check it with `bun run ts --filter=@suuudokuuu/lint`.
+- Read `packages/lint/AGENTS.md` before changing the layout rules or `settings.architecture` in `.oxlintrc.json`. Type-check it with `bun run typecheck --filter=@suuudokuuu/lint`.
 - Read `apps/mcp-app/AGENTS.md` before changing the MCP endpoint, tool schemas, or playable widget.
 - Read `apps/landing-app/AGENTS.md` before changing the landing site: App Router routes, page metadata sidecars, the metadata registry, JSON-LD schema components, `sitemap.ts`, `robots.ts`, `manifest.ts`, or landing copy.
 - Read the `@rnw-community/react-native-screen-chrome` and `@rnw-community/react-native-collapsible-header` readmes before changing screen chrome: the app consumes those published primitives and owns only the thin page wrappers in `apps/game-app/src/chrome/component`.

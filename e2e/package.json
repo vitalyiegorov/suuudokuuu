@@ -3,7 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "ts": "bun check --no-script -p .",
+        "typecheck": "bun check --no-script -p .",
         "test:ios": "e2e run --target ios"
     },
     "devDependencies": {

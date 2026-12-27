@@ -70,7 +70,7 @@ jobs:
               run: bun run format:check
 
             - name: Typescript checks
-              run: bun run ts
+              run: bun run typecheck
 
             - name: Install e2e suite dependencies
               run: npm ci --prefix e2e --no-audit --no-fund
@@ -80,7 +80,7 @@ jobs:
                   e2e-dir: e2e
 
             - name: E2E suite type checks
-              run: npm run ts --prefix e2e
+              run: npm run typecheck --prefix e2e
 
             - name: Lint checks
               run: bun run lint

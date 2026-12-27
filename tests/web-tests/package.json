@@ -4,7 +4,7 @@
     "private": true,
     "scripts": {
         "test:e2e": "bun --bun playwright test",
-        "ts": "bun check --no-script -p ."
+        "typecheck": "bun check --no-script -p ."
     },
     "dependencies": {
         "@suuudokuuu/game-app": "workspace:*",

@@ -7,7 +7,7 @@ Sudoku solving-technique detection engine. Given a board state, identifies which
 ```bash
 bun run test              # Unit tests
 bun run test:coverage     # With coverage report
-bun run ts                # TypeScript check
+bun run typecheck         # TypeScript check
 ```
 
 ## Structure

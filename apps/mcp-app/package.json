@@ -9,7 +9,7 @@
     },
     "scripts": {
         "build": "bun scripts/build-widget.ts",
-        "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json",
+        "typecheck": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json",
         "store:chatgpt": "bun scripts/package-chatgpt-plugin.ts",
         "test": "CI=false bun test --parallel=4 --timeout=60000 ./test",
         "test:coverage": "CI=false bun test --parallel=4 --timeout=60000 --coverage ./test"

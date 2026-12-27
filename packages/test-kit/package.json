@@ -7,7 +7,7 @@
         ".": "./src/index.ts"
     },
     "scripts": {
-        "ts": "bun check --no-script -p ."
+        "typecheck": "bun check --no-script -p ."
     },
     "dependencies": {
         "@effect/sql-sqlite-node": "4.2.1",

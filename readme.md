@@ -42,7 +42,7 @@ Common root commands:
 bun run build          # build the website and the MCP widget (Turborepo)
 bun run test           # unit tests (bun test)
 bun run format         # bun fmt
-bun run ts             # type check
+bun run typecheck      # type check
 bun run lint           # type-aware bun lint + Effect rules
 bun run deadcode       # Knip
 bun run cpd            # copy-paste detection (jscpd)
@@ -52,7 +52,7 @@ bun run i18n:sync      # extract and compile Lingui catalogs
 Before you open a pull request, run the validation sequence from the repo root:
 
 ```bash
-bun run format && bun run ts && bun run lint && bun run deadcode && bun run cpd
+bun run format && bun run typecheck && bun run lint && bun run deadcode && bun run cpd
 ```
 
 Run `bun run test` as well when you change behaviour, algorithms, serialization, persistence or scoring, and `bun run i18n:check` when you change user-facing text.

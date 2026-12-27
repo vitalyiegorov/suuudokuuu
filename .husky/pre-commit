@@ -1,4 +1,4 @@
 #!/usr/bin/env sh
 
-bun run ts
+bun run typecheck
 bunx --bun --no-install lint-staged

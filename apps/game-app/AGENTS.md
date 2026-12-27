@@ -335,11 +335,13 @@ The import sheet offers native document scanning, web camera capture, Photos on 
 
 ## Verification
 
-Run app-level checks after app changes, then `bun run lint` from the root:
+After app changes, run from the root:
 
 ```bash
-bun run ts
+bun run typecheck --filter=@suuudokuuu/game-app && bun run lint
 ```
+
+The type check script of this package is still called `ts`, because its scripts are part of the native fingerprint. The root `typecheck` runs it.
 
 Run `bun run test` from the root when scoring, persistence services, or other domain logic in `progress` changes; the app itself has no unit tests. Run the e2e suite (`e2e/AGENTS.md`) when routes, selectors, deep links, sharing, or end screens change.
 

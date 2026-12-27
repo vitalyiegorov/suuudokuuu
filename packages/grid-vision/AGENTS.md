@@ -5,7 +5,7 @@ Pure TypeScript recognition of a printed or on-screen sudoku from an RGBA image.
 ## Commands
 
 ```bash
-bun run ts
+bun run typecheck
 bun run test
 bun run test:coverage
 bun run train

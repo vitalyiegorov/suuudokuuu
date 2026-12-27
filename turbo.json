@@ -3,13 +3,14 @@
     "agentGuidance": false,
     "globalDependencies": ["tsconfig*.json", "types/**", ".env*"],
     "tasks": {
-        "ts": {
-            "dependsOn": ["^transit"],
-            "outputs": ["node_modules/.cache/tsbuildinfo*.json", "**/node_modules/.cache/tsbuildinfo*.json"]
+        "typecheck": {
+            "dependsOn": ["^transit"]
         },
-        "@suuudokuuu/web-tests#ts": {
-            "dependsOn": ["^transit", "@suuudokuuu/game-app#ts", "@suuudokuuu/landing-app#ts", "@suuudokuuu/mcp-app#build"],
-            "outputs": ["node_modules/.cache/tsbuildinfo*.json", "**/node_modules/.cache/tsbuildinfo*.json"]
+        "@suuudokuuu/game-app#ts": {
+            "dependsOn": ["^transit"]
+        },
+        "@suuudokuuu/web-tests#typecheck": {
+            "dependsOn": ["^transit", "@suuudokuuu/game-app#ts", "@suuudokuuu/landing-app#typecheck", "@suuudokuuu/mcp-app#build"]
         },
         "transit": {
             "dependsOn": ["^transit"],
@@ -43,9 +44,8 @@
             "outputs": ["src/generated/**"],
             "inputs": ["$TURBO_DEFAULT$", "!test/**", "!coverage/**", "!tsconfig.test.json"]
         },
-        "@suuudokuuu/mcp-app#ts": {
-            "dependsOn": ["build"],
-            "outputs": ["node_modules/.cache/tsbuildinfo*.json", "**/node_modules/.cache/tsbuildinfo*.json"]
+        "@suuudokuuu/mcp-app#typecheck": {
+            "dependsOn": ["build"]
         },
         "@suuudokuuu/mcp-app#test": {
             "dependsOn": ["build"]

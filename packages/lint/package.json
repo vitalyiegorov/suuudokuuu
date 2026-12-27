@@ -7,7 +7,7 @@
     "scripts": {
         "test": "bun test --parallel=4 --timeout=60000 ./test",
         "test:coverage": "bun run test",
-        "ts": "bun check --no-script -p . && bun check --no-script -p test"
+        "typecheck": "bun check --no-script -p . && bun check --no-script -p test"
     },
     "devDependencies": {
         "@oxlint/plugins": "1.98.0"

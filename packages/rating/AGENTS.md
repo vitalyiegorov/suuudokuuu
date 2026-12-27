@@ -13,7 +13,7 @@ rating → techniques → generator → solver-bitmask → solver-core
 ```bash
 bun run test              # Unit tests
 bun run test:coverage     # With coverage report
-bun run ts                # TypeScript check
+bun run typecheck         # TypeScript check
 ```
 
 ## Structure

@@ -289,7 +289,7 @@ Treat a rejected submission as a configuration question, not a retry loop: reche
 6. Add the extra schema the page earns: `ArticleSchema` explicitly on article routes, `SoftwareApplicationSchema` for product surfaces and `FaqPage` for questions. Use `HowTo` for visible procedures, and `withSchema` only where the page should publish HowTo JSON-LD. Feed each one an entry list or sidecar fields — never a duplicated string.
 7. Link outward through neighbouring sidecars, and add the inbound link from at least one hub page so the new URL is reachable.
 8. Add prev / next navigation if the page belongs to a chain.
-9. Run `bun run --cwd apps/landing-app ts` and `bun run --cwd apps/landing-app lint`, then the root validation sequence: `bun run format && bun run ts && bun run lint && bun run deadcode && bun run cpd`.
+9. Run the root validation sequence: `bun run format && bun run typecheck && bun run lint && bun run deadcode && bun run cpd`.
 10. Confirm the new URL appears in the built `sitemap.xml`, and that the exported HTML contains the visible copy and the JSON-LD without JavaScript.
 
 ## 6. Generated guide data

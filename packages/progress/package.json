@@ -10,7 +10,7 @@
     "scripts": {
         "test": "CI=false bun test --parallel=4 --timeout=60000 ./test",
         "test:coverage": "CI=false bun test --parallel=4 --timeout=60000 --coverage ./test",
-        "ts": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
+        "typecheck": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
     },
     "dependencies": {
         "@suuudokuuu/encoder": "workspace:*",

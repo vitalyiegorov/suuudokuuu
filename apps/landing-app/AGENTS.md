@@ -13,7 +13,7 @@ Read the root `AGENTS.md` first. Every engineering rule there applies here.
 ```bash
 bun run --cwd apps/landing-app start   # next dev
 bun run --cwd apps/landing-app build   # next build -> static export in out/
-bun run --cwd apps/landing-app ts
+bun run --cwd apps/landing-app typecheck
 bun run lint   # from the root, covers every package
 bun run --cwd apps/landing-app generate:rating-sample      # re-forge the committed guide sample, changes every published number
 bun run --cwd apps/landing-app check:tier-reports           # ~65 s, fails when the committed reports drift from the sample
@@ -197,7 +197,7 @@ English is served from the site root. Every other locale is served under `/<loca
 3. Register the sidecar in `src/indexing/constant/page-metadata-registry.constant.ts`.
 4. Write the body copy inline in the screen.
 5. Add JSON-LD with the schema components where it applies.
-6. Run `bun run --cwd apps/landing-app ts` and `bun run --cwd apps/landing-app lint`, then the root validation sequence.
+6. Run the root validation sequence.
 
 ## Technique pages and the worked-example pipeline
 
