@@ -128,6 +128,12 @@ describe("parsePuzzleText", () => {
     ["space-separated row groups on one line", rows.join(" ")],
     ["a bordered grid", borderedGrid],
     [
+      "printed arrays of a puzzle and its solution",
+      [zeroPuzzle, solution]
+        .map((grid) => `[${grid.replaceAll(/.{9}/gu, (row) => `[${row.split("").join(" ")}]\n `)}]`)
+        .join("\n"),
+    ],
+    [
       "compact pipe borders with dashed blanks",
       rows.map((row) => `|${row.replaceAll(".", "-")}|`).join("\n"),
     ],
@@ -245,6 +251,9 @@ describe("parsePuzzleText", () => {
     ["a large invalid run", "12345678 ".repeat(strayNumberCount)],
     ["eighty cells", puzzle.slice(1)],
     ["eighty-two cells", `${puzzle}1`],
+    ["a bordered grid with one extra cell", borderedGrid.replace("5 3", "5 . 3")],
+    ["a dated grid with one extra cell", `28.12.2026\n${borderedGrid.replace("5 3", "5 . 3")}`],
+    ["comma-separated cells with one extra cell", `${puzzle.split("").join(",")},1`],
     ["a letter inside the string", puzzle.replace("7", "x")],
     ["eight rows", rows.slice(1).join("\n")],
     ["prose without a puzzle", "I spent 30 minutes on a 7.2 puzzle - 17 clues, 3 mistakes."],

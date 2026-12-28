@@ -8,7 +8,7 @@ const DASHED_ROW = "-".repeat(GRID_SIZE);
 const SEPARATED_ROW_COUNT = 11;
 const ROW_PATTERN = /^[\d.*_-]{9}$/u;
 const WORDS_PATTERN = /[^\d.*_+-]+/u;
-const TOKEN_DELIMITER_PATTERN = /[\s?&#=/,;()[\]{}"'`]+/gu;
+const TOKEN_DELIMITER_PATTERN = /[\s?&#=/,;|()[\]{}"'`]+/gu;
 
 const formatCells = (cells: string): string => cells.replaceAll(/[0*_-]/gu, GRID_EMPTY_CELL);
 
@@ -16,43 +16,37 @@ const readTokenCells = (token: string): string | null => {
   const cells =
     /^(?=[-+]*\+)[-+]+$/u.test(token) || /^-{10,80}$/u.test(token)
       ? ""
-      : token.replaceAll(/[+|]/gu, "");
+      : token.replaceAll("+", "");
 
   return /^[\d.*_-]*$/u.test(cells) ? formatCells(cells) : null;
 };
 
-const readTokens = function* (text: string): Generator<string> {
+const readCellGroups = function* (text: string): Generator<string | null> {
   let startIndex = 0;
 
   for (const delimiter of text.matchAll(TOKEN_DELIMITER_PATTERN)) {
-    yield text.slice(startIndex, delimiter.index);
+    yield readTokenCells(text.slice(startIndex, delimiter.index));
     startIndex = delimiter.index + delimiter[0].length;
   }
 
-  yield text.slice(startIndex);
+  yield readTokenCells(text.slice(startIndex));
+  yield null;
 };
 
 const readTokenGrid = (text: string): string | null => {
-  const tokenCells: string[] = [];
-  let candidate = "";
+  let run = "";
+  let groupLength = 0;
 
-  for (const token of readTokens(text)) {
-    const cells = readTokenCells(token);
-
-    if (!isDefined(cells)) {
-      candidate = "";
-      tokenCells.length = 0;
-    } else if (isNotEmptyString(cells)) {
-      candidate += cells;
-      tokenCells.push(cells);
-
-      while (candidate.length > GRID_CELL_COUNT) {
-        candidate = candidate.slice(tokenCells.shift()?.length);
+  for (const cells of readCellGroups(text)) {
+    if (cells !== "") {
+      if (cells?.length !== groupLength) {
+        if (GRID_CELL_COUNT % groupLength === 0 && run.length % GRID_CELL_COUNT === 0) {
+          return run.slice(0, GRID_CELL_COUNT);
+        }
+        run = "";
+        groupLength = cells?.length ?? 0;
       }
-
-      if (candidate.length === GRID_CELL_COUNT) {
-        return candidate;
-      }
+      run += cells ?? "";
     }
   }
 
