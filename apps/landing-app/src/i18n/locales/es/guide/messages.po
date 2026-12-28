@@ -9,7 +9,7 @@ msgstr ""
 
 #: src/famous-puzzle/screen/everest-page.screen.tsx
 msgid "“Everest” is the 21-clue sudoku Arto Inkala published in 2012 as the world’s hardest, the follow-up to his 2006 <0>AI Escargot</0>. The nickname comes from the solving community, and it stuck because the puzzle sits at the very top of the difficulty scale. Play the original grid below, print it, or read the engine’s step-by-step solution further down."
-msgstr "«Everest» es el sudoku de 21 pistas que Arto Inkala publicó en 2012 como el más difícil del mundo, la continuación de su <0>AI Escargot</0> de 2006. El apodo se lo puso la comunidad de aficionados al sudoku, y ha perdurado porque el sudoku está en lo más alto de la escala de dificultad. Juega la cuadrícula original aquí debajo, imprímela o lee más abajo la solución paso a paso del motor."
+msgstr "«Everest» es el sudoku de 21 pistas que Arto Inkala publicó en 2012 como el más difícil del mundo, la continuación de su <0>AI Escargot</0> de 2006. El apodo se lo puso la comunidad de aficionados al sudoku, y ha perdurado porque el sudoku está en lo más alto de la escala de dificultad. Juega la cuadrícula original aquí debajo, imprímela o lee la solución paso a paso del motor en inglés."
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "“Guaranteed band” is the tier contract the generator enforces. “SE range” is the measured spread of per-puzzle ratings in the sample. “Singles only” counts puzzles finished with full houses, naked singles and hidden singles alone. “Past our detectors” counts puzzles where our technique registry ran out of justified steps before the grid was full."
@@ -117,7 +117,7 @@ msgstr "Preguntas frecuentes sobre AI Escargot"
 
 #: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
 msgid "AI Escargot is a 23-clue sudoku that Finnish mathematician Arto Inkala published in 2006 and presented as the most difficult sudoku in the world. It is the puzzle most people find first when they search for the hardest sudoku ever made, and you can play it right here: the board below is the original grid, playable in your browser, printable, and solved step by step further down the page."
-msgstr "AI Escargot es un sudoku de 23 pistas que el matemático finlandés Arto Inkala publicó en 2006 y presentó como el más difícil del mundo. Es el primero que encuentra la mayoría de la gente cuando busca el sudoku más difícil jamás creado, y puedes jugarlo aquí mismo: el tablero de abajo es la cuadrícula original, jugable en el navegador, imprimible y resuelta paso a paso más abajo en esta página."
+msgstr "AI Escargot es un sudoku de 23 pistas que el matemático finlandés Arto Inkala publicó en 2006 y presentó como el más difícil del mundo. Es el primero que encuentra la mayoría de la gente cuando busca el sudoku más difícil jamás creado, y puedes jugarlo aquí mismo: el tablero de abajo es la cuadrícula original, jugable en el navegador, imprimible y resuelta paso a paso en inglés."
 
 #: src/famous-puzzle/component/famous-puzzle-walkthrough.component.tsx
 msgid "Along the way the walkthrough uses {techniqueLinks}."
@@ -203,7 +203,7 @@ msgstr "Easter Monster viene de las listas de la comunidad con los sudokus más 
 
 #: src/famous-puzzle/screen/easter-monster-page.screen.tsx
 msgid "Easter Monster is a 21-clue sudoku from the solving community’s lists of the hardest known puzzles, famous less for a number than for a result: Bob Hanson and Dave Marans published a complete logical solution for it in 2008. Play the grid below, print it, or compare their human solution with the engine’s walkthrough further down."
-msgstr "Easter Monster es un sudoku de 21 pistas que figura en las listas de los más difíciles conocidos que mantiene la comunidad. Es famoso no tanto por un número como por un resultado: Bob Hanson y Dave Marans publicaron una solución lógica completa en 2008. Juega la cuadrícula de abajo, imprímela o compara su solución humana con la resolución del motor, más abajo."
+msgstr "Easter Monster es un sudoku de 21 pistas que figura en las listas de los más difíciles conocidos que mantiene la comunidad. Es famoso no tanto por un número como por un resultado: Bob Hanson y Dave Marans publicaron una solución lógica completa en 2008. Juega la cuadrícula de abajo, imprímela o compara su solución humana con la resolución del motor, en inglés."
 
 #: src/famous-puzzle/screen/easter-monster-page.screen.tsx
 msgid "Easter Monster sudoku FAQ"
@@ -239,7 +239,7 @@ msgstr "Para razonamientos de la misma familia en dosis más cortas, juega en el
 
 #: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
 msgid "Golden Nugget is a 21-clue sudoku posted to the Sudoku Players’ Forum as an open challenge, built to resist logical solving for as long as possible. It is commonly rated at SE 11.9, level with <0>Everest</0> at the top of the scale. Play the original grid below in your browser or in the app, print it, and follow the engine’s full solution further down."
-msgstr "Golden Nugget es un sudoku de 21 pistas publicado en el Sudoku Players’ Forum como reto abierto, construido para resistir la resolución lógica el mayor tiempo posible. Se suele valorar en SE 11.9, a la altura de <0>Everest</0> en lo más alto de la escala. Juega la cuadrícula original aquí debajo, en el navegador o en la app, imprímela y sigue más abajo la solución completa del motor."
+msgstr "Golden Nugget es un sudoku de 21 pistas publicado en el Sudoku Players’ Forum como reto abierto, construido para resistir la resolución lógica el mayor tiempo posible. Se suele valorar en SE 11.9, a la altura de <0>Everest</0> en lo más alto de la escala. Juega la cuadrícula original aquí debajo, en el navegador o en la app, imprímela y sigue la solución completa del motor en inglés."
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "Golden Nugget is an extreme puzzle posted to the Sudoku Players’ Forum as an open challenge, built for maximum resistance to logical solving. It is commonly cited at SE 11.9, level with Everest at the top of the scale, though — as with every puzzle at this end — the exact figure moves depending on which rater produced it. Source: <0>Sudoku Players’ Forum, “Golden Nugget challenge”</0>."
@@ -515,7 +515,7 @@ msgstr "Ver todos los pasos en la página en inglés"
 
 #: src/famous-puzzle/screen/silver-plate-page.screen.tsx
 msgid "Silver Plate is a 21-clue sudoku from the Sudoku Players’ Forum list of the hardest known puzzles, rated SE 11.5 there — a notch below the 11.9 grids at the very top and still far beyond anything a newspaper prints. Play it below, print it, or follow the engine’s solution further down."
-msgstr "Silver Plate es un sudoku de 21 pistas de la lista de los más difíciles conocidos del Sudoku Players’ Forum, valorado allí en SE 11.5: un escalón por debajo de las cuadrículas de 11.9 de lo más alto y aun así muy por encima de cualquier cosa que imprima un periódico. Juégalo aquí, imprímelo o sigue más abajo la solución del motor."
+msgstr "Silver Plate es un sudoku de 21 pistas de la lista de los más difíciles conocidos del Sudoku Players’ Forum, valorado allí en SE 11.5: un escalón por debajo de las cuadrículas de 11.9 de lo más alto y aun así muy por encima de cualquier cosa que imprima un periódico. Juégalo aquí, imprímelo o sigue la solución del motor en inglés."
 
 #: src/famous-puzzle/screen/silver-plate-page.screen.tsx
 msgid "Silver Plate, 21 givens, as listed on the Sudoku Players’ Forum."
