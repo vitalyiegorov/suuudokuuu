@@ -9,6 +9,7 @@ import { findGridCorners } from "./find-grid-corners.util.ts";
 import { findGridLattice } from "./find-grid-lattice.util.ts";
 import { fitGridCorners } from "./fit-grid-corners.util.ts";
 import { hasDarkInk } from "./has-dark-ink.util.ts";
+import { hasNineCells } from "./has-nine-cells.util.ts";
 import { refineGridCorners } from "./refine-grid-corners.util.ts";
 import { scoreBoard } from "./score-board.util.ts";
 import { solveHomography } from "./solve-homography.util.ts";
@@ -296,12 +297,22 @@ export const findGridBoard = (image: RgbaImageInterface, sourceScale: number) =>
     fusedBoard !== null &&
     (fusedBoard.score >= MINIMUM_FUSED_SCORE || isSquareBoard(fusedBoard.corners)) &&
     (latticeBoard === null || !isSameBoard(fusedBoard.corners, latticeBoard.corners));
-  const board =
+  const foundBoard =
     plainBoard ??
     (isFusedTrusted ? fusedBoard : null) ??
     latticeBoard ??
     fusedBoard ??
     findFaintBoard(luma, [...darkCandidates, ...lightCandidates]);
+  const scale = measureDownscale(luma);
+  const board =
+    foundBoard !== null &&
+    hasNineCells(gray, foundBoard.isDarkInk, (x, y) => {
+      const point = projectPoint(foundBoard.homography, x, y);
+
+      return { x: point.x / scale, y: point.y / scale };
+    })
+      ? foundBoard
+      : null;
   const closerRegion = board === null ? null : findCloserRegion(board.corners, image, sourceScale);
 
   if (board === null || closerRegion !== null) {
