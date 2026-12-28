@@ -165,6 +165,10 @@ describe("parsePuzzleText", () => {
     ["a dashed string after an unrelated plus", `Rated 7 + hard: ${puzzle.replaceAll(".", "-")}`],
     ["dashed blanks inside a bordered grid", borderedGrid.replaceAll(" . ", " - ")],
     ["a link with encoded row breaks", `https://example.com/import?puzzle=${rows.join("%0A")}`],
+    [
+      "a link with encoded dashed separators",
+      `https://example.com/import?puzzle=${rows.join("%0A---------%0A")}`,
+    ],
     ["a numbered grid", `Puzzle 1\n${rows.join("\n")}`],
     [
       "a numbered grid with spaced cells",

@@ -7,7 +7,7 @@ import { GRID_SIZE } from "../../@generic/constant/grid-size.constant.ts";
 const DASHED_ROW = "-".repeat(GRID_SIZE);
 const SEPARATED_ROW_COUNT = 11;
 const ROW_PATTERN = /^[\d.*_-]{9}$/u;
-const WORDS_PATTERN = /[^\d.*_+=-]+/u;
+const WORDS_PATTERN = /[^\d.*_+-]+/u;
 const TOKEN_DELIMITER_PATTERN = /[\s?&#=/,;()[\]{}"'`]+/gu;
 
 const formatCells = (cells: string): string => cells.replaceAll(/[0*_-]/gu, GRID_EMPTY_CELL);
@@ -32,21 +32,11 @@ const readTokens = function* (text: string): Generator<string> {
   yield text.slice(startIndex);
 };
 
-const readDecodedTokens = function* (text: string): Generator<string> {
-  for (const token of readTokens(text)) {
-    yield* readTokens(
-      token.replaceAll(/%[\dA-F]{2}/giu, (encoded) =>
-        String.fromCharCode(Number(`0x${encoded.slice(1)}`)),
-      ),
-    );
-  }
-};
-
 const readTokenGrid = (text: string): string | null => {
   const tokenCells: string[] = [];
   let candidate = "";
 
-  for (const token of readDecodedTokens(text)) {
+  for (const token of readTokens(text)) {
     const cells = readTokenCells(token);
 
     if (!isDefined(cells)) {
@@ -84,7 +74,7 @@ const readGridLines = (text: string): string | null => {
   let clueRows: string[] = [];
 
   for (const line of [...text.split(/\r?\n/u), ""]) {
-    const [start = "", ...afterWords] = line.replaceAll(/[|,;\s]/gu, "").split(WORDS_PATTERN);
+    const [start = "", ...afterWords] = line.replaceAll(/[|,;=\s]/gu, "").split(WORDS_PATTERN);
     const hasWords = afterWords.length > 0;
     const isRow = ROW_PATTERN.test(start);
 
@@ -96,7 +86,7 @@ const readGridLines = (text: string): string | null => {
       return formatCells(clueRows.join(""));
     }
 
-    if (hasWords || !(isRow || /^[-+=]+$/u.test(start))) {
+    if (hasWords || !(isRow || /^[-+]+$/u.test(start))) {
       const grid = readBlock(rows) ?? readTokenGrid(line);
 
       if (isDefined(grid)) {
@@ -112,5 +102,10 @@ const readGridLines = (text: string): string | null => {
   return null;
 };
 
-export const parsePuzzleText = (text: string): string | null =>
-  readGridLines(text) ?? readTokenGrid(text);
+export const parsePuzzleText = (text: string): string | null => {
+  const decodedText = text.replaceAll(/%[\dA-F]{2}/giu, (encoded) =>
+    String.fromCharCode(Number(`0x${encoded.slice(1)}`)),
+  );
+
+  return readGridLines(decodedText) ?? readTokenGrid(decodedText);
+};
