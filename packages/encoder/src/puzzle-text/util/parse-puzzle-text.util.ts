@@ -94,7 +94,7 @@ const readGridLines = (text: string): string | null => {
         return grid;
       }
       if (hasWords || start !== "") {
-        rows = [afterWords.at(-1) ?? ""].filter((cells) => ROW_PATTERN.test(cells));
+        rows = afterWords.slice(-1).filter((cells) => ROW_PATTERN.test(cells));
         clueRows = rows.filter((row) => row !== DASHED_ROW);
       }
     }
