@@ -245,7 +245,7 @@ To add a technique page:
 
 ## The solver's puzzle entry
 
-`parsePuzzleText` from `@suuudokuuu/encoder` finds the puzzle in pasted text and links, the same reader the app's import screen and the MCP tools use. `readPuzzleEntryCells` calls it first and counts cells itself only when it finds nothing, for two reasons: the panel tells the reader how many cells their text holds, and it accepts `x` as a blank. The shared reader rejects `x`, because in free text it is part of "9x9" or "X-Wing".
+`readPuzzleEntryCells` counts the cells of the pasted text itself. When that is not 81, `parsePuzzleText` from `@suuudokuuu/encoder` looks for a puzzle inside the text, such as a link from another site or a grid under a title. It is the same reader the app's import screen and the MCP tools use. The count stays because the panel shows it, and because it accepts `x` as a blank: the shared reader rejects `x`, which in free text is part of "9x9" or "X-Wing".
 
 ## The difficulty board island
 

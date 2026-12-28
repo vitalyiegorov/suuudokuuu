@@ -27,7 +27,14 @@ const borderedGrid = [
 ].join("\n");
 
 describe("parsePuzzleText", () => {
-  it.each(["------+-------+------", "---------------------", "-".repeat(9)])(
+  it.each([
+    "------+-------+------",
+    "---------------------",
+    "-".repeat(9),
+    "|---+---+---|",
+    "---|---|---",
+    "|-----------|",
+  ])(
     "ignores horizontal row separator %s",
     (separator) => {
       expect.assertions(1);
@@ -44,6 +51,21 @@ describe("parsePuzzleText", () => {
     );
 
     expect(parsePuzzleText(gridRows.join("\n"))).toBe(gridRows.join("").replaceAll("-", "."));
+  });
+
+  it.each([0, 4, 8])("preserves a blank dashed row between box pipes at index %s", (blankRowIndex) => {
+    expect.assertions(1);
+
+    const gridRows = rows.map((row, rowIndex) =>
+      (rowIndex === blankRowIndex ? "-".repeat(9) : row.replaceAll(".", "-")).replaceAll(
+        /(?<=^(?:.{3}){1,2})(?=.)/gu,
+        "|",
+      ),
+    );
+
+    expect(parsePuzzleText(gridRows.join("\n"))).toBe(
+      gridRows.join("").replaceAll("|", "").replaceAll("-", "."),
+    );
   });
 
   it("stops normalizing tokens after the first grid", () => {
@@ -67,6 +89,13 @@ describe("parsePuzzleText", () => {
     ["a string with surrounding whitespace", `  \n${puzzle}\t \n`],
     ["nine plain rows", rows.join("\n")],
     ["nine rows with spaced cells", rows.map((row) => row.split("").join(" ")).join("\r\n")],
+    [
+      "spaced cells between spaced dashed separators",
+      rows
+        .map((row, index) => (index % 3 === 0 ? `${"- ".repeat(11)}\n` : "") + row.split("").join(" "))
+        .join("\n"),
+    ],
+    ["comma-separated rows under a date", `28.12.2026\n${rows.map((row) => row.split("").join(",")).join("\n")}`],
     ["space-separated row groups on one line", rows.join(" ")],
     ["a bordered grid", borderedGrid],
     [
@@ -108,6 +137,10 @@ describe("parsePuzzleText", () => {
     ["dashed blanks inside a bordered grid", borderedGrid.replaceAll(" . ", " - ")],
     ["a link with encoded row breaks", `https://example.com/import?puzzle=${rows.join("%0A")}`],
     ["a numbered grid", `Puzzle 1\n${rows.join("\n")}`],
+    [
+      "a numbered grid with spaced cells",
+      `Puzzle #12\r\n${rows.map((row) => row.split("").join(" ")).join("\n")}`,
+    ],
     ["a puzzle followed by its solution grid", `${rows.join("\n")}\n\n${rows.join("\n")}`],
     [
       "a puzzle after a long run of stray numbers",
@@ -121,6 +154,43 @@ describe("parsePuzzleText", () => {
     expect.assertions(1);
 
     expect(parsePuzzleText(text)).toBe(puzzle);
+  });
+
+  it("reads every mix of blank marks, cell gaps, box borders, separators and titles", () => {
+    expect.assertions(1);
+
+    const misreadTexts = [".", "0", "-", "_", "*"].flatMap((blank) =>
+      ["", " ", ","].flatMap((cellGap) =>
+        ["", "|", " | "].flatMap((boxBorder) =>
+          [
+            "",
+            "---+---+---",
+            "|---+---+---|",
+            "---|---|---",
+            "- - - - - - - - - - -",
+            "- - - + - - - + - - -",
+            "----- | ----- | -----",
+            "===========",
+          ].flatMap((separator) =>
+            ["", "Puzzle 1", "Sudoku 28.12.2026", "9x9"].flatMap((title) => {
+              const lines = rows.map((row) =>
+                Array.from(row.replaceAll(".", blank).matchAll(/.{3}/gu), ([box]) =>
+                  box.split("").join(cellGap),
+                ).join(boxBorder === "" ? cellGap : boxBorder),
+              );
+              const text = [
+                title,
+                ...lines.flatMap((line, index) => (index % 3 === 0 && index > 0 ? [separator, line] : [line])),
+              ].join("\n");
+
+              return parsePuzzleText(text) === puzzle ? [] : [text];
+            }),
+          ),
+        ),
+      ),
+    );
+
+    expect(misreadTexts).toEqual([]);
   });
 
   it("preserves completely blank dashed rows inside pipe borders", () => {

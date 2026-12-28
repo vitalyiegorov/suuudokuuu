@@ -19,11 +19,13 @@ const isSeparatorLine = (line: string): boolean =>
   SEPARATOR_LINE_PATTERN.test(line) &&
   (BOX_CORNER_PATTERN.test(line) || readLineCells(line).length > ENTRY_GRID.SIZE);
 
-export const readPuzzleEntryCells = (value: string): string[] =>
-  Array.from(
-    parsePuzzleText(value) ??
-      value
-        .split(LINE_BREAK_PATTERN)
-        .filter((line) => !isSeparatorLine(line))
-        .flatMap(readLineCells),
-  );
+export const readPuzzleEntryCells = (value: string): string[] => {
+  const cells = value
+    .split(LINE_BREAK_PATTERN)
+    .filter((line) => !isSeparatorLine(line))
+    .flatMap(readLineCells);
+
+  return cells.length === ENTRY_GRID.CELL_COUNT
+    ? cells
+    : Array.from(parsePuzzleText(value) ?? cells);
+};

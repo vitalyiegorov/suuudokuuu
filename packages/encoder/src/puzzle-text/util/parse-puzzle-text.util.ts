@@ -7,13 +7,44 @@ import { GRID_SIZE } from "../../@generic/constant/grid-size.constant.ts";
 const DASHED_ROW = "-".repeat(GRID_SIZE);
 const TOKEN_DELIMITER_PATTERN = /[\s?&#=/,;()[\]{}"'`]+/gu;
 
+const formatCells = (cells: string): string => cells.replaceAll(/[0*_-]/gu, GRID_EMPTY_CELL);
+
+const readGridLines = (text: string): string | null => {
+  let rows: string[] = [];
+
+  for (const { 0: line } of text.matchAll(/[^\r\n]+/gu)) {
+    const cells = line.replaceAll(/[|,;\s]/gu, "");
+    const isCellLine = /^[\d.*_-]+$/u.test(cells);
+
+    if (isCellLine && cells.length === GRID_CELL_COUNT) {
+      return formatCells(cells);
+    }
+
+    if (isCellLine && cells.length === GRID_SIZE) {
+      rows.push(cells);
+      const gridRows =
+        rows[3] === DASHED_ROW && rows[7] === DASHED_ROW
+          ? rows.filter((row) => row !== DASHED_ROW)
+          : rows;
+
+      if (gridRows.length === GRID_SIZE) {
+        return formatCells(gridRows.join(""));
+      }
+    } else if (!/^[-+=]*$/u.test(cells)) {
+      rows = [];
+    }
+  }
+
+  return null;
+};
+
 const readTokenCells = (token: string): string | null => {
   const cells =
     /^(?=[-+]*\+)[-+]+$/u.test(token) || /^-{10,80}$/u.test(token)
       ? ""
       : token.replaceAll(/[+|]/gu, "");
 
-  return /^[\d.*_-]*$/u.test(cells) ? cells.replaceAll(/[0*_-]/gu, GRID_EMPTY_CELL) : null;
+  return /^[\d.*_-]*$/u.test(cells) ? formatCells(cells) : null;
 };
 
 const readTokens = function* (text: string): Generator<string> {
@@ -37,35 +68,11 @@ const readDecodedTokens = function* (text: string): Generator<string> {
   }
 };
 
-const readRowsWithoutSeparators = (
-  rows: readonly string[],
-  tokens: Generator<string>,
-): string | null => {
-  let candidate = rows.filter((row) => row !== DASHED_ROW).join("");
-
-  for (const token of tokens) {
-    const cells = /^-+$/u.test(token) ? "" : readTokenCells(token);
-
-    if (cells !== "") {
-      if (cells?.length !== GRID_SIZE) {
-        return null;
-      }
-      candidate += cells;
-      if (candidate.length === GRID_CELL_COUNT) {
-        return candidate;
-      }
-    }
-  }
-
-  return null;
-};
-
-export const parsePuzzleText = (text: string): string | null => {
+const readTokenGrid = (text: string): string | null => {
   const tokenCells: string[] = [];
-  const tokens = readDecodedTokens(text);
   let candidate = "";
 
-  for (const token of tokens) {
+  for (const token of readDecodedTokens(text)) {
     const cells = readTokenCells(token);
 
     if (!isDefined(cells)) {
@@ -73,20 +80,13 @@ export const parsePuzzleText = (text: string): string | null => {
       tokenCells.length = 0;
     } else if (isNotEmptyString(cells)) {
       candidate += cells;
-      tokenCells.push(token === DASHED_ROW ? token : cells);
+      tokenCells.push(cells);
 
       while (candidate.length > GRID_CELL_COUNT) {
         candidate = candidate.slice(tokenCells.shift()?.length);
       }
 
       if (candidate.length === GRID_CELL_COUNT) {
-        if (
-          tokenCells.every((row) => row.length === GRID_SIZE) &&
-          tokenCells.includes(DASHED_ROW)
-        ) {
-          return readRowsWithoutSeparators(tokenCells, tokens) ?? candidate;
-        }
-
         return candidate;
       }
     }
@@ -94,3 +94,6 @@ export const parsePuzzleText = (text: string): string | null => {
 
   return null;
 };
+
+export const parsePuzzleText = (text: string): string | null =>
+  readGridLines(text) ?? readTokenGrid(text);
