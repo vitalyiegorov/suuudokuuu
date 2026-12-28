@@ -8,6 +8,8 @@ const puzzle = "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28..
 const encodedPuzzle =
   "%35%33%2E%2E%37%2E%2E%2E%2E%36%2E%2E%31%39%35%2E%2E%2E%2E%39%38%2E%2E%2E%2E%36%2E%38%2E%2E%2E%36%2E%2E%2E%33%34%2E%2E%38%2E%33%2E%2E%31%37%2E%2E%2E%32%2E%2E%2E%36%2E%36%2E%2E%2E%2E%32%38%2E%2E%2E%2E%34%31%39%2E%2E%35%2E%2E%2E%2E%38%2E%2E%37%39";
 const zeroPuzzle = puzzle.replaceAll(".", "0");
+const solution =
+  "534678912672195348198342567859761423426853791713924856961537284287419635345286179";
 const rows = Array.from(puzzle.matchAll(/.{9}/gu), (match) => match[0]);
 
 const borderedGrid = [
@@ -68,6 +70,21 @@ describe("parsePuzzleText", () => {
     );
   });
 
+  it.each([1, 5])("reads blank dashed row %s of a grid with dashed box separators", (blankRowIndex) => {
+    expect.assertions(1);
+
+    const gridRows = rows.map((row, rowIndex) =>
+      rowIndex === blankRowIndex ? "-".repeat(9) : row.replaceAll(".", "-"),
+    );
+    const text = gridRows
+      .map((row, index) => (index === 3 || index === 6 ? `---|---|---\n${row}` : row))
+      .join("\n");
+
+    expect(parsePuzzleText(`${text}\n\nSolution: ${solution}`)).toBe(
+      gridRows.join("").replaceAll("-", "."),
+    );
+  });
+
   it("stops normalizing tokens after the first grid", () => {
     expect.assertions(2);
 
@@ -95,6 +112,18 @@ describe("parsePuzzleText", () => {
         .map((row, index) => (index % 3 === 0 ? `${"- ".repeat(11)}\n` : "") + row.split("").join(" "))
         .join("\n"),
     ],
+    ["a labelled puzzle above its solution", `Puzzle: ${puzzle}\nSolution:\n${solution}`],
+    [
+      "a link above a solution grid",
+      `https://example.com/?bd=${puzzle}\n${solution.replaceAll(/(?<row>.{9})/gu, "$<row>\n")}`,
+    ],
+    [
+      "a grid framed by nine dashes",
+      ["", ...rows, ""]
+        .map((row, index) => (index % 3 === 1 ? `---------\n${row}` : row))
+        .join("\n"),
+    ],
+    ["a grid under one line of nine dashes", `---------\n${rows.join("\n")}`],
     ["comma-separated rows under a date", `28.12.2026\n${rows.map((row) => row.split("").join(",")).join("\n")}`],
     ["space-separated row groups on one line", rows.join(" ")],
     ["a bordered grid", borderedGrid],

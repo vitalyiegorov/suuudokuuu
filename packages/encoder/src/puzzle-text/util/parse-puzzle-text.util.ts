@@ -5,38 +5,12 @@ import { GRID_EMPTY_CELL } from "../../@generic/constant/grid-empty-cell.constan
 import { GRID_SIZE } from "../../@generic/constant/grid-size.constant.ts";
 
 const DASHED_ROW = "-".repeat(GRID_SIZE);
+const SEPARATED_ROW_COUNT = 11;
+const ROW_PATTERN = /^[\d.*_-]{9}$/u;
+const WORDS_PATTERN = /[^\d.*_+=-]+/u;
 const TOKEN_DELIMITER_PATTERN = /[\s?&#=/,;()[\]{}"'`]+/gu;
 
 const formatCells = (cells: string): string => cells.replaceAll(/[0*_-]/gu, GRID_EMPTY_CELL);
-
-const readGridLines = (text: string): string | null => {
-  let rows: string[] = [];
-
-  for (const { 0: line } of text.matchAll(/[^\r\n]+/gu)) {
-    const cells = line.replaceAll(/[|,;\s]/gu, "");
-    const isCellLine = /^[\d.*_-]+$/u.test(cells);
-
-    if (isCellLine && cells.length === GRID_CELL_COUNT) {
-      return formatCells(cells);
-    }
-
-    if (isCellLine && cells.length === GRID_SIZE) {
-      rows.push(cells);
-      const gridRows =
-        rows[3] === DASHED_ROW && rows[7] === DASHED_ROW
-          ? rows.filter((row) => row !== DASHED_ROW)
-          : rows;
-
-      if (gridRows.length === GRID_SIZE) {
-        return formatCells(gridRows.join(""));
-      }
-    } else if (!/^[-+=]*$/u.test(cells)) {
-      rows = [];
-    }
-  }
-
-  return null;
-};
 
 const readTokenCells = (token: string): string | null => {
   const cells =
@@ -88,6 +62,49 @@ const readTokenGrid = (text: string): string | null => {
 
       if (candidate.length === GRID_CELL_COUNT) {
         return candidate;
+      }
+    }
+  }
+
+  return null;
+};
+
+const readBlock = (rows: readonly string[]): string | null => {
+  const hasBoxSeparators =
+    rows.length === SEPARATED_ROW_COUNT && rows[3] === DASHED_ROW && rows[7] === DASHED_ROW;
+  const gridRows = hasBoxSeparators
+    ? rows.filter((_, index) => index !== 3 && index !== 7)
+    : rows.slice(0, GRID_SIZE);
+
+  return gridRows.length === GRID_SIZE ? formatCells(gridRows.join("")) : null;
+};
+
+const readGridLines = (text: string): string | null => {
+  let rows: string[] = [];
+  let clueRows: string[] = [];
+
+  for (const line of [...text.split(/\r?\n/u), ""]) {
+    const [start = "", ...afterWords] = line.replaceAll(/[|,;\s]/gu, "").split(WORDS_PATTERN);
+    const hasWords = afterWords.length > 0;
+    const isRow = ROW_PATTERN.test(start);
+
+    if (isRow) {
+      rows.push(start);
+      clueRows = start === DASHED_ROW ? clueRows : [...clueRows, start];
+    }
+    if (clueRows.length === GRID_SIZE) {
+      return formatCells(clueRows.join(""));
+    }
+
+    if (hasWords || !(isRow || /^[-+=]+$/u.test(start))) {
+      const grid = readBlock(rows) ?? readTokenGrid(line);
+
+      if (isDefined(grid)) {
+        return grid;
+      }
+      if (hasWords || start !== "") {
+        rows = afterWords.slice(-1).filter((cells) => ROW_PATTERN.test(cells));
+        clueRows = rows.filter((row) => row !== DASHED_ROW);
       }
     }
   }
