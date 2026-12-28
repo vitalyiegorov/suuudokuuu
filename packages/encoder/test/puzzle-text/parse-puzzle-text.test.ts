@@ -85,6 +85,15 @@ describe("parsePuzzleText", () => {
     );
   });
 
+  it("keeps a puzzle with a repeated digit above its solution", () => {
+    expect.assertions(1);
+
+    const typoPuzzle = puzzle.replace("53.", "553");
+    const gridText = [typoPuzzle, solution].map((grid) => grid.replaceAll(/(?<row>.{9})/gu, "$<row>\n"));
+
+    expect(parsePuzzleText(gridText.join("\n"))).toBe(typoPuzzle);
+  });
+
   it("stops normalizing tokens after the first grid", () => {
     expect.assertions(2);
 

@@ -6,7 +6,7 @@ import { GRID_SIZE } from "../../@generic/constant/grid-size.constant.ts";
 
 const DASHED_ROW = "-".repeat(GRID_SIZE);
 const SEPARATED_ROW_COUNT = 11;
-const ROW_PATTERN = /^(?!.*(?<digit>[1-9]).*\k<digit>)[\d.*_-]{9}$/u;
+const ROW_PATTERN = /^(?:\d{9}|[1-9.]{9}|[1-9*]{9}|[1-9_]{9}|[1-9-]{9})$/u;
 const WORDS_PATTERN = /\p{L}+/u;
 const TOKEN_DELIMITER_PATTERN = /[\s?&#=/,;|()[\]{}"'`]+/gu;
 
