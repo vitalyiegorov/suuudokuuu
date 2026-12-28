@@ -90,7 +90,7 @@ export const LearnSudokuPage = () => (
     </p>
     <h2>Step 5: Review your solve</h2>
     <p>
-      The app keeps your last 20 finished games per difficulty. Any of them with a saved move record can be replayed move by move, and each placement is labelled with the technique behind it. Read how on the{" "}
+      The app keeps your last 20 finished games per difficulty. Any of them with a saved move record can be replayed move by move, and each placement is labelled with the technique the app recognized, or as a guess when it found none. Read how on the{" "}
       <Link href={sudokuReplayPageMetadata.path}>review your solve</Link> page, and see the rest of
       your stats on <Link href={trackYourProgressPageMetadata.path}>track your progress</Link>.
     </p>
