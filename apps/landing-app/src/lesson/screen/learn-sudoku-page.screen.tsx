@@ -25,7 +25,7 @@ const FAQ_ENTRIES = [
   {
     question: "How do I start a sudoku puzzle?",
     answer:
-      "Look for the row, column or box with the fewest empty cells and work out which digits it still needs. Place a digit only when it has one possible cell, then check the rows, columns and boxes it touches, because each digit you place narrows down the next one.",
+      "Look for the row, column or box with the fewest empty cells and work out which digits it still needs. Place a digit only when it has one possible cell, or when a cell has one possible digit. Then check the rows, columns and boxes it touches, because each digit you place narrows down the next one.",
   },
   {
     question: "How long does it take to learn sudoku?",
@@ -65,15 +65,15 @@ export const LearnSudokuPage = () => (
     </p>
     <h2>Step 2: Build the first habits</h2>
     <p>
-      Ten habits, from scanning for singles to your first pair patterns, each with a solver-checked
+      Ten habits, from scanning for singles to your first pair patterns, most with a solver-checked
       mini board, are on the <Link href={sudokuTipsPageMetadata.path}>sudoku tips</Link> page.
       Practice them on a <Link href={newbieSudokuPageMetadata.path}>Newbie</Link> puzzle, then an{" "}
       <Link href={easySudokuPageMetadata.path}>Easy</Link> one.
     </p>
     <h2>Step 3: Add one technique at a time</h2>
     <p>
-      The <Link href={techniquesPageMetadata.path}>technique library</Link> has a page for every
-      pattern the game detects, with a worked example you can replay on a live board. To see which
+      The <Link href={techniquesPageMetadata.path}>technique library</Link> explains
+      the patterns the game detects, with worked examples you can replay on a live board. To see which
       techniques each tier asks for before you climb, read the{" "}
       <Link href={techniqueFrequencyByDifficultyPageMetadata.path}>
         technique frequency by difficulty
