@@ -12,10 +12,11 @@ import {
   SolutionTechniqueEnum,
   TECHNIQUE_NAMES,
   createTechniqueStrategies,
+  findPlacementChain,
   findProgressingStep,
 } from "@suuudokuuu/techniques";
 
-import { isDefined } from "@rnw-community/shared";
+import { isDefined, isNotEmptyArray } from "@rnw-community/shared";
 
 import { toolError } from "./tool-error.util.ts";
 import { toolText } from "./tool-text.util.ts";
@@ -50,7 +51,7 @@ const explainPlacement = ({
 
 const explainHint = (
   eliminations: readonly TechniqueResultInterface[],
-  placement: TechniqueResultInterface | null,
+  placement: TechniqueResultInterface | undefined,
   isComplete: boolean,
 ): CallToolResult => {
   const steps = eliminations.map(({ eliminations: removedCandidates, technique }) => ({
@@ -73,7 +74,7 @@ const explainHint = (
     explanationLines.push(`Additional elimination steps: ${omitted}.`);
   }
 
-  if (placement?.kind !== "placement") {
+  if (!isDefined(placement)) {
     const status = isComplete
       ? "The grid is complete."
       : "No supported logical technique found a placement in this grid. Use solve_sudoku to see the solution.";
@@ -96,6 +97,21 @@ const explainHint = (
     },
     content: [toolText(explanation)],
   };
+};
+
+const findGreedySteps = (start: CandidateContext): TechniqueResultInterface[] => {
+  const strategies = createTechniqueStrategies();
+  const steps: TechniqueResultInterface[] = [];
+  let context = start;
+  let step = findProgressingStep(context, strategies);
+
+  while (step?.kind === "elimination") {
+    steps.push(step);
+    context = context.withEliminations(step.eliminations);
+    step = findProgressingStep(context, strategies);
+  }
+
+  return isDefined(step) ? [...steps, step] : steps;
 };
 
 export const nextHint = (text: string, progress?: string): CallToolResult => {
@@ -127,18 +143,15 @@ export const nextHint = (text: string, progress?: string): CallToolResult => {
     return toolError("The solver could not verify this grid.");
   }
 
-  const strategies = createTechniqueStrategies();
-  const deductions: TechniqueResultInterface[] = [];
-  let context = CandidateContext.fromSudoku(
+  const context = CandidateContext.fromSudoku(
     Sudoku.fromPuzzleAndSolution(current, formatGridString(solution)),
   );
-  let step = findProgressingStep(context, strategies);
+  const chain = findPlacementChain(context);
+  const steps = isNotEmptyArray(chain) ? chain : findGreedySteps(context);
 
-  while (step?.kind === "elimination") {
-    deductions.push(step);
-    context = context.withEliminations(step.eliminations);
-    step = findProgressingStep(context, strategies);
-  }
-
-  return explainHint(deductions, step, context.isSolved());
+  return explainHint(
+    steps.filter(({ kind }) => kind === "elimination"),
+    steps.find(({ kind }) => kind === "placement"),
+    context.isSolved(),
+  );
 };

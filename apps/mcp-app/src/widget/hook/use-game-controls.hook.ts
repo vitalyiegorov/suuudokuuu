@@ -12,6 +12,7 @@ import type { MouseEvent } from "react";
 
 const digitPattern = /^[1-9]$/u;
 const hintButtonSelector = '.game-actions [aria-label="Hint"]';
+const selectedCellSelector = '.game__board [role="gridcell"][aria-selected="true"]';
 
 interface ShortcutActionsInterface {
   readonly onDigit: (digit: number) => void;
@@ -96,10 +97,12 @@ const useHintControls = (
   const onCloseHint = () => {
     const returnCell = hintReturnCellRef.current;
     hintReturnCellRef.current = null;
-    engine.stopStepScript();
-    if (!isDefined(engine.getSnapshot().selectedCell) && isDefined(returnCell)) {
+    if (isDefined(engine.getSnapshot().selectedCell)) {
+      hintReturnFocusRef.current = document.querySelector<HTMLElement>(selectedCellSelector);
+    } else if (isDefined(returnCell)) {
       engine.selectCell(returnCell);
     }
+    engine.stopStepScript();
   };
 
   const onApplyHint = (event: MouseEvent<HTMLButtonElement>) => {

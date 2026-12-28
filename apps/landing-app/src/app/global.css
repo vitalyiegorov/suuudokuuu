@@ -964,6 +964,10 @@ strong {
   display: none;
 }
 
+.daily-puzzle__play:has(.difficulty-board__live) > .hero__cta {
+  margin-bottom: 2.5rem;
+}
+
 .chat-sudoku__hero {
   display: grid;
   align-items: center;

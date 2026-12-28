@@ -3,6 +3,7 @@ import { CHAT_PLAY_LINKS, ChatHostEnum, SITE_LINKS } from "@suuudokuuu/landing-a
 
 const mobileWidth = 390;
 const desktopWidth = 1280;
+const fullCallToActionMargin = "40px";
 
 test("shares the puzzle currently shown on the daily board", async ({ page }) => {
   await page.goto("/daily-sudoku");
@@ -18,6 +19,10 @@ test("shares the puzzle currently shown on the daily board", async ({ page }) =>
 
   const board = page.getByRole("grid");
   await expect(board).toBeVisible();
+  await expect(page.locator(".daily-puzzle__play > .hero__cta")).toHaveCSS(
+    "margin-bottom",
+    fullCallToActionMargin,
+  );
   await expect(chatGptLink).toHaveAttribute("href", originalHref ?? "");
 
   const readBoard = () =>

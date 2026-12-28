@@ -48,7 +48,7 @@ The app follows the standard layout, `src/<module>/<kind>/<name>.<kind>.ts(x)` (
 | `play`       | Game screen, its settings, pause, winner and loser screens, confetti                                                  |
 | `shell`      | Boot gate, providers, tab bars, home, privacy, beta and store intent screens                                          |
 
-`shell` is the root module: it may import every other module, and none imports it. `src/app` holds the Expo Router routes, `src/i18n/locales` the Lingui catalogs, and `unistyles.config.ts` at the root is the first import of `index.ts`. `metro.config.js` picks a platform file (`.web.ts(x)`, `.ios.ts(x)`) before the shared one, also when only one of them is `.tsx`.
+`shell` is the root module: it may import every other module, and none imports it. `src/app` holds the Expo Router routes, `src/i18n/locales` the Lingui catalogs, and `unistyles.config.ts` at the root is the first import of `index.ts`. `metro.config.js` picks a platform file (`.web.ts(x)`, `.ios.ts(x)`) before the shared one, also when only one of them is `.tsx`. It also keeps Metro's transform cache in this package's `node_modules/.cache/metro` unless `EXPO_METRO_CACHE_OUTPUT_DIR` is set, so exports running in two worktrees at once do not share it.
 
 ## React 19 Rules
 
