@@ -1,6 +1,6 @@
 {
   "name": "@suuudokuuu/lint",
-  "version": "2.53.0",
+  "version": "2.53.1",
   "private": true,
   "type": "module",
   "exports": "./src/index.ts",

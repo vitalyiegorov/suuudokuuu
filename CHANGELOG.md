@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.53.1](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.53.0...v2.53.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **game-app:** keep the tool buttons and the score strip at the right size after a rotation on the web ([9193e12](https://github.com/vitalyiegorov/suuudokuuu/commit/9193e125f2907810a2488cf0ddc1a51b43916162))
+* keep saved games, Android links, motion cues and board taps working ([#1060](https://github.com/vitalyiegorov/suuudokuuu/issues/1060)) ([4a22a4b](https://github.com/vitalyiegorov/suuudokuuu/commit/4a22a4bb46ec204f59249002c27ddbd87baef006))
+* keep switch colours, solver links and website analytics working ([#1062](https://github.com/vitalyiegorov/suuudokuuu/issues/1062)) ([5da4b6f](https://github.com/vitalyiegorov/suuudokuuu/commit/5da4b6fc4d5c600ef513275a56268bacb784b0d4))
+* **mcp-app:** keep commands and code out of the Claude plugin README ([#1059](https://github.com/vitalyiegorov/suuudokuuu/issues/1059)) ([d1d748f](https://github.com/vitalyiegorov/suuudokuuu/commit/d1d748f08afb694f647745615865a3ffde15c66f))
+* read more puzzle photos and pasted puzzles, and shorten chat hints ([#1064](https://github.com/vitalyiegorov/suuudokuuu/issues/1064)) ([42118de](https://github.com/vitalyiegorov/suuudokuuu/commit/42118de17400da106f0ad31d99b4ec4e17341ae1))
+
 ## [2.53.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.52.0...v2.53.0) (2026-12-27)
 
 
