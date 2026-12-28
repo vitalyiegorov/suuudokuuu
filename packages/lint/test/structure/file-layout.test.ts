@@ -35,6 +35,7 @@ createRuleTester().run("file-layout", fileLayoutRule, {
     valid("/r/packages/core/src/index.ts"),
     valid("/r/apps/api/src/booking/service/booking.service.ts"),
     valid("/r/apps/api/src/@generic/util/to-kebab.util.ts"),
+    valid("/r/packages/core/src/puzzle/class/puzzle-solver.class.ts"),
     valid("/r/apps/api/src/catalog/migration/0001-initial.migration.ts"),
     valid("/r/apps/web/src/session/type-guard/is-session.type-guard.ts"),
     valid("/r/apps/web/src/booking/component/booking-card.component.tsx"),

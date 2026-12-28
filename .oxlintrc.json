@@ -78,44 +78,48 @@
         "packages/techniques": "technique-manager"
       },
       "packageDirections": {
-        "@suuudokuuu/game-app": [
-          "@suuudokuuu/encoder",
-          "@suuudokuuu/field-core",
-          "@suuudokuuu/generator",
-          "@suuudokuuu/grid-vision",
-          "@suuudokuuu/mcp-app",
-          "@suuudokuuu/progress",
-          "@suuudokuuu/puzzle-forge",
-          "@suuudokuuu/rating",
-          "@suuudokuuu/techniques",
-          "@suuudokuuu/theme",
-          "@suuudokuuu/ui"
-        ],
-        "@suuudokuuu/app-tests": [
-          "@suuudokuuu/encoder",
-          "@suuudokuuu/generator",
-          "@suuudokuuu/progress",
-          "@suuudokuuu/techniques",
-          "@suuudokuuu/test-kit"
-        ],
+        "@suuudokuuu/game-app": {
+          "src": [
+            "@suuudokuuu/encoder",
+            "@suuudokuuu/field-core",
+            "@suuudokuuu/generator",
+            "@suuudokuuu/grid-vision",
+            "@suuudokuuu/progress",
+            "@suuudokuuu/puzzle-forge",
+            "@suuudokuuu/rating",
+            "@suuudokuuu/techniques",
+            "@suuudokuuu/theme",
+            "@suuudokuuu/ui"
+          ],
+          "test": ["@suuudokuuu/mcp-app"]
+        },
+        "@suuudokuuu/app-tests": {
+          "src": [],
+          "test": [
+            "@suuudokuuu/encoder",
+            "@suuudokuuu/generator",
+            "@suuudokuuu/progress",
+            "@suuudokuuu/techniques",
+            "@suuudokuuu/test-kit"
+          ]
+        },
         "@suuudokuuu/encoder": [],
-        "@suuudokuuu/field-core": [
-          "@suuudokuuu/generator",
-          "@suuudokuuu/hell-corpus",
-          "@suuudokuuu/rating",
-          "@suuudokuuu/solver-core",
-          "@suuudokuuu/techniques"
-        ],
+        "@suuudokuuu/field-core": {
+          "src": ["@suuudokuuu/generator", "@suuudokuuu/techniques"],
+          "test": ["@suuudokuuu/hell-corpus", "@suuudokuuu/rating", "@suuudokuuu/solver-core"]
+        },
         "@suuudokuuu/field-dom": ["@suuudokuuu/field-core"],
         "@suuudokuuu/generator": ["@suuudokuuu/solver-bitmask", "@suuudokuuu/solver-core"],
         "@suuudokuuu/grid-vision": [],
-        "@suuudokuuu/hell-corpus": [
-          "@suuudokuuu/rating",
-          "@suuudokuuu/solver-bitmask",
-          "@suuudokuuu/solver-core",
-          "@suuudokuuu/solver-dlx",
-          "@suuudokuuu/techniques"
-        ],
+        "@suuudokuuu/hell-corpus": {
+          "src": ["@suuudokuuu/solver-core"],
+          "test": [
+            "@suuudokuuu/rating",
+            "@suuudokuuu/solver-bitmask",
+            "@suuudokuuu/solver-dlx",
+            "@suuudokuuu/techniques"
+          ]
+        },
         "@suuudokuuu/landing-app": [
           "@suuudokuuu/encoder",
           "@suuudokuuu/field-core",
@@ -140,13 +144,10 @@
           "@suuudokuuu/solver-core",
           "@suuudokuuu/techniques"
         ],
-        "@suuudokuuu/progress": [
-          "@suuudokuuu/encoder",
-          "@suuudokuuu/field-core",
-          "@suuudokuuu/generator",
-          "@suuudokuuu/techniques",
-          "@suuudokuuu/test-kit"
-        ],
+        "@suuudokuuu/progress": {
+          "src": ["@suuudokuuu/encoder", "@suuudokuuu/generator", "@suuudokuuu/techniques"],
+          "test": ["@suuudokuuu/field-core", "@suuudokuuu/test-kit"]
+        },
         "@suuudokuuu/puzzle-forge": [
           "@suuudokuuu/generator",
           "@suuudokuuu/hell-corpus",
@@ -156,20 +157,20 @@
           "@suuudokuuu/techniques"
         ],
         "@suuudokuuu/rating": ["@suuudokuuu/generator", "@suuudokuuu/techniques"],
-        "@suuudokuuu/solver-bitmask": ["@suuudokuuu/solver-core", "@suuudokuuu/solver-dlx"],
+        "@suuudokuuu/solver-bitmask": {
+          "src": ["@suuudokuuu/solver-core"],
+          "test": ["@suuudokuuu/solver-dlx"]
+        },
         "@suuudokuuu/solver-core": [],
         "@suuudokuuu/solver-dlx": ["@suuudokuuu/solver-core"],
         "@suuudokuuu/techniques": ["@suuudokuuu/generator"],
         "@suuudokuuu/test-kit": ["@suuudokuuu/progress"],
         "@suuudokuuu/theme": [],
         "@suuudokuuu/ui": ["@suuudokuuu/theme"],
-        "@suuudokuuu/web-tests": [
-          "@suuudokuuu/game-app",
-          "@suuudokuuu/generator",
-          "@suuudokuuu/landing-app",
-          "@suuudokuuu/mcp-app",
-          "@suuudokuuu/puzzle-forge"
-        ]
+        "@suuudokuuu/web-tests": {
+          "src": ["@suuudokuuu/game-app", "@suuudokuuu/landing-app"],
+          "test": ["@suuudokuuu/generator", "@suuudokuuu/mcp-app", "@suuudokuuu/puzzle-forge"]
+        }
       },
       "frameworkDirs": ["apps/landing-app/src/app"],
       "entryDirs": [
@@ -242,6 +243,7 @@
     "architecture/export-matches-file-name": "error",
     "architecture/file-layout": "error",
     "architecture/hook-calls-hook": "error",
+    "architecture/import-ending": "error",
     "architecture/module-boundaries": "error",
     "architecture/no-barrel": "error",
     "architecture/one-export-per-file": "error",
@@ -582,13 +584,6 @@
           }
         ],
         "import/export": "error",
-        "no-restricted-syntax": [
-          "error",
-          {
-            "selector": ":matches(ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression, TSImportType)[source.value=/^\\.(?!.*\\.([cm]?tsx?|json|css|ttf)$)/], ImportExpression[source.type!='Literal'], NewExpression[callee.name=/^(Shared)?Worker$/] Literal[value=/^\\.(?!.*\\.([cm]?tsx?|json|css|ttf)$)/]",
-            "message": "Name the file with its ending, in a plain string."
-          }
-        ],
         "import/no-duplicates": "error",
         "import/no-cycle": "error",
         "camelcase": [
@@ -1166,14 +1161,16 @@
           {
             "selector": "CallExpression[callee.name=/^(buildLocalizedPagePath|getActiveLocale)$/]:not(:function *)",
             "message": "Runs before a locale is active. Call it inside the component."
-          },
-          {
-            "selector": ":matches(ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression, TSImportType)[source.value=/^\\.(?!.*\\.([cm]?tsx?|json|css|ttf)$)/], ImportExpression[source.type!='Literal'], NewExpression[callee.name=/^(Shared)?Worker$/] Literal[value=/^\\.(?!.*\\.([cm]?tsx?|json|css|ttf)$)/]",
-            "message": "Name the file with its ending, in a plain string."
           }
         ],
         "nextjs/no-img-element": "off",
         "unicorn/prefer-response-static-json": "error"
+      }
+    },
+    {
+      "files": ["apps/game-app/app.config.js"],
+      "rules": {
+        "architecture/import-ending": "off"
       }
     },
     {

@@ -11,6 +11,8 @@ on:
       VERCEL_TOKEN:
         description: Turbo remote-cache token; the checks still run without it.
         required: false
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -62,6 +64,9 @@ jobs:
 
       - name: E2E seed fixtures are current
         run: bun run --cwd tests/app-tests seed:check
+
+      - name: A new version keeps over-the-air updates working
+        run: bunx --no-install turbo run fingerprint:check
 
       - name: Lingui catalogs are up to date
         run: bun run i18n:check

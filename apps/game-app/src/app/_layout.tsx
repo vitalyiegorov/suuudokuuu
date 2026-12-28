@@ -14,6 +14,7 @@ import { WinConfettiProvider } from "../play/component/win-confetti-provider.com
 import { AppI18nProvider } from "../shell/component/app-i18n-provider.component.tsx";
 import { RootProviders } from "../shell/component/root-providers.component.tsx";
 import { RootStack } from "../shell/component/root-stack.component.tsx";
+import { SplashScreenError } from "../shell/error/splash-screen.error.ts";
 import { applyGameControlsInteractions } from "../shell/util/apply-game-controls-interactions.util.ts";
 import { preloadAppScreens } from "../shell/util/preload-app-screens.util.ts";
 import { ThemeProvider } from "../theme/component/theme-provider.component.tsx";
@@ -26,7 +27,10 @@ applyGameControlsInteractions();
 preloadAppScreens();
 
 Effect.runFork(
-  Effect.promise(() => SplashScreen.preventAutoHideAsync()).pipe(Effect.catchCause(logErrorCause)),
+  Effect.tryPromise({
+    try: () => SplashScreen.preventAutoHideAsync(),
+    catch: (cause) => SplashScreenError.make({ cause }),
+  }).pipe(Effect.catchCause(logErrorCause)),
 );
 
 export default function RootLayout() {

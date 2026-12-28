@@ -3,6 +3,8 @@ import { expect, test } from "@playwright/test";
 import { SharedLinksConstant } from "../../src/share/constant/shared-links.constant.ts";
 import { fetchPageHtml } from "../../src/website/util/fetch-page-html.util.ts";
 
+import type { Page } from "@playwright/test";
+
 const solverPagePath = "/solver";
 
 const entryCellCount = 81;
@@ -30,6 +32,16 @@ const separatedPuzzleEntry = [
   "-4-|-5-|-36",
   "7-3|-18|---",
 ].join("\n");
+
+const holdScripts = async (page: Page): Promise<() => void> => {
+  const { promise: scriptsReleased, resolve: releaseScripts } = Promise.withResolvers<null>();
+  await page.route("**/*.js", async (route) => {
+    await scriptsReleased;
+    await route.continue();
+  });
+
+  return () => releaseScripts(null);
+};
 
 test("serves the solver shell, the entry grid and the article prose as static markup", async ({
   request,
@@ -206,18 +218,29 @@ for (const previousEntry of [emptyPuzzleEntry, contradictoryPuzzleEntry]) {
   });
 }
 
+test("keeps the puzzle entry disabled until the page can handle it", async ({ page }) => {
+  const releaseScripts = await holdScripts(page);
+  await page.goto(solverPagePath, { waitUntil: "commit" });
+
+  await expect(page.locator(".solver-entry__input")).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Load a sample puzzle" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Solve step by step" })).toBeDisabled();
+  releaseScripts();
+
+  await page.locator(".solver-entry__input").fill(sharedPuzzleLink);
+
+  await expect(page.locator(".solver-entry__input")).toHaveValue(sharedPuzzleEntry);
+  await expect(page.getByRole("button", { name: "Solve step by step" })).toBeEnabled();
+});
+
 test("blocks solving while a share link is loading", async ({ page }) => {
   await page.goto(solverPagePath);
   await page.locator(".solver-entry__input").fill(contradictoryPuzzleEntry);
-  const { promise: scriptsReleased, resolve: releaseScripts } = Promise.withResolvers();
-  await page.route("**/*.js", async (route) => {
-    await scriptsReleased;
-    await route.continue();
-  });
+  const releaseScripts = await holdScripts(page);
   await page.locator(".solver-entry__input").fill(sharedPuzzleLink);
 
   await expect(page.getByRole("button", { name: "Solve step by step" })).toBeDisabled();
-  releaseScripts(null);
+  releaseScripts();
 
   await expect(page.locator(".solver-entry__input")).toHaveValue(sharedPuzzleEntry);
   await expect(page.getByRole("button", { name: "Solve step by step" })).toBeEnabled();

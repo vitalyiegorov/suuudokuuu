@@ -4,6 +4,7 @@ import * as Fiber from "effect/Fiber";
 import * as FiberHandle from "effect/FiberHandle";
 import * as Scope from "effect/Scope";
 
+import { ModuleLoadError } from "../../@generic/error/module-load.error.ts";
 import { messages as enMessages } from "../../i18n/locales/en/messages.ts";
 
 import { applyPluralRulesPolyfill } from "./apply-plural-rules-polyfill.util.ts";
@@ -45,7 +46,10 @@ export const i18nActivateLanguage = Effect.fn("i18nActivateLanguage")(function* 
     activationHandle,
     Effect.gen(function* () {
       if (language !== i18n.locale) {
-        const { messages } = yield* Effect.promise(catalogLoaders[language]);
+        const { messages } = yield* Effect.tryPromise({
+          try: catalogLoaders[language],
+          catch: (cause) => ModuleLoadError.make({ cause }),
+        });
         yield* Effect.sync(() =>
           i18n.loadAndActivate({
             locale: language,

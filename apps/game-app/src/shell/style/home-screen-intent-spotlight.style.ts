@@ -31,8 +31,6 @@ export const HomeScreenIntentSpotlightStyles = StyleSheet.create((theme) => ({
     textAlign: "start",
   },
   card: {
-    backgroundColor: theme.colors.surface.raised,
-    borderColor: theme.colors.surface.border,
     borderCurve: "continuous",
     borderRadius: 20,
     borderWidth: 1,

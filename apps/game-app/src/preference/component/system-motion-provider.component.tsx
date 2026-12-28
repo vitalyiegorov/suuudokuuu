@@ -7,6 +7,7 @@ import { useReducedMotion } from "react-native-reanimated";
 import { logErrorCause } from "../../@generic/util/log-error-cause.util.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
 import { SystemMotionContext } from "../context/system-motion.context.ts";
+import { AccessibilityInfoError } from "../error/accessibility-info.error.ts";
 
 import type { ReactNode } from "react";
 
@@ -19,7 +20,10 @@ export const SystemMotionProvider = ({ children }: Props) => {
 
   useEffect(() => {
     const fiber = appRuntime.runFork(
-      Effect.promise(() => AccessibilityInfo.isReduceMotionEnabled()).pipe(
+      Effect.tryPromise({
+        try: () => AccessibilityInfo.isReduceMotionEnabled(),
+        catch: (cause) => AccessibilityInfoError.make({ cause }),
+      }).pipe(
         Effect.tap((isEnabled) => Effect.sync(() => setIsSystemMotionReduced(isEnabled))),
         Effect.tapCause(logErrorCause),
       ),

@@ -46,31 +46,13 @@ on:
       - "tsconfig*.json"
       - "turbo.json"
       - ".github/workflows/mobile-e2e.yml"
-      - ".github/workflows/tested-tree.yml"
 
 permissions:
   contents: read
 
-concurrency:
-  group: mobile-e2e-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
 jobs:
-  tested:
-    name: Tested tree
-    if: ${{ github.event_name == 'push' }}
-    permissions:
-      contents: read
-      actions: read
-      pull-requests: read
-    uses: ./.github/workflows/tested-tree.yml
-    with:
-      suites: '["mobile-e2e / iOS E2E / Plan the build strategy / Plan (e2e)", "mobile-e2e / Android E2E / Plan the build strategy / Plan (e2e)"]'
-
   ios:
     name: iOS E2E
-    needs: [tested]
-    if: ${{ !cancelled() && needs.tested.outputs.passed != 'true' }}
     # A reusable workflow can only narrow the token its caller grants, never
     # widen it. Without these three scopes the plan job cannot read the base
     # binary and a main run cannot publish one, so every run silently falls
@@ -95,7 +77,6 @@ jobs:
       trigger-paths: |
         .github/workflows/mobile-e2e.yml
         .github/workflows/pr.yml
-        .github/workflows/tested-tree.yml
         patches/**
         e2e/**
       target-packages: |
@@ -143,8 +124,6 @@ jobs:
 
   android:
     name: Android E2E
-    needs: [tested]
-    if: ${{ !cancelled() && needs.tested.outputs.passed != 'true' }}
     permissions:
       contents: read
       packages: write
@@ -160,7 +139,6 @@ jobs:
       trigger-paths: |
         .github/workflows/mobile-e2e.yml
         .github/workflows/pr.yml
-        .github/workflows/tested-tree.yml
         patches/**
         e2e/**
       target-packages: |

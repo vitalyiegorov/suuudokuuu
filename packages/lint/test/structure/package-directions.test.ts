@@ -1,8 +1,9 @@
-import { afterAll } from "bun:test";
+import { afterAll, expect, it } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { moduleBoundariesRule } from "../../src/structure/rule/module-boundaries.rule.ts";
+import { lintCases } from "../@generic/util/lint-cases.util.ts";
 import { createRuleTester } from "../@generic/util/create-rule-tester.util.ts";
 
 const cwd = mkdtempSync(join(tmpdir(), "package-directions-"));
@@ -331,9 +332,26 @@ createRuleTester(cwd).run("module-boundaries runtime dependencies", moduleBounda
     inApp("src/booking/util/a.test.ts", usesFresh),
     inApp("test/booking/a.test.ts", usesFresh),
     inApp("scripts/seed.ts", usesFresh),
+    inApp("scripts/seed.ts", "import { fake } from '../test/@generic/util/fake.util.ts';"),
+    inApp("src/booking/util/a.util.ts", "import config from '../../../lingui.config.ts';"),
     inApp("metro.config.js", "const { fake } = require('@x/fresh');"),
   ],
   invalid: [
+    {
+      ...inApp(
+        "src/booking/util/a.util.ts",
+        "import { fake } from '../../../test/@generic/util/fake.util.ts'; import { seed } from '../../../scripts/seed.ts'; new Worker(new URL('../../../scripts/pool.ts', import.meta.url));",
+      ),
+      errors: [
+        { message: /may not import a test or a script/ },
+        { message: /may not import a test or a script/ },
+        { message: /may not import a test or a script/ },
+      ],
+    },
+    {
+      ...inApp("index.js", "require('./scripts');"),
+      errors: [{ message: /may not import a test or a script/ }],
+    },
     {
       ...inApp("src/booking/util/a.util.ts", usesFresh),
       errors: [
@@ -353,3 +371,82 @@ createRuleTester(cwd).run("module-boundaries runtime dependencies", moduleBounda
     },
   ],
 });
+
+const perArea = {
+  architecture: {
+    packageDirections: {
+      "@x/app": { src: ["@x/ui", "@x/contracts"], test: ["@x/fresh"] },
+      "@x/components": ["@x/ui"],
+      "@x/contracts": { src: [] },
+    },
+  },
+};
+const inArea = (path: string, code: string) => ({
+  code,
+  filename: join(cwd, path),
+  settings: perArea,
+});
+const freshAndComponents = "import { fake } from '@x/fresh'; import { card } from '@x/components';";
+const onlyComponents = {
+  message:
+    /"@x\/app" may not import the workspace package "@x\/components"; it may import "@x\/ui", "@x\/contracts", "@x\/fresh"/,
+};
+createRuleTester(cwd).run("module-boundaries directions per area", moduleBoundariesRule, {
+  valid: [],
+  invalid: [
+    {
+      ...inArea("apps/app/src/booking/util/a.util.ts", usesFresh),
+      errors: [
+        {
+          message:
+            /may not import the workspace package "@x\/fresh"; it may import "@x\/ui", "@x\/contracts" \(/,
+        },
+      ],
+    },
+    {
+      ...inArea("apps/app/test/booking/a.test.ts", freshAndComponents),
+      errors: [onlyComponents],
+    },
+    { ...inArea("apps/app/scripts/seed.ts", freshAndComponents), errors: [onlyComponents] },
+    { ...inArea("apps/app/metro.config.js", freshAndComponents), errors: [onlyComponents] },
+    ...["index.js", "api/booking.ts", "api/booking.config.ts"].map((path) => ({
+      ...inArea(`apps/app/${path}`, usesFresh),
+      errors: [{ message: /may not import the workspace package "@x\/fresh"/ }],
+    })),
+    {
+      ...inArea("apps/app/src/booking/util/a.test.ts", freshAndComponents),
+      errors: [onlyComponents],
+    },
+    {
+      ...inArea("packages/components/test/booking/a.test.ts", "import { a } from '@x/contracts';"),
+      errors: [{ message: /"@x\/components" may not import .* it may import "@x\/ui"/ }],
+    },
+    {
+      ...inArea("packages/contracts/test/booking/a.test.ts", "import { a } from '@x/ui';"),
+      errors: [{ message: /"@x\/contracts" may not import .* it may import none/ }],
+    },
+  ],
+});
+
+it("stops the lint run on a wrong packageDirections", () => {
+  const wrong = { architecture: { packageDirections: { "@x/app": { tests: ["@x/fresh"] } } } };
+  expect(() =>
+    lintCases("module-boundaries", cwd, [{ ...at("apps/app", usesFresh), settings: wrong }]),
+  ).toThrow(/packageDirections maps/);
+}, 60_000);
+
+createRuleTester(cwd).run(
+  "module-boundaries directions per area in options",
+  moduleBoundariesRule,
+  {
+    valid: [],
+    invalid: [
+      {
+        code: "import { a } from '@x/fresh'; import { b } from '@x/app';",
+        filename: join(cwd, "packages/ui/test/booking/a.test.ts"),
+        options: [{ packageDirections: { "@x/ui": { src: [], test: ["@x/fresh"] } } }],
+        errors: [{ message: /"@x\/ui" may not import the workspace package "@x\/app"/ }],
+      },
+    ],
+  },
+);

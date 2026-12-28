@@ -12,6 +12,7 @@ import { useVibration } from "../../preference/hook/use-vibration.hook.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
 import { importScreenOpenImage } from "../util/import-screen-open-image.util.ts";
 
+import type { ImagePickError } from "../error/image-pick.error.ts";
 import type { useImportReview } from "./use-import-review.hook.ts";
 import type { GridRegionInterface } from "@suuudokuuu/grid-vision";
 import type * as Fiber from "effect/Fiber";
@@ -107,7 +108,7 @@ export const useImportImage = (
       ),
       Effect.asVoid,
     );
-  const handleImageSource = (source: Effect.Effect<string | null>) => {
+  const handleImageSource = (source: Effect.Effect<string | null, ImagePickError>) => {
     interruptImage();
     imageFiber.current = appRuntime.runFork(
       source.pipe(

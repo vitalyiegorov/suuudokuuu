@@ -1,8 +1,8 @@
 import * as Schema from "effect/Schema";
 
-export class ShareLinkError extends Schema.TaggedError<
-  ShareLinkError,
+export class DatabaseLockError extends Schema.TaggedError<
+  DatabaseLockError,
   { readonly brand: unique symbol }
->()("SHARE_LINK", {
+>()("DATABASE_LOCK", {
   cause: Schema.Defect(),
 }) {}

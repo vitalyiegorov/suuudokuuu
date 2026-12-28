@@ -55,6 +55,7 @@ const DEFAULT_KINDS: readonly string[] = [
   "util",
   "type-guard",
   "mapper",
+  "class",
   "hook",
   "store",
   "context",

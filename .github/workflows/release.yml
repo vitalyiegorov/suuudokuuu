@@ -67,8 +67,6 @@ jobs:
     if: needs.release.outputs.created == 'true'
     permissions:
       contents: read
-      actions: read
-      pull-requests: read
     uses: ./.github/workflows/web-e2e.yml
     with:
       ref: ${{ needs.release.outputs.sha }}

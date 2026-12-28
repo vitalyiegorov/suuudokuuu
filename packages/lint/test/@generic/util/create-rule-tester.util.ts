@@ -14,9 +14,9 @@ export function createRuleTester(cwd = "/r"): RuleTesterInterface {
         throw new Error(`${name}: the plugin does not register this rule`);
       }
       describe(name, () => {
-        let messages: readonly (readonly string[])[] = [];
+        const messages: (readonly string[])[] = [];
         beforeAll(() => {
-          messages = lintCases(ruleName, cwd, [...valid, ...invalid]);
+          messages.push(...lintCases(ruleName, cwd, [...valid, ...invalid]));
         }, 60_000);
         it.each(valid.map(({ filename }, index) => [index + 1, filename] as const))(
           "accepts case %i, %s",
@@ -24,17 +24,17 @@ export function createRuleTester(cwd = "/r"): RuleTesterInterface {
             expect(messages[position - 1]).toEqual([]);
           },
         );
-        it.each(
-          invalid.map(({ errors, filename }, index) => [index + 1, filename, errors] as const),
-        )("rejects case %i, %s", (position, _filename, errors) => {
-          const reported = messages[valid.length + position - 1] ?? [];
-          expect(reported).toHaveLength(typeof errors === "number" ? errors : errors.length);
-          if (typeof errors !== "number") {
-            for (const [index, { message }] of errors.entries()) {
-              expect(reported[index]).toMatch(message);
+        for (const [index, { errors, filename }] of invalid.entries()) {
+          const expected = typeof errors === "number" ? [] : errors;
+          const count = typeof errors === "number" ? errors : errors.length;
+          it(`rejects case ${index + 1}, ${filename}`, () => {
+            const reported = messages[valid.length + index];
+            expect(reported).toHaveLength(count);
+            for (const [position, { message }] of expected.entries()) {
+              expect(reported?.[position]).toMatch(message);
             }
-          }
-        });
+          });
+        }
       });
     },
   };

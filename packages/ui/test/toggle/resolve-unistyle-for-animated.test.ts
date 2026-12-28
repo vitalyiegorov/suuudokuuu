@@ -4,7 +4,7 @@ import { resolveUnistyleForAnimated } from "../../src/toggle/util/resolve-unisty
 
 describe("resolveUnistyleForAnimated", () => {
   it("keeps every plain style property", () => {
-    const style = { backgroundColor: "red", borderRadius: 8, height: 24 };
+    const style = { borderRadius: 8, height: 24, opacity: 0.5 };
 
     expect(resolveUnistyleForAnimated(style)).toEqual(style);
   });

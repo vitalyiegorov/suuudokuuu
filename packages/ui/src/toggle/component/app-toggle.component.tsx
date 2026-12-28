@@ -86,7 +86,11 @@ export const AppToggle = ({
   }));
   const pressableStyles = [resolveUnistyleForAnimated(styles.pressable), pressableAnimatedStyles];
   const trackStyles = [styles.track, { opacity: disabled ? AppToggleDisabledOpacity : 1 }];
-  const trackFillStyles = [resolveUnistyleForAnimated(styles.trackFill), trackFillAnimatedStyles];
+  const trackFillStyles = [
+    resolveUnistyleForAnimated(styles.trackFill),
+    { backgroundColor: knobOffColor },
+    trackFillAnimatedStyles,
+  ];
   const knobStyles = [resolveUnistyleForAnimated(styles.knob), knobAnimatedStyles];
   const accessibilityState = { checked: value, disabled };
 

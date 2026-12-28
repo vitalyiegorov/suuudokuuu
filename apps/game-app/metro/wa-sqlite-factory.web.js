@@ -1,4 +1,4 @@
-import "./install-import-meta-registry.web";
+import "./install-import-meta-registry.web.js";
 import waSqliteFactory from "@effect/wa-sqlite/dist/wa-sqlite.mjs";
 import waSqliteWasmUrl from "@effect/wa-sqlite/dist/wa-sqlite.wasm";
 

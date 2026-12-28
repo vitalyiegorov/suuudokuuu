@@ -1,4 +1,22 @@
 #!/usr/bin/env sh
 
-command -v git-lfs >/dev/null 2>&1 || exit 0
-git lfs pre-push "$@"
+refs=$(cat)
+
+while read -r _ _ remote_ref _; do
+  case "$remote_ref" in
+    refs/heads/main|refs/tags/v[0-9]*)
+      echo "Push a feature branch and open a PR. The release workflow owns version tags." >&2
+      exit 1
+      ;;
+  esac
+done <<REFS
+$refs
+REFS
+
+bun run typecheck
+bun run deadcode
+bun run cpd
+
+if command -v git-lfs >/dev/null 2>&1; then
+  printf '%s\n' "$refs" | git lfs pre-push "$@"
+fi

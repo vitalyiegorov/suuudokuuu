@@ -12,6 +12,7 @@ import { emptyFn } from "@rnw-community/shared";
 import { logErrorCause } from "../../@generic/util/log-error-cause.util.ts";
 import { currentRunAtom } from "../../game/store/current-run-atom.store.ts";
 import { settingsAtom } from "../../preference/store/settings-atom.store.ts";
+import { SplashScreenError } from "../error/splash-screen.error.ts";
 import { hideAppSplashScreen } from "../util/hide-app-splash-screen.util.ts";
 
 import { BootFailure } from "./boot-failure.component.tsx";
@@ -35,7 +36,10 @@ export const BootGate = ({ children }: Props) => {
     }
 
     const fiber = Effect.runFork(
-      Effect.promise(hideAppSplashScreen).pipe(Effect.tapCause(logErrorCause), Effect.ignoreCause),
+      Effect.tryPromise({
+        try: hideAppSplashScreen,
+        catch: (cause) => SplashScreenError.make({ cause }),
+      }).pipe(Effect.tapCause(logErrorCause), Effect.ignoreCause),
     );
 
     return () => void Effect.runFork(Fiber.interrupt(fiber));
