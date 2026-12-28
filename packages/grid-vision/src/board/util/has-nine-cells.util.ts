@@ -12,7 +12,7 @@ const MINIMUM_LINE_DEPTH = 0.04 * MAXIMUM_GRAY;
 const MINIMUM_LINE_COVERAGE = 0.7;
 const MAXIMUM_EMPTY_SHARE = 0.1;
 const MINIMUM_OUTSIDE_RATIO = 0.6;
-const HALF_BOX_MARGIN = 0.4;
+const HALF_BOX_MARGIN = 0.5;
 const MINIMUM_VISIBLE_SHARE = 0.4;
 const MIDDLE_CELLS = [1, 4, 7];
 const OUTER_CELLS = [0, 1, GRID_SIZE - 2, GRID_SIZE - 1];
@@ -83,7 +83,6 @@ export const hasNineCells = (
 
   return !(
     directions.every(({ hasEmptyCells }) => hasEmptyCells) ||
-    directions.every(({ hasMoreCells }) => hasMoreCells) ||
-    directions.every(({ hasHalfBoxes }) => hasHalfBoxes)
+    directions.some(({ hasMoreCells, hasHalfBoxes }) => hasMoreCells || hasHalfBoxes)
   );
 };
