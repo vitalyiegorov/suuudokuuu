@@ -136,6 +136,10 @@ describe("parsePuzzleText", () => {
       "a numbered label on a first row with spaced cells above a solution",
       `Puzzle 12: ${rows.map((row) => row.split("").join(" ")).join("\n")}\nSolution:\n${solution.match(/.{9}/gu)?.join("\n")}`,
     ],
+    [
+      "a title with the first row on its line above a solution",
+      `Puzzle ${rows.join("\n")}\nSolution:\n${solution.match(/.{9}/gu)?.join("\n")}`,
+    ],
     ["a title that ends with nine cells", `Puzzle #1 1998-1999\n${rows.join("\n")}`],
     ["a title that ends with a nine-digit number", `Sudoku 123456789\n${rows.join("\n")}`],
     ["a labelled puzzle above its solution", `Puzzle: ${puzzle}\nSolution:\n${solution}`],
