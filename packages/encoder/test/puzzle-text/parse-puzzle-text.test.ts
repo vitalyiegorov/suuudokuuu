@@ -137,6 +137,10 @@ describe("parsePuzzleText", () => {
       `Puzzle 12: ${rows.map((row) => row.split("").join(" ")).join("\n")}\nSolution:\n${solution.match(/.{9}/gu)?.join("\n")}`,
     ],
     [
+      "a label on the first row directly above the solution rows",
+      `Puzzle: ${rows.join("\n")}\n${solution.match(/.{9}/gu)?.join("\n")}`,
+    ],
+    [
       "a title with the first row on its line above a solution",
       `Puzzle ${rows.join("\n")}\nSolution:\n${solution.match(/.{9}/gu)?.join("\n")}`,
     ],

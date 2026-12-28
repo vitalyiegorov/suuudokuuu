@@ -101,7 +101,7 @@ const readGridLines = (text: string): string | null => {
       if (hasWords || start !== "") {
         rows = afterWords.slice(-1).filter((cells) => ROW_PATTERN.test(cells));
         clueRows = rows.filter((row) => row !== DASHED_ROW);
-        hasTitleRow = rows.length > 0;
+        hasTitleRow = rows.some((row) => /^[\d-]+$/u.test(row));
       }
     }
   }
