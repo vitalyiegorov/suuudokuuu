@@ -17,42 +17,42 @@ export const goldenNuggetPageMetadata: PageMetadataInterface = {
       headline: "سودوكو Golden Nugget — العبه عبر الإنترنت مع الحل الكامل",
       metaTitle: "سودوكو Golden Nugget — العب مجانا اون لاين مع الحل",
       metaDescription:
-        "العب Golden Nugget، من أصعب ألغاز السودوكو المنشورة: شبكة بـ21 معطى، وتقييم SE 11.9، وملف PDF للطباعة، وشرح المحرك.",
+        "العب Golden Nugget، من أصعب ألغاز السودوكو المنشورة: شبكة بـ21 معطى، وتقييم SE 11.9، وملف PDF للطباعة، والحل الكامل.",
     },
     de: {
       title: "Golden Nugget",
       headline: "Golden Nugget Sudoku – online spielen, mit vollständiger Lösung",
-      metaTitle: "Golden Nugget Sudoku – online spielen, mit Lösungsweg",
+      metaTitle: "Golden Nugget Sudoku – online spielen, mit Lösung",
       metaDescription:
-        "Golden Nugget online spielen, eines der schwersten je veröffentlichten Sudokus: 21 Vorgaben, SE 11.9, PDF zum Drucken und der Lösungsweg der Engine.",
+        "Golden Nugget online spielen, eines der schwersten je veröffentlichten Sudokus: 21 Vorgaben, SE 11.9, PDF zum Drucken und vollständige Lösung.",
     },
     es: {
       title: "Golden Nugget",
       headline: "Sudoku Golden Nugget: juega online, con la solución completa",
-      metaTitle: "Sudoku Golden Nugget: juega online, solución paso a paso",
+      metaTitle: "Sudoku Golden Nugget: juega online, con solución",
       metaDescription:
-        "Juega online el sudoku Golden Nugget, uno de los más difíciles jamás publicados: 21 pistas, valoración SE 11.9, PDF imprimible y solución paso a paso.",
+        "Juega online el sudoku Golden Nugget, uno de los más difíciles jamás publicados: 21 pistas, valoración SE 11.9, PDF imprimible y solución completa.",
     },
     fr: {
       title: "Golden Nugget",
       headline: "Sudoku Golden Nugget : jouer en ligne, avec la solution complète",
-      metaTitle: "Sudoku Golden Nugget : jouer en ligne, solution pas à pas",
+      metaTitle: "Sudoku Golden Nugget : jouer en ligne, avec la solution",
       metaDescription:
-        "Jouez à Golden Nugget, l’un des sudokus les plus difficiles jamais publiés : 21 chiffres donnés, cote SE 11.9, PDF à imprimer et déroulé complet.",
+        "Jouez à Golden Nugget, l’un des sudokus les plus difficiles jamais publiés : 21 chiffres donnés, cote SE 11.9, PDF à imprimer et solution complète.",
     },
     "pt-BR": {
       title: "Golden Nugget",
       headline: "Sudoku Golden Nugget: jogue online, com a solução completa",
-      metaTitle: "Sudoku Golden Nugget: jogue online, solução passo a passo",
+      metaTitle: "Sudoku Golden Nugget: jogue online, com solução",
       metaDescription:
-        "Jogue online o sudoku Golden Nugget, um dos mais difíceis já publicados: 21 pistas, classificação SE 11.9, PDF para imprimir e solução passo a passo.",
+        "Jogue online o sudoku Golden Nugget, um dos mais difíceis já publicados: 21 pistas, classificação SE 11.9, PDF para imprimir e solução completa.",
     },
     uk: {
       title: "Golden Nugget",
       headline: "Судоку Golden Nugget онлайн — з повним розв’язком",
-      metaTitle: "Судоку Golden Nugget — грати онлайн з покроковим розв’язком",
+      metaTitle: "Судоку Golden Nugget — грати онлайн, з розв’язком",
       metaDescription:
-        "Грайте в Golden Nugget — одне з найскладніших судоку в історії: сітка з 21 підказкою, рейтинг SE 11.9, PDF для друку й покроковий розв’язок.",
+        "Грайте в Golden Nugget — одне з найскладніших судоку в історії: сітка з 21 підказкою, рейтинг SE 11.9, PDF для друку й повний розв’язок.",
     },
   },
 };

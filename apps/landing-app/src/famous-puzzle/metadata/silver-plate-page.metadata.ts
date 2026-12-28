@@ -17,14 +17,14 @@ export const silverPlatePageMetadata: PageMetadataInterface = {
       headline: "سودوكو Silver Plate — العبه عبر الإنترنت مع الحل الكامل",
       metaTitle: "سودوكو Silver Plate — لغز قياسي بتقييم SE 11.5 اون لاين",
       metaDescription:
-        "العب Silver Plate، لغزًا قياسيًا بـ21 معطى وتقييم SE 11.5 من قائمة أصعب الألغاز في منتدى Sudoku Players’ Forum، مع ملف PDF للطباعة وشرح المحرك.",
+        "العب Silver Plate، لغزًا قياسيًا بـ21 معطى وتقييم SE 11.5 من قائمة أصعب الألغاز في منتدى Sudoku Players’ Forum، مع ملف PDF للطباعة والحل الكامل.",
     },
     de: {
       title: "Silver Plate",
       headline: "Silver Plate Sudoku – online spielen, mit vollständiger Lösung",
       metaTitle: "Silver Plate Sudoku – Rekordrätsel SE 11.5 online spielen",
       metaDescription:
-        "Silver Plate online spielen, ein Rekordrätsel mit 21 Vorgaben, auf der Liste des Sudoku Players’ Forum mit SE 11.5. Mit PDF und Lösungsweg.",
+        "Silver Plate online spielen, ein Rekordrätsel mit 21 Vorgaben, auf der Liste des Sudoku Players’ Forum mit SE 11.5. Mit PDF und Lösung.",
     },
     es: {
       title: "Silver Plate",
@@ -38,7 +38,7 @@ export const silverPlatePageMetadata: PageMetadataInterface = {
       headline: "Sudoku Silver Plate : jouer en ligne, avec la solution complète",
       metaTitle: "Sudoku Silver Plate : jouer en ligne une grille SE 11.5",
       metaDescription:
-        "Jouez à Silver Plate, grille record à 21 chiffres donnés, cotée SE 11.5 sur la liste du Sudoku Players’ Forum. PDF à imprimer et déroulé complet.",
+        "Jouez à Silver Plate, grille record à 21 chiffres donnés, cotée SE 11.5 sur la liste du Sudoku Players’ Forum. PDF à imprimer et solution complète.",
     },
     "pt-BR": {
       title: "Silver Plate",
@@ -52,7 +52,7 @@ export const silverPlatePageMetadata: PageMetadataInterface = {
       headline: "Судоку Silver Plate онлайн — з повним розв’язком",
       metaTitle: "Судоку Silver Plate — рекордна головоломка з SE 11.5",
       metaDescription:
-        "Грайте в Silver Plate — рекордне судоку з 21 підказкою і SE 11.5 зі списку найскладніших на Sudoku Players’ Forum. PDF для друку й покроковий розв’язок.",
+        "Грайте в Silver Plate — рекордне судоку з 21 підказкою і SE 11.5 зі списку найскладніших на Sudoku Players’ Forum. PDF для друку й повний розв’язок.",
     },
   },
 };

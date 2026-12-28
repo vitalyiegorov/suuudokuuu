@@ -17,14 +17,14 @@ export const everestPageMetadata: PageMetadataInterface = {
       headline: "سودوكو «Everest» من Arto Inkala — العبه عبر الإنترنت مع الحل الكامل",
       metaTitle: "سودوكو Everest — «أصعب سودوكو في العالم» اون لاين مع الحل",
       metaDescription:
-        "العب Everest من Arto Inkala (2012)، الذي رُوّج له بأنه أصعب سودوكو في العالم: شبكة بـ21 معطى وتقييم SE وملف PDF للطباعة وشرح المحرك.",
+        "العب Everest من Arto Inkala (2012)، الذي رُوّج له بأنه أصعب سودوكو في العالم: شبكة بـ21 معطى وتقييم SE وملف PDF للطباعة والحل الكامل.",
     },
     de: {
       title: "Everest",
       headline: "Arto Inkalas Sudoku „Everest“ – online spielen, mit vollständiger Lösung",
       metaTitle: "Everest Sudoku von Arto Inkala (2012) – online spielen",
       metaDescription:
-        "Arto Inkalas „Everest“ von 2012 spielen, beworben als schwerstes Sudoku der Welt: 21 Vorgaben, SE-Bewertung, PDF zum Drucken und Lösungsweg.",
+        "Arto Inkalas „Everest“ von 2012 spielen, beworben als schwerstes Sudoku der Welt: 21 Vorgaben, SE-Bewertung, PDF zum Drucken samt Lösung.",
     },
     es: {
       title: "Everest",
@@ -38,7 +38,7 @@ export const everestPageMetadata: PageMetadataInterface = {
       headline: "Le sudoku « Everest » d’Arto Inkala : jouer en ligne, avec la solution",
       metaTitle: "Sudoku Everest d’Arto Inkala (2012) : jouer en ligne",
       metaDescription:
-        "Jouez à l’« Everest » d’Arto Inkala (2012), présenté comme le sudoku le plus difficile du monde : 21 chiffres, cote SE, PDF et déroulé du moteur.",
+        "Jouez à l’« Everest » d’Arto Inkala (2012), présenté comme le sudoku le plus difficile du monde : 21 chiffres, cote SE, PDF et solution complète.",
     },
     "pt-BR": {
       title: "Everest",
@@ -52,7 +52,7 @@ export const everestPageMetadata: PageMetadataInterface = {
       headline: "Судоку «Everest» Арто Інкали онлайн — з повним розв’язком",
       metaTitle: "Everest Арто Інкали — «найскладніше судоку у світі» онлайн",
       metaDescription:
-        "Судоку Everest Арто Інкали (2012) рекламували як найскладніше у світі: сітка з 21 підказкою, рейтинг SE, PDF для друку й покроковий розв’язок.",
+        "Судоку Everest Арто Інкали (2012) рекламували як найскладніше у світі: сітка з 21 підказкою, рейтинг SE, PDF для друку й повний розв’язок.",
     },
   },
 };
