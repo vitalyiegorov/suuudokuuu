@@ -1,3 +1,6 @@
 {
-  "en /daily-sudoku /daily-sudoku/:date": 0.582
+  "ar /ar/hardest-sudoku-puzzles/kolk /ar/hardest-sudoku-puzzles/silver-plate": 0.31,
+  "en /daily-sudoku /daily-sudoku/:date": 0.585,
+  "es /es/hardest-sudoku-puzzles/kolk /es/hardest-sudoku-puzzles/silver-plate": 0.325,
+  "fr /fr/hardest-sudoku-puzzles/kolk /fr/hardest-sudoku-puzzles/silver-plate": 0.352
 }
