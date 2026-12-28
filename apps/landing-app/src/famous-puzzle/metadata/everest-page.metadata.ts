@@ -15,44 +15,44 @@ export const everestPageMetadata: PageMetadataInterface = {
     ar: {
       title: "Everest",
       headline: "سودوكو «Everest» من Arto Inkala — العبه عبر الإنترنت مع الحل الكامل",
-      metaTitle: "سودوكو Everest من Arto Inkala — العب «الأصعب في العالم» (2012)",
+      metaTitle: "سودوكو Everest — «أصعب سودوكو في العالم» اون لاين مع الحل",
       metaDescription:
-        "العب Everest من Arto Inkala (2012)، السودوكو الذي رُوّج له بأنه الأصعب في العالم: شبكة بـ21 معطى وتقييم SE وملف PDF وشرح المحرك.",
+        "العب Everest من Arto Inkala (2012)، الذي رُوّج له بأنه أصعب سودوكو في العالم: شبكة بـ21 معطى وتقييم SE وملف PDF للطباعة وشرح المحرك.",
     },
     de: {
       title: "Everest",
-      headline: "Arto Inkalas „Everest“ – online spielen, mit vollständiger Lösung",
-      metaTitle: "Everest Sudoku von Arto Inkala – das schwerste von 2012 spielen",
+      headline: "Arto Inkalas Sudoku „Everest“ – online spielen, mit vollständiger Lösung",
+      metaTitle: "Everest Sudoku von Arto Inkala (2012) – online spielen",
       metaDescription:
-        "Arto Inkalas „Everest“ von 2012 spielen, als schwerstes Sudoku der Welt gefeiert: 21 Vorgaben, SE-Bewertung, PDF zum Drucken und Lösungsweg.",
+        "Arto Inkalas „Everest“ von 2012 spielen, beworben als schwerstes Sudoku der Welt: 21 Vorgaben, SE-Bewertung, PDF zum Drucken und Lösungsweg.",
     },
     es: {
       title: "Everest",
       headline: "Sudoku «Everest» de Arto Inkala: juega online, con la solución completa",
-      metaTitle: "Sudoku Everest de Arto Inkala: el más difícil de 2012",
+      metaTitle: "Sudoku Everest de Arto Inkala (2012): juega online",
       metaDescription:
-        "Juega «Everest» de Arto Inkala (2012), promocionado como el sudoku más difícil del mundo: 21 pistas, valoración SE, PDF imprimible y solución.",
+        "Juega a «Everest», de Arto Inkala (2012), promocionado como el sudoku más difícil del mundo: 21 pistas, valoración SE, PDF imprimible y solución.",
     },
     fr: {
       title: "Everest",
       headline: "Le sudoku « Everest » d’Arto Inkala : jouer en ligne, avec la solution",
-      metaTitle: "Sudoku Everest d’Arto Inkala : le plus difficile de 2012 en ligne",
+      metaTitle: "Sudoku Everest d’Arto Inkala (2012) : jouer en ligne",
       metaDescription:
         "Jouez à l’« Everest » d’Arto Inkala (2012), présenté comme le sudoku le plus difficile du monde : 21 chiffres, cote SE, PDF et déroulé du moteur.",
     },
     "pt-BR": {
       title: "Everest",
       headline: "Sudoku “Everest” de Arto Inkala: jogue online, com a solução completa",
-      metaTitle: "Sudoku Everest de Arto Inkala: o mais difícil de 2012",
+      metaTitle: "Sudoku Everest de Arto Inkala (2012): jogue online",
       metaDescription:
         "Jogue o “Everest” de Arto Inkala (2012), divulgado como o sudoku mais difícil do mundo: 21 pistas, classificação SE, PDF para imprimir e solução.",
     },
     uk: {
       title: "Everest",
-      headline: "Судоку «Everest» Арто Інкали — грайте онлайн з повним розв’язком",
-      metaTitle: "Судоку Everest Арто Інкали — найскладніше судоку 2012 року онлайн",
+      headline: "Судоку «Everest» Арто Інкали онлайн — з повним розв’язком",
+      metaTitle: "Everest Арто Інкали — «найскладніше судоку у світі» онлайн",
       metaDescription:
-        "«Everest» Арто Інкали 2012 року подавали як найскладніше судоку у світі: сітка з 21 підказкою, рейтинг SE, PDF для друку й покроковий розв’язок.",
+        "Судоку Everest Арто Інкали (2012) рекламували як найскладніше у світі: сітка з 21 підказкою, рейтинг SE, PDF для друку й покроковий розв’язок.",
     },
   },
 };

@@ -9,11 +9,11 @@ msgstr ""
 
 #: src/famous-puzzle/screen/everest-page.screen.tsx
 msgid "“Everest” is the 21-clue sudoku Arto Inkala published in 2012 as the world’s hardest, the follow-up to his 2006 <0>AI Escargot</0>. The nickname comes from the solving community, and it stuck because the puzzle sits at the very top of the difficulty scale. Play the original grid below, print it, or read the engine’s step-by-step solution further down."
-msgstr "« Everest » est le sudoku à 21 chiffres donnés qu’Arto Inkala a publié en 2012 comme le plus difficile au monde, la suite de son <0>AI Escargot</0> de 2006. Le surnom vient de la communauté des solveurs, et il est resté parce que la grille se trouve tout en haut de l’échelle de difficulté. Jouez ci-dessous la grille d’origine, imprimez-la ou lisez plus bas la solution pas à pas du moteur."
+msgstr "« Everest » est le sudoku à 21 chiffres donnés qu’Arto Inkala a publié en 2012 comme le plus difficile du monde, la suite de son <0>AI Escargot</0> de 2006. Le surnom vient de la communauté des résolveurs, et il est resté parce que la grille se trouve tout en haut de l’échelle de difficulté. Jouez à la grille d’origine ci-dessous, imprimez-la ou lisez plus bas la solution pas à pas du moteur."
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "“Guaranteed band” is the tier contract the generator enforces. “SE range” is the measured spread of per-puzzle ratings in the sample. “Singles only” counts puzzles finished with full houses, naked singles and hidden singles alone. “Past our detectors” counts puzzles where our technique registry ran out of justified steps before the grid was full."
-msgstr "« Plage garantie » désigne le contrat de niveau que le générateur fait respecter. « Plage SE » correspond à la dispersion mesurée des cotes, grille par grille, dans l’échantillon. « Singletons seuls » compte les grilles terminées uniquement avec la dernière case libre, les singletons nus et les singletons cachés. « Au-delà de nos détecteurs » compte les grilles où notre registre de techniques n’a plus trouvé d’étape justifiée avant que la grille soit remplie."
+msgstr "« Plage garantie » désigne les techniques que le générateur impose à chaque niveau. « Plage SE » donne l’étendue des cotes mesurées dans l’échantillon. « Singletons seuls » compte les grilles terminées uniquement avec la dernière case libre, les singletons nus et les singletons cachés. « Au-delà de nos détecteurs » compte les grilles où notre registre de techniques n’a plus trouvé d’étape justifiée avant que la grille soit remplie."
 
 #: src/rating/component/tier-ladder-row.component.tsx
 msgid "{beyondLadderPuzzleCount} of {sampleSize}"
@@ -37,15 +37,15 @@ msgstr "{list}, {link}"
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "{RATING_SAMPLE_SIZE, plural, one {The next table counts how many of the # sampled puzzle per tier required each technique at least once.} other {The next table counts how many of the # sampled puzzles per tier required each technique at least once.}}"
-msgstr "{RATING_SAMPLE_SIZE, plural, one {Le tableau suivant compte, parmi # grille échantillonnée par niveau, combien ont exigé chaque technique au moins une fois.} other {Le tableau suivant compte, parmi les # grilles échantillonnées par niveau, combien ont exigé chaque technique au moins une fois.}}"
+msgstr "{RATING_SAMPLE_SIZE, plural, one {Le tableau suivant indique, sur un échantillon de # grille par niveau, combien ont exigé chaque technique au moins une fois.} other {Le tableau suivant indique, sur un échantillon de # grilles par niveau, combien ont exigé chaque technique au moins une fois.}}"
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "{RATING_SAMPLE_SIZE, plural, one {The table solves # fixed puzzle from each of our six tiers with the full technique registry and records what each one actually demanded.} other {The table solves # fixed puzzles from each of our six tiers with the full technique registry and records what each one actually demanded.}}"
-msgstr "{RATING_SAMPLE_SIZE, plural, one {Le tableau résout # grille fixe de chacun de nos six niveaux avec le registre complet des techniques et note ce que chacune a réellement exigé.} other {Le tableau résout # grilles fixes de chacun de nos six niveaux avec le registre complet des techniques et note ce que chacune a réellement exigé.}}"
+msgstr "{RATING_SAMPLE_SIZE, plural, one {Pour ce tableau, nous avons résolu # grille fixe de chacun de nos six niveaux avec le registre complet des techniques, et noté ce que chacune a réellement exigé.} other {Pour ce tableau, nous avons résolu # grilles fixes de chacun de nos six niveaux avec le registre complet des techniques, et noté ce que chacune a réellement exigé.}}"
 
 #: src/rating/component/sudoku-difficulty-rating-summary.component.tsx
 msgid "{RATING_SAMPLE_TOTAL, plural, one {Every number in the tables below is produced at build time by running our source-available technique detectors over a fixed sample of # puzzle, {RATING_SAMPLE_SIZE} per tier.} other {Every number in the tables below is produced at build time by running our source-available technique detectors over a fixed sample of # puzzles, {RATING_SAMPLE_SIZE} per tier.}}"
-msgstr "{RATING_SAMPLE_TOTAL, plural, one {Chaque nombre des tableaux ci-dessous est produit à la compilation en exécutant nos détecteurs de techniques, au code source disponible, sur un échantillon fixe de # grille, {RATING_SAMPLE_SIZE} par niveau.} other {Chaque nombre des tableaux ci-dessous est produit à la compilation en exécutant nos détecteurs de techniques, au code source disponible, sur un échantillon fixe de # grilles, {RATING_SAMPLE_SIZE} par niveau.}}"
+msgstr "{RATING_SAMPLE_TOTAL, plural, one {Chaque nombre des tableaux ci-dessous est calculé à la compilation du site : nos détecteurs de techniques, au code source disponible, analysent un échantillon fixe de # grille, {RATING_SAMPLE_SIZE} par niveau.} other {Chaque nombre des tableaux ci-dessous est calculé à la compilation du site : nos détecteurs de techniques, au code source disponible, analysent un échantillon fixe de # grilles, {RATING_SAMPLE_SIZE} par niveau.}}"
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "{RATING_SAMPLE_TOTAL, plural, one {Logical-solve results for # puzzle, {RATING_SAMPLE_SIZE} per tier.} other {Logical-solve results for # puzzles, {RATING_SAMPLE_SIZE} per tier.}}"
@@ -69,7 +69,7 @@ msgstr "{stepCount, plural, one {Afficher # étape} other {Afficher les # étape
 
 #: src/famous-puzzle/component/famous-puzzle-walkthrough.component.tsx
 msgid "{stepCount, plural, one {Suuudokuuu’s source-available engine solves {name} in # step, reaching for the cheapest technique that still makes progress, exactly as it does when it rates a puzzle.} other {Suuudokuuu’s source-available engine solves {name} in # steps, reaching for the cheapest technique that still makes progress, exactly as it does when it rates a puzzle.}}"
-msgstr "{stepCount, plural, one {Le moteur de Suuudokuuu, au code source disponible, résout {name} en # étape, en prenant toujours la technique la moins coûteuse qui fait encore avancer la grille, exactement comme lorsqu’il cote une grille.} other {Le moteur de Suuudokuuu, au code source disponible, résout {name} en # étapes, en prenant toujours la technique la moins coûteuse qui fait encore avancer la grille, exactement comme lorsqu’il cote une grille.}}"
+msgstr "{stepCount, plural, one {Le moteur de Suuudokuuu, au code source disponible, résout {name} en # étape, en prenant toujours la technique la moins coûteuse qui permet encore d’avancer, exactement comme lorsqu’il cote une grille.} other {Le moteur de Suuudokuuu, au code source disponible, résout {name} en # étapes, en prenant toujours la technique la moins coûteuse qui permet encore d’avancer, exactement comme lorsqu’il cote une grille.}}"
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "<0>Play AI Escargot online</0>, print it and read its step-by-step solution."
@@ -81,7 +81,7 @@ msgstr "<0>Jouez à Easter Monster en ligne, imprimez-le et lisez sa solution pa
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "<0>Play Everest online, print it and read its step-by-step solution</0>."
-msgstr "<0>Jouez à l’Everest en ligne, imprimez-le et lisez sa solution pas à pas</0>."
+msgstr "<0>Jouez à Everest en ligne, imprimez-le et lisez sa solution pas à pas</0>."
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "<0>Play Golden Nugget online, print it and read its step-by-step solution</0>."
@@ -93,7 +93,7 @@ msgstr "<0>Jouez à Platinum Blonde en ligne, imprimez-le et lisez sa solution p
 
 #: src/famous-puzzle/component/hardest-sudoku-puzzles-faq.component.tsx
 msgid "A 1.0–12.0 difficulty score that rates a puzzle by the hardest named technique its optimal solve path requires. Simple singles sit near 1.5; fish and wing patterns sit in the 3–4 range; forcing chains and nets push a puzzle past SE 8. The <0>SE rating guide</0> walks the full ladder with generated data."
-msgstr "Une cote de difficulté de 1.0 à 12.0, qui classe une grille selon la technique nommée la plus difficile qu’exige son chemin de résolution optimal. Les singletons simples se situent vers 1.5 ; les motifs fish et wing dans la zone 3–4 ; les chaînes et réseaux forcés poussent une grille au-delà de SE 8. Le <0>guide de la cote SE</0> parcourt toute l’échelle avec des données générées."
+msgstr "Une cote de difficulté de 1.0 à 12.0, qui classe une grille selon la technique nommée la plus difficile qu’exige son chemin de résolution optimal. Les singletons simples se situent vers 1.5 ; les motifs fish et wing entre 3 et 4 ; les chaînes et réseaux forcés poussent une grille au-delà de SE 8. Le <0>guide de la cote SE</0> parcourt toute l’échelle avec des données générées."
 
 #: src/rating/component/sudoku-difficulty-rating-faq.component.tsx
 msgid "A difficulty score on the Sudoku Explainer scale, roughly 1.0 to 12.0, that rates a puzzle by the hardest named technique its cheapest logical solve path requires. Hidden singles sit at 1.5, an X-Wing at 3.2, a swordfish at 3.8, and forcing chains from 7.0 upward."
@@ -101,7 +101,7 @@ msgstr "Une cote de difficulté sur l’échelle Sudoku Explainer, d’environ 1
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "A tier here is not a blank-cell target. It is a pair of technique ladders. A candidate board is solved twice: once with the ladder of the tier below it, which must fail, and once with its own ladder, which must succeed. Miss either test and the board is thrown away and a new one is generated. That is what the “guaranteed band” column below states, and it is why two adjacent tiers can sit one clue apart and still be different puzzles."
-msgstr "Ici, un niveau n’est pas un nombre de cases vides à atteindre. C’est une paire d’échelles de techniques. Une grille candidate est résolue deux fois : une fois avec l’échelle du niveau inférieur, qui doit échouer, et une fois avec sa propre échelle, qui doit réussir. Si l’un des deux tests échoue, la grille est jetée et une nouvelle est générée. C’est ce qu’indique la colonne « plage garantie » ci-dessous, et c’est pourquoi deux niveaux voisins peuvent n’être séparés que d’un chiffre donné tout en proposant des grilles différentes."
+msgstr "Ici, un niveau n’est pas un nombre de cases vides à atteindre. Il repose sur deux échelles de techniques. Chaque grille candidate est résolue deux fois : une fois avec l’échelle du niveau inférieur, qui doit échouer, et une fois avec sa propre échelle, qui doit réussir. Si l’une des deux conditions n’est pas remplie, la grille est jetée et une nouvelle est générée. C’est ce qu’indique la colonne « plage garantie » ci-dessous, et c’est pourquoi deux niveaux voisins peuvent n’être séparés que d’un chiffre donné tout en proposant des grilles différentes."
 
 #: src/famous-puzzle/component/hardest-sudoku-puzzles-summary.component.tsx
 msgid "AI Escargot (2006, 23 givens) is commonly cited near SE 10.6, Platinum Blonde near SE 10.9, and Arto Inkala’s 2012 “Everest” and Golden Nugget near SE 11.9."
@@ -117,7 +117,7 @@ msgstr "FAQ sur AI Escargot"
 
 #: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
 msgid "AI Escargot is a 23-clue sudoku that Finnish mathematician Arto Inkala published in 2006 and presented as the most difficult sudoku in the world. It is the puzzle most people find first when they search for the hardest sudoku ever made, and you can play it right here: the board below is the original grid, playable in your browser, printable, and solved step by step further down the page."
-msgstr "AI Escargot est un sudoku à 23 chiffres donnés que le mathématicien finlandais Arto Inkala a publié en 2006 et présenté comme le sudoku le plus difficile au monde. C’est la grille que la plupart des gens trouvent en premier quand ils cherchent le sudoku le plus difficile jamais créé, et vous pouvez y jouer ici même : le plateau ci-dessous est la grille d’origine, jouable dans votre navigateur, imprimable et résolue pas à pas plus bas sur la page."
+msgstr "AI Escargot est un sudoku à 23 chiffres donnés que le mathématicien finlandais Arto Inkala a publié en 2006 et présenté comme le sudoku le plus difficile du monde. C’est la grille que la plupart des gens trouvent en premier quand ils cherchent le sudoku le plus difficile jamais créé, et vous pouvez y jouer ici même : la grille ci-dessous est celle d’origine, jouable dans votre navigateur, imprimable et résolue pas à pas plus bas sur la page."
 
 #: src/famous-puzzle/component/famous-puzzle-walkthrough.component.tsx
 msgid "Along the way the walkthrough uses {techniqueLinks}."
@@ -133,7 +133,7 @@ msgstr "Les sudokus à 17 chiffres donnés sont-ils les plus difficiles ?"
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "Arto Inkala followed AI Escargot with a second puzzle in 2012, again promoted as the world’s hardest sudoku. The solving community nicknamed it “Everest,” and independent raters place it at roughly SE 11.9 — noticeably higher than AI Escargot, and high enough that different SE implementations disagree by several tenths depending on which chain types they model. Source: <0>SudokuWiki, “Arto Inkala Sudoku”</0>."
-msgstr "Après AI Escargot, Arto Inkala a publié en 2012 une deuxième grille, de nouveau présentée comme le sudoku le plus difficile au monde. La communauté des solveurs l’a surnommée « Everest », et des évaluateurs indépendants la situent à environ SE 11.9 : nettement plus haut qu’AI Escargot, et assez haut pour que différentes implémentations de SE divergent de plusieurs dixièmes selon les types de chaînes qu’elles modélisent. Source : <0>SudokuWiki, “Arto Inkala Sudoku”</0>."
+msgstr "Après AI Escargot, Arto Inkala a publié en 2012 une deuxième grille, de nouveau présentée comme le sudoku le plus difficile du monde. La communauté des résolveurs l’a surnommée « Everest », et des évaluateurs indépendants la situent à environ SE 11.9 : nettement plus haut qu’AI Escargot, et assez haut pour que différentes implémentations de SE divergent de plusieurs dixièmes selon les types de chaînes qu’elles modélisent. Source : <0>SudokuWiki, “Arto Inkala Sudoku”</0>."
 
 #: src/famous-puzzle/screen/everest-page.screen.tsx
 msgid "Arto Inkala’s “Everest” (2012), 21 givens, as published."
@@ -157,7 +157,7 @@ msgstr "Puis-je jouer à AI Escargot en ligne ?"
 
 #: src/famous-puzzle/screen/everest-page.screen.tsx
 msgid "Can I play Everest in the Suuudokuuu app?"
-msgstr "Puis-je jouer à l’Everest dans l’application Suuudokuuu ?"
+msgstr "Puis-je jouer à Everest dans l’application Suuudokuuu ?"
 
 #: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
 msgid "Can I play Golden Nugget in the app?"
@@ -199,11 +199,11 @@ msgstr "Easter Monster tel que publié par Hanson et Marans (2008), 21 chiffres 
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "Easter Monster comes from the solving community’s lists of the hardest known puzzles, and it is famous less for a number than for a result: Bob Hanson and Dave Marans published a complete logical solution for it in 2008, and SudokuOne calls it perhaps the most difficult sudoku solved without a computer solver. Its givens form an almost symmetrical pattern, and that symmetry is what lets a human-sized proof exist at all. Sources: <0>Hanson and Marans, “Easter Monster”</0> and <1>SudokuOne, “A General Sudoku Logic”</1>."
-msgstr "Easter Monster vient des listes des grilles les plus difficiles connues, tenues par la communauté des solveurs, et il est célèbre moins pour un chiffre que pour un résultat : Bob Hanson et Dave Marans en ont publié une solution logique complète en 2008, et SudokuOne le qualifie de sudoku peut-être le plus difficile résolu sans solveur informatique. Ses chiffres donnés forment un motif presque symétrique, et c’est cette symétrie qui rend possible une démonstration à taille humaine. Sources : <0>Hanson and Marans, “Easter Monster”</0> et <1>SudokuOne, “A General Sudoku Logic”</1>."
+msgstr "Easter Monster vient des listes des grilles les plus difficiles connues, tenues par la communauté des résolveurs, et il est moins célèbre pour un chiffre que pour un résultat : Bob Hanson et Dave Marans en ont publié une solution logique complète en 2008, et SudokuOne y voit peut-être le sudoku le plus difficile résolu sans solveur informatique. Ses chiffres donnés forment un motif presque symétrique, et c’est cette symétrie qui rend possible une démonstration à taille humaine. Sources : <0>Hanson et Marans, “Easter Monster”</0> et <1>SudokuOne, “A General Sudoku Logic”</1>."
 
 #: src/famous-puzzle/screen/easter-monster-page.screen.tsx
 msgid "Easter Monster is a 21-clue sudoku from the solving community’s lists of the hardest known puzzles, famous less for a number than for a result: Bob Hanson and Dave Marans published a complete logical solution for it in 2008. Play the grid below, print it, or compare their human solution with the engine’s walkthrough further down."
-msgstr "Easter Monster est un sudoku à 21 chiffres donnés issu des listes des grilles les plus difficiles connues, tenues par la communauté des solveurs, célèbre moins pour un chiffre que pour un résultat : Bob Hanson et Dave Marans en ont publié une solution logique complète en 2008. Jouez la grille ci-dessous, imprimez-la ou comparez leur solution humaine avec le déroulé du moteur plus bas."
+msgstr "Easter Monster est un sudoku à 21 chiffres donnés issu des listes des grilles les plus difficiles connues, tenues par la communauté des résolveurs, moins célèbre pour un chiffre que pour un résultat : Bob Hanson et Dave Marans en ont publié une solution logique complète en 2008. Jouez à la grille ci-dessous, imprimez-la ou comparez leur solution humaine avec le déroulé du moteur plus bas."
 
 #: src/famous-puzzle/screen/easter-monster-page.screen.tsx
 msgid "Easter Monster sudoku FAQ"
@@ -219,7 +219,7 @@ msgstr "FAQ du sudoku Everest"
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "Every grid below is printed as its source publishes it, and each has exactly one solution. The SE ratings are the figures the source or the solving community attributes to each puzzle; where no source publishes one, we quote none."
-msgstr "Chaque grille ci-dessous est reproduite telle que sa source la publie, et chacune a exactement une solution. Les cotes SE sont les valeurs que la source ou la communauté des solveurs attribue à chaque grille ; lorsqu’aucune source n’en publie, nous n’en citons aucune."
+msgstr "Chaque grille ci-dessous est reproduite telle que sa source la publie, et chacune a exactement une solution. Les cotes SE sont les valeurs que la source ou la communauté des résolveurs attribue à chaque grille ; lorsqu’aucune source n’en publie, nous n’en citons aucune."
 
 #: src/famous-puzzle/component/famous-puzzle-walkthrough.component.tsx
 msgid "Every other step is a named deduction you can check by hand."
@@ -231,7 +231,7 @@ msgstr "Chaque technique à motif de l’<0>index des techniques</0> de Suuudoku
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "Finnish mathematician Arto Inkala published AI Escargot in late 2006 and called it the world’s hardest sudoku. The 23 givens trace a spiral across the grid, which is where the name comes from — “escargot” is French for snail. Rated at roughly SE 10.6, it needs chains and forcing logic well beyond the fish and wing patterns that finish most “expert” puzzles, and it remains the puzzle most people mean when they first ask about the hardest sudoku ever made. Source: <0>SudokuWiki, “AI Escargot”</0>."
-msgstr "Le mathématicien finlandais Arto Inkala a publié AI Escargot fin 2006 et l’a qualifié de sudoku le plus difficile au monde. Les 23 chiffres donnés dessinent une spirale sur la grille, d’où le nom « escargot ». Coté à environ SE 10.6, il exige des chaînes et une logique de forçage bien au-delà des motifs fish et wing qui suffisent à terminer la plupart des grilles « expert », et il reste la grille à laquelle la plupart des gens pensent quand ils s’interrogent pour la première fois sur le sudoku le plus difficile jamais créé. Source : <0>SudokuWiki, “AI Escargot”</0>."
+msgstr "Le mathématicien finlandais Arto Inkala a publié AI Escargot fin 2006 et l’a qualifié de sudoku le plus difficile du monde. Les 23 chiffres donnés dessinent une spirale sur la grille, d’où le nom « escargot ». Coté à environ SE 10.6, il exige des chaînes ordinaires et forcées, bien au-delà des motifs fish et wing qui suffisent à terminer la plupart des grilles « expert », et il reste la grille à laquelle la plupart des gens pensent quand ils s’interrogent pour la première fois sur le sudoku le plus difficile jamais créé. Source : <0>SudokuWiki, “AI Escargot”</0>."
 
 #: src/famous-puzzle/component/hardest-sudoku-puzzles-reasoning.component.tsx
 msgid "For the same family of reasoning in shorter doses, play <0>Hell tier</0>, drawn from a bundled corpus that is verified for uniqueness and then filtered to boards that need a forcing chain, or print the <1>Hell sudoku PDF</1>. Hell is hard because of the technique it requires rather than the clue count; seventeen clues is a different fact about a puzzle than “hardest,” and the two get confused constantly — see the <2>17-clue sudoku guide</2> for why minimal and hard are not the same property. Measured on our own scale, Hell sits clearly past the generated Nightmare tier and still well below the puzzles on this page."
@@ -239,11 +239,11 @@ msgstr "Pour le même type de raisonnement à plus petites doses, jouez au <0>ni
 
 #: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
 msgid "Golden Nugget is a 21-clue sudoku posted to the Sudoku Players’ Forum as an open challenge, built to resist logical solving for as long as possible. It is commonly rated at SE 11.9, level with <0>Everest</0> at the top of the scale. Play the original grid below in your browser or in the app, print it, and follow the engine’s full solution further down."
-msgstr "Golden Nugget est un sudoku à 21 chiffres donnés posté sur le Sudoku Players’ Forum comme un défi ouvert, conçu pour résister le plus longtemps possible à la résolution logique. Il est généralement coté SE 11.9, à égalité avec l’<0>Everest</0> au sommet de l’échelle. Jouez ci-dessous la grille d’origine dans votre navigateur ou dans l’application, imprimez-la et suivez plus bas la solution complète du moteur."
+msgstr "Golden Nugget est un sudoku à 21 chiffres donnés posté sur le Sudoku Players’ Forum comme un défi ouvert, conçu pour résister le plus longtemps possible à la résolution logique. Il est généralement coté SE 11.9, à égalité avec <0>Everest</0> au sommet de l’échelle. Jouez à la grille d’origine ci-dessous dans votre navigateur ou dans l’application, imprimez-la et suivez plus bas la solution complète du moteur."
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
-msgid "Golden Nugget is a hand-crafted extreme puzzle posted to the Sudoku Players’ Forum as an open challenge, built for maximum resistance to logical solving. It is commonly cited at SE 11.9, level with Everest at the top of the scale, though — as with every puzzle at this end — the exact figure moves depending on which rater produced it. Source: <0>Sudoku Players’ Forum, “Golden Nugget challenge”</0>."
-msgstr "Golden Nugget est une grille extrême composée à la main, postée sur le Sudoku Players’ Forum comme un défi ouvert et conçue pour résister au maximum à la résolution logique. Elle est couramment citée à SE 11.9, à égalité avec l’Everest au sommet de l’échelle, même si, comme pour toutes les grilles de ce niveau, la valeur exacte varie selon l’évaluateur qui l’a produite. Source : <0>Sudoku Players’ Forum, “Golden Nugget challenge”</0>."
+msgid "Golden Nugget is an extreme puzzle posted to the Sudoku Players’ Forum as an open challenge, built for maximum resistance to logical solving. It is commonly cited at SE 11.9, level with Everest at the top of the scale, though — as with every puzzle at this end — the exact figure moves depending on which rater produced it. Source: <0>Sudoku Players’ Forum, “Golden Nugget challenge”</0>."
+msgstr "Golden Nugget est une grille extrême postée sur le Sudoku Players’ Forum comme un défi ouvert et conçue pour résister au maximum à la résolution logique. Elle est couramment citée à SE 11.9, à égalité avec Everest au sommet de l’échelle, même si, comme pour toutes les grilles de ce niveau, la valeur exacte varie selon l’évaluateur qui l’a produite. Source : <0>Sudoku Players’ Forum, “Golden Nugget challenge”</0>."
 
 #: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
 msgid "Golden Nugget sudoku FAQ"
@@ -251,7 +251,7 @@ msgstr "FAQ du sudoku Golden Nugget"
 
 #: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
 msgid "Golden Nugget was not a newspaper puzzle. It came out of the forum where the people who write sudoku rating programs compare their hardest finds, and it was posted there as a challenge for solvers to work through. Its reputation comes from that community rather than from publicity, which is why it is less famous than AI Escargot and considerably harder."
-msgstr "Golden Nugget n’était pas une grille de journal. Il vient du forum où les auteurs de programmes de cotation de sudoku comparent leurs trouvailles les plus difficiles, et il y a été posté comme un défi pour les solveurs. Sa réputation vient de cette communauté plutôt que de la publicité, c’est pourquoi il est moins célèbre qu’AI Escargot et nettement plus difficile."
+msgstr "Golden Nugget n’était pas une grille de journal. Il vient du forum où les auteurs de programmes de cotation de sudoku comparent leurs trouvailles les plus difficiles, et il y a été posté comme un défi à relever. Sa réputation vient de cette communauté plutôt que de la publicité, c’est pourquoi il est moins célèbre qu’AI Escargot et nettement plus difficile."
 
 #: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
 msgid "Golden Nugget, 21 givens, as posted to the Sudoku Players’ Forum."
@@ -322,7 +322,7 @@ msgstr "Infini"
 
 #: src/famous-puzzle/screen/everest-page.screen.tsx
 msgid "Inkala presented the puzzle as harder than AI Escargot, and it was widely reprinted as the hardest sudoku ever made. Independent raters agree it is a big step up: Sudoku Explainer style tools place it around SE 11.9, against roughly 10.6 for AI Escargot, which puts it level with Golden Nugget at the top of the scale the <0>difficulty rating guide</0> explains. At this height different rating programs disagree by several tenths, depending on which chain types they model."
-msgstr "Inkala a présenté cette grille comme plus difficile qu’AI Escargot, et elle a été largement reproduite comme le sudoku le plus difficile jamais créé. Les évaluateurs indépendants s’accordent sur un net cran au-dessus : les outils de type Sudoku Explainer la situent vers SE 11.9, contre environ 10.6 pour AI Escargot, ce qui la place à égalité avec Golden Nugget au sommet de l’échelle qu’explique le <0>guide de la cote de difficulté</0>. À cette hauteur, les programmes de cotation divergent de plusieurs dixièmes selon les types de chaînes qu’ils modélisent."
+msgstr "Inkala a présenté cette grille comme plus difficile qu’AI Escargot, et elle a été largement reproduite comme le sudoku le plus difficile jamais créé. Les évaluateurs indépendants s’accordent à y voir un net saut de difficulté : les outils de type Sudoku Explainer la situent vers SE 11.9, contre environ 10.6 pour AI Escargot, ce qui la place à égalité avec Golden Nugget au sommet de l’échelle qu’explique le <0>guide de la cote de difficulté</0>. À cette hauteur, les programmes de cotation divergent de plusieurs dixièmes selon les types de chaînes qu’ils modélisent."
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "Inkala’s Everest (2012)"
@@ -334,19 +334,19 @@ msgstr "Un sudoku avec moins de chiffres donnés est-il toujours plus difficile�
 
 #: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
 msgid "Is AI Escargot the hardest sudoku in the world?"
-msgstr "AI Escargot est-il le sudoku le plus difficile au monde ?"
+msgstr "AI Escargot est-il le sudoku le plus difficile du monde ?"
 
 #: src/famous-puzzle/screen/everest-page.screen.tsx
 msgid "Is Everest the hardest sudoku in the world?"
-msgstr "L’Everest est-il le sudoku le plus difficile au monde ?"
+msgstr "Everest est-il le sudoku le plus difficile du monde ?"
 
 #: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
 msgid "It has since been overtaken. Rating tools in the Sudoku Explainer tradition put AI Escargot around SE 10.6, while later puzzles, including Inkala’s own 2012 <0>Everest</0>, sit at the top of the scale near 11.9. It remains the classic first attempt for anyone who wants to feel what a record puzzle is like."
-msgstr "Il a depuis été dépassé. Les outils de cotation de la tradition Sudoku Explainer situent AI Escargot vers SE 10.6, tandis que des grilles plus récentes, dont l’<0>Everest</0> publié par Inkala lui-même en 2012, se placent au sommet de l’échelle, près de 11.9. Il reste le premier essai classique pour qui veut savoir ce que vaut une grille record."
+msgstr "Il a depuis été dépassé. Les outils de cotation de la tradition Sudoku Explainer situent AI Escargot vers SE 10.6, tandis que des grilles plus récentes, dont l’<0>Everest</0> publié par Inkala lui-même en 2012, se placent au sommet de l’échelle, près de 11.9. Il reste le premier essai classique pour qui veut savoir à quoi ressemble une grille record."
 
 #: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
 msgid "It is commonly rated around SE 10.9, which puts it among the hardest puzzles ever published, between AI Escargot and Everest."
-msgstr "Il est généralement coté vers SE 10.9, ce qui le place parmi les grilles les plus difficiles jamais publiées, entre AI Escargot et l’Everest."
+msgstr "Il est généralement coté vers SE 10.9, ce qui le place parmi les grilles les plus difficiles jamais publiées, entre AI Escargot et Everest."
 
 #: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
 msgid "It is commonly rated SE 11.9, at the very top of the Sudoku Explainer scale and well above AI Escargot at about 10.6."
@@ -358,15 +358,15 @@ msgstr "C’est l’une des rares grilles au sommet de l’échelle SE, vers 11.
 
 #: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
 msgid "It was presented as the hardest in 2006. Independent raters now place several later puzzles higher on the SE scale, including Everest, Golden Nugget and Platinum Blonde."
-msgstr "Il a été présenté comme le plus difficile en 2006. Des évaluateurs indépendants placent aujourd’hui plusieurs grilles plus récentes plus haut sur l’échelle SE, dont l’Everest, Golden Nugget et Platinum Blonde."
+msgstr "Il a été présenté comme le plus difficile en 2006. Des évaluateurs indépendants placent aujourd’hui plusieurs grilles plus récentes plus haut sur l’échelle SE, dont Everest, Golden Nugget et Platinum Blonde."
 
 #: src/famous-puzzle/screen/easter-monster-page.screen.tsx
 msgid "Its givens form an almost symmetrical pattern, and that symmetry is what made a human-sized proof possible at all. SudokuOne calls it perhaps the most difficult sudoku ever solved without a computer solver. It is not part of the Suuudokuuu Infinity corpus."
-msgstr "Ses chiffres donnés forment un motif presque symétrique, et c’est cette symétrie qui a rendu possible une démonstration à taille humaine. SudokuOne le qualifie de sudoku peut-être le plus difficile jamais résolu sans solveur informatique. Il ne fait pas partie du corpus Infini de Suuudokuuu."
+msgstr "Ses chiffres donnés forment un motif presque symétrique, et c’est cette symétrie qui a rendu possible une démonstration à taille humaine. SudokuOne y voit peut-être le sudoku le plus difficile jamais résolu sans solveur informatique. Il ne fait pas partie du corpus Infini de Suuudokuuu."
 
 #: src/famous-puzzle/screen/kolk-page.screen.tsx
 msgid "Kolk is a 22-clue sudoku from the Sudoku Players’ Forum list of the hardest known puzzles, where it is rated SE 11.9 — the same top-of-scale figure as <0>Golden Nugget</0>. It never had the newspaper fame of AI Escargot, which makes it a good test of whether a famous name or the grid itself is what makes a puzzle hard. Play it below, print it, or follow the engine’s solution."
-msgstr "Kolk est un sudoku à 22 chiffres donnés issu de la liste des grilles les plus difficiles connues du Sudoku Players’ Forum, où il est coté SE 11.9, la même valeur sommitale que <0>Golden Nugget</0>. Il n’a jamais eu dans les journaux la célébrité d’AI Escargot, ce qui en fait un bon test pour savoir si c’est un nom connu ou la grille elle-même qui rend une grille difficile. Jouez-le ci-dessous, imprimez-le ou suivez la solution du moteur."
+msgstr "Kolk est un sudoku à 22 chiffres donnés issu de la liste des grilles les plus difficiles connues du Sudoku Players’ Forum, où il est coté SE 11.9, au sommet de l’échelle, comme <0>Golden Nugget</0>. Il n’a jamais eu dans les journaux la célébrité d’AI Escargot, ce qui en fait un bon test pour savoir si c’est un nom connu ou la grille elle-même qui fait la difficulté. Jouez-y ci-dessous, imprimez-le ou suivez la solution du moteur."
 
 #: src/famous-puzzle/screen/kolk-page.screen.tsx
 msgid "Kolk, 22 givens, as listed on the Sudoku Players’ Forum."
@@ -374,7 +374,7 @@ msgstr "Kolk, 22 chiffres donnés, tel que répertorié sur le Sudoku Players’
 
 #: src/famous-puzzle/screen/silver-plate-page.screen.tsx
 msgid "Like <0>Kolk</0>, Silver Plate is one of the named grids in the forum’s long-running “hardest sudokus” thread, the list where solvers collect and rate the hardest grids they find. The figure here is the forum’s published rating, carried by the Suuudokuuu <1>Infinity</1> corpus, not a Suuudokuuu measurement."
-msgstr "Comme <0>Kolk</0>, Silver Plate est l’une des grilles nommées du fil « hardest sudokus » ouvert de longue date sur le forum, la liste où les solveurs rassemblent et cotent les grilles les plus difficiles qu’ils trouvent. La valeur indiquée ici est la cote publiée par le forum, reprise par le corpus <1>Infini</1> de Suuudokuuu, et non une mesure de Suuudokuuu."
+msgstr "Comme <0>Kolk</0>, Silver Plate est l’une des grilles nommées du fil « hardest sudokus » ouvert de longue date sur le forum, la liste où les résolveurs rassemblent et cotent les grilles les plus difficiles qu’ils trouvent. La valeur indiquée ici est la cote publiée par le forum, reprise par le corpus <1>Infini</1> de Suuudokuuu, et non une mesure de Suuudokuuu."
 
 #: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Medium"
@@ -386,7 +386,7 @@ msgstr "D’autres grilles record : Kolk et Silver Plate"
 
 #: src/rating/component/sudoku-difficulty-rating-faq.component.tsx
 msgid "Most puzzles sold as expert need fish and wing patterns, which sit in the 3 to 4 range, well below the forcing-chain territory above 7.0 where record puzzles like AI Escargot and Everest live. Expert is a marketing label, not a rating band."
-msgstr "La plupart des grilles vendues comme « expert » exigent des motifs fish et wing, situés entre 3 et 4, bien en dessous du territoire des chaînes forcées, au-delà de 7.0, où vivent les grilles record comme AI Escargot et l’Everest. « Expert » est une étiquette commerciale, pas une plage de cotes."
+msgstr "La plupart des grilles vendues comme « expert » exigent des motifs fish et wing, situés entre 3 et 4, bien en dessous du territoire des chaînes forcées, au-delà de 7.0, où l’on trouve des grilles record comme AI Escargot et Everest. « Expert » est une étiquette commerciale, pas une plage de cotes."
 
 #: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Newbie"
@@ -394,7 +394,7 @@ msgstr "Novice"
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "Newbie and Easy are the two singles tiers, and they are genuinely different puzzles even though they share an SE range: a Newbie board falls to full houses and naked singles, an Easy board provably does not and needs a <0>hidden single</0>. They overlap on the scale only because SE prices a hidden single at 1.5, below a naked single at 2.3. Medium is the intersections-and-subsets tier at SE {mediumRatingRange}, Hard the fish-and-wings tier at SE {hardRatingRange}, and Nightmare the chain tier at SE {nightmareRatingRange}, capped at AIC. Hell is drawn from a verified corpus rather than generated to a band, and it is selected by technique, not by <1>clue count</1>: every Hell board needs a forcing chain, so none of them can be finished with anything Nightmare allows. Our sample measures it at SE {hellRatingRange}."
-msgstr "Novice et Facile sont les deux niveaux à singletons, et ce sont des grilles réellement différentes même si elles partagent une plage SE : une grille Novice cède à la dernière case libre et aux singletons nus, une grille Facile prouvablement pas, elle a besoin d’un <0>singleton caché</0>. Elles ne se chevauchent sur l’échelle que parce que SE cote un singleton caché à 1.5, en dessous d’un singleton nu à 2.3. Moyen est le niveau des intersections et sous-ensembles, à SE {mediumRatingRange}, Difficile celui des fish et wings, à SE {hardRatingRange}, et Cauchemar celui des chaînes, à SE {nightmareRatingRange}, plafonné à l’AIC. Enfer est tiré d’un corpus vérifié plutôt que généré pour une plage, et il est sélectionné d’après la technique, pas d’après le <1>nombre de chiffres donnés</1> : chaque grille Enfer exige une chaîne forcée, aucune ne peut donc être terminée avec ce que Cauchemar autorise. Notre échantillon la mesure à SE {hellRatingRange}."
+msgstr "Novice et Facile sont les deux niveaux à singletons, et ce sont des grilles réellement différentes même si elles partagent une plage SE : une grille Novice cède à la dernière case libre et aux singletons nus, alors qu’il est établi qu’une grille Facile n’y cède pas et a besoin d’un <0>singleton caché</0>. Elles ne se chevauchent sur l’échelle que parce que SE cote un singleton caché à 1.5, en dessous d’un singleton nu à 2.3. Moyen est le niveau des intersections et sous-ensembles (SE {mediumRatingRange}), Difficile celui des fish et wings (SE {hardRatingRange}) et Cauchemar celui des chaînes (SE {nightmareRatingRange}), plafonné à l’AIC. Enfer est tiré d’un corpus vérifié plutôt que généré pour une plage, et il est sélectionné d’après la technique, pas d’après le <1>nombre de chiffres donnés</1> : chaque grille Enfer exige une chaîne forcée, aucune ne peut donc être terminée avec ce que Cauchemar autorise. Notre échantillon le mesure à SE {hellRatingRange}."
 
 #: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Nightmare"
@@ -406,7 +406,7 @@ msgstr "Non. Le nombre de chiffres donnés et la difficulté logique sont deux p
 
 #: src/rating/component/sudoku-difficulty-rating-faq.component.tsx
 msgid "No. In our sample, {mediumClueCount}-clue Medium boards measure SE {mediumRatingRange} and {hardClueCount}-clue Hard boards measure SE {hardRatingRange} — one clue apart, a whole technique band apart. Our Hell boards carry anywhere from {HELL_CORPUS_MINIMUM_GIVEN_COUNT} to {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} clues, some of them more than {nightmareClueCount}-clue Nightmare, yet every one needs a forcing chain that Nightmare never asks for."
-msgstr "Non. Dans notre échantillon, les grilles Moyen à {mediumClueCount} chiffres donnés mesurent SE {mediumRatingRange} et les grilles Difficile à {hardClueCount} chiffres donnés SE {hardRatingRange} : un chiffre d’écart, toute une plage de techniques d’écart. Nos grilles Enfer comptent de {HELL_CORPUS_MINIMUM_GIVEN_COUNT} à {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} chiffres donnés, certaines plus que le niveau Cauchemar à {nightmareClueCount} chiffres donnés, et pourtant chacune exige une chaîne forcée que Cauchemar ne demande jamais."
+msgstr "Non. Dans notre échantillon, les grilles Moyen à {mediumClueCount} chiffres donnés se mesurent à SE {mediumRatingRange} et les grilles Difficile à {hardClueCount} chiffres donnés à SE {hardRatingRange} : un seul chiffre de différence, mais toute une plage de techniques d’écart. Nos grilles Enfer comptent de {HELL_CORPUS_MINIMUM_GIVEN_COUNT} à {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} chiffres donnés, certaines plus que le niveau Cauchemar à {nightmareClueCount} chiffres donnés, et pourtant chacune exige une chaîne forcée que Cauchemar ne demande jamais."
 
 #: src/famous-puzzle/component/famous-puzzle-board.component.tsx
 msgid "none we can attribute"
@@ -417,7 +417,7 @@ msgid "open ended"
 msgstr "sans limite haute"
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
-msgid "Our rater prices the SE ladder up to forcing chains and nets, and no further. A board whose cheapest path needs something past that comes back as exactly {SE_RATING_CEILING} with a ceiling flag rather than a fabricated 10 or 11 — so a rating of {SE_RATING_CEILING} on this site should be read as “{SE_RATING_CEILING} or above”, never as a precise score. That matters at the top of the scale: the record puzzles on our <0>hardest sudoku puzzles</0> page are quoted at values independent raters publish, because our own engine would report them at the ceiling. The same goes for <1>Infinity</1>, the tier that serves those record puzzles, which is why it quotes published ratings and sits outside the measured sample on this page. Nothing else we serve comes close: no board in the sample below reached the ceiling, and the “past our detectors” column is {hellBeyondLadderPuzzleCount} of {hellSampleSize} in every tier, so nothing on this page rests on a puzzle the registry could not finish. You can watch the same registry work step by step in the <2>sudoku solver</2>."
+msgid "Our rater prices the SE ladder up to forcing chains and nets, and no further. A board whose cheapest path needs something past that comes back as exactly {SE_RATING_CEILING} with a ceiling flag rather than a fabricated 10 or 11 — so a rating of {SE_RATING_CEILING} on this site should be read as “{SE_RATING_CEILING} or above”, never as a precise score. That matters at the top of the scale: the record puzzles on our <0>hardest sudoku puzzles</0> page are quoted at values independent raters publish, because our own engine would report them at the ceiling. The same goes for <1>Infinity</1>, the tier that serves those record puzzles, which is why it quotes published ratings and sits outside the measured sample on this page. Nothing else we serve comes close: no board in the sample reached the ceiling, and the “past our detectors” column is {hellBeyondLadderPuzzleCount} of {hellSampleSize} in every tier, so nothing on this page rests on a puzzle the registry could not finish. You can watch the same registry work step by step in the <2>sudoku solver</2>."
 msgstr "Notre évaluateur chiffre l’échelle SE jusqu’aux chaînes et réseaux forcés, et pas au-delà. Une grille dont le chemin le moins coûteux exige davantage ressort à exactement {SE_RATING_CEILING}, avec un indicateur de plafond, plutôt qu’avec un 10 ou un 11 inventé : une cote de {SE_RATING_CEILING} sur ce site se lit donc « {SE_RATING_CEILING} ou plus », jamais comme un score précis. Cela compte au sommet de l’échelle : les grilles record de notre page sur les <0>sudokus les plus difficiles</0> sont citées aux valeurs publiées par des évaluateurs indépendants, car notre propre moteur les indiquerait au plafond. Il en va de même pour <1>Infini</1>, le niveau qui propose ces grilles record : il cite donc des cotes publiées et reste hors de l’échantillon mesuré sur cette page. Rien d’autre de ce que nous proposons n’en approche : aucune grille de l’échantillon ci-dessous n’a atteint le plafond, et la colonne « Au-delà de nos détecteurs » affiche {hellBeyondLadderPuzzleCount} sur {hellSampleSize} dans chaque niveau, si bien que rien sur cette page ne repose sur une grille que le registre n’a pas pu terminer. Vous pouvez voir ce même registre travailler pas à pas dans le <2>solveur de sudoku</2>."
 
 #: src/rating/component/tier-band-requirement.component.tsx
@@ -434,15 +434,15 @@ msgstr "Au-delà de nos détecteurs"
 
 #: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
 msgid "Platinum Blonde comes from the era when solvers raced to find grids that defeated every named technique. Rather than being designed around a pattern a human would recognise, it was found by searching for resistance to logic, and the difficulty only shows once ordinary subsets and fish run out and the solve has to fall back on chains and nets that span the whole board."
-msgstr "Platinum Blonde date de l’époque où les solveurs rivalisaient pour trouver des grilles qui mettaient en échec toutes les techniques nommées. Au lieu d’être conçue autour d’un motif qu’un humain reconnaîtrait, elle a été trouvée en cherchant la résistance à la logique, et la difficulté n’apparaît qu’une fois épuisés les sous-ensembles et fish ordinaires, quand la résolution doit se rabattre sur des chaînes et des réseaux couvrant toute la grille."
+msgstr "Platinum Blonde date de l’époque où les résolveurs rivalisaient pour trouver des grilles qui mettaient en échec toutes les techniques nommées. Au lieu d’être conçue autour d’un motif qu’un humain reconnaîtrait, elle a été trouvée en cherchant la résistance à la logique, et la difficulté n’apparaît qu’une fois épuisés les sous-ensembles et fish ordinaires, quand la résolution doit se rabattre sur des chaînes et des réseaux couvrant toute la grille."
 
 #: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
 msgid "Platinum Blonde is a 21-clue sudoku built specifically to push the Sudoku Explainer scale, and it is commonly rated around SE 10.9 — above AI Escargot, below Everest and Golden Nugget. Its givens run in a band from the top-right corner to the bottom-left, so the opening looks deceptively open. Play it below, print it, or read the engine’s solution."
-msgstr "Platinum Blonde est un sudoku à 21 chiffres donnés construit spécialement pour pousser l’échelle Sudoku Explainer, généralement coté vers SE 10.9 : au-dessus d’AI Escargot, en dessous de l’Everest et de Golden Nugget. Ses chiffres donnés forment une bande allant du coin supérieur droit au coin inférieur gauche, si bien que le début paraît faussement ouvert. Jouez-le ci-dessous, imprimez-le ou lisez la solution du moteur."
+msgstr "Platinum Blonde est un sudoku à 21 chiffres donnés construit spécialement pour pousser l’échelle Sudoku Explainer à ses limites, et généralement coté vers SE 10.9 : au-dessus d’AI Escargot, en dessous d’Everest et de Golden Nugget. Ses chiffres donnés forment une bande allant du coin supérieur droit au coin inférieur gauche, si bien que le début paraît faussement ouvert. Jouez-y ci-dessous, imprimez-le ou lisez la solution du moteur."
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "Platinum Blonde is a computer-generated puzzle built specifically to push the SE scale, commonly cited at roughly SE 10.9. Its 21 givens run in a band from the top-right corner to the bottom-left, so the opening looks deceptively open — the difficulty only shows up once ordinary subset and fish techniques run out and the solve has to fall back on chains and coloring nets that span the whole board at once. Source: <0>sci.math, “Platinum Blonde”</0>."
-msgstr "Platinum Blonde est une grille générée par ordinateur, construite spécialement pour pousser l’échelle SE, couramment citée à environ SE 10.9. Ses 21 chiffres donnés forment une bande allant du coin supérieur droit au coin inférieur gauche, si bien que le début paraît faussement ouvert : la difficulté n’apparaît qu’une fois épuisées les techniques ordinaires de sous-ensembles et de fish, quand la résolution doit se rabattre sur des chaînes et des réseaux de coloriage couvrant toute la grille à la fois. Source : <0>sci.math, “Platinum Blonde”</0>."
+msgstr "Platinum Blonde est une grille générée par ordinateur, construite spécialement pour pousser l’échelle SE à ses limites et couramment citée à environ SE 10.9. Ses 21 chiffres donnés forment une bande allant du coin supérieur droit au coin inférieur gauche, si bien que le début paraît faussement ouvert : la difficulté n’apparaît qu’une fois épuisées les techniques ordinaires de sous-ensembles et de fish, quand la résolution doit se rabattre sur des chaînes et des réseaux de coloriage couvrant toute la grille à la fois. Source : <0>sci.math, “Platinum Blonde”</0>."
 
 #: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
 msgid "Platinum Blonde sudoku FAQ"
@@ -491,15 +491,15 @@ msgstr "Nombre de grilles, sur {RATING_SAMPLE_SIZE} par niveau, qui ont exigé c
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "Read the clue column and the band column against each other. Medium starts with {mediumClueCount} clues and Hard with {hardClueCount} — a difference of one given — yet no Medium board in the sample needs a fish or a wing and every Hard board does. Nightmare removes one more clue and moves an entire band, from wings to chains. Meanwhile Newbie hands you {newbieClueCount} clues and Nightmare {nightmareClueCount}, {newbieToNightmareClueDrop} fewer, across a span that runs from SE {newbieRatingRange} to SE {nightmareRatingRange}. Clue count is not what separates these tiers; the technique contract is. The full argument lives in our <0>clues versus difficulty guide</0>."
-msgstr "Lisez la colonne des chiffres donnés en regard de la colonne des plages. Moyen commence avec {mediumClueCount} chiffres donnés et Difficile avec {hardClueCount}, soit un chiffre d’écart, et pourtant aucune grille Moyen de l’échantillon n’a besoin d’un fish ou d’un wing, alors que toutes les grilles Difficile en ont besoin. Cauchemar retire encore un chiffre et franchit toute une plage, des wings aux chaînes. Pendant ce temps, Novice vous donne {newbieClueCount} chiffres et Cauchemar {nightmareClueCount}, soit {newbieToNightmareClueDrop} de moins, sur une étendue allant de SE {newbieRatingRange} à SE {nightmareRatingRange}. Ce n’est pas le nombre de chiffres donnés qui sépare ces niveaux, mais le contrat de techniques. L’argumentation complète se trouve dans notre <0>guide sur les chiffres donnés et la difficulté</0>."
+msgstr "Lisez la colonne des chiffres donnés en regard de la colonne des plages. Moyen commence avec {mediumClueCount} chiffres donnés et Difficile avec {hardClueCount}, soit un chiffre d’écart, et pourtant aucune grille Moyen de l’échantillon n’a besoin d’un fish ou d’un wing, alors que toutes les grilles Difficile en ont besoin. Cauchemar retire encore un chiffre et franchit toute une plage, des wings aux chaînes. Novice, lui, vous donne {newbieClueCount} chiffres et Cauchemar {nightmareClueCount}, soit {newbieToNightmareClueDrop} de moins ; sur l’échelle, Novice se mesure à SE {newbieRatingRange} et Cauchemar à SE {nightmareRatingRange}. Ce n’est pas le nombre de chiffres donnés qui sépare ces niveaux, mais les techniques que chacun garantit. L’argumentation complète se trouve dans notre <0>guide chiffres donnés et difficulté</0>."
 
 #: src/rating/component/sudoku-difficulty-rating-summary.component.tsx
 msgid "Record-puzzle landmarks are figures their publishers and the sudoku-solving community report, not our own measurement: <0>AI Escargot</0> near SE 10.6, Platinum Blonde near SE 10.9, Arto Inkala’s Everest near SE 11.9."
-msgstr "Les repères donnés pour les grilles record sont les valeurs rapportées par leurs auteurs et par la communauté des solveurs, et non nos propres mesures : <0>AI Escargot</0> vers SE 10.6, Platinum Blonde vers SE 10.9, l’Everest d’Arto Inkala vers SE 11.9."
+msgstr "Les repères cités pour les grilles record sont les valeurs données par ceux qui les ont publiées et par la communauté des résolveurs, et non nos propres mesures : <0>AI Escargot</0> vers SE 10.6, Platinum Blonde vers SE 10.9, l’Everest d’Arto Inkala vers SE 11.9."
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "Researchers rate that reasoning depth with SE (Sudoku Explainer), a community-standard 1.0–12.0 scale that scores a puzzle by the hardest technique its optimal solve path requires — our <0>sudoku difficulty rating guide</0> explains how the technique ladder becomes a number. Suuudokuuu does rate every puzzle it generates, but our source-available rater prices the ladder only as far as forcing chains and reports {SE_RATING_CEILING} with a ceiling flag above that — so it returns that same figure for every puzzle below. The values quoted here are attributed to their publishers and to the sudoku-solving community that maintains SE-based difficulty trackers, not to our own rater — no single figure below is a Suuudokuuu measurement, and different SE implementations are known to disagree by several tenths at this end of the scale, which is why we attribute rather than link to one disputed number."
-msgstr "Les spécialistes notent cette profondeur de raisonnement avec SE (Sudoku Explainer), une échelle de 1.0 à 12.0 qui fait référence dans la communauté et classe une grille selon la technique la plus difficile qu’exige son chemin de résolution optimal. Notre <0>guide de la cote de difficulté au sudoku</0> explique comment l’échelle des techniques devient un nombre. Suuudokuuu cote bien chaque grille qu’il génère, mais notre évaluateur, au code source disponible, ne chiffre l’échelle que jusqu’aux chaînes forcées et indique {SE_RATING_CEILING} avec un indicateur de plafond au-delà : il renvoie donc cette même valeur pour chacune des grilles ci-dessous. Les valeurs citées ici sont attribuées à leurs auteurs et à la communauté des solveurs qui tient à jour des relevés de difficulté fondés sur SE, pas à notre évaluateur. Aucun chiffre ci-dessous n’est une mesure de Suuudokuuu, et les implémentations de SE divergent notoirement de plusieurs dixièmes à cette extrémité de l’échelle. C’est pourquoi nous indiquons l’origine des valeurs au lieu de renvoyer à un seul nombre contesté."
+msgstr "Les spécialistes notent cette profondeur de raisonnement avec SE (Sudoku Explainer), une échelle de 1.0 à 12.0 qui fait référence dans la communauté et classe une grille selon la technique la plus difficile qu’exige son chemin de résolution optimal. Notre <0>guide de la cote de difficulté du sudoku</0> explique comment l’échelle des techniques devient un nombre. Suuudokuuu cote bien chaque grille qu’il génère, mais notre évaluateur, au code source disponible, ne chiffre l’échelle que jusqu’aux chaînes forcées et indique {SE_RATING_CEILING} avec un indicateur de plafond au-delà : il renvoie donc cette même valeur pour chacune des grilles ci-dessous. Les valeurs citées ici proviennent de ceux qui les ont publiées et de la communauté des résolveurs qui tient à jour des relevés de difficulté fondés sur SE, pas de notre évaluateur. Aucun chiffre ci-dessous n’est une mesure de Suuudokuuu, et les implémentations de SE divergent notoirement de plusieurs dixièmes à cette extrémité de l’échelle. C’est pourquoi nous indiquons l’origine des valeurs au lieu de renvoyer à un seul nombre contesté."
 
 #: src/rating/component/tier-ladder-table.component.tsx
 msgid "SE range"
@@ -515,7 +515,7 @@ msgstr "Voir toutes les étapes sur la page en anglais"
 
 #: src/famous-puzzle/screen/silver-plate-page.screen.tsx
 msgid "Silver Plate is a 21-clue sudoku from the Sudoku Players’ Forum list of the hardest known puzzles, rated SE 11.5 there — a notch below the 11.9 grids at the very top and still far beyond anything a newspaper prints. Play it below, print it, or follow the engine’s solution further down."
-msgstr "Silver Plate est un sudoku à 21 chiffres donnés issu de la liste des grilles les plus difficiles connues du Sudoku Players’ Forum, où il est coté SE 11.5 : un cran sous les grilles à 11.9 du sommet, et toujours bien au-delà de tout ce qu’un journal imprime. Jouez-le ci-dessous, imprimez-le ou suivez plus bas la solution du moteur."
+msgstr "Silver Plate est un sudoku à 21 chiffres donnés issu de la liste des grilles les plus difficiles connues du Sudoku Players’ Forum, où il est coté SE 11.5 : un cran sous les grilles à 11.9 du sommet, et toujours bien au-delà de tout ce qu’un journal imprime. Jouez-y ci-dessous, imprimez-le ou suivez plus bas la solution du moteur."
 
 #: src/famous-puzzle/screen/silver-plate-page.screen.tsx
 msgid "Silver Plate, 21 givens, as listed on the Sudoku Players’ Forum."
@@ -551,23 +551,23 @@ msgstr "Source : <0>SudokuWiki, “Arto Inkala Sudoku”</0>. La cote est la va
 
 #: src/famous-puzzle/screen/easter-monster-page.screen.tsx
 msgid "Sources: <0>Hanson and Marans, “Easter Monster”</0> and <1>SudokuOne, “A General Sudoku Logic”</1>. The other record grids are on the <2>hardest sudoku puzzles</2> page."
-msgstr "Sources : <0>Hanson and Marans, “Easter Monster”</0> et <1>SudokuOne, “A General Sudoku Logic”</1>. Les autres grilles record se trouvent sur la page des <2>sudokus les plus difficiles</2>."
+msgstr "Sources : <0>Hanson et Marans, “Easter Monster”</0> et <1>SudokuOne, “A General Sudoku Logic”</1>. Les autres grilles record se trouvent sur la page des <2>sudokus les plus difficiles</2>."
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "Sudoku difficulty rating"
-msgstr "Cote de difficulté au sudoku"
+msgstr "Cote de difficulté du sudoku"
 
 #: src/rating/component/sudoku-difficulty-rating-faq.component.tsx
 msgid "Sudoku difficulty rating FAQ"
-msgstr "FAQ sur la cote de difficulté au sudoku"
+msgstr "FAQ sur la cote de difficulté du sudoku"
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "Sudoku Explainer, the Java solver the scale is named after, solves a puzzle the way a disciplined human would: it tries the cheapest technique it knows, applies the one step that technique justifies, and starts over. Each technique carries a fixed cost, and the puzzle’s rating is the highest cost the solver had to pay anywhere along that path. A grid that never needs more than a <0>hidden single</0> is rated at the hidden-single cost no matter how many of them it takes. That single-worst-step rule is what makes SE a difficulty measure rather than a length measure — and it is the number behind almost every “world’s hardest sudoku” claim, including the puzzles on our <1>hardest sudoku puzzles</1> page, where every landmark rating is attributed to its publisher or to the wider solving community rather than measured by our own rater."
-msgstr "Sudoku Explainer, le solveur Java qui a donné son nom à l’échelle, résout une grille comme le ferait un humain discipliné : il essaie la technique la moins coûteuse qu’il connaît, applique la seule étape qu’elle justifie, puis recommence. Chaque technique a un coût fixe, et la cote de la grille est le coût le plus élevé que le solveur a dû payer sur ce chemin. Une grille qui n’exige jamais plus qu’un <0>singleton caché</0> reçoit la cote du singleton caché, quel qu’en soit le nombre nécessaire. C’est cette règle de l’étape la plus difficile qui fait de SE une mesure de difficulté plutôt que de longueur, et c’est le nombre qui se cache derrière presque toutes les affirmations sur le « sudoku le plus difficile au monde », y compris pour les grilles de notre page sur les <1>sudokus les plus difficiles</1>, où chaque cote repère est attribuée à son auteur ou à la communauté des solveurs plutôt que mesurée par notre évaluateur."
+msgstr "Sudoku Explainer, le solveur Java qui a donné son nom à l’échelle, résout une grille comme le ferait un humain discipliné : il essaie la technique la moins coûteuse qu’il connaît, applique la seule étape qu’elle justifie, puis recommence. Chaque technique a un coût fixe, et la cote de la grille est le coût le plus élevé que le solveur a dû payer sur ce chemin. Une grille qui n’exige jamais plus qu’un <0>singleton caché</0> reçoit la cote du singleton caché, quel qu’en soit le nombre nécessaire. C’est cette règle de l’étape la plus difficile qui fait de SE une mesure de difficulté plutôt que de longueur, et c’est le nombre qui se cache derrière presque toutes les affirmations sur le « sudoku le plus difficile du monde », y compris pour les grilles de notre page sur les <1>sudokus les plus difficiles</1>, où chaque cote repère est attribuée à ceux qui l’ont publiée ou à la communauté des résolveurs plutôt que mesurée par notre évaluateur."
 
 #: src/famous-puzzle/component/famous-puzzle-board.component.tsx
 msgid "Suuudokuuu rater"
-msgstr "Évaluateur Suuudokuuu"
+msgstr "Évaluateur de Suuudokuuu"
 
 #: src/rating/component/sudoku-difficulty-rating-summary.component.tsx
 msgid "Suuudokuuu rates every puzzle it creates. Our source-available rating package scores a board the moment it is generated, and reports {SE_RATING_CEILING} with a ceiling flag rather than guessing when a board runs past what it can price."
@@ -595,19 +595,19 @@ msgstr "La solution d’Easter Monster, pas à pas"
 
 #: src/famous-puzzle/screen/easter-monster-page.screen.tsx
 msgid "The engine’s route is not Hanson and Marans’ route. Theirs is one long, hand-built argument that exploits the symmetry; the engine has no notion of symmetry and grinds forward one cheapest step at a time. Replay any of its steps in the <0>step-by-step solver</0> to see it on a live board."
-msgstr "La route du moteur n’est pas celle de Hanson et Marans. La leur est une longue démonstration construite à la main qui exploite la symétrie ; le moteur ignore toute notion de symétrie et avance laborieusement, une étape la moins coûteuse après l’autre. Rejouez n’importe laquelle de ses étapes dans le <0>solveur pas à pas</0> pour la voir sur une grille réelle."
+msgstr "Le moteur ne suit pas le chemin de Hanson et Marans. Le leur est une longue démonstration construite à la main, qui exploite la symétrie ; le moteur, lui, ignore toute notion de symétrie et avance laborieusement, toujours par l’étape la moins coûteuse. Rejouez n’importe laquelle de ses étapes dans le <0>solveur pas à pas</0> pour la voir sur une grille interactive."
 
 #: src/famous-puzzle/screen/everest-page.screen.tsx
 msgid "The Everest solution, step by step"
-msgstr "La solution de l’Everest, pas à pas"
+msgstr "La solution d’Everest, pas à pas"
 
 #: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
 msgid "The forcing chains are the heart of it. A <0>Nishio forcing chain</0> supposes one candidate is true and follows the singles it forces until a cell runs out of candidates, which proves the supposition false. To check any single step yourself, paste the grid into the <1>step-by-step solver</1> and replay it on a live board."
-msgstr "Les chaînes forcées sont le cœur de l’affaire. Une <0>chaîne forcée Nishio</0> suppose qu’un candidat est vrai et suit les singletons qu’il force jusqu’à ce qu’une case n’ait plus de candidat, ce qui prouve que l’hypothèse est fausse. Pour vérifier vous-même une étape, collez la grille dans le <1>solveur pas à pas</1> et rejouez-la sur une grille réelle."
+msgstr "Les chaînes forcées sont le cœur de l’affaire. Une <0>chaîne forcée Nishio</0> suppose qu’un candidat est vrai et suit les singletons qu’il force jusqu’à ce qu’une case n’ait plus de candidat, ce qui prouve que l’hypothèse est fausse. Pour vérifier vous-même une étape, collez la grille dans le <1>solveur pas à pas</1> et rejouez-la sur une grille interactive."
 
 #: src/famous-puzzle/screen/kolk-page.screen.tsx
 msgid "The forum’s “hardest sudokus” thread is the long-running list where solvers collect and rate the hardest grids they find, and Kolk is one of the named grids on it. Its rating is the forum’s published figure, carried by the Suuudokuuu <0>Infinity</0> corpus, not a Suuudokuuu measurement."
-msgstr "Le fil « hardest sudokus » du forum est la liste, tenue de longue date, où les solveurs rassemblent et cotent les grilles les plus difficiles qu’ils trouvent, et Kolk est l’une des grilles nommées qui y figurent. Sa cote est la valeur publiée par le forum, reprise par le corpus <0>Infini</0> de Suuudokuuu, et non une mesure de Suuudokuuu."
+msgstr "Le fil « hardest sudokus » du forum est la liste, tenue de longue date, où les résolveurs rassemblent et cotent les grilles les plus difficiles qu’ils trouvent, et Kolk est l’une des grilles nommées qui y figurent. Sa cote est la valeur publiée par le forum, reprise par le corpus <0>Infini</0> de Suuudokuuu, et non une mesure de Suuudokuuu."
 
 #: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
 msgid "The Golden Nugget solution, step by step"
@@ -615,7 +615,7 @@ msgstr "La solution de Golden Nugget, pas à pas"
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "The hardest sudoku puzzles in the world are not the ones with the fewest clues. They are a small set of hand-crafted or computer-searched grids built specifically to defeat every named human solving technique, leaving only long forcing chains and speculative trial branches to close them out. Clue count decides how much a puzzle gives you up front; it says almost nothing about how far you have to reason once the easy placements run out, and every puzzle on this page proves it."
-msgstr "Les sudokus les plus difficiles au monde ne sont pas ceux qui ont le moins de chiffres donnés. Il s’agit d’un petit ensemble de grilles composées à la main ou trouvées par ordinateur, construites spécialement pour mettre en échec toutes les techniques humaines nommées, ne laissant que de longues chaînes forcées et des essais hypothétiques pour les achever. Le nombre de chiffres donnés détermine ce que la grille vous offre au départ ; il ne dit presque rien de la distance à parcourir par le raisonnement une fois les placements faciles épuisés, et chaque grille de cette page le prouve."
+msgstr "Les sudokus les plus difficiles du monde ne sont pas ceux qui ont le moins de chiffres donnés. Il s’agit d’un petit ensemble de grilles composées à la main ou trouvées par ordinateur, construites spécialement pour mettre en échec toutes les techniques humaines nommées, ne laissant que de longues chaînes forcées et des essais hypothétiques pour les achever. Le nombre de chiffres donnés détermine ce que la grille vous offre au départ ; il ne dit presque rien de la distance à parcourir par le raisonnement une fois les placements faciles épuisés, et chaque grille de cette page le prouve."
 
 #: src/famous-puzzle/screen/kolk-page.screen.tsx
 msgid "The Kolk solution, step by step"
@@ -623,7 +623,7 @@ msgstr "La solution de Kolk, pas à pas"
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "The ladder runs from the techniques every beginner uses to the ones almost nobody applies unaided. Singles occupy the bottom, with the hidden single pinned at 1.5. Intersections and subsets — pointing pairs, box-line reductions, naked and hidden pairs — sit above the singles and below the fish patterns. Basic fish carry published values: an <0>X-Wing</0> is 3.2 and a <1>swordfish</1> is 3.8. Above them sit the wings and chains — <2>XY-Wing</2>, <3>X-Chain</3>, <4>XY-Chain</4>, <5>simple coloring</5> and <6>AIC</6> — and above those, forcing chains and nets, which start at 7.0 and carry every puzzle in the 8.0-and-up range. Our rating package implements that table directly, and it is honest about where it stops: a board whose cheapest solve path needs something the detectors cannot price comes back as {SE_RATING_CEILING} with a ceiling flag set, never as an invented number."
-msgstr "L’échelle va des techniques que tout débutant utilise à celles que presque personne n’applique sans aide. Les singletons occupent le bas, le singleton caché étant fixé à 1.5. Les intersections et sous-ensembles (paires pointées, réductions bloc-ligne, paires nues et cachées) se placent au-dessus des singletons et sous les motifs fish. Les fish de base ont des valeurs publiées : un <0>X-Wing</0> vaut 3.2 et un <1>swordfish</1> 3.8. Au-dessus viennent les wings et les chaînes (<2>XY-Wing</2>, <3>X-Chain</3>, <4>XY-Chain</4>, <5>coloriage simple</5> et <6>AIC</6>), puis les chaînes et réseaux forcés, qui commencent à 7.0 et portent toutes les grilles à partir de 8.0. Notre module de cotation applique directement ce tableau et dit franchement où il s’arrête : une grille dont le chemin de résolution le moins coûteux exige quelque chose que les détecteurs ne savent pas chiffrer ressort à {SE_RATING_CEILING} avec un indicateur de plafond, jamais avec un nombre inventé."
+msgstr "L’échelle va des techniques que tout débutant utilise à celles que presque personne n’applique sans aide. Les singletons occupent le bas, le singleton caché étant fixé à 1.5. Les intersections et sous-ensembles (paires pointées, réductions bloc-ligne, paires nues et cachées) se placent au-dessus des singletons et sous les motifs fish. Les fish de base ont des valeurs publiées : un <0>X-Wing</0> vaut 3.2 et un <1>swordfish</1> 3.8. Au-dessus viennent les wings et les chaînes (<2>XY-Wing</2>, <3>X-Chain</3>, <4>XY-Chain</4>, <5>coloriage simple</5> et <6>AIC</6>), puis les chaînes et réseaux forcés, qui commencent à 7.0 et dont relèvent toutes les grilles à partir de 8.0. Notre module de cotation applique directement ce tableau et dit franchement où il s’arrête : une grille dont le chemin de résolution le moins coûteux exige quelque chose que les détecteurs ne savent pas chiffrer ressort à {SE_RATING_CEILING} avec un indicateur de plafond, jamais avec un nombre inventé."
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "The most difficult sudoku puzzles ever published"
@@ -631,7 +631,7 @@ msgstr "Les sudokus les plus difficiles jamais publiés"
 
 #: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
 msgid "The name pairs Inkala’s initials, AI, with escargot, the French word for snail. Inkala presented the grid as the hardest sudoku he knew of, the press repeated the claim in late 2006, and it became the reference “hardest sudoku” that solvers have studied more than almost any other grid."
-msgstr "Le nom associe les initiales d’Inkala, AI, au mot « escargot ». Inkala a présenté la grille comme le sudoku le plus difficile à sa connaissance, la presse a repris l’affirmation fin 2006, et elle est devenue la référence du « sudoku le plus difficile », que les solveurs ont étudiée plus que presque toute autre grille."
+msgstr "Le nom associe les initiales d’Inkala, AI, au mot « escargot ». Inkala a présenté la grille comme le sudoku le plus difficile à sa connaissance, la presse a repris l’affirmation fin 2006, et elle est devenue la référence du « sudoku le plus difficile », que les résolveurs ont étudiée plus que presque toute autre grille."
 
 #: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
 msgid "The Platinum Blonde solution, step by step"
@@ -650,8 +650,8 @@ msgid "The technique-to-rating ladder"
 msgstr "L’échelle des techniques et de leurs cotes"
 
 #: src/famous-puzzle/component/hardest-sudoku-puzzles-faq.component.tsx
-msgid "There is no single agreed answer, because different SE raters score forcing chains differently. AI Escargot (2006) was the first puzzle widely publicized as the hardest; independent raters now place Arto Inkala’s 2012 puzzle, nicknamed “Everest,” and computer-generated puzzles like Platinum Blonde and Golden Nugget higher on the SE scale."
-msgstr "Il n’y a pas de réponse unanime, car les évaluateurs SE ne notent pas les chaînes forcées de la même façon. AI Escargot (2006) a été la première grille largement présentée comme la plus difficile ; des évaluateurs indépendants placent aujourd’hui plus haut sur l’échelle SE la grille de 2012 d’Arto Inkala, surnommée « Everest », ainsi que des grilles générées par ordinateur comme Platinum Blonde et Golden Nugget."
+msgid "There is no single agreed answer, because different SE raters score forcing chains differently. AI Escargot (2006) was the first puzzle widely publicized as the hardest; independent raters now place Arto Inkala’s 2012 puzzle, nicknamed “Everest,” and record puzzles like Platinum Blonde and Golden Nugget higher on the SE scale."
+msgstr "Il n’y a pas de réponse unanime, car les évaluateurs SE ne notent pas les chaînes forcées de la même façon. AI Escargot (2006) a été la première grille largement présentée comme la plus difficile ; des évaluateurs indépendants placent aujourd’hui plus haut sur l’échelle SE la grille de 2012 d’Arto Inkala, surnommée « Everest », ainsi que des grilles records comme Platinum Blonde et Golden Nugget."
 
 #: src/famous-puzzle/component/hardest-sudoku-puzzles-summary.component.tsx
 msgid "These puzzles resist every bounded pattern, so closing them takes forcing chains and nets rather than pattern spotting."
@@ -707,7 +707,7 @@ msgstr "D’où vient Easter Monster"
 
 #: src/famous-puzzle/screen/everest-page.screen.tsx
 msgid "Where Everest comes from"
-msgstr "D’où vient l’Everest"
+msgstr "D’où vient Everest"
 
 #: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
 msgid "Where Golden Nugget comes from"
@@ -731,7 +731,7 @@ msgstr "D’où vient Silver Plate"
 
 #: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
 msgid "Where the engine has to fill a cell from the solution, its chains have run out of reach. That is the honest signature of an SE 11.9 grid: the deductions it needs are longer and more nested than a <0>cell forcing chain</0> of the kind the engine implements."
-msgstr "Là où le moteur doit remplir une case à partir de la solution, ses chaînes sont arrivées à leur limite. C’est la signature honnête d’une grille SE 11.9 : les déductions qu’elle exige sont plus longues et plus imbriquées qu’une <0>chaîne forcée de case</0> du type que le moteur implémente."
+msgstr "Là où le moteur doit remplir une case à partir de la solution, ses chaînes sont arrivées à leur limite. C’est là la vraie signature d’une grille SE 11.9 : les déductions qu’elle exige sont plus longues et plus imbriquées qu’une <0>chaîne forcée de case</0> du type que le moteur implémente."
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "Which techniques our tiers really require"
@@ -739,7 +739,7 @@ msgstr "Les techniques que nos niveaux exigent réellement"
 
 #: src/famous-puzzle/component/hardest-sudoku-puzzles-reasoning.component.tsx
 msgid "Why the hardest sudoku in the world defeats human solvers"
-msgstr "Pourquoi le sudoku le plus difficile au monde met les humains en échec"
+msgstr "Pourquoi le sudoku le plus difficile du monde met les humains en échec"
 
 #: src/famous-puzzle/screen/easter-monster-page.screen.tsx
 msgid "Yes. Bob Hanson and Dave Marans published a complete logical solution in 2008, and it is the best-known human solution of any record puzzle."
@@ -759,11 +759,11 @@ msgstr "Oui. Appuyez sur « Jouer à cette grille ici » sur la grille ci-de
 
 #: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
 msgid "Yes. Suuudokuuu checks it with two independent solvers, and both find exactly one completed grid."
-msgstr "Oui. Suuudokuuu la vérifie avec deux solveurs indépendants, et tous deux trouvent exactement une grille complétée."
+msgstr "Oui. Suuudokuuu vérifie la grille avec deux solveurs indépendants, et tous deux trouvent exactement une grille complétée."
 
 #: src/famous-puzzle/component/hardest-sudoku-puzzles-faq.component.tsx
 msgid "Yes. The <0>Infinity tier</0> serves Everest, Platinum Blonde, AI Escargot and other record puzzles for free. One step below it, <1>Hell tier</1> serves verified puzzles that each need a forcing chain after chains, coloring and AIC run out."
-msgstr "Oui. Le <0>niveau Infini</0> propose gratuitement l’Everest, Platinum Blonde, AI Escargot et d’autres grilles record. Un cran en dessous, le <1>niveau Enfer</1> propose des grilles vérifiées qui exigent chacune une chaîne forcée une fois épuisés les chaînes, le coloriage et l’AIC."
+msgstr "Oui. Le <0>niveau Infini</0> propose gratuitement Everest, Platinum Blonde, AI Escargot et d’autres grilles record. Un cran en dessous, le <1>niveau Enfer</1> propose des grilles vérifiées qui exigent chacune une chaîne forcée une fois épuisés les chaînes, le coloriage et l’AIC."
 
 #: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
 msgid "Yes. Use the play-in-app button above, or play the <0>Infinity tier</0>, which serves it with the other record puzzles."
@@ -771,4 +771,4 @@ msgstr "Oui. Utilisez le bouton ci-dessus pour jouer dans l’application, ou jo
 
 #: src/famous-puzzle/screen/everest-page.screen.tsx
 msgid "Yes. Use the play-in-app button above, or start an <0>Infinity</0> game, which serves Everest among the other record puzzles, reshuffled so it looks new each time."
-msgstr "Oui. Utilisez le bouton ci-dessus pour jouer dans l’application, ou lancez une partie <0>Infini</0>, qui propose l’Everest parmi les autres grilles record, remélangé pour paraître nouveau à chaque fois."
+msgstr "Oui. Utilisez le bouton ci-dessus pour jouer dans l’application, ou lancez une partie <0>Infini</0>, qui propose Everest parmi les autres grilles record, remélangé pour paraître nouveau à chaque fois."

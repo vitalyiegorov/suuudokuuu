@@ -262,7 +262,7 @@ export const SudokuDifficultyRatingPage = ({ locale }: Props) => {
           <Link href={buildLocalizedPagePath(infinitySudokuPageMetadata)}>Infinity</Link>, the tier
           that serves those record puzzles, which is why it quotes published ratings and sits
           outside the measured sample on this page. Nothing else we serve comes close: no board in
-          the sample below reached the ceiling, and the “past our detectors” column is{" "}
+          the sample reached the ceiling, and the “past our detectors” column is{" "}
           {hellBeyondLadderPuzzleCount} of {hellSampleSize} in every tier, so nothing on this page
           rests on a puzzle the registry could not finish. You can watch the same registry work step
           by step in the{" "}

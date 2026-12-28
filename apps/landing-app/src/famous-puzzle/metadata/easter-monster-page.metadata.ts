@@ -15,7 +15,7 @@ export const easterMonsterPageMetadata: PageMetadataInterface = {
     ar: {
       title: "Easter Monster",
       headline: "سودوكو Easter Monster — العبه عبر الإنترنت مع الحل الكامل",
-      metaTitle: "سودوكو Easter Monster — العب عبر الإنترنت مع الحل",
+      metaTitle: "سودوكو Easter Monster — العب مجانا اون لاين مع الحل",
       metaDescription:
         "العب سودوكو Easter Monster، الشبكة القياسية التي حُلّت يدويًا عام 2008: لوحة بـ21 معطى، وملف PDF للطباعة، وشرح المحرك لكل خطوة.",
     },
@@ -49,10 +49,10 @@ export const easterMonsterPageMetadata: PageMetadataInterface = {
     },
     uk: {
       title: "Easter Monster",
-      headline: "Судоку Easter Monster — грайте онлайн з повним розв’язком",
+      headline: "Судоку Easter Monster онлайн — з повним розв’язком",
       metaTitle: "Судоку Easter Monster — грати онлайн, з розв’язком",
       metaDescription:
-        "Судоку Easter Monster онлайн — рекордна сітка, розв’язана вручну 2008 року: дошка з 21 підказкою, PDF для друку й покроковий розв’язок.",
+        "Грайте в судоку Easter Monster — рекордну сітку, яку розв’язали вручну 2008 року: дошка з 21 підказкою, PDF для друку й покроковий розв’язок.",
     },
   },
 };

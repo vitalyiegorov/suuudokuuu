@@ -15,9 +15,9 @@ export const kolkPageMetadata: PageMetadataInterface = {
     ar: {
       title: "Kolk",
       headline: "سودوكو Kolk — العبه عبر الإنترنت مع الحل الكامل",
-      metaTitle: "سودوكو Kolk — العب لغزًا قياسيًا بتقييم SE 11.9",
+      metaTitle: "سودوكو Kolk — لغز قياسي بتقييم SE 11.9 اون لاين",
       metaDescription:
-        "العب Kolk، لغز قياسي بـ22 معطى مقيَّم بـSE 11.9 في قائمة أصعب الألغاز بمنتدى Sudoku Players’ Forum، مع ملف PDF وشرح كل خطوة.",
+        "العب Kolk، لغزًا قياسيًا بـ22 معطى وتقييم SE 11.9 من قائمة أصعب الألغاز في منتدى Sudoku Players’ Forum، مع ملف PDF للطباعة وشرح كل خطوة.",
     },
     de: {
       title: "Kolk",
@@ -29,9 +29,9 @@ export const kolkPageMetadata: PageMetadataInterface = {
     es: {
       title: "Kolk",
       headline: "Sudoku Kolk: juega online, con la solución completa",
-      metaTitle: "Sudoku Kolk: juega online un récord SE 11.9",
+      metaTitle: "Sudoku Kolk (SE 11.9): juega online, con solución",
       metaDescription:
-        "Juega Kolk online, un sudoku récord de 22 pistas con SE 11.9 en la lista de los más difíciles del Sudoku Players’ Forum, con PDF y solución paso a paso.",
+        "Juega a Kolk online, un sudoku récord de 22 pistas con SE 11.9 en la lista de los más difíciles del Sudoku Players’ Forum, con PDF y solución paso a paso.",
     },
     fr: {
       title: "Kolk",
@@ -43,16 +43,16 @@ export const kolkPageMetadata: PageMetadataInterface = {
     "pt-BR": {
       title: "Kolk",
       headline: "Sudoku Kolk: jogue online, com a solução completa",
-      metaTitle: "Sudoku Kolk: jogue online um recordista SE 11.9",
+      metaTitle: "Sudoku Kolk (SE 11.9): jogue online, com solução",
       metaDescription:
-        "Jogue Kolk online, um sudoku recordista de 22 pistas, com SE 11.9 na lista dos mais difíceis do Sudoku Players’ Forum, com PDF e solução passo a passo.",
+        "Jogue o Kolk online, um sudoku recordista de 22 pistas, com SE 11.9 na lista dos mais difíceis do Sudoku Players’ Forum, com PDF e solução passo a passo.",
     },
     uk: {
       title: "Kolk",
-      headline: "Судоку Kolk — грайте онлайн з повним розв’язком",
-      metaTitle: "Судоку Kolk — рекордна головоломка SE 11.9 онлайн",
+      headline: "Судоку Kolk онлайн — з повним розв’язком",
+      metaTitle: "Судоку Kolk — рекордна головоломка з SE 11.9 онлайн",
       metaDescription:
-        "Kolk онлайн — рекордне судоку з 22 підказками, SE 11.9 у списку найскладніших на Sudoku Players’ Forum: PDF для друку й покроковий розв’язок.",
+        "Грайте в Kolk — рекордне судоку з 22 підказками й рейтингом SE 11.9 зі списку найскладніших на Sudoku Players’ Forum. PDF для друку й покроковий розв’язок.",
     },
   },
 };

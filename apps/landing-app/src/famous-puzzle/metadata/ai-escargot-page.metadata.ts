@@ -15,7 +15,7 @@ export const aiEscargotPageMetadata: PageMetadataInterface = {
     ar: {
       title: "AI Escargot",
       headline: "سودوكو AI Escargot — العبه عبر الإنترنت مع الحل الكامل",
-      metaTitle: "سودوكو AI Escargot — العب مجانًا مع الحل",
+      metaTitle: "سودوكو AI Escargot — العب مجانا اون لاين مع الحل",
       metaDescription:
         "العب AI Escargot، «أصعب سودوكو في العالم» من Arto Inkala (2006): شبكة بـ23 معطى وتقييم SE وملف PDF للطباعة وشرح كل خطوة.",
     },
@@ -31,7 +31,7 @@ export const aiEscargotPageMetadata: PageMetadataInterface = {
       headline: "Sudoku AI Escargot: juega online, con la solución completa",
       metaTitle: "Sudoku AI Escargot: juega gratis online, con solución",
       metaDescription:
-        "Juega AI Escargot online, «el sudoku más difícil del mundo» de Arto Inkala (2006): 23 pistas, valoración SE, PDF imprimible y solución paso a paso.",
+        "Juega a AI Escargot online, «el sudoku más difícil del mundo» de Arto Inkala (2006): 23 pistas, valoración SE, PDF imprimible y solución paso a paso.",
     },
     fr: {
       title: "AI Escargot",
@@ -49,10 +49,10 @@ export const aiEscargotPageMetadata: PageMetadataInterface = {
     },
     uk: {
       title: "AI Escargot",
-      headline: "Судоку AI Escargot — грайте онлайн з повним розв’язком",
-      metaTitle: "Судоку AI Escargot — грати онлайн, з розв’язком",
+      headline: "Судоку AI Escargot онлайн — з повним розв’язком",
+      metaTitle: "Судоку AI Escargot — грати онлайн безкоштовно, з розв’язком",
       metaDescription:
-        "AI Escargot онлайн — «найскладніше судоку у світі» Арто Інкали 2006 року: сітка з 23 підказками, рейтинг SE, PDF для друку й покроковий розв’язок.",
+        "Грайте в AI Escargot — «найскладніше судоку у світі» Арто Інкали 2006 року: сітка з 23 підказками, рейтинг SE, PDF для друку й покроковий розв’язок.",
     },
   },
 };

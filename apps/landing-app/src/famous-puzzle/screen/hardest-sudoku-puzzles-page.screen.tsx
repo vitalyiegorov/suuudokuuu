@@ -136,9 +136,9 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
       <h3>{FAMOUS_PUZZLES.GOLDEN_NUGGET.name}</h3>
       <p>
         <Trans>
-          Golden Nugget is a hand-crafted extreme puzzle posted to the Sudoku Players’ Forum as an
-          open challenge, built for maximum resistance to logical solving. It is commonly cited at
-          SE 11.9, level with Everest at the top of the scale, though — as with every puzzle at this
+          Golden Nugget is an extreme puzzle posted to the Sudoku Players’ Forum as an open
+          challenge, built for maximum resistance to logical solving. It is commonly cited at SE
+          11.9, level with Everest at the top of the scale, though — as with every puzzle at this
           end — the exact figure moves depending on which rater produced it. Source:{" "}
           <a href="http://forum.enjoysudoku.com/golden-nugget-challenge-t35955.html">
             Sudoku Players’ Forum, “Golden Nugget challenge”

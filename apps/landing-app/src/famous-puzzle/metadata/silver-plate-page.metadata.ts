@@ -15,9 +15,9 @@ export const silverPlatePageMetadata: PageMetadataInterface = {
     ar: {
       title: "Silver Plate",
       headline: "سودوكو Silver Plate — العبه عبر الإنترنت مع الحل الكامل",
-      metaTitle: "سودوكو Silver Plate — العب لغزًا قياسيًا بتقييم SE 11.5",
+      metaTitle: "سودوكو Silver Plate — لغز قياسي بتقييم SE 11.5 اون لاين",
       metaDescription:
-        "العب Silver Plate، لغز قياسي بـ21 معطى مقيَّم بـSE 11.5 في قائمة أصعب الألغاز بمنتدى Sudoku Players’ Forum، مع ملف PDF وشرح المحرك.",
+        "العب Silver Plate، لغزًا قياسيًا بـ21 معطى وتقييم SE 11.5 من قائمة أصعب الألغاز في منتدى Sudoku Players’ Forum، مع ملف PDF للطباعة وشرح المحرك.",
     },
     de: {
       title: "Silver Plate",
@@ -29,9 +29,9 @@ export const silverPlatePageMetadata: PageMetadataInterface = {
     es: {
       title: "Silver Plate",
       headline: "Sudoku Silver Plate: juega online, con la solución completa",
-      metaTitle: "Sudoku Silver Plate: juega online un récord SE 11.5",
+      metaTitle: "Sudoku Silver Plate (SE 11.5): juega online, con solución",
       metaDescription:
-        "Juega Silver Plate online, un sudoku récord de 21 pistas con SE 11.5 en la lista de los más difíciles del Sudoku Players’ Forum, con PDF y solución.",
+        "Juega a Silver Plate online, un sudoku récord de 21 pistas con SE 11.5 en la lista de los más difíciles del Sudoku Players’ Forum, con PDF y solución.",
     },
     fr: {
       title: "Silver Plate",
@@ -43,16 +43,16 @@ export const silverPlatePageMetadata: PageMetadataInterface = {
     "pt-BR": {
       title: "Silver Plate",
       headline: "Sudoku Silver Plate: jogue online, com a solução completa",
-      metaTitle: "Sudoku Silver Plate: jogue online um recordista SE 11.5",
+      metaTitle: "Sudoku Silver Plate (SE 11.5): jogue online, com solução",
       metaDescription:
-        "Jogue Silver Plate online, um sudoku recordista de 21 pistas, com SE 11.5 na lista dos mais difíceis do Sudoku Players’ Forum, com PDF e solução.",
+        "Jogue o Silver Plate online, um sudoku recordista de 21 pistas, com SE 11.5 na lista dos mais difíceis do Sudoku Players’ Forum, com PDF e solução.",
     },
     uk: {
       title: "Silver Plate",
-      headline: "Судоку Silver Plate — грайте онлайн з повним розв’язком",
-      metaTitle: "Судоку Silver Plate — рекордна головоломка SE 11.5 онлайн",
+      headline: "Судоку Silver Plate онлайн — з повним розв’язком",
+      metaTitle: "Судоку Silver Plate — рекордна головоломка з SE 11.5",
       metaDescription:
-        "Silver Plate онлайн — рекордне судоку з 21 підказкою, SE 11.5 у списку найскладніших на Sudoku Players’ Forum: PDF для друку й покроковий розв’язок.",
+        "Грайте в Silver Plate — рекордне судоку з 21 підказкою і SE 11.5 зі списку найскладніших на Sudoku Players’ Forum. PDF для друку й покроковий розв’язок.",
     },
   },
 };

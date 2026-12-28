@@ -16,8 +16,8 @@ export const sudokuDifficultyRatingPageMetadata: PageMetadataInterface = {
     ar: {
       title: "شرح تقييم صعوبة السودوكو",
       headline: "تقييم SE (Sudoku Explainer): شرح صعوبة السودوكو",
-      metaTitle: "تقييم SE في السودوكو: شرح مقياس Sudoku Explainer",
-      metaDescription: `تقييم SE (Sudoku Explainer) من 1.0 إلى نحو 12.0، تحدده أصعب تقنية يتطلبها اللغز. سلّم التقنيات وبيانات من العيّنة. عدد الألغاز: ${RATING_SAMPLE_TOTAL}.`,
+      metaTitle: "تقييم صعوبة السودوكو (SE): شرح مقياس Sudoku Explainer",
+      metaDescription: `تقييم SE (Sudoku Explainer) من 1.0 إلى نحو 12.0، تحدده أصعب تقنية يتطلبها اللغز. سلّم التقنيات وبيانات العيّنة (عدد الألغاز: ${RATING_SAMPLE_TOTAL}).`,
     },
     de: {
       title: "Sudoku-Schwierigkeitsbewertung erklärt",
@@ -32,8 +32,8 @@ export const sudokuDifficultyRatingPageMetadata: PageMetadataInterface = {
       metaDescription: `La valoración SE (Sudoku Explainer) va de 1.0 a unos 12.0 y la fija la técnica más difícil que exige un sudoku. La escalera y datos de ${RATING_SAMPLE_TOTAL} sudokus.`,
     },
     fr: {
-      title: "La cote de difficulté au sudoku expliquée",
-      headline: "Cote SE (Sudoku Explainer) : la difficulté au sudoku expliquée",
+      title: "La cote de difficulté du sudoku expliquée",
+      headline: "Cote SE (Sudoku Explainer) : la difficulté du sudoku expliquée",
       metaTitle: "Cote SE au sudoku : l’échelle Sudoku Explainer expliquée",
       metaDescription: `La cote SE (Sudoku Explainer) va de 1.0 à environ 12.0, selon la technique la plus difficile qu’exige la grille. L’échelle et les données de ${RATING_SAMPLE_TOTAL} grilles.`,
     },
@@ -41,13 +41,13 @@ export const sudokuDifficultyRatingPageMetadata: PageMetadataInterface = {
       title: "Classificação de dificuldade do sudoku explicada",
       headline: "Classificação SE (Sudoku Explainer): a dificuldade do sudoku explicada",
       metaTitle: "Classificação SE do sudoku: a escala Sudoku Explainer",
-      metaDescription: `A classificação SE (Sudoku Explainer) vai de 1.0 a cerca de 12.0 definida pela técnica mais difícil que o sudoku exige. A escada e dados de ${RATING_SAMPLE_TOTAL} sudokus.`,
+      metaDescription: `A classificação SE (Sudoku Explainer) vai de 1.0 a cerca de 12.0 e é definida pela técnica mais difícil que o sudoku exige. Escada e dados de ${RATING_SAMPLE_TOTAL} sudokus.`,
     },
     uk: {
       title: "Рейтинг складності судоку: пояснення",
-      headline: "Рейтинг SE (Sudoku Explainer): складність судоку",
-      metaTitle: "Рейтинг SE в судоку: шкала Sudoku Explainer",
-      metaDescription: `Рейтинг SE (Sudoku Explainer) — від 1.0 до приблизно 12.0, за найскладнішою потрібною технікою. Драбина технік і дані. Головоломок: ${RATING_SAMPLE_TOTAL}.`,
+      headline: "Рейтинг SE (Sudoku Explainer): як вимірюють складність судоку",
+      metaTitle: "Рейтинг складності судоку (SE): шкала Sudoku Explainer",
+      metaDescription: `Рейтинг SE (Sudoku Explainer) — від 1.0 до приблизно 12.0: його визначає найскладніша потрібна техніка. Сходи технік і дані вибірки (головоломок: ${RATING_SAMPLE_TOTAL}).`,
     },
   },
 };

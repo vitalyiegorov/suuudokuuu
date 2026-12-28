@@ -1738,7 +1738,7 @@ msgstr "Los {PRINTABLE_BOOKLET_SIZE} sudokus se imprimen a razón de {PRINTABLE_
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "The best-known Infinity grids have pages of their own, each playable, printable and solved step by step by the engine: <0>AI Escargot</0>, <1>Golden Nugget</1>, <2>Platinum Blonde</2>, <3>Everest</3>, <4>Kolk</4> and <5>Silver Plate</5>."
-msgstr "Las cuadrículas Infinity más conocidas tienen su propia página, cada una jugable, imprimible y resuelta paso a paso por el motor: <0>AI Escargot</0>, <1>Golden Nugget</1>, <2>Platinum Blonde</2>, <3>Everest</3>, <4>Kolk</4> y <5>Silver Plate</5>."
+msgstr "Los sudokus Infinito más conocidos tienen su propia página, cada uno jugable, imprimible y resuelto paso a paso por el motor: <0>AI Escargot</0>, <1>Golden Nugget</1>, <2>Platinum Blonde</2>, <3>Everest</3>, <4>Kolk</4> y <5>Silver Plate</5>."
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "The grid itself never changes: nine rows, nine columns and nine boxes, eighty-one cells in total. What changes from puzzle to puzzle is only which cells start filled and which digits they hold, and it is that starting layout of givens that determines how much logic is needed to reach the one valid solution."

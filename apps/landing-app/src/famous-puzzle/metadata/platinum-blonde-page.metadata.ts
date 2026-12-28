@@ -15,7 +15,7 @@ export const platinumBlondePageMetadata: PageMetadataInterface = {
     ar: {
       title: "Platinum Blonde",
       headline: "سودوكو Platinum Blonde — العبه عبر الإنترنت مع الحل الكامل",
-      metaTitle: "سودوكو Platinum Blonde — العب مع الحل",
+      metaTitle: "سودوكو Platinum Blonde — العب مجانا اون لاين مع الحل",
       metaDescription:
         "العب سودوكو Platinum Blonde: الشبكة القياسية بـ21 معطى وتقييم نحو SE 10.9، وملف PDF للطباعة، وشرح المحرك لكل خطوة حتى الحل.",
     },
@@ -49,10 +49,10 @@ export const platinumBlondePageMetadata: PageMetadataInterface = {
     },
     uk: {
       title: "Platinum Blonde",
-      headline: "Судоку Platinum Blonde — грайте онлайн з повним розв’язком",
+      headline: "Судоку Platinum Blonde онлайн — з повним розв’язком",
       metaTitle: "Судоку Platinum Blonde — грати онлайн, з розв’язком",
       metaDescription:
-        "Судоку Platinum Blonde онлайн: рекордна сітка з 21 підказкою, рейтинг близько SE 10.9, PDF для друку й покроковий розв’язок.",
+        "Грайте в судоку Platinum Blonde: рекордна сітка з 21 підказкою, рейтинг близько SE 10.9, PDF для друку й покроковий розв’язок.",
     },
   },
 };

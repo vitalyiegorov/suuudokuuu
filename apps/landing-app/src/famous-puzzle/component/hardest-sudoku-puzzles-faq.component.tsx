@@ -16,8 +16,8 @@ export const HardestSudokuPuzzlesFaq = () => {
         <Trans>
           There is no single agreed answer, because different SE raters score forcing chains
           differently. AI Escargot (2006) was the first puzzle widely publicized as the hardest;
-          independent raters now place Arto Inkala’s 2012 puzzle, nicknamed “Everest,” and
-          computer-generated puzzles like Platinum Blonde and Golden Nugget higher on the SE scale.
+          independent raters now place Arto Inkala’s 2012 puzzle, nicknamed “Everest,” and record
+          puzzles like Platinum Blonde and Golden Nugget higher on the SE scale.
         </Trans>
       ),
     },

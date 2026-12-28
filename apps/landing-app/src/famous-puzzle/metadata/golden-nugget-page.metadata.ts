@@ -15,16 +15,16 @@ export const goldenNuggetPageMetadata: PageMetadataInterface = {
     ar: {
       title: "Golden Nugget",
       headline: "سودوكو Golden Nugget — العبه عبر الإنترنت مع الحل الكامل",
-      metaTitle: "سودوكو Golden Nugget — العب مع الحل خطوة بخطوة",
+      metaTitle: "سودوكو Golden Nugget — العب مجانا اون لاين مع الحل",
       metaDescription:
         "العب Golden Nugget، من أصعب ألغاز السودوكو المنشورة: شبكة بـ21 معطى، وتقييم SE 11.9، وملف PDF للطباعة، وشرح المحرك.",
     },
     de: {
       title: "Golden Nugget",
       headline: "Golden Nugget Sudoku – online spielen, mit vollständiger Lösung",
-      metaTitle: "Golden Nugget Sudoku – online spielen, Lösung Schritt für Schritt",
+      metaTitle: "Golden Nugget Sudoku – online spielen, mit Lösungsweg",
       metaDescription:
-        "Golden Nugget online spielen, eines der schwersten Sudokus überhaupt: 21 Vorgaben, SE 11.9, PDF zum Drucken und der Lösungsweg der Engine.",
+        "Golden Nugget online spielen, eines der schwersten je veröffentlichten Sudokus: 21 Vorgaben, SE 11.9, PDF zum Drucken und der Lösungsweg der Engine.",
     },
     es: {
       title: "Golden Nugget",
@@ -38,7 +38,7 @@ export const goldenNuggetPageMetadata: PageMetadataInterface = {
       headline: "Sudoku Golden Nugget : jouer en ligne, avec la solution complète",
       metaTitle: "Sudoku Golden Nugget : jouer en ligne, solution pas à pas",
       metaDescription:
-        "Jouez à Golden Nugget, l’un des sudokus les plus difficiles jamais postés : 21 chiffres donnés, cote SE 11.9, PDF à imprimer et déroulé complet.",
+        "Jouez à Golden Nugget, l’un des sudokus les plus difficiles jamais publiés : 21 chiffres donnés, cote SE 11.9, PDF à imprimer et déroulé complet.",
     },
     "pt-BR": {
       title: "Golden Nugget",
@@ -49,10 +49,10 @@ export const goldenNuggetPageMetadata: PageMetadataInterface = {
     },
     uk: {
       title: "Golden Nugget",
-      headline: "Судоку Golden Nugget — грайте онлайн з повним розв’язком",
+      headline: "Судоку Golden Nugget онлайн — з повним розв’язком",
       metaTitle: "Судоку Golden Nugget — грати онлайн з покроковим розв’язком",
       metaDescription:
-        "Golden Nugget онлайн — одне з найскладніших судоку у світі: сітка з 21 підказкою, рейтинг SE 11.9, PDF для друку й покроковий розв’язок.",
+        "Грайте в Golden Nugget — одне з найскладніших судоку в історії: сітка з 21 підказкою, рейтинг SE 11.9, PDF для друку й покроковий розв’язок.",
     },
   },
 };

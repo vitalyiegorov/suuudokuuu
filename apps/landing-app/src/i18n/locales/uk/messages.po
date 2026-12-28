@@ -814,7 +814,7 @@ msgstr "Складніший рівень"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Harder than anything else in the app, by a wide margin. Our sample of {sampleSize} <0>Hell</0> boards measures SE {hellSeRatingRange}; Infinity starts at {lowestRatingLabel}. The Infinity ratings are not our own measurements. Suuudokuuu’s rater prices the SE ladder only as far as forcing chains and nets and reports {SE_RATING_CEILING} with a ceiling flag above that, so for these puzzles we quote the figures independent raters publish, as the <1>difficulty rating guide</1> explains."
-msgstr "Складніше за будь-що інше в застосунку, і з великим відривом. Наша вибірка з {sampleSize} дощок <0>«Пекла»</0> вимірюється як SE {hellSeRatingRange}; «Нескінченність» починається з {lowestRatingLabel}. Рейтинги «Нескінченності» — не наші власні вимірювання. Оцінювач Suuudokuuu оцінює сходи SE лише до примусових ланцюгів і сіток і повідомляє {SE_RATING_CEILING} із прапорцем стелі вище цього, тож для цих головоломок ми наводимо цифри, які публікують незалежні оцінювачі, як пояснює <1>посібник із рейтингу складності</1>."
+msgstr "Складніше за будь-що інше в застосунку, і з великим відривом. Наша вибірка з {sampleSize} дощок <0>«Пекла»</0> вимірюється як SE {hellSeRatingRange}; «Нескінченність» починається з {lowestRatingLabel}. Рейтинги «Нескінченності» — не наші власні вимірювання. Оцінювач Suuudokuuu оцінює сходи SE лише до примусових ланцюгів і мереж і повідомляє {SE_RATING_CEILING} з позначкою верхньої межі вище цього, тож для цих головоломок ми наводимо цифри, які публікують незалежні оцінювачі, як пояснює <1>посібник із рейтингу складності</1>."
 
 #: src/difficulty/screen/hell-sudoku-page.screen.tsx
 #: src/printable/screen/printable-hell-sudoku-page.screen.tsx
@@ -1380,7 +1380,7 @@ msgstr "Наша вибірка з {sampleSize} дощок «Кошмару» в
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Our technique engine agrees that these boards sit past its reach. It knows every pattern on the <0>technique index</0>, up to the <1/> and the <2/>, and it still cannot finish a single Infinity puzzle on its own. That does not mean they need guessing; it means they need longer forcing nets than the engine implements. Hints are off by default on Nightmare, Hell and Infinity, and a setting turns them back on if you want the engine’s help for as far as it goes."
-msgstr "Наш рушій технік погоджується, що ці дошки лежать за межами його можливостей. Він знає кожен візерунок із <0>індексу технік</0>, аж до <1/> і <2/>, і все одно не здатен самотужки завершити жодну головоломку «Нескінченності». Це не означає, що потрібне вгадування; це означає, що потрібні довші примусові сітки, ніж реалізує рушій. Підказки типово вимкнені в «Кошмарі», «Пеклі» та «Нескінченності», а налаштування вмикає їх назад, якщо хочете допомоги рушія настільки, наскільки він сягає."
+msgstr "Наш рушій технік погоджується, що ці дошки лежать за межами його можливостей. Він знає кожен візерунок із <0>індексу технік</0>, аж до <1/> і <2/>, і все одно не здатен самотужки завершити жодну головоломку «Нескінченності». Це не означає, що потрібне вгадування; це означає, що потрібні довші примусові мережі, ніж реалізує рушій. Підказки типово вимкнені в «Кошмарі», «Пеклі» та «Нескінченності», а налаштування вмикає їх назад, якщо хочете допомоги рушія настільки, наскільки він сягає."
 
 #: src/story/component/home-story.component.tsx
 msgid "Pause motion"
@@ -1770,7 +1770,7 @@ msgstr "Рейтинги — це значення, які публікують 
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
 msgid "The SE ratings are the values independent raters and the sudoku-solving community publish. Suuudokuuu’s own rater reports {SE_RATING_CEILING} with a ceiling flag for anything harder than that, so it does not produce its own figure for these puzzles."
-msgstr "Рейтинги SE — це значення, які публікують незалежні оцінювачі та спільнота розв’язувачів судоку. Власний оцінювач Suuudokuuu повідомляє {SE_RATING_CEILING} із прапорцем стелі для всього, що складніше, тож власної цифри для цих головоломок він не видає."
+msgstr "Рейтинги SE — це значення, які публікують незалежні оцінювачі та спільнота розв’язувачів судоку. Власний оцінювач Suuudokuuu повідомляє {SE_RATING_CEILING} з позначкою верхньої межі для всього, що складніше, тож власної цифри для цих головоломок він не видає."
 
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 msgid "The standard PDF already uses a generous {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}-puzzles-per-page layout. For bigger cells specifically, see the <0>printable Easy sudoku booklet</0>, which is also the source tier for our large-print PDF."
@@ -1822,7 +1822,7 @@ msgstr "Перевірка риб і крил на папері"
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
 msgid "Very. Every puzzle in the Infinity set has a published SE rating of at least {lowestRatingLabel}, well past anything the generated tiers or the Hell corpus produce. Our own rater stops pricing the SE ladder at {SE_RATING_CEILING}, so the figures quoted here come from independent raters, and our technique engine cannot finish any of these grids on its own. Expect to need long forcing chains and forcing nets, and expect a single puzzle to take far longer than anything else on this site."
-msgstr "Дуже. Кожна головоломка набору «Нескінченність» має опублікований рейтинг SE щонайменше {lowestRatingLabel}, значно вище за все, що дають згенеровані рівні чи корпус «Пекла». Наш оцінювач припиняє оцінювати сходи SE на {SE_RATING_CEILING}, тож наведені тут цифри походять від незалежних оцінювачів, а наш рушій технік не здатен самотужки завершити жодну з цих сіток. Будьте готові до довгих примусових ланцюгів і сіток, і до того, що одна головоломка займе набагато більше часу, ніж будь-що інше на цьому сайті."
+msgstr "Дуже. Кожна головоломка набору «Нескінченність» має опублікований рейтинг SE щонайменше {lowestRatingLabel}, значно вище за все, що дають згенеровані рівні чи корпус «Пекла». Наш оцінювач припиняє оцінювати сходи SE на {SE_RATING_CEILING}, тож наведені тут цифри походять від незалежних оцінювачів, а наш рушій технік не здатен самотужки завершити жодну з цих сіток. Будьте готові до довгих примусових ланцюгів і мереж, і до того, що одна головоломка займе набагато більше часу, ніж будь-що інше на цьому сайті."
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Want the record puzzles on paper? Download the <0>printable Infinity sudoku PDF</0>. Not ready for them yet? Step back to <1>Hell Sudoku</1>, where every board needs a forcing chain but stays within reach of our technique ladder. Read the stories behind Everest and AI Escargot on the <2>hardest sudoku puzzles</2> page, compare every tier on the <3>Sudoku difficulty levels</3> hub, or head <4>home</4>."

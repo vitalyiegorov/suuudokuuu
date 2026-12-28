@@ -96,7 +96,10 @@ export const FamousPuzzleWalkthrough = ({ puzzle }: Props) => {
         </details>
       ) : (
         <p>
-          <a href={`${hardestSudokuPuzzlesPageMetadata.path}/${fileName}`} hrefLang={DEFAULT_LOCALE}>
+          <a
+            href={`${hardestSudokuPuzzlesPageMetadata.path}/${fileName}`}
+            hrefLang={DEFAULT_LOCALE}
+          >
             <Trans>See every step on the English page</Trans>
           </a>
         </p>
