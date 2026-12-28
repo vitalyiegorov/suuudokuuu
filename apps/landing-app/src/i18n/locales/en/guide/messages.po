@@ -64,10 +64,6 @@ msgid "{singlesOnlyPuzzleCount} of {sampleSize}"
 msgstr "{singlesOnlyPuzzleCount} of {sampleSize}"
 
 #: src/famous-puzzle/component/famous-puzzle-walkthrough.component.tsx
-msgid "{stepCount, plural, one {Show all # step} other {Show all # steps}}"
-msgstr "{stepCount, plural, one {Show all # step} other {Show all # steps}}"
-
-#: src/famous-puzzle/component/famous-puzzle-walkthrough.component.tsx
 msgid "{stepCount, plural, one {Suuudokuuu’s source-available engine solves {name} in # step, reaching for the cheapest technique that still makes progress, exactly as it does when it rates a puzzle.} other {Suuudokuuu’s source-available engine solves {name} in # steps, reaching for the cheapest technique that still makes progress, exactly as it does when it rates a puzzle.}}"
 msgstr "{stepCount, plural, one {Suuudokuuu’s source-available engine solves {name} in # step, reaching for the cheapest technique that still makes progress, exactly as it does when it rates a puzzle.} other {Suuudokuuu’s source-available engine solves {name} in # steps, reaching for the cheapest technique that still makes progress, exactly as it does when it rates a puzzle.}}"
 

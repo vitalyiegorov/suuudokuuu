@@ -64,10 +64,6 @@ msgid "{singlesOnlyPuzzleCount} of {sampleSize}"
 msgstr "{singlesOnlyPuzzleCount} з {sampleSize}"
 
 #: src/famous-puzzle/component/famous-puzzle-walkthrough.component.tsx
-msgid "{stepCount, plural, one {Show all # step} other {Show all # steps}}"
-msgstr "{stepCount, plural, one {Показати весь # крок} few {Показати всі # кроки} many {Показати всі # кроків} other {Показати всі # кроку}}"
-
-#: src/famous-puzzle/component/famous-puzzle-walkthrough.component.tsx
 msgid "{stepCount, plural, one {Suuudokuuu’s source-available engine solves {name} in # step, reaching for the cheapest technique that still makes progress, exactly as it does when it rates a puzzle.} other {Suuudokuuu’s source-available engine solves {name} in # steps, reaching for the cheapest technique that still makes progress, exactly as it does when it rates a puzzle.}}"
 msgstr "{stepCount, plural, one {Рушій Suuudokuuu з доступним вихідним кодом розв’язує {name} за # крок. Щоразу він бере найдешевшу техніку, яка ще просуває розв’язок, — так само, як і під час оцінювання головоломки.} few {Рушій Suuudokuuu з доступним вихідним кодом розв’язує {name} за # кроки. Щоразу він бере найдешевшу техніку, яка ще просуває розв’язок, — так само, як і під час оцінювання головоломки.} many {Рушій Suuudokuuu з доступним вихідним кодом розв’язує {name} за # кроків. Щоразу він бере найдешевшу техніку, яка ще просуває розв’язок, — так само, як і під час оцінювання головоломки.} other {Рушій Suuudokuuu з доступним вихідним кодом розв’язує {name} за # кроку. Щоразу він бере найдешевшу техніку, яка ще просуває розв’язок, — так само, як і під час оцінювання головоломки.}}"
 

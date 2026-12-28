@@ -89,9 +89,7 @@ export const FamousPuzzleWalkthrough = ({ puzzle }: Props) => {
       </p>
       {getActiveLocale() === DEFAULT_LOCALE ? (
         <details>
-          <summary>
-            <Plural value={stepCount} one="Show all # step" other="Show all # steps" />
-          </summary>
+          <summary>Show all {stepCount} steps</summary>
           <SolvePathList steps={steps} />
         </details>
       ) : (

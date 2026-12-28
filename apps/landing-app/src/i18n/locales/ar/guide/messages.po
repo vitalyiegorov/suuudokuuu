@@ -64,10 +64,6 @@ msgid "{singlesOnlyPuzzleCount} of {sampleSize}"
 msgstr "{singlesOnlyPuzzleCount} من {sampleSize}"
 
 #: src/famous-puzzle/component/famous-puzzle-walkthrough.component.tsx
-msgid "{stepCount, plural, one {Show all # step} other {Show all # steps}}"
-msgstr "{stepCount, plural, zero {عرض كل الخطوات (#)} one {عرض كل الخطوات (#)} two {عرض الخطوتين كلتيهما (#)} few {عرض كل الخطوات الـ#} many {عرض كل الخطوات الـ#} other {عرض كل الخطوات الـ#}}"
-
-#: src/famous-puzzle/component/famous-puzzle-walkthrough.component.tsx
 msgid "{stepCount, plural, one {Suuudokuuu’s source-available engine solves {name} in # step, reaching for the cheapest technique that still makes progress, exactly as it does when it rates a puzzle.} other {Suuudokuuu’s source-available engine solves {name} in # steps, reaching for the cheapest technique that still makes progress, exactly as it does when it rates a puzzle.}}"
 msgstr "{stepCount, plural, zero {يحل محرك Suuudokuuu المتاح المصدر لغز {name} في # خطوة، مستعينًا في كل مرة بأرخص تقنية ما زالت تحقق تقدمًا، تمامًا كما يفعل حين يقيّم لغزًا.} one {يحل محرك Suuudokuuu المتاح المصدر لغز {name} في خطوة واحدة (#)، مستعينًا في كل مرة بأرخص تقنية ما زالت تحقق تقدمًا، تمامًا كما يفعل حين يقيّم لغزًا.} two {يحل محرك Suuudokuuu المتاح المصدر لغز {name} في خطوتين (#)، مستعينًا في كل مرة بأرخص تقنية ما زالت تحقق تقدمًا، تمامًا كما يفعل حين يقيّم لغزًا.} few {يحل محرك Suuudokuuu المتاح المصدر لغز {name} في # خطوات، مستعينًا في كل مرة بأرخص تقنية ما زالت تحقق تقدمًا، تمامًا كما يفعل حين يقيّم لغزًا.} many {يحل محرك Suuudokuuu المتاح المصدر لغز {name} في # خطوة، مستعينًا في كل مرة بأرخص تقنية ما زالت تحقق تقدمًا، تمامًا كما يفعل حين يقيّم لغزًا.} other {يحل محرك Suuudokuuu المتاح المصدر لغز {name} في # خطوة، مستعينًا في كل مرة بأرخص تقنية ما زالت تحقق تقدمًا، تمامًا كما يفعل حين يقيّم لغزًا.}}"
 
