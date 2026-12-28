@@ -71,6 +71,7 @@ const readLineCells = (text: string): string => {
 const readGridLines = (text: string): string | null => {
   let rows: string[] = [];
   let clueRows: string[] = [];
+  let hasTitleRow = false;
   const lines = [...text.split(/\r?\n/u), "end"];
 
   for (const [index, line] of lines.entries()) {
@@ -84,7 +85,11 @@ const readGridLines = (text: string): string | null => {
       clueRows = start === DASHED_ROW ? clueRows : [...clueRows, start];
     }
     if (clueRows.length === GRID_SIZE) {
-      return formatCells(clueRows.join(""));
+      if (!hasTitleRow || !ROW_PATTERN.test(readLineCells(lines[index + 1] ?? ""))) {
+        return formatCells(clueRows.join(""));
+      }
+      clueRows = clueRows.slice(1);
+      hasTitleRow = false;
     }
 
     if (hasWords || !(isRow || isRowGap || /^[-+ ]+$/u.test(start))) {
@@ -95,7 +100,8 @@ const readGridLines = (text: string): string | null => {
       }
       if (hasWords || start !== "") {
         rows = afterWords.slice(-1).filter((cells) => ROW_PATTERN.test(cells));
-        clueRows = line.includes(":") ? rows.filter((row) => row !== DASHED_ROW) : [];
+        clueRows = rows.filter((row) => row !== DASHED_ROW);
+        hasTitleRow = rows.length > 0;
       }
     }
   }
