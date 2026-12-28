@@ -24,8 +24,8 @@ export const HardestSudokuPuzzlesReasoning = () => (
         <Link href={buildLocalizedPagePath(techniquesPageMetadata)}>technique index</Link>, up
         through <Link href={buildLocalizedPagePath(aicPageMetadata)}>AIC</Link> and{" "}
         <Link href={buildLocalizedPagePath(xChainPageMetadata)}>X-Chain</Link>, justifies one
-        placement or one elimination by reasoning about a fixed, bounded pattern of candidates. The
-        puzzles above are built so that no such bounded pattern ever fires. Solving them means
+        placement or one elimination by reasoning about a fixed, bounded pattern of candidates. On
+        the puzzles above, bounded patterns alone never reach the solution. Solving them means
         building a forcing chain or a forcing net — following the consequences of a single
         assumption, sometimes for dozens of steps, until the only way forward is a contradiction
         that rules the assumption out. The index covers the short forcing chains, starting with the{" "}

@@ -147,6 +147,10 @@ msgstr "Arto Inkala’s AI Escargot (2006), 23 givens, commonly rated around SE 
 msgid "Because our solver always takes the cheapest available step, a technique appears here only when nothing simpler would move the grid."
 msgstr "Because our solver always takes the cheapest available step, a technique appears here only when nothing simpler would move the grid."
 
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-summary.component.tsx
+msgid "Bounded patterns alone cannot finish these puzzles, so closing them takes forcing chains and nets rather than pattern spotting."
+msgstr "Bounded patterns alone cannot finish these puzzles, so closing them takes forcing chains and nets rather than pattern spotting."
+
 #: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
 msgid "Can I play AI Escargot online?"
 msgstr "Can I play AI Escargot online?"
@@ -222,8 +226,8 @@ msgid "Every other step is a named deduction you can check by hand."
 msgstr "Every other step is a named deduction you can check by hand."
 
 #: src/famous-puzzle/component/hardest-sudoku-puzzles-reasoning.component.tsx
-msgid "Every pattern technique on Suuudokuuu’s <0>technique index</0>, up through <1>AIC</1> and <2>X-Chain</2>, justifies one placement or one elimination by reasoning about a fixed, bounded pattern of candidates. The puzzles above are built so that no such bounded pattern ever fires. Solving them means building a forcing chain or a forcing net — following the consequences of a single assumption, sometimes for dozens of steps, until the only way forward is a contradiction that rules the assumption out. The index covers the short forcing chains, starting with the <3>Nishio forcing chain</3>; these puzzles need far longer ones. That is qualitatively different work from spotting an X-Wing: it is closer to a proof by exhaustive case analysis than to pattern recognition, which is exactly why the SE scale keeps climbing past 10.0 for puzzles that a fish-and-wing solver simply cannot touch."
-msgstr "Every pattern technique on Suuudokuuu’s <0>technique index</0>, up through <1>AIC</1> and <2>X-Chain</2>, justifies one placement or one elimination by reasoning about a fixed, bounded pattern of candidates. The puzzles above are built so that no such bounded pattern ever fires. Solving them means building a forcing chain or a forcing net — following the consequences of a single assumption, sometimes for dozens of steps, until the only way forward is a contradiction that rules the assumption out. The index covers the short forcing chains, starting with the <3>Nishio forcing chain</3>; these puzzles need far longer ones. That is qualitatively different work from spotting an X-Wing: it is closer to a proof by exhaustive case analysis than to pattern recognition, which is exactly why the SE scale keeps climbing past 10.0 for puzzles that a fish-and-wing solver simply cannot touch."
+msgid "Every pattern technique on Suuudokuuu’s <0>technique index</0>, up through <1>AIC</1> and <2>X-Chain</2>, justifies one placement or one elimination by reasoning about a fixed, bounded pattern of candidates. On the puzzles above, bounded patterns alone never reach the solution. Solving them means building a forcing chain or a forcing net — following the consequences of a single assumption, sometimes for dozens of steps, until the only way forward is a contradiction that rules the assumption out. The index covers the short forcing chains, starting with the <3>Nishio forcing chain</3>; these puzzles need far longer ones. That is qualitatively different work from spotting an X-Wing: it is closer to a proof by exhaustive case analysis than to pattern recognition, which is exactly why the SE scale keeps climbing past 10.0 for puzzles that a fish-and-wing solver simply cannot touch."
+msgstr "Every pattern technique on Suuudokuuu’s <0>technique index</0>, up through <1>AIC</1> and <2>X-Chain</2>, justifies one placement or one elimination by reasoning about a fixed, bounded pattern of candidates. On the puzzles above, bounded patterns alone never reach the solution. Solving them means building a forcing chain or a forcing net — following the consequences of a single assumption, sometimes for dozens of steps, until the only way forward is a contradiction that rules the assumption out. The index covers the short forcing chains, starting with the <3>Nishio forcing chain</3>; these puzzles need far longer ones. That is qualitatively different work from spotting an X-Wing: it is closer to a proof by exhaustive case analysis than to pattern recognition, which is exactly why the SE scale keeps climbing past 10.0 for puzzles that a fish-and-wing solver simply cannot touch."
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "Finnish mathematician Arto Inkala published AI Escargot in late 2006 and called it the world’s hardest sudoku. The 23 givens trace a spiral across the grid, which is where the name comes from — “escargot” is French for snail. Rated at roughly SE 10.6, it needs chains and forcing logic well beyond the fish and wing patterns that finish most “expert” puzzles, and it remains the puzzle most people mean when they first ask about the hardest sudoku ever made. Source: <0>SudokuWiki, “AI Escargot”</0>."
@@ -648,10 +652,6 @@ msgstr "The technique-to-rating ladder"
 #: src/famous-puzzle/component/hardest-sudoku-puzzles-faq.component.tsx
 msgid "There is no single agreed answer, because different SE raters score forcing chains differently. AI Escargot (2006) was the first puzzle widely publicized as the hardest; independent raters now place Arto Inkala’s 2012 puzzle, nicknamed “Everest,” and record puzzles like Platinum Blonde and Golden Nugget higher on the SE scale."
 msgstr "There is no single agreed answer, because different SE raters score forcing chains differently. AI Escargot (2006) was the first puzzle widely publicized as the hardest; independent raters now place Arto Inkala’s 2012 puzzle, nicknamed “Everest,” and record puzzles like Platinum Blonde and Golden Nugget higher on the SE scale."
-
-#: src/famous-puzzle/component/hardest-sudoku-puzzles-summary.component.tsx
-msgid "These puzzles resist every bounded pattern, so closing them takes forcing chains and nets rather than pattern spotting."
-msgstr "These puzzles resist every bounded pattern, so closing them takes forcing chains and nets rather than pattern spotting."
 
 #: src/rating/component/tier-ladder-table.component.tsx
 msgid "Tier"

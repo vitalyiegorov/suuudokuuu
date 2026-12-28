@@ -1,6 +1,6 @@
-import type { PageMetadataInterface } from "../../seo/interface/page-metadata.interface.ts";
+import type { GuidePageMetadataInterface } from "../../seo/interface/guide-page-metadata.interface.ts";
 
-export const easterMonsterPageMetadata: PageMetadataInterface = {
+export const easterMonsterPageMetadata: GuidePageMetadataInterface = {
   path: "/hardest-sudoku-puzzles/easter-monster",
   title: "Easter Monster",
   headline: "Easter Monster Sudoku — Play It Online, With the Full Solution",

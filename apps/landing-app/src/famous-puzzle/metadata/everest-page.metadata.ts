@@ -1,6 +1,6 @@
-import type { PageMetadataInterface } from "../../seo/interface/page-metadata.interface.ts";
+import type { GuidePageMetadataInterface } from "../../seo/interface/guide-page-metadata.interface.ts";
 
-export const everestPageMetadata: PageMetadataInterface = {
+export const everestPageMetadata: GuidePageMetadataInterface = {
   path: "/hardest-sudoku-puzzles/everest",
   title: "Everest",
   headline: "Arto Inkala’s “Everest” Sudoku — Play It Online, With the Full Solution",

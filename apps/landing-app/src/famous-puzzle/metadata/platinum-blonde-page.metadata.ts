@@ -1,6 +1,6 @@
-import type { PageMetadataInterface } from "../../seo/interface/page-metadata.interface.ts";
+import type { GuidePageMetadataInterface } from "../../seo/interface/guide-page-metadata.interface.ts";
 
-export const platinumBlondePageMetadata: PageMetadataInterface = {
+export const platinumBlondePageMetadata: GuidePageMetadataInterface = {
   path: "/hardest-sudoku-puzzles/platinum-blonde",
   title: "Platinum Blonde",
   headline: "Platinum Blonde Sudoku — Play It Online, With the Full Solution",

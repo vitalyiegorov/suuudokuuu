@@ -1,6 +1,6 @@
-import type { PageMetadataInterface } from "../../seo/interface/page-metadata.interface.ts";
+import type { GuidePageMetadataInterface } from "../../seo/interface/guide-page-metadata.interface.ts";
 
-export const goldenNuggetPageMetadata: PageMetadataInterface = {
+export const goldenNuggetPageMetadata: GuidePageMetadataInterface = {
   path: "/hardest-sudoku-puzzles/golden-nugget",
   title: "Golden Nugget",
   headline: "Golden Nugget Sudoku — Play It Online, With the Full Solution",

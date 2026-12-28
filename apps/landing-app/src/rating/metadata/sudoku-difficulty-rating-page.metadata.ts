@@ -1,8 +1,8 @@
 import { RATING_SAMPLE_TOTAL } from "../constant/rating-sample-total.constant.ts";
 
-import type { PageMetadataInterface } from "../../seo/interface/page-metadata.interface.ts";
+import type { GuidePageMetadataInterface } from "../../seo/interface/guide-page-metadata.interface.ts";
 
-export const sudokuDifficultyRatingPageMetadata: PageMetadataInterface = {
+export const sudokuDifficultyRatingPageMetadata: GuidePageMetadataInterface = {
   path: "/guides/sudoku-difficulty-rating",
   title: "Sudoku difficulty rating explained",
   headline: "SE Rating (Sudoku Explainer): Sudoku Difficulty Explained",

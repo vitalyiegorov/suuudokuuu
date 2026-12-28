@@ -1,6 +1,6 @@
-import type { PageMetadataInterface } from "../../seo/interface/page-metadata.interface.ts";
+import type { GuidePageMetadataInterface } from "../../seo/interface/guide-page-metadata.interface.ts";
 
-export const kolkPageMetadata: PageMetadataInterface = {
+export const kolkPageMetadata: GuidePageMetadataInterface = {
   path: "/hardest-sudoku-puzzles/kolk",
   title: "Kolk",
   headline: "Kolk Sudoku — Play It Online, With the Full Solution",

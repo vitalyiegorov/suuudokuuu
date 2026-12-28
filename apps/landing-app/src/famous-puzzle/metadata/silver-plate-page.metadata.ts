@@ -1,6 +1,6 @@
-import type { PageMetadataInterface } from "../../seo/interface/page-metadata.interface.ts";
+import type { GuidePageMetadataInterface } from "../../seo/interface/guide-page-metadata.interface.ts";
 
-export const silverPlatePageMetadata: PageMetadataInterface = {
+export const silverPlatePageMetadata: GuidePageMetadataInterface = {
   path: "/hardest-sudoku-puzzles/silver-plate",
   title: "Silver Plate",
   headline: "Silver Plate Sudoku — Play It Online, With the Full Solution",

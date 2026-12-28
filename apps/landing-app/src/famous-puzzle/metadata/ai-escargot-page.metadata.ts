@@ -1,6 +1,6 @@
-import type { PageMetadataInterface } from "../../seo/interface/page-metadata.interface.ts";
+import type { GuidePageMetadataInterface } from "../../seo/interface/guide-page-metadata.interface.ts";
 
-export const aiEscargotPageMetadata: PageMetadataInterface = {
+export const aiEscargotPageMetadata: GuidePageMetadataInterface = {
   path: "/hardest-sudoku-puzzles/ai-escargot",
   title: "AI Escargot",
   headline: "AI Escargot Sudoku — Play It Online, With the Full Solution",

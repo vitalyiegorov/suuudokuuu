@@ -26,8 +26,8 @@ export const HardestSudokuPuzzlesSummary = () => (
       </li>
       <li>
         <Trans>
-          These puzzles resist every bounded pattern, so closing them takes forcing chains and nets
-          rather than pattern spotting.
+          Bounded patterns alone cannot finish these puzzles, so closing them takes forcing chains
+          and nets rather than pattern spotting.
         </Trans>
       </li>
       <li>

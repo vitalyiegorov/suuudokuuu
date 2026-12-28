@@ -69,23 +69,23 @@ msgstr "{stepCount, plural, one {Le moteur de Suuudokuuu, au code source disponi
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "<0>Play AI Escargot online</0>, print it and read its step-by-step solution."
-msgstr "<0>Jouez à AI Escargot en ligne</0>, imprimez-le et lisez sa solution pas à pas."
+msgstr "<0>Jouez à AI Escargot en ligne</0>, imprimez-le et lisez sa solution."
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "<0>Play Easter Monster online, print it and read its step-by-step solution</0>."
-msgstr "<0>Jouez à Easter Monster en ligne, imprimez-le et lisez sa solution pas à pas</0>."
+msgstr "<0>Jouez à Easter Monster en ligne, imprimez-le et lisez sa solution</0>."
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "<0>Play Everest online, print it and read its step-by-step solution</0>."
-msgstr "<0>Jouez à Everest en ligne, imprimez-le et lisez sa solution pas à pas</0>."
+msgstr "<0>Jouez à Everest en ligne, imprimez-le et lisez sa solution</0>."
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "<0>Play Golden Nugget online, print it and read its step-by-step solution</0>."
-msgstr "<0>Jouez à Golden Nugget en ligne, imprimez-le et lisez sa solution pas à pas</0>."
+msgstr "<0>Jouez à Golden Nugget en ligne, imprimez-le et lisez sa solution</0>."
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "<0>Play Platinum Blonde online, print it and read its step-by-step solution</0>."
-msgstr "<0>Jouez à Platinum Blonde en ligne, imprimez-le et lisez sa solution pas à pas</0>."
+msgstr "<0>Jouez à Platinum Blonde en ligne, imprimez-le et lisez sa solution</0>."
 
 #: src/famous-puzzle/component/hardest-sudoku-puzzles-faq.component.tsx
 msgid "A 1.0–12.0 difficulty score that rates a puzzle by the hardest named technique its optimal solve path requires. Simple singles sit near 1.5; fish and wing patterns sit in the 3–4 range; forcing chains and nets push a puzzle past SE 8. The <0>SE rating guide</0> walks the full ladder with generated data."
@@ -146,6 +146,10 @@ msgstr "AI Escargot d’Arto Inkala (2006), 23 chiffres donnés, généralement 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "Because our solver always takes the cheapest available step, a technique appears here only when nothing simpler would move the grid."
 msgstr "Comme notre solveur prend toujours l’étape disponible la moins coûteuse, une technique n’apparaît ici que si rien de plus simple ne faisait avancer la grille."
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-summary.component.tsx
+msgid "Bounded patterns alone cannot finish these puzzles, so closing them takes forcing chains and nets rather than pattern spotting."
+msgstr "Les motifs limités ne suffisent pas à eux seuls pour ces grilles : pour les terminer, il faut des chaînes et des réseaux forcés plutôt que du repérage de motifs."
 
 #: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
 msgid "Can I play AI Escargot online?"
@@ -222,8 +226,8 @@ msgid "Every other step is a named deduction you can check by hand."
 msgstr "Toutes les autres étapes sont des déductions nommées, que vous pouvez vérifier à la main."
 
 #: src/famous-puzzle/component/hardest-sudoku-puzzles-reasoning.component.tsx
-msgid "Every pattern technique on Suuudokuuu’s <0>technique index</0>, up through <1>AIC</1> and <2>X-Chain</2>, justifies one placement or one elimination by reasoning about a fixed, bounded pattern of candidates. The puzzles above are built so that no such bounded pattern ever fires. Solving them means building a forcing chain or a forcing net — following the consequences of a single assumption, sometimes for dozens of steps, until the only way forward is a contradiction that rules the assumption out. The index covers the short forcing chains, starting with the <3>Nishio forcing chain</3>; these puzzles need far longer ones. That is qualitatively different work from spotting an X-Wing: it is closer to a proof by exhaustive case analysis than to pattern recognition, which is exactly why the SE scale keeps climbing past 10.0 for puzzles that a fish-and-wing solver simply cannot touch."
-msgstr "Chaque technique à motif de l’<0>index des techniques</0> de Suuudokuuu, jusqu’à l’<1>AIC</1> et la <2>X-Chain</2>, justifie un placement ou une élimination en raisonnant sur un motif de candidats fixe et limité. Les grilles ci-dessus sont construites de sorte qu’aucun motif limité de ce genre ne s’applique jamais. Pour les résoudre, il faut bâtir une chaîne forcée ou un réseau forcé : suivre les conséquences d’une seule hypothèse, parfois sur des dizaines d’étapes, jusqu’à ce que la seule issue soit une contradiction qui l’élimine. L’index couvre les chaînes forcées courtes, à commencer par la <3>chaîne forcée Nishio</3> ; ces grilles en exigent de bien plus longues. C’est un travail qualitativement différent du repérage d’un X-Wing : il s’apparente davantage à une démonstration par étude exhaustive des cas qu’à de la reconnaissance de motifs. C’est précisément pourquoi l’échelle SE continue de monter au-delà de 10.0 pour des grilles qu’un solveur à base de fish et de wings ne peut tout simplement pas entamer."
+msgid "Every pattern technique on Suuudokuuu’s <0>technique index</0>, up through <1>AIC</1> and <2>X-Chain</2>, justifies one placement or one elimination by reasoning about a fixed, bounded pattern of candidates. On the puzzles above, bounded patterns alone never reach the solution. Solving them means building a forcing chain or a forcing net — following the consequences of a single assumption, sometimes for dozens of steps, until the only way forward is a contradiction that rules the assumption out. The index covers the short forcing chains, starting with the <3>Nishio forcing chain</3>; these puzzles need far longer ones. That is qualitatively different work from spotting an X-Wing: it is closer to a proof by exhaustive case analysis than to pattern recognition, which is exactly why the SE scale keeps climbing past 10.0 for puzzles that a fish-and-wing solver simply cannot touch."
+msgstr "Chaque technique à motif de l’<0>index des techniques</0> de Suuudokuuu, jusqu’à l’<1>AIC</1> et la <2>X-Chain</2>, justifie un placement ou une élimination en raisonnant sur un motif de candidats fixe et limité. Sur les grilles ci-dessus, les motifs limités ne mènent jamais à eux seuls à la solution. Pour les résoudre, il faut bâtir une chaîne forcée ou un réseau forcé : suivre les conséquences d’une seule hypothèse, parfois sur des dizaines d’étapes, jusqu’à ce que la seule issue soit une contradiction qui l’élimine. L’index couvre les chaînes forcées courtes, à commencer par la <3>chaîne forcée Nishio</3> ; ces grilles en exigent de bien plus longues. C’est un travail qualitativement différent du repérage d’un X-Wing : il s’apparente davantage à une démonstration par étude exhaustive des cas qu’à de la reconnaissance de motifs. C’est précisément pourquoi l’échelle SE continue de monter au-delà de 10.0 pour des grilles qu’un solveur à base de fish et de wings ne peut tout simplement pas entamer."
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "Finnish mathematician Arto Inkala published AI Escargot in late 2006 and called it the world’s hardest sudoku. The 23 givens trace a spiral across the grid, which is where the name comes from — “escargot” is French for snail. Rated at roughly SE 10.6, it needs chains and forcing logic well beyond the fish and wing patterns that finish most “expert” puzzles, and it remains the puzzle most people mean when they first ask about the hardest sudoku ever made. Source: <0>SudokuWiki, “AI Escargot”</0>."
@@ -583,11 +587,11 @@ msgstr "Voilà la réponse honnête à la question « quelle est vraiment la d
 
 #: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
 msgid "The AI Escargot solution, step by step"
-msgstr "La solution d’AI Escargot, pas à pas"
+msgstr "La solution d’AI Escargot"
 
 #: src/famous-puzzle/screen/easter-monster-page.screen.tsx
 msgid "The Easter Monster solution, step by step"
-msgstr "La solution d’Easter Monster, pas à pas"
+msgstr "La solution d’Easter Monster"
 
 #: src/famous-puzzle/screen/easter-monster-page.screen.tsx
 msgid "The engine’s route is not Hanson and Marans’ route. Theirs is one long, hand-built argument that exploits the symmetry; the engine has no notion of symmetry and grinds forward one cheapest step at a time. Replay any of its steps in the <0>step-by-step solver</0> to see it on a live board."
@@ -595,7 +599,7 @@ msgstr "Le moteur ne suit pas le chemin de Hanson et Marans. Le leur est une lon
 
 #: src/famous-puzzle/screen/everest-page.screen.tsx
 msgid "The Everest solution, step by step"
-msgstr "La solution d’Everest, pas à pas"
+msgstr "La solution d’Everest"
 
 #: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
 msgid "The forcing chains are the heart of it. A <0>Nishio forcing chain</0> supposes one candidate is true and follows the singles it forces until a cell runs out of candidates, which proves the supposition false. To check any single step yourself, paste the grid into the <1>step-by-step solver</1> and replay it on a live board."
@@ -607,7 +611,7 @@ msgstr "Le fil « hardest sudokus » du forum est la liste, tenue de longue 
 
 #: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
 msgid "The Golden Nugget solution, step by step"
-msgstr "La solution de Golden Nugget, pas à pas"
+msgstr "La solution de Golden Nugget"
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "The hardest sudoku puzzles in the world are not the ones with the fewest clues. They are a small set of hand-crafted or computer-searched grids built specifically to defeat every named human solving technique, leaving only long forcing chains and speculative trial branches to close them out. Clue count decides how much a puzzle gives you up front; it says almost nothing about how far you have to reason once the easy placements run out, and every puzzle on this page proves it."
@@ -615,7 +619,7 @@ msgstr "Les sudokus les plus difficiles du monde ne sont pas ceux qui ont le moi
 
 #: src/famous-puzzle/screen/kolk-page.screen.tsx
 msgid "The Kolk solution, step by step"
-msgstr "La solution de Kolk, pas à pas"
+msgstr "La solution de Kolk"
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "The ladder runs from the techniques every beginner uses to the ones almost nobody applies unaided. Singles occupy the bottom, with the hidden single pinned at 1.5. Intersections and subsets — pointing pairs, box-line reductions, naked and hidden pairs — sit above the singles and below the fish patterns. Basic fish carry published values: an <0>X-Wing</0> is 3.2 and a <1>swordfish</1> is 3.8. Above them sit the wings and chains — <2>XY-Wing</2>, <3>X-Chain</3>, <4>XY-Chain</4>, <5>simple coloring</5> and <6>AIC</6> — and above those, forcing chains and nets, which start at 7.0 and carry every puzzle in the 8.0-and-up range. Our rating package implements that table directly, and it is honest about where it stops: a board whose cheapest solve path needs something the detectors cannot price comes back as {SE_RATING_CEILING} with a ceiling flag set, never as an invented number."
@@ -631,7 +635,7 @@ msgstr "Le nom associe les initiales d’Inkala, AI, au mot « escargot ». 
 
 #: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
 msgid "The Platinum Blonde solution, step by step"
-msgstr "La solution de Platinum Blonde, pas à pas"
+msgstr "La solution de Platinum Blonde"
 
 #: src/famous-puzzle/component/hardest-sudoku-puzzles-summary.component.tsx
 msgid "The SE figures here are values independent raters commonly cite. Suuudokuuu rates every puzzle it generates, but its rater caps at {SE_RATING_CEILING} and reports every puzzle on this page at that ceiling."
@@ -639,7 +643,7 @@ msgstr "Les valeurs SE indiquées ici sont celles que citent couramment des éva
 
 #: src/famous-puzzle/screen/silver-plate-page.screen.tsx
 msgid "The Silver Plate solution, step by step"
-msgstr "La solution de Silver Plate, pas à pas"
+msgstr "La solution de Silver Plate"
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "The technique-to-rating ladder"
@@ -648,10 +652,6 @@ msgstr "L’échelle des techniques et de leurs cotes"
 #: src/famous-puzzle/component/hardest-sudoku-puzzles-faq.component.tsx
 msgid "There is no single agreed answer, because different SE raters score forcing chains differently. AI Escargot (2006) was the first puzzle widely publicized as the hardest; independent raters now place Arto Inkala’s 2012 puzzle, nicknamed “Everest,” and record puzzles like Platinum Blonde and Golden Nugget higher on the SE scale."
 msgstr "Il n’y a pas de réponse unanime, car les évaluateurs SE ne notent pas les chaînes forcées de la même façon. AI Escargot (2006) a été la première grille largement présentée comme la plus difficile ; des évaluateurs indépendants placent aujourd’hui plus haut sur l’échelle SE la grille de 2012 d’Arto Inkala, surnommée « Everest », ainsi que des grilles records comme Platinum Blonde et Golden Nugget."
-
-#: src/famous-puzzle/component/hardest-sudoku-puzzles-summary.component.tsx
-msgid "These puzzles resist every bounded pattern, so closing them takes forcing chains and nets rather than pattern spotting."
-msgstr "Ces grilles résistent à tout motif limité : pour les terminer, il faut des chaînes et des réseaux forcés plutôt que du repérage de motifs."
 
 #: src/rating/component/tier-ladder-table.component.tsx
 msgid "Tier"
