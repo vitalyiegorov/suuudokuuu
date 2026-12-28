@@ -1,7 +1,6 @@
 name: One Mac proof
 on:
-  push:
-    branches: [exp/421-fixture]
+  pull_request:
 permissions: {}
 jobs:
   ios:
@@ -9,11 +8,12 @@ jobs:
       contents: read
       packages: write
       actions: read
-    uses: rnw-community/mobile-ci/.github/workflows/ios-e2e.yml@f9adb38a6818a8f4698bd42e69d4fbc3a5d1080b # exp/421-proof
+    uses: rnw-community/mobile-ci/.github/workflows/ios-e2e.yml@5f8400346e65ff629272bfbadd3ab8c3ee76b9ec # exp/421-proof
     with:
       targets: >-
         [{"name":"app","appDir":".","workspace":"MyApp.xcworkspace","scheme":"MyApp","appId":"com.example.myapp","prebuildCommand":"npx expo prebuild -p ios"}]
       base-flavor: exp421
+      affected: 'true'
       e2e-dir: e2e
       install-command: npm ci
       e2e-command: |-
