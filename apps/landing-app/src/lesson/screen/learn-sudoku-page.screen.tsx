@@ -53,8 +53,8 @@ export const LearnSudokuPage = () => (
     </p>
     <p>
       The fastest way to improve is a short loop: attempt a puzzle, get a hint that explains the
-      move, then review what you did. The five steps below put that loop in order, and every step is
-      backed by the same technique engine that powers {SITE_NAME}.
+      move, then review what you did. The five steps below put that loop in order. The worked
+      examples, hints and replay labels all come from the technique engine that powers {SITE_NAME}.
     </p>
     <h2>Step 1: Learn the rules</h2>
     <p>
