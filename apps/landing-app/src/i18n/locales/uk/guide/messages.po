@@ -199,7 +199,7 @@ msgstr "Easter Monster у публікації Hanson і Marans (2008), 21 за�
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "Easter Monster comes from the solving community’s lists of the hardest known puzzles, and it is famous less for a number than for a result: Bob Hanson and Dave Marans published a complete logical solution for it in 2008, and SudokuOne calls it perhaps the most difficult sudoku solved without a computer solver. Its givens form an almost symmetrical pattern, and that symmetry is what lets a human-sized proof exist at all. Sources: <0>Hanson and Marans, “Easter Monster”</0> and <1>SudokuOne, “A General Sudoku Logic”</1>."
-msgstr "Easter Monster походить зі списків найскладніших відомих головоломок, які веде спільнота розв’язувачів. Воно славиться не так рейтингом, як досягненням: 2008 року Bob Hanson і Dave Marans опублікували його повний логічний розв’язок, а SudokuOne називає його чи не найскладнішим судоку, розв’язаним без комп’ютерної програми. Задані цифри утворюють майже симетричний візерунок, і саме завдяки цій симетрії взагалі існує доведення, посильне людині. Джерела: <0>Hanson and Marans, «Easter Monster»</0> та <1>SudokuOne, «A General Sudoku Logic»</1>."
+msgstr "Easter Monster походить зі списків найскладніших відомих головоломок, які веде спільнота розв’язувачів. Воно славиться не так рейтингом, як досягненням: 2008 року Bob Hanson і Dave Marans опублікували його повний логічний розв’язок, а SudokuOne називає його чи не найскладнішим судоку, розв’язаним без комп’ютерної програми. Задані цифри утворюють майже симетричний візерунок, і саме завдяки цій симетрії взагалі існує доведення, посильне людині. Джерела: <0>Hanson і Marans, «Easter Monster»</0> та <1>SudokuOne, «A General Sudoku Logic»</1>."
 
 #: src/famous-puzzle/screen/easter-monster-page.screen.tsx
 msgid "Easter Monster is a 21-clue sudoku from the solving community’s lists of the hardest known puzzles, famous less for a number than for a result: Bob Hanson and Dave Marans published a complete logical solution for it in 2008. Play the grid below, print it, or compare their human solution with the engine’s walkthrough further down."
@@ -551,7 +551,7 @@ msgstr "Джерело: <0>SudokuWiki, «Arto Inkala Sudoku»</0>. Рейтин�
 
 #: src/famous-puzzle/screen/easter-monster-page.screen.tsx
 msgid "Sources: <0>Hanson and Marans, “Easter Monster”</0> and <1>SudokuOne, “A General Sudoku Logic”</1>. The other record grids are on the <2>hardest sudoku puzzles</2> page."
-msgstr "Джерела: <0>Hanson and Marans, «Easter Monster»</0> та <1>SudokuOne, «A General Sudoku Logic»</1>. Інші рекордні сітки — на сторінці <2>найскладніших судоку</2>."
+msgstr "Джерела: <0>Hanson і Marans, «Easter Monster»</0> та <1>SudokuOne, «A General Sudoku Logic»</1>. Інші рекордні сітки — на сторінці <2>найскладніших судоку</2>."
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "Sudoku difficulty rating"

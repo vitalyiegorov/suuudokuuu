@@ -1770,7 +1770,7 @@ msgstr "التقييمات هي القيم التي ينشرها مقيّمون 
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
 msgid "The SE ratings are the values independent raters and the sudoku-solving community publish. Suuudokuuu’s own rater reports {SE_RATING_CEILING} with a ceiling flag for anything harder than that, so it does not produce its own figure for these puzzles."
-msgstr "تقييمات SE هي القيم التي ينشرها مقيّمون مستقلون ومجتمع حل سودوكو. ويبلغ مقيّم Suuudokuuu الخاص {SE_RATING_CEILING} مع علم سقف لكل ما هو أصعب من ذلك، فلا ينتج رقمًا خاصًا به لهذه الألغاز."
+msgstr "تقييمات SE هي القيم التي ينشرها مقيّمون مستقلون ومجتمع حل سودوكو. ويبلغ مقيّم Suuudokuuu الخاص {SE_RATING_CEILING} مع علامة بلوغ السقف لكل ما هو أصعب من ذلك، فلا ينتج رقمًا خاصًا به لهذه الألغاز."
 
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 msgid "The standard PDF already uses a generous {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}-puzzles-per-page layout. For bigger cells specifically, see the <0>printable Easy sudoku booklet</0>, which is also the source tier for our large-print PDF."

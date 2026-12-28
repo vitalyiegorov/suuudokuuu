@@ -199,7 +199,7 @@ msgstr "لغز Easter Monster كما نشره Hanson وMarans (2008)، بـ21 م
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "Easter Monster comes from the solving community’s lists of the hardest known puzzles, and it is famous less for a number than for a result: Bob Hanson and Dave Marans published a complete logical solution for it in 2008, and SudokuOne calls it perhaps the most difficult sudoku solved without a computer solver. Its givens form an almost symmetrical pattern, and that symmetry is what lets a human-sized proof exist at all. Sources: <0>Hanson and Marans, “Easter Monster”</0> and <1>SudokuOne, “A General Sudoku Logic”</1>."
-msgstr "يأتي Easter Monster من قوائم مجتمع حل السودوكو لأصعب الألغاز المعروفة، وشهرته تعود إلى إنجاز أكثر مما تعود إلى رقم: فقد نشر Bob Hanson وDave Marans حلًّا منطقيًا كاملًا له عام 2008، ويصفه SudokuOne بأنه ربما أصعب سودوكو حُلّ دون برنامج حاسوبي. تشكّل معطياته نمطًا شبه متماثل، وهذا التماثل هو ما يجعل وجود برهان في متناول الإنسان ممكنًا أصلًا. المصدران: <0>Hanson and Marans، «Easter Monster»</0> و<1>SudokuOne، «A General Sudoku Logic»</1>."
+msgstr "يأتي Easter Monster من قوائم مجتمع حل السودوكو لأصعب الألغاز المعروفة، وشهرته تعود إلى إنجاز أكثر مما تعود إلى رقم: فقد نشر Bob Hanson وDave Marans حلًّا منطقيًا كاملًا له عام 2008، ويصفه SudokuOne بأنه ربما أصعب سودوكو حُلّ دون برنامج حاسوبي. تشكّل معطياته نمطًا شبه متماثل، وهذا التماثل هو ما يجعل وجود برهان في متناول الإنسان ممكنًا أصلًا. المصدران: <0>Hanson وMarans، «Easter Monster»</0> و<1>SudokuOne، «A General Sudoku Logic»</1>."
 
 #: src/famous-puzzle/screen/easter-monster-page.screen.tsx
 msgid "Easter Monster is a 21-clue sudoku from the solving community’s lists of the hardest known puzzles, famous less for a number than for a result: Bob Hanson and Dave Marans published a complete logical solution for it in 2008. Play the grid below, print it, or compare their human solution with the engine’s walkthrough further down."
@@ -551,7 +551,7 @@ msgstr "المصدر: <0>SudokuWiki، «Arto Inkala Sudoku»</0>. التقييم
 
 #: src/famous-puzzle/screen/easter-monster-page.screen.tsx
 msgid "Sources: <0>Hanson and Marans, “Easter Monster”</0> and <1>SudokuOne, “A General Sudoku Logic”</1>. The other record grids are on the <2>hardest sudoku puzzles</2> page."
-msgstr "المصدران: <0>Hanson and Marans، «Easter Monster»</0> و<1>SudokuOne، «A General Sudoku Logic»</1>. أما الشبكات القياسية الأخرى ففي صفحة <2>أصعب ألغاز السودوكو</2>."
+msgstr "المصدران: <0>Hanson وMarans، «Easter Monster»</0> و<1>SudokuOne، «A General Sudoku Logic»</1>. أما الشبكات القياسية الأخرى ففي صفحة <2>أصعب ألغاز السودوكو</2>."
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "Sudoku difficulty rating"
