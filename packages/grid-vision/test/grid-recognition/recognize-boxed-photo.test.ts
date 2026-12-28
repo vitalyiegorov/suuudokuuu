@@ -7,6 +7,11 @@ import { SeededRandom } from "../../scripts/shared/seeded-random.ts";
 import { GridRecognitionKindEnum, recognizeGrid } from "../../src/index.ts";
 
 const BOARD_COUNT = 100;
+const TABLE_IMAGE_SIZE = 500;
+const TABLE_INSET = 25;
+const TABLE_LINE_POSITIONS = [172, 322];
+const TABLE_LINE_WIDTH = 6;
+const TABLE_SIZE = 450;
 const MINIMUM_FOUND_RATIO = 0.98;
 const SEED_STEP = 7919;
 const CLUE_PROBABILITY = 0.35;
@@ -56,22 +61,22 @@ describe("recognizeGrid on blurred and tilted light and dark boards of separate 
   });
 
   it("should not take a table of three rows with faint lines for a board", () => {
-    const table = createCanvas(500, 500);
+    const table = createCanvas(TABLE_IMAGE_SIZE, TABLE_IMAGE_SIZE);
     const context = table.getContext("2d");
 
     context.fillStyle = "rgb(240, 240, 240)";
-    context.fillRect(0, 0, 500, 500);
+    context.fillRect(0, 0, TABLE_IMAGE_SIZE, TABLE_IMAGE_SIZE);
     context.fillStyle = "rgb(216, 216, 216)";
-    for (const position of [172, 322]) {
-      context.fillRect(position, 25, 6, 450);
-      context.fillRect(25, position, 450, 6);
+    for (const position of TABLE_LINE_POSITIONS) {
+      context.fillRect(position, TABLE_INSET, TABLE_LINE_WIDTH, TABLE_SIZE);
+      context.fillRect(TABLE_INSET, position, TABLE_SIZE, TABLE_LINE_WIDTH);
     }
     context.lineWidth = 2;
     context.strokeStyle = "rgb(40, 40, 40)";
-    context.strokeRect(25, 25, 450, 450);
+    context.strokeRect(TABLE_INSET, TABLE_INSET, TABLE_SIZE, TABLE_SIZE);
 
-    expect(recognizeGrid(context.getImageData(0, 0, 500, 500)).kind).toBe(
-      GridRecognitionKindEnum.GRID_NOT_FOUND,
-    );
+    expect(
+      recognizeGrid(context.getImageData(0, 0, TABLE_IMAGE_SIZE, TABLE_IMAGE_SIZE)).kind,
+    ).toBe(GridRecognitionKindEnum.GRID_NOT_FOUND);
   });
 });
