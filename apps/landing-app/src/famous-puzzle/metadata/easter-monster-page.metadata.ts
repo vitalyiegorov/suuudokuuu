@@ -11,4 +11,48 @@ export const easterMonsterPageMetadata: PageMetadataInterface = {
   updatedAt: "2026-10-15T00:00:00.000Z",
   changeFrequency: "monthly",
   priority: 0.6,
+  translations: {
+    ar: {
+      title: "Easter Monster",
+      headline: "سودوكو Easter Monster — العبه عبر الإنترنت مع الحل الكامل",
+      metaTitle: "سودوكو Easter Monster — العب عبر الإنترنت مع الحل",
+      metaDescription:
+        "العب سودوكو Easter Monster، الشبكة القياسية التي حُلّت يدويًا عام 2008: لوحة بـ21 معطى، وملف PDF للطباعة، وشرح المحرك لكل خطوة.",
+    },
+    de: {
+      title: "Easter Monster",
+      headline: "Easter Monster Sudoku – online spielen, mit vollständiger Lösung",
+      metaTitle: "Easter Monster Sudoku – online spielen, mit Lösung",
+      metaDescription:
+        "Das Sudoku Easter Monster online spielen, 2008 von Hand gelöst: Gitter mit 21 Vorgaben, PDF zum Drucken und jeder Lösungsschritt der Engine.",
+    },
+    es: {
+      title: "Easter Monster",
+      headline: "Sudoku Easter Monster: juega online, con la solución completa",
+      metaTitle: "Sudoku Easter Monster: juega online, con solución",
+      metaDescription:
+        "Juega online el sudoku Easter Monster, la cuadrícula récord resuelta a mano en 2008: 21 pistas, PDF imprimible y solución del motor paso a paso.",
+    },
+    fr: {
+      title: "Easter Monster",
+      headline: "Sudoku Easter Monster : jouer en ligne, avec la solution complète",
+      metaTitle: "Sudoku Easter Monster : jouer en ligne, avec solution",
+      metaDescription:
+        "Jouez au sudoku Easter Monster, résolu à la main en 2008 : grille à 21 chiffres donnés, PDF à imprimer et déroulé de chaque étape par le moteur.",
+    },
+    "pt-BR": {
+      title: "Easter Monster",
+      headline: "Sudoku Easter Monster: jogue online, com a solução completa",
+      metaTitle: "Sudoku Easter Monster: jogue online, com solução",
+      metaDescription:
+        "Jogue online o sudoku Easter Monster, a grade recordista resolvida à mão em 2008: 21 pistas, PDF para imprimir e solução do mecanismo passo a passo.",
+    },
+    uk: {
+      title: "Easter Monster",
+      headline: "Судоку Easter Monster — грайте онлайн з повним розв’язком",
+      metaTitle: "Судоку Easter Monster — грати онлайн, з розв’язком",
+      metaDescription:
+        "Судоку Easter Monster онлайн — рекордна сітка, розв’язана вручну 2008 року: дошка з 21 підказкою, PDF для друку й покроковий розв’язок.",
+    },
+  },
 };
