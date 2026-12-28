@@ -164,6 +164,11 @@ const readFusedBoard = (luma: GrayImageInterface, corners: readonly PointInterfa
       };
 };
 
+const isSudokuBoard = (
+  luma: GrayImageInterface,
+  { homography, isDarkInk }: Pick<WarpedBoardInterface, "homography" | "isDarkInk">,
+): boolean => hasNineCells(luma, isDarkInk, (x, y) => projectPoint(homography, x, y));
+
 const readLatticeBoard = (luma: GrayImageInterface, gray: GrayImageInterface) => {
   const lattice = findGridLattice(gray);
   const scale = measureDownscale(luma);
@@ -190,7 +195,7 @@ const readLatticeBoard = (luma: GrayImageInterface, gray: GrayImageInterface) =>
     );
   };
 
-  return board === null || lattice === null
+  return board === null || lattice === null || !isSudokuBoard(luma, board)
     ? null
     : {
         ...board,
@@ -304,10 +309,7 @@ export const findGridBoard = (image: RgbaImageInterface, sourceScale: number) =>
     fusedBoard ??
     findFaintBoard(luma, [...darkCandidates, ...lightCandidates]);
 
-  if (
-    foundBoard === null ||
-    !hasNineCells(luma, foundBoard.isDarkInk, (x, y) => projectPoint(foundBoard.homography, x, y))
-  ) {
+  if (foundBoard === null || !isSudokuBoard(luma, foundBoard)) {
     return null;
   }
 
