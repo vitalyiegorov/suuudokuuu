@@ -464,7 +464,7 @@ build_text_stack() {
   local canvas_w="$1" canvas_h="$2" headline="$3" descriptor="$4" out="$5"
   local effective_w headline_pt descriptor_pt
   local cap_w headline_png descriptor_png
-  local headline_w headline_h descriptor_w descriptor_h
+  local headline_h descriptor_h
   local sub_gap descriptor_y stack_h
 
   if (( canvas_h >= canvas_w )); then
@@ -484,8 +484,6 @@ build_text_stack() {
     magick -background none -fill "$TEXT_HEX" -font "$FONT" -pointsize "$headline_pt" \
       label:"$headline" -trim +repage -define png:color-type=6 -depth 8 "$headline_png"
   fi
-  headline_w="$(magick identify -format "%w" "$headline_png")"
-  headline_h="$(magick identify -format "%h" "$headline_png")"
 
   descriptor_png="$WORK_ROOT/$$-descriptor-$RANDOM.png"
   if [[ "$CAPTION_ENGINE" == "rsvg" ]]; then
@@ -495,7 +493,8 @@ build_text_stack() {
       -gravity center -size "${cap_w}x" caption:"$descriptor" -trim +repage \
       -define png:color-type=6 -depth 8 "$descriptor_png"
   fi
-  descriptor_w="$(magick identify -format "%w" "$descriptor_png")"
+  magick mogrify -resize "${cap_w}x>" "$headline_png" "$descriptor_png"
+  headline_h="$(magick identify -format "%h" "$headline_png")"
   descriptor_h="$(magick identify -format "%h" "$descriptor_png")"
 
   sub_gap=$(awk -v h="$canvas_h" -v f="$STACK_GAP_FRACTION" 'BEGIN { printf "%d", h * f }')

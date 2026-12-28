@@ -15,7 +15,7 @@ msgstr "{cellLabel}, порожньо"
 msgid "Apply to the board"
 msgstr "Застосувати до дошки"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Easy"
 msgstr "Легкий"
 
@@ -23,15 +23,15 @@ msgstr "Легкий"
 msgid "Enter {value}, {remaining} still missing"
 msgstr "Введіть {value}, ще бракує {remaining}"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Hard"
 msgstr "Важкий"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Hell"
 msgstr "Пекло"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Infinity"
 msgstr "Нескінченність"
 
@@ -39,7 +39,7 @@ msgstr "Нескінченність"
 msgid "Interactive Sudoku board"
 msgstr "Інтерактивна дошка судоку"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Medium"
 msgstr "Середній"
 
@@ -47,7 +47,7 @@ msgstr "Середній"
 msgid "New {difficultyName} puzzle"
 msgstr "Нова головоломка: {difficultyName}"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Newbie"
 msgstr "Новачок"
 
@@ -55,7 +55,7 @@ msgstr "Новачок"
 msgid "Next step"
 msgstr "Наступний крок"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Nightmare"
 msgstr "Кошмар"
 

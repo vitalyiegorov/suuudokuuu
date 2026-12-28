@@ -1,7 +1,10 @@
 suuudokuuu es un juego de sudoku y de lógica con siete niveles de dificultad, de Novato a Infinito, y una valoración Sudoku Explainer (SE) en cada tablero. Juega al sudoku clásico sin conexión y sin cuenta, supera el reto diario, aprende técnicas con pistas paso a paso y envía a un amigo tu puzle exacto. Sin anuncios.
 
 ESCANEA UN SUDOKU Y SIGUE JUGANDO
-Apunta la cámara a un sudoku de un periódico o un libro, o elige una foto o una captura de pantalla. La cuadrícula se reconoce en tu dispositivo y tus fotos nunca salen de él. ¿Lo empezaste en papel? Los dígitos que escribiste a mano se guardan como tu progreso. Revisa el tablero, comprueba que tiene una única solución y lo difícil que es, y juega.
+Apunta la cámara a un sudoku de un periódico o un libro, o elige una foto o una captura de pantalla. La cuadrícula se reconoce en tu dispositivo y tus fotos nunca salen de él. ¿Lo empezaste en papel? Los dígitos que escribiste a mano se guardan como tu progreso. También valen los sudokus copiados como texto o como enlace. Revisa el tablero, mira lo difícil que es y juega.
+
+SUDOKUS JUSTOS, TUS REGLAS
+Cada sudoku tiene una única solución, así que nunca hay que adivinar. Por defecto, la partida termina al tercer error: elige Relajado y juega sin ese límite.
 
 CADA SUDOKU, CON SU VALORACIÓN
 suuudokuuu puntúa cada sudoku en la escala Sudoku Explainer (SE), de 1.0 a 12.0, la misma que usan los solucionadores serios. La valoración se ve en la etiqueta de nivel del tablero, en tu historial y en cada enlace que compartes. Una explicación integrada te cuenta qué mide de verdad ese número: lo difícil que es razonar un sudoku, no solo cuántas pistas tiene.
@@ -22,7 +25,7 @@ JUEGA A TU MANERA
 Elige Clásico, Dorado o Periódico, o abre el editor de tema con vista previa en vivo y define cada celda, línea y resaltado. La validación de contraste integrada mantiene tus temas legibles en claro y oscuro.
 
 RETO DIARIO Y PISTAS QUE ENSEÑAN
-Un sudoku nuevo cada día, con una racha que cuenta cuántos días seguidos lo resuelves. ¿Atascado? Una pista te guía paso a paso por la técnica, desde los pares desnudos hasta el X-Wing y más, para que entiendas por qué funciona la jugada y no solo dónde va.
+Un sudoku nuevo cada día, con una racha que cuenta cuántos días seguidos lo resuelves. ¿Atascado? Las sugerencias enseñan la técnica, no solo la respuesta: paso a paso, desde los pares desnudos hasta el X-Wing y más, para que entiendas por qué funciona la jugada.
 
 TODO LO DEMÁS QUE PODRÍAS QUERER
 • Puntuación que reconoce técnicas

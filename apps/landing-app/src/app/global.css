@@ -651,6 +651,7 @@ strong {
 }
 
 .sudoku-board {
+  direction: ltr;
   border-collapse: collapse;
   margin: 0 0 1rem;
   background-color: var(--landing-surface-color);
@@ -664,6 +665,10 @@ strong {
   color: var(--landing-muted-text-color);
   font-size: 0.85rem;
   text-align: center;
+}
+
+[dir="rtl"] .sudoku-board__caption {
+  direction: rtl;
 }
 
 .sudoku-board__corner,

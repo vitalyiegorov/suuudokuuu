@@ -1,0 +1,770 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-28 17:20+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: ar\n"
+
+#: src/famous-puzzle/screen/everest-page.screen.tsx
+msgid "“Everest” is the 21-clue sudoku Arto Inkala published in 2012 as the world’s hardest, the follow-up to his 2006 <0>AI Escargot</0>. The nickname comes from the solving community, and it stuck because the puzzle sits at the very top of the difficulty scale. Play the original grid below, print it, or read the engine’s step-by-step solution further down."
+msgstr "لغز «Everest» هو سودوكو ذو 21 معطى نشره Arto Inkala عام 2012 بوصفه الأصعب في العالم، خلفًا للغزه <0>AI Escargot</0> الصادر عام 2006. أطلق مجتمع حل السودوكو عليه هذا اللقب، وقد لازمه لأن اللغز يقع في أعلى قمة مقياس الصعوبة. العب الشبكة الأصلية أدناه، أو اطبعها، أو اقرأ حل المحرك خطوة بخطوة بالإنجليزية."
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "“Guaranteed band” is the tier contract the generator enforces. “SE range” is the measured spread of per-puzzle ratings in the sample. “Singles only” counts puzzles finished with full houses, naked singles and hidden singles alone. “Past our detectors” counts puzzles where our technique registry ran out of justified steps before the grid was full."
+msgstr "«النطاق المضمون» هو شرط المستوى الذي يفرضه المولّد. و«نطاق SE» هو المدى المقيس لتقييمات الألغاز في العيّنة. ويحصي عمود «المفردات فقط» الألغاز التي اكتملت بآخر خانة فارغة والمفرد المكشوف والمفرد الخفي وحدها. ويحصي عمود «خارج نطاق كاشفاتنا» الألغاز التي نفدت فيها الخطوات المبرَّرة لدى تقنياتنا قبل أن تمتلئ الشبكة."
+
+#: src/rating/component/tier-ladder-row.component.tsx
+msgid "{beyondLadderPuzzleCount} of {sampleSize}"
+msgstr "{beyondLadderPuzzleCount} من {sampleSize}"
+
+#: src/famous-puzzle/component/famous-puzzle-walkthrough.component.tsx
+msgid "{forcingChainStepCount, plural, one {# of those steps is a forcing chain: the engine assumes a candidate, follows its consequences until something breaks, and removes the assumption.} other {# of those steps are forcing chains: the engine assumes a candidate, follows its consequences until something breaks, and removes the assumption.}}"
+msgstr "{forcingChainStepCount, plural, zero {وعدد سلاسل الإجبار بين تلك الخطوات #: يفترض المحرك صحة مرشح، ويتتبع نتائجه حتى يظهر تناقض، ثم يستبعد الافتراض.} one {وعدد سلاسل الإجبار بين تلك الخطوات #: يفترض المحرك صحة مرشح، ويتتبع نتائجه حتى يظهر تناقض، ثم يستبعد الافتراض.} two {وعدد سلاسل الإجبار بين تلك الخطوات #: يفترض المحرك صحة مرشح، ويتتبع نتائجه حتى يظهر تناقض، ثم يستبعد الافتراض.} few {ومن تلك الخطوات # سلاسل إجبار: يفترض المحرك صحة مرشح، ويتتبع نتائجه حتى يظهر تناقض، ثم يستبعد الافتراض.} many {ومن تلك الخطوات # سلسلة إجبار: يفترض المحرك صحة مرشح، ويتتبع نتائجه حتى يظهر تناقض، ثم يستبعد الافتراض.} other {ومن تلك الخطوات # سلسلة إجبار: يفترض المحرك صحة مرشح، ويتتبع نتائجه حتى يظهر تناقض، ثم يستبعد الافتراض.}}"
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-reasoning.component.tsx
+msgid "{infinityCorpusSize, plural, one {Suuudokuuu serves the record puzzles themselves in its <0>Infinity tier</0>: Everest, Platinum Blonde, AI Escargot, Golden Nugget and the rest of a curated set of # grid, each checked for a single solution and reshuffled every game so a familiar puzzle never looks the same twice.} other {Suuudokuuu serves the record puzzles themselves in its <1>Infinity tier</1>: Everest, Platinum Blonde, AI Escargot, Golden Nugget and the rest of a curated set of # grids, each checked for a single solution and reshuffled every game so a familiar puzzle never looks the same twice.}}"
+msgstr "{infinityCorpusSize, plural, zero {يقدّم Suuudokuuu الألغاز القياسية نفسها في <1>مستوى لانهاية</1>: Everest وPlatinum Blonde وAI Escargot وGolden Nugget وبقية مجموعة منتقاة من # شبكة، جرى التحقق من أن لكل منها حلًّا واحدًا، ويُعاد خلطها في كل لعبة فلا يبدو اللغز المألوف مطابقًا لنفسه مرتين.} one {يقدّم Suuudokuuu الألغاز القياسية نفسها في <0>مستوى لانهاية</0>: Everest وPlatinum Blonde وAI Escargot وGolden Nugget وبقية مجموعة منتقاة من # شبكة، جرى التحقق من أن لكل منها حلًّا واحدًا، ويُعاد خلطها في كل لعبة فلا يبدو اللغز المألوف مطابقًا لنفسه مرتين.} two {يقدّم Suuudokuuu الألغاز القياسية نفسها في <1>مستوى لانهاية</1>: Everest وPlatinum Blonde وAI Escargot وGolden Nugget وبقية مجموعة منتقاة من # شبكة، جرى التحقق من أن لكل منها حلًّا واحدًا، ويُعاد خلطها في كل لعبة فلا يبدو اللغز المألوف مطابقًا لنفسه مرتين.} few {يقدّم Suuudokuuu الألغاز القياسية نفسها في <1>مستوى لانهاية</1>: Everest وPlatinum Blonde وAI Escargot وGolden Nugget وبقية مجموعة منتقاة من # شبكات، جرى التحقق من أن لكل منها حلًّا واحدًا، ويُعاد خلطها في كل لعبة فلا يبدو اللغز المألوف مطابقًا لنفسه مرتين.} many {يقدّم Suuudokuuu الألغاز القياسية نفسها في <1>مستوى لانهاية</1>: Everest وPlatinum Blonde وAI Escargot وGolden Nugget وبقية مجموعة منتقاة من # شبكة، جرى التحقق من أن لكل منها حلًّا واحدًا، ويُعاد خلطها في كل لعبة فلا يبدو اللغز المألوف مطابقًا لنفسه مرتين.} other {يقدّم Suuudokuuu الألغاز القياسية نفسها في <1>مستوى لانهاية</1>: Everest وPlatinum Blonde وAI Escargot وGolden Nugget وبقية مجموعة منتقاة من # شبكة، جرى التحقق من أن لكل منها حلًّا واحدًا، ويُعاد خلطها في كل لعبة فلا يبدو اللغز المألوف مطابقًا لنفسه مرتين.}}"
+
+#: src/technique/component/technique-link-list.component.tsx
+msgid "{list} and {link}"
+msgstr "{list} و{link}"
+
+#: src/technique/component/technique-link-list.component.tsx
+msgid "{list}, {link}"
+msgstr "{list}، {link}"
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "{RATING_SAMPLE_SIZE, plural, one {The next table counts how many of the # sampled puzzle per tier required each technique at least once.} other {The next table counts how many of the # sampled puzzles per tier required each technique at least once.}}"
+msgstr "{RATING_SAMPLE_SIZE, plural, zero {يبيّن الجدول التالي كم لغزًا في عيّنة كل مستوى (عدد ألغازها: #) احتاج إلى كل تقنية مرة واحدة على الأقل.} one {يبيّن الجدول التالي كم لغزًا في عيّنة كل مستوى (عدد ألغازها: #) احتاج إلى كل تقنية مرة واحدة على الأقل.} two {يبيّن الجدول التالي كم لغزًا في عيّنة كل مستوى (عدد ألغازها: #) احتاج إلى كل تقنية مرة واحدة على الأقل.} few {يبيّن الجدول التالي كم لغزًا من أصل # ألغاز في عيّنة كل مستوى احتاج إلى كل تقنية مرة واحدة على الأقل.} many {يبيّن الجدول التالي كم لغزًا من أصل # لغزًا في عيّنة كل مستوى احتاج إلى كل تقنية مرة واحدة على الأقل.} other {يبيّن الجدول التالي كم لغزًا من أصل # لغز في عيّنة كل مستوى احتاج إلى كل تقنية مرة واحدة على الأقل.}}"
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "{RATING_SAMPLE_SIZE, plural, one {The table solves # fixed puzzle from each of our six tiers with the full technique registry and records what each one actually demanded.} other {The table solves # fixed puzzles from each of our six tiers with the full technique registry and records what each one actually demanded.}}"
+msgstr "{RATING_SAMPLE_SIZE, plural, zero {لإعداد الجدول حللنا بكامل تقنياتنا ألغازًا ثابتة من كل مستوى من مستوياتنا الستة (العدد لكل مستوى: #)، وسجّلنا ما تطلّبه كل لغز فعليًا.} one {لإعداد الجدول حللنا بكامل تقنياتنا ألغازًا ثابتة من كل مستوى من مستوياتنا الستة (العدد لكل مستوى: #)، وسجّلنا ما تطلّبه كل لغز فعليًا.} two {لإعداد الجدول حللنا بكامل تقنياتنا ألغازًا ثابتة من كل مستوى من مستوياتنا الستة (العدد لكل مستوى: #)، وسجّلنا ما تطلّبه كل لغز فعليًا.} few {لإعداد الجدول حللنا بكامل تقنياتنا # ألغاز ثابتة من كل مستوى من مستوياتنا الستة، وسجّلنا ما تطلّبه كل لغز فعليًا.} many {لإعداد الجدول حللنا بكامل تقنياتنا # لغزًا ثابتًا من كل مستوى من مستوياتنا الستة، وسجّلنا ما تطلّبه كل لغز فعليًا.} other {لإعداد الجدول حللنا بكامل تقنياتنا # لغز ثابت من كل مستوى من مستوياتنا الستة، وسجّلنا ما تطلّبه كل لغز فعليًا.}}"
+
+#: src/rating/component/sudoku-difficulty-rating-summary.component.tsx
+msgid "{RATING_SAMPLE_TOTAL, plural, one {Every number in the tables below is produced at build time by running our source-available technique detectors over a fixed sample of # puzzle, {RATING_SAMPLE_SIZE} per tier.} other {Every number in the tables below is produced at build time by running our source-available technique detectors over a fixed sample of # puzzles, {RATING_SAMPLE_SIZE} per tier.}}"
+msgstr "{RATING_SAMPLE_TOTAL, plural, zero {كل رقم في الجداول أدناه يُحسب وقت بناء الموقع، بتشغيل كاشفات التقنيات المتاحة المصدر لدينا على عيّنة ثابتة (عدد ألغازها: #، بواقع {RATING_SAMPLE_SIZE} لكل مستوى).} one {كل رقم في الجداول أدناه يُحسب وقت بناء الموقع، بتشغيل كاشفات التقنيات المتاحة المصدر لدينا على عيّنة ثابتة (عدد ألغازها: #، بواقع {RATING_SAMPLE_SIZE} لكل مستوى).} two {كل رقم في الجداول أدناه يُحسب وقت بناء الموقع، بتشغيل كاشفات التقنيات المتاحة المصدر لدينا على عيّنة ثابتة (عدد ألغازها: #، بواقع {RATING_SAMPLE_SIZE} لكل مستوى).} few {كل رقم في الجداول أدناه يُحسب وقت بناء الموقع، بتشغيل كاشفات التقنيات المتاحة المصدر لدينا على عيّنة ثابتة من # ألغاز، بواقع {RATING_SAMPLE_SIZE} لكل مستوى.} many {كل رقم في الجداول أدناه يُحسب وقت بناء الموقع، بتشغيل كاشفات التقنيات المتاحة المصدر لدينا على عيّنة ثابتة من # لغزًا، بواقع {RATING_SAMPLE_SIZE} لكل مستوى.} other {كل رقم في الجداول أدناه يُحسب وقت بناء الموقع، بتشغيل كاشفات التقنيات المتاحة المصدر لدينا على عيّنة ثابتة من # لغز، بواقع {RATING_SAMPLE_SIZE} لكل مستوى.}}"
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "{RATING_SAMPLE_TOTAL, plural, one {Logical-solve results for # puzzle, {RATING_SAMPLE_SIZE} per tier.} other {Logical-solve results for # puzzles, {RATING_SAMPLE_SIZE} per tier.}}"
+msgstr "{RATING_SAMPLE_TOTAL, plural, zero {نتائج الحل المنطقي (عدد الألغاز: #، بواقع {RATING_SAMPLE_SIZE} لكل مستوى).} one {نتائج الحل المنطقي (عدد الألغاز: #، بواقع {RATING_SAMPLE_SIZE} لكل مستوى).} two {نتائج الحل المنطقي (عدد الألغاز: #، بواقع {RATING_SAMPLE_SIZE} لكل مستوى).} few {نتائج الحل المنطقي لعيّنة من # ألغاز، بواقع {RATING_SAMPLE_SIZE} لكل مستوى.} many {نتائج الحل المنطقي لعيّنة من # لغزًا، بواقع {RATING_SAMPLE_SIZE} لكل مستوى.} other {نتائج الحل المنطقي لعيّنة من # لغز، بواقع {RATING_SAMPLE_SIZE} لكل مستوى.}}"
+
+#: src/famous-puzzle/component/famous-puzzle-board.component.tsx
+msgid "{rating}+, past every implemented technique"
+msgstr "{rating}+، أصعب من كل التقنيات المنفَّذة"
+
+#: src/famous-puzzle/component/famous-puzzle-walkthrough.component.tsx
+msgid "{revealedCellCount, plural, one {At # point even that runs dry — no technique the engine implements moves the grid — and the walkthrough says so, fills the cell with the fewest candidates from the verified solution, and carries on with logic from there.} other {At # points even that runs dry — no technique the engine implements moves the grid — and the walkthrough says so, fills the cell with the fewest candidates from the verified solution, and carries on with logic from there.}}"
+msgstr "{revealedCellCount, plural, zero {وهناك مواضع لا يكفي فيها حتى ذلك (عددها: #)، فلا تقنية مما ينفّذه المحرك تُحدث أي تقدم في الشبكة. يصرّح الشرح بذلك، ويأخذ من الحل المتحقَّق منه رقم الخانة الأقل مرشحات، ثم يواصل بالمنطق من هناك.} one {وهناك مواضع لا يكفي فيها حتى ذلك (عددها: #)، فلا تقنية مما ينفّذه المحرك تُحدث أي تقدم في الشبكة. يصرّح الشرح بذلك، ويأخذ من الحل المتحقَّق منه رقم الخانة الأقل مرشحات، ثم يواصل بالمنطق من هناك.} two {وهناك مواضع لا يكفي فيها حتى ذلك (عددها: #)، فلا تقنية مما ينفّذه المحرك تُحدث أي تقدم في الشبكة. يصرّح الشرح بذلك، ويأخذ من الحل المتحقَّق منه رقم الخانة الأقل مرشحات، ثم يواصل بالمنطق من هناك.} few {وفي # مواضع لا يكفي حتى ذلك، فلا تقنية مما ينفّذه المحرك تُحدث أي تقدم في الشبكة. يصرّح الشرح بذلك، ويأخذ من الحل المتحقَّق منه رقم الخانة الأقل مرشحات، ثم يواصل بالمنطق من هناك.} many {وفي # موضعًا لا يكفي حتى ذلك، فلا تقنية مما ينفّذه المحرك تُحدث أي تقدم في الشبكة. يصرّح الشرح بذلك، ويأخذ من الحل المتحقَّق منه رقم الخانة الأقل مرشحات، ثم يواصل بالمنطق من هناك.} other {وفي # موضع لا يكفي حتى ذلك، فلا تقنية مما ينفّذه المحرك تُحدث أي تقدم في الشبكة. يصرّح الشرح بذلك، ويأخذ من الحل المتحقَّق منه رقم الخانة الأقل مرشحات، ثم يواصل بالمنطق من هناك.}}"
+
+#: src/rating/component/tier-ladder-row.component.tsx
+msgid "{singlesOnlyPuzzleCount} of {sampleSize}"
+msgstr "{singlesOnlyPuzzleCount} من {sampleSize}"
+
+#: src/famous-puzzle/component/famous-puzzle-walkthrough.component.tsx
+msgid "{stepCount, plural, one {Suuudokuuu’s source-available engine solves {name} in # step, reaching for the cheapest technique that still makes progress, exactly as it does when it rates a puzzle.} other {Suuudokuuu’s source-available engine solves {name} in # steps, reaching for the cheapest technique that still makes progress, exactly as it does when it rates a puzzle.}}"
+msgstr "{stepCount, plural, zero {يحل محرك Suuudokuuu المتاح المصدر لغز {name} في # خطوة، مستعينًا في كل مرة بأرخص تقنية ما زالت تحقق تقدمًا، تمامًا كما يفعل حين يقيّم لغزًا.} one {يحل محرك Suuudokuuu المتاح المصدر لغز {name} في خطوة واحدة (#)، مستعينًا في كل مرة بأرخص تقنية ما زالت تحقق تقدمًا، تمامًا كما يفعل حين يقيّم لغزًا.} two {يحل محرك Suuudokuuu المتاح المصدر لغز {name} في خطوتين (#)، مستعينًا في كل مرة بأرخص تقنية ما زالت تحقق تقدمًا، تمامًا كما يفعل حين يقيّم لغزًا.} few {يحل محرك Suuudokuuu المتاح المصدر لغز {name} في # خطوات، مستعينًا في كل مرة بأرخص تقنية ما زالت تحقق تقدمًا، تمامًا كما يفعل حين يقيّم لغزًا.} many {يحل محرك Suuudokuuu المتاح المصدر لغز {name} في # خطوة، مستعينًا في كل مرة بأرخص تقنية ما زالت تحقق تقدمًا، تمامًا كما يفعل حين يقيّم لغزًا.} other {يحل محرك Suuudokuuu المتاح المصدر لغز {name} في # خطوة، مستعينًا في كل مرة بأرخص تقنية ما زالت تحقق تقدمًا، تمامًا كما يفعل حين يقيّم لغزًا.}}"
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "<0>Play AI Escargot online</0>, print it and read its step-by-step solution."
+msgstr "<0>العب AI Escargot عبر الإنترنت</0>، واطبعه، واقرأ حله."
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "<0>Play Easter Monster online, print it and read its step-by-step solution</0>."
+msgstr "<0>العب Easter Monster عبر الإنترنت، واطبعه، واقرأ حله</0>."
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "<0>Play Everest online, print it and read its step-by-step solution</0>."
+msgstr "<0>العب Everest عبر الإنترنت، واطبعه، واقرأ حله</0>."
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "<0>Play Golden Nugget online, print it and read its step-by-step solution</0>."
+msgstr "<0>العب Golden Nugget عبر الإنترنت، واطبعه، واقرأ حله</0>."
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "<0>Play Platinum Blonde online, print it and read its step-by-step solution</0>."
+msgstr "<0>العب Platinum Blonde عبر الإنترنت، واطبعه، واقرأ حله</0>."
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-faq.component.tsx
+msgid "A 1.0–12.0 difficulty score that rates a puzzle by the hardest named technique its optimal solve path requires. Simple singles sit near 1.5; fish and wing patterns sit in the 3–4 range; forcing chains and nets push a puzzle past SE 8. The <0>SE rating guide</0> walks the full ladder with generated data."
+msgstr "تقييم صعوبة من 1.0 إلى 12.0 يقيّم اللغز بأصعب تقنية مسماة يتطلبها مسار حله الأمثل. تقع المفردات البسيطة قرب 1.5، وأنماط السمكة والأجنحة بين 3 و4، أما سلاسل الإجبار وشبكاته فتدفع اللغز إلى ما بعد SE 8. ويستعرض <0>دليل تقييم SE</0> السلّم كاملًا ببيانات مولَّدة."
+
+#: src/rating/component/sudoku-difficulty-rating-faq.component.tsx
+msgid "A difficulty score on the Sudoku Explainer scale, roughly 1.0 to 12.0, that rates a puzzle by the hardest named technique its cheapest logical solve path requires. Hidden singles sit at 1.5, an X-Wing at 3.2, a swordfish at 3.8, and forcing chains from 7.0 upward."
+msgstr "تقييم صعوبة على مقياس Sudoku Explainer، من 1.0 إلى 12.0 تقريبًا، يقيّم اللغز بأصعب تقنية مسماة يتطلبها أرخص مسار منطقي لحله. المفردات الخفية عند 1.5، وX-Wing عند 3.2، وSwordfish عند 3.8، وسلاسل الإجبار من 7.0 فما فوق."
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "A tier here is not a blank-cell target. It is a pair of technique ladders. A candidate board is solved twice: once with the ladder of the tier below it, which must fail, and once with its own ladder, which must succeed. Miss either test and the board is thrown away and a new one is generated. That is what the “guaranteed band” column below states, and it is why two adjacent tiers can sit one clue apart and still be different puzzles."
+msgstr "المستوى هنا ليس عددًا مستهدفًا من الخانات الفارغة، بل سلّمان من التقنيات. تُحل كل لوحة مرشَّحة مرتين: مرة بسلّم المستوى الأدنى، ويجب أن يفشل، ومرة بسلّم مستواها، ويجب أن ينجح. فإن أخفقت في أي من الاختبارين استُبعدت ووُلّدت لوحة جديدة. هذا ما يبيّنه عمود «النطاق المضمون» أدناه، ولهذا قد لا يفصل بين مستويين متجاورين سوى معطى واحد، ومع ذلك تختلف ألغازهما."
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-summary.component.tsx
+msgid "AI Escargot (2006, 23 givens) is commonly cited near SE 10.6, Platinum Blonde near SE 10.9, and Arto Inkala’s 2012 “Everest” and Golden Nugget near SE 11.9."
+msgstr "يُذكر AI Escargot (2006، 23 معطى) عادةً قرب SE 10.6، وPlatinum Blonde قرب SE 10.9، أما «Everest» من Arto Inkala (2012) وGolden Nugget فقرب SE 11.9."
+
+#: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
+msgid "AI Escargot by Arto Inkala (2006), 23 givens, as published."
+msgstr "لغز AI Escargot من Arto Inkala (2006)، بـ23 معطى، كما نُشر."
+
+#: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
+msgid "AI Escargot FAQ"
+msgstr "أسئلة شائعة عن AI Escargot"
+
+#: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
+msgid "AI Escargot is a 23-clue sudoku that Finnish mathematician Arto Inkala published in 2006 and presented as the most difficult sudoku in the world. It is the puzzle most people find first when they search for the hardest sudoku ever made, and you can play it right here: the board below is the original grid, playable in your browser, printable, and solved step by step further down the page."
+msgstr "AI Escargot لغز سودوكو ذو 23 معطى نشره عالم الرياضيات الفنلندي Arto Inkala عام 2006 وقدّمه بوصفه أصعب سودوكو في العالم. وهو أول ما يعثر عليه معظم الناس حين يبحثون عن أصعب سودوكو صُنع على الإطلاق، ويمكنك لعبه هنا مباشرة: اللوحة أدناه هي الشبكة الأصلية، تلعبها في متصفحك وتطبعها، وتجد حلها خطوة بخطوة بالإنجليزية."
+
+#: src/famous-puzzle/component/famous-puzzle-walkthrough.component.tsx
+msgid "Along the way the walkthrough uses {techniqueLinks}."
+msgstr "التقنيات المستخدمة في الشرح: {techniqueLinks}."
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "An SE rating is a sudoku difficulty score on the Sudoku Explainer scale — roughly 1.0 to 12.0 — that grades a puzzle by the hardest human solving technique its cheapest logical solve path requires. It is a claim about reasoning depth, not about how many cells start blank, which is why two grids with identical clue counts can sit several points apart on the same scale."
+msgstr "تقييم SE هو درجة صعوبة للسودوكو على مقياس Sudoku Explainer — من 1.0 إلى 12.0 تقريبًا — تحددها أصعب تقنية بشرية يتطلبها أرخص مسار منطقي لحل اللغز. فهو يقيس عمق الاستدلال، لا عدد الخانات الفارغة في البداية، ولهذا قد تفصل عدة نقاط على المقياس بين شبكتين لهما العدد نفسه من المعطيات."
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-faq.component.tsx
+msgid "Are 17-clue sudokus the hardest?"
+msgstr "هل ألغاز السودوكو ذات 17 معطى هي الأصعب؟"
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "Arto Inkala followed AI Escargot with a second puzzle in 2012, again promoted as the world’s hardest sudoku. The solving community nicknamed it “Everest,” and independent raters place it at roughly SE 11.9 — noticeably higher than AI Escargot, and high enough that different SE implementations disagree by several tenths depending on which chain types they model. Source: <0>SudokuWiki, “Arto Inkala Sudoku”</0>."
+msgstr "بعد AI Escargot نشر Arto Inkala لغزًا ثانيًا عام 2012، رُوّج له هو أيضًا بوصفه أصعب سودوكو في العالم. لقّبه مجتمع حل السودوكو «Everest»، ويضعه المقيّمون المستقلون قرب SE 11.9 — أعلى بوضوح من AI Escargot، وعند هذا الحد تختلف تطبيقات SE بعدة أعشار تبعًا لأنواع السلاسل التي تأخذها في الحسبان. المصدر: <0>SudokuWiki، «Arto Inkala Sudoku»</0>."
+
+#: src/famous-puzzle/screen/everest-page.screen.tsx
+msgid "Arto Inkala’s “Everest” (2012), 21 givens, as published."
+msgstr "لغز «Everest» من Arto Inkala (2012)، بـ21 معطى، كما نُشر."
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "Arto Inkala’s “Everest” (2012), 21 givens, commonly rated around SE 11.9."
+msgstr "لغز «Everest» من Arto Inkala (2012)، بـ21 معطى، ويُقيَّم عادةً بنحو SE 11.9."
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "Arto Inkala’s AI Escargot (2006), 23 givens, commonly rated around SE 10.6."
+msgstr "لغز AI Escargot من Arto Inkala (2006)، بـ23 معطى، ويُقيَّم عادةً بنحو SE 10.6."
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "Because our solver always takes the cheapest available step, a technique appears here only when nothing simpler would move the grid."
+msgstr "بما أن حلّالنا يختار دائمًا أرخص خطوة متاحة، لا تظهر تقنية هنا إلا حين لا ينفع ما هو أبسط منها."
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-summary.component.tsx
+msgid "Bounded patterns alone cannot finish these puzzles, so closing them takes forcing chains and nets rather than pattern spotting."
+msgstr "لا تكفي الأنماط المحدودة وحدها لحل هذه الألغاز، ولذلك يتطلب إتمامها سلاسل إجبار وشبكاته لا رصد الأنماط."
+
+#: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
+msgid "Can I play AI Escargot online?"
+msgstr "هل يمكنني لعب AI Escargot عبر الإنترنت؟"
+
+#: src/famous-puzzle/screen/everest-page.screen.tsx
+msgid "Can I play Everest in the Suuudokuuu app?"
+msgstr "هل يمكنني لعب Everest في تطبيق Suuudokuuu؟"
+
+#: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
+msgid "Can I play Golden Nugget in the app?"
+msgstr "هل يمكنني لعب Golden Nugget في التطبيق؟"
+
+#: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
+msgid "Can I play Platinum Blonde in the app?"
+msgstr "هل يمكنني لعب Platinum Blonde في التطبيق؟"
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-faq.component.tsx
+msgid "Can I play the hardest sudoku puzzles on Suuudokuuu?"
+msgstr "هل يمكنني لعب أصعب ألغاز السودوكو على Suuudokuuu؟"
+
+#: src/famous-puzzle/component/famous-puzzle-board.component.tsx
+#: src/rating/component/tier-ladder-table.component.tsx
+msgid "Clues"
+msgstr "المعطيات"
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-summary.component.tsx
+msgid "Depth is quoted as an SE (Sudoku Explainer) rating, a 1.0–12.0 scale set by the hardest technique the optimal solve path requires."
+msgstr "يُعبَّر عن العمق بتقييم SE (Sudoku Explainer)، وهو مقياس من 1.0 إلى 12.0 تحدده أصعب تقنية يتطلبها مسار الحل الأمثل."
+
+#: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
+msgid "Does AI Escargot have a unique solution?"
+msgstr "هل للغز AI Escargot حل وحيد؟"
+
+#: src/rating/component/sudoku-difficulty-rating-faq.component.tsx
+msgid "Does Suuudokuuu give every puzzle an SE rating?"
+msgstr "هل يمنح Suuudokuuu كل لغز تقييم SE؟"
+
+#: src/rating/component/sudoku-difficulty-rating-summary.component.tsx
+msgid "Each of our five generated tiers guarantees a required-technique band: the board must resist the tier below and must fall to its own ladder, or it is discarded and regenerated."
+msgstr "يضمن كل مستوى من مستوياتنا الخمسة المولَّدة نطاقًا من التقنيات المطلوبة: يجب أن تستعصي اللوحة على سلّم المستوى الأدنى وأن تُحل بسلّم مستواها، وإلا استُبعدت ووُلّد غيرها."
+
+#: src/famous-puzzle/screen/easter-monster-page.screen.tsx
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "Easter Monster as published by Hanson and Marans (2008), 21 givens."
+msgstr "لغز Easter Monster كما نشره Hanson وMarans (2008)، بـ21 معطى."
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "Easter Monster comes from the solving community’s lists of the hardest known puzzles, and it is famous less for a number than for a result: Bob Hanson and Dave Marans published a complete logical solution for it in 2008, and SudokuOne calls it perhaps the most difficult sudoku solved without a computer solver. Its givens form an almost symmetrical pattern, and that symmetry is what lets a human-sized proof exist at all. Sources: <0>Hanson and Marans, “Easter Monster”</0> and <1>SudokuOne, “A General Sudoku Logic”</1>."
+msgstr "يأتي Easter Monster من قوائم مجتمع حل السودوكو لأصعب الألغاز المعروفة، وشهرته تعود إلى إنجاز أكثر مما تعود إلى رقم: فقد نشر Bob Hanson وDave Marans حلًّا منطقيًا كاملًا له عام 2008، ويصفه SudokuOne بأنه ربما أصعب سودوكو حُلّ دون برنامج حاسوبي. تشكّل معطياته نمطًا شبه متماثل، وهذا التماثل هو ما يجعل وجود برهان في متناول الإنسان ممكنًا أصلًا. المصدران: <0>Hanson وMarans، «Easter Monster»</0> و<1>SudokuOne، «A General Sudoku Logic»</1>."
+
+#: src/famous-puzzle/screen/easter-monster-page.screen.tsx
+msgid "Easter Monster is a 21-clue sudoku from the solving community’s lists of the hardest known puzzles, famous less for a number than for a result: Bob Hanson and Dave Marans published a complete logical solution for it in 2008. Play the grid below, print it, or compare their human solution with the engine’s walkthrough further down."
+msgstr "Easter Monster لغز سودوكو ذو 21 معطى من قوائم مجتمع حل السودوكو لأصعب الألغاز المعروفة، وشهرته تعود إلى إنجاز أكثر مما تعود إلى رقم: فقد نشر Bob Hanson وDave Marans حلًّا منطقيًا كاملًا له عام 2008. العب الشبكة أدناه، أو اطبعها، أو قارن حلّهما البشري بشرح المحرك بالإنجليزية."
+
+#: src/famous-puzzle/screen/easter-monster-page.screen.tsx
+msgid "Easter Monster sudoku FAQ"
+msgstr "أسئلة شائعة عن سودوكو Easter Monster"
+
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
+msgid "Easy"
+msgstr "سهل"
+
+#: src/famous-puzzle/screen/everest-page.screen.tsx
+msgid "Everest sudoku FAQ"
+msgstr "أسئلة شائعة عن سودوكو Everest"
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "Every grid below is printed as its source publishes it, and each has exactly one solution. The SE ratings are the figures the source or the solving community attributes to each puzzle; where no source publishes one, we quote none."
+msgstr "كل شبكة أدناه مطبوعة كما ينشرها مصدرها، ولكل منها حل واحد بالضبط. وتقييمات SE هي الأرقام التي ينسبها المصدر أو مجتمع حل السودوكو إلى كل لغز؛ وحيث لا ينشر أي مصدر تقييمًا لا نذكر شيئًا."
+
+#: src/famous-puzzle/component/famous-puzzle-walkthrough.component.tsx
+msgid "Every other step is a named deduction you can check by hand."
+msgstr "وكل خطوة أخرى استنتاج مسمّى يمكنك التحقق منه يدويًا."
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-reasoning.component.tsx
+msgid "Every pattern technique on Suuudokuuu’s <0>technique index</0>, up through <1>AIC</1> and <2>X-Chain</2>, justifies one placement or one elimination by reasoning about a fixed, bounded pattern of candidates. On the puzzles above, bounded patterns alone never reach the solution. Solving them means building a forcing chain or a forcing net — following the consequences of a single assumption, sometimes for dozens of steps, until the only way forward is a contradiction that rules the assumption out. The index covers the short forcing chains, starting with the <3>Nishio forcing chain</3>; these puzzles need far longer ones. That is qualitatively different work from spotting an X-Wing: it is closer to a proof by exhaustive case analysis than to pattern recognition, which is exactly why the SE scale keeps climbing past 10.0 for puzzles that a fish-and-wing solver simply cannot touch."
+msgstr "كل تقنية أنماط في <0>فهرس التقنيات</0> على Suuudokuuu، وصولًا إلى <1>AIC</1> و<2>X-Chain</2>، تبرّر وضع رقم واحد أو حذف مرشح واحد بالاستدلال على نمط ثابت ومحدود من المرشحات. أما في الألغاز أعلاه فلا تكفي الأنماط المحدودة وحدها للوصول إلى الحل أبدًا. وحلّها يعني بناء سلسلة إجبار أو شبكة إجبار — تتبّع نتائج افتراض واحد، لعشرات الخطوات أحيانًا، حتى لا يبقى طريق للمتابعة إلا تناقض يستبعد ذلك الافتراض. يغطي الفهرس سلاسل الإجبار القصيرة، بدءًا من <3>سلسلة إجبار Nishio</3>؛ لكن هذه الألغاز تحتاج إلى سلاسل أطول بكثير. وهذا عمل مختلف نوعيًا عن رصد X-Wing: فهو أقرب إلى برهان بفحص شامل للحالات منه إلى التعرّف على الأنماط، ولهذا بالذات يواصل مقياس SE الصعود إلى ما فوق 10.0 في ألغاز لا يقدر عليها أبدًا حلّال لا يعرف سوى السمكة والأجنحة."
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "Finnish mathematician Arto Inkala published AI Escargot in late 2006 and called it the world’s hardest sudoku. The 23 givens trace a spiral across the grid, which is where the name comes from — “escargot” is French for snail. Rated at roughly SE 10.6, it needs chains and forcing logic well beyond the fish and wing patterns that finish most “expert” puzzles, and it remains the puzzle most people mean when they first ask about the hardest sudoku ever made. Source: <0>SudokuWiki, “AI Escargot”</0>."
+msgstr "نشر عالم الرياضيات الفنلندي Arto Inkala لغز AI Escargot أواخر عام 2006 وسمّاه أصعب سودوكو في العالم. ترسم المعطيات الـ23 شكلًا حلزونيًا عبر الشبكة، ومن هنا جاء الاسم — فكلمة «escargot» تعني الحلزون بالفرنسية. يُقيَّم بنحو SE 10.6، وهو يحتاج إلى سلاسل ومنطق إجبار يتجاوز كثيرًا أنماط السمكة والأجنحة التي تنهي معظم ألغاز «الخبراء»، ولا يزال هو اللغز الذي يقصده معظم الناس حين يسألون أول مرة عن أصعب سودوكو صُنع على الإطلاق. المصدر: <0>SudokuWiki، «AI Escargot»</0>."
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-reasoning.component.tsx
+msgid "For the same family of reasoning in shorter doses, play <0>Hell tier</0>, drawn from a bundled corpus that is verified for uniqueness and then filtered to boards that need a forcing chain, or print the <1>Hell sudoku PDF</1>. Hell is hard because of the technique it requires rather than the clue count; seventeen clues is a different fact about a puzzle than “hardest,” and the two get confused constantly — see the <2>17-clue sudoku guide</2> for why minimal and hard are not the same property. Measured on our own scale, Hell sits clearly past the generated Nightmare tier and still well below the puzzles on this page."
+msgstr "وإن أردت الصنف نفسه من الاستدلال بجرعات أقصر، فالعب <0>مستوى جحيم</0>، المأخوذ من مجموعة مدمجة جرى التحقق من أن لكل لغز فيها حلًّا وحيدًا، ثم صُفّيت لتبقى اللوحات التي تحتاج إلى سلسلة إجبار، أو اطبع <1>ملف PDF لسودوكو جحيم</1>. صعوبة جحيم تأتي من التقنية التي يتطلبها لا من عدد المعطيات؛ فأن يكون للغز سبعة عشر معطى شيء، وأن يكون «الأصعب» شيء آخر، وكثيرًا ما يُخلط بينهما — راجع <2>دليل سودوكو ذي الـ17 معطى</2> لتعرف لماذا لا يعني الحد الأدنى من المعطيات أن اللغز صعب. وعلى مقياسنا الخاص، يقع جحيم بوضوح فوق مستوى كابوس المولَّد، لكنه يظل أدنى بكثير من ألغاز هذه الصفحة."
+
+#: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
+msgid "Golden Nugget is a 21-clue sudoku posted to the Sudoku Players’ Forum as an open challenge, built to resist logical solving for as long as possible. It is commonly rated at SE 11.9, level with <0>Everest</0> at the top of the scale. Play the original grid below in your browser or in the app, print it, and follow the engine’s full solution further down."
+msgstr "Golden Nugget لغز سودوكو ذو 21 معطى نُشر في منتدى Sudoku Players’ Forum بوصفه تحديًا مفتوحًا، وصُمّم ليقاوم الحل المنطقي أطول ما يمكن. يُقيَّم عادةً بـSE 11.9، بمستوى <0>Everest</0> في قمة المقياس. العب الشبكة الأصلية أدناه في متصفحك أو في التطبيق، واطبعها، وتابع حل المحرك الكامل بالإنجليزية."
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "Golden Nugget is an extreme puzzle posted to the Sudoku Players’ Forum as an open challenge, built for maximum resistance to logical solving. It is commonly cited at SE 11.9, level with Everest at the top of the scale, though — as with every puzzle at this end — the exact figure moves depending on which rater produced it. Source: <0>Sudoku Players’ Forum, “Golden Nugget challenge”</0>."
+msgstr "Golden Nugget لغز بالغ الصعوبة نُشر في منتدى Sudoku Players’ Forum بوصفه تحديًا مفتوحًا، وبُني ليبلغ أقصى مقاومة للحل المنطقي. يُذكر عادةً بتقييم SE 11.9، بمستوى Everest في قمة المقياس، وإن كان الرقم الدقيق — شأن كل لغز في هذا الطرف — يتغير بحسب المقيّم الذي أنتجه. المصدر: <0>Sudoku Players’ Forum، «Golden Nugget challenge»</0>."
+
+#: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
+msgid "Golden Nugget sudoku FAQ"
+msgstr "أسئلة شائعة عن سودوكو Golden Nugget"
+
+#: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
+msgid "Golden Nugget was not a newspaper puzzle. It came out of the forum where the people who write sudoku rating programs compare their hardest finds, and it was posted there as a challenge for solvers to work through. Its reputation comes from that community rather than from publicity, which is why it is less famous than AI Escargot and considerably harder."
+msgstr "لم يكن Golden Nugget لغز صحف. فقد خرج من المنتدى الذي يقارن فيه مبرمجو أدوات تقييم السودوكو أصعب ما عثروا عليه، ونُشر هناك تحديًا للحلّالين. وتأتي سمعته من ذلك المجتمع لا من الدعاية، ولهذا هو أقل شهرة من AI Escargot وأصعب منه بكثير."
+
+#: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
+msgid "Golden Nugget, 21 givens, as posted to the Sudoku Players’ Forum."
+msgstr "لغز Golden Nugget، بـ21 معطى، كما نُشر في منتدى Sudoku Players’ Forum."
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "Golden Nugget, 21 givens, commonly rated around SE 11.9."
+msgstr "لغز Golden Nugget، بـ21 معطى، ويُقيَّم عادةً بنحو SE 11.9."
+
+#: src/rating/component/tier-ladder-table.component.tsx
+msgid "Guaranteed band"
+msgstr "النطاق المضمون"
+
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
+msgid "Hard"
+msgstr "صعب"
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-summary.component.tsx
+msgid "Hardest means reasoning depth, not clue count — a 23-given puzzle can be far harder than a 17-given one."
+msgstr "الأصعب يعني عمق الاستدلال لا عدد المعطيات — فقد يكون لغز ذو 23 معطى أصعب بكثير من آخر ذي 17."
+
+#: src/rating/component/tier-ladder-table.component.tsx
+msgid "Hardest step reached"
+msgstr "أصعب خطوة في العيّنة"
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-faq.component.tsx
+msgid "Hardest Sudoku FAQ"
+msgstr "أسئلة شائعة عن أصعب سودوكو"
+
+#: src/famous-puzzle/component/famous-puzzle-page-header.component.tsx
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "Hardest sudoku puzzles"
+msgstr "أصعب ألغاز السودوكو"
+
+#: src/famous-puzzle/screen/easter-monster-page.screen.tsx
+msgid "Has Easter Monster been solved without a computer?"
+msgstr "هل حُلّ Easter Monster دون حاسوب؟"
+
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
+msgid "Hell"
+msgstr "جحيم"
+
+#: src/famous-puzzle/component/famous-puzzle-page-header.component.tsx
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "Home"
+msgstr "الرئيسية"
+
+#: src/rating/component/sudoku-difficulty-rating-faq.component.tsx
+msgid "How hard is an expert sudoku on the SE scale?"
+msgstr "ما مدى صعوبة سودوكو «خبير» على مقياس SE؟"
+
+#: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
+msgid "How hard is Platinum Blonde?"
+msgstr "ما مدى صعوبة Platinum Blonde؟"
+
+#: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
+msgid "How hard is the Golden Nugget sudoku?"
+msgstr "ما مدى صعوبة سودوكو Golden Nugget؟"
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "How our six tiers map today"
+msgstr "أين تقع مستوياتنا الستة على مقياس SE اليوم"
+
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
+msgid "Infinity"
+msgstr "لانهاية"
+
+#: src/famous-puzzle/screen/everest-page.screen.tsx
+msgid "Inkala presented the puzzle as harder than AI Escargot, and it was widely reprinted as the hardest sudoku ever made. Independent raters agree it is a big step up: Sudoku Explainer style tools place it around SE 11.9, against roughly 10.6 for AI Escargot, which puts it level with Golden Nugget at the top of the scale the <0>difficulty rating guide</0> explains. At this height different rating programs disagree by several tenths, depending on which chain types they model."
+msgstr "قدّم Inkala هذا اللغز بوصفه أصعب من AI Escargot، وأُعيد نشره على نطاق واسع على أنه أصعب سودوكو صُنع على الإطلاق. ويتفق المقيّمون المستقلون على أنه قفزة كبيرة: فالأدوات على طراز Sudoku Explainer تضعه قرب SE 11.9، مقابل نحو 10.6 للغز AI Escargot، ما يجعله بمستوى Golden Nugget في قمة المقياس الذي يشرحه <0>دليل تقييم الصعوبة</0>. وعند هذا المستوى من الصعوبة تختلف برامج التقييم بعدة أعشار، تبعًا لأنواع السلاسل التي تأخذها في الحسبان."
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "Inkala’s Everest (2012)"
+msgstr "لغز Everest من Inkala (2012)"
+
+#: src/rating/component/sudoku-difficulty-rating-faq.component.tsx
+msgid "Is a sudoku with fewer clues always harder?"
+msgstr "هل السودوكو الأقل معطيات أصعب دائمًا؟"
+
+#: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
+msgid "Is AI Escargot the hardest sudoku in the world?"
+msgstr "هل AI Escargot أصعب سودوكو في العالم؟"
+
+#: src/famous-puzzle/screen/everest-page.screen.tsx
+msgid "Is Everest the hardest sudoku in the world?"
+msgstr "هل Everest أصعب سودوكو في العالم؟"
+
+#: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
+msgid "It has since been overtaken. Rating tools in the Sudoku Explainer tradition put AI Escargot around SE 10.6, while later puzzles, including Inkala’s own 2012 <0>Everest</0>, sit at the top of the scale near 11.9. It remains the classic first attempt for anyone who wants to feel what a record puzzle is like."
+msgstr "لقد تجاوزته ألغاز أخرى منذ ذلك الحين. فأدوات التقييم على نهج Sudoku Explainer تضع AI Escargot قرب SE 10.6، بينما تقع ألغاز لاحقة، ومنها <0>Everest</0> الذي نشره Inkala نفسه عام 2012، في قمة المقياس قرب 11.9. ومع ذلك يبقى AI Escargot أول ما يجرّبه عادةً من يريد أن يعرف كيف يكون اللغز القياسي."
+
+#: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
+msgid "It is commonly rated around SE 10.9, which puts it among the hardest puzzles ever published, between AI Escargot and Everest."
+msgstr "يُقيَّم عادةً بنحو SE 10.9، ما يضعه بين أصعب الألغاز المنشورة على الإطلاق، بين AI Escargot وEverest."
+
+#: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
+msgid "It is commonly rated SE 11.9, at the very top of the Sudoku Explainer scale and well above AI Escargot at about 10.6."
+msgstr "يُقيَّم عادةً بـSE 11.9، في أعلى قمة مقياس Sudoku Explainer، وأعلى بكثير من AI Escargot المقيَّم بنحو 10.6."
+
+#: src/famous-puzzle/screen/everest-page.screen.tsx
+msgid "It is one of a handful of puzzles at the top of the SE scale, around 11.9. Raters disagree on the exact order at that height, so no single puzzle holds the title outright."
+msgstr "إنه واحد من بضعة ألغاز في قمة مقياس SE، قرب 11.9. ويختلف المقيّمون على الترتيب الدقيق عند هذا المستوى من الصعوبة، فلا ينفرد لغز بعينه باللقب."
+
+#: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
+msgid "It was presented as the hardest in 2006. Independent raters now place several later puzzles higher on the SE scale, including Everest, Golden Nugget and Platinum Blonde."
+msgstr "قُدّم بوصفه الأصعب عام 2006. أما اليوم فيضع المقيّمون المستقلون عدة ألغاز لاحقة أعلى منه على مقياس SE، ومنها Everest وGolden Nugget وPlatinum Blonde."
+
+#: src/famous-puzzle/screen/easter-monster-page.screen.tsx
+msgid "Its givens form an almost symmetrical pattern, and that symmetry is what made a human-sized proof possible at all. SudokuOne calls it perhaps the most difficult sudoku ever solved without a computer solver. It is not part of the Suuudokuuu Infinity corpus."
+msgstr "تشكّل معطياته نمطًا شبه متماثل، وهذا التماثل هو ما جعل وجود برهان في متناول الإنسان ممكنًا أصلًا. ويصفه SudokuOne بأنه ربما أصعب سودوكو حُلّ على الإطلاق دون برنامج حاسوبي. وهو ليس ضمن مجموعة لانهاية في Suuudokuuu."
+
+#: src/famous-puzzle/screen/kolk-page.screen.tsx
+msgid "Kolk is a 22-clue sudoku from the Sudoku Players’ Forum list of the hardest known puzzles, where it is rated SE 11.9 — the same top-of-scale figure as <0>Golden Nugget</0>. It never had the newspaper fame of AI Escargot, which makes it a good test of whether a famous name or the grid itself is what makes a puzzle hard. Play it below, print it, or follow the engine’s solution."
+msgstr "Kolk لغز سودوكو ذو 22 معطى من قائمة أصعب الألغاز المعروفة في منتدى Sudoku Players’ Forum، حيث يُقيَّم بـSE 11.9 — وهو الرقم نفسه الذي يحمله <0>Golden Nugget</0> في قمة المقياس. لم ينل قط شهرة AI Escargot في الصحف، ولهذا يصلح اختبارًا جيدًا لما يجعل اللغز صعبًا: اسمه الشهير أم الشبكة نفسها. العبه أدناه، أو اطبعه، أو تابع حل المحرك بالإنجليزية."
+
+#: src/famous-puzzle/screen/kolk-page.screen.tsx
+msgid "Kolk, 22 givens, as listed on the Sudoku Players’ Forum."
+msgstr "لغز Kolk، بـ22 معطى، كما هو مدرج في منتدى Sudoku Players’ Forum."
+
+#: src/famous-puzzle/screen/silver-plate-page.screen.tsx
+msgid "Like <0>Kolk</0>, Silver Plate is one of the named grids in the forum’s long-running “hardest sudokus” thread, the list where solvers collect and rate the hardest grids they find. The figure here is the forum’s published rating, carried by the Suuudokuuu <1>Infinity</1> corpus, not a Suuudokuuu measurement."
+msgstr "مثل <0>Kolk</0>، فإن Silver Plate إحدى الشبكات المسماة في موضوع «أصعب ألغاز السودوكو» المستمر منذ زمن طويل في المنتدى، حيث يجمع الحلّالون أصعب ما يعثرون عليه من شبكات ويقيّمونها. والرقم هنا هو التقييم الذي نشره المنتدى واعتُمد في مجموعة <1>لانهاية</1> في Suuudokuuu، وليس قياسًا من Suuudokuuu."
+
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
+msgid "Medium"
+msgstr "متوسط"
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "More record puzzles: Kolk and Silver Plate"
+msgstr "ألغاز قياسية أخرى: Kolk وSilver Plate"
+
+#: src/rating/component/sudoku-difficulty-rating-faq.component.tsx
+msgid "Most puzzles sold as expert need fish and wing patterns, which sit in the 3 to 4 range, well below the forcing-chain territory above 7.0 where record puzzles like AI Escargot and Everest live. Expert is a marketing label, not a rating band."
+msgstr "معظم الألغاز التي تُباع على أنها للخبراء تتطلب أنماط السمكة والأجنحة، وهي تقع بين 3 و4، أي أدنى بكثير من منطقة سلاسل الإجبار فوق 7.0 حيث توجد الألغاز القياسية مثل AI Escargot وEverest. «خبير» تسمية تسويقية لا نطاق تقييم."
+
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
+msgid "Newbie"
+msgstr "مبتدئ"
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "Newbie and Easy are the two singles tiers, and they are genuinely different puzzles even though they share an SE range: a Newbie board falls to full houses and naked singles, an Easy board provably does not and needs a <0>hidden single</0>. They overlap on the scale only because SE prices a hidden single at 1.5, below a naked single at 2.3. Medium is the intersections-and-subsets tier at SE {mediumRatingRange}, Hard the fish-and-wings tier at SE {hardRatingRange}, and Nightmare the chain tier at SE {nightmareRatingRange}, capped at AIC. Hell is drawn from a verified corpus rather than generated to a band, and it is selected by technique, not by <1>clue count</1>: every Hell board needs a forcing chain, so none of them can be finished with anything Nightmare allows. Our sample measures it at SE {hellRatingRange}."
+msgstr "مبتدئ وسهل هما مستويا المفردات، وألغازهما مختلفة حقًا وإن تشاركا نطاق SE نفسه: فلوحة مبتدئ تُحل بآخر خانة فارغة والمفرد المكشوف، أما لوحة سهل فمضمون أنها لا تُحل بهما وحدهما وتحتاج إلى <0>مفرد خفي</0>. ولا يتداخلان على المقياس إلا لأن SE يقدّر المفرد الخفي بـ1.5، أي أقل من المفرد المكشوف المقدَّر بـ2.3. ومتوسط هو مستوى التقاطعات والمجموعات الجزئية عند SE {mediumRatingRange}، وصعب مستوى السمكة والأجنحة عند SE {hardRatingRange}، وكابوس مستوى السلاسل عند SE {nightmareRatingRange} بسقف AIC. أما جحيم فيُؤخذ من مجموعة موثقة بدل توليده ضمن نطاق، ويُختار بحسب التقنية لا بحسب <1>عدد المعطيات</1>: فكل لوحة جحيم تحتاج إلى سلسلة إجبار، ولذلك لا يمكن إنهاء أي منها بما يسمح به كابوس. وتقيسه عيّنتنا عند SE {hellRatingRange}."
+
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
+msgid "Nightmare"
+msgstr "كابوس"
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-faq.component.tsx
+msgid "No. Clue count and logical difficulty are independent facts about a puzzle. Most 17-clue puzzles solve with ordinary techniques; AI Escargot has 23 givens and is far harder than the typical 17-clue grid. Read the <0>17-clue sudoku guide</0> for the full explanation."
+msgstr "لا. عدد المعطيات والصعوبة المنطقية حقيقتان مستقلتان عن اللغز. فمعظم الألغاز ذات 17 معطى تُحل بتقنيات عادية؛ أما AI Escargot فله 23 معطى وهو أصعب بكثير من الشبكة المعتادة ذات 17 معطى. اقرأ <0>دليل سودوكو ذي الـ17 معطى</0> للشرح الكامل."
+
+#: src/rating/component/sudoku-difficulty-rating-faq.component.tsx
+msgid "No. In our sample, {mediumClueCount}-clue Medium boards measure SE {mediumRatingRange} and {hardClueCount}-clue Hard boards measure SE {hardRatingRange} — one clue apart, a whole technique band apart. Our Hell boards carry anywhere from {HELL_CORPUS_MINIMUM_GIVEN_COUNT} to {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} clues, some of them more than {nightmareClueCount}-clue Nightmare, yet every one needs a forcing chain that Nightmare never asks for."
+msgstr "لا. ففي عيّنتنا، لوحات متوسط ذات {mediumClueCount, plural, zero {# معطى} one {# معطى} two {# معطى} few {# معطيات} many {# معطى} other {# معطى}} تقيس SE {mediumRatingRange}، ولوحات صعب ذات {hardClueCount, plural, zero {# معطى} one {# معطى} two {# معطى} few {# معطيات} many {# معطى} other {# معطى}} تقيس SE {hardRatingRange} — يفصل بينهما معطى واحد ونطاق تقنيات كامل. وتحمل لوحات جحيم لدينا من {HELL_CORPUS_MINIMUM_GIVEN_COUNT} إلى {HELL_CORPUS_MAXIMUM_GIVEN_COUNT, plural, zero {# معطى} one {# معطى} two {# معطى} few {# معطيات} many {# معطى} other {# معطى}}، وبعضها يحمل أكثر من لوحات كابوس ذات {nightmareClueCount, plural, zero {# معطى} one {# معطى} two {# معطى} few {# معطيات} many {# معطى} other {# معطى}}، ومع ذلك تحتاج كل منها إلى سلسلة إجبار لا يطلبها كابوس أبدًا."
+
+#: src/famous-puzzle/component/famous-puzzle-board.component.tsx
+msgid "none we can attribute"
+msgstr "لا يوجد تقييم بمصدر موثوق"
+
+#: src/rating/component/tier-band-requirement.component.tsx
+msgid "open ended"
+msgstr "دون حد أعلى"
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "Our rater prices the SE ladder up to forcing chains and nets, and no further. A board whose cheapest path needs something past that comes back as exactly {SE_RATING_CEILING} with a ceiling flag rather than a fabricated 10 or 11 — so a rating of {SE_RATING_CEILING} on this site should be read as “{SE_RATING_CEILING} or above”, never as a precise score. That matters at the top of the scale: the record puzzles on our <0>hardest sudoku puzzles</0> page are quoted at values independent raters publish, because our own engine would report them at the ceiling. The same goes for <1>Infinity</1>, the tier that serves those record puzzles, which is why it quotes published ratings and sits outside the measured sample on this page. Nothing else we serve comes close: no board in the sample reached the ceiling, and the “past our detectors” column is {hellBeyondLadderPuzzleCount} of {hellSampleSize} in every tier, so nothing on this page rests on a puzzle the registry could not finish. You can watch the same registry work step by step in the <2>sudoku solver</2>."
+msgstr "يقدّر مقيّمنا سلّم SE حتى سلاسل الإجبار وشبكاته، لا أبعد. واللوحة التي يتطلب أرخص مسار لها شيئًا يتجاوز ذلك تحصل على {SE_RATING_CEILING} بالضبط مع علامة بلوغ السقف، لا على رقم مختلَق مثل 10 أو 11 — ولذلك ينبغي قراءة التقييم {SE_RATING_CEILING} في هذا الموقع على أنه «{SE_RATING_CEILING} أو أكثر»، لا على أنه درجة دقيقة. ولهذا أهمية في قمة المقياس: فالألغاز القياسية في صفحة <0>أصعب ألغاز السودوكو</0> تُذكر بالقيم التي ينشرها مقيّمون مستقلون، لأن محركنا لن يعطيها سوى قيمة السقف. والأمر نفسه ينطبق على <1>لانهاية</1>، المستوى الذي يقدّم تلك الألغاز القياسية، ولهذا يذكر تقييمات منشورة ويبقى خارج العيّنة المقيسة في هذه الصفحة. ولا يقترب من ذلك أي شيء آخر نقدّمه: فلم تبلغ أي لوحة في العيّنة السقف، ويُظهر عمود «خارج نطاق كاشفاتنا» {hellBeyondLadderPuzzleCount} من {hellSampleSize} في كل مستوى، فلا شيء في هذه الصفحة يستند إلى لغز عجزت تقنياتنا عن إنهائه. ويمكنك مشاهدة التقنيات نفسها تعمل خطوة بخطوة في <2>حلّال السودوكو</2>."
+
+#: src/rating/component/tier-band-requirement.component.tsx
+msgid "past <0/>, open ended"
+msgstr "ما فوق <0/>، دون حد أعلى"
+
+#: src/rating/component/tier-band-requirement.component.tsx
+msgid "past <0/>, up to <1/>"
+msgstr "ما فوق <0/>، حتى <1/>"
+
+#: src/rating/component/tier-ladder-table.component.tsx
+msgid "Past our detectors"
+msgstr "خارج نطاق كاشفاتنا"
+
+#: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
+msgid "Platinum Blonde comes from the era when solvers raced to find grids that defeated every named technique. Rather than being designed around a pattern a human would recognise, it was found by searching for resistance to logic, and the difficulty only shows once ordinary subsets and fish run out and the solve has to fall back on chains and nets that span the whole board."
+msgstr "يعود Platinum Blonde إلى الفترة التي تسابق فيها الحلّالون للعثور على شبكات تهزم كل تقنية مسماة. لم يُصمَّم حول نمط قد يتعرّف عليه إنسان، بل عُثر عليه بالبحث عن مقاومة المنطق، ولا تظهر صعوبته إلا حين تنفد المجموعات الجزئية وأنماط السمكة المعتادة ويضطر الحل إلى اللجوء إلى سلاسل وشبكات تمتد على اللوحة كلها."
+
+#: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
+msgid "Platinum Blonde is a 21-clue sudoku built specifically to push the Sudoku Explainer scale, and it is commonly rated around SE 10.9 — above AI Escargot, below Everest and Golden Nugget. Its givens run in a band from the top-right corner to the bottom-left, so the opening looks deceptively open. Play it below, print it, or read the engine’s solution."
+msgstr "Platinum Blonde لغز سودوكو ذو 21 معطى بُني خصيصًا لبلوغ أعلى مقياس Sudoku Explainer، ويُقيَّم عادةً بنحو SE 10.9 — أعلى من AI Escargot وأدنى من Everest وGolden Nugget. تمتد معطياته في شريط من الركن العلوي الأيمن إلى الركن السفلي الأيسر، فتبدو البداية سهلة على نحو خادع. العبه أدناه، أو اطبعه، أو اقرأ حل المحرك بالإنجليزية."
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "Platinum Blonde is a computer-generated puzzle built specifically to push the SE scale, commonly cited at roughly SE 10.9. Its 21 givens run in a band from the top-right corner to the bottom-left, so the opening looks deceptively open — the difficulty only shows up once ordinary subset and fish techniques run out and the solve has to fall back on chains and coloring nets that span the whole board at once. Source: <0>sci.math, “Platinum Blonde”</0>."
+msgstr "Platinum Blonde لغز مولَّد بالحاسوب بُني خصيصًا لبلوغ أعلى مقياس SE، ويُذكر عادةً بنحو SE 10.9. تمتد معطياته الـ21 في شريط من الركن العلوي الأيمن إلى الركن السفلي الأيسر، فتبدو البداية سهلة على نحو خادع — ولا تظهر الصعوبة إلا حين تنفد تقنيات المجموعات الجزئية والسمكة المعتادة ويضطر الحل إلى اللجوء إلى سلاسل وشبكات تلوين تمتد على اللوحة كلها دفعة واحدة. المصدر: <0>sci.math، «Platinum Blonde»</0>."
+
+#: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
+msgid "Platinum Blonde sudoku FAQ"
+msgstr "أسئلة شائعة عن سودوكو Platinum Blonde"
+
+#: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
+msgid "Platinum Blonde, 21 givens, as published."
+msgstr "لغز Platinum Blonde، بـ21 معطى، كما نُشر."
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "Platinum Blonde, 21 givens, commonly rated around SE 10.9."
+msgstr "لغز Platinum Blonde، بـ21 معطى، ويُقيَّم عادةً بنحو SE 10.9."
+
+#: src/famous-puzzle/component/famous-puzzle-board.component.tsx
+msgid "Play {name} in the app"
+msgstr "العب {name} في التطبيق"
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "Play Sudoku now"
+msgstr "العب سودوكو الآن"
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-reasoning.component.tsx
+msgid "Play these puzzles on Suuudokuuu"
+msgstr "العب هذه الألغاز على Suuudokuuu"
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-reasoning.component.tsx
+msgid "Prefer paper? The <0>printable Infinity sudoku PDF</0> prints them as originally published."
+msgstr "تفضّل الورق؟ يطبعها <0>ملف PDF لسودوكو لانهاية للطباعة</0> كما نُشرت أصلًا."
+
+#: src/famous-puzzle/component/famous-puzzle-board.component.tsx
+msgid "Print {name} — PDF with the solution"
+msgstr "اطبع {name} — ملف PDF مع الحل"
+
+#: src/famous-puzzle/component/famous-puzzle-board.component.tsx
+msgid "Published SE rating"
+msgstr "تقييم SE المنشور"
+
+#: src/rating/component/sudoku-difficulty-rating-summary.component.tsx
+msgid "Published technique costs: hidden single 1.5, X-Wing 3.2, swordfish 3.8, forcing chains 7.0 and up."
+msgstr "تكاليف التقنيات المنشورة: المفرد الخفي 1.5، وX-Wing 3.2، وSwordfish 3.8، وسلاسل الإجبار 7.0 فما فوق."
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "Puzzles out of {RATING_SAMPLE_SIZE} per tier that required each technique at least once, generated from the same sample. Every row links to the worked example for that technique."
+msgstr "عدد الألغاز، من أصل {RATING_SAMPLE_SIZE} لكل مستوى، التي احتاجت إلى كل تقنية مرة واحدة على الأقل، من العيّنة نفسها. ويقود كل صف إلى مثال محلول لتلك التقنية."
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "Read the clue column and the band column against each other. Medium starts with {mediumClueCount} clues and Hard with {hardClueCount} — a difference of one given — yet no Medium board in the sample needs a fish or a wing and every Hard board does. Nightmare removes one more clue and moves an entire band, from wings to chains. Meanwhile Newbie hands you {newbieClueCount} clues and Nightmare {nightmareClueCount}, {newbieToNightmareClueDrop} fewer, across a span that runs from SE {newbieRatingRange} to SE {nightmareRatingRange}. Clue count is not what separates these tiers; the technique contract is. The full argument lives in our <0>clues versus difficulty guide</0>."
+msgstr "قارن عمود «المعطيات» بعمود «النطاق المضمون». يبدأ متوسط بـ{mediumClueCount, plural, zero {# معطى} one {# معطى} two {# معطى} few {# معطيات} many {# معطى} other {# معطى}}، وصعب بـ{hardClueCount, plural, zero {# معطى} one {# معطى} two {# معطى} few {# معطيات} many {# معطى} other {# معطى}} — بفارق معطى واحد — ومع ذلك لا تحتاج أي لوحة متوسطة في العيّنة إلى سمكة أو جناح، وكل لوحة صعبة تحتاج إلى ذلك. ويحذف كابوس معطى آخر فينتقل نطاقًا كاملًا، من الأجنحة إلى السلاسل. وفي المقابل يمنحك مبتدئ {newbieClueCount, plural, zero {# معطى} one {# معطى} two {# معطى} few {# معطيات} many {# معطى} other {# معطى}}، وكابوس {nightmareClueCount, plural, zero {# معطى} one {# معطى} two {# معطى} few {# معطيات} many {# معطى} other {# معطى}}، أي أقل بـ{newbieToNightmareClueDrop}، والتقييمات متباعدة تمامًا: SE {newbieRatingRange} مقابل SE {nightmareRatingRange}. فما يفصل بين هذه المستويات هو التقنيات المطلوبة لا عدد المعطيات. وتجد الحجة كاملة في <0>دليل المعطيات مقابل الصعوبة</0>."
+
+#: src/rating/component/sudoku-difficulty-rating-summary.component.tsx
+msgid "Record-puzzle landmarks are figures their publishers and the sudoku-solving community report, not our own measurement: <0>AI Escargot</0> near SE 10.6, Platinum Blonde near SE 10.9, Arto Inkala’s Everest near SE 11.9."
+msgstr "الأرقام المرجعية للألغاز القياسية هي ما يذكره ناشروها ومجتمع حل السودوكو، وليست من قياساتنا: <0>AI Escargot</0> قرب SE 10.6، وPlatinum Blonde قرب SE 10.9، وEverest من Arto Inkala قرب SE 11.9."
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "Researchers rate that reasoning depth with SE (Sudoku Explainer), a community-standard 1.0–12.0 scale that scores a puzzle by the hardest technique its optimal solve path requires — our <0>sudoku difficulty rating guide</0> explains how the technique ladder becomes a number. Suuudokuuu does rate every puzzle it generates, but our source-available rater prices the ladder only as far as forcing chains and reports {SE_RATING_CEILING} with a ceiling flag above that — so it returns that same figure for every puzzle below. The values quoted here are attributed to their publishers and to the sudoku-solving community that maintains SE-based difficulty trackers, not to our own rater — no single figure below is a Suuudokuuu measurement, and different SE implementations are known to disagree by several tenths at this end of the scale, which is why we attribute rather than link to one disputed number."
+msgstr "يقيّم الباحثون عمق الاستدلال هذا بمقياس SE (Sudoku Explainer)، وهو مقياس متعارف عليه في المجتمع من 1.0 إلى 12.0 يقيّم اللغز بأصعب تقنية يتطلبها مسار حله الأمثل — ويشرح <0>دليل تقييم صعوبة السودوكو</0> كيف يتحول سلّم التقنيات إلى رقم. يقيّم Suuudokuuu بالفعل كل لغز يولّده، لكن مقيّمنا المتاح المصدر لا يقدّر السلّم إلا حتى سلاسل الإجبار، ويعطي {SE_RATING_CEILING} مع علامة بلوغ السقف لما فوق ذلك — ولهذا يعطي الرقم نفسه لكل لغز أدناه. القيم المذكورة هنا منسوبة إلى ناشريها وإلى مجتمع حل السودوكو الذي يحتفظ بقوائم صعوبة قائمة على SE، لا إلى مقيّمنا — فليس أي رقم أدناه قياسًا من Suuudokuuu، ومن المعروف أن تطبيقات SE المختلفة تتباين بعدة أعشار في هذا الطرف من المقياس، ولهذا ننسب الأرقام إلى أصحابها بدل الاستناد إلى رقم واحد مختلف عليه."
+
+#: src/rating/component/tier-ladder-table.component.tsx
+msgid "SE range"
+msgstr "نطاق SE"
+
+#: src/rating/component/sudoku-difficulty-rating-summary.component.tsx
+msgid "SE scores the hardest technique a puzzle forces on you, measured over the cheapest path to the solution."
+msgstr "يقيس SE أصعب تقنية يُلزمك اللغز بها، على امتداد أرخص مسار إلى الحل."
+
+#: src/famous-puzzle/component/famous-puzzle-walkthrough.component.tsx
+msgid "See every step on the English page"
+msgstr "شاهد كل الخطوات في الصفحة الإنجليزية"
+
+#: src/famous-puzzle/screen/silver-plate-page.screen.tsx
+msgid "Silver Plate is a 21-clue sudoku from the Sudoku Players’ Forum list of the hardest known puzzles, rated SE 11.5 there — a notch below the 11.9 grids at the very top and still far beyond anything a newspaper prints. Play it below, print it, or follow the engine’s solution further down."
+msgstr "Silver Plate لغز سودوكو ذو 21 معطى من قائمة أصعب الألغاز المعروفة في منتدى Sudoku Players’ Forum، ويُقيَّم هناك بـSE 11.5 — أقل بقليل من شبكات 11.9 التي في القمة، لكنه يظل أصعب بكثير من أي لغز تنشره الصحف. العبه أدناه، أو اطبعه، أو تابع حل المحرك بالإنجليزية."
+
+#: src/famous-puzzle/screen/silver-plate-page.screen.tsx
+msgid "Silver Plate, 21 givens, as listed on the Sudoku Players’ Forum."
+msgstr "لغز Silver Plate، بـ21 معطى، كما هو مدرج في منتدى Sudoku Players’ Forum."
+
+#: src/rating/component/tier-ladder-table.component.tsx
+msgid "Singles only"
+msgstr "المفردات فقط"
+
+#: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
+msgid "Source: <0>sci.math, “Platinum Blonde”</0>. The SE figure is the published rating the Infinity corpus carries, not a Suuudokuuu measurement. The other record grids are on the <1>hardest sudoku puzzles</1> page."
+msgstr "المصدر: <0>sci.math، «Platinum Blonde»</0>. رقم SE هو التقييم المنشور المعتمد في مجموعة لانهاية، وليس قياسًا من Suuudokuuu. أما الشبكات القياسية الأخرى ففي صفحة <1>أصعب ألغاز السودوكو</1>."
+
+#: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
+msgid "Source: <0>Sudoku Players’ Forum, “Golden Nugget challenge”</0>. The SE figure is the published rating the Infinity corpus carries, not a Suuudokuuu measurement, and at this height different raters disagree by several tenths. The other record grids are on the <1>hardest sudoku puzzles</1> page."
+msgstr "المصدر: <0>Sudoku Players’ Forum، «Golden Nugget challenge»</0>. رقم SE هو التقييم المنشور المعتمد في مجموعة لانهاية، وليس قياسًا من Suuudokuuu، وعند هذا المستوى من الصعوبة يختلف المقيّمون بعدة أعشار. أما الشبكات القياسية الأخرى ففي صفحة <1>أصعب ألغاز السودوكو</1>."
+
+#: src/famous-puzzle/screen/kolk-page.screen.tsx
+msgid "Source: <0>Sudoku Players’ Forum, “The hardest sudokus (new thread)”</0>. Compare it with <1>Silver Plate</1> from the same list, or browse every record grid on the <2>hardest sudoku puzzles</2> page."
+msgstr "المصدر: <0>Sudoku Players’ Forum، «The hardest sudokus (new thread)»</0>. قارنه بلغز <1>Silver Plate</1> من القائمة نفسها، أو تصفّح كل الشبكات القياسية في صفحة <2>أصعب ألغاز السودوكو</2>."
+
+#: src/famous-puzzle/screen/silver-plate-page.screen.tsx
+msgid "Source: <0>Sudoku Players’ Forum, “The hardest sudokus (new thread)”</0>. Every other record grid is on the <1>hardest sudoku puzzles</1> page."
+msgstr "المصدر: <0>Sudoku Players’ Forum، «The hardest sudokus (new thread)»</0>. وكل الشبكات القياسية الأخرى في صفحة <1>أصعب ألغاز السودوكو</1>."
+
+#: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
+msgid "Source: <0>SudokuWiki, “AI Escargot”</0>. The rating is the published figure the Infinity corpus carries, not a Suuudokuuu measurement; the full background on every record grid is on the <1>hardest sudoku puzzles</1> page."
+msgstr "المصدر: <0>SudokuWiki، «AI Escargot»</0>. التقييم هو الرقم المنشور المعتمد في مجموعة لانهاية، وليس قياسًا من Suuudokuuu؛ وتجد الخلفية الكاملة لكل شبكة قياسية في صفحة <1>أصعب ألغاز السودوكو</1>."
+
+#: src/famous-puzzle/screen/everest-page.screen.tsx
+msgid "Source: <0>SudokuWiki, “Arto Inkala Sudoku”</0>. The rating is the published figure the Infinity corpus carries, not a Suuudokuuu measurement; see the <1>hardest sudoku puzzles</1> page for the other record grids."
+msgstr "المصدر: <0>SudokuWiki، «Arto Inkala Sudoku»</0>. التقييم هو الرقم المنشور المعتمد في مجموعة لانهاية، وليس قياسًا من Suuudokuuu؛ وانظر صفحة <1>أصعب ألغاز السودوكو</1> للاطلاع على الشبكات القياسية الأخرى."
+
+#: src/famous-puzzle/screen/easter-monster-page.screen.tsx
+msgid "Sources: <0>Hanson and Marans, “Easter Monster”</0> and <1>SudokuOne, “A General Sudoku Logic”</1>. The other record grids are on the <2>hardest sudoku puzzles</2> page."
+msgstr "المصدران: <0>Hanson وMarans، «Easter Monster»</0> و<1>SudokuOne، «A General Sudoku Logic»</1>. أما الشبكات القياسية الأخرى ففي صفحة <2>أصعب ألغاز السودوكو</2>."
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "Sudoku difficulty rating"
+msgstr "تقييم صعوبة السودوكو"
+
+#: src/rating/component/sudoku-difficulty-rating-faq.component.tsx
+msgid "Sudoku difficulty rating FAQ"
+msgstr "أسئلة شائعة عن تقييم صعوبة السودوكو"
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "Sudoku Explainer, the Java solver the scale is named after, solves a puzzle the way a disciplined human would: it tries the cheapest technique it knows, applies the one step that technique justifies, and starts over. Each technique carries a fixed cost, and the puzzle’s rating is the highest cost the solver had to pay anywhere along that path. A grid that never needs more than a <0>hidden single</0> is rated at the hidden-single cost no matter how many of them it takes. That single-worst-step rule is what makes SE a difficulty measure rather than a length measure — and it is the number behind almost every “world’s hardest sudoku” claim, including the puzzles on our <1>hardest sudoku puzzles</1> page, where every landmark rating is attributed to its publisher or to the wider solving community rather than measured by our own rater."
+msgstr "Sudoku Explainer، الحلّال المكتوب بلغة Java الذي سُمّي المقياس باسمه، يحل اللغز كما يحلّه إنسان منهجي: يجرّب أرخص تقنية يعرفها، ويطبّق الخطوة الواحدة التي تبرّرها تلك التقنية، ثم يبدأ من جديد. لكل تقنية تكلفة ثابتة، وتقييم اللغز هو أعلى تكلفة اضطر الحلّال إلى دفعها في أي موضع من ذلك المسار. فالشبكة التي لا تحتاج قط إلى أكثر من <0>المفرد الخفي</0> تُقيَّم بتكلفة المفرد الخفي مهما تكرر استخدامه. وقاعدة أسوأ خطوة واحدة هذه هي ما يجعل SE مقياسًا للصعوبة لا للطول — وهو الرقم الكامن خلف كل ادعاء تقريبًا بشأن «أصعب سودوكو في العالم»، ومنها الألغاز في صفحة <1>أصعب ألغاز السودوكو</1>، حيث يُنسب كل تقييم إلى ناشره أو إلى مجتمع حل السودوكو الأوسع، لا إلى قياس من مقيّمنا."
+
+#: src/famous-puzzle/component/famous-puzzle-board.component.tsx
+msgid "Suuudokuuu rater"
+msgstr "تقييم Suuudokuuu"
+
+#: src/rating/component/sudoku-difficulty-rating-summary.component.tsx
+msgid "Suuudokuuu rates every puzzle it creates. Our source-available rating package scores a board the moment it is generated, and reports {SE_RATING_CEILING} with a ceiling flag rather than guessing when a board runs past what it can price."
+msgstr "يقيّم Suuudokuuu كل لغز ينشئه. فحزمة التقييم المتاحة المصدر لدينا تقيّم اللوحة لحظة توليدها، وحين تتجاوز اللوحة ما تستطيع تقديره تعطي {SE_RATING_CEILING} مع علامة بلوغ السقف بدل التخمين."
+
+#: src/famous-puzzle/screen/easter-monster-page.screen.tsx
+msgid "Suuudokuuu’s own rater reports it at its ceiling, which means harder than every technique the engine implements. This page does not quote an outside figure."
+msgstr "مقيّم Suuudokuuu نفسه يعطيه قيمة السقف، أي أنه أصعب من كل تقنية ينفّذها المحرك. ولا تذكر هذه الصفحة رقمًا خارجيًا."
+
+#: src/rating/component/technique-frequency-table.component.tsx
+msgid "Technique"
+msgstr "التقنية"
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "That is the honest answer to “how hard is expert sudoku, actually”: the ladder rung is the difficulty, and everything else — clue count included — is packaging. Browse the <0>difficulty levels hub</0> or the <1>technique index</1> for the patterns themselves."
+msgstr "هذا هو الجواب الصادق عن سؤال «ما مدى صعوبة سودوكو الخبراء فعلًا»: الصعوبة هي الدرجة التي تقف عليها التقنية المطلوبة في السلّم، وكل ما عداها — ومنه عدد المعطيات — مجرد تغليف. تصفّح مركز <0>مستويات صعوبة سودوكو</0> أو <1>فهرس التقنيات</1> للاطلاع على الأنماط نفسها."
+
+#: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
+msgid "The AI Escargot solution, step by step"
+msgstr "حل AI Escargot"
+
+#: src/famous-puzzle/screen/easter-monster-page.screen.tsx
+msgid "The Easter Monster solution, step by step"
+msgstr "حل Easter Monster"
+
+#: src/famous-puzzle/screen/easter-monster-page.screen.tsx
+msgid "The engine’s route is not Hanson and Marans’ route. Theirs is one long, hand-built argument that exploits the symmetry; the engine has no notion of symmetry and grinds forward one cheapest step at a time. Replay any of its steps in the <0>step-by-step solver</0> to see it on a live board."
+msgstr "طريق المحرك ليس طريق Hanson وMarans. فطريقهما حجة واحدة طويلة مبنية يدويًا تستغل التماثل؛ أما المحرك فلا يعرف شيئًا اسمه التماثل، ويشق طريقه بأرخص خطوة في كل مرة. أعد تشغيل أي خطوة من خطواته في <0>الحلّال خطوة بخطوة</0> لتراها على لوحة حية."
+
+#: src/famous-puzzle/screen/everest-page.screen.tsx
+msgid "The Everest solution, step by step"
+msgstr "حل Everest"
+
+#: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
+msgid "The forcing chains are the heart of it. A <0>Nishio forcing chain</0> supposes one candidate is true and follows the singles it forces until a cell runs out of candidates, which proves the supposition false. To check any single step yourself, paste the grid into the <1>step-by-step solver</1> and replay it on a live board."
+msgstr "سلاسل الإجبار هي قلب الحل. تفترض <0>سلسلة إجبار Nishio</0> صحة مرشح واحد، ثم تتتبع المفردات التي يفرضها حتى تنفد مرشحات إحدى الخانات، ما يثبت بطلان الافتراض. وللتحقق من أي خطوة بنفسك، الصق الشبكة في <1>الحلّال خطوة بخطوة</1> وأعد تشغيلها على لوحة حية."
+
+#: src/famous-puzzle/screen/kolk-page.screen.tsx
+msgid "The forum’s “hardest sudokus” thread is the long-running list where solvers collect and rate the hardest grids they find, and Kolk is one of the named grids on it. Its rating is the forum’s published figure, carried by the Suuudokuuu <0>Infinity</0> corpus, not a Suuudokuuu measurement."
+msgstr "موضوع «أصعب ألغاز السودوكو» في المنتدى قائمة مستمرة منذ زمن طويل، يجمع فيها الحلّالون أصعب ما يعثرون عليه من شبكات ويقيّمونها، وKolk إحدى الشبكات المسماة فيها. وتقييمه هو الرقم الذي نشره المنتدى واعتُمد في مجموعة <0>لانهاية</0> في Suuudokuuu، وليس قياسًا من Suuudokuuu."
+
+#: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
+msgid "The Golden Nugget solution, step by step"
+msgstr "حل Golden Nugget"
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "The hardest sudoku puzzles in the world are not the ones with the fewest clues. They are a small set of hand-crafted or computer-searched grids built specifically to defeat every named human solving technique, leaving only long forcing chains and speculative trial branches to close them out. Clue count decides how much a puzzle gives you up front; it says almost nothing about how far you have to reason once the easy placements run out, and every puzzle on this page proves it."
+msgstr "أصعب ألغاز السودوكو في العالم ليست أقلها معطيات. إنها مجموعة صغيرة من الشبكات المصنوعة يدويًا أو المكتشفة بالبحث الحاسوبي، بُنيت خصيصًا لتهزم كل تقنية حل بشرية مسماة، فلا يبقى لإتمامها إلا سلاسل إجبار طويلة وفروع من التجربة والافتراض. عدد المعطيات يحدد ما يمنحك اللغز إياه في البداية، لكنه لا يكاد يخبرك بشيء عن المدى الذي سيبلغه استدلالك حين تنفد المواضع السهلة، وكل لغز في هذه الصفحة يثبت ذلك."
+
+#: src/famous-puzzle/screen/kolk-page.screen.tsx
+msgid "The Kolk solution, step by step"
+msgstr "حل Kolk"
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "The ladder runs from the techniques every beginner uses to the ones almost nobody applies unaided. Singles occupy the bottom, with the hidden single pinned at 1.5. Intersections and subsets — pointing pairs, box-line reductions, naked and hidden pairs — sit above the singles and below the fish patterns. Basic fish carry published values: an <0>X-Wing</0> is 3.2 and a <1>swordfish</1> is 3.8. Above them sit the wings and chains — <2>XY-Wing</2>, <3>X-Chain</3>, <4>XY-Chain</4>, <5>simple coloring</5> and <6>AIC</6> — and above those, forcing chains and nets, which start at 7.0 and carry every puzzle in the 8.0-and-up range. Our rating package implements that table directly, and it is honest about where it stops: a board whose cheapest solve path needs something the detectors cannot price comes back as {SE_RATING_CEILING} with a ceiling flag set, never as an invented number."
+msgstr "يمتد السلّم من التقنيات التي يستخدمها كل مبتدئ إلى تلك التي لا يكاد أحد يطبقها دون مساعدة. تحتل المفردات أسفله، والمفرد الخفي قيمته 1.5 بالضبط. وتقع التقاطعات والمجموعات الجزئية — الزوج الموجّه، وتخفيض الصندوق والخط، والأزواج المكشوفة والخفية — فوق المفردات وتحت أنماط السمكة. ولأنماط السمكة الأساسية قيم منشورة: <0>X-Wing</0> قيمته 3.2 و<1>Swordfish</1> قيمته 3.8. وفوقها الأجنحة والسلاسل — <2>XY-Wing</2> و<3>X-Chain</3> و<4>XY-Chain</4> و<5>التلوين البسيط</5> و<6>AIC</6> — وفوق ذلك سلاسل الإجبار وشبكاته، التي تبدأ عند 7.0 وعليها يقوم كل لغز في نطاق 8.0 فما فوق. تطبّق حزمة التقييم لدينا ذلك الجدول مباشرة، وهي صريحة بشأن موضع توقفها: فاللوحة التي يحتاج أرخص مسار لحلها إلى شيء لا تستطيع الكاشفات تقديره تحصل على {SE_RATING_CEILING} مع علامة بلوغ السقف، لا على رقم مختلَق أبدًا."
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "The most difficult sudoku puzzles ever published"
+msgstr "أصعب ألغاز السودوكو المنشورة على الإطلاق"
+
+#: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
+msgid "The name pairs Inkala’s initials, AI, with escargot, the French word for snail. Inkala presented the grid as the hardest sudoku he knew of, the press repeated the claim in late 2006, and it became the reference “hardest sudoku” that solvers have studied more than almost any other grid."
+msgstr "يجمع الاسم بين الحرفين الأولين من اسم Inkala، وهما AI، وكلمة escargot الفرنسية التي تعني الحلزون. قدّم Inkala الشبكة بوصفها أصعب سودوكو يعرفه، ورددت الصحافة هذا القول أواخر عام 2006، فصارت «أصعب سودوكو» المرجعي الذي درسه الحلّالون أكثر من أي شبكة أخرى تقريبًا."
+
+#: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
+msgid "The Platinum Blonde solution, step by step"
+msgstr "حل Platinum Blonde"
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-summary.component.tsx
+msgid "The SE figures here are values independent raters commonly cite. Suuudokuuu rates every puzzle it generates, but its rater caps at {SE_RATING_CEILING} and reports every puzzle on this page at that ceiling."
+msgstr "أرقام SE هنا قيم يذكرها عادةً مقيّمون مستقلون. يقيّم Suuudokuuu كل لغز يولّده، لكن مقيّمه يتوقف عند سقف {SE_RATING_CEILING} ويعطي كل لغز في هذه الصفحة قيمة ذلك السقف."
+
+#: src/famous-puzzle/screen/silver-plate-page.screen.tsx
+msgid "The Silver Plate solution, step by step"
+msgstr "حل Silver Plate"
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "The technique-to-rating ladder"
+msgstr "السلّم: من التقنية إلى التقييم"
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-faq.component.tsx
+msgid "There is no single agreed answer, because different SE raters score forcing chains differently. AI Escargot (2006) was the first puzzle widely publicized as the hardest; independent raters now place Arto Inkala’s 2012 puzzle, nicknamed “Everest,” and record puzzles like Platinum Blonde and Golden Nugget higher on the SE scale."
+msgstr "لا توجد إجابة واحدة متفق عليها، لأن مقيّمي SE المختلفين يقدّرون سلاسل الإجبار بطرق مختلفة. كان AI Escargot (2006) أول لغز يُروَّج له على نطاق واسع بوصفه الأصعب؛ أما اليوم فيضع المقيّمون المستقلون لغز Arto Inkala الصادر عام 2012 والملقب «Everest»، وألغازًا قياسية مثل Platinum Blonde وGolden Nugget، أعلى منه على مقياس SE."
+
+#: src/rating/component/tier-ladder-table.component.tsx
+msgid "Tier"
+msgstr "المستوى"
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "Two more named grids from the Sudoku Players’ Forum list of the hardest known puzzles have their own pages, each playable, printable and solved step by step by the same engine as the five above: <0>Kolk</0>, rated SE 11.9 on that list, and <1>Silver Plate</1>, rated SE 11.5."
+msgstr "ولشبكتين مسمّاتين أخريين من قائمة أصعب الألغاز المعروفة في منتدى Sudoku Players’ Forum صفحتان خاصتان، وكل منهما قابلة للعب والطباعة، ويحلّها خطوة بخطوة المحرك نفسه الذي يحلّ الألغاز الخمسة أعلاه: <0>Kolk</0>، المقيَّم بـSE 11.9 في تلك القائمة، و<1>Silver Plate</1>، المقيَّم بـSE 11.5."
+
+#: src/rating/component/tier-ladder-table.component.tsx
+msgid "Typical hardest step"
+msgstr "أصعب خطوة معتادة"
+
+#: src/rating/component/tier-band-requirement.component.tsx
+msgid "up to <0/>"
+msgstr "حتى <0/>"
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "What a tier guarantees"
+msgstr "ما الذي يضمنه المستوى"
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "What an SE rating measures"
+msgstr "ما الذي يقيسه تقييم SE"
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-faq.component.tsx
+msgid "What is a Sudoku Explainer (SE) rating?"
+msgstr "ما تقييم Sudoku Explainer (SE)؟"
+
+#: src/rating/component/sudoku-difficulty-rating-faq.component.tsx
+msgid "What is an SE rating in sudoku?"
+msgstr "ما تقييم SE في السودوكو؟"
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-faq.component.tsx
+msgid "What is the hardest sudoku puzzle ever?"
+msgstr "ما أصعب لغز سودوكو على الإطلاق؟"
+
+#: src/famous-puzzle/screen/easter-monster-page.screen.tsx
+msgid "What is the SE rating of Easter Monster?"
+msgstr "ما تقييم SE للغز Easter Monster؟"
+
+#: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
+msgid "Where AI Escargot comes from"
+msgstr "من أين جاء AI Escargot"
+
+#: src/famous-puzzle/screen/easter-monster-page.screen.tsx
+msgid "Where Easter Monster comes from"
+msgstr "من أين جاء Easter Monster"
+
+#: src/famous-puzzle/screen/everest-page.screen.tsx
+msgid "Where Everest comes from"
+msgstr "من أين جاء Everest"
+
+#: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
+msgid "Where Golden Nugget comes from"
+msgstr "من أين جاء Golden Nugget"
+
+#: src/famous-puzzle/screen/kolk-page.screen.tsx
+msgid "Where Kolk comes from"
+msgstr "من أين جاء Kolk"
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "Where our rating stops"
+msgstr "أين يتوقف تقييمنا"
+
+#: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
+msgid "Where Platinum Blonde comes from"
+msgstr "من أين جاء Platinum Blonde"
+
+#: src/famous-puzzle/screen/silver-plate-page.screen.tsx
+msgid "Where Silver Plate comes from"
+msgstr "من أين جاء Silver Plate"
+
+#: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
+msgid "Where the engine has to fill a cell from the solution, its chains have run out of reach. That is the honest signature of an SE 11.9 grid: the deductions it needs are longer and more nested than a <0>cell forcing chain</0> of the kind the engine implements."
+msgstr "حيث يضطر المحرك إلى ملء خانة من الحل، تكون سلاسله قد بلغت أقصى مداها. وهذه هي العلامة الصادقة لشبكة بتقييم SE 11.9: فالاستنتاجات التي تحتاج إليها أطول وأشد تداخلًا من <0>سلسلة إجبار الخانة</0> من النوع الذي ينفّذه المحرك."
+
+#: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
+msgid "Which techniques our tiers really require"
+msgstr "ما التقنيات التي تتطلبها مستوياتنا حقًا"
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-reasoning.component.tsx
+msgid "Why the hardest sudoku in the world defeats human solvers"
+msgstr "لماذا يهزم أصعب سودوكو في العالم الحلّالين من البشر"
+
+#: src/famous-puzzle/screen/easter-monster-page.screen.tsx
+msgid "Yes. Bob Hanson and Dave Marans published a complete logical solution in 2008, and it is the best-known human solution of any record puzzle."
+msgstr "نعم. نشر Bob Hanson وDave Marans حلًّا منطقيًا كاملًا عام 2008، وهو أشهر حل بشري لأي لغز قياسي."
+
+#: src/rating/component/sudoku-difficulty-rating-faq.component.tsx
+msgid "Yes. Every board is rated by our source-available rating package as it is created. The package prices the published SE technique table and caps out at {SE_RATING_CEILING}: anything harder is reported as {SE_RATING_CEILING} with a ceiling flag rather than an invented figure."
+msgstr "نعم. تقيّم حزمة التقييم المتاحة المصدر لدينا كل لوحة عند إنشائها. وتقدّر الحزمة وفق جدول تقنيات SE المنشور وسقفها {SE_RATING_CEILING}: فأي شيء أصعب يُعطى {SE_RATING_CEILING} مع علامة بلوغ السقف بدل رقم مختلَق."
+
+#: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
+msgid "Yes. Open it with the play-in-app button above, or play the <0>Infinity tier</0>, which serves it among the other record puzzles."
+msgstr "نعم. افتحه بزر اللعب في التطبيق أعلاه، أو العب <0>مستوى لانهاية</0> الذي يقدّمه ضمن الألغاز القياسية الأخرى."
+
+#: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
+msgid "Yes. Press Play this puzzle here on the board above to solve it in the browser, or open it in the free Suuudokuuu app, which also serves it in the <0>Infinity tier</0>."
+msgstr "نعم. اضغط «العب هذا اللغز هنا» على اللوحة أعلاه لتحله في المتصفح، أو افتحه في تطبيق Suuudokuuu المجاني الذي يقدّمه أيضًا في <0>مستوى لانهاية</0>."
+
+#: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
+msgid "Yes. Suuudokuuu checks it with two independent solvers, and both find exactly one completed grid."
+msgstr "نعم. يتحقق Suuudokuuu منه بحلّالين مستقلين، ويجد كلاهما شبكة مكتملة واحدة بالضبط."
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-faq.component.tsx
+msgid "Yes. The <0>Infinity tier</0> serves Everest, Platinum Blonde, AI Escargot and other record puzzles for free. One step below it, <1>Hell tier</1> serves verified puzzles that each need a forcing chain after chains, coloring and AIC run out."
+msgstr "نعم. يقدّم <0>مستوى لانهاية</0> ألغاز Everest وPlatinum Blonde وAI Escargot وألغازًا قياسية أخرى مجانًا. ودونه بدرجة واحدة يقدّم <1>مستوى جحيم</1> ألغازًا موثقة يحتاج كل منها إلى سلسلة إجبار بعد أن تنفد السلاسل والتلوين وAIC."
+
+#: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
+msgid "Yes. Use the play-in-app button above, or play the <0>Infinity tier</0>, which serves it with the other record puzzles."
+msgstr "نعم. استخدم زر اللعب في التطبيق أعلاه، أو العب <0>مستوى لانهاية</0> الذي يقدّمه مع الألغاز القياسية الأخرى."
+
+#: src/famous-puzzle/screen/everest-page.screen.tsx
+msgid "Yes. Use the play-in-app button above, or start an <0>Infinity</0> game, which serves Everest among the other record puzzles, reshuffled so it looks new each time."
+msgstr "نعم. استخدم زر اللعب في التطبيق أعلاه، أو ابدأ لعبة <0>لانهاية</0>، التي تقدّم Everest ضمن الألغاز القياسية الأخرى، بعد إعادة خلطه ليبدو جديدًا في كل مرة."

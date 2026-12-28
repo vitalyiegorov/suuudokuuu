@@ -1,6 +1,7 @@
-New boards come faster, and the dark board is easier on the eyes at night.
+Cleaner board lines, better import and safer saved games.
 
-• New boards are ready much sooner, most of all on the hard levels.
-• Hints open faster, and so does a puzzle imported from a photo.
-• In dark mode the board glares less, and the selected cell and its matching digits are easy to see.
-• The board responds faster when you tap a cell or enter a digit.
+• The lines on the board are crisp at every cell spacing.
+• Photo import finds blurred puzzles with separately drawn cells.
+• Pasted puzzles load correctly when a title or a solution comes with them.
+• If a new game cannot start, your saved game stays.
+• Shared puzzle links open reliably, even while the app is starting.

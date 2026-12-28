@@ -19,6 +19,7 @@
     "next-env.d.ts",
     "next.config.ts",
     "lingui.config.ts",
+    "lingui.guide.config.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
     "scripts/**/*.ts",

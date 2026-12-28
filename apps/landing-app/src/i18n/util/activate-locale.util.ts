@@ -1,6 +1,7 @@
 import { setupI18n } from "@lingui/core";
 import { setI18n } from "@lingui/react/server";
 
+import { GUIDE_MESSAGES } from "../constant/guide-messages.constant.ts";
 import { messages as arabicMessages } from "../locales/ar/messages.ts";
 import { messages as bengaliMessages } from "../locales/bn/messages.ts";
 import { messages as germanMessages } from "../locales/de/messages.ts";
@@ -35,5 +36,7 @@ const LOCALE_MESSAGES: Readonly<Record<LocaleType, Messages>> = {
 };
 
 export const activateLocale = (locale: LocaleType): void => {
-  setI18n(setupI18n({ locale, messages: { [locale]: LOCALE_MESSAGES[locale] } }));
+  const messages = { ...GUIDE_MESSAGES[locale], ...LOCALE_MESSAGES[locale] };
+
+  setI18n(setupI18n({ locale, messages: { [locale]: messages } }));
 };

@@ -1,1 +1,1 @@
-Skanna ett sudoku från papper eller skärm och fortsätt där du var. Oändlighet: 100 mycket svåra pussel med SE 10.4 till 11.9. Gratis, offline, utan konto.
+Ledtrådar som lär ut tekniken. En lösning per pussel, inga gissningar. Gränsen på tre misstag går att stänga av. Skanna ett sudoku från papper och spela vidare.

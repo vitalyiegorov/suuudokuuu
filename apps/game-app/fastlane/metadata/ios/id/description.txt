@@ -1,7 +1,10 @@
 suuudokuuu adalah Sudoku seperti seharusnya: cepat, cantik, dan jujur soal tingkat kesulitan. Tujuh level, dari papan Pemula yang santai sampai Tak Terhingga — sudoku tersulit yang pernah disusun. Tanpa iklan yang menyamar jadi teka-teki, tanpa akun, tanpa ribet. Cuma kamu dan papannya.
 
 PINDAI SUDOKU DAN LANJUTKAN BERMAIN
-Arahkan kamera ke teka-teki di koran atau buku, atau pilih foto atau tangkapan layar. Kisi dikenali di perangkatmu, dan fotomu tidak pernah keluar dari perangkat. Sudah mulai di kertas? Angka tulisan tanganmu ikut terbawa sebagai progresmu. Periksa papannya, pastikan hanya ada satu solusi dan lihat tingkat kesulitannya, lalu mainkan.
+Arahkan kamera ke teka-teki di koran atau buku, atau pilih foto atau tangkapan layar. Kisi dikenali di perangkatmu, dan fotomu tidak pernah keluar dari perangkat. Sudah mulai di kertas? Angka tulisan tanganmu ikut terbawa sebagai progresmu. Sudoku yang disalin sebagai teks atau tautan juga bisa. Periksa papannya, lihat tingkat kesulitannya, lalu mainkan.
+
+SUDOKU ADIL, ATURANMU SENDIRI
+Setiap sudoku hanya punya satu solusi, jadi kamu tidak perlu menebak. Secara bawaan, permainan berakhir setelah tiga kesalahan: pilih Santai untuk bermain tanpa batas itu. Saat buntu, petunjuk mengajarkan tekniknya, bukan cuma jawabannya, selangkah demi selangkah.
 
 SETIAP SUDOKU ADA PERINGKATNYA
 Kebanyakan aplikasi menempelkan label "expert" pada sebuah papan dan berharap kamu tidak memeriksanya lebih jauh. Kami menaruh angka di situ. Setiap sudoku punya peringkat pada skala Sudoku Explainer (SE), dari 1.0 sampai 12.0, skala yang dipakai pemain serius, dan peringkat itu tampil langsung di label level pada papan, di riwayatmu, serta di setiap tautan yang kamu bagikan. Penjelasan bawaan memberi tahu apa yang sebenarnya diukur angka itu: seberapa berat penalarannya, bukan sesedikit apa petunjuknya.
@@ -22,14 +25,10 @@ TONTON ULANG
 Setiap permainan yang selesai bisa diputar ulang langkah demi langkah, dan tiap kartu riwayat membawa ringkasan teknik yang menyelesaikannya.
 
 MAIN SESUKAMU
-Pilih Klasik, Emas, atau Koran, atau buka editor tema dengan pratinjau langsung dan atur sendiri setiap sel, garis, dan sorotan. Validasi kontras bawaan menjaga tema buatanmu tetap enak dibaca di mode terang maupun gelap. Di web tersedia kontrol keyboard penuh: panah untuk berpindah, angka untuk mengisi, Spasi atau N untuk mode catatan, Shift dan angka untuk kandidat, A untuk kandidat otomatis.
+Pilih Klasik, Emas, atau Koran, atau buka editor tema dengan pratinjau langsung dan atur sendiri setiap sel, garis, dan sorotan. Validasi kontras bawaan menjaga tema buatanmu tetap enak dibaca di mode terang maupun gelap.
 
 SEMUA YANG LAIN
-• 7 tingkat kesulitan, Pemula sampai Tak Terhingga
-• Peringkat kesulitan SE di setiap sudoku
-• Editor tema lengkap dengan mode terang dan gelap
-• Tantangan Lawan lewat tautan berbagi
-• Putar ulang langkah demi langkah dengan analisis teknik
+• Tantangan harian dengan rentetan
 • Skor yang memperhitungkan teknik
 • 13 bahasa
 • Bisa dimainkan sepenuhnya offline

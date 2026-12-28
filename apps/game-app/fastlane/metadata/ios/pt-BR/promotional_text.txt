@@ -1,1 +1,1 @@
-Escaneie um sudoku do papel ou da tela e continue de onde parou. Infinito: 100 sudokus extremos com SE 10.4 a 11.9. Grátis, offline e sem conta.
+Dicas que ensinam a técnica. Uma solução por sudoku, sem chute. O limite de três erros é opcional. Escaneie um sudoku do papel e continue jogando.

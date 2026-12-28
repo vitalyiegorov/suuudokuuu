@@ -3,7 +3,7 @@ import Link from "next/link";
 import { isPositiveNumber } from "@rnw-community/shared";
 
 import { PuzzleBoard } from "../../puzzle/component/puzzle-board.component.tsx";
-import { SolvePathList } from "../../solver/component/solve-path-list.component.tsx";
+import { SolvePathDetails } from "../../solver/component/solve-path-details.component.tsx";
 import { solverPageMetadata } from "../../solver/metadata/solver-page.metadata.ts";
 
 import type { SolvePathInterface } from "../../solver/interface/solve-path.interface.ts";
@@ -41,10 +41,7 @@ export const DailyPuzzleSolution = ({
         {proofSentence} Each technique links to its guide. Stuck on a different puzzle? The{" "}
         <Link href={solverPageMetadata.path}>step-by-step solver</Link> narrates any grid you paste.
       </p>
-      <details>
-        <summary>Show all {steps.length} steps</summary>
-        <SolvePathList steps={steps} />
-      </details>
+      <SolvePathDetails steps={steps} />
       <details>
         <summary>Show the completed grid</summary>
         <PuzzleBoard givens={solutionString}>The completed grid for {formattedDate}.</PuzzleBoard>

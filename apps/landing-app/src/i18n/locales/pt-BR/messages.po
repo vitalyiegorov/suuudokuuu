@@ -390,7 +390,7 @@ msgstr "Esses sudokus têm 17 pistas?"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Arto Inkala’s Everest (2012), 21 givens, published at SE 11.9."
-msgstr "O Everest de Arto Inkala (2012), com 21 pistas, publicado com SE 11,9."
+msgstr "O Everest de Arto Inkala (2012), com 21 pistas, publicado com SE 11.9."
 
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 msgid "At {clueCount} clues out of 81 cells, this booklet is the first one worth solving with a pencil. Singles carry a Medium grid part of the way, but every puzzle in it provably stalls on them — that is the test each board had to fail to be printed here — until you spot a <0>pointing pair</0> or a <1>box-line reduction</1>, an intersection between a box and a line that only eliminates candidates, never places a digit outright. Nothing in the booklet needs a fish, a wing or a chain."
@@ -605,7 +605,7 @@ msgstr "O Fácil é o primeiro nível em que o Suuudokuuu espera uma resolução
 
 #: src/difficulty/screen/easy-sudoku-page.screen.tsx
 msgid "Easy sits at the bottom of the SE (Sudoku Explainer) scale alongside Newbie: our sample of {sampleSize} boards measures SE {seRatingRange}. The two tiers share a range because SE prices a hidden single at 1.5, below a naked single at 2.3 — so the technique that defines Easy is, by that scale, cheaper than the one that defines Newbie. What genuinely changes is where you have to look: a naked single is read off one cell, a hidden single off a whole unit. It suits players who have cleared a few Newbie boards and want a puzzle that takes noticeably longer to finish."
-msgstr "O Fácil fica na base da escala SE (Sudoku Explainer), junto com o Iniciante: nossa amostra de {sampleSize} sudokus mede SE {seRatingRange}. Os dois níveis dividem a mesma faixa porque o SE dá ao único oculto o valor 1,5, abaixo do único nu, que vale 2,3; assim, a técnica que define o Fácil é, por essa escala, mais barata que a que define o Iniciante. O que realmente muda é onde você precisa olhar: um único nu se lê em uma célula, um único oculto em uma unidade inteira. Serve para quem já resolveu alguns sudokus Iniciante e quer um que leve visivelmente mais tempo para terminar."
+msgstr "O Fácil fica na base da escala SE (Sudoku Explainer), junto com o Iniciante: nossa amostra de {sampleSize} sudokus mede SE {seRatingRange}. Os dois níveis dividem a mesma faixa porque o SE dá ao único oculto o valor 1.5, abaixo do único nu, que vale 2.3; assim, a técnica que define o Fácil é, por essa escala, mais barata que a que define o Iniciante. O que realmente muda é onde você precisa olhar: um único nu se lê em uma célula, um único oculto em uma unidade inteira. Serve para quem já resolveu alguns sudokus Iniciante e quer um que leve visivelmente mais tempo para terminar."
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
 msgid "Easy starts at {clueCount} clues, six below Newbie, and adds exactly one technique: every puzzle in this booklet needs at least one <0>hidden single</0>, and none of them needs anything harder. That single extra pattern is what makes this the booklet people print for a relaxed coffee-break solve rather than a teaching aid. It is also the source tier for our large-print PDF, sampled at {PRINTABLE_LARGE_PRINT_SIZE} puzzles for readers who want bigger cells."
@@ -987,11 +987,11 @@ msgstr "Como começar a resolver um sudoku"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Includes Everest (SE 11.9), Platinum Blonde (SE 10.9) and <0>AI Escargot</0> (SE 10.6)."
-msgstr "Inclui o Everest (SE 11,9), o Platinum Blonde (SE 10,9) e o <0>AI Escargot</0> (SE 10,6)."
+msgstr "Inclui o Everest (SE 11.9), o Platinum Blonde (SE 10.9) e o <0>AI Escargot</0> (SE 10.6)."
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
 msgid "Includes Everest (SE 11.9), Platinum Blonde (SE 10.9) and AI Escargot (SE 10.6)."
-msgstr "Inclui o Everest (SE 11,9), o Platinum Blonde (SE 10,9) e o AI Escargot (SE 10,6)."
+msgstr "Inclui o Everest (SE 11.9), o Platinum Blonde (SE 10.9) e o AI Escargot (SE 10.6)."
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
@@ -1738,7 +1738,7 @@ msgstr "Os {PRINTABLE_BOOKLET_SIZE} sudokus são impressos {PRINTABLE_BOOKLET_PU
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "The best-known Infinity grids have pages of their own, each playable, printable and solved step by step by the engine: <0>AI Escargot</0>, <1>Golden Nugget</1>, <2>Platinum Blonde</2>, <3>Everest</3>, <4>Kolk</4> and <5>Silver Plate</5>."
-msgstr "As grades Infinity mais conhecidas têm páginas próprias, cada uma jogável, imprimível e resolvida passo a passo pelo motor: <0>AI Escargot</0>, <1>Golden Nugget</1>, <2>Platinum Blonde</2>, <3>Everest</3>, <4>Kolk</4> e <5>Silver Plate</5>."
+msgstr "Os sudokus Infinito mais conhecidos têm páginas próprias, cada um jogável, imprimível e resolvido passo a passo pelo mecanismo: <0>AI Escargot</0>, <1>Golden Nugget</1>, <2>Platinum Blonde</2>, <3>Everest</3>, <4>Kolk</4> e <5>Silver Plate</5>."
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "The grid itself never changes: nine rows, nine columns and nine boxes, eighty-one cells in total. What changes from puzzle to puzzle is only which cells start filled and which digits they hold, and it is that starting layout of givens that determines how much logic is needed to reach the one valid solution."

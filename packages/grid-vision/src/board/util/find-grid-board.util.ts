@@ -9,6 +9,7 @@ import { findGridCorners } from "./find-grid-corners.util.ts";
 import { findGridLattice } from "./find-grid-lattice.util.ts";
 import { fitGridCorners } from "./fit-grid-corners.util.ts";
 import { hasDarkInk } from "./has-dark-ink.util.ts";
+import { hasNineCells } from "./has-nine-cells.util.ts";
 import { refineGridCorners } from "./refine-grid-corners.util.ts";
 import { scoreBoard } from "./score-board.util.ts";
 import { solveHomography } from "./solve-homography.util.ts";
@@ -163,6 +164,11 @@ const readFusedBoard = (luma: GrayImageInterface, corners: readonly PointInterfa
       };
 };
 
+const isSudokuBoard = (
+  luma: GrayImageInterface,
+  { homography, isDarkInk }: Pick<WarpedBoardInterface, "homography" | "isDarkInk">,
+): boolean => hasNineCells(luma, isDarkInk, (x, y) => projectPoint(homography, x, y));
+
 const readLatticeBoard = (luma: GrayImageInterface, gray: GrayImageInterface) => {
   const lattice = findGridLattice(gray);
   const scale = measureDownscale(luma);
@@ -189,7 +195,7 @@ const readLatticeBoard = (luma: GrayImageInterface, gray: GrayImageInterface) =>
     );
   };
 
-  return board === null || lattice === null
+  return board === null || lattice === null || !isSudokuBoard(luma, board)
     ? null
     : {
         ...board,
@@ -296,17 +302,20 @@ export const findGridBoard = (image: RgbaImageInterface, sourceScale: number) =>
     fusedBoard !== null &&
     (fusedBoard.score >= MINIMUM_FUSED_SCORE || isSquareBoard(fusedBoard.corners)) &&
     (latticeBoard === null || !isSameBoard(fusedBoard.corners, latticeBoard.corners));
-  const board =
+  const foundBoard =
     plainBoard ??
     (isFusedTrusted ? fusedBoard : null) ??
     latticeBoard ??
     fusedBoard ??
     findFaintBoard(luma, [...darkCandidates, ...lightCandidates]);
-  const closerRegion = board === null ? null : findCloserRegion(board.corners, image, sourceScale);
 
-  if (board === null || closerRegion !== null) {
-    return closerRegion === null ? null : { closerRegion, board: null };
+  if (foundBoard === null || !isSudokuBoard(luma, foundBoard)) {
+    return null;
   }
 
-  return { closerRegion, board: refitBoard(luma, plainBoard, refineGridCorners) ?? board };
+  const closerRegion = findCloserRegion(foundBoard.corners, image, sourceScale);
+
+  return closerRegion === null
+    ? { closerRegion, board: refitBoard(luma, plainBoard, refineGridCorners) ?? foundBoard }
+    : { closerRegion, board: null };
 };

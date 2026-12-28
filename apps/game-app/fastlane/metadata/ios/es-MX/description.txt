@@ -1,7 +1,10 @@
 Un sudoku para cada momento: empieza con un tablero tranquilo, enfrenta el reto diario o llega hasta Infinito. suuudokuuu tiene siete niveles de dificultad, sin anuncios ni cuentas. Tú eliges cómo jugar.
 
 ESCANEA UN SUDOKU Y CONTINÚA
-Apunta la cámara a un sudoku del periódico o de un libro, o elige una foto o una captura de pantalla. El reconocimiento se hace en tu dispositivo y tus fotos nunca salen de él. ¿Ya lo habías empezado en papel? Los números que escribiste a mano se conservan como tu avance. Revisa el tablero, confirma que tiene una sola solución y qué tan difícil es, y juega.
+Apunta la cámara a un sudoku del periódico o de un libro, o elige una foto o una captura de pantalla. El reconocimiento se hace en tu dispositivo y tus fotos nunca salen de él. ¿Ya lo habías empezado en papel? Los números que escribiste a mano se conservan como tu avance. También funcionan los sudokus copiados como texto o como enlace. Revisa el tablero, mira qué tan difícil es y juega.
+
+SUDOKUS JUSTOS, TUS REGLAS
+Cada sudoku tiene una sola solución, así que nunca tienes que adivinar. Por defecto, la partida termina al tercer error: elige Relajado y juega sin ese límite. Y si te atoras, las pistas enseñan la técnica, no solo la respuesta, paso a paso.
 
 DIFICULTAD QUE PUEDES COMPARAR
 Cada tablero muestra una calificación Sudoku Explainer (SE). Esta cifra refleja el razonamiento necesario para resolverlo, no solo la cantidad de números iniciales. Puedes verla mientras juegas y en tu historial.
@@ -15,12 +18,11 @@ Cuando te atoras, las pistas muestran pasos y explicaciones. Haz anotaciones, pr
 UN JUEGO A TU GUSTO
 Consulta tus estadísticas, tu solución más difícil y las técnicas que has usado. Personaliza los colores con temas claros y oscuros o crea el tuyo. Comparte un tablero con una amistad para que resuelva exactamente el mismo sudoku y compare su partida con la tuya.
 
-• Siete dificultades, de Novato a Infinito
-• Calificación SE en cada tablero
-• Reto diario, rachas y estadísticas
-• Pistas con explicaciones y anotaciones
-• Repetición de partidas y retos para compartir
-• Temas personalizables y modo claro u oscuro
-• Juego sin conexión y gratis, con código fuente público
+• Un reto diario con racha
+• Puntuación que reconoce técnicas
+• 13 idiomas
+• Funciona totalmente sin conexión
+• Sin cuenta ni registro, nunca
+• Gratis, con código fuente público
 
 Más información en www.suuudokuuu.com.

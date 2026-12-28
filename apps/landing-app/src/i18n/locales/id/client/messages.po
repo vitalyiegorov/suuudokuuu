@@ -15,7 +15,7 @@ msgstr "{cellLabel}, kosong"
 msgid "Apply to the board"
 msgstr "Terapkan ke papan"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Easy"
 msgstr "Mudah"
 
@@ -23,15 +23,15 @@ msgstr "Mudah"
 msgid "Enter {value}, {remaining} still missing"
 msgstr "Masukkan {value}, {remaining} masih kurang"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Hard"
 msgstr "Sulit"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Hell"
 msgstr "Neraka"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Infinity"
 msgstr "Tak Terhingga"
 
@@ -39,7 +39,7 @@ msgstr "Tak Terhingga"
 msgid "Interactive Sudoku board"
 msgstr "Papan Sudoku interaktif"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Medium"
 msgstr "Sedang"
 
@@ -47,7 +47,7 @@ msgstr "Sedang"
 msgid "New {difficultyName} puzzle"
 msgstr "Sudoku {difficultyName} baru"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Newbie"
 msgstr "Pemula"
 
@@ -55,7 +55,7 @@ msgstr "Pemula"
 msgid "Next step"
 msgstr "Langkah berikutnya"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Nightmare"
 msgstr "Mimpi buruk"
 

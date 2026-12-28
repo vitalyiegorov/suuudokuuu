@@ -1,7 +1,9 @@
+import { Trans, useLingui } from "@lingui/react/macro";
 import Link from "next/link";
 
-import { DIFFICULTY_NAMES } from "../../difficulty/constant/difficulty-names.constant.ts";
-import { DIFFICULTY_PAGE_PATHS } from "../../difficulty/constant/difficulty-page-paths.constant.ts";
+import { DIFFICULTY_NAME_MESSAGES } from "../../difficulty/constant/difficulty-name-messages.constant.ts";
+import { DIFFICULTY_PAGE_METADATA } from "../../difficulty/constant/difficulty-page-metadata.constant.ts";
+import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { TechniqueLink } from "../../technique/component/technique-link.component.tsx";
 import { formatSeRatingRange } from "../util/format-se-rating-range.util.ts";
 
@@ -14,6 +16,8 @@ interface Props {
 }
 
 export const TierLadderRow = ({ report }: Props) => {
+  const { i18n } = useLingui();
+  const { beyondLadderPuzzleCount, sampleSize, singlesOnlyPuzzleCount } = report;
   const clueCountText =
     report.highestClueCount > report.clueCount
       ? `${report.clueCount}–${report.highestClueCount}`
@@ -22,8 +26,8 @@ export const TierLadderRow = ({ report }: Props) => {
   return (
     <tr>
       <th scope="row">
-        <Link href={DIFFICULTY_PAGE_PATHS[report.difficulty]}>
-          {DIFFICULTY_NAMES[report.difficulty]}
+        <Link href={buildLocalizedPagePath(DIFFICULTY_PAGE_METADATA[report.difficulty])}>
+          {i18n._(DIFFICULTY_NAME_MESSAGES[report.difficulty])}
         </Link>
       </th>
       <td>{clueCountText}</td>
@@ -32,7 +36,9 @@ export const TierLadderRow = ({ report }: Props) => {
       </td>
       <td>{formatSeRatingRange(report)}</td>
       <td>
-        {report.singlesOnlyPuzzleCount} of {report.sampleSize}
+        <Trans>
+          {singlesOnlyPuzzleCount} of {sampleSize}
+        </Trans>
       </td>
       <td>
         <TechniqueLink technique={report.typicalHardestTechnique} />
@@ -41,7 +47,9 @@ export const TierLadderRow = ({ report }: Props) => {
         <TechniqueLink technique={report.hardestTechniqueReached} />
       </td>
       <td>
-        {report.beyondLadderPuzzleCount} of {report.sampleSize}
+        <Trans>
+          {beyondLadderPuzzleCount} of {sampleSize}
+        </Trans>
       </td>
     </tr>
   );

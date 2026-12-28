@@ -390,7 +390,7 @@ msgstr "Sind das Rätsel mit 17 Vorgaben?"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Arto Inkala’s Everest (2012), 21 givens, published at SE 11.9."
-msgstr "Arto Inkalas Everest (2012), 21 Vorgaben, veröffentlicht mit SE 11,9."
+msgstr "Arto Inkalas Everest (2012), 21 Vorgaben, veröffentlicht mit SE 11.9."
 
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 msgid "At {clueCount} clues out of 81 cells, this booklet is the first one worth solving with a pencil. Singles carry a Medium grid part of the way, but every puzzle in it provably stalls on them — that is the test each board had to fail to be printed here — until you spot a <0>pointing pair</0> or a <1>box-line reduction</1>, an intersection between a box and a line that only eliminates candidates, never places a digit outright. Nothing in the booklet needs a fish, a wing or a chain."
@@ -605,7 +605,7 @@ msgstr "Einfach ist die erste Stufe, auf der Suuudokuuu eine echte, wenn auch sa
 
 #: src/difficulty/screen/easy-sudoku-page.screen.tsx
 msgid "Easy sits at the bottom of the SE (Sudoku Explainer) scale alongside Newbie: our sample of {sampleSize} boards measures SE {seRatingRange}. The two tiers share a range because SE prices a hidden single at 1.5, below a naked single at 2.3 — so the technique that defines Easy is, by that scale, cheaper than the one that defines Newbie. What genuinely changes is where you have to look: a naked single is read off one cell, a hidden single off a whole unit. It suits players who have cleared a few Newbie boards and want a puzzle that takes noticeably longer to finish."
-msgstr "Einfach liegt zusammen mit Anfänger am unteren Ende der SE-Skala (Sudoku Explainer): Unsere Stichprobe von {sampleSize} Rätseln misst SE {seRatingRange}. Die beiden Stufen teilen sich einen Bereich, weil SE ein verdecktes Single mit 1,5 bewertet, unter einem nackten Single mit 2,3 – die Technik, die Einfach definiert, ist auf dieser Skala also billiger als die, die Anfänger definiert. Was sich wirklich ändert, ist, wo man hinschauen muss: Ein nacktes Single liest man an einer Zelle ab, ein verdecktes Single an einer ganzen Einheit. Das passt zu Spielern, die ein paar Anfänger-Rätsel gelöst haben und eines wollen, das spürbar länger dauert."
+msgstr "Einfach liegt zusammen mit Anfänger am unteren Ende der SE-Skala (Sudoku Explainer): Unsere Stichprobe von {sampleSize} Rätseln misst SE {seRatingRange}. Die beiden Stufen teilen sich einen Bereich, weil SE ein verdecktes Single mit 1.5 bewertet, unter einem nackten Single mit 2.3 – die Technik, die Einfach definiert, ist auf dieser Skala also billiger als die, die Anfänger definiert. Was sich wirklich ändert, ist, wo man hinschauen muss: Ein nacktes Single liest man an einer Zelle ab, ein verdecktes Single an einer ganzen Einheit. Das passt zu Spielern, die ein paar Anfänger-Rätsel gelöst haben und eines wollen, das spürbar länger dauert."
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
 msgid "Easy starts at {clueCount} clues, six below Newbie, and adds exactly one technique: every puzzle in this booklet needs at least one <0>hidden single</0>, and none of them needs anything harder. That single extra pattern is what makes this the booklet people print for a relaxed coffee-break solve rather than a teaching aid. It is also the source tier for our large-print PDF, sampled at {PRINTABLE_LARGE_PRINT_SIZE} puzzles for readers who want bigger cells."
@@ -814,7 +814,7 @@ msgstr "Schwerere Stufe"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Harder than anything else in the app, by a wide margin. Our sample of {sampleSize} <0>Hell</0> boards measures SE {hellSeRatingRange}; Infinity starts at {lowestRatingLabel}. The Infinity ratings are not our own measurements. Suuudokuuu’s rater prices the SE ladder only as far as forcing chains and nets and reports {SE_RATING_CEILING} with a ceiling flag above that, so for these puzzles we quote the figures independent raters publish, as the <1>difficulty rating guide</1> explains."
-msgstr "Schwerer als alles andere in der App, und zwar mit großem Abstand. Unsere Stichprobe von {sampleSize} <0>Höllen</0>-Rätseln misst SE {hellSeRatingRange}; Unendlich beginnt bei {lowestRatingLabel}. Die Unendlich-Bewertungen sind nicht unsere eigenen Messungen. Der Rater von Suuudokuuu bewertet die SE-Leiter nur bis zu Zwangsketten und Zwangsnetzen und meldet darüber {SE_RATING_CEILING} mit einem Obergrenzen-Hinweis; für diese Rätsel nennen wir deshalb die Werte, die unabhängige Rater veröffentlichen, wie der <1>Ratgeber zur Schwierigkeitsbewertung</1> erklärt."
+msgstr "Schwerer als alles andere in der App, und zwar mit großem Abstand. Unsere Stichprobe von {sampleSize} <0>Höllen</0>-Rätseln misst SE {hellSeRatingRange}; Unendlich beginnt bei {lowestRatingLabel}. Die Unendlich-Bewertungen sind nicht unsere eigenen Messungen. Der Bewerter von Suuudokuuu bewertet die SE-Leiter nur bis zu Zwangsketten und Zwangsnetzen und meldet darüber {SE_RATING_CEILING} mit einem Obergrenzen-Hinweis; für diese Rätsel nennen wir deshalb die Werte, die unabhängige Bewerter veröffentlichen, wie der <1>Ratgeber zur Schwierigkeitsbewertung</1> erklärt."
 
 #: src/difficulty/screen/hell-sudoku-page.screen.tsx
 #: src/printable/screen/printable-hell-sudoku-page.screen.tsx
@@ -987,11 +987,11 @@ msgstr "So beginnst du, ein Sudoku zu lösen"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Includes Everest (SE 11.9), Platinum Blonde (SE 10.9) and <0>AI Escargot</0> (SE 10.6)."
-msgstr "Enthält Everest (SE 11,9), Platinum Blonde (SE 10,9) und <0>AI Escargot</0> (SE 10,6)."
+msgstr "Enthält Everest (SE 11.9), Platinum Blonde (SE 10.9) und <0>AI Escargot</0> (SE 10.6)."
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
 msgid "Includes Everest (SE 11.9), Platinum Blonde (SE 10.9) and AI Escargot (SE 10.6)."
-msgstr "Enthält Everest (SE 11,9), Platinum Blonde (SE 10,9) und AI Escargot (SE 10,6)."
+msgstr "Enthält Everest (SE 11.9), Platinum Blonde (SE 10.9) und AI Escargot (SE 10.6)."
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
@@ -1706,7 +1706,7 @@ msgstr "Zusammenfassung"
 
 #: src/difficulty/screen/sudoku-difficulties-page.screen.tsx
 msgid "Suuudokuuu grades its puzzles on a six-tier ladder, from Newbie through Hell, and each tier is defined by two concrete facts rather than a marketing label: how many clues the grid starts with, and which named solving techniques the tier is guaranteed to require. Every new board is also rated on the SE (Sudoku Explainer) scale the moment it is created, by the same rating package the <0>sudoku difficulty rating guide</0> uses to publish the measured band and SE range of every ladder tier below. Above the ladder sits <1>Infinity</1>, a curated set of record puzzles that carry the ratings independent raters publish, because they reach past the top of our own rating scale."
-msgstr "Suuudokuuu stuft seine Rätsel auf einer Leiter mit sechs Stufen ein, von Anfänger bis Hölle, und jede Stufe ist durch zwei konkrete Tatsachen definiert statt durch ein Marketing-Etikett: wie viele Vorgaben das Gitter hat und welche benannten Lösungstechniken die Stufe garantiert verlangt. Jedes neue Rätsel wird außerdem im Moment seiner Erstellung auf der SE-Skala (Sudoku Explainer) bewertet, und zwar mit demselben Bewertungspaket, das der <0>Ratgeber zur Sudoku-Schwierigkeit</0> nutzt, um das gemessene Band und den SE-Bereich jeder Leiterstufe darunter zu veröffentlichen. Über der Leiter steht <1>Unendlich</1>, eine kuratierte Sammlung von Rekordrätseln mit den Bewertungen, die unabhängige Rater veröffentlichen, weil sie über das obere Ende unserer eigenen Bewertungsskala hinausreichen."
+msgstr "Suuudokuuu stuft seine Rätsel auf einer Leiter mit sechs Stufen ein, von Anfänger bis Hölle, und jede Stufe ist durch zwei konkrete Tatsachen definiert statt durch ein Marketing-Etikett: wie viele Vorgaben das Gitter hat und welche benannten Lösungstechniken die Stufe garantiert verlangt. Jedes neue Rätsel wird außerdem im Moment seiner Erstellung auf der SE-Skala (Sudoku Explainer) bewertet, und zwar mit demselben Bewertungspaket, das der <0>Ratgeber zur Sudoku-Schwierigkeit</0> nutzt, um das gemessene Band und den SE-Bereich jeder Leiterstufe darunter zu veröffentlichen. Über der Leiter steht <1>Unendlich</1>, eine kuratierte Sammlung von Rekordrätseln mit den Bewertungen, die unabhängige Bewerter veröffentlichen, weil sie über das obere Ende unserer eigenen Bewertungsskala hinausreichen."
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Suuudokuuu has seven difficulty levels: six that each require a wider set of techniques than the last, and Infinity."
@@ -1738,7 +1738,7 @@ msgstr "Die {PRINTABLE_BOOKLET_SIZE} Rätsel werden mit {PRINTABLE_BOOKLET_PUZZL
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "The best-known Infinity grids have pages of their own, each playable, printable and solved step by step by the engine: <0>AI Escargot</0>, <1>Golden Nugget</1>, <2>Platinum Blonde</2>, <3>Everest</3>, <4>Kolk</4> and <5>Silver Plate</5>."
-msgstr "Die bekanntesten Infinity-Gitter haben eigene Seiten, jeweils spielbar, druckbar und von der Engine Schritt für Schritt gelöst: <0>AI Escargot</0>, <1>Golden Nugget</1>, <2>Platinum Blonde</2>, <3>Everest</3>, <4>Kolk</4> und <5>Silver Plate</5>."
+msgstr "Die bekanntesten Unendlich-Rätsel haben eigene Seiten, jeweils spielbar, druckbar und von der Engine Schritt für Schritt gelöst: <0>AI Escargot</0>, <1>Golden Nugget</1>, <2>Platinum Blonde</2>, <3>Everest</3>, <4>Kolk</4> und <5>Silver Plate</5>."
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "The grid itself never changes: nine rows, nine columns and nine boxes, eighty-one cells in total. What changes from puzzle to puzzle is only which cells start filled and which digits they hold, and it is that starting layout of givens that determines how much logic is needed to reach the one valid solution."
@@ -1750,7 +1750,7 @@ msgstr "Der Großdruck-Satz nutzt dieselbe Logik der Stufe Einfach wie das Heft 
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "The other tiers are defined by the techniques they require. Infinity is defined by reputation, measured: a puzzle qualifies only if independent raters have published an SE rating of {minimumRatingLabel} or higher for it. Most of the {infinityCorpusSize} come from a 2011 snapshot of the hardest-puzzle database the sudoku-solving community maintains; the rest are the named classics, taken from the forum threads and publications where they first appeared. Before the set is packed into the app, a Dancing Links exact-cover solver and a bitmask solver both confirm that every grid has exactly one solution."
-msgstr "Die anderen Stufen sind durch die Techniken definiert, die sie verlangen. Unendlich wird durch Ruf definiert, und zwar gemessenen: Ein Rätsel qualifiziert sich nur, wenn unabhängige Rater dafür eine SE-Bewertung von {minimumRatingLabel} oder höher veröffentlicht haben. Die meisten der {infinityCorpusSize} stammen aus einem Stand von 2011 der Datenbank der schwersten Rätsel, die die Sudoku-Löser-Community pflegt; der Rest sind die benannten Klassiker aus den Forenbeiträgen und Veröffentlichungen, in denen sie zuerst erschienen. Bevor die Sammlung in die App gepackt wird, bestätigen ein Dancing-Links-Exact-Cover-Löser und ein Bitmasken-Löser, dass jedes Gitter genau eine Lösung hat."
+msgstr "Die anderen Stufen sind durch die Techniken definiert, die sie verlangen. Unendlich wird durch Ruf definiert, und zwar gemessenen: Ein Rätsel qualifiziert sich nur, wenn unabhängige Bewerter dafür eine SE-Bewertung von {minimumRatingLabel} oder höher veröffentlicht haben. Die meisten der {infinityCorpusSize} stammen aus einem Stand von 2011 der Datenbank der schwersten Rätsel, die die Sudoku-Löser-Community pflegt; der Rest sind die benannten Klassiker aus den Forenbeiträgen und Veröffentlichungen, in denen sie zuerst erschienen. Bevor die Sammlung in die App gepackt wird, bestätigen ein Dancing-Links-Exact-Cover-Löser und ein Bitmasken-Löser, dass jedes Gitter genau eine Lösung hat."
 
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 msgid "The PDF opens with a cover page stating the puzzle and page counts, moves into {PRINTABLE_BOOKLET_SIZE} puzzles printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, and closes with every solved grid on the final pages so answers never sit next to an unsolved puzzle. Every grid is drawn with vector lines and the standard PDF Helvetica font, so it stays sharp at any print size and never depends on a scanned image. Our published sample of {sampleSize} Newbie boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
@@ -1766,11 +1766,11 @@ msgstr "Die Rätsel sind genau so gedruckt, wie sie veröffentlicht wurden, ohne
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
 msgid "The ratings are the values independent raters publish, not our own measurements."
-msgstr "Die Bewertungen sind die Werte, die unabhängige Rater veröffentlichen, nicht unsere eigenen Messungen."
+msgstr "Die Bewertungen sind die Werte, die unabhängige Bewerter veröffentlichen, nicht unsere eigenen Messungen."
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
 msgid "The SE ratings are the values independent raters and the sudoku-solving community publish. Suuudokuuu’s own rater reports {SE_RATING_CEILING} with a ceiling flag for anything harder than that, so it does not produce its own figure for these puzzles."
-msgstr "Die SE-Bewertungen sind die Werte, die unabhängige Rater und die Sudoku-Löser-Community veröffentlichen. Der Rater von Suuudokuuu meldet für alles Schwerere {SE_RATING_CEILING} mit einem Obergrenzen-Hinweis und liefert deshalb für diese Rätsel keinen eigenen Wert."
+msgstr "Die SE-Bewertungen sind die Werte, die unabhängige Bewerter und die Sudoku-Löser-Community veröffentlichen. Der Bewerter von Suuudokuuu meldet für alles Schwerere {SE_RATING_CEILING} mit einem Obergrenzen-Hinweis und liefert deshalb für diese Rätsel keinen eigenen Wert."
 
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 msgid "The standard PDF already uses a generous {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}-puzzles-per-page layout. For bigger cells specifically, see the <0>printable Easy sudoku booklet</0>, which is also the source tier for our large-print PDF."
@@ -1822,7 +1822,7 @@ msgstr "Fish und Wings auf Papier prüfen"
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
 msgid "Very. Every puzzle in the Infinity set has a published SE rating of at least {lowestRatingLabel}, well past anything the generated tiers or the Hell corpus produce. Our own rater stops pricing the SE ladder at {SE_RATING_CEILING}, so the figures quoted here come from independent raters, and our technique engine cannot finish any of these grids on its own. Expect to need long forcing chains and forcing nets, and expect a single puzzle to take far longer than anything else on this site."
-msgstr "Sehr. Jedes Rätsel der Unendlich-Sammlung hat eine veröffentlichte SE-Bewertung von mindestens {lowestRatingLabel}, weit jenseits von allem, was die erzeugten Stufen oder der Höllen-Korpus liefern. Unser eigener Rater hört bei {SE_RATING_CEILING} auf, die SE-Leiter zu bewerten, daher stammen die hier genannten Werte von unabhängigen Ratern, und unsere Technik-Engine kann keines dieser Gitter allein beenden. Rechne mit langen Zwangsketten und Zwangsnetzen und damit, dass ein einzelnes Rätsel weit länger dauert als alles andere auf dieser Seite."
+msgstr "Sehr. Jedes Rätsel der Unendlich-Sammlung hat eine veröffentlichte SE-Bewertung von mindestens {lowestRatingLabel}, weit jenseits von allem, was die erzeugten Stufen oder der Höllen-Korpus liefern. Unser eigener Bewerter hört bei {SE_RATING_CEILING} auf, die SE-Leiter zu bewerten, daher stammen die hier genannten Werte von unabhängigen Bewertern, und unsere Technik-Engine kann keines dieser Gitter allein beenden. Rechne mit langen Zwangsketten und Zwangsnetzen und damit, dass ein einzelnes Rätsel weit länger dauert als alles andere auf dieser Seite."
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Want the record puzzles on paper? Download the <0>printable Infinity sudoku PDF</0>. Not ready for them yet? Step back to <1>Hell Sudoku</1>, where every board needs a forcing chain but stays within reach of our technique ladder. Read the stories behind Everest and AI Escargot on the <2>hardest sudoku puzzles</2> page, compare every tier on the <3>Sudoku difficulty levels</3> hub, or head <4>home</4>."

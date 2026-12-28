@@ -1,7 +1,10 @@
 suuudokuuu é um jogo de sudoku e quebra-cabeça de lógica com sete níveis de dificuldade, do Iniciante ao Infinito, e uma nota Sudoku Explainer (SE) em cada tabuleiro. Jogue sudoku clássico offline e sem conta, encare o desafio diário, aprenda técnicas com dicas passo a passo e mande para um amigo o seu sudoku exato. Sem anúncios.
 
 ESCANEIE UM SUDOKU E CONTINUE JOGANDO
-Aponte a câmera para um sudoku no jornal ou em um livro, ou escolha uma foto ou uma captura de tela. A grade é reconhecida no seu aparelho, e suas fotos nunca saem dele. Já começou no papel? Seus dígitos escritos à mão vêm junto como seu progresso. Confira a grade, veja que ela tem uma única solução e o quanto é difícil, e jogue.
+Aponte a câmera para um sudoku no jornal ou em um livro, ou escolha uma foto ou uma captura de tela. A grade é reconhecida no seu aparelho, e suas fotos nunca saem dele. Já começou no papel? Seus dígitos escritos à mão vêm junto como seu progresso. Sudokus copiados como texto ou link também funcionam. Confira a grade, veja o quanto é difícil e jogue.
+
+SUDOKUS JUSTOS, SUAS REGRAS
+Todo sudoku tem uma única solução, então você nunca precisa chutar. Por padrão, o jogo termina no terceiro erro: escolha Relaxado e jogue sem esse limite.
 
 TODO SUDOKU TEM SUA AVALIAÇÃO
 O suuudokuuu avalia cada sudoku na escala Sudoku Explainer (SE), de 1.0 a 12.0, a mesma que os solucionadores experientes usam. A avaliação aparece no selo de nível do tabuleiro, no seu histórico e em todo link que você compartilha. Uma explicação embutida conta o que esse número mede de verdade: o quanto um sudoku é difícil de raciocinar, e não apenas quantas pistas ele tem.
@@ -22,7 +25,7 @@ JOGUE DO SEU JEITO
 Escolha Clássico, Dourado ou Jornal, ou abra o editor de tema com pré-visualização ao vivo e deixe cada célula, linha e destaque do seu jeito. A validação de contraste garante que temas personalizados fiquem legíveis no claro e no escuro.
 
 DESAFIO DIÁRIO E DICAS QUE ENSINAM
-Um sudoku novo todo dia, com uma sequência que conta quantos dias seguidos você o resolve. Travou? Uma dica leva você passo a passo pela técnica, de pares nus a X-Wing e além, para você entender por que a jogada funciona e não só onde ela vai.
+Um sudoku novo todo dia, com uma sequência que conta quantos dias seguidos você o resolve. Travou? As dicas ensinam a técnica, não só a resposta: vão passo a passo, de pares nus a X-Wing e além, para você entender por que a jogada funciona.
 
 TUDO MAIS QUE VOCÊ QUERIA
 • Pontuação que reconhece técnicas

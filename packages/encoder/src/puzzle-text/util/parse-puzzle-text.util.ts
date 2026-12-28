@@ -8,7 +8,7 @@ const DASHED_ROW = "-".repeat(GRID_SIZE);
 const SEPARATED_ROW_COUNT = 11;
 const ROW_PATTERN = /^(?:\d{9}|[1-9.]{9}|[1-9*]{9}|[1-9_]{9}|[1-9-]{9})$/u;
 const GRID_PATTERN = /^[\d.*_-]{81}$/u;
-const WORDS_PATTERN = /\p{L}+/u;
+const WORDS_PATTERN = /\p{L}+(?:[^\p{L}:]*:)?/u;
 const TOKEN_DELIMITER_PATTERN = /[\s?&#=/,;|()[\]{}"'`]+/gu;
 
 const formatCells = (cells: string): string => cells.replaceAll(/[0*_-]/gu, GRID_EMPTY_CELL);
@@ -71,6 +71,7 @@ const readLineCells = (text: string): string => {
 const readGridLines = (text: string): string | null => {
   let rows: string[] = [];
   let clueRows: string[] = [];
+  let hasTitleRow = false;
   const lines = [...text.split(/\r?\n/u), "end"];
 
   for (const [index, line] of lines.entries()) {
@@ -84,7 +85,11 @@ const readGridLines = (text: string): string | null => {
       clueRows = start === DASHED_ROW ? clueRows : [...clueRows, start];
     }
     if (clueRows.length === GRID_SIZE) {
-      return formatCells(clueRows.join(""));
+      if (!hasTitleRow || !ROW_PATTERN.test(readLineCells(lines[index + 1] ?? ""))) {
+        return formatCells(clueRows.join(""));
+      }
+      clueRows = clueRows.slice(1);
+      hasTitleRow = false;
     }
 
     if (hasWords || !(isRow || isRowGap || /^[-+ ]+$/u.test(start))) {
@@ -96,6 +101,7 @@ const readGridLines = (text: string): string | null => {
       if (hasWords || start !== "") {
         rows = afterWords.slice(-1).filter((cells) => ROW_PATTERN.test(cells));
         clueRows = rows.filter((row) => row !== DASHED_ROW);
+        hasTitleRow = rows.some((row) => /^[\d-]+$/u.test(row));
       }
     }
   }

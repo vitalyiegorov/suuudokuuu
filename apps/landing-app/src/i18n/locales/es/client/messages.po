@@ -15,7 +15,7 @@ msgstr "{cellLabel}, vacía"
 msgid "Apply to the board"
 msgstr "Aplicar al tablero"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Easy"
 msgstr "Fácil"
 
@@ -23,15 +23,15 @@ msgstr "Fácil"
 msgid "Enter {value}, {remaining} still missing"
 msgstr "Escribir {value}, faltan {remaining}"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Hard"
 msgstr "Difícil"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Hell"
 msgstr "Infierno"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Infinity"
 msgstr "Infinito"
 
@@ -39,7 +39,7 @@ msgstr "Infinito"
 msgid "Interactive Sudoku board"
 msgstr "Tablero de sudoku interactivo"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Medium"
 msgstr "Intermedio"
 
@@ -47,7 +47,7 @@ msgstr "Intermedio"
 msgid "New {difficultyName} puzzle"
 msgstr "Nuevo sudoku {difficultyName}"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Newbie"
 msgstr "Novato"
 
@@ -55,7 +55,7 @@ msgstr "Novato"
 msgid "Next step"
 msgstr "Paso siguiente"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Nightmare"
 msgstr "Pesadilla"
 

@@ -1,1 +1,1 @@
-Pindai sudoku dari kertas atau layar, lalu lanjutkan dari posisi terakhir. Tak Terhingga: 100 sudoku berperingkat SE 10.4-11.9. Gratis, offline, tanpa akun.
+Petunjuk yang mengajarkan teknik. Satu solusi tiap sudoku, tanpa menebak. Batas 3 kesalahan bisa dimatikan. Pindai sudoku dari kertas dan lanjut main.

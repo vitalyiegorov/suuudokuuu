@@ -1,6 +1,7 @@
-Neue Rätsel kommen schneller, und das dunkle Brett ist nachts angenehmer für die Augen.
+Klarere Linien, besserer Import und sicherere Spielstände.
 
-• Neue Rätsel sind viel schneller bereit, vor allem auf den schweren Stufen.
-• Hinweise öffnen sich schneller, ebenso ein Rätsel, das du aus einem Foto importierst.
-• Im Dunkelmodus blendet das Brett weniger, und die ausgewählte Zelle und gleiche Zahlen sind gut zu erkennen.
-• Das Brett reagiert schneller, wenn du eine Zelle antippst oder eine Zahl eingibst.
+• Die Linien auf dem Brett sind bei jedem Zellenabstand scharf.
+• Der Fotoimport erkennt auch unscharfe Rätsel mit einzeln gezeichneten Zellen.
+• Eingefügte Rätsel laden richtig, auch mit Titel oder Lösung dabei.
+• Kann ein neues Spiel nicht starten, bleibt dein Spielstand erhalten.
+• Geteilte Rätsel-Links öffnen sich zuverlässig, auch während die App startet.

@@ -1,1 +1,1 @@
-Escanea un sudoku del periódico o de la pantalla y continúa donde ibas. Infinito: 100 tableros de dificultad extrema. Gratis, sin conexión y sin cuenta.
+Pistas que enseñan la técnica. Una solución por sudoku, sin adivinar. El límite de 3 errores es opcional. Escanea un sudoku del periódico y sigue jugando.
