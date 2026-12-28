@@ -4,7 +4,7 @@ ESCANEA UN SUDOKU Y CONTINÚA
 Apunta la cámara a un sudoku del periódico o de un libro, o elige una foto o una captura de pantalla. El reconocimiento se hace en tu dispositivo y tus fotos nunca salen de él. ¿Ya lo habías empezado en papel? Los números que escribiste a mano se conservan como tu avance. También funcionan los sudokus copiados como texto o como enlace. Revisa el tablero, mira qué tan difícil es y juega.
 
 SUDOKUS JUSTOS, TUS REGLAS
-Cada sudoku tiene una sola solución, así que nunca tienes que adivinar. Tres errores solo terminan la partida si tú quieres: elige Relajado y ningún error acabará con ella. Y si te atoras, las pistas enseñan la técnica, no solo la respuesta, paso a paso.
+Cada sudoku tiene una sola solución, así que nunca tienes que adivinar. Por defecto, la partida termina al tercer error: elige Relajado y juega sin ese límite. Y si te atoras, las pistas enseñan la técnica, no solo la respuesta, paso a paso.
 
 DIFICULTAD QUE PUEDES COMPARAR
 Cada tablero muestra una calificación Sudoku Explainer (SE). Esta cifra refleja el razonamiento necesario para resolverlo, no solo la cantidad de números iniciales. Puedes verla mientras juegas y en tu historial.

@@ -1,1 +1,1 @@
-Hinweise, die die Technik erklären. Eine Lösung pro Rätsel, also kein Raten. Drei-Fehler-Limit nur, wenn du willst. Sudoku vom Papier scannen und weiterspielen.
+Hinweise, die die Technik erklären. Eine Lösung pro Rätsel, also kein Raten. Drei-Fehler-Limit abschaltbar. Sudoku vom Papier scannen und weiterspielen.

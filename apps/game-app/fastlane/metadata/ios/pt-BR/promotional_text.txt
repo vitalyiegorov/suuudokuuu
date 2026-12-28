@@ -1,1 +1,1 @@
-Dicas que ensinam a técnica. Uma solução por sudoku, sem chute. Três erros só encerram o jogo se você quiser. Escaneie um sudoku do papel e continue jogando.
+Dicas que ensinam a técnica. Uma solução por sudoku, sem chute. O limite de três erros é opcional. Escaneie um sudoku do papel e continue jogando.

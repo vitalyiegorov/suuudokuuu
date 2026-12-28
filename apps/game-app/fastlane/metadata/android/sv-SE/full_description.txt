@@ -4,7 +4,7 @@ SKANNA ETT SUDOKU OCH FORTSÄTT SPELA
 Rikta kameran mot ett pussel i en tidning eller en bok, eller välj ett foto eller en skärmbild. Rutnätet känns igen på din enhet, och dina foton lämnar den aldrig. Började du på papper? Dina handskrivna siffror följer med som dina framsteg. Pussel som kopierats som text eller länk fungerar också. Granska brädet, se hur svårt det är och spela.
 
 RÄTTVISA PUSSEL, DINA REGLER
-Varje pussel har exakt en lösning, så du behöver aldrig gissa. Tre misstag avslutar spelet bara om du vill det: välj Avslappnat, så avslutas spelet aldrig av ett misstag.
+Varje pussel har exakt en lösning, så du behöver aldrig gissa. Som standard tar spelet slut efter tre misstag: välj Avslappnat och spela utan den gränsen.
 
 VARJE PUSSEL BETYGSATT
 Varje pussel får ett betyg på Sudoku Explainer-skalan (SE), 1.0 till 12.0, samma skala som seriösa lösare använder. Betyget syns direkt vid svårighetsgraden på brädet, i din historik och i varje länk du delar. En inbyggd förklaring berättar vad siffran faktiskt mäter: hur svårt pusslet är att resonera sig igenom, inte hur få ledtrådar det har.

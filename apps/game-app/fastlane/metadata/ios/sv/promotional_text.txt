@@ -1,1 +1,1 @@
-Ledtrådar som lär ut tekniken. En lösning per pussel, inga gissningar. Tre misstag avslutar spelet bara om du vill. Skanna ett sudoku från papper och spela vidare.
+Ledtrådar som lär ut tekniken. En lösning per pussel, inga gissningar. Gränsen på tre misstag går att stänga av. Skanna ett sudoku från papper och spela vidare.

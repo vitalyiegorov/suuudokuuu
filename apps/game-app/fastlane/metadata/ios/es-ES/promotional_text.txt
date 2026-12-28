@@ -1,1 +1,1 @@
-Sugerencias que enseñan la técnica. Una solución por sudoku, sin adivinar. Límite de 3 errores solo si quieres. Escanea un sudoku en papel y sigue jugando.
+Sugerencias que enseñan la técnica. Una solución por sudoku, sin adivinar. El límite de 3 errores es opcional. Escanea un sudoku en papel y sigue jugando.

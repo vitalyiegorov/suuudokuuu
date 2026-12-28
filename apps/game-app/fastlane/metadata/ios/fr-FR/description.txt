@@ -4,7 +4,7 @@ SCANNEZ UN SUDOKU ET CONTINUEZ
 Pointez l'appareil photo sur une grille dans un journal ou un livre, ou choisissez une photo ou une capture d'écran. La grille est reconnue sur votre appareil, et vos photos ne le quittent jamais. Déjà commencée sur papier ? Vos chiffres manuscrits sont conservés comme votre progression. Les grilles copiées comme texte ou lien fonctionnent aussi. Vérifiez la grille, voyez sa difficulté, puis jouez.
 
 DES GRILLES JUSTES, VOS RÈGLES
-Chaque grille n'a qu'une solution : vous n'avez jamais à deviner. Trois erreurs n'arrêtent la partie que si vous le voulez : choisissez Détendu, et aucune erreur n'y mettra fin. Bloqué ? Pas à pas, les indices enseignent la technique, pas seulement la réponse.
+Chaque grille n'a qu'une solution : vous n'avez jamais à deviner. Par défaut, la partie s'arrête à trois erreurs : choisissez Détendu pour jouer sans cette limite. Bloqué ? Pas à pas, les indices enseignent la technique, pas seulement la réponse.
 
 CHAQUE GRILLE, NOTÉE
 La plupart des applis collent l'étiquette « expert » sur une grille en espérant que vous ne regarderez pas de plus près. Nous, on met un chiffre dessus. Chaque grille porte sa note sur l'échelle Sudoku Explainer (SE), de 1.0 à 12.0, celle qu'utilisent les solveurs chevronnés : elle s'affiche dans la pastille de niveau sur la grille, dans votre historique et dans chaque lien que vous partagez. Une explication intégrée vous dit ce que ce chiffre mesure vraiment : la difficulté du raisonnement, pas le nombre d'indices.
@@ -25,7 +25,7 @@ REVOYEZ LA PARTIE
 Chaque partie terminée se rejoue coup par coup, et chaque carte de l'historique porte un résumé des techniques qui l'ont résolue.
 
 JOUEZ À VOTRE FAÇON
-Choisissez Classique, Or ou Journal, ou ouvrez l'éditeur de thèmes avec aperçu en direct pour régler chaque case, chaque ligne et chaque surbrillance. La validation de contraste intégrée garde vos thèmes lisibles en clair comme en sombre. Sur le web, contrôle complet au clavier : flèches pour se déplacer, chiffres pour poser, Espace ou N pour le mode notes, Maj et un chiffre pour les candidats, A pour les candidats automatiques.
+Choisissez Classique, Or ou Journal, ou ouvrez l'éditeur de thèmes avec aperçu en direct pour régler chaque case, chaque ligne et chaque surbrillance. La validation de contraste intégrée garde vos thèmes lisibles en clair comme en sombre.
 
 TOUT LE RESTE QUE VOUS ATTENDEZ
 • Un défi du jour, avec suivi de série

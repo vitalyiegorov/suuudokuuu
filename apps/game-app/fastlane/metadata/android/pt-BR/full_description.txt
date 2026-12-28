@@ -4,7 +4,7 @@ ESCANEIE UM SUDOKU E CONTINUE JOGANDO
 Aponte a câmera para um sudoku no jornal ou em um livro, ou escolha uma foto ou uma captura de tela. A grade é reconhecida no seu aparelho, e suas fotos nunca saem dele. Já começou no papel? Seus dígitos escritos à mão vêm junto como seu progresso. Sudokus copiados como texto ou link também funcionam. Confira a grade, veja o quanto é difícil e jogue.
 
 SUDOKUS JUSTOS, SUAS REGRAS
-Todo sudoku tem uma única solução, então você nunca precisa chutar. Três erros só encerram o jogo se você quiser: escolha Relaxado, e nenhum erro acaba com a partida.
+Todo sudoku tem uma única solução, então você nunca precisa chutar. Por padrão, o jogo termina no terceiro erro: escolha Relaxado e jogue sem esse limite.
 
 TODO SUDOKU TEM SUA AVALIAÇÃO
 O suuudokuuu avalia cada sudoku na escala Sudoku Explainer (SE), de 1.0 a 12.0, a mesma que os solucionadores experientes usam. A avaliação aparece no selo de nível do tabuleiro, no seu histórico e em todo link que você compartilha. Uma explicação embutida conta o que esse número mede de verdade: o quanto um sudoku é difícil de raciocinar, e não apenas quantas pistas ele tem.

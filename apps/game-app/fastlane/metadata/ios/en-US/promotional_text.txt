@@ -1,1 +1,1 @@
-Hints that teach the technique. One solution per puzzle, so no guessing. No 3-strike limit unless you want one. Scan a sudoku from paper and keep playing.
+Hints that teach the technique. One solution per puzzle, so no guessing. The 3-mistake limit is optional. Scan a sudoku from paper and keep playing.

@@ -1,1 +1,1 @@
-Petunjuk yang mengajarkan teknik. Satu solusi tiap sudoku, tanpa menebak. Batas 3 kesalahan hanya jika kamu mau. Pindai sudoku dari kertas dan lanjut main.
+Petunjuk yang mengajarkan teknik. Satu solusi tiap sudoku, tanpa menebak. Batas 3 kesalahan bisa dimatikan. Pindai sudoku dari kertas dan lanjut main.

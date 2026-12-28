@@ -1,1 +1,1 @@
-Des indices qui enseignent la technique. Une solution par grille, rien à deviner. Limite de 3 erreurs seulement si vous voulez. Scannez un sudoku papier et continuez.
+Des indices qui enseignent la technique. Une solution par grille, rien à deviner. Limite de 3 erreurs facultative. Scannez un sudoku papier et continuez.

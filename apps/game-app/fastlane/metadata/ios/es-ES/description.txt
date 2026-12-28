@@ -4,7 +4,7 @@ ESCANEA UN SUDOKU Y SIGUE JUGANDO
 Apunta la cámara a un sudoku de un periódico o un libro, o elige una foto o una captura de pantalla. La cuadrícula se reconoce en tu dispositivo y tus fotos nunca salen de él. ¿Lo empezaste en papel? Los dígitos que escribiste a mano se guardan como tu progreso. También valen los sudokus copiados como texto o como enlace. Revisa el tablero, mira lo difícil que es y juega.
 
 SUDOKUS JUSTOS, TUS REGLAS
-Cada sudoku tiene una única solución, así que nunca hay que adivinar. Tres errores solo terminan la partida si tú quieres: elige Relajado y ningún error acabará con ella. Y si te atascas, las sugerencias enseñan la técnica, no solo la respuesta, paso a paso.
+Cada sudoku tiene una única solución, así que nunca hay que adivinar. Por defecto, la partida termina al tercer error: elige Relajado y juega sin ese límite. Y si te atascas, las sugerencias enseñan la técnica, no solo la respuesta, paso a paso.
 
 CADA SUDOKU, CON SU VALORACIÓN
 La mayoría de apps ponen "Experto" en un tablero y esperan que no mires de cerca. Nosotros le ponemos un número. Suuudokuuu puntúa cada sudoku en la escala Sudoku Explainer (SE), de 1.0 a 12.0, la misma que usan los solucionadores serios. La valoración se ve en la etiqueta de nivel del tablero, en tu historial y en cada enlace que compartes. Una explicación integrada te cuenta qué mide de verdad ese número: lo difícil que es razonar un sudoku, no solo cuántas pistas tiene.
@@ -25,7 +25,7 @@ REVIVE CADA PARTIDA
 Cada partida terminada se puede repetir movimiento a movimiento, y cada tarjeta del historial lleva un resumen de las técnicas que la resolvieron.
 
 JUEGA A TU MANERA
-Elige Clásico, Dorado o Periódico, o abre el editor de tema con vista previa en vivo y define cada celda, línea y resaltado. La validación de contraste integrada mantiene tus temas legibles en claro y oscuro. En la web tienes control total con el teclado: flechas para moverte, dígitos para colocar, Espacio o N para el modo anotaciones, Mayús y un dígito para candidatos, A para candidatos automáticos.
+Elige Clásico, Dorado o Periódico, o abre el editor de tema con vista previa en vivo y define cada celda, línea y resaltado. La validación de contraste integrada mantiene tus temas legibles en claro y oscuro.
 
 TODO LO DEMÁS QUE PODRÍAS QUERER
 • Un reto diario con racha

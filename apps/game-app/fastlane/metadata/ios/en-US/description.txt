@@ -4,7 +4,7 @@ SCAN A SUDOKU AND KEEP PLAYING
 Point the camera at a puzzle in a newspaper or a book, or pick a photo or a screenshot. The grid is read on your device, and your photos never leave it. Already started on paper? Your handwritten digits come along as your progress. Puzzles copied as text or as a link work too. Check the board, see how hard it is, then play.
 
 FAIR PUZZLES, YOUR RULES
-Every puzzle has exactly one solution, so you never have to guess. There is no 3-strike limit unless you want one: pick Relaxed, and a mistake never ends your game. And when you are stuck, hints teach the technique, not just the answer, one step at a time.
+Every puzzle has exactly one solution, so you never have to guess. A game ends at three mistakes by default; pick Relaxed to play without that limit. And when you are stuck, hints teach the technique, not just the answer, one step at a time.
 
 EVERY PUZZLE, RATED
 Most apps label a board "expert" and hope you don't look closer. We put a number on it. Every puzzle carries a Sudoku Explainer rating on the 1.0 to 12.0 scale serious solvers use, shown right in the level pill on the board, in your history, and on every link you share. A built-in explainer tells you what the number actually measures — how hard the puzzle is to reason through, not how few clues it has.
@@ -25,7 +25,7 @@ WATCH IT BACK
 Every finished game replays move by move, and each history card carries a summary of the techniques that solved it.
 
 PLAY YOUR WAY
-Pick Classic, Gold or Newspaper, or open the live-preview theme editor and make every cell, line and highlight yours. Built-in contrast validation keeps custom themes readable in light and dark. On the web there's full keyboard control: arrows to move, digits to place, Space or N for pencil mode, Shift and a digit for candidate marks, A for auto-candidates.
+Pick Classic, Gold or Newspaper, or open the live-preview theme editor and make every cell, line and highlight yours. Built-in contrast validation keeps custom themes readable in light and dark.
 
 EVERYTHING ELSE YOU'D WANT
 • A daily challenge with a streak
