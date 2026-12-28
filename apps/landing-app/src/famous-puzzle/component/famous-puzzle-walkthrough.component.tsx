@@ -1,10 +1,13 @@
 import { Plural, Trans } from "@lingui/react/macro";
 import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
+import { DEFAULT_LOCALE } from "../../i18n/constant/default-locale.constant.ts";
+import { getActiveLocale } from "../../i18n/util/get-active-locale.util.ts";
 import { SolvePathBuilder } from "../../solver/class/solve-path-builder.class.ts";
 import { SolvePathList } from "../../solver/component/solve-path-list.component.tsx";
 import { getSolvePathTechniques } from "../../solver/util/get-solve-path-techniques.util.ts";
 import { TechniqueLinkList } from "../../technique/component/technique-link-list.component.tsx";
+import { hardestSudokuPuzzlesPageMetadata } from "../metadata/hardest-sudoku-puzzles-page.metadata.ts";
 
 import type { FamousPuzzleInterface } from "../interface/famous-puzzle.interface.ts";
 
@@ -23,7 +26,7 @@ export const FamousPuzzleWalkthrough = ({ puzzle }: Props) => {
   const forcingChainStepCount = steps.filter((step) =>
     FORCING_CHAIN_TECHNIQUES.has(step.technique),
   ).length;
-  const { name } = puzzle;
+  const { fileName, name } = puzzle;
   const stepCount = steps.length;
   const techniqueLinks = <TechniqueLinkList techniques={getSolvePathTechniques(steps)} />;
 
@@ -84,12 +87,20 @@ export const FamousPuzzleWalkthrough = ({ puzzle }: Props) => {
       <p>
         <Trans>Along the way the walkthrough uses {techniqueLinks}.</Trans>
       </p>
-      <details>
-        <summary>
-          <Plural value={stepCount} one="Show all # step" other="Show all # steps" />
-        </summary>
-        <SolvePathList steps={steps} />
-      </details>
+      {getActiveLocale() === DEFAULT_LOCALE ? (
+        <details>
+          <summary>
+            <Plural value={stepCount} one="Show all # step" other="Show all # steps" />
+          </summary>
+          <SolvePathList steps={steps} />
+        </details>
+      ) : (
+        <p>
+          <a href={`${hardestSudokuPuzzlesPageMetadata.path}/${fileName}`} hrefLang={DEFAULT_LOCALE}>
+            <Trans>See every step on the English page</Trans>
+          </a>
+        </p>
+      )}
     </>
   );
 };
