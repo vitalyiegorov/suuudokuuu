@@ -13,9 +13,13 @@ const COVERED_SAMPLE = 6;
 const MAXIMUM_EMPTY_SHARE = 0.1;
 const MINIMUM_OUTSIDE_RATIO = 0.7;
 const MINIMUM_OUTSIDE_DEPTH = 0.5;
+const MAXIMUM_SIDE_RATIO = 2;
 const HALF_BOX_MARGIN = 0.5;
 const MINIMUM_VISIBLE_SHARE = 0.4;
+const MAXIMUM_HIDDEN_CELLS = 2;
+const CENTER = (GRID_SIZE * CELL_SIZE) / 2;
 const MIDDLE_CELLS = [1, 4, 7];
+const CELLS = Array.from({ length: GRID_SIZE }, (_, cell) => cell);
 const OUTER_CELLS = [0, 1, GRID_SIZE - 2, GRID_SIZE - 1];
 const OUTSIDE_CELLS = [-1, GRID_SIZE];
 const LINES = Array.from({ length: GRID_SIZE + 1 }, (_, line) => line);
@@ -31,6 +35,10 @@ export const hasNineCells = (
   isDarkInk: boolean,
   projectPixel: (x: number, y: number) => PointInterface,
 ): boolean => {
+  const [width = 0, height = 0] = [
+    [projectPixel(0, CENTER), projectPixel(2 * CENTER, CENTER)] as const,
+    [projectPixel(CENTER, 0), projectPixel(CENTER, 2 * CENTER)] as const,
+  ].map(([start, end]) => Math.hypot(end.x - start.x, end.y - start.y));
   const directions = [true, false].map((isRow) => {
     const readInk = (across: number, along: number): number => {
       const { x, y } = isRow ? projectPixel(across, along) : projectPixel(along, across);
@@ -64,18 +72,22 @@ export const hasNineCells = (
         ...MIDDLE_CELLS.map((inside) => MINIMUM_OUTSIDE_DEPTH * measureLineDepth(inside, line)),
       );
     const isInImage = (cell: number): boolean =>
-      !Number.isNaN(readInk((GRID_SIZE * CELL_SIZE) / 2, (cell + PIXEL_CENTER) * CELL_SIZE));
+      !Number.isNaN(readInk(CENTER, (cell + PIXEL_CENTER) * CELL_SIZE));
     const measureMiddleShare = (lines: readonly number[]): number =>
       MIDDLE_CELLS.reduce((total, cell) => total + measureLineShare(cell, lines), 0) /
       MIDDLE_CELLS.length;
-    const visibleShare = measureMiddleShare(LINES);
+    const visibleShare = Math.max(...MIDDLE_CELLS.map((cell) => measureLineShare(cell, LINES)));
+
+    const emptyCells =
+      visibleShare < MINIMUM_VISIBLE_SHARE
+        ? []
+        : CELLS.filter(
+            (cell) => isInImage(cell) && measureLineShare(cell, LINES) <= MAXIMUM_EMPTY_SHARE,
+          );
 
     return {
-      hasEmptyCells:
-        visibleShare >= MINIMUM_VISIBLE_SHARE &&
-        OUTER_CELLS.some(
-          (cell) => isInImage(cell) && measureLineShare(cell, LINES) <= MAXIMUM_EMPTY_SHARE,
-        ),
+      hasFewerCells: emptyCells.length > MAXIMUM_HIDDEN_CELLS,
+      hasEmptyEdge: emptyCells.some((cell) => OUTER_CELLS.includes(cell)),
       hasMoreCells:
         visibleShare >= MINIMUM_VISIBLE_SHARE &&
         OUTSIDE_CELLS.some(
@@ -90,7 +102,11 @@ export const hasNineCells = (
   });
 
   return !(
-    directions.every(({ hasEmptyCells }) => hasEmptyCells) ||
-    directions.some(({ hasMoreCells, hasHalfBoxes }) => hasMoreCells || hasHalfBoxes)
+    Math.max(width, height) > MAXIMUM_SIDE_RATIO * Math.min(width, height) ||
+    directions.every(({ hasEmptyEdge }) => hasEmptyEdge) ||
+    directions.some(
+      ({ hasFewerCells, hasMoreCells, hasHalfBoxes }) =>
+        hasFewerCells || hasMoreCells || hasHalfBoxes,
+    )
   );
 };
