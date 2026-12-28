@@ -118,6 +118,20 @@ describe("parsePuzzleText", () => {
       `${rows.map((row) => `[${row.replaceAll(".", "0").split("").join(", ")}],`).join("\n")}\nSolution: ${solution}`,
     ],
     [
+      "rows in parentheses above a labelled solution",
+      `${rows.map((row) => `(${row.replaceAll(".", "0").split("").join(", ")}),`).join("\n")}\nSolution: ${solution}`,
+    ],
+    [
+      "a double-spaced grid with nine-dash separators",
+      rows.map((row, index) => (index % 3 === 0 ? `---------\n\n${row}` : row)).join("\n\n"),
+    ],
+    [
+      "a grid drawn with box lines above a solution grid",
+      [...rows, ...(solution.match(/.{9}/gu) ?? [])]
+        .map((row, index) => (index % 3 === 0 ? `───┼───┼───\n${row}` : row))
+        .join("\n"),
+    ],
+    [
       "a link above a solution grid",
       `https://example.com/?bd=${puzzle}\n${solution.replaceAll(/(?<row>.{9})/gu, "$<row>\n")}`,
     ],

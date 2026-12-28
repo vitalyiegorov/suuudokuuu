@@ -66,11 +66,13 @@ const readBlock = (rows: readonly string[]): string | null => {
 const readGridLines = (text: string): string | null => {
   let rows: string[] = [];
   let clueRows: string[] = [];
+  const lines = [...text.split(/\r?\n/u), "end"];
 
-  for (const line of [...text.split(/\r?\n/u), ""]) {
-    const [start = "", ...afterWords] = line.replaceAll(/[|,;=[\]{}"'\s]/gu, "").split(WORDS_PATTERN);
+  for (const [index, line] of lines.entries()) {
+    const [start = "", ...afterWords] = line.replaceAll(/[^\d.*_+\p{L}-]/gu, "").split(WORDS_PATTERN);
     const hasWords = afterWords.length > 0;
     const isRow = ROW_PATTERN.test(start);
+    const isRowGap = line.trim() === "" && lines[index - 2]?.trim() === "";
 
     if (isRow) {
       rows.push(start);
@@ -80,7 +82,7 @@ const readGridLines = (text: string): string | null => {
       return formatCells(clueRows.join(""));
     }
 
-    if (hasWords || !(isRow || /^[-+]+$/u.test(start))) {
+    if (hasWords || !(isRow || isRowGap || /^[-+]+$/u.test(start))) {
       const grid = readBlock(rows) ?? readTokenGrid(line);
 
       if (isDefined(grid)) {
