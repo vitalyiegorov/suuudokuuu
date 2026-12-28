@@ -15,7 +15,7 @@ msgstr "{cellLabel}, खाली"
 msgid "Apply to the board"
 msgstr "बोर्ड पर लागू करें"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Easy"
 msgstr "आसान"
 
@@ -23,15 +23,15 @@ msgstr "आसान"
 msgid "Enter {value}, {remaining} still missing"
 msgstr "{value} दर्ज करें, {remaining} अभी बाकी"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Hard"
 msgstr "कठिन"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Hell"
 msgstr "नरक"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Infinity"
 msgstr "अनंत"
 
@@ -39,7 +39,7 @@ msgstr "अनंत"
 msgid "Interactive Sudoku board"
 msgstr "इंटरैक्टिव सुडोकू बोर्ड"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Medium"
 msgstr "मध्यम"
 
@@ -47,7 +47,7 @@ msgstr "मध्यम"
 msgid "New {difficultyName} puzzle"
 msgstr "नई {difficultyName} पहेली"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Newbie"
 msgstr "नया खिलाड़ी"
 
@@ -55,7 +55,7 @@ msgstr "नया खिलाड़ी"
 msgid "Next step"
 msgstr "अगला चरण"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Nightmare"
 msgstr "दुःस्वप्न"
 

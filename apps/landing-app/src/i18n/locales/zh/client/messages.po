@@ -15,7 +15,7 @@ msgstr "{cellLabel}，空"
 msgid "Apply to the board"
 msgstr "应用到盘面"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Easy"
 msgstr "简单"
 
@@ -23,15 +23,15 @@ msgstr "简单"
 msgid "Enter {value}, {remaining} still missing"
 msgstr "填入 {value}，还缺 {remaining} 个"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Hard"
 msgstr "困难"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Hell"
 msgstr "地狱"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Infinity"
 msgstr "无限"
 
@@ -39,7 +39,7 @@ msgstr "无限"
 msgid "Interactive Sudoku board"
 msgstr "交互式数独盘面"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Medium"
 msgstr "中等"
 
@@ -47,7 +47,7 @@ msgstr "中等"
 msgid "New {difficultyName} puzzle"
 msgstr "新的{difficultyName}题目"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Newbie"
 msgstr "新手"
 
@@ -55,7 +55,7 @@ msgstr "新手"
 msgid "Next step"
 msgstr "下一步"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Nightmare"
 msgstr "噩梦"
 

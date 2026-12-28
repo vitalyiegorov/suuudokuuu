@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro";
 import { DifficultyEnum, Sudoku } from "@suuudokuuu/generator";
 import { ratePuzzle } from "@suuudokuuu/rating";
 
@@ -17,6 +18,8 @@ interface Props {
 }
 
 export const FamousPuzzleBoard = ({ children, puzzle }: Props) => {
+  const { t } = useLingui();
+  const { name } = puzzle;
   const sudoku = Sudoku.fromString(puzzle.givens);
   const sudokuString = sudoku.toString();
   const solutionString = sudoku.FullField.flatMap((row) => row.map((cell) => cell.value)).join("");
@@ -24,12 +27,15 @@ export const FamousPuzzleBoard = ({ children, puzzle }: Props) => {
   const corpusRecord = INFINITY_CORPUS_PUZZLES.find((entry) => entry.puzzle === puzzle.givens);
   const engineRating = ratePuzzle(sudokuString);
   const sharedRating = corpusRecord ?? engineRating;
-  const publishedRatingLabel = isDefined(corpusRecord)
-    ? `SE ${corpusRecord.rating}`
-    : "none we can attribute";
+  const publishedRatingLabel = isDefined(corpusRecord) ? (
+    <>SE {corpusRecord.rating}</>
+  ) : (
+    <Trans>none we can attribute</Trans>
+  );
+  const { rating } = engineRating;
   const engineRatingLabel = engineRating.isCeiling
-    ? `${engineRating.rating}+, past every implemented technique`
-    : String(engineRating.rating);
+    ? t`${rating}+, past every implemented technique`
+    : String(rating);
   const sharedPuzzleUrl = buildSharedPuzzleUrl(
     { sudokuString, rating: sharedRating.rating, isRatingCeiling: sharedRating.isCeiling },
     DifficultyEnum.Infinity,
@@ -41,19 +47,25 @@ export const FamousPuzzleBoard = ({ children, puzzle }: Props) => {
         {children}
       </PlayablePuzzleBoard>
       <dl className="solver-output">
-        <dt className="solver-output__term">Clues</dt>
+        <dt className="solver-output__term">
+          <Trans>Clues</Trans>
+        </dt>
         <dd className="solver-output__description">{countClues(sudokuString)}</dd>
-        <dt className="solver-output__term">Published SE rating</dt>
+        <dt className="solver-output__term">
+          <Trans>Published SE rating</Trans>
+        </dt>
         <dd className="solver-output__description">{publishedRatingLabel}</dd>
-        <dt className="solver-output__term">Suuudokuuu rater</dt>
+        <dt className="solver-output__term">
+          <Trans>Suuudokuuu rater</Trans>
+        </dt>
         <dd className="solver-output__description">{engineRatingLabel}</dd>
       </dl>
       <p className="famous-puzzle__actions">
         <a className="hero__cta" href={sharedPuzzleUrl}>
-          Play {puzzle.name} in the app
+          <Trans>Play {name} in the app</Trans>
         </a>
         <a href={`/printable/${puzzle.fileName}.pdf`}>
-          Print {puzzle.name} — PDF with the solution
+          <Trans>Print {name} — PDF with the solution</Trans>
         </a>
       </p>
     </>

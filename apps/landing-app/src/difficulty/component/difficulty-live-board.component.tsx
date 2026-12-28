@@ -12,21 +12,11 @@ import { CLIENT_MESSAGES } from "../../i18n/constant/client-messages.constant.ts
 import { ChatPlayButtons } from "../../product/component/chat-play-buttons.component.tsx";
 import { buildFieldLabels } from "../../technique/util/build-field-labels.util.ts";
 import { renderTechniqueNarration } from "../../technique/util/render-technique-narration.util.ts";
+import { DIFFICULTY_NAME_MESSAGES } from "../constant/difficulty-name-messages.constant.ts";
 import { buildDifficultyPlayUrl } from "../util/build-difficulty-play-url.util.ts";
 
 import type { ChatPlayLabelsInterface } from "../../product/interface/chat-play-labels.interface.ts";
-import type { MessageDescriptor } from "@lingui/core";
 import type { SerializedPuzzleInterface } from "@suuudokuuu/puzzle-forge";
-
-const DIFFICULTY_NAME_MESSAGES: Readonly<Record<DifficultyEnum, MessageDescriptor>> = {
-  [DifficultyEnum.Newbie]: msg`Newbie`,
-  [DifficultyEnum.Easy]: msg`Easy`,
-  [DifficultyEnum.Medium]: msg`Medium`,
-  [DifficultyEnum.Hard]: msg`Hard`,
-  [DifficultyEnum.Nightmare]: msg`Nightmare`,
-  [DifficultyEnum.Hell]: msg`Hell`,
-  [DifficultyEnum.Infinity]: msg`Infinity`,
-};
 
 interface Props {
   difficulty: DifficultyEnum;

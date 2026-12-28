@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+
 import { TIER_TECHNIQUE_REPORTS } from "../constant/tier-technique-reports.constant.ts";
 
 import { TierLadderRow } from "./tier-ladder-row.component.tsx";
@@ -14,14 +16,30 @@ export const TierLadderTable = ({ children }: Props) => (
       <caption className="data-table__caption">{children}</caption>
       <thead>
         <tr>
-          <th scope="col">Tier</th>
-          <th scope="col">Clues</th>
-          <th scope="col">Guaranteed band</th>
-          <th scope="col">SE range</th>
-          <th scope="col">Singles only</th>
-          <th scope="col">Typical hardest step</th>
-          <th scope="col">Hardest step reached</th>
-          <th scope="col">Past our detectors</th>
+          <th scope="col">
+            <Trans>Tier</Trans>
+          </th>
+          <th scope="col">
+            <Trans>Clues</Trans>
+          </th>
+          <th scope="col">
+            <Trans>Guaranteed band</Trans>
+          </th>
+          <th scope="col">
+            <Trans>SE range</Trans>
+          </th>
+          <th scope="col">
+            <Trans>Singles only</Trans>
+          </th>
+          <th scope="col">
+            <Trans>Typical hardest step</Trans>
+          </th>
+          <th scope="col">
+            <Trans>Hardest step reached</Trans>
+          </th>
+          <th scope="col">
+            <Trans>Past our detectors</Trans>
+          </th>
         </tr>
       </thead>
       <tbody>

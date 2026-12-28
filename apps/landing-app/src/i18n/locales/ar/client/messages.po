@@ -15,7 +15,7 @@ msgstr "{cellLabel}، فارغة"
 msgid "Apply to the board"
 msgstr "طبّق على اللوحة"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Easy"
 msgstr "سهل"
 
@@ -23,15 +23,15 @@ msgstr "سهل"
 msgid "Enter {value}, {remaining} still missing"
 msgstr "أدخل {value}، وما زال {remaining} ناقصًا"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Hard"
 msgstr "صعب"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Hell"
 msgstr "جحيم"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Infinity"
 msgstr "لانهاية"
 
@@ -39,7 +39,7 @@ msgstr "لانهاية"
 msgid "Interactive Sudoku board"
 msgstr "لوحة سودوكو تفاعلية"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Medium"
 msgstr "متوسط"
 
@@ -47,7 +47,7 @@ msgstr "متوسط"
 msgid "New {difficultyName} puzzle"
 msgstr "لغز {difficultyName} جديد"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Newbie"
 msgstr "مبتدئ"
 
@@ -55,7 +55,7 @@ msgstr "مبتدئ"
 msgid "Next step"
 msgstr "الخطوة التالية"
 
-#: src/difficulty/component/difficulty-live-board.component.tsx
+#: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Nightmare"
 msgstr "كابوس"
 
