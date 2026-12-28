@@ -10,6 +10,7 @@ import { findGridLattice } from "./find-grid-lattice.util.ts";
 import { fitGridCorners } from "./fit-grid-corners.util.ts";
 import { hasDarkInk } from "./has-dark-ink.util.ts";
 import { refineGridCorners } from "./refine-grid-corners.util.ts";
+import { scoreBoard } from "./score-board.util.ts";
 import { solveHomography } from "./solve-homography.util.ts";
 import { warpBoard } from "./warp-board.util.ts";
 
@@ -34,11 +35,10 @@ const {
 const MAXIMUM_IMAGE_SIDE = 640;
 const CELL_THRESHOLD_RADIUS = 12;
 const CELL_THRESHOLD_SENSITIVITY = 0.15;
-const MINIMUM_LINE_CONTRAST = 0.25;
+const FAINT_THRESHOLD_SENSITIVITY = 0.06;
 const MINIMUM_FUSED_SCORE = 8;
 const SQUARE_SIDE_TOLERANCE = 0.08;
 const VISIBLE_INSET = 1;
-const INNER_BOX_LINE_POSITIONS = [WARPED_GRID_SIZE / 3, (2 * WARPED_GRID_SIZE) / 3];
 const WARPED_TARGET_CORNERS: readonly PointInterface[] = [
   { x: 0, y: 0 },
   { x: WARPED_GRID_SIZE, y: 0 },
@@ -84,70 +84,6 @@ const projectWarpedPixel = (homography: Float64Array, index: number): PointInter
     Math.floor(index / WARPED_GRID_SIZE) + PIXEL_CENTER,
   );
 
-const measureLineCoverage = (
-  mask: BinaryImageInterface,
-  linePosition: number,
-  isVertical: boolean,
-): number => {
-  const { data } = mask;
-  const size = WARPED_GRID_SIZE;
-  const alongStep = isVertical ? size : 1;
-  const acrossStep = isVertical ? 1 : size;
-  const first = (linePosition - LINE_BAND) * acrossStep;
-  const end = first + (2 * LINE_BAND + 1) * acrossStep;
-  let coveredCount = 0;
-
-  for (let along = 0; along < size; along += 1) {
-    const offset = along * alongStep;
-
-    for (let index = offset + first; index < offset + end; index += acrossStep) {
-      if (data[index] === 1) {
-        coveredCount += 1;
-        break;
-      }
-    }
-  }
-
-  return coveredCount / size;
-};
-
-const measureLineContrast = (
-  mask: BinaryImageInterface,
-  linePosition: number,
-  isVertical: boolean,
-): number => {
-  const clampedPosition = Math.min(
-    Math.max(linePosition, LINE_BAND),
-    WARPED_GRID_SIZE - 1 - LINE_BAND,
-  );
-  const cellCenter =
-    clampedPosition + (clampedPosition < WARPED_GRID_SIZE / 2 ? CELL_SIZE / 2 : -CELL_SIZE / 2);
-
-  return (
-    measureLineCoverage(mask, clampedPosition, isVertical) -
-    measureLineCoverage(mask, cellCenter, isVertical)
-  );
-};
-
-const scoreBoard = (mask: BinaryImageInterface): number => {
-  const hasBoxLines = INNER_BOX_LINE_POSITIONS.every(
-    (position) =>
-      measureLineContrast(mask, position, true) >= MINIMUM_LINE_CONTRAST &&
-      measureLineContrast(mask, position, false) >= MINIMUM_LINE_CONTRAST,
-  );
-  const linePositions = Array.from({ length: GRID_SIZE + 1 }, (_, line) => line * CELL_SIZE);
-
-  return hasBoxLines
-    ? linePositions.reduce(
-        (total, position) =>
-          total +
-          measureLineContrast(mask, position, true) +
-          measureLineContrast(mask, position, false),
-        0,
-      )
-    : -Infinity;
-};
-
 const readBoard = (
   luma: GrayImageInterface,
   corners: readonly PointInterface[],
@@ -170,6 +106,17 @@ const readBoard = (
     gray,
     mask: adaptiveThreshold(gray, CELL_THRESHOLD_RADIUS, CELL_THRESHOLD_SENSITIVITY),
   };
+};
+
+const readFaintBoard = (luma: GrayImageInterface, corners: readonly PointInterface[]) => {
+  const board = readBoard(luma, corners);
+
+  return board === null
+    ? null
+    : {
+        ...board,
+        mask: adaptiveThreshold(board.gray, CELL_THRESHOLD_RADIUS, FAINT_THRESHOLD_SENSITIVITY),
+      };
 };
 
 const refitBoard = <Board extends WarpedBoardInterface>(
@@ -258,12 +205,15 @@ const readLatticeBoard = (luma: GrayImageInterface, gray: GrayImageInterface) =>
 
 const findBestBoardMask = (
   luma: GrayImageInterface,
-  gray: GrayImageInterface,
-  isFusedSearch: boolean,
+  candidates: readonly PointInterface[][],
+  readCandidate: (
+    source: GrayImageInterface,
+    corners: readonly PointInterface[],
+  ) => WarpedBoardInterface | null,
 ) =>
-  findGridCorners(gray, isFusedSearch)
+  candidates
     .filter(
-      (corners, index, candidates) =>
+      (corners, index) =>
         candidates.findIndex((other) =>
           other.every(
             (corner, order) => corner.x === corners[order]?.x && corner.y === corners[order].y,
@@ -276,7 +226,7 @@ const findBestBoardMask = (
         y: corner.y * measureDownscale(luma),
       })),
     )
-    .map((corners) => (isFusedSearch ? readFusedBoard(luma, corners) : readBoard(luma, corners)))
+    .map((corners) => readCandidate(luma, corners))
     .filter((board) => board !== null)
     .map((board) => ({ ...board, score: scoreBoard(board.mask) }))
     .filter((board) => board.score > -Infinity)
@@ -284,6 +234,17 @@ const findBestBoardMask = (
       (best, board) => (best === null || board.score > best.score ? board : best),
       null,
     );
+
+const findFaintBoard = (luma: GrayImageInterface, gray: GrayImageInterface) => {
+  const board = refitBoard(
+    luma,
+    findBestBoardMask(luma, findGridCorners(gray, false), readFaintBoard) ??
+      findBestBoardMask(luma, findGridCorners(invertGray(gray), false), readFaintBoard),
+    refineGridCorners,
+  );
+
+  return board === null ? null : readBoard(luma, board.corners, board.isDarkInk);
+};
 
 const isSquareBoard = (corners: readonly PointInterface[]): boolean => {
   const sides = corners.map((corner, index) => {
@@ -321,17 +282,24 @@ export const findGridBoard = (image: RgbaImageInterface, sourceScale: number) =>
   const luma = toLuma(image);
   const gray = downscaleLuma(luma, measureDownscale(luma));
   const plainBoard =
-    findBestBoardMask(luma, gray, false) ?? findBestBoardMask(luma, invertGray(gray), false);
+    findBestBoardMask(luma, findGridCorners(gray, false), readBoard) ??
+    findBestBoardMask(luma, findGridCorners(invertGray(gray), false), readBoard);
   const latticeBoard = plainBoard === null ? readLatticeBoard(luma, gray) : null;
   const fusedBoard =
     plainBoard === null && (latticeBoard === null || !latticeBoard.isConfident)
-      ? (findBestBoardMask(luma, gray, true) ?? findBestBoardMask(luma, invertGray(gray), true))
+      ? (findBestBoardMask(luma, findGridCorners(gray, true), readFusedBoard) ??
+        findBestBoardMask(luma, findGridCorners(invertGray(gray), true), readFusedBoard))
       : null;
   const isFusedTrusted =
     fusedBoard !== null &&
     (fusedBoard.score >= MINIMUM_FUSED_SCORE || isSquareBoard(fusedBoard.corners)) &&
     (latticeBoard === null || !isSameBoard(fusedBoard.corners, latticeBoard.corners));
-  const board = plainBoard ?? (isFusedTrusted ? fusedBoard : null) ?? latticeBoard ?? fusedBoard;
+  const board =
+    plainBoard ??
+    (isFusedTrusted ? fusedBoard : null) ??
+    latticeBoard ??
+    fusedBoard ??
+    findFaintBoard(luma, gray);
   const closerRegion = board === null ? null : findCloserRegion(board.corners, image, sourceScale);
 
   if (board === null || closerRegion !== null) {
