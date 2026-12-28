@@ -11,6 +11,9 @@ const GRID_SIZE = 9;
 const CELL_SIZE = 40;
 const BOARD_CELL = 3;
 const SHEET_CELLS = 15;
+const FAINT_LEVEL = 240;
+const CLEAR_LEVEL = 225;
+const DIGIT_SIZE = 0.6;
 const SHEET_SIZE = SHEET_CELLS * CELL_SIZE;
 
 const renderSheet = (puzzle: string, sheetLevel: number, hasDarkCellLines: boolean) => {
@@ -34,7 +37,7 @@ const renderSheet = (puzzle: string, sheetLevel: number, hasDarkCellLines: boole
       context.fillRect(BOARD_CELL * CELL_SIZE, position, GRID_SIZE * CELL_SIZE, width);
     }
   }
-  context.font = `${CELL_SIZE * 0.6}px sans-serif`;
+  context.font = `${CELL_SIZE * DIGIT_SIZE}px sans-serif`;
   context.textAlign = "center";
   context.textBaseline = "middle";
   Array.from(puzzle).forEach((digit, cell) => {
@@ -52,10 +55,10 @@ const renderSheet = (puzzle: string, sheetLevel: number, hasDarkCellLines: boole
 
 describe("recognizeGrid on a board inside a ruled sheet", () => {
   it.each([
-    [PUZZLE, 240, true],
-    [PUZZLE, 225, true],
-    [PUZZLE, 225, false],
-    [SOLUTION, 240, false],
+    [PUZZLE, FAINT_LEVEL, true],
+    [PUZZLE, CLEAR_LEVEL, true],
+    [PUZZLE, CLEAR_LEVEL, false],
+    [SOLUTION, FAINT_LEVEL, false],
   ] as const)(
     "should read %s with sheet lines of level %i, dark cell lines %s",
     (puzzleString, level, isDark) => {

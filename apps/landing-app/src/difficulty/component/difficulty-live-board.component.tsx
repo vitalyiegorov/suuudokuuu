@@ -5,7 +5,6 @@ import { setupI18n } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 import { FieldEngine } from "@suuudokuuu/field-core";
 import { FieldGame, getGivenCellKeys } from "@suuudokuuu/field-dom";
-import { DifficultyEnum } from "@suuudokuuu/generator";
 import { useReducer, useState } from "react";
 
 import { CLIENT_MESSAGES } from "../../i18n/constant/client-messages.constant.ts";
@@ -16,6 +15,7 @@ import { DIFFICULTY_NAME_MESSAGES } from "../constant/difficulty-name-messages.c
 import { buildDifficultyPlayUrl } from "../util/build-difficulty-play-url.util.ts";
 
 import type { ChatPlayLabelsInterface } from "../../product/interface/chat-play-labels.interface.ts";
+import type { DifficultyEnum } from "@suuudokuuu/generator";
 import type { SerializedPuzzleInterface } from "@suuudokuuu/puzzle-forge";
 
 interface Props {

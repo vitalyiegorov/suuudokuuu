@@ -10,9 +10,7 @@ import { nightmareSudokuPageMetadata } from "../metadata/nightmare-sudoku-page.m
 
 import type { PageMetadataInterface } from "../../seo/interface/page-metadata.interface.ts";
 
-export const DIFFICULTY_PAGE_METADATA: Readonly<
-  Record<DifficultyEnum, PageMetadataInterface>
-> = {
+export const DIFFICULTY_PAGE_METADATA: Readonly<Record<DifficultyEnum, PageMetadataInterface>> = {
   [DifficultyEnum.Newbie]: newbieSudokuPageMetadata,
   [DifficultyEnum.Easy]: easySudokuPageMetadata,
   [DifficultyEnum.Medium]: mediumSudokuPageMetadata,

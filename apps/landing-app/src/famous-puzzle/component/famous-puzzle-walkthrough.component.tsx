@@ -4,7 +4,7 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import { DEFAULT_LOCALE } from "../../i18n/constant/default-locale.constant.ts";
 import { getActiveLocale } from "../../i18n/util/get-active-locale.util.ts";
 import { SolvePathBuilder } from "../../solver/class/solve-path-builder.class.ts";
-import { SolvePathList } from "../../solver/component/solve-path-list.component.tsx";
+import { SolvePathDetails } from "../../solver/component/solve-path-details.component.tsx";
 import { getSolvePathTechniques } from "../../solver/util/get-solve-path-techniques.util.ts";
 import { TechniqueLinkList } from "../../technique/component/technique-link-list.component.tsx";
 import { hardestSudokuPuzzlesPageMetadata } from "../metadata/hardest-sudoku-puzzles-page.metadata.ts";
@@ -88,10 +88,7 @@ export const FamousPuzzleWalkthrough = ({ puzzle }: Props) => {
         <Trans>Along the way the walkthrough uses {techniqueLinks}.</Trans>
       </p>
       {getActiveLocale() === DEFAULT_LOCALE ? (
-        <details>
-          <summary>Show all {stepCount} steps</summary>
-          <SolvePathList steps={steps} />
-        </details>
+        <SolvePathDetails steps={steps} />
       ) : (
         <p>
           <a

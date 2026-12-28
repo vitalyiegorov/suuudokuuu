@@ -303,16 +303,17 @@ export const findGridBoard = (image: RgbaImageInterface, sourceScale: number) =>
     latticeBoard ??
     fusedBoard ??
     findFaintBoard(luma, [...darkCandidates, ...lightCandidates]);
-  const board =
-    foundBoard !== null &&
-    hasNineCells(luma, foundBoard.isDarkInk, (x, y) => projectPoint(foundBoard.homography, x, y))
-      ? foundBoard
-      : null;
-  const closerRegion = board === null ? null : findCloserRegion(board.corners, image, sourceScale);
 
-  if (board === null || closerRegion !== null) {
-    return closerRegion === null ? null : { closerRegion, board: null };
+  if (
+    foundBoard === null ||
+    !hasNineCells(luma, foundBoard.isDarkInk, (x, y) => projectPoint(foundBoard.homography, x, y))
+  ) {
+    return null;
   }
 
-  return { closerRegion, board: refitBoard(luma, plainBoard, refineGridCorners) ?? board };
+  const closerRegion = findCloserRegion(foundBoard.corners, image, sourceScale);
+
+  return closerRegion === null
+    ? { closerRegion, board: refitBoard(luma, plainBoard, refineGridCorners) ?? foundBoard }
+    : { closerRegion, board: null };
 };

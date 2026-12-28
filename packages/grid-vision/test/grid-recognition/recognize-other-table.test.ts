@@ -4,7 +4,27 @@ import { createCanvas } from "@napi-rs/canvas";
 
 import { GridRecognitionKindEnum, recognizeGrid } from "../../src/index.ts";
 
-const TILTS = [0, 0.04, -0.09];
+const GRID_SIZE = 9;
+const SMALLEST_TABLE = 3;
+const LARGEST_TABLE = 12;
+const COVERED_SIZES = new Set([GRID_SIZE - 2, GRID_SIZE - 1]);
+const OTHER_SIZES = Array.from(
+  { length: LARGEST_TABLE - SMALLEST_TABLE + 1 },
+  (_, index) => index + SMALLEST_TABLE,
+).filter((size) => size !== GRID_SIZE);
+const TABLES = OTHER_SIZES.flatMap((size): [number, number][] =>
+  COVERED_SIZES.has(size)
+    ? [[size, size]]
+    : [
+        [size, size],
+        [GRID_SIZE, size],
+        [size, GRID_SIZE],
+      ],
+);
+const RIGHT_TILT = 0.04;
+const LEFT_TILT = -0.09;
+const DIGIT_SIZE = 0.6;
+const TILTS = [0, RIGHT_TILT, LEFT_TILT];
 const STYLES = [
   [1, false],
   [1, true],
@@ -33,7 +53,7 @@ const drawTable = (
   context.rotate(tilt);
   context.translate(-width / 2, -height / 2);
   context.fillStyle = "rgb(30, 30, 30)";
-  context.font = `${cellSize * 0.6}px sans-serif`;
+  context.font = `${cellSize * DIGIT_SIZE}px sans-serif`;
   context.textAlign = "center";
   context.textBaseline = "middle";
   for (const [count, isRow] of [
@@ -52,7 +72,9 @@ const drawTable = (
       }
     }
   }
-  for (let cell = 0; hasDigits && cell < columns * rows; cell += 1) {
+  const digitCount = hasDigits ? columns * rows : 0;
+
+  for (let cell = 0; cell < digitCount; cell += 1) {
     if ((cell * 7) % 5 < 2) {
       context.fillText(
         `${1 + (cell % 9)}`,
@@ -66,29 +88,7 @@ const drawTable = (
 };
 
 describe("recognizeGrid on tables that are not sudoku boards", () => {
-  it.each([
-    [3, 3],
-    [6, 6],
-    [7, 7],
-    [8, 8],
-    [10, 10],
-    [11, 11],
-    [12, 12],
-    [9, 3],
-    [9, 4],
-    [9, 5],
-    [9, 6],
-    [9, 10],
-    [9, 11],
-    [9, 12],
-    [3, 9],
-    [4, 9],
-    [5, 9],
-    [6, 9],
-    [10, 9],
-    [11, 9],
-    [12, 9],
-  ] as const)("should reject straight and tilted tables of %i by %i cells", (columns, rows) => {
+  it.each(TABLES)("should reject straight and tilted tables of %i by %i cells", (columns, rows) => {
     const kinds = TILTS.flatMap((tilt) =>
       STYLES.map((style) => recognizeGrid(drawTable([columns, rows], tilt, style)).kind),
     );
