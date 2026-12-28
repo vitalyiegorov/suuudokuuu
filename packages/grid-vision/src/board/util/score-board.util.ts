@@ -4,7 +4,6 @@ import type { BinaryImageInterface } from "../../image/interface/binary-image.in
 
 const { CELL_SIZE, GRID_SIZE, LINE_BAND, WARPED_GRID_SIZE } = GRID_VISION;
 const MINIMUM_LINE_CONTRAST = 0.25;
-const INNER_BOX_LINE_POSITIONS = [WARPED_GRID_SIZE / 3, (2 * WARPED_GRID_SIZE) / 3];
 
 const measureLineCoverage = (
   mask: BinaryImageInterface,
@@ -51,15 +50,18 @@ const measureLineContrast = (
   );
 };
 
-export const scoreBoard = (mask: BinaryImageInterface): number => {
-  const hasBoxLines = INNER_BOX_LINE_POSITIONS.every(
-    (position) =>
-      measureLineContrast(mask, position, true) >= MINIMUM_LINE_CONTRAST &&
-      measureLineContrast(mask, position, false) >= MINIMUM_LINE_CONTRAST,
+export const scoreBoard = (
+  mask: BinaryImageInterface,
+  requiredLines: readonly number[],
+): number => {
+  const hasRequiredLines = requiredLines.every(
+    (line) =>
+      measureLineContrast(mask, line * CELL_SIZE, true) >= MINIMUM_LINE_CONTRAST &&
+      measureLineContrast(mask, line * CELL_SIZE, false) >= MINIMUM_LINE_CONTRAST,
   );
   const linePositions = Array.from({ length: GRID_SIZE + 1 }, (_, line) => line * CELL_SIZE);
 
-  return hasBoxLines
+  return hasRequiredLines
     ? linePositions.reduce(
         (total, position) =>
           total +

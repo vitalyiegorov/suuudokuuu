@@ -6,7 +6,6 @@ import { createFlatGridRenderer } from "../../scripts/shared/render-flat-grid.ts
 import { SeededRandom } from "../../scripts/shared/seeded-random.ts";
 import { GridRecognitionKindEnum, recognizeGrid } from "../../src/index.ts";
 
-const BOXED_STYLE_CHANCE = 0.25;
 const BOARD_COUNT = 100;
 const MINIMUM_FOUND_RATIO = 0.98;
 const SEED_STEP = 7919;
@@ -18,17 +17,9 @@ const MAXIMUM_SHEAR = { minimum: -0.06, maximum: 0.06 };
 const BLUR_RADIUS = { minimum: 0.6, maximum: 1.4 };
 const LOCATE_ONLY_SOURCE_SCALE = 2;
 
-class BoxedRandom extends SeededRandom {
-  override chance(probability: number): boolean {
-    const isChosen = super.chance(probability);
-
-    return probability === BOXED_STYLE_CHANCE || isChosen;
-  }
-}
-
 const photographBoxedBoard = (seed: number) => {
-  const random = new BoxedRandom(seed * SEED_STEP);
-  const flat = createFlatGridRenderer(random)(random.puzzle(CLUE_PROBABILITY), "sans-serif");
+  const random = new SeededRandom(seed * SEED_STEP);
+  const flat = createFlatGridRenderer(random, 1)(random.puzzle(CLUE_PROBABILITY), "sans-serif");
   const photo = createCanvas(
     Math.round(flat.width * PAGE_RATIO.width),
     Math.round(flat.height * PAGE_RATIO.height),
@@ -62,5 +53,25 @@ describe("recognizeGrid on blurred and tilted light and dark boards of separate 
     ).filter(({ kind }) => kind !== GridRecognitionKindEnum.GRID_NOT_FOUND).length;
 
     expect(foundCount / BOARD_COUNT).toBeGreaterThanOrEqual(MINIMUM_FOUND_RATIO);
+  });
+
+  it("should not take a table of three rows with faint lines for a board", () => {
+    const table = createCanvas(500, 500);
+    const context = table.getContext("2d");
+
+    context.fillStyle = "rgb(240, 240, 240)";
+    context.fillRect(0, 0, 500, 500);
+    context.fillStyle = "rgb(216, 216, 216)";
+    for (const position of [172, 322]) {
+      context.fillRect(position, 25, 6, 450);
+      context.fillRect(25, position, 450, 6);
+    }
+    context.lineWidth = 2;
+    context.strokeStyle = "rgb(40, 40, 40)";
+    context.strokeRect(25, 25, 450, 450);
+
+    expect(recognizeGrid(context.getImageData(0, 0, 500, 500)).kind).toBe(
+      GridRecognitionKindEnum.GRID_NOT_FOUND,
+    );
   });
 });

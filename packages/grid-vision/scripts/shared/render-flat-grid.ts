@@ -95,7 +95,7 @@ const setDigitStyle = (context: SKRSContext2D, random: SeededRandom, cellSize: n
 };
 
 export const createFlatGridRenderer =
-  (random: SeededRandom) =>
+  (random: SeededRandom, boxedStyleChance: number = STYLE.boxedStyleChance) =>
   (puzzle: string, fontFamily: string, handwritten = ""): Canvas => {
     const size = random.integer(STYLE.gridSize);
     const margin = Math.round(size * random.between(STYLE.paperMargin));
@@ -108,7 +108,7 @@ export const createFlatGridRenderer =
     context.translate(margin, margin);
     context.strokeStyle = ink;
 
-    const origins = random.chance(STYLE.boxedStyleChance)
+    const origins = random.chance(boxedStyleChance)
       ? drawBoxedGrid(context, random, size)
       : drawLinedGrid(context, random, size);
 
