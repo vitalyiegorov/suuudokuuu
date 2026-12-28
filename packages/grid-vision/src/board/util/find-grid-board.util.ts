@@ -39,7 +39,6 @@ const FAINT_THRESHOLD_SENSITIVITY = 0.06;
 const MINIMUM_FUSED_SCORE = 8;
 const SQUARE_SIDE_TOLERANCE = 0.08;
 const VISIBLE_INSET = 1;
-const BOX_LINES = [3, 6];
 const INNER_LINES = [1, 2, 3, 4, 5, 6, 7, 8];
 const WARPED_TARGET_CORNERS: readonly PointInterface[] = [
   { x: 0, y: 0 },
@@ -113,12 +112,13 @@ const readBoard = (
 const readFaintBoard = (luma: GrayImageInterface, corners: readonly PointInterface[]) => {
   const board = readBoard(luma, corners);
 
-  return board === null
-    ? null
-    : {
-        ...board,
-        mask: adaptiveThreshold(board.gray, CELL_THRESHOLD_RADIUS, FAINT_THRESHOLD_SENSITIVITY),
-      };
+  if (board === null) {
+    return null;
+  }
+
+  const mask = adaptiveThreshold(board.gray, CELL_THRESHOLD_RADIUS, FAINT_THRESHOLD_SENSITIVITY);
+
+  return scoreBoard(mask, INNER_LINES) === -Infinity ? null : { ...board, mask };
 };
 
 const refitBoard = <Board extends WarpedBoardInterface>(
@@ -212,7 +212,6 @@ const findBestBoardMask = (
     source: GrayImageInterface,
     corners: readonly PointInterface[],
   ) => WarpedBoardInterface | null,
-  requiredLines: readonly number[] = BOX_LINES,
 ) =>
   candidates
     .filter(
@@ -231,7 +230,7 @@ const findBestBoardMask = (
     )
     .map((corners) => readCandidate(luma, corners))
     .filter((board) => board !== null)
-    .map((board) => ({ ...board, score: scoreBoard(board.mask, requiredLines) }))
+    .map((board) => ({ ...board, score: scoreBoard(board.mask) }))
     .filter((board) => board.score > -Infinity)
     .reduce<(WarpedBoardInterface & { readonly score: number }) | null>(
       (best, board) => (best === null || board.score > best.score ? board : best),
@@ -241,7 +240,7 @@ const findBestBoardMask = (
 const findFaintBoard = (luma: GrayImageInterface, candidates: readonly PointInterface[][]) => {
   const board = refitBoard(
     luma,
-    findBestBoardMask(luma, candidates, readFaintBoard, INNER_LINES),
+    findBestBoardMask(luma, candidates, readFaintBoard),
     refineGridCorners,
   );
 

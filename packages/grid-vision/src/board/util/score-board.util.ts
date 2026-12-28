@@ -4,6 +4,7 @@ import type { BinaryImageInterface } from "../../image/interface/binary-image.in
 
 const { CELL_SIZE, GRID_SIZE, LINE_BAND, WARPED_GRID_SIZE } = GRID_VISION;
 const MINIMUM_LINE_CONTRAST = 0.25;
+const BOX_LINES = [3, 6];
 
 const measureLineCoverage = (
   mask: BinaryImageInterface,
@@ -52,7 +53,7 @@ const measureLineContrast = (
 
 export const scoreBoard = (
   mask: BinaryImageInterface,
-  requiredLines: readonly number[],
+  requiredLines: readonly number[] = BOX_LINES,
 ): number => {
   const hasRequiredLines = requiredLines.every(
     (line) =>
