@@ -68,7 +68,7 @@ const readGridLines = (text: string): string | null => {
   let clueRows: string[] = [];
 
   for (const line of [...text.split(/\r?\n/u), ""]) {
-    const [start = "", ...afterWords] = line.replaceAll(/[|,;=\s]/gu, "").split(WORDS_PATTERN);
+    const [start = "", ...afterWords] = line.replaceAll(/[|,;=[\]{}"'\s]/gu, "").split(WORDS_PATTERN);
     const hasWords = afterWords.length > 0;
     const isRow = ROW_PATTERN.test(start);
 

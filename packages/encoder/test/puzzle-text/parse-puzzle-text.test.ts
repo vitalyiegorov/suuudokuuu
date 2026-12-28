@@ -114,6 +114,10 @@ describe("parsePuzzleText", () => {
     ],
     ["a labelled puzzle above its solution", `Puzzle: ${puzzle}\nSolution:\n${solution}`],
     [
+      "bracketed rows above a labelled solution",
+      `${rows.map((row) => `[${row.replaceAll(".", "0").split("").join(", ")}],`).join("\n")}\nSolution: ${solution}`,
+    ],
+    [
       "a link above a solution grid",
       `https://example.com/?bd=${puzzle}\n${solution.replaceAll(/(?<row>.{9})/gu, "$<row>\n")}`,
     ],
