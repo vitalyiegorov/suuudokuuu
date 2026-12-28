@@ -9,9 +9,10 @@ const SAMPLE_INSET = 0.15;
 const LINE_REACH = 6;
 const PAPER_DISTANCE = 13;
 const MINIMUM_LINE_DEPTH = 0.04 * MAXIMUM_GRAY;
-const MINIMUM_LINE_COVERAGE = 0.7;
+const COVERED_SAMPLE = 6;
 const MAXIMUM_EMPTY_SHARE = 0.1;
-const MINIMUM_OUTSIDE_RATIO = 0.6;
+const MINIMUM_OUTSIDE_RATIO = 0.7;
+const MINIMUM_OUTSIDE_DEPTH = 0.5;
 const HALF_BOX_MARGIN = 0.5;
 const MINIMUM_VISIBLE_SHARE = 0.4;
 const MIDDLE_CELLS = [1, 4, 7];
@@ -38,7 +39,7 @@ export const hasNineCells = (
 
       return isDarkInk ? -level : level;
     };
-    const isLineAt = (across: number, along: number): boolean => {
+    const readLineDepth = (across: number, along: number): number => {
       const paper =
         (readInk(across - PAPER_DISTANCE, along) + readInk(across + PAPER_DISTANCE, along)) / 2;
       let ink = -Infinity;
@@ -47,15 +48,21 @@ export const hasNineCells = (
         ink = Math.max(ink, readInk(across + offset, along));
       }
 
-      return ink - paper >= MINIMUM_LINE_DEPTH;
+      return ink - paper || 0;
     };
+    const measureLineDepth = (cell: number, line: number): number =>
+      SAMPLES.map((sample) => readLineDepth(line * CELL_SIZE, (cell + sample) * CELL_SIZE)).sort(
+        (first, second) => second - first,
+      )[COVERED_SAMPLE] ?? 0;
     const measureLineShare = (cell: number, lines: readonly number[]): number =>
-      lines.filter(
-        (line) =>
-          SAMPLES.filter((sample) => isLineAt(line * CELL_SIZE, (cell + sample) * CELL_SIZE))
-            .length >=
-          SAMPLE_COUNT * MINIMUM_LINE_COVERAGE,
-      ).length / lines.length;
+      lines.filter((line) => measureLineDepth(cell, line) >= MINIMUM_LINE_DEPTH).length /
+      lines.length;
+    const continuesOutside = (cell: number, line: number): boolean =>
+      measureLineDepth(cell, line) >=
+      Math.max(
+        MINIMUM_LINE_DEPTH,
+        ...MIDDLE_CELLS.map((inside) => MINIMUM_OUTSIDE_DEPTH * measureLineDepth(inside, line)),
+      );
     const isInImage = (cell: number): boolean =>
       !Number.isNaN(readInk((GRID_SIZE * CELL_SIZE) / 2, (cell + PIXEL_CENTER) * CELL_SIZE));
     const measureMiddleShare = (lines: readonly number[]): number =>
@@ -74,7 +81,8 @@ export const hasNineCells = (
         OUTSIDE_CELLS.some(
           (cell) =>
             isInImage(cell) &&
-            measureLineShare(cell, LINES) >= MINIMUM_OUTSIDE_RATIO * visibleShare,
+            LINES.filter((line) => continuesOutside(cell, line)).length >=
+              MINIMUM_OUTSIDE_RATIO * visibleShare * LINES.length,
         ),
       hasHalfBoxes:
         measureMiddleShare(HALF_BOX_LINES) > measureMiddleShare(CELL_LINES) + HALF_BOX_MARGIN,
