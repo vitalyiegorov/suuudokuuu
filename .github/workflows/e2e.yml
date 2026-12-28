@@ -1,31 +1,41 @@
-name: One Mac proof
+# Expo app, one Mac: iOS e2e on every pull request with one Apple silicon Mac
+# and GitHub-hosted Linux. No simlock farm and no second machine. Copy to
+# .github/workflows/e2e.yml in the app repository; docs/one-mac.md has the rest
+# of the setup, the e2e/ project included.
+#
+# A pull request does not compile native code: the run on main publishes the
+# app it built, and pull requests put their JavaScript into it on Linux. Only a
+# native change compiles on the Mac again. See docs/repack.md.
+name: E2E
+
 on:
-  pull_request:
+    pull_request:
+    push:
+        branches: [main]
+
 permissions: {}
+
 jobs:
-  ios:
-    permissions:
-      contents: read
-      packages: write
-      actions: read
-    uses: rnw-community/mobile-ci/.github/workflows/ios-e2e.yml@d30ea34888cd63d0c5cc773427f4d10518be7f1c # exp/421-proof
-    with:
-      targets: >-
-        [{"name":"app","appDir":".","workspace":"MyApp.xcworkspace","scheme":"MyApp","appId":"com.example.myapp","prebuildCommand":"npx expo prebuild -p ios"}]
-      base-flavor: exp421
-      affected: 'true'
-      e2e-dir: e2e
-      install-command: npm ci
-      e2e-command: |-
-        xcrun simctl io "$E2E_DEVICE" recordVideo --codec h264 --force "$RUNNER_TEMP/run.mov" & recorder=$!
-        npx e2e run --target ios; code=$?
-        xcrun simctl io "$E2E_DEVICE" screenshot "$RUNNER_TEMP/shot.png" && sips -Z 1200 -s format jpeg "$RUNNER_TEMP/shot.png" --out "$RUNNER_TEMP/shot.jpg" >/dev/null && echo "SHOT:$(base64 < "$RUNNER_TEMP/shot.jpg" | tr -d '[:space:]')"
-        kill -INT "$recorder"; wait "$recorder" || true
-        avconvert --source "$RUNNER_TEMP/run.mov" --preset Preset640x480 --output "$RUNNER_TEMP/run.mp4" --replace >/dev/null; ls -l "$RUNNER_TEMP"/run.*
-        base64 < "$RUNNER_TEMP/run.mp4" | tr -d '[:space:]' | fold -w 8000 | sed 's/^/VIDEO:/'; echo
-        [ "$code" = 0 ] || cat .e2e/results/*/trace.md | head -100
-        exit $code
-      simulator-device: iPhone 17 Pro
-      e2e-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
-      build-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
-      repack-runner-labels: '["ubuntu-latest"]'
+    ios:
+        # Skips pull requests from forks. A fork can edit this file, so a public
+        # repository must also require approval; see docs/one-mac.md.
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        permissions:
+            contents: read
+            packages: write
+            actions: read
+        uses: rnw-community/mobile-ci/.github/workflows/ios-e2e.yml@v5.3.0 # v5.3.0
+        with:
+            targets: >-
+                [{"name":"app","appDir":".","workspace":"MyApp.xcworkspace","scheme":"MyApp","appId":"com.example.myapp","prebuildCommand":"npx expo prebuild -p ios"}]
+            # One app at the repository root: every pull request can change it.
+            affected: 'true'
+            base-flavor: exp421
+            e2e-dir: e2e
+            install-command: npm ci
+            # A simulator inside the Mac's runner, instead of simlock-url.
+            simulator-device: iPhone 17 Pro
+            # The labels of your Mac's runners. These are the ones `fleet setup` registers.
+            build-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
+            e2e-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
+            repack-runner-labels: '["ubuntu-latest"]'
