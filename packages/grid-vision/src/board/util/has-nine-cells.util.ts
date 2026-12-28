@@ -70,12 +70,15 @@ export const hasNineCells = (
       minimumDepth = MINIMUM_LINE_DEPTH,
     ): number =>
       lines.filter((line) => measureLineDepth(cell, line) >= minimumDepth).length / lines.length;
-    const continuesOutside = (cell: number, line: number): boolean =>
-      measureLineDepth(cell, line) >=
-      Math.max(
-        MINIMUM_LINE_DEPTH,
-        ...MIDDLE_CELLS.map((inside) => MINIMUM_OUTSIDE_DEPTH * measureLineDepth(inside, line)),
+    const continuesOutside = (cell: number, line: number): boolean => {
+      const insideDepth = Math.max(...MIDDLE_CELLS.map((inside) => measureLineDepth(inside, line)));
+
+      return (
+        insideDepth >= MINIMUM_LINE_DEPTH &&
+        measureLineDepth(cell, line) >=
+          Math.max(MINIMUM_LINE_DEPTH, MINIMUM_OUTSIDE_DEPTH * insideDepth)
       );
+    };
     const isInImage = (cell: number): boolean =>
       !Number.isNaN(readInk(CENTER, (cell + PIXEL_CENTER) * CELL_SIZE));
     const measureMiddleShare = (lines: readonly number[], minimumDepth?: number): number =>

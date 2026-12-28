@@ -5,13 +5,15 @@ import { createCanvas } from "@napi-rs/canvas";
 import { GridRecognitionKindEnum, recognizeGrid } from "../../src/index.ts";
 
 const PUZZLE = "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79";
+const SOLUTION =
+  "534678912672195348198342567859761423426853791713924856961537284287419635345286179";
 const GRID_SIZE = 9;
 const CELL_SIZE = 40;
 const BOARD_CELL = 3;
 const SHEET_CELLS = 15;
 const SHEET_SIZE = SHEET_CELLS * CELL_SIZE;
 
-const renderSheet = (sheetLevel: number, hasDarkCellLines: boolean) => {
+const renderSheet = (puzzle: string, sheetLevel: number, hasDarkCellLines: boolean) => {
   const canvas = createCanvas(SHEET_SIZE, SHEET_SIZE);
   const context = canvas.getContext("2d");
 
@@ -35,7 +37,7 @@ const renderSheet = (sheetLevel: number, hasDarkCellLines: boolean) => {
   context.font = `${CELL_SIZE * 0.6}px sans-serif`;
   context.textAlign = "center";
   context.textBaseline = "middle";
-  Array.from(PUZZLE).forEach((digit, cell) => {
+  Array.from(puzzle).forEach((digit, cell) => {
     if (digit !== ".") {
       context.fillText(
         digit,
@@ -50,13 +52,17 @@ const renderSheet = (sheetLevel: number, hasDarkCellLines: boolean) => {
 
 describe("recognizeGrid on a board inside a ruled sheet", () => {
   it.each([
-    [240, true],
-    [225, true],
-    [225, false],
-  ] as const)("should read it with sheet lines of level %i, dark cell lines %s", (level, isDark) => {
-    expect(recognizeGrid(renderSheet(level, isDark))).toMatchObject({
-      kind: GridRecognitionKindEnum.RECOGNIZED,
-      puzzleString: PUZZLE,
-    });
-  });
+    [PUZZLE, 240, true],
+    [PUZZLE, 225, true],
+    [PUZZLE, 225, false],
+    [SOLUTION, 240, false],
+  ] as const)(
+    "should read %s with sheet lines of level %i, dark cell lines %s",
+    (puzzleString, level, isDark) => {
+      expect(recognizeGrid(renderSheet(puzzleString, level, isDark))).toMatchObject({
+        kind: GridRecognitionKindEnum.RECOGNIZED,
+        puzzleString,
+      });
+    },
+  );
 });
