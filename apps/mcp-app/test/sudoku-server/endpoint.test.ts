@@ -265,7 +265,10 @@ it.effect("explains a logical move and respects the current grid", () =>
     });
 
     expect(result.structuredContent).toEqual<unknown>(
-      expect.objectContaining({ technique: "Hidden Single", targets: [{ cell: "r7c1", digit: 9 }] }),
+      expect.objectContaining({
+        technique: "Hidden Single",
+        targets: [{ cell: "r7c1", digit: 9 }],
+      }),
     );
     expect(JSON.stringify(result.content)).toContain("Place 9 at r7c1");
     expect(complete.structuredContent).toStrictEqual({

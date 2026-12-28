@@ -173,9 +173,9 @@ bun run lint
 
 `chromium` and `mobile-chromium` run the whole suite. `mobile-webkit` (iPhone 14) is scoped via
 `testMatch` to `10.localized-quit-game.spec.ts`, `11.backdrop-recomposite.spec.ts` and
-`32.chat-widget-menu.spec.ts` only, so the suite gains real WebKit coverage of the browser those bugs
-happen on without adopting the whole suite's WebKit gaps. Two existing specs fail on WebKit for reasons unrelated to the code under test,
-and must be resolved before the project can be widened:
+`27.chat-widget.spec.ts` only, so the suite gains real WebKit coverage of the browser those bugs
+happen on without adopting the whole suite's WebKit gaps. Two existing specs fail on WebKit for
+reasons unrelated to the code under test, and must be resolved before the project can be widened:
 
 - `06.resume-game.spec.ts` — `HomeScreenSelectorsEnum.ResumeButton` never appears after `page.reload()`.
   wa-sqlite/OPFS persistence does not survive a reload in Playwright's WebKit, unlike Chromium.

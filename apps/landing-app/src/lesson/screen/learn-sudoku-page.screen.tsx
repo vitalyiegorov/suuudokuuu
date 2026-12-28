@@ -72,8 +72,9 @@ export const LearnSudokuPage = () => (
     </p>
     <h2>Step 3: Add one technique at a time</h2>
     <p>
-      The <Link href={techniquesPageMetadata.path}>technique library</Link> explains
-      the patterns the game detects, with worked examples you can replay on a live board. To see which techniques come up most often from Newbie to Hell, read the{" "}
+      The <Link href={techniquesPageMetadata.path}>technique library</Link> explains the patterns
+      the game detects, with worked examples you can replay on a live board. To see which techniques
+      come up most often from Newbie to Hell, read the{" "}
       <Link href={techniqueFrequencyByDifficultyPageMetadata.path}>
         technique frequency by difficulty
       </Link>{" "}
@@ -90,7 +91,9 @@ export const LearnSudokuPage = () => (
     </p>
     <h2>Step 5: Review your solve</h2>
     <p>
-      The app keeps your last 20 finished games per difficulty. Any of them with a saved move record can be replayed move by move, and each placement is labelled with the technique the app recognized, or as a guess when it found none. Read how on the{" "}
+      The app keeps your last 20 finished games per difficulty. Any of them with a saved move record
+      can be replayed move by move, and each placement is labelled with the technique the app
+      recognized, or as a guess when it found none. Read how on the{" "}
       <Link href={sudokuReplayPageMetadata.path}>review your solve</Link> page, and see the rest of
       your stats on <Link href={trackYourProgressPageMetadata.path}>track your progress</Link>.
     </p>

@@ -36,14 +36,11 @@ describe("parsePuzzleText", () => {
     "|---+---+---|",
     "---|---|---",
     "|-----------|",
-  ])(
-    "ignores horizontal row separator %s",
-    (separator) => {
-      expect.assertions(1);
+  ])("ignores horizontal row separator %s", (separator) => {
+    expect.assertions(1);
 
-      expect(parsePuzzleText(rows.join(`\n${separator}\n`))).toBe(puzzle);
-    },
-  );
+    expect(parsePuzzleText(rows.join(`\n${separator}\n`))).toBe(puzzle);
+  });
 
   it.each([0, 4, 8])("preserves an unbordered blank dashed row at index %s", (blankRowIndex) => {
     expect.assertions(1);
@@ -55,41 +52,49 @@ describe("parsePuzzleText", () => {
     expect(parsePuzzleText(gridRows.join("\n"))).toBe(gridRows.join("").replaceAll("-", "."));
   });
 
-  it.each([0, 4, 8])("preserves a blank dashed row between box pipes at index %s", (blankRowIndex) => {
-    expect.assertions(1);
+  it.each([0, 4, 8])(
+    "preserves a blank dashed row between box pipes at index %s",
+    (blankRowIndex) => {
+      expect.assertions(1);
 
-    const gridRows = rows.map((row, rowIndex) =>
-      (rowIndex === blankRowIndex ? "-".repeat(9) : row.replaceAll(".", "-")).replaceAll(
-        /(?<=^(?:.{3}){1,2})(?=.)/gu,
-        "|",
-      ),
-    );
+      const gridRows = rows.map((row, rowIndex) =>
+        (rowIndex === blankRowIndex ? "-".repeat(9) : row.replaceAll(".", "-")).replaceAll(
+          /(?<=^(?:.{3}){1,2})(?=.)/gu,
+          "|",
+        ),
+      );
 
-    expect(parsePuzzleText(gridRows.join("\n"))).toBe(
-      gridRows.join("").replaceAll("|", "").replaceAll("-", "."),
-    );
-  });
+      expect(parsePuzzleText(gridRows.join("\n"))).toBe(
+        gridRows.join("").replaceAll("|", "").replaceAll("-", "."),
+      );
+    },
+  );
 
-  it.each([1, 5])("reads blank dashed row %s of a grid with dashed box separators", (blankRowIndex) => {
-    expect.assertions(1);
+  it.each([1, 5])(
+    "reads blank dashed row %s of a grid with dashed box separators",
+    (blankRowIndex) => {
+      expect.assertions(1);
 
-    const gridRows = rows.map((row, rowIndex) =>
-      rowIndex === blankRowIndex ? "-".repeat(9) : row.replaceAll(".", "-"),
-    );
-    const text = gridRows
-      .map((row, index) => (index === 3 || index === 6 ? `---|---|---\n${row}` : row))
-      .join("\n");
+      const gridRows = rows.map((row, rowIndex) =>
+        rowIndex === blankRowIndex ? "-".repeat(9) : row.replaceAll(".", "-"),
+      );
+      const text = gridRows
+        .map((row, index) => (index === 3 || index === 6 ? `---|---|---\n${row}` : row))
+        .join("\n");
 
-    expect(parsePuzzleText(`${text}\n\nSolution: ${solution}`)).toBe(
-      gridRows.join("").replaceAll("-", "."),
-    );
-  });
+      expect(parsePuzzleText(`${text}\n\nSolution: ${solution}`)).toBe(
+        gridRows.join("").replaceAll("-", "."),
+      );
+    },
+  );
 
   it("keeps a puzzle with a repeated digit above its solution", () => {
     expect.assertions(1);
 
     const typoPuzzle = puzzle.replace("53.", "553");
-    const gridText = [typoPuzzle, solution].map((grid) => grid.replaceAll(/(?<row>.{9})/gu, "$<row>\n"));
+    const gridText = [typoPuzzle, solution].map((grid) =>
+      grid.replaceAll(/(?<row>.{9})/gu, "$<row>\n"),
+    );
 
     expect(parsePuzzleText(gridText.join("\n"))).toBe(typoPuzzle);
   });
@@ -118,7 +123,9 @@ describe("parsePuzzleText", () => {
     [
       "spaced cells between spaced dashed separators",
       rows
-        .map((row, index) => (index % 3 === 0 ? `${"- ".repeat(11)}\n` : "") + row.split("").join(" "))
+        .map(
+          (row, index) => (index % 3 === 0 ? `${"- ".repeat(11)}\n` : "") + row.split("").join(" "),
+        )
         .join("\n"),
     ],
     ["a labelled puzzle above its solution", `Puzzle: ${puzzle}\nSolution:\n${solution}`],
@@ -151,7 +158,10 @@ describe("parsePuzzleText", () => {
         .join("\n"),
     ],
     ["a grid under one line of nine dashes", `---------\n${rows.join("\n")}`],
-    ["comma-separated rows under a date", `28.12.2026\n${rows.map((row) => row.split("").join(",")).join("\n")}`],
+    [
+      "comma-separated rows under a date",
+      `28.12.2026\n${rows.map((row) => row.split("").join(",")).join("\n")}`,
+    ],
     ["space-separated row groups on one line", rows.join(" ")],
     ["a bordered grid", borderedGrid],
     [
@@ -249,7 +259,9 @@ describe("parsePuzzleText", () => {
               );
               const text = [
                 title,
-                ...lines.flatMap((line, index) => (index % 3 === 0 && index > 0 ? [separator, line] : [line])),
+                ...lines.flatMap((line, index) =>
+                  index % 3 === 0 && index > 0 ? [separator, line] : [line],
+                ),
               ].join("\n");
 
               return parsePuzzleText(text) === puzzle ? [] : [text];

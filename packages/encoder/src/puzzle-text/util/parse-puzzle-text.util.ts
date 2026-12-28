@@ -14,9 +14,7 @@ const formatCells = (cells: string): string => cells.replaceAll(/[0*_-]/gu, GRID
 
 const readTokenCells = (token: string): string | null => {
   const cells =
-    /^(?=[-+]*\+)[-+]+$/u.test(token) || /^-{10,80}$/u.test(token)
-      ? ""
-      : token.replaceAll("+", "");
+    /^(?=[-+]*\+)[-+]+$/u.test(token) || /^-{10,80}$/u.test(token) ? "" : token.replaceAll("+", "");
 
   return /^[\d.*_-]*$/u.test(cells) ? formatCells(cells) : null;
 };

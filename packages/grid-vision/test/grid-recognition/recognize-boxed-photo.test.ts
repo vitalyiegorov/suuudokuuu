@@ -9,9 +9,9 @@ import { GridRecognitionKindEnum, recognizeGrid } from "../../src/index.ts";
 const BOARD_COUNT = 100;
 const TABLE_IMAGE_SIZE = 500;
 const TABLE_INSET = 25;
-const TABLE_LINE_POSITIONS = [172, 322];
 const TABLE_LINE_WIDTH = 6;
 const TABLE_SIZE = 450;
+const TABLE_LINE_POSITIONS = [1, 2].map((line) => TABLE_INSET + (line * TABLE_SIZE) / 3);
 const MINIMUM_FOUND_RATIO = 0.98;
 const SEED_STEP = 7919;
 const CLUE_PROBABILITY = 0.35;
@@ -75,8 +75,8 @@ describe("recognizeGrid on blurred and tilted light and dark boards of separate 
     context.strokeStyle = "rgb(40, 40, 40)";
     context.strokeRect(TABLE_INSET, TABLE_INSET, TABLE_SIZE, TABLE_SIZE);
 
-    expect(
-      recognizeGrid(context.getImageData(0, 0, TABLE_IMAGE_SIZE, TABLE_IMAGE_SIZE)).kind,
-    ).toBe(GridRecognitionKindEnum.GRID_NOT_FOUND);
+    expect(recognizeGrid(context.getImageData(0, 0, TABLE_IMAGE_SIZE, TABLE_IMAGE_SIZE)).kind).toBe(
+      GridRecognitionKindEnum.GRID_NOT_FOUND,
+    );
   });
 });

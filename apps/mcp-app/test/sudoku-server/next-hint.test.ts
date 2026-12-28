@@ -19,7 +19,7 @@ const HintSchema = Schema.Struct({
     Schema.Struct({
       technique: Schema.String,
       kind: Schema.String,
-      targets: Schema.Array(Schema.Struct({ cell: Schema.String, digit: Schema.Number })),
+      targets: Schema.Array(Schema.Struct({ cell: Schema.String, digit: Schema.Int })),
     }),
   ),
 });
@@ -43,8 +43,9 @@ const applyStep = (
   { technique, kind, targets }: (typeof HintSchema.Type)["steps"][number],
 ): CandidateContext | null => {
   const results =
-    strategies.find((strategy) => TECHNIQUE_NAMES[strategy.technique] === technique)?.find(context) ??
-    [];
+    strategies
+      .find((strategy) => TECHNIQUE_NAMES[strategy.technique] === technique)
+      ?.find(context) ?? [];
 
   if (kind === "placement") {
     const isFound = results.some(
@@ -83,7 +84,8 @@ const applyStep = (
     ? context.withEliminations(
         proof.eliminations.filter((elimination) =>
           targets.some(
-            ({ cell, digit }) => cell === formatCell(elimination.cell) && digit === elimination.value,
+            ({ cell, digit }) =>
+              cell === formatCell(elimination.cell) && digit === elimination.value,
           ),
         ),
       )
