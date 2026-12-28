@@ -67,6 +67,7 @@ const drawTable = (
 
 describe("recognizeGrid on tables that are not sudoku boards", () => {
   it.each([
+    [3, 3],
     [6, 6],
     [7, 7],
     [8, 8],

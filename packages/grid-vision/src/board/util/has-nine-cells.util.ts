@@ -9,6 +9,7 @@ const SAMPLE_INSET = 0.15;
 const LINE_REACH = 6;
 const PAPER_DISTANCE = 13;
 const MINIMUM_LINE_DEPTH = 0.04 * MAXIMUM_GRAY;
+const MINIMUM_INK_DEPTH = 0.01 * MAXIMUM_GRAY;
 const COVERED_SAMPLE = 6;
 const MAXIMUM_EMPTY_SHARE = 0.1;
 const MINIMUM_OUTSIDE_RATIO = 0.7;
@@ -23,6 +24,7 @@ const CELLS = Array.from({ length: GRID_SIZE }, (_, cell) => cell);
 const OUTER_CELLS = [0, 1, GRID_SIZE - 2, GRID_SIZE - 1];
 const OUTSIDE_CELLS = [-1, GRID_SIZE];
 const LINES = Array.from({ length: GRID_SIZE + 1 }, (_, line) => line);
+const BOX_LINES = [0, 3, 6, 9];
 const CELL_LINES = [1, 2, 4, 5, 7, 8];
 const HALF_BOX_LINES = [1.5, 4.5, 7.5];
 const SAMPLES = Array.from(
@@ -62,9 +64,12 @@ export const hasNineCells = (
       SAMPLES.map((sample) => readLineDepth(line * CELL_SIZE, (cell + sample) * CELL_SIZE)).sort(
         (first, second) => second - first,
       )[COVERED_SAMPLE] ?? 0;
-    const measureLineShare = (cell: number, lines: readonly number[]): number =>
-      lines.filter((line) => measureLineDepth(cell, line) >= MINIMUM_LINE_DEPTH).length /
-      lines.length;
+    const measureLineShare = (
+      cell: number,
+      lines: readonly number[],
+      minimumDepth = MINIMUM_LINE_DEPTH,
+    ): number =>
+      lines.filter((line) => measureLineDepth(cell, line) >= minimumDepth).length / lines.length;
     const continuesOutside = (cell: number, line: number): boolean =>
       measureLineDepth(cell, line) >=
       Math.max(
@@ -73,8 +78,8 @@ export const hasNineCells = (
       );
     const isInImage = (cell: number): boolean =>
       !Number.isNaN(readInk(CENTER, (cell + PIXEL_CENTER) * CELL_SIZE));
-    const measureMiddleShare = (lines: readonly number[]): number =>
-      MIDDLE_CELLS.reduce((total, cell) => total + measureLineShare(cell, lines), 0) /
+    const measureMiddleShare = (lines: readonly number[], minimumDepth?: number): number =>
+      MIDDLE_CELLS.reduce((total, cell) => total + measureLineShare(cell, lines, minimumDepth), 0) /
       MIDDLE_CELLS.length;
     const visibleShare = Math.max(...MIDDLE_CELLS.map((cell) => measureLineShare(cell, LINES)));
 
@@ -96,6 +101,9 @@ export const hasNineCells = (
             LINES.filter((line) => continuesOutside(cell, line)).length >=
               MINIMUM_OUTSIDE_RATIO * visibleShare * LINES.length,
         ),
+      hasOnlyBoxLines:
+        measureMiddleShare(BOX_LINES) >= MINIMUM_VISIBLE_SHARE &&
+        measureMiddleShare(CELL_LINES, MINIMUM_INK_DEPTH) <= MAXIMUM_EMPTY_SHARE,
       hasHalfBoxes:
         measureMiddleShare(HALF_BOX_LINES) > measureMiddleShare(CELL_LINES) + HALF_BOX_MARGIN,
     };
@@ -105,8 +113,8 @@ export const hasNineCells = (
     Math.max(width, height) > MAXIMUM_SIDE_RATIO * Math.min(width, height) ||
     directions.every(({ hasEmptyEdge }) => hasEmptyEdge) ||
     directions.some(
-      ({ hasFewerCells, hasMoreCells, hasHalfBoxes }) =>
-        hasFewerCells || hasMoreCells || hasHalfBoxes,
+      ({ hasFewerCells, hasMoreCells, hasOnlyBoxLines, hasHalfBoxes }) =>
+        hasFewerCells || hasMoreCells || hasOnlyBoxLines || hasHalfBoxes,
     )
   );
 };
