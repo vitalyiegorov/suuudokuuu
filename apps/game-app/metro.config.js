@@ -4,6 +4,8 @@ const path = require("node:path");
 
 const { getDefaultConfig } = require("expo/metro-config");
 
+process.env.EXPO_METRO_CACHE_OUTPUT_DIR ??= path.resolve(__dirname, "node_modules/.cache/metro");
+
 const config = getDefaultConfig(__dirname);
 
 const WebPlatform = "web";
