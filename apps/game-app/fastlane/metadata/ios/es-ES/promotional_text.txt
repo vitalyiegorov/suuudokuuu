@@ -1,1 +1,1 @@
-Escanea un sudoku en papel o en pantalla y sigue donde lo dejaste. Infinito: 100 sudokus extremos de SE 10.4 a 11.9. Gratis, sin conexión y sin cuenta.
+Sugerencias que enseñan la técnica. Una solución por sudoku, sin adivinar. Límite de 3 errores solo si quieres. Escanea un sudoku en papel y sigue jugando.

@@ -1,7 +1,10 @@
 suuudokuuu est un jeu de sudoku et de logique avec sept niveaux de difficulté, de Novice à Infini, et une note Sudoku Explainer (SE) sur chaque grille. Jouez au sudoku classique hors ligne et sans compte, relevez le défi du jour, apprenez les techniques grâce à des indices pas à pas et envoyez à un ami votre grille exacte. Sans publicité.
 
 SCANNEZ UN SUDOKU ET CONTINUEZ
-Pointez l'appareil photo sur une grille dans un journal ou un livre, ou choisissez une photo ou une capture d'écran. La grille est reconnue sur votre appareil, et vos photos ne le quittent jamais. Déjà commencée sur papier ? Vos chiffres manuscrits sont conservés comme votre progression. Vérifiez la grille, vérifiez qu'elle n'a qu'une solution et voyez sa difficulté, puis jouez.
+Pointez l'appareil photo sur une grille dans un journal ou un livre, ou choisissez une photo ou une capture d'écran. La grille est reconnue sur votre appareil, et vos photos ne le quittent jamais. Déjà commencée sur papier ? Vos chiffres manuscrits sont conservés comme votre progression. Les grilles copiées comme texte ou lien fonctionnent aussi. Vérifiez la grille, voyez sa difficulté, puis jouez.
+
+DES GRILLES JUSTES, VOS RÈGLES
+Chaque grille n'a qu'une solution : vous n'avez jamais à deviner. Trois erreurs n'arrêtent la partie que si vous le voulez : choisissez Détendu, et aucune erreur n'y mettra fin.
 
 CHAQUE GRILLE, NOTÉE
 Chaque grille porte sa note sur l'échelle Sudoku Explainer (SE), de 1.0 à 12.0, celle qu'utilisent les solveurs chevronnés : elle s'affiche dans la pastille de niveau sur la grille, dans votre historique et dans chaque lien que vous partagez. Une explication intégrée vous dit ce que ce chiffre mesure vraiment : la difficulté du raisonnement, pas le nombre d'indices.
@@ -22,7 +25,7 @@ JOUEZ À VOTRE FAÇON
 Choisissez Classique, Or ou Journal, ou ouvrez l'éditeur de thèmes avec aperçu en direct pour régler chaque case, chaque ligne et chaque surbrillance. La validation de contraste intégrée garde vos thèmes lisibles en clair comme en sombre.
 
 DÉFI DU JOUR ET INDICES QUI ENSEIGNENT
-Une nouvelle grille de sudoku chaque jour, avec une série qui compte les jours consécutifs où vous la résolvez. Bloqué ? Un indice vous guide pas à pas dans la technique, des paires nues au X-Wing et au-delà, pour comprendre pourquoi le coup fonctionne et pas seulement où le placer.
+Une nouvelle grille de sudoku chaque jour, avec une série qui compte les jours consécutifs où vous la résolvez. Bloqué ? Les indices enseignent la technique, pas seulement la réponse : pas à pas, des paires nues au X-Wing et au-delà, pour comprendre pourquoi le coup fonctionne.
 
 TOUT LE RESTE QUE VOUS ATTENDEZ
 • Score qui tient compte des techniques

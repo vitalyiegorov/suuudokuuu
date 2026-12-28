@@ -1,6 +1,7 @@
-Les nouvelles grilles arrivent plus vite, et la grille sombre est plus douce pour les yeux la nuit.
+Des lignes plus nettes, un meilleur import et des parties mieux protégées.
 
-• Les nouvelles grilles sont prêtes bien plus vite, surtout aux niveaux difficiles.
-• Les indices s’ouvrent plus vite, tout comme une grille importée depuis une photo.
-• En mode sombre, la grille éblouit moins, et la case choisie et les chiffres identiques se voient bien.
-• La grille réagit plus vite quand vous touchez une case ou saisissez un chiffre.
+• Les lignes de la grille sont nettes quel que soit l’espacement des cases.
+• L’import photo trouve les grilles floues aux cases dessinées séparément.
+• Les grilles collées se chargent bien, même avec un titre ou la solution.
+• Si une nouvelle partie ne peut pas démarrer, votre partie enregistrée est conservée.
+• Les liens de grille partagés s’ouvrent bien, même au démarrage de l’appli.

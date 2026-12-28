@@ -1,7 +1,10 @@
 suuudokuuu is Sudoku the way it should be: fast, beautiful, and honest about difficulty. Seven levels, from a gentle Newbie board to Infinity — the hardest Sudoku puzzles ever composed. No ads pretending to be puzzles, no accounts, no nonsense. Just you and the grid.
 
 SCAN A SUDOKU AND KEEP PLAYING
-Point the camera at a puzzle in a newspaper or a book, or pick a photo or a screenshot. The grid is read on your device, and your photos never leave it. Already started on paper? Your handwritten digits come along as your progress. Check the board, see that it has exactly one solution and how hard it is, then play.
+Point the camera at a puzzle in a newspaper or a book, or pick a photo or a screenshot. The grid is read on your device, and your photos never leave it. Already started on paper? Your handwritten digits come along as your progress. Puzzles copied as text or as a link work too. Check the board, see how hard it is, then play.
+
+FAIR PUZZLES, YOUR RULES
+Every puzzle has exactly one solution, so you never have to guess. There is no 3-strike limit unless you want one: pick Relaxed, and a mistake never ends your game. And when you are stuck, hints teach the technique, not just the answer, one step at a time.
 
 EVERY PUZZLE, RATED
 Most apps label a board "expert" and hope you don't look closer. We put a number on it. Every puzzle carries a Sudoku Explainer rating on the 1.0 to 12.0 scale serious solvers use, shown right in the level pill on the board, in your history, and on every link you share. A built-in explainer tells you what the number actually measures — how hard the puzzle is to reason through, not how few clues it has.
@@ -25,11 +28,7 @@ PLAY YOUR WAY
 Pick Classic, Gold or Newspaper, or open the live-preview theme editor and make every cell, line and highlight yours. Built-in contrast validation keeps custom themes readable in light and dark. On the web there's full keyboard control: arrows to move, digits to place, Space or N for pencil mode, Shift and a digit for candidate marks, A for auto-candidates.
 
 EVERYTHING ELSE YOU'D WANT
-• 7 difficulties, Newbie to Infinity
-• An SE difficulty rating on every puzzle
-• Full theme engine with light and dark support
-• Rival challenges via share link
-• Move-by-move replay with technique analysis
+• A daily challenge with a streak
 • Technique-aware scoring
 • 13 languages
 • Works fully offline

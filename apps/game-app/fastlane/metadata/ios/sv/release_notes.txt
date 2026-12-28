@@ -1,6 +1,7 @@
-Nya pussel kommer snabbare, och det mörka brädet är skönare för ögonen på natten.
+Skarpare linjer, bättre import och tryggare sparade spel.
 
-• Nya pussel är klara mycket snabbare, särskilt på de svåra nivåerna.
-• Ledtrådar öppnas snabbare, och det gör även ett pussel som importeras från ett foto.
-• I mörkt läge bländar brädet mindre, och den valda rutan och likadana siffror syns tydligt.
-• Brädet svarar snabbare när du trycker på en ruta eller skriver in en siffra.
+• Brädets linjer är skarpa oavsett rutavstånd.
+• Fotoimporten hittar suddiga pussel med separat ritade rutor.
+• Inklistrade pussel läses in rätt även med en rubrik eller lösning.
+• Kan ett nytt spel inte starta finns ditt sparade spel kvar.
+• Med Minska rörelse påslaget får en placerad siffra ändå en tydlig bekräftelse.

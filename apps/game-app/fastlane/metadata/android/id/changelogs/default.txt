@@ -1,6 +1,7 @@
-Teka-teki baru lebih cepat siap, dan papan gelap lebih nyaman di mata pada malam hari.
+Garis lebih tajam, impor lebih baik, permainan tersimpan lebih aman.
 
-• Teka-teki baru siap jauh lebih cepat, terutama di tingkat sulit.
-• Petunjuk terbuka lebih cepat, begitu juga teka-teki yang diimpor dari foto.
-• Dalam mode gelap papan tidak sesilau sebelumnya, dan sel terpilih serta angka yang sama mudah terlihat.
-• Papan merespons lebih cepat saat kamu mengetuk sel atau memasukkan angka.
+• Garis papan tajam di semua pilihan jarak sel.
+• Impor foto mengenali sudoku buram dengan sel yang digambar terpisah.
+• Sudoku yang ditempel dimuat dengan benar meski disertai judul atau solusi.
+• Jika permainan baru gagal dimulai, permainan tersimpanmu tetap ada.
+• Tautan sudoku yang dibagikan terbuka dengan lancar, bahkan saat aplikasi baru dimulai.

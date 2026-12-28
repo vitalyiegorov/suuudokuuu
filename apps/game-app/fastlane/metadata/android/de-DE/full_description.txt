@@ -1,7 +1,10 @@
 suuudokuuu ist ein Sudoku-Rätselspiel und Logiktraining mit sieben Schwierigkeitsstufen von Anfänger bis Unendlich und einer Sudoku-Explainer-Wertung (SE) für jedes Rätsel. Spiele klassisches Sudoku offline und ohne Konto, löse die tägliche Herausforderung, lerne Techniken mit Schritt-für-Schritt-Tipps und schicke Freunden dein genaues Rätsel. Keine Werbung.
 
 SUDOKU SCANNEN UND WEITERSPIELEN
-Richte die Kamera auf ein Rätsel in der Zeitung oder im Buch oder wähle ein Foto oder einen Screenshot. Das Gitter wird auf deinem Gerät erkannt, und deine Fotos verlassen es nie. Schon auf Papier begonnen? Deine handschriftlichen Ziffern kommen als Fortschritt mit. Prüfe das Brett: Es hat genau eine Lösung, und du siehst, wie schwer es ist. Dann spiel los.
+Richte die Kamera auf ein Rätsel in der Zeitung oder im Buch oder wähle ein Foto oder einen Screenshot. Das Gitter wird auf deinem Gerät erkannt, und deine Fotos verlassen es nie. Schon auf Papier begonnen? Deine handschriftlichen Ziffern kommen als Fortschritt mit. Auch als Text oder Link kopierte Rätsel funktionieren. Prüfe das Brett, sieh, wie schwer es ist, und spiel los.
+
+FAIRE RÄTSEL, DEINE REGELN
+Jedes Rätsel hat genau eine Lösung, du musst also nie raten. Nach drei Fehlern ist nur Schluss, wenn du das willst: Wähle „Entspannt“, und kein Fehler beendet dein Spiel.
 
 JEDES RÄTSEL BEWERTET
 Jedes Rätsel trägt eine Bewertung auf der Sudoku-Explainer-Skala (SE) von 1.0 bis 12.0 – derselben Skala, mit der erfahrene Löser vergleichen. Sie steht direkt neben der Schwierigkeitsstufe auf dem Brett, in deinem Verlauf und in jedem Link, den du teilst. Eine eingebaute Erklärung zeigt dir, was die Zahl wirklich misst: wie schwer ein Rätsel zu durchdenken ist, und nicht, wie wenige Vorgaben es hat.
@@ -22,7 +25,7 @@ SPIEL, WIE DU WILLST
 Wähle Klassisch, Gold oder Zeitung, oder öffne den Theme-Editor mit Live-Vorschau und bestimme jede Zelle, jede Linie und jede Hervorhebung selbst. Die eingebaute Kontrastprüfung hält eigene Themes in Hell und Dunkel gut lesbar.
 
 TÄGLICHE HERAUSFORDERUNG UND TIPPS ZUM LERNEN
-Jeden Tag ein neues Sudoku, dazu eine Serie, die zählt, an wie vielen Tagen in Folge du es löst. Hängst du fest? Ein Tipp führt dich Schritt für Schritt durch die Technik, von Nackten Paaren bis X-Wing und weiter, damit du verstehst, warum ein Zug funktioniert, und nicht nur, wohin er gehört.
+Jeden Tag ein neues Sudoku, dazu eine Serie, die zählt, an wie vielen Tagen in Folge du es löst. Hängst du fest? Hinweise erklären die Technik, nicht nur die Lösung: Schritt für Schritt, von Nackten Paaren bis X-Wing und weiter, damit du verstehst, warum ein Zug funktioniert.
 
 ALLES ANDERE, WAS DU WILLST
 • Technikbewusste Wertung

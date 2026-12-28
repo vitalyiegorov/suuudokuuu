@@ -1,7 +1,10 @@
 suuudokuuu är Sudoku som det ska vara: snabbt, snyggt och ärligt om svårighetsgraden. Sju nivåer, från ett milt Nybörjare-bräde till Oändlighet – de svåraste sudokupussel som någonsin komponerats. Inga annonser som låtsas vara pussel, inga konton, inget krångel. Bara du och rutnätet.
 
 SKANNA ETT SUDOKU OCH FORTSÄTT SPELA
-Rikta kameran mot ett pussel i en tidning eller en bok, eller välj ett foto eller en skärmbild. Rutnätet känns igen på din enhet, och dina foton lämnar den aldrig. Började du på papper? Dina handskrivna siffror följer med som dina framsteg. Granska brädet, se att det har exakt en lösning och hur svårt det är, och spela sedan.
+Rikta kameran mot ett pussel i en tidning eller en bok, eller välj ett foto eller en skärmbild. Rutnätet känns igen på din enhet, och dina foton lämnar den aldrig. Började du på papper? Dina handskrivna siffror följer med som dina framsteg. Pussel som kopierats som text eller länk fungerar också. Granska brädet, se hur svårt det är och spela.
+
+RÄTTVISA PUSSEL, DINA REGLER
+Varje pussel har exakt en lösning, så du behöver aldrig gissa. Tre misstag avslutar spelet bara om du vill det: välj Avslappnat, så avslutas spelet aldrig av ett misstag. Och när du kör fast lär ledtrådarna ut tekniken, inte bara svaret, ett steg i taget.
 
 VARJE PUSSEL BETYGSATT
 De flesta appar sätter ”expert” på ett bräde och hoppas att du inte tittar närmare. Vi sätter en siffra på det. Varje pussel får ett betyg på Sudoku Explainer-skalan (SE), 1.0 till 12.0, samma skala som seriösa lösare använder. Betyget syns direkt vid svårighetsgraden på brädet, i din historik och i varje länk du delar. En inbyggd förklaring berättar vad siffran faktiskt mäter: hur svårt pusslet är att resonera sig igenom, inte hur få ledtrådar det har.
@@ -25,11 +28,7 @@ SPELA SOM DU VILL
 Välj Klassisk, Guld eller Tidning, eller öppna temaeditorn med live-förhandsgranskning och gör varje ruta, linje och markering precis som du vill. Inbyggd kontrastkontroll håller egna teman läsbara i både ljust och mörkt läge. På webben finns full tangentbordsstyrning: piltangenter för att flytta, siffror för att fylla i, mellanslag eller N för anteckningsläge, Skift och siffra för kandidater, A för autokandidater.
 
 ALLT ANNAT DU VILL HA
-• 7 svårighetsgrader, Nybörjare till Oändlighet
-• SE-svårighetsbetyg på varje pussel
-• Komplett temamotor med stöd för ljust och mörkt läge
-• Rivalutmaningar via delad länk
-• Repris drag för drag med teknikanalys
+• Dagens utmaning med svit
 • Teknikmedveten poängsättning
 • 13 språk
 • Fungerar helt offline
