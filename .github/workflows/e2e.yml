@@ -9,10 +9,11 @@ jobs:
       contents: read
       packages: write
       actions: read
-    uses: rnw-community/mobile-ci/.github/workflows/ios-e2e.yml@a349b136d2985b9144e6f9cbab96af5ccd35be26 # exp/421-proof
+    uses: rnw-community/mobile-ci/.github/workflows/ios-e2e.yml@f9adb38a6818a8f4698bd42e69d4fbc3a5d1080b # exp/421-proof
     with:
       targets: >-
         [{"name":"app","appDir":".","workspace":"MyApp.xcworkspace","scheme":"MyApp","appId":"com.example.myapp","prebuildCommand":"npx expo prebuild -p ios"}]
+      base-backend: artifact
       e2e-dir: e2e
       install-command: npm ci
       simulator-device: iPhone 17 Pro
