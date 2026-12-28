@@ -128,6 +128,10 @@ describe("parsePuzzleText", () => {
         )
         .join("\n"),
     ],
+    [
+      "a numbered label on the first row above a solution",
+      `Puzzle 1: ${rows.join("\n")}\nSolution:\n${solution.match(/.{9}/gu)?.join("\n")}`,
+    ],
     ["a labelled puzzle above its solution", `Puzzle: ${puzzle}\nSolution:\n${solution}`],
     [
       "bracketed rows above a labelled solution",
