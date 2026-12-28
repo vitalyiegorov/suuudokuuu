@@ -23,6 +23,11 @@ const BREADCRUMBS = [{ label: "Home", path: homePageMetadata.path }, { label: "L
 
 const FAQ_ENTRIES = [
   {
+    question: "How do I start a sudoku puzzle?",
+    answer:
+      "Look for the row, column or box with the fewest empty cells and work out which digits it still needs. Place a digit only when it has one possible cell, then check the rows, columns and boxes it touches, because each digit you place narrows down the next one.",
+  },
+  {
     question: "How long does it take to learn sudoku?",
     answer:
       "The rules take minutes. Solving Newbie and Easy puzzles with singles alone usually follows within a few sessions, and each further technique is its own small step.",
@@ -43,10 +48,13 @@ export const LearnSudokuPage = () => (
   <main>
     <PageHeader metadata={learnSudokuPageMetadata} breadcrumbs={BREADCRUMBS} />
     <p>
-      Sudoku is learned by reasoning, not by guessing, and the fastest way to improve is a short
-      loop: attempt a puzzle, get a hint that explains the move, then review what you did. This path
-      puts the pieces of that loop in order, and every step is backed by the same technique engine
-      that powers {SITE_NAME}.
+      New to sudoku? This guide shows you how to start: learn one rule, solve an easy puzzle without
+      guessing, and pick up a new technique only when you get stuck.
+    </p>
+    <p>
+      The fastest way to improve is a short loop: attempt a puzzle, get a hint that explains the
+      move, then review what you did. The five steps below put that loop in order, and every step is
+      backed by the same technique engine that powers {SITE_NAME}.
     </p>
     <h2>Step 1: Learn the rules</h2>
     <p>
