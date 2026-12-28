@@ -193,6 +193,9 @@ describe("parsePuzzleText", () => {
       "a link with encoded dashed separators",
       `https://example.com/import?puzzle=${rows.join("%0A---------%0A")}`,
     ],
+    ["a grid under a title with a clock time", `Puzzle 123 00:12:34\n${rows.join("\n")}`],
+    ["a grid under a nine-character date", `26.6.2026\n${rows.join("\n")}`],
+    ["a grid under a date and time", `28/12/26 9:05\n${rows.join("\n")}`],
     ["a numbered grid", `Puzzle 1\n${rows.join("\n")}`],
     [
       "a numbered grid with spaced cells",

@@ -6,8 +6,8 @@ import { GRID_SIZE } from "../../@generic/constant/grid-size.constant.ts";
 
 const DASHED_ROW = "-".repeat(GRID_SIZE);
 const SEPARATED_ROW_COUNT = 11;
-const ROW_PATTERN = /^[\d.*_-]{9}$/u;
-const WORDS_PATTERN = /[^\d.*_+-]+/u;
+const ROW_PATTERN = /^(?!.*(?<digit>[1-9]).*\k<digit>)[\d.*_-]{9}$/u;
+const WORDS_PATTERN = /\p{L}+/u;
 const TOKEN_DELIMITER_PATTERN = /[\s?&#=/,;|()[\]{}"'`]+/gu;
 
 const formatCells = (cells: string): string => cells.replaceAll(/[0*_-]/gu, GRID_EMPTY_CELL);
@@ -63,13 +63,19 @@ const readBlock = (rows: readonly string[]): string | null => {
   return gridRows.length === GRID_SIZE ? formatCells(gridRows.join("")) : null;
 };
 
+const readLineCells = (text: string): string => {
+  const groups = text.split(/[^\d.*_+-]+/u).filter(isNotEmptyString);
+
+  return groups.join(groups.every(({ length }) => length === groups[0]?.length) ? "" : " ");
+};
+
 const readGridLines = (text: string): string | null => {
   let rows: string[] = [];
   let clueRows: string[] = [];
   const lines = [...text.split(/\r?\n/u), "end"];
 
   for (const [index, line] of lines.entries()) {
-    const [start = "", ...afterWords] = line.replaceAll(/[^\d.*_+\p{L}-]/gu, "").split(WORDS_PATTERN);
+    const [start = "", ...afterWords] = line.split(WORDS_PATTERN).map(readLineCells);
     const hasWords = afterWords.length > 0;
     const isRow = ROW_PATTERN.test(start);
     const isRowGap = line.trim() === "" && lines[index - 2]?.trim() === "";
@@ -82,7 +88,7 @@ const readGridLines = (text: string): string | null => {
       return formatCells(clueRows.join(""));
     }
 
-    if (hasWords || !(isRow || isRowGap || /^[-+]+$/u.test(start))) {
+    if (hasWords || !(isRow || isRowGap || /^[-+ ]+$/u.test(start))) {
       const grid = readBlock(rows) ?? readTokenGrid(line);
 
       if (isDefined(grid)) {
