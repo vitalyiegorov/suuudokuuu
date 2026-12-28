@@ -22,6 +22,20 @@ const difficulties = [
   DifficultyEnum.Hell,
 ];
 
+const openPlayUrl = (app: App, url: string) =>
+  Effect.tryPromise({
+    try: () => app.openLink({ url }),
+    catch: (cause) => HostRequestError.make({ cause }),
+  }).pipe(
+    Effect.flatMap((result) => (result.isError === true ? Effect.fail(result) : Effect.void)),
+    Effect.catch(() =>
+      Effect.try({
+        try: () => void window.open(url, "_blank", "noopener"),
+        catch: (cause) => WindowOpenError.make({ cause }),
+      }),
+    ),
+  );
+
 interface Props {
   readonly app: App;
   readonly puzzle: Pick<WidgetPuzzleInterface, "date" | "difficulty" | "playUrl">;
@@ -54,20 +68,7 @@ export const GameMenuList = ({
     }
 
     event.preventDefault();
-    Effect.runFork(
-      Effect.tryPromise({
-        try: () => app.openLink({ url: playUrl }),
-        catch: (cause) => HostRequestError.make({ cause }),
-      }).pipe(
-        Effect.flatMap((result) => (result.isError === true ? Effect.fail(result) : Effect.void)),
-        Effect.catch(() =>
-          Effect.try({
-            try: () => void window.open(playUrl, "_blank", "noopener"),
-            catch: (cause) => WindowOpenError.make({ cause }),
-          }),
-        ),
-      ),
-    );
+    Effect.runFork(openPlayUrl(app, playUrl));
   };
 
   return (

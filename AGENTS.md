@@ -142,7 +142,7 @@ tests/
 The repo follows the fleet architecture standard, the `repo-architecture` skill (#917). The lint plugin in `packages/lint` enforces it in every workspace, and no path is exempt from its layout rules.
 
 - Every source file is `src/<module>/<kind>/<name>.<kind>.ts(x)`, at exactly that depth. A module is one capability named by a singular noun. Modules never nest, and `@generic` holds what two or more modules share.
-- Kinds are the closed list in `settings.architecture.kinds`. `class` (a stateful engine or codec) and `technique` (one solving technique) are this repo's additions to the standard.
+- Kinds are the closed list in `settings.architecture.kinds`. `technique` (one solving technique) is this repo's addition to the standard.
 - A file exports one entity, named after the file. Names in `enum`, `interface` and `type` files end in `Enum`, `Interface` and `Type`. Only a package's entry files re-export, by name, never with `export *`: `src/index.ts` and, for a declared entry point such as `./testing`, a file listed in `settings.architecture.entryFiles`. The apps have one each for the browser tests: `apps/game-app/src/selectors.ts` for test ids and `apps/landing-app/src/site.ts` for website constants.
 - Tests are `test/<module>/<name>.test.ts`, where the module may be `@generic`, and shared fixtures are `test/@generic/<kind>/<name>.<kind>.ts`.
 - A package imports another by its package name, or by an entry point its `exports` declares by name, and only the ones `settings.architecture.packageDirections` allows. A new dependency goes there and in the manifest. A package that only tests and scripts use goes in the `test` list of `{ "src": [], "test": [] }`, and shipped code may not import a test or a script.

@@ -114,8 +114,7 @@ export const SolverEntryPanel = ({ isSolving, onEntryChange, onSolve }: Props) =
   const entryTextCellCount = readPuzzleEntryCells(entryText).length;
   const isEntryTextLink = entryText.includes(SHARED_LINK_MARKER);
   const isEntryTextIncomplete = !isEntryTextLink && entryTextCellCount !== ENTRY_GRID.CELL_COUNT;
-  const isSolveDisabled =
-    isSolving || isEntryTextLink || isLinkUnreadable || isEntryTextIncomplete;
+  const isSolveDisabled = isSolving || isEntryTextLink || isLinkUnreadable || isEntryTextIncomplete;
 
   const handleSelectCell = (index: number) => {
     dispatch({ type: EntryActionTypeEnum.CELL_SELECTED, index });

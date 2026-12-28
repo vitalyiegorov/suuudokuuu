@@ -1,10 +1,9 @@
 export const resolveUnistyleForAnimated = <
-  StyleType extends object & {
-    readonly [ColorKey in `${string}Color`]: never;
-  } & {
-    readonly boxShadow?: never;
-    readonly color?: never;
-  },
+  StyleType extends object &
+    Readonly<Record<`${string}Color`, never>> & {
+      readonly boxShadow?: never;
+      readonly color?: never;
+    },
 >(
   style: StyleType,
 ): Partial<StyleType> => {

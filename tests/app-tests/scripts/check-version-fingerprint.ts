@@ -8,7 +8,9 @@ const RepositoryRoot = fileURLToPath(new URL("../../../", import.meta.url));
 const AppDirectory = `${RepositoryRoot}apps/game-app`;
 const ManifestPaths = [`${RepositoryRoot}package.json`, `${AppDirectory}/package.json`];
 const ManifestSchema = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
-const RuntimeVersionSchema = Schema.fromJsonString(Schema.Struct({ runtimeVersion: Schema.String }));
+const RuntimeVersionSchema = Schema.fromJsonString(
+  Schema.Struct({ runtimeVersion: Schema.String }),
+);
 
 const readRuntimeVersion = async (platform: string): Promise<string> => {
   const output =

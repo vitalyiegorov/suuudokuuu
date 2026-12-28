@@ -1,12 +1,10 @@
 import { msg } from "@lingui/core/macro";
 import { Sudoku, defaultSudokuConfig } from "@suuudokuuu/generator";
-import { CurrentRunService, StoreReviewService } from "@suuudokuuu/progress";
+import { CurrentRunService } from "@suuudokuuu/progress";
 import * as Effect from "effect/Effect";
 import * as FiberSet from "effect/FiberSet";
-import Constants from "expo-constants";
 import * as Haptics from "expo-haptics";
 import { ImpactFeedbackStyle } from "expo-haptics";
-import * as StoreReview from "expo-store-review";
 import { useEffect, useRef } from "react";
 import { AccessibilityInfo } from "react-native";
 
@@ -18,32 +16,13 @@ import { classifyTimelineMove } from "../../challenge/util/classify-timeline-mov
 import { finishGameOnce } from "../../game/util/finish-game-once.util.ts";
 import { gameGetFieldStatePayload } from "../../game/util/game-get-field-state-payload.util.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
-import { StoreReviewError } from "../error/store-review.error.ts";
+import { requestStoreReview } from "../util/request-store-review.util.ts";
 
 import type { FieldRefInterface } from "../../game/interface/field-ref.interface.ts";
 import type { GameEventStateInterface } from "../../game/interface/game-event-state.interface.ts";
 import type { FieldEngine } from "@suuudokuuu/field-core";
 import type { CellInterface } from "@suuudokuuu/generator";
 import type { RefObject } from "react";
-
-const requestStoreReview = Effect.gen(function* () {
-  if (
-    Constants.expoConfig?.extra?.["isE2E"] === true ||
-    !(yield* Effect.tryPromise({
-      try: () => StoreReview.isAvailableAsync(),
-      catch: (cause) => StoreReviewError.make({ cause }),
-    }))
-  ) {
-    return;
-  }
-  const storeReviewService = yield* StoreReviewService;
-  if (yield* storeReviewService.claimAfterWin(Constants.expoConfig?.version ?? "")) {
-    yield* Effect.tryPromise({
-      try: () => StoreReview.requestReview(),
-      catch: (cause) => StoreReviewError.make({ cause }),
-    });
-  }
-}).pipe(Effect.tapCause(logErrorCause), Effect.ignoreCause);
 
 const classifyMove = Effect.fn("useGameEngineEvents.classifyMove")(function* (
   sudokuString: string,

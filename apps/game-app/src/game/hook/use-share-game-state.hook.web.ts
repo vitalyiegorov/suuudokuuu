@@ -4,8 +4,6 @@ import * as Effect from "effect/Effect";
 import * as Clipboard from "expo-clipboard";
 import { Share } from "react-native";
 
-import { isDefined } from "@rnw-community/shared";
-
 import { ClipboardError } from "../../@generic/error/clipboard.error.ts";
 import { ShareError } from "../../@generic/error/share.error.ts";
 import { Alert } from "../../@generic/util/alert.util.ts";
@@ -34,8 +32,9 @@ export const useShareGameState = (kind: SharedPayloadKindEnum, gameState: Curren
       catch: (cause) => ClipboardError.make({ cause }),
     }).pipe(Effect.andThen(Effect.sync(() => Alert(t`Link copied`, url))));
 
-    appRuntime.runFork(
-      Effect.tapCause(isDefined(window.navigator.share) ? shareLink : copyLink, logErrorCause),
-    );
+    const shareOrCopyLink: Effect.Effect<void, ClipboardError | ShareError> =
+      typeof window.navigator.share === "function" ? Effect.asVoid(shareLink) : copyLink;
+
+    appRuntime.runFork(Effect.tapCause(shareOrCopyLink, logErrorCause));
   };
 };
