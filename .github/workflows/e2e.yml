@@ -8,7 +8,7 @@ jobs:
       contents: read
       packages: write
       actions: read
-    uses: rnw-community/mobile-ci/.github/workflows/ios-e2e.yml@5f8400346e65ff629272bfbadd3ab8c3ee76b9ec # exp/421-proof
+    uses: rnw-community/mobile-ci/.github/workflows/ios-e2e.yml@d30ea34888cd63d0c5cc773427f4d10518be7f1c # exp/421-proof
     with:
       targets: >-
         [{"name":"app","appDir":".","workspace":"MyApp.xcworkspace","scheme":"MyApp","appId":"com.example.myapp","prebuildCommand":"npx expo prebuild -p ios"}]
