@@ -366,7 +366,7 @@ msgstr "تشكّل معطياته نمطًا شبه متماثل، وهذا ال
 
 #: src/famous-puzzle/screen/kolk-page.screen.tsx
 msgid "Kolk is a 22-clue sudoku from the Sudoku Players’ Forum list of the hardest known puzzles, where it is rated SE 11.9 — the same top-of-scale figure as <0>Golden Nugget</0>. It never had the newspaper fame of AI Escargot, which makes it a good test of whether a famous name or the grid itself is what makes a puzzle hard. Play it below, print it, or follow the engine’s solution."
-msgstr "Kolk لغز سودوكو ذو 22 معطى من قائمة أصعب الألغاز المعروفة في منتدى Sudoku Players’ Forum، حيث يُقيَّم بـSE 11.9 — وهو الرقم نفسه الذي يحمله <0>Golden Nugget</0> في قمة المقياس. لم ينل قط شهرة AI Escargot في الصحف، ولهذا يصلح اختبارًا جيدًا لما يجعل اللغز صعبًا: اسمه الشهير أم الشبكة نفسها. العبه أدناه، أو اطبعه، أو تابع حل المحرك."
+msgstr "Kolk لغز سودوكو ذو 22 معطى من قائمة أصعب الألغاز المعروفة في منتدى Sudoku Players’ Forum، حيث يُقيَّم بـSE 11.9 — وهو الرقم نفسه الذي يحمله <0>Golden Nugget</0> في قمة المقياس. لم ينل قط شهرة AI Escargot في الصحف، ولهذا يصلح اختبارًا جيدًا لما يجعل اللغز صعبًا: اسمه الشهير أم الشبكة نفسها. العبه أدناه، أو اطبعه، أو تابع حل المحرك بالإنجليزية."
 
 #: src/famous-puzzle/screen/kolk-page.screen.tsx
 msgid "Kolk, 22 givens, as listed on the Sudoku Players’ Forum."
@@ -438,7 +438,7 @@ msgstr "يعود Platinum Blonde إلى الفترة التي تسابق فيه�
 
 #: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
 msgid "Platinum Blonde is a 21-clue sudoku built specifically to push the Sudoku Explainer scale, and it is commonly rated around SE 10.9 — above AI Escargot, below Everest and Golden Nugget. Its givens run in a band from the top-right corner to the bottom-left, so the opening looks deceptively open. Play it below, print it, or read the engine’s solution."
-msgstr "Platinum Blonde لغز سودوكو ذو 21 معطى بُني خصيصًا لبلوغ أعلى مقياس Sudoku Explainer، ويُقيَّم عادةً بنحو SE 10.9 — أعلى من AI Escargot وأدنى من Everest وGolden Nugget. تمتد معطياته في شريط من الركن العلوي الأيمن إلى الركن السفلي الأيسر، فتبدو البداية سهلة على نحو خادع. العبه أدناه، أو اطبعه، أو اقرأ حل المحرك."
+msgstr "Platinum Blonde لغز سودوكو ذو 21 معطى بُني خصيصًا لبلوغ أعلى مقياس Sudoku Explainer، ويُقيَّم عادةً بنحو SE 10.9 — أعلى من AI Escargot وأدنى من Everest وGolden Nugget. تمتد معطياته في شريط من الركن العلوي الأيمن إلى الركن السفلي الأيسر، فتبدو البداية سهلة على نحو خادع. العبه أدناه، أو اطبعه، أو اقرأ حل المحرك بالإنجليزية."
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "Platinum Blonde is a computer-generated puzzle built specifically to push the SE scale, commonly cited at roughly SE 10.9. Its 21 givens run in a band from the top-right corner to the bottom-left, so the opening looks deceptively open — the difficulty only shows up once ordinary subset and fish techniques run out and the solve has to fall back on chains and coloring nets that span the whole board at once. Source: <0>sci.math, “Platinum Blonde”</0>."

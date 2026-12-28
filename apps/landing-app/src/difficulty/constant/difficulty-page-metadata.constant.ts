@@ -8,12 +8,16 @@ import { mediumSudokuPageMetadata } from "../metadata/medium-sudoku-page.metadat
 import { newbieSudokuPageMetadata } from "../metadata/newbie-sudoku-page.metadata.ts";
 import { nightmareSudokuPageMetadata } from "../metadata/nightmare-sudoku-page.metadata.ts";
 
-export const DIFFICULTY_PAGE_PATHS: Record<DifficultyEnum, string> = {
-  [DifficultyEnum.Newbie]: newbieSudokuPageMetadata.path,
-  [DifficultyEnum.Easy]: easySudokuPageMetadata.path,
-  [DifficultyEnum.Medium]: mediumSudokuPageMetadata.path,
-  [DifficultyEnum.Hard]: hardSudokuPageMetadata.path,
-  [DifficultyEnum.Nightmare]: nightmareSudokuPageMetadata.path,
-  [DifficultyEnum.Hell]: hellSudokuPageMetadata.path,
-  [DifficultyEnum.Infinity]: infinitySudokuPageMetadata.path,
+import type { PageMetadataInterface } from "../../seo/interface/page-metadata.interface.ts";
+
+export const DIFFICULTY_PAGE_METADATA: Readonly<
+  Record<DifficultyEnum, PageMetadataInterface>
+> = {
+  [DifficultyEnum.Newbie]: newbieSudokuPageMetadata,
+  [DifficultyEnum.Easy]: easySudokuPageMetadata,
+  [DifficultyEnum.Medium]: mediumSudokuPageMetadata,
+  [DifficultyEnum.Hard]: hardSudokuPageMetadata,
+  [DifficultyEnum.Nightmare]: nightmareSudokuPageMetadata,
+  [DifficultyEnum.Hell]: hellSudokuPageMetadata,
+  [DifficultyEnum.Infinity]: infinitySudokuPageMetadata,
 };

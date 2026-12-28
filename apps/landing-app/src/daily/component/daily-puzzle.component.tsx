@@ -8,7 +8,7 @@ import Link from "next/link";
 
 import { PlayablePuzzleBoard } from "../../difficulty/component/playable-puzzle-board.component.tsx";
 import { DIFFICULTY_NAMES } from "../../difficulty/constant/difficulty-names.constant.ts";
-import { DIFFICULTY_PAGE_PATHS } from "../../difficulty/constant/difficulty-page-paths.constant.ts";
+import { DIFFICULTY_PAGE_METADATA } from "../../difficulty/constant/difficulty-page-metadata.constant.ts";
 import { ChatPlayButtons } from "../../product/component/chat-play-buttons.component.tsx";
 import { buildChatPlayLabels } from "../../product/util/build-chat-play-labels.util.ts";
 import { countClues } from "../../puzzle/util/count-clues.util.ts";
@@ -39,7 +39,7 @@ export const DailyPuzzle = ({ date }: Props) => {
     <>
       <p>
         The daily sudoku for {formattedDate} is a{" "}
-        <Link href={DIFFICULTY_PAGE_PATHS[difficulty]}>{difficultyName}</Link> puzzle with{" "}
+        <Link href={DIFFICULTY_PAGE_METADATA[difficulty].path}>{difficultyName}</Link> puzzle with{" "}
         {countClues(puzzle.sudokuString)} clues and an SE rating of {ratingLabel}. It is the same
         grid the Suuudokuuu app serves as its daily challenge that day, everywhere in the world: the
         board is forged from the UTC date alone, so the app, this page and the archive all arrive at
