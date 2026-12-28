@@ -17,15 +17,13 @@ jobs:
       e2e-dir: e2e
       install-command: npm ci
       e2e-command: |-
-        shot() { xcrun simctl io "$E2E_DEVICE" screenshot "$RUNNER_TEMP/shot.png" && sips -Z 900 -s format jpeg "$RUNNER_TEMP/shot.png" --out "$RUNNER_TEMP/shot.jpg" >/dev/null && echo "SHOT:$(base64 < "$RUNNER_TEMP/shot.jpg" | tr -d '[:space:]')"; }
+        xcrun simctl io "$E2E_DEVICE" recordVideo --codec h264 --force "$RUNNER_TEMP/run.mov" & recorder=$!
         npx e2e run --target ios; code=$?
-        cat .e2e/results/*/trace.md 2>/dev/null | head -150
-        echo "--- load"; uptime
-        xcrun simctl launch "$E2E_DEVICE" com.example.myapp; sleep 3; shot
-        [ "$code" = 0 ] && exit 0
-        npx agent-device open com.example.myapp --platform ios --udid "$E2E_DEVICE" --session diag
-        for i in 1 2 3; do date +%T; npx agent-device snapshot --platform ios --udid "$E2E_DEVICE" --session diag 2>&1 | head -40; done; date +%T
-        npx agent-device close --session diag
+        xcrun simctl io "$E2E_DEVICE" screenshot "$RUNNER_TEMP/shot.png" && sips -Z 1200 -s format jpeg "$RUNNER_TEMP/shot.png" --out "$RUNNER_TEMP/shot.jpg" >/dev/null && echo "SHOT:$(base64 < "$RUNNER_TEMP/shot.jpg" | tr -d '[:space:]')"
+        kill -INT "$recorder"; wait "$recorder" || true
+        avconvert --source "$RUNNER_TEMP/run.mov" --preset Preset640x480 --output "$RUNNER_TEMP/run.mp4" --replace >/dev/null; ls -l "$RUNNER_TEMP"/run.*
+        base64 < "$RUNNER_TEMP/run.mp4" | tr -d '[:space:]' | fold -w 8000 | sed 's/^/VIDEO:/'; echo
+        [ "$code" = 0 ] || cat .e2e/results/*/trace.md | head -100
         exit $code
       simulator-device: iPhone 17 Pro
       e2e-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
