@@ -15,6 +15,7 @@ const MAXIMUM_EMPTY_SHARE = 0.1;
 const MINIMUM_OUTSIDE_RATIO = 0.7;
 const MINIMUM_OUTSIDE_DEPTH = 0.5;
 const MAXIMUM_SIDE_RATIO = 2;
+const NEAR_PART = 0.4;
 const HALF_BOX_MARGIN = 0.5;
 const MINIMUM_VISIBLE_SHARE = 0.4;
 const MAXIMUM_HIDDEN_CELLS = 2;
@@ -60,10 +61,13 @@ export const hasNineCells = (
 
       return ink - paper || 0;
     };
-    const measureLineDepth = (cell: number, line: number): number =>
-      SAMPLES.map((sample) => readLineDepth(line * CELL_SIZE, (cell + sample) * CELL_SIZE)).sort(
-        (first, second) => second - first,
-      )[COVERED_SAMPLE] ?? 0;
+    const measureLineDepth = (cell: number, line: number, nearPart = 1): number =>
+      SAMPLES.map((sample) => {
+        const distance = sample * nearPart;
+        const along = cell * CELL_SIZE < CENTER ? cell + 1 - distance : cell + distance;
+
+        return readLineDepth(line * CELL_SIZE, along * CELL_SIZE);
+      }).sort((first, second) => second - first)[COVERED_SAMPLE] ?? 0;
     const measureLineShare = (
       cell: number,
       lines: readonly number[],
@@ -95,7 +99,13 @@ export const hasNineCells = (
 
     return {
       hasFewerCells: emptyCells.length > MAXIMUM_HIDDEN_CELLS,
-      hasEmptyEdge: emptyCells.some((cell) => OUTER_CELLS.includes(cell)),
+      hasEmptyEdge: emptyCells.some(
+        (cell) =>
+          OUTER_CELLS.includes(cell) &&
+          LINES.filter((line) => measureLineDepth(cell, line, NEAR_PART) >= MINIMUM_LINE_DEPTH)
+            .length <=
+            MAXIMUM_EMPTY_SHARE * LINES.length,
+      ),
       hasMoreCells:
         visibleShare >= MINIMUM_VISIBLE_SHARE &&
         OUTSIDE_CELLS.some(

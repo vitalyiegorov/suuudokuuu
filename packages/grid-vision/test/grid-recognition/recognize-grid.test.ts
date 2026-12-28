@@ -223,6 +223,10 @@ describe("recognizeGrid", () => {
     [-1, 0],
     [0, 1],
     [0, -1],
+    [1, 1],
+    [-1, 1],
+    [1, -1],
+    [-1, -1],
   ])(
     "should read a board cut off by the surrounding page at (%i, %i)",
     (directionX, directionY) => {
