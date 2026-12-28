@@ -71,6 +71,12 @@ const ANDROID_STATUS_BAR = [
   "am broadcast -a com.android.systemui.demo -e command notifications -e visible false",
 ].join(" && ");
 
+const ANDROID_PHONE_DISPLAY = "wm size 1080x2340 && wm density 440";
+const ANDROID_TABLET_DISPLAYS: Record<string, string> = {
+  "7": "wm size 1200x1920 && wm density 320",
+  "10": "wm size 1600x2560 && wm density 320",
+};
+
 interface Scene {
   readonly seed?: {
     readonly sceneState?: string | undefined;
@@ -216,6 +222,11 @@ class Media extends Suuudokuuu {
           `cmd uimode night ${cell.appearance === "dark" ? "yes" : "no"}`,
         ]));
     await this.start(sceneDatabase(cell, scene.seed));
+    if (process.env.SCREENSHOT_DEVICE?.startsWith("iPad") === true) {
+      await this.ctx.device.unstable_raw.client.command.orientation({
+        orientation: "landscape-left",
+      });
+    }
     await scene.run(this, cell);
     await sleep(SETTLE_MS);
     await this.screenshot(cell.path);
@@ -232,7 +243,10 @@ class Media extends Suuudokuuu {
 
   private async prepareDisplay(lease: string): Promise<void> {
     if (this.ctx.device.unstable_raw.platform === "android") {
-      await mustExec(this.api, lease, ["shell", "wm size 1080x2340 && wm density 440"]);
+      const tablet = process.env.SCREENSHOT_TABLET;
+      const display =
+        tablet === undefined ? ANDROID_PHONE_DISPLAY : ANDROID_TABLET_DISPLAYS[tablet];
+      await mustExec(this.api, lease, ["shell", display ?? fail(`no ${tablet}-inch tablet`)]);
     }
     if (process.env.SCREENSHOT_STATUS_BAR === "real") {
       return;

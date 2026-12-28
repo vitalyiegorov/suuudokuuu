@@ -51,8 +51,15 @@ function parseCell(value: unknown, index: number, sceneTests: readonly string[])
   return { test, locale, appearance, path };
 }
 
-const rawDirectory = (platform: string, device: string): string[] =>
-  platform === "android" ? ["android"] : ["ios", device.startsWith("iPad") ? "ipad" : "iphone"];
+const rawDirectory = (env: NodeJS.ProcessEnv): string[] => {
+  if (env.SCREENSHOT_PLATFORM === "android") {
+    return env.SCREENSHOT_TABLET === undefined
+      ? ["android"]
+      : [`tablet${env.SCREENSHOT_TABLET}`, "android"];
+  }
+
+  return ["ios", env.SCREENSHOT_DEVICE?.startsWith("iPad") === true ? "ipad-landscape" : "iphone"];
+};
 
 export function plan(
   sceneTests: readonly string[],
@@ -67,11 +74,7 @@ export function plan(
     return parsed.map((cell, index) => parseCell(cell, index, sceneTests));
   }
   const scenes = list(env.SCREENSHOT_SCENES, sceneTests.join(","));
-  const platform = env.SCREENSHOT_PLATFORM ?? "ios";
-  const root = resolve(
-    join(import.meta.dirname, "../../.e2e/media/raw"),
-    ...rawDirectory(platform, env.SCREENSHOT_DEVICE ?? ""),
-  );
+  const root = resolve(join(import.meta.dirname, "../../.e2e/media/raw"), ...rawDirectory(env));
 
   return scenes.flatMap((test) =>
     list(env.SCREENSHOT_LOCALES, "en").flatMap((locale) =>
