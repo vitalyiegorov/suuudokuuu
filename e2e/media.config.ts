@@ -7,6 +7,7 @@ export default {
   tests: "media/**/*.e2e.ts",
   targets: [
     mediaTarget("ios", process.env.SCREENSHOT_DEVICE ?? "iPhone 17 Pro Max", {
+      osVersion: "26.2",
       deviceMode: "full",
       iosScreenshotBackend: "runner",
     }),

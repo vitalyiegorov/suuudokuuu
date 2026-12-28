@@ -34,23 +34,31 @@ SIMLOCK_URL=https://simlock.vitaliiyehorov.dev SIMLOCK_TOKEN=<token> E2E_APP_PAT
   SCREENSHOT_PLATFORM=android SCREENSHOT_LOCALES=de \
   npx e2e run --config media.config.ts --target android
 
-# 3. Hand the raws to compose and compose the store sets (staging dir, swap-on-success):
+# 3. iPad landscape, both appearances: step 1 with
+#    SCREENSHOT_DEVICE='iPad Pro 13-inch (M5)' SCREENSHOT_SCENES=hero-board,hell,challenge-live,editor,infinity,home
+#    Play tablets, dark only: step 2, once with SCREENSHOT_TABLET=7 and once with SCREENSHOT_TABLET=10, and
+#    SCREENSHOT_SCENES=hero-board,challenge-live,editor,replay,stats
+
+# 4. Hand the raws to compose and compose the store sets (staging dir, swap-on-success):
 cd .. && rsync -a e2e/.e2e/media/raw/ apps/game-app/fastlane/screenshots/raw/
 bash apps/game-app/fastlane/screenshots/design/compose-screenshots.sh de-DE all
+bash apps/game-app/fastlane/screenshots/design/compose-screenshots.sh de-DE tablet
 bash apps/game-app/fastlane/screenshots/design/compose-screenshots.sh de-DE duo   # from the iPhone raws
 ```
 
 `SCREENSHOT_SCENES` narrows the scenes (default: every scene in `SCENES`),
 `SCREENSHOT_LOCALES` the locales (default `en`), and `SCREENSHOT_APPEARANCES`
 the appearances (default `dark`). `SCREENSHOT_DEVICE` picks the leased model
-and, for an iPad, the `ipad` raw directory. `SCREENSHOT_PLATFORM=android`
-must accompany `--target android`: it selects the `android` raw directory.
+and, for an iPad, landscape and the `ipad-landscape` raw directory.
+`SCREENSHOT_PLATFORM=android` must accompany `--target android`: it selects the
+`android` raw directory. `SCREENSHOT_TABLET=7` or `10` gives the emulator the
+display of a 7" or 10" tablet and selects `tablet7/android` or `tablet10/android`.
 The cells are sharded over the four `media/capture-*.e2e.ts` files, so
 `E2E_WORKERS` leases that many devices in parallel. Get a token as
 `~/.agent-config/simlock.md` describes.
 
-Raws land at `e2e/.e2e/media/raw/ios/{iphone,ipad}/<locale>/<appearance>/<NN-scene>.png`
-and `e2e/.e2e/media/raw/android/<locale>/<appearance>/<NN-scene>.png`, the same
+Raws land at `e2e/.e2e/media/raw/ios/{iphone,ipad-landscape}/<locale>/<appearance>/<NN-scene>.png`
+and `e2e/.e2e/media/raw/{android,tablet7/android,tablet10/android}/<locale>/<appearance>/<NN-scene>.png`, the same
 layout `compose-screenshots.sh` reads under the gitignored
 `apps/game-app/fastlane/screenshots/raw/`.
 
@@ -100,11 +108,6 @@ scripted game and logs each tap, and `scripts/compose-app-preview.ts` cuts the
 recording to human pacing with tap indicators, into the `app-store-preview`
 artifact. The recorded taps are listed in `e2e/support/suuudokuuu/preview.ts`. Put its `01_IPHONE_67.mp4` at `fastlane/app-previews/en-US/` for the
 `ios_app_previews` lane.
-
-The capture does not produce the iPad landscape raws (`raw/ios/ipad-landscape`)
-or the Play tablet raws (`raw/tablet7`, `raw/tablet10`) the compose script
-reads for those sets: the simulator is not rotated and Android has one raw
-root. Recapturing those sets needs that support added to `media.ts` first.
 
 ## Why it is built this way
 

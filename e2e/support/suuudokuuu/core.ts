@@ -275,9 +275,7 @@ export class Suuudokuuu {
     );
     await phase("launch", async () => {
       await this.ctx.app.open();
-      await expectId(this.ctx, "MainTabSelectors.Play", WAIT_LAUNCH);
-      await tapId(this.ctx, "MainTabSelectors.Play");
-      await expectId(this.ctx, "HomeScreenSelectors.Root", WAIT_SLOW);
+      await expectId(this.ctx, "HomeScreenSelectors.Root", WAIT_LAUNCH);
     });
   }
 

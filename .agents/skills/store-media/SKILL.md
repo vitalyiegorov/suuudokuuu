@@ -114,10 +114,9 @@ without it, plain English fallback.
 
 Screenshots, end to end:
 
-1. Capture: the iPhone and Android commands are in
+1. Capture: the iPhone, iPad, Android phone and tablet commands are in
    `tests/app-tests/docs/store-screenshot-capture.md`; copy the raws from
-   `e2e/.e2e/media/raw/` into `apps/game-app/fastlane/screenshots/raw/`. The
-   capture does not produce iPad landscape or Play tablet raws yet.
+   `e2e/.e2e/media/raw/` into `apps/game-app/fastlane/screenshots/raw/`.
 2. Compose: `bash apps/game-app/fastlane/screenshots/design/compose-screenshots.sh en-US all`
    (second arg `light|dark|all|android`); mechanics and the never-clear-first
    rule are in the capture doc's "Compose and verify". Scene manifests are
