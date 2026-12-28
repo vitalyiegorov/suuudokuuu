@@ -1,0 +1,21 @@
+name: One Mac proof
+on:
+  push:
+    branches: [exp/421-fixture]
+permissions: {}
+jobs:
+  ios:
+    permissions:
+      contents: read
+      packages: write
+      actions: read
+    uses: rnw-community/mobile-ci/.github/workflows/ios-e2e.yml@a349b136d2985b9144e6f9cbab96af5ccd35be26 # exp/421-proof
+    with:
+      targets: >-
+        [{"name":"app","appDir":".","workspace":"MyApp.xcworkspace","scheme":"MyApp","appId":"com.example.myapp","prebuildCommand":"npx expo prebuild -p ios"}]
+      e2e-dir: e2e
+      install-command: npm ci
+      simulator-device: iPhone 17 Pro
+      e2e-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
+      build-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
+      repack-runner-labels: '["ubuntu-latest"]'
