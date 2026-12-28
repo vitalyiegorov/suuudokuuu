@@ -16,6 +16,15 @@ jobs:
       base-backend: artifact
       e2e-dir: e2e
       install-command: npm ci
+      e2e-command: |-
+        npx e2e run --target ios && exit 0
+        code=$?
+        cat .e2e/results/*/trace.md | head -150
+        echo "--- load"; uptime; sysctl hw.ncpu hw.memsize vm.swapusage
+        echo "--- app"; xcrun simctl launch --console-pty "$E2E_DEVICE" com.example.myapp & sleep 8; kill %1
+        npx agent-device snapshot --platform ios --udid "$E2E_DEVICE" 2>&1 | head -60
+        xcrun simctl io "$E2E_DEVICE" screenshot shot.png && sips -Z 400 -s format jpeg shot.png --out shot.jpg >/dev/null && echo "SHOT:$(base64 < shot.jpg | tr -d '\n')"
+        exit $code
       simulator-device: iPhone 17 Pro
       e2e-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
       build-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
