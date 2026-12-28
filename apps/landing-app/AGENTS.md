@@ -243,6 +243,10 @@ To add a technique page:
 - `field-dom` ships no strings. `buildFieldLabels` in `src/technique/util/build-field-labels.util.ts` supplies every control label, and `renderTechniqueNarration` turns the structured `{ technique, cells, values }` payload into prose generically for all 31 pages. Do not hand-write per-technique narration.
 - Theming happens by overriding `--field-*` custom properties on `.technique-embed__live` in `global.css`. The packaged stylesheet is wrapped in `@layer field-dom`, so the unlayered landing rules win. Map every colour to the existing `--landing-*` token so the live board matches the static table.
 
+## The solver's puzzle entry
+
+`parsePuzzleText` from `@suuudokuuu/encoder` finds the puzzle in pasted text and links, the same reader the app's import screen and the MCP tools use. `readPuzzleEntryCells` calls it first and counts cells itself only when it finds nothing, for two reasons: the panel tells the reader how many cells their text holds, and it accepts `x` as a blank. The shared reader rejects `x`, because in free text it is part of "9x9" or "X-Wing".
+
 ## The difficulty board island
 
 Every `/sudoku/<tier>` lander renders `DifficultyBoard difficulty=` directly under its heading, with the caption copy as children. The home page continues the board of its story in `PlayablePuzzleBoard`. It is the same intent-gated pattern as the technique island, sized for a first screen on mobile.

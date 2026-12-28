@@ -1,3 +1,5 @@
+import { parsePuzzleText } from "@suuudokuuu/encoder";
+
 import { ENTRY_DIGIT_PATTERN } from "../constant/entry-digit-pattern.constant.ts";
 import { ENTRY_GRID } from "../constant/entry-grid.constant.ts";
 
@@ -18,7 +20,10 @@ const isSeparatorLine = (line: string): boolean =>
   (BOX_CORNER_PATTERN.test(line) || readLineCells(line).length > ENTRY_GRID.SIZE);
 
 export const readPuzzleEntryCells = (value: string): string[] =>
-  value
-    .split(LINE_BREAK_PATTERN)
-    .filter((line) => !isSeparatorLine(line))
-    .flatMap(readLineCells);
+  Array.from(
+    parsePuzzleText(value) ??
+      value
+        .split(LINE_BREAK_PATTERN)
+        .filter((line) => !isSeparatorLine(line))
+        .flatMap(readLineCells),
+  );

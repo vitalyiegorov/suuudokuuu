@@ -33,6 +33,17 @@ const separatedPuzzleEntry = [
   "7-3|-18|---",
 ].join("\n");
 
+const originalPuzzlePrompt = `Use Suuudokuuu to play this Sudoku: ${pastedPuzzle.replaceAll("0", ".")}`;
+const pastedPuzzleRows = Array.from(pastedPuzzle.matchAll(/.{9}/gu), ([row]) => row);
+const recognizedPastes = [
+  {
+    source: "a link from another sudoku site",
+    text: `https://www.sudokuwiki.org/sudoku.htm?bd=${pastedPuzzle}`,
+  },
+  { source: "a grid under a numbered title", text: `Puzzle 1\n${pastedPuzzleRows.join("\n")}` },
+  { source: "a grid with x for blanks", text: pastedPuzzle.replaceAll("0", "x") },
+];
+
 const holdScripts = async (page: Page): Promise<() => void> => {
   const { promise: scriptsReleased, resolve: releaseScripts } = Promise.withResolvers<null>();
   await page.route("**/*.js", async (route) => {
@@ -103,7 +114,6 @@ test("steps through a pasted puzzle from the first move to the finished grid", a
   await page.getByRole("button", { name: "Solve step by step" }).click();
 
   await expect(page.locator(".solver-result .solver-output")).toContainText("SE rating");
-  const originalPuzzlePrompt = `Use Suuudokuuu to play this Sudoku: ${pastedPuzzle.replaceAll("0", ".")}`;
   await expect(page.getByRole("link", { name: "Play in ChatGPT" })).toHaveAttribute(
     "href",
     `https://chatgpt.com/?q=${encodeURIComponent(originalPuzzlePrompt)}`,
@@ -150,6 +160,19 @@ test("reads dashes as blanks and ignores box separators in a pasted grid", async
     "Verified unique",
   );
 });
+
+for (const { source, text } of recognizedPastes) {
+  test(`reads the puzzle from ${source}`, async ({ page }) => {
+    await page.goto(solverPagePath);
+    await page.locator(".solver-entry__input").fill(text);
+    await page.getByRole("button", { name: "Solve step by step" }).click();
+
+    await expect(page.getByRole("link", { name: "Play in ChatGPT" })).toHaveAttribute(
+      "href",
+      `https://chatgpt.com/?q=${encodeURIComponent(originalPuzzlePrompt)}`,
+    );
+  });
+}
 
 test("imports a puzzle from a Suuudokuuu share link", async ({ page }) => {
   await page.goto(solverPagePath);
