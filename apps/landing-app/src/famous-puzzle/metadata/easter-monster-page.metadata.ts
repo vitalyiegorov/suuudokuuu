@@ -8,7 +8,7 @@ export const easterMonsterPageMetadata: PageMetadataInterface = {
   metaDescription:
     "Play the Easter Monster sudoku online, the record grid solved by hand in 2008: the 21-clue board, a printable PDF and an engine walkthrough of every step.",
   publishedAt: "2026-10-15T00:00:00.000Z",
-  updatedAt: "2026-10-15T00:00:00.000Z",
+  updatedAt: "2026-12-28T00:00:00.000Z",
   changeFrequency: "monthly",
   priority: 0.6,
   translations: {

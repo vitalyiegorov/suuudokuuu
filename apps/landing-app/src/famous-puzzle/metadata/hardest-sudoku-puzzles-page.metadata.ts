@@ -8,7 +8,7 @@ export const hardestSudokuPuzzlesPageMetadata: PageMetadataInterface = {
   metaDescription:
     "What is the hardest sudoku? Everest, Golden Nugget and Kolk top the SE scale at 11.9. See 7 record puzzles with sourced SE ratings and play them online.",
   publishedAt: "2026-08-11T00:00:00.000Z",
-  updatedAt: "2026-11-02T00:00:00.000Z",
+  updatedAt: "2026-12-28T00:00:00.000Z",
   changeFrequency: "monthly",
   priority: 0.8,
   translations: {

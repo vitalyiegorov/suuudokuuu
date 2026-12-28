@@ -22,6 +22,7 @@ import { messages as ukrainianMessages } from "../locales/uk/messages.ts";
 import { messages as urduMessages } from "../locales/ur/messages.ts";
 import { messages as chineseMessages } from "../locales/zh/messages.ts";
 
+import type { GUIDE_LOCALES } from "../constant/guide-locales.constant.ts";
 import type { LocaleType } from "../type/locale.type.ts";
 import type { Messages } from "@lingui/core";
 
@@ -41,7 +42,9 @@ const LOCALE_MESSAGES: Readonly<Record<LocaleType, Messages>> = {
   zh: chineseMessages,
 };
 
-const GUIDE_MESSAGES: Readonly<Partial<Record<LocaleType, Messages>>> = {
+const GUIDE_MESSAGES: Readonly<
+  Partial<Record<LocaleType, Messages>> & Record<(typeof GUIDE_LOCALES)[number], Messages>
+> = {
   en: englishGuideMessages,
   ar: arabicGuideMessages,
   de: germanGuideMessages,
