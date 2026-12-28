@@ -12,5 +12,7 @@ export default {
             app: { bundleId: process.env.E2E_APP_ID ?? 'com.example.myapp' }
         }
     ],
+    // A fresh simulator in a small VM needs more than the default 5 seconds.
+    assertionTimeout: 30_000,
     retries: Number(process.env.E2E_RETRIES ?? 0)
 } satisfies E2EConfig;

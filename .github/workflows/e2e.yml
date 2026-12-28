@@ -13,17 +13,19 @@ jobs:
     with:
       targets: >-
         [{"name":"app","appDir":".","workspace":"MyApp.xcworkspace","scheme":"MyApp","appId":"com.example.myapp","prebuildCommand":"npx expo prebuild -p ios"}]
-      base-backend: artifact
+      base-flavor: exp421
       e2e-dir: e2e
       install-command: npm ci
       e2e-command: |-
-        npx e2e run --target ios && exit 0
-        code=$?
-        cat .e2e/results/*/trace.md | head -150
-        echo "--- load"; uptime; sysctl hw.ncpu hw.memsize vm.swapusage
-        echo "--- app"; xcrun simctl launch --console-pty "$E2E_DEVICE" com.example.myapp & sleep 8; kill %1
-        npx agent-device snapshot --platform ios --udid "$E2E_DEVICE" 2>&1 | head -60
-        xcrun simctl io "$E2E_DEVICE" screenshot shot.png && sips -Z 400 -s format jpeg shot.png --out shot.jpg >/dev/null && echo "SHOT:$(base64 < shot.jpg | tr -d '\n')"
+        shot() { xcrun simctl io "$E2E_DEVICE" screenshot "$RUNNER_TEMP/shot.png" && sips -Z 900 -s format jpeg "$RUNNER_TEMP/shot.png" --out "$RUNNER_TEMP/shot.jpg" >/dev/null && echo "SHOT:$(base64 < "$RUNNER_TEMP/shot.jpg" | tr -d '[:space:]')"; }
+        npx e2e run --target ios; code=$?
+        cat .e2e/results/*/trace.md 2>/dev/null | head -150
+        echo "--- load"; uptime
+        xcrun simctl launch "$E2E_DEVICE" com.example.myapp; sleep 3; shot
+        [ "$code" = 0 ] && exit 0
+        npx agent-device open com.example.myapp --platform ios --udid "$E2E_DEVICE" --session diag
+        for i in 1 2 3; do date +%T; npx agent-device snapshot --platform ios --udid "$E2E_DEVICE" --session diag 2>&1 | head -40; done; date +%T
+        npx agent-device close --session diag
         exit $code
       simulator-device: iPhone 17 Pro
       e2e-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
