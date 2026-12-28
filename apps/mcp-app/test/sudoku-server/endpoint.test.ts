@@ -265,9 +265,9 @@ it.effect("explains a logical move and respects the current grid", () =>
     });
 
     expect(result.structuredContent).toEqual<unknown>(
-      expect.objectContaining({ technique: "Naked Single", targets: [{ cell: "r5c5", digit: 5 }] }),
+      expect.objectContaining({ technique: "Hidden Single", targets: [{ cell: "r7c1", digit: 9 }] }),
     );
-    expect(JSON.stringify(result.content)).toContain("Place 5 at r5c5");
+    expect(JSON.stringify(result.content)).toContain("Place 9 at r7c1");
     expect(complete.structuredContent).toStrictEqual({
       steps: [],
       explanation: "The grid is complete.",
@@ -284,14 +284,6 @@ it.effect("explains a placement reached through a candidate elimination", () =>
     const { technique, steps, targets } = result.structuredContent;
 
     expect(steps).toStrictEqual([
-      {
-        technique: "Pointing Pair",
-        kind: "elimination",
-        targets: [
-          { cell: "r1c1", digit: 2 },
-          { cell: "r1c3", digit: 2 },
-        ],
-      },
       {
         technique: "Pointing Pair",
         kind: "elimination",

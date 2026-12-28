@@ -444,30 +444,30 @@
         "content": [
           {
             "type": "text",
-            "text": "Place 5 at r5c5 using Naked Single. It is the only remaining candidate in that cell."
+            "text": "Place 9 at r7c1 using Hidden Single. It is the only cell that can hold 9 in one of its units."
           }
         ],
         "structuredContent": {
-          "technique": "Naked Single",
+          "technique": "Hidden Single",
           "targets": [
             {
-              "cell": "r5c5",
-              "digit": 5
+              "cell": "r7c1",
+              "digit": 9
             }
           ],
           "steps": [
             {
-              "technique": "Naked Single",
+              "technique": "Hidden Single",
               "targets": [
                 {
-                  "cell": "r5c5",
-                  "digit": 5
+                  "cell": "r7c1",
+                  "digit": 9
                 }
               ],
               "kind": "placement"
             }
           ],
-          "explanation": "Place 5 at r5c5 using Naked Single. It is the only remaining candidate in that cell."
+          "explanation": "Place 9 at r7c1 using Hidden Single. It is the only cell that can hold 9 in one of its units."
         }
       }
     },
@@ -496,7 +496,7 @@
         "content": [
           {
             "type": "text",
-            "text": "Place 4 at r3c2 using Hidden Single. It is the only cell that can hold 4 in one of its units.\nPointing Pair rules out 2 at r1c1, 2 at r1c3.\nPointing Pair rules out 4 at r1c7, 4 at r3c7."
+            "text": "Place 4 at r3c2 using Hidden Single. It is the only cell that can hold 4 in one of its units.\nPointing Pair rules out 4 at r1c7, 4 at r3c7."
           }
         ],
         "structuredContent": {
@@ -508,20 +508,6 @@
             }
           ],
           "steps": [
-            {
-              "technique": "Pointing Pair",
-              "kind": "elimination",
-              "targets": [
-                {
-                  "cell": "r1c1",
-                  "digit": 2
-                },
-                {
-                  "cell": "r1c3",
-                  "digit": 2
-                }
-              ]
-            },
             {
               "technique": "Pointing Pair",
               "kind": "elimination",
@@ -547,7 +533,7 @@
               "kind": "placement"
             }
           ],
-          "explanation": "Place 4 at r3c2 using Hidden Single. It is the only cell that can hold 4 in one of its units.\nPointing Pair rules out 2 at r1c1, 2 at r1c3.\nPointing Pair rules out 4 at r1c7, 4 at r3c7."
+          "explanation": "Place 4 at r3c2 using Hidden Single. It is the only cell that can hold 4 in one of its units.\nPointing Pair rules out 4 at r1c7, 4 at r3c7."
         }
       }
     },
