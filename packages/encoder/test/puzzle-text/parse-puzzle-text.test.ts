@@ -215,6 +215,8 @@ describe("parsePuzzleText", () => {
     ["a grid under a title with a clock time", `Puzzle 123 00:12:34\n${rows.join("\n")}`],
     ["a grid under a nine-character date", `26.6.2026\n${rows.join("\n")}`],
     ["a grid under a date and time", `28/12/26 9:05\n${rows.join("\n")}`],
+    ["a grid under a title with two years", `Sudoku 2025-2026\n${rows.join("\n")}`],
+    ["a string broken by a line wrap", `${puzzle.slice(0, 72)}\n${puzzle.slice(72)}`],
     ["a numbered grid", `Puzzle 1\n${rows.join("\n")}`],
     [
       "a numbered grid with spaced cells",

@@ -7,6 +7,7 @@ import { GRID_SIZE } from "../../@generic/constant/grid-size.constant.ts";
 const DASHED_ROW = "-".repeat(GRID_SIZE);
 const SEPARATED_ROW_COUNT = 11;
 const ROW_PATTERN = /^(?:\d{9}|[1-9.]{9}|[1-9*]{9}|[1-9_]{9}|[1-9-]{9})$/u;
+const GRID_PATTERN = /^[\d.*_-]{81}$/u;
 const WORDS_PATTERN = /\p{L}+/u;
 const TOKEN_DELIMITER_PATTERN = /[\s?&#=/,;|()[\]{}"'`]+/gu;
 
@@ -107,5 +108,9 @@ export const parsePuzzleText = (text: string): string | null => {
     String.fromCharCode(Number(`0x${encoded.slice(1)}`)),
   );
 
-  return readGridLines(decodedText) ?? readTokenGrid(decodedText);
+  const unspacedText = decodedText.replaceAll(/\s/gu, "");
+
+  return GRID_PATTERN.test(unspacedText)
+    ? formatCells(unspacedText)
+    : (readGridLines(decodedText) ?? readTokenGrid(decodedText));
 };
