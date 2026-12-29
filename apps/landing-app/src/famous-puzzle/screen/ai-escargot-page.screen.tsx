@@ -3,11 +3,13 @@ import Link from "next/link";
 
 import { infinitySudokuPageMetadata } from "../../difficulty/metadata/infinity-sudoku-page.metadata.ts";
 import { activateLocale } from "../../i18n/util/activate-locale.util.ts";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { solverPageMetadata } from "../../solver/metadata/solver-page.metadata.ts";
 import { nishioForcingChainPageMetadata } from "../../technique/metadata/nishio-forcing-chain-page.metadata.ts";
 import { FamousPuzzleBoard } from "../component/famous-puzzle-board.component.tsx";
+import { FamousPuzzleFacts } from "../component/famous-puzzle-facts.component.tsx";
 import { FamousPuzzlePageHeader } from "../component/famous-puzzle-page-header.component.tsx";
 import { FamousPuzzleWalkthrough } from "../component/famous-puzzle-walkthrough.component.tsx";
 import { FAMOUS_PUZZLES } from "../constant/famous-puzzles.constant.ts";
@@ -29,7 +31,7 @@ export const AiEscargotPage = ({ locale }: Props) => {
       question: <Trans>Can I play AI Escargot online?</Trans>,
       answer: (
         <Trans>
-          Yes. Press Play this puzzle here on the board above to solve it in the browser, or open it
+          Yes. Press Play AI Escargot here on the board above to solve it in the browser, or open it
           in the free Suuudokuuu app, which also serves it in the{" "}
           <Link href={buildLocalizedPagePath(infinitySudokuPageMetadata)}>Infinity tier</Link>.
         </Trans>
@@ -57,19 +59,24 @@ export const AiEscargotPage = ({ locale }: Props) => {
 
   return (
     <main>
-      <FamousPuzzlePageHeader metadata={aiEscargotPageMetadata} />
-      <p>
-        <Trans>
-          AI Escargot is a 23-clue sudoku that Finnish mathematician Arto Inkala published in 2006
-          and presented as the most difficult sudoku in the world. It is the puzzle most people find
-          first when they search for the hardest sudoku ever made, and you can play it right here:
-          the board below is the original grid, playable in your browser, printable, and solved step
-          by step further down the page.
-        </Trans>
-      </p>
-      <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.AI_ESCARGOT}>
-        <Trans>AI Escargot by Arto Inkala (2006), 23 givens, as published.</Trans>
-      </FamousPuzzleBoard>
+      <PageHero>
+        <FamousPuzzlePageHeader metadata={aiEscargotPageMetadata} />
+        <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.AI_ESCARGOT}>
+          <Trans>AI Escargot by Arto Inkala (2006), 23 givens, as published.</Trans>
+        </FamousPuzzleBoard>
+        <FamousPuzzleFacts puzzle={FAMOUS_PUZZLES.AI_ESCARGOT} />
+        <div className="page-hero__details">
+          <p>
+            <Trans>
+              AI Escargot is a 23-clue sudoku that Finnish mathematician Arto Inkala published in
+              2006 and presented as the most difficult sudoku in the world. It is the puzzle most
+              people find first when they search for the hardest sudoku ever made, and you can play
+              it right here: the board is the original grid, playable in your browser, printable,
+              and solved step by step further down the page.
+            </Trans>
+          </p>
+        </div>
+      </PageHero>
       <h2>
         <Trans>Where AI Escargot comes from</Trans>
       </h2>
@@ -101,7 +108,7 @@ export const AiEscargotPage = ({ locale }: Props) => {
           page.
         </Trans>
       </p>
-      <h2>
+      <h2 id="solution">
         <Trans>The AI Escargot solution, step by step</Trans>
       </h2>
       <FamousPuzzleWalkthrough puzzle={FAMOUS_PUZZLES.AI_ESCARGOT} />

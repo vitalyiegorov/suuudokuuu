@@ -3,8 +3,10 @@ import Link from "next/link";
 
 import { infinitySudokuPageMetadata } from "../../difficulty/metadata/infinity-sudoku-page.metadata.ts";
 import { activateLocale } from "../../i18n/util/activate-locale.util.ts";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { FamousPuzzleBoard } from "../component/famous-puzzle-board.component.tsx";
+import { FamousPuzzleFacts } from "../component/famous-puzzle-facts.component.tsx";
 import { FamousPuzzlePageHeader } from "../component/famous-puzzle-page-header.component.tsx";
 import { FamousPuzzleWalkthrough } from "../component/famous-puzzle-walkthrough.component.tsx";
 import { FAMOUS_PUZZLES } from "../constant/famous-puzzles.constant.ts";
@@ -23,18 +25,23 @@ export const SilverPlatePage = ({ locale }: Props) => {
 
   return (
     <main>
-      <FamousPuzzlePageHeader metadata={silverPlatePageMetadata} />
-      <p>
-        <Trans>
-          Silver Plate is a 21-clue sudoku from the Sudoku Players’ Forum list of the hardest known
-          puzzles, rated SE 11.5 there — a notch below the 11.9 grids at the very top and still far
-          beyond anything a newspaper prints. Play it below, print it, or follow the engine’s
-          solution further down.
-        </Trans>
-      </p>
-      <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.SILVER_PLATE}>
-        <Trans>Silver Plate, 21 givens, as listed on the Sudoku Players’ Forum.</Trans>
-      </FamousPuzzleBoard>
+      <PageHero>
+        <FamousPuzzlePageHeader metadata={silverPlatePageMetadata} />
+        <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.SILVER_PLATE}>
+          <Trans>Silver Plate, 21 givens, as listed on the Sudoku Players’ Forum.</Trans>
+        </FamousPuzzleBoard>
+        <FamousPuzzleFacts puzzle={FAMOUS_PUZZLES.SILVER_PLATE} />
+        <div className="page-hero__details">
+          <p>
+            <Trans>
+              Silver Plate is a 21-clue sudoku from the Sudoku Players’ Forum list of the hardest
+              known puzzles, rated SE 11.5 there — a notch below the 11.9 grids at the very top and
+              still far beyond anything a newspaper prints. Play it here, print it, or follow the
+              engine’s solution further down.
+            </Trans>
+          </p>
+        </div>
+      </PageHero>
       <h2>
         <Trans>Where Silver Plate comes from</Trans>
       </h2>
@@ -61,7 +68,7 @@ export const SilverPlatePage = ({ locale }: Props) => {
           page.
         </Trans>
       </p>
-      <h2>
+      <h2 id="solution">
         <Trans>The Silver Plate solution, step by step</Trans>
       </h2>
       <FamousPuzzleWalkthrough puzzle={FAMOUS_PUZZLES.SILVER_PLATE} />
