@@ -12,6 +12,10 @@ msgstr ""
 msgid "{0, plural, one {# clue} other {# clues}}"
 msgstr "{0, plural, one {# क्लू} other {# क्लू}}"
 
+#: src/difficulty/screen/easy-sudoku-page.screen.tsx
+msgid "{clueCount} clues and one new idea: the hidden single. You never have to guess."
+msgstr "{clueCount} क्लू और एक नया विचार: छिपा एकल। आपको कभी अंदाज़ा नहीं लगाना पड़ता।"
+
 #: src/difficulty/screen/hard-sudoku-page.screen.tsx
 msgid "{clueCount} clues out of 81 cells — only one fewer than Medium, which is exactly why the tier is defined by the techniques it requires rather than by its clue count."
 msgstr "81 सेल में से {clueCount} क्लू — मध्यम से सिर्फ़ एक कम, और यही वजह है कि इस स्तर को क्लू की संख्या से नहीं, बल्कि ज़रूरी तकनीकों से परिभाषित किया जाता है।"
@@ -52,80 +56,61 @@ msgstr "81 सेल में से {clueCount} क्लू, शुरू स
 msgid "{clueCount} clues out of 81 cells, well under a third of the grid."
 msgstr "81 सेल में से {clueCount} क्लू, यानी ग्रिड के एक-तिहाई से भी काफ़ी कम।"
 
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{easyClueCount} clues, and every puzzle needs at least one hidden single, never more. See the <0>Easy sudoku lander</0> to play it digitally."
-msgstr "{easyClueCount} क्लू, और हर पहेली में कम से कम एक छिपा एकल ज़रूरी है, उससे ज़्यादा कभी नहीं। इसे डिजिटल रूप में खेलने के लिए <0>आसान सुडोकू पेज</0> देखें।"
+#: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
+msgid "{clueCount} clues. You need long chains of logic, such as the X-Chain or the XY-Chain."
+msgstr "{clueCount} क्लू। आपको तर्क की लंबी शृंखलाएँ चाहिए, जैसे X-Chain या XY-Chain।"
 
-#: src/printable/component/printable-download-card.component.tsx
-msgid "{fileSizeKilobytes} KB PDF, US Letter"
-msgstr "{fileSizeKilobytes} KB PDF, US Letter"
+#: src/difficulty/screen/hard-sudoku-page.screen.tsx
+msgid "{clueCount} clues. You need notes and patterns such as the X-Wing or the XY-Wing."
+msgstr "{clueCount} क्लू। आपको नोट्स और X-Wing या XY-Wing जैसे पैटर्न चाहिए।"
+
+#: src/difficulty/screen/medium-sudoku-page.screen.tsx
+msgid "{clueCount} clues. You need notes and techniques such as pointing pairs and naked pairs."
+msgstr "{clueCount} क्लू। आपको नोट्स लेने होंगे और संकेतक जोड़ा व खुला जोड़ा जैसी तकनीकें अपनानी होंगी।"
+
+#: src/difficulty/screen/newbie-sudoku-page.screen.tsx
+msgid "{clueCount} of the 81 cells are already filled in. You need no notes and you never have to guess."
+msgstr "81 में से {clueCount} सेल पहले से भरे हैं। आपको न नोट्स की ज़रूरत है, न कभी अंदाज़ा लगाना पड़ता है।"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{hardClueCount} clues, guaranteed to stall on subsets and to yield to fish and wing patterns. See the <0>Hard sudoku lander</0> to play it digitally."
-msgstr "{hardClueCount} क्लू; सबसेट पर अटकना तय है, और फ़िश व विंग पैटर्न से रास्ता खुलता है। इसे डिजिटल रूप में खेलने के लिए <0>कठिन सुडोकू पेज</0> देखें।"
+msgid "{easyClueCount} clues, and every puzzle needs at least one hidden single, never more."
+msgstr "{easyClueCount} क्लू। हर पहेली में कम से कम एक छिपा एकल ढूँढ़ना पड़ता है। इससे कठिन कोई तकनीक नहीं चाहिए।"
+
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "{hardClueCount} clues, guaranteed to stall on subsets and to yield to fish and wing patterns."
+msgstr "{hardClueCount} क्लू; सबसेट पर अटकना तय है, और फ़िश व विंग पैटर्न से रास्ता खुलता है।"
 
 #: src/difficulty/screen/hell-sudoku-page.screen.tsx
 msgid "{hellCorpusSize} verified puzzles with {HELL_CORPUS_MINIMUM_GIVEN_COUNT} to {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} clues, drawn from the tdoku 17-clue catalog and the magictour top1465 list rather than generated fresh."
 msgstr "{HELL_CORPUS_MINIMUM_GIVEN_COUNT} से {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} क्लू वाली {hellCorpusSize} सत्यापित पहेलियाँ, जो नई नहीं बनाई गईं, बल्कि tdoku के 17-क्लू कैटलॉग और magictour की top1465 सूची से ली गई हैं।"
-
-#: src/difficulty/screen/infinity-sudoku-page.screen.tsx
-msgid "{infinityCorpusSize} record puzzles with {INFINITY_MINIMUM_GIVEN_COUNT} to {INFINITY_MAXIMUM_GIVEN_COUNT} clues, published at SE {lowestRatingLabel} to {highestRatingLabel}."
-msgstr "{INFINITY_MINIMUM_GIVEN_COUNT} से {INFINITY_MAXIMUM_GIVEN_COUNT} क्लू वाली {infinityCorpusSize} रिकॉर्ड पहेलियाँ, जो SE {lowestRatingLabel} से {highestRatingLabel} रेटिंग के साथ प्रकाशित हुईं।"
 
 #: src/rating/util/format-se-rating-range.util.ts
 msgid "{lowestLabel} to {highestLabel}{ceilingSuffix}"
 msgstr "{lowestLabel} से {highestLabel}{ceilingSuffix}"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{mediumClueCount} clues, guaranteed to stall on singles and to yield to intersections and subsets. See the <0>Medium sudoku lander</0> to play it digitally."
-msgstr "{mediumClueCount} क्लू; एकल पर अटकना तय है, और इंटरसेक्शन व सबसेट से रास्ता खुलता है। इसे डिजिटल रूप में खेलने के लिए <0>मध्यम सुडोकू पेज</0> देखें।"
+msgid "{mediumClueCount} clues, guaranteed to stall on singles and to yield to intersections and subsets."
+msgstr "{mediumClueCount} क्लू; एकल पर अटकना तय है, और इंटरसेक्शन व सबसेट से रास्ता खुलता है।"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{newbieClueCount} clues, solved with full houses and naked singles alone. See the <0>Newbie sudoku lander</0> to play it digitally."
-msgstr "{newbieClueCount} क्लू, सिर्फ़ अंतिम खाली कोशिका और खुले एकल से हल होने वाली पहेलियाँ। इसे डिजिटल रूप में खेलने के लिए <0>नया खिलाड़ी सुडोकू पेज</0> देखें।"
+msgid "{newbieClueCount} clues, solved with full houses and naked singles alone."
+msgstr "{newbieClueCount} क्लू, सिर्फ़ अंतिम खाली कोशिका और खुले एकल से हल होने वाली पहेलियाँ।"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{nightmareClueCount} clues, guaranteed to stall on wings and to yield to chains and coloring. See the <0>Nightmare sudoku lander</0> to play it digitally."
-msgstr "{nightmareClueCount} क्लू; विंग पर अटकना तय है, और शृंखला व रंगाई से रास्ता खुलता है। इसे डिजिटल रूप में खेलने के लिए <0>दुःस्वप्न सुडोकू पेज</0> देखें।"
+msgid "{nightmareClueCount} clues, guaranteed to stall on wings and to yield to chains and coloring."
+msgstr "{nightmareClueCount} क्लू; विंग पर अटकना तय है, और शृंखला व रंगाई से रास्ता खुलता है।"
+
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "{pageCount, plural, one {# page} other {# pages}}"
+msgstr "{pageCount, plural, one {# पेज} other {# पेज}}"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BLANK_GRID_PAGE_COUNT} pages"
-msgstr "{PRINTABLE_BLANK_GRID_PAGE_COUNT} पेज"
+msgid "{PRINTABLE_BLANK_GRID_PAGE_COUNT, plural, one {# page} other {# pages}}"
+msgstr "{PRINTABLE_BLANK_GRID_PAGE_COUNT, plural, one {# पेज} other {# पेज}}"
 
-#: src/printable/component/printable-tier-card.component.tsx
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_PAGE_COUNT} pages"
-msgstr "{PRINTABLE_BOOKLET_PAGE_COUNT} पेज"
-
-#: src/printable/component/printable-tier-card.component.tsx
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} puzzles"
-msgstr "{PRINTABLE_BOOKLET_SIZE} पहेलियाँ"
-
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages, {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with the solved grids at the back."
-msgstr "{PRINTABLE_BOOKLET_PAGE_COUNT} पेज में {PRINTABLE_BOOKLET_SIZE} पहेलियाँ, हर पेज पर {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}, और हल किए गए ग्रिड सबसे पीछे।"
-
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with the solved grids at the back."
-msgstr "{PRINTABLE_BOOKLET_PAGE_COUNT} पेज में {PRINTABLE_BOOKLET_SIZE} पहेलियाँ, हर पेज पर {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} की छपाई, और हल किए गए ग्रिड सबसे पीछे।"
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "{PRINTABLE_BOOKLET_SIZE, plural, one {# puzzle} other {# puzzles}}"
+msgstr "{PRINTABLE_BOOKLET_SIZE, plural, one {# पहेली} other {# पहेलियाँ}}"
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
@@ -133,20 +118,22 @@ msgstr "{PRINTABLE_BOOKLET_PAGE_COUNT} पेज में {PRINTABLE_BOOKLET_SI
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} puzzles, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with a full solution key."
-msgstr "{PRINTABLE_BOOKLET_SIZE} पहेलियाँ, हर पेज पर {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}, पूरी हल-कुंजी के साथ।"
+msgid "{PRINTABLE_BOOKLET_SIZE} puzzles, printed 1, 2, 4 or 6 to a page, with a full solution key."
+msgstr "{PRINTABLE_BOOKLET_SIZE} पहेलियाँ, हर पेज पर 1, 2, 4 या 6। सभी के हल साथ में हैं।"
+
+#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
+#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
+#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
+#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
+#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
+#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
+#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
+msgid "{PRINTABLE_BOOKLET_SIZE} puzzles. Printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, the book has {PRINTABLE_BOOKLET_PAGE_COUNT} pages, with the solved grids at the back."
+msgstr "{PRINTABLE_BOOKLET_SIZE} पहेलियाँ। हर पेज पर {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} छापने पर बुकलेट {PRINTABLE_BOOKLET_PAGE_COUNT} पेज की होती है, और हल किए गए ग्रिड सबसे पीछे होते हैं।"
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} record puzzles, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with a full solution key."
-msgstr "{PRINTABLE_BOOKLET_SIZE} रिकॉर्ड पहेलियाँ, हर पेज पर {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}, पूरी हल-कुंजी के साथ।"
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{PRINTABLE_LARGE_PRINT_PAGE_COUNT} pages"
-msgstr "{PRINTABLE_LARGE_PRINT_PAGE_COUNT} पेज"
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{PRINTABLE_LARGE_PRINT_SIZE} puzzles"
-msgstr "{PRINTABLE_LARGE_PRINT_SIZE} पहेलियाँ"
+msgid "{PRINTABLE_BOOKLET_SIZE} record puzzles, printed 1, 2, 4 or 6 to a page, with a full solution key."
+msgstr "{PRINTABLE_BOOKLET_SIZE} रिकॉर्ड पहेलियाँ, हर पेज पर 1, 2, 4 या 6। सभी के हल साथ में हैं।"
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "<0>Box rule.</0> Each of the nine 3×3 boxes must contain the digits 1 to 9 exactly once each."
@@ -285,8 +272,8 @@ msgid "A clue, or given, is a digit printed on the board before you start. A can
 msgstr "क्लू, या दिया गया अंक, वह अंक है जो खेल शुरू होने से पहले बोर्ड पर छपा होता है। उम्मीदवार वह अंक है जिसे आप किसी खाली सेल के लिए अब भी सोच रहे हैं, यानी वह जिसे उसकी पंक्ति, कॉलम और बॉक्स फ़िलहाल रोक नहीं रहे।"
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "A cover page states the puzzle and page counts up front, then {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page so a single sheet holds {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} complete grids. The last pages hold every solved grid at the same layout, so checking an answer never means hunting through a different page format. The whole file is vector graphics and a standard PDF font, so it prints cleanly at any size a printer supports. Our published sample of {sampleSize} Easy boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
-msgstr "हर पहेली की शुरुआत में एक कवर पेज पहेलियों और पेजों की संख्या बताता है, फिर {PRINTABLE_BOOKLET_SIZE} पहेलियाँ हर पेज पर {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} की दर से छपती हैं, यानी एक शीट पर {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} पूरे ग्रिड। आखिरी पेजों में हल किए गए सभी ग्रिड उसी लेआउट में हैं, इसलिए जवाब जाँचने के लिए किसी अलग फ़ॉर्मैट में नहीं ढूँढना पड़ता। पूरी फ़ाइल वेक्टर ग्राफ़िक्स और एक मानक PDF फ़ॉन्ट से बनी है, इसलिए प्रिंटर जिस भी आकार को सपोर्ट करे, साफ़ छपती है। हमारे प्रकाशित {sampleSize} आसान बोर्ड के नमूने की माप SE {seRatingRange} है — ये वे आँकड़े हैं जिन्हें <0>सुडोकू कठिनाई रेटिंग गाइड</0> अनुमान से नहीं, सीधे मापकर बताती है।"
+msgid "A cover page states the number of puzzles and how many share a page, then {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page by default, so a single sheet holds {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} complete grids. The last pages hold every solved grid with the number of its puzzle, so an answer is quick to find. The whole file is vector graphics and a standard PDF font, so it prints cleanly at any size a printer supports. Our published sample of {sampleSize} Easy boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
+msgstr "कवर पेज पर पहले ही लिखा होता है कि कुल कितनी पहेलियाँ हैं और हर पेज पर कितनी, फिर {PRINTABLE_BOOKLET_SIZE} पहेलियाँ डिफ़ॉल्ट रूप से हर पेज पर {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} के हिसाब से छपती हैं, यानी एक शीट पर {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} पूरे ग्रिड आते हैं। आखिरी पेजों पर हर हल किया हुआ ग्रिड उसकी पहेली के नंबर के साथ होता है, इसलिए जवाब जल्दी मिल जाता है। पूरी फ़ाइल वेक्टर ग्राफ़िक्स और एक मानक PDF फ़ॉन्ट से बनी है, इसलिए प्रिंटर के किसी भी साइज़ पर साफ़ छपती है। हमारे प्रकाशित नमूने में आसान स्तर की {sampleSize} पहेलियों की रेटिंग SE {seRatingRange} है। <0>सुडोकू कठिनाई रेटिंग गाइड</0> में दिए गए ये आँकड़े सीधे मापे गए हैं, अनुमान पर आधारित नहीं हैं।"
 
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
 msgid "A digit confined to two cells of one box that also share a row or column. It can then be erased from the rest of that row or column, since one of those two cells must hold it."
@@ -312,26 +299,6 @@ msgstr "फ़िश पूरी पंक्तियों या कॉल�
 msgid "A forcing chain, on every board, layered on top of the chains, coloring, fish, wings and subsets the earlier tiers already require. X-Chain, XY-Chain, Simple Coloring and AIC will carry you far, but never all the way through; a <0>Nishio forcing chain</0> is the usual way to break the deadlock."
 msgstr "हर बोर्ड पर एक बाध्यकारी शृंखला, उन शृंखलाओं, रंगाई, फ़िश, विंग और सबसेट के ऊपर जो पिछले स्तर पहले से माँगते हैं। X-Chain, XY-Chain, सरल रंगाई और AIC आपको काफ़ी दूर ले जाएँगी, पर पूरे रास्ते नहीं; गतिरोध तोड़ने का आम तरीक़ा <0>निशियो बाध्यकारी शृंखला</0> है।"
 
-#: src/difficulty/screen/hard-sudoku-page.screen.tsx
-msgid "A Hard board from the same generator the app uses. Play it right here."
-msgstr "ऐप वाले जनरेटर से बना कठिन बोर्ड। इसे यहीं खेलें।"
-
-#: src/difficulty/screen/hell-sudoku-page.screen.tsx
-msgid "A Hell board from the same verified corpus the app uses. Play it right here."
-msgstr "ऐप वाले सत्यापित संग्रह से लिया गया नरक बोर्ड। इसे यहीं खेलें।"
-
-#: src/difficulty/screen/medium-sudoku-page.screen.tsx
-msgid "A Medium board from the same generator the app uses. Play it right here."
-msgstr "ऐप वाले जनरेटर से बना मध्यम बोर्ड। इसे यहीं खेलें।"
-
-#: src/difficulty/screen/newbie-sudoku-page.screen.tsx
-msgid "A Newbie board from the same generator the app uses. Play it right here."
-msgstr "ऐप वाले जनरेटर से बना नया खिलाड़ी बोर्ड। इसे यहीं खेलें।"
-
-#: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
-msgid "A Nightmare board from the same generator the app uses. Play it right here."
-msgstr "ऐप वाले जनरेटर से बना दुःस्वप्न बोर्ड। इसे यहीं खेलें।"
-
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "A well-formed puzzle always has exactly one solution and never requires a guess."
 msgstr "सही ढंग से बनी पहेली का हमेशा ठीक एक ही हल होता है और उसमें कभी अंदाज़ा नहीं लगाना पड़ता।"
@@ -339,6 +306,11 @@ msgstr "सही ढंग से बनी पहेली का हमेश
 #: src/lesson/component/how-to-play-faq.component.tsx
 msgid "A well-formed Sudoku never does. If a puzzle has more than one valid completion it is considered broken, because logic alone can no longer point to a single answer."
 msgstr "सही ढंग से बना सुडोकू ऐसा कभी नहीं होता। अगर किसी पहेली के एक से ज़्यादा वैध हल हों, तो उसे खराब माना जाता है, क्योंकि तब सिर्फ़ तर्क से एक अकेले जवाब तक पहुँचना संभव नहीं रहता।"
+
+#: src/printable/component/printable-book-builder.component.tsx
+#: src/printable/component/printable-download-card.component.tsx
+msgid "A4 or US Letter"
+msgstr "A4 या US Letter"
 
 #: src/chrome/component/site-footer-nav.component.tsx
 msgid "About"
@@ -352,21 +324,9 @@ msgstr "पहले प्लगइन जोड़ें"
 msgid "After that, look at a single blank cell and cross off every digit that already appears in its row, its column and its box. If only one digit survives, that is a <0>naked single</0>, and it can be placed immediately. If a cell still has several candidates left, check whether one of those candidates cannot go anywhere else in the same unit — that is a <1>hidden single</1>, and it is just as safe to place. Together these two patterns solve most of an easy puzzle without any deeper reasoning."
 msgstr "इसके बाद किसी एक खाली सेल को देखें और उसकी पंक्ति, कॉलम और बॉक्स में पहले से मौजूद हर अंक को काट दें। अगर सिर्फ़ एक अंक बचता है, तो वह <0>खुला एकल</0> है और उसे तुरंत भरा जा सकता है। अगर सेल में अब भी कई उम्मीदवार बचे हैं, तो देखें कि क्या उनमें से कोई उम्मीदवार उसी इकाई में कहीं और नहीं जा सकता — वह <1>छिपा एकल</1> है, और उसे भरना भी उतना ही सुरक्षित है। ये दोनों पैटर्न मिलकर किसी आसान पहेली का ज़्यादातर हिस्सा बिना गहरे तर्क के हल कर देते हैं।"
 
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "Also the source tier for the large-print PDF, sampled at {PRINTABLE_LARGE_PRINT_SIZE} puzzles."
-msgstr "यही बड़े अक्षरों वाली PDF का स्रोत स्तर भी है, जिसमें {PRINTABLE_LARGE_PRINT_SIZE} पहेलियों का नमूना लिया गया है।"
-
 #: src/difficulty/screen/hard-sudoku-page.screen.tsx
 msgid "An almost-fish: the rows or columns line up as an X-Wing or <0>swordfish</0> except for one or two extra candidates, the fin. The elimination still holds, but only in the cells that both the fish and the fin can see."
 msgstr "लगभग-फ़िश: पंक्तियाँ या कॉलम X-Wing या <0>Swordfish</0> की तरह बैठते हैं, बस एक-दो अतिरिक्त उम्मीदवार को छोड़कर, जिसे फ़िन कहते हैं। उन्मूलन फिर भी सही रहता है, लेकिन सिर्फ़ उन सेलों में जिन्हें फ़िश और फ़िन दोनों देख सकते हैं।"
-
-#: src/difficulty/screen/easy-sudoku-page.screen.tsx
-msgid "An Easy board from the same generator the app uses. Play it right here."
-msgstr "ऐप वाले जनरेटर से बना आसान बोर्ड। इसे यहीं खेलें।"
-
-#: src/difficulty/screen/infinity-sudoku-page.screen.tsx
-msgid "An Infinity record puzzle from the same curated set the app uses, reshuffled. Play it right here."
-msgstr "ऐप वाले चुने हुए संग्रह से लिया गया अनंत रिकॉर्ड पहेली, जिसे फेंटा गया है। इसे यहीं खेलें।"
 
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 msgid "An intersection or a pair only becomes visible once you can see every remaining candidate in a row, column or box at a glance, which is why paper genuinely helps here more than a screen does: write small digits in the corner of each blank cell, then scan a line for a digit trapped inside one box, or two cells sharing exactly two candidates between them. Neither pattern places a digit by itself — each one only removes candidates — so expect to mark a few eliminations before a fresh naked single actually appears. Working in pencil rather than pen means a wrong mark costs nothing to erase."
@@ -393,24 +353,24 @@ msgid "Arto Inkala’s Everest (2012), 21 givens, published at SE 11.9."
 msgstr "Arto Inkala की Everest (2012), 21 दिए गए अंक, SE 11.9 पर प्रकाशित।"
 
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-msgid "At {clueCount} clues out of 81 cells, this booklet is the first one worth solving with a pencil. Singles carry a Medium grid part of the way, but every puzzle in it provably stalls on them — that is the test each board had to fail to be printed here — until you spot a <0>pointing pair</0> or a <1>box-line reduction</1>, an intersection between a box and a line that only eliminates candidates, never places a digit outright. Nothing in the booklet needs a fish, a wing or a chain."
-msgstr "81 सेल में से {clueCount} क्लू के साथ यह बुकलेट पेंसिल से हल करने लायक पहली बुकलेट है। एकल मध्यम ग्रिड को कुछ दूर तक ले जाते हैं, लेकिन इसकी हर पहेली उन पर अटकती ही है — छपने के लिए हर बोर्ड को यही परीक्षा पास करनी पड़ी — जब तक आपको <0>संकेतक जोड़ा</0> या <1>बॉक्स-लाइन न्यूनीकरण</1> न दिख जाए, यानी बॉक्स और लाइन के बीच ऐसा इंटरसेक्शन जो सिर्फ़ उम्मीदवार हटाता है, कभी कोई अंक सीधे नहीं रखता। इस बुकलेट में किसी को फ़िश, विंग या शृंखला की ज़रूरत नहीं पड़ती।"
+msgid "At {clueCount} clues out of 81 cells, this booklet is the first one worth solving with a pencil. Singles carry a Medium grid part of the way, but every puzzle in it provably stalls on them — that is the test each board had to fail to be printed here — until you spot a <0>pointing pair</0> or a <1>box-line reduction</1>, an intersection between a box and a line that only eliminates candidates, never places a digit outright. Some grids need a naked or hidden subset instead. Nothing in the booklet needs a fish, a wing or a chain."
+msgstr "81 सेल में से {clueCount} क्लू के साथ यह बुकलेट पेंसिल से हल करने लायक पहली बुकलेट है। एकल मध्यम ग्रिड को कुछ दूर तक ले जाते हैं, लेकिन इसकी हर पहेली उन पर अटकती ही है — छपने के लिए हर बोर्ड को इसी परीक्षा में असफल होना पड़ा — जब तक आपको <0>संकेतक जोड़ा</0> या <1>बॉक्स-लाइन न्यूनीकरण</1> न दिख जाए, यानी बॉक्स और लाइन के बीच ऐसा इंटरसेक्शन जो सिर्फ़ उम्मीदवार हटाता है, कभी कोई अंक सीधे नहीं रखता। कुछ पहेलियों में इसकी जगह खुले या छिपे सबसेट की ज़रूरत पड़ती है। इस बुकलेट में किसी को फ़िश, विंग या शृंखला की ज़रूरत नहीं पड़ती।"
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
 msgid "At least one <0>hidden single</0> per puzzle, on top of the full houses and naked singles Newbie already uses, and nothing harder."
 msgstr "हर पहेली में कम से कम एक <0>छिपा एकल</0>, उन अंतिम खाली कोशिका और खुले एकल के ऊपर जो नया खिलाड़ी पहले से इस्तेमाल करता है, और उससे कठिन कुछ नहीं।"
 
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-msgid "At least one <0>pointing pair</0>, <1>box-line reduction</1>, or a naked or hidden pair, on top of the singles the easier booklets already use. Nothing needs a fish, a wing or a chain."
-msgstr "कम से कम एक <0>संकेतक जोड़ा</0>, <1>बॉक्स-लाइन न्यूनीकरण</1>, या खुला या छिपा जोड़ा, उन एकल के ऊपर जो आसान बुकलेट पहले से इस्तेमाल करती हैं। किसी को फ़िश, विंग या शृंखला की ज़रूरत नहीं पड़ती।"
+msgid "At least one <0>pointing pair</0> or triple, <1>box-line reduction</1>, or a naked or hidden pair, triple or quad, on top of the singles the easier booklets already use. Nothing needs a fish, a wing or a chain."
+msgstr "कम से कम एक <0>संकेतक जोड़ा</0> या संकेतक त्रिक, <1>बॉक्स-लाइन न्यूनीकरण</1>, या खुला या छिपा जोड़ा, त्रिक या चतुष्क, उन एकल तकनीकों के अलावा जो आसान बुकलेट पहले से इस्तेमाल करती हैं। किसी को फ़िश, विंग या शृंखला की ज़रूरत नहीं पड़ती।"
 
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
 msgid "At least one chain or coloring technique — <0>swordfish</0>-level fish and <1>XY-Wing</1>-level wings are not enough on their own — on top of every fish and wing the Hard tier already needs."
 msgstr "कम से कम एक शृंखला या रंगाई तकनीक — सिर्फ़ <0>Swordfish</0> स्तर की फ़िश और <1>XY-Wing</1> स्तर की विंग काफ़ी नहीं हैं — उस हर फ़िश और विंग के ऊपर जो कठिन स्तर पहले से माँगता है।"
 
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-msgid "At least one fish (<0>X-Wing</0> and its larger and finned relatives) or one bivalue wing pattern, on top of every intersection and subset the easier booklets already need."
-msgstr "कम से कम एक फ़िश (<0>X-Wing</0> और उसके बड़े व फ़िन वाले रूप) या एक दो-उम्मीदवार विंग पैटर्न, उन हर इंटरसेक्शन और सबसेट के ऊपर जो आसान बुकलेट पहले से माँगती हैं।"
+msgid "At least one fish (<0>X-Wing</0> and its larger and finned relatives) or one wing pattern, on top of every intersection and subset the easier booklets already need."
+msgstr "कम से कम एक फ़िश (<0>X-Wing</0> और उसके बड़े व फ़िन वाले रूप) या एक विंग पैटर्न, उन सभी इंटरसेक्शन और सबसेट के अलावा जो आसान बुकलेट पहले से माँगती हैं।"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
 msgid "Blank sudoku grid"
@@ -444,21 +404,21 @@ msgstr "क्या मैं यह नया खिलाड़ी बुक�
 msgid "Can I use them in a classroom?"
 msgstr "क्या मैं इन्हें कक्षा में इस्तेमाल कर सकता हूँ?"
 
-#: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
-msgid "Chain and coloring techniques: X-Chain, XY-Chain, simple coloring and AIC."
-msgstr "शृंखला और रंगाई तकनीकें: X-Chain, XY-Chain, सरल रंगाई और AIC।"
-
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "Chains falling into place? The <0>printable Hell sudoku booklet</0> is the last tier, where every puzzle needs a forcing chain. Step back to <1>printable Hard sudoku</1> for fish and wings only, or play Nightmare on a screen at the <2>Nightmare sudoku lander</2>."
-msgstr "शृंखलाएँ समझ आने लगीं? <0>प्रिंट करने योग्य नरक सुडोकू बुकलेट</0> आखिरी स्तर है, जहाँ हर पहेली को बाध्यकारी शृंखला चाहिए। सिर्फ़ फ़िश और विंग के लिए <1>प्रिंट करने योग्य कठिन सुडोकू</1> पर लौटें, या दुःस्वप्न को स्क्रीन पर <2>दुःस्वप्न सुडोकू पेज</2> पर खेलें।"
+msgid "Chains falling into place? The <0>printable Hell sudoku booklet</0> is the next tier, where every puzzle needs a forcing chain. Step back to <1>printable Hard sudoku</1> for fish and wings only, or play Nightmare on a screen at the <2>Nightmare sudoku lander</2>."
+msgstr "शृंखलाएँ समझ आने लगीं? <0>प्रिंट करने योग्य नरक सुडोकू बुकलेट</0> अगला स्तर है, जहाँ हर पहेली को बाध्यकारी शृंखला चाहिए। सिर्फ़ फ़िश और विंग के लिए <1>प्रिंट करने योग्य कठिन सुडोकू</1> पर लौटें, या दुःस्वप्न को स्क्रीन पर <2>दुःस्वप्न सुडोकू पेज</2> पर खेलें।"
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Check every row, column and box for one that already has eight of its nine cells filled, and place the missing digit in the empty one."
 msgstr "हर पंक्ति, कॉलम और बॉक्स जाँचें कि कहीं नौ में से आठ सेल पहले से भरी तो नहीं; अगर हाँ, तो खाली सेल में वही अंक रखें जो छूटा है।"
 
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "Choose {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} puzzles per page above, and every cell and digit prints bigger than in the book with {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per page. The <0>large print sudoku page</0> has printing tips, and the <1>sudoku for seniors</1> guide shows how to make the digits bigger on a screen."
+msgstr "ऊपर हर पेज पर {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} पहेलियाँ चुनें, तो कोशिकाएँ और अंक प्रति पेज {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} पहेलियों वाली किताब की तुलना में बड़े छपेंगे। <0>बड़े अक्षरों वाले सुडोकू के पेज</0> पर प्रिंट करने के सुझाव हैं, और <1>बुज़ुर्गों के लिए सुडोकू</1> गाइड बताती है कि स्क्रीन पर अंक बड़े कैसे करें।"
+
 #: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
-msgid "Cleared a few Nightmare boards? <0>Hell Sudoku</0> is the last tier, where every board needs a forcing chain. Step back to <1>Hard Sudoku</1> if fish and wings still feel unreliable. Prefer paper? Download the <2>printable Nightmare sudoku booklet</2>. Browse the <3>technique index</3>, the <4>how to play guide</4>, every tier on the <5>Sudoku difficulty levels</5> hub, or head <6>home</6>."
-msgstr "कुछ दुःस्वप्न बोर्ड हल कर लिए? <0>नरक सुडोकू</0> आखिरी स्तर है, जहाँ हर बोर्ड को बाध्यकारी शृंखला चाहिए। अगर फ़िश और विंग पर अभी भरोसा नहीं बना, तो <1>कठिन सुडोकू</1> पर लौटें। कागज़ पसंद है? <2>प्रिंट करने योग्य दुःस्वप्न सुडोकू बुकलेट</2> डाउनलोड करें। <3>तकनीक सूची</3>, <4>सुडोकू कैसे खेलें गाइड</4> देखें, <5>सुडोकू कठिनाई स्तर</5> हब पर हर स्तर देखें, या <6>होम</6> जाएँ।"
+msgid "Cleared a few Nightmare boards? <0>Hell Sudoku</0> is the next tier, where every board needs a forcing chain. Step back to <1>Hard Sudoku</1> if fish and wings still feel unreliable. Prefer paper? Download the <2>printable Nightmare sudoku booklet</2>. Browse the <3>technique index</3>, the <4>how to play guide</4>, every tier on the <5>Sudoku difficulty levels</5> hub, or head <6>home</6>."
+msgstr "कुछ दुःस्वप्न बोर्ड हल कर लिए? <0>नरक सुडोकू</0> अगला स्तर है, जहाँ हर बोर्ड को बाध्यकारी शृंखला चाहिए। अगर फ़िश और विंग पर अभी भरोसा नहीं बना, तो <1>कठिन सुडोकू</1> पर लौटें। कागज़ पसंद है? <2>प्रिंट करने योग्य दुःस्वप्न सुडोकू बुकलेट</2> डाउनलोड करें। <3>तकनीक सूची</3>, <4>सुडोकू कैसे खेलें गाइड</4> देखें, <5>सुडोकू कठिनाई स्तर</5> हब पर हर स्तर देखें, या <6>होम</6> जाएँ।"
 
 #: src/difficulty/screen/sudoku-difficulties-page.screen.tsx
 msgid "Clue count is not the difficulty. It is only the input: fewer starting digits mean fewer immediate placements, which forces the solver — human or machine — to reach for a wider set of named techniques before the grid moves again. Suuudokuuu strips digits from a solved grid down to a per-tier target, verifies the result still has exactly one solution, and then does the part that actually defines the tier: it solves the candidate twice, once with the technique ladder of the tier below and once with its own, and keeps the board only if the first solve fails and the second succeeds. Boards that miss are discarded and a fresh one is generated. That is why each tier above is stated as a guarantee rather than a hope. The <0>full technique index</0> lists every pattern that ladder contains, in the order a solver tries them. Within a band two boards can still differ a lot — <1>clues versus difficulty</1> measures exactly how much."
@@ -556,17 +516,21 @@ msgstr "{title} डाउनलोड करें (PDF)"
 msgid "Download on the App Store"
 msgstr "App Store पर डाउनलोड करें"
 
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Download the PDF"
+msgstr "PDF डाउनलोड करें"
+
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Download the PDF and open it in any PDF reader, then print at 100% scale on US Letter paper. Every grid is drawn with vector lines and standard PDF fonts, so there is nothing to rasterize and no quality loss at any print size."
-msgstr "PDF डाउनलोड करें और उसे किसी भी PDF रीडर में खोलें, फिर US Letter कागज़ पर 100% स्केल पर प्रिंट करें। हर ग्रिड वेक्टर लाइनों और मानक PDF फ़ॉन्ट से बना है, इसलिए रास्टर करने को कुछ नहीं है और किसी भी प्रिंट आकार पर गुणवत्ता नहीं घटती।"
+msgid "Download the PDF or open it, then print it on A4 or US Letter paper. Lines and digits are drawn as vectors, so they stay sharp at any size."
+msgstr "PDF डाउनलोड करें या खोलें, फिर उसे A4 या US Letter कागज़ पर प्रिंट करें। रेखाएँ और अंक वेक्टर के रूप में बने हैं, इसलिए किसी भी साइज़ पर साफ़ रहते हैं।"
 
 #: src/story/component/home-story.component.tsx
 msgid "Drag to spin"
 msgstr "घुमाने के लिए खींचें"
 
-#: src/difficulty/screen/infinity-sudoku-page.screen.tsx
-msgid "Each game reshuffles the grid, so a familiar record puzzle never looks the same twice."
-msgstr "हर गेम में ग्रिड फेंटा जाता है, इसलिए जानी-पहचानी रिकॉर्ड पहेली भी दो बार एक जैसी नहीं दिखती।"
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "Each level has its own page with the facts about its puzzles. Our <0>sudoku difficulty rating guide</0> shows how the levels are measured."
+msgstr "हर स्तर का अपना पेज है जिस पर उसकी पहेलियों की जानकारी है। हमारी <0>सुडोकू कठिनाई रेटिंग गाइड</0> बताती है कि स्तर कैसे मापे जाते हैं।"
 
 #: src/story/component/home-story.component.tsx
 msgid "Each row, column and box holds every digit exactly once. So the glowing {digit}s leave this box only one place for its own."
@@ -575,10 +539,6 @@ msgstr "हर पंक्ति, कॉलम और बॉक्स में
 #: src/story/component/story-hint.component.tsx
 msgid "Each small {hintDigit} marks a cell where an {hintDigit} could still go. Two rows have only two of them, in the same columns."
 msgstr "हर छोटा {hintDigit} वह सेल दिखाता है जहाँ {hintDigit} अब भी आ सकता है। दो पंक्तियों में ऐसे सिर्फ़ दो-दो हैं, एक ही कॉलमों में।"
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Each tier links to a full page with a live puzzle preview and the honest difficulty facts from our <0>sudoku difficulty rating guide</0>. The PDF itself only ever needs a printer."
-msgstr "हर स्तर एक पूरे पेज से जुड़ा है जिसमें लाइव पहेली का प्रीव्यू और हमारी <0>सुडोकू कठिनाई रेटिंग गाइड</0> से कठिनाई के ईमानदार तथ्य हैं। PDF को खुद सिर्फ़ प्रिंटर चाहिए।"
 
 #: src/difficulty/component/difficulty-navigation.component.tsx
 msgid "Easier difficulty"
@@ -590,10 +550,6 @@ msgstr "आसान कठिनाई"
 #: src/story/component/story-levels.component.tsx
 msgid "Easy"
 msgstr "आसान"
-
-#: src/difficulty/screen/easy-sudoku-page.screen.tsx
-msgid "Easy boards carry {clueCount} clues and are guaranteed to need at least one hidden single and nothing harder."
-msgstr "आसान बोर्ड में {clueCount} क्लू होते हैं और कम से कम एक छिपे एकल की ज़रूरत पड़ना तय है, उससे कठिन कुछ नहीं।"
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
 msgid "Easy is the booklet people reach for when they want to finish a puzzle without stopping to think hard about it — on a train, over a coffee break, or as a wind-down before bed. Every deduction still reads off the board rather than off a candidate grid, so there is rarely a reason to write a candidate in the margin; the hidden single asks you to scan a whole unit rather than one cell, which is a change of habit and not of difficulty. That makes it a natural size for printing several at once and working through a small stack over a week, since no single puzzle demands the concentration a Medium or Hard grid does."
@@ -608,17 +564,12 @@ msgid "Easy sits at the bottom of the SE (Sudoku Explainer) scale alongside Newb
 msgstr "आसान SE (Sudoku Explainer) पैमाने के सबसे निचले हिस्से में नया खिलाड़ी के साथ बैठता है: हमारे {sampleSize} बोर्ड के नमूने की माप SE {seRatingRange} है। दोनों स्तर एक ही दायरा साझा करते हैं, क्योंकि SE छिपे एकल को 1.5 पर आँकता है, जो खुले एकल के 2.3 से कम है — यानी उस पैमाने पर आसान को परिभाषित करने वाली तकनीक, नया खिलाड़ी को परिभाषित करने वाली तकनीक से सस्ती है। असल में जो बदलता है वह यह है कि कहाँ देखना है: खुला एकल एक सेल से पढ़ा जाता है, छिपा एकल पूरी इकाई से। यह उन खिलाड़ियों के लिए ठीक है जिन्होंने कुछ नया खिलाड़ी बोर्ड हल कर लिए हैं और ऐसी पहेली चाहते हैं जो पूरी होने में साफ़ तौर पर ज़्यादा समय ले।"
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "Easy starts at {clueCount} clues, six below Newbie, and adds exactly one technique: every puzzle in this booklet needs at least one <0>hidden single</0>, and none of them needs anything harder. That single extra pattern is what makes this the booklet people print for a relaxed coffee-break solve rather than a teaching aid. It is also the source tier for our large-print PDF, sampled at {PRINTABLE_LARGE_PRINT_SIZE} puzzles for readers who want bigger cells."
-msgstr "आसान {clueCount} क्लू से शुरू होता है, नया खिलाड़ी से छह कम, और ठीक एक तकनीक जोड़ता है: इस बुकलेट की हर पहेली में कम से कम एक <0>छिपा एकल</0> चाहिए, और किसी को उससे कठिन कुछ नहीं। यही एक अतिरिक्त पैटर्न इसे वह बुकलेट बनाता है जिसे लोग चाय-ब्रेक की आराम वाली पहेली के लिए प्रिंट करते हैं, सिखाने के साधन के रूप में नहीं। यही हमारी बड़े अक्षरों वाली PDF का स्रोत स्तर भी है, जिसमें बड़े सेल चाहने वाले पाठकों के लिए {PRINTABLE_LARGE_PRINT_SIZE} पहेलियों का नमूना लिया गया है।"
+msgid "Easy starts at {clueCount} clues, six below Newbie, and adds exactly one technique: every puzzle in this booklet needs at least one <0>hidden single</0>, and none of them needs anything harder. That single extra pattern is what makes this the booklet people print for a relaxed coffee-break solve rather than a teaching aid."
+msgstr "‘आसान’ स्तर पर {clueCount} क्लू मिलते हैं, यानी ‘नया खिलाड़ी’ स्तर से छह कम। बस एक तकनीक और सीखनी होती है: इस बुकलेट की हर पहेली को कम से कम एक <0>छिपा एकल</0> चाहिए, और किसी को भी इससे कठिन कुछ नहीं। इसी एक अतिरिक्त पैटर्न की वजह से लोग यह बुकलेट पढ़ाने के बजाय कॉफ़ी ब्रेक में आराम से हल करने के लिए प्रिंट करते हैं।"
 
 #: src/difficulty/screen/easy-sudoku-page.screen.tsx
 msgid "Easy stays within singles-only logic, so it is still beginner-friendly. The only added skill over Newbie is spotting a digit that fits nowhere else in a unit."
 msgstr "आसान सिर्फ़ एकल वाले तर्क तक सीमित रहता है, इसलिए यह अब भी शुरुआती लोगों के लिए ठीक है। नया खिलाड़ी के मुकाबले एकमात्र नया हुनर यह पहचानना है कि कोई अंक इकाई में और कहीं नहीं आ सकता।"
-
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Easy Sudoku"
-msgstr "आसान सुडोकू"
 
 #: src/difficulty/screen/easy-sudoku-page.screen.tsx
 msgid "Easy Sudoku FAQ"
@@ -628,17 +579,9 @@ msgstr "आसान सुडोकू FAQ"
 msgid "Every board is checked for exactly one solution by two independent solving algorithms."
 msgstr "हर बोर्ड को दो स्वतंत्र हल करने वाले एल्गोरिदम से जाँचा जाता है कि उसका ठीक एक ही हल है।"
 
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Every booklet below is a free printable sudoku PDF built from the same puzzle sources the app plays — its generator and technique detectors, and for Hell and Infinity its bundled, verified corpora. Pick a difficulty for a {PRINTABLE_BOOKLET_SIZE}-puzzle booklet with solutions on the last pages, or grab the large-print set or a blank sudoku grid below. No sign-up, no ads, no watermark."
-msgstr "नीचे की हर बुकलेट एक मुफ़्त प्रिंट करने योग्य सुडोकू PDF है, जो उन्हीं पहेली स्रोतों से बनी है जिन्हें ऐप खेलता है — उसका जनरेटर और तकनीक डिटेक्टर, और नरक व अनंत के लिए उसके शामिल, सत्यापित संग्रह। {PRINTABLE_BOOKLET_SIZE} पहेलियों की बुकलेट के लिए कोई कठिनाई चुनें, जिसके आखिरी पेजों में हल हैं, या नीचे से बड़े अक्षरों वाला सेट या खाली सुडोकू ग्रिड लें। न साइन-अप, न विज्ञापन, न वॉटरमार्क।"
-
 #: src/difficulty/screen/sudoku-difficulties-page.screen.tsx
 msgid "Every candidate board is solved twice: once with the tier below’s technique ladder, which must fail, and once with its own ladder, which must succeed. Boards that miss either test are discarded and regenerated."
 msgstr "हर उम्मीदवार बोर्ड दो बार हल किया जाता है: एक बार नीचे के स्तर की तकनीक-सीढ़ी से, जिसे विफल होना होगा, और एक बार अपनी सीढ़ी से, जिसे सफल होना होगा। जो बोर्ड किसी भी परीक्षा में चूकते हैं, उन्हें हटाकर दोबारा बनाया जाता है।"
-
-#: src/difficulty/screen/hell-sudoku-page.screen.tsx
-msgid "Every Hell board needs a forcing chain: none can be solved with the techniques Nightmare allows, up to AIC."
-msgstr "नरक का हर बोर्ड बाध्यकारी शृंखला माँगता है: कोई भी बोर्ड उन तकनीकों से हल नहीं होता जिन्हें दुःस्वप्न की सीमा AIC तक अनुमति देती है।"
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Every level is free to play, with no ads and no sign-up. <0>Play a puzzle now</0> at any of the seven levels, or read the full breakdown of clue counts and required techniques on the <1>Sudoku difficulty levels</1> hub. Learning on paper? Start with the <2>printable Newbie sudoku PDF</2>."
@@ -650,15 +593,15 @@ msgstr "हर नामी तकनीक एक ही पंक्ति, �
 
 #: src/difficulty/screen/newbie-sudoku-page.screen.tsx
 msgid "Every Newbie board is rated on the SE (Sudoku Explainer) scale the moment it is created. Our published sample of {sampleSize} Newbie boards measures SE {seRatingRange} — the very bottom of a scale that runs to 12, and below what most SE-based charts even bother to name. Newbie exists to teach the row-column-box overlap that every later technique builds on, not to test it. The measured range for this tier and every other is published in our <0>sudoku difficulty rating guide</0>. Treat a fast, mistake-free Newbie solve as confirmation you’re ready for Easy, not as a benchmark worth chasing for its own sake."
-msgstr "हर नया खिलाड़ी बोर्ड बनते ही SE (Sudoku Explainer) पैमाने पर रेट होता है। हमारे प्रकाशित {sampleSize} नया खिलाड़ी बोर्ड के नमूने की माप SE {seRatingRange} है — यानी उस पैमाने का सबसे निचला सिरा, जो 12 तक जाता है, और वहाँ से भी नीचे जिसे ज़्यादातर SE-आधारित चार्ट नाम देने की ज़हमत भी नहीं उठाते। नया खिलाड़ी का काम पंक्ति-कॉलम-बॉक्स की उस अतिव्याप्ति को सिखाना है जिस पर हर बाद की तकनीक टिकी है, उसे परखना नहीं। इस स्तर और हर दूसरे स्तर का मापा गया दायरा हमारी <0>सुडोकू कठिनाई रेटिंग गाइड</0> में प्रकाशित है। नया खिलाड़ी को तेज़ और बिना गलती हल कर लेना इस बात की पुष्टि मानें कि आप आसान के लिए तैयार हैं, न कि ऐसा पैमाना जिसका पीछा खुद में लक्ष्य बन जाए।"
+msgstr "हर नया खिलाड़ी बोर्ड बनते ही SE (Sudoku Explainer) पैमाने पर रेट होता है। हमारे प्रकाशित नमूने में «नया खिलाड़ी» स्तर की {sampleSize} पहेलियों की रेटिंग SE {seRatingRange} है — यानी उस पैमाने का सबसे निचला सिरा, जो 12 तक जाता है, और वहाँ से भी नीचे जिसे ज़्यादातर SE-आधारित चार्ट नाम देने की ज़हमत भी नहीं उठाते। नया खिलाड़ी का काम पंक्ति-कॉलम-बॉक्स की उस अतिव्याप्ति को सिखाना है जिस पर हर बाद की तकनीक टिकी है, उसे परखना नहीं। इस स्तर और हर दूसरे स्तर का मापा गया दायरा हमारी <0>सुडोकू कठिनाई रेटिंग गाइड</0> में प्रकाशित है। नया खिलाड़ी को तेज़ और बिना गलती हल कर लेना इस बात की पुष्टि मानें कि आप आसान के लिए तैयार हैं, न कि ऐसा पैमाना जिसका पीछा खुद में लक्ष्य बन जाए।"
 
 #: src/story/component/story-hint.component.tsx
 msgid "Every other {hintDigit} in those columns can go."
 msgstr "उन कॉलमों से बाकी हर {hintDigit} हटाया जा सकता है।"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Every PDF is set to US Letter and drawn with vector lines and text, so it prints crisply at any size. Open the file, print at 100% scale (not “fit to page”, which can distort the grid on some printers), and print single-sided if you want to keep the solutions on separate sheets from the puzzles."
-msgstr "हर PDF US Letter पर सेट है और वेक्टर लाइनों व टेक्स्ट से बनी है, इसलिए किसी भी आकार पर साफ़ छपती है। फ़ाइल खोलें, 100% स्केल पर प्रिंट करें (“पेज में फ़िट करें” नहीं, जो कुछ प्रिंटरों पर ग्रिड बिगाड़ सकता है), और अगर हल को पहेलियों से अलग शीट पर रखना चाहते हैं तो एक तरफ़ा प्रिंट करें।"
+msgid "Every page fits both A4 and US Letter paper. Print one-sided if you want to keep the solutions on separate sheets from the puzzles."
+msgstr "हर पेज A4 और US Letter दोनों कागज़ पर ठीक बैठता है। अगर हल पहेलियों से अलग शीट पर रखने हैं, तो एक तरफ़ प्रिंट करें।"
 
 #: src/printable/screen/printable-hell-sudoku-page.screen.tsx
 msgid "Every puzzle in this booklet comes from a bundled corpus that Suuudokuuu checks with two independent solving algorithms — a Dancing Links exact-cover solver and a typed-array bitmask solver — before it ships, so each grid is confirmed to have exactly one solution. The corpus draws from the tdoku project’s 17-clue catalog and the magictour top1465 hard-puzzle list, and each puzzle is also solved logically and rated on the SE scale as the corpus is packed. Only boards whose hardest step is a forcing chain survive; anything that falls to a chain, coloring or AIC is dropped, because neither the clue count nor the source list alone would be enough to promise a Hell puzzle. Every survivor still solves on our technique ladder without guessing, so every puzzle here is guaranteed solvable by logic before you ever pick up a pencil."
@@ -673,8 +616,12 @@ msgid "Every puzzle needs a forcing chain, drawn from a bundled and independentl
 msgstr "हर पहेली को बाध्यकारी शृंखला चाहिए, और वह {HELL_CORPUS_MINIMUM_GIVEN_COUNT} से {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} क्लू वाले बोर्डों के शामिल व स्वतंत्र रूप से सत्यापित संग्रह से ली गई है।"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Every puzzle needs a forcing chain, drawn from our bundled, verified Hell corpus. See the <0>Hell sudoku lander</0> to play it digitally."
-msgstr "हर पहेली को बाध्यकारी शृंखला चाहिए, और वह हमारे शामिल, सत्यापित नरक संग्रह से ली गई है। इसे डिजिटल रूप में खेलने के लिए <0>नरक सुडोकू पेज</0> देखें।"
+msgid "Every puzzle needs a forcing chain, drawn from our bundled, verified Hell corpus."
+msgstr "ये सभी पहेलियाँ ऐप में शामिल ‘नरक’ स्तर के सत्यापित संग्रह से ली गई हैं। हर पहेली में बाध्यकारी शृंखला की ज़रूरत पड़ती है।"
+
+#: src/difficulty/screen/hell-sudoku-page.screen.tsx
+msgid "Every puzzle needs a forcing chain. You can still solve it without guessing."
+msgstr "हर पहेली में बाध्यकारी शृंखला की ज़रूरत पड़ती है। फिर भी आप बिना अंदाज़ा लगाए पहेली हल कर सकते हैं।"
 
 #: src/story/component/home-story.component.tsx
 msgid "Every slice of this cube is a solved sudoku. Every puzzle has exactly one solution."
@@ -707,10 +654,6 @@ msgstr "हर खाली सेल में 1 से 9 का एक अं�
 #: src/difficulty/screen/hell-sudoku-page.screen.tsx
 msgid "Finished a Hell board and want more? <0>Infinity Sudoku</0> serves the record puzzles — Everest, Platinum Blonde, AI Escargot — that sit past even our forcing chains. Not ready for chains yet? Step back to <1>Nightmare Sudoku</1>, which asks for the same reasoning with more of the grid already filled in. Prefer paper? Download the <2>printable Hell sudoku PDF</2>. Browse the <3>technique index</3>, especially X-Chain, XY-Chain, Simple Coloring and AIC, the <4>how to play guide</4>, the <5>17-clue sudoku guide</5>, every tier on the <6>Sudoku difficulty levels</6> hub, or head <7>home</7>."
 msgstr "नरक का बोर्ड पूरा कर लिया और और चाहिए? <0>अनंत सुडोकू</0> वे रिकॉर्ड पहेलियाँ देता है — Everest, Platinum Blonde, AI Escargot — जो हमारी बाध्यकारी शृंखलाओं से भी आगे हैं। अभी शृंखलाओं के लिए तैयार नहीं? <1>दुःस्वप्न सुडोकू</1> पर लौटें, जिसमें वही तर्क चाहिए पर ग्रिड का ज़्यादा हिस्सा पहले से भरा होता है। कागज़ पसंद है? <2>प्रिंट करने योग्य नरक सुडोकू PDF</2> डाउनलोड करें। <3>तकनीक सूची</3> देखें, खासकर X-Chain, XY-Chain, सरल रंगाई और AIC, <4>सुडोकू कैसे खेलें गाइड</4>, <5>17-क्लू सुडोकू गाइड</5>, <6>सुडोकू कठिनाई स्तर</6> हब पर हर स्तर, या <7>होम</7> जाएँ।"
-
-#: src/difficulty/screen/hard-sudoku-page.screen.tsx
-msgid "Fish patterns: X-Wing, swordfish, jellyfish and their finned and sashimi variants. Wing patterns: XY-Wing, XYZ-Wing and W-Wing."
-msgstr "फ़िश पैटर्न: X-Wing, Swordfish, Jellyfish और उनके फ़िन वाले व सशिमी रूप। विंग पैटर्न: XY-Wing, XYZ-Wing और W-Wing।"
 
 #: src/chrome/component/site-footer-nav.component.tsx
 msgid "Footer"
@@ -752,10 +695,6 @@ msgstr "अक्सर पूछे जाने वाले प्रश्�
 msgid "Full House and Naked Single are the first two strategies Suuudokuuu’s solving engine tries on every board at every difficulty, because they are the cheapest deductions to verify. What sets Newbie apart is that the tier is defined as the boards that never need anything else. Strip more digits and a solver eventually stalls without hidden singles, intersections or subsets, and the generator throws those boards back rather than labelling them Newbie. If you can read a row and name the one digit missing from it, you already have every skill a Newbie puzzle asks for."
 msgstr "अंतिम खाली कोशिका और खुला एकल वे पहली दो रणनीतियाँ हैं जिन्हें Suuudokuuu का हल करने वाला इंजन हर कठिनाई के हर बोर्ड पर सबसे पहले आज़माता है, क्योंकि इन्हें जाँचना सबसे सस्ता पड़ता है। नया खिलाड़ी की खासियत यह है कि यह स्तर उन बोर्डों से परिभाषित होता है जिन्हें कभी किसी और चीज़ की ज़रूरत नहीं पड़ती। और अंक हटाएँ तो सॉल्वर छिपे एकल, इंटरसेक्शन या सबसेट के बिना अटक जाएगा, और जनरेटर ऐसे बोर्डों को नया खिलाड़ी का लेबल देने की जगह वापस फेंक देता है। अगर आप किसी पंक्ति को पढ़कर उसमें छूटा हुआ एक अंक बता सकते हैं, तो नया खिलाड़ी पहेली के लिए आपके पास हर ज़रूरी हुनर है।"
 
-#: src/difficulty/screen/easy-sudoku-page.screen.tsx
-msgid "Full houses and naked singles still clear most of the grid; the hidden single is the one addition over Newbie."
-msgstr "अंतिम खाली कोशिका और खुले एकल अब भी ज़्यादातर ग्रिड साफ़ करते हैं; नया खिलाड़ी के ऊपर बस छिपा एकल जुड़ता है।"
-
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
 msgid "Full houses and singles as a baseline, plus pointing pairs, pointing triples, box line reduction and the naked or hidden subsets up to quads whenever singles run dry. At least one of those is always required, and nothing harder ever is."
 msgstr "आधार के रूप में अंतिम खाली कोशिका और एकल, और जब एकल खत्म हों तब संकेतक जोड़ा, संकेतक त्रिक, बॉक्स-लाइन न्यूनीकरण और चतुष्क तक के खुले या छिपे सबसेट। इनमें से कम से कम एक हमेशा ज़रूरी है, और इससे कठिन कुछ कभी नहीं।"
@@ -783,22 +722,13 @@ msgstr "आराम से हल करने के लिए अच्छा
 msgid "Hard"
 msgstr "कठिन"
 
-#: src/difficulty/screen/hard-sudoku-page.screen.tsx
-msgid "Hard boards carry {clueCount} clues and are guaranteed to need at least one fish or wing pattern beyond every subset."
-msgstr "कठिन बोर्ड में {clueCount} क्लू होते हैं और हर सबसेट के बाद भी कम से कम एक फ़िश या विंग पैटर्न की ज़रूरत पड़ना तय है।"
-
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-msgid "Hard drops to {clueCount} clues, and this is the first printable booklet on the site where subsets alone will not carry you to the end. Every puzzle in it was tested against a solver that already knows every intersection and every subset, and kept only because that solver stalled. What finishes them is a fish or a wing: the <0>X-Wing</0> and its larger and finned relatives, or one of the bivalue wing patterns."
-msgstr "कठिन में {clueCount} क्लू रह जाते हैं, और यह साइट की पहली प्रिंट करने योग्य बुकलेट है जिसमें अकेले सबसेट आपको अंत तक नहीं पहुँचा पाएँगे। इसकी हर पहेली को ऐसे सॉल्वर से परखा गया जो हर इंटरसेक्शन और हर सबसेट पहले से जानता है, और सिर्फ़ इसलिए रखी गई कि वह सॉल्वर अटक गया। इन्हें पूरा करती है कोई फ़िश या विंग: <0>X-Wing</0> और उसके बड़े व फ़िन वाले रूप, या दो-उम्मीदवार विंग पैटर्न में से कोई एक।"
+msgid "Hard drops to {clueCount} clues, and this is the first printable booklet on the site where subsets alone will not carry you to the end. Every puzzle in it was tested against a solver that already knows every intersection and every subset, and kept only because that solver stalled. What finishes them is a fish or a wing: the <0>X-Wing</0> and its larger and finned relatives, or one of the wing patterns."
+msgstr "कठिन में {clueCount} क्लू रह जाते हैं, और यह साइट की पहली प्रिंट करने योग्य बुकलेट है जिसमें अकेले सबसेट आपको अंत तक नहीं पहुँचा पाएँगे। इसकी हर पहेली ऐसे सॉल्वर से परखी गई जो हर इंटरसेक्शन और हर सबसेट पहले से जानता है, और सिर्फ़ इसलिए रखी गई कि वह सॉल्वर अटक गया। इन्हें पूरा करती है कोई फ़िश या विंग: <0>X-Wing</0> और उसके बड़े व फ़िन वाले रूप, या विंग पैटर्न में से कोई एक।"
 
 #: src/difficulty/screen/hard-sudoku-page.screen.tsx
 msgid "Hard is capped at the W-Wing — a board that resists every fish and wing is graded Nightmare instead."
 msgstr "कठिन की सीमा W-Wing तक है — जो बोर्ड हर फ़िश और विंग का विरोध करे, उसे दुःस्वप्न माना जाता है।"
-
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Hard Sudoku"
-msgstr "कठिन सुडोकू"
 
 #: src/difficulty/screen/hard-sudoku-page.screen.tsx
 msgid "Hard Sudoku FAQ"
@@ -816,7 +746,6 @@ msgstr "कठिन स्तर की ओर"
 msgid "Harder than anything else in the app, by a wide margin. Our sample of {sampleSize} <0>Hell</0> boards measures SE {hellSeRatingRange}; Infinity starts at {lowestRatingLabel}. The Infinity ratings are not our own measurements. Suuudokuuu’s rater prices the SE ladder only as far as forcing chains and nets and reports {SE_RATING_CEILING} with a ceiling flag above that, so for these puzzles we quote the figures independent raters publish, as the <1>difficulty rating guide</1> explains."
 msgstr "ऐप में बाकी हर चीज़ से, काफ़ी अंतर से, कठिन। हमारे {sampleSize} <0>नरक</0> बोर्ड के नमूने की माप SE {hellSeRatingRange} है; अनंत {lowestRatingLabel} से शुरू होता है। अनंत की रेटिंग हमारी अपनी माप नहीं है। Suuudokuuu का रेटर SE सीढ़ी को बाध्यकारी शृंखलाओं और जालों तक ही आँकता है और उसके ऊपर सीमा-झंडे के साथ {SE_RATING_CEILING} बताता है, इसलिए इन पहेलियों के लिए हम स्वतंत्र रेटरों के प्रकाशित आँकड़े देते हैं, जैसा <1>कठिनाई रेटिंग गाइड</1> समझाती है।"
 
-#: src/difficulty/screen/hell-sudoku-page.screen.tsx
 #: src/printable/screen/printable-hell-sudoku-page.screen.tsx
 msgid "Hardness here comes from the technique each board requires, not from the clue count."
 msgstr "यहाँ कठिनाई हर बोर्ड की ज़रूरी तकनीक से आती है, क्लू की संख्या से नहीं।"
@@ -831,11 +760,6 @@ msgstr "नरक"
 #: src/difficulty/screen/hell-sudoku-page.screen.tsx
 msgid "Hell is Suuudokuuu’s hardest technique-graded tier — what most competitors call evil or extreme. A Hell board is defined by the reasoning it demands, not by how few clues it starts with: no Hell board can be finished with any technique Nightmare allows, so every one needs a forcing chain. Unlike the generated tiers, Hell is drawn from a bundled corpus of published hard puzzles, verified by two independent solvers before it ships, and every board still solves on our technique ladder without guessing. Expect to use every chain and coloring pattern first — <0>X-Chain</0>, <1>XY-Chain</1>, <2>simple coloring</2> and <3>AIC</3> — before a forcing chain breaks the deadlock."
 msgstr "नरक Suuudokuuu का सबसे कठिन तकनीक-आधारित स्तर है — जिसे ज़्यादातर प्रतिस्पर्धी ऐप ईविल या एक्सट्रीम कहते हैं। नरक बोर्ड इस बात से परिभाषित होता है कि वह कैसा तर्क माँगता है, इस बात से नहीं कि वह कितने कम क्लू से शुरू होता है: कोई भी नरक बोर्ड उन तकनीकों से पूरा नहीं होता जिन्हें दुःस्वप्न अनुमति देता है, इसलिए हर एक को बाध्यकारी शृंखला चाहिए। बनाए गए स्तरों के विपरीत, नरक प्रकाशित कठिन पहेलियों के शामिल संग्रह से लिया जाता है, जिसे शिप करने से पहले दो स्वतंत्र सॉल्वरों ने सत्यापित किया है, और हर बोर्ड अब भी हमारी तकनीक-सीढ़ी पर बिना अंदाज़े के हल होता है। बाध्यकारी शृंखला से गतिरोध टूटने से पहले हर शृंखला और रंगाई पैटर्न आज़माने की उम्मीद रखें — <0>X-Chain</0>, <1>XY-Chain</1>, <2>सरल रंगाई</2> और <3>AIC</3>।"
-
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Hell Sudoku"
-msgstr "नरक सुडोकू"
 
 #: src/difficulty/screen/hell-sudoku-page.screen.tsx
 msgid "Hell Sudoku FAQ"
@@ -985,6 +909,10 @@ msgstr "ये पहेलियाँ कैसे प्रिंट कर�
 msgid "How to start solving a Sudoku puzzle"
 msgstr "सुडोकू पहेली हल करना कैसे शुरू करें"
 
+#: src/technique/component/technique-summary.component.tsx
+msgid "In short"
+msgstr "संक्षेप में"
+
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Includes Everest (SE 11.9), Platinum Blonde (SE 10.9) and <0>AI Escargot</0> (SE 10.6)."
 msgstr "इसमें Everest (SE 11.9), Platinum Blonde (SE 10.9) और <0>AI Escargot</0> (SE 10.6) शामिल हैं।"
@@ -1008,11 +936,6 @@ msgstr "अनंत Suuudokuuu का नरक से आगे का स्�
 msgid "Infinity puzzles carry {INFINITY_MINIMUM_GIVEN_COUNT} to {INFINITY_MAXIMUM_GIVEN_COUNT} clues and are checked for a single solution by two independent solving algorithms."
 msgstr "अनंत पहेलियों में {INFINITY_MINIMUM_GIVEN_COUNT} से {INFINITY_MAXIMUM_GIVEN_COUNT} क्लू होते हैं, और उन्हें दो स्वतंत्र हल करने वाले एल्गोरिदम से एक ही हल के लिए जाँचा गया है।"
 
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Infinity Sudoku"
-msgstr "अनंत सुडोकू"
-
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Infinity Sudoku FAQ"
 msgstr "अनंत सुडोकू FAQ"
@@ -1020,10 +943,6 @@ msgstr "अनंत सुडोकू FAQ"
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 msgid "Intersections and pairs are found by marking every remaining candidate in a unit, so the layout leaves space in each cell specifically for those pencil marks."
 msgstr "इंटरसेक्शन और जोड़े तब मिलते हैं जब किसी इकाई का हर बचा उम्मीदवार चिह्नित हो, इसलिए लेआउट में हर सेल के अंदर खास तौर पर इन्हीं पेंसिल निशानों के लिए जगह छोड़ी गई है।"
-
-#: src/difficulty/screen/medium-sudoku-page.screen.tsx
-msgid "Intersections: pointing pair, pointing triple, box line reduction. Subsets: naked pair, hidden pair."
-msgstr "इंटरसेक्शन: संकेतक जोड़ा, संकेतक त्रिक, बॉक्स-लाइन न्यूनीकरण। सबसेट: खुला जोड़ा, छिपा जोड़ा।"
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Is {SITE_NAME} free?"
@@ -1102,12 +1021,12 @@ msgid "Large print sudoku"
 msgstr "बड़े अक्षरों वाला सुडोकू"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Large Print Sudoku"
-msgstr "बड़े अक्षरों वाला सुडोकू"
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
 msgid "Large print sudoku, printable"
 msgstr "बड़े अक्षरों वाला सुडोकू, प्रिंट करने योग्य"
+
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Large print: 1 or 2 per page"
+msgstr "बड़े अक्षर: हर पेज पर 1 या 2"
 
 #: src/chrome/component/site-header.component.tsx
 msgid "Large text size"
@@ -1133,6 +1052,10 @@ msgstr "सारे पैटर्न एक साथ रटने की ज
 msgid "Learn to solve"
 msgstr "हल करना सीखें"
 
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Level"
+msgstr "स्तर"
+
 #: src/difficulty/component/playable-puzzle-board.component.tsx
 msgid "Loading the board…"
 msgstr "बोर्ड लोड हो रहा है…"
@@ -1140,6 +1063,10 @@ msgstr "बोर्ड लोड हो रहा है…"
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Look for hidden singles"
 msgstr "छिपे एकल ढूँढें"
+
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "Make a free sudoku book as a PDF: {PRINTABLE_BOOKLET_SIZE} puzzles with the solutions at the back. Choose a level and how many puzzles go on a page, then download the book or open it to print. No sign-up, no ads, no watermark."
+msgstr "PDF में मुफ़्त सुडोकू किताब बनाएँ: {PRINTABLE_BOOKLET_SIZE} पहेलियाँ, हल सबसे पीछे। स्तर और हर पेज पर पहेलियों की संख्या चुनें, फिर किताब डाउनलोड करें या प्रिंट करने के लिए खोलें। न साइन-अप, न विज्ञापन, न वॉटरमार्क।"
 
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
@@ -1149,21 +1076,20 @@ msgid "Medium"
 msgstr "मध्यम"
 
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
-msgid "Medium boards carry {clueCount} clues and are guaranteed to stall on singles and yield to an intersection or a subset."
-msgstr "मध्यम बोर्ड में {clueCount} क्लू होते हैं और एकल पर अटकना तय है, फिर इंटरसेक्शन या सबसेट से रास्ता खुलता है।"
-
-#: src/difficulty/screen/medium-sudoku-page.screen.tsx
 msgid "Medium is where Suuudokuuu starts asking for pencil marks. A Medium board carries {clueCount} clues out of 81 cells, and singles alone provably never finish it: every board in the tier has been checked against a singles-only solver and rejected if that solver got through. Once full houses and singles run out, the puzzle stalls until you spot an intersection — a digit confined to where a box and a line overlap — or a pair locked together. <0>Pointing pairs</0>, <1>pointing triples</1> and <2>box line reduction</2> cover the intersections; <3>naked pairs</3> and <4>hidden pairs</4> cover the smallest subset pattern."
 msgstr "मध्यम वह स्तर है जहाँ Suuudokuuu पेंसिल निशान माँगना शुरू करता है। मध्यम बोर्ड में 81 सेल में से {clueCount} क्लू होते हैं, और अकेले एकल से वह कभी पूरा नहीं होता: इस स्तर के हर बोर्ड को सिर्फ़-एकल वाले सॉल्वर से जाँचा गया है और जो उससे पूरा हो गया उसे हटा दिया गया। जब अंतिम खाली कोशिका और एकल खत्म हो जाते हैं, तो पहेली तब तक अटकी रहती है जब तक आपको कोई इंटरसेक्शन — कोई अंक जो बॉक्स और लाइन के अतिव्याप्त हिस्से में सीमित हो — या कोई आपस में बँधा जोड़ा न दिख जाए। <0>संकेतक जोड़े</0>, <1>संकेतक त्रिक</1> और <2>बॉक्स-लाइन न्यूनीकरण</2> इंटरसेक्शन संभालते हैं; <3>खुले जोड़े</3> और <4>छिपे जोड़े</4> सबसे छोटे सबसेट पैटर्न को।"
-
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Medium Sudoku"
-msgstr "मध्यम सुडोकू"
 
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
 msgid "Medium Sudoku FAQ"
 msgstr "मध्यम सुडोकू FAQ"
+
+#: src/chrome/component/site-header.component.tsx
+msgid "Menu"
+msgstr "मेनू"
+
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Mixed, {firstLevel} to {lastLevel}"
+msgstr "मिले-जुले, {firstLevel} से {lastLevel} तक"
 
 #: src/difficulty/screen/sudoku-difficulties-page.screen.tsx
 msgid "New solvers should start at Newbie and move up one tier at a time; each step adds exactly one new technique over the tier before it, all the way up to Hard. See the <0>how to play guide</0> first if the three core rules are still unfamiliar."
@@ -1185,21 +1111,12 @@ msgid "Newbie"
 msgstr "नया खिलाड़ी"
 
 #: src/difficulty/screen/newbie-sudoku-page.screen.tsx
-msgid "Newbie boards carry {clueCount} clues and are guaranteed to finish with full houses and naked singles alone."
-msgstr "नया खिलाड़ी बोर्ड में {clueCount} क्लू होते हैं और सिर्फ़ अंतिम खाली कोशिका और खुले एकल से पूरा होना तय है।"
-
-#: src/difficulty/screen/newbie-sudoku-page.screen.tsx
 msgid "Newbie is Suuudokuuu’s beginner tier, the gentlest possible introduction to the grid. A Newbie board starts with {clueCount} of the 81 cells already filled. Every remaining cell can be found with the two simplest deductions in the game: a <0>full house</0>, where a unit is down to its last empty cell, and a <1>naked single</1>, where a cell’s row, column and box between them already account for eight of the nine digits. That is not a description of a typical Newbie board — it is the rule the generator enforces: a candidate board is only accepted as Newbie once a solver restricted to full houses and naked singles has finished it. No pencil marks, no elimination logic and no guessing are ever required."
 msgstr "नया खिलाड़ी Suuudokuuu का शुरुआती स्तर है, ग्रिड से सबसे कोमल परिचय। नया खिलाड़ी बोर्ड 81 में से {clueCount} सेल पहले से भरकर शुरू होता है। बाकी हर सेल खेल के दो सबसे सरल निष्कर्षों से मिल जाती है: <0>अंतिम खाली कोशिका</0>, जहाँ किसी इकाई में आखिरी खाली सेल बची हो, और <1>खुला एकल</1>, जहाँ किसी सेल की पंक्ति, कॉलम और बॉक्स मिलकर नौ में से आठ अंक पहले ही गिन चुके हों। यह किसी आम नया खिलाड़ी बोर्ड का वर्णन नहीं है — यह वह नियम है जिसे जनरेटर लागू करता है: उम्मीदवार बोर्ड नया खिलाड़ी के रूप में तभी स्वीकार होता है जब अंतिम खाली कोशिका और खुले एकल तक सीमित सॉल्वर उसे पूरा कर ले। न पेंसिल निशान, न उन्मूलन तर्क, और न अंदाज़ा लगाना कभी ज़रूरी होता है।"
 
 #: src/difficulty/screen/newbie-sudoku-page.screen.tsx
 msgid "Newbie is the easiest of Suuudokuuu’s seven tiers, followed by Easy, Medium, Hard, Nightmare, Hell and Infinity in increasing order of difficulty."
 msgstr "नया खिलाड़ी Suuudokuuu के सात स्तरों में सबसे आसान है, उसके बाद कठिनाई के बढ़ते क्रम में आसान, मध्यम, कठिन, दुःस्वप्न, नरक और अनंत आते हैं।"
-
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Newbie Sudoku"
-msgstr "नया खिलाड़ी सुडोकू"
 
 #: src/difficulty/screen/newbie-sudoku-page.screen.tsx
 msgid "Newbie Sudoku FAQ"
@@ -1212,13 +1129,9 @@ msgstr "नया खिलाड़ी सुडोकू FAQ"
 msgid "Nightmare"
 msgstr "दुःस्वप्न"
 
-#: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
-msgid "Nightmare boards carry {clueCount} clues and are guaranteed to need at least one chain or coloring technique beyond every fish and wing."
-msgstr "दुःस्वप्न बोर्ड में {clueCount} क्लू होते हैं और हर फ़िश व विंग के बाद भी कम से कम एक शृंखला या रंगाई तकनीक की ज़रूरत पड़ना तय है।"
-
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
 msgid "Nightmare holds just {clueCount} clues, and it is the booklet where the printed page genuinely earns its keep. Every puzzle in it was tested against a solver that already knows every fish and wing — including the <0>swordfish</0> and the <1>XY-Wing</1> — and kept only because that solver stalled. What finishes them is chain reasoning, and a chain is far easier to build on paper, where you can pencil the links in and follow them, than on a cramped screen. Our sample of {sampleSize} boards measures the tier at SE {seRatingRange}."
-msgstr "दुःस्वप्न में सिर्फ़ {clueCount} क्लू होते हैं, और यही वह बुकलेट है जहाँ छपा हुआ पेज सचमुच अपनी जगह कमाता है। इसकी हर पहेली को ऐसे सॉल्वर से परखा गया जो हर फ़िश और विंग पहले से जानता है — <0>Swordfish</0> और <1>XY-Wing</1> समेत — और सिर्फ़ इसलिए रखी गई कि वह सॉल्वर अटक गया। इन्हें पूरा करता है शृंखला तर्क, और शृंखला तंग स्क्रीन की तुलना में कागज़ पर बनाना कहीं आसान है, जहाँ आप कड़ियों पर पेंसिल से निशान लगाकर उनका पीछा कर सकते हैं। हमारे {sampleSize} बोर्ड के नमूने में इस स्तर की माप SE {seRatingRange} है।"
+msgstr "दुःस्वप्न में सिर्फ़ {clueCount} क्लू होते हैं, और यही वह बुकलेट है जहाँ छपा हुआ पेज सचमुच अपनी जगह कमाता है। इसकी हर पहेली ऐसे सॉल्वर से परखी गई जो हर फ़िश और विंग पहले से जानता है — <0>Swordfish</0> और <1>XY-Wing</1> समेत — और सिर्फ़ इसलिए रखी गई कि वह सॉल्वर अटक गया। इन्हें पूरा करता है शृंखला तर्क, और शृंखला तंग स्क्रीन की तुलना में कागज़ पर बनाना कहीं आसान है, जहाँ आप कड़ियों पर पेंसिल से निशान लगाकर उनका पीछा कर सकते हैं। हमारे {sampleSize} बोर्ड के नमूने में इस स्तर की माप SE {seRatingRange} है।"
 
 #: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
 msgid "Nightmare is capped at AIC — a board resisting that is beyond what the generated tiers hand you."
@@ -1227,11 +1140,6 @@ msgstr "दुःस्वप्न की सीमा AIC तक है — �
 #: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
 msgid "Nightmare is Suuudokuuu’s expert tier — what most other apps would call very hard or expert. A Nightmare board carries just {clueCount} clues out of 81 cells, and it is the tier where bounded patterns stop being enough: every board here has been checked against a solver that already knows every fish and every wing up to the <0>W-Wing</0>, and is only labelled Nightmare because that solver stalled. Finishing one needs chain reasoning — <1>X-Chain</1>, <2>XY-Chain</2>, <3>simple coloring</3> and <4>AIC</4>, the alternating inference chain that generalises the other three."
 msgstr "दुःस्वप्न Suuudokuuu का एक्सपर्ट स्तर है — जिसे बाकी ऐप बहुत कठिन या एक्सपर्ट कहेंगे। दुःस्वप्न बोर्ड में 81 सेल में से सिर्फ़ {clueCount} क्लू होते हैं, और यह वह स्तर है जहाँ सीमित पैटर्न काफ़ी नहीं रहते: यहाँ का हर बोर्ड ऐसे सॉल्वर से जाँचा गया है जो <0>W-Wing</0> तक की हर फ़िश और हर विंग पहले से जानता है, और दुःस्वप्न का लेबल उसे सिर्फ़ इसलिए मिला कि वह सॉल्वर अटक गया। इसे पूरा करने के लिए शृंखला तर्क चाहिए — <1>X-Chain</1>, <2>XY-Chain</2>, <3>सरल रंगाई</3> और <4>AIC</4>, वह बारी-बारी की अनुमान-शृंखला जो बाकी तीनों का सामान्य रूप है।"
-
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Nightmare Sudoku"
-msgstr "दुःस्वप्न सुडोकू"
 
 #: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
 msgid "Nightmare Sudoku FAQ"
@@ -1249,17 +1157,13 @@ msgstr "नौ अंक। एक नियम।"
 msgid "No ads. No account. No tracking."
 msgstr "न विज्ञापन। न अकाउंट। न ट्रैकिंग।"
 
-#: src/difficulty/screen/newbie-sudoku-page.screen.tsx
-msgid "No pencil marks, no elimination logic and no guessing are ever required."
-msgstr "न पेंसिल निशान, न उन्मूलन तर्क, और न अंदाज़ा लगाना कभी ज़रूरी होता है।"
-
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 msgid "No pencil marks, no elimination logic and no guessing required for any puzzle in the booklet."
 msgstr "बुकलेट की किसी भी पहेली के लिए न पेंसिल निशान, न उन्मूलन तर्क, और न अंदाज़ा लगाना ज़रूरी है।"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "No puzzle, just the grid: one full-page 9×9 grid for copying out a puzzle from a book or newspaper, plus a second page of four smaller grids for quick practice sheets. Useful for teachers building their own worksheets or for anyone transcribing a puzzle they found somewhere without a printer-friendly version."
-msgstr "कोई पहेली नहीं, सिर्फ़ ग्रिड: किसी किताब या अखबार की पहेली उतारने के लिए एक पूरे पेज का 9×9 ग्रिड, और फ़टाफ़ट अभ्यास शीट के लिए चार छोटे ग्रिड वाला दूसरा पेज। उन शिक्षकों के काम का जो अपनी वर्कशीट बनाते हैं, या किसी ऐसे व्यक्ति के जिसे कहीं ऐसी पहेली मिली हो जिसका प्रिंट के अनुकूल रूप न हो।"
+msgid "No puzzle, just the grid: one page each with 1, 2, 4 and 6 empty 9×9 grids. Use them to copy a puzzle from a book or newspaper, or to make your own worksheets."
+msgstr "कोई पहेली नहीं, सिर्फ़ ग्रिड: 1, 2, 4 और 6 खाली 9×9 ग्रिड वाला एक-एक पेज। इन पर किसी किताब या अख़बार की पहेली उतारें, या अपनी वर्कशीट बनाएँ।"
 
 #: src/difficulty/screen/newbie-sudoku-page.screen.tsx
 msgid "No. Both techniques a Newbie puzzle requires can be read straight off the board, which is exactly why they are the fastest deductions in the game."
@@ -1324,6 +1228,10 @@ msgstr "जब अंतिम खाली कोशिका और खुल�
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Once the easy placements run out, tracking candidates by hand becomes essential. A candidate, sometimes called a pencil mark, is a digit that a cell could still legally hold based on what its row, column and box already contain. Writing every candidate into a cell — on paper as small numbers in the corner, or with the notes mode in an app — turns a puzzle that looks stuck into one where patterns become visible: pairs, triples and quads of candidates that repeat across a unit are exactly what techniques like naked pairs and hidden pairs are built to spot. The full method for every pattern lives in the <0>sudoku techniques index</0>, and every term used across these guides is defined in the <1>sudoku glossary</1>."
 msgstr "आसान जगहें खत्म होने पर हाथ से उम्मीदवार ट्रैक करना ज़रूरी हो जाता है। उम्मीदवार, जिसे कभी पेंसिल निशान भी कहते हैं, वह अंक है जो कोई सेल अब भी वैध रूप से रख सकती है, इस आधार पर कि उसकी पंक्ति, कॉलम और बॉक्स में पहले से क्या है। हर उम्मीदवार को सेल में लिखना — कागज़ पर कोने में छोटे अंकों के रूप में, या ऐप में नोट मोड से — अटकी हुई लगती पहेली को ऐसी बना देता है जिसमें पैटर्न दिखने लगते हैं: किसी इकाई में दोहराते उम्मीदवारों के जोड़े, त्रिक और चतुष्क ठीक वही हैं जिन्हें खुले जोड़े और छिपे जोड़े जैसी तकनीकें पकड़ने के लिए बनी हैं। हर पैटर्न की पूरी विधि <0>सुडोकू तकनीक सूची</0> में है, और इन गाइडों में इस्तेमाल हर शब्द <1>सुडोकू शब्दावली</1> में परिभाषित है।"
+
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Open to print"
+msgstr "प्रिंट के लिए खोलें"
 
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
 msgid "Our published sample of {sampleSize} Hard boards measures the tier at SE {seRatingRange}, with the <0/> as the most common hardest step — numbers the <1>sudoku difficulty rating guide</1> measures directly rather than assumes. The {PRINTABLE_BOOKLET_SIZE} puzzles here print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with room to mark candidates, and the solved grids on the closing pages let you confirm a fish elimination actually held."
@@ -1441,13 +1349,13 @@ msgstr "दुःस्वप्न सुडोकू अभी खेलें
 msgid "Play now"
 msgstr "अभी खेलें"
 
+#: src/printable/component/printable-tier-card.component.tsx
+msgid "Play online"
+msgstr "ऑनलाइन खेलें"
+
 #: src/difficulty/component/playable-puzzle-board.component.tsx
 msgid "Play this puzzle here"
 msgstr "यह पहेली यहीं खेलें"
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Prefer a screen? Play Suuudokuuu now"
-msgstr "स्क्रीन पर खेलना पसंद है? Suuudokuuu अभी खेलें"
 
 #: src/chrome/component/site-header.component.tsx
 msgid "Primary"
@@ -1521,33 +1429,9 @@ msgstr "गोपनीयता नीति"
 msgid "Project"
 msgstr "प्रोजेक्ट"
 
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Easy booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "आसान बुकलेट की पहेली 1, PDF की {PRINTABLE_BOOKLET_SIZE} पहेलियों में से एक।"
-
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Hard booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "कठिन बुकलेट की पहेली 1, PDF की {PRINTABLE_BOOKLET_SIZE} पहेलियों में से एक।"
-
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Hell booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "नरक बुकलेट की पहेली 1, PDF की {PRINTABLE_BOOKLET_SIZE} पहेलियों में से एक।"
-
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Infinity booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "अनंत बुकलेट की पहेली 1, PDF की {PRINTABLE_BOOKLET_SIZE} पहेलियों में से एक।"
-
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Medium booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "मध्यम बुकलेट की पहेली 1, PDF की {PRINTABLE_BOOKLET_SIZE} पहेलियों में से एक।"
-
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Newbie booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "नया खिलाड़ी बुकलेट की पहेली 1, PDF की {PRINTABLE_BOOKLET_SIZE} पहेलियों में से एक।"
-
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Nightmare booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "दुःस्वप्न बुकलेट की पहेली 1, PDF की {PRINTABLE_BOOKLET_SIZE} पहेलियों में से एक।"
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Puzzles per page"
+msgstr "हर पेज पर पहेलियाँ"
 
 #: src/difficulty/screen/easy-sudoku-page.screen.tsx
 msgid "Rarely. Most players can track the handful of candidates a hidden single needs in their head, but writing them down never hurts on a busier row."
@@ -1570,8 +1454,8 @@ msgid "Ready to chain eliminations together instead of spotting shapes? Move up 
 msgstr "आकृतियाँ पहचानने की जगह उन्मूलनों की शृंखला बनाने के लिए तैयार हैं? <0>दुःस्वप्न सुडोकू</0> पर जाएँ, या इंटरसेक्शन-और-सबसेट वाली पहेली के लिए <1>मध्यम सुडोकू</1> पर लौटें। कागज़ पसंद है? <2>प्रिंट करने योग्य कठिन सुडोकू PDF</2> डाउनलोड करें। <3>तकनीक सूची</3>, <4>सुडोकू कैसे खेलें गाइड</4> देखें, <5>सुडोकू कठिनाई स्तर</5> हब पर हर स्तर देखें, या <6>होम</6> जाएँ।"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Record puzzles such as Everest and AI Escargot, printed as originally published. See the <0>Infinity sudoku lander</0> to play them digitally."
-msgstr "Everest और AI Escargot जैसी रिकॉर्ड पहेलियाँ, जैसी मूल रूप से प्रकाशित हुई थीं वैसी ही छपी। इन्हें डिजिटल रूप में खेलने के लिए <0>अनंत सुडोकू पेज</0> देखें।"
+msgid "Record puzzles such as Everest and AI Escargot, printed as originally published."
+msgstr "Everest और AI Escargot जैसी रिकॉर्ड पहेलियाँ, ठीक वैसे ही छपी जैसे पहली बार प्रकाशित हुई थीं।"
 
 #: src/story/component/home-story.component.tsx
 msgid "Resume motion"
@@ -1605,17 +1489,9 @@ msgstr "आकार और बनावट। विंग तीन या च
 msgid "So those four corners hold both {hintDigit}s. That is an <0>X-Wing</0>."
 msgstr "तो उन चार कोनों में दोनों {hintDigit} आते हैं। यही <0>X-Wing</0> है।"
 
-#: src/printable/component/printable-tier-card.component.tsx
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Solutions included on the last pages"
-msgstr "हल आखिरी पेजों में शामिल"
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Solutions at the back"
+msgstr "हल सबसे पीछे"
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Solve the cheapest placements first: full houses, then naked singles, then hidden singles."
@@ -1688,6 +1564,10 @@ msgstr "सुडोकू शब्दावली"
 msgid "Sudoku is a logic puzzle played on a 9×9 grid, divided into nine 3×3 boxes. The goal is to fill every empty cell with a digit from 1 to 9 so that no digit repeats in any row, column or box. A well-formed Sudoku always starts with some cells already filled in — the givens, or clues — and always has exactly one valid solution reachable by logic alone, with no guessing."
 msgstr "सुडोकू 9×9 ग्रिड पर खेली जाने वाली तर्क की पहेली है, जो नौ 3×3 बॉक्स में बँटी होती है। लक्ष्य हर खाली सेल में 1 से 9 का एक अंक भरना है ताकि कोई अंक किसी पंक्ति, कॉलम या बॉक्स में दोहराया न जाए। सही ढंग से बना सुडोकू हमेशा कुछ भरी हुई सेलों से शुरू होता है — दिए गए अंक, यानी क्लू — और उसका हमेशा ठीक एक वैध हल होता है जो सिर्फ़ तर्क से मिल जाता है, बिना अंदाज़ा लगाए।"
 
+#: src/difficulty/component/playable-puzzle-board.component.tsx
+msgid "Sudoku puzzle"
+msgstr "सुडोकू पहेली"
+
 #: src/chrome/component/site-footer-nav.component.tsx
 msgid "Sudoku solver"
 msgstr "सुडोकू सॉल्वर"
@@ -1733,8 +1613,8 @@ msgid "That move is a Hidden Single"
 msgstr "यह चाल छिपा एकल है"
 
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "The {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, sized so a chain crossing the whole grid still fits comfortably on one sheet. Full solved grids close the booklet, which matters more here than at the easier tiers — a single missed elimination partway along a chain compounds quickly, and a printed answer key catches it. The measured spread behind these claims lives in the <0>sudoku difficulty rating guide</0>."
-msgstr "{PRINTABLE_BOOKLET_SIZE} पहेलियाँ हर पेज पर {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} की दर से इस आकार में छपती हैं कि पूरे ग्रिड को पार करने वाली शृंखला भी एक शीट पर आराम से आ जाए। पूरे हल किए ग्रिड बुकलेट को समाप्त करते हैं, जो यहाँ आसान स्तरों से ज़्यादा मायने रखता है — शृंखला के बीच में एक चूका हुआ उन्मूलन तेज़ी से बढ़ता जाता है, और छपी उत्तर-कुंजी उसे पकड़ लेती है। इन दावों के पीछे का मापा हुआ दायरा <0>सुडोकू कठिनाई रेटिंग गाइड</0> में है।"
+msgid "The {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page by default, sized so a chain crossing the whole grid still fits comfortably on one sheet. Full solved grids close the booklet, which matters more here than at the easier tiers — a single missed elimination partway along a chain compounds quickly, and a printed answer key catches it. The measured spread behind these claims lives in the <0>sudoku difficulty rating guide</0>."
+msgstr "{PRINTABLE_BOOKLET_SIZE} पहेलियाँ डिफ़ॉल्ट रूप से हर पेज पर {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} की दर से इस आकार में छपती हैं कि पूरे ग्रिड को पार करने वाली शृंखला भी एक शीट पर आराम से आ जाए। पूरे हल किए ग्रिड बुकलेट को समाप्त करते हैं, जो यहाँ आसान स्तरों से ज़्यादा मायने रखता है — शृंखला के बीच में एक चूका हुआ उन्मूलन तेज़ी से बढ़ता जाता है, और छपी उत्तर-कुंजी उसे पकड़ लेती है। इन दावों के पीछे का मापा हुआ दायरा <0>सुडोकू कठिनाई रेटिंग गाइड</0> में है।"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "The best-known Infinity grids have pages of their own, each playable, printable and solved step by step by the engine: <0>AI Escargot</0>, <1>Golden Nugget</1>, <2>Platinum Blonde</2>, <3>Everest</3>, <4>Kolk</4> and <5>Silver Plate</5>."
@@ -1744,25 +1624,29 @@ msgstr "सबसे प्रसिद्ध Infinity ग्रिड के �
 msgid "The grid itself never changes: nine rows, nine columns and nine boxes, eighty-one cells in total. What changes from puzzle to puzzle is only which cells start filled and which digits they hold, and it is that starting layout of givens that determines how much logic is needed to reach the one valid solution."
 msgstr "ग्रिड खुद कभी नहीं बदलता: नौ पंक्तियाँ, नौ कॉलम और नौ बॉक्स, कुल इक्यासी सेल। एक पहेली से दूसरी में बस इतना बदलता है कि कौन-सी सेल भरी शुरू होती हैं और उनमें कौन-से अंक हैं, और दिए गए अंकों का यही शुरुआती ढाँचा तय करता है कि एकमात्र वैध हल तक पहुँचने के लिए कितने तर्क की ज़रूरत है।"
 
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "The large-print set uses the same Easy-tier logic as the booklet above, but at {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} puzzles per page instead of {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}, so every cell and digit prints noticeably bigger. It suits low-vision solvers, classroom handouts read from a distance, and anyone who finds the standard grid cramped on paper. See the <0>large print sudoku page</0> for printing tips and the on-screen alternative, or the <1>sudoku for seniors</1> guide for the full comfort-focused rundown."
-msgstr "बड़े अक्षरों वाला सेट ऊपर की बुकलेट जैसा ही आसान-स्तर का तर्क इस्तेमाल करता है, लेकिन {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} की जगह हर पेज पर {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} पहेलियों के साथ, इसलिए हर सेल और हर अंक साफ़ तौर पर बड़ा छपता है। यह कम दृष्टि वाले हल करने वालों, दूर से पढ़ी जाने वाली कक्षा की हैंडआउट शीटों, और ऐसे हर व्यक्ति के लिए ठीक है जिसे कागज़ पर मानक ग्रिड तंग लगता है। प्रिंट के सुझावों और स्क्रीन पर विकल्प के लिए <0>बड़े अक्षरों वाला सुडोकू पेज</0> देखें, या आराम पर केंद्रित पूरे ब्योरे के लिए <1>बुज़ुर्गों के लिए सुडोकू</1> गाइड।"
+#: src/difficulty/screen/infinity-sudoku-page.screen.tsx
+msgid "The hardest sudoku puzzles ever published, rated SE {lowestRatingLabel} to {highestRatingLabel}."
+msgstr "अब तक प्रकाशित सबसे कठिन सुडोकू पहेलियाँ। SE रेटिंग {lowestRatingLabel} से {highestRatingLabel} तक।"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "The other tiers are defined by the techniques they require. Infinity is defined by reputation, measured: a puzzle qualifies only if independent raters have published an SE rating of {minimumRatingLabel} or higher for it. Most of the {infinityCorpusSize} come from a 2011 snapshot of the hardest-puzzle database the sudoku-solving community maintains; the rest are the named classics, taken from the forum threads and publications where they first appeared. Before the set is packed into the app, a Dancing Links exact-cover solver and a bitmask solver both confirm that every grid has exactly one solution."
 msgstr "बाकी स्तर उन तकनीकों से परिभाषित हैं जो वे माँगते हैं। अनंत साख से परिभाषित है, और वह भी मापी हुई: कोई पहेली तभी योग्य होती है जब स्वतंत्र रेटरों ने उसकी SE रेटिंग {minimumRatingLabel} या उससे ऊपर प्रकाशित की हो। {infinityCorpusSize} में से ज़्यादातर सुडोकू हल करने वाले समुदाय के बनाए सबसे कठिन पहेलियों के डेटाबेस के 2011 के स्नैपशॉट से आए हैं; बाकी नामी क्लासिक हैं, जिन्हें उन फ़ोरम थ्रेड और प्रकाशनों से लिया गया है जहाँ वे पहली बार आईं। संग्रह को ऐप में पैक करने से पहले, Dancing Links एक्ज़ैक्ट-कवर सॉल्वर और बिटमास्क सॉल्वर दोनों पुष्टि करते हैं कि हर ग्रिड का ठीक एक हल है।"
 
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-msgid "The PDF opens with a cover page stating the puzzle and page counts, moves into {PRINTABLE_BOOKLET_SIZE} puzzles printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, and closes with every solved grid on the final pages so answers never sit next to an unsolved puzzle. Every grid is drawn with vector lines and the standard PDF Helvetica font, so it stays sharp at any print size and never depends on a scanned image. Our published sample of {sampleSize} Newbie boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
-msgstr "PDF एक कवर पेज से खुलती है जिसमें पहेलियों और पेजों की संख्या है, फिर {PRINTABLE_BOOKLET_SIZE} पहेलियाँ हर पेज पर {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} की दर से आती हैं, और आखिरी पेजों में हर हल किया ग्रिड है ताकि उत्तर कभी अनसुलझी पहेली के बगल में न बैठें। हर ग्रिड वेक्टर लाइनों और मानक PDF Helvetica फ़ॉन्ट से बना है, इसलिए वह किसी भी प्रिंट आकार पर साफ़ रहता है और कभी स्कैन की हुई तस्वीर पर निर्भर नहीं करता। हमारे प्रकाशित {sampleSize} नया खिलाड़ी बोर्ड के नमूने की माप SE {seRatingRange} है — ये वे आँकड़े हैं जिन्हें <0>सुडोकू कठिनाई रेटिंग गाइड</0> अनुमान से नहीं, सीधे मापकर बताती है।"
+msgid "The PDF opens with a cover page stating the number of puzzles and how many share a page, moves into {PRINTABLE_BOOKLET_SIZE} puzzles printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, and closes with every solved grid on the final pages so answers never sit next to an unsolved puzzle. Every grid is drawn with vector lines and the standard PDF Helvetica font, so it stays sharp at any print size and never depends on a scanned image. Our published sample of {sampleSize} Newbie boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
+msgstr "PDF की शुरुआत एक कवर पेज से होती है, जिस पर लिखा होता है कि कुल कितनी पहेलियाँ हैं और हर पेज पर कितनी। इसके बाद {PRINTABLE_BOOKLET_SIZE} पहेलियाँ छपी हैं, हर पेज पर {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} पहेलियाँ। सभी हल किए गए ग्रिड आखिरी पेजों पर दिए गए हैं, ताकि किसी भी अनसुलझी पहेली के ठीक बगल में उसका जवाब न दिखे। हर ग्रिड वेक्टर लाइनों और मानक PDF Helvetica फ़ॉन्ट से बना है, इसलिए वह किसी भी प्रिंट आकार पर साफ़ रहता है और कभी स्कैन की हुई तस्वीर पर निर्भर नहीं करता। हमारे प्रकाशित नमूने में «नया खिलाड़ी» स्तर की {sampleSize} पहेलियों की रेटिंग SE {seRatingRange} है — ये वे आँकड़े हैं जिन्हें <0>सुडोकू कठिनाई रेटिंग गाइड</0> अनुमान से नहीं, सीधे मापकर बताती है।"
 
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 msgid "The printable Newbie Sudoku booklet is a free PDF of {clueCount}-clue puzzles where every blank is reachable with a full house or a naked single — a property each puzzle was checked for before it went into the PDF. It is the booklet to hand a first-time solver, a classroom just learning the rules, or anyone who wants a puzzle that never demands a second guess."
 msgstr "प्रिंट करने योग्य नया खिलाड़ी सुडोकू बुकलेट {clueCount}-क्लू पहेलियों की मुफ़्त PDF है जिसमें हर खाली सेल अंतिम खाली कोशिका या खुले एकल से मिल जाती है — यह वह गुण है जिसके लिए हर पहेली को PDF में रखने से पहले जाँचा गया। यह पहली बार हल करने वाले को, नियम सीखती कक्षा को, या ऐसे किसी को देने की बुकलेट है जो ऐसी पहेली चाहता है जो कभी दोबारा सोचने को मजबूर न करे।"
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-msgid "The puzzles are printed exactly as they were published, with no reshuffling, so you can compare your grid with the originals discussed on the <0>hardest sudoku puzzles</0> page. They print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with room for a full set of pencil marks, which you will need: at this level most solvers keep every candidate written in and test chains on a separate sheet. The final pages hold the completed grids, so you can check a long line of reasoning without having to finish it first."
-msgstr "पहेलियाँ ठीक वैसी ही छपी हैं जैसी प्रकाशित हुई थीं, बिना किसी फेंट-फाँट के, ताकि आप अपने ग्रिड को <0>सबसे कठिन सुडोकू पहेलियाँ</0> पेज पर चर्चित मूल ग्रिडों से मिला सकें। वे हर पेज पर {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} की दर से पेंसिल निशानों के पूरे सेट के लिए जगह के साथ छपती हैं, जो आपको चाहिए होगी: इस स्तर पर ज़्यादातर हल करने वाले हर उम्मीदवार लिखकर रखते हैं और शृंखलाएँ अलग शीट पर आज़माते हैं। आखिरी पेजों में पूरे ग्रिड हैं, ताकि आप तर्क की लंबी लड़ी को पूरा किए बिना ही जाँच सकें।"
+msgid "The puzzles are printed exactly as they were published, with no reshuffling, so you can compare your grid with the originals discussed on the <0>hardest sudoku puzzles</0> page. By default they print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with room for a full set of pencil marks, which you will need: at this level most solvers keep every candidate written in and test chains on a separate sheet. The final pages hold the completed grids, so you can check a long line of reasoning without having to finish it first."
+msgstr "पहेलियाँ ठीक वैसी ही छपी हैं जैसी प्रकाशित हुई थीं, बिना किसी फेंट-फाँट के, ताकि आप अपने ग्रिड को <0>सबसे कठिन सुडोकू पहेलियाँ</0> पेज पर चर्चित मूल ग्रिडों से मिला सकें। वे डिफ़ॉल्ट रूप से हर पेज पर {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} की दर से पेंसिल निशानों के पूरे सेट के लिए जगह के साथ छपती हैं, जो आपको चाहिए होगी: इस स्तर पर ज़्यादातर हल करने वाले हर उम्मीदवार लिखकर रखते हैं और शृंखलाएँ अलग शीट पर आज़माते हैं। आखिरी पेजों में पूरे ग्रिड हैं, ताकि आप तर्क की लंबी लड़ी को पूरा किए बिना ही जाँच सकें।"
+
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "The puzzles come from the same sources as the ones in the app, and each has exactly one solution."
+msgstr "इन पहेलियों और ऐप की पहेलियों के स्रोत एक ही हैं। हर पहेली का सिर्फ़ एक हल है।"
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
 msgid "The ratings are the values independent raters publish, not our own measurements."
@@ -1771,10 +1655,6 @@ msgstr "रेटिंग वे मान हैं जो स्वतंत�
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
 msgid "The SE ratings are the values independent raters and the sudoku-solving community publish. Suuudokuuu’s own rater reports {SE_RATING_CEILING} with a ceiling flag for anything harder than that, so it does not produce its own figure for these puzzles."
 msgstr "SE रेटिंग वे मान हैं जो स्वतंत्र रेटर और सुडोकू हल करने वाला समुदाय प्रकाशित करते हैं। Suuudokuuu का अपना रेटर उससे कठिन किसी भी चीज़ के लिए सीमा-झंडे के साथ {SE_RATING_CEILING} बताता है, इसलिए वह इन पहेलियों के लिए अपना आँकड़ा नहीं बनाता।"
-
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-msgid "The standard PDF already uses a generous {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}-puzzles-per-page layout. For bigger cells specifically, see the <0>printable Easy sudoku booklet</0>, which is also the source tier for our large-print PDF."
-msgstr "मानक PDF में पहले से हर पेज पर {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} पहेलियों का उदार लेआउट है। खास तौर पर बड़े सेल के लिए <0>प्रिंट करने योग्य आसान सुडोकू बुकलेट</0> देखें, जो हमारी बड़े अक्षरों वाली PDF का स्रोत स्तर भी है।"
 
 #: src/chrome/component/site-footer.component.tsx
 msgid "The Suuudokuuu plugin is available in ChatGPT"
@@ -1803,10 +1683,6 @@ msgstr "नया खिलाड़ी की तुलना में ये 
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 msgid "Tips for pencil-mark solving"
 msgstr "पेंसिल निशान से हल करने के सुझाव"
-
-#: src/technique/component/technique-summary.component.tsx
-msgid "TL;DR"
-msgstr "संक्षेप में"
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Type or paste the grid into the <0>step-by-step sudoku solver</0> and it will name every move — Hidden Single, Naked Pair, X-Wing — instead of just filling the board in. It checks that your puzzle has exactly one solution first, and it runs entirely in your browser."
@@ -2033,12 +1909,13 @@ msgid "Yes. Both are in the Infinity set, along with Platinum Blonde and Golden 
 msgstr "हाँ। दोनों अनंत सेट में हैं, Platinum Blonde और Golden Nugget के साथ। हर गेम अंक, पंक्तियाँ और कॉलम फेंटता है, इसलिए ग्रिड हर बार अलग दिखता है जबकि पहेली वही रहती है।"
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "Yes. Easy is the source tier for the large-print PDF, sampled at {PRINTABLE_LARGE_PRINT_SIZE} puzzles with bigger cells for readers who want more room to write."
-msgstr "हाँ। आसान बड़े अक्षरों वाली PDF का स्रोत स्तर है, जिसमें लिखने के लिए ज़्यादा जगह चाहने वाले पाठकों के लिए बड़े सेल के साथ {PRINTABLE_LARGE_PRINT_SIZE} पहेलियों का नमूना लिया गया है।"
+#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
+msgid "Yes. Choose 2 puzzles per page above and every cell and digit prints bigger, or choose 1 for a single puzzle on each sheet."
+msgstr "हाँ। ऊपर हर पेज पर 2 पहेलियाँ चुनें तो हर कोशिका और अंक बड़ा छपेगा, या हर शीट पर एक पहेली के लिए 1 चुनें।"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Yes. Every difficulty booklet and the large-print set carry the full solved grids on the last pages, generated by the same solver that verifies every puzzle has exactly one solution before it ships."
-msgstr "हाँ। हर कठिनाई की बुकलेट और बड़े अक्षरों वाले सेट के आखिरी पेजों में पूरे हल किए ग्रिड हैं, जो उसी सॉल्वर से बने हैं जो शिप से पहले जाँचता है कि हर पहेली का ठीक एक हल है।"
+msgid "Yes. Every book has all the solved grids on its last pages, each with the number of its puzzle. Every puzzle is checked to have exactly one solution."
+msgstr "हाँ। हर किताब के आखिरी पेजों पर सभी हल किए ग्रिड हैं, हर एक अपनी पहेली के नंबर के साथ। हर पहेली जाँची जाती है कि उसका ठीक एक ही हल हो।"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Yes. Every grid is checked by a Dancing Links exact-cover solver and a bitmask solver before it ships, and each has exactly one solution."

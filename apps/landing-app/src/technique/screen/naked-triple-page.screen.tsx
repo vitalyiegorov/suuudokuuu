@@ -2,10 +2,10 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { nakedTriplePageMetadata } from "../metadata/naked-triple-page.metadata.ts";
 
@@ -56,19 +56,32 @@ const FAQ_ENTRIES = [
 
 export const NakedTriplePage = () => (
   <main>
-    <TechniquePageHeader metadata={nakedTriplePageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={nakedTriplePageMetadata} />
+      <p className="page-hero__lead">
+        Three cells of a line or box hold only three digits. Erase those from the rest of it.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.NakedTriple}>
+        Column 2 holds a naked triple on 7, 8 and 9 in r1c2, r4c2 and r9c2. Four candidates are
+        erased from the two remaining cells of the column.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A naked triple is three cells in the same unit whose candidates, taken together, use only
       three different digits, which reserves those digits for the three cells and clears them from
       the rest of the unit.
     </p>
-    <TechniqueSummary>
-      <p>
-        Three cells, three digits between them. The cells do not each need all three candidates;
-        what matters is that their union is exactly three digits, so those digits are used up and
-        every other cell in the unit loses them.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      Column 2 has five empty cells. Three of them carry only 7, 8 and 9 between them: r1c2 shows 7
+      and 8, r4c2 shows 7, 8 and 9, and r9c2 shows 7, 8 and 9. Note the mismatch in size, which is
+      exactly why triples are missed so often. The union is still just three digits.
+    </p>
+    <p>
+      Those three digits are therefore locked into those three cells. r3c2 held 1, 2, 7 and 8 and
+      gives up the 7 and the 8. r8c2 held 1, 2, 8 and 9 and gives up the 8 and the 9. Both are left
+      holding 1 and 2, which is a fresh naked pair and an immediate second deduction.
+    </p>
     <h2>When a naked triple applies</h2>
     <p>
       The trap with triples is expecting three identical candidate lists. That is only one of the
@@ -85,21 +98,6 @@ export const NakedTriplePage = () => (
       Naked triples appear in units with five or six blanks. Fewer blanks and the puzzle usually
       collapses to singles first; more blanks and the candidate lists are still too wide for three
       cells to share only three digits.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.NakedTriple}>
-      Column 2 holds a naked triple on 7, 8 and 9 in r1c2, r4c2 and r9c2. Four candidates are erased
-      from the two remaining cells of the column.
-    </TechniqueWorkedExample>
-    <p>
-      Column 2 has five empty cells. Three of them carry only 7, 8 and 9 between them: r1c2 shows 7
-      and 8, r4c2 shows 7, 8 and 9, and r9c2 shows 7, 8 and 9. Note the mismatch in size, which is
-      exactly why triples are missed so often. The union is still just three digits.
-    </p>
-    <p>
-      Those three digits are therefore locked into those three cells. r3c2 held 1, 2, 7 and 8 and
-      gives up the 7 and the 8. r8c2 held 1, 2, 8 and 9 and gives up the 8 and the 9. Both are left
-      holding 1 and 2, which is a fresh naked pair and an immediate second deduction.
     </p>
     <h2>How to spot a naked triple</h2>
     <HowTo name="How to spot a naked triple in Sudoku" steps={HOW_TO_STEPS} />

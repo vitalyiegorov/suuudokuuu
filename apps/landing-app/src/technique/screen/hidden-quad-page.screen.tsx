@@ -2,10 +2,10 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { hiddenQuadPageMetadata } from "../metadata/hidden-quad-page.metadata.ts";
 
@@ -35,7 +35,7 @@ const FAQ_ENTRIES = [
   {
     question: "Why do I almost never see a hidden quad in a solver log?",
     answer:
-      "Because its complement inside the same unit is always a smaller naked subset, and solvers try naked subsets first. The pattern is real, but a difficulty-ordered engine will label the move with the cheaper name.",
+      "Because its complement inside the same unit is a naked subset of four cells or fewer, unless all nine cells are empty, and solvers try naked subsets first. The pattern is real, but a difficulty-ordered engine will label the move with the cheaper name.",
   },
   {
     question: "Is a hidden quad ever necessary to solve a puzzle?",
@@ -50,25 +50,45 @@ const FAQ_ENTRIES = [
   {
     question: "Is there a hidden quint?",
     answer:
-      "In a nine-cell unit a five-digit hidden subset is always the complement of a four-cell naked subset, so nothing is gained by naming it. Both naked and hidden subsets stop at four in practice.",
+      "The complement of a five-digit hidden subset is always a naked subset of four cells or fewer, so nothing is gained by naming it. Both naked and hidden subsets stop at four in practice.",
   },
 ];
 
 export const HiddenQuadPage = () => (
   <main>
-    <TechniquePageHeader metadata={hiddenQuadPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={hiddenQuadPageMetadata} />
+      <p className="page-hero__lead">
+        Four digits fit only the same four cells of a line or box. Erase all others there.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.HiddenQuad}>
+        In the top-middle box the digits 2, 4, 5 and 9 fit only in r1c4, r1c5, r2c4 and r2c5. Those
+        four cells lose their 6 and 8 candidates.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A hidden quad is four digits that between them can only go in the same four cells of a row,
       column or box, which reserves those cells for the four digits and removes every other
       candidate from them.
     </p>
-    <TechniqueSummary>
-      <p>
-        Four digits, four cells. Each digit may fit in only two or three of the cells, but none of
-        the four reaches any further into the unit, so the cells are committed and everything else
-        inside them is impossible.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      The top-middle box has six empty cells and is missing 2, 4, 5, 6, 8 and 9. Track four of those
+      digits. 2 fits only in r2c4 and r2c5. 4 fits only in r1c5 and r2c5. 9 fits only in r1c4 and
+      r2c4. 5 fits in all four of those cells. Together, 2, 4, 5 and 9 reach exactly four cells, so
+      the quad is confirmed.
+    </p>
+    <p>
+      Those cells therefore hold the four digits between them, and their other candidates go. r1c4
+      drops from 5, 6, 8, 9 to 5 and 9. r1c5 drops from 4, 5, 6, 8 to 4 and 5. r2c4 loses its 6 and
+      keeps 2, 5 and 9. r2c5 loses its 6 and keeps 2, 4 and 5.
+    </p>
+    <p>
+      Look at what is left in the box: r3c4 and r3c5 both read 6 and 8. That naked pair is the
+      complement of the quad and proves exactly the same thing in two cells instead of four. A
+      solver working in difficulty order will always report the pair, which is why the board above
+      had to be handed to the hidden quad detector directly to produce this diagram.
+    </p>
     <h2>When a hidden quad applies</h2>
     <p>
       Hidden quads are the largest subset most solvers bother with, and they are also the rarest
@@ -87,28 +107,6 @@ export const HiddenQuadPage = () => (
       solver logs, and why the honest advice is to look for the complement instead. Learning to see
       the quad is still worthwhile, because on paper the complement is sometimes the harder half to
       spot.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.HiddenQuad}>
-      In the top-middle box the digits 2, 4, 5 and 9 fit only in r1c4, r1c5, r2c4 and r2c5. Those
-      four cells lose their 6 and 8 candidates.
-    </TechniqueWorkedExample>
-    <p>
-      The top-middle box has six empty cells and is missing 2, 4, 5, 6, 8 and 9. Track four of those
-      digits. 2 fits only in r2c4 and r2c5. 4 fits only in r1c5 and r2c5. 9 fits only in r1c4 and
-      r2c4. 5 fits in all four of those cells. Together, 2, 4, 5 and 9 reach exactly four cells, so
-      the quad is confirmed.
-    </p>
-    <p>
-      Those cells therefore hold the four digits between them, and their other candidates go. r1c4
-      drops from 5, 6, 8, 9 to 5 and 9. r1c5 drops from 4, 5, 6, 8 to 4 and 5. r2c4 loses its 6 and
-      keeps 2, 5 and 9. r2c5 loses its 6 and keeps 2, 4 and 5.
-    </p>
-    <p>
-      Look at what is left in the box: r3c4 and r3c5 both read 6 and 8. That naked pair is the
-      complement of the quad and proves exactly the same thing in two cells instead of four. A
-      solver working in difficulty order will always report the pair, which is why the board above
-      had to be handed to the hidden quad detector directly to produce this diagram.
     </p>
     <h2>How to spot a hidden quad</h2>
     <HowTo name="How to spot a hidden quad in Sudoku" steps={HOW_TO_STEPS} />

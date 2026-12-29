@@ -23,6 +23,10 @@ msgstr "Einfach"
 msgid "Enter {value}, {remaining} still missing"
 msgstr "{value} eintragen, es fehlen noch {remaining}"
 
+#: src/technique/util/build-field-labels.util.ts
+msgid "Erase"
+msgstr "Löschen"
+
 #: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Hard"
 msgstr "Schwer"
@@ -78,10 +82,6 @@ msgstr "Vorheriger Schritt"
 #: src/technique/util/build-field-labels.util.ts
 msgid "Redo"
 msgstr "Wiederherstellen"
-
-#: src/technique/util/build-field-labels.util.ts
-msgid "Restart walkthrough"
-msgstr "Anleitung neu starten"
 
 #: src/technique/util/build-field-labels.util.ts
 msgid "Step {step} of {stepCount}"

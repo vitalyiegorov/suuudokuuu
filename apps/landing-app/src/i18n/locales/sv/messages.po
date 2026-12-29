@@ -12,6 +12,10 @@ msgstr ""
 msgid "{0, plural, one {# clue} other {# clues}}"
 msgstr "{0, plural, one {# given} other {# givna}}"
 
+#: src/difficulty/screen/easy-sudoku-page.screen.tsx
+msgid "{clueCount} clues and one new idea: the hidden single. You never have to guess."
+msgstr "{clueCount} givna siffror och en ny idé: dold singel. Du behöver aldrig gissa."
+
 #: src/difficulty/screen/hard-sudoku-page.screen.tsx
 msgid "{clueCount} clues out of 81 cells — only one fewer than Medium, which is exactly why the tier is defined by the techniques it requires rather than by its clue count."
 msgstr "{clueCount} givna siffror av 81 rutor – bara en färre än Medel, och just därför definieras nivån av vilka tekniker den kräver snarare än av antalet givna siffror."
@@ -52,80 +56,61 @@ msgstr "{clueCount} givna siffror av 81 rutor, löses från början till slut me
 msgid "{clueCount} clues out of 81 cells, well under a third of the grid."
 msgstr "{clueCount} givna siffror av 81 rutor, klart under en tredjedel av rutnätet."
 
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{easyClueCount} clues, and every puzzle needs at least one hidden single, never more. See the <0>Easy sudoku lander</0> to play it digitally."
-msgstr "{easyClueCount} givna siffror, och varje sudoku kräver minst en dold singel, aldrig mer. Se <0>sidan för lätt sudoku</0> om du vill spela det digitalt."
+#: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
+msgid "{clueCount} clues. You need long chains of logic, such as the X-Chain or the XY-Chain."
+msgstr "{clueCount} givna siffror. Du behöver långa logiska kedjor, som X-Chain eller XY-Chain."
 
-#: src/printable/component/printable-download-card.component.tsx
-msgid "{fileSizeKilobytes} KB PDF, US Letter"
-msgstr "PDF på {fileSizeKilobytes} KB, US Letter"
+#: src/difficulty/screen/hard-sudoku-page.screen.tsx
+msgid "{clueCount} clues. You need notes and patterns such as the X-Wing or the XY-Wing."
+msgstr "{clueCount} givna siffror. Du behöver anteckningar och mönster som X-Wing eller XY-Wing."
+
+#: src/difficulty/screen/medium-sudoku-page.screen.tsx
+msgid "{clueCount} clues. You need notes and techniques such as pointing pairs and naked pairs."
+msgstr "{clueCount} givna siffror. Du behöver anteckningar och tekniker som pekande par och nakna par."
+
+#: src/difficulty/screen/newbie-sudoku-page.screen.tsx
+msgid "{clueCount} of the 81 cells are already filled in. You need no notes and you never have to guess."
+msgstr "{clueCount} av de 81 rutorna är redan ifyllda. Du behöver inga anteckningar och behöver aldrig gissa."
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{hardClueCount} clues, guaranteed to stall on subsets and to yield to fish and wing patterns. See the <0>Hard sudoku lander</0> to play it digitally."
-msgstr "{hardClueCount} givna siffror, garanterat att stanna av på delmängder och ge vika för fisk- och wing-mönster. Se <0>sidan för svår sudoku</0> om du vill spela det digitalt."
+msgid "{easyClueCount} clues, and every puzzle needs at least one hidden single, never more."
+msgstr "{easyClueCount} givna siffror. Varje sudoku kräver minst en dold singel men ingen svårare teknik."
+
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "{hardClueCount} clues, guaranteed to stall on subsets and to yield to fish and wing patterns."
+msgstr "{hardClueCount} givna siffror. Delmängder räcker inte. Det krävs ett fisk- eller wing-mönster."
 
 #: src/difficulty/screen/hell-sudoku-page.screen.tsx
 msgid "{hellCorpusSize} verified puzzles with {HELL_CORPUS_MINIMUM_GIVEN_COUNT} to {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} clues, drawn from the tdoku 17-clue catalog and the magictour top1465 list rather than generated fresh."
 msgstr "{hellCorpusSize} verifierade sudokun med {HELL_CORPUS_MINIMUM_GIVEN_COUNT} till {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} givna siffror, hämtade från tdokus katalog med 17 givna siffror och magictours lista top1465 i stället för att genereras på nytt."
-
-#: src/difficulty/screen/infinity-sudoku-page.screen.tsx
-msgid "{infinityCorpusSize} record puzzles with {INFINITY_MINIMUM_GIVEN_COUNT} to {INFINITY_MAXIMUM_GIVEN_COUNT} clues, published at SE {lowestRatingLabel} to {highestRatingLabel}."
-msgstr "{infinityCorpusSize} rekordsudokun med {INFINITY_MINIMUM_GIVEN_COUNT} till {INFINITY_MAXIMUM_GIVEN_COUNT} givna siffror, publicerade med SE {lowestRatingLabel} till {highestRatingLabel}."
 
 #: src/rating/util/format-se-rating-range.util.ts
 msgid "{lowestLabel} to {highestLabel}{ceilingSuffix}"
 msgstr "{lowestLabel} till {highestLabel}{ceilingSuffix}"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{mediumClueCount} clues, guaranteed to stall on singles and to yield to intersections and subsets. See the <0>Medium sudoku lander</0> to play it digitally."
-msgstr "{mediumClueCount} givna siffror, garanterat att stanna av på singlar och ge vika för skärningar och delmängder. Se <0>sidan för medelsvår sudoku</0> om du vill spela det digitalt."
+msgid "{mediumClueCount} clues, guaranteed to stall on singles and to yield to intersections and subsets."
+msgstr "{mediumClueCount} givna siffror. Singlar räcker inte. Det krävs skärningar eller delmängder."
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{newbieClueCount} clues, solved with full houses and naked singles alone. See the <0>Newbie sudoku lander</0> to play it digitally."
-msgstr "{newbieClueCount} givna siffror, löses enbart med sista lediga rutan och nakna singlar. Se <0>sidan för sudoku för nybörjare</0> om du vill spela det digitalt."
+msgid "{newbieClueCount} clues, solved with full houses and naked singles alone."
+msgstr "{newbieClueCount} givna siffror, löses enbart med sista lediga rutan och nakna singlar."
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{nightmareClueCount} clues, guaranteed to stall on wings and to yield to chains and coloring. See the <0>Nightmare sudoku lander</0> to play it digitally."
-msgstr "{nightmareClueCount} givna siffror, garanterat att stanna av på wings och ge vika för kedjor och färgläggning. Se <0>sidan för sudoku på nivån Mardröm</0> om du vill spela det digitalt."
+msgid "{nightmareClueCount} clues, guaranteed to stall on wings and to yield to chains and coloring."
+msgstr "{nightmareClueCount} givna siffror. Wings räcker inte. Det krävs kedjor eller färgläggning."
+
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "{pageCount, plural, one {# page} other {# pages}}"
+msgstr "{pageCount, plural, one {# sida} other {# sidor}}"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BLANK_GRID_PAGE_COUNT} pages"
-msgstr "{PRINTABLE_BLANK_GRID_PAGE_COUNT} sidor"
+msgid "{PRINTABLE_BLANK_GRID_PAGE_COUNT, plural, one {# page} other {# pages}}"
+msgstr "{PRINTABLE_BLANK_GRID_PAGE_COUNT, plural, one {# sida} other {# sidor}}"
 
-#: src/printable/component/printable-tier-card.component.tsx
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_PAGE_COUNT} pages"
-msgstr "{PRINTABLE_BOOKLET_PAGE_COUNT} sidor"
-
-#: src/printable/component/printable-tier-card.component.tsx
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} puzzles"
-msgstr "{PRINTABLE_BOOKLET_SIZE} sudokun"
-
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages, {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with the solved grids at the back."
-msgstr "{PRINTABLE_BOOKLET_SIZE} sudokun fördelade på {PRINTABLE_BOOKLET_PAGE_COUNT} sidor, {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per sida, med de lösta rutnäten längst bak."
-
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with the solved grids at the back."
-msgstr "{PRINTABLE_BOOKLET_SIZE} sudokun fördelade på {PRINTABLE_BOOKLET_PAGE_COUNT} sidor, utskrivna {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per sida med de lösta rutnäten längst bak."
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "{PRINTABLE_BOOKLET_SIZE, plural, one {# puzzle} other {# puzzles}}"
+msgstr "{PRINTABLE_BOOKLET_SIZE, plural, one {# sudoku} other {# sudokun}}"
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
@@ -133,20 +118,22 @@ msgstr "{PRINTABLE_BOOKLET_SIZE} sudokun fördelade på {PRINTABLE_BOOKLET_PAGE_
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} puzzles, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with a full solution key."
-msgstr "{PRINTABLE_BOOKLET_SIZE} sudokun, utskrivna {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per sida, med en fullständig lösningsdel."
+msgid "{PRINTABLE_BOOKLET_SIZE} puzzles, printed 1, 2, 4 or 6 to a page, with a full solution key."
+msgstr "{PRINTABLE_BOOKLET_SIZE} sudokun, utskrivna 1, 2, 4 eller 6 per sida, med fullständigt facit."
+
+#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
+#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
+#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
+#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
+#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
+#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
+#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
+msgid "{PRINTABLE_BOOKLET_SIZE} puzzles. Printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, the book has {PRINTABLE_BOOKLET_PAGE_COUNT} pages, with the solved grids at the back."
+msgstr "{PRINTABLE_BOOKLET_SIZE} sudokun. Med {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per sida har häftet {PRINTABLE_BOOKLET_PAGE_COUNT} sidor, med de lösta rutnäten längst bak."
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} record puzzles, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with a full solution key."
-msgstr "{PRINTABLE_BOOKLET_SIZE} rekordsudokun, utskrivna {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per sida, med en fullständig lösningsdel."
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{PRINTABLE_LARGE_PRINT_PAGE_COUNT} pages"
-msgstr "{PRINTABLE_LARGE_PRINT_PAGE_COUNT} sidor"
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{PRINTABLE_LARGE_PRINT_SIZE} puzzles"
-msgstr "{PRINTABLE_LARGE_PRINT_SIZE} sudokun"
+msgid "{PRINTABLE_BOOKLET_SIZE} record puzzles, printed 1, 2, 4 or 6 to a page, with a full solution key."
+msgstr "{PRINTABLE_BOOKLET_SIZE} rekordsudokun, utskrivna 1, 2, 4 eller 6 per sida, med fullständigt facit."
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "<0>Box rule.</0> Each of the nine 3×3 boxes must contain the digits 1 to 9 exactly once each."
@@ -285,8 +272,8 @@ msgid "A clue, or given, is a digit printed on the board before you start. A can
 msgstr "En given siffra är en siffra som står tryckt på brädet innan du börjar. En kandidat är en siffra som du fortfarande överväger för en tom ruta, utifrån vad dess rad, kolumn och block för tillfället utesluter."
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "A cover page states the puzzle and page counts up front, then {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page so a single sheet holds {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} complete grids. The last pages hold every solved grid at the same layout, so checking an answer never means hunting through a different page format. The whole file is vector graphics and a standard PDF font, so it prints cleanly at any size a printer supports. Our published sample of {sampleSize} Easy boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
-msgstr "En försättssida anger i förväg antalet sudokun och sidor, och därefter skrivs {PRINTABLE_BOOKLET_SIZE} sudokun ut med {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per sida, så ett enda blad rymmer {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} kompletta rutnät. De sista sidorna innehåller varje löst rutnät i samma upplägg, så att kontrollen av ett svar aldrig innebär att leta på en sida med ett annat format. Hela filen består av vektorgrafik och ett standardtypsnitt för PDF, så den skrivs ut skarpt i vilken storlek skrivaren klarar. Vårt publicerade urval på {sampleSize} lätta sudokun mäter SE {seRatingRange} – siffror som <0>guiden om sudokuns svårighetsbedömning</0> mäter direkt i stället för att anta."
+msgid "A cover page states the number of puzzles and how many share a page, then {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page by default, so a single sheet holds {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} complete grids. The last pages hold every solved grid with the number of its puzzle, so an answer is quick to find. The whole file is vector graphics and a standard PDF font, so it prints cleanly at any size a printer supports. Our published sample of {sampleSize} Easy boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
+msgstr "På försättsbladet anges hur många sudokun det finns totalt och per sida. Därefter skrivs {PRINTABLE_BOOKLET_SIZE} sudokun ut med {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per sida som standard, så att ett enda ark rymmer {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} hela rutnät. De sista sidorna innehåller alla lösta rutnät med sudokuts nummer, så att ett svar går snabbt att hitta. Hela filen består av vektorgrafik och ett standardtypsnitt för PDF, så den skrivs ut rent i alla storlekar som skrivaren klarar. I vårt publicerade urval av {sampleSize} lätta sudokun ligger svårighetsgraden på SE {seRatingRange}. I <0>guiden om sudokuns svårighetsbedömning</0> redovisar vi uppmätta värden i stället för uppskattningar."
 
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
 msgid "A digit confined to two cells of one box that also share a row or column. It can then be erased from the rest of that row or column, since one of those two cells must hold it."
@@ -312,26 +299,6 @@ msgstr "En fisk sträcker sig över hela rader eller kolumner på en gång, vilk
 msgid "A forcing chain, on every board, layered on top of the chains, coloring, fish, wings and subsets the earlier tiers already require. X-Chain, XY-Chain, Simple Coloring and AIC will carry you far, but never all the way through; a <0>Nishio forcing chain</0> is the usual way to break the deadlock."
 msgstr "En tvingande kedja, på varje sudoku, ovanpå de kedjor, den färgläggning, de fiskar, wings och delmängder som de tidigare nivåerna redan kräver. X-Chain, XY-Chain, enkel färgläggning och AIC tar dig långt, men aldrig hela vägen fram. En <0>tvingande Nishio-kedja</0> är det vanliga sättet att lösa upp låsningen."
 
-#: src/difficulty/screen/hard-sudoku-page.screen.tsx
-msgid "A Hard board from the same generator the app uses. Play it right here."
-msgstr "Ett svårt sudoku från samma generator som appen använder. Spela det direkt här."
-
-#: src/difficulty/screen/hell-sudoku-page.screen.tsx
-msgid "A Hell board from the same verified corpus the app uses. Play it right here."
-msgstr "Ett sudoku på nivån Helvete från samma verifierade urval som appen använder. Spela det direkt här."
-
-#: src/difficulty/screen/medium-sudoku-page.screen.tsx
-msgid "A Medium board from the same generator the app uses. Play it right here."
-msgstr "Ett medelsvårt sudoku från samma generator som appen använder. Spela det direkt här."
-
-#: src/difficulty/screen/newbie-sudoku-page.screen.tsx
-msgid "A Newbie board from the same generator the app uses. Play it right here."
-msgstr "Ett sudoku för nybörjare från samma generator som appen använder. Spela det direkt här."
-
-#: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
-msgid "A Nightmare board from the same generator the app uses. Play it right here."
-msgstr "Ett sudoku på nivån Mardröm från samma generator som appen använder. Spela det direkt här."
-
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "A well-formed puzzle always has exactly one solution and never requires a guess."
 msgstr "Ett välformat sudoku har alltid exakt en lösning och kräver aldrig att man gissar."
@@ -339,6 +306,11 @@ msgstr "Ett välformat sudoku har alltid exakt en lösning och kräver aldrig at
 #: src/lesson/component/how-to-play-faq.component.tsx
 msgid "A well-formed Sudoku never does. If a puzzle has more than one valid completion it is considered broken, because logic alone can no longer point to a single answer."
 msgstr "Ett välformat sudoku har aldrig det. Om ett sudoku har mer än en giltig lösning anses det trasigt, eftersom logiken då inte längre kan peka ut ett enda svar."
+
+#: src/printable/component/printable-book-builder.component.tsx
+#: src/printable/component/printable-download-card.component.tsx
+msgid "A4 or US Letter"
+msgstr "A4 eller US Letter"
 
 #: src/chrome/component/site-footer-nav.component.tsx
 msgid "About"
@@ -352,21 +324,9 @@ msgstr "Lägg till pluginet först"
 msgid "After that, look at a single blank cell and cross off every digit that already appears in its row, its column and its box. If only one digit survives, that is a <0>naked single</0>, and it can be placed immediately. If a cell still has several candidates left, check whether one of those candidates cannot go anywhere else in the same unit — that is a <1>hidden single</1>, and it is just as safe to place. Together these two patterns solve most of an easy puzzle without any deeper reasoning."
 msgstr "Titta därefter på en enskild tom ruta och stryk varje siffra som redan finns i dess rad, kolumn och block. Om bara en siffra återstår är det en <0>naken singel</0>, som kan placeras direkt. Om en ruta fortfarande har flera kandidater kvar, kontrollera om någon av dem inte kan stå någon annanstans i samma enhet – det är en <1>dold singel</1>, och den är lika säker att placera. Tillsammans löser de här två mönstren det mesta av ett lätt sudoku utan något djupare resonemang."
 
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "Also the source tier for the large-print PDF, sampled at {PRINTABLE_LARGE_PRINT_SIZE} puzzles."
-msgstr "Även källnivån för PDF:en med stor stil, med ett urval på {PRINTABLE_LARGE_PRINT_SIZE} sudokun."
-
 #: src/difficulty/screen/hard-sudoku-page.screen.tsx
 msgid "An almost-fish: the rows or columns line up as an X-Wing or <0>swordfish</0> except for one or two extra candidates, the fin. The elimination still holds, but only in the cells that both the fish and the fin can see."
 msgstr "En nästan-fisk: raderna eller kolumnerna ligger som en X-Wing eller <0>swordfish</0> bortsett från en eller två extra kandidater, finnen. Elimineringen gäller fortfarande, men bara i de rutor som både fisken och finnen ser."
-
-#: src/difficulty/screen/easy-sudoku-page.screen.tsx
-msgid "An Easy board from the same generator the app uses. Play it right here."
-msgstr "Ett lätt sudoku från samma generator som appen använder. Spela det direkt här."
-
-#: src/difficulty/screen/infinity-sudoku-page.screen.tsx
-msgid "An Infinity record puzzle from the same curated set the app uses, reshuffled. Play it right here."
-msgstr "Ett rekordsudoku från Oändlighet, ur samma kurerade urval som appen använder, omblandat. Spela det direkt här."
 
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 msgid "An intersection or a pair only becomes visible once you can see every remaining candidate in a row, column or box at a glance, which is why paper genuinely helps here more than a screen does: write small digits in the corner of each blank cell, then scan a line for a digit trapped inside one box, or two cells sharing exactly two candidates between them. Neither pattern places a digit by itself — each one only removes candidates — so expect to mark a few eliminations before a fresh naked single actually appears. Working in pencil rather than pen means a wrong mark costs nothing to erase."
@@ -393,24 +353,24 @@ msgid "Arto Inkala’s Everest (2012), 21 givens, published at SE 11.9."
 msgstr "Arto Inkalas Everest (2012), 21 givna siffror, publicerat med SE 11.9."
 
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-msgid "At {clueCount} clues out of 81 cells, this booklet is the first one worth solving with a pencil. Singles carry a Medium grid part of the way, but every puzzle in it provably stalls on them — that is the test each board had to fail to be printed here — until you spot a <0>pointing pair</0> or a <1>box-line reduction</1>, an intersection between a box and a line that only eliminates candidates, never places a digit outright. Nothing in the booklet needs a fish, a wing or a chain."
-msgstr "Med {clueCount} givna siffror av 81 rutor är det här häftet det första där det lönar sig att ha en blyertspenna. Singlar tar ett medelsvårt rutnät en bit på väg, men varje sudoku i häftet stannar bevisligen av på dem – det var provet varje sudoku måste misslyckas med för att få tryckas här – tills du upptäcker ett <0>pekande par</0> eller en <1>block-rad-reduktion</1>, en skärning mellan ett block och en linje som bara tar bort kandidater och aldrig placerar en siffra direkt. Inget i häftet kräver en fisk, en wing eller en kedja."
+msgid "At {clueCount} clues out of 81 cells, this booklet is the first one worth solving with a pencil. Singles carry a Medium grid part of the way, but every puzzle in it provably stalls on them — that is the test each board had to fail to be printed here — until you spot a <0>pointing pair</0> or a <1>box-line reduction</1>, an intersection between a box and a line that only eliminates candidates, never places a digit outright. Some grids need a naked or hidden subset instead. Nothing in the booklet needs a fish, a wing or a chain."
+msgstr "Med {clueCount} givna siffror av 81 rutor är det här häftet det första där det lönar sig att ha en blyertspenna. Singlar tar ett medelsvårt rutnät en bit på väg, men varje sudoku i häftet stannar bevisligen av på dem – det var provet varje sudoku måste misslyckas med för att få tryckas här – tills du upptäcker ett <0>pekande par</0> eller en <1>block-rad-reduktion</1>, en skärning mellan ett block och en linje som bara tar bort kandidater och aldrig placerar en siffra direkt. Vissa sudokun kräver i stället en naken eller dold delmängd. Inget i häftet kräver en fisk, en wing eller en kedja."
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
 msgid "At least one <0>hidden single</0> per puzzle, on top of the full houses and naked singles Newbie already uses, and nothing harder."
 msgstr "Minst en <0>dold singel</0> per sudoku, ovanpå sista lediga rutan och de nakna singlar som Nybörjare redan använder, och inget svårare."
 
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-msgid "At least one <0>pointing pair</0>, <1>box-line reduction</1>, or a naked or hidden pair, on top of the singles the easier booklets already use. Nothing needs a fish, a wing or a chain."
-msgstr "Minst ett <0>pekande par</0>, en <1>block-rad-reduktion</1> eller ett naket eller dolt par, ovanpå de singlar som de lättare häftena redan använder. Inget kräver en fisk, en wing eller en kedja."
+msgid "At least one <0>pointing pair</0> or triple, <1>box-line reduction</1>, or a naked or hidden pair, triple or quad, on top of the singles the easier booklets already use. Nothing needs a fish, a wing or a chain."
+msgstr "Minst ett <0>pekande par</0> eller en pekande trippel, en <1>block-rad-reduktion</1> eller ett naket eller dolt par, en sådan trippel eller kvadruppel, ovanpå de singlar som de lättare häftena redan använder. Inget kräver en fisk, en wing eller en kedja."
 
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
 msgid "At least one chain or coloring technique — <0>swordfish</0>-level fish and <1>XY-Wing</1>-level wings are not enough on their own — on top of every fish and wing the Hard tier already needs."
 msgstr "Minst en kedje- eller färgläggningsteknik – fiskar på <0>swordfish</0>-nivå och wings på <1>XY-Wing</1>-nivå räcker inte på egen hand – ovanpå varje fisk och wing som nivån Svår redan kräver."
 
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-msgid "At least one fish (<0>X-Wing</0> and its larger and finned relatives) or one bivalue wing pattern, on top of every intersection and subset the easier booklets already need."
-msgstr "Minst en fisk (<0>X-Wing</0> och dess större och finned-släktingar) eller ett bivalent wing-mönster, ovanpå varje skärning och delmängd som de lättare häftena redan kräver."
+msgid "At least one fish (<0>X-Wing</0> and its larger and finned relatives) or one wing pattern, on top of every intersection and subset the easier booklets already need."
+msgstr "Minst en fisk (<0>X-Wing</0> och dess större och finned-släktingar) eller ett wing-mönster, ovanpå varje skärning och delmängd som de lättare häftena redan kräver."
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
 msgid "Blank sudoku grid"
@@ -444,21 +404,21 @@ msgstr "Kan jag skriva ut det här häftet för nybörjare med stor stil?"
 msgid "Can I use them in a classroom?"
 msgstr "Kan jag använda dem i ett klassrum?"
 
-#: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
-msgid "Chain and coloring techniques: X-Chain, XY-Chain, simple coloring and AIC."
-msgstr "Kedje- och färgläggningstekniker: X-Chain, XY-Chain, enkel färgläggning och AIC."
-
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "Chains falling into place? The <0>printable Hell sudoku booklet</0> is the last tier, where every puzzle needs a forcing chain. Step back to <1>printable Hard sudoku</1> for fish and wings only, or play Nightmare on a screen at the <2>Nightmare sudoku lander</2>."
-msgstr "Faller kedjorna på plats? <0>Häftet med sudoku att skriva ut på nivån Helvete</0> är den sista nivån, där varje sudoku kräver en tvingande kedja. Gå tillbaka till <1>sudoku att skriva ut på nivån Svår</1> för enbart fiskar och wings, eller spela Mardröm på skärmen på <2>sidan för sudoku på nivån Mardröm</2>."
+msgid "Chains falling into place? The <0>printable Hell sudoku booklet</0> is the next tier, where every puzzle needs a forcing chain. Step back to <1>printable Hard sudoku</1> for fish and wings only, or play Nightmare on a screen at the <2>Nightmare sudoku lander</2>."
+msgstr "Faller kedjorna på plats? <0>Häftet med sudoku att skriva ut på nivån Helvete</0> är nästa nivå, där varje sudoku kräver en tvingande kedja. Gå tillbaka till <1>sudoku att skriva ut på nivån Svår</1> för enbart fiskar och wings, eller spela Mardröm på skärmen på <2>sidan för sudoku på nivån Mardröm</2>."
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Check every row, column and box for one that already has eight of its nine cells filled, and place the missing digit in the empty one."
 msgstr "Kontrollera varje rad, kolumn och block efter ett som redan har åtta av nio rutor ifyllda, och placera den saknade siffran i den tomma rutan."
 
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "Choose {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} puzzles per page above, and every cell and digit prints bigger than in the book with {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per page. The <0>large print sudoku page</0> has printing tips, and the <1>sudoku for seniors</1> guide shows how to make the digits bigger on a screen."
+msgstr "Välj {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} sudokun per sida ovan, så skrivs varje ruta och siffra ut större än i häftet med {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per sida. Sidan om <0>sudoku med stor stil</0> har utskriftstips, och guiden <1>sudoku för seniorer</1> visar hur du gör siffrorna större på skärmen."
+
 #: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
-msgid "Cleared a few Nightmare boards? <0>Hell Sudoku</0> is the last tier, where every board needs a forcing chain. Step back to <1>Hard Sudoku</1> if fish and wings still feel unreliable. Prefer paper? Download the <2>printable Nightmare sudoku booklet</2>. Browse the <3>technique index</3>, the <4>how to play guide</4>, every tier on the <5>Sudoku difficulty levels</5> hub, or head <6>home</6>."
-msgstr "Har du klarat några sudokun på Mardröm? <0>Sudoku på nivån Helvete</0> är den sista nivån, där varje sudoku kräver en tvingande kedja. Gå tillbaka till <1>Svår sudoku</1> om fiskar och wings fortfarande känns osäkra. Föredrar du papper? Ladda ner <2>häftet med sudoku att skriva ut på nivån Mardröm</2>. Bläddra bland <3>teknikindexet</3>, <4>guiden för hur man spelar</4>, alla nivåer på sidan <5>Svårighetsnivåer för sudoku</5>, eller gå till <6>startsidan</6>."
+msgid "Cleared a few Nightmare boards? <0>Hell Sudoku</0> is the next tier, where every board needs a forcing chain. Step back to <1>Hard Sudoku</1> if fish and wings still feel unreliable. Prefer paper? Download the <2>printable Nightmare sudoku booklet</2>. Browse the <3>technique index</3>, the <4>how to play guide</4>, every tier on the <5>Sudoku difficulty levels</5> hub, or head <6>home</6>."
+msgstr "Har du klarat några sudokun på Mardröm? <0>Sudoku på nivån Helvete</0> är nästa nivå, där varje sudoku kräver en tvingande kedja. Gå tillbaka till <1>Svår sudoku</1> om fiskar och wings fortfarande känns osäkra. Föredrar du papper? Ladda ner <2>häftet med sudoku att skriva ut på nivån Mardröm</2>. Bläddra bland <3>teknikindexet</3>, <4>guiden för hur man spelar</4>, alla nivåer på sidan <5>Svårighetsnivåer för sudoku</5>, eller gå till <6>startsidan</6>."
 
 #: src/difficulty/screen/sudoku-difficulties-page.screen.tsx
 msgid "Clue count is not the difficulty. It is only the input: fewer starting digits mean fewer immediate placements, which forces the solver — human or machine — to reach for a wider set of named techniques before the grid moves again. Suuudokuuu strips digits from a solved grid down to a per-tier target, verifies the result still has exactly one solution, and then does the part that actually defines the tier: it solves the candidate twice, once with the technique ladder of the tier below and once with its own, and keeps the board only if the first solve fails and the second succeeds. Boards that miss are discarded and a fresh one is generated. That is why each tier above is stated as a guarantee rather than a hope. The <0>full technique index</0> lists every pattern that ladder contains, in the order a solver tries them. Within a band two boards can still differ a lot — <1>clues versus difficulty</1> measures exactly how much."
@@ -556,17 +516,21 @@ msgstr "Ladda ner {title} (PDF)"
 msgid "Download on the App Store"
 msgstr "Ladda ner på App Store"
 
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Download the PDF"
+msgstr "Ladda ner PDF:en"
+
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Download the PDF and open it in any PDF reader, then print at 100% scale on US Letter paper. Every grid is drawn with vector lines and standard PDF fonts, so there is nothing to rasterize and no quality loss at any print size."
-msgstr "Ladda ner PDF:en, öppna den i valfri PDF-läsare och skriv ut i 100 % skala på papper i formatet US Letter. Varje rutnät är ritat med vektorlinjer och standardtypsnitt för PDF, så det finns inget att rastrera och ingen kvalitetsförlust i någon utskriftsstorlek."
+msgid "Download the PDF or open it, then print it on A4 or US Letter paper. Lines and digits are drawn as vectors, so they stay sharp at any size."
+msgstr "Ladda ner eller öppna PDF:en och skriv sedan ut den på A4- eller US Letter-papper. Linjer och siffror är ritade som vektorer, så de förblir skarpa i alla storlekar."
 
 #: src/story/component/home-story.component.tsx
 msgid "Drag to spin"
 msgstr "Dra för att snurra"
 
-#: src/difficulty/screen/infinity-sudoku-page.screen.tsx
-msgid "Each game reshuffles the grid, so a familiar record puzzle never looks the same twice."
-msgstr "Varje spel blandar om rutnätet, så ett välkänt rekordsudoku ser aldrig likadant ut två gånger."
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "Each level has its own page with the facts about its puzzles. Our <0>sudoku difficulty rating guide</0> shows how the levels are measured."
+msgstr "Varje nivå har en egen sida med fakta om sina sudokun. Vår <0>guide om sudokuns svårighetsbedömning</0> förklarar hur vi bedömer svårighetsgraden."
 
 #: src/story/component/home-story.component.tsx
 msgid "Each row, column and box holds every digit exactly once. So the glowing {digit}s leave this box only one place for its own."
@@ -575,10 +539,6 @@ msgstr "Varje rad, kolumn och block innehåller varje siffra exakt en gång. De 
 #: src/story/component/story-hint.component.tsx
 msgid "Each small {hintDigit} marks a cell where an {hintDigit} could still go. Two rows have only two of them, in the same columns."
 msgstr "Varje liten {hintDigit}:a markerar en ruta där en {hintDigit}:a fortfarande kan stå. Två rader har bara två var, i samma kolumner."
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Each tier links to a full page with a live puzzle preview and the honest difficulty facts from our <0>sudoku difficulty rating guide</0>. The PDF itself only ever needs a printer."
-msgstr "Varje nivå länkar till en egen sida med en spelbar förhandsvisning och de ärliga fakta om svårighetsgraden från vår <0>guide om sudokuns svårighetsbedömning</0>. Själva PDF:en kräver bara en skrivare."
 
 #: src/difficulty/component/difficulty-navigation.component.tsx
 msgid "Easier difficulty"
@@ -590,10 +550,6 @@ msgstr "Lättare nivå"
 #: src/story/component/story-levels.component.tsx
 msgid "Easy"
 msgstr "Lätt"
-
-#: src/difficulty/screen/easy-sudoku-page.screen.tsx
-msgid "Easy boards carry {clueCount} clues and are guaranteed to need at least one hidden single and nothing harder."
-msgstr "Lätta sudokun har {clueCount} givna siffror och garanterar minst en dold singel men inget svårare."
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
 msgid "Easy is the booklet people reach for when they want to finish a puzzle without stopping to think hard about it — on a train, over a coffee break, or as a wind-down before bed. Every deduction still reads off the board rather than off a candidate grid, so there is rarely a reason to write a candidate in the margin; the hidden single asks you to scan a whole unit rather than one cell, which is a change of habit and not of difficulty. That makes it a natural size for printing several at once and working through a small stack over a week, since no single puzzle demands the concentration a Medium or Hard grid does."
@@ -608,17 +564,12 @@ msgid "Easy sits at the bottom of the SE (Sudoku Explainer) scale alongside Newb
 msgstr "Lätt ligger längst ner på SE-skalan (Sudoku Explainer) tillsammans med Nybörjare: vårt urval på {sampleSize} sudokun mäter SE {seRatingRange}. De två nivåerna delar spann eftersom SE prissätter en dold singel till 1,5, under en naken singel på 2,3 – så tekniken som definierar Lätt är enligt den skalan billigare än den som definierar Nybörjare. Det som verkligen ändras är var du måste titta: en naken singel avläses från en ruta, en dold singel från en hel enhet. Det passar spelare som har klarat några sudokun för nybörjare och vill ha ett sudoku som märkbart tar längre tid att slutföra."
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "Easy starts at {clueCount} clues, six below Newbie, and adds exactly one technique: every puzzle in this booklet needs at least one <0>hidden single</0>, and none of them needs anything harder. That single extra pattern is what makes this the booklet people print for a relaxed coffee-break solve rather than a teaching aid. It is also the source tier for our large-print PDF, sampled at {PRINTABLE_LARGE_PRINT_SIZE} puzzles for readers who want bigger cells."
-msgstr "Lätt börjar på {clueCount} givna siffror, sex färre än Nybörjare, och lägger till exakt en teknik: varje sudoku i det här häftet kräver minst en <0>dold singel</0>, och inget kräver något svårare. Just det enda extra mönstret gör det till häftet man skriver ut för en avslappnad lösning på kaffepausen snarare än som läromedel. Det är också källnivån för vår PDF med stor stil, med ett urval på {PRINTABLE_LARGE_PRINT_SIZE} sudokun för läsare som vill ha större rutor."
+msgid "Easy starts at {clueCount} clues, six below Newbie, and adds exactly one technique: every puzzle in this booklet needs at least one <0>hidden single</0>, and none of them needs anything harder. That single extra pattern is what makes this the booklet people print for a relaxed coffee-break solve rather than a teaching aid."
+msgstr "Lätt börjar på {clueCount} givna siffror, sex färre än Nybörjare, och lägger till exakt en teknik: varje sudoku i det här häftet kräver minst en <0>dold singel</0>, och inget av dem kräver något svårare. Det enda extra mönstret gör att det här är häftet folk skriver ut för en avkopplande stund över kaffet snarare än som läromedel."
 
 #: src/difficulty/screen/easy-sudoku-page.screen.tsx
 msgid "Easy stays within singles-only logic, so it is still beginner-friendly. The only added skill over Newbie is spotting a digit that fits nowhere else in a unit."
 msgstr "Lätt håller sig inom logik med enbart singlar och är därför fortfarande nybörjarvänligt. Den enda färdighet som tillkommer jämfört med Nybörjare är att upptäcka en siffra som inte passar någon annanstans i en enhet."
-
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Easy Sudoku"
-msgstr "Lätt sudoku"
 
 #: src/difficulty/screen/easy-sudoku-page.screen.tsx
 msgid "Easy Sudoku FAQ"
@@ -628,17 +579,9 @@ msgstr "Vanliga frågor om lätt sudoku"
 msgid "Every board is checked for exactly one solution by two independent solving algorithms."
 msgstr "Varje sudoku kontrolleras av två oberoende lösningsalgoritmer för att säkerställa att det har exakt en lösning."
 
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Every booklet below is a free printable sudoku PDF built from the same puzzle sources the app plays — its generator and technique detectors, and for Hell and Infinity its bundled, verified corpora. Pick a difficulty for a {PRINTABLE_BOOKLET_SIZE}-puzzle booklet with solutions on the last pages, or grab the large-print set or a blank sudoku grid below. No sign-up, no ads, no watermark."
-msgstr "Varje häfte nedan är en gratis PDF med sudoku att skriva ut, byggd från samma sudokukällor som appen spelar – dess generator och teknikdetektorer, och för Helvete och Oändlighet dess inbyggda, verifierade urval. Välj en svårighetsgrad för ett häfte med {PRINTABLE_BOOKLET_SIZE} sudokun med lösningar på de sista sidorna, eller ta uppsättningen med stor stil eller ett tomt sudokurutnät nedan. Ingen registrering, ingen reklam, ingen vattenstämpel."
-
 #: src/difficulty/screen/sudoku-difficulties-page.screen.tsx
 msgid "Every candidate board is solved twice: once with the tier below’s technique ladder, which must fail, and once with its own ladder, which must succeed. Boards that miss either test are discarded and regenerated."
 msgstr "Varje sudokukandidat löses två gånger: en gång med teknikstegen från nivån under, som måste misslyckas, och en gång med sitt eget, som måste lyckas. Sudokun som missar något av proven kasseras och genereras om."
-
-#: src/difficulty/screen/hell-sudoku-page.screen.tsx
-msgid "Every Hell board needs a forcing chain: none can be solved with the techniques Nightmare allows, up to AIC."
-msgstr "Varje sudoku på Helvete kräver en tvingande kedja: inget går att lösa med de tekniker som Mardröm tillåter, upp till AIC."
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Every level is free to play, with no ads and no sign-up. <0>Play a puzzle now</0> at any of the seven levels, or read the full breakdown of clue counts and required techniques on the <1>Sudoku difficulty levels</1> hub. Learning on paper? Start with the <2>printable Newbie sudoku PDF</2>."
@@ -657,8 +600,8 @@ msgid "Every other {hintDigit} in those columns can go."
 msgstr "Alla andra {hintDigit}:or i de kolumnerna kan strykas."
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Every PDF is set to US Letter and drawn with vector lines and text, so it prints crisply at any size. Open the file, print at 100% scale (not “fit to page”, which can distort the grid on some printers), and print single-sided if you want to keep the solutions on separate sheets from the puzzles."
-msgstr "Varje PDF är inställd på US Letter och ritad med vektorlinjer och text, så den skrivs ut skarpt i vilken storlek som helst. Öppna filen, skriv ut i 100 % skala (inte ”anpassa till sida”, som kan förvränga rutnätet på vissa skrivare) och skriv ut enkelsidigt om du vill ha lösningarna på separata blad från sudokuna."
+msgid "Every page fits both A4 and US Letter paper. Print one-sided if you want to keep the solutions on separate sheets from the puzzles."
+msgstr "Varje sida passar både A4- och US Letter-papper. Skriv ut enkelsidigt om du vill ha lösningarna på andra blad än sudokuna."
 
 #: src/printable/screen/printable-hell-sudoku-page.screen.tsx
 msgid "Every puzzle in this booklet comes from a bundled corpus that Suuudokuuu checks with two independent solving algorithms — a Dancing Links exact-cover solver and a typed-array bitmask solver — before it ships, so each grid is confirmed to have exactly one solution. The corpus draws from the tdoku project’s 17-clue catalog and the magictour top1465 hard-puzzle list, and each puzzle is also solved logically and rated on the SE scale as the corpus is packed. Only boards whose hardest step is a forcing chain survive; anything that falls to a chain, coloring or AIC is dropped, because neither the clue count nor the source list alone would be enough to promise a Hell puzzle. Every survivor still solves on our technique ladder without guessing, so every puzzle here is guaranteed solvable by logic before you ever pick up a pencil."
@@ -673,8 +616,12 @@ msgid "Every puzzle needs a forcing chain, drawn from a bundled and independentl
 msgstr "Varje sudoku kräver en tvingande kedja, hämtad från ett inbyggt och oberoende verifierat urval av sudokun med {HELL_CORPUS_MINIMUM_GIVEN_COUNT} till {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} givna siffror."
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Every puzzle needs a forcing chain, drawn from our bundled, verified Hell corpus. See the <0>Hell sudoku lander</0> to play it digitally."
-msgstr "Varje sudoku kräver en tvingande kedja, hämtad från vårt inbyggda, verifierade urval för Helvete. Se <0>sidan för sudoku på nivån Helvete</0> om du vill spela det digitalt."
+msgid "Every puzzle needs a forcing chain, drawn from our bundled, verified Hell corpus."
+msgstr "Varje sudoku kräver en tvingande kedja och är hämtat från vårt inbyggda, verifierade Helvete-urval."
+
+#: src/difficulty/screen/hell-sudoku-page.screen.tsx
+msgid "Every puzzle needs a forcing chain. You can still solve it without guessing."
+msgstr "Varje sudoku kräver en tvingande kedja. Du kan ändå lösa det utan att gissa."
 
 #: src/story/component/home-story.component.tsx
 msgid "Every slice of this cube is a solved sudoku. Every puzzle has exactly one solution."
@@ -707,10 +654,6 @@ msgstr "Fyll varje tom ruta med en siffra från 1 till 9 så att ingen siffra up
 #: src/difficulty/screen/hell-sudoku-page.screen.tsx
 msgid "Finished a Hell board and want more? <0>Infinity Sudoku</0> serves the record puzzles — Everest, Platinum Blonde, AI Escargot — that sit past even our forcing chains. Not ready for chains yet? Step back to <1>Nightmare Sudoku</1>, which asks for the same reasoning with more of the grid already filled in. Prefer paper? Download the <2>printable Hell sudoku PDF</2>. Browse the <3>technique index</3>, especially X-Chain, XY-Chain, Simple Coloring and AIC, the <4>how to play guide</4>, the <5>17-clue sudoku guide</5>, every tier on the <6>Sudoku difficulty levels</6> hub, or head <7>home</7>."
 msgstr "Klarat ett sudoku på Helvete och vill ha mer? <0>Sudoku på Oändlighet</0> bjuder på rekordsudokun – Everest, Platinum Blonde, AI Escargot – som ligger bortom även våra tvingande kedjor. Inte redo för kedjor än? Gå tillbaka till <1>Mardröm-sudoku</1>, som kräver samma resonemang med mer av rutnätet redan ifyllt. Föredrar du papper? Ladda ner <2>PDF:en med sudoku att skriva ut på nivån Helvete</2>. Bläddra bland <3>teknikindexet</3>, särskilt X-Chain, XY-Chain, enkel färgläggning och AIC, <4>guiden för hur man spelar</4>, <5>guiden om sudokun med 17 givna siffror</5>, alla nivåer på sidan <6>Svårighetsnivåer för sudoku</6>, eller gå till <7>startsidan</7>."
-
-#: src/difficulty/screen/hard-sudoku-page.screen.tsx
-msgid "Fish patterns: X-Wing, swordfish, jellyfish and their finned and sashimi variants. Wing patterns: XY-Wing, XYZ-Wing and W-Wing."
-msgstr "Fiskmönster: X-Wing, swordfish, jellyfish och deras finned- och sashimi-varianter. Wing-mönster: XY-Wing, XYZ-Wing och W-Wing."
 
 #: src/chrome/component/site-footer-nav.component.tsx
 msgid "Footer"
@@ -752,10 +695,6 @@ msgstr "Vanliga frågor"
 msgid "Full House and Naked Single are the first two strategies Suuudokuuu’s solving engine tries on every board at every difficulty, because they are the cheapest deductions to verify. What sets Newbie apart is that the tier is defined as the boards that never need anything else. Strip more digits and a solver eventually stalls without hidden singles, intersections or subsets, and the generator throws those boards back rather than labelling them Newbie. If you can read a row and name the one digit missing from it, you already have every skill a Newbie puzzle asks for."
 msgstr "Sista lediga rutan och naken singel är de två första strategier som Suuudokuuus lösningsmotor prövar på varje sudoku på alla svårighetsnivåer, eftersom de är de billigaste slutsatserna att verifiera. Det som skiljer Nybörjare åt är att nivån definieras som de sudokun som aldrig behöver något annat. Plockar man bort fler siffror stannar en lösare till slut av utan dolda singlar, skärningar eller delmängder, och generatorn kastar tillbaka de sudokuna i stället för att märka dem som Nybörjare. Om du kan läsa en rad och peka ut den enda siffra som saknas har du redan varje färdighet som ett sudoku för nybörjare kräver."
 
-#: src/difficulty/screen/easy-sudoku-page.screen.tsx
-msgid "Full houses and naked singles still clear most of the grid; the hidden single is the one addition over Newbie."
-msgstr "Sista lediga rutan och nakna singlar klarar fortfarande det mesta av rutnätet; den dolda singeln är det enda som tillkommer jämfört med Nybörjare."
-
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
 msgid "Full houses and singles as a baseline, plus pointing pairs, pointing triples, box line reduction and the naked or hidden subsets up to quads whenever singles run dry. At least one of those is always required, and nothing harder ever is."
 msgstr "Sista lediga rutan och singlar som grund, plus pekande par, pekande trippel, block-rad-reduktion och de nakna eller dolda delmängderna upp till kvadrupplar när singlarna tar slut. Minst en av dem krävs alltid, och inget svårare krävs någonsin."
@@ -783,22 +722,13 @@ msgstr "Bra för en avslappnad lösning"
 msgid "Hard"
 msgstr "Svår"
 
-#: src/difficulty/screen/hard-sudoku-page.screen.tsx
-msgid "Hard boards carry {clueCount} clues and are guaranteed to need at least one fish or wing pattern beyond every subset."
-msgstr "Svåra sudokun har {clueCount} givna siffror och garanterar minst ett fisk- eller wing-mönster som går längre än alla delmängder."
-
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-msgid "Hard drops to {clueCount} clues, and this is the first printable booklet on the site where subsets alone will not carry you to the end. Every puzzle in it was tested against a solver that already knows every intersection and every subset, and kept only because that solver stalled. What finishes them is a fish or a wing: the <0>X-Wing</0> and its larger and finned relatives, or one of the bivalue wing patterns."
-msgstr "Svår går ner till {clueCount} givna siffror, och det här är det första häftet med sudoku att skriva ut på webbplatsen där enbart delmängder inte tar dig hela vägen. Varje sudoku i det har testats mot en lösare som redan kan alla skärningar och alla delmängder, och behölls bara för att den lösaren stannade av. Det som avslutar dem är en fisk eller en wing: <0>X-Wing</0> och dess större och finned-släktingar, eller något av de bivalenta wing-mönstren."
+msgid "Hard drops to {clueCount} clues, and this is the first printable booklet on the site where subsets alone will not carry you to the end. Every puzzle in it was tested against a solver that already knows every intersection and every subset, and kept only because that solver stalled. What finishes them is a fish or a wing: the <0>X-Wing</0> and its larger and finned relatives, or one of the wing patterns."
+msgstr "Svår går ner till {clueCount} givna siffror, och det här är det första häftet med sudoku att skriva ut på webbplatsen där enbart delmängder inte tar dig hela vägen. Varje sudoku i det har testats mot en lösare som redan kan alla skärningar och alla delmängder, och behölls bara för att den lösaren stannade av. Det som avslutar dem är en fisk eller en wing: <0>X-Wing</0> och dess större och finned-släktingar, eller något av wing-mönstren."
 
 #: src/difficulty/screen/hard-sudoku-page.screen.tsx
 msgid "Hard is capped at the W-Wing — a board that resists every fish and wing is graded Nightmare instead."
 msgstr "Svår slutar vid W-Wing – ett sudoku som står emot alla fiskar och wings får i stället betyget Mardröm."
-
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Hard Sudoku"
-msgstr "Svår sudoku"
 
 #: src/difficulty/screen/hard-sudoku-page.screen.tsx
 msgid "Hard Sudoku FAQ"
@@ -816,7 +746,6 @@ msgstr "Svårare nivå"
 msgid "Harder than anything else in the app, by a wide margin. Our sample of {sampleSize} <0>Hell</0> boards measures SE {hellSeRatingRange}; Infinity starts at {lowestRatingLabel}. The Infinity ratings are not our own measurements. Suuudokuuu’s rater prices the SE ladder only as far as forcing chains and nets and reports {SE_RATING_CEILING} with a ceiling flag above that, so for these puzzles we quote the figures independent raters publish, as the <1>difficulty rating guide</1> explains."
 msgstr "Svårare än allt annat i appen, med bred marginal. Vårt urval på {sampleSize} <0>Helvete</0>-sudokun mäter SE {hellSeRatingRange}; Oändlighet börjar på {lowestRatingLabel}. Bedömningarna för Oändlighet är inte våra egna mätningar. Suuudokuuus bedömare prissätter SE-stegen bara så långt som till tvingande kedjor och nät och rapporterar {SE_RATING_CEILING} med en takflagga över det, så för de här sudokuna anger vi de siffror som oberoende bedömare publicerar, såsom <1>guiden om svårighetsbedömning</1> förklarar."
 
-#: src/difficulty/screen/hell-sudoku-page.screen.tsx
 #: src/printable/screen/printable-hell-sudoku-page.screen.tsx
 msgid "Hardness here comes from the technique each board requires, not from the clue count."
 msgstr "Svårigheten här kommer från tekniken varje sudoku kräver, inte från antalet givna siffror."
@@ -831,11 +760,6 @@ msgstr "Helvete"
 #: src/difficulty/screen/hell-sudoku-page.screen.tsx
 msgid "Hell is Suuudokuuu’s hardest technique-graded tier — what most competitors call evil or extreme. A Hell board is defined by the reasoning it demands, not by how few clues it starts with: no Hell board can be finished with any technique Nightmare allows, so every one needs a forcing chain. Unlike the generated tiers, Hell is drawn from a bundled corpus of published hard puzzles, verified by two independent solvers before it ships, and every board still solves on our technique ladder without guessing. Expect to use every chain and coloring pattern first — <0>X-Chain</0>, <1>XY-Chain</1>, <2>simple coloring</2> and <3>AIC</3> — before a forcing chain breaks the deadlock."
 msgstr "Helvete är Suuudokuuus svåraste teknikgraderade nivå – det som de flesta konkurrenter kallar evil eller extrem. Ett sudoku på Helvete definieras av det resonemang det kräver, inte av hur få siffror det börjar med: inget sudoku på Helvete går att avsluta med någon teknik som Mardröm tillåter, så varje sådant kräver en tvingande kedja. Till skillnad från de genererade nivåerna hämtas Helvete från ett inbyggt urval av publicerade svåra sudokun, verifierade av två oberoende lösare innan de levereras, och varje sudoku går ändå att lösa med våra tekniksteg utan att gissa. Räkna med att först använda varje kedje- och färgläggningsmönster – <0>X-Chain</0>, <1>XY-Chain</1>, <2>enkel färgläggning</2> och <3>AIC</3> – innan en tvingande kedja bryter låsningen."
-
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Hell Sudoku"
-msgstr "Helvete-sudoku"
 
 #: src/difficulty/screen/hell-sudoku-page.screen.tsx
 msgid "Hell Sudoku FAQ"
@@ -985,6 +909,10 @@ msgstr "Så skriver du ut sudokuna"
 msgid "How to start solving a Sudoku puzzle"
 msgstr "Så börjar du lösa ett sudoku"
 
+#: src/technique/component/technique-summary.component.tsx
+msgid "In short"
+msgstr "Kort sagt"
+
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Includes Everest (SE 11.9), Platinum Blonde (SE 10.9) and <0>AI Escargot</0> (SE 10.6)."
 msgstr "Innehåller Everest (SE 11.9), Platinum Blonde (SE 10.9) och <0>AI Escargot</0> (SE 10.6)."
@@ -1008,11 +936,6 @@ msgstr "Oändlighet är Suuudokuuus nivå bortom Helvete: ett kurerat urval av d
 msgid "Infinity puzzles carry {INFINITY_MINIMUM_GIVEN_COUNT} to {INFINITY_MAXIMUM_GIVEN_COUNT} clues and are checked for a single solution by two independent solving algorithms."
 msgstr "Sudokun på Oändlighet har {INFINITY_MINIMUM_GIVEN_COUNT} till {INFINITY_MAXIMUM_GIVEN_COUNT} givna siffror och kontrolleras av två oberoende lösningsalgoritmer för att säkerställa en enda lösning."
 
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Infinity Sudoku"
-msgstr "Oändlighet-sudoku"
-
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Infinity Sudoku FAQ"
 msgstr "Vanliga frågor om sudoku på Oändlighet"
@@ -1020,10 +943,6 @@ msgstr "Vanliga frågor om sudoku på Oändlighet"
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 msgid "Intersections and pairs are found by marking every remaining candidate in a unit, so the layout leaves space in each cell specifically for those pencil marks."
 msgstr "Skärningar och par hittas genom att markera alla återstående kandidater i en enhet, så upplägget lämnar utrymme i varje ruta just för de blyertsmarkeringarna."
-
-#: src/difficulty/screen/medium-sudoku-page.screen.tsx
-msgid "Intersections: pointing pair, pointing triple, box line reduction. Subsets: naked pair, hidden pair."
-msgstr "Skärningar: pekande par, pekande trippel, block-rad-reduktion. Delmängder: naket par, dolt par."
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Is {SITE_NAME} free?"
@@ -1102,12 +1021,12 @@ msgid "Large print sudoku"
 msgstr "Sudoku med stor stil"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Large Print Sudoku"
-msgstr "Sudoku med stor stil"
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
 msgid "Large print sudoku, printable"
 msgstr "Sudoku med stor stil att skriva ut"
+
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Large print: 1 or 2 per page"
+msgstr "Stor stil: 1 eller 2 per sida"
 
 #: src/chrome/component/site-header.component.tsx
 msgid "Large text size"
@@ -1133,6 +1052,10 @@ msgstr "Lär dig teknikerna i svårighetsordning i stället för att lära dig a
 msgid "Learn to solve"
 msgstr "Lär dig lösa"
 
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Level"
+msgstr "Nivå"
+
 #: src/difficulty/component/playable-puzzle-board.component.tsx
 msgid "Loading the board…"
 msgstr "Laddar brädet …"
@@ -1140,6 +1063,10 @@ msgstr "Laddar brädet …"
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Look for hidden singles"
 msgstr "Leta efter dolda singlar"
+
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "Make a free sudoku book as a PDF: {PRINTABLE_BOOKLET_SIZE} puzzles with the solutions at the back. Choose a level and how many puzzles go on a page, then download the book or open it to print. No sign-up, no ads, no watermark."
+msgstr "Gör ett gratis sudokuhäfte som PDF: {PRINTABLE_BOOKLET_SIZE} sudokun med lösningarna längst bak. Välj nivå och antal sudokun per sida, ladda sedan ner häftet eller öppna det för utskrift. Ingen registrering, inga annonser, ingen vattenstämpel."
 
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
@@ -1149,21 +1076,20 @@ msgid "Medium"
 msgstr "Medel"
 
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
-msgid "Medium boards carry {clueCount} clues and are guaranteed to stall on singles and yield to an intersection or a subset."
-msgstr "Medelsvåra sudokun har {clueCount} givna siffror och garanterar att stanna av på singlar och ge vika för en skärning eller en delmängd."
-
-#: src/difficulty/screen/medium-sudoku-page.screen.tsx
 msgid "Medium is where Suuudokuuu starts asking for pencil marks. A Medium board carries {clueCount} clues out of 81 cells, and singles alone provably never finish it: every board in the tier has been checked against a singles-only solver and rejected if that solver got through. Once full houses and singles run out, the puzzle stalls until you spot an intersection — a digit confined to where a box and a line overlap — or a pair locked together. <0>Pointing pairs</0>, <1>pointing triples</1> and <2>box line reduction</2> cover the intersections; <3>naked pairs</3> and <4>hidden pairs</4> cover the smallest subset pattern."
 msgstr "Medel är nivån där Suuudokuuu börjar kräva blyertsmarkeringar. Ett medelsvårt sudoku har {clueCount} givna siffror av 81 rutor, och enbart singlar räcker bevisligen aldrig till: varje sudoku på nivån har kontrollerats mot en lösare med enbart singlar och förkastats om den lösaren tog sig igenom. När sista lediga rutan och singlarna tar slut stannar sudokut av tills du upptäcker en skärning – en siffra som är begränsad till överlappningen mellan ett block och en linje – eller ett par som är låsta till varandra. <0>Pekande par</0>, <1>pekande trippel</1> och <2>block-rad-reduktion</2> täcker skärningarna; <3>nakna par</3> och <4>dolda par</4> täcker det minsta delmängdsmönstret."
-
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Medium Sudoku"
-msgstr "Medelsvår sudoku"
 
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
 msgid "Medium Sudoku FAQ"
 msgstr "Vanliga frågor om medelsvår sudoku"
+
+#: src/chrome/component/site-header.component.tsx
+msgid "Menu"
+msgstr "Meny"
+
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Mixed, {firstLevel} to {lastLevel}"
+msgstr "Blandat, {firstLevel} till {lastLevel}"
 
 #: src/difficulty/screen/sudoku-difficulties-page.screen.tsx
 msgid "New solvers should start at Newbie and move up one tier at a time; each step adds exactly one new technique over the tier before it, all the way up to Hard. See the <0>how to play guide</0> first if the three core rules are still unfamiliar."
@@ -1185,21 +1111,12 @@ msgid "Newbie"
 msgstr "Nybörjare"
 
 #: src/difficulty/screen/newbie-sudoku-page.screen.tsx
-msgid "Newbie boards carry {clueCount} clues and are guaranteed to finish with full houses and naked singles alone."
-msgstr "Sudokun för nybörjare har {clueCount} givna siffror och garanteras gå att avsluta enbart med sista lediga rutan och nakna singlar."
-
-#: src/difficulty/screen/newbie-sudoku-page.screen.tsx
 msgid "Newbie is Suuudokuuu’s beginner tier, the gentlest possible introduction to the grid. A Newbie board starts with {clueCount} of the 81 cells already filled. Every remaining cell can be found with the two simplest deductions in the game: a <0>full house</0>, where a unit is down to its last empty cell, and a <1>naked single</1>, where a cell’s row, column and box between them already account for eight of the nine digits. That is not a description of a typical Newbie board — it is the rule the generator enforces: a candidate board is only accepted as Newbie once a solver restricted to full houses and naked singles has finished it. No pencil marks, no elimination logic and no guessing are ever required."
 msgstr "Nybörjare är Suuudokuuus nybörjarnivå, den mildaste tänkbara introduktionen till rutnätet. Ett sudoku för nybörjare börjar med {clueCount} av de 81 rutorna redan ifyllda. Varje återstående ruta kan hittas med de två enklaste slutsatserna i spelet: en <0>sista ledig ruta</0>, där en enhet bara har en enda tom ruta kvar, och en <1>naken singel</1>, där rutans rad, kolumn och block tillsammans redan svarar för åtta av de nio siffrorna. Det är ingen beskrivning av ett typiskt sudoku för nybörjare – det är regeln som generatorn tillämpar: en kandidat godkänns som Nybörjare först när en lösare som är begränsad till sista lediga rutan och nakna singlar har avslutat den. Inga blyertsmarkeringar, ingen elimineringslogik och ingen gissning krävs någonsin."
 
 #: src/difficulty/screen/newbie-sudoku-page.screen.tsx
 msgid "Newbie is the easiest of Suuudokuuu’s seven tiers, followed by Easy, Medium, Hard, Nightmare, Hell and Infinity in increasing order of difficulty."
 msgstr "Nybörjare är den lättaste av Suuudokuuus sju nivåer, följd av Lätt, Medel, Svår, Mardröm, Helvete och Oändlighet i stigande svårighetsordning."
-
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Newbie Sudoku"
-msgstr "Sudoku för nybörjare"
 
 #: src/difficulty/screen/newbie-sudoku-page.screen.tsx
 msgid "Newbie Sudoku FAQ"
@@ -1212,10 +1129,6 @@ msgstr "Vanliga frågor om sudoku för nybörjare"
 msgid "Nightmare"
 msgstr "Mardröm"
 
-#: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
-msgid "Nightmare boards carry {clueCount} clues and are guaranteed to need at least one chain or coloring technique beyond every fish and wing."
-msgstr "Sudokun på Mardröm har {clueCount} givna siffror och garanterar minst en kedje- eller färgläggningsteknik som går längre än alla fiskar och wings."
-
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
 msgid "Nightmare holds just {clueCount} clues, and it is the booklet where the printed page genuinely earns its keep. Every puzzle in it was tested against a solver that already knows every fish and wing — including the <0>swordfish</0> and the <1>XY-Wing</1> — and kept only because that solver stalled. What finishes them is chain reasoning, and a chain is far easier to build on paper, where you can pencil the links in and follow them, than on a cramped screen. Our sample of {sampleSize} boards measures the tier at SE {seRatingRange}."
 msgstr "Mardröm har bara {clueCount} givna siffror, och det är häftet där den tryckta sidan verkligen gör nytta. Varje sudoku i det har testats mot en lösare som redan kan alla fiskar och wings – inklusive <0>swordfish</0> och <1>XY-Wing</1> – och behölls bara för att den lösaren stannade av. Det som avslutar dem är kedjeresonemang, och en kedja är mycket lättare att bygga på papper, där du kan skriva in länkarna med blyerts och följa dem, än på en trång skärm. Vårt urval på {sampleSize} sudokun mäter nivån till SE {seRatingRange}."
@@ -1227,11 +1140,6 @@ msgstr "Mardröm slutar vid AIC – ett sudoku som står emot det ligger bortom 
 #: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
 msgid "Nightmare is Suuudokuuu’s expert tier — what most other apps would call very hard or expert. A Nightmare board carries just {clueCount} clues out of 81 cells, and it is the tier where bounded patterns stop being enough: every board here has been checked against a solver that already knows every fish and every wing up to the <0>W-Wing</0>, and is only labelled Nightmare because that solver stalled. Finishing one needs chain reasoning — <1>X-Chain</1>, <2>XY-Chain</2>, <3>simple coloring</3> and <4>AIC</4>, the alternating inference chain that generalises the other three."
 msgstr "Mardröm är Suuudokuuus expertnivå – det som de flesta andra appar skulle kalla mycket svår eller expert. Ett sudoku på Mardröm har bara {clueCount} givna siffror av 81 rutor, och det är nivån där begränsade mönster inte längre räcker: varje sudoku här har kontrollerats mot en lösare som redan kan alla fiskar och alla wings upp till <0>W-Wing</0>, och får bara etiketten Mardröm för att den lösaren stannade av. Att avsluta ett sådant kräver kedjeresonemang – <1>X-Chain</1>, <2>XY-Chain</2>, <3>enkel färgläggning</3> och <4>AIC</4>, den växlande slutledningskedja som generaliserar de andra tre."
-
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Nightmare Sudoku"
-msgstr "Mardröm-sudoku"
 
 #: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
 msgid "Nightmare Sudoku FAQ"
@@ -1249,17 +1157,13 @@ msgstr "Nio siffror. En regel."
 msgid "No ads. No account. No tracking."
 msgstr "Ingen reklam. Inget konto. Ingen spårning."
 
-#: src/difficulty/screen/newbie-sudoku-page.screen.tsx
-msgid "No pencil marks, no elimination logic and no guessing are ever required."
-msgstr "Inga blyertsmarkeringar, ingen elimineringslogik och ingen gissning krävs någonsin."
-
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 msgid "No pencil marks, no elimination logic and no guessing required for any puzzle in the booklet."
 msgstr "Inga blyertsmarkeringar, ingen elimineringslogik och ingen gissning krävs för något sudoku i häftet."
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "No puzzle, just the grid: one full-page 9×9 grid for copying out a puzzle from a book or newspaper, plus a second page of four smaller grids for quick practice sheets. Useful for teachers building their own worksheets or for anyone transcribing a puzzle they found somewhere without a printer-friendly version."
-msgstr "Inget sudoku, bara rutnätet: ett 9×9-rutnät i helsidesformat för att skriva av ett sudoku från en bok eller tidning, plus en andra sida med fyra mindre rutnät för snabba övningsblad. Praktiskt för lärare som gör egna arbetsblad eller för alla som skriver av ett sudoku de hittat någonstans utan en utskriftsvänlig version."
+msgid "No puzzle, just the grid: one page each with 1, 2, 4 and 6 empty 9×9 grids. Use them to copy a puzzle from a book or newspaper, or to make your own worksheets."
+msgstr "Inga sudokun, bara rutnät: en sida vardera med 1, 2, 4 och 6 tomma 9×9-rutnät. Använd dem för att skriva av ett sudoku ur en bok eller tidning, eller för att göra egna arbetsblad."
 
 #: src/difficulty/screen/newbie-sudoku-page.screen.tsx
 msgid "No. Both techniques a Newbie puzzle requires can be read straight off the board, which is exactly why they are the fastest deductions in the game."
@@ -1324,6 +1228,10 @@ msgstr "När sista lediga rutan och nakna singlar känns automatiska, gå vidare
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Once the easy placements run out, tracking candidates by hand becomes essential. A candidate, sometimes called a pencil mark, is a digit that a cell could still legally hold based on what its row, column and box already contain. Writing every candidate into a cell — on paper as small numbers in the corner, or with the notes mode in an app — turns a puzzle that looks stuck into one where patterns become visible: pairs, triples and quads of candidates that repeat across a unit are exactly what techniques like naked pairs and hidden pairs are built to spot. The full method for every pattern lives in the <0>sudoku techniques index</0>, and every term used across these guides is defined in the <1>sudoku glossary</1>."
 msgstr "När de enkla placeringarna tar slut blir det nödvändigt att hålla reda på kandidaterna för hand. En kandidat, ibland kallad blyertsmarkering, är en siffra som en ruta fortfarande lagligt kan innehålla utifrån vad dess rad, kolumn och block redan innehåller. Att skriva in varje kandidat i en ruta – på papper som små siffror i hörnet, eller med anteckningsläget i en app – förvandlar ett sudoku som ser fastlåst ut till ett där mönster blir synliga: par, trippler och kvadrupplar av kandidater som upprepas över en enhet är precis det som tekniker som nakna par och dolda par är gjorda för att upptäcka. Hela metoden för varje mönster finns i <0>teknikindexet för sudoku</0>, och varje term som används i de här guiderna definieras i <1>sudokuordlistan</1>."
+
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Open to print"
+msgstr "Öppna för utskrift"
 
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
 msgid "Our published sample of {sampleSize} Hard boards measures the tier at SE {seRatingRange}, with the <0/> as the most common hardest step — numbers the <1>sudoku difficulty rating guide</1> measures directly rather than assumes. The {PRINTABLE_BOOKLET_SIZE} puzzles here print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with room to mark candidates, and the solved grids on the closing pages let you confirm a fish elimination actually held."
@@ -1441,13 +1349,13 @@ msgstr "Spela sudoku på nivån Mardröm nu"
 msgid "Play now"
 msgstr "Spela nu"
 
+#: src/printable/component/printable-tier-card.component.tsx
+msgid "Play online"
+msgstr "Spela online"
+
 #: src/difficulty/component/playable-puzzle-board.component.tsx
 msgid "Play this puzzle here"
 msgstr "Spela det här sudokut här"
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Prefer a screen? Play Suuudokuuu now"
-msgstr "Föredrar du en skärm? Spela Suuudokuuu nu"
 
 #: src/chrome/component/site-header.component.tsx
 msgid "Primary"
@@ -1521,33 +1429,9 @@ msgstr "Integritetspolicy"
 msgid "Project"
 msgstr "Projekt"
 
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Easy booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "Sudoku 1 från häftet Lätt, ett av {PRINTABLE_BOOKLET_SIZE} i PDF:en."
-
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Hard booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "Sudoku 1 från häftet Svår, ett av {PRINTABLE_BOOKLET_SIZE} i PDF:en."
-
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Hell booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "Sudoku 1 från häftet Helvete, ett av {PRINTABLE_BOOKLET_SIZE} i PDF:en."
-
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Infinity booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "Sudoku 1 från häftet Oändlighet, ett av {PRINTABLE_BOOKLET_SIZE} i PDF:en."
-
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Medium booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "Sudoku 1 från häftet Medel, ett av {PRINTABLE_BOOKLET_SIZE} i PDF:en."
-
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Newbie booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "Sudoku 1 från häftet Nybörjare, ett av {PRINTABLE_BOOKLET_SIZE} i PDF:en."
-
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Nightmare booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "Sudoku 1 från häftet Mardröm, ett av {PRINTABLE_BOOKLET_SIZE} i PDF:en."
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Puzzles per page"
+msgstr "Sudokun per sida"
 
 #: src/difficulty/screen/easy-sudoku-page.screen.tsx
 msgid "Rarely. Most players can track the handful of candidates a hidden single needs in their head, but writing them down never hurts on a busier row."
@@ -1570,8 +1454,8 @@ msgid "Ready to chain eliminations together instead of spotting shapes? Move up 
 msgstr "Redo att kedja ihop elimineringar i stället för att upptäcka former? Gå upp till <0>Mardröm-sudoku</0>, eller backa till <1>medelsvår sudoku</1> för ett sudoku med skärningar och delmängder. Föredrar du papper? Ladda ner <2>PDF:en med svårt sudoku att skriva ut</2>. Se <3>teknikindexet</3>, <4>guiden för hur man spelar</4>, alla nivåer på sidan <5>Svårighetsnivåer för sudoku</5>, eller gå till <6>startsidan</6>."
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Record puzzles such as Everest and AI Escargot, printed as originally published. See the <0>Infinity sudoku lander</0> to play them digitally."
-msgstr "Rekordsudokun som Everest och AI Escargot, utskrivna precis som de ursprungligen publicerades. Se <0>sidan för sudoku på Oändlighet</0> om du vill spela dem digitalt."
+msgid "Record puzzles such as Everest and AI Escargot, printed as originally published."
+msgstr "Rekordsudokun som Everest och AI Escargot, tryckta så som de ursprungligen publicerades."
 
 #: src/story/component/home-story.component.tsx
 msgid "Resume motion"
@@ -1605,17 +1489,9 @@ msgstr "Storlek och form. En wing är ett fast mönster av tre eller fyra rutor 
 msgid "So those four corners hold both {hintDigit}s. That is an <0>X-Wing</0>."
 msgstr "Alltså rymmer de fyra hörnen båda {hintDigit}:orna. Det är en <0>X-Wing</0>."
 
-#: src/printable/component/printable-tier-card.component.tsx
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Solutions included on the last pages"
-msgstr "Lösningar finns på de sista sidorna"
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Solutions at the back"
+msgstr "Lösningar längst bak"
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Solve the cheapest placements first: full houses, then naked singles, then hidden singles."
@@ -1688,6 +1564,10 @@ msgstr "Sudokuordlista"
 msgid "Sudoku is a logic puzzle played on a 9×9 grid, divided into nine 3×3 boxes. The goal is to fill every empty cell with a digit from 1 to 9 so that no digit repeats in any row, column or box. A well-formed Sudoku always starts with some cells already filled in — the givens, or clues — and always has exactly one valid solution reachable by logic alone, with no guessing."
 msgstr "Sudoku är ett logiskt pussel som spelas på ett 9×9-rutnät, indelat i nio 3×3-block. Målet är att fylla varje tom ruta med en siffra från 1 till 9 så att ingen siffra upprepas i någon rad, kolumn eller något block. Ett välformat sudoku börjar alltid med några rutor redan ifyllda – de givna siffrorna – och har alltid exakt en giltig lösning som går att nå enbart med logik, utan gissning."
 
+#: src/difficulty/component/playable-puzzle-board.component.tsx
+msgid "Sudoku puzzle"
+msgstr "Sudokurutnät"
+
 #: src/chrome/component/site-footer-nav.component.tsx
 msgid "Sudoku solver"
 msgstr "Sudokulösare"
@@ -1733,8 +1613,8 @@ msgid "That move is a Hidden Single"
 msgstr "Det draget är en dold singel"
 
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "The {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, sized so a chain crossing the whole grid still fits comfortably on one sheet. Full solved grids close the booklet, which matters more here than at the easier tiers — a single missed elimination partway along a chain compounds quickly, and a printed answer key catches it. The measured spread behind these claims lives in the <0>sudoku difficulty rating guide</0>."
-msgstr "De {PRINTABLE_BOOKLET_SIZE} sudokuna skrivs ut med {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per sida, i en storlek som gör att en kedja som korsar hela rutnätet fortfarande ryms bekvämt på ett blad. Lösta rutnät avslutar häftet, vilket betyder mer här än på de lättare nivåerna – en enda missad eliminering mitt i en kedja växer snabbt, och ett utskrivet facit fångar upp den. Den uppmätta spridningen bakom de här påståendena finns i <0>guiden om sudokuns svårighetsbedömning</0>."
+msgid "The {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page by default, sized so a chain crossing the whole grid still fits comfortably on one sheet. Full solved grids close the booklet, which matters more here than at the easier tiers — a single missed elimination partway along a chain compounds quickly, and a printed answer key catches it. The measured spread behind these claims lives in the <0>sudoku difficulty rating guide</0>."
+msgstr "De {PRINTABLE_BOOKLET_SIZE} sudokuna skrivs ut med {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per sida som standard, i en storlek som gör att en kedja som korsar hela rutnätet fortfarande ryms bekvämt på ett blad. Lösta rutnät avslutar häftet, vilket betyder mer här än på de lättare nivåerna – en enda missad eliminering mitt i en kedja växer snabbt, och ett utskrivet facit fångar upp den. Den uppmätta spridningen bakom de här påståendena finns i <0>guiden om sudokuns svårighetsbedömning</0>."
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "The best-known Infinity grids have pages of their own, each playable, printable and solved step by step by the engine: <0>AI Escargot</0>, <1>Golden Nugget</1>, <2>Platinum Blonde</2>, <3>Everest</3>, <4>Kolk</4> and <5>Silver Plate</5>."
@@ -1744,25 +1624,29 @@ msgstr "De mest kända Infinity-rutnäten har egna sidor, var och en spelbar, ut
 msgid "The grid itself never changes: nine rows, nine columns and nine boxes, eighty-one cells in total. What changes from puzzle to puzzle is only which cells start filled and which digits they hold, and it is that starting layout of givens that determines how much logic is needed to reach the one valid solution."
 msgstr "Själva rutnätet ändras aldrig: nio rader, nio kolumner och nio block, åttioen rutor sammanlagt. Det som ändras från sudoku till sudoku är bara vilka rutor som börjar ifyllda och vilka siffror de innehåller, och det är den startuppsättningen av givna siffror som avgör hur mycket logik som krävs för att nå den enda giltiga lösningen."
 
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "The large-print set uses the same Easy-tier logic as the booklet above, but at {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} puzzles per page instead of {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}, so every cell and digit prints noticeably bigger. It suits low-vision solvers, classroom handouts read from a distance, and anyone who finds the standard grid cramped on paper. See the <0>large print sudoku page</0> for printing tips and the on-screen alternative, or the <1>sudoku for seniors</1> guide for the full comfort-focused rundown."
-msgstr "Uppsättningen med stor stil använder samma logik som nivån Lätt i häftet ovan, men med {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} sudokun per sida i stället för {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}, så varje ruta och siffra skrivs ut märkbart större. Den passar personer med nedsatt syn, klassrumsutdelningar som läses på avstånd och alla som tycker att standardrutnätet känns trångt på papper. Se <0>sidan om sudoku med stor stil</0> för utskriftstips och alternativet på skärmen, eller guiden <1>sudoku för seniorer</1> för hela genomgången med fokus på komfort."
+#: src/difficulty/screen/infinity-sudoku-page.screen.tsx
+msgid "The hardest sudoku puzzles ever published, rated SE {lowestRatingLabel} to {highestRatingLabel}."
+msgstr "De svåraste sudokupusslen som någonsin publicerats, med SE {lowestRatingLabel} till {highestRatingLabel}."
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "The other tiers are defined by the techniques they require. Infinity is defined by reputation, measured: a puzzle qualifies only if independent raters have published an SE rating of {minimumRatingLabel} or higher for it. Most of the {infinityCorpusSize} come from a 2011 snapshot of the hardest-puzzle database the sudoku-solving community maintains; the rest are the named classics, taken from the forum threads and publications where they first appeared. Before the set is packed into the app, a Dancing Links exact-cover solver and a bitmask solver both confirm that every grid has exactly one solution."
 msgstr "De andra nivåerna definieras av de tekniker de kräver. Oändlighet definieras av rykte, uppmätt: ett sudoku kvalificerar sig bara om oberoende bedömare har publicerat en SE-bedömning på {minimumRatingLabel} eller högre för det. De flesta av de {infinityCorpusSize} kommer från en ögonblicksbild från 2011 av databasen över svåraste sudokun som lösarvärlden underhåller; resten är de namngivna klassikerna, hämtade från de forumtrådar och publikationer där de först dök upp. Innan urvalet packas in i appen bekräftar både en exakt täckningslösare med Dancing Links och en bitmasklösare att varje rutnät har exakt en lösning."
 
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-msgid "The PDF opens with a cover page stating the puzzle and page counts, moves into {PRINTABLE_BOOKLET_SIZE} puzzles printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, and closes with every solved grid on the final pages so answers never sit next to an unsolved puzzle. Every grid is drawn with vector lines and the standard PDF Helvetica font, so it stays sharp at any print size and never depends on a scanned image. Our published sample of {sampleSize} Newbie boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
-msgstr "PDF:en inleds med en försättssida som anger antalet sudokun och sidor, fortsätter med {PRINTABLE_BOOKLET_SIZE} sudokun utskrivna {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per sida och avslutas med varje löst rutnät på de sista sidorna, så att svaren aldrig ligger bredvid ett olöst sudoku. Varje rutnät är ritat med vektorlinjer och PDF-standardtypsnittet Helvetica, så det förblir skarpt i vilken utskriftsstorlek som helst och beror aldrig på en skannad bild. Vårt publicerade urval på {sampleSize} sudokun för nybörjare mäter SE {seRatingRange} – siffror som <0>guiden om sudokuns svårighetsbedömning</0> mäter direkt i stället för att anta."
+msgid "The PDF opens with a cover page stating the number of puzzles and how many share a page, moves into {PRINTABLE_BOOKLET_SIZE} puzzles printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, and closes with every solved grid on the final pages so answers never sit next to an unsolved puzzle. Every grid is drawn with vector lines and the standard PDF Helvetica font, so it stays sharp at any print size and never depends on a scanned image. Our published sample of {sampleSize} Newbie boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
+msgstr "PDF:en inleds med en försättssida som anger antalet sudokun, totalt och per sida, fortsätter med {PRINTABLE_BOOKLET_SIZE} sudokun med {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per sida och avslutas med alla lösta rutnät på de sista sidorna, så att svaren aldrig ligger bredvid ett olöst sudoku. Varje rutnät är ritat med vektorlinjer och PDF-standardtypsnittet Helvetica, så det förblir skarpt i vilken utskriftsstorlek som helst och beror aldrig på en skannad bild. Vårt publicerade urval på {sampleSize} sudokun för nybörjare mäter SE {seRatingRange} – siffror som <0>guiden om sudokuns svårighetsbedömning</0> mäter direkt i stället för att anta."
 
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 msgid "The printable Newbie Sudoku booklet is a free PDF of {clueCount}-clue puzzles where every blank is reachable with a full house or a naked single — a property each puzzle was checked for before it went into the PDF. It is the booklet to hand a first-time solver, a classroom just learning the rules, or anyone who wants a puzzle that never demands a second guess."
 msgstr "Häftet med sudoku för nybörjare att skriva ut är en gratis PDF med sudokun med {clueCount} givna siffror där varje tom ruta går att nå med en sista ledig ruta eller en naken singel – en egenskap som varje sudoku kontrollerades för innan det kom med i PDF:en. Det är häftet att ge till någon som löser sudoku för första gången, ett klassrum som just lär sig reglerna, eller den som vill ha ett sudoku som aldrig kräver en andra gissning."
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-msgid "The puzzles are printed exactly as they were published, with no reshuffling, so you can compare your grid with the originals discussed on the <0>hardest sudoku puzzles</0> page. They print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with room for a full set of pencil marks, which you will need: at this level most solvers keep every candidate written in and test chains on a separate sheet. The final pages hold the completed grids, so you can check a long line of reasoning without having to finish it first."
-msgstr "Sudokuna skrivs ut precis som de publicerades, utan omblandning, så att du kan jämföra ditt rutnät med originalen som tas upp på sidan om de <0>svåraste sudokun</0>. De skrivs ut med {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per sida med plats för en hel uppsättning blyertsmarkeringar, vilket du kommer att behöva: på den här nivån håller de flesta lösare varje kandidat nedskriven och testar kedjor på ett separat blad. De sista sidorna innehåller de färdiga rutnäten, så du kan kontrollera en lång resonemangslinje utan att behöva avsluta den först."
+msgid "The puzzles are printed exactly as they were published, with no reshuffling, so you can compare your grid with the originals discussed on the <0>hardest sudoku puzzles</0> page. By default they print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with room for a full set of pencil marks, which you will need: at this level most solvers keep every candidate written in and test chains on a separate sheet. The final pages hold the completed grids, so you can check a long line of reasoning without having to finish it first."
+msgstr "Sudokuna skrivs ut precis som de publicerades, utan omblandning, så att du kan jämföra ditt rutnät med originalen som tas upp på sidan om de <0>svåraste sudokun</0>. De skrivs ut med {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per sida som standard med plats för en hel uppsättning blyertsmarkeringar, vilket du kommer att behöva: på den här nivån håller de flesta lösare varje kandidat nedskriven och testar kedjor på ett separat blad. De sista sidorna innehåller de färdiga rutnäten, så du kan kontrollera en lång resonemangslinje utan att behöva avsluta den först."
+
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "The puzzles come from the same sources as the ones in the app, and each has exactly one solution."
+msgstr "Sudokuna kommer från samma källor som de i appen, och vart och ett har exakt en lösning."
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
 msgid "The ratings are the values independent raters publish, not our own measurements."
@@ -1771,10 +1655,6 @@ msgstr "Bedömningarna är de värden som oberoende bedömare publicerar, inte v
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
 msgid "The SE ratings are the values independent raters and the sudoku-solving community publish. Suuudokuuu’s own rater reports {SE_RATING_CEILING} with a ceiling flag for anything harder than that, so it does not produce its own figure for these puzzles."
 msgstr "SE-bedömningarna är de värden som oberoende bedömare och lösarvärlden publicerar. Suuudokuuus egen bedömare rapporterar {SE_RATING_CEILING} med en takflagga för allt som är svårare än så, så den tar inte fram någon egen siffra för de här sudokuna."
-
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-msgid "The standard PDF already uses a generous {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}-puzzles-per-page layout. For bigger cells specifically, see the <0>printable Easy sudoku booklet</0>, which is also the source tier for our large-print PDF."
-msgstr "Standard-PDF:en använder redan ett generöst upplägg med {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} sudokun per sida. För större rutor specifikt, se <0>häftet med lätt sudoku att skriva ut</0>, som också är källnivån för vår PDF med stor stil."
 
 #: src/chrome/component/site-footer.component.tsx
 msgid "The Suuudokuuu plugin is available in ChatGPT"
@@ -1803,10 +1683,6 @@ msgstr "De extra tomma rutorna jämfört med Nybörjare räcker för att rutnät
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 msgid "Tips for pencil-mark solving"
 msgstr "Tips för att lösa med blyertsmarkeringar"
-
-#: src/technique/component/technique-summary.component.tsx
-msgid "TL;DR"
-msgstr "Kort sagt"
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Type or paste the grid into the <0>step-by-step sudoku solver</0> and it will name every move — Hidden Single, Naked Pair, X-Wing — instead of just filling the board in. It checks that your puzzle has exactly one solution first, and it runs entirely in your browser."
@@ -2033,12 +1909,13 @@ msgid "Yes. Both are in the Infinity set, along with Platinum Blonde and Golden 
 msgstr "Ja. Båda finns i uppsättningen Oändlighet, tillsammans med Platinum Blonde och Golden Nugget. Varje spel blandar om siffror, rader och kolumner, så rutnätet ser olika ut varje gång medan sudokut förblir detsamma."
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "Yes. Easy is the source tier for the large-print PDF, sampled at {PRINTABLE_LARGE_PRINT_SIZE} puzzles with bigger cells for readers who want more room to write."
-msgstr "Ja. Lätt är källnivån för PDF:en med stor stil, med ett urval på {PRINTABLE_LARGE_PRINT_SIZE} sudokun med större rutor för läsare som vill ha mer utrymme att skriva."
+#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
+msgid "Yes. Choose 2 puzzles per page above and every cell and digit prints bigger, or choose 1 for a single puzzle on each sheet."
+msgstr "Ja. Välj 2 sudokun per sida ovan så skrivs varje ruta och siffra ut större, eller välj 1 för ett enda sudoku på varje blad."
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Yes. Every difficulty booklet and the large-print set carry the full solved grids on the last pages, generated by the same solver that verifies every puzzle has exactly one solution before it ships."
-msgstr "Ja. Varje svårighetshäfte och uppsättningen med stor stil har de fullständiga lösta rutnäten på de sista sidorna, framtagna av samma lösare som verifierar att varje sudoku har exakt en lösning innan det levereras."
+msgid "Yes. Every book has all the solved grids on its last pages, each with the number of its puzzle. Every puzzle is checked to have exactly one solution."
+msgstr "Ja. Varje häfte har alla lösta rutnät på de sista sidorna, vart och ett med sudokuts nummer. Varje sudoku kontrolleras så att det har exakt en lösning."
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Yes. Every grid is checked by a Dancing Links exact-cover solver and a bitmask solver before it ships, and each has exactly one solution."

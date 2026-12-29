@@ -15,6 +15,7 @@ import { getTierTechniqueReport } from "../../rating/util/get-tier-technique-rep
 import { ArticleSchema } from "../../seo/component/article-schema.component.tsx";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { TechniqueLink } from "../../technique/component/technique-link.component.tsx";
 import { TechniqueSummary } from "../../technique/component/technique-summary.component.tsx";
@@ -98,13 +99,36 @@ export const MediumSudokuPage = ({ locale }: Props) => {
   return (
     <main>
       <ArticleSchema metadata={mediumSudokuPageMetadata} />
-      <PageHeader metadata={mediumSudokuPageMetadata} breadcrumbs={breadcrumbs} />
-      <DifficultyBoard
-        chatPlayLabels={buildChatPlayLabels(i18n)}
-        difficulty={DifficultyEnum.Medium}
-      >
-        <Trans>A Medium board from the same generator the app uses. Play it right here.</Trans>
-      </DifficultyBoard>
+      <PageHero>
+        <PageHeader metadata={mediumSudokuPageMetadata} breadcrumbs={breadcrumbs} />
+        <p className="page-hero__lead">
+          <Trans>
+            {clueCount} clues. You need notes and techniques such as pointing pairs and naked pairs.
+          </Trans>
+        </p>
+        <DifficultyBoard
+          chatPlayLabels={buildChatPlayLabels(i18n)}
+          difficulty={DifficultyEnum.Medium}
+        />
+        <TechniqueSummary>
+          <ul>
+            <li>
+              <Trans>
+                Our sample of {sampleSize} Medium boards measures SE {seRatingRange}.
+              </Trans>
+            </li>
+            <li>
+              <Trans>
+                Nothing in the tier ever needs a fish, a wing or a chain — a board that does is
+                promoted to Hard instead.
+              </Trans>
+            </li>
+          </ul>
+        </TechniqueSummary>
+      </PageHero>
+      <h2>
+        <Trans>What makes a puzzle Medium</Trans>
+      </h2>
       <p>
         <Trans>
           Medium is where Suuudokuuu starts asking for pencil marks. A Medium board carries{" "}
@@ -125,39 +149,6 @@ export const MediumSudokuPage = ({ locale }: Props) => {
           smallest subset pattern.
         </Trans>
       </p>
-      <TechniqueSummary>
-        <ul>
-          <li>
-            <Trans>
-              Medium boards carry {clueCount} clues and are guaranteed to stall on singles and yield
-              to an intersection or a subset.
-            </Trans>
-          </li>
-          <li>
-            <Trans>
-              Intersections: pointing pair, pointing triple, box line reduction. Subsets: naked
-              pair, hidden pair.
-            </Trans>
-          </li>
-          <li>
-            <Trans>
-              Our sample of {sampleSize} Medium boards measures SE {seRatingRange}.
-            </Trans>
-          </li>
-          <li>
-            <Trans>
-              Nothing in the tier ever needs a fish, a wing or a chain — a board that does is
-              promoted to Hard instead.
-            </Trans>
-          </li>
-        </ul>
-      </TechniqueSummary>
-      <a className="hero__cta" href={buildDifficultyPlayUrl(DifficultyEnum.Medium)}>
-        <Trans>Play Medium Sudoku now</Trans>
-      </a>
-      <h2>
-        <Trans>What makes a puzzle Medium</Trans>
-      </h2>
       <p>
         <Trans>
           An intersection technique works on the overlap between one box and one row or column. A
@@ -215,6 +206,9 @@ export const MediumSudokuPage = ({ locale }: Props) => {
           hub, or head <Link href={buildLocalizedPagePath(homePageMetadata)}>home</Link>.
         </Trans>
       </p>
+      <a className="technique-embed__action" href={buildDifficultyPlayUrl(DifficultyEnum.Medium)}>
+        <Trans>Play Medium Sudoku now</Trans>
+      </a>
       <StoreBadges campaign={StoreBadgeCampaignEnum.DIFFICULTY} />
       <FaqPage heading={<Trans>Medium Sudoku FAQ</Trans>} entries={faqEntries} />
       <DifficultyNavigation next={hardSudokuPageMetadata} previous={easySudokuPageMetadata} />

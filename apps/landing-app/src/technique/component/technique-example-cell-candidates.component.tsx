@@ -11,12 +11,14 @@ export const TechniqueExampleCellCandidates = ({ cell }: Props) => (
     {CANDIDATE_VALUES.map((candidateValue) => {
       const isPresent = cell.candidates.includes(candidateValue);
       const isEliminated = cell.eliminatedCandidates.includes(candidateValue);
+      const isPattern = cell.patternCandidates.includes(candidateValue);
       const candidateText = isPresent ? candidateValue : "";
 
       return (
         <span
           className="sudoku-cell__candidate"
           data-eliminated={isEliminated}
+          data-pattern={isPattern}
           data-present={isPresent}
           key={candidateValue}
         >

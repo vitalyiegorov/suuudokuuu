@@ -3,10 +3,10 @@ import Link from "next/link";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { aicPageMetadata } from "../metadata/aic-page.metadata.ts";
 import { cellForcingChainPageMetadata } from "../metadata/cell-forcing-chain-page.metadata.ts";
@@ -65,19 +65,37 @@ const FAQ_ENTRIES = [
 
 export const NishioForcingChainPage = () => (
   <main>
-    <TechniquePageHeader metadata={nishioForcingChainPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={nishioForcingChainPageMetadata} />
+      <p className="page-hero__lead">
+        Assume a digit goes in a cell. If that breaks the board, erase it from the cell.
+      </p>
+      <TechniqueWorkedExample
+        board={EXAMPLE_BOARD}
+        technique={SolutionTechniqueEnum.NishioForcingChain}
+      >
+        Assuming r1c6 is 4 forces r1c3 to 5, r3c6 to 5 and r3c7 to 4, which leaves r3c1 with no
+        candidates at all. The solver erases 4 from r1c6.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A Nishio forcing chain is a proof by contradiction on one candidate: assume a digit goes in a
       cell, follow every naked and hidden single that assumption forces, and if the chain reaches an
       impossible position, erase that candidate from the cell.
     </p>
-    <TechniqueSummary>
-      <p>
-        Pick a candidate and pretend it is true. Place every single that follows, one after another.
-        If some cell runs out of candidates, or some unit has nowhere left for a digit, the
-        assumption was false and the candidate can be removed.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      r1c6 holds 3, 4, 5, 7 and 9. Assume it is 4 and follow the singles. In row 1, digit 5 only
+      fits in r1c3 and r1c6; with r1c6 taken, r1c3 must be 5. In the top-middle box, 5 only fits in
+      r1c6 and r3c6, so r3c6 must be 5. In the top-right box, 4 only fits in r1c7 and r3c7, and r1c7
+      shares row 1 with the assumed 4, so r3c7 must be 4.
+    </p>
+    <p>
+      Now look at r3c1, which started with just 4 and 5. The 5 in r1c3 sits in the same box, and the
+      4 in r3c7 sits in the same row. r3c1 has nothing left. No solution can contain an empty cell,
+      so r1c6 cannot be 4, and the solver removes that candidate. The four highlighted cells are the
+      assumption and the three placements that led to the contradiction.
+    </p>
     <h2>When a Nishio forcing chain applies</h2>
     <p>
       Forcing chains are the techniques that carry the hardest puzzles, the ones that resist every
@@ -100,26 +118,6 @@ export const NishioForcingChainPage = () => (
       impossible, which is a fact about the puzzle no matter what the solution turns out to be.
       Suuudokuuu’s solver only reports a chain that touches at least four cells, leaving the
       shortest collisions to the simpler techniques that already cover them.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample
-      board={EXAMPLE_BOARD}
-      technique={SolutionTechniqueEnum.NishioForcingChain}
-    >
-      Assuming r1c6 is 4 forces r1c3 to 5, r3c6 to 5 and r3c7 to 4, which leaves r3c1 with no
-      candidates at all. The solver erases 4 from r1c6.
-    </TechniqueWorkedExample>
-    <p>
-      r1c6 holds 3, 4, 5, 7 and 9. Assume it is 4 and follow the singles. In row 1, digit 5 only
-      fits in r1c3 and r1c6; with r1c6 taken, r1c3 must be 5. In the top-middle box, 5 only fits in
-      r1c6 and r3c6, so r3c6 must be 5. In the top-right box, 4 only fits in r1c7 and r3c7, and r1c7
-      shares row 1 with the assumed 4, so r3c7 must be 4.
-    </p>
-    <p>
-      Now look at r3c1, which started with just 4 and 5. The 5 in r1c3 sits in the same box, and the
-      4 in r3c7 sits in the same row. r3c1 has nothing left. No solution can contain an empty cell,
-      so r1c6 cannot be 4, and the solver removes that candidate. The four highlighted cells are the
-      assumption and the three placements that led to the contradiction.
     </p>
     <h2>How to use a Nishio forcing chain</h2>
     <HowTo name="How to use a Nishio forcing chain in Sudoku" steps={HOW_TO_STEPS} />

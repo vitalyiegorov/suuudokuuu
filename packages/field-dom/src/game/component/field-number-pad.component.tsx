@@ -6,30 +6,17 @@ import { buildFieldPadValues } from "../util/build-field-pad-values.util.ts";
 
 import type { FieldNumberPadLabelsInterface } from "../interface/field-number-pad-labels.interface.ts";
 import type { FieldEngine } from "@suuudokuuu/field-core";
+import type { ReactNode } from "react";
 
 interface Props {
+  readonly children: ReactNode;
   readonly engine: FieldEngine;
   readonly labels: FieldNumberPadLabelsInterface;
 }
 
-export const FieldNumberPad = ({ engine, labels }: Props) => {
-  const snapshot = useFieldSnapshot(engine);
-  const padValues = buildFieldPadValues(snapshot.field);
-  const isCandidateMode = snapshot.inputMode === "candidate";
-  const isUndoDisabled = !snapshot.canUndo;
-  const isRedoDisabled = !snapshot.canRedo;
-
-  const handleToggleInputMode = () => {
-    engine.toggleInputMode();
-  };
-
-  const handleUndo = () => {
-    engine.undo();
-  };
-
-  const handleRedo = () => {
-    engine.redo();
-  };
+export const FieldNumberPad = ({ children, engine, labels }: Props) => {
+  const { field } = useFieldSnapshot(engine);
+  const padValues = buildFieldPadValues(field);
 
   return (
     <div aria-label={labels.numberPad} className="field-number-pad" role="group">
@@ -37,15 +24,17 @@ export const FieldNumberPad = ({ engine, labels }: Props) => {
         {padValues.map((padValue) => {
           const digitLabel = labels.digit(padValue.value, padValue.remaining);
           const handleInput = () => {
-            engine.inputValue(padValue.value);
+            if (!padValue.isComplete) {
+              engine.inputValue(padValue.value);
+            }
           };
 
           return (
             <button
+              aria-disabled={padValue.isComplete}
               aria-label={digitLabel}
               className="field-number-pad__digit"
               data-complete={padValue.isComplete}
-              disabled={padValue.isComplete}
               key={padValue.value}
               onClick={handleInput}
               type="button"
@@ -58,33 +47,7 @@ export const FieldNumberPad = ({ engine, labels }: Props) => {
           );
         })}
       </div>
-      <div className="field-number-pad__actions">
-        <button
-          aria-pressed={isCandidateMode}
-          className="field-number-pad__action"
-          data-active={isCandidateMode}
-          onClick={handleToggleInputMode}
-          type="button"
-        >
-          {labels.candidateMode}
-        </button>
-        <button
-          className="field-number-pad__action"
-          disabled={isUndoDisabled}
-          onClick={handleUndo}
-          type="button"
-        >
-          {labels.undo}
-        </button>
-        <button
-          className="field-number-pad__action"
-          disabled={isRedoDisabled}
-          onClick={handleRedo}
-          type="button"
-        >
-          {labels.redo}
-        </button>
-      </div>
+      {children}
     </div>
   );
 };

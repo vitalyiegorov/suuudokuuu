@@ -69,7 +69,7 @@ export const renderTechniqueNarration = (step: StepScriptStepType): string => {
   }
 
   if (step.kind === StepScriptStepKindEnum.RevealCandidates) {
-    return `${techniqueName} pattern: candidates ${valueLabels} stay live in ${cellLabels}.`;
+    return `${techniqueName} pattern: ${valueLabels} in ${cellLabels}.`;
   }
 
   if (step.kind === StepScriptStepKindEnum.StrikeCandidates) {

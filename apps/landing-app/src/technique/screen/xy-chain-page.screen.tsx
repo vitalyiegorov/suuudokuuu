@@ -2,15 +2,15 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { xyChainPageMetadata } from "../metadata/xy-chain-page.metadata.ts";
 
 const EXAMPLE_BOARD =
-  "953168742862734951417..28367.6..3.2528164..973.527..68.38.2.674.7438.2.96294.7..3";
+  ".916748.3.34.1.76987639.1.4189.63.4.35742198646298.31.615239478723.4..9.948.5..3.";
 
 const HOW_TO_STEPS = [
   {
@@ -19,7 +19,7 @@ const HOW_TO_STEPS = [
   },
   {
     name: "Link cells that share a candidate",
-    text: "Connect two bivalue cells if they see each other and share exactly one candidate. That shared candidate is the link between them.",
+    text: "Connect two bivalue cells if they see each other and share a candidate. That shared candidate is the link between them.",
   },
   {
     name: "Follow the chain to a consistent endpoint value",
@@ -56,19 +56,36 @@ const FAQ_ENTRIES = [
 
 export const XyChainPage = () => (
   <main>
-    <TechniquePageHeader metadata={xyChainPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={xyChainPageMetadata} />
+      <p className="page-hero__lead">
+        A chain of two-candidate cells. Erase the end digit from every cell that sees both ends.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.XYChain}>
+        The chain r4c7 → r9c7 → r9c6 → r6c6 is linked by 2, 6 and 7, so one of its two ends is 5.
+        r4c4 and r6c9 see both ends, and the solver erases 5 from them.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       An XY-Chain links bivalue cells end to end, each one sharing a candidate with the next, so
       that the chain’s two endpoints agree on one value between them and that value can be erased
       from every cell both endpoints see.
     </p>
-    <TechniqueSummary>
-      <p>
-        Follow a path of two-candidate cells where each consecutive pair shares one candidate,
-        alternating which of a cell’s two values links backward and which links forward. Whatever
-        the first cell turns out to be, the chain forces the same candidate onto the last cell.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      r4c7 holds 2 and 5. r9c7 holds 2 and 6 and shares column 7 with it. r9c6 holds 6 and 7 and
+      shares row 9 with r9c7. r6c6 holds 5 and 7 and shares column 6 with r9c6. If r4c7 is not 5, it
+      is 2. Then r9c7 is 6, r9c6 is 7 and r6c6 is 5. So either r4c7 or r6c6 is 5.
+    </p>
+    <p>
+      r4c4 sits in row 4 with r4c7 and in the centre box with r6c6, so it sees both ends. r6c9 sits
+      in the middle-right box with r4c7 and in row 6 with r6c6, so it sees both ends too. Each of
+      them held 5 and 7. The 5 goes, and both cells must be 7.
+    </p>
+    <p>
+      On the Sudoku Explainer scale an XY-Chain starts at 7.0. It needs reasoning across a whole
+      path of cells rather than a fixed small pattern.
+    </p>
     <h2>When an XY-Chain applies</h2>
     <p>
       An XY-Wing is a three-cell XY-Chain. The same idea extends to any length: string together
@@ -78,36 +95,11 @@ export const XyChainPage = () => (
       a line of dominoes.
     </p>
     <p>
-      The proof follows the chain from one end. Assume the first cell does not hold the value that
-      links it to the second cell. Then it must hold its other candidate. That forces the second
-      cell away from the shared value, so the second cell must take its own other candidate, which
-      forces the third cell, and so on to the last cell. That reasoning shows that whenever the
-      first cell is not its own “other” candidate, the last cell ends up holding that same
-      candidate. Combined with the case where the first cell is that candidate directly, one of the
-      two endpoints always holds it.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.XYChain}>
-      The chain r4c5 → r9c5 → r9c7 → r6c7 → r6c2 links candidates 1, 5, 1 and 4 in turn, leaving 9
-      as the value both endpoints agree on. The solver eliminates 9 from r4c2 and r6c6.
-    </TechniqueWorkedExample>
-    <p>
-      r4c5 holds 1 and 9. r9c5 holds 1 and 5, sharing 1 with r4c5. r9c7 also holds 1 and 5, sharing
-      5 with r9c5. r6c7 holds 1 and 4, sharing 1 with r9c7. r6c2 holds 4 and 9, sharing 4 with r6c7.
-      If r4c5 is not 1, it must be 9 — the chain ends immediately. If r4c5 is 1, then r9c5 cannot be
-      1 and must be 5; then r9c7 cannot be 5 and must be 1; then r6c7 cannot be 1 and must be 4;
-      then r6c2 cannot be 4 and must be 9. Either way, one of r4c5 or r6c2 ends up holding 9.
-    </p>
-    <p>
-      r4c2 sits in row 4 with r4c5 and in column 2 with r6c2, so it sees both endpoints. r6c6 sits
-      in the same box as r4c5 and in row 6 with r6c2, so it sees both endpoints too. r4c2 was
-      carrying 4 and 9, and r6c6 was carrying 1 and 9, before the deduction. Since 9 must land at
-      one endpoint or the other, neither r4c2 nor r6c6 can hold it, and the solver removes both.
-    </p>
-    <p>
-      XY-Chains, alongside X-Chains and simple coloring, are the kind of technique that typically
-      pushes a Sudoku-Explainer rating past 7.0 — the point where the grid needs reasoning across a
-      whole path of cells rather than a fixed small pattern.
+      The proof follows the chain from one end. Assume the first cell holds the value that links it
+      to the second cell. The second cell then cannot hold that value, so it must take its own other
+      candidate, which forces the third cell, and so on to the last cell, which ends up holding the
+      candidate that the first cell gave up. If the first cell does not hold the linking value, it
+      holds that candidate itself. Either way, one of the two endpoints always holds it.
     </p>
     <h2>How to spot an XY-Chain</h2>
     <HowTo name="How to spot an XY-Chain in Sudoku" steps={HOW_TO_STEPS} />

@@ -23,6 +23,10 @@ msgstr "Легкий"
 msgid "Enter {value}, {remaining} still missing"
 msgstr "Введіть {value}, ще бракує {remaining}"
 
+#: src/technique/util/build-field-labels.util.ts
+msgid "Erase"
+msgstr "Стерти"
+
 #: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Hard"
 msgstr "Важкий"
@@ -78,10 +82,6 @@ msgstr "Попередній крок"
 #: src/technique/util/build-field-labels.util.ts
 msgid "Redo"
 msgstr "Повторити"
-
-#: src/technique/util/build-field-labels.util.ts
-msgid "Restart walkthrough"
-msgstr "Почати розбір спочатку"
 
 #: src/technique/util/build-field-labels.util.ts
 msgid "Step {step} of {stepCount}"

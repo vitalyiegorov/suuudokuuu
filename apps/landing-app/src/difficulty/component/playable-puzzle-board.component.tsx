@@ -1,6 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 
-import { PuzzleBoard } from "../../puzzle/component/puzzle-board.component.tsx";
+import { isDefined } from "@rnw-community/shared";
+
+import { PuzzleBoardTable } from "../../puzzle/component/puzzle-board-table.component.tsx";
 
 import { DifficultyPlayableBoard } from "./difficulty-playable-board.component.tsx";
 
@@ -13,27 +15,40 @@ interface Props {
   readonly chatPlayLabels?: ChatPlayLabelsInterface | undefined;
   puzzle: Pick<SerializedPuzzleInterface, "solutionString" | "sudokuString">;
   difficulty: DifficultyEnum;
-  children: ReactNode;
+  readonly children?: ReactNode;
+  readonly focusCellIndex?: number;
+  readonly playLabel?: string;
 }
 
 export const PlayablePuzzleBoard = ({
   chatPlayLabels,
   children,
   difficulty,
+  focusCellIndex,
+  playLabel,
   puzzle: { solutionString, sudokuString },
 }: Props) => {
   const { t } = useLingui();
-  const boardPuzzle = { solutionString, sudokuString };
+  const boardPuzzle = { difficulty, solutionString, sudokuString };
 
   return (
-    <DifficultyPlayableBoard
-      chatPlayLabels={chatPlayLabels}
-      difficulty={difficulty}
-      loadingLabel={t`Loading the board…`}
-      playLabel={t`Play this puzzle here`}
-      puzzle={boardPuzzle}
-    >
-      <PuzzleBoard givens={sudokuString}>{children}</PuzzleBoard>
-    </DifficultyPlayableBoard>
+    <figure className="difficulty-board">
+      <DifficultyPlayableBoard
+        chatPlayLabels={chatPlayLabels}
+        focusCellIndex={focusCellIndex}
+        loadingLabel={t`Loading the board…`}
+        playLabel={playLabel ?? t`Play this puzzle here`}
+        puzzle={boardPuzzle}
+      >
+        <PuzzleBoardTable
+          focusCellIndex={focusCellIndex}
+          givens={sudokuString}
+          label={t`Sudoku puzzle`}
+        />
+      </DifficultyPlayableBoard>
+      {isDefined(children) ? (
+        <figcaption className="difficulty-board__caption">{children}</figcaption>
+      ) : null}
+    </figure>
   );
 };

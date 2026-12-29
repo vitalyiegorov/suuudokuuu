@@ -18,28 +18,21 @@ import { ComfortScaleStepEnum } from "../enum/comfort-scale-step.enum.ts";
 
 import { ComfortControl } from "./comfort-control.component.tsx";
 import { LanguageSwitcher } from "./language-switcher.component.tsx";
+import { SiteMenu } from "./site-menu.component.tsx";
 
 import type { LocaleType } from "../../i18n/type/locale.type.ts";
-import type { PageMetadataInterface } from "../../seo/interface/page-metadata.interface.ts";
 import type { TranslatedPageGroupInterface } from "../interface/translated-page-group.interface.ts";
 
-const TRANSLATED_PAGES = PAGE_METADATA_REGISTRY.filter(({ translations }) =>
-  isDefined(translations),
+const PAGES_BY_LOCALES = Map.groupBy(
+  PAGE_METADATA_REGISTRY.filter(({ translations }) => isDefined(translations)),
+  (pageMetadata) => getPageLocales(pageMetadata).join(","),
 );
 
-const hasSameLocales = (
-  firstPage: PageMetadataInterface,
-  secondPage: PageMetadataInterface,
-): boolean => getPageLocales(firstPage).join(",") === getPageLocales(secondPage).join(",");
-
-const TRANSLATED_PAGE_GROUPS: readonly TranslatedPageGroupInterface[] = TRANSLATED_PAGES.filter(
-  (pageMetadata, index) =>
-    TRANSLATED_PAGES.findIndex((otherPage) => hasSameLocales(otherPage, pageMetadata)) === index,
-).map((pageMetadata) => ({
-  locales: getPageLocales(pageMetadata),
-  paths: TRANSLATED_PAGES.filter((otherPage) => hasSameLocales(otherPage, pageMetadata)).map(
-    ({ path }) => path,
-  ),
+const TRANSLATED_PAGE_GROUPS: readonly TranslatedPageGroupInterface[] = [
+  ...PAGES_BY_LOCALES.values(),
+].map((pages) => ({
+  locales: pages.slice(0, 1).flatMap(getPageLocales),
+  paths: pages.map(({ path }) => path),
 }));
 
 interface Props {
@@ -60,7 +53,7 @@ export const SiteHeader = ({ locale }: Props) => {
         <img alt="" className="site-header__mark" height={32} src="/brand/icon-64.png" width={32} />
         {SITE_NAME}
       </Link>
-      <div className="site-header__links">
+      <SiteMenu label={t`Menu`}>
         <nav aria-label={t`Primary`} className="site-header__nav">
           <Link href={buildLocalizedPagePath(howToPlayPageMetadata)}>
             <Trans>How to play</Trans>
@@ -83,7 +76,7 @@ export const SiteHeader = ({ locale }: Props) => {
           locale={locale}
           translatedPageGroups={TRANSLATED_PAGE_GROUPS}
         />
-      </div>
+      </SiteMenu>
       <div className="site-header__controls">
         <ComfortControl label={t`Text size`} stepLabels={comfortStepLabels} />
         <a className="site-header__play" href={SITE_PLAY_URL}>

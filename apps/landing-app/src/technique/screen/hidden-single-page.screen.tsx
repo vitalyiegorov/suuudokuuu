@@ -2,10 +2,10 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { hiddenSinglePageMetadata } from "../metadata/hidden-single-page.metadata.ts";
 
@@ -56,19 +56,33 @@ const FAQ_ENTRIES = [
 
 export const HiddenSinglePage = () => (
   <main>
-    <TechniquePageHeader metadata={hiddenSinglePageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={hiddenSinglePageMetadata} />
+      <p className="page-hero__lead">
+        When a digit fits only one cell of a row, column or box, it goes in that cell.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.HiddenSingle}>
+        The highlighted cells are column 5. The solver reports that 3 fits nowhere in that column
+        except r4c5, so it places 3 there.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A hidden single is a digit that can legally go in only one cell of a row, column or box, so
       that cell must take the digit even though it still shows other candidates. Some guides call it
       a unique candidate or a pinned digit.
     </p>
-    <TechniqueSummary>
-      <p>
-        Pick a unit and a digit, then count the cells in that unit where the digit could still go.
-        If the count is one, place it. The candidate is “hidden” because the target cell looks
-        undecided until you argue from the digit instead of from the cell.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      Column 5 already contains 7, 1, 9 and 8, so it still needs 2, 3, 4, 5 and 6 across its five
+      empty cells: r1c5, r2c5, r3c5, r4c5 and r9c5. Now follow the digit 3. The top-middle box
+      already has a 3 at r3c6, which blocks r1c5, r2c5 and r3c5. Row 9 already has a 3 at r9c3,
+      which blocks r9c5. Only r4c5 is left, so 3 goes there.
+    </p>
+    <p>
+      The point worth absorbing is that r4c5 was never a naked single: it still had 2 as a candidate
+      at the moment of the deduction. Reading the cell alone would have told you nothing. Reading
+      the digit across the unit solved it in one pass.
+    </p>
     <h2>When a hidden single applies</h2>
     <p>
       Each of the nine digits has to appear exactly once in every row, column and box. That gives
@@ -86,22 +100,6 @@ export const HiddenSinglePage = () => (
       A hidden single never needs an elimination step first, which is why it sits directly after
       full houses and naked singles in the Suuudokuuu solving order. Only when the board runs out of
       all three does the engine reach for intersections and subsets.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.HiddenSingle}>
-      The highlighted cells are column 5. The solver reports that 3 fits nowhere in that column
-      except r4c5, so it places 3 there.
-    </TechniqueWorkedExample>
-    <p>
-      Column 5 already contains 7, 1, 9 and 8, so it still needs 2, 3, 4, 5 and 6 across its five
-      empty cells: r1c5, r2c5, r3c5, r4c5 and r9c5. Now follow the digit 3. The top-middle box
-      already has a 3 at r3c6, which blocks r1c5, r2c5 and r3c5. Row 9 already has a 3 at r9c3,
-      which blocks r9c5. Only r4c5 is left, so 3 goes there.
-    </p>
-    <p>
-      The point worth absorbing is that r4c5 was never a naked single: it still had 2 as a candidate
-      at the moment of the deduction. Reading the cell alone would have told you nothing. Reading
-      the digit across the unit solved it in one pass.
     </p>
     <h2>How to spot a hidden single</h2>
     <HowTo name="How to spot a hidden single in Sudoku" steps={HOW_TO_STEPS} />

@@ -2,10 +2,10 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { jellyfishPageMetadata } from "../metadata/jellyfish-page.metadata.ts";
 
@@ -45,7 +45,7 @@ const FAQ_ENTRIES = [
   {
     question: "Does a fish pattern have to be a perfect square of cells?",
     answer:
-      "No. Only the count of base lines and cover lines has to match — four rows and four columns for a Jellyfish. The actual number of candidate cells inside that four-by-four frame can be anywhere from four up to sixteen.",
+      "No. Only the count of base lines and cover lines has to match — four rows and four columns for a Jellyfish. The actual number of candidate cells inside that four-by-four frame is usually between eight, two in each row, and sixteen.",
   },
   {
     question: "What if a fish pattern has an extra candidate cell outside the frame?",
@@ -56,19 +56,37 @@ const FAQ_ENTRIES = [
 
 export const JellyfishPage = () => (
   <main>
-    <TechniquePageHeader metadata={jellyfishPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={jellyfishPageMetadata} />
+      <p className="page-hero__lead">
+        In four rows, a digit fits only four columns. Erase it elsewhere in those columns.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.Jellyfish}>
+        The digit 8 is confined to columns 1, 3, 5 and 6 across rows 1, 5, 6 and 9. That traps 8 out
+        of every other cell in those four columns, which the solver reports as eliminations at r2c1,
+        r2c3, r2c6, r8c1 and r8c6.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A Jellyfish is the four-line version of the fish pattern behind the X-Wing and the Swordfish:
       a digit confined to the same four columns across four rows can be erased from every other cell
       in those four columns.
     </p>
-    <TechniqueSummary>
-      <p>
-        Find four rows where a digit’s remaining candidate cells all fall inside the same four
-        columns. The digit must occupy one cell in each of those columns, so it can be erased from
-        those columns everywhere else.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      Across rows 1, 5, 6 and 9, the only cells that can still hold 8 are r1c3, r1c6, r5c3, r5c5,
+      r5c6, r6c1, r6c3, r6c5, r9c3, r9c5 and r9c6. Collect the columns those eleven cells use: 1, 3,
+      5 and 6 — exactly four distinct columns spread across exactly four rows. That is a Jellyfish
+      on 8, even though not every row reaches all four columns; row 1 only reaches columns 3 and 6,
+      for example, while row 6 reaches columns 1, 3 and 5.
+    </p>
+    <p>
+      Because rows 1, 5, 6 and 9 between them must place 8 in columns 1, 3, 5 and 6, no other row
+      can hold an 8 in any of those four columns. r2c1 was carrying 3, 6, 7 and 8 before the
+      deduction and loses the 8, leaving 3, 6 and 7. The same reasoning also clears 8 from r8c1,
+      r2c3, r2c6 and r8c6 on this board, so the Jellyfish removes five stray candidates in one pass
+      even though it needed eleven cells to prove it.
+    </p>
     <h2>When a Jellyfish applies</h2>
     <p>
       A Jellyfish extends the Swordfish’s relaxed coverage rule one size further. Four rows are
@@ -88,25 +106,6 @@ export const JellyfishPage = () => (
       The same pattern also runs on the column axis: four columns whose candidate cells for a digit
       span exactly four rows trap the digit just as tightly, eliminating it from those four rows
       elsewhere.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.Jellyfish}>
-      The digit 8 is confined to columns 1, 3, 5 and 6 across rows 1, 5, 6 and 9. That traps 8 out
-      of every other cell in those four columns, which the solver reports as an elimination at r2c1.
-    </TechniqueWorkedExample>
-    <p>
-      Across rows 1, 5, 6 and 9, the only cells that can still hold 8 are r1c3, r1c6, r5c3, r5c5,
-      r5c6, r6c1, r6c3, r6c5, r9c3, r9c5 and r9c6. Collect the columns those eleven cells use: 1, 3,
-      5 and 6 — exactly four distinct columns spread across exactly four rows. That is a Jellyfish
-      on 8, even though not every row reaches all four columns; row 1 only reaches columns 3 and 6,
-      for example, while row 6 reaches all four.
-    </p>
-    <p>
-      Because rows 1, 5, 6 and 9 between them must place 8 in columns 1, 3, 5 and 6, no other row
-      can hold an 8 in any of those four columns. r2c1 was carrying 3, 6, 7 and 8 before the
-      deduction and loses the 8, leaving 3, 6 and 7. The same reasoning also clears 8 from r8c1,
-      r2c3, r2c6 and r8c6 on this board, so the Jellyfish removes five stray candidates in one pass
-      even though it needed eleven cells to prove it.
     </p>
     <h2>How to spot a Jellyfish</h2>
     <HowTo name="How to spot a Jellyfish in Sudoku" steps={HOW_TO_STEPS} />

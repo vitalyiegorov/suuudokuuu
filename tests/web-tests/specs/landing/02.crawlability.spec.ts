@@ -55,7 +55,7 @@ test("serves the whole technique worked example as static markup before any Java
   expect(html).toContain(
     '<dl class="solver-output"><dt class="solver-output__term">Pattern cells</dt>',
   );
-  expect(html).toContain('<aside aria-label="Summary" class="technique-summary">');
+  expect(html).toContain('<p class="page-hero__lead">In two rows, a digit fits only the same two');
   expect(html).toContain(
     "An X-Wing is a fish pattern where a digit is confined to the same two lines",
   );

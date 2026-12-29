@@ -12,6 +12,10 @@ msgstr ""
 msgid "{0, plural, one {# clue} other {# clues}}"
 msgstr "{0, plural, other {# 个已知数}}"
 
+#: src/difficulty/screen/easy-sudoku-page.screen.tsx
+msgid "{clueCount} clues and one new idea: the hidden single. You never have to guess."
+msgstr "{clueCount} 个已知数字，再学一招：隐性单数。全程不用猜。"
+
 #: src/difficulty/screen/hard-sudoku-page.screen.tsx
 msgid "{clueCount} clues out of 81 cells — only one fewer than Medium, which is exactly why the tier is defined by the techniques it requires rather than by its clue count."
 msgstr "81 格中有 {clueCount} 个已知数字，只比中等难度少一个，所以这一档靠所需技巧而不是已知数字的多少来划分。"
@@ -52,80 +56,61 @@ msgstr "81 格中有 {clueCount} 个已知数字，从头到尾只用最后余�
 msgid "{clueCount} clues out of 81 cells, well under a third of the grid."
 msgstr "81 格中有 {clueCount} 个已知数字，不到整个盘面的三分之一。"
 
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{easyClueCount} clues, and every puzzle needs at least one hidden single, never more. See the <0>Easy sudoku lander</0> to play it digitally."
-msgstr "{easyClueCount} 个已知数字，每道题至少需要一次隐性单数，但不会更多。想在线玩，请看<0>简单数独专页</0>。"
+#: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
+msgid "{clueCount} clues. You need long chains of logic, such as the X-Chain or the XY-Chain."
+msgstr "{clueCount} 个已知数字。需要较长的逻辑链，例如 X-Chain 或 XY-Chain。"
 
-#: src/printable/component/printable-download-card.component.tsx
-msgid "{fileSizeKilobytes} KB PDF, US Letter"
-msgstr "{fileSizeKilobytes} KB PDF，US Letter 纸张"
+#: src/difficulty/screen/hard-sudoku-page.screen.tsx
+msgid "{clueCount} clues. You need notes and patterns such as the X-Wing or the XY-Wing."
+msgstr "{clueCount} 个已知数字。你需要标记候选数，还要找出 X-Wing 或 XY-Wing 这样的图形。"
+
+#: src/difficulty/screen/medium-sudoku-page.screen.tsx
+msgid "{clueCount} clues. You need notes and techniques such as pointing pairs and naked pairs."
+msgstr "{clueCount} 个已知数字。你需要标记候选数，还要用到指向数对、显性数对等技巧。"
+
+#: src/difficulty/screen/newbie-sudoku-page.screen.tsx
+msgid "{clueCount} of the 81 cells are already filled in. You need no notes and you never have to guess."
+msgstr "81 格中已有 {clueCount} 格填好了数字。不用标记候选数，也不用猜。"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{hardClueCount} clues, guaranteed to stall on subsets and to yield to fish and wing patterns. See the <0>Hard sudoku lander</0> to play it digitally."
-msgstr "{hardClueCount} 个已知数字，保证数组用尽后卡住，需要用鱼形和翼形才能继续。想在线玩，请看<0>困难数独专页</0>。"
+msgid "{easyClueCount} clues, and every puzzle needs at least one hidden single, never more."
+msgstr "{easyClueCount} 个已知数字，每道题都至少需要一次隐性单数，且不会更难。"
+
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "{hardClueCount} clues, guaranteed to stall on subsets and to yield to fish and wing patterns."
+msgstr "{hardClueCount} 个已知数字，只靠数组无法解完，还需要用到鱼形或翼形技巧。"
 
 #: src/difficulty/screen/hell-sudoku-page.screen.tsx
 msgid "{hellCorpusSize} verified puzzles with {HELL_CORPUS_MINIMUM_GIVEN_COUNT} to {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} clues, drawn from the tdoku 17-clue catalog and the magictour top1465 list rather than generated fresh."
 msgstr "{hellCorpusSize} 道经过验证的题目，已知数字为 {HELL_CORPUS_MINIMUM_GIVEN_COUNT} 到 {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} 个，选自 tdoku 17 个已知数字题库和 magictour top1465 榜单，而不是现场生成。"
-
-#: src/difficulty/screen/infinity-sudoku-page.screen.tsx
-msgid "{infinityCorpusSize} record puzzles with {INFINITY_MINIMUM_GIVEN_COUNT} to {INFINITY_MAXIMUM_GIVEN_COUNT} clues, published at SE {lowestRatingLabel} to {highestRatingLabel}."
-msgstr "{infinityCorpusSize} 道纪录级题目，已知数字为 {INFINITY_MINIMUM_GIVEN_COUNT} 到 {INFINITY_MAXIMUM_GIVEN_COUNT} 个，公布的 SE 评级为 {lowestRatingLabel} 到 {highestRatingLabel}。"
 
 #: src/rating/util/format-se-rating-range.util.ts
 msgid "{lowestLabel} to {highestLabel}{ceilingSuffix}"
 msgstr "{lowestLabel} 至 {highestLabel}{ceilingSuffix}"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{mediumClueCount} clues, guaranteed to stall on singles and to yield to intersections and subsets. See the <0>Medium sudoku lander</0> to play it digitally."
-msgstr "{mediumClueCount} 个已知数字，保证单数用尽后卡住，需要用区块摒除和数组才能继续。想在线玩，请看<0>中等数独专页</0>。"
+msgid "{mediumClueCount} clues, guaranteed to stall on singles and to yield to intersections and subsets."
+msgstr "{mediumClueCount} 个已知数字，只靠单数无法解完，还需要用到区块摒除或数组。"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{newbieClueCount} clues, solved with full houses and naked singles alone. See the <0>Newbie sudoku lander</0> to play it digitally."
-msgstr "{newbieClueCount} 个已知数字，只用最后余格和显性单数就能解开。想在线玩，请看<0>新手数独专页</0>。"
+msgid "{newbieClueCount} clues, solved with full houses and naked singles alone."
+msgstr "{newbieClueCount} 个已知数字，只用最后余格和显性单数就能解开。"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{nightmareClueCount} clues, guaranteed to stall on wings and to yield to chains and coloring. See the <0>Nightmare sudoku lander</0> to play it digitally."
-msgstr "{nightmareClueCount} 个已知数字，保证翼形用尽后卡住，需要用链和染色才能继续。想在线玩，请看<0>噩梦数独专页</0>。"
+msgid "{nightmareClueCount} clues, guaranteed to stall on wings and to yield to chains and coloring."
+msgstr "{nightmareClueCount} 个已知数字，用到翼形技巧仍无法解完，还需要用到链或染色。"
+
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "{pageCount, plural, one {# page} other {# pages}}"
+msgstr "{pageCount, plural, other {# 页}}"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BLANK_GRID_PAGE_COUNT} pages"
-msgstr "{PRINTABLE_BLANK_GRID_PAGE_COUNT} 页"
+msgid "{PRINTABLE_BLANK_GRID_PAGE_COUNT, plural, one {# page} other {# pages}}"
+msgstr "{PRINTABLE_BLANK_GRID_PAGE_COUNT, plural, other {# 页}}"
 
-#: src/printable/component/printable-tier-card.component.tsx
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_PAGE_COUNT} pages"
-msgstr "{PRINTABLE_BOOKLET_PAGE_COUNT} 页"
-
-#: src/printable/component/printable-tier-card.component.tsx
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} puzzles"
-msgstr "{PRINTABLE_BOOKLET_SIZE} 道题"
-
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages, {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with the solved grids at the back."
-msgstr "共 {PRINTABLE_BOOKLET_SIZE} 道题，分 {PRINTABLE_BOOKLET_PAGE_COUNT} 页，每页 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 道，答案附在最后。"
-
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with the solved grids at the back."
-msgstr "共 {PRINTABLE_BOOKLET_SIZE} 道题，分 {PRINTABLE_BOOKLET_PAGE_COUNT} 页，每页 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 道，已解答的盘面附在最后。"
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "{PRINTABLE_BOOKLET_SIZE, plural, one {# puzzle} other {# puzzles}}"
+msgstr "{PRINTABLE_BOOKLET_SIZE, plural, other {# 道题}}"
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
@@ -133,20 +118,22 @@ msgstr "共 {PRINTABLE_BOOKLET_SIZE} 道题，分 {PRINTABLE_BOOKLET_PAGE_COUNT}
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} puzzles, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with a full solution key."
-msgstr "共 {PRINTABLE_BOOKLET_SIZE} 道题，每页 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 道，附完整答案。"
+msgid "{PRINTABLE_BOOKLET_SIZE} puzzles, printed 1, 2, 4 or 6 to a page, with a full solution key."
+msgstr "{PRINTABLE_BOOKLET_SIZE} 道题，每页可印 1、2、4 或 6 道，附完整答案。"
+
+#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
+#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
+#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
+#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
+#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
+#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
+#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
+msgid "{PRINTABLE_BOOKLET_SIZE} puzzles. Printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, the book has {PRINTABLE_BOOKLET_PAGE_COUNT} pages, with the solved grids at the back."
+msgstr "共 {PRINTABLE_BOOKLET_SIZE} 道题。每页印 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 道时，全册共 {PRINTABLE_BOOKLET_PAGE_COUNT} 页，答案附在最后。"
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} record puzzles, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with a full solution key."
-msgstr "共 {PRINTABLE_BOOKLET_SIZE} 道纪录级题目，每页 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 道，附完整答案。"
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{PRINTABLE_LARGE_PRINT_PAGE_COUNT} pages"
-msgstr "{PRINTABLE_LARGE_PRINT_PAGE_COUNT} 页"
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{PRINTABLE_LARGE_PRINT_SIZE} puzzles"
-msgstr "{PRINTABLE_LARGE_PRINT_SIZE} 道题"
+msgid "{PRINTABLE_BOOKLET_SIZE} record puzzles, printed 1, 2, 4 or 6 to a page, with a full solution key."
+msgstr "{PRINTABLE_BOOKLET_SIZE} 道纪录级题目，每页可印 1、2、4 或 6 道，附完整答案。"
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "<0>Box rule.</0> Each of the nine 3×3 boxes must contain the digits 1 to 9 exactly once each."
@@ -285,8 +272,8 @@ msgid "A clue, or given, is a digit printed on the board before you start. A can
 msgstr "已知数字（也叫给定数）是开局前就印在盘面上的数字。候选数字是你仍在考虑填入某个空格的数字，依据是它所在的行、列和宫目前已经排除了哪些数字。"
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "A cover page states the puzzle and page counts up front, then {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page so a single sheet holds {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} complete grids. The last pages hold every solved grid at the same layout, so checking an answer never means hunting through a different page format. The whole file is vector graphics and a standard PDF font, so it prints cleanly at any size a printer supports. Our published sample of {sampleSize} Easy boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
-msgstr "封面会先列出题目数量和页数，随后是 {PRINTABLE_BOOKLET_SIZE} 道题，每页 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 道，一张纸上就有 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 个完整盘面。最后几页以相同的版式列出所有答案，核对时不必翻找不同格式的页面。整个文件只含矢量图形和标准 PDF 字体，无论打印机支持多大的尺寸，都能清晰打印。我们公布的 {sampleSize} 道简单盘面样本，SE 评级为 {seRatingRange}，这些数字由<0>数独难度评级指南</0>直接测得，而不是凭空假设。"
+msgid "A cover page states the number of puzzles and how many share a page, then {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page by default, so a single sheet holds {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} complete grids. The last pages hold every solved grid with the number of its puzzle, so an answer is quick to find. The whole file is vector graphics and a standard PDF font, so it prints cleanly at any size a printer supports. Our published sample of {sampleSize} Easy boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
+msgstr "封面页先标明题目总数和每页题数，接着是 {PRINTABLE_BOOKLET_SIZE} 道题，默认每页印 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 道，一张纸就有 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 个完整盘面。最后几页是所有已解答的盘面，并标有对应的题号，查答案很快。整个文件由矢量图形和标准 PDF 字体构成，打印机支持的任何尺寸都能印得清晰。我们公布的 {sampleSize} 道简单题样本实测为 SE {seRatingRange}——<0>数独难度评级指南</0>列出的是实测数据，并非估算值。"
 
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
 msgid "A digit confined to two cells of one box that also share a row or column. It can then be erased from the rest of that row or column, since one of those two cells must hold it."
@@ -312,26 +299,6 @@ msgstr "鱼形横跨整行或整列，沿着打印出来的一列标出某个数
 msgid "A forcing chain, on every board, layered on top of the chains, coloring, fish, wings and subsets the earlier tiers already require. X-Chain, XY-Chain, Simple Coloring and AIC will carry you far, but never all the way through; a <0>Nishio forcing chain</0> is the usual way to break the deadlock."
 msgstr "每个盘面都叠加了强制链，再加上前几档已经要求的链、染色、鱼形、翼形和数组。X-Chain、XY-Chain、简单染色和 AIC 能带你走很远，但永远走不到终点；<0>Nishio 强制链</0>通常是打破僵局的办法。"
 
-#: src/difficulty/screen/hard-sudoku-page.screen.tsx
-msgid "A Hard board from the same generator the app uses. Play it right here."
-msgstr "来自应用所用同一生成器的困难盘面，就在这里直接玩。"
-
-#: src/difficulty/screen/hell-sudoku-page.screen.tsx
-msgid "A Hell board from the same verified corpus the app uses. Play it right here."
-msgstr "来自应用所用同一已验证题库的地狱盘面，就在这里直接玩。"
-
-#: src/difficulty/screen/medium-sudoku-page.screen.tsx
-msgid "A Medium board from the same generator the app uses. Play it right here."
-msgstr "来自应用所用同一生成器的中等盘面，就在这里直接玩。"
-
-#: src/difficulty/screen/newbie-sudoku-page.screen.tsx
-msgid "A Newbie board from the same generator the app uses. Play it right here."
-msgstr "来自应用所用同一生成器的新手盘面，就在这里直接玩。"
-
-#: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
-msgid "A Nightmare board from the same generator the app uses. Play it right here."
-msgstr "来自应用所用同一生成器的噩梦盘面，就在这里直接玩。"
-
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "A well-formed puzzle always has exactly one solution and never requires a guess."
 msgstr "一道规范的数独有且仅有一个解，也不需要猜测。"
@@ -339,6 +306,11 @@ msgstr "一道规范的数独有且仅有一个解，也不需要猜测。"
 #: src/lesson/component/how-to-play-faq.component.tsx
 msgid "A well-formed Sudoku never does. If a puzzle has more than one valid completion it is considered broken, because logic alone can no longer point to a single answer."
 msgstr "规范的数独不会出现这种情况。如果一道题有多于一种有效的填法，就被视为有缺陷的题目，因为仅靠逻辑已无法指出唯一的答案。"
+
+#: src/printable/component/printable-book-builder.component.tsx
+#: src/printable/component/printable-download-card.component.tsx
+msgid "A4 or US Letter"
+msgstr "A4 或 US Letter"
 
 #: src/chrome/component/site-footer-nav.component.tsx
 msgid "About"
@@ -352,21 +324,9 @@ msgstr "请先添加插件"
 msgid "After that, look at a single blank cell and cross off every digit that already appears in its row, its column and its box. If only one digit survives, that is a <0>naked single</0>, and it can be placed immediately. If a cell still has several candidates left, check whether one of those candidates cannot go anywhere else in the same unit — that is a <1>hidden single</1>, and it is just as safe to place. Together these two patterns solve most of an easy puzzle without any deeper reasoning."
 msgstr "接下来，看某一个空格，划掉它所在行、列和宫中已经出现的每个数字。如果只剩下一个数字，那就是<0>显性单数</0>，可以立刻填入。如果一个格子仍有多个候选数字，就检查其中某个候选数字在同一单元的其他位置是否都不能填，那就是<1>隐性单数</1>，同样可以放心填入。这两种模式合起来，不需要更深的推理就能解出大部分简单数独。"
 
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "Also the source tier for the large-print PDF, sampled at {PRINTABLE_LARGE_PRINT_SIZE} puzzles."
-msgstr "同时也是大字号 PDF 的来源档位，抽样 {PRINTABLE_LARGE_PRINT_SIZE} 道题。"
-
 #: src/difficulty/screen/hard-sudoku-page.screen.tsx
 msgid "An almost-fish: the rows or columns line up as an X-Wing or <0>swordfish</0> except for one or two extra candidates, the fin. The elimination still holds, but only in the cells that both the fish and the fin can see."
 msgstr "近似的鱼形：行或列排成 X-Wing 或 <0>Swordfish</0> 的样子，只是多出一两个候选数字，也就是鳍。排除仍然成立，但只限于鱼形和鳍都能看到的格子。"
-
-#: src/difficulty/screen/easy-sudoku-page.screen.tsx
-msgid "An Easy board from the same generator the app uses. Play it right here."
-msgstr "来自应用所用同一生成器的简单盘面，就在这里直接玩。"
-
-#: src/difficulty/screen/infinity-sudoku-page.screen.tsx
-msgid "An Infinity record puzzle from the same curated set the app uses, reshuffled. Play it right here."
-msgstr "来自应用所用同一精选题集的无限纪录题目，已重新洗牌，就在这里直接玩。"
 
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 msgid "An intersection or a pair only becomes visible once you can see every remaining candidate in a row, column or box at a glance, which is why paper genuinely helps here more than a screen does: write small digits in the corner of each blank cell, then scan a line for a digit trapped inside one box, or two cells sharing exactly two candidates between them. Neither pattern places a digit by itself — each one only removes candidates — so expect to mark a few eliminations before a fresh naked single actually appears. Working in pencil rather than pen means a wrong mark costs nothing to erase."
@@ -393,24 +353,24 @@ msgid "Arto Inkala’s Everest (2012), 21 givens, published at SE 11.9."
 msgstr "Arto Inkala 的 Everest（2012），21 个已知数字，公布的 SE 评级为 11.9。"
 
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-msgid "At {clueCount} clues out of 81 cells, this booklet is the first one worth solving with a pencil. Singles carry a Medium grid part of the way, but every puzzle in it provably stalls on them — that is the test each board had to fail to be printed here — until you spot a <0>pointing pair</0> or a <1>box-line reduction</1>, an intersection between a box and a line that only eliminates candidates, never places a digit outright. Nothing in the booklet needs a fish, a wing or a chain."
-msgstr "{clueCount} 个已知数字（共 81 格），这本册子是第一本值得拿起铅笔来解的。单数能带着中等盘面走一段路，但本册中的每一道题都可以证明会在单数上卡住，这正是每个盘面必须通过才能收录的检验，直到你发现一个<0>指向数对</0>或<1>宫线消解</1>，也就是宫与线之间的交叉区块，它只会删除候选数字，绝不会直接填数。册子里没有任何一道题需要鱼形、翼形或链。"
+msgid "At {clueCount} clues out of 81 cells, this booklet is the first one worth solving with a pencil. Singles carry a Medium grid part of the way, but every puzzle in it provably stalls on them — that is the test each board had to fail to be printed here — until you spot a <0>pointing pair</0> or a <1>box-line reduction</1>, an intersection between a box and a line that only eliminates candidates, never places a digit outright. Some grids need a naked or hidden subset instead. Nothing in the booklet needs a fish, a wing or a chain."
+msgstr "{clueCount} 个已知数字（共 81 格），这本册子是第一本值得拿起铅笔来解的。单数能带着中等盘面走一段路，但本册中的每一道题都可以证明会在单数上卡住（只有未能通过这项单数求解测试的盘面才会被收录），直到你发现一个<0>指向数对</0>或<1>宫线消解</1>，也就是宫与线之间的交叉区块，它只会删除候选数字，绝不会直接填数。有些题需要的则是显性或隐性数组。册子里没有任何一道题需要鱼形、翼形或链。"
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
 msgid "At least one <0>hidden single</0> per puzzle, on top of the full houses and naked singles Newbie already uses, and nothing harder."
 msgstr "每道题至少需要一次<0>隐性单数</0>，同时用到新手已经用到的最后余格和显性单数，不需要更难的技巧。"
 
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-msgid "At least one <0>pointing pair</0>, <1>box-line reduction</1>, or a naked or hidden pair, on top of the singles the easier booklets already use. Nothing needs a fish, a wing or a chain."
-msgstr "每道题至少需要一次<0>指向数对</0>、<1>宫线消解</1>，或显性、隐性数对，同时用到较简单的册子已经用到的单数。没有任何一道题需要鱼形、翼形或链。"
+msgid "At least one <0>pointing pair</0> or triple, <1>box-line reduction</1>, or a naked or hidden pair, triple or quad, on top of the singles the easier booklets already use. Nothing needs a fish, a wing or a chain."
+msgstr "每道题至少需要一次<0>指向数对</0>或指向三数组、<1>宫线消解</1>，或显性、隐性的数对、三数组、四数组，同时用到较简单的册子已经用到的单数。没有任何一道题需要鱼形、翼形或链。"
 
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
 msgid "At least one chain or coloring technique — <0>swordfish</0>-level fish and <1>XY-Wing</1>-level wings are not enough on their own — on top of every fish and wing the Hard tier already needs."
 msgstr "至少需要一种链或染色技巧，仅靠 <0>Swordfish</0> 级别的鱼形和 <1>XY-Wing</1> 级别的翼形还不够，同时还要用到困难档位已经需要的所有鱼形和翼形。"
 
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-msgid "At least one fish (<0>X-Wing</0> and its larger and finned relatives) or one bivalue wing pattern, on top of every intersection and subset the easier booklets already need."
-msgstr "至少需要一种鱼形（<0>X-Wing</0> 及其更大的和带鳍的变体）或一种双候选翼形，同时用到较简单的册子已经需要的所有交叉区块和数组。"
+msgid "At least one fish (<0>X-Wing</0> and its larger and finned relatives) or one wing pattern, on top of every intersection and subset the easier booklets already need."
+msgstr "至少需要一种鱼形（<0>X-Wing</0> 及其更大的和带鳍的变体）或一种翼形，同时用到较简单的册子已经需要的所有交叉区块和数组。"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
 msgid "Blank sudoku grid"
@@ -444,21 +404,21 @@ msgstr "这本新手册子可以用大字号打印吗？"
 msgid "Can I use them in a classroom?"
 msgstr "可以在课堂上使用吗？"
 
-#: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
-msgid "Chain and coloring techniques: X-Chain, XY-Chain, simple coloring and AIC."
-msgstr "链和染色技巧：X-Chain、XY-Chain、简单染色和 AIC。"
-
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "Chains falling into place? The <0>printable Hell sudoku booklet</0> is the last tier, where every puzzle needs a forcing chain. Step back to <1>printable Hard sudoku</1> for fish and wings only, or play Nightmare on a screen at the <2>Nightmare sudoku lander</2>."
-msgstr "链开始顺了吗？<0>可打印地狱数独册子</0>是最后一档，每道题都需要强制链。想退回只用鱼形和翼形的难度，请看<1>可打印困难数独</1>，也可以在屏幕上到<2>噩梦数独专页</2>继续玩噩梦。"
+msgid "Chains falling into place? The <0>printable Hell sudoku booklet</0> is the next tier, where every puzzle needs a forcing chain. Step back to <1>printable Hard sudoku</1> for fish and wings only, or play Nightmare on a screen at the <2>Nightmare sudoku lander</2>."
+msgstr "链开始顺了吗？<0>可打印地狱数独册子</0>是下一档，每道题都需要强制链。想退回只用鱼形和翼形的难度，请看<1>可打印困难数独</1>，也可以在屏幕上到<2>噩梦数独专页</2>继续玩噩梦。"
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Check every row, column and box for one that already has eight of its nine cells filled, and place the missing digit in the empty one."
 msgstr "检查每一行、每一列和每一宫，找出九个格子中已经填了八个的，把缺的数字填进那个空格。"
 
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "Choose {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} puzzles per page above, and every cell and digit prints bigger than in the book with {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per page. The <0>large print sudoku page</0> has printing tips, and the <1>sudoku for seniors</1> guide shows how to make the digits bigger on a screen."
+msgstr "在上方选择每页 {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} 道题，每个格子和数字都会比每页 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 道的题本印得更大。<0>大字号数独页面</0>提供打印技巧，<1>老年人数独</1>指南介绍如何在屏幕上放大数字。"
+
 #: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
-msgid "Cleared a few Nightmare boards? <0>Hell Sudoku</0> is the last tier, where every board needs a forcing chain. Step back to <1>Hard Sudoku</1> if fish and wings still feel unreliable. Prefer paper? Download the <2>printable Nightmare sudoku booklet</2>. Browse the <3>technique index</3>, the <4>how to play guide</4>, every tier on the <5>Sudoku difficulty levels</5> hub, or head <6>home</6>."
-msgstr "通关了几道噩梦盘面？<0>地狱数独</0>是最后一档，每个盘面都需要强制链。如果鱼形和翼形还不够稳，可以退回<1>困难数独</1>。更喜欢纸质？下载<2>可打印噩梦数独册子</2>。还可以浏览<3>技巧索引</3>、<4>数独怎么玩指南</4>，在<5>数独难度等级</5>总览页查看所有难度，或者回到<6>首页</6>。"
+msgid "Cleared a few Nightmare boards? <0>Hell Sudoku</0> is the next tier, where every board needs a forcing chain. Step back to <1>Hard Sudoku</1> if fish and wings still feel unreliable. Prefer paper? Download the <2>printable Nightmare sudoku booklet</2>. Browse the <3>technique index</3>, the <4>how to play guide</4>, every tier on the <5>Sudoku difficulty levels</5> hub, or head <6>home</6>."
+msgstr "通关了几道噩梦盘面？<0>地狱数独</0>是下一档，每个盘面都需要强制链。如果鱼形和翼形还不够稳，可以退回<1>困难数独</1>。更喜欢纸质？下载<2>可打印噩梦数独册子</2>。还可以浏览<3>技巧索引</3>、<4>数独怎么玩指南</4>，在<5>数独难度等级</5>总览页查看所有难度，或者回到<6>首页</6>。"
 
 #: src/difficulty/screen/sudoku-difficulties-page.screen.tsx
 msgid "Clue count is not the difficulty. It is only the input: fewer starting digits mean fewer immediate placements, which forces the solver — human or machine — to reach for a wider set of named techniques before the grid moves again. Suuudokuuu strips digits from a solved grid down to a per-tier target, verifies the result still has exactly one solution, and then does the part that actually defines the tier: it solves the candidate twice, once with the technique ladder of the tier below and once with its own, and keeps the board only if the first solve fails and the second succeeds. Boards that miss are discarded and a fresh one is generated. That is why each tier above is stated as a guarantee rather than a hope. The <0>full technique index</0> lists every pattern that ladder contains, in the order a solver tries them. Within a band two boards can still differ a lot — <1>clues versus difficulty</1> measures exactly how much."
@@ -556,17 +516,21 @@ msgstr "下载{title}（PDF）"
 msgid "Download on the App Store"
 msgstr "在 App Store 下载"
 
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Download the PDF"
+msgstr "下载 PDF"
+
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Download the PDF and open it in any PDF reader, then print at 100% scale on US Letter paper. Every grid is drawn with vector lines and standard PDF fonts, so there is nothing to rasterize and no quality loss at any print size."
-msgstr "下载 PDF 后用任意 PDF 阅读器打开，在 US Letter 纸张上按 100% 比例打印。每个盘面都由矢量线条和标准 PDF 字体绘制，无需栅格化，任何打印尺寸都不会损失画质。"
+msgid "Download the PDF or open it, then print it on A4 or US Letter paper. Lines and digits are drawn as vectors, so they stay sharp at any size."
+msgstr "下载或打开 PDF，然后用 A4 或 US Letter 纸打印。线条和数字以矢量绘制，任何尺寸下都清晰锐利。"
 
 #: src/story/component/home-story.component.tsx
 msgid "Drag to spin"
 msgstr "拖动即可旋转"
 
-#: src/difficulty/screen/infinity-sudoku-page.screen.tsx
-msgid "Each game reshuffles the grid, so a familiar record puzzle never looks the same twice."
-msgstr "每局都会重新洗牌，所以即使是熟悉的纪录级题目，看起来也不会两次一样。"
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "Each level has its own page with the facts about its puzzles. Our <0>sudoku difficulty rating guide</0> shows how the levels are measured."
+msgstr "每个难度等级都有专门的页面介绍其题目。我们的<0>数独难度评级指南</0>说明了各等级是如何测定的。"
 
 #: src/story/component/home-story.component.tsx
 msgid "Each row, column and box holds every digit exactly once. So the glowing {digit}s leave this box only one place for its own."
@@ -575,10 +539,6 @@ msgstr "每一行、每一列、每一宫中，每个数字都恰好出现一次
 #: src/story/component/story-hint.component.tsx
 msgid "Each small {hintDigit} marks a cell where an {hintDigit} could still go. Two rows have only two of them, in the same columns."
 msgstr "每个小号的 {hintDigit} 标出一个仍可能填 {hintDigit} 的格子。有两行各只有两个这样的格子，而且位于相同的两列。"
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Each tier links to a full page with a live puzzle preview and the honest difficulty facts from our <0>sudoku difficulty rating guide</0>. The PDF itself only ever needs a printer."
-msgstr "每个难度档位都链接到完整的页面，其中有可在线玩的题目预览，以及来自我们<0>数独难度评级指南</0>的真实难度数据。PDF 本身只需要一台打印机。"
 
 #: src/difficulty/component/difficulty-navigation.component.tsx
 msgid "Easier difficulty"
@@ -590,10 +550,6 @@ msgstr "较简单的难度"
 #: src/story/component/story-levels.component.tsx
 msgid "Easy"
 msgstr "简单"
-
-#: src/difficulty/screen/easy-sudoku-page.screen.tsx
-msgid "Easy boards carry {clueCount} clues and are guaranteed to need at least one hidden single and nothing harder."
-msgstr "简单盘面有 {clueCount} 个已知数字，保证至少需要一次隐性单数，且不需要更难的技巧。"
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
 msgid "Easy is the booklet people reach for when they want to finish a puzzle without stopping to think hard about it — on a train, over a coffee break, or as a wind-down before bed. Every deduction still reads off the board rather than off a candidate grid, so there is rarely a reason to write a candidate in the margin; the hidden single asks you to scan a whole unit rather than one cell, which is a change of habit and not of difficulty. That makes it a natural size for printing several at once and working through a small stack over a week, since no single puzzle demands the concentration a Medium or Hard grid does."
@@ -608,17 +564,12 @@ msgid "Easy sits at the bottom of the SE (Sudoku Explainer) scale alongside Newb
 msgstr "简单与新手一起位于 SE（Sudoku Explainer）量表的底部：我们的 {sampleSize} 道盘面样本测得 SE {seRatingRange}。这两档共用一个区间，是因为 SE 给隐性单数定价 1.5，低于显性单数的 2.3，所以按这个量表，定义简单的技巧比定义新手的技巧还要便宜。真正改变的是你要看的地方：显性单数只看一个格子，隐性单数则要看整个单元。它适合已经做完几道新手盘面、想要一道明显更耗时的题的玩家。"
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "Easy starts at {clueCount} clues, six below Newbie, and adds exactly one technique: every puzzle in this booklet needs at least one <0>hidden single</0>, and none of them needs anything harder. That single extra pattern is what makes this the booklet people print for a relaxed coffee-break solve rather than a teaching aid. It is also the source tier for our large-print PDF, sampled at {PRINTABLE_LARGE_PRINT_SIZE} puzzles for readers who want bigger cells."
-msgstr "简单从 {clueCount} 个已知数字开始，比新手少六个，并且恰好多了一种技巧：本册中的每道题都至少需要一次<0>隐性单数</0>，且都不需要更难的技巧。正是这一种额外的模式，让这本册子成为人们打印出来在咖啡时间轻松解题的选择，而不是教学材料。它也是我们大字号 PDF 的来源档位，为需要更大格子的读者抽样 {PRINTABLE_LARGE_PRINT_SIZE} 道题。"
+msgid "Easy starts at {clueCount} clues, six below Newbie, and adds exactly one technique: every puzzle in this booklet needs at least one <0>hidden single</0>, and none of them needs anything harder. That single extra pattern is what makes this the booklet people print for a relaxed coffee-break solve rather than a teaching aid."
+msgstr "简单从 {clueCount} 个已知数字起步，比新手少六个，并且只增加一种技巧：本册子中的每道题都至少需要一次<0>隐性单数</0>，且没有一道需要更难的技巧。正是多出的这一种模式，让人们把这本册子打印出来，在喝咖啡的闲暇时轻松解题，而不是当作教学材料。"
 
 #: src/difficulty/screen/easy-sudoku-page.screen.tsx
 msgid "Easy stays within singles-only logic, so it is still beginner-friendly. The only added skill over Newbie is spotting a digit that fits nowhere else in a unit."
 msgstr "简单只用到单数逻辑，因此对初学者仍然友好。相比新手，唯一多出来的技能，就是发现某个数字在一个单元里再没有别处可填。"
-
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Easy Sudoku"
-msgstr "简单数独"
 
 #: src/difficulty/screen/easy-sudoku-page.screen.tsx
 msgid "Easy Sudoku FAQ"
@@ -628,17 +579,9 @@ msgstr "简单数独常见问题"
 msgid "Every board is checked for exactly one solution by two independent solving algorithms."
 msgstr "每个盘面都由两种相互独立的解题算法检验，确认恰好只有一个解。"
 
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Every booklet below is a free printable sudoku PDF built from the same puzzle sources the app plays — its generator and technique detectors, and for Hell and Infinity its bundled, verified corpora. Pick a difficulty for a {PRINTABLE_BOOKLET_SIZE}-puzzle booklet with solutions on the last pages, or grab the large-print set or a blank sudoku grid below. No sign-up, no ads, no watermark."
-msgstr "下面每本册子都是免费的可打印数独 PDF，使用与应用相同的题目来源，也就是它的生成器和技巧检测器，地狱与无限则来自内置的已验证题库。选择一个难度，即可得到一本 {PRINTABLE_BOOKLET_SIZE} 道题的册子，最后几页附有答案；也可以在下面获取大字号套装或空白数独格。无需注册，没有广告，没有水印。"
-
 #: src/difficulty/screen/sudoku-difficulties-page.screen.tsx
 msgid "Every candidate board is solved twice: once with the tier below’s technique ladder, which must fail, and once with its own ladder, which must succeed. Boards that miss either test are discarded and regenerated."
 msgstr "每个候选盘面都要解两次：一次用下一档以下的技巧阶梯，必须解不出来；一次用本档自己的阶梯，必须解得出来。任何一项不符的盘面都会被丢弃并重新生成。"
-
-#: src/difficulty/screen/hell-sudoku-page.screen.tsx
-msgid "Every Hell board needs a forcing chain: none can be solved with the techniques Nightmare allows, up to AIC."
-msgstr "每个地狱盘面都需要强制链：用噩梦允许的技巧（最高到 AIC）都解不出来。"
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Every level is free to play, with no ads and no sign-up. <0>Play a puzzle now</0> at any of the seven levels, or read the full breakdown of clue counts and required techniques on the <1>Sudoku difficulty levels</1> hub. Learning on paper? Start with the <2>printable Newbie sudoku PDF</2>."
@@ -657,8 +600,8 @@ msgid "Every other {hintDigit} in those columns can go."
 msgstr "这两列中其他的 {hintDigit} 都可以排除。"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Every PDF is set to US Letter and drawn with vector lines and text, so it prints crisply at any size. Open the file, print at 100% scale (not “fit to page”, which can distort the grid on some printers), and print single-sided if you want to keep the solutions on separate sheets from the puzzles."
-msgstr "每份 PDF 都设为 US Letter 尺寸，用矢量线条和文字绘制，因此任何尺寸都能清晰打印。打开文件，按 100% 比例打印（不要选“适应页面”，在某些打印机上可能使盘面变形）；如果想让答案与题目分开在不同纸张上，就选择单面打印。"
+msgid "Every page fits both A4 and US Letter paper. Print one-sided if you want to keep the solutions on separate sheets from the puzzles."
+msgstr "每一页都适用于 A4 和 US Letter 纸。如果想让答案和题目分在不同的纸上，请单面打印。"
 
 #: src/printable/screen/printable-hell-sudoku-page.screen.tsx
 msgid "Every puzzle in this booklet comes from a bundled corpus that Suuudokuuu checks with two independent solving algorithms — a Dancing Links exact-cover solver and a typed-array bitmask solver — before it ships, so each grid is confirmed to have exactly one solution. The corpus draws from the tdoku project’s 17-clue catalog and the magictour top1465 hard-puzzle list, and each puzzle is also solved logically and rated on the SE scale as the corpus is packed. Only boards whose hardest step is a forcing chain survive; anything that falls to a chain, coloring or AIC is dropped, because neither the clue count nor the source list alone would be enough to promise a Hell puzzle. Every survivor still solves on our technique ladder without guessing, so every puzzle here is guaranteed solvable by logic before you ever pick up a pencil."
@@ -673,8 +616,12 @@ msgid "Every puzzle needs a forcing chain, drawn from a bundled and independentl
 msgstr "每道题都需要强制链，取自内置、经独立验证的题库，已知数字为 {HELL_CORPUS_MINIMUM_GIVEN_COUNT} 到 {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} 个。"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Every puzzle needs a forcing chain, drawn from our bundled, verified Hell corpus. See the <0>Hell sudoku lander</0> to play it digitally."
-msgstr "每道题都需要强制链，取自我们内置的已验证地狱题库。想在线玩，请看<0>地狱数独专页</0>。"
+msgid "Every puzzle needs a forcing chain, drawn from our bundled, verified Hell corpus."
+msgstr "每道题都需要强制链，取自我们内置的已验证地狱题库。"
+
+#: src/difficulty/screen/hell-sudoku-page.screen.tsx
+msgid "Every puzzle needs a forcing chain. You can still solve it without guessing."
+msgstr "每道题都需要强制链。即便如此，不用猜也能解出来。"
 
 #: src/story/component/home-story.component.tsx
 msgid "Every slice of this cube is a solved sudoku. Every puzzle has exactly one solution."
@@ -707,10 +654,6 @@ msgstr "在每个空格里填入 1 到 9 的数字，使每一行、每一列和
 #: src/difficulty/screen/hell-sudoku-page.screen.tsx
 msgid "Finished a Hell board and want more? <0>Infinity Sudoku</0> serves the record puzzles — Everest, Platinum Blonde, AI Escargot — that sit past even our forcing chains. Not ready for chains yet? Step back to <1>Nightmare Sudoku</1>, which asks for the same reasoning with more of the grid already filled in. Prefer paper? Download the <2>printable Hell sudoku PDF</2>. Browse the <3>technique index</3>, especially X-Chain, XY-Chain, Simple Coloring and AIC, the <4>how to play guide</4>, the <5>17-clue sudoku guide</5>, every tier on the <6>Sudoku difficulty levels</6> hub, or head <7>home</7>."
 msgstr "做完了一道地狱盘面还想要更多？<0>无限数独</0>提供纪录级题目，Everest、Platinum Blonde、AI Escargot，它们甚至超出了我们的强制链。还没准备好挑战链？退回<1>噩梦数独</1>，它要求同样的推理，但盘面上已经填了更多数字。更喜欢纸质？下载<2>可打印地狱数独 PDF</2>。还可以浏览<3>技巧索引</3>，尤其是 X-Chain、XY-Chain、简单染色和 AIC，以及<4>数独怎么玩指南</4>、<5>17 个已知数字数独指南</5>，在<6>数独难度等级</6>总览页查看所有难度，或者回到<7>首页</7>。"
-
-#: src/difficulty/screen/hard-sudoku-page.screen.tsx
-msgid "Fish patterns: X-Wing, swordfish, jellyfish and their finned and sashimi variants. Wing patterns: XY-Wing, XYZ-Wing and W-Wing."
-msgstr "鱼形：X-Wing、Swordfish、Jellyfish 及其 Finned 和 Sashimi 变体。翼形：XY-Wing、XYZ-Wing 和 W-Wing。"
 
 #: src/chrome/component/site-footer-nav.component.tsx
 msgid "Footer"
@@ -752,10 +695,6 @@ msgstr "常见问题"
 msgid "Full House and Naked Single are the first two strategies Suuudokuuu’s solving engine tries on every board at every difficulty, because they are the cheapest deductions to verify. What sets Newbie apart is that the tier is defined as the boards that never need anything else. Strip more digits and a solver eventually stalls without hidden singles, intersections or subsets, and the generator throws those boards back rather than labelling them Newbie. If you can read a row and name the one digit missing from it, you already have every skill a Newbie puzzle asks for."
 msgstr "最后余格和显性单数，是 Suuudokuuu 的解题引擎在任何难度的每个盘面上最先尝试的两种策略，因为它们是验证成本最低的推理。新手的特别之处在于，这一档被定义为永远不需要其他技巧的盘面。再去掉更多数字，没有隐性单数、交叉区块或数组，解题器最终就会卡住，生成器会把这样的盘面退回，而不是标为新手。只要你能读一行，并说出缺少的那个数字，你就已经具备了新手盘面要求的全部技能。"
 
-#: src/difficulty/screen/easy-sudoku-page.screen.tsx
-msgid "Full houses and naked singles still clear most of the grid; the hidden single is the one addition over Newbie."
-msgstr "最后余格和显性单数仍能解开大部分盘面；相比新手，唯一增加的就是隐性单数。"
-
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
 msgid "Full houses and singles as a baseline, plus pointing pairs, pointing triples, box line reduction and the naked or hidden subsets up to quads whenever singles run dry. At least one of those is always required, and nothing harder ever is."
 msgstr "以最后余格和单数为基础，每当单数用尽时，再加上指向数对、指向三数组、宫线消解，以及直到四数组的显性或隐性数组。这些总有至少一种是必需的，并且永远不会需要更难的技巧。"
@@ -783,22 +722,13 @@ msgstr "适合轻松解题"
 msgid "Hard"
 msgstr "困难"
 
-#: src/difficulty/screen/hard-sudoku-page.screen.tsx
-msgid "Hard boards carry {clueCount} clues and are guaranteed to need at least one fish or wing pattern beyond every subset."
-msgstr "困难盘面有 {clueCount} 个已知数字，保证至少需要一种超出所有数组的鱼形或翼形。"
-
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-msgid "Hard drops to {clueCount} clues, and this is the first printable booklet on the site where subsets alone will not carry you to the end. Every puzzle in it was tested against a solver that already knows every intersection and every subset, and kept only because that solver stalled. What finishes them is a fish or a wing: the <0>X-Wing</0> and its larger and finned relatives, or one of the bivalue wing patterns."
-msgstr "困难降到 {clueCount} 个已知数字，这是本站第一本仅靠数组走不到终点的可打印册子。其中每道题都用一个已掌握所有交叉区块和所有数组的解题器测试过，只因为该解题器卡住才被保留。能解开它们的是鱼形或翼形：<0>X-Wing</0> 及其更大的和带鳍的变体，或者某种双候选翼形。"
+msgid "Hard drops to {clueCount} clues, and this is the first printable booklet on the site where subsets alone will not carry you to the end. Every puzzle in it was tested against a solver that already knows every intersection and every subset, and kept only because that solver stalled. What finishes them is a fish or a wing: the <0>X-Wing</0> and its larger and finned relatives, or one of the wing patterns."
+msgstr "困难降到 {clueCount} 个已知数字，这是本站第一本仅靠数组走不到终点的可打印册子。其中每道题都用一个已掌握所有交叉区块和所有数组的解题器测试过，只因为该解题器卡住才被保留。能解开它们的是鱼形或翼形：<0>X-Wing</0> 及其更大的和带鳍的变体，或者某种翼形。"
 
 #: src/difficulty/screen/hard-sudoku-page.screen.tsx
 msgid "Hard is capped at the W-Wing — a board that resists every fish and wing is graded Nightmare instead."
 msgstr "困难以 W-Wing 为上限：用尽所有鱼形和翼形仍然无法突破的盘面，会被评为噩梦。"
-
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Hard Sudoku"
-msgstr "困难数独"
 
 #: src/difficulty/screen/hard-sudoku-page.screen.tsx
 msgid "Hard Sudoku FAQ"
@@ -816,7 +746,6 @@ msgstr "较困难的难度"
 msgid "Harder than anything else in the app, by a wide margin. Our sample of {sampleSize} <0>Hell</0> boards measures SE {hellSeRatingRange}; Infinity starts at {lowestRatingLabel}. The Infinity ratings are not our own measurements. Suuudokuuu’s rater prices the SE ladder only as far as forcing chains and nets and reports {SE_RATING_CEILING} with a ceiling flag above that, so for these puzzles we quote the figures independent raters publish, as the <1>difficulty rating guide</1> explains."
 msgstr "比应用里的其他任何档位都难得多。我们的 {sampleSize} 道<0>地狱</0>盘面样本测得 SE {hellSeRatingRange}；无限从 {lowestRatingLabel} 开始。无限的评级不是我们自己测得的。Suuudokuuu 的评级器只对 SE 阶梯计价到强制链和强制网为止，超过之后就报告 {SE_RATING_CEILING} 并附带上限标记，所以对这些题目，我们引用其他独立评级者公布的数字，详见<1>难度评级指南</1>。"
 
-#: src/difficulty/screen/hell-sudoku-page.screen.tsx
 #: src/printable/screen/printable-hell-sudoku-page.screen.tsx
 msgid "Hardness here comes from the technique each board requires, not from the clue count."
 msgstr "这里的难度来自每个盘面所需要的技巧，而不是已知数字的多少。"
@@ -831,11 +760,6 @@ msgstr "地狱"
 #: src/difficulty/screen/hell-sudoku-page.screen.tsx
 msgid "Hell is Suuudokuuu’s hardest technique-graded tier — what most competitors call evil or extreme. A Hell board is defined by the reasoning it demands, not by how few clues it starts with: no Hell board can be finished with any technique Nightmare allows, so every one needs a forcing chain. Unlike the generated tiers, Hell is drawn from a bundled corpus of published hard puzzles, verified by two independent solvers before it ships, and every board still solves on our technique ladder without guessing. Expect to use every chain and coloring pattern first — <0>X-Chain</0>, <1>XY-Chain</1>, <2>simple coloring</2> and <3>AIC</3> — before a forcing chain breaks the deadlock."
 msgstr "地狱是 Suuudokuuu 按技巧划分的最难一档，也就是许多同类产品所说的“魔鬼”或“极限”。地狱盘面由它要求的推理来定义，而不是由开局已知数字有多少来定义：任何地狱盘面都不能用噩梦允许的技巧做完，所以每一道都需要强制链。与生成的档位不同，地狱取自一个内置的已发表难题库，发布前经过两种相互独立的解题器验证，每个盘面仍能在我们的技巧阶梯上不靠猜测解出。在强制链打破僵局之前，要先用遍每一种链和染色模式：<0>X-Chain</0>、<1>XY-Chain</1>、<2>简单染色</2>和 <3>AIC</3>。"
-
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Hell Sudoku"
-msgstr "地狱数独"
 
 #: src/difficulty/screen/hell-sudoku-page.screen.tsx
 msgid "Hell Sudoku FAQ"
@@ -985,6 +909,10 @@ msgstr "如何打印这些题目"
 msgid "How to start solving a Sudoku puzzle"
 msgstr "如何开始解一道数独题"
 
+#: src/technique/component/technique-summary.component.tsx
+msgid "In short"
+msgstr "简而言之"
+
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Includes Everest (SE 11.9), Platinum Blonde (SE 10.9) and <0>AI Escargot</0> (SE 10.6)."
 msgstr "包含 Everest（SE 11.9）、Platinum Blonde（SE 10.9）和 <0>AI Escargot</0>（SE 10.6）。"
@@ -1008,11 +936,6 @@ msgstr "无限是 Suuudokuuu 在地狱之上的一档：精选的史上公开发
 msgid "Infinity puzzles carry {INFINITY_MINIMUM_GIVEN_COUNT} to {INFINITY_MAXIMUM_GIVEN_COUNT} clues and are checked for a single solution by two independent solving algorithms."
 msgstr "无限题目有 {INFINITY_MINIMUM_GIVEN_COUNT} 到 {INFINITY_MAXIMUM_GIVEN_COUNT} 个已知数字，并由两种相互独立的解题算法检验过只有一个解。"
 
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Infinity Sudoku"
-msgstr "无限数独"
-
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Infinity Sudoku FAQ"
 msgstr "无限数独常见问题"
@@ -1020,10 +943,6 @@ msgstr "无限数独常见问题"
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 msgid "Intersections and pairs are found by marking every remaining candidate in a unit, so the layout leaves space in each cell specifically for those pencil marks."
 msgstr "交叉区块和数对要靠标出一个单元内所有剩余的候选数字才能找到，所以版面在每个格子里专门留出了写这些笔记标记的空间。"
-
-#: src/difficulty/screen/medium-sudoku-page.screen.tsx
-msgid "Intersections: pointing pair, pointing triple, box line reduction. Subsets: naked pair, hidden pair."
-msgstr "交叉区块：指向数对、指向三数组、宫线消解。数组：显性数对、隐性数对。"
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Is {SITE_NAME} free?"
@@ -1102,12 +1021,12 @@ msgid "Large print sudoku"
 msgstr "大字号数独"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Large Print Sudoku"
-msgstr "大字号数独"
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
 msgid "Large print sudoku, printable"
 msgstr "大字号数独，可打印"
+
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Large print: 1 or 2 per page"
+msgstr "大字版：每页 1 或 2 题"
 
 #: src/chrome/component/site-header.component.tsx
 msgid "Large text size"
@@ -1133,6 +1052,10 @@ msgstr "按难度顺序学习技巧，而不是一次记住所有模式。<0>数
 msgid "Learn to solve"
 msgstr "学习解题"
 
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Level"
+msgstr "难度"
+
 #: src/difficulty/component/playable-puzzle-board.component.tsx
 msgid "Loading the board…"
 msgstr "正在加载盘面……"
@@ -1140,6 +1063,10 @@ msgstr "正在加载盘面……"
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Look for hidden singles"
 msgstr "寻找隐性单数"
+
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "Make a free sudoku book as a PDF: {PRINTABLE_BOOKLET_SIZE} puzzles with the solutions at the back. Choose a level and how many puzzles go on a page, then download the book or open it to print. No sign-up, no ads, no watermark."
+msgstr "免费制作 PDF 数独题本：{PRINTABLE_BOOKLET_SIZE} 道题，答案附在最后。选择难度和每页题数，然后下载题本，或打开后打印。无需注册，没有广告，没有水印。"
 
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
@@ -1149,21 +1076,20 @@ msgid "Medium"
 msgstr "中等"
 
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
-msgid "Medium boards carry {clueCount} clues and are guaranteed to stall on singles and yield to an intersection or a subset."
-msgstr "中等盘面有 {clueCount} 个已知数字，保证单数用尽后卡住，需要用交叉区块或数组才能继续。"
-
-#: src/difficulty/screen/medium-sudoku-page.screen.tsx
 msgid "Medium is where Suuudokuuu starts asking for pencil marks. A Medium board carries {clueCount} clues out of 81 cells, and singles alone provably never finish it: every board in the tier has been checked against a singles-only solver and rejected if that solver got through. Once full houses and singles run out, the puzzle stalls until you spot an intersection — a digit confined to where a box and a line overlap — or a pair locked together. <0>Pointing pairs</0>, <1>pointing triples</1> and <2>box line reduction</2> cover the intersections; <3>naked pairs</3> and <4>hidden pairs</4> cover the smallest subset pattern."
 msgstr "从中等开始，Suuudokuuu 才要求用到笔记标记。中等盘面在 81 个格子中有 {clueCount} 个已知数字，可以证明仅靠单数永远做不完：这一档的每个盘面都用只用单数的解题器检查过，若该解题器能做完就会被淘汰。最后余格和单数用尽之后，盘面会一直卡住，直到你发现一个交叉区块（被限定在宫与线重叠处的数字）或一对相互锁定的数字。<0>指向数对</0>、<1>指向三数组</1>和<2>宫线消解</2>属于交叉区块；<3>显性数对</3>和<4>隐性数对</4>则是最小的数组模式。"
-
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Medium Sudoku"
-msgstr "中等数独"
 
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
 msgid "Medium Sudoku FAQ"
 msgstr "中等数独常见问题"
+
+#: src/chrome/component/site-header.component.tsx
+msgid "Menu"
+msgstr "菜单"
+
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Mixed, {firstLevel} to {lastLevel}"
+msgstr "混合，从{firstLevel}到{lastLevel}"
 
 #: src/difficulty/screen/sudoku-difficulties-page.screen.tsx
 msgid "New solvers should start at Newbie and move up one tier at a time; each step adds exactly one new technique over the tier before it, all the way up to Hard. See the <0>how to play guide</0> first if the three core rules are still unfamiliar."
@@ -1185,21 +1111,12 @@ msgid "Newbie"
 msgstr "新手"
 
 #: src/difficulty/screen/newbie-sudoku-page.screen.tsx
-msgid "Newbie boards carry {clueCount} clues and are guaranteed to finish with full houses and naked singles alone."
-msgstr "新手盘面有 {clueCount} 个已知数字，保证只用最后余格和显性单数就能做完。"
-
-#: src/difficulty/screen/newbie-sudoku-page.screen.tsx
 msgid "Newbie is Suuudokuuu’s beginner tier, the gentlest possible introduction to the grid. A Newbie board starts with {clueCount} of the 81 cells already filled. Every remaining cell can be found with the two simplest deductions in the game: a <0>full house</0>, where a unit is down to its last empty cell, and a <1>naked single</1>, where a cell’s row, column and box between them already account for eight of the nine digits. That is not a description of a typical Newbie board — it is the rule the generator enforces: a candidate board is only accepted as Newbie once a solver restricted to full houses and naked singles has finished it. No pencil marks, no elimination logic and no guessing are ever required."
 msgstr "新手是 Suuudokuuu 的入门档，是对数独盘面最温和的介绍。新手盘面开局时 81 个格子中已填好 {clueCount} 个。每个剩下的格子，都能用游戏中最简单的两种推理找出：<0>最后余格</0>，即一个单元只剩最后一个空格；以及<1>显性单数</1>，即某个格子的行、列和宫合起来已经占去了九个数字中的八个。这并不是对典型新手盘面的描述，而是生成器强制执行的规则：只有当仅限最后余格和显性单数的解题器做完了一个候选盘面，它才会被接受为新手。始终不需要笔记标记、排除逻辑，也不需要猜测。"
 
 #: src/difficulty/screen/newbie-sudoku-page.screen.tsx
 msgid "Newbie is the easiest of Suuudokuuu’s seven tiers, followed by Easy, Medium, Hard, Nightmare, Hell and Infinity in increasing order of difficulty."
 msgstr "新手是 Suuudokuuu 七档中最简单的一档，之后依次是简单、中等、困难、噩梦、地狱和无限，难度逐级递增。"
-
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Newbie Sudoku"
-msgstr "新手数独"
 
 #: src/difficulty/screen/newbie-sudoku-page.screen.tsx
 msgid "Newbie Sudoku FAQ"
@@ -1212,10 +1129,6 @@ msgstr "新手数独常见问题"
 msgid "Nightmare"
 msgstr "噩梦"
 
-#: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
-msgid "Nightmare boards carry {clueCount} clues and are guaranteed to need at least one chain or coloring technique beyond every fish and wing."
-msgstr "噩梦盘面有 {clueCount} 个已知数字，保证至少需要一种超出所有鱼形和翼形的链或染色技巧。"
-
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
 msgid "Nightmare holds just {clueCount} clues, and it is the booklet where the printed page genuinely earns its keep. Every puzzle in it was tested against a solver that already knows every fish and wing — including the <0>swordfish</0> and the <1>XY-Wing</1> — and kept only because that solver stalled. What finishes them is chain reasoning, and a chain is far easier to build on paper, where you can pencil the links in and follow them, than on a cramped screen. Our sample of {sampleSize} boards measures the tier at SE {seRatingRange}."
 msgstr "噩梦只有 {clueCount} 个已知数字，这是纸质页面真正派上用场的一本册子。其中每道题都用一个已掌握所有鱼形和翼形（包括 <0>Swordfish</0> 和 <1>XY-Wing</1>）的解题器测试过，只因该解题器卡住才被保留。能解开它们的是链式推理，而链在纸上搭建要容易得多，你可以用铅笔标出各个链接并追踪它们，而在狭小的屏幕上就难了。我们的 {sampleSize} 道盘面样本测得本档为 SE {seRatingRange}。"
@@ -1227,11 +1140,6 @@ msgstr "噩梦以 AIC 为上限：能顶住 AIC 的盘面，超出了生成档�
 #: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
 msgid "Nightmare is Suuudokuuu’s expert tier — what most other apps would call very hard or expert. A Nightmare board carries just {clueCount} clues out of 81 cells, and it is the tier where bounded patterns stop being enough: every board here has been checked against a solver that already knows every fish and every wing up to the <0>W-Wing</0>, and is only labelled Nightmare because that solver stalled. Finishing one needs chain reasoning — <1>X-Chain</1>, <2>XY-Chain</2>, <3>simple coloring</3> and <4>AIC</4>, the alternating inference chain that generalises the other three."
 msgstr "噩梦是 Suuudokuuu 的专家档，也就是大多数其他应用所说的“很难”或“专家”。噩梦盘面在 81 个格子中只有 {clueCount} 个已知数字，是有界模式不再够用的一档：这里的每个盘面都用一个已掌握所有鱼形和直到 <0>W-Wing</0> 的所有翼形的解题器检查过，只因该解题器卡住才被标为噩梦。要做完一道题需要链式推理：<1>X-Chain</1>、<2>XY-Chain</2>、<3>简单染色</3>和 <4>AIC</4>，也就是把其余三种统一起来的交替推理链。"
-
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Nightmare Sudoku"
-msgstr "噩梦数独"
 
 #: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
 msgid "Nightmare Sudoku FAQ"
@@ -1249,17 +1157,13 @@ msgstr "九个数字。一条规则。"
 msgid "No ads. No account. No tracking."
 msgstr "无广告。无账号。无跟踪。"
 
-#: src/difficulty/screen/newbie-sudoku-page.screen.tsx
-msgid "No pencil marks, no elimination logic and no guessing are ever required."
-msgstr "始终不需要笔记标记、排除逻辑，也不需要猜测。"
-
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 msgid "No pencil marks, no elimination logic and no guessing required for any puzzle in the booklet."
 msgstr "册子里的每道题都不需要笔记标记、排除逻辑，也不需要猜测。"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "No puzzle, just the grid: one full-page 9×9 grid for copying out a puzzle from a book or newspaper, plus a second page of four smaller grids for quick practice sheets. Useful for teachers building their own worksheets or for anyone transcribing a puzzle they found somewhere without a printer-friendly version."
-msgstr "没有题目，只有盘面：一张整页的 9×9 空白盘面，用来抄写书本或报纸上的题目，另有一页包含四个较小盘面，用作快速练习纸。适合老师自制练习题，也适合抄录在没有适合打印版本的地方看到的题目。"
+msgid "No puzzle, just the grid: one page each with 1, 2, 4 and 6 empty 9×9 grids. Use them to copy a puzzle from a book or newspaper, or to make your own worksheets."
+msgstr "没有题目，只有空白盘面：共四页，每页分别印有 1、2、4、6 个空白 9×9 盘面。可用来抄录书报上的题目，或制作自己的练习页。"
 
 #: src/difficulty/screen/newbie-sudoku-page.screen.tsx
 msgid "No. Both techniques a Newbie puzzle requires can be read straight off the board, which is exactly why they are the fastest deductions in the game."
@@ -1324,6 +1228,10 @@ msgstr "当最后余格和显性单数已经成为本能，就可以升级到<0>
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Once the easy placements run out, tracking candidates by hand becomes essential. A candidate, sometimes called a pencil mark, is a digit that a cell could still legally hold based on what its row, column and box already contain. Writing every candidate into a cell — on paper as small numbers in the corner, or with the notes mode in an app — turns a puzzle that looks stuck into one where patterns become visible: pairs, triples and quads of candidates that repeat across a unit are exactly what techniques like naked pairs and hidden pairs are built to spot. The full method for every pattern lives in the <0>sudoku techniques index</0>, and every term used across these guides is defined in the <1>sudoku glossary</1>."
 msgstr "当容易填的位置用尽后，手动记录候选数字就变得必不可少。候选数字，有时也叫笔记标记，指的是根据所在行、列和宫已有的数字，一个格子仍然可以合法填入的数字。把每个候选数字写进格子里，无论是在纸上用角落的小数字，还是用应用里的笔记模式，都会让看起来卡住的题目显现出规律：在一个单元中重复出现的候选数字二元组、三元组和四元组，正是显性数对和隐性数对这类技巧所要找的。每种模式的完整方法都在<0>数独技巧索引</0>中，这些指南里用到的每个术语，都在<1>数独术语表</1>中有定义。"
+
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Open to print"
+msgstr "打开打印"
 
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
 msgid "Our published sample of {sampleSize} Hard boards measures the tier at SE {seRatingRange}, with the <0/> as the most common hardest step — numbers the <1>sudoku difficulty rating guide</1> measures directly rather than assumes. The {PRINTABLE_BOOKLET_SIZE} puzzles here print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with room to mark candidates, and the solved grids on the closing pages let you confirm a fish elimination actually held."
@@ -1441,13 +1349,13 @@ msgstr "立即玩噩梦数独"
 msgid "Play now"
 msgstr "立即开始"
 
+#: src/printable/component/printable-tier-card.component.tsx
+msgid "Play online"
+msgstr "在线玩"
+
 #: src/difficulty/component/playable-puzzle-board.component.tsx
 msgid "Play this puzzle here"
 msgstr "在这里玩这道题"
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Prefer a screen? Play Suuudokuuu now"
-msgstr "想在屏幕上玩？立即玩 Suuudokuuu"
 
 #: src/chrome/component/site-header.component.tsx
 msgid "Primary"
@@ -1521,33 +1429,9 @@ msgstr "隐私政策"
 msgid "Project"
 msgstr "项目"
 
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Easy booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "简单册子中的第 1 题，PDF 共 {PRINTABLE_BOOKLET_SIZE} 道题之一。"
-
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Hard booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "困难册子中的第 1 题，PDF 共 {PRINTABLE_BOOKLET_SIZE} 道题之一。"
-
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Hell booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "地狱册子中的第 1 题，PDF 共 {PRINTABLE_BOOKLET_SIZE} 道题之一。"
-
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Infinity booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "无限册子中的第 1 题，PDF 共 {PRINTABLE_BOOKLET_SIZE} 道题之一。"
-
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Medium booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "中等册子中的第 1 题，PDF 共 {PRINTABLE_BOOKLET_SIZE} 道题之一。"
-
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Newbie booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "新手册子中的第 1 题，PDF 共 {PRINTABLE_BOOKLET_SIZE} 道题之一。"
-
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Nightmare booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "噩梦册子中的第 1 题，PDF 共 {PRINTABLE_BOOKLET_SIZE} 道题之一。"
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Puzzles per page"
+msgstr "每页题数"
 
 #: src/difficulty/screen/easy-sudoku-page.screen.tsx
 msgid "Rarely. Most players can track the handful of candidates a hidden single needs in their head, but writing them down never hurts on a busier row."
@@ -1570,8 +1454,8 @@ msgid "Ready to chain eliminations together instead of spotting shapes? Move up 
 msgstr "准备好把一连串排除串起来，而不是辨认图形了吗？升级到<0>噩梦数独</0>，或者退回<1>中等数独</1>，练习交叉区块和数组。更喜欢纸质？下载<2>可打印困难数独 PDF</2>。可以看<3>技巧索引</3>、<4>数独怎么玩指南</4>，在<5>数独难度等级</5>总览页查看所有难度，或者回到<6>首页</6>。"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Record puzzles such as Everest and AI Escargot, printed as originally published. See the <0>Infinity sudoku lander</0> to play them digitally."
-msgstr "Everest 和 AI Escargot 等纪录级题目，按最初发表时的样子打印。想在线玩，请看<0>无限数独专页</0>。"
+msgid "Record puzzles such as Everest and AI Escargot, printed as originally published."
+msgstr "Everest 和 AI Escargot 等纪录级题目，按最初发表的原样印刷。"
 
 #: src/story/component/home-story.component.tsx
 msgid "Resume motion"
@@ -1605,17 +1489,9 @@ msgstr "大小和形状。翼形是由三四个格子组成的固定图案，学
 msgid "So those four corners hold both {hintDigit}s. That is an <0>X-Wing</0>."
 msgstr "所以两个 {hintDigit} 一定落在这四个角上。这就是 <0>X-Wing</0>。"
 
-#: src/printable/component/printable-tier-card.component.tsx
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Solutions included on the last pages"
-msgstr "答案附在最后几页"
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Solutions at the back"
+msgstr "答案附在最后"
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Solve the cheapest placements first: full houses, then naked singles, then hidden singles."
@@ -1688,6 +1564,10 @@ msgstr "数独术语表"
 msgid "Sudoku is a logic puzzle played on a 9×9 grid, divided into nine 3×3 boxes. The goal is to fill every empty cell with a digit from 1 to 9 so that no digit repeats in any row, column or box. A well-formed Sudoku always starts with some cells already filled in — the givens, or clues — and always has exactly one valid solution reachable by logic alone, with no guessing."
 msgstr "数独是在 9×9 盘面上进行的逻辑谜题，盘面分为九个 3×3 的宫。目标是在每个空格里填入 1 到 9 的数字，使任何一行、一列或一宫里都没有重复的数字。规范的数独开局时总有一些格子已经填好，也就是已知数字，也叫提示数，并且有且仅有一个仅靠逻辑就能得出的有效解，不需要猜测。"
 
+#: src/difficulty/component/playable-puzzle-board.component.tsx
+msgid "Sudoku puzzle"
+msgstr "数独题目"
+
 #: src/chrome/component/site-footer-nav.component.tsx
 msgid "Sudoku solver"
 msgstr "数独解题器"
@@ -1733,8 +1613,8 @@ msgid "That move is a Hidden Single"
 msgstr "这一步就是隐性单数"
 
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "The {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, sized so a chain crossing the whole grid still fits comfortably on one sheet. Full solved grids close the booklet, which matters more here than at the easier tiers — a single missed elimination partway along a chain compounds quickly, and a printed answer key catches it. The measured spread behind these claims lives in the <0>sudoku difficulty rating guide</0>."
-msgstr "{PRINTABLE_BOOKLET_SIZE} 道题每页打印 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 道，尺寸经过设计，让横跨整个盘面的链也能舒适地放在一张纸上。完整的答案盘面附在册子末尾，这在这里比在较简单的档位更重要：链中途漏掉一个排除，后果会迅速累积，而打印的答案能帮你发现。这些说法背后的实测分布，在<0>数独难度评级指南</0>中。"
+msgid "The {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page by default, sized so a chain crossing the whole grid still fits comfortably on one sheet. Full solved grids close the booklet, which matters more here than at the easier tiers — a single missed elimination partway along a chain compounds quickly, and a printed answer key catches it. The measured spread behind these claims lives in the <0>sudoku difficulty rating guide</0>."
+msgstr "{PRINTABLE_BOOKLET_SIZE} 道题默认每页打印 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 道，尺寸经过设计，让横跨整个盘面的链也能舒适地放在一张纸上。完整的答案盘面附在册子末尾，这在这里比在较简单的档位更重要：链中途漏掉一个排除，后果会迅速累积，而打印的答案能帮你发现。这些说法背后的实测分布，在<0>数独难度评级指南</0>中。"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "The best-known Infinity grids have pages of their own, each playable, printable and solved step by step by the engine: <0>AI Escargot</0>, <1>Golden Nugget</1>, <2>Platinum Blonde</2>, <3>Everest</3>, <4>Kolk</4> and <5>Silver Plate</5>."
@@ -1744,25 +1624,29 @@ msgstr "最著名的 Infinity 题目都有自己的页面，每一道都可以�
 msgid "The grid itself never changes: nine rows, nine columns and nine boxes, eighty-one cells in total. What changes from puzzle to puzzle is only which cells start filled and which digits they hold, and it is that starting layout of givens that determines how much logic is needed to reach the one valid solution."
 msgstr "盘面本身从不改变：九行、九列和九个宫，共 81 个格子。每道题之间变化的，只是哪些格子开局已填、填的是哪些数字，而正是这个已知数字的初始布局，决定了需要多少逻辑才能得出唯一的有效解。"
 
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "The large-print set uses the same Easy-tier logic as the booklet above, but at {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} puzzles per page instead of {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}, so every cell and digit prints noticeably bigger. It suits low-vision solvers, classroom handouts read from a distance, and anyone who finds the standard grid cramped on paper. See the <0>large print sudoku page</0> for printing tips and the on-screen alternative, or the <1>sudoku for seniors</1> guide for the full comfort-focused rundown."
-msgstr "大字号套装使用与上面册子相同的简单档逻辑，但每页 {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} 道题，而不是 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 道，所以每个格子和数字都印得明显更大。它适合视力不佳的解题者、需要远距离阅读的课堂讲义，以及觉得标准盘面在纸上太拥挤的任何人。打印技巧和屏幕上的替代方案，请看<0>大字号数独页面</0>，完整的舒适性指南请看<1>老年人数独</1>。"
+#: src/difficulty/screen/infinity-sudoku-page.screen.tsx
+msgid "The hardest sudoku puzzles ever published, rated SE {lowestRatingLabel} to {highestRatingLabel}."
+msgstr "有史以来发表过的最难数独，SE 评级 {lowestRatingLabel} 到 {highestRatingLabel}。"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "The other tiers are defined by the techniques they require. Infinity is defined by reputation, measured: a puzzle qualifies only if independent raters have published an SE rating of {minimumRatingLabel} or higher for it. Most of the {infinityCorpusSize} come from a 2011 snapshot of the hardest-puzzle database the sudoku-solving community maintains; the rest are the named classics, taken from the forum threads and publications where they first appeared. Before the set is packed into the app, a Dancing Links exact-cover solver and a bitmask solver both confirm that every grid has exactly one solution."
 msgstr "其他档位由它们所需的技巧定义。无限由声誉定义，而且有实测依据：只有当独立评级者公布了 {minimumRatingLabel} 或更高的 SE 评级，一道题才有资格入选。{infinityCorpusSize} 道题中的大多数来自解题社区维护的最难题数据库的 2011 年快照；其余是知名的经典题，取自它们最初出现的论坛帖子和出版物。在这套题目打包进应用之前，Dancing Links 精确覆盖解题器和位掩码解题器都会确认每个盘面恰好只有一个解。"
 
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-msgid "The PDF opens with a cover page stating the puzzle and page counts, moves into {PRINTABLE_BOOKLET_SIZE} puzzles printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, and closes with every solved grid on the final pages so answers never sit next to an unsolved puzzle. Every grid is drawn with vector lines and the standard PDF Helvetica font, so it stays sharp at any print size and never depends on a scanned image. Our published sample of {sampleSize} Newbie boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
-msgstr "PDF 以一张封面开头，说明题目数量和页数，接着是 {PRINTABLE_BOOKLET_SIZE} 道题，每页打印 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 道，最后几页是所有题目的答案盘面，因此答案永远不会和未解的题目放在一起。每个盘面都用矢量线条和标准 PDF Helvetica 字体绘制，所以在任何打印尺寸下都清晰锐利，也从不依赖扫描图像。我们公布的 {sampleSize} 道新手盘面样本测得 SE {seRatingRange}，这些数字由<0>数独难度评级指南</0>直接测得，而不是凭空假设。"
+msgid "The PDF opens with a cover page stating the number of puzzles and how many share a page, moves into {PRINTABLE_BOOKLET_SIZE} puzzles printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, and closes with every solved grid on the final pages so answers never sit next to an unsolved puzzle. Every grid is drawn with vector lines and the standard PDF Helvetica font, so it stays sharp at any print size and never depends on a scanned image. Our published sample of {sampleSize} Newbie boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
+msgstr "PDF 以一张封面开头，说明题目总数和每页题数，接着是 {PRINTABLE_BOOKLET_SIZE} 道题，每页打印 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 道，最后几页是所有题目的答案盘面，因此答案永远不会和未解的题目放在一起。每个盘面都用矢量线条和标准 PDF Helvetica 字体绘制，所以在任何打印尺寸下都清晰锐利，也从不依赖扫描图像。我们公布的 {sampleSize} 道新手盘面样本测得 SE {seRatingRange}，这些数字由<0>数独难度评级指南</0>直接测得，而不是凭空假设。"
 
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 msgid "The printable Newbie Sudoku booklet is a free PDF of {clueCount}-clue puzzles where every blank is reachable with a full house or a naked single — a property each puzzle was checked for before it went into the PDF. It is the booklet to hand a first-time solver, a classroom just learning the rules, or anyone who wants a puzzle that never demands a second guess."
 msgstr "可打印新手数独册子是一份免费的 PDF，收录 {clueCount} 个已知数字的题目，每个空格都能用最后余格或显性单数得出，每道题在放入 PDF 之前都检查过这一点。把它交给第一次解题的人、刚学规则的课堂，或是任何想要一道从不需要二次猜测的题目的人，都很合适。"
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-msgid "The puzzles are printed exactly as they were published, with no reshuffling, so you can compare your grid with the originals discussed on the <0>hardest sudoku puzzles</0> page. They print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with room for a full set of pencil marks, which you will need: at this level most solvers keep every candidate written in and test chains on a separate sheet. The final pages hold the completed grids, so you can check a long line of reasoning without having to finish it first."
-msgstr "题目按最初发表的样子打印，没有重新洗牌，所以你可以把自己的盘面与<0>最难数独</0>页面上讨论的原题对照。每页打印 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 道，留有写下一整套笔记标记的空间，这是你会需要的：在这个难度，大多数解题者会把每个候选数字都写出来，并在另一张纸上测试链。最后几页是完整的答案盘面，所以你无需先做完，就能检查一长串推理。"
+msgid "The puzzles are printed exactly as they were published, with no reshuffling, so you can compare your grid with the originals discussed on the <0>hardest sudoku puzzles</0> page. By default they print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with room for a full set of pencil marks, which you will need: at this level most solvers keep every candidate written in and test chains on a separate sheet. The final pages hold the completed grids, so you can check a long line of reasoning without having to finish it first."
+msgstr "题目按最初发表的样子打印，没有重新洗牌，所以你可以把自己的盘面与<0>最难数独</0>页面上讨论的原题对照。默认每页打印 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 道，留有写下一整套笔记标记的空间，这是你会需要的：在这个难度，大多数解题者会把每个候选数字都写出来，并在另一张纸上测试链。最后几页是完整的答案盘面，所以你无需先做完，就能检查一长串推理。"
+
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "The puzzles come from the same sources as the ones in the app, and each has exactly one solution."
+msgstr "题目与应用中的题目来源相同，每道题都有且只有一个解。"
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
 msgid "The ratings are the values independent raters publish, not our own measurements."
@@ -1771,10 +1655,6 @@ msgstr "这些评级是独立评级者公布的数值，而不是我们自己的
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
 msgid "The SE ratings are the values independent raters and the sudoku-solving community publish. Suuudokuuu’s own rater reports {SE_RATING_CEILING} with a ceiling flag for anything harder than that, so it does not produce its own figure for these puzzles."
 msgstr "SE 评级是独立评级者和解题社区公布的数值。Suuudokuuu 自己的评级器对更难的题目报告 {SE_RATING_CEILING} 并附带上限标记，所以不会为这些题目给出自己的数字。"
-
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-msgid "The standard PDF already uses a generous {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}-puzzles-per-page layout. For bigger cells specifically, see the <0>printable Easy sudoku booklet</0>, which is also the source tier for our large-print PDF."
-msgstr "标准 PDF 已经采用宽松的每页 {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} 道题的版式。如果想要更大的格子，请看<0>可打印简单数独册子</0>，它也是我们大字号 PDF 的来源档位。"
 
 #: src/chrome/component/site-footer.component.tsx
 msgid "The Suuudokuuu plugin is available in ChatGPT"
@@ -1803,10 +1683,6 @@ msgstr "比新手多出来的这些空格，足以让盘面不再单靠<0>最后
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 msgid "Tips for pencil-mark solving"
 msgstr "用铅笔做笔记标记解题的小技巧"
-
-#: src/technique/component/technique-summary.component.tsx
-msgid "TL;DR"
-msgstr "太长不看"
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Type or paste the grid into the <0>step-by-step sudoku solver</0> and it will name every move — Hidden Single, Naked Pair, X-Wing — instead of just filling the board in. It checks that your puzzle has exactly one solution first, and it runs entirely in your browser."
@@ -2033,12 +1909,13 @@ msgid "Yes. Both are in the Infinity set, along with Platinum Blonde and Golden 
 msgstr "有。两者都在无限集合中，还有 Platinum Blonde 和 Golden Nugget。每局都会重新洗牌数字、行和列，所以盘面每次看起来都不同，而题目本身保持不变。"
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "Yes. Easy is the source tier for the large-print PDF, sampled at {PRINTABLE_LARGE_PRINT_SIZE} puzzles with bigger cells for readers who want more room to write."
-msgstr "可以。简单是大字号 PDF 的来源档位，抽样 {PRINTABLE_LARGE_PRINT_SIZE} 道题，格子更大，适合想要更多书写空间的读者。"
+#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
+msgid "Yes. Choose 2 puzzles per page above and every cell and digit prints bigger, or choose 1 for a single puzzle on each sheet."
+msgstr "可以。在上方选择每页 2 道题，每个格子和数字都会印得更大；选择 1，则每张纸只印一道题。"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Yes. Every difficulty booklet and the large-print set carry the full solved grids on the last pages, generated by the same solver that verifies every puzzle has exactly one solution before it ships."
-msgstr "是的。每本难度册子和大字号套装的最后几页都附有完整的答案盘面，由与发布前验证每道题恰好只有一个解的同一个解题器生成。"
+msgid "Yes. Every book has all the solved grids on its last pages, each with the number of its puzzle. Every puzzle is checked to have exactly one solution."
+msgstr "有。每本题本的最后几页都有全部已解答的盘面，并标有对应的题号。每道题都经过检查，确保只有一个解。"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Yes. Every grid is checked by a Dancing Links exact-cover solver and a bitmask solver before it ships, and each has exactly one solution."

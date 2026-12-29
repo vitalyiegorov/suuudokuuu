@@ -10,12 +10,13 @@ const eliminatedCandidateCellLabel = "r7c4, empty";
 const playableCellLabel = "r2c7, empty";
 const playableDigitValue = "9";
 const maxStepAdvanceAttempts = 5;
-const xyChainWitnessCandidateCount = 6;
+const xyChainWitnessCandidateCount = 8;
 const viewports = {
   phone: { width: 412, height: 839 },
   tablet: { width: 820, height: 1180 },
   desktop: { width: 1440, height: 900 },
 };
+const shortViewport = { width: 1024, height: 500 };
 
 test("serves the full static worked example and prose before any JavaScript executes", async ({
   request,
@@ -33,8 +34,7 @@ test("serves the full static worked example and prose before any JavaScript exec
   expect(html).toContain(
     "An X-Wing is a fish pattern where a digit is confined to the same two lines",
   );
-  expect(html).toContain('class="technique-embed__tabs"');
-  expect(html).toContain("Try it on a live board");
+  expect(html).toContain("Show me step by step");
   expect(html).not.toContain("Play full puzzles");
 });
 
@@ -65,7 +65,7 @@ test("gates the live board behind intent, then walks the elimination and takes d
   const staticDetails = page.locator(".technique-embed__static");
   await expect(staticDetails).toBeVisible();
 
-  await page.getByRole("tab", { name: "Try it on a live board" }).click();
+  await page.getByRole("button", { name: "Show me step by step" }).click();
 
   const liveBoard = page.locator(".field-board");
   await expect(liveBoard.getByRole("gridcell")).toHaveCount(liveBoardGridCellCount);
@@ -78,11 +78,17 @@ test("gates the live board behind intent, then walks the elimination and takes d
 
   const narration = page.locator(".field-step-player__narration");
   await expect(narration).toHaveCount(1);
-  await expect(narration).toBeEmpty();
+  await expect(narration).toHaveText(/.+/u);
   await expect(narration).toHaveAttribute("aria-live", "polite");
+  await expect(page.getByRole("button", { name: "Next step" })).toBeFocused();
   const originalNarrationElement = await narration.elementHandle();
+  const numberPad = page.locator(".field-number-pad");
 
-  await page.getByRole("button", { name: "Show me the technique" }).click();
+  await expect(numberPad).toBeHidden();
+  await page.getByRole("button", { name: "Try it yourself" }).click();
+  await expect(numberPad).toBeVisible();
+  await expect(narration).toBeEmpty();
+  await page.getByRole("button", { name: "Show me the steps" }).click();
 
   await expect(narration).toHaveText(/.+/u);
   expect(
@@ -103,13 +109,13 @@ test("gates the live board behind intent, then walks the elimination and takes d
 
   for (
     let attempt = 0;
-    attempt < maxStepAdvanceAttempts && (await nextStepButton.isEnabled());
+    attempt < maxStepAdvanceAttempts && (await nextStepButton.isVisible());
     attempt += 1
   ) {
     await nextStepButton.click();
   }
 
-  await expect(nextStepButton).toBeDisabled();
+  await expect(nextStepButton).toHaveCount(0);
   await expect(targetCandidate).toHaveAttribute("data-eliminated", "true");
   await expect(targetCandidate).toHaveAttribute("data-present", "true");
 
@@ -127,6 +133,7 @@ test("gates the live board behind intent, then walks the elimination and takes d
     ),
   ).toBe(true);
   await expect(liveBoard.locator("[data-pattern='true']")).toHaveCount(0);
+  await expect(liveBoard.getByRole("gridcell").first()).toBeFocused();
   await expect(targetCandidate).toHaveAttribute("data-eliminated", "false");
   await expect(targetCandidate).toHaveAttribute("data-present", "false");
 
@@ -150,8 +157,7 @@ test("draws the whole X-Chain witness on its first slide and retracts it past th
   page,
 }) => {
   await page.goto("/techniques/x-chain");
-  await page.getByRole("tab", { name: "Try it on a live board" }).click();
-  await page.getByRole("button", { name: "Show me the technique" }).click();
+  await page.getByRole("button", { name: "Show me step by step" }).click();
 
   const witness = page.locator(".field-board__witness");
   const candidates = witness.locator("[data-candidate]");
@@ -171,14 +177,13 @@ test("keeps different digits in one XY-Chain cell as distinct witness candidates
   page,
 }) => {
   await page.goto("/techniques/xy-chain");
-  await page.getByRole("tab", { name: "Try it on a live board" }).click();
-  await page.getByRole("button", { name: "Show me the technique" }).click();
+  await page.getByRole("button", { name: "Show me step by step" }).click();
 
   const witness = page.locator(".field-board__witness");
 
   await expect(witness.locator("[data-candidate]")).toHaveCount(xyChainWitnessCandidateCount);
-  await expect(witness.locator('[data-candidate="3-1-9"]')).toHaveCount(1);
-  await expect(witness.locator('[data-candidate="3-1-4"]')).toHaveCount(1);
+  await expect(witness.locator('[data-candidate="8-6-2"]')).toHaveCount(1);
+  await expect(witness.locator('[data-candidate="8-6-6"]')).toHaveCount(1);
 });
 
 for (const [device, viewport] of Object.entries(viewports)) {
@@ -188,7 +193,7 @@ for (const [device, viewport] of Object.entries(viewports)) {
     }) => {
       await page.setViewportSize(viewport);
       await page.goto(`/techniques/${technique}`);
-      await page.getByRole("tab", { name: "Try it on a live board" }).click();
+      await page.getByRole("button", { name: "Show me step by step" }).click();
 
       const getRightEdge = (locator: Locator) =>
         locator.evaluate((element) => element.getBoundingClientRect().right);
@@ -203,19 +208,28 @@ for (const [device, viewport] of Object.entries(viewports)) {
         expect(await getRightEdge(narration)).toBeLessThanOrEqual(initialRightEdge);
       };
 
-      await page.getByRole("button", { name: "Show me the technique" }).click();
       await expectWalkthroughToFit();
 
       for (
         let attempt = 0;
-        attempt < maxStepAdvanceAttempts && (await nextStepButton.isEnabled());
+        attempt < maxStepAdvanceAttempts && (await nextStepButton.isVisible());
         attempt += 1
       ) {
         await nextStepButton.click();
         await expectWalkthroughToFit();
       }
 
-      await expect(nextStepButton).toBeDisabled();
+      await expect(nextStepButton).toHaveCount(0);
     });
   }
 }
+
+test("keeps the step controls in a short window", async ({ page }) => {
+  await page.setViewportSize(shortViewport);
+  await page.goto("/techniques/x-wing");
+  await page.getByRole("button", { name: "Show me step by step" }).click();
+
+  const forwardButton = page.locator(".field-step-player [data-primary='true']");
+  await expect(forwardButton).toBeFocused();
+  await expect(forwardButton).toBeInViewport({ ratio: 0.99 });
+});

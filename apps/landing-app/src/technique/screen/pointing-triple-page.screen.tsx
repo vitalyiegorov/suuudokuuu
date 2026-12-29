@@ -2,10 +2,10 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { pointingTriplePageMetadata } from "../metadata/pointing-triple-page.metadata.ts";
 
@@ -40,7 +40,7 @@ const FAQ_ENTRIES = [
   {
     question: "Can a pointing triple exist in a box with more than three empty cells?",
     answer:
-      "Yes. What matters is where the digit can go, not how many blanks the box has. A box with six blanks still gives a pointing triple if crossing lines block the digit from three of them.",
+      "Yes. What matters is where the digit can go, not how many blanks the box has. A box with six blanks still gives a pointing triple if crossing lines block the digit from three of them and the other three share a row or column.",
   },
   {
     question: "How many candidates does it remove?",
@@ -56,19 +56,35 @@ const FAQ_ENTRIES = [
 
 export const PointingTriplePage = () => (
   <main>
-    <TechniquePageHeader metadata={pointingTriplePageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={pointingTriplePageMetadata} />
+      <p className="page-hero__lead">
+        A box holds a digit only in three cells of one line. Erase it elsewhere in that line.
+      </p>
+      <TechniqueWorkedExample
+        board={EXAMPLE_BOARD}
+        technique={SolutionTechniqueEnum.PointingTriple}
+      >
+        The top-right box has three blanks, r1c7, r2c7 and r3c7, and all of them lie in column 7.
+        The digit 8 is therefore removed from r4c7 and r5c7.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A pointing triple occurs when a digit can only go in three cells of a box and all three sit on
       the same row or column, which locks the digit into that line and clears it from the line
       outside the box. It is the three-cell form of locked candidates.
     </p>
-    <TechniqueSummary>
-      <p>
-        Same deduction as a pointing pair, one cell wider. A box needs the digit, its three
-        remaining homes fill exactly one row or one column of the box, so the six cells of that line
-        outside the box lose the candidate.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      The top-right box is missing 6, 7 and 8, and its only empty cells are r1c7, r2c7 and r3c7.
+      Every one of them can still take an 8. Because the box has to place its 8 somewhere, and all
+      three homes stand in column 7, column 7 receives its 8 from inside that box.
+    </p>
+    <p>
+      Two cells further down the column still had 8 in their candidate lists, r4c7 and r5c7. Both
+      lose it, and both are left with 1 and 2 only. That immediately sets up a naked pair in column
+      7, which is a good illustration of how intersections feed the subset techniques.
+    </p>
     <h2>When a pointing triple applies</h2>
     <p>
       A box has three cells in each of its rows and three in each of its columns. If a digit
@@ -83,24 +99,9 @@ export const PointingTriplePage = () => (
       grid.
     </p>
     <p>
-      Because pointing triples remove candidates from six cells at once, they are often the single
-      most productive elimination available on a mid-difficulty puzzle, even though the reasoning is
-      no harder than a pointing pair.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.PointingTriple}>
-      The top-right box has three blanks, r1c7, r2c7 and r3c7, and all of them lie in column 7. The
-      digit 8 is therefore removed from r4c7 and r5c7.
-    </TechniqueWorkedExample>
-    <p>
-      The top-right box is missing 6, 7 and 8, and its only empty cells are r1c7, r2c7 and r3c7.
-      Every one of them can still take an 8. Because the box has to place its 8 somewhere, and all
-      three homes stand in column 7, column 7 receives its 8 from inside that box.
-    </p>
-    <p>
-      Two cells further down the column still had 8 in their candidate lists, r4c7 and r5c7. Both
-      lose it, and both are left with 1 and 2 only. That immediately sets up a naked pair in column
-      7, which is a good illustration of how intersections feed the subset techniques.
+      Because pointing triples can remove candidates from up to six cells at once, they are often
+      the single most productive elimination available on a mid-difficulty puzzle, even though the
+      reasoning is no harder than a pointing pair.
     </p>
     <h2>How to spot a pointing triple</h2>
     <HowTo name="How to spot a pointing triple in Sudoku" steps={HOW_TO_STEPS} />

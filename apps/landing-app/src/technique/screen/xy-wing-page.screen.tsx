@@ -2,10 +2,10 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { xyWingPageMetadata } from "../metadata/xy-wing-page.metadata.ts";
 
@@ -19,7 +19,7 @@ const HOW_TO_STEPS = [
   },
   {
     name: "Find two pincers that each see the pivot",
-    text: "Each pincer must share a row, column or box with the pivot, hold exactly two candidates, and include one of X or Y.",
+    text: "Each pincer must share a row, column or box with the pivot and hold exactly two candidates. One pincer holds X, the other holds Y.",
   },
   {
     name: "Check the pincers share a third value",
@@ -56,19 +56,34 @@ const FAQ_ENTRIES = [
 
 export const XyWingPage = () => (
   <main>
-    <TechniquePageHeader metadata={xyWingPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={xyWingPageMetadata} />
+      <p className="page-hero__lead">
+        A pivot cell with two wings. Erase the digit both wings share from cells that see both.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.XYWing}>
+        The pivot r4c7 holds 1 and 4. Pincer r4c5 holds 1 and 9; pincer r4c2 holds 4 and 9. Because
+        r4c4 sees both pincers along row 4, the solver eliminates the shared value 9 there.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       An XY-Wing links three cells that each hold exactly two candidates so that, whichever value
       the middle cell turns out to hold, a shared candidate can be erased from any cell that sees
       both of the other two. Many books and apps call the same pattern a Y-Wing.
     </p>
-    <TechniqueSummary>
-      <p>
-        Find a pivot cell with candidates X and Y, and two pincer cells that each share one of those
-        values with the pivot and also share a third value, Z, with each other. Z can then be erased
-        from any cell that sees both pincers.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      r4c7 is the pivot, with candidates 1 and 4. r4c5 shares the pivot’s candidate 1 and also
+      carries 9. r4c2 shares the pivot’s candidate 4 and also carries 9. The pivot must hold either
+      1 or 4. If it holds 1, r4c5 cannot, so r4c5 must hold 9. If the pivot holds 4, r4c2 cannot, so
+      r4c2 must hold 9 instead. Either way, one of the two pincers ends up holding 9.
+    </p>
+    <p>
+      r4c4 sits in row 4 alongside both r4c5 and r4c2, so it sees both pincers directly. It was
+      carrying 8 and 9 before the deduction. Since one of the two pincers must hold 9 regardless of
+      which value the pivot takes, r4c4 cannot hold 9 either, and the solver removes it, leaving 8
+      behind as a naked single for the next pass.
+    </p>
     <h2>When an XY-Wing applies</h2>
     <p>
       The fish patterns reason about one digit across several units. An XY-Wing reasons about three
@@ -85,26 +100,8 @@ export const XyWingPage = () => (
     </p>
     <p>
       The pivot does not need to see both pincers through the same kind of unit. One pincer might
-      share the pivot’s row, and the other its box; what matters is that both pincers see each other
-      closely enough that a target cell can see them both, usually because all three cells share a
-      row, column or box in some combination.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.XYWing}>
-      The pivot r4c7 holds 1 and 4. Pincer r4c5 holds 1 and 9; pincer r4c2 holds 4 and 9. Because
-      r4c4 sees both pincers along row 4, the solver eliminates the shared value 9 there.
-    </TechniqueWorkedExample>
-    <p>
-      r4c7 is the pivot, with candidates 1 and 4. r4c5 shares the pivot’s candidate 1 and also
-      carries 9. r4c2 shares the pivot’s candidate 4 and also carries 9. The pivot must hold either
-      1 or 4. If it holds 1, r4c5 cannot, so r4c5 must hold 9. If the pivot holds 4, r4c2 cannot, so
-      r4c2 must hold 9 instead. Either way, one of the two pincers ends up holding 9.
-    </p>
-    <p>
-      r4c4 sits in row 4 alongside both r4c5 and r4c2, so it sees both pincers directly. It was
-      carrying 8 and 9 before the deduction. Since one of the two pincers must hold 9 regardless of
-      which value the pivot takes, r4c4 cannot hold 9 either, and the solver removes it, leaving 8
-      behind as a naked single for the next pass.
+      share the pivot’s row, and the other its box; what matters is that each pincer sees the pivot,
+      and that some other cell sees both pincers. The pincers do not have to see each other.
     </p>
     <h2>How to spot an XY-Wing</h2>
     <HowTo name="How to spot an XY-Wing in Sudoku" steps={HOW_TO_STEPS} />

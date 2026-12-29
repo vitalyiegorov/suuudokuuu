@@ -2,10 +2,10 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { nakedQuadPageMetadata } from "../metadata/naked-quad-page.metadata.ts";
 
@@ -14,8 +14,8 @@ const EXAMPLE_BOARD =
 
 const HOW_TO_STEPS = [
   {
-    name: "Find a unit with six or more blanks",
-    text: "Quads need space. A unit with five blanks or fewer cannot produce a useful quad elimination.",
+    name: "Find a unit with five or more blanks",
+    text: "Four cells form the quad, and at least one more must be left to clear. With exactly five blanks, that fifth cell is a hidden single, which is quicker to find.",
   },
   {
     name: "Discard cells with five or more candidates",
@@ -23,7 +23,7 @@ const HOW_TO_STEPS = [
   },
   {
     name: "Try the complement first",
-    text: "If two cells in the unit form a hidden pair, or if the unit has exactly six blanks and two of them share a tight pair, the other four are your quad.",
+    text: "If the unit has exactly six blanks and two of them form a hidden pair, the other four are your quad.",
   },
   {
     name: "Merge four candidate lists and count",
@@ -50,31 +50,44 @@ const FAQ_ENTRIES = [
   {
     question: "Is there a naked quint?",
     answer:
-      "In principle yes, but a five-cell subset in a nine-cell unit is always the complement of a four-cell hidden subset, so solvers stop at four. Suuudokuuu implements naked and hidden subsets up to size four for the same reason.",
+      "In principle yes, but its complement in the same unit is always a hidden subset of four digits or fewer, so solvers stop at four. Suuudokuuu implements naked and hidden subsets up to size four for the same reason.",
   },
 ];
 
 export const NakedQuadPage = () => (
   <main>
-    <TechniquePageHeader metadata={nakedQuadPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={nakedQuadPageMetadata} />
+      <p className="page-hero__lead">
+        Four cells of a line or box hold only four digits. Erase those from the rest of it.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.NakedQuad}>
+        Row 3 carries a naked quad on 6, 7, 8 and 9 across r3c1, r3c7, r3c8 and r3c9. All four
+        digits are stripped from r3c5.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A naked quad is four cells in the same unit whose candidates, taken together, use only four
       different digits, which reserves those four digits for those four cells and removes them from
       every other cell of the unit.
     </p>
-    <TechniqueSummary>
-      <p>
-        Four cells, four digits between them. As with pairs and triples, the cells may show
-        different subsets; only the union matters. Once it is exactly four digits wide, no other
-        cell in the unit can use any of them.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      Row 3 has six empty cells. Four of them share a narrow set of options: r3c1 holds 7, 8 and 9;
+      r3c7 holds 6, 7, 8 and 9; r3c8 holds 7, 8 and 9; r3c9 holds 6, 7 and 9. Merging those lists
+      gives exactly 6, 7, 8 and 9, so the quad is genuine.
+    </p>
+    <p>
+      The remaining blanks are r3c2 and r3c5. r3c2 already held only 1 and 2, so it is untouched.
+      r3c5 held 1, 2, 6, 7, 8 and 9, and loses four candidates in one stroke, leaving 1 and 2. Row 3
+      now has a naked pair on 1 and 2, and the row has effectively split into two closed groups.
+    </p>
     <h2>When a naked quad applies</h2>
     <p>
-      Naked quads need room. A unit has to keep at least six empty cells for a quad to be worth
-      anything, because four of them form the quad and there must still be somebody left to
-      eliminate from. That makes quads a mid-solve technique on hard puzzles rather than something
-      you will meet on an easy grid.
+      Naked quads need room. Four empty cells form the quad, and there must still be somebody left
+      to eliminate from. With exactly five blanks the fifth cell is already a hidden single, so
+      quads earn their keep from six blanks up. That makes quads a mid-solve technique on hard
+      puzzles rather than something you will meet on an easy grid.
     </p>
     <p>
       The counting argument is the same one that powers every naked subset. Four cells that between
@@ -85,21 +98,6 @@ export const NakedQuadPage = () => (
       In practice quads are frequently spotted the other way around. If a unit has six blanks and
       two of them form a hidden pair, the other four automatically form a naked quad. Recognising
       the complement is often faster than testing combinations by hand.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.NakedQuad}>
-      Row 3 carries a naked quad on 6, 7, 8 and 9 across r3c1, r3c7, r3c8 and r3c9. All four digits
-      are stripped from r3c5.
-    </TechniqueWorkedExample>
-    <p>
-      Row 3 has six empty cells. Four of them share a narrow set of options: r3c1 holds 7, 8 and 9;
-      r3c7 holds 6, 7, 8 and 9; r3c8 holds 7, 8 and 9; r3c9 holds 6, 7 and 9. Merging those lists
-      gives exactly 6, 7, 8 and 9, so the quad is genuine.
-    </p>
-    <p>
-      The remaining blanks are r3c2 and r3c5. r3c2 already held only 1 and 2, so it is untouched.
-      r3c5 held 1, 2, 6, 7, 8 and 9, and loses four candidates in one stroke, leaving 1 and 2. Row 3
-      now has a naked pair on 1 and 2, and the row has effectively split into two closed groups.
     </p>
     <h2>How to spot a naked quad</h2>
     <HowTo name="How to spot a naked quad in Sudoku" steps={HOW_TO_STEPS} />
@@ -113,9 +111,8 @@ export const NakedQuadPage = () => (
         candidate count first and look at the complement.
       </li>
       <li>
-        Announcing a quad in a unit with only five blanks. The pattern may be real but there is at
-        most one cell left to eliminate from, and it is usually already solved by a simpler
-        technique.
+        Announcing a quad in a unit with only five blanks. The pattern may be real, but the one cell
+        left is a hidden single, and that solves it at once.
       </li>
       <li>
         Erasing candidates from the quad cells. As with every naked subset, the quad keeps

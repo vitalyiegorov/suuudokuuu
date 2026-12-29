@@ -8,7 +8,8 @@ interface Props {
 }
 
 export const TechniqueExampleCell = ({ cell }: Props) => {
-  const showsValue = cell.value > 0 || cell.placedValue > 0;
+  const isPlaced = cell.placedValue > 0;
+  const showsValue = cell.value > 0 || isPlaced;
   const content = showsValue ? (
     <TechniqueExampleCellValue cell={cell} />
   ) : (
@@ -16,7 +17,12 @@ export const TechniqueExampleCell = ({ cell }: Props) => {
   );
 
   return (
-    <td className="sudoku-cell" data-pattern={cell.isPatternCell} data-target={cell.isTargetCell}>
+    <td
+      className="sudoku-cell"
+      data-pattern={cell.isPatternCell}
+      data-placed={isPlaced}
+      data-target={cell.isTargetCell}
+    >
       {content}
     </td>
   );

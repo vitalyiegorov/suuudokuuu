@@ -3,10 +3,10 @@ import Link from "next/link";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { cellForcingChainPageMetadata } from "../metadata/cell-forcing-chain-page.metadata.ts";
 import { hiddenSinglePageMetadata } from "../metadata/hidden-single-page.metadata.ts";
@@ -59,19 +59,38 @@ const FAQ_ENTRIES = [
 
 export const RegionForcingChainPage = () => (
   <main>
-    <TechniquePageHeader metadata={regionForcingChainPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={regionForcingChainPageMetadata} />
+      <p className="page-hero__lead">
+        Try every cell of a line or box that fits a digit. What all lead to must be true.
+      </p>
+      <TechniqueWorkedExample
+        board={EXAMPLE_BOARD}
+        technique={SolutionTechniqueEnum.RegionForcingChain}
+      >
+        In row 3, digit 2 can only go in r3c4 or r3c5. Either way, r6c4 and r6c5 end up holding 1
+        and 2 between them, so the solver erases 4 and 9 from r6c4 and 4 and 8 from r6c5.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A region forcing chain, also called a unit forcing chain, is a case split on one digit inside
       one row, column or box: try every cell where the digit can still go, follow the singles each
       choice forces, and keep whatever every branch agrees on.
     </p>
-    <TechniqueSummary>
-      <p>
-        Find a digit with only two or three possible cells in a unit. Assume each cell in turn and
-        follow the naked and hidden singles. A placement or elimination that appears in every branch
-        holds in the real solution.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      Row 3 has only two cells that can hold a 2, r3c4 and r3c5, so split on them. In the first
+      branch r3c4 is 2. Column 5 can then only take its 2 in r6c5, so r6c5 is 2. The centre box
+      needs a 1, and the only cells that can hold it are r6c4 and r6c5; with r6c5 filled, r6c4 must
+      be 1.
+    </p>
+    <p>
+      The second branch is the mirror image. r3c5 is 2, column 4 can then only take its 2 in r6c4,
+      and the centre box’s 1 is pushed into r6c5. The two branches disagree about which cell gets
+      which digit, but they agree that r6c4 and r6c5 hold 1 and 2 between them. That is enough. r6c4
+      loses its 4 and 9, r6c5 loses its 4 and 8, and the four highlighted cells are the ones the two
+      branches filled.
+    </p>
     <h2>When a region forcing chain applies</h2>
     <p>
       Every row, column and box must contain each digit exactly once, so a digit that still has two
@@ -93,27 +112,6 @@ export const RegionForcingChainPage = () => (
       cell in a unit; a digit with two possible cells is the very next thing to check. Suuudokuuu’s
       solver only reports a region forcing chain when every branch stays consistent and the branches
       touch at least four cells.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample
-      board={EXAMPLE_BOARD}
-      technique={SolutionTechniqueEnum.RegionForcingChain}
-    >
-      In row 3, digit 2 can only go in r3c4 or r3c5. Either way, r6c4 and r6c5 end up holding 1 and
-      2 between them, so the solver erases 4 and 9 from r6c4 and 4 and 8 from r6c5.
-    </TechniqueWorkedExample>
-    <p>
-      Row 3 has only two cells that can hold a 2, r3c4 and r3c5, so split on them. In the first
-      branch r3c4 is 2. Column 5 can then only take its 2 in r6c5, so r6c5 is 2. The centre box
-      needs a 1, and the only cells that can hold it are r6c4 and r6c5; with r6c5 filled, r6c4 must
-      be 1.
-    </p>
-    <p>
-      The second branch is the mirror image. r3c5 is 2, column 4 can then only take its 2 in r6c4,
-      and the centre box’s 1 is pushed into r6c5. The two branches disagree about which cell gets
-      which digit, but they agree that r6c4 and r6c5 hold 1 and 2 between them. That is enough. r6c4
-      loses its 4 and 9, r6c5 loses its 4 and 8, and the four highlighted cells are the ones the two
-      branches filled.
     </p>
     <h2>How to use a region forcing chain</h2>
     <HowTo name="How to use a region forcing chain in Sudoku" steps={HOW_TO_STEPS} />

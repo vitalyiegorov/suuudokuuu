@@ -2,10 +2,10 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { nakedPairPageMetadata } from "../metadata/naked-pair-page.metadata.ts";
 
@@ -56,18 +56,32 @@ const FAQ_ENTRIES = [
 
 export const NakedPairPage = () => (
   <main>
-    <TechniquePageHeader metadata={nakedPairPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={nakedPairPageMetadata} />
+      <p className="page-hero__lead">
+        Two cells of a line or box hold only two digits. Erase those from the rest of it.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.NakedPair}>
+        r5c3 and r7c3 both carry exactly 3 and 9. Column 3 therefore loses those candidates
+        elsewhere, which the solver reports as three eliminations.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A naked pair is two cells in the same row, column or box that both hold exactly the same two
       candidates, which reserves those two digits for those two cells and removes them from every
       other cell of the unit.
     </p>
-    <TechniqueSummary>
-      <p>
-        Two cells, two candidates, one unit. Whichever way round the two digits fall, they are used
-        up by the pair, so no other cell in that unit can take either of them.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      Column 3 has four empty cells. Two of them, r5c3 and r7c3, are down to the candidates 3 and 9
+      with nothing else. One will take 3 and the other 9, so both digits are consumed inside the
+      pair.
+    </p>
+    <p>
+      The other two cells in the column must let them go. r1c3 held 4, 8 and 9, and loses the 9.
+      r2c3 held 3, 4, 8 and 9, and loses both the 3 and the 9. Both cells are now down to 4 and 8,
+      which is itself a second naked pair and shows how quickly subsets can cascade through a unit.
+    </p>
     <h2>When a naked pair applies</h2>
     <p>
       The argument is a counting argument. Two cells that can only hold the digits a and b will
@@ -84,21 +98,6 @@ export const NakedPairPage = () => (
       Naked pairs are the entry point to subset thinking and the first technique on this list that
       genuinely requires pencil marks. They are also the most common way out of a stall once singles
       and intersections have been exhausted.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.NakedPair}>
-      r5c3 and r7c3 both carry exactly 3 and 9. Column 3 therefore loses those candidates elsewhere,
-      which the solver reports as three eliminations.
-    </TechniqueWorkedExample>
-    <p>
-      Column 3 has four empty cells. Two of them, r5c3 and r7c3, are down to the candidates 3 and 9
-      with nothing else. One will take 3 and the other 9, so both digits are consumed inside the
-      pair.
-    </p>
-    <p>
-      The other two cells in the column must let them go. r1c3 held 4, 8 and 9, and loses the 9.
-      r2c3 held 3, 4, 8 and 9, and loses both the 3 and the 9. Both cells are now down to 4 and 8,
-      which is itself a second naked pair and shows how quickly subsets can cascade through a unit.
     </p>
     <h2>How to spot a naked pair</h2>
     <HowTo name="How to spot a naked pair in Sudoku" steps={HOW_TO_STEPS} />

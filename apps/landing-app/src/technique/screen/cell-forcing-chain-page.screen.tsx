@@ -3,10 +3,10 @@ import Link from "next/link";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { cellForcingChainPageMetadata } from "../metadata/cell-forcing-chain-page.metadata.ts";
 import { nishioForcingChainPageMetadata } from "../metadata/nishio-forcing-chain-page.metadata.ts";
@@ -64,19 +64,38 @@ const FAQ_ENTRIES = [
 
 export const CellForcingChainPage = () => (
   <main>
-    <TechniquePageHeader metadata={cellForcingChainPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={cellForcingChainPageMetadata} />
+      <p className="page-hero__lead">
+        Try every candidate of one cell in turn. Whatever all of them lead to must be true.
+      </p>
+      <TechniqueWorkedExample
+        board={EXAMPLE_BOARD}
+        technique={SolutionTechniqueEnum.CellForcingChain}
+      >
+        r1c3 is either 3 or 4. If it is 3, r1c5 becomes 8; if it is 4, r2c4 becomes 4. Either way
+        r2c4 cannot be 8, so the solver erases 8 from r2c4.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A cell forcing chain is a case split on one cell: try each of its candidates in turn, follow
       the singles each choice forces, and keep any placement or elimination that every branch
       reaches, because one of those candidates has to be the cell’s real value.
     </p>
-    <TechniqueSummary>
-      <p>
-        Choose a cell with two or three candidates. For each candidate, assume it and follow the
-        naked and hidden singles that result. Anything that happens in every branch — a digit
-        placed, or a candidate removed — is true in the real solution.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      r1c3 holds only 3 and 4, so split on it. In the first branch r1c3 is 3. r1c5, which held 3 and
+      8, loses its 3 and becomes 8. The branch also forces r8c1 to 3, because with column 3 taken
+      the bottom-left box has no other place for it. That placement plays no part in the conclusion,
+      but the solver records every cell a branch fills, so r8c1 is highlighted too.
+    </p>
+    <p>
+      In the second branch r1c3 is 4. Row 2 can only take a 4 in r2c3 or r2c4, and r2c3 shares the
+      top-left box with r1c3, so r2c4 must be 4. Now compare the two branches at r2c4. In the first
+      it sits in the same box as the 8 in r1c5, so it cannot be 8. In the second it is filled with
+      4, so it is not 8 either. Both branches agree, and r2c4 loses the 8 for good, leaving 4, 6 and
+      7.
+    </p>
     <h2>When a cell forcing chain applies</h2>
     <p>
       A <Link href={nishioForcingChainPageMetadata.path}>Nishio forcing chain</Link> needs its
@@ -97,27 +116,6 @@ export const CellForcingChainPage = () => (
       Bivalue cells are the natural starting point, because two branches are much easier to keep
       track of than four. Suuudokuuu’s solver only reports a cell forcing chain when every branch
       stays consistent and the branches touch at least four cells.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample
-      board={EXAMPLE_BOARD}
-      technique={SolutionTechniqueEnum.CellForcingChain}
-    >
-      r1c3 is either 3 or 4. If it is 3, r1c5 becomes 8; if it is 4, r2c4 becomes 4. Either way r2c4
-      cannot be 8, so the solver erases 8 from r2c4.
-    </TechniqueWorkedExample>
-    <p>
-      r1c3 holds only 3 and 4, so split on it. In the first branch r1c3 is 3. r1c5, which held 3 and
-      8, loses its 3 and becomes 8. The branch also forces r8c1 to 3, because with column 3 taken
-      the bottom-left box has no other place for it. That placement plays no part in the conclusion,
-      but the solver records every cell a branch fills, so r8c1 is highlighted too.
-    </p>
-    <p>
-      In the second branch r1c3 is 4. Row 2 can only take a 4 in r2c3 or r2c4, and r2c3 shares the
-      top-left box with r1c3, so r2c4 must be 4. Now compare the two branches at r2c4. In the first
-      it sits in the same box as the 8 in r1c5, so it cannot be 8. In the second it is filled with
-      4, so it is not 8 either. Both branches agree, and r2c4 loses the 8 for good, leaving 4, 6 and
-      7.
     </p>
     <h2>How to use a cell forcing chain</h2>
     <HowTo name="How to use a cell forcing chain in Sudoku" steps={HOW_TO_STEPS} />

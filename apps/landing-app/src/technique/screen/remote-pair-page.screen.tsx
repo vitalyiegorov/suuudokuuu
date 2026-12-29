@@ -3,8 +3,8 @@ import Link from "next/link";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { nakedPairPageMetadata } from "../metadata/naked-pair-page.metadata.ts";
 import { remotePairPageMetadata } from "../metadata/remote-pair-page.metadata.ts";
@@ -49,19 +49,35 @@ const FAQ_ENTRIES = [
 
 export const RemotePairPage = () => (
   <main>
-    <TechniquePageHeader metadata={remotePairPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={remotePairPageMetadata} />
+      <p className="page-hero__lead">
+        An even chain of cells with the same two digits. Cells that see both ends hold neither.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.XYChain}>
+        A position from a Hard puzzle in the rated sample. r1c7, r9c7, r8c9 and r6c9 all hold
+        exactly 6 and 8, each seeing the next. The ends r1c7 and r6c9 take opposite digits, and the
+        engine erases 6 from r1c9, r4c7 and r6c7, the cells that see both.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A Remote Pair is a chain of an even number of cells, each holding the same two candidates and
       each seeing the next: the digits alternate along the chain, so its two ends always take
       opposite digits, and any cell that sees both ends can hold neither.
     </p>
-    <TechniqueSummary>
-      <p>
-        Find bivalue cells that all carry the same pair, linked cell to cell through shared rows,
-        columns or boxes. If the chain has an even number of cells, its ends hold one digit each, so
-        both digits can be erased from every cell that sees both ends.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      The chain runs from r1c7 down column 7 to r9c7, across box 9 to r8c9, and up column 9 to r6c9:
+      four cells, every one of them holding 6 and 8 and nothing else. Whichever digit r1c7 takes,
+      r9c7 takes the other, r8c9 the first again and r6c9 the other, so the two ends hold one 6 and
+      one 8 between them.
+    </p>
+    <p>
+      r1c9 shares row 1 with r1c7 and column 9 with r6c9; r4c7 and r6c7 share column 7 with r1c7 and
+      box 6 with r6c9. All three see both ends, so none of them can be 6 — which is what the engine
+      reports — and by the same argument none of them can be 8 either. r1c9 was carrying 2, 6 and 8,
+      so the full Remote Pair leaves it a single.
+    </p>
     <h2>How Suuudokuuu finds a Remote Pair</h2>
     <p>
       Suuudokuuu’s engine has no Remote Pair detector. A Remote Pair is an{" "}
@@ -77,24 +93,6 @@ export const RemotePairPage = () => (
       other, so they cannot be the same digit. Along the chain the digits therefore alternate, and
       with an even number of cells the first and last cells end up with different digits — together
       they use both. A cell that sees both ends sees both digits.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.XYChain}>
-      A position from a Hard puzzle in the rated sample. r1c7, r9c7, r8c9 and r6c9 all hold exactly
-      6 and 8, each seeing the next. The ends r1c7 and r6c9 take opposite digits, and the engine
-      erases 6 from r1c9, r4c7 and r6c7, the cells that see both.
-    </TechniqueWorkedExample>
-    <p>
-      The chain runs from r1c7 down column 7 to r9c7, across box 9 to r8c9, and up column 9 to r6c9:
-      four cells, every one of them holding 6 and 8 and nothing else. Whichever digit r1c7 takes,
-      r9c7 takes the other, r8c9 the first again and r6c9 the other, so the two ends hold one 6 and
-      one 8 between them.
-    </p>
-    <p>
-      r1c9 shares row 1 with r1c7 and column 9 with r6c9; r4c7 and r6c7 share column 7 with r1c7 and
-      box 6 with r6c9. All three see both ends, so none of them can be 6 — which is what the engine
-      reports — and by the same argument none of them can be 8 either. r1c9 was carrying 2, 6 and 8,
-      so the full Remote Pair leaves it a single.
     </p>
     <h2>How to spot a Remote Pair</h2>
     <HowTo name="How to spot a Remote Pair in Sudoku" steps={HOW_TO_STEPS} />

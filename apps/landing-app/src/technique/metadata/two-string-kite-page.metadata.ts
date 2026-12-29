@@ -8,7 +8,7 @@ export const twoStringKitePageMetadata: PageMetadataInterface = {
   metaDescription:
     "A 2-String Kite joins a row strong link and a column strong link through one box; the cell seeing both free ends cannot hold the digit. With a worked example.",
   publishedAt: "2026-10-15T00:00:00.000Z",
-  updatedAt: "2026-10-15T00:00:00.000Z",
+  updatedAt: "2026-12-29T00:00:00.000Z",
   changeFrequency: "monthly",
   priority: 0.6,
 };

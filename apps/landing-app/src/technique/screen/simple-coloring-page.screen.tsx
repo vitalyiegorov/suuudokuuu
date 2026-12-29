@@ -2,10 +2,10 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { simpleColoringPageMetadata } from "../metadata/simple-coloring-page.metadata.ts";
 
@@ -23,7 +23,7 @@ const HOW_TO_STEPS = [
   },
   {
     name: "Look for a color wrap",
-    text: "Check whether any cell outside the network sees two cells of the same color. If so, every cell of that color can be cleared.",
+    text: "Check whether two cells of the same color see each other. If so, every cell of that color can be cleared.",
   },
   {
     name: "Look for a color trap",
@@ -33,9 +33,9 @@ const HOW_TO_STEPS = [
 
 const FAQ_ENTRIES = [
   {
-    question: "What if the network contains a strong link that would color a cell both colors?",
+    question: "What if two cells of the same color share a row, column or box?",
     answer:
-      "That contradiction means the whole network is invalid at that digit and one of the two colors must be false, which is the color wrap rule — every cell holding that color can have the digit erased.",
+      "Then that color is false, because a digit fits only once in a row, column or box. This is the color wrap: erase the digit from every cell of that color. Every cell of the other color holds it.",
   },
   {
     question: "Can a coloring network cover the whole board?",
@@ -50,51 +50,32 @@ const FAQ_ENTRIES = [
   {
     question: "Does simple coloring ever place a digit directly?",
     answer:
-      "No, it is purely an elimination technique, though a color wrap or trap can strip a cell down to its last remaining candidate and expose a single on the next pass.",
+      "The rules only erase candidates, though a color wrap or trap can strip a cell down to its last remaining candidate and expose a single on the next pass.",
   },
 ];
 
 export const SimpleColoringPage = () => (
   <main>
-    <TechniquePageHeader metadata={simpleColoringPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={simpleColoringPageMetadata} />
+      <p className="page-hero__lead">
+        Color a chain on one digit in two colors. A cell that sees both cannot hold the digit.
+      </p>
+      <TechniqueWorkedExample
+        board={EXAMPLE_BOARD}
+        technique={SolutionTechniqueEnum.SimpleColoring}
+      >
+        The digit 1 colors r9c5 and r4c7 one color, r4c5 and r6c7 the other, through strong links on
+        row 4, row 6, column 5 and a box. Because r9c7 sees both colors, the solver eliminates 1
+        there.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       Simple coloring assigns two alternating colors to a chain of strong links on one digit, then
       erases any candidate for that digit that can see cells of both colors at once. It is also
       known as singles chains or single-digit coloring.
     </p>
-    <TechniqueSummary>
-      <p>
-        Follow a digit’s strong links — units where it has exactly two candidate cells — and paint
-        the cells two alternating colors along the chain. A cell outside the chain that sees one
-        color and one of the other cannot hold the digit.
-      </p>
-    </TechniqueSummary>
-    <h2>When simple coloring applies</h2>
-    <p>
-      Simple coloring builds the same kind of network an X-Chain does, but uses only strong links —
-      no weak links — and tracks the whole connected network at once instead of a single path
-      between two endpoints. Starting from any cell in the network, alternate two colors along every
-      strong link: if a cell is one color, the cell it is strongly linked to must be the other,
-      because a strong link means one of the two must hold the digit whenever the other does not.
-    </p>
-    <p>
-      Once every reachable cell in the network is colored, two elimination rules apply. A cell
-      outside the network that sees two cells of the same color proves that color is impossible
-      everywhere — a color wrap — clearing every cell of that color at once. A cell outside the
-      network that sees one cell of each color cannot hold the digit either, because whichever color
-      turns out to be correct, that cell sees a cell holding the digit — a color trap, and the more
-      common case in practice.
-    </p>
-    <p>
-      Because coloring only follows strong links, it misses patterns that need a weak link somewhere
-      in the middle, which is exactly what X-Chains and the more general AIC add on top of it.
-    </p>
     <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.SimpleColoring}>
-      The digit 1 colors r9c5 and r4c7 one color, r4c5 and r6c7 the other, through strong links on
-      row 4, row 6, column 5 and a box. Because r9c7 sees both colors, the solver eliminates 1
-      there.
-    </TechniqueWorkedExample>
     <p>
       r4c5 and r9c5 are the only candidates for 1 in column 5, a strong link. r4c5 and r4c7 are the
       only candidates for 1 in row 4, another strong link. r4c7 and r6c7 are the only candidates for
@@ -109,6 +90,25 @@ export const SimpleColoringPage = () => (
       sees a cell of that color, so it cannot hold 1 itself. The solver removes it and leaves 3 and
       5 behind.
     </p>
+    <h2>When simple coloring applies</h2>
+    <p>
+      Simple coloring builds the same kind of network an X-Chain does, but uses only strong links —
+      no weak links — and tracks the whole connected network at once instead of a single path
+      between two endpoints. Starting from any cell in the network, alternate two colors along every
+      strong link: if a cell is one color, the cell it is strongly linked to must be the other,
+      because a strong link means one of the two must hold the digit whenever the other does not.
+    </p>
+    <p>
+      Once every reachable cell in the network is colored, two elimination rules apply. If two cells
+      of the same color see each other, that color is impossible everywhere — a color wrap — and
+      every cell of that color is cleared at once. A cell outside the network that sees one cell of
+      each color cannot hold the digit either, because whichever color turns out to be correct, that
+      cell sees a cell holding the digit — a color trap, and the more common case in practice.
+    </p>
+    <p>
+      Because coloring only follows strong links, it misses patterns that need a weak link somewhere
+      in the middle, which is exactly what X-Chains and the more general AIC add on top of it.
+    </p>
     <h2>How to spot simple coloring</h2>
     <HowTo name="How to spot simple coloring in Sudoku" steps={HOW_TO_STEPS} />
     <h2>Common mistakes</h2>
@@ -117,10 +117,7 @@ export const SimpleColoringPage = () => (
         Coloring across a weak link. Simple coloring only follows strong links; a unit with three or
         more candidate cells for the digit does not extend the network.
       </li>
-      <li>
-        Eliminating the digit from a cell inside the colored network. The network’s own cells are
-        exactly where the digit is still being decided.
-      </li>
+
       <li>
         Mixing up the wrap and trap rules. A wrap clears an entire color because two same-colored
         cells contradict each other; a trap clears one outside cell because it sees both colors.

@@ -2,15 +2,15 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { sashimiSwordfishPageMetadata } from "../metadata/sashimi-swordfish-page.metadata.ts";
 
 const EXAMPLE_BOARD =
-  "953168742862734951417..28367.6..3.252816453973.527..68.38.2.674.7438.2196294.7583";
+  "43..18.755.8..7.4171..5428.2748.5.16..57.182418..425.78..17.45.951483762.4752.1.8";
 
 const HOW_TO_STEPS = [
   {
@@ -38,11 +38,6 @@ const FAQ_ENTRIES = [
       "A Finned Swordfish keeps all three base lines at their full corner count and adds one stray candidate. A Sashimi Swordfish instead lets one base line drop to a single cover-line candidate, with the fin taking the place of the missing one.",
   },
   {
-    question: "Can more than one base line be cut at once?",
-    answer:
-      "No. At least two of the three base lines need to keep enough cover-line coverage for the fish to still prove anything; cutting more than one line collapses the pattern.",
-  },
-  {
     question: "Does the sashimi cut change where eliminations land?",
     answer:
       "No. Eliminations still land only on cells inside the cover lines that also share the fin’s box. The cut changes how thin the base lines are, not the elimination rule.",
@@ -56,19 +51,38 @@ const FAQ_ENTRIES = [
 
 export const SashimiSwordfishPage = () => (
   <main>
-    <TechniquePageHeader metadata={sashimiSwordfishPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={sashimiSwordfishPageMetadata} />
+      <p className="page-hero__lead">
+        A finned Swordfish with a corner missing. Erase the digit only in cells the fin sees.
+      </p>
+      <TechniqueWorkedExample
+        board={EXAMPLE_BOARD}
+        technique={SolutionTechniqueEnum.SashimiSwordfish}
+      >
+        The digit 3 has base rows 4, 5 and 9 over cover columns 1, 5 and 8. Row 4 has only r4c5 in
+        those columns, plus a fin at r4c7. The solver removes the 3 from r6c8.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A Sashimi Swordfish is the three-line sashimi pattern: one of the three base lines is missing
       a candidate at one of the cover lines, but the fish still proves the same finned-style
       eliminations once the fin’s box is found.
     </p>
-    <TechniqueSummary>
-      <p>
-        Find a near-Swordfish where one base line contributes only one cover-line candidate instead
-        of two, and one of its remaining candidates falls outside the cover lines as a fin. Cells
-        that share the fin’s box are still safe to clear.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      The digit 3 fits in two cells of each base row. In row 5 they are r5c1 and r5c5, in row 9 they
+      are r9c1 and r9c8, all of them in cover columns 1, 5 and 8. In row 4 they are r4c5 and r4c7.
+      Column 7 is not a cover column, so r4c7 is the fin. The corner that would sit beside it, r4c8,
+      already holds a 1, so row 4 has only one cell in the cover columns. That is the sashimi cut.
+    </p>
+    <p>
+      r6c8 is in cover column 8 and in the same box as the fin. It could hold 3 or 9 before the
+      deduction. If the fin r4c7 is 3, r6c8 cannot be 3, because they share a box. If the fin is not
+      3, row 4 has its 3 in r4c5. Then r5c5 cannot be 3, so row 5 has its 3 in r5c1. Then r9c1
+      cannot be 3, so row 9 has its 3 in r9c8, which shares column 8 with r6c8. Either way 3 is
+      impossible in r6c8. The solver removes the 3 and leaves 9 behind.
+    </p>
     <h2>When a Sashimi Swordfish applies</h2>
     <p>
       A Finned Swordfish keeps all three base lines close to a full Swordfish shape, with one stray
@@ -89,28 +103,6 @@ export const SashimiSwordfishPage = () => (
       As with the X-Wing’s sashimi variant, this pattern is stricter to confirm than a regular
       Finned Swordfish, since one base line is down to a single relevant candidate, but it still
       reaches real eliminations that a plain three-by-three Swordfish would miss.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample
-      board={EXAMPLE_BOARD}
-      technique={SolutionTechniqueEnum.SashimiSwordfish}
-    >
-      The digit 1 uses base columns 1, 5 and 7 over cover rows 4, 6 and 7. Column 5 keeps only r4c5
-      inside those rows, leaving r9c5 as a fin. The solver reports an elimination at r7c6.
-    </TechniqueWorkedExample>
-    <p>
-      Column 1 has one candidate for 1 in the cover rows: r7c1. Column 7 has two: r4c7 and r6c7.
-      Column 5 also has two candidates for 1 overall, but only one of them, r4c5, falls inside rows
-      4, 6 and 7 — the other, r9c5, sits in row 9, outside the chosen cover rows. That leftover
-      candidate is the fin, and column 5 supplying only one cover-row cell is the sashimi cut.
-    </p>
-    <p>
-      r9c5 sits in the bottom-middle box, the same box that holds r7c4, r7c5 and r7c6. r7c6 was
-      carrying 1 and 9 before the deduction. Column 5 is already one of the fish’s own base columns,
-      so it is excluded from the elimination search regardless; r7c6 sits in column 6, inside the
-      box, and inside cover row 7. Whichever cell in the base lines actually holds 1, r7c6 cannot,
-      because it shares the fin’s box and column 5 cannot itself be the source of that elimination.
-      The solver removes the 1 and leaves 9 behind.
     </p>
     <h2>How to spot a Sashimi Swordfish</h2>
     <HowTo name="How to spot a Sashimi Swordfish in Sudoku" steps={HOW_TO_STEPS} />
