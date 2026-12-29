@@ -119,6 +119,21 @@ for (const [shared, running] of [
   });
 }
 
+test("asks before a handed over game with other moves of the same puzzle", async ({ page }) => {
+  const questions = answerDialogs(page, [false]);
+  const board = await startGameWithMove(page, {
+    ...handoff,
+    link: SharedLinksConstant.earlierHandoffGame,
+  });
+
+  await openSharedPuzzle(page, handoff.link);
+  await page.getByTestId(handoff.buttonTestId).click();
+  await expect.poll(() => questions).toEqual([replacementQuestion]);
+
+  await launchHome(page);
+  await expectContinueOpens(page, board);
+});
+
 test("keeps the running game when the shared puzzle cannot be opened", async ({ page }) => {
   const questions = answerDialogs(page, [true, true]);
   const board = await startGameWithMove(page, puzzle);
