@@ -55,12 +55,17 @@ export const AppButton = ({
   const textStyles = [styles.text, textStyle];
   const shouldShowText = isNotEmptyString(text);
   const isDisabled = isLoading || disabled === true;
-  const accessibilityState = { ...accessibilityStateProp, busy: isLoading, disabled: isDisabled };
+  const looksDisabled = isDisabled || accessibilityStateProp?.disabled === true;
+  const accessibilityState = {
+    ...accessibilityStateProp,
+    busy: isLoading,
+    disabled: looksDisabled,
+  };
 
   const contentStyles = [styles.content, isLoading && styles.contentHidden];
   const pressableStyles = ({ pressed }: PressableStateCallbackType) => [
     ...buttonStyles,
-    pressed && styles.pressed,
+    pressed && !looksDisabled && styles.pressed,
   ];
 
   return (
@@ -71,7 +76,7 @@ export const AppButton = ({
       {...restProps}
       accessibilityState={accessibilityState}
       aria-busy={isLoading}
-      disabled={isDisabled}
+      {...(isDisabled && { disabled: true })}
     >
       <View pointerEvents="none" style={contentStyles}>
         {isDefined(children) && children}

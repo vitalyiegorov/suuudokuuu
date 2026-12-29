@@ -5,11 +5,10 @@ import type { useRouter } from "expo-router";
 
 export interface GameEventStateInterface {
   readonly challengeTime: number;
-  readonly elapsedTime: number;
   readonly hasRival: boolean;
   readonly haptics: ReturnType<typeof useVibration>;
   readonly maxMistakes: number;
-  readonly openStoredGame: GameContextValueInterface["createFromState"];
+  readonly openStoredGame: GameContextValueInterface["openStoredGame"];
   readonly router: ReturnType<typeof useRouter>;
   readonly t: ReturnType<typeof useLingui>["t"];
 }

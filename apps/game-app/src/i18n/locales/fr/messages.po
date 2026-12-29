@@ -136,10 +136,6 @@ msgstr "{revealCount, plural, one {# révélation} many {# révélations} other 
 msgid "{score, plural, one {# point} other {# points}}"
 msgstr "{score, plural, one {# point} other {# points}}"
 
-#: src/game/component/hint-cost.component.tsx
-msgid "{stepCost, plural, one {Cost: # point so far, {fullCost} with the final move.} other {Cost: # points so far, {fullCost} with the final move.}}"
-msgstr "{stepCost, plural, one {Coût : # point pour l’instant, {fullCost} avec le coup final.} other {Coût : # points pour l’instant, {fullCost} avec le coup final.}}"
-
 #: src/daily/component/daily-streak-pill.component.tsx
 #: src/daily/component/daily-streak-summary.component.tsx
 msgid "{streak, plural, one {# day streak} other {# day streak}}"
@@ -237,6 +233,10 @@ msgstr "AIC"
 msgid "All"
 msgstr "Toutes"
 
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "all color marks cleared"
+msgstr "toutes les marques de couleur effacées"
+
 #: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "All of a number (1-9)"
 msgstr "Toutes les cases d'un chiffre (1-9)"
@@ -305,7 +305,7 @@ msgstr "Tente de charger à nouveau la dernière version de développement"
 msgid "Average"
 msgstr "Moyenne"
 
-#: src/history/component/history-solver-profile.component.tsx
+#: src/history/component/history-solver-profile-subtitle.component.tsx
 msgid "Avg recent {averageRecentSeText} · Most played {mostPlayedDifficultyText}"
 msgstr "Moy. récente {averageRecentSeText} · Plus jouée {mostPlayedDifficultyText}"
 
@@ -370,8 +370,8 @@ msgid "Best score"
 msgstr "Meilleur score"
 
 #: src/history/component/history-progress-box.component.tsx
-msgid "Best score and best time count only wins without hints."
-msgstr "Seules les victoires sans indice comptent pour le meilleur score et le meilleur temps."
+msgid "Best score and best time count only wins without hints. Averages count every win."
+msgstr "Seules les victoires sans indice comptent pour le meilleur score et le meilleur temps. Toutes les victoires comptent pour les moyennes."
 
 #: src/history/component/completed-game-technique-summary.component.tsx
 #: src/history/component/history-techniques.component.tsx
@@ -390,6 +390,14 @@ msgstr "Ce sera pour la prochaine fois !"
 #: src/history/constant/se-rating-bands.constant.ts
 msgid "Beyond the ceiling"
 msgstr "Au-delà du plafond"
+
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "blue circle"
+msgstr "cercle bleu"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "blue circles cleared"
+msgstr "cercles bleus effacés"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Board cells"
@@ -442,6 +450,7 @@ msgstr "Jeu apaisé"
 #: src/challenge/screen/shared.screen.tsx
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-share-game.hook.ts
+#: src/play/hook/use-clear-marks.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
 #: src/setting/component/settings-backup-import-row.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
@@ -562,6 +571,57 @@ msgstr "Victoire nette"
 msgid "Clean wins"
 msgstr "Sans faute"
 
+#: src/play/component/game-clear-marks-buttons.component.tsx
+#: src/play/component/game-mark-pad.component.tsx
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear"
+msgstr "Effacer"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Clear all"
+msgstr "Tout effacer"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all blue circles"
+msgstr "Effacer tous les cercles bleus"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all blue circles?"
+msgstr "Effacer tous les cercles bleus ?"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all color marks"
+msgstr "Effacer toutes les marques de couleur"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all color marks?"
+msgstr "Effacer toutes les marques de couleur ?"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all orange squares"
+msgstr "Effacer tous les carrés orange"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all orange squares?"
+msgstr "Effacer tous les carrés orange ?"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all purple diamonds"
+msgstr "Effacer tous les losanges violets"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all purple diamonds?"
+msgstr "Effacer tous les losanges violets ?"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all yellow triangles"
+msgstr "Effacer tous les triangles jaunes"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all yellow triangles?"
+msgstr "Effacer tous les triangles jaunes ?"
+
 #: src/import/component/import-cell-pad.component.tsx
 msgid "Clear cell"
 msgstr "Effacer la case"
@@ -574,6 +634,23 @@ msgstr "Fermer"
 #: src/game/component/hint-panel-header.component.tsx
 msgid "Close hint"
 msgstr "Fermer l’indice"
+
+#: src/setting/component/settings-guidance-section.component.tsx
+msgid "Color cells to follow an idea"
+msgstr "Coloriez des cases pour suivre une idée"
+
+#: src/game/component/mark-mode-button.component.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
+msgid "Color marks"
+msgstr "Marques de couleur"
+
+#: src/game/util/game-toggle-mark-mode.util.ts
+msgid "Color marks off"
+msgstr "Marques de couleur désactivées"
+
+#: src/game/util/game-toggle-mark-mode.util.ts
+msgid "Color marks on, {markLabel}"
+msgstr "Marques de couleur activées, {markLabel}"
 
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Colorblind safe"
@@ -640,6 +717,10 @@ msgstr "Contradiction : {cell} n’est donc pas {value}."
 #: src/import/component/import-status.component.tsx
 msgid "Copy a puzzle link or 81 digits, then paste again"
 msgstr "Copiez un lien ou 81 chiffres, puis collez à nouveau"
+
+#: src/game/component/hint-cost.component.tsx
+msgid "Cost: {stepCost, plural, one {# point so far} other {# points so far}}, {fullCost} with the final move."
+msgstr "{stepCost, plural, one {Coût : # point pour l’instant, {fullCost} avec le coup final.} other {Coût : # points pour l’instant, {fullCost} avec le coup final.}}"
 
 #: src/import/component/import-status.component.tsx
 msgid "Couldn't find a sudoku grid"
@@ -749,6 +830,10 @@ msgstr "Fermer l’aperçu de configuration"
 #: src/setting/component/settings-display-section.component.tsx
 msgid "Display"
 msgstr "Affichage"
+
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Done"
+msgstr "Terminé"
 
 #: src/shell/component/beta-install-actions.component.tsx
 msgid "Download for Android"
@@ -1344,6 +1429,15 @@ msgstr "Faible contraste"
 msgid "m"
 msgstr "m"
 
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Mark color"
+msgstr "Couleur de la marque"
+
+#: src/game/util/game-find-mark-key-action.util.ts
+#: src/game/util/game-toggle-cell-mark.util.ts
+msgid "mark removed"
+msgstr "marque supprimée"
+
 #: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Match the reduce motion setting of your device"
 msgstr "Suivre le réglage de réduction des animations de votre appareil"
@@ -1614,6 +1708,14 @@ msgstr "Ouvre l’invite d’installation pour l’appareil enregistré"
 msgid "Opens this commit on GitHub"
 msgstr "Ouvre ce commit sur GitHub"
 
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "orange square"
+msgstr "carré orange"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "orange squares cleared"
+msgstr "carrés orange effacés"
+
 #: src/challenge/component/challenge-result-headline.component.tsx
 #: src/challenge/component/challenge-result-margin-card.component.tsx
 #: src/play/component/loser-screen-result-hero.component.tsx
@@ -1754,6 +1856,14 @@ msgstr "Politique de confidentialité — Suuudokuuu"
 #: src/shell/component/beta-release-details.component.tsx
 msgid "Published:"
 msgstr "Publiée :"
+
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "purple diamond"
+msgstr "losange violet"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "purple diamonds cleared"
+msgstr "losanges violets effacés"
 
 #: src/play/component/winner-calm-result-hero.component.tsx
 msgid "Puzzle complete"
@@ -2279,6 +2389,10 @@ msgstr "Plus les marques sont hautes, plus les techniques sont pointues"
 msgid "Tap a cell to edit"
 msgstr "Touchez une case pour modifier"
 
+#: src/play/component/game-mark-tip.component.tsx
+msgid "Tap cells to mark them"
+msgstr "Touchez des cases pour les marquer"
+
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text and labels"
 msgstr "Texte et étiquettes"
@@ -2374,6 +2488,10 @@ msgstr "Éditeur de thème"
 #: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Theme name"
 msgstr "Nom du thème"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "There is no Undo button in Hardcore"
+msgstr "Pas de bouton Annuler en Hardcore"
 
 #: src/import/hook/use-import-board-text.hook.ts
 msgid "These cells conflict"
@@ -2667,6 +2785,14 @@ msgstr "XY-Wing"
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "XYZ-Wing"
 msgstr "XYZ-Wing"
+
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "yellow triangle"
+msgstr "triangle jaune"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "yellow triangles cleared"
+msgstr "triangles jaunes effacés"
 
 #: src/challenge/component/challenge-result-margin-card.component.tsx
 msgid "You"

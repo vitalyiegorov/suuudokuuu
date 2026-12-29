@@ -217,6 +217,8 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()(
           updateRun((run) => ({ ...run, ...inputState })),
         toggleCellCandidate: (payload: Parameters<RunTimeline["toggleCellCandidate"]>[0]) =>
           updateRun((run) => new RunTimeline(run).toggleCellCandidate(payload)),
+        markCells: (cellMarks: CurrentRunType["cellMarks"]) =>
+          updateRun((run) => ({ ...run, cellMarks, undoneMoves: [] })),
         finish: (
           isWon: boolean,
           isChallenge: boolean,

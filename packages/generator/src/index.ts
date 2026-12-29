@@ -3,6 +3,7 @@ export type { ScoredCellsInterface } from "./sudoku/interface/scored-cells.inter
 export type { FieldInterface } from "./sudoku/interface/field.interface.ts";
 export type { SudokuConfigInterface } from "./sudoku/interface/sudoku-config.interface.ts";
 
+export { CellMarkEnum } from "./sudoku/enum/cell-mark.enum.ts";
 export { DifficultyEnum } from "./sudoku/enum/difficulty.enum.ts";
 
 export { Sudoku } from "./sudoku/class/sudoku.class.ts";

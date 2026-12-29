@@ -145,6 +145,15 @@ const getPatternValues = (
   revealIndex: number,
 ): readonly number[] => (revealIndex < 0 ? null : steps.at(revealIndex))?.narration.values ?? [];
 
+const getPlacementHouse = (steps: readonly StepScriptStepType[], revealIndex: number) => {
+  const region =
+    steps.at(-1)?.kind === StepScriptStepKindEnum.PlaceValue
+      ? getDeductionRegion(steps, revealIndex)
+      : null;
+
+  return region?.kind === HintRegionKindEnum.CELL ? null : region;
+};
+
 export const buildStepScriptState = (
   stepScript: StepScriptInterface | null,
   stepIndex: number,
@@ -209,11 +218,7 @@ export const buildStepScriptState = (
   const targetCellKey = isDefined(placement) ? getCellKey(placement.cell) : null;
   const revealedCandidates = collectRevealedCandidates(steps.at(revealIndex), patternCellKeys);
   const eliminatedCandidates = collectEliminatedCandidates(steps);
-  const placementRegion =
-    currentStep?.kind === StepScriptStepKindEnum.PlaceValue
-      ? getDeductionRegion(steps, revealIndex)
-      : null;
-  const placementHouse = placementRegion?.kind === HintRegionKindEnum.CELL ? null : placementRegion;
+  const placementHouse = getPlacementHouse(steps, revealIndex);
 
   return {
     ...emptyState,

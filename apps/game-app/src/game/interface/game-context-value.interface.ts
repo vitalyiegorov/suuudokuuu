@@ -21,4 +21,5 @@ export interface GameContextValueInterface {
   ) => void;
   readonly engine: FieldEngine;
   readonly isCreatingGame: boolean;
+  readonly openStoredGame: (storedRun: CurrentRunType) => void;
 }

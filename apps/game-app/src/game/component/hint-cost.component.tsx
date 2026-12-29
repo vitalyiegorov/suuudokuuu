@@ -32,12 +32,7 @@ export const HintCost = () => {
 
   return (
     <BlackText style={textStyles}>
-      {t({
-        message: plural(stepCost, {
-          one: `Cost: # point so far, ${fullCost} with the final move.`,
-          other: `Cost: # points so far, ${fullCost} with the final move.`,
-        }),
-      })}
+      {t`Cost: ${plural(stepCost, { one: "# point so far", other: "# points so far" })}, ${fullCost} with the final move.`}
     </BlackText>
   );
 };

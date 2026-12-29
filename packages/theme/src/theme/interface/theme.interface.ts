@@ -1,5 +1,8 @@
+import type { MarkColorsInterface } from "./mark-colors.interface.ts";
+
 export interface ThemeInterface {
   readonly hasErrorOutline: boolean;
+  readonly markTints?: MarkColorsInterface;
   readonly colors: {
     readonly background: string;
     readonly ink: string;

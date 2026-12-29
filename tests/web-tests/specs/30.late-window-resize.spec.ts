@@ -27,14 +27,14 @@ test("restores the phone sizes of the game when the window reports its size late
   await startNewGame(page);
   const undo = page.getByTestId(UndoButtonSelectorsEnum.Root);
   const score = page.getByTestId(GameScreenSelectorsEnum.Score);
-  await expect(undo).toHaveCSS("width", "52px");
+  await expect(undo).toHaveCSS("width", "48px");
   await expect(score).toHaveCSS("font-size", "14px");
 
   await page.setViewportSize({ width: 1440, height: 900 });
-  await expect(undo).toHaveCSS("width", "54px");
+  await expect(undo).toHaveCSS("width", "44px");
   await expect(score).toHaveCSS("font-size", "16px");
 
   await page.setViewportSize(phone);
-  await expect(undo).toHaveCSS("width", "52px");
+  await expect(undo).toHaveCSS("width", "48px");
   await expect(score).toHaveCSS("font-size", "14px");
 });

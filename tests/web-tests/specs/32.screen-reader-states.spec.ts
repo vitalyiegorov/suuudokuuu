@@ -64,6 +64,8 @@ test("reports the toggles, the selected cell and unusable digits to screen reade
   await blankCell.click();
   await expectPressed(blankCell, true);
   await expect(digit).toBeEnabled();
+  await page.getByTestId(getValueButtonTestId(4)).click();
+  await expect(page.locator("[aria-live=polite]")).toContainText("Wrong value. Mistake 1 of");
 
   await expectToggle(page.getByTestId(AutoCandidatesButtonSelectorsEnum.Root));
 

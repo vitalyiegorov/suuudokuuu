@@ -134,10 +134,6 @@ msgstr "{revealCount, plural, other {# 次揭示}}"
 msgid "{score, plural, one {# point} other {# points}}"
 msgstr "{score, plural, other {# 分}}"
 
-#: src/game/component/hint-cost.component.tsx
-msgid "{stepCost, plural, one {Cost: # point so far, {fullCost} with the final move.} other {Cost: # points so far, {fullCost} with the final move.}}"
-msgstr "{stepCost, plural, other {目前已扣 # 分，完成最后一步共扣 {fullCost} 分。}}"
-
 #: src/daily/component/daily-streak-pill.component.tsx
 #: src/daily/component/daily-streak-summary.component.tsx
 msgid "{streak, plural, one {# day streak} other {# day streak}}"
@@ -235,6 +231,10 @@ msgstr "AIC"
 msgid "All"
 msgstr "全部"
 
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "all color marks cleared"
+msgstr "所有颜色标记已清除"
+
 #: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "All of a number (1-9)"
 msgstr "某个数字的所有格（1-9）"
@@ -303,7 +303,7 @@ msgstr "再次尝试加载最新开发版本"
 msgid "Average"
 msgstr "平均"
 
-#: src/history/component/history-solver-profile.component.tsx
+#: src/history/component/history-solver-profile-subtitle.component.tsx
 msgid "Avg recent {averageRecentSeText} · Most played {mostPlayedDifficultyText}"
 msgstr "近期均值 {averageRecentSeText} · 最常玩 {mostPlayedDifficultyText}"
 
@@ -368,8 +368,8 @@ msgid "Best score"
 msgstr "最高分"
 
 #: src/history/component/history-progress-box.component.tsx
-msgid "Best score and best time count only wins without hints."
-msgstr "最高分和最佳时间只计算未使用提示的胜局。"
+msgid "Best score and best time count only wins without hints. Averages count every win."
+msgstr "最高分和最佳时间只计算未使用提示的胜局。计算平均值时，所有胜局都计入在内。"
 
 #: src/history/component/completed-game-technique-summary.component.tsx
 #: src/history/component/history-techniques.component.tsx
@@ -388,6 +388,14 @@ msgstr "下次好运！"
 #: src/history/constant/se-rating-bands.constant.ts
 msgid "Beyond the ceiling"
 msgstr "超出上限"
+
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "blue circle"
+msgstr "蓝色圆形"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "blue circles cleared"
+msgstr "蓝色圆形已清除"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Board cells"
@@ -440,6 +448,7 @@ msgstr "平静游戏"
 #: src/challenge/screen/shared.screen.tsx
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-share-game.hook.ts
+#: src/play/hook/use-clear-marks.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
 #: src/setting/component/settings-backup-import-row.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
@@ -560,6 +569,57 @@ msgstr "完胜"
 msgid "Clean wins"
 msgstr "零失误获胜"
 
+#: src/play/component/game-clear-marks-buttons.component.tsx
+#: src/play/component/game-mark-pad.component.tsx
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear"
+msgstr "清除"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Clear all"
+msgstr "全部清除"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all blue circles"
+msgstr "清除所有蓝色圆形"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all blue circles?"
+msgstr "清除所有蓝色圆形？"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all color marks"
+msgstr "清除所有颜色标记"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all color marks?"
+msgstr "清除所有颜色标记？"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all orange squares"
+msgstr "清除所有橙色方块"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all orange squares?"
+msgstr "清除所有橙色方块？"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all purple diamonds"
+msgstr "清除所有紫色菱形"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all purple diamonds?"
+msgstr "清除所有紫色菱形？"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all yellow triangles"
+msgstr "清除所有黄色三角形"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all yellow triangles?"
+msgstr "清除所有黄色三角形？"
+
 #: src/import/component/import-cell-pad.component.tsx
 msgid "Clear cell"
 msgstr "清空格子"
@@ -572,6 +632,23 @@ msgstr "关闭"
 #: src/game/component/hint-panel-header.component.tsx
 msgid "Close hint"
 msgstr "关闭提示"
+
+#: src/setting/component/settings-guidance-section.component.tsx
+msgid "Color cells to follow an idea"
+msgstr "给单元格上色，理清思路"
+
+#: src/game/component/mark-mode-button.component.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
+msgid "Color marks"
+msgstr "颜色标记"
+
+#: src/game/util/game-toggle-mark-mode.util.ts
+msgid "Color marks off"
+msgstr "颜色标记已关闭"
+
+#: src/game/util/game-toggle-mark-mode.util.ts
+msgid "Color marks on, {markLabel}"
+msgstr "颜色标记已开启，{markLabel}"
 
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Colorblind safe"
@@ -638,6 +715,10 @@ msgstr "出现矛盾，因此 {cell} 不是 {value}。"
 #: src/import/component/import-status.component.tsx
 msgid "Copy a puzzle link or 81 digits, then paste again"
 msgstr "复制谜题链接或 81 位数字后再粘贴"
+
+#: src/game/component/hint-cost.component.tsx
+msgid "Cost: {stepCost, plural, one {# point so far} other {# points so far}}, {fullCost} with the final move."
+msgstr "{stepCost, plural, other {目前已扣 # 分，完成最后一步共扣 {fullCost} 分。}}"
 
 #: src/import/component/import-status.component.tsx
 msgid "Couldn't find a sudoku grid"
@@ -747,6 +828,10 @@ msgstr "关闭设置提示"
 #: src/setting/component/settings-display-section.component.tsx
 msgid "Display"
 msgstr "显示"
+
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Done"
+msgstr "完成"
 
 #: src/shell/component/beta-install-actions.component.tsx
 msgid "Download for Android"
@@ -1342,6 +1427,15 @@ msgstr "低对比度"
 msgid "m"
 msgstr "m"
 
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Mark color"
+msgstr "标记颜色"
+
+#: src/game/util/game-find-mark-key-action.util.ts
+#: src/game/util/game-toggle-cell-mark.util.ts
+msgid "mark removed"
+msgstr "标记已移除"
+
 #: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Match the reduce motion setting of your device"
 msgstr "跟随设备的“减弱动态效果”设置"
@@ -1612,6 +1706,14 @@ msgstr "打开已注册设备的安装提示"
 msgid "Opens this commit on GitHub"
 msgstr "在 GitHub 上打开此提交"
 
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "orange square"
+msgstr "橙色方块"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "orange squares cleared"
+msgstr "橙色方块已清除"
+
 #: src/challenge/component/challenge-result-headline.component.tsx
 #: src/challenge/component/challenge-result-margin-card.component.tsx
 #: src/play/component/loser-screen-result-hero.component.tsx
@@ -1752,6 +1854,14 @@ msgstr "隐私政策 — Suuudokuuu"
 #: src/shell/component/beta-release-details.component.tsx
 msgid "Published:"
 msgstr "发布于："
+
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "purple diamond"
+msgstr "紫色菱形"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "purple diamonds cleared"
+msgstr "紫色菱形已清除"
 
 #: src/play/component/winner-calm-result-hero.component.tsx
 msgid "Puzzle complete"
@@ -2277,6 +2387,10 @@ msgstr "标记越高，技巧越精妙"
 msgid "Tap a cell to edit"
 msgstr "点按格子即可修改"
 
+#: src/play/component/game-mark-tip.component.tsx
+msgid "Tap cells to mark them"
+msgstr "点按单元格即可标记"
+
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text and labels"
 msgstr "文字与标签"
@@ -2372,6 +2486,10 @@ msgstr "主题编辑器"
 #: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Theme name"
 msgstr "主题名称"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "There is no Undo button in Hardcore"
+msgstr "硬核模式没有撤销按钮"
 
 #: src/import/hook/use-import-board-text.hook.ts
 msgid "These cells conflict"
@@ -2665,6 +2783,14 @@ msgstr "XY-Wing"
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "XYZ-Wing"
 msgstr "XYZ-Wing"
+
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "yellow triangle"
+msgstr "黄色三角形"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "yellow triangles cleared"
+msgstr "黄色三角形已清除"
 
 #: src/challenge/component/challenge-result-margin-card.component.tsx
 msgid "You"

@@ -14,9 +14,11 @@ const isHistoryShortcut = (event: KeyboardEvent): boolean =>
 
 export const useHistoryShortcut = (engine: FieldEngine) => {
   const isFocused = useIsFocused();
-  const isChallengeRun = useCurrentRunValue((currentRun) => currentRun.isChallengeRun);
+  const canUndoMoves = useCurrentRunValue(
+    ({ isChallengeRun, maxMistakes }) => !isChallengeRun && maxMistakes !== 0,
+  );
   const { handleUndo, handleRedo } = gameGetHistoryControls(engine);
-  const canUseHistoryControls = isFocused && !isChallengeRun;
+  const canUseHistoryControls = isFocused && canUndoMoves;
 
   useEffect(() => {
     if (!canUseHistoryControls) {

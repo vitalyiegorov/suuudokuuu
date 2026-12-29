@@ -134,10 +134,6 @@ msgstr "{revealCount, plural, one {# avslöjande} other {# avslöjanden}}"
 msgid "{score, plural, one {# point} other {# points}}"
 msgstr "{score, plural, one {# poäng} other {# poäng}}"
 
-#: src/game/component/hint-cost.component.tsx
-msgid "{stepCost, plural, one {Cost: # point so far, {fullCost} with the final move.} other {Cost: # points so far, {fullCost} with the final move.}}"
-msgstr "{stepCost, plural, one {Kostnad: # poäng hittills, {fullCost} med sista draget.} other {Kostnad: # poäng hittills, {fullCost} med sista draget.}}"
-
 #: src/daily/component/daily-streak-pill.component.tsx
 #: src/daily/component/daily-streak-summary.component.tsx
 msgid "{streak, plural, one {# day streak} other {# day streak}}"
@@ -235,6 +231,10 @@ msgstr "AIC"
 msgid "All"
 msgstr "Alla"
 
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "all color marks cleared"
+msgstr "alla färgmarkeringar borttagna"
+
 #: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "All of a number (1-9)"
 msgstr "Alla rutor med en siffra (1-9)"
@@ -303,7 +303,7 @@ msgstr "Försöker läsa in den senaste utvecklingsversionen igen"
 msgid "Average"
 msgstr "Snitt"
 
-#: src/history/component/history-solver-profile.component.tsx
+#: src/history/component/history-solver-profile-subtitle.component.tsx
 msgid "Avg recent {averageRecentSeText} · Most played {mostPlayedDifficultyText}"
 msgstr "Snitt {averageRecentSeText} · Mest spelad {mostPlayedDifficultyText}"
 
@@ -368,8 +368,8 @@ msgid "Best score"
 msgstr "Bästa poäng"
 
 #: src/history/component/history-progress-box.component.tsx
-msgid "Best score and best time count only wins without hints."
-msgstr "För bästa poäng och bästa tid räknas bara vinster utan ledtrådar."
+msgid "Best score and best time count only wins without hints. Averages count every win."
+msgstr "För bästa poäng och bästa tid räknas bara vinster utan ledtrådar. Alla vinster räknas med när genomsnitten beräknas."
 
 #: src/history/component/completed-game-technique-summary.component.tsx
 #: src/history/component/history-techniques.component.tsx
@@ -388,6 +388,14 @@ msgstr "Bättre lycka nästa gång!"
 #: src/history/constant/se-rating-bands.constant.ts
 msgid "Beyond the ceiling"
 msgstr "Bortom taket"
+
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "blue circle"
+msgstr "blå cirkel"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "blue circles cleared"
+msgstr "blå cirklar borttagna"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Board cells"
@@ -440,6 +448,7 @@ msgstr "Lugnt spel"
 #: src/challenge/screen/shared.screen.tsx
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-share-game.hook.ts
+#: src/play/hook/use-clear-marks.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
 #: src/setting/component/settings-backup-import-row.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
@@ -560,6 +569,57 @@ msgstr "Ren vinst"
 msgid "Clean wins"
 msgstr "Felfria vinster"
 
+#: src/play/component/game-clear-marks-buttons.component.tsx
+#: src/play/component/game-mark-pad.component.tsx
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear"
+msgstr "Rensa"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Clear all"
+msgstr "Rensa alla"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all blue circles"
+msgstr "Rensa alla blå cirklar"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all blue circles?"
+msgstr "Rensa alla blå cirklar?"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all color marks"
+msgstr "Rensa alla färgmarkeringar"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all color marks?"
+msgstr "Rensa alla färgmarkeringar?"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all orange squares"
+msgstr "Rensa alla orange kvadrater"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all orange squares?"
+msgstr "Rensa alla orange kvadrater?"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all purple diamonds"
+msgstr "Rensa alla lila romber"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all purple diamonds?"
+msgstr "Rensa alla lila romber?"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all yellow triangles"
+msgstr "Rensa alla gula trianglar"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all yellow triangles?"
+msgstr "Rensa alla gula trianglar?"
+
 #: src/import/component/import-cell-pad.component.tsx
 msgid "Clear cell"
 msgstr "Töm ruta"
@@ -572,6 +632,23 @@ msgstr "Stäng"
 #: src/game/component/hint-panel-header.component.tsx
 msgid "Close hint"
 msgstr "Stäng ledtråd"
+
+#: src/setting/component/settings-guidance-section.component.tsx
+msgid "Color cells to follow an idea"
+msgstr "Färga rutor för att följa en idé"
+
+#: src/game/component/mark-mode-button.component.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
+msgid "Color marks"
+msgstr "Färgmarkeringar"
+
+#: src/game/util/game-toggle-mark-mode.util.ts
+msgid "Color marks off"
+msgstr "Färgmarkeringar av"
+
+#: src/game/util/game-toggle-mark-mode.util.ts
+msgid "Color marks on, {markLabel}"
+msgstr "Färgmarkeringar på, {markLabel}"
 
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Colorblind safe"
@@ -638,6 +715,10 @@ msgstr "Motsägelse, alltså är {cell} inte {value}."
 #: src/import/component/import-status.component.tsx
 msgid "Copy a puzzle link or 81 digits, then paste again"
 msgstr "Kopiera en länk eller 81 siffror och klistra in igen"
+
+#: src/game/component/hint-cost.component.tsx
+msgid "Cost: {stepCost, plural, one {# point so far} other {# points so far}}, {fullCost} with the final move."
+msgstr "{stepCost, plural, one {Kostnad: # poäng hittills, {fullCost} med sista draget.} other {Kostnad: # poäng hittills, {fullCost} med sista draget.}}"
 
 #: src/import/component/import-status.component.tsx
 msgid "Couldn't find a sudoku grid"
@@ -747,6 +828,10 @@ msgstr "Stäng introduktionsrutan"
 #: src/setting/component/settings-display-section.component.tsx
 msgid "Display"
 msgstr "Visning"
+
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Done"
+msgstr "Klar"
 
 #: src/shell/component/beta-install-actions.component.tsx
 msgid "Download for Android"
@@ -1342,6 +1427,15 @@ msgstr "Låg kontrast"
 msgid "m"
 msgstr "m"
 
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Mark color"
+msgstr "Markeringsfärg"
+
+#: src/game/util/game-find-mark-key-action.util.ts
+#: src/game/util/game-toggle-cell-mark.util.ts
+msgid "mark removed"
+msgstr "markering borttagen"
+
 #: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Match the reduce motion setting of your device"
 msgstr "Följ enhetens inställning för minskad rörelse"
@@ -1612,6 +1706,14 @@ msgstr "Öppnar installationsdialogen för den registrerade enheten"
 msgid "Opens this commit on GitHub"
 msgstr "Öppnar denna commit på GitHub"
 
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "orange square"
+msgstr "orange kvadrat"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "orange squares cleared"
+msgstr "orange kvadrater borttagna"
+
 #: src/challenge/component/challenge-result-headline.component.tsx
 #: src/challenge/component/challenge-result-margin-card.component.tsx
 #: src/play/component/loser-screen-result-hero.component.tsx
@@ -1752,6 +1854,14 @@ msgstr "Integritetspolicy — Suuudokuuu"
 #: src/shell/component/beta-release-details.component.tsx
 msgid "Published:"
 msgstr "Publicerad:"
+
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "purple diamond"
+msgstr "lila romb"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "purple diamonds cleared"
+msgstr "lila romber borttagna"
 
 #: src/play/component/winner-calm-result-hero.component.tsx
 msgid "Puzzle complete"
@@ -2277,6 +2387,10 @@ msgstr "Högre markeringar = skarpare tekniker"
 msgid "Tap a cell to edit"
 msgstr "Tryck på en ruta för att ändra"
 
+#: src/play/component/game-mark-tip.component.tsx
+msgid "Tap cells to mark them"
+msgstr "Tryck på rutor för att markera dem"
+
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text and labels"
 msgstr "Text och etiketter"
@@ -2372,6 +2486,10 @@ msgstr "Temaredigerare"
 #: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Theme name"
 msgstr "Temanamn"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "There is no Undo button in Hardcore"
+msgstr "Det finns ingen Ångra-knapp i Hardcore"
 
 #: src/import/hook/use-import-board-text.hook.ts
 msgid "These cells conflict"
@@ -2665,6 +2783,14 @@ msgstr "XY-Wing"
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "XYZ-Wing"
 msgstr "XYZ-Wing"
+
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "yellow triangle"
+msgstr "gul triangel"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "yellow triangles cleared"
+msgstr "gula trianglar borttagna"
 
 #: src/challenge/component/challenge-result-margin-card.component.tsx
 msgid "You"

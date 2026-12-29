@@ -1,4 +1,5 @@
 import { ColorSchemaEnum } from "@suuudokuuu/progress";
+import { MarkTintsConstant } from "@suuudokuuu/theme";
 
 import type { ThemeInterface } from "@suuudokuuu/theme";
 
@@ -53,6 +54,7 @@ export const ColorfulTheme: Record<ColorSchemaEnum, ThemeInterface> = {
   },
   [ColorSchemaEnum.Dark]: {
     hasErrorOutline: false,
+    markTints: { ...MarkTintsConstant.light, yellow: "#f6ea80", orange: "#faa972" },
     colors: {
       background: "#2A3B4D",
       ink: "#000000",

@@ -8,6 +8,7 @@ export const ChallengeRaceBadgeStyles = StyleSheet.create({
     borderWidth: 1,
     flexDirection: "row",
     gap: 7,
+    maxWidth: "100%",
     paddingStart: 6,
     paddingEnd: 11,
     paddingVertical: 4,
@@ -17,6 +18,7 @@ export const ChallengeRaceBadgeStyles = StyleSheet.create({
     fontSize: 11,
   },
   label: {
+    flexShrink: 1,
     fontFamily: "Inter_700Bold",
     fontSize: 12.5,
   },

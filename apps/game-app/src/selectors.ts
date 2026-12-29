@@ -28,6 +28,7 @@ export { HintButtonSelectorsEnum } from "./game/enum/hint-button-selectors.enum.
 export { HintPanelSelectorsEnum } from "./game/enum/hint-panel-selectors.enum.ts";
 export { HintStepNarrationSelectorsEnum } from "./game/enum/hint-step-narration-selectors.enum.ts";
 export { InputModeButtonSelectorsEnum } from "./game/enum/input-mode-button-selectors.enum.ts";
+export { MarkModeButtonSelectorsEnum } from "./game/enum/mark-mode-button-selectors.enum.ts";
 export { CompletedGameTechniqueSummarySelectorsEnum } from "./history/enum/completed-game-technique-summary-selectors.enum.ts";
 export { CompletedGameItemSelectorsEnum } from "./history/enum/completed-game-item-selectors.enum.ts";
 export { HistoryDifficultySelectorsEnum } from "./history/enum/history-difficulty-selectors.enum.ts";
@@ -40,6 +41,7 @@ export { ReplayHeaderSelectorsEnum } from "./history/enum/replay-header-selector
 export { ReplayScrubberSelectorsEnum } from "./history/enum/replay-scrubber-selectors.enum.ts";
 export { ReplayShareActionSelectorsEnum } from "./history/enum/replay-share-action-selectors.enum.ts";
 export { ReplayTechniqueSelectorsEnum } from "./history/enum/replay-technique-selectors.enum.ts";
+export { GameMarkPadSelectorsEnum } from "./game/enum/game-mark-pad-selectors.enum.ts";
 export { GameScreenSelectorsEnum } from "./play/enum/game-screen-selectors.enum.ts";
 export { DailyScreenSelectorsEnum } from "./daily/enum/daily-screen-selectors.enum.ts";
 export { HistoryGamesScreenSelectorsEnum } from "./history/enum/history-games-screen-selectors.enum.ts";

@@ -117,10 +117,11 @@ export const ChallengeResultScreen = (props: Props) => {
     result === ChallengeResultEnum.LOST && lossReason === ChallengeLossReasonEnum.Mistakes;
   const lostByTime =
     result === ChallengeResultEnum.LOST && lossReason === ChallengeLossReasonEnum.Time;
+  const backdrop = result === ChallengeResultEnum.WON ? <WinConfetti /> : null;
 
   return (
     <ChromeScrollPage
-      backdrop={result === ChallengeResultEnum.WON ? <WinConfetti /> : null}
+      backdrop={backdrop}
       footer={<ScreenActionBar right={<ChallengeResultHomeButton />}>{children}</ScreenActionBar>}
       testID={ChallengeResultScreenSelectorsEnum.Root}
     >

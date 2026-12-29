@@ -1,10 +1,12 @@
 import { ColorSchemaEnum } from "@suuudokuuu/progress";
+import { MarkTintsConstant } from "@suuudokuuu/theme";
 
 import type { ThemeInterface } from "@suuudokuuu/theme";
 
 export const NewspaperTheme: Record<ColorSchemaEnum, ThemeInterface> = {
   [ColorSchemaEnum.Light]: {
     hasErrorOutline: false,
+    markTints: { ...MarkTintsConstant.light, orange: "#faa972" },
     colors: {
       background: "#f5f5f5",
       ink: "#1a1a1a",

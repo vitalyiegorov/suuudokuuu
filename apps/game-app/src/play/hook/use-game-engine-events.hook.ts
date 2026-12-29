@@ -1,113 +1,68 @@
 import { msg } from "@lingui/core/macro";
-import { Sudoku, defaultSudokuConfig } from "@suuudokuuu/generator";
 import { CurrentRunService } from "@suuudokuuu/progress";
 import * as Effect from "effect/Effect";
-import * as Fiber from "effect/Fiber";
 import * as FiberSet from "effect/FiberSet";
 import * as MutableRef from "effect/MutableRef";
 import * as Option from "effect/Option";
 import * as Haptics from "expo-haptics";
 import { ImpactFeedbackStyle } from "expo-haptics";
 import { useEffect, useRef } from "react";
-import { AccessibilityInfo } from "react-native";
-
-import { isDefined } from "@rnw-community/shared";
 
 import { HomeHrefConstant } from "../../@generic/constant/home-href.constant.ts";
 import { Alert } from "../../@generic/util/alert.util.ts";
+import { announce } from "../../@generic/util/announce.util.ts";
 import { logErrorCause } from "../../@generic/util/log-error-cause.util.ts";
 import { ChallengeLossReasonEnum } from "../../challenge/enum/challenge-loss-reason.enum.ts";
-import { classifyTimelineMove } from "../../challenge/util/classify-timeline-move.util.ts";
 import { finishGameOnce } from "../../game/util/finish-game-once.util.ts";
-import { gameGetFieldStatePayload } from "../../game/util/game-get-field-state-payload.util.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
 import { requestStoreReview } from "../util/request-store-review.util.ts";
+import { subscribeMoves } from "../util/subscribe-moves.util.ts";
 
 import type { FieldRefInterface } from "../../game/interface/field-ref.interface.ts";
 import type { GameEventStateInterface } from "../../game/interface/game-event-state.interface.ts";
 import type { FieldEngine } from "@suuudokuuu/field-core";
-import type { CellInterface } from "@suuudokuuu/generator";
 import type { RefObject } from "react";
 
-const classifyMove = Effect.fn("useGameEngineEvents.classifyMove")(function* (
-  sudokuString: string,
-  cell: CellInterface,
+const recordWin = Effect.fn("useGameEngineEvents.recordWin")(function* (
+  { challengeTime, hasRival, router }: GameEventStateInterface,
+  pendingWrites: Effect.Effect<unknown>,
 ) {
-  const cellIndex = cell.y * defaultSudokuConfig.fieldSize + cell.x;
-  const preMoveString = `${sudokuString.slice(0, cellIndex)}.${sudokuString.slice(cellIndex + 1)}`;
   const currentRunService = yield* CurrentRunService;
-  yield* currentRunService.classifyMove({
-    cell,
-    technique: classifyTimelineMove(Sudoku.fromString(preMoveString), cell),
-  });
-});
+  yield* pendingWrites;
+  const storedRun = hasRival ? yield* currentRunService.get : Option.none();
+  const wonChallenge = Option.exists(storedRun, ({ elapsedTime }) => elapsedTime < challengeTime);
+  yield* currentRunService.finish(true, wonChallenge);
+  if (!hasRival) {
+    router.replace("/winner");
+  } else if (wonChallenge) {
+    router.replace("/challenge-won");
+  } else {
+    router.replace({
+      pathname: "/challenge-lost",
+      params: { reason: ChallengeLossReasonEnum.Time },
+    });
+  }
 
-const subscribeMoves = (
-  engine: FieldEngine,
-  pendingClassifications: FiberSet.FiberSet<unknown, never>,
-  lastMoveSave: MutableRef.MutableRef<Effect.Effect<unknown>>,
-) =>
-  engine.on("moveApplied", (move) => {
-    const moveSaveFiber = appRuntime.runFork(
-      Effect.flatMap(CurrentRunService, (currentRunService) =>
-        currentRunService.save({
-          ...gameGetFieldStatePayload(engine),
-          correctCell: move.cell,
-          scoredCells: move.scoredCells,
-          ...(isDefined(move.hintTechnique) && { hintTechnique: move.hintTechnique }),
-        }),
-      ).pipe(Effect.tapCause(logErrorCause)),
-    );
-    MutableRef.set(lastMoveSave, Fiber.join(moveSaveFiber));
-    if (isDefined(move.hintTechnique)) {
-      return;
-    }
-    const classification = classifyMove(engine.Sudoku.toString(), move.cell);
-    FiberSet.addUnsafe(
-      pendingClassifications,
-      appRuntime.runFork(
-        Effect.gen(function* () {
-          yield* Effect.yieldNow;
-          yield* classification;
-        }).pipe(Effect.tapCause(logErrorCause)),
-      ),
-    );
-  });
+  return !hasRival || wonChallenge;
+});
 
 const finishSolvedGame = (
   engine: FieldEngine,
   eventStateRef: RefObject<GameEventStateInterface>,
   pendingWrites: Effect.Effect<unknown>,
 ) => {
-  const { challengeTime, elapsedTime, hasRival, haptics, router, t } = eventStateRef.current;
-  AccessibilityInfo.announceForAccessibility(t(msg`Puzzle solved.`));
+  const { haptics, router, t } = eventStateRef.current;
+  announce(t(msg`Puzzle solved.`));
   haptics[1](ImpactFeedbackStyle.Heavy);
-  const wonChallenge = hasRival && elapsedTime < challengeTime;
-  const isCelebrationWin = !hasRival || wonChallenge;
-  const openResultScreen = () => {
-    if (!hasRival) {
-      router.replace("/winner");
-    } else if (wonChallenge) {
-      router.replace("/challenge-won");
-    } else {
-      router.replace({
-        pathname: "/challenge-lost",
-        params: { reason: ChallengeLossReasonEnum.Time },
-      });
-    }
-  };
   const leaveUnsavedGame = () => {
     router.dismissTo(HomeHrefConstant);
     Alert(t(msg`Puzzle solved.`), t(msg`Your change could not be saved. Please try again.`));
   };
   finishGameOnce(
     engine,
-    Effect.flatMap(CurrentRunService, (currentRunService) =>
-      currentRunService.finish(true, wonChallenge, pendingWrites),
-    ).pipe(
+    recordWin(eventStateRef.current, pendingWrites).pipe(
       Effect.tapCause(() => Effect.sync(leaveUnsavedGame)),
-      Effect.andThen(Effect.sync(openResultScreen)),
-      Effect.andThen(isCelebrationWin ? requestStoreReview : Effect.void),
+      Effect.flatMap((isCelebrationWin) => (isCelebrationWin ? requestStoreReview : Effect.void)),
     ),
   );
 };
@@ -126,16 +81,12 @@ const subscribeResults = (
     );
     const mistakeCount = mistake.mistakes;
     if (mistakeCount < maxMistakes) {
-      AccessibilityInfo.announceForAccessibility(
-        t(msg`Wrong value. Mistake ${mistakeCount} of ${maxMistakes}.`),
-      );
+      announce(t(msg`Wrong value. Mistake ${mistakeCount} of ${maxMistakes}.`));
       haptics[0](Haptics.NotificationFeedbackType.Error);
 
       return;
     }
-    AccessibilityInfo.announceForAccessibility(
-      t(msg`Wrong value. Too many mistakes, the run is over.`),
-    );
+    announce(t(msg`Wrong value. Too many mistakes, the run is over.`));
     haptics[1](ImpactFeedbackStyle.Heavy);
     finishGameOnce(
       engine,

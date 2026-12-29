@@ -3,6 +3,7 @@ export type { AppButtonVariantType } from "./button/type/app-button-variant.type
 export { AppMetricStrip } from "./metric-strip/component/app-metric-strip.component.tsx";
 export { AppMetricStripSeparator } from "./metric-strip/component/app-metric-strip-separator.component.tsx";
 export { AppMetricStripItem } from "./metric-strip/component/app-metric-strip-item.component.tsx";
+export { AppMetricStripValue } from "./metric-strip/component/app-metric-strip-value.component.tsx";
 export { AppMetricStripValueItem } from "./metric-strip/component/app-metric-strip-value-item.component.tsx";
 export { AppProgressBar } from "./progress-bar/component/app-progress-bar.component.tsx";
 export { AppSettingsDivider } from "./settings/component/app-settings-divider.component.tsx";

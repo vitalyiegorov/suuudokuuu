@@ -13,6 +13,7 @@ import { FieldWitnessOverlay } from "./field-witness-overlay.component.tsx";
 
 import type { FieldCellRefInterface } from "../interface/field-cell-ref.interface.ts";
 import type { FieldRefInterface } from "../interface/field-ref.interface.ts";
+import type { OnEventFn } from "@rnw-community/shared";
 import type { CellInterface, ScoredCellsInterface, Sudoku } from "@suuudokuuu/generator";
 
 const gameGetCellKeysToAnimate = (sudoku: Sudoku, scored: ScoredCellsInterface) => {
@@ -32,7 +33,7 @@ const gameGetCellKeysToAnimate = (sudoku: Sudoku, scored: ScoredCellsInterface) 
 interface Props {
   readonly cellSize: number;
   readonly cellMargin: number;
-  readonly onSelect: (cell?: CellInterface) => void;
+  readonly onPressCell: OnEventFn<CellInterface>;
   readonly ref: Ref<FieldRefInterface>;
 }
 
@@ -44,7 +45,7 @@ const createCellRows = () =>
     })),
   );
 
-export const Field = ({ cellSize, cellMargin, onSelect, ref }: Props) => {
+export const Field = ({ cellSize, cellMargin, onPressCell, ref }: Props) => {
   const { t } = useLingui();
   const { engine } = use(GameContext);
 
@@ -94,7 +95,7 @@ export const Field = ({ cellSize, cellMargin, onSelect, ref }: Props) => {
                 cellSize={cellSize}
                 comboAnimationGeneration={comboAnimationGenerations[cellKey] ?? 0}
                 key={cellKey}
-                onSelect={onSelect}
+                onPressCell={onPressCell}
                 position={position}
                 ref={cellRef}
               />

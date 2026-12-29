@@ -84,7 +84,9 @@ export const HistoryProgressBox = ({ difficultyStats, playedDayNumbers }: Props)
 
       {totals.hasHintedWins ? (
         <BlackText style={styles.note}>
-          <Trans>Best score and best time count only wins without hints.</Trans>
+          <Trans>
+            Best score and best time count only wins without hints. Averages count every win.
+          </Trans>
         </BlackText>
       ) : null}
     </View>

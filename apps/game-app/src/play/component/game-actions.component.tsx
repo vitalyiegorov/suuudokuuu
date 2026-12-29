@@ -36,6 +36,7 @@ export const GameActions = ({ onExit }: Props) => {
   const isNarrowScreen = useAppLayout().width < NarrowScreenWidthConstant;
   const buttonStyle = isNarrowScreen ? styles.narrowButton : null;
   const iconColor = theme.colors.surface.raisedText;
+  const exitLabel = isChallengeRun ? t`Stop this run` : t`Home`;
 
   const handlePause = () => {
     const openPauseScreen = () => router.replace("/pause");
@@ -76,7 +77,7 @@ export const GameActions = ({ onExit }: Props) => {
         <LucideSettings color={iconColor} />
       </AppIconButton>
       <AppIconButton
-        accessibilityLabel={isChallengeRun ? t`Stop this run` : t`Home`}
+        accessibilityLabel={exitLabel}
         hitSlop={10}
         onPress={onExit}
         style={buttonStyle}

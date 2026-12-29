@@ -23,6 +23,7 @@ export const initialSettings: SettingsType = {
   motionPreference: "system",
   showActiveCandidates: true,
   showAreas: true,
+  showColorMarks: true,
   showComboAnimation: true,
   showFilledNumbers: true,
   showIdenticalNumbers: true,

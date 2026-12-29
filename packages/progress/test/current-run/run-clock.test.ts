@@ -86,6 +86,7 @@ describe("run clock", () => {
           sudokuString,
           candidates: {},
           eliminatedCandidates: {},
+          cellMarks: {},
           correctCell: placedCell,
           scoredCells: emptyScoredCells,
         });

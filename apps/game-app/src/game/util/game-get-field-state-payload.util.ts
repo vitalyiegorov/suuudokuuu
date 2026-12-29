@@ -3,8 +3,8 @@ import type { CurrentRunType } from "@suuudokuuu/progress";
 
 export const gameGetFieldStatePayload = (
   engine: FieldEngine,
-): Pick<CurrentRunType, "candidates" | "eliminatedCandidates" | "sudokuString"> => {
-  const { sudokuString, candidates, eliminatedCandidates } = engine.serialize();
+): Pick<CurrentRunType, "candidates" | "cellMarks" | "eliminatedCandidates" | "sudokuString"> => {
+  const { sudokuString, candidates, cellMarks, eliminatedCandidates } = engine.serialize();
 
-  return { sudokuString, candidates, eliminatedCandidates };
+  return { sudokuString, candidates, cellMarks, eliminatedCandidates };
 };

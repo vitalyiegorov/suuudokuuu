@@ -17,7 +17,7 @@ import { gameGetControlsSlackHeight } from "../../game/util/game-get-controls-sl
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
 import { GameBoardArea } from "../component/game-board-area.component.tsx";
 import { GameEngineEvents } from "../component/game-engine-events.component.ts";
-import { GameNumpad } from "../component/game-numpad.component.tsx";
+import { GameInputPad } from "../component/game-input-pad.component.tsx";
 import { GameSidePanel } from "../component/game-side-panel.component.tsx";
 import { GameSolvedShield } from "../component/game-solved-shield.component.tsx";
 import { GameTopBar } from "../component/game-top-bar.component.tsx";
@@ -45,11 +45,10 @@ export const GameScreen = () => {
   const [controlsTop, setControlsTop] = useState(0);
   const [gameRowHeight, setGameRowHeight] = useState(0);
   const handleExit = useGameExit();
-  const { handleAvailableRef, handleDeselectCell, handleSelectCell, handleSelectValue } =
-    useGameInput();
+  const gameInput = useGameInput();
   const keyboardControlsElement = useKeyboardControls(
-    handleSelectCell,
-    handleSelectValue,
+    gameInput.handleSelectCell,
+    gameInput.handleSelectValue,
     handleExit,
   );
 
@@ -62,14 +61,17 @@ export const GameScreen = () => {
   };
 
   const numpad = (
-    <GameNumpad availableValuesRefsHandler={handleAvailableRef} onSelectValue={handleSelectValue} />
+    <GameInputPad
+      availableValuesRefsHandler={gameInput.handleAvailableRef}
+      onSelectValue={gameInput.handleSelectValue}
+    />
   );
   const isGameRowReversed = isLeftHanded !== i18nIsRightToLeftLocale(i18n.locale);
 
   return (
     <Pressable
       accessible={false}
-      {...(!keepActiveCell && { onPress: handleDeselectCell })}
+      {...(!keepActiveCell && { onPress: gameInput.handleDeselectCell })}
       style={styles.container}
       tabIndex={-1}
       testID={GameScreenSelectorsEnum.Root}
@@ -87,7 +89,7 @@ export const GameScreen = () => {
           cellSize={cellSize}
           onControlsLayout={handleControlsLayout}
           onLayout={onBoardAreaLayout}
-          onSelectCell={handleSelectCell}
+          onPressCell={gameInput.handlePressCell}
           ref={fieldRef}
         />
 

@@ -36,15 +36,13 @@ export const DifficultyComplexityRail = ({ difficulty, onChange }: Props) => {
   const { i18n, t } = useLingui();
   const [, hapticImpact] = useVibration();
   const unstoredDifficultyRef = useRef<DifficultyEnum | null>(null);
-  const optionCount = Difficulties.length;
   const isRightToLeft = i18nIsRightToLeftLocale(i18n.locale);
   const selectedIndex = Difficulties.indexOf(difficulty);
-  const difficultyStopFraction = (selectedIndex + 0.5) / optionCount;
+  const difficultyStopFraction = (selectedIndex + 0.5) / Difficulties.length;
 
   useEffect(() => {
-    if (unstoredDifficultyRef.current === difficulty) {
-      unstoredDifficultyRef.current = null;
-    }
+    const { current: unstoredDifficulty } = unstoredDifficultyRef;
+    unstoredDifficultyRef.current = unstoredDifficulty === difficulty ? null : unstoredDifficulty;
   }, [difficulty]);
 
   const setSelectedDifficulty = (newDifficulty: DifficultyEnum) => {
@@ -64,7 +62,7 @@ export const DifficultyComplexityRail = ({ difficulty, onChange }: Props) => {
       isRightToLeft,
       maxDifficultyIndex: DifficultyComplexitySliderMaxIndex,
       onCommitDifficultyIndex: commitDifficultyIndex,
-      optionCount,
+      optionCount: Difficulties.length,
     });
 
   const currentDifficultyLabel = t(getDifficultyMessage(difficulty));

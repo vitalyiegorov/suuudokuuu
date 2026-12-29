@@ -158,10 +158,8 @@ export const useGameCreation = () => {
       ),
     );
 
-  const create = ({ difficulty, isChallengeRun, maxMistakes }: GameSetupInterface) =>
-    runGameCreation(
-      startForgedGame({ difficulty, isChallengeRun, maxMistakes, dailyDayNumber: 0 }),
-    );
+  const create = (setup: GameSetupInterface) =>
+    runGameCreation(startForgedGame({ ...setup, dailyDayNumber: 0 }));
 
   const createFromSettings = () =>
     runGameCreation(Effect.flatMap(savedGameSetup, (setup) => startForgedGame(setup)));
@@ -181,5 +179,6 @@ export const useGameCreation = () => {
     createFromState,
     engine,
     isCreatingGame,
+    openStoredGame: (storedRun: CurrentRunType) => setEngine(gameCreateEngine(storedRun)),
   };
 };

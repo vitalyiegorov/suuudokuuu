@@ -20,13 +20,13 @@ export const InputModeButton = ({ sizeStyle }: Props) => {
   const { t } = useLingui();
   const { theme } = use(ThemeContext);
   const { engine } = use(GameContext);
-  const snapshot = useGameSnapshot();
+  const { inputMode, isMarkMode } = useGameSnapshot();
 
   const handleToggle = () => {
     gameToggleInputMode(engine);
   };
 
-  const isCandidateMode = snapshot.inputMode === "candidate";
+  const isCandidateMode = inputMode === "candidate" && !isMarkMode;
   const isActive = !isCandidateMode;
   const buttonVariant = isActive ? "inverted" : "primary";
   const iconColor = isActive ? theme.colors.surface.raisedText : theme.colors.inkText;

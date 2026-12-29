@@ -27,6 +27,7 @@ const createEmptyRun = (): CurrentRunType => ({
   ...initialCurrentRun,
   candidates: {},
   eliminatedCandidates: {},
+  cellMarks: {},
   timelineEvents: [],
   undoneMoves: [],
   challengeTimelineEvents: [],

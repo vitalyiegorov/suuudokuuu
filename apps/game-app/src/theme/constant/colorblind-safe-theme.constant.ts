@@ -5,6 +5,7 @@ import type { ThemeInterface } from "@suuudokuuu/theme";
 export const ColorblindSafeTheme: Record<ColorSchemaEnum, ThemeInterface> = {
   [ColorSchemaEnum.Light]: {
     hasErrorOutline: true,
+    markTints: { blue: "#a0abfc", yellow: "#fbe991", purple: "#d6b4d0", orange: "#fabd96" },
     colors: {
       background: "#ffffff",
       ink: "#111111",
@@ -53,6 +54,7 @@ export const ColorblindSafeTheme: Record<ColorSchemaEnum, ThemeInterface> = {
   },
   [ColorSchemaEnum.Dark]: {
     hasErrorOutline: true,
+    markTints: { blue: "#052471", yellow: "#3e3106", purple: "#390a43", orange: "#3a0b03" },
     colors: {
       background: "#000000",
       ink: "#f2f2f2",

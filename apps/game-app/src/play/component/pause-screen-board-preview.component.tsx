@@ -34,19 +34,17 @@ export const PauseScreenBoardPreview = ({ playerCellIndexes, sudoku }: Props) =>
     <View accessibilityElementsHidden importantForAccessibility="no" style={fieldStyles.wrapper}>
       {sudoku.Field.map((row, rowIndex) => (
         <View key={rowIndex} style={fieldStyles.row}>
-          {row.map((cell, cellIndex) => (
-            <View key={cellIndex} style={cellContainerStyles}>
-              {sudoku.isBlankCell(cell) ? null : (
-                <View
-                  style={
-                    playerCellIndexes.has(rowIndex * row.length + cellIndex)
-                      ? playerMarkStyles
-                      : givenMarkStyles
-                  }
-                />
-              )}
-            </View>
-          ))}
+          {row.map((cell, cellIndex) => {
+            const markStyles = playerCellIndexes.has(rowIndex * row.length + cellIndex)
+              ? playerMarkStyles
+              : givenMarkStyles;
+
+            return (
+              <View key={cellIndex} style={cellContainerStyles}>
+                {sudoku.isBlankCell(cell) ? null : <View style={markStyles} />}
+              </View>
+            );
+          })}
         </View>
       ))}
       <BoardLines cellMargin={0} cellSize={cellSize} />

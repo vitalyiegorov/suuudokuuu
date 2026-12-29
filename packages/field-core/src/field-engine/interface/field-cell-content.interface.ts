@@ -1,4 +1,4 @@
-import type { CellInterface } from "@suuudokuuu/generator";
+import type { CellInterface, CellMarkEnum } from "@suuudokuuu/generator";
 
 export interface FieldCellContentInterface {
   readonly candidates: readonly number[];
@@ -7,4 +7,5 @@ export interface FieldCellContentInterface {
   readonly isActive: boolean;
   readonly isEmpty: boolean;
   readonly isWrong: boolean;
+  readonly mark?: CellMarkEnum;
 }

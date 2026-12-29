@@ -220,7 +220,7 @@ describe("getHintRegion", () => {
       const placementState = buildStepScriptState(script, script.steps.length - 1);
 
       expect(placementState.targetCellKey).toBe(getCellKey(hiddenSingle.cell));
-      expect([...placementState.regionCellKeys].sort()).toEqual(boxCellKeys.sort());
+      expect(placementState.regionCellKeys).toEqual(new Set(boxCellKeys));
       expect(placementState.patternCellKeys.size).toBe(0);
       expect(buildStepScriptState(script, 0).patternCellKeys.size).toBeGreaterThan(0);
     }),

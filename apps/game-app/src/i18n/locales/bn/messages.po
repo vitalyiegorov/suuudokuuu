@@ -134,10 +134,6 @@ msgstr "{revealCount, plural, one {# প্রকাশ} other {# প্রক�
 msgid "{score, plural, one {# point} other {# points}}"
 msgstr "{score, plural, one {# পয়েন্ট} other {# পয়েন্ট}}"
 
-#: src/game/component/hint-cost.component.tsx
-msgid "{stepCost, plural, one {Cost: # point so far, {fullCost} with the final move.} other {Cost: # points so far, {fullCost} with the final move.}}"
-msgstr "{stepCost, plural, one {খরচ: এ পর্যন্ত # পয়েন্ট, শেষ চালসহ {fullCost}।} other {খরচ: এ পর্যন্ত # পয়েন্ট, শেষ চালসহ {fullCost}।}}"
-
 #: src/daily/component/daily-streak-pill.component.tsx
 #: src/daily/component/daily-streak-summary.component.tsx
 msgid "{streak, plural, one {# day streak} other {# day streak}}"
@@ -235,6 +231,10 @@ msgstr "AIC"
 msgid "All"
 msgstr "সব"
 
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "all color marks cleared"
+msgstr "সব রঙিন চিহ্ন মুছে ফেলা হয়েছে"
+
 #: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "All of a number (1-9)"
 msgstr "একটি সংখ্যার সব ঘর (1-9)"
@@ -303,7 +303,7 @@ msgstr "সর্বশেষ ডেভেলপমেন্ট বিল্ড 
 msgid "Average"
 msgstr "গড়"
 
-#: src/history/component/history-solver-profile.component.tsx
+#: src/history/component/history-solver-profile-subtitle.component.tsx
 msgid "Avg recent {averageRecentSeText} · Most played {mostPlayedDifficultyText}"
 msgstr "সাম্প্রতিক গড় {averageRecentSeText} · সর্বাধিক খেলা {mostPlayedDifficultyText}"
 
@@ -368,8 +368,8 @@ msgid "Best score"
 msgstr "সেরা স্কোর"
 
 #: src/history/component/history-progress-box.component.tsx
-msgid "Best score and best time count only wins without hints."
-msgstr "সেরা স্কোর ও সেরা সময় নির্ধারণের জন্য শুধু সংকেত ছাড়া জয় গণনা করা হয়।"
+msgid "Best score and best time count only wins without hints. Averages count every win."
+msgstr "সেরা স্কোর ও সেরা সময় নির্ধারণের জন্য শুধু সংকেত ছাড়া জয় গণনা করা হয়। গড় হিসাব করার সময় সব জয় ধরা হয়।"
 
 #: src/history/component/completed-game-technique-summary.component.tsx
 #: src/history/component/history-techniques.component.tsx
@@ -388,6 +388,14 @@ msgstr "পরের বার ভাগ্য ভালো হোক!"
 #: src/history/constant/se-rating-bands.constant.ts
 msgid "Beyond the ceiling"
 msgstr "সীমার ওপারে"
+
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "blue circle"
+msgstr "নীল বৃত্ত"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "blue circles cleared"
+msgstr "নীল বৃত্তগুলো মুছে ফেলা হয়েছে"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Board cells"
@@ -440,6 +448,7 @@ msgstr "শান্ত খেলা"
 #: src/challenge/screen/shared.screen.tsx
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-share-game.hook.ts
+#: src/play/hook/use-clear-marks.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
 #: src/setting/component/settings-backup-import-row.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
@@ -560,6 +569,57 @@ msgstr "নিখুঁত জয়"
 msgid "Clean wins"
 msgstr "ভুল ছাড়া জয়"
 
+#: src/play/component/game-clear-marks-buttons.component.tsx
+#: src/play/component/game-mark-pad.component.tsx
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear"
+msgstr "মুছুন"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Clear all"
+msgstr "সব মুছুন"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all blue circles"
+msgstr "সব নীল বৃত্ত মুছুন"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all blue circles?"
+msgstr "সব নীল বৃত্ত মুছবেন?"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all color marks"
+msgstr "সব রঙিন চিহ্ন মুছুন"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all color marks?"
+msgstr "সব রঙিন চিহ্ন মুছবেন?"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all orange squares"
+msgstr "সব কমলা বর্গ মুছুন"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all orange squares?"
+msgstr "সব কমলা বর্গ মুছবেন?"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all purple diamonds"
+msgstr "সব বেগুনি রম্বস মুছুন"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all purple diamonds?"
+msgstr "সব বেগুনি রম্বস মুছবেন?"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all yellow triangles"
+msgstr "সব হলুদ ত্রিভুজ মুছুন"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all yellow triangles?"
+msgstr "সব হলুদ ত্রিভুজ মুছবেন?"
+
 #: src/import/component/import-cell-pad.component.tsx
 msgid "Clear cell"
 msgstr "ঘর মুছুন"
@@ -572,6 +632,23 @@ msgstr "বন্ধ করুন"
 #: src/game/component/hint-panel-header.component.tsx
 msgid "Close hint"
 msgstr "সংকেত বন্ধ করুন"
+
+#: src/setting/component/settings-guidance-section.component.tsx
+msgid "Color cells to follow an idea"
+msgstr "একটি ধারণা অনুসরণ করতে ঘর রঙ করুন"
+
+#: src/game/component/mark-mode-button.component.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
+msgid "Color marks"
+msgstr "রঙিন চিহ্ন"
+
+#: src/game/util/game-toggle-mark-mode.util.ts
+msgid "Color marks off"
+msgstr "রঙিন চিহ্ন বন্ধ"
+
+#: src/game/util/game-toggle-mark-mode.util.ts
+msgid "Color marks on, {markLabel}"
+msgstr "রঙিন চিহ্ন চালু, {markLabel}"
 
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Colorblind safe"
@@ -638,6 +715,10 @@ msgstr "বিরোধ, তাই {cell} {value} নয়।"
 #: src/import/component/import-status.component.tsx
 msgid "Copy a puzzle link or 81 digits, then paste again"
 msgstr "ধাঁধার লিংক বা ৮১টি অঙ্ক কপি করে আবার পেস্ট করুন"
+
+#: src/game/component/hint-cost.component.tsx
+msgid "Cost: {stepCost, plural, one {# point so far} other {# points so far}}, {fullCost} with the final move."
+msgstr "{stepCost, plural, one {খরচ: এ পর্যন্ত # পয়েন্ট, শেষ চালসহ {fullCost}।} other {খরচ: এ পর্যন্ত # পয়েন্ট, শেষ চালসহ {fullCost}।}}"
 
 #: src/import/component/import-status.component.tsx
 msgid "Couldn't find a sudoku grid"
@@ -747,6 +828,10 @@ msgstr "সেটআপের এই ঝলকটি বন্ধ করুন"
 #: src/setting/component/settings-display-section.component.tsx
 msgid "Display"
 msgstr "ডিসপ্লে"
+
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Done"
+msgstr "সম্পন্ন"
 
 #: src/shell/component/beta-install-actions.component.tsx
 msgid "Download for Android"
@@ -1342,6 +1427,15 @@ msgstr "কম কনট্রাস্ট"
 msgid "m"
 msgstr "m"
 
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Mark color"
+msgstr "চিহ্নের রং"
+
+#: src/game/util/game-find-mark-key-action.util.ts
+#: src/game/util/game-toggle-cell-mark.util.ts
+msgid "mark removed"
+msgstr "চিহ্ন সরানো হয়েছে"
+
 #: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Match the reduce motion setting of your device"
 msgstr "আপনার ডিভাইসের নড়াচড়া কমানোর সেটিং অনুসরণ করুন"
@@ -1612,6 +1706,14 @@ msgstr "নিবন্ধিত ডিভাইসের ইনস্টলে�
 msgid "Opens this commit on GitHub"
 msgstr "GitHub-এ এই কমিটটি খোলে"
 
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "orange square"
+msgstr "কমলা বর্গ"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "orange squares cleared"
+msgstr "কমলা বর্গগুলো মুছে ফেলা হয়েছে"
+
 #: src/challenge/component/challenge-result-headline.component.tsx
 #: src/challenge/component/challenge-result-margin-card.component.tsx
 #: src/play/component/loser-screen-result-hero.component.tsx
@@ -1752,6 +1854,14 @@ msgstr "গোপনীয়তা নীতি — Suuudokuuu"
 #: src/shell/component/beta-release-details.component.tsx
 msgid "Published:"
 msgstr "প্রকাশিত:"
+
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "purple diamond"
+msgstr "বেগুনি রম্বস"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "purple diamonds cleared"
+msgstr "বেগুনি রম্বসগুলো মুছে ফেলা হয়েছে"
 
 #: src/play/component/winner-calm-result-hero.component.tsx
 msgid "Puzzle complete"
@@ -2277,6 +2387,10 @@ msgstr "উঁচু চিহ্ন = ধারালো কৌশল"
 msgid "Tap a cell to edit"
 msgstr "বদলাতে একটি ঘরে ট্যাপ করুন"
 
+#: src/play/component/game-mark-tip.component.tsx
+msgid "Tap cells to mark them"
+msgstr "চিহ্নিত করতে ঘরে ট্যাপ করুন"
+
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text and labels"
 msgstr "লেখা ও লেবেল"
@@ -2372,6 +2486,10 @@ msgstr "থিম এডিটর"
 #: src/setting/component/theme-editor-name-input.component.tsx
 msgid "Theme name"
 msgstr "থিমের নাম"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "There is no Undo button in Hardcore"
+msgstr "হার্ডকোরে ফিরিয়ে নেওয়ার বোতাম নেই"
 
 #: src/import/hook/use-import-board-text.hook.ts
 msgid "These cells conflict"
@@ -2665,6 +2783,14 @@ msgstr "XY-Wing"
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "XYZ-Wing"
 msgstr "XYZ-Wing"
+
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "yellow triangle"
+msgstr "হলুদ ত্রিভুজ"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "yellow triangles cleared"
+msgstr "হলুদ ত্রিভুজগুলো মুছে ফেলা হয়েছে"
 
 #: src/challenge/component/challenge-result-margin-card.component.tsx
 msgid "You"

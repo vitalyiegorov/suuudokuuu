@@ -1,6 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { AppSettingsDivider, AppSettingsSection } from "@suuudokuuu/ui";
 
+import { SettingsScreenSelectorsEnum } from "../enum/settings-screen-selectors.enum.ts";
+
 import { SettingsSwitch } from "./settings-switch.component.tsx";
 
 export const SettingsGuidanceSection = () => {
@@ -36,6 +38,13 @@ export const SettingsGuidanceSection = () => {
         description={t`Show matching notes for the selected cell`}
         setting="showActiveCandidates"
         title={t`Highlight pencil marks`}
+      />
+      <AppSettingsDivider />
+      <SettingsSwitch
+        description={t`Color cells to follow an idea`}
+        setting="showColorMarks"
+        testID={SettingsScreenSelectorsEnum.ColorMarksSwitch}
+        title={t`Color marks`}
       />
       <AppSettingsDivider />
       <SettingsSwitch

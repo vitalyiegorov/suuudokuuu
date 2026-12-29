@@ -2,7 +2,7 @@ import { expect } from "bun:test";
 
 import { describe, it } from "@effect/vitest";
 import { TimelineEventKindEnum } from "@suuudokuuu/encoder";
-import { DifficultyEnum } from "@suuudokuuu/generator";
+import { CellMarkEnum, DifficultyEnum } from "@suuudokuuu/generator";
 import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import { makeTestSqlLayer } from "@suuudokuuu/test-kit";
 import * as Effect from "effect/Effect";
@@ -33,6 +33,7 @@ const currentRun: CurrentRunType = {
   inputMode: "candidate",
   candidates: { "2": [1, 2, 4] },
   eliminatedCandidates: { "0-2": [3, 5] },
+  cellMarks: { "0-2": CellMarkEnum.PURPLE, "8-8": CellMarkEnum.YELLOW },
   timelineEvents: [
     {
       kind: TimelineEventKindEnum.Cell,

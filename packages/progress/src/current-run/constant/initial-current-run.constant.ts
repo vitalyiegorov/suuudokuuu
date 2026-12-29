@@ -20,6 +20,7 @@ export const initialCurrentRun: CurrentRunType = {
   inputMode: "normal",
   candidates: {},
   eliminatedCandidates: {},
+  cellMarks: {},
   timelineEvents: [],
   undoneMoves: [],
   challengeTimelineEvents: [],

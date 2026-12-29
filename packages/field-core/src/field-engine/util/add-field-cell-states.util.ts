@@ -35,6 +35,7 @@ const isSameContent = (
   left.isActive === right.isActive &&
   left.isEmpty === right.isEmpty &&
   left.isWrong === right.isWrong &&
+  left.mark === right.mark &&
   isSameList(left.candidates, right.candidates) &&
   isSameList(left.eliminatedCandidates, right.eliminatedCandidates);
 
@@ -66,6 +67,7 @@ class FieldCellStateBuilder {
     const { snapshot, stepState, sudoku } = this;
     const isEmpty = sudoku.isBlankCell(cell);
     const cellKey = getCellKey(cell);
+    const mark = isDefined(snapshot.stepScript) ? null : snapshot.cellMarks[cellKey];
 
     return {
       candidates: isEmpty ? this.getVisibleCandidates(cell, cellKey) : noCandidates,
@@ -74,6 +76,7 @@ class FieldCellStateBuilder {
       isActive: sudoku.isSameCell(cell, snapshot.selectedCell),
       isEmpty,
       isWrong: sudoku.isCellWrong(cell, snapshot.selectedCell),
+      ...(isDefined(mark) && { mark }),
     };
   }
 

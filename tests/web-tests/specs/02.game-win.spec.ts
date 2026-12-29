@@ -16,6 +16,8 @@ import { acceptSharedChallenge } from "../src/share/util/accept-shared-challenge
 import { completeWinningSharedChallenge } from "../src/share/util/complete-winning-shared-challenge.util.ts";
 import { openSharedChallenge } from "../src/share/util/open-shared-challenge.util.ts";
 
+const rivalTimeUpperBoundMilliseconds = 86_400_000;
+
 test("wins a shared challenge and returns home from the result screen", async ({ page }) => {
   await launchHome(page);
   await completeWinningSharedChallenge(page, SharedLinksConstant.winningChallenge);
@@ -38,6 +40,24 @@ test("wins a shared challenge and returns home from the result screen", async ({
   await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
 });
 
+test("loses a shared challenge when the last digit lands after the rival's time", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await launchHome(page);
+  await openSharedChallenge(page, SharedLinksConstant.winningChallenge);
+  await acceptSharedChallenge(page);
+  await page.getByTestId(getCellTestId(6, 0)).click();
+  const now = await page.evaluate(() => Date.now());
+  await page.clock.pauseAt(now + 1000);
+  await page.clock.setSystemTime(now + rivalTimeUpperBoundMilliseconds);
+  await page.getByTestId(getValueButtonTestId(2)).click();
+  await page.clock.resume();
+
+  await expect(page.getByTestId(ChallengeResultScreenSelectorsEnum.Root)).toBeVisible();
+  await expect(page.getByText(/You beat your rival/u)).toBeHidden();
+});
+
 test("shows the rival rating inline on a rated challenge win", async ({ page }) => {
   await launchHome(page);
   await completeWinningSharedChallenge(page, SharedLinksConstant.ratedWinningChallenge);
@@ -53,7 +73,8 @@ test("keeps the solved board on screen, without taps, until the win is saved", a
   const questions: string[] = [];
   page.on("dialog", (dialog) => {
     questions.push(dialog.message());
-    void dialog.dismiss();
+
+    return dialog.dismiss();
   });
   await launchHome(page);
   await openSharedChallenge(page, SharedLinksConstant.winningChallenge);
@@ -83,7 +104,8 @@ test("keeps a solved game that could not be saved and finishes it later", async 
   const messages: string[] = [];
   page.on("dialog", (dialog) => {
     messages.push(dialog.message());
-    void dialog.accept();
+
+    return dialog.accept();
   });
   await rewriteDatabaseMessages(page, "^(INSERT OR REPLACE INTO )player_stats", "$1missing_table");
   await launchHome(page);

@@ -62,12 +62,15 @@ const encodeRunBeforePhase = (
   shouldShowPauseScreen: number,
   shouldResumeOnFocus: number,
 ) =>
-  Effect.map(Schema.encodeEffect(CurrentRunSchema)(initialCurrentRun), ({ phase, ...run }) => ({
-    ...run,
-    isPaused,
-    shouldShowPauseScreen,
-    shouldResumeOnFocus,
-  }));
+  Effect.map(
+    Schema.encodeEffect(CurrentRunSchema)(initialCurrentRun),
+    ({ cellMarks, phase, ...run }) => ({
+      ...run,
+      isPaused,
+      shouldShowPauseScreen,
+      shouldResumeOnFocus,
+    }),
+  );
 
 describe("database migrations", () => {
   it.effect("creates every table once", () =>
@@ -108,6 +111,7 @@ describe("database migrations", () => {
         [7, "drop_technique_campaign"],
         [8, "current_run_wall_clock"],
         [9, "current_run_phase"],
+        [10, "cell_marks"],
       ]);
       expect(yield* sql`SELECT daily_day_number, score FROM completed_games`).toStrictEqual([
         { dailyDayNumber: null, score: 900 },
@@ -138,6 +142,7 @@ describe("database migrations", () => {
         [7, "drop_technique_campaign"],
         [8, "current_run_wall_clock"],
         [9, "current_run_phase"],
+        [10, "cell_marks"],
       ]);
       expect(
         yield* sql`SELECT eliminated_candidates, elapsed_remainder_ms, clock_checkpoint_ms, score FROM current_run`,
@@ -165,17 +170,22 @@ describe("database migrations", () => {
           "0005_technique_campaign": techniqueCampaignMigration,
         }),
       });
-      yield* sql`INSERT INTO settings ${sql.insert({ id: 1, ...(yield* Schema.encodeEffect(SettingsSchema)(initialSettings)) })}`;
+
+      const { showColorMarks, ...settingsBeforeUpgrade } =
+        yield* Schema.encodeEffect(SettingsSchema)(initialSettings);
+
+      yield* sql`INSERT INTO settings ${sql.insert({ id: 1, ...settingsBeforeUpgrade })}`;
 
       expect(yield* runDatabaseMigrations).toStrictEqual([
         [6, "hints_on_hard_difficulties_default"],
         [7, "drop_technique_campaign"],
         [8, "current_run_wall_clock"],
         [9, "current_run_phase"],
+        [10, "cell_marks"],
       ]);
       expect(
-        yield* sql`SELECT allow_hints_on_hard_difficulties, has_timer FROM settings`,
-      ).toStrictEqual([{ allowHintsOnHardDifficulties: 1, hasTimer: 1 }]);
+        yield* sql`SELECT allow_hints_on_hard_difficulties, has_timer, show_color_marks FROM settings`,
+      ).toStrictEqual([{ allowHintsOnHardDifficulties: 1, hasTimer: 1, showColorMarks }]);
     }).pipe(Effect.provide(makeTestSqlClientLayer())),
   );
 
@@ -200,6 +210,7 @@ describe("database migrations", () => {
         [7, "drop_technique_campaign"],
         [8, "current_run_wall_clock"],
         [9, "current_run_phase"],
+        [10, "cell_marks"],
       ]);
       expect(
         yield* sql`SELECT name FROM sqlite_master WHERE name IN ('campaign_progress', 'technique_mastery')`,
@@ -217,12 +228,15 @@ describe("database migrations", () => {
           yield* Migrator.make({})({ loader: Migrator.fromRecord(migrationsBeforePhase) });
           yield* sql`INSERT INTO current_run ${sql.insert({ id: 1, ...(yield* encodeRunBeforePhase(isPaused, shouldShowPauseScreen, shouldResumeOnFocus)) })}`;
 
-          expect(yield* runDatabaseMigrations).toStrictEqual([[9, "current_run_phase"]]);
+          expect(yield* runDatabaseMigrations).toStrictEqual([
+            [9, "current_run_phase"],
+            [10, "cell_marks"],
+          ]);
           expect(
             Option.getOrThrow(
               yield* Effect.flatMap(CurrentRunRepository, (repository) => repository.get),
-            ).phase,
-          ).toBe(phase);
+            ),
+          ).toMatchObject({ cellMarks: {}, phase });
         }).pipe(
           Effect.provide(
             CurrentRunRepository.layer.pipe(Layer.provideMerge(makeTestSqlClientLayer())),
