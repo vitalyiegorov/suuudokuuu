@@ -70,6 +70,7 @@ const startGameWithMove = async (
   await page.getByTestId(getCellTestId(y, x)).click();
   await page.getByTestId(getValueButtonTestId(value)).click();
   await expect(page.getByTestId(getCellTestId(y, x))).toHaveText(String(value));
+  await expect(page.getByTestId(GameScreenSelectorsEnum.Score)).not.toHaveText("0");
 
   return page.getByRole("grid").innerText();
 };
