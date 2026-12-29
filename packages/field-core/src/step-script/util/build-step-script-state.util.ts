@@ -78,7 +78,11 @@ const { fieldGroupHeight, fieldGroupWidth, fieldSize } = defaultSudokuConfig;
 const isRevealStep = (step: StepScriptStepType): step is StepScriptRevealCandidatesStepInterface =>
   step.kind === StepScriptStepKindEnum.RevealCandidates;
 
-const getRegionCells = (region: HintRegionInterface): Pick<CellInterface, "x" | "y">[] => {
+const getRegionCells = (region: HintRegionInterface | null): Pick<CellInterface, "x" | "y">[] => {
+  if (!isDefined(region)) {
+    return [];
+  }
+
   const lineIndex = region.number - 1;
   const positions = Array.from({ length: fieldSize }, (_, position) => position);
   const boxesPerRow = fieldSize / fieldGroupWidth;
@@ -141,6 +145,15 @@ const getPatternValues = (
   revealIndex: number,
 ): readonly number[] => (revealIndex < 0 ? null : steps.at(revealIndex))?.narration.values ?? [];
 
+const getPlacementHouse = (steps: readonly StepScriptStepType[], revealIndex: number) => {
+  const region =
+    steps.at(-1)?.kind === StepScriptStepKindEnum.PlaceValue
+      ? getDeductionRegion(steps, revealIndex)
+      : null;
+
+  return region?.kind === HintRegionKindEnum.CELL ? null : region;
+};
+
 export const buildStepScriptState = (
   stepScript: StepScriptInterface | null,
   stepIndex: number,
@@ -165,9 +178,7 @@ export const buildStepScriptState = (
   if (hintLevel === HintLevelEnum.TECHNIQUE) {
     return {
       ...emptyState,
-      regionCellKeys: new Set(
-        isDefined(hintRegion) ? getRegionCells(hintRegion).map(getCellKey) : [],
-      ),
+      regionCellKeys: new Set(getRegionCells(hintRegion).map(getCellKey)),
       candidateCellKeys: new Set(getUnitCellKeys(scriptSteps, firstRevealIndex)),
     };
   }
@@ -207,10 +218,12 @@ export const buildStepScriptState = (
   const targetCellKey = isDefined(placement) ? getCellKey(placement.cell) : null;
   const revealedCandidates = collectRevealedCandidates(steps.at(revealIndex), patternCellKeys);
   const eliminatedCandidates = collectEliminatedCandidates(steps);
+  const placementHouse = getPlacementHouse(steps, revealIndex);
 
   return {
     ...emptyState,
-    patternCellKeys,
+    regionCellKeys: new Set(getRegionCells(placementHouse).map(getCellKey)),
+    patternCellKeys: isDefined(placementHouse) ? new Set() : patternCellKeys,
     patternValues: getPatternValues(steps, revealIndex),
     candidateCellKeys: new Set([
       ...patternCellKeys,

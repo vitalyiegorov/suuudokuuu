@@ -22,6 +22,7 @@ import type { ReactNode } from "react";
 import type { LayoutChangeEvent } from "react-native";
 
 interface Props {
+  readonly backdrop?: ReactNode;
   readonly children: ReactNode;
   readonly footer: ReactNode;
   readonly testID?: string;
@@ -34,7 +35,7 @@ const ChromeScrollPageFooterExtraReserve = 16;
 const TopFadeDistance = 24;
 const TopFadeScrollAnimation = { opacityInputRange: [0, TopFadeDistance] } as const;
 
-export const ChromeScrollPage = ({ children, footer, testID }: Props) => {
+export const ChromeScrollPage = ({ backdrop, children, footer, testID }: Props) => {
   const backdropRecompositeRef = useBackdropRecompositeRef();
   const { height, width } = useWindowDimensions();
   const [footerHeight, setFooterHeight] = useState(0);
@@ -43,7 +44,6 @@ export const ChromeScrollPage = ({ children, footer, testID }: Props) => {
     setFooterHeight(event.nativeEvent.layout.height);
   };
 
-  const isFooterInline = width > ContentWidthConstant.standard;
   const stickyContentInset = Math.max(
     ChromeScrollPageFooterMinReserve,
     footerHeight + ChromeScrollPageFooterExtraReserve,
@@ -53,39 +53,38 @@ export const ChromeScrollPage = ({ children, footer, testID }: Props) => {
     height < ShortScreenHeightConstant
       ? ChromeScrollPageShortContentInsetTop
       : ChromeScrollPageContentInsetTop;
-  const contentInsetBottom = isFooterInline ? 0 : stickyContentInset;
-  const contentStyles = [styles.content, isFooterInline && styles.inlineContent];
-  const scrollViewStyle = isFooterInline ? styles.inlineScrollView : styles.scrollView;
-  const footerBand = isFooterInline ? null : (
-    <StickyFooterBand contentStyle={styles.footer} edgeFadeProps={footerEdgeFadeProps}>
-      <View onLayout={handleFooterLayout}>{footer}</View>
-    </StickyFooterBand>
-  );
+  const scrollContentStyles = [
+    styles.scrollContent,
+    width > ContentWidthConstant.standard && styles.wideScrollContent,
+  ];
 
   return (
     <ScreenChromeWashAlphaContext value={1}>
       <View ref={backdropRecompositeRef} style={styles.frame} testID={testID}>
         <ScreenChromeThemeProvider>
           <ScreenChromeFrame>
-            <View style={contentStyles}>
+            {backdrop}
+
+            <View style={styles.content}>
               <ScreenChromeScrollView
-                contentContainerStyle={styles.scrollContent}
-                contentInsetBottom={contentInsetBottom}
+                contentContainerStyle={scrollContentStyles}
+                contentInsetBottom={stickyContentInset}
                 contentInsetMode="additive"
                 contentInsetTop={contentInsetTop}
                 showsVerticalScrollIndicator={false}
-                style={scrollViewStyle}
+                style={styles.scrollView}
               >
                 {children}
               </ScreenChromeScrollView>
-              {isFooterInline ? <View style={styles.inlineFooter}>{footer}</View> : null}
             </View>
             <EdgeFade
               height={AppScreenChromeConfig.topFadeHeight}
               position="top"
               scrollAnimation={TopFadeScrollAnimation}
             />
-            {footerBand}
+            <StickyFooterBand contentStyle={styles.footer} edgeFadeProps={footerEdgeFadeProps}>
+              <View onLayout={handleFooterLayout}>{footer}</View>
+            </StickyFooterBand>
           </ScreenChromeFrame>
         </ScreenChromeThemeProvider>
       </View>

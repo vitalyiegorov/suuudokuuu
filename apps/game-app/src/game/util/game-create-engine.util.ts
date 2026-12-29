@@ -6,6 +6,7 @@ export const gameCreateEngine = (
   state: Pick<
     CurrentRunType,
     | "candidates"
+    | "cellMarks"
     | "eliminatedCandidates"
     | "difficulty"
     | "inputMode"

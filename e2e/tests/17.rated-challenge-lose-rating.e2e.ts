@@ -20,13 +20,13 @@ test("17 rated challenge lose rating", async ({ suuudokuuu }) => {
     await core.expectIdText(
       ctx,
       "ChallengeResultScreenSelectors.OutcomeValue",
-      / · \d+\.\d\+? · /u,
+      / · SE \d+\.\d\+? · /u,
     );
   });
 
   await core.phase("try again", async () => {
     await core.tapId(ctx, "ChallengeTryAgainButtonSelectors.Root");
     await core.expectId(ctx, "GameScreenSelectors.Root");
-    await game.quitCurrentGame(ctx);
+    await game.quitChallengeRun(ctx);
   });
 });

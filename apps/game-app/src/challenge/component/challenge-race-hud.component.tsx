@@ -53,14 +53,17 @@ export const ChallengeRaceHud = () => {
     if (hasRivalFinished) {
       finishGameOnce(
         engine,
-        Effect.flatMap(CurrentRunService, (currentRunService) =>
-          currentRunService.finish(false, true),
+        Effect.andThen(
+          Effect.sync(() =>
+            router.replace({
+              pathname: "/challenge-lost",
+              params: { reason: ChallengeLossReasonEnum.Time },
+            }),
+          ),
+          Effect.flatMap(CurrentRunService, (currentRunService) =>
+            currentRunService.finish(false, true),
+          ),
         ),
-        () =>
-          router.replace({
-            pathname: "/challenge-lost",
-            params: { reason: ChallengeLossReasonEnum.Time },
-          }),
       );
     }
   }, [engine, hasRivalFinished]);

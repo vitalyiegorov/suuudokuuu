@@ -5,7 +5,10 @@ import { isDefined } from "@rnw-community/shared";
 
 import { KeyboardInput } from "../component/keyboard-input.component.tsx";
 import { GameContext } from "../context/game.context.ts";
+import { gameFindMarkKeyAction } from "../util/game-find-mark-key-action.util.ts";
 import { gameToggleInputMode } from "../util/game-toggle-input-mode.util.ts";
+
+import { useCanMarkCells } from "./use-can-mark-cells.hook.ts";
 
 import type { OnEventFn } from "@rnw-community/shared";
 import type { CellInterface, Sudoku } from "@suuudokuuu/generator";
@@ -49,9 +52,15 @@ export const useKeyboardControls = (
   onExit: OnEventFn<void>,
 ) => {
   const { engine } = use(GameContext);
-  const handleKeyPress = (event: NativeSyntheticEvent<{ readonly key: string }>) => {
-    const { key } = event.nativeEvent;
-    const { selectedCell, stepScript } = engine.getSnapshot();
+  const canMarkCells = useCanMarkCells();
+  const handleKeyPress = ({
+    nativeEvent: { key },
+  }: NativeSyntheticEvent<{ readonly key: string }>) => {
+    const { isWon, selectedCell, stepScript } = engine.getSnapshot();
+
+    if (isWon) {
+      return;
+    }
 
     if (isDefined(stepScript)) {
       if (key === "Escape") {
@@ -61,7 +70,11 @@ export const useKeyboardControls = (
       return;
     }
 
-    if (ArrowKeysConstant.has(key)) {
+    const markKeyAction = canMarkCells ? gameFindMarkKeyAction(engine, key) : null;
+
+    if (isDefined(markKeyAction)) {
+      markKeyAction();
+    } else if (ArrowKeysConstant.has(key)) {
       onSelectCell(getNextCellForArrowKey(key, engine.Sudoku, selectedCell));
     } else if (key === "Escape") {
       onExit();

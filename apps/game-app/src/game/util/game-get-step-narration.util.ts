@@ -36,11 +36,11 @@ type RegionSentenceType = (
 
 const hiddenPatterns: Partial<Record<HintRegionKindEnum, RegionSentenceType>> = {
   [HintRegionKindEnum.ROW]: (regionNumber, digitList, cellList) =>
-    msg`In row ${regionNumber}, ${digitList} fit only in ${cellList}.`,
+    msg`In row ${regionNumber}, the digits ${digitList} fit only in ${cellList}.`,
   [HintRegionKindEnum.COLUMN]: (regionNumber, digitList, cellList) =>
-    msg`In column ${regionNumber}, ${digitList} fit only in ${cellList}.`,
+    msg`In column ${regionNumber}, the digits ${digitList} fit only in ${cellList}.`,
   [HintRegionKindEnum.BOX]: (regionNumber, digitList, cellList) =>
-    msg`In box ${regionNumber}, ${digitList} fit only in ${cellList}.`,
+    msg`In box ${regionNumber}, the digits ${digitList} fit only in ${cellList}.`,
 };
 
 const nakedStrikes: Partial<Record<HintRegionKindEnum, RegionSentenceType>> = {
@@ -190,9 +190,8 @@ const getPlaceNarration = (
   const placement = revealStep?.narration.placement;
 
   if (
-    stepIndex <= 1 ||
-    steps.at(stepIndex - 2)?.kind !== StepScriptStepKindEnum.StrikeCandidates ||
-    !isDefined(revealStep) ||
+    stepIndex === 0 ||
+    revealStep?.kind !== StepScriptStepKindEnum.RevealCandidates ||
     !isDefined(placement)
   ) {
     return msg`Place ${valueList} in the marked cell.`;

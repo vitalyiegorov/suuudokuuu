@@ -1,3 +1,4 @@
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import LucideCheck from "lucide-react-native/icons/check";
 import { use } from "react";
 import { View } from "react-native";
@@ -26,19 +27,15 @@ export const DailyWeekDayCircle = ({ dayOfMonth, isToday, state }: Props) => {
   const { hint, primary } = theme.colors.text;
   const accentColor = applyColorAlpha(theme.colors.accent, 1);
   const circleStyleByState: Record<DailyWeekDayStateEnum, StyleProp<ViewStyle>> = {
+    [DailyWeekDayStateEnum.BEFORE_FIRST_GAME]: null,
     [DailyWeekDayStateEnum.SOLVED]: { backgroundColor: theme.colors.ink },
-    [DailyWeekDayStateEnum.MISSED]: [
-      styles.missed,
-      { borderColor: applyColorAlpha(primary, DailyTintAlpha.missedBorder) },
-    ],
+    [DailyWeekDayStateEnum.MISSED]: null,
     [DailyWeekDayStateEnum.TODAY]: [styles.today, { borderColor: accentColor }],
     [DailyWeekDayStateEnum.TODAY_SOLVED]: { backgroundColor: accentColor },
-    [DailyWeekDayStateEnum.UPCOMING]: [
-      styles.upcoming,
-      { borderColor: applyColorAlpha(primary, DailyTintAlpha.upcomingBorder) },
-    ],
+    [DailyWeekDayStateEnum.UPCOMING]: null,
   };
   const contentColorByState: Record<DailyWeekDayStateEnum, string> = {
+    [DailyWeekDayStateEnum.BEFORE_FIRST_GAME]: hint,
     [DailyWeekDayStateEnum.SOLVED]: theme.colors.inkText,
     [DailyWeekDayStateEnum.MISSED]: hint,
     [DailyWeekDayStateEnum.TODAY]: primary,
@@ -53,6 +50,7 @@ export const DailyWeekDayCircle = ({ dayOfMonth, isToday, state }: Props) => {
     : "transparent";
   const haloStyles = [styles.halo, { borderColor: haloColor }];
   const circleStyles = [styles.circle, circleStyleByState[state]];
+  const missedMarkStyles = [styles.missedMark, { backgroundColor: hint }];
   const dayOfMonthStyles = [
     styles.dayOfMonth,
     isToday && styles.dayOfMonthToday,
@@ -65,8 +63,14 @@ export const DailyWeekDayCircle = ({ dayOfMonth, isToday, state }: Props) => {
         {isSolved ? (
           <LucideCheck color={contentColor} size={CheckIconSize} strokeWidth={CheckStrokeWidth} />
         ) : (
-          <BlackText style={dayOfMonthStyles}>{dayOfMonth}</BlackText>
+          <BlackText
+            maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+            style={dayOfMonthStyles}
+          >
+            {dayOfMonth}
+          </BlackText>
         )}
+        {state === DailyWeekDayStateEnum.MISSED ? <View style={missedMarkStyles} /> : null}
       </View>
     </View>
   );

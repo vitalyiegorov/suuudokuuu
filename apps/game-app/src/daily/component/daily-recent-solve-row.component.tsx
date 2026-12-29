@@ -8,13 +8,13 @@ import { isDefined } from "@rnw-community/shared";
 import { applyColorAlpha } from "../../@generic/util/apply-color-alpha.util.ts";
 import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
 import { BlackText } from "../../chrome/component/black-text.component.tsx";
+import { HistoryDifficultyMeter } from "../../history/component/history-difficulty-meter.component.tsx";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { DailyTintAlpha } from "../constant/daily-tint-alpha.constant.ts";
 import { DailyRecentSolveRowSelectorsEnum } from "../enum/daily-recent-solve-row-selectors.enum.ts";
 import { DailyRecentSolveRowStyles as styles } from "../style/daily-recent-solve-row.style.ts";
 import { dailyGetDateString } from "../util/daily-get-date-string.util.ts";
 
-import { DailyDifficultyBars } from "./daily-difficulty-bars.component.tsx";
 import { DailyRecentSolveResult } from "./daily-recent-solve-result.component.tsx";
 
 import type { DailyCompletedDayInterface } from "../interface/daily-completed-day.interface.ts";
@@ -62,10 +62,7 @@ export const DailyRecentSolveRow = ({ day, hasTopDivider }: Props) => {
         </BlackText>
 
         <View style={styles.difficulty}>
-          <DailyDifficultyBars
-            color={applyColorAlpha(primary, DailyTintAlpha.secondaryText)}
-            difficulty={day.difficulty}
-          />
+          <HistoryDifficultyMeter difficulty={day.difficulty} />
 
           <BlackText style={difficultyTextStyles}>
             {t(getDifficultyMessage(day.difficulty))}

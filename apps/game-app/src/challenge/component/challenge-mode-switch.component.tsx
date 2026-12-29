@@ -15,18 +15,17 @@ import Animated, {
 } from "react-native-reanimated";
 import { useUnistyles } from "react-native-unistyles";
 
-import { emptyFn } from "@rnw-community/shared";
-
 import { useReduceMotion } from "../../preference/hook/use-reduce-motion.hook.ts";
+import { useSaveSettings } from "../../preference/hook/use-save-settings.hook.ts";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
 import { useVibration } from "../../preference/hook/use-vibration.hook.ts";
-import { updateSettings } from "../../preference/util/update-settings.util.ts";
 import { ChallengeModeSwitchSelectorsEnum } from "../enum/challenge-mode-switch-selectors.enum.ts";
 import { ChallengeModeSwitchStyles as styles } from "../style/challenge-mode-switch.style.ts";
 
 const AnimatedPressable = createAnimatedComponent(Pressable);
 
-const GlyphSize = 11;
+const GlyphSize = 14;
+const TouchSlop = 5;
 const PressedScale = 0.94;
 const ColorDurationMs = 180;
 const PressDurationMs = 90;
@@ -36,6 +35,7 @@ export const ChallengeModeSwitch = () => {
   const { t } = useLingui();
   const { theme } = useUnistyles();
   const [, hapticImpact] = useVibration();
+  const saveSettings = useSaveSettings();
   const isChallengeMode = useSettings().lastGameChallengeMode;
   const isMotionReduced = useReduceMotion();
   const colorDurationMs = isMotionReduced ? InstantDurationMs : ColorDurationMs;
@@ -50,7 +50,7 @@ export const ChallengeModeSwitch = () => {
 
   const handlePress = () => {
     hapticImpact(ImpactFeedbackStyle.Light);
-    void updateSettings({ lastGameChallengeMode: !isChallengeMode }).catch(emptyFn);
+    saveSettings({ lastGameChallengeMode: !isChallengeMode });
   };
   const handlePressIn = () => {
     pressed.set(withTiming(1, { duration: pressDurationMs }));
@@ -75,12 +75,16 @@ export const ChallengeModeSwitch = () => {
     ],
   }));
   const contentAnimatedStyles = useAnimatedStyle(() => ({
-    color: interpolateColor(progress.value, [0, 1], [theme.colors.text.hint, theme.colors.inkText]),
+    color: interpolateColor(
+      progress.value,
+      [0, 1],
+      [theme.colors.text.primary, theme.colors.inkText],
+    ),
   }));
 
   const chipStyles = [resolveUnistyleForAnimated(styles.chip), chipAnimatedStyles];
   const labelStyles = [resolveUnistyleForAnimated(styles.label), contentAnimatedStyles];
-  const glyphColor = isChallengeMode ? theme.colors.inkText : theme.colors.text.hint;
+  const glyphColor = isChallengeMode ? theme.colors.inkText : theme.colors.text.primary;
   const glyphFill = isChallengeMode ? glyphColor : "transparent";
   const accessibilityState = { checked: isChallengeMode };
 
@@ -91,6 +95,7 @@ export const ChallengeModeSwitch = () => {
       accessibilityLabel={t`Challenge mode`}
       accessibilityRole="switch"
       accessibilityState={accessibilityState}
+      hitSlop={TouchSlop}
       onPress={handlePress}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}

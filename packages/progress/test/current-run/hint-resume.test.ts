@@ -58,14 +58,24 @@ describe("committed hint deductions", () => {
 
         engine.undo();
         yield* service.undo(
-          Struct.pick(engine.serialize(), ["sudokuString", "candidates", "eliminatedCandidates"]),
+          Struct.pick(engine.serialize(), [
+            "sudokuString",
+            "candidates",
+            "cellMarks",
+            "eliminatedCandidates",
+          ]),
         );
 
         expect(Option.getOrThrow(yield* service.get).eliminatedCandidates).toStrictEqual({});
 
         engine.redo();
         yield* service.redo(
-          Struct.pick(engine.serialize(), ["sudokuString", "candidates", "eliminatedCandidates"]),
+          Struct.pick(engine.serialize(), [
+            "sudokuString",
+            "candidates",
+            "cellMarks",
+            "eliminatedCandidates",
+          ]),
         );
 
         const persistedRun = Option.getOrThrow(yield* service.get);

@@ -5,11 +5,10 @@ import { useEffect } from "react";
 import { Appearance, Platform } from "react-native";
 import { UnistylesRuntime } from "react-native-unistyles";
 
-import { emptyFn, isDefined } from "@rnw-community/shared";
+import { isDefined } from "@rnw-community/shared";
 
 import { useReduceMotion } from "../../preference/hook/use-reduce-motion.hook.ts";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
-import { updateSettings } from "../../preference/util/update-settings.util.ts";
 import { ThemeContext } from "../context/theme.context.ts";
 import { useCustomThemes } from "../hook/use-custom-themes.hook.ts";
 import { isCustomThemeId } from "../type-guard/is-custom-theme-id.type-guard.ts";
@@ -17,7 +16,7 @@ import { getTheme } from "../util/get-theme.util.ts";
 import { getUnistylesThemeName } from "../util/get-unistyles-theme-name.util.ts";
 
 import type { ThemeIdType } from "../type/theme-id.type.ts";
-import type { SettingsType, CustomThemeType } from "@suuudokuuu/progress";
+import type { CustomThemeType } from "@suuudokuuu/progress";
 import type { ThemeInterface } from "@suuudokuuu/theme";
 import type { ReactNode } from "react";
 
@@ -77,10 +76,6 @@ export const ThemeProvider = ({ children }: Props) => {
     Appearance.setColorScheme(colorScheme);
   }, [colorScheme]);
 
-  const changeTheme = (theme: SettingsType["theme"]) => {
-    void updateSettings({ theme }).catch(emptyFn);
-  };
-
   const theme = resolveTheme(selectedTheme, colorScheme, activeCustomTheme);
   const navigationTheme = colorScheme === ColorSchemaEnum.Light ? DefaultTheme : DarkTheme;
   const fullNavigationTheme = {
@@ -90,7 +85,7 @@ export const ThemeProvider = ({ children }: Props) => {
       background: theme.colors.background,
     },
   };
-  const value = { changeTheme, colorScheme, theme };
+  const value = { colorScheme, theme };
 
   return (
     <ThemeContext value={value}>

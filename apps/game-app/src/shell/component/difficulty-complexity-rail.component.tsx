@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { ImpactFeedbackStyle } from "expo-haptics";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { View } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 
@@ -35,26 +35,26 @@ interface Props {
 export const DifficultyComplexityRail = ({ difficulty, onChange }: Props) => {
   const { i18n, t } = useLingui();
   const [, hapticImpact] = useVibration();
-  const requestedDifficultyRef = useRef(difficulty);
-  const optionCount = Difficulties.length;
+  const unstoredDifficultyRef = useRef<DifficultyEnum | null>(null);
   const isRightToLeft = i18nIsRightToLeftLocale(i18n.locale);
   const selectedIndex = Difficulties.indexOf(difficulty);
-  const difficultyStopFraction = (selectedIndex + 0.5) / optionCount;
+  const difficultyStopFraction = (selectedIndex + 0.5) / Difficulties.length;
+
+  useEffect(() => {
+    const { current: unstoredDifficulty } = unstoredDifficultyRef;
+    unstoredDifficultyRef.current = unstoredDifficulty === difficulty ? null : unstoredDifficulty;
+  }, [difficulty]);
 
   const setSelectedDifficulty = (newDifficulty: DifficultyEnum) => {
-    if (newDifficulty !== requestedDifficultyRef.current) {
+    if (newDifficulty !== (unstoredDifficultyRef.current ?? difficulty)) {
       hapticImpact(ImpactFeedbackStyle.Light);
-    }
-
-    if (newDifficulty !== requestedDifficultyRef.current || newDifficulty !== difficulty) {
-      requestedDifficultyRef.current = newDifficulty;
+      unstoredDifficultyRef.current = newDifficulty;
       onChange(newDifficulty);
     }
   };
 
-  const commitDifficultyIndex = (newDifficultyIndex: number) => {
+  const commitDifficultyIndex = (newDifficultyIndex: number) =>
     setSelectedDifficulty(Difficulties[newDifficultyIndex] ?? difficulty);
-  };
 
   const { difficultyProgressValue, handleRailLayout, railGesture, railWidth } =
     useDifficultyComplexityRailGesture({
@@ -62,7 +62,7 @@ export const DifficultyComplexityRail = ({ difficulty, onChange }: Props) => {
       isRightToLeft,
       maxDifficultyIndex: DifficultyComplexitySliderMaxIndex,
       onCommitDifficultyIndex: commitDifficultyIndex,
-      optionCount,
+      optionCount: Difficulties.length,
     });
 
   const currentDifficultyLabel = t(getDifficultyMessage(difficulty));

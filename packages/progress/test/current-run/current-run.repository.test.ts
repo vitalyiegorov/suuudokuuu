@@ -2,7 +2,7 @@ import { expect } from "bun:test";
 
 import { describe, it } from "@effect/vitest";
 import { TimelineEventKindEnum } from "@suuudokuuu/encoder";
-import { DifficultyEnum } from "@suuudokuuu/generator";
+import { CellMarkEnum, DifficultyEnum } from "@suuudokuuu/generator";
 import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import { makeTestSqlLayer } from "@suuudokuuu/test-kit";
 import * as Effect from "effect/Effect";
@@ -18,7 +18,7 @@ import { trackInvalidations } from "../@generic/util/track-invalidations.util.ts
 import type { CurrentRunType } from "../../src/current-run/type/current-run.type.ts";
 
 const currentRun: CurrentRunType = {
-  sudokuString: "530070000600195000098000060800060003400803001700020006060000280000419005000080079",
+  sudokuString: "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
   difficulty: DifficultyEnum.Medium,
   rating: 2.6,
   isRatingCeiling: false,
@@ -33,6 +33,7 @@ const currentRun: CurrentRunType = {
   inputMode: "candidate",
   candidates: { "2": [1, 2, 4] },
   eliminatedCandidates: { "0-2": [3, 5] },
+  cellMarks: { "0-2": CellMarkEnum.PURPLE, "8-8": CellMarkEnum.YELLOW },
   timelineEvents: [
     {
       kind: TimelineEventKindEnum.Cell,

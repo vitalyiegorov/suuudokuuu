@@ -16,11 +16,11 @@ const getRemainingValueNarration = (value: string): MessageDescriptor =>
 
 const hiddenSingleNarrations: Partial<Record<HintRegionKindEnum, UnitPlacementNarrationType>> = {
   [HintRegionKindEnum.ROW]: (value, regionNumber) =>
-    msg`In row ${regionNumber}, ${value} fits only in the marked cell.`,
+    msg`In row ${regionNumber}, the digit ${value} fits only in the marked cell.`,
   [HintRegionKindEnum.COLUMN]: (value, regionNumber) =>
-    msg`In column ${regionNumber}, ${value} fits only in the marked cell.`,
+    msg`In column ${regionNumber}, the digit ${value} fits only in the marked cell.`,
   [HintRegionKindEnum.BOX]: (value, regionNumber) =>
-    msg`In box ${regionNumber}, ${value} fits only in the marked cell.`,
+    msg`In box ${regionNumber}, the digit ${value} fits only in the marked cell.`,
 };
 
 const fullHouseNarrations: Partial<Record<HintRegionKindEnum, UnitPlacementNarrationType>> = {

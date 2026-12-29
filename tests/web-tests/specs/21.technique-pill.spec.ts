@@ -12,8 +12,11 @@ import { SharedLinksConstant } from "../src/share/constant/shared-links.constant
 import { openSharedPuzzle } from "../src/share/util/open-shared-puzzle.util.ts";
 
 const gameScreenTimeoutMilliseconds = 15000;
+const pillGoneTimeoutMilliseconds = 10000;
 
-test("shows the technique pill after a correct move in a normal run", async ({ page }) => {
+test("shows the technique pill for a moment after a correct move in a normal run", async ({
+  page,
+}) => {
   await launchHome(page);
   await openSharedPuzzle(page, SharedLinksConstant.revealHintPuzzle);
   await page.getByTestId(SharedScreenSelectorsEnum.ConfirmButton).click();
@@ -26,4 +29,7 @@ test("shows the technique pill after a correct move in a normal run", async ({ p
   await page.getByTestId(getValueButtonTestId(1)).click();
 
   await expect(gameScreen.getByTestId(ChallengeRaceBadgeSelectorsEnum.Root)).toBeVisible();
+  await expect(gameScreen.getByTestId(ChallengeRaceBadgeSelectorsEnum.Root)).toHaveCount(0, {
+    timeout: pillGoneTimeoutMilliseconds,
+  });
 });

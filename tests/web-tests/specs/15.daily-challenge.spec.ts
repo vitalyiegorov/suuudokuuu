@@ -163,7 +163,9 @@ test("offers today’s puzzle on a fresh profile", async ({ page }) => {
     "aria-label",
     "0 day streak",
   );
-  await expect(dailyScreen.getByTestId(DailyWeekCardSelectorsEnum.BestStreak)).toHaveCount(0);
+  await expect(dailyScreen.getByTestId(DailyWeekCardSelectorsEnum.BestStreak)).toHaveText(
+    "Solve the daily puzzle every day to build a streak.",
+  );
   await expect(
     dailyScreen.getByTestId(`${DailyWeekDaySelectorsEnum.Root}.${todayDayNumber}`),
   ).toHaveAttribute("aria-label", /Today$/u);
@@ -171,7 +173,7 @@ test("offers today’s puzzle on a fresh profile", async ({ page }) => {
     dailyScreen.getByTestId(`${DailyWeekDaySelectorsEnum.Root}.${todayDayNumber + 1}`),
   ).toHaveAttribute("aria-label", /Upcoming$/u);
   await expect(dailyScreen.getByTestId(DailyTodaySummarySelectorsEnum.Root)).toBeVisible();
-  await expect(dailyScreen.getByTestId(DailyRecentSolvesSelectorsEnum.Empty)).toBeVisible();
+  await expect(dailyScreen.getByTestId(DailyRecentSolvesSelectorsEnum.Root)).toHaveCount(0);
   await expect(dailyScreen.getByTestId(DailyScreenSelectorsEnum.ActionButton)).toHaveText(
     "Play today",
   );

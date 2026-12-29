@@ -25,17 +25,17 @@ test("14 infinity difficulty run", async ({ suuudokuuu }) => {
     await scrollTo(ctx.screen, core.byText(ctx.screen, "World-record puzzles"));
     await game.startNewGame(ctx);
     await core.expectNoId(ctx, "GameScreenSelectors.Level");
-    await pausedDetails(ctx, /Infinity · \d+\.\d\+? · /iu);
+    await pausedDetails(ctx, /Infinity · SE \d+\.\d\+? · /iu);
   });
 
   await core.phase("shared infinity puzzle", async () => {
     await core.openLink(ctx, "suuudokuuu://shared/_MAMJlEGYQgogQQwoQHLAZUKyZ9jOXdg");
     await core.expectId(ctx, "SharedScreenSelectors.Root");
     await core.expectId(ctx, "SharedScreenSelectors.Meta");
-    await core.expectText(ctx, "Infinity · 11.9");
+    await core.expectText(ctx, "Infinity · SE 11.9");
     await core.tapId(ctx, "SharedScreenSelectors.ConfirmButton");
     await core.expectId(ctx, "GameScreenSelectors.Root");
     await core.expectNoId(ctx, "GameScreenSelectors.Level");
-    await pausedDetails(ctx, /Infinity · 11\.9/iu);
+    await pausedDetails(ctx, /Infinity · SE 11\.9/iu);
   });
 });

@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { SharedPayloadKindEnum } from "@suuudokuuu/encoder";
+import { SharedPayloadKindEnum, TimelineEventKindEnum } from "@suuudokuuu/encoder";
 import { gameStateToString, getDayStreak, isHintFreeRun } from "@suuudokuuu/progress";
 import { Redirect } from "expo-router";
 
@@ -7,6 +7,9 @@ import { isPositiveNumber } from "@rnw-community/shared";
 
 import { HomeHrefConstant } from "../../@generic/constant/home-href.constant.ts";
 import { getLevelRatingText } from "../../@generic/util/get-level-rating-text.util.ts";
+import { getMistakesValueText } from "../../@generic/util/get-mistakes-value-text.util.ts";
+import { UkraineSupportCard } from "../../chrome/component/ukraine-support-card.component.tsx";
+import { WinConfetti } from "../../chrome/component/win-confetti.component.tsx";
 import { ChallengeRunSummary } from "../../challenge/component/challenge-run-summary.component.tsx";
 import { getChallengeRecordingSummary } from "../../challenge/util/get-challenge-recording-summary.util.ts";
 import { isChallengeRecording } from "../../challenge/util/is-challenge-recording.util.ts";
@@ -14,7 +17,7 @@ import { DailyStreakSummary } from "../../daily/component/daily-streak-summary.c
 import { getTimelineCellSteps } from "../../game/util/get-timeline-cell-steps.util.ts";
 import { CompletedGameTechniqueSummary } from "../../history/component/completed-game-technique-summary.component.tsx";
 import { usePlayerStats } from "../../history/hook/use-player-stats.hook.ts";
-import { CompletedGameResultDetails } from "../component/completed-game-result-details.component.tsx";
+import { CompletedGameMetrics } from "../component/completed-game-metrics.component.tsx";
 import { GameResultPage } from "../component/game-result-page.component.tsx";
 import { WinnerCalmResultHero } from "../component/winner-calm-result-hero.component.tsx";
 import { WinnerResultHero } from "../component/winner-result-hero.component.tsx";
@@ -40,14 +43,16 @@ export const WinnerScreen = () => {
     gameState;
 
   const scoreText = new Intl.NumberFormat(i18n.locales).format(score);
-  const hintFreeDescriptor = mistakes === 0 ? t`Clean win` : t`Completed`;
   const isHintFree = isHintFreeRun(gameState);
-  const winDescriptor = isHintFree ? hintFreeDescriptor : t`Solved with hints`;
+  const winDescriptor = isHintFree && mistakes === 0 ? t`Clean win` : t`Completed`;
   const calmDescriptor = isHintFree ? t`Solved` : t`Solved with hints`;
   const levelText = getLevelRatingText(completedGameResult.difficultyText, rating, isRatingCeiling);
   const scoredDescriptorText = `${winDescriptor} · ${levelText} · ${completedGameResult.mistakesTypeText}`;
   const calmDescriptorText = `${calmDescriptor} · ${levelText}`;
   const moveCount = getTimelineCellSteps(gameState.timelineEvents).length;
+  const hintCount = gameState.timelineEvents.filter(
+    ({ kind }) => kind === TimelineEventKindEnum.Hint,
+  ).length;
   const dailyStreak = isPositiveNumber(gameState.dailyDayNumber)
     ? getDayStreak(dailyCompletedDayNumbers, gameState.dailyDayNumber)
     : 0;
@@ -63,6 +68,7 @@ export const WinnerScreen = () => {
     />
   ) : (
     <CompletedGameTechniqueSummary
+      variant="result"
       encodedState={gameStateToString(gameState, SharedPayloadKindEnum.Handoff)}
     />
   );
@@ -78,21 +84,29 @@ export const WinnerScreen = () => {
   );
 
   return (
-    <GameResultPage footer={footer} testID={WinnerScreenSelectorsEnum.Root}>
+    <GameResultPage
+      backdrop={<WinConfetti />}
+      footer={footer}
+      testID={WinnerScreenSelectorsEnum.Root}
+    >
       {resultHero}
+
+      <CompletedGameMetrics
+        mistakesTestID={WinnerScreenSelectorsEnum.MistakesValue}
+        mistakesText={getMistakesValueText(mistakes, gameState.maxMistakes)}
+        timeTestID={WinnerScreenSelectorsEnum.TimeValue}
+        timeText={timeText}
+        {...(isPositiveNumber(hintCount) && {
+          hintsTestID: WinnerScreenSelectorsEnum.HintsValue,
+          hintsText: String(hintCount),
+        })}
+      />
 
       {dailySummary}
 
       {runSummary}
 
-      <CompletedGameResultDetails
-        resultContext="winner"
-        mistakes={mistakes}
-        mistakesTestID={WinnerScreenSelectorsEnum.MistakesValue}
-        timeTestID={WinnerScreenSelectorsEnum.TimeValue}
-        timeText={timeText}
-        ukraineSupportTestID={WinnerScreenSelectorsEnum.UkraineSupportCta}
-      />
+      <UkraineSupportCard testID={WinnerScreenSelectorsEnum.UkraineSupportCta} />
     </GameResultPage>
   );
 };

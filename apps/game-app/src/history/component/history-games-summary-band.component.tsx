@@ -17,7 +17,7 @@ interface Props {
 }
 
 export const HistoryGamesSummaryBand = ({ stats }: Props) => {
-  const { t } = useLingui();
+  const { i18n, t } = useLingui();
   const {
     bestScore,
     bestTime,
@@ -37,7 +37,8 @@ export const HistoryGamesSummaryBand = ({ stats }: Props) => {
   const hasHardcoreWins = hardcoreWon > 0;
   const hasChallenges = challengesWon + challengesLost > 0;
   const winRateText = `${historyGetWinRate(gamesWon, gamesCompleted)}%`;
-  const bestScoreText = bestScore > 0 ? String(bestScore) : HistoryMissingValueText;
+  const bestScoreText =
+    bestScore > 0 ? new Intl.NumberFormat(i18n.locales).format(bestScore) : HistoryMissingValueText;
   const bestTimeValueText = bestTime > 0 ? bestTimeText : HistoryMissingValueText;
   const challengesText = `${challengesWon}/${challengesWon + challengesLost}`;
 

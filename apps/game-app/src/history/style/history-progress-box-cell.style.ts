@@ -6,10 +6,12 @@ export const HistoryProgressBoxCellStyles = StyleSheet.create((theme) => ({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   cell: {
+    alignItems: "flex-start",
     flexBasis: "30%",
     flexGrow: 1,
-    height: 74,
+    gap: 2,
     justifyContent: "space-between",
+    minHeight: 74,
     paddingBottom: 10,
     paddingHorizontal: 12,
     paddingTop: 11,
@@ -24,16 +26,6 @@ export const HistoryProgressBoxCellStyles = StyleSheet.create((theme) => ({
   rightLine: {
     borderEndColor: theme.colors.surface.border,
     borderEndWidth: StyleSheet.hairlineWidth,
-  },
-  selectedCell: {
-    backgroundColor: theme.colors.ink,
-  },
-  selectedLabel: {
-    color: theme.colors.inkText,
-    opacity: 0.6,
-  },
-  selectedValue: {
-    color: theme.colors.inkText,
   },
   value: {
     color: theme.colors.text.primary,

@@ -86,17 +86,13 @@ msgstr "快 {durationText}"
 msgid "{durationText} slower"
 msgstr "慢 {durationText}"
 
-#: src/play/screen/pause.screen.tsx
+#: src/play/component/pause-screen-progress-card.component.tsx
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} 已填"
 
 #: src/setting/component/theme-editor-contrast-warnings.component.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{backgroundLabel}上的{foregroundLabel}：{contrastRatioText} — 最低 {minimumRatio}"
-
-#: src/history/component/history-difficulty.component.tsx
-msgid "{gamesCompleted, plural, one {# game played} other {# games played}}"
-msgstr "{gamesCompleted, plural, one {已玩 # 局} other {已玩 # 局}}"
 
 #: src/history/component/completed-game-technique-summary.component.tsx
 msgid "{hintCount, plural, one {# hint} other {# hints}}"
@@ -235,13 +231,16 @@ msgstr "AIC"
 msgid "All"
 msgstr "全部"
 
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "all color marks cleared"
+msgstr "所有颜色标记已清除"
+
 #: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "All of a number (1-9)"
 msgstr "某个数字的所有格（1-9）"
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "All progress will be lost"
 msgstr "所有进度都会丢失"
@@ -299,12 +298,12 @@ msgstr "这条链至少有一端必须为真。"
 msgid "Attempts to load the latest development build again"
 msgstr "再次尝试加载最新开发版本"
 
+#: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Average"
 msgstr "平均"
 
-#: src/history/component/history-solver-profile.component.tsx
+#: src/history/component/history-solver-profile-subtitle.component.tsx
 msgid "Avg recent {averageRecentSeText} · Most played {mostPlayedDifficultyText}"
 msgstr "近期均值 {averageRecentSeText} · 最常玩 {mostPlayedDifficultyText}"
 
@@ -343,7 +342,7 @@ msgstr "Bahasa Indonesia"
 msgid "Balanced digits for most players"
 msgstr "适合大多数玩家的均衡数字大小"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Balanced solve"
 msgstr "均衡解题"
 
@@ -368,23 +367,35 @@ msgstr "想得巧，落得快..."
 msgid "Best score"
 msgstr "最高分"
 
+#: src/history/component/history-progress-box.component.tsx
+msgid "Best score and best time count only wins without hints. Averages count every win."
+msgstr "最高分和最佳时间只计算未使用提示的胜局。计算平均值时，所有胜局都计入在内。"
+
+#: src/history/component/completed-game-technique-summary.component.tsx
 #: src/history/component/history-techniques.component.tsx
 msgid "Best technique"
 msgstr "最佳技巧"
 
+#: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Best time"
 msgstr "最佳时间"
 
 #: src/app/loser.tsx
-#: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Better luck next time!"
 msgstr "下次好运！"
 
 #: src/history/constant/se-rating-bands.constant.ts
 msgid "Beyond the ceiling"
 msgstr "超出上限"
+
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "blue circle"
+msgstr "蓝色圆形"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "blue circles cleared"
+msgstr "蓝色圆形已清除"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Board cells"
@@ -437,8 +448,8 @@ msgstr "平静游戏"
 #: src/challenge/screen/shared.screen.tsx
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-share-game.hook.ts
+#: src/play/hook/use-clear-marks.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 #: src/setting/component/settings-backup-import-row.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
@@ -543,7 +554,6 @@ msgid "Classic"
 msgstr "经典"
 
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Clean"
 msgstr "零失误"
 
@@ -554,6 +564,61 @@ msgstr "清爽的黑白棋盘"
 #: src/play/screen/winner.screen.tsx
 msgid "Clean win"
 msgstr "完胜"
+
+#: src/history/component/history-progress-box.component.tsx
+msgid "Clean wins"
+msgstr "零失误获胜"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+#: src/play/component/game-mark-pad.component.tsx
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear"
+msgstr "清除"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Clear all"
+msgstr "全部清除"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all blue circles"
+msgstr "清除所有蓝色圆形"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all blue circles?"
+msgstr "清除所有蓝色圆形？"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all color marks"
+msgstr "清除所有颜色标记"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all color marks?"
+msgstr "清除所有颜色标记？"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all orange squares"
+msgstr "清除所有橙色方块"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all orange squares?"
+msgstr "清除所有橙色方块？"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all purple diamonds"
+msgstr "清除所有紫色菱形"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all purple diamonds?"
+msgstr "清除所有紫色菱形？"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all yellow triangles"
+msgstr "清除所有黄色三角形"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all yellow triangles?"
+msgstr "清除所有黄色三角形？"
 
 #: src/import/component/import-cell-pad.component.tsx
 msgid "Clear cell"
@@ -567,6 +632,23 @@ msgstr "关闭"
 #: src/game/component/hint-panel-header.component.tsx
 msgid "Close hint"
 msgstr "关闭提示"
+
+#: src/setting/component/settings-guidance-section.component.tsx
+msgid "Color cells to follow an idea"
+msgstr "给单元格上色，理清思路"
+
+#: src/game/component/mark-mode-button.component.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
+msgid "Color marks"
+msgstr "颜色标记"
+
+#: src/game/util/game-toggle-mark-mode.util.ts
+msgid "Color marks off"
+msgstr "颜色标记已关闭"
+
+#: src/game/util/game-toggle-mark-mode.util.ts
+msgid "Color marks on, {markLabel}"
+msgstr "颜色标记已开启，{markLabel}"
 
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Colorblind safe"
@@ -634,6 +716,10 @@ msgstr "出现矛盾，因此 {cell} 不是 {value}。"
 msgid "Copy a puzzle link or 81 digits, then paste again"
 msgstr "复制谜题链接或 81 位数字后再粘贴"
 
+#: src/game/component/hint-cost.component.tsx
+msgid "Cost: {stepCost, plural, one {# point so far} other {# points so far}}, {fullCost} with the final move."
+msgstr "{stepCost, plural, other {目前已扣 # 分，完成最后一步共扣 {fullCost} 分。}}"
+
 #: src/import/component/import-status.component.tsx
 msgid "Couldn't find a sudoku grid"
 msgstr "未找到数独网格"
@@ -688,7 +774,7 @@ msgstr "深色叠加层"
 msgid "Dead even"
 msgstr "完全平局"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Deep focus"
 msgstr "深度专注"
 
@@ -742,6 +828,10 @@ msgstr "关闭设置提示"
 #: src/setting/component/settings-display-section.component.tsx
 msgid "Display"
 msgstr "显示"
+
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Done"
+msgstr "完成"
 
 #: src/shell/component/beta-install-actions.component.tsx
 msgid "Download for Android"
@@ -839,7 +929,7 @@ msgstr "突出显示的单元格中的每种可能性都会使标记的单元格
 msgid "Expert"
 msgstr "专家"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Expert grid"
 msgstr "专家棋盘"
 
@@ -892,7 +982,7 @@ msgstr "跟随系统"
 msgid "Follow the chain {path}. \"=\" is a strong link (at least one end is true) and \"−\" is a weak link (both ends cannot be true), so one end of the chain is always true."
 msgstr "沿着链 {path} 推理。“=”是强链（至少一端为真），“−”是弱链（两端不能同时为真），所以链的某一端总为真。"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Forcing chains"
 msgstr "强制链"
 
@@ -941,7 +1031,7 @@ msgstr "文件中的游戏、统计和主题现已在此设备上。"
 msgid "General"
 msgstr "通用"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Gentle start"
 msgstr "轻松开始"
 
@@ -984,11 +1074,14 @@ msgstr "已选择困难。从历史记录中逐步回放已完成的谜题，查
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Hardcore"
 msgstr "硬核"
+
+#: src/history/component/history-progress-box.component.tsx
+msgid "Hardcore wins"
+msgstr "硬核获胜"
 
 #: src/history/component/history-solver-profile.component.tsx
 msgid "Hardest solve"
@@ -1050,12 +1143,18 @@ msgstr "提示"
 msgid "Hint text"
 msgstr "提示文字"
 
+#: src/play/component/completed-game-metrics.component.tsx
+msgid "Hints"
+msgstr "提示"
+
 #: src/setting/component/settings-guidance-section.component.tsx
 msgid "Hints on the hardest puzzles"
 msgstr "最难数独中的提示"
 
 #: src/challenge/component/challenge-result-home-button.component.tsx
+#: src/play/component/game-actions.component.tsx
 #: src/play/component/loser-screen-actions.component.tsx
+#: src/play/component/pause-screen-actions.component.tsx
 #: src/play/component/winner-screen-actions.component.tsx
 msgid "Home"
 msgstr "首页"
@@ -1112,55 +1211,55 @@ msgid "Import backup?"
 msgstr "导入备份？"
 
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in column {columnNumber}."
+msgid "In box {boxNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in column {columnNumber}."
 msgstr "在宫 {boxNumber} 中，{valueList} 只能填入突出显示的单元格，而它们都位于第 {columnNumber} 列。"
 
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
+msgid "In box {boxNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
 msgstr "在宫 {boxNumber} 中，{valueList} 只能填入突出显示的单元格，而它们都位于第 {rowNumber} 行。"
 
-#: src/game/util/game-get-step-narration.util.ts
-msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
-msgstr "在宫 {regionNumber} 中，数字 {digitList} 只能填入单元格 {cellList}。"
-
 #: src/game/component/hint-level-narration.component.tsx
-msgid "In box {regionNumber}, {value} fits in only one cell."
+msgid "In box {regionNumber}, the digit {value} fits in only one cell."
 msgstr "在宫 {regionNumber} 中，{value} 只能填入一个单元格。"
 
 #: src/game/util/game-get-placement-reveal-narration.util.ts
-msgid "In box {regionNumber}, {value} fits only in the marked cell."
+msgid "In box {regionNumber}, the digit {value} fits only in the marked cell."
 msgstr "在宫 {regionNumber} 中，{value} 只能填入标记的单元格。"
 
+#: src/game/util/game-get-step-narration.util.ts
+msgid "In box {regionNumber}, the digits {digitList} fit only in {cellList}."
+msgstr "在宫 {regionNumber} 中，数字 {digitList} 只能填入单元格 {cellList}。"
+
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
+msgid "In column {columnNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "在第 {columnNumber} 列中，{valueList} 只能填入突出显示的单元格，而它们都位于宫 {boxNumber} 内。"
 
-#: src/game/util/game-get-step-narration.util.ts
-msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
-msgstr "在第 {regionNumber} 列中，数字 {digitList} 只能填入单元格 {cellList}。"
-
 #: src/game/component/hint-level-narration.component.tsx
-msgid "In column {regionNumber}, {value} fits in only one cell."
+msgid "In column {regionNumber}, the digit {value} fits in only one cell."
 msgstr "在第 {regionNumber} 列中，{value} 只能填入一个单元格。"
 
 #: src/game/util/game-get-placement-reveal-narration.util.ts
-msgid "In column {regionNumber}, {value} fits only in the marked cell."
+msgid "In column {regionNumber}, the digit {value} fits only in the marked cell."
 msgstr "在第 {regionNumber} 列中，{value} 只能填入标记的单元格。"
 
 #: src/game/util/game-get-step-narration.util.ts
-msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
-msgstr "在第 {regionNumber} 行中，数字 {digitList} 只能填入单元格 {cellList}。"
+msgid "In column {regionNumber}, the digits {digitList} fit only in {cellList}."
+msgstr "在第 {regionNumber} 列中，数字 {digitList} 只能填入单元格 {cellList}。"
 
 #: src/game/component/hint-level-narration.component.tsx
-msgid "In row {regionNumber}, {value} fits in only one cell."
+msgid "In row {regionNumber}, the digit {value} fits in only one cell."
 msgstr "在第 {regionNumber} 行中，{value} 只能填入一个单元格。"
 
 #: src/game/util/game-get-placement-reveal-narration.util.ts
-msgid "In row {regionNumber}, {value} fits only in the marked cell."
+msgid "In row {regionNumber}, the digit {value} fits only in the marked cell."
 msgstr "在第 {regionNumber} 行中，{value} 只能填入标记的单元格。"
 
+#: src/game/util/game-get-step-narration.util.ts
+msgid "In row {regionNumber}, the digits {digitList} fit only in {cellList}."
+msgstr "在第 {regionNumber} 行中，数字 {digitList} 只能填入单元格 {cellList}。"
+
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In row {rowNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
+msgid "In row {rowNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "在第 {rowNumber} 行中，{valueList} 只能填入突出显示的单元格，而它们都位于宫 {boxNumber} 内。"
 
 #: src/game/constant/elimination-reveal-narrations.constant.ts
@@ -1170,10 +1269,6 @@ msgstr "在突出显示的基线中，{valueList} 只能填入突出显示的单
 #: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In the highlighted box, {valueList} fits only on one row and one column, and the highlighted pair outside the box holds {valueList} at one end or the other."
 msgstr "在突出显示的宫中，{valueList} 只能填入一行和一列，而宫外突出显示的数对在其中一端含有 {valueList}。"
-
-#: src/play/screen/loser.screen.tsx
-msgid "Incomplete"
-msgstr "未完成"
 
 #: src/@generic/util/get-difficulty-message.util.ts
 msgid "Infinity"
@@ -1256,7 +1351,7 @@ msgstr "浅色"
 msgid "Light overlay"
 msgstr "浅色叠加层"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Light warm-up"
 msgstr "轻度热身"
 
@@ -1321,7 +1416,6 @@ msgid "Look at the highlighted cells."
 msgstr "请看突出显示的单元格。"
 
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Lost"
 msgstr "失败"
 
@@ -1332,6 +1426,15 @@ msgstr "低对比度"
 #: src/@generic/hook/use-timer-text.hook.ts
 msgid "m"
 msgstr "m"
+
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Mark color"
+msgstr "标记颜色"
+
+#: src/game/util/game-find-mark-key-action.util.ts
+#: src/game/util/game-toggle-cell-mark.util.ts
+msgid "mark removed"
+msgstr "标记已移除"
 
 #: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Match the reduce motion setting of your device"
@@ -1369,7 +1472,7 @@ msgstr "最低分"
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
-#: src/play/component/completed-game-result-details.component.tsx
+#: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
 #: src/shell/component/home-screen-mistakes.component.tsx
@@ -1419,6 +1522,11 @@ msgstr "新游戏"
 #: src/play/component/winner-result-hero.component.tsx
 msgid "New personal best"
 msgstr "新的个人最佳"
+
+#: src/play/component/new-puzzle-button.component.tsx
+#: src/play/component/winner-screen-actions.component.tsx
+msgid "New puzzle"
+msgstr "新数独"
 
 #: src/daily/component/daily-next-puzzle-bar.component.tsx
 msgid "New puzzle in {hoursText} {minutesText}"
@@ -1493,10 +1601,6 @@ msgstr "剪贴板中没有谜题"
 msgid "No solution"
 msgstr "无解"
 
-#: src/daily/component/daily-recent-solves.component.tsx
-msgid "No solves yet. Today’s puzzle is waiting."
-msgstr "还没有解答。今日数独等着你来挑战。"
-
 #: src/history/component/history-overview.component.tsx
 msgid "No stats yet"
 msgstr "还没有统计"
@@ -1549,7 +1653,6 @@ msgstr "在噩梦、地狱和无限难度的数独中也提供提示"
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-game-creation-runner.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "OK"
 msgstr "确定"
@@ -1603,8 +1706,17 @@ msgstr "打开已注册设备的安装提示"
 msgid "Opens this commit on GitHub"
 msgstr "在 GitHub 上打开此提交"
 
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "orange square"
+msgstr "橙色方块"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "orange squares cleared"
+msgstr "橙色方块已清除"
+
 #: src/challenge/component/challenge-result-headline.component.tsx
 #: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Out of mistakes"
 msgstr "错误次数已用完"
 
@@ -1659,12 +1771,6 @@ msgstr "将 {valueList} 填入标记的单元格。"
 #: src/shell/component/native-tab-layout.component.tsx
 msgid "Play"
 msgstr "开始"
-
-#: src/play/component/loser-screen-actions.component.tsx
-#: src/play/component/play-again-button.component.tsx
-#: src/play/component/winner-screen-actions.component.tsx
-msgid "Play again"
-msgstr "再玩一次"
 
 #: src/app/(tabs)/index.tsx
 msgid "Play free Sudoku online with seven difficulty levels, hints, and no ads. Fast, distraction-free puzzles in your browser."
@@ -1749,6 +1855,14 @@ msgstr "隐私政策 — Suuudokuuu"
 msgid "Published:"
 msgstr "发布于："
 
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "purple diamond"
+msgstr "紫色菱形"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "purple diamonds cleared"
+msgstr "紫色菱形已清除"
+
 #: src/play/component/winner-calm-result-hero.component.tsx
 msgid "Puzzle complete"
 msgstr "数独完成"
@@ -1756,10 +1870,6 @@ msgstr "数独完成"
 #: src/play/hook/use-game-engine-events.hook.ts
 msgid "Puzzle solved."
 msgstr "数独已解开。"
-
-#: src/play/component/pause-screen-actions.component.tsx
-msgid "Quit"
-msgstr "退出"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Raised surface"
@@ -1973,7 +2083,7 @@ msgstr "屏幕背景"
 msgid "Screenshots"
 msgstr "截屏"
 
-#: src/history/component/history-techniques.component.tsx
+#: src/history/component/history-solver-profile.component.tsx
 msgid "SE {seValueText}"
 msgstr "SE {seValueText}"
 
@@ -2005,8 +2115,8 @@ msgstr "所选数字"
 msgid "Send the puzzle to solve from scratch, or hand off your run to continue elsewhere."
 msgstr "发送数独让对方从零开始解题，或交接你的对局以在别处继续。"
 
+#: src/preference/hook/use-save-settings.hook.ts
 #: src/setting/component/settings-page-content.component.tsx
-#: src/setting/hook/use-select-setting.hook.ts
 #: src/setting/screen/settings.screen.tsx
 #: src/shell/component/floating-tab-layout.component.tsx
 #: src/shell/component/native-tab-layout.component.tsx
@@ -2026,20 +2136,16 @@ msgid "Shade cells that already have a number"
 msgstr "为已有数字的单元格添加阴影"
 
 #: src/daily/component/daily-share-button.component.tsx
+#: src/game/component/puzzle-share-button.component.tsx
 #: src/game/hook/use-share-game.hook.ts
 #: src/history/component/replay-share-action.component.tsx
 #: src/play/component/pause-screen-actions.component.tsx
-#: src/play/component/winner-screen-actions.component.tsx
 msgid "Share puzzle"
 msgstr "分享数独"
 
 #: src/game/hook/use-share-game.hook.ts
 msgid "Share this game"
 msgstr "分享这局游戏"
-
-#: src/play/component/game-share-button.component.tsx
-msgid "Share this puzzle"
-msgstr "分享这道数独"
 
 #: src/challenge/component/challenge-conditions-row.component.tsx
 msgid "shareable"
@@ -2113,6 +2219,10 @@ msgstr "柔和灰色棋盘，带纸张质感"
 msgid "Solve a Sudoku puzzle online with hints, notes, and mistake tracking."
 msgstr "在线解一道数独，支持提示、笔记和错误统计。"
 
+#: src/daily/component/daily-week-card.component.tsx
+msgid "Solve the daily puzzle every day to build a streak."
+msgstr "每天完成每日数独，累积连续天数。"
+
 #: src/daily/component/daily-week-day.component.tsx
 #: src/play/screen/winner.screen.tsx
 msgid "Solved"
@@ -2175,7 +2285,7 @@ msgstr "统计"
 msgid "Stayed in app"
 msgstr "未离开应用"
 
-#: src/game/component/hint-stepper-progress.component.tsx
+#: src/game/component/hint-panel-progress.component.tsx
 msgid "Step {currentStepNumber} of {stepCount}"
 msgstr "第 {currentStepNumber} 步，共 {stepCount} 步"
 
@@ -2185,7 +2295,6 @@ msgstr "步时"
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 msgid "Stop current run?"
 msgstr "结束当前对局？"
 
@@ -2278,6 +2387,10 @@ msgstr "标记越高，技巧越精妙"
 msgid "Tap a cell to edit"
 msgstr "点按格子即可修改"
 
+#: src/play/component/game-mark-tip.component.tsx
+msgid "Tap cells to mark them"
+msgstr "点按单元格即可标记"
+
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text and labels"
 msgstr "文字与标签"
@@ -2305,6 +2418,10 @@ msgstr "无法保存备份文件。请重试。"
 #: src/shell/component/beta-release-details.component.tsx
 msgid "The commit link could not be opened on this device."
 msgstr "无法在此设备上打开提交链接。"
+
+#: src/chrome/component/ukraine-support-card.component.tsx
+msgid "The fight for freedom in Ukraine continues. Every $1 makes a difference."
+msgstr "乌克兰争取自由的战斗仍在继续。每 1 美元捐款都有意义。"
 
 #: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells hold exactly as many digits as there are cells, so {valueList} can only go in these cells."
@@ -2370,13 +2487,13 @@ msgstr "主题编辑器"
 msgid "Theme name"
 msgstr "主题名称"
 
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "There is no Undo button in Hardcore"
+msgstr "硬核模式没有撤销按钮"
+
 #: src/import/hook/use-import-board-text.hook.ts
 msgid "These cells conflict"
 msgstr "这些格子冲突"
-
-#: src/chrome/component/ukraine-support-card.component.tsx
-msgid "This board did not go your way. The fight for freedom in Ukraine continues. Every $1 makes a difference."
-msgstr "这次未能完成棋盘。乌克兰争取自由的战斗仍在继续。每 1 美元捐款都有意义。"
 
 #: src/setting/component/settings-backup-import-row.component.tsx
 msgid "This file is not a {appName} backup, or it was made by a newer version of the app."
@@ -2414,7 +2531,7 @@ msgstr "紧凑"
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
-#: src/play/component/completed-game-result-details.component.tsx
+#: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
 #: src/shell/component/home-screen-best-run.component.tsx
@@ -2450,10 +2567,6 @@ msgstr "今天"
 msgid "Tomorrow:"
 msgstr "明天："
 
-#: src/play/component/loser-screen-result-hero.component.tsx
-msgid "Too many mistakes"
-msgstr "错误太多"
-
 #: src/app/(tabs)/history.tsx
 msgid "Track your solved Sudoku puzzles, best times, and scores across every difficulty."
 msgstr "记录你已完成的数独、最佳用时和各个难度的分数。"
@@ -2475,6 +2588,10 @@ msgstr "重试"
 #: src/game/component/hint-level-narration.component.tsx
 msgid "Try each highlighted possibility in turn and follow what it forces."
 msgstr "依次尝试每种突出显示的可能性，并推演它迫使出的结果。"
+
+#: src/play/component/retry-puzzle-button.component.tsx
+msgid "Try this puzzle again"
+msgstr "重玩这道数独"
 
 #: src/import/component/import-sources.component.tsx
 msgid "Type it in"
@@ -2606,10 +2723,6 @@ msgstr "无法加载最新开发版本，请重试。"
 msgid "Whichever way the highlighted pivot cell is solved, one of its pincer cells becomes {valueList}."
 msgstr "无论突出显示的枢纽单元格如何确定，它的某个钳形单元格都会变成 {valueList}。"
 
-#: src/chrome/component/ukraine-support-card.component.tsx
-msgid "While you were away, the fight for freedom continued. Every $1 makes a difference."
-msgstr "当你离开时，争取自由的战斗仍在继续。每 1 美元捐款都有意义。"
-
 #: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Wider gaps for easier tapping"
 msgstr "更宽的间距，便于点击"
@@ -2635,7 +2748,11 @@ msgstr "获胜差距"
 msgid "Won"
 msgstr "胜利"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/history/component/history-difficulty.component.tsx
+msgid "Won {gamesWon} of {gamesCompleted}"
+msgstr "{gamesCompleted} 局胜 {gamesWon} 局"
+
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "World-record puzzles"
 msgstr "世界纪录数独"
 
@@ -2667,6 +2784,14 @@ msgstr "XY-Wing"
 msgid "XYZ-Wing"
 msgstr "XYZ-Wing"
 
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "yellow triangle"
+msgstr "黄色三角形"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "yellow triangles cleared"
+msgstr "黄色三角形已清除"
+
 #: src/challenge/component/challenge-result-margin-card.component.tsx
 msgid "You"
 msgstr "你"
@@ -2674,10 +2799,6 @@ msgstr "你"
 #: src/challenge/component/challenge-result-headline.component.tsx
 msgid "You beat your rival"
 msgstr "你击败了对手"
-
-#: src/chrome/component/ukraine-support-card.component.tsx
-msgid "You finished your puzzle. The fight for freedom in Ukraine continues. Every $1 makes a difference."
-msgstr "你完成了这局数独。乌克兰争取自由的战斗仍在继续。每 1 美元捐款都有意义。"
 
 #: src/play/component/loser-screen-result-hero.component.tsx
 msgid "You got to"
@@ -2703,7 +2824,8 @@ msgstr "你的最佳战绩"
 msgid "Your browser may ask for permission to install unknown apps. Android will also show an operating-system security warning before installation."
 msgstr "浏览器可能会请求安装未知来源应用的权限。安装前，Android 还会显示操作系统安全警告。"
 
-#: src/setting/hook/use-select-setting.hook.ts
+#: src/play/hook/use-game-engine-events.hook.ts
+#: src/preference/hook/use-save-settings.hook.ts
 msgid "Your change could not be saved. Please try again."
 msgstr "无法保存你的更改。请重试。"
 
@@ -2716,7 +2838,6 @@ msgid "Your hardest solve"
 msgstr "你的最难纪录"
 
 #: src/history/component/history-progress-box.component.tsx
-#: src/play/screen/pause.screen.tsx
 msgid "Your progress"
 msgstr "你的进度"
 

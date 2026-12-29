@@ -2,12 +2,11 @@ import { StyleSheet } from "react-native-unistyles";
 
 export const AppProgressBarStyles = StyleSheet.create((theme) => ({
   fill: {
-    backgroundColor: theme.colors.inkText,
-    borderRadius: theme.radius.pill,
+    backgroundColor: theme.colors.ink,
     height: "100%",
   },
   remainder: {
-    backgroundColor: theme.colors.inkText,
+    backgroundColor: theme.colors.ink,
     height: "100%",
     opacity: 0.25,
   },

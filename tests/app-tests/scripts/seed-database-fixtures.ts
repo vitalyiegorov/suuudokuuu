@@ -47,6 +47,7 @@ const screenshotSettings: SettingsType = {
   showComboAnimation: true,
   showFilledNumbers: true,
   showActiveCandidates: true,
+  showColorMarks: true,
   keepActiveCell: true,
   keepExhaustedDigits: true,
   allowHintsOnHardDifficulties: true,

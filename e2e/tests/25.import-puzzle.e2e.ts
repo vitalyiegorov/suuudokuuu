@@ -66,7 +66,7 @@ test("25 import puzzle", async ({ suuudokuuu }) => {
     await core.tapId(ctx, "ImportScreenSelectors.PlayButton");
     await core.expectId(ctx, "GameScreenSelectors.Root");
     await game.pauseCurrentGame(ctx);
-    await core.expectIdText(ctx, "PauseScreenSelectors.DetailsValue", /Newbie · 2\.3/iu);
+    await core.expectIdText(ctx, "PauseScreenSelectors.DetailsValue", /Newbie · SE 2\.3/iu);
     await core.tapId(ctx, "PauseScreenSelectors.ResumeButton");
     await core.expectId(ctx, "GameScreenSelectors.Root");
   });
@@ -92,6 +92,8 @@ test("25 import puzzle", async ({ suuudokuuu }) => {
     await core.expectIdText(ctx, "ImportScreenSelectors.Cell.0-0", /^Row 1, column 1, 5$/u);
     await core.expectIdText(ctx, "ImportScreenSelectors.Cell.8-1", /^Row 9, column 2, 6$/u);
     await core.tapId(ctx, "ImportScreenSelectors.PlayButton");
+    await core.expectText(ctx, "Stop current run?", core.WAIT_QUICK);
+    await ctx.screen.getByRole("button", { name: "OK" }).last().tap();
     await core.expectId(ctx, "GameScreenSelectors.Root");
   });
 });

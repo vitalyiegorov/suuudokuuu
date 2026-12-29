@@ -6,5 +6,4 @@ export enum HintStepNarrationSelectorsEnum {
   Narration = "HintStepNarrationSelectors.Narration",
   Technique = "HintStepNarrationSelectors.Technique",
   TECHNIQUE_CHAIN = "HintStepNarrationSelectors.TechniqueChain",
-  Value = "HintStepNarrationSelectors.Value",
 }

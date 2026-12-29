@@ -6,6 +6,7 @@ const initialState = {
   sudokuString: "initial",
   candidates: {},
   eliminatedCandidates: {},
+  cellMarks: {},
   hintEliminationStreak: 0,
 };
 const firstState = { ...initialState, sudokuString: "first" };

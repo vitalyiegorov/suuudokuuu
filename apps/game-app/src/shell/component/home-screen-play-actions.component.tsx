@@ -1,16 +1,18 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { DifficultyEnum } from "@suuudokuuu/generator";
-import { getContrastRatio, parseColor } from "@suuudokuuu/theme";
+import {
+  CompactMaxFontSizeMultiplierConstant,
+  getContrastRatio,
+  parseColor,
+} from "@suuudokuuu/theme";
 import { Link } from "expo-router";
 import { use } from "react";
 import { Pressable, View } from "react-native";
 
-import { isNotEmptyString } from "@rnw-community/shared";
-
 import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { GameContext } from "../../game/context/game.context.ts";
 import { useConfirmRunReplacement } from "../../game/hook/use-confirm-run-replacement.hook.ts";
-import { useCurrentRunValue } from "../../game/hook/use-current-run-value.hook.ts";
+import { useIsGameStarted } from "../../game/hook/use-is-game-started.hook.ts";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { HomeScreenSelectorsEnum } from "../enum/home-screen-selectors.enum.ts";
@@ -31,9 +33,7 @@ export const HomeScreenPlayActions = ({ setupSummary }: Props) => {
   const { createFromSettings, isCreatingGame } = use(GameContext);
   const { theme } = use(ThemeContext);
   const { lastGameDifficulty: difficulty } = useSettings();
-  const isGameStarted = useCurrentRunValue((currentRun) =>
-    isNotEmptyString(currentRun.sudokuString),
-  );
+  const isGameStarted = useIsGameStarted();
   const confirmRunReplacement = useConfirmRunReplacement();
 
   const isHellSelected = difficulty === DifficultyEnum.Hell;
@@ -55,7 +55,7 @@ export const HomeScreenPlayActions = ({ setupSummary }: Props) => {
     : plainButtonTextColor;
   const startButtonTitleStyles = [styles.startButtonTitle, { color: startButtonTextColor }];
   const startButtonSubtitleStyles = [styles.startButtonSubtitle, { color: startButtonTextColor }];
-  const importLinkTextStyles = [styles.importLinkText, { color: theme.colors.text.hint }];
+  const importLinkTextStyles = [styles.importLinkText, { color: theme.colors.text.primary }];
 
   const handleStart = () => confirmRunReplacement(createFromSettings);
 
@@ -69,10 +69,18 @@ export const HomeScreenPlayActions = ({ setupSummary }: Props) => {
         variant={variant}
       >
         <View style={styles.startButtonContent}>
-          <BlackText style={startButtonTitleStyles}>
+          <BlackText
+            maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+            style={startButtonTitleStyles}
+          >
             {isGameStarted ? t`Start new puzzle` : t`Start puzzle`}
           </BlackText>
-          <BlackText style={startButtonSubtitleStyles}>{setupSummary}</BlackText>
+          <BlackText
+            maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+            style={startButtonSubtitleStyles}
+          >
+            {setupSummary}
+          </BlackText>
         </View>
       </HomeScreenStartButton>
 

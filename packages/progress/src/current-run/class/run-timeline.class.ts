@@ -13,7 +13,10 @@ import type { CellInterface, ScoredCellsInterface } from "@suuudokuuu/generator"
 
 type TechniqueUsageCountsType = PlayerStatsType["techniqueUsageCounts"];
 type CellTimelineEventType = CurrentRunType["undoneMoves"][number];
-type FieldStateType = Pick<CurrentRunType, "candidates" | "eliminatedCandidates" | "sudokuString">;
+type FieldStateType = Pick<
+  CurrentRunType,
+  "candidates" | "cellMarks" | "eliminatedCandidates" | "sudokuString"
+>;
 type TimelineMarkerKindType = Exclude<
   TimelineEventType["kind"],
   TimelineEventKindEnum.Cell | TimelineEventKindEnum.Mistake | TimelineEventKindEnum.Pencil
@@ -75,6 +78,7 @@ export class RunTimeline {
     sudokuString,
     candidates,
     eliminatedCandidates,
+    cellMarks,
     correctCell,
     scoredCells,
     hintTechnique,
@@ -105,6 +109,7 @@ export class RunTimeline {
       sudokuString,
       candidates,
       eliminatedCandidates,
+      cellMarks,
       score: this.run.score + score,
       undoneMoves: [],
       timelineEvents: [...this.run.timelineEvents, cellEvent],

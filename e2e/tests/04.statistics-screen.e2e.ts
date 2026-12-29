@@ -1,4 +1,4 @@
-import { byId, scrollTo } from "@mobile-ci/e2e-simlock/steps";
+import { byId } from "@mobile-ci/e2e-simlock/steps";
 
 import * as core from "../support/suuudokuuu/core.ts";
 import * as game from "../support/suuudokuuu/game.ts";
@@ -10,10 +10,8 @@ test("04 statistics screen", async ({ suuudokuuu }) => {
 
   await core.phase("history", async () => {
     await game.openHistory(ctx);
-    await scrollTo(ctx.screen, core.byText(ctx.screen, /games? played/iu));
-    await core.expectText(ctx, /^Newbie/iu);
-    await core.scrollDown(ctx);
-    await core.tapId(ctx, "HistoryDifficultySelectors.Card.Newbie");
+    await core.expectText(ctx, /Won 1 of 1/u);
+    await game.openNewbieHistory(ctx);
     await core.expectId(ctx, "CompletedGameItemSelectors.ReplayButton");
   });
 

@@ -60,7 +60,7 @@ export const HomeScreenIntentSpotlight = ({ intent, difficultyLabel, mistakesTit
   const ratingLink = intent === StoreIntentEnum.TECHNIQUES ? <HomeScreenIntentRatingLink /> : null;
   const cardStyles = [
     resolveUnistyleForAnimated(styles.card),
-    { backgroundColor: theme.colors.surface.raised, borderColor: theme.colors.surface.border },
+    { backgroundColor: theme.colors.surface.group, borderColor: theme.colors.surface.border },
   ];
   const handleDismiss = () => {
     setParams({ intent: void 0 });

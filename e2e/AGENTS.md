@@ -43,4 +43,10 @@ SIMLOCK_URL=https://simlock.vitaliiyehorov.dev SIMLOCK_TOKEN=<token> E2E_APP_PAT
 SIMLOCK_URL=https://simlock.vitaliiyehorov.dev SIMLOCK_TOKEN=<token> E2E_APP_PATH=<path>/app-release.apk E2E_WORKERS=2 npx e2e run --target android
 ```
 
+CI runs phones only. For an iPad, set `SIMLOCK_DEVICE` to an iPad model of the farm; the simulator boots in portrait. The iPad shows the system top tab bar, whose items have no testIDs, so open tabs with `openTab` from `core.ts`, which uses their labels there. Only the tab navigation and pause scenarios are proven on iPad:
+
+```bash
+SIMLOCK_DEVICE="iPad Pro 11-inch (M5)" SIMLOCK_URL=https://simlock.vitaliiyehorov.dev SIMLOCK_TOKEN=<token> E2E_APP_PATH=<path>/Base.app E2E_RETRIES=0 npx e2e run --target ios tests/23.tab-navigation.e2e.ts tests/27.pause-button.e2e.ts
+```
+
 Artifacts uploaded from the self-hosted Linux fleet, including the repacked e2e apps, live in its own store, which `gh run download` and the run page do not list. A failure's `.e2e/results/*/trace.md` holds every step and the accessibility tree at the failure.

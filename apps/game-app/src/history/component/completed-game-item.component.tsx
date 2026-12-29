@@ -31,7 +31,7 @@ export const CompletedGameItem = ({ game }: Props) => {
 
   const containerStyles = [
     styles.container,
-    { backgroundColor: theme.colors.candidate.fill, borderColor: theme.colors.surface.border },
+    { backgroundColor: theme.colors.surface.group, borderColor: theme.colors.surface.border },
   ];
   const eyebrowStyles = [styles.eyebrow, { color: theme.colors.text.hint }];
   const difficultyStyles = [styles.difficulty, { color: theme.colors.text.primary }];
@@ -84,7 +84,10 @@ export const CompletedGameItem = ({ game }: Props) => {
         <AppMetricStripSeparator />
         <HistoryMetric label={t`Time`} value={elapsedTimeText} />
         <AppMetricStripSeparator />
-        <HistoryMetric label={t`Score`} value={String(game.score)} />
+        <HistoryMetric
+          label={t`Score`}
+          value={new Intl.NumberFormat(i18n.locales).format(game.score)}
+        />
       </AppMetricStrip>
 
       <CompletedGameTechniqueSummary encodedState={game.encodedState} />

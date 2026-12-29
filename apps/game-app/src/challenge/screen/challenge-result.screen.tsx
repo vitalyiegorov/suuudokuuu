@@ -9,6 +9,7 @@ import { TimeConstant } from "../../@generic/constant/time.constant.ts";
 import { useTimerText } from "../../@generic/hook/use-timer-text.hook.ts";
 import { ChromeScrollPage } from "../../chrome/component/chrome-scroll-page.component.tsx";
 import { ScreenActionBar } from "../../chrome/component/screen-action-bar.component.tsx";
+import { WinConfetti } from "../../chrome/component/win-confetti.component.tsx";
 import { UkraineSupportCard } from "../../chrome/component/ukraine-support-card.component.tsx";
 import { ChallengeResultHeadline } from "../component/challenge-result-headline.component.tsx";
 import { ChallengeResultHomeButton } from "../component/challenge-result-home-button.component.tsx";
@@ -116,11 +117,11 @@ export const ChallengeResultScreen = (props: Props) => {
     result === ChallengeResultEnum.LOST && lossReason === ChallengeLossReasonEnum.Mistakes;
   const lostByTime =
     result === ChallengeResultEnum.LOST && lossReason === ChallengeLossReasonEnum.Time;
-
-  const ukraineSupportContext = result === ChallengeResultEnum.LOST ? "loser" : "winner";
+  const backdrop = result === ChallengeResultEnum.WON ? <WinConfetti /> : null;
 
   return (
     <ChromeScrollPage
+      backdrop={backdrop}
       footer={<ScreenActionBar right={<ChallengeResultHomeButton />}>{children}</ScreenActionBar>}
       testID={ChallengeResultScreenSelectorsEnum.Root}
     >
@@ -161,10 +162,7 @@ export const ChallengeResultScreen = (props: Props) => {
           totalTime={challengeTime}
         />
 
-        <UkraineSupportCard
-          context={ukraineSupportContext}
-          testID={ChallengeResultScreenSelectorsEnum.UkraineSupportCta}
-        />
+        <UkraineSupportCard testID={ChallengeResultScreenSelectorsEnum.UkraineSupportCta} />
       </View>
     </ChromeScrollPage>
   );

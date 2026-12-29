@@ -9,7 +9,7 @@ interface Props {
   readonly size?: "compact" | "spacious";
   readonly style?: StyleProp<ViewStyle>;
   readonly testID?: string;
-  readonly variant?: "default" | "muted" | "inverted";
+  readonly variant?: "default" | "muted";
 }
 
 export const AppSurfaceCard = ({
@@ -24,6 +24,7 @@ export const AppSurfaceCard = ({
 
   return (
     <View style={cardStyles} testID={testID}>
+      <View style={styles.fill} />
       {children}
     </View>
   );

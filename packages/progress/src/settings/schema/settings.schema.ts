@@ -16,6 +16,7 @@ export const SettingsSchema = Schema.Struct({
   showComboAnimation: Schema.BooleanFromBit,
   showFilledNumbers: Schema.BooleanFromBit,
   showActiveCandidates: Schema.BooleanFromBit,
+  showColorMarks: Schema.BooleanFromBit,
   keepActiveCell: Schema.BooleanFromBit,
   keepExhaustedDigits: Schema.BooleanFromBit,
   allowHintsOnHardDifficulties: Schema.BooleanFromBit,

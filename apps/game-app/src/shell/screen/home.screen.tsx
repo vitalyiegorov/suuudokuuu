@@ -9,13 +9,12 @@ import { isDefined, isNotEmptyString } from "@rnw-community/shared";
 import { getBrand } from "../../@generic/util/get-brand.util.ts";
 import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
 import { getMistakesTypeText } from "../../@generic/util/get-mistakes-type-text.util.ts";
+import { ChallengeConditionsRow } from "../../challenge/component/challenge-conditions-row.component.tsx";
 import { ChallengeModeSwitch } from "../../challenge/component/challenge-mode-switch.component.tsx";
 import { CollapsibleChromePage } from "../../chrome/component/collapsible-chrome-page.component.tsx";
 import { ScreenChromeWashAlphaContext } from "../../chrome/context/screen-chrome-wash-alpha.context.ts";
-import { useCurrentRunValue } from "../../game/hook/use-current-run-value.hook.ts";
+import { useIsGameStarted } from "../../game/hook/use-is-game-started.hook.ts";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
-import { updateSettings } from "../../preference/util/update-settings.util.ts";
-import { DifficultyComplexityPreview } from "../component/difficulty-complexity-preview.component.tsx";
 import { DifficultyComplexitySlider } from "../component/difficulty-complexity-slider.component.tsx";
 import { HomeScreenBestRun } from "../component/home-screen-best-run.component.tsx";
 import { HomeScreenContinueRow } from "../component/home-screen-continue-row.component.tsx";
@@ -28,17 +27,13 @@ import { HomeScreenSelectorsEnum } from "../enum/home-screen-selectors.enum.ts";
 import { StoreIntentSchema } from "../schema/store-intent.schema.ts";
 import { HomeScreenStyles as styles } from "../style/home-screen.style.ts";
 
-import type { DifficultyEnum } from "@suuudokuuu/generator";
-
 export const HomeScreen = () => {
   const { t } = useLingui();
   const params = useLocalSearchParams<{
     intent?: string | string[];
     intentVisit?: string | string[];
   }>();
-  const isGameStarted = useCurrentRunValue((currentRun) =>
-    isNotEmptyString(currentRun.sudokuString),
-  );
+  const isGameStarted = useIsGameStarted();
   const {
     lastGameChallengeMode: isChallengeMode,
     lastGameDifficulty: difficulty,
@@ -61,9 +56,6 @@ export const HomeScreen = () => {
       setupSummary={`${difficultyLabel} · ${mistakesTitle}${challengeSummarySuffix}`}
     />
   );
-
-  const handleDifficultyChange = (newDifficulty: DifficultyEnum) =>
-    void updateSettings({ lastGameDifficulty: newDifficulty });
 
   return (
     <ScreenChromeWashAlphaContext value={1}>
@@ -93,17 +85,12 @@ export const HomeScreen = () => {
             <ChallengeModeSwitch />
           </HomeScreenSectionHeader>
 
-          <DifficultyComplexitySlider difficulty={difficulty} onChange={handleDifficultyChange} />
+          <DifficultyComplexitySlider difficulty={difficulty} />
           <HomeScreenMistakes />
 
           {hasStoreIntent ? null : (
             <>
-              <DifficultyComplexityPreview
-                difficulty={difficulty}
-                difficultyLabel={difficultyLabel}
-                isChallengeMode={isChallengeMode}
-                maxMistakes={maxMistakes}
-              />
+              {isChallengeMode ? <ChallengeConditionsRow /> : null}
               {playActions}
             </>
           )}

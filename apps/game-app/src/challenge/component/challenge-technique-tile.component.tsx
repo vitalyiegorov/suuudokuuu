@@ -29,10 +29,8 @@ export const ChallengeTechniqueTile = ({ item, testID }: Props) => {
       testID={testID}
     >
       <TechniqueGlyph
-        accentColor={theme.colors.danger}
-        dimColor={theme.colors.overlayDark}
         gap={GLYPH_GAP}
-        litColor={getTechniqueTierColor(item.tier, theme, "inverted")}
+        litColor={getTechniqueTierColor(item.tier, theme)}
         size={GLYPH_SIZE}
         technique={item.technique}
       />

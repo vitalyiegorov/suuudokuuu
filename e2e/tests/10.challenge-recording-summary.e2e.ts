@@ -26,10 +26,10 @@ test("10 challenge recording summary", async ({ suuudokuuu }) => {
     await core.expectId(ctx, "ChallengeRunSummarySelectors.Root");
     await core.scrollToId(ctx, "ChallengeRunStatsSelectors.PencilTile");
     await core.expectText(ctx, "Pencil marks");
-    await core.expectIdText(ctx, "ChallengeRunStatsSelectors.PencilTile.Count", /^1$/u);
+    await core.expectIdText(ctx, "ChallengeRunStatsSelectors.PencilTile.Count", /^×1$/u);
     await core.expectId(ctx, "ChallengeRunStatsSelectors.ExitsTile");
     await core.expectText(ctx, /20s away/iu);
-    await core.expectIdText(ctx, "ChallengeRunStatsSelectors.ExitsTile.Count", /^1$/u);
+    await core.expectIdText(ctx, "ChallengeRunStatsSelectors.ExitsTile.Count", /^×1$/u);
     await core.expectNoId(ctx, "ChallengeRunStatsSelectors.CleanRunTile");
     await core.expectNoId(ctx, "ChallengeRunStatsSelectors.ScreenshotsTile");
   });
@@ -39,7 +39,7 @@ test("10 challenge recording summary", async ({ suuudokuuu }) => {
     await core.scrollToId(ctx, "WinnerScreenSelectors.TimeValue");
     await core.expectId(ctx, "WinnerScreenSelectors.MistakesValue");
     await core.expectText(ctx, "Challenge");
-    await core.expectId(ctx, "WinnerScreenSelectors.PlayAgainButton");
+    await core.expectId(ctx, "WinnerScreenSelectors.NewPuzzleButton");
     await core.tapId(ctx, "WinnerScreenSelectors.HomeButton");
     await core.expectId(ctx, "HomeScreenSelectors.Root");
   });

@@ -1,21 +1,19 @@
 import { useLingui } from "@lingui/react/macro";
 
+import { isDefined } from "@rnw-community/shared";
+
 import { CollapsibleChromePage } from "../../chrome/component/collapsible-chrome-page.component.tsx";
 import { ScreenChromeWashAlphaContext } from "../../chrome/context/screen-chrome-wash-alpha.context.ts";
 import { HistoryOverview } from "../component/history-overview.component.tsx";
 import { HistoryScreenSelectorsEnum } from "../enum/history-screen-selectors.enum.ts";
-import { useCompletedGames } from "../hook/use-completed-games.hook.ts";
-import { useDifficultyStats } from "../hook/use-difficulty-stats.hook.ts";
-import { usePlayerStats } from "../hook/use-player-stats.hook.ts";
+import { useHistoryOverview } from "../hook/use-history-overview.hook.ts";
 import { HistoryScreenStyles } from "../style/history-screen.style.ts";
 
 const HistoryScreenHeaderWashAlpha = 1;
 
 export const HistoryScreen = () => {
   const { t } = useLingui();
-  const difficultyStats = useDifficultyStats();
-  const completedGames = useCompletedGames();
-  const { playedDayNumbers, techniqueUsageCounts } = usePlayerStats();
+  const overview = useHistoryOverview();
 
   return (
     <ScreenChromeWashAlphaContext value={HistoryScreenHeaderWashAlpha}>
@@ -24,12 +22,14 @@ export const HistoryScreen = () => {
         testID={HistoryScreenSelectorsEnum.Root}
         title={t`Statistics`}
       >
-        <HistoryOverview
-          completedGames={completedGames}
-          difficultyStats={difficultyStats}
-          playedDayNumbers={playedDayNumbers}
-          techniqueUsageCounts={techniqueUsageCounts}
-        />
+        {isDefined(overview) ? (
+          <HistoryOverview
+            completedGames={overview.completedGames}
+            difficultyStats={overview.difficultyStats}
+            playedDayNumbers={overview.playerStats.playedDayNumbers}
+            techniqueUsageCounts={overview.playerStats.techniqueUsageCounts}
+          />
+        ) : null}
       </CollapsibleChromePage>
     </ScreenChromeWashAlphaContext>
   );

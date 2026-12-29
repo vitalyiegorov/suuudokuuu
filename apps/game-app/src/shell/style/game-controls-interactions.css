@@ -1,7 +1,14 @@
 [data-testid^="AvailableValueItemSelectors.Button."]:focus-visible,
-[data-testid^="CandidateInputItemSelectors.Button."]:focus-visible {
+[data-testid^="CandidateInputItemSelectors.Button."]:focus-visible,
+[data-testid^="GameMarkPadSelectors."]:focus-visible,
+[data-testid="MarkModeButtonSelectors.Root"]:focus-visible {
   outline: 2px solid var(--colors-ink);
   outline-offset: 2px;
+}
+
+[data-testid^="AvailableValueItemSelectors.Button."]:disabled *,
+[data-testid^="CandidateInputItemSelectors.Button."]:disabled * {
+  pointer-events: none;
 }
 
 [data-testid^="CellSelectors.Cell."],

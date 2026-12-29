@@ -5,7 +5,7 @@ import { I18nProvider } from "@lingui/react";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { useEffect } from "react";
+import { useDeferredValue, useEffect } from "react";
 
 import { emptyFn } from "@rnw-community/shared";
 
@@ -26,7 +26,9 @@ interface Props {
 export const BootGate = ({ children }: Props) => {
   const settingsResult = useAtomValue(settingsAtom);
   const currentRunResult = useAtomValue(currentRunAtom);
-  const isReady = AsyncResult.isSuccess(settingsResult) && AsyncResult.isSuccess(currentRunResult);
+  const isReady = useDeferredValue(
+    AsyncResult.isSuccess(settingsResult) && AsyncResult.isSuccess(currentRunResult),
+  );
   const hasFailed =
     AsyncResult.isFailure(settingsResult) || AsyncResult.isFailure(currentRunResult);
 

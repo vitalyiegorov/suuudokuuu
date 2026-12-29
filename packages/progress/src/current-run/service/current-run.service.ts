@@ -38,7 +38,7 @@ const restartRunClock = (run: CurrentRunType, nowMs: number): CurrentRunType =>
   run.isChallengeRun && run.clockCheckpointMs > 0 ? run : { ...run, clockCheckpointMs: nowMs };
 
 const pauseRun = (run: CurrentRunType, shouldShowPauseScreen: boolean): CurrentRunType =>
-  run.isChallengeRun || run.phase === RunPhaseEnum.FINISHED
+  run.isChallengeRun || run.phase === RunPhaseEnum.FINISHED || !run.sudokuString.includes(".")
     ? run
     : { ...run, phase: shouldShowPauseScreen ? RunPhaseEnum.PAUSED : RunPhaseEnum.AWAY };
 
@@ -217,6 +217,8 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()(
           updateRun((run) => ({ ...run, ...inputState })),
         toggleCellCandidate: (payload: Parameters<RunTimeline["toggleCellCandidate"]>[0]) =>
           updateRun((run) => new RunTimeline(run).toggleCellCandidate(payload)),
+        markCells: (cellMarks: CurrentRunType["cellMarks"]) =>
+          updateRun((run) => ({ ...run, cellMarks, undoneMoves: [] })),
         finish: (
           isWon: boolean,
           isChallenge: boolean,

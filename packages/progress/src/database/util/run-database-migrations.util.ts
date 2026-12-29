@@ -9,6 +9,7 @@ import { hintsOnHardDifficultiesDefaultMigration } from "../migration/0006-hints
 import { dropTechniqueCampaignMigration } from "../migration/0007-drop-technique-campaign.migration.ts";
 import { currentRunWallClockMigration } from "../migration/0008-current-run-wall-clock.migration.ts";
 import { currentRunPhaseMigration } from "../migration/0009-current-run-phase.migration.ts";
+import { migration0010CellMarks } from "../migration/0010-cell-marks.migration.ts";
 
 export const runDatabaseMigrations = Migrator.make({})({
   loader: Migrator.fromRecord({
@@ -21,5 +22,6 @@ export const runDatabaseMigrations = Migrator.make({})({
     "0007_drop_technique_campaign": dropTechniqueCampaignMigration,
     "0008_current_run_wall_clock": currentRunWallClockMigration,
     "0009_current_run_phase": currentRunPhaseMigration,
+    "0010_cell_marks": migration0010CellMarks,
   }),
 });

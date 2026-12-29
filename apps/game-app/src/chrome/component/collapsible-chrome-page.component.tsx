@@ -26,6 +26,7 @@ import { CollapsibleChromePageStyles as styles } from "../style/collapsible-chro
 import { HeaderBackButton } from "./header-back-button.component.tsx";
 import { Header } from "./header.component.tsx";
 import { ScreenChromeThemeProvider } from "./screen-chrome-theme-provider.component.tsx";
+import { TabBarFade } from "./tab-bar-fade.component.tsx";
 
 import type { ReactNode } from "react";
 import type { StyleProp, ViewStyle } from "react-native";
@@ -58,9 +59,8 @@ export const CollapsibleChromePage = (props: Props) => {
   const contentInsetBottom = (isDefined(footer) ? FooterContentInset : 0) + tabBarInset;
   const isTabRoot = tabBarInset > 0;
   const backButton = isTabRoot ? null : <HeaderBackButton />;
-  const contentColumnStyle = {
-    marginHorizontal: Math.max(0, (width - CollapsibleChromePageCapWidth) / 2),
-  };
+  const marginHorizontal = Math.max(0, (width - CollapsibleChromePageCapWidth) / 2);
+  const contentColumnStyle = { marginHorizontal };
   const expandedTitleLayerStyles = [
     styles.expandedTitleLayer,
     isTabRoot && styles.tabRootExpandedTitleLayer,
@@ -130,6 +130,8 @@ export const CollapsibleChromePage = (props: Props) => {
 
           {footer}
         </ScreenChromeFrame>
+
+        {isTabRoot ? <TabBarFade /> : null}
       </ScreenChromeThemeProvider>
     </View>
   );

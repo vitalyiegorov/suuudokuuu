@@ -1,5 +1,5 @@
 import { plural } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { TimelineEventKindEnum } from "@suuudokuuu/encoder";
 import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import * as Effect from "effect/Effect";
@@ -22,7 +22,7 @@ import { HistoryTechniqueChip } from "./history-technique-chip.component.tsx";
 
 import type { CompletedGameSummaryInterface } from "../interface/completed-game-summary.interface.ts";
 
-const CompletedGameTechniqueSummaryLimit = 3;
+const CompletedGameTechniqueLimit = { list: 3, result: 1 } as const;
 
 const getCompletedGameTechniqueSummary = (encodedState: string): CompletedGameSummaryInterface => {
   const { gameState } = decodeSharedGameState(encodedState);
@@ -43,10 +43,7 @@ const getCompletedGameTechniqueSummary = (encodedState: string): CompletedGameSu
   }
 
   return {
-    techniqueUsageList: historyGetTechniqueUsageList(usageCounts).slice(
-      0,
-      CompletedGameTechniqueSummaryLimit,
-    ),
+    techniqueUsageList: historyGetTechniqueUsageList(usageCounts),
     hintCount: Math.max(hintMarkerCount, hintedTechniques.length) - revealCount,
     revealCount,
   };
@@ -54,6 +51,7 @@ const getCompletedGameTechniqueSummary = (encodedState: string): CompletedGameSu
 
 interface Props {
   readonly encodedState: string;
+  readonly variant?: "list" | "result";
 }
 
 const emptySummary: CompletedGameSummaryInterface = {
@@ -62,7 +60,8 @@ const emptySummary: CompletedGameSummaryInterface = {
   revealCount: 0,
 };
 
-export const CompletedGameTechniqueSummary = ({ encodedState }: Props) => {
+export const CompletedGameTechniqueSummary = ({ encodedState, variant = "list" }: Props) => {
+  styles.useVariants({ variant });
   const { t } = useLingui();
   const [summary, setSummary] = useState<readonly [string, CompletedGameSummaryInterface]>([
     "",
@@ -86,6 +85,7 @@ export const CompletedGameTechniqueSummary = ({ encodedState }: Props) => {
     return () => fiber.interruptUnsafe();
   }, [encodedState]);
 
+  const isResult = variant === "result";
   const hintSummaryText = [
     hintCount > 0 && t({ message: plural(hintCount, { one: "# hint", other: "# hints" }) }),
     revealCount > 0 && t({ message: plural(revealCount, { one: "# reveal", other: "# reveals" }) }),
@@ -95,18 +95,24 @@ export const CompletedGameTechniqueSummary = ({ encodedState }: Props) => {
 
   return (
     <>
-      {isNotEmptyArray(techniqueUsageList) ? (
+      {isResult || isNotEmptyArray(techniqueUsageList) ? (
         <View style={styles.row} testID={CompletedGameTechniqueSummarySelectorsEnum.Root}>
-          {techniqueUsageList.map((usage) => (
+          {isResult && isNotEmptyArray(techniqueUsageList) ? (
+            <BlackText style={styles.caption}>
+              <Trans>Best technique</Trans>
+            </BlackText>
+          ) : null}
+          {techniqueUsageList.slice(0, CompletedGameTechniqueLimit[variant]).map((usage) => (
             <HistoryTechniqueChip
               key={usage.technique}
               testID={`${CompletedGameTechniqueSummarySelectorsEnum.Root}.Chip.${usage.technique}`}
               usage={usage}
+              variant={variant}
             />
           ))}
         </View>
       ) : null}
-      {isNotEmptyString(hintSummaryText) ? (
+      {!isResult && isNotEmptyString(hintSummaryText) ? (
         <BlackText
           style={styles.hintSummary}
           testID={CompletedGameTechniqueSummarySelectorsEnum.HintSummary}

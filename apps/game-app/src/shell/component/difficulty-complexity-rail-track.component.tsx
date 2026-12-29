@@ -3,12 +3,15 @@ import { use } from "react";
 import { View } from "react-native";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
 
+import { Difficulties } from "../../@generic/constant/difficulties.constant.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { DifficultyComplexitySliderStyles as styles } from "../style/difficulty-complexity-slider.style.ts";
 
 import type { SharedValue } from "react-native-reanimated";
 
 const DifficultyComplexitySliderThumbRadius = 13;
+const FirstStopFraction = 0.5 / Difficulties.length;
+const FirstStopPercent = FirstStopFraction * 100;
 
 interface Props {
   readonly difficultyProgressValue: SharedValue<number>;
@@ -23,12 +26,15 @@ export const DifficultyComplexityRailTrack = ({
 }: Props) => {
   const { theme } = use(ThemeContext);
 
-  const sliderTrackStyles = [styles.sliderTrack, { backgroundColor: theme.colors.text.primary }];
+  const sliderTrackStyles = [
+    styles.sliderTrack(FirstStopPercent),
+    { backgroundColor: theme.colors.text.primary },
+  ];
   const sliderFillAnimatedStyles = useAnimatedStyle(() => ({
-    width: difficultyProgressValue.value * railWidth,
+    width: Math.max(0, difficultyProgressValue.value - FirstStopFraction) * railWidth,
   }));
   const sliderFillStyles = [
-    resolveUnistyleForAnimated(styles.sliderFill(isRightToLeft)),
+    resolveUnistyleForAnimated(styles.sliderFill(FirstStopPercent, isRightToLeft)),
     { backgroundColor: theme.colors.text.primary },
     sliderFillAnimatedStyles,
   ];
@@ -57,6 +63,14 @@ export const DifficultyComplexityRailTrack = ({
   return (
     <>
       <View style={sliderTrackStyles} />
+      {Difficulties.map((stopDifficulty, stopIndex) => {
+        const stopStyles = [
+          styles.sliderStop(((stopIndex + 0.5) / Difficulties.length) * 100),
+          { backgroundColor: theme.colors.text.hint },
+        ];
+
+        return <View key={stopDifficulty} style={stopStyles} />;
+      })}
       <Animated.View style={sliderFillStyles} />
       <Animated.View style={sliderThumbStyles}>
         <View style={sliderThumbCoreStyles} />

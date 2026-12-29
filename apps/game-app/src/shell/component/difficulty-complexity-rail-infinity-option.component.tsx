@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { DifficultyEnum } from "@suuudokuuu/generator";
+import { DisplayMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { resolveUnistyleForAnimated } from "@suuudokuuu/ui";
 import { use } from "react";
 import { Pressable } from "react-native";
@@ -46,7 +47,12 @@ export const DifficultyComplexityRailInfinityOption = ({ isSelected, onPress, st
       style={style}
       testID={`${DifficultyComplexityOptionSelectorsEnum.Option}.${DifficultyEnum.Infinity}`}
     >
-      <Animated.Text allowFontScaling={false} numberOfLines={1} style={labelStyles}>
+      <Animated.Text
+        adjustsFontSizeToFit
+        maxFontSizeMultiplier={DisplayMaxFontSizeMultiplierConstant}
+        numberOfLines={1}
+        style={labelStyles}
+      >
         {t(getDifficultyMessage(DifficultyEnum.Infinity))}
       </Animated.Text>
     </Pressable>

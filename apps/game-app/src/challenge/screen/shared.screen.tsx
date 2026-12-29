@@ -25,7 +25,7 @@ interface Props {
 }
 
 export const SharedScreen = ({ stateString }: Props) => {
-  const { t } = useLingui();
+  const { i18n, t } = useLingui();
   const { createFromState, isCreatingGame } = use(GameContext);
 
   const { gameState, kind } = decodeSharedGameState(stateString);
@@ -55,7 +55,7 @@ export const SharedScreen = ({ stateString }: Props) => {
   const isHandoff = kind === SharedPayloadKindEnum.Handoff;
   const headerText = isHandoff ? t`Resume this game?` : t`Open shared puzzle?`;
   const confirmText = isHandoff ? t`Resume game` : t`Open puzzle`;
-  const resumeSummary = `${resumeTimeText} · ${String(gameState.score)}`;
+  const resumeSummary = `${resumeTimeText} · ${new Intl.NumberFormat(i18n.locales).format(gameState.score)}`;
   const difficultyText = t(getDifficultyMessage(gameState.difficulty));
   const levelText = getLevelRatingText(difficultyText, gameState.rating, gameState.isRatingCeiling);
 

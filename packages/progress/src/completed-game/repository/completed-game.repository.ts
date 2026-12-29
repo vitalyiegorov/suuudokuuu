@@ -1,4 +1,5 @@
 import * as Arr from "effect/Array";
+import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -47,12 +48,16 @@ export class CompletedGameRepository extends Context.Service<CompletedGameReposi
         Request: Schema.NonEmptyArray(CompletedGameSchema),
         execute: (games) => sql`INSERT INTO completed_games ${sql.insert(games)}`,
       });
-      const trimGames = (difficulty: DifficultyEnum) => sql`
+      const trimGames = Effect.fnUntraced(function* (difficulty: DifficultyEnum) {
+        const nowMs = yield* Clock.currentTimeMillis;
+
+        yield* sql`
             DELETE FROM completed_games WHERE difficulty = ${difficulty} AND daily_day_number IS NULL AND id NOT IN (
                 SELECT id FROM completed_games WHERE difficulty = ${difficulty} AND daily_day_number IS NULL
-                ORDER BY completed_at DESC, id DESC LIMIT ${maxCompletedGamesPerDifficulty}
+                ORDER BY completed_at > ${nowMs}, completed_at DESC, id DESC LIMIT ${maxCompletedGamesPerDifficulty}
             )
         `;
+      });
 
       return {
         findAll: findAllGames().pipe(Effect.orDie),

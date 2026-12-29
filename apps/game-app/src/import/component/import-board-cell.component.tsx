@@ -5,6 +5,7 @@ import { Pressable, View } from "react-native";
 import { interpolateColor } from "react-native-reanimated";
 
 import { applyColorAlpha } from "../../@generic/util/apply-color-alpha.util.ts";
+import { getWebButtonStateProps } from "../../chrome/util/get-web-button-state-props.util.ts";
 import { CellStyles as cellStyles } from "../../game/style/cell.style.ts";
 import { gameGetCellAccessibilityLabel } from "../../game/util/game-get-cell-accessibility-label.util.ts";
 import { gameGetCellCornerRadius } from "../../game/util/game-get-cell-corner-radius.util.ts";
@@ -39,7 +40,7 @@ export const ImportBoardCell = ({
   onSelect,
 }: Props) => {
   const { i18n, t } = useLingui();
-  const { theme } = use(ThemeContext);
+  const { colors } = use(ThemeContext).theme;
 
   const isConflict =
     tone === ImportCellToneEnum.CONFLICT || tone === ImportCellToneEnum.UNCERTAIN_CONFLICT;
@@ -49,10 +50,9 @@ export const ImportBoardCell = ({
     tone === ImportCellToneEnum.UNCERTAIN_ENTRY ||
     tone === ImportCellToneEnum.UNCERTAIN_CONFLICT;
   const isEmpty = cell.value === defaultSudokuConfig.blankCellValue;
-  const valueBackgroundColor =
-    isEmpty || isEntry ? theme.colors.surface.raised : theme.colors.board.filled;
+  const valueBackgroundColor = isEmpty || isEntry ? colors.surface.raised : colors.board.filled;
   const backgroundColor = isConflict
-    ? applyColorAlpha(theme.colors.danger, conflictTintAlpha)
+    ? applyColorAlpha(colors.danger, conflictTintAlpha)
     : valueBackgroundColor;
   const cornerStyle = gameGetCellCornerRadius(cell, cellMargin);
   const containerStyles = [
@@ -64,7 +64,7 @@ export const ImportBoardCell = ({
   const accentColor = interpolateColor(
     accentForegroundBlend,
     [0, 1],
-    [applyColorAlpha(theme.colors.accent, 1), theme.colors.text.primary],
+    [applyColorAlpha(colors.accent, 1), colors.text.primary],
   );
   const ringStyles = [styles.ring, cornerStyle, { borderColor: accentColor }];
   const accessibilityLabel = [
@@ -85,7 +85,7 @@ export const ImportBoardCell = ({
     styles.uncertainty,
     cornerStyle,
     isSelected && styles.selectedUncertainty,
-    { borderColor: theme.colors.text.primary },
+    { borderColor: colors.text.primary },
   ];
   const handlePress = () => onSelect(cell);
 
@@ -94,6 +94,7 @@ export const ImportBoardCell = ({
       accessibilityLabel={accessibilityLabel}
       accessibilityRole="button"
       accessibilityState={accessibilityState}
+      {...getWebButtonStateProps(accessibilityState)}
       onPress={handlePress}
       tabIndex={-1}
       testID={`${ImportScreenSelectorsEnum.Cell}.${cell.y}-${cell.x}`}

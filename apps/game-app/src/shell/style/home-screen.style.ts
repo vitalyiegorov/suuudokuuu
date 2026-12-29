@@ -42,61 +42,10 @@ const HomeScreenStaticStyles = {
     flexDirection: "row",
     gap: 20,
   },
-  continueContent: {
+  continueTitleRow: {
     alignItems: "center",
-    bottom: 0,
     flexDirection: "row",
-    gap: 12,
-    left: 0,
-    paddingHorizontal: 14,
-    position: "absolute",
-    right: 0,
-    top: 0,
-  },
-  continueCopy: {
-    alignItems: "center",
-    flex: 1,
-    flexDirection: "row",
-    gap: 12,
-    minWidth: 0,
-  },
-  continueElapsed: {
-    fontSize: 15,
-    fontWeight: "800",
-    lineHeight: 19,
-    textAlign: "start",
-  },
-  continueIcon: {
-    alignItems: "center",
-    borderRadius: 24,
-    height: 40,
-    justifyContent: "center",
-    width: 40,
-  },
-  continueProgressText: {
-    fontSize: 18,
-    fontWeight: "800",
-    lineHeight: 23,
-    textAlign: "end",
-  },
-  continueRow: {
-    borderRadius: 23,
-    height: 56,
-    overflow: "hidden",
-    width: "100%",
-    _web: {
-      cursor: "pointer",
-      _hover: {
-        opacity: 0.85,
-      },
-    },
-  },
-  continueTitle: {
-    flexShrink: 1,
-    fontSize: 18,
-    fontWeight: "800",
-    lineHeight: 23,
-    textAlign: "start",
+    gap: 8,
   },
   fieldGroup: {
     gap: 9,
@@ -147,12 +96,6 @@ const HomeScreenStaticStyles = {
     fontWeight: "700",
     textAlign: "start",
   },
-  playActions: {
-    alignItems: "center",
-    gap: 4,
-    paddingTop: 8,
-    width: "100%",
-  },
   primaryButton: {
     alignSelf: "center",
     borderRadius: 999,
@@ -160,12 +103,6 @@ const HomeScreenStaticStyles = {
     minHeight: 64,
     paddingHorizontal: 24,
     paddingVertical: 8,
-    width: "100%",
-  },
-  statsStrip: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
     width: "100%",
   },
   startButtonContent: {
@@ -195,7 +132,9 @@ export const HomeScreenStyles = StyleSheet.create((theme, rt) => ({
       rt.screen.height < ShortScreenHeightConstant
         ? theme.spacing.md
         : HomeScreenContentStackCompactGap,
-    paddingBottom: 60,
+    justifyContent: rt.screen.width > theme.contentWidth.standard ? "center" : "flex-end",
+    paddingBottom:
+      rt.screen.height < ShortScreenHeightConstant ? theme.spacing.xl : theme.spacing.md,
   },
   intentContentStack: {
     gap: 20,
@@ -222,6 +161,12 @@ export const HomeScreenStyles = StyleSheet.create((theme, rt) => ({
         : OptionDescriptionFontSize,
     lineHeight: 16,
     textAlign: "start",
+  },
+  playActions: {
+    alignItems: "center",
+    gap: 4,
+    paddingTop: rt.screen.height < ShortScreenHeightConstant ? theme.spacing.xs : theme.spacing.sm,
+    width: "100%",
   },
   setupSection: {
     gap:

@@ -1,6 +1,7 @@
 export enum SettingsScreenSelectorsEnum {
   Root = "SettingsScreenSelectors.Root",
   CellSpacingOption = "SettingsScreenSelectors.CellSpacingOption",
+  ColorMarksSwitch = "SettingsScreenSelectors.ColorMarksSwitch",
   DarkModeSwitch = "SettingsScreenSelectors.DarkModeSwitch",
   MotionOption = "SettingsScreenSelectors.MotionOption",
   CalmModeSwitch = "SettingsScreenSelectors.CalmModeSwitch",

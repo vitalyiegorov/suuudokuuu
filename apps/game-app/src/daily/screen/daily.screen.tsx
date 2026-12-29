@@ -3,7 +3,7 @@ import { findDailyDifficulty } from "@suuudokuuu/puzzle-forge";
 import { AppButton } from "@suuudokuuu/ui";
 import { View } from "react-native";
 
-import { isDefined } from "@rnw-community/shared";
+import { isDefined, isNotEmptyArray } from "@rnw-community/shared";
 
 import { CollapsibleChromePage } from "../../chrome/component/collapsible-chrome-page.component.tsx";
 import { ScreenChromeWashAlphaContext } from "../../chrome/context/screen-chrome-wash-alpha.context.ts";
@@ -51,6 +51,7 @@ export const DailyScreen = () => {
     bestStreak,
     completedDayNumbers,
     difficulty,
+    firstGameDayNumber,
     isCreatingGame,
     nowMs,
     startDaily,
@@ -90,7 +91,6 @@ export const DailyScreen = () => {
     <AppButton
       isLoading={isCreatingGame}
       onPress={handleActionPress}
-      size="large"
       style={styles.actionButton}
       testID={DailyScreenSelectorsEnum.ActionButton}
       text={actionText}
@@ -115,10 +115,11 @@ export const DailyScreen = () => {
         <DailyWeekCard
           bestStreak={bestStreak}
           completedDayNumbers={completedDayNumbers}
+          firstGameDayNumber={firstGameDayNumber}
           todayDayNumber={todayDayNumber}
         />
 
-        <DailyRecentSolves days={recentDays} />
+        {isNotEmptyArray(recentDays) ? <DailyRecentSolves days={recentDays} /> : null}
       </CollapsibleChromePage>
     </ScreenChromeWashAlphaContext>
   );

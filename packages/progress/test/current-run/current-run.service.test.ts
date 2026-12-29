@@ -2,7 +2,7 @@ import { expect } from "bun:test";
 
 import { describe, it } from "@effect/vitest";
 import { TimelineEventKindEnum } from "@suuudokuuu/encoder";
-import { DifficultyEnum, emptyScoredCells } from "@suuudokuuu/generator";
+import { CellMarkEnum, DifficultyEnum, emptyScoredCells } from "@suuudokuuu/generator";
 import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -23,7 +23,7 @@ import { ProgressTestLayer } from "../@generic/layer/progress-test.layer.ts";
 import type { CurrentRunType } from "../../src/current-run/type/current-run.type.ts";
 
 const startedSudokuString =
-  "530070000600195000098000060800060003400803001700020006060000280000419005000080079";
+  "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79";
 const millisecondsPerSecond = 1000;
 const dayInMilliseconds = 86_400_000;
 const firstDayMs = 1_728_000_000_000;
@@ -86,6 +86,7 @@ const placeClassifiedCell = Effect.gen(function* () {
     sudokuString: placedSudokuString,
     candidates: placedCandidates,
     eliminatedCandidates: {},
+    cellMarks: {},
     correctCell: placedCell,
     scoredCells: emptyScoredCells,
   });
@@ -267,6 +268,7 @@ describe("CurrentRunService", () => {
           sudokuString: startedSudokuString,
           candidates: {},
           eliminatedCandidates: {},
+          cellMarks: {},
         };
 
         yield* currentRunService.undo(fieldState);
@@ -286,6 +288,7 @@ describe("CurrentRunService", () => {
           sudokuString: placedSudokuString,
           candidates: placedCandidates,
           eliminatedCandidates: {},
+          cellMarks: {},
         });
 
         const redoneRun = yield* getRun;
@@ -307,6 +310,7 @@ describe("CurrentRunService", () => {
           sudokuString: placedSudokuString,
           candidates: {},
           eliminatedCandidates: {},
+          cellMarks: {},
         };
 
         yield* saveRun();
@@ -394,6 +398,42 @@ describe("CurrentRunService", () => {
           { kind: TimelineEventKindEnum.AutoCandidates, ts: 0 },
         ],
       });
+    }).pipe(Effect.provide(ProgressTestLayer)),
+  );
+
+  it.effect("stores cell marks without touching the score, the mistakes or the replay", () =>
+    Effect.gen(function* () {
+      const currentRunService = yield* placeClassifiedCell;
+      const markedCells = { "0-2": CellMarkEnum.BLUE, "4-4": CellMarkEnum.ORANGE };
+      const runBefore = yield* getRun;
+
+      yield* currentRunService.markCells(markedCells);
+      expect(yield* getRun).toStrictEqual({ ...runBefore, cellMarks: markedCells });
+
+      yield* currentRunService.undo({
+        sudokuString: placedSudokuString,
+        candidates: placedCandidates,
+        cellMarks: {},
+        eliminatedCandidates: {},
+      });
+      expect(yield* getRun).toStrictEqual(runBefore);
+    }).pipe(Effect.provide(ProgressTestLayer)),
+  );
+
+  it.effect("forgets the undone placements once a cell is marked", () =>
+    Effect.gen(function* () {
+      const currentRunService = yield* placeClassifiedCell;
+
+      yield* currentRunService.undo({
+        sudokuString: startedSudokuString,
+        candidates: {},
+        cellMarks: {},
+        eliminatedCandidates: {},
+      });
+      expect((yield* getRun).undoneMoves.length).toBe(1);
+
+      yield* currentRunService.markCells({ "0-2": CellMarkEnum.YELLOW });
+      expect((yield* getRun).undoneMoves).toStrictEqual([]);
     }).pipe(Effect.provide(ProgressTestLayer)),
   );
 

@@ -16,4 +16,5 @@ export const GameContext = createContext<GameContextValueInterface>({
   createFromState: emptyFn,
   engine: new FieldEngine({ ...GameEmptySudokuOptionsConstant, difficulty: DifficultyEnum.Newbie }),
   isCreatingGame: false,
+  openStoredGame: emptyFn,
 });

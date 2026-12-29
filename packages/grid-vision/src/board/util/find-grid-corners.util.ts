@@ -58,13 +58,14 @@ const findCorners = (
 export const findGridCorners = (
   gray: GrayImageInterface,
   isFusedSearch: boolean,
+  sensitivity = GRID_THRESHOLD_SENSITIVITY,
 ): PointInterface[][] => {
   const longestSide = Math.max(gray.width, gray.height);
   const minimumSide = MINIMUM_GRID_SIDE_RATIO * Math.min(gray.width, gray.height);
   const mask = adaptiveThreshold(
     gray,
     Math.round(longestSide * GRID_THRESHOLD_RADIUS_RATIO),
-    GRID_THRESHOLD_SENSITIVITY,
+    sensitivity,
   );
   const bridgeRadius = Math.max(1, Math.round(longestSide * BRIDGE_RADIUS_RATIO));
   const inkMask = isFusedSearch ? keepThinInk(mask, bridgeRadius) : mask;

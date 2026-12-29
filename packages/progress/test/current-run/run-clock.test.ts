@@ -16,7 +16,9 @@ import { defaultScoringConfig } from "../../src/scoring/constant/default-scoring
 import { ProgressTestLayer } from "../@generic/layer/progress-test.layer.ts";
 
 const sudokuString =
-  "530070000600195000098000060800060003400803001700020006060000280000419005000080079";
+  "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79";
+const solvedString =
+  "534678912672195348198342567859761423426853791713924856961537284287419635345286179";
 const placedCell = { x: 2, y: 0, value: 4, group: 0 };
 const scoring = new SudokuScoring(defaultScoringConfig);
 const millisecondsPerSecond = 1000;
@@ -37,6 +39,10 @@ const setTimeAfterStart = (milliseconds: number) => TestClock.setTime(startMs + 
 
 const getElapsedTime = Effect.flatMap(CurrentRunService, (currentRunService) =>
   Effect.map(currentRunService.reset, (run) => Option.getOrThrow(run).elapsedTime),
+);
+
+const getPhase = Effect.flatMap(CurrentRunService, (currentRunService) =>
+  Effect.map(currentRunService.get, (run) => Option.getOrThrow(run).phase),
 );
 
 const startRun = (isChallengeRun: boolean) =>
@@ -80,6 +86,7 @@ describe("run clock", () => {
           sudokuString,
           candidates: {},
           eliminatedCandidates: {},
+          cellMarks: {},
           correctCell: placedCell,
           scoredCells: emptyScoredCells,
         });
@@ -152,7 +159,6 @@ describe("run clock", () => {
   it.effect("keeps playing after a link's brief leave and pauses after a real one", () =>
     Effect.gen(function* () {
       const currentRunService = yield* startRun(false);
-      const getPhase = Effect.map(currentRunService.get, (run) => Option.getOrThrow(run).phase);
 
       yield* setTimeAfterStart(stoppedAtMs);
       yield* currentRunService.pause(false);
@@ -190,6 +196,33 @@ describe("run clock", () => {
       yield* currentRunService.focus(true);
 
       expect(yield* getElapsedTime).toBe(challengeAwayMs / millisecondsPerSecond);
+    }).pipe(Effect.provide(ProgressTestLayer)),
+  );
+
+  it.effect("stops a challenge clock when the board is solved", () =>
+    Effect.gen(function* () {
+      const currentRunService = yield* startRun(true);
+      const run = Option.getOrThrow(yield* currentRunService.get);
+
+      yield* currentRunService.load({ ...run, sudokuString: solvedString });
+      yield* setTimeAfterStart(challengeAwayMs);
+      yield* currentRunService.focus(true);
+      yield* currentRunService.tick;
+
+      expect(yield* getElapsedTime).toBe(0);
+    }).pipe(Effect.provide(ProgressTestLayer)),
+  );
+
+  it.effect("does not pause a solved board whose win is still being saved", () =>
+    Effect.gen(function* () {
+      const currentRunService = yield* startRun(false);
+      const run = Option.getOrThrow(yield* currentRunService.get);
+
+      yield* currentRunService.load({ ...run, sudokuString: solvedString });
+      yield* currentRunService.pause();
+      yield* currentRunService.pause(false);
+
+      expect(yield* getPhase).toBe(RunPhaseEnum.PLAYING);
     }).pipe(Effect.provide(ProgressTestLayer)),
   );
 

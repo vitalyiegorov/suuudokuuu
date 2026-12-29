@@ -8,6 +8,7 @@ import { openSharedPuzzle } from "../src/share/util/open-shared-puzzle.util.ts";
 
 declare global {
   interface Window {
+    buttonTransforms: Set<string>;
     pulsedCells: Set<string>;
   }
 }
@@ -15,9 +16,7 @@ declare global {
 const gameScreenTimeoutMilliseconds = 15000;
 const wrongValue = 4;
 
-test("pulses only the cell that receives a correct digit and lets it settle again", async ({
-  page,
-}) => {
+test("moves only the cell that receives a digit and lets it settle again", async ({ page }) => {
   await openSharedPuzzle(page, SharedLinksConstant.revealHintPuzzle);
   await page.getByTestId(SharedScreenSelectorsEnum.ConfirmButton).click();
   await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({
@@ -44,8 +43,10 @@ test("pulses only the cell that receives a correct digit and lets it settle agai
   await firstCell.click();
   await page.getByTestId(getValueButtonTestId(wrongValue)).click();
   await expect(page.getByText("1/3").first()).toBeAttached();
-  expect(await readPulsedCells()).toEqual([]);
+  await expect(firstCell).toHaveCSS("z-index", "0");
+  expect(await readPulsedCells()).toEqual([getCellTestId(0, 1)]);
 
+  await forgetPulsedCells();
   await page.getByTestId(getValueButtonTestId(1)).click();
   await expect.poll(readPulsedCells).toEqual([getCellTestId(0, 1)]);
   await expect(firstCell).toHaveCSS("z-index", "0");
@@ -56,4 +57,40 @@ test("pulses only the cell that receives a correct digit and lets it settle agai
   await expect.poll(readPulsedCells).toEqual([getCellTestId(0, 2)]);
   await expect(secondCell).toHaveCSS("z-index", "0");
   expect(await readPulsedCells()).toEqual([getCellTestId(0, 2)]);
+});
+
+test("keeps the button of a correct digit calm when the next cell is selected at once", async ({
+  page,
+}) => {
+  await openSharedPuzzle(page, SharedLinksConstant.revealHintPuzzle);
+  await page.getByTestId(SharedScreenSelectorsEnum.ConfirmButton).click();
+  await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({
+    timeout: gameScreenTimeoutMilliseconds,
+  });
+
+  const placedCell = page.getByTestId(getCellTestId(0, 1));
+  const nextCell = page.getByTestId(getCellTestId(0, 2));
+  const button = page.getByTestId(getValueButtonTestId(1));
+  const countShakes = () =>
+    page.evaluate(
+      () => [...window.buttonTransforms].filter((transform) => transform !== "none").length,
+    );
+
+  await button.evaluate((element) => {
+    window.buttonTransforms = new Set();
+    new MutationObserver(() => {
+      const { transform } = getComputedStyle(element);
+      window.buttonTransforms.add(new DOMMatrix(transform).isIdentity ? "none" : transform);
+    }).observe(element, { attributeFilter: ["style"] });
+  });
+
+  await placedCell.click();
+  await button.click();
+  await nextCell.click();
+  await expect(placedCell).toHaveCSS("z-index", "0");
+  expect(await countShakes()).toBe(0);
+
+  await button.click();
+  await expect(page.getByText("1/3").first()).toBeAttached();
+  await expect.poll(countShakes).toBeGreaterThan(0);
 });

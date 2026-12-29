@@ -6,9 +6,7 @@ import { isNotEmptyString } from "@rnw-community/shared";
 
 import { GameContext } from "../../game/context/game.context.ts";
 import { useCurrentRun } from "../../game/hook/use-current-run.hook.ts";
-import { useElapsedTime } from "../../game/hook/use-elapsed-time.hook.ts";
 import { useVibration } from "../../preference/hook/use-vibration.hook.ts";
-import { WinConfettiContext } from "../context/win-confetti.context.ts";
 import { useGameEngineEvents } from "../hook/use-game-engine-events.hook.ts";
 
 import type { FieldRefInterface } from "../../game/interface/field-ref.interface.ts";
@@ -21,20 +19,17 @@ interface Props {
 export const GameEngineEvents = ({ fieldRef }: Props) => {
   const router = useRouter();
   const { t } = useLingui();
-  const { engine } = use(GameContext);
-  const startWinConfetti = use(WinConfettiContext);
+  const { engine, openStoredGame } = use(GameContext);
   const haptics = useVibration();
   const { challengeState, challengeTime, maxMistakes } = useCurrentRun();
-  const elapsedTime = useElapsedTime();
 
   useGameEngineEvents(engine, fieldRef, {
     challengeTime,
-    elapsedTime,
     hasRival: isNotEmptyString(challengeState),
     haptics,
     maxMistakes,
+    openStoredGame,
     router,
-    startWinConfetti,
     t,
   });
 

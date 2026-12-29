@@ -36,6 +36,7 @@ export class FieldHintPages {
   private pages: readonly HintPageInterface[] = [];
   private pageIndex = 0;
   private revealedHintLevel = HintLevelEnum.WALKTHROUGH;
+  private chargedHintLevelCount = 0;
 
   get CurrentPage(): HintPageInterface {
     return this.pages.at(this.pageIndex) ?? emptyHintPage;
@@ -51,6 +52,7 @@ export class FieldHintPages {
 
   get Snapshot(): Pick<
     FieldSnapshotInterface,
+    | "chargedHintLevelCount"
     | "hintLevel"
     | "hintPageCount"
     | "hintPageIndex"
@@ -60,6 +62,7 @@ export class FieldHintPages {
   > {
     return {
       ...this.CurrentPage,
+      chargedHintLevelCount: this.chargedHintLevelCount,
       hintPageIndex: this.pageIndex,
       hintPageCount: this.PageCount,
       isNextPageCharged: this.IsNextPageCharged,
@@ -105,12 +108,14 @@ export class FieldHintPages {
         : [...levelPages, ...walkthroughPages];
     this.pageIndex = 0;
     this.revealedHintLevel = this.CurrentPage.hintLevel;
+    this.chargedHintLevelCount = script.technique === SolutionTechniqueEnum.Guess ? 0 : 1;
   }
 
   clear(): void {
     this.pages = [];
     this.pageIndex = 0;
     this.revealedHintLevel = HintLevelEnum.WALKTHROUGH;
+    this.chargedHintLevelCount = 0;
   }
 
   showPage(pageIndex: number): number {
@@ -127,6 +132,7 @@ export class FieldHintPages {
     );
 
     this.pageIndex = pageIndex;
+    this.chargedHintLevelCount += revealedLevelCount;
     this.revealedHintLevel = revealedLevelCount > 0 ? hintLevel : this.revealedHintLevel;
 
     return revealedLevelCount;

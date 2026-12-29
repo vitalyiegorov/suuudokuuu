@@ -133,10 +133,9 @@ bun run lint
 
 ## Known Platform Notes
 
-- Escape does not deselect the active cell on web. `GameScreen` wires the keyboard hook's `onExit`
-  callback to the same "Stop current run?" confirmation used by the Quit button (a native
-  `window.confirm()`), not to cell deselection. `07.keyboard-controls.spec.ts` asserts the actual
-  behavior (the dialog opens) rather than the deselection originally assumed during design.
+- Escape does not deselect the active cell on web. It closes an open hint, and otherwise does what the
+  board's Home button does: an ordinary run is kept and Home offers Continue, a challenge run asks first.
+  `07.keyboard-controls.spec.ts` asserts this.
 - The settings option sheets and the rating explainer are `transparentModal` routes on web, drawn
   by `sheet-frame.component.web.tsx` as a backdrop and a bottom panel, so they are normal DOM overlays
   reachable with `page.getByTestId` / `page.getByText`.

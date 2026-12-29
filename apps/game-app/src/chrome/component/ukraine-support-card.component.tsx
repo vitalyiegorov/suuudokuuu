@@ -12,58 +12,20 @@ import { AppLinkButton } from "./app-link-button.component.tsx";
 import { BlackText } from "./black-text.component.tsx";
 import { UkraineFlagIcon } from "./ukraine-flag-icon.component.tsx";
 
-import type { UkraineSupportCardContextType } from "../type/ukraine-support-card-context.type.ts";
-
-type UkraineSupportCardVariant = "bordered" | "filled";
-
 interface Props {
-  readonly context?: UkraineSupportCardContextType;
   readonly testID: string;
-  readonly variant?: UkraineSupportCardVariant;
 }
 
-export const UkraineSupportCard = ({ context = "neutral", testID, variant = "filled" }: Props) => {
+export const UkraineSupportCard = ({ testID }: Props) => {
   const { theme } = use(ThemeContext);
   const { t } = useLingui();
-  const isBordered = variant === "bordered";
-  const textColor = isBordered ? theme.colors.text.primary : theme.colors.inkText;
-  const cardVariant = isBordered ? "default" : "inverted";
-  const cardColorStyles = isBordered
-    ? { backgroundColor: "transparent", borderColor: theme.colors.surface.border }
-    : null;
-  const containerStyles = [styles.container, cardColorStyles];
-  const titleStyles = [styles.title, { color: textColor }];
-  const descriptionStyles = [styles.description, { color: textColor }];
-  const flagStyles = [styles.flag];
-
-  let description = (
-    <Trans>
-      While you were away, the fight for freedom continued. Every $1 makes a difference.
-    </Trans>
-  );
-
-  if (context === "winner") {
-    description = (
-      <Trans>
-        You finished your puzzle. The fight for freedom in Ukraine continues. Every $1 makes a
-        difference.
-      </Trans>
-    );
-  }
-
-  if (context === "loser") {
-    description = (
-      <Trans>
-        This board did not go your way. The fight for freedom in Ukraine continues. Every $1 makes a
-        difference.
-      </Trans>
-    );
-  }
+  const titleStyles = [styles.title, { color: theme.colors.text.primary }];
+  const descriptionStyles = [styles.description, { color: theme.colors.text.primary }];
 
   return (
-    <AppSurfaceCard size="compact" style={containerStyles} variant={cardVariant}>
+    <AppSurfaceCard>
       <View style={styles.titleRow}>
-        <View style={flagStyles}>
+        <View style={styles.flag}>
           <UkraineFlagIcon />
         </View>
 
@@ -78,7 +40,7 @@ export const UkraineSupportCard = ({ context = "neutral", testID, variant = "fil
       </View>
 
       <Text maxFontSizeMultiplier={MaxFontSizeMultiplierConstant} style={descriptionStyles}>
-        {description}
+        <Trans>The fight for freedom in Ukraine continues. Every $1 makes a difference.</Trans>
       </Text>
 
       <AppLinkButton

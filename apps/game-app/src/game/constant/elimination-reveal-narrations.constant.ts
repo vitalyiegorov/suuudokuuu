@@ -23,13 +23,13 @@ const getLockedCandidatesNarration =
 
     if (isPointing) {
       return isRowLine
-        ? msg`In box ${boxNumber}, ${valueList} fits only in the highlighted cells, and they all lie in row ${rowNumber}.`
-        : msg`In box ${boxNumber}, ${valueList} fits only in the highlighted cells, and they all lie in column ${columnNumber}.`;
+        ? msg`In box ${boxNumber}, the digit ${valueList} fits only in the highlighted cells, and they all lie in row ${rowNumber}.`
+        : msg`In box ${boxNumber}, the digit ${valueList} fits only in the highlighted cells, and they all lie in column ${columnNumber}.`;
     }
 
     return isRowLine
-      ? msg`In row ${rowNumber}, ${valueList} fits only in the highlighted cells, and they all lie in box ${boxNumber}.`
-      : msg`In column ${columnNumber}, ${valueList} fits only in the highlighted cells, and they all lie in box ${boxNumber}.`;
+      ? msg`In row ${rowNumber}, the digit ${valueList} fits only in the highlighted cells, and they all lie in box ${boxNumber}.`
+      : msg`In column ${columnNumber}, the digit ${valueList} fits only in the highlighted cells, and they all lie in box ${boxNumber}.`;
   };
 
 export const eliminationRevealNarrationsConstant: Partial<

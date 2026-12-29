@@ -10,7 +10,6 @@ import inter500Medium from "../../assets/fonts/Inter_500Medium.ttf";
 import inter700Bold from "../../assets/fonts/Inter_700Bold.ttf";
 import { logErrorCause } from "../@generic/util/log-error-cause.util.ts";
 import { GameProvider } from "../game/component/game-provider.component.tsx";
-import { WinConfettiProvider } from "../play/component/win-confetti-provider.component.tsx";
 import { AppI18nProvider } from "../shell/component/app-i18n-provider.component.tsx";
 import { RootProviders } from "../shell/component/root-providers.component.tsx";
 import { RootStack } from "../shell/component/root-stack.component.tsx";
@@ -49,9 +48,7 @@ export default function RootLayout() {
       <ThemeProvider>
         <AppI18nProvider>
           <GameProvider>
-            <WinConfettiProvider>
-              <RootStack />
-            </WinConfettiProvider>
+            <RootStack />
           </GameProvider>
         </AppI18nProvider>
       </ThemeProvider>

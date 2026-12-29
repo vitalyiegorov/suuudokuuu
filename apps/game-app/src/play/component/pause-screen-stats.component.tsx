@@ -19,31 +19,25 @@ export const PauseScreenStats = ({ timeText, scoreText, mistakesText }: Props) =
     <AppMetricStrip style={styles.strip}>
       <AppMetricStripValueItem
         label={t`Mistakes`}
-        labelStyle={styles.label}
         style={styles.item}
         testID={PauseScreenSelectorsEnum.MistakesValue}
         value={mistakesText}
-        valueStyle={styles.value}
       />
       <AppMetricStripSeparator style={styles.separator} />
       <AppMetricStripValueItem
         label={t`Time`}
-        labelStyle={styles.label}
         style={styles.item}
         testID={PauseScreenSelectorsEnum.TimeValue}
         value={timeText}
-        valueStyle={styles.value}
       />
       {!isCalmMode && (
         <>
           <AppMetricStripSeparator style={styles.separator} />
           <AppMetricStripValueItem
             label={t`Score`}
-            labelStyle={styles.label}
             style={styles.item}
             testID={PauseScreenSelectorsEnum.ScoreValue}
             value={scoreText}
-            valueStyle={styles.value}
           />
         </>
       )}

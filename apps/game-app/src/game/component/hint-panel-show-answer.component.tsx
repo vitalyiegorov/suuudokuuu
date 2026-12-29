@@ -12,8 +12,6 @@ import { HintPanelSelectorsEnum } from "../enum/hint-panel-selectors.enum.ts";
 import { HintPanelShowAnswerStyles as styles } from "../style/hint-panel-show-answer.style.ts";
 import { runCurrentRunCommand } from "../util/run-current-run-command.util.ts";
 
-const showAnswerHitSlop = 12;
-
 export const HintPanelShowAnswer = () => {
   const { engine } = use(GameContext);
 
@@ -32,7 +30,6 @@ export const HintPanelShowAnswer = () => {
   return (
     <Pressable
       accessibilityRole="button"
-      hitSlop={showAnswerHitSlop}
       onPress={handleShowAnswer}
       style={styles.button}
       testID={HintPanelSelectorsEnum.SHOW_ANSWER_BUTTON}

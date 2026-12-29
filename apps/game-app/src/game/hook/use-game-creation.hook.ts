@@ -27,6 +27,8 @@ import type { GameSetupInterface } from "../interface/game-setup.interface.ts";
 import type { CurrentRunType } from "@suuudokuuu/progress";
 import type { SerializedPuzzleInterface } from "@suuudokuuu/puzzle-forge";
 
+const boardOpenTimeoutMilliseconds = 1000;
+
 type GameRunSetupType = Pick<
   CurrentRunType,
   "dailyDayNumber" | "difficulty" | "isChallengeRun" | "maxMistakes"
@@ -108,6 +110,7 @@ export const useGameCreation = () => {
     );
 
     router.dismissTo("/game");
+    yield* Effect.sleep(boardOpenTimeoutMilliseconds);
   });
 
   const createFromState = (newState: CurrentRunType) =>
@@ -155,10 +158,8 @@ export const useGameCreation = () => {
       ),
     );
 
-  const create = ({ difficulty, isChallengeRun, maxMistakes }: GameSetupInterface) =>
-    runGameCreation(
-      startForgedGame({ difficulty, isChallengeRun, maxMistakes, dailyDayNumber: 0 }),
-    );
+  const create = (setup: GameSetupInterface) =>
+    runGameCreation(startForgedGame({ ...setup, dailyDayNumber: 0 }));
 
   const createFromSettings = () =>
     runGameCreation(Effect.flatMap(savedGameSetup, (setup) => startForgedGame(setup)));
@@ -178,5 +179,6 @@ export const useGameCreation = () => {
     createFromState,
     engine,
     isCreatingGame,
+    openStoredGame: (storedRun: CurrentRunType) => setEngine(gameCreateEngine(storedRun)),
   };
 };

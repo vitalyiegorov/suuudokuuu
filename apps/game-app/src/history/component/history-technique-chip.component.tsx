@@ -11,28 +11,34 @@ import { HistoryTechniqueTierGlyph } from "./history-technique-tier-glyph.compon
 
 import type { TechniqueUsageInterface } from "../interface/technique-usage.interface.ts";
 
-const GlyphSize = 16;
+const GlyphSize = { list: 16, result: 20 } as const;
 const GlyphGap = 2;
 
 interface Props {
   readonly usage: TechniqueUsageInterface;
   readonly testID?: string;
+  readonly variant?: "list" | "result";
 }
 
-export const HistoryTechniqueChip = ({ usage, testID }: Props) => {
+export const HistoryTechniqueChip = ({ usage, testID, variant = "list" }: Props) => {
+  styles.useVariants({ variant });
   const { _ } = useLingui();
   const { theme } = use(ThemeContext);
 
-  const chipStyles = [styles.chip, { backgroundColor: theme.colors.ink }];
-  const labelStyles = [styles.label, { color: theme.colors.inkText }];
+  const labelStyles = [styles.label, { color: theme.colors.text.primary }];
   const techniqueLabel = _(techniqueLabelsConstant[usage.technique]);
 
   return (
-    <View style={chipStyles} testID={testID}>
-      <HistoryTechniqueTierGlyph gap={GlyphGap} size={GlyphSize} technique={usage.technique} />
+    <View style={styles.chip} testID={testID}>
+      <HistoryTechniqueTierGlyph
+        gap={GlyphGap}
+        size={GlyphSize[variant]}
+        technique={usage.technique}
+      />
       <BlackText numberOfLines={1} style={labelStyles}>
-        {`${techniqueLabel} ×${usage.count}`}
+        {techniqueLabel}
       </BlackText>
+      <BlackText style={labelStyles}>{`×${usage.count}`}</BlackText>
     </View>
   );
 };

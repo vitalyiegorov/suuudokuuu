@@ -3,8 +3,10 @@ import { use, useRef } from "react";
 
 import { isDefined } from "@rnw-community/shared";
 
+import { announce } from "../../@generic/util/announce.util.ts";
 import { GameContext } from "../../game/context/game.context.ts";
 import { gameToggleCellCandidate } from "../../game/util/game-toggle-cell-candidate.util.ts";
+import { gameToggleCellMark } from "../../game/util/game-toggle-cell-mark.util.ts";
 import { useVibration } from "../../preference/hook/use-vibration.hook.ts";
 
 import type { AvailableValuesItemRefInterface } from "../../game/interface/available-values-item-ref.interface.ts";
@@ -20,23 +22,44 @@ export const useGameInput = () => {
     hapticImpact(ImpactFeedbackStyle.Light);
   };
 
+  const handlePressCell = (cell: CellInterface) => {
+    const { isMarkMode, selectedCell, stepScript } = engine.getSnapshot();
+
+    if (isMarkMode && !isDefined(stepScript)) {
+      announce(gameToggleCellMark(engine, cell));
+      hapticImpact(ImpactFeedbackStyle.Light);
+    } else if (engine.Sudoku.isSameCell(cell, selectedCell)) {
+      handleSelectCell();
+    } else {
+      handleSelectCell(cell);
+    }
+  };
+
   const handleDeselectCell = () => {
-    engine.selectCell();
+    if (!engine.getSnapshot().isMarkMode) {
+      engine.selectCell();
+    }
   };
 
   const handleSelectValue = (value: number) => {
-    const { inputMode, selectedCell: targetCell, stepScript } = engine.getSnapshot();
+    const { inputMode, isMarkMode, selectedCell: targetCell, stepScript } = engine.getSnapshot();
 
-    if (isDefined(stepScript) || !engine.Sudoku.isBlankCell(targetCell)) {
+    if (
+      isMarkMode ||
+      isDefined(stepScript) ||
+      !engine.Sudoku.isBlankCell(targetCell) ||
+      !engine.Sudoku.PossibleValues.includes(value)
+    ) {
       return;
     }
-
-    availableValuesRefs.current[value]?.triggerAnimation();
 
     if (inputMode === "candidate") {
       gameToggleCellCandidate(engine, { ...targetCell, value });
       hapticImpact(ImpactFeedbackStyle.Light);
     } else {
+      availableValuesRefs.current[value]?.triggerAnimation(
+        engine.Sudoku.getCorrectValue(targetCell) === value,
+      );
       engine.inputValue(value);
     }
   };
@@ -45,5 +68,11 @@ export const useGameInput = () => {
     availableValuesRefs.current[value] = ref;
   };
 
-  return { handleAvailableRef, handleDeselectCell, handleSelectCell, handleSelectValue };
+  return {
+    handleAvailableRef,
+    handleDeselectCell,
+    handlePressCell,
+    handleSelectCell,
+    handleSelectValue,
+  };
 };

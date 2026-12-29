@@ -13,10 +13,17 @@ interface Props {
   readonly children: ReactNode;
   readonly label: string;
   readonly labelStyle?: StyleProp<TextStyle>;
+  readonly maxFontSizeMultiplier?: number;
   readonly style?: StyleProp<ViewStyle>;
 }
 
-export const AppMetricStripItem = ({ children, label, labelStyle, style }: Props) => {
+export const AppMetricStripItem = ({
+  children,
+  label,
+  labelStyle,
+  maxFontSizeMultiplier = CompactMaxFontSizeMultiplierConstant,
+  style,
+}: Props) => {
   const itemStyles = [styles.item, style];
   const labelStyles = [styles.label, labelStyle];
 
@@ -24,7 +31,7 @@ export const AppMetricStripItem = ({ children, label, labelStyle, style }: Props
     <View style={itemStyles}>
       <FitText
         adjustsFontSizeToFit
-        maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+        maxFontSizeMultiplier={maxFontSizeMultiplier}
         minimumFontScale={MetricMinimumFontScaleConstant}
         numberOfLines={1}
         style={labelStyles}

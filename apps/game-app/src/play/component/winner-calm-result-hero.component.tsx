@@ -10,7 +10,7 @@ import { GameResultHeroIconSize } from "../constant/game-result-hero-icon-size.c
 import { GameResultHeroValue } from "./game-result-hero-value.component.tsx";
 import { GameResultHero } from "./game-result-hero.component.tsx";
 
-const HeroPulseSize = 96;
+const HeroPulseSize = 72;
 
 interface Props {
   readonly descriptorText: string;

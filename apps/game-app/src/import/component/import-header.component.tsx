@@ -5,6 +5,7 @@ import ChevronRight from "lucide-react-native/icons/chevron-right";
 import { use } from "react";
 import { Pressable, View } from "react-native";
 
+import { NarrowScreenWidthConstant } from "../../@generic/constant/narrow-screen-width.constant.ts";
 import { i18nIsRightToLeftLocale } from "../../@generic/util/i18n-is-right-to-left-locale.util.ts";
 import { Header } from "../../chrome/component/header.component.tsx";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
@@ -12,8 +13,6 @@ import { ImportScreenSelectorsEnum } from "../enum/import-screen-selectors.enum.
 import { ImportHeaderStyles as styles } from "../style/import-header.style.ts";
 
 import type { PressableStateCallbackType } from "react-native";
-
-const NarrowScreenWidthConstant = 360;
 
 interface Props {
   readonly isResetVisible: boolean;

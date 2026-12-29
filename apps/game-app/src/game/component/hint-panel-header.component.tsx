@@ -20,6 +20,8 @@ import { HintStepNarrationSelectorsEnum } from "../enum/hint-step-narration-sele
 import { useGameSnapshot } from "../hook/use-game-snapshot.hook.ts";
 import { HintPanelStyles as styles } from "../style/hint-panel.style.ts";
 
+import { HintPanelProgress } from "./hint-panel-progress.component.tsx";
+
 import type { HostInstance } from "react-native";
 
 export const HintPanelHeader = () => {
@@ -91,6 +93,7 @@ export const HintPanelHeader = () => {
           </BlackText>
         ) : null}
       </View>
+      {snapshot.hintPageCount > 1 ? <HintPanelProgress /> : null}
       <AppIconButton
         accessibilityLabel={t`Close hint`}
         onPress={handleDismiss}

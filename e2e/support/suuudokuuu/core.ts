@@ -89,6 +89,17 @@ export async function scrollToId(
   await scrollTo(ctx.screen, byId(ctx.screen, testId), direction);
 }
 
+export async function openTab(
+  ctx: Ctx,
+  tab: "Play" | "Daily" | "Stats" | "Settings",
+): Promise<void> {
+  await (
+    process.env.SIMLOCK_DEVICE?.startsWith("iPad") === true
+      ? ctx.screen.getByRole("button", { name: exactly(tab) }).first()
+      : byId(ctx.screen, `MainTabSelectors.${tab}`)
+  ).tap();
+}
+
 export async function scrollDown(ctx: Ctx): Promise<void> {
   await ctx.screen.swipe({ direction: "down" });
 }

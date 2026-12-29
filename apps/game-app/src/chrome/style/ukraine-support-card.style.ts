@@ -9,9 +9,6 @@ export const UkraineSupportCardStyles = StyleSheet.create((theme) => ({
     fontSize: 17,
     lineHeight: 22,
   },
-  container: {
-    width: "100%",
-  },
   description: {
     fontSize: theme.typography.size.sm,
     fontWeight: "700",

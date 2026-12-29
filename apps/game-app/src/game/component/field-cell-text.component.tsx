@@ -1,3 +1,4 @@
+import { getReadableColor } from "@suuudokuuu/theme";
 import { use, useState } from "react";
 import { Text } from "react-native";
 
@@ -16,10 +17,11 @@ import type { TextStyle } from "react-native";
 interface Props {
   readonly cellSize: number;
   readonly comboAnimationGeneration: number;
+  readonly markTint: string | null;
   readonly state: FieldCellStateInterface;
 }
 
-export const FieldCellText = ({ cellSize, comboAnimationGeneration, state }: Props) => {
+export const FieldCellText = ({ cellSize, comboAnimationGeneration, markTint, state }: Props) => {
   const { hintValue, isActiveValue, isHighlighted, shouldShowCandidates } = state;
   const { cell, isActive, isEmpty } = state.content;
 
@@ -77,8 +79,11 @@ export const FieldCellText = ({ cellSize, comboAnimationGeneration, state }: Pro
     return null;
   }
 
+  const cellTextColor = getCellTextColor();
   const textStyle: TextStyle = {
-    color: getCellTextColor(),
+    color: isDefined(markTint)
+      ? getReadableColor(cellTextColor, theme.colors.ink, markTint)
+      : cellTextColor,
     fontSize,
     ...(isActive && { fontWeight: "bold" }),
   };

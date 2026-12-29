@@ -9,10 +9,12 @@ export const GameNumpadStyles = StyleSheet.create((theme, rt) => ({
   scroll: {
     flexGrow: 0,
     flexShrink: 1,
+    margin: -theme.spacing.xs,
     minHeight: 0,
   },
   scrollContent: {
     alignItems: "center",
+    padding: theme.spacing.xs,
   },
   numpad: (isNumpadHidden: boolean) => ({
     alignSelf: "center",

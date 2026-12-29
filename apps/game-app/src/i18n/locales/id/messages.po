@@ -86,17 +86,13 @@ msgstr "{durationText} lebih cepat"
 msgid "{durationText} slower"
 msgstr "{durationText} lebih lambat"
 
-#: src/play/screen/pause.screen.tsx
+#: src/play/component/pause-screen-progress-card.component.tsx
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} terisi"
 
 #: src/setting/component/theme-editor-contrast-warnings.component.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{foregroundLabel} pada {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
-
-#: src/history/component/history-difficulty.component.tsx
-msgid "{gamesCompleted, plural, one {# game played} other {# games played}}"
-msgstr "{gamesCompleted, plural, one {# game dimainkan} other {# game dimainkan}}"
 
 #: src/history/component/completed-game-technique-summary.component.tsx
 msgid "{hintCount, plural, one {# hint} other {# hints}}"
@@ -235,13 +231,16 @@ msgstr "AIC"
 msgid "All"
 msgstr "Semua"
 
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "all color marks cleared"
+msgstr "semua tanda warna dihapus"
+
 #: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "All of a number (1-9)"
 msgstr "Semua kotak dengan satu angka (1-9)"
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "All progress will be lost"
 msgstr "Semua progres akan hilang"
@@ -299,12 +298,12 @@ msgstr "Setidaknya satu ujung rantai ini harus benar."
 msgid "Attempts to load the latest development build again"
 msgstr "Mencoba memuat kembali build pengembangan terbaru"
 
+#: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Average"
 msgstr "Rata-rata"
 
-#: src/history/component/history-solver-profile.component.tsx
+#: src/history/component/history-solver-profile-subtitle.component.tsx
 msgid "Avg recent {averageRecentSeText} · Most played {mostPlayedDifficultyText}"
 msgstr "Rata-rata {averageRecentSeText} · Terbanyak {mostPlayedDifficultyText}"
 
@@ -343,7 +342,7 @@ msgstr "Bahasa Indonesia"
 msgid "Balanced digits for most players"
 msgstr "Angka seimbang untuk sebagian besar pemain"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Balanced solve"
 msgstr "Penyelesaian seimbang"
 
@@ -368,23 +367,35 @@ msgstr "Berpikir cerdas, main cepat..."
 msgid "Best score"
 msgstr "Skor terbaik"
 
+#: src/history/component/history-progress-box.component.tsx
+msgid "Best score and best time count only wins without hints. Averages count every win."
+msgstr "Skor terbaik dan waktu terbaik hanya ditentukan berdasarkan kemenangan tanpa petunjuk. Rata-rata dihitung dari semua kemenangan."
+
+#: src/history/component/completed-game-technique-summary.component.tsx
 #: src/history/component/history-techniques.component.tsx
 msgid "Best technique"
 msgstr "Teknik terbaik"
 
+#: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Best time"
 msgstr "Waktu terbaik"
 
 #: src/app/loser.tsx
-#: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Better luck next time!"
 msgstr "Semoga lebih beruntung lain kali!"
 
 #: src/history/constant/se-rating-bands.constant.ts
 msgid "Beyond the ceiling"
 msgstr "Melampaui Batas"
+
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "blue circle"
+msgstr "lingkaran biru"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "blue circles cleared"
+msgstr "lingkaran biru dihapus"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Board cells"
@@ -437,8 +448,8 @@ msgstr "Permainan tenang"
 #: src/challenge/screen/shared.screen.tsx
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-share-game.hook.ts
+#: src/play/hook/use-clear-marks.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 #: src/setting/component/settings-backup-import-row.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
@@ -543,7 +554,6 @@ msgid "Classic"
 msgstr "Klasik"
 
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Clean"
 msgstr "Tanpa salah"
 
@@ -554,6 +564,61 @@ msgstr "Papan hitam-putih yang bersih"
 #: src/play/screen/winner.screen.tsx
 msgid "Clean win"
 msgstr "Kemenangan bersih"
+
+#: src/history/component/history-progress-box.component.tsx
+msgid "Clean wins"
+msgstr "Menang tanpa salah"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+#: src/play/component/game-mark-pad.component.tsx
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear"
+msgstr "Hapus"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Clear all"
+msgstr "Hapus semua"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all blue circles"
+msgstr "Hapus semua lingkaran biru"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all blue circles?"
+msgstr "Hapus semua lingkaran biru?"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all color marks"
+msgstr "Hapus semua tanda warna"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all color marks?"
+msgstr "Hapus semua tanda warna?"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all orange squares"
+msgstr "Hapus semua persegi oranye"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all orange squares?"
+msgstr "Hapus semua persegi oranye?"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all purple diamonds"
+msgstr "Hapus semua belah ketupat ungu"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all purple diamonds?"
+msgstr "Hapus semua belah ketupat ungu?"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all yellow triangles"
+msgstr "Hapus semua segitiga kuning"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all yellow triangles?"
+msgstr "Hapus semua segitiga kuning?"
 
 #: src/import/component/import-cell-pad.component.tsx
 msgid "Clear cell"
@@ -567,6 +632,23 @@ msgstr "Tutup"
 #: src/game/component/hint-panel-header.component.tsx
 msgid "Close hint"
 msgstr "Tutup petunjuk"
+
+#: src/setting/component/settings-guidance-section.component.tsx
+msgid "Color cells to follow an idea"
+msgstr "Warnai sel untuk mengikuti sebuah ide"
+
+#: src/game/component/mark-mode-button.component.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
+msgid "Color marks"
+msgstr "Tanda warna"
+
+#: src/game/util/game-toggle-mark-mode.util.ts
+msgid "Color marks off"
+msgstr "Tanda warna nonaktif"
+
+#: src/game/util/game-toggle-mark-mode.util.ts
+msgid "Color marks on, {markLabel}"
+msgstr "Tanda warna aktif, {markLabel}"
 
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Colorblind safe"
@@ -634,6 +716,10 @@ msgstr "Kontradiksi, jadi {cell} bukan {value}."
 msgid "Copy a puzzle link or 81 digits, then paste again"
 msgstr "Salin tautan teka-teki atau 81 angka, lalu tempel lagi"
 
+#: src/game/component/hint-cost.component.tsx
+msgid "Cost: {stepCost, plural, one {# point so far} other {# points so far}}, {fullCost} with the final move."
+msgstr "{stepCost, plural, other {Biaya: sejauh ini # poin, {fullCost} dengan langkah terakhir.}}"
+
 #: src/import/component/import-status.component.tsx
 msgid "Couldn't find a sudoku grid"
 msgstr "Kisi sudoku tidak ditemukan"
@@ -688,7 +774,7 @@ msgstr "Lapisan gelap"
 msgid "Dead even"
 msgstr "Sama persis"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Deep focus"
 msgstr "Fokus mendalam"
 
@@ -742,6 +828,10 @@ msgstr "Tutup sorotan penyiapan"
 #: src/setting/component/settings-display-section.component.tsx
 msgid "Display"
 msgstr "Tampilan"
+
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Done"
+msgstr "Selesai"
 
 #: src/shell/component/beta-install-actions.component.tsx
 msgid "Download for Android"
@@ -839,7 +929,7 @@ msgstr "Setiap kemungkinan di sel yang disorot mengarah ke {value} di sel yang d
 msgid "Expert"
 msgstr "Ahli"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Expert grid"
 msgstr "Grid ahli"
 
@@ -892,7 +982,7 @@ msgstr "Ikuti sistem"
 msgid "Follow the chain {path}. \"=\" is a strong link (at least one end is true) and \"−\" is a weak link (both ends cannot be true), so one end of the chain is always true."
 msgstr "Ikuti rantai {path}. \"=\" adalah tautan kuat (setidaknya satu ujung benar) dan \"−\" adalah tautan lemah (kedua ujung tidak bisa sama-sama benar), jadi salah satu ujung rantai selalu benar."
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Forcing chains"
 msgstr "Rantai Paksa"
 
@@ -941,7 +1031,7 @@ msgstr "Permainan, statistik, dan tema dari file kini ada di perangkat ini."
 msgid "General"
 msgstr "Umum"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Gentle start"
 msgstr "Mulai ringan"
 
@@ -984,11 +1074,14 @@ msgstr "Sulit dipilih. Putar ulang teka-teki yang selesai, langkah demi langkah,
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Hardcore"
 msgstr "Hardcore"
+
+#: src/history/component/history-progress-box.component.tsx
+msgid "Hardcore wins"
+msgstr "Menang hardcore"
 
 #: src/history/component/history-solver-profile.component.tsx
 msgid "Hardest solve"
@@ -1050,12 +1143,18 @@ msgstr "Petunjuk"
 msgid "Hint text"
 msgstr "Teks petunjuk"
 
+#: src/play/component/completed-game-metrics.component.tsx
+msgid "Hints"
+msgstr "Petunjuk"
+
 #: src/setting/component/settings-guidance-section.component.tsx
 msgid "Hints on the hardest puzzles"
 msgstr "Petunjuk di sudoku tersulit"
 
 #: src/challenge/component/challenge-result-home-button.component.tsx
+#: src/play/component/game-actions.component.tsx
 #: src/play/component/loser-screen-actions.component.tsx
+#: src/play/component/pause-screen-actions.component.tsx
 #: src/play/component/winner-screen-actions.component.tsx
 msgid "Home"
 msgstr "Beranda"
@@ -1112,56 +1211,56 @@ msgid "Import backup?"
 msgstr "Impor cadangan?"
 
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in column {columnNumber}."
-msgstr "Di kotak {boxNumber}, {valueList} hanya muat di sel yang disorot, dan semuanya berada di kolom {columnNumber}."
+msgid "In box {boxNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in column {columnNumber}."
+msgstr "Di kotak {boxNumber}, angka {valueList} hanya muat di sel yang disorot, dan semuanya berada di kolom {columnNumber}."
 
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
-msgstr "Di kotak {boxNumber}, {valueList} hanya muat di sel yang disorot, dan semuanya berada di baris {rowNumber}."
-
-#: src/game/util/game-get-step-narration.util.ts
-msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
-msgstr "Di kotak {regionNumber}, angka {digitList} hanya muat di sel {cellList}."
+msgid "In box {boxNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
+msgstr "Di kotak {boxNumber}, angka {valueList} hanya muat di sel yang disorot, dan semuanya berada di baris {rowNumber}."
 
 #: src/game/component/hint-level-narration.component.tsx
-msgid "In box {regionNumber}, {value} fits in only one cell."
-msgstr "Di kotak {regionNumber}, {value} hanya muat di satu sel."
+msgid "In box {regionNumber}, the digit {value} fits in only one cell."
+msgstr "Di kotak {regionNumber}, angka {value} hanya muat di satu sel."
 
 #: src/game/util/game-get-placement-reveal-narration.util.ts
-msgid "In box {regionNumber}, {value} fits only in the marked cell."
-msgstr "Di kotak {regionNumber}, {value} hanya muat di sel yang ditandai."
-
-#: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
-msgstr "Di kolom {columnNumber}, {valueList} hanya muat di sel yang disorot, dan semuanya berada di kotak {boxNumber}."
+msgid "In box {regionNumber}, the digit {value} fits only in the marked cell."
+msgstr "Di kotak {regionNumber}, angka {value} hanya muat di sel yang ditandai."
 
 #: src/game/util/game-get-step-narration.util.ts
-msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
+msgid "In box {regionNumber}, the digits {digitList} fit only in {cellList}."
+msgstr "Di kotak {regionNumber}, angka {digitList} hanya muat di sel {cellList}."
+
+#: src/game/constant/elimination-reveal-narrations.constant.ts
+msgid "In column {columnNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
+msgstr "Di kolom {columnNumber}, angka {valueList} hanya muat di sel yang disorot, dan semuanya berada di kotak {boxNumber}."
+
+#: src/game/component/hint-level-narration.component.tsx
+msgid "In column {regionNumber}, the digit {value} fits in only one cell."
+msgstr "Di kolom {regionNumber}, angka {value} hanya muat di satu sel."
+
+#: src/game/util/game-get-placement-reveal-narration.util.ts
+msgid "In column {regionNumber}, the digit {value} fits only in the marked cell."
+msgstr "Di kolom {regionNumber}, angka {value} hanya muat di sel yang ditandai."
+
+#: src/game/util/game-get-step-narration.util.ts
+msgid "In column {regionNumber}, the digits {digitList} fit only in {cellList}."
 msgstr "Di kolom {regionNumber}, angka {digitList} hanya muat di sel {cellList}."
 
 #: src/game/component/hint-level-narration.component.tsx
-msgid "In column {regionNumber}, {value} fits in only one cell."
-msgstr "Di kolom {regionNumber}, {value} hanya muat di satu sel."
+msgid "In row {regionNumber}, the digit {value} fits in only one cell."
+msgstr "Di baris {regionNumber}, angka {value} hanya muat di satu sel."
 
 #: src/game/util/game-get-placement-reveal-narration.util.ts
-msgid "In column {regionNumber}, {value} fits only in the marked cell."
-msgstr "Di kolom {regionNumber}, {value} hanya muat di sel yang ditandai."
+msgid "In row {regionNumber}, the digit {value} fits only in the marked cell."
+msgstr "Di baris {regionNumber}, angka {value} hanya muat di sel yang ditandai."
 
 #: src/game/util/game-get-step-narration.util.ts
-msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
+msgid "In row {regionNumber}, the digits {digitList} fit only in {cellList}."
 msgstr "Di baris {regionNumber}, angka {digitList} hanya muat di sel {cellList}."
 
-#: src/game/component/hint-level-narration.component.tsx
-msgid "In row {regionNumber}, {value} fits in only one cell."
-msgstr "Di baris {regionNumber}, {value} hanya muat di satu sel."
-
-#: src/game/util/game-get-placement-reveal-narration.util.ts
-msgid "In row {regionNumber}, {value} fits only in the marked cell."
-msgstr "Di baris {regionNumber}, {value} hanya muat di sel yang ditandai."
-
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In row {rowNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
-msgstr "Di baris {rowNumber}, {valueList} hanya muat di sel yang disorot, dan semuanya berada di kotak {boxNumber}."
+msgid "In row {rowNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
+msgstr "Di baris {rowNumber}, angka {valueList} hanya muat di sel yang disorot, dan semuanya berada di kotak {boxNumber}."
 
 #: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In the highlighted base lines, {valueList} fits only in the highlighted cells, so it is locked into the cover lines."
@@ -1170,10 +1269,6 @@ msgstr "Di garis dasar yang disorot, {valueList} hanya muat di sel yang disorot,
 #: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In the highlighted box, {valueList} fits only on one row and one column, and the highlighted pair outside the box holds {valueList} at one end or the other."
 msgstr "Di kotak yang disorot, {valueList} hanya muat di satu baris dan satu kolom, dan pasangan yang disorot di luar kotak memuat {valueList} di salah satu ujungnya."
-
-#: src/play/screen/loser.screen.tsx
-msgid "Incomplete"
-msgstr "Belum selesai"
 
 #: src/@generic/util/get-difficulty-message.util.ts
 msgid "Infinity"
@@ -1256,7 +1351,7 @@ msgstr "Terang"
 msgid "Light overlay"
 msgstr "Lapisan terang"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Light warm-up"
 msgstr "Pemanasan ringan"
 
@@ -1321,7 +1416,6 @@ msgid "Look at the highlighted cells."
 msgstr "Lihat sel yang disorot."
 
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Lost"
 msgstr "Kalah"
 
@@ -1332,6 +1426,15 @@ msgstr "Kontras rendah"
 #: src/@generic/hook/use-timer-text.hook.ts
 msgid "m"
 msgstr "m"
+
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Mark color"
+msgstr "Warna tanda"
+
+#: src/game/util/game-find-mark-key-action.util.ts
+#: src/game/util/game-toggle-cell-mark.util.ts
+msgid "mark removed"
+msgstr "tanda dihapus"
 
 #: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Match the reduce motion setting of your device"
@@ -1369,7 +1472,7 @@ msgstr "Skor minimum"
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
-#: src/play/component/completed-game-result-details.component.tsx
+#: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
 #: src/shell/component/home-screen-mistakes.component.tsx
@@ -1419,6 +1522,11 @@ msgstr "Game baru"
 #: src/play/component/winner-result-hero.component.tsx
 msgid "New personal best"
 msgstr "Rekor pribadi baru"
+
+#: src/play/component/new-puzzle-button.component.tsx
+#: src/play/component/winner-screen-actions.component.tsx
+msgid "New puzzle"
+msgstr "Teka-teki baru"
 
 #: src/daily/component/daily-next-puzzle-bar.component.tsx
 msgid "New puzzle in {hoursText} {minutesText}"
@@ -1493,10 +1601,6 @@ msgstr "Tidak ada teka-teki di papan klip"
 msgid "No solution"
 msgstr "Tidak ada solusi"
 
-#: src/daily/component/daily-recent-solves.component.tsx
-msgid "No solves yet. Today’s puzzle is waiting."
-msgstr "Belum ada solusi. Sudoku hari ini menunggu."
-
 #: src/history/component/history-overview.component.tsx
 msgid "No stats yet"
 msgstr "Belum ada statistik"
@@ -1549,7 +1653,6 @@ msgstr "Tawarkan petunjuk juga di sudoku Mimpi buruk, Neraka, dan Tak Terhingga"
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-game-creation-runner.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "OK"
 msgstr "OK"
@@ -1603,8 +1706,17 @@ msgstr "Membuka dialog penginstalan untuk perangkat yang terdaftar"
 msgid "Opens this commit on GitHub"
 msgstr "Membuka commit ini di GitHub"
 
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "orange square"
+msgstr "persegi oranye"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "orange squares cleared"
+msgstr "persegi oranye dihapus"
+
 #: src/challenge/component/challenge-result-headline.component.tsx
 #: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Out of mistakes"
 msgstr "Kesalahan sudah habis"
 
@@ -1659,12 +1771,6 @@ msgstr "Tempatkan {valueList} di sel yang ditandai."
 #: src/shell/component/native-tab-layout.component.tsx
 msgid "Play"
 msgstr "Main"
-
-#: src/play/component/loser-screen-actions.component.tsx
-#: src/play/component/play-again-button.component.tsx
-#: src/play/component/winner-screen-actions.component.tsx
-msgid "Play again"
-msgstr "Main lagi"
 
 #: src/app/(tabs)/index.tsx
 msgid "Play free Sudoku online with seven difficulty levels, hints, and no ads. Fast, distraction-free puzzles in your browser."
@@ -1749,6 +1855,14 @@ msgstr "Kebijakan Privasi — Suuudokuuu"
 msgid "Published:"
 msgstr "Diterbitkan:"
 
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "purple diamond"
+msgstr "belah ketupat ungu"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "purple diamonds cleared"
+msgstr "belah ketupat ungu dihapus"
+
 #: src/play/component/winner-calm-result-hero.component.tsx
 msgid "Puzzle complete"
 msgstr "Sudoku selesai"
@@ -1756,10 +1870,6 @@ msgstr "Sudoku selesai"
 #: src/play/hook/use-game-engine-events.hook.ts
 msgid "Puzzle solved."
 msgstr "Sudoku terpecahkan."
-
-#: src/play/component/pause-screen-actions.component.tsx
-msgid "Quit"
-msgstr "Keluar"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Raised surface"
@@ -1973,7 +2083,7 @@ msgstr "Latar belakang layar"
 msgid "Screenshots"
 msgstr "Tangkapan layar"
 
-#: src/history/component/history-techniques.component.tsx
+#: src/history/component/history-solver-profile.component.tsx
 msgid "SE {seValueText}"
 msgstr "SE {seValueText}"
 
@@ -2005,8 +2115,8 @@ msgstr "Angka terpilih"
 msgid "Send the puzzle to solve from scratch, or hand off your run to continue elsewhere."
 msgstr "Kirim teka-teki untuk diselesaikan dari awal, atau serahkan permainanmu untuk dilanjutkan di tempat lain."
 
+#: src/preference/hook/use-save-settings.hook.ts
 #: src/setting/component/settings-page-content.component.tsx
-#: src/setting/hook/use-select-setting.hook.ts
 #: src/setting/screen/settings.screen.tsx
 #: src/shell/component/floating-tab-layout.component.tsx
 #: src/shell/component/native-tab-layout.component.tsx
@@ -2026,20 +2136,16 @@ msgid "Shade cells that already have a number"
 msgstr "Beri bayangan pada sel yang sudah berisi angka"
 
 #: src/daily/component/daily-share-button.component.tsx
+#: src/game/component/puzzle-share-button.component.tsx
 #: src/game/hook/use-share-game.hook.ts
 #: src/history/component/replay-share-action.component.tsx
 #: src/play/component/pause-screen-actions.component.tsx
-#: src/play/component/winner-screen-actions.component.tsx
 msgid "Share puzzle"
 msgstr "Bagikan sudoku"
 
 #: src/game/hook/use-share-game.hook.ts
 msgid "Share this game"
 msgstr "Bagikan permainan ini"
-
-#: src/play/component/game-share-button.component.tsx
-msgid "Share this puzzle"
-msgstr "Bagikan sudoku ini"
 
 #: src/challenge/component/challenge-conditions-row.component.tsx
 msgid "shareable"
@@ -2113,6 +2219,10 @@ msgstr "Papan abu-abu lembut seperti kertas"
 msgid "Solve a Sudoku puzzle online with hints, notes, and mistake tracking."
 msgstr "Selesaikan sudoku online dengan petunjuk, catatan, dan pelacakan kesalahan."
 
+#: src/daily/component/daily-week-card.component.tsx
+msgid "Solve the daily puzzle every day to build a streak."
+msgstr "Selesaikan sudoku harian setiap hari untuk membangun rentetan."
+
 #: src/daily/component/daily-week-day.component.tsx
 #: src/play/screen/winner.screen.tsx
 msgid "Solved"
@@ -2175,7 +2285,7 @@ msgstr "Statistik"
 msgid "Stayed in app"
 msgstr "Tetap di aplikasi"
 
-#: src/game/component/hint-stepper-progress.component.tsx
+#: src/game/component/hint-panel-progress.component.tsx
 msgid "Step {currentStepNumber} of {stepCount}"
 msgstr "Langkah {currentStepNumber} dari {stepCount}"
 
@@ -2185,7 +2295,6 @@ msgstr "Waktu langkah"
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 msgid "Stop current run?"
 msgstr "Hentikan permainan saat ini?"
 
@@ -2278,6 +2387,10 @@ msgstr "Tanda lebih tinggi = teknik lebih tajam"
 msgid "Tap a cell to edit"
 msgstr "Ketuk sel untuk mengedit"
 
+#: src/play/component/game-mark-tip.component.tsx
+msgid "Tap cells to mark them"
+msgstr "Ketuk sel untuk menandainya"
+
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text and labels"
 msgstr "Teks dan label"
@@ -2305,6 +2418,10 @@ msgstr "File cadangan tidak dapat disimpan. Silakan coba lagi."
 #: src/shell/component/beta-release-details.component.tsx
 msgid "The commit link could not be opened on this device."
 msgstr "Tautan commit tidak dapat dibuka di perangkat ini."
+
+#: src/chrome/component/ukraine-support-card.component.tsx
+msgid "The fight for freedom in Ukraine continues. Every $1 makes a difference."
+msgstr "Perjuangan untuk kebebasan di Ukraina terus berlanjut. Setiap donasi $1 berarti."
 
 #: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells hold exactly as many digits as there are cells, so {valueList} can only go in these cells."
@@ -2370,13 +2487,13 @@ msgstr "Editor tema"
 msgid "Theme name"
 msgstr "Nama tema"
 
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "There is no Undo button in Hardcore"
+msgstr "Tidak ada tombol Urungkan di Hardcore"
+
 #: src/import/hook/use-import-board-text.hook.ts
 msgid "These cells conflict"
 msgstr "Sel-sel ini bertentangan"
-
-#: src/chrome/component/ukraine-support-card.component.tsx
-msgid "This board did not go your way. The fight for freedom in Ukraine continues. Every $1 makes a difference."
-msgstr "Papan ini belum selesai kali ini. Perjuangan untuk kebebasan di Ukraina terus berlanjut. Setiap donasi $1 berarti."
 
 #: src/setting/component/settings-backup-import-row.component.tsx
 msgid "This file is not a {appName} backup, or it was made by a newer version of the app."
@@ -2414,7 +2531,7 @@ msgstr "Rapat"
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
-#: src/play/component/completed-game-result-details.component.tsx
+#: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
 #: src/shell/component/home-screen-best-run.component.tsx
@@ -2450,10 +2567,6 @@ msgstr "Hari ini"
 msgid "Tomorrow:"
 msgstr "Besok:"
 
-#: src/play/component/loser-screen-result-hero.component.tsx
-msgid "Too many mistakes"
-msgstr "Terlalu banyak kesalahan"
-
 #: src/app/(tabs)/history.tsx
 msgid "Track your solved Sudoku puzzles, best times, and scores across every difficulty."
 msgstr "Pantau sudoku yang sudah kamu selesaikan, waktu terbaik, dan skor di semua tingkat kesulitan."
@@ -2475,6 +2588,10 @@ msgstr "Coba lagi"
 #: src/game/component/hint-level-narration.component.tsx
 msgid "Try each highlighted possibility in turn and follow what it forces."
 msgstr "Coba setiap kemungkinan yang disorot satu per satu dan ikuti apa yang dipaksakannya."
+
+#: src/play/component/retry-puzzle-button.component.tsx
+msgid "Try this puzzle again"
+msgstr "Coba sudoku ini lagi"
 
 #: src/import/component/import-sources.component.tsx
 msgid "Type it in"
@@ -2606,10 +2723,6 @@ msgstr "Build pengembangan terbaru tidak dapat dimuat. Silakan coba lagi."
 msgid "Whichever way the highlighted pivot cell is solved, one of its pincer cells becomes {valueList}."
 msgstr "Bagaimanapun sel poros yang disorot diselesaikan, salah satu sel penjepitnya menjadi {valueList}."
 
-#: src/chrome/component/ukraine-support-card.component.tsx
-msgid "While you were away, the fight for freedom continued. Every $1 makes a difference."
-msgstr "Saat kamu pergi, perjuangan untuk kebebasan terus berlanjut. Setiap donasi $1 berarti."
-
 #: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Wider gaps for easier tapping"
 msgstr "Jarak lebih lebar agar lebih mudah diketuk"
@@ -2635,7 +2748,11 @@ msgstr "Margin kemenangan"
 msgid "Won"
 msgstr "Menang"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/history/component/history-difficulty.component.tsx
+msgid "Won {gamesWon} of {gamesCompleted}"
+msgstr "Menang {gamesWon} dari {gamesCompleted}"
+
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "World-record puzzles"
 msgstr "Sudoku rekor dunia"
 
@@ -2667,6 +2784,14 @@ msgstr "XY-Wing"
 msgid "XYZ-Wing"
 msgstr "XYZ-Wing"
 
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "yellow triangle"
+msgstr "segitiga kuning"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "yellow triangles cleared"
+msgstr "segitiga kuning dihapus"
+
 #: src/challenge/component/challenge-result-margin-card.component.tsx
 msgid "You"
 msgstr "Kamu"
@@ -2674,10 +2799,6 @@ msgstr "Kamu"
 #: src/challenge/component/challenge-result-headline.component.tsx
 msgid "You beat your rival"
 msgstr "Kamu mengalahkan lawanmu"
-
-#: src/chrome/component/ukraine-support-card.component.tsx
-msgid "You finished your puzzle. The fight for freedom in Ukraine continues. Every $1 makes a difference."
-msgstr "Kamu telah menyelesaikan sudokumu. Perjuangan untuk kebebasan di Ukraina terus berlanjut. Setiap donasi $1 berarti."
 
 #: src/play/component/loser-screen-result-hero.component.tsx
 msgid "You got to"
@@ -2703,7 +2824,8 @@ msgstr "Permainan terbaikmu"
 msgid "Your browser may ask for permission to install unknown apps. Android will also show an operating-system security warning before installation."
 msgstr "Browsermu mungkin meminta izin untuk menginstal aplikasi dari sumber tidak dikenal. Android juga akan menampilkan peringatan keamanan sistem operasi sebelum penginstalan."
 
-#: src/setting/hook/use-select-setting.hook.ts
+#: src/play/hook/use-game-engine-events.hook.ts
+#: src/preference/hook/use-save-settings.hook.ts
 msgid "Your change could not be saved. Please try again."
 msgstr "Perubahan Anda tidak dapat disimpan. Silakan coba lagi."
 
@@ -2716,7 +2838,6 @@ msgid "Your hardest solve"
 msgstr "Sudoku tersulitmu"
 
 #: src/history/component/history-progress-box.component.tsx
-#: src/play/screen/pause.screen.tsx
 msgid "Your progress"
 msgstr "Progresmu"
 

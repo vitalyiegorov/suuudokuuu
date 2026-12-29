@@ -8,5 +8,5 @@ export enum PauseScreenSelectorsEnum {
   MistakesValue = "PauseScreenSelectors.MistakesValue",
   ResumeButton = "PauseScreenSelectors.ResumeButton",
   ShareButton = "PauseScreenSelectors.ShareButton",
-  QuitButton = "PauseScreenSelectors.QuitButton",
+  HomeButton = "PauseScreenSelectors.HomeButton",
 }

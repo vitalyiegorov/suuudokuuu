@@ -4,13 +4,14 @@ import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";
 import * as Schedule from "effect/Schedule";
 import { useFocusEffect, useRouter } from "expo-router";
-import { useCallback } from "react";
+import { use, useCallback } from "react";
 import { AppState, Platform } from "react-native";
 
 import { isDefined } from "@rnw-community/shared";
 
 import { logErrorCause } from "../../@generic/util/log-error-cause.util.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
+import { GameContext } from "../context/game.context.ts";
 import { awaitCurrentRunRefresh } from "../util/await-current-run-refresh.util.ts";
 
 const briefAwayMilliseconds = 500;
@@ -103,15 +104,20 @@ const gameTimerFocusEffect = (openPauseScreen: () => void) =>
 
 export const GameTimerController = () => {
   const { replace } = useRouter();
+  const { engine } = use(GameContext);
 
   useFocusEffect(
     useCallback(() => {
       const timerFiber = appRuntime.runFork(
-        gameTimerFocusEffect(() => replace("/pause")).pipe(Effect.tapCause(logErrorCause)),
+        gameTimerFocusEffect(() => {
+          if (!engine.getSnapshot().isWon) {
+            replace("/pause");
+          }
+        }).pipe(Effect.tapCause(logErrorCause)),
       );
 
       return () => timerFiber.interruptUnsafe();
-    }, [replace]),
+    }, [engine, replace]),
   );
 
   return null;

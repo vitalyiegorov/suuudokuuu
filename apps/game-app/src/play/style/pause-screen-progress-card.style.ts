@@ -17,19 +17,12 @@ export const PauseScreenProgressCardStyles = StyleSheet.create((theme) => ({
     justifyContent: "center",
   },
   label: {
-    fontSize: 11,
-    fontWeight: "700",
+    fontSize: 12,
+    fontWeight: "800",
     letterSpacing: 1,
-    lineHeight: 15,
+    lineHeight: 16,
     textAlign: "center",
     textTransform: "uppercase",
-  },
-  meta: {
-    fontSize: 12.5,
-    fontWeight: "700",
-    lineHeight: 16,
-    marginTop: 7,
-    textAlign: "center",
   },
   progress: {
     marginTop: 10,

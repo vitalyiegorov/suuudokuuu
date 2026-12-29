@@ -2,7 +2,7 @@ import { StyleSheet } from "react-native-unistyles";
 
 export const AppSurfaceCardStyles = StyleSheet.create((theme) => ({
   card: {
-    backgroundColor: theme.colors.candidate.fill,
+    backgroundColor: theme.colors.background,
     borderColor: theme.colors.surface.border,
     borderCurve: "continuous",
     borderWidth: 1,
@@ -21,13 +21,19 @@ export const AppSurfaceCardStyles = StyleSheet.create((theme) => ({
           paddingVertical: theme.spacing.lg,
         },
       },
+    },
+  },
+  fill: {
+    backgroundColor: theme.colors.surface.group,
+    bottom: 0,
+    left: 0,
+    position: "absolute",
+    right: 0,
+    top: 0,
+    variants: {
       variant: {
         muted: {
           backgroundColor: theme.colors.surface.subtle,
-        },
-        inverted: {
-          backgroundColor: theme.colors.ink,
-          borderColor: theme.colors.ink,
         },
       },
     },

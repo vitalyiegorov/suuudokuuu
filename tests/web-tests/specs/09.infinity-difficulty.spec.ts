@@ -58,12 +58,12 @@ test("starts a curated Infinity puzzle from the home screen with its rating visi
   await bringAppToForeground(page);
 
   await expect(page.getByTestId(PauseScreenSelectorsEnum.DetailsValue)).toHaveText(
-    /Infinity · \d+\.\d\+? · /u,
+    /Infinity · SE \d+\.\d\+? · /u,
   );
 
   expect(pageErrors).toEqual([]);
 
-  await quitCurrentGame(page, PauseScreenSelectorsEnum.QuitButton);
+  await quitCurrentGame(page, PauseScreenSelectorsEnum.HomeButton);
 });
 
 test("round-trips a shared Infinity link end to end with its rating carried onto the pause screen", async ({
@@ -73,7 +73,7 @@ test("round-trips a shared Infinity link end to end with its rating carried onto
   await openSharedPuzzle(page, SharedLinksConstant.infinityPuzzle);
 
   const meta = page.getByTestId(SharedScreenSelectorsEnum.Meta);
-  await expect(meta.getByText("Infinity · 11.9", { exact: true })).toBeVisible();
+  await expect(meta.getByText("Infinity · SE 11.9", { exact: true })).toBeVisible();
 
   await page.getByTestId(SharedScreenSelectorsEnum.ConfirmButton).click();
   await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({
@@ -86,10 +86,10 @@ test("round-trips a shared Infinity link end to end with its rating carried onto
   });
   await bringAppToForeground(page);
   await expect(page.getByTestId(PauseScreenSelectorsEnum.DetailsValue)).toHaveText(
-    /Infinity · 11\.9/u,
+    /Infinity · SE 11\.9/u,
   );
 
-  await quitCurrentGame(page, PauseScreenSelectorsEnum.QuitButton);
+  await quitCurrentGame(page, PauseScreenSelectorsEnum.HomeButton);
 });
 
 test("starts the clock of an Infinity run opened in the background when the document returns, then pauses on the next leave", async ({
@@ -116,9 +116,9 @@ test("starts the clock of an Infinity run opened in the background when the docu
   await bringAppToForeground(page);
 
   await expect(page.getByTestId(PauseScreenSelectorsEnum.DetailsValue)).toHaveText(
-    /Infinity · \d+\.\d\+? · /u,
+    /Infinity · SE \d+\.\d\+? · /u,
   );
-  await quitCurrentGame(page, PauseScreenSelectorsEnum.QuitButton);
+  await quitCurrentGame(page, PauseScreenSelectorsEnum.HomeButton);
 });
 
 test("pauses an Infinity run when the document hides right after the game reads it as active", async ({
@@ -152,5 +152,5 @@ test("pauses an Infinity run when the document hides right after the game reads 
   await bringAppToForeground(page);
 
   await expect(page.getByTestId(PauseScreenSelectorsEnum.TimeValue)).toHaveText("00:00");
-  await quitCurrentGame(page, PauseScreenSelectorsEnum.QuitButton);
+  await quitCurrentGame(page, PauseScreenSelectorsEnum.HomeButton);
 });

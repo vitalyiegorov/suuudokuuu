@@ -10,6 +10,7 @@ import { FieldCandidates } from "./field-candidates.class.ts";
 import { FieldGrid } from "./field-grid.class.ts";
 import { FieldHintPages } from "./field-hint-pages.class.ts";
 import { FieldHistory } from "./field-history.class.ts";
+import { FieldMarks } from "./field-marks.class.ts";
 import { FieldStore } from "./field-store.class.ts";
 
 import type { StepScriptInterface } from "../../step-script/interface/step-script.interface.ts";
@@ -20,17 +21,19 @@ import type { FieldMoveResultInterface } from "../interface/field-move-result.in
 import type { FieldSnapshotInterface } from "../interface/field-snapshot.interface.ts";
 import type { SerializedFieldStateInterface } from "../interface/serialized-field-state.interface.ts";
 import type { FieldDirectionType } from "../type/field-direction.type.ts";
-import type { CellInterface, DifficultyEnum, Sudoku } from "@suuudokuuu/generator";
+import type { CellInterface, CellMarkEnum, DifficultyEnum, Sudoku } from "@suuudokuuu/generator";
 import type { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 export class FieldEngine extends FieldStore {
   private readonly difficulty: DifficultyEnum;
   private readonly candidates: FieldCandidates;
   private readonly grid: FieldGrid;
+  private readonly marks: FieldMarks;
   private readonly history = new FieldHistory();
   private readonly hintPages = new FieldHintPages();
   private mistakes: number;
   private stepScript: StepScriptInterface | null = null;
+  private cellSelectedBeforeHint: CellInterface | null = null;
   private hintEliminationStreak = 0;
 
   constructor(options: FieldEngineOptionsInterface) {
@@ -38,6 +41,7 @@ export class FieldEngine extends FieldStore {
     this.difficulty = options.difficulty;
     this.candidates = new FieldCandidates(options);
     this.grid = new FieldGrid(options);
+    this.marks = new FieldMarks(options);
     this.mistakes = options.mistakes ?? 0;
   }
   get Sudoku(): Sudoku {
@@ -50,6 +54,7 @@ export class FieldEngine extends FieldStore {
       difficulty: this.difficulty,
       ...this.candidates.Snapshot,
       ...this.candidates.captureState(),
+      cellMarks: this.marks.CellMarks,
       mistakes: this.mistakes,
     };
   }
@@ -65,8 +70,32 @@ export class FieldEngine extends FieldStore {
   }
 
   toggleInputMode(): void {
-    this.candidates.toggleInputMode();
+    if (!this.marks.leaveMarkMode() || !this.candidates.IsCandidateInput) {
+      this.candidates.toggleInputMode();
+    }
     this.publish();
+  }
+
+  toggleMarkMode(): void {
+    this.marks.toggleMarkMode();
+    this.publish();
+  }
+
+  selectMark(mark: CellMarkEnum): void {
+    this.marks.selectMark(mark);
+    this.publish();
+  }
+
+  toggleCellMark(cell: CellInterface): void {
+    this.commitMarks(this.marks.toggleCell(cell));
+  }
+
+  removeCellMark(cell: CellInterface): void {
+    this.commitMarks(this.marks.removeCell(cell));
+  }
+
+  clearCellMarks(mark?: CellMarkEnum): void {
+    this.commitMarks(this.marks.clear(mark));
   }
 
   toggleShowAutoCandidates(): void {
@@ -144,6 +173,7 @@ export class FieldEngine extends FieldStore {
   }
 
   startStepScript(script: StepScriptInterface, hintLevel = HintLevelEnum.WALKTHROUGH): void {
+    this.cellSelectedBeforeHint = this.grid.SelectedCell ?? this.cellSelectedBeforeHint;
     this.stepScript = script;
     this.hintPages.start(script, hintLevel);
     this.grid.selectCell();
@@ -202,6 +232,10 @@ export class FieldEngine extends FieldStore {
 
   stopStepScript(): void {
     if (isDefined(this.stepScript)) {
+      if (!isDefined(this.grid.SelectedCell) && isDefined(this.cellSelectedBeforeHint)) {
+        this.grid.selectCell(this.cellSelectedBeforeHint);
+      }
+      this.cellSelectedBeforeHint = null;
       this.stepScript = null;
       this.hintPages.clear();
       this.publish();
@@ -215,6 +249,7 @@ export class FieldEngine extends FieldStore {
       ...this.grid.Snapshot,
       difficulty: this.difficulty,
       ...this.candidates.Snapshot,
+      ...this.marks.Snapshot,
       mistakes: this.mistakes,
       canUndo: this.history.CanUndo,
       canRedo: this.history.CanRedo,
@@ -285,12 +320,22 @@ export class FieldEngine extends FieldStore {
     }
   }
 
+  private commitMarks(cellMarks: FieldMarks["CellMarks"]): void {
+    if (cellMarks !== this.marks.CellMarks) {
+      const previousState = this.captureState();
+      this.marks.restore(cellMarks);
+      this.history.push({ previous: previousState, next: this.captureState() });
+      this.publish();
+    }
+  }
+
   private captureState(): FieldHistoryStateInterface {
     const { hintEliminationStreak } = this;
 
     return {
       sudokuString: this.grid.Sudoku.toString(),
       ...this.candidates.captureState(),
+      cellMarks: this.marks.CellMarks,
       hintEliminationStreak,
     };
   }
@@ -301,6 +346,7 @@ export class FieldEngine extends FieldStore {
     }
     this.grid.restore(state.sudokuString);
     this.candidates.restore(state);
+    this.marks.restore(state.cellMarks);
     this.hintEliminationStreak = state.hintEliminationStreak;
     this.publish();
 

@@ -14,8 +14,9 @@ import {
   withTiming,
 } from "react-native-reanimated";
 
-import { cs, isDefined } from "@rnw-community/shared";
+import { cs } from "@rnw-community/shared";
 
+import { getWebButtonStateProps } from "../../chrome/util/get-web-button-state-props.util.ts";
 import { useReduceMotion } from "../../preference/hook/use-reduce-motion.hook.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { DigitButtonExhaustedProgressConstant } from "../constant/digit-button-exhausted-progress.constant.ts";
@@ -42,13 +43,13 @@ interface Props {
   readonly value: number;
   readonly progress: number;
   readonly remaining: number;
-  readonly isCorrect: boolean;
-  readonly onSelect?: OnEventFn<number>;
+  readonly canPress: boolean;
+  readonly onSelect: OnEventFn<number>;
   readonly ref: Ref<AvailableValuesItemRefInterface>;
 }
 
 export const AvailableValuesItem = (props: Props) => {
-  const { value, onSelect, progress, remaining, isCorrect, ref } = props;
+  const { value, onSelect, progress, remaining, canPress, ref } = props;
 
   const { t } = useLingui();
   const { theme } = use(ThemeContext);
@@ -56,28 +57,27 @@ export const AvailableValuesItem = (props: Props) => {
   const isMotionReduced = useReduceMotion();
   const digitTextStyle = useDigitTextStyle();
 
-  const pressAnimatedBgColor = isCorrect ? theme.colors.board.sameValue : theme.colors.board.error;
-
+  const { error, sameValue } = theme.colors.board;
   const animated = useSharedValue(0);
-  const animatedStyles = useAnimatedStyle(
-    () => ({
+  const isPressedCorrect = useSharedValue(true);
+  const animatedStyles = useAnimatedStyle(() => {
+    const shake = isPressedCorrect.value || isMotionReduced ? 0 : animated.value;
+
+    return {
       backgroundColor: interpolateColor(
         animated.value,
         [0, 1],
-        [theme.colors.surface.raised, pressAnimatedBgColor],
+        [theme.colors.surface.raised, isPressedCorrect.value ? sameValue : error],
       ),
-      ...(!isCorrect &&
-        !isMotionReduced && {
-          transform: [
-            { translateX: interpolate(animated.value, [0, 0.5, 1], [0, -10, 10]) },
-            { rotate: `${interpolate(animated.value, [0, 0.5, 1], [0, -20, 20])}deg` },
-          ],
-        }),
-    }),
-    [pressAnimatedBgColor, isCorrect, isMotionReduced, theme.colors.surface.raised],
-  );
+      transform: [
+        { translateX: interpolate(shake, [0, 0.5, 1], [0, -10, 10]) },
+        { rotate: `${interpolate(shake, [0, 0.5, 1], [0, -20, 20])}deg` },
+      ],
+    };
+  }, [error, sameValue, isMotionReduced, theme.colors.surface.raised]);
 
-  const triggerAnimationFn = () => {
+  const triggerAnimationFn = (isCorrect: boolean) => {
+    isPressedCorrect.set(isCorrect);
     animated.set(
       isMotionReduced
         ? withSequence(
@@ -93,8 +93,7 @@ export const AvailableValuesItem = (props: Props) => {
   }));
 
   const handlePress = () => {
-    triggerAnimationFn();
-    onSelect?.(value);
+    onSelect(value);
   };
 
   const isExhausted = progress >= DigitButtonExhaustedProgressConstant;
@@ -104,7 +103,6 @@ export const AvailableValuesItem = (props: Props) => {
     cs(isExhausted, resolveUnistyleForAnimated(DigitButtonStyles.exhausted)),
   ];
   const textStyles = [styles.text, digitTextStyle, { color: theme.colors.numpad.text }];
-  const canPress = isDefined(onSelect);
   const isDisabled = !canPress || isExhausted;
   const digitAccessibilityLabel = t`Enter ${value}, ${plural(remaining, { one: "# left to place", other: "# left to place" })}`;
   const digitAccessibilityState = { disabled: isDisabled };
@@ -112,14 +110,15 @@ export const AvailableValuesItem = (props: Props) => {
   return (
     <View style={DigitButtonStyles.container} testID={selectors.Root}>
       <ReanimatedPressable
+        key={value}
         accessibilityLabel={digitAccessibilityLabel}
         accessibilityRole="button"
         accessibilityState={digitAccessibilityState}
+        {...getWebButtonStateProps(digitAccessibilityState)}
         hitSlop={PanelControlConstant.hitSlop}
-        key={value}
         style={buttonStyles}
         testID={`${selectors.Button}.${value}`}
-        {...(canPress && !isExhausted && { onPress: handlePress })}
+        onPress={handlePress}
       >
         <AvailableValueProgressRing progress={progress} />
         <Text allowFontScaling={false} style={textStyles}>

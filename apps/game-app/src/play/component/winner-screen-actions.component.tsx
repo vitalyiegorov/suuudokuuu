@@ -1,8 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import LucideRotateCcw from "lucide-react-native/icons/rotate-ccw";
+import LucidePlus from "lucide-react-native/icons/plus";
 import { use } from "react";
-
-import { isNotEmptyString } from "@rnw-community/shared";
 
 import { ChallengeShareButton } from "../../challenge/component/challenge-share-button.component.tsx";
 import { isChallengeRecording } from "../../challenge/util/is-challenge-recording.util.ts";
@@ -11,11 +9,11 @@ import { GlassIconButton } from "../../chrome/component/glass-icon-button.compon
 import { ScreenActionBar } from "../../chrome/component/screen-action-bar.component.tsx";
 import { PuzzleShareButton } from "../../game/component/puzzle-share-button.component.tsx";
 import { GameContext } from "../../game/context/game.context.ts";
+import { isPuzzleShareable } from "../../game/util/is-puzzle-shareable.util.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { WinnerScreenSelectorsEnum } from "../enum/winner-screen-selectors.enum.ts";
-import { WinnerScreenActionsStyles as styles } from "../style/winner-screen-actions.style.ts";
 
-import { PlayAgainButton } from "./play-again-button.component.tsx";
+import { NewPuzzleButton } from "./new-puzzle-button.component.tsx";
 
 import type { GameSetupInterface } from "../../game/interface/game-setup.interface.ts";
 import type { CurrentRunType } from "@suuudokuuu/progress";
@@ -30,10 +28,7 @@ export const WinnerScreenActions = ({ gameState, retrySetup }: Props) => {
   const { create, isCreatingGame } = use(GameContext);
   const { theme } = use(ThemeContext);
 
-  const hasRival = isNotEmptyString(gameState.challengeState);
-  const isChallengeShareable = isChallengeRecording(gameState);
-  const isPuzzleShareable = !gameState.isChallengeRun && !hasRival;
-  const handlePlayAgain = () => create(retrySetup);
+  const handleNewPuzzle = () => create(retrySetup);
   const homeAction = (
     <GameResultHomeButton
       accessibilityLabel={t`Home`}
@@ -41,33 +36,32 @@ export const WinnerScreenActions = ({ gameState, retrySetup }: Props) => {
     />
   );
 
-  if (isChallengeShareable || isPuzzleShareable) {
-    const playAgainAction = (
+  if (isChallengeRecording(gameState)) {
+    const newPuzzleAction = (
       <GlassIconButton
-        accessibilityLabel={t`Play again`}
+        accessibilityLabel={t`New puzzle`}
         isLoading={isCreatingGame}
-        onPress={handlePlayAgain}
-        testID={WinnerScreenSelectorsEnum.PlayAgainButton}
+        onPress={handleNewPuzzle}
+        testID={WinnerScreenSelectorsEnum.NewPuzzleButton}
       >
-        <LucideRotateCcw color={theme.colors.surface.raisedText} />
+        <LucidePlus color={theme.colors.surface.raisedText} />
       </GlassIconButton>
-    );
-    const shareAction = isChallengeShareable ? (
-      <ChallengeShareButton gameState={gameState} text={t`Challenge`} />
-    ) : (
-      <PuzzleShareButton gameState={gameState} text={t`Share puzzle`} />
     );
 
     return (
-      <ScreenActionBar left={playAgainAction} right={homeAction}>
-        {shareAction}
+      <ScreenActionBar left={newPuzzleAction} right={homeAction}>
+        <ChallengeShareButton gameState={gameState} text={t`Challenge`} />
       </ScreenActionBar>
     );
   }
 
+  const shareAction = isPuzzleShareable(gameState) ? (
+    <PuzzleShareButton gameState={gameState} testID={WinnerScreenSelectorsEnum.ShareButton} />
+  ) : null;
+
   return (
-    <ScreenActionBar right={homeAction}>
-      <PlayAgainButton isLoading={isCreatingGame} onPress={handlePlayAgain} style={styles.button} />
+    <ScreenActionBar left={shareAction} right={homeAction}>
+      <NewPuzzleButton retrySetup={retrySetup} testID={WinnerScreenSelectorsEnum.NewPuzzleButton} />
     </ScreenActionBar>
   );
 };

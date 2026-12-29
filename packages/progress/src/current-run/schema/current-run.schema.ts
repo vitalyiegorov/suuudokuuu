@@ -1,3 +1,4 @@
+import { CellMarkEnum } from "@suuudokuuu/generator";
 import * as Schema from "effect/Schema";
 
 import { DifficultySchema } from "../../@generic/schema/difficulty.schema.ts";
@@ -26,6 +27,7 @@ export const CurrentRunSchema = Schema.Struct({
   eliminatedCandidates: Schema.fromJsonString(
     Schema.Record(Schema.String, Schema.Array(Schema.Number)),
   ),
+  cellMarks: Schema.fromJsonString(Schema.Record(Schema.String, Schema.Enum(CellMarkEnum))),
   timelineEvents: TimelineEventsSchema,
   undoneMoves: Schema.fromJsonString(Schema.Array(CellTimelineEventSchema)),
   challengeTimelineEvents: TimelineEventsSchema,

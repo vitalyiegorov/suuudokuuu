@@ -1,13 +1,15 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
-export const GameResultHeroStyles = StyleSheet.create({
+import { ShortScreenHeightConstant } from "../../@generic/constant/short-screen-height.constant.ts";
+
+export const GameResultHeroStyles = StyleSheet.create((theme, rt) => ({
   container: {
     alignItems: "center",
-    gap: 14,
+    gap: 12,
     width: "100%",
   },
   descriptorPill: {
-    backgroundColor: "transparent",
+    backgroundColor: theme.colors.background,
     borderCurve: "continuous",
     borderRadius: 999,
     borderWidth: 1,
@@ -30,12 +32,22 @@ export const GameResultHeroStyles = StyleSheet.create({
     textAlign: "center",
   },
   eyebrow: {
-    fontSize: 14,
-    fontWeight: "900",
-    lineHeight: 18,
-    marginTop: 8,
+    fontSize: 12,
+    fontWeight: "800",
+    letterSpacing: 1,
+    lineHeight: 16,
+    marginTop: 4,
     textAlign: "center",
     textTransform: "uppercase",
+  },
+  icon: {
+    alignItems: "center",
+    backgroundColor: theme.colors.surface.group,
+    borderRadius: 36,
+    display: rt.screen.height < ShortScreenHeightConstant ? "none" : "flex",
+    height: 72,
+    justifyContent: "center",
+    width: 72,
   },
   title: {
     fontSize: 30,
@@ -43,10 +55,10 @@ export const GameResultHeroStyles = StyleSheet.create({
     marginBottom: 0,
   },
   value: {
-    fontSize: 72,
+    fontSize: 64,
     fontVariant: ["tabular-nums"],
     fontWeight: "900",
-    lineHeight: 78,
+    lineHeight: 70,
     textAlign: "center",
   },
-});
+}));

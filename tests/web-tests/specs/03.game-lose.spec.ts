@@ -3,7 +3,7 @@ import {
   ChallengeRaceHudSelectorsEnum,
   ChallengeResultScreenSelectorsEnum,
   ChallengeTryAgainButtonSelectorsEnum,
-  CompletedGameTechniqueSummarySelectorsEnum,
+  FieldCellMistakeOutlineSelectorsEnum,
   GameScreenSelectorsEnum,
   LoserScreenSelectorsEnum,
   SharedScreenSelectorsEnum,
@@ -37,7 +37,10 @@ test("loses a shared challenge after three mistakes and tries again", async ({ p
 
   await wrongCell.click();
   await wrongValueButton.click();
+  const mistakeOutline = wrongCell.getByTestId(FieldCellMistakeOutlineSelectorsEnum.Root);
+  await expect(mistakeOutline).toBeVisible();
   await expect(page.getByText("1/3")).toBeVisible();
+  await expect(mistakeOutline).toHaveCount(0);
 
   await wrongValueButton.click();
   await expect(page.getByText("2/3")).toBeVisible();
@@ -57,6 +60,7 @@ test("loses a shared challenge after three mistakes and tries again", async ({ p
   await page.getByTestId(ChallengeTryAgainButtonSelectorsEnum.Root).click();
   await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
 
+  page.once("dialog", (dialog) => void dialog.accept());
   await quitCurrentGame(page);
 });
 
@@ -77,21 +81,25 @@ test("shows the rival rating inline on a rated challenge loss", async ({ page })
   await expect(resultScreen).toBeVisible({ timeout: challengeResultTimeoutMilliseconds });
   await expect(
     resultScreen.getByTestId(ChallengeResultScreenSelectorsEnum.OutcomeValue),
-  ).toHaveText(/· \d+\.\d\+?/u);
+  ).toHaveText(/· SE \d+\.\d\+?/u);
 
   await page.getByTestId(ChallengeTryAgainButtonSelectorsEnum.Root).click();
   await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
 
+  page.once("dialog", (dialog) => void dialog.accept());
   await quitCurrentGame(page);
 });
 
-test("shows the techniques used on the loser screen of a lost puzzle", async ({ page }) => {
+test("starts the same board again after a loss", async ({ page }) => {
   await launchHome(page);
   await openSharedPuzzle(page, SharedLinksConstant.revealHintPuzzle);
   await page.getByTestId(SharedScreenSelectorsEnum.ConfirmButton).click();
   await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({
     timeout: gameScreenTimeoutMilliseconds,
   });
+
+  const firstRow = page.getByTestId(/^CellSelectors\.Cell\.0-\d$/u);
+  const firstRowTexts = await firstRow.allTextContents();
 
   await page.getByTestId(getCellTestId(0, 1)).click();
   await page.getByTestId(getValueButtonTestId(1)).click();
@@ -106,5 +114,13 @@ test("shows the techniques used on the loser screen of a lost puzzle", async ({ 
   await expect(page.getByTestId(LoserScreenSelectorsEnum.Root)).toBeVisible({
     timeout: challengeResultTimeoutMilliseconds,
   });
-  await expect(page.getByTestId(CompletedGameTechniqueSummarySelectorsEnum.Root)).toBeVisible();
+  await expect(page.getByTestId(LoserScreenSelectorsEnum.ProgressValue)).toBeVisible();
+  await expect(page.getByTestId(LoserScreenSelectorsEnum.MistakesValue)).toHaveText("3/3");
+
+  await page.getByTestId(LoserScreenSelectorsEnum.RetryButton).click();
+  await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({
+    timeout: gameScreenTimeoutMilliseconds,
+  });
+  await expect(page.getByText("0/3")).toBeVisible();
+  await expect(firstRow).toHaveText(firstRowTexts);
 });

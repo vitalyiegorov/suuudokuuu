@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { AppSurfaceCard } from "@suuudokuuu/ui";
 import { View } from "react-native";
 
 import { isDefined, isNotEmptyArray, isPositiveNumber } from "@rnw-community/shared";
@@ -7,7 +8,6 @@ import { Difficulties } from "../../@generic/constant/difficulties.constant.ts";
 import { HistoryOverviewStyles as styles } from "../style/history-overview.style.ts";
 import { historyGetBestRating } from "../util/history-get-best-rating.util.ts";
 
-import { HistoryDifficultyUnplayed } from "./history-difficulty-unplayed.component.tsx";
 import { HistoryDifficulty } from "./history-difficulty.component.tsx";
 import { HistoryEmptyState } from "./history-empty-state.component.tsx";
 import { HistoryProgressBox } from "./history-progress-box.component.tsx";
@@ -46,7 +46,6 @@ const historyGetSeProfile = (
     hardestSolveIsCeiling: bestRating.isRatingCeiling,
     hardestSolveRating: bestRating.rating,
     mostPlayedDifficulty: hasMostPlayed ? mostPlayedHistory.difficulty : null,
-    mostPlayedGamesCompleted: hasMostPlayed ? mostPlayedHistory.gamesCompleted : 0,
   };
 };
 
@@ -79,8 +78,6 @@ export const HistoryOverview = ({
 
   return (
     <View style={styles.container}>
-      <HistoryTechniques techniqueUsageCounts={techniqueUsageCounts} />
-
       <HistoryProgressBox difficultyStats={difficultyStats} playedDayNumbers={playedDayNumbers} />
 
       <View style={styles.difficultySection}>
@@ -88,20 +85,18 @@ export const HistoryOverview = ({
           <Trans>Difficulty</Trans>
         </HistorySectionTitle>
 
-        <View>
+        <AppSurfaceCard style={styles.difficultyCard}>
           {Difficulties.map((difficulty) => {
             const stats = playedStats.find((played) => played.difficulty === difficulty);
 
-            return isDefined(stats) ? (
-              <HistoryDifficulty key={difficulty} stats={stats} />
-            ) : (
-              <HistoryDifficultyUnplayed difficulty={difficulty} key={difficulty} />
-            );
+            return isDefined(stats) ? <HistoryDifficulty key={difficulty} stats={stats} /> : null;
           })}
-        </View>
+        </AppSurfaceCard>
       </View>
 
       <HistorySolverProfile completedGames={completedGames} profile={seProfile} />
+
+      <HistoryTechniques techniqueUsageCounts={techniqueUsageCounts} />
     </View>
   );
 };

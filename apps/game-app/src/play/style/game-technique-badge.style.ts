@@ -1,10 +1,20 @@
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { StyleSheet } from "react-native-unistyles";
 
-export const GameTechniqueBadgeStyles = StyleSheet.create((theme) => ({
+const badgeFrameHeight = 10;
+const badgeLineHeight = 18;
+
+export const GameTechniqueBadgeStyles = StyleSheet.create((theme, rt) => ({
   container: {
     alignItems: "center",
     justifyContent: "center",
-    minHeight: 28,
+    height:
+      badgeFrameHeight +
+      badgeLineHeight * Math.min(Math.max(rt.fontScale, 1), CompactMaxFontSizeMultiplierConstant),
     paddingHorizontal: theme.spacing.sm,
+  },
+  tipLabel: {
+    marginVertical: -2,
+    textAlign: "center",
   },
 }));

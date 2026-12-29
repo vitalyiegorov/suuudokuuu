@@ -1,4 +1,5 @@
 export enum DailyWeekDayStateEnum {
+  BEFORE_FIRST_GAME = "BEFORE_FIRST_GAME",
   SOLVED = "SOLVED",
   MISSED = "MISSED",
   TODAY = "TODAY",

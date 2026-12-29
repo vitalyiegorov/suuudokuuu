@@ -307,7 +307,11 @@ export const findGridBoard = (image: RgbaImageInterface, sourceScale: number) =>
     (isFusedTrusted ? fusedBoard : null) ??
     latticeBoard ??
     fusedBoard ??
-    findFaintBoard(luma, [...darkCandidates, ...lightCandidates]);
+    findFaintBoard(luma, [...darkCandidates, ...lightCandidates]) ??
+    findFaintBoard(luma, [
+      ...findGridCorners(gray, false, FAINT_THRESHOLD_SENSITIVITY),
+      ...findGridCorners(invertGray(gray), false, FAINT_THRESHOLD_SENSITIVITY),
+    ]);
 
   if (foundBoard === null || !isSudokuBoard(luma, foundBoard)) {
     return null;

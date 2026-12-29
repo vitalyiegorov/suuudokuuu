@@ -1,4 +1,4 @@
-import { MaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import {
   Pressable,
   type PressableStateCallbackType,
@@ -55,12 +55,17 @@ export const AppButton = ({
   const textStyles = [styles.text, textStyle];
   const shouldShowText = isNotEmptyString(text);
   const isDisabled = isLoading || disabled === true;
-  const accessibilityState = { ...accessibilityStateProp, busy: isLoading, disabled: isDisabled };
+  const looksDisabled = isDisabled || accessibilityStateProp?.disabled === true;
+  const accessibilityState = {
+    ...accessibilityStateProp,
+    busy: isLoading,
+    disabled: looksDisabled,
+  };
 
   const contentStyles = [styles.content, isLoading && styles.contentHidden];
   const pressableStyles = ({ pressed }: PressableStateCallbackType) => [
     ...buttonStyles,
-    pressed && styles.pressed,
+    pressed && !looksDisabled && styles.pressed,
   ];
 
   return (
@@ -70,7 +75,8 @@ export const AppButton = ({
       style={pressableStyles}
       {...restProps}
       accessibilityState={accessibilityState}
-      disabled={isDisabled}
+      aria-busy={isLoading}
+      {...(isDisabled && { disabled: true })}
     >
       <View pointerEvents="none" style={contentStyles}>
         {isDefined(children) && children}
@@ -81,7 +87,7 @@ export const AppButton = ({
             {shouldShowText && (
               <Text
                 adjustsFontSizeToFit
-                maxFontSizeMultiplier={MaxFontSizeMultiplierConstant}
+                maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
                 minimumFontScale={0.72}
                 numberOfLines={2}
                 style={textStyles}

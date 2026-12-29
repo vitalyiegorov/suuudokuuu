@@ -47,7 +47,7 @@ export const buildFieldCellView = (
     isSameValue: hasSelectedValue && !isSelected,
     isWrong,
     isConflicting,
-    isPatternCell: stepState.patternCellKeys.has(key),
+    isPatternCell: stepState.patternCellKeys.has(key) || stepState.regionCellKeys.has(key),
     isTargetCell: stepState.targetCellKey === key,
   };
 };

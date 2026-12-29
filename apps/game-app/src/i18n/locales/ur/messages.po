@@ -86,17 +86,13 @@ msgstr "{durationText} تیز تر"
 msgid "{durationText} slower"
 msgstr "{durationText} سست"
 
-#: src/play/screen/pause.screen.tsx
+#: src/play/component/pause-screen-progress-card.component.tsx
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} پُر"
 
 #: src/setting/component/theme-editor-contrast-warnings.component.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{backgroundLabel} پر {foregroundLabel}: {contrastRatioText} — کم از کم {minimumRatio}"
-
-#: src/history/component/history-difficulty.component.tsx
-msgid "{gamesCompleted, plural, one {# game played} other {# games played}}"
-msgstr "{gamesCompleted, plural, one {# کھیل کھیلا گیا} other {# کھیل کھیلے گئے}}"
 
 #: src/history/component/completed-game-technique-summary.component.tsx
 msgid "{hintCount, plural, one {# hint} other {# hints}}"
@@ -235,13 +231,16 @@ msgstr "AIC"
 msgid "All"
 msgstr "سب"
 
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "all color marks cleared"
+msgstr "تمام رنگین نشان مٹا دیے گئے"
+
 #: src/history/component/scoring-completion-bonuses.component.tsx
 msgid "All of a number (1-9)"
 msgstr "کسی نمبر کے تمام خانے (1-9)"
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "All progress will be lost"
 msgstr "تمام پیش رفت ضائع ہو جائے گی"
@@ -299,12 +298,12 @@ msgstr "اس سلسلے کا کم از کم ایک سرا درست ہونا چا
 msgid "Attempts to load the latest development build again"
 msgstr "تازہ ترین ڈیولپمنٹ بِلڈ دوبارہ لوڈ کرنے کی کوشش کرتا ہے"
 
+#: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Average"
 msgstr "اوسط"
 
-#: src/history/component/history-solver-profile.component.tsx
+#: src/history/component/history-solver-profile-subtitle.component.tsx
 msgid "Avg recent {averageRecentSeText} · Most played {mostPlayedDifficultyText}"
 msgstr "حالیہ اوسط {averageRecentSeText} · سب سے زیادہ کھیلا {mostPlayedDifficultyText}"
 
@@ -343,7 +342,7 @@ msgstr "Bahasa Indonesia"
 msgid "Balanced digits for most players"
 msgstr "زیادہ تر کھلاڑیوں کے لیے متوازن ہندسے"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Balanced solve"
 msgstr "متوازن حل"
 
@@ -368,23 +367,35 @@ msgstr "سمجھداری سے سوچیں، تیزی سے کھیلیں..."
 msgid "Best score"
 msgstr "بہترین اسکور"
 
+#: src/history/component/history-progress-box.component.tsx
+msgid "Best score and best time count only wins without hints. Averages count every win."
+msgstr "بہترین اسکور اور بہترین وقت کا تعین صرف ان جیتوں کی بنیاد پر ہوتا ہے جن میں کوئی اشارہ استعمال نہیں کیا گیا۔ اوسط میں تمام جیتیں شمار ہوتی ہیں۔"
+
+#: src/history/component/completed-game-technique-summary.component.tsx
 #: src/history/component/history-techniques.component.tsx
 msgid "Best technique"
 msgstr "بہترین تکنیک"
 
+#: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Best time"
 msgstr "بہترین وقت"
 
 #: src/app/loser.tsx
-#: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Better luck next time!"
 msgstr "اگلی بار قسمت بہتر ہو!"
 
 #: src/history/constant/se-rating-bands.constant.ts
 msgid "Beyond the ceiling"
 msgstr "حد سے آگے"
+
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "blue circle"
+msgstr "نیلا دائرہ"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "blue circles cleared"
+msgstr "نیلے دائرے مٹا دیے گئے"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Board cells"
@@ -437,8 +448,8 @@ msgstr "پُرسکون کھیل"
 #: src/challenge/screen/shared.screen.tsx
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-share-game.hook.ts
+#: src/play/hook/use-clear-marks.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 #: src/setting/component/settings-backup-import-row.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
@@ -543,7 +554,6 @@ msgid "Classic"
 msgstr "کلاسک"
 
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Clean"
 msgstr "بغیر غلطی"
 
@@ -554,6 +564,61 @@ msgstr "صاف سیاہ و سفید بورڈ"
 #: src/play/screen/winner.screen.tsx
 msgid "Clean win"
 msgstr "شاندار جیت"
+
+#: src/history/component/history-progress-box.component.tsx
+msgid "Clean wins"
+msgstr "بغیر غلطی جیت"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+#: src/play/component/game-mark-pad.component.tsx
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear"
+msgstr "مٹائیں"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Clear all"
+msgstr "سب مٹائیں"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all blue circles"
+msgstr "تمام نیلے دائرے مٹائیں"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all blue circles?"
+msgstr "تمام نیلے دائرے مٹائیں؟"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all color marks"
+msgstr "تمام رنگین نشان مٹائیں"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all color marks?"
+msgstr "تمام رنگین نشان مٹائیں؟"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all orange squares"
+msgstr "تمام نارنجی مربعے مٹائیں"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all orange squares?"
+msgstr "تمام نارنجی مربعے مٹائیں؟"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all purple diamonds"
+msgstr "تمام جامنی معین مٹائیں"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all purple diamonds?"
+msgstr "تمام جامنی معین مٹائیں؟"
+
+#: src/play/component/game-clear-marks-buttons.component.tsx
+msgid "Clear all yellow triangles"
+msgstr "تمام پیلی مثلثیں مٹائیں"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "Clear all yellow triangles?"
+msgstr "تمام پیلی مثلثیں مٹائیں؟"
 
 #: src/import/component/import-cell-pad.component.tsx
 msgid "Clear cell"
@@ -567,6 +632,23 @@ msgstr "بند کریں"
 #: src/game/component/hint-panel-header.component.tsx
 msgid "Close hint"
 msgstr "اشارہ بند کریں"
+
+#: src/setting/component/settings-guidance-section.component.tsx
+msgid "Color cells to follow an idea"
+msgstr "کسی خیال کو پرکھنے کے لیے خانوں میں رنگ بھریں"
+
+#: src/game/component/mark-mode-button.component.tsx
+#: src/setting/component/settings-guidance-section.component.tsx
+msgid "Color marks"
+msgstr "رنگین نشان"
+
+#: src/game/util/game-toggle-mark-mode.util.ts
+msgid "Color marks off"
+msgstr "رنگین نشان آف"
+
+#: src/game/util/game-toggle-mark-mode.util.ts
+msgid "Color marks on, {markLabel}"
+msgstr "رنگین نشان آن، {markLabel}"
 
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Colorblind safe"
@@ -634,6 +716,10 @@ msgstr "تضاد، لہٰذا {cell}، {value} نہیں ہے۔"
 msgid "Copy a puzzle link or 81 digits, then paste again"
 msgstr "پہیلی کا لنک یا 81 ہندسے کاپی کریں، پھر دوبارہ پیسٹ کریں"
 
+#: src/game/component/hint-cost.component.tsx
+msgid "Cost: {stepCost, plural, one {# point so far} other {# points so far}}, {fullCost} with the final move."
+msgstr "{stepCost, plural, one {کٹوتی: اب تک # پوائنٹ، آخری چال کے ساتھ {fullCost}۔} other {کٹوتی: اب تک # پوائنٹس، آخری چال کے ساتھ {fullCost}۔}}"
+
 #: src/import/component/import-status.component.tsx
 msgid "Couldn't find a sudoku grid"
 msgstr "سڈوکو گرڈ نہیں ملا"
@@ -688,7 +774,7 @@ msgstr "گہری تہہ"
 msgid "Dead even"
 msgstr "مکمل برابری"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Deep focus"
 msgstr "گہری توجہ"
 
@@ -742,6 +828,10 @@ msgstr "سیٹ اپ کی جھلک بند کریں"
 #: src/setting/component/settings-display-section.component.tsx
 msgid "Display"
 msgstr "ڈسپلے"
+
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Done"
+msgstr "ہو گیا"
 
 #: src/shell/component/beta-install-actions.component.tsx
 msgid "Download for Android"
@@ -839,7 +929,7 @@ msgstr "نمایاں کردہ خانوں میں ہر امکان نشان زدہ 
 msgid "Expert"
 msgstr "ماہر"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Expert grid"
 msgstr "ماہر گرڈ"
 
@@ -892,7 +982,7 @@ msgstr "سسٹم کے مطابق"
 msgid "Follow the chain {path}. \"=\" is a strong link (at least one end is true) and \"−\" is a weak link (both ends cannot be true), so one end of the chain is always true."
 msgstr "زنجیر {path} کی پیروی کریں۔ \"=\" ایک مضبوط ربط ہے (کم از کم ایک سرا درست ہے) اور \"−\" ایک کمزور ربط ہے (دونوں سرے ایک ساتھ درست نہیں ہو سکتے)، اس لیے زنجیر کا ایک سرا ہمیشہ درست ہوتا ہے۔"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Forcing chains"
 msgstr "جبری زنجیریں"
 
@@ -941,7 +1031,7 @@ msgstr "فائل کے گیمز، اعداد و شمار اور تھیمز اب �
 msgid "General"
 msgstr "عمومی"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Gentle start"
 msgstr "آسان آغاز"
 
@@ -984,11 +1074,14 @@ msgstr "مشکل منتخب ہے۔ تاریخ سے مکمل شدہ پہیلیا�
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Hardcore"
 msgstr "ہارڈکور"
+
+#: src/history/component/history-progress-box.component.tsx
+msgid "Hardcore wins"
+msgstr "ہارڈکور جیت"
 
 #: src/history/component/history-solver-profile.component.tsx
 msgid "Hardest solve"
@@ -1050,12 +1143,18 @@ msgstr "اشارہ"
 msgid "Hint text"
 msgstr "اشارے کا متن"
 
+#: src/play/component/completed-game-metrics.component.tsx
+msgid "Hints"
+msgstr "اشارے"
+
 #: src/setting/component/settings-guidance-section.component.tsx
 msgid "Hints on the hardest puzzles"
 msgstr "سب سے مشکل سوڈوکو میں اشارے"
 
 #: src/challenge/component/challenge-result-home-button.component.tsx
+#: src/play/component/game-actions.component.tsx
 #: src/play/component/loser-screen-actions.component.tsx
+#: src/play/component/pause-screen-actions.component.tsx
 #: src/play/component/winner-screen-actions.component.tsx
 msgid "Home"
 msgstr "ہوم"
@@ -1112,55 +1211,55 @@ msgid "Import backup?"
 msgstr "بیک اپ امپورٹ کریں؟"
 
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in column {columnNumber}."
+msgid "In box {boxNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in column {columnNumber}."
 msgstr "بلاک {boxNumber} میں، {valueList} صرف نمایاں خانوں میں ہی آ سکتا ہے، اور وہ سب کالم {columnNumber} میں ہیں۔"
 
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
+msgid "In box {boxNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
 msgstr "بلاک {boxNumber} میں، {valueList} صرف نمایاں خانوں میں ہی آ سکتا ہے، اور وہ سب قطار {rowNumber} میں ہیں۔"
 
-#: src/game/util/game-get-step-narration.util.ts
-msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
-msgstr "بلاک {regionNumber} میں ہندسے {digitList} صرف خانوں {cellList} میں آ سکتے ہیں۔"
-
 #: src/game/component/hint-level-narration.component.tsx
-msgid "In box {regionNumber}, {value} fits in only one cell."
+msgid "In box {regionNumber}, the digit {value} fits in only one cell."
 msgstr "بلاک {regionNumber} میں، {value} صرف ایک خانے میں ہی آ سکتا ہے۔"
 
 #: src/game/util/game-get-placement-reveal-narration.util.ts
-msgid "In box {regionNumber}, {value} fits only in the marked cell."
+msgid "In box {regionNumber}, the digit {value} fits only in the marked cell."
 msgstr "بلاک {regionNumber} میں، {value} صرف نشان زدہ خانے میں ہی آ سکتا ہے۔"
 
+#: src/game/util/game-get-step-narration.util.ts
+msgid "In box {regionNumber}, the digits {digitList} fit only in {cellList}."
+msgstr "بلاک {regionNumber} میں ہندسے {digitList} صرف خانوں {cellList} میں آ سکتے ہیں۔"
+
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
+msgid "In column {columnNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "کالم {columnNumber} میں، {valueList} صرف نمایاں خانوں میں ہی آ سکتا ہے، اور وہ سب بلاک {boxNumber} میں ہیں۔"
 
-#: src/game/util/game-get-step-narration.util.ts
-msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
-msgstr "کالم {regionNumber} میں ہندسے {digitList} صرف خانوں {cellList} میں آ سکتے ہیں۔"
-
 #: src/game/component/hint-level-narration.component.tsx
-msgid "In column {regionNumber}, {value} fits in only one cell."
+msgid "In column {regionNumber}, the digit {value} fits in only one cell."
 msgstr "کالم {regionNumber} میں، {value} صرف ایک خانے میں ہی آ سکتا ہے۔"
 
 #: src/game/util/game-get-placement-reveal-narration.util.ts
-msgid "In column {regionNumber}, {value} fits only in the marked cell."
+msgid "In column {regionNumber}, the digit {value} fits only in the marked cell."
 msgstr "کالم {regionNumber} میں، {value} صرف نشان زدہ خانے میں ہی آ سکتا ہے۔"
 
 #: src/game/util/game-get-step-narration.util.ts
-msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
-msgstr "قطار {regionNumber} میں ہندسے {digitList} صرف خانوں {cellList} میں آ سکتے ہیں۔"
+msgid "In column {regionNumber}, the digits {digitList} fit only in {cellList}."
+msgstr "کالم {regionNumber} میں ہندسے {digitList} صرف خانوں {cellList} میں آ سکتے ہیں۔"
 
 #: src/game/component/hint-level-narration.component.tsx
-msgid "In row {regionNumber}, {value} fits in only one cell."
+msgid "In row {regionNumber}, the digit {value} fits in only one cell."
 msgstr "قطار {regionNumber} میں، {value} صرف ایک خانے میں ہی آ سکتا ہے۔"
 
 #: src/game/util/game-get-placement-reveal-narration.util.ts
-msgid "In row {regionNumber}, {value} fits only in the marked cell."
+msgid "In row {regionNumber}, the digit {value} fits only in the marked cell."
 msgstr "قطار {regionNumber} میں، {value} صرف نشان زدہ خانے میں ہی آ سکتا ہے۔"
 
+#: src/game/util/game-get-step-narration.util.ts
+msgid "In row {regionNumber}, the digits {digitList} fit only in {cellList}."
+msgstr "قطار {regionNumber} میں ہندسے {digitList} صرف خانوں {cellList} میں آ سکتے ہیں۔"
+
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In row {rowNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
+msgid "In row {rowNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "قطار {rowNumber} میں، {valueList} صرف نمایاں خانوں میں ہی آ سکتا ہے، اور وہ سب بلاک {boxNumber} میں ہیں۔"
 
 #: src/game/constant/elimination-reveal-narrations.constant.ts
@@ -1170,10 +1269,6 @@ msgstr "نمایاں کردہ بنیادی لائنوں میں {valueList} صر�
 #: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In the highlighted box, {valueList} fits only on one row and one column, and the highlighted pair outside the box holds {valueList} at one end or the other."
 msgstr "نمایاں بلاک میں {valueList} صرف ایک قطار اور ایک کالم میں آ سکتا ہے، اور بلاک سے باہر نمایاں جوڑا ایک سرے پر یا دوسرے سرے پر {valueList} رکھتا ہے۔"
-
-#: src/play/screen/loser.screen.tsx
-msgid "Incomplete"
-msgstr "نامکمل"
 
 #: src/@generic/util/get-difficulty-message.util.ts
 msgid "Infinity"
@@ -1256,7 +1351,7 @@ msgstr "لائٹ"
 msgid "Light overlay"
 msgstr "ہلکی تہہ"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Light warm-up"
 msgstr "ہلکی وارم اَپ"
 
@@ -1321,7 +1416,6 @@ msgid "Look at the highlighted cells."
 msgstr "نمایاں خانے دیکھیں۔"
 
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Lost"
 msgstr "ہارے"
 
@@ -1332,6 +1426,15 @@ msgstr "کم کنٹراسٹ"
 #: src/@generic/hook/use-timer-text.hook.ts
 msgid "m"
 msgstr "m"
+
+#: src/play/component/game-mark-pad.component.tsx
+msgid "Mark color"
+msgstr "نشان کا رنگ"
+
+#: src/game/util/game-find-mark-key-action.util.ts
+#: src/game/util/game-toggle-cell-mark.util.ts
+msgid "mark removed"
+msgstr "نشان ہٹا دیا گیا"
 
 #: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Match the reduce motion setting of your device"
@@ -1369,7 +1472,7 @@ msgstr "کم از کم اسکور"
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
-#: src/play/component/completed-game-result-details.component.tsx
+#: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
 #: src/shell/component/home-screen-mistakes.component.tsx
@@ -1419,6 +1522,11 @@ msgstr "نیا کھیل"
 #: src/play/component/winner-result-hero.component.tsx
 msgid "New personal best"
 msgstr "نیا ذاتی ریکارڈ"
+
+#: src/play/component/new-puzzle-button.component.tsx
+#: src/play/component/winner-screen-actions.component.tsx
+msgid "New puzzle"
+msgstr "نئی پہیلی"
 
 #: src/daily/component/daily-next-puzzle-bar.component.tsx
 msgid "New puzzle in {hoursText} {minutesText}"
@@ -1493,10 +1601,6 @@ msgstr "کلپ بورڈ میں کوئی پہیلی نہیں ملی"
 msgid "No solution"
 msgstr "کوئی حل نہیں"
 
-#: src/daily/component/daily-recent-solves.component.tsx
-msgid "No solves yet. Today’s puzzle is waiting."
-msgstr "ابھی کوئی حل نہیں۔ آج کا سوڈوکو انتظار کر رہا ہے۔"
-
 #: src/history/component/history-overview.component.tsx
 msgid "No stats yet"
 msgstr "ابھی کوئی شماریات نہیں"
@@ -1549,7 +1653,6 @@ msgstr "ڈراؤنا خواب، جہنم اور لامحدود سوڈوکو می
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-game-creation-runner.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "OK"
 msgstr "ٹھیک ہے"
@@ -1603,8 +1706,17 @@ msgstr "رجسٹرڈ ڈیوائس کی انسٹالیشن پرامپٹ کھول�
 msgid "Opens this commit on GitHub"
 msgstr "اس کمیٹ کو GitHub پر کھولتا ہے"
 
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "orange square"
+msgstr "نارنجی مربع"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "orange squares cleared"
+msgstr "نارنجی مربعے مٹا دیے گئے"
+
 #: src/challenge/component/challenge-result-headline.component.tsx
 #: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Out of mistakes"
 msgstr "غلطیوں کی حد ختم"
 
@@ -1659,12 +1771,6 @@ msgstr "{valueList} کو نشان زدہ خانے میں رکھیں۔"
 #: src/shell/component/native-tab-layout.component.tsx
 msgid "Play"
 msgstr "کھیلیں"
-
-#: src/play/component/loser-screen-actions.component.tsx
-#: src/play/component/play-again-button.component.tsx
-#: src/play/component/winner-screen-actions.component.tsx
-msgid "Play again"
-msgstr "دوبارہ کھیلیں"
 
 #: src/app/(tabs)/index.tsx
 msgid "Play free Sudoku online with seven difficulty levels, hints, and no ads. Fast, distraction-free puzzles in your browser."
@@ -1749,6 +1855,14 @@ msgstr "پرائیویسی پالیسی — Suuudokuuu"
 msgid "Published:"
 msgstr "شائع شدہ:"
 
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "purple diamond"
+msgstr "جامنی معین"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "purple diamonds cleared"
+msgstr "جامنی معین مٹا دیے گئے"
+
 #: src/play/component/winner-calm-result-hero.component.tsx
 msgid "Puzzle complete"
 msgstr "سوڈوکو مکمل"
@@ -1756,10 +1870,6 @@ msgstr "سوڈوکو مکمل"
 #: src/play/hook/use-game-engine-events.hook.ts
 msgid "Puzzle solved."
 msgstr "سوڈوکو حل ہو گیا۔"
-
-#: src/play/component/pause-screen-actions.component.tsx
-msgid "Quit"
-msgstr "چھوڑیں"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Raised surface"
@@ -1973,7 +2083,7 @@ msgstr "اسکرین کا پس منظر"
 msgid "Screenshots"
 msgstr "اسکرین شاٹس"
 
-#: src/history/component/history-techniques.component.tsx
+#: src/history/component/history-solver-profile.component.tsx
 msgid "SE {seValueText}"
 msgstr "SE {seValueText}"
 
@@ -2005,8 +2115,8 @@ msgstr "منتخب ہندسہ"
 msgid "Send the puzzle to solve from scratch, or hand off your run to continue elsewhere."
 msgstr "پہیلی شروع سے حل کرنے کے لیے بھیجیں، یا کہیں اور جاری رکھنے کے لیے اپنا گیم منتقل کریں۔"
 
+#: src/preference/hook/use-save-settings.hook.ts
 #: src/setting/component/settings-page-content.component.tsx
-#: src/setting/hook/use-select-setting.hook.ts
 #: src/setting/screen/settings.screen.tsx
 #: src/shell/component/floating-tab-layout.component.tsx
 #: src/shell/component/native-tab-layout.component.tsx
@@ -2026,20 +2136,16 @@ msgid "Shade cells that already have a number"
 msgstr "جن خانوں میں پہلے سے نمبر ہے انہیں شیڈ کریں"
 
 #: src/daily/component/daily-share-button.component.tsx
+#: src/game/component/puzzle-share-button.component.tsx
 #: src/game/hook/use-share-game.hook.ts
 #: src/history/component/replay-share-action.component.tsx
 #: src/play/component/pause-screen-actions.component.tsx
-#: src/play/component/winner-screen-actions.component.tsx
 msgid "Share puzzle"
 msgstr "سوڈوکو شیئر کریں"
 
 #: src/game/hook/use-share-game.hook.ts
 msgid "Share this game"
 msgstr "یہ گیم شیئر کریں"
-
-#: src/play/component/game-share-button.component.tsx
-msgid "Share this puzzle"
-msgstr "یہ سوڈوکو شیئر کریں"
 
 #: src/challenge/component/challenge-conditions-row.component.tsx
 msgid "shareable"
@@ -2113,6 +2219,10 @@ msgstr "کاغذ جیسا احساس رکھنے والا نرم سرمئی بو�
 msgid "Solve a Sudoku puzzle online with hints, notes, and mistake tracking."
 msgstr "اشاروں، نوٹس اور غلطیوں کی گنتی کے ساتھ آن لائن سوڈوکو حل کریں۔"
 
+#: src/daily/component/daily-week-card.component.tsx
+msgid "Solve the daily puzzle every day to build a streak."
+msgstr "تسلسل بنانے کے لیے ہر روز روزانہ کا سوڈوکو حل کریں۔"
+
 #: src/daily/component/daily-week-day.component.tsx
 #: src/play/screen/winner.screen.tsx
 msgid "Solved"
@@ -2175,7 +2285,7 @@ msgstr "شماریات"
 msgid "Stayed in app"
 msgstr "ایپ میں ہی رہے"
 
-#: src/game/component/hint-stepper-progress.component.tsx
+#: src/game/component/hint-panel-progress.component.tsx
 msgid "Step {currentStepNumber} of {stepCount}"
 msgstr "مرحلہ {currentStepNumber} از {stepCount}"
 
@@ -2185,7 +2295,6 @@ msgstr "چال کا وقت"
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 msgid "Stop current run?"
 msgstr "موجودہ گیم ختم کریں؟"
 
@@ -2278,6 +2387,10 @@ msgstr "اونچے نشان = تیز تکنیکیں"
 msgid "Tap a cell to edit"
 msgstr "تبدیل کرنے کے لیے خانے پر ٹیپ کریں"
 
+#: src/play/component/game-mark-tip.component.tsx
+msgid "Tap cells to mark them"
+msgstr "نشان لگانے کے لیے خانوں پر ٹیپ کریں"
+
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Text and labels"
 msgstr "متن اور لیبل"
@@ -2305,6 +2418,10 @@ msgstr "بیک اپ فائل محفوظ نہیں کی جا سکی۔ براہ ک�
 #: src/shell/component/beta-release-details.component.tsx
 msgid "The commit link could not be opened on this device."
 msgstr "اس ڈیوائس پر کمیٹ کا لنک نہیں کھولا جا سکا۔"
+
+#: src/chrome/component/ukraine-support-card.component.tsx
+msgid "The fight for freedom in Ukraine continues. Every $1 makes a difference."
+msgstr "یوکرین میں آزادی کی جنگ جاری ہے۔ عطیے میں دیا گیا ہر ڈالر اہم ہے۔"
 
 #: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells hold exactly as many digits as there are cells, so {valueList} can only go in these cells."
@@ -2370,13 +2487,13 @@ msgstr "تھیم ایڈیٹر"
 msgid "Theme name"
 msgstr "تھیم کا نام"
 
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "There is no Undo button in Hardcore"
+msgstr "ہارڈکور میں واپس لینے کا بٹن نہیں ہے"
+
 #: src/import/hook/use-import-board-text.hook.ts
 msgid "These cells conflict"
 msgstr "یہ خانے آپس میں متصادم ہیں"
-
-#: src/chrome/component/ukraine-support-card.component.tsx
-msgid "This board did not go your way. The fight for freedom in Ukraine continues. Every $1 makes a difference."
-msgstr "اس بار یہ بورڈ مکمل نہیں ہوا۔ یوکرین میں آزادی کی جنگ جاری ہے۔ ہر $1 عطیہ معنی رکھتا ہے۔"
 
 #: src/setting/component/settings-backup-import-row.component.tsx
 msgid "This file is not a {appName} backup, or it was made by a newer version of the app."
@@ -2414,7 +2531,7 @@ msgstr "تنگ"
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
-#: src/play/component/completed-game-result-details.component.tsx
+#: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
 #: src/shell/component/home-screen-best-run.component.tsx
@@ -2450,10 +2567,6 @@ msgstr "آج"
 msgid "Tomorrow:"
 msgstr "کل:"
 
-#: src/play/component/loser-screen-result-hero.component.tsx
-msgid "Too many mistakes"
-msgstr "بہت زیادہ غلطیاں"
-
 #: src/app/(tabs)/history.tsx
 msgid "Track your solved Sudoku puzzles, best times, and scores across every difficulty."
 msgstr "ہر مشکل درجے پر اپنے حل کیے گئے سوڈوکو، بہترین اوقات اور اسکور دیکھیں۔"
@@ -2475,6 +2588,10 @@ msgstr "دوبارہ کوشش کریں"
 #: src/game/component/hint-level-narration.component.tsx
 msgid "Try each highlighted possibility in turn and follow what it forces."
 msgstr "ہر نمایاں امکان کو باری باری آزمائیں اور دیکھیں کہ اس سے کیا کیا لازم آتا ہے۔"
+
+#: src/play/component/retry-puzzle-button.component.tsx
+msgid "Try this puzzle again"
+msgstr "یہی سوڈوکو دوبارہ آزمائیں"
 
 #: src/import/component/import-sources.component.tsx
 msgid "Type it in"
@@ -2606,10 +2723,6 @@ msgstr "تازہ ترین ڈیولپمنٹ بِلڈ لوڈ نہیں کیا جا 
 msgid "Whichever way the highlighted pivot cell is solved, one of its pincer cells becomes {valueList}."
 msgstr "نمایاں کردہ محوری خانہ جیسے بھی حل ہو، اس کا ایک پنسر خانہ {valueList} بن جاتا ہے۔"
 
-#: src/chrome/component/ukraine-support-card.component.tsx
-msgid "While you were away, the fight for freedom continued. Every $1 makes a difference."
-msgstr "جب آپ دور تھے، آزادی کی جنگ جاری رہی۔ ہر $1 عطیہ معنی رکھتا ہے۔"
-
 #: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Wider gaps for easier tapping"
 msgstr "آسان ٹیپنگ کے لیے زیادہ چوڑے فاصلے"
@@ -2635,7 +2748,11 @@ msgstr "جیت کا فرق"
 msgid "Won"
 msgstr "جیتے"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/history/component/history-difficulty.component.tsx
+msgid "Won {gamesWon} of {gamesCompleted}"
+msgstr "{gamesCompleted} میں سے {gamesWon} میں جیت"
+
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "World-record puzzles"
 msgstr "عالمی ریکارڈ سوڈوکو"
 
@@ -2667,6 +2784,14 @@ msgstr "XY-Wing"
 msgid "XYZ-Wing"
 msgstr "XYZ-Wing"
 
+#: src/game/constant/cell-mark-labels.constant.ts
+msgid "yellow triangle"
+msgstr "پیلی مثلث"
+
+#: src/play/hook/use-clear-marks.hook.ts
+msgid "yellow triangles cleared"
+msgstr "پیلی مثلثیں مٹا دی گئیں"
+
 #: src/challenge/component/challenge-result-margin-card.component.tsx
 msgid "You"
 msgstr "آپ"
@@ -2674,10 +2799,6 @@ msgstr "آپ"
 #: src/challenge/component/challenge-result-headline.component.tsx
 msgid "You beat your rival"
 msgstr "آپ نے اپنے حریف کو ہرا دیا"
-
-#: src/chrome/component/ukraine-support-card.component.tsx
-msgid "You finished your puzzle. The fight for freedom in Ukraine continues. Every $1 makes a difference."
-msgstr "آپ نے اپنا سوڈوکو مکمل کر لیا۔ یوکرین میں آزادی کی جنگ جاری ہے۔ ہر $1 عطیہ معنی رکھتا ہے۔"
 
 #: src/play/component/loser-screen-result-hero.component.tsx
 msgid "You got to"
@@ -2703,7 +2824,8 @@ msgstr "آپ کی بہترین گیم"
 msgid "Your browser may ask for permission to install unknown apps. Android will also show an operating-system security warning before installation."
 msgstr "آپ کا براؤزر نامعلوم ایپس انسٹال کرنے کی اجازت مانگ سکتا ہے۔ انسٹالیشن سے پہلے Android آپریٹنگ سسٹم کی سیکیورٹی وارننگ بھی دکھائے گا۔"
 
-#: src/setting/hook/use-select-setting.hook.ts
+#: src/play/hook/use-game-engine-events.hook.ts
+#: src/preference/hook/use-save-settings.hook.ts
 msgid "Your change could not be saved. Please try again."
 msgstr "آپ کی تبدیلی محفوظ نہیں کی جا سکی۔ براہ کرم دوبارہ کوشش کریں۔"
 
@@ -2716,7 +2838,6 @@ msgid "Your hardest solve"
 msgstr "آپ کا سب سے مشکل حل"
 
 #: src/history/component/history-progress-box.component.tsx
-#: src/play/screen/pause.screen.tsx
 msgid "Your progress"
 msgstr "آپ کی پیش رفت"
 
