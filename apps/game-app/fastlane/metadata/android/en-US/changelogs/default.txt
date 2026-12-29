@@ -1,7 +1,8 @@
-Cleaner board lines, better import and safer saved games.
+Color marks, clearer hints and a calmer game.
 
-• The lines on the board are crisp at every cell spacing.
-• Photo import finds blurred puzzles with separately drawn cells.
-• Pasted puzzles load correctly when a title or a solution comes with them.
-• If a new game cannot start, your saved game stays.
-• Shared puzzle links open reliably, even while the app is starting.
+• New: mark cells with four colors to follow an idea.
+• Pause, win and statistics screens are calmer and easier to read.
+• Hints show their cost in points first and end with the reason.
+• A wrong digit is easy to see, and quick taps are no longer lost.
+• Your running game is safer: a shared puzzle asks before replacing it.
+• Photo and text import read more puzzles, and the board lines are crisp.

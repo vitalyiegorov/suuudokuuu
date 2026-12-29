@@ -36,6 +36,7 @@ test("12 play again setup", async ({ suuudokuuu }) => {
     await game.openSharedHandoff(
       ctx,
       "suuudokuuu://shared/_NQAAB2wJqDtYxGE6y8YRKh82MBHPRMFSeYYAAgggggggggggggggghCEIQiEIQhCEIREREREklQiINYhMte9UhI-rk0UUjE1sxT1bAQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgAAAAAAAAA",
+      true,
     );
     await core.expectId(ctx, "ChallengeRecordHudSelectors.Root");
     await core.expectNoId(ctx, "GameScreenSelectors.PauseButton");

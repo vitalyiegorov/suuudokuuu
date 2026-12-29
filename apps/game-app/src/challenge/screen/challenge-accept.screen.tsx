@@ -61,6 +61,7 @@ export const ChallengeAcceptScreen = ({
   const maybeLaterButton = (
     <GlassIconButton
       accessibilityLabel={t`Maybe later`}
+      dismissTo
       href={HomeHrefConstant}
       testID={ChallengeAcceptScreenSelectorsEnum.MaybeLaterButton}
     >

@@ -1,6 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
-import { SharedPayloadKindEnum } from "@suuudokuuu/encoder";
-import { Redirect } from "expo-router";
+import {
+  SharedPayloadKindEnum,
+  TimelineEventKindEnum,
+  removeCellEventsFromField,
+} from "@suuudokuuu/encoder";
 import { use } from "react";
 import { View } from "react-native";
 
@@ -12,33 +15,61 @@ import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message
 import { getLevelRatingText } from "../../@generic/util/get-level-rating-text.util.ts";
 import { AppLinkButton } from "../../chrome/component/app-link-button.component.tsx";
 import { BlackText } from "../../chrome/component/black-text.component.tsx";
+import { DismissToHome } from "../../chrome/component/dismiss-to-home.component.ts";
 import { Header } from "../../chrome/component/header.component.tsx";
 import { GameContext } from "../../game/context/game.context.ts";
+import { useConfirmRunReplacement } from "../../game/hook/use-confirm-run-replacement.hook.ts";
+import { useCurrentRunValue } from "../../game/hook/use-current-run-value.hook.ts";
+import { useResumeGame } from "../../game/hook/use-resume-game.hook.ts";
 import { decodeSharedGameState } from "../../game/util/decode-shared-game-state.util.ts";
 import { SharedScreenSelectorsEnum } from "../enum/shared-screen-selectors.enum.ts";
 import { SharedScreenStyles as styles } from "../style/shared-screen.style.ts";
 
 import { ChallengeAcceptScreen } from "./challenge-accept.screen.tsx";
 
+import type { CurrentRunType } from "@suuudokuuu/progress";
+
 interface Props {
   readonly stateString: string;
 }
 
+const getStartingGrid = ({ sudokuString, timelineEvents }: CurrentRunType): string =>
+  removeCellEventsFromField(sudokuString, [...timelineEvents]);
+
+const isSameRun = (sharedRun: CurrentRunType, currentRun: CurrentRunType): boolean =>
+  isNotEmptyString(sharedRun.challengeState)
+    ? sharedRun.challengeState === currentRun.challengeState
+    : getStartingGrid(sharedRun) === getStartingGrid(currentRun) &&
+      sharedRun.timelineEvents.every(
+        (event) =>
+          event.kind !== TimelineEventKindEnum.Cell ||
+          currentRun.sudokuString[event.cellIndex] === String(event.value),
+      );
+
 export const SharedScreen = ({ stateString }: Props) => {
   const { i18n, t } = useLingui();
   const { createFromState, isCreatingGame } = use(GameContext);
+  const confirmRunReplacement = useConfirmRunReplacement();
+  const handleResumeGame = useResumeGame();
 
   const { gameState, kind } = decodeSharedGameState(stateString);
+  const isAlreadyRunning = useCurrentRunValue((currentRun) => isSameRun(gameState, currentRun));
   const resumeTimeText = useTimerText(gameState.elapsedTime);
 
   if (!isNotEmptyString(gameState.sudokuString)) {
-    return <Redirect href={HomeHrefConstant} />;
+    return <DismissToHome />;
   }
 
   const { challengeState, challengeTime } = gameState;
 
   const handleOpenPuzzle = () => {
-    createFromState(gameState);
+    if (isAlreadyRunning) {
+      handleResumeGame();
+
+      return;
+    }
+
+    confirmRunReplacement(() => createFromState(gameState));
   };
 
   if (kind === SharedPayloadKindEnum.Challenge && isNotEmptyString(challengeState)) {
@@ -79,6 +110,7 @@ export const SharedScreen = ({ stateString }: Props) => {
           text={confirmText}
         />
         <AppLinkButton
+          dismissTo
           href={HomeHrefConstant}
           testID={SharedScreenSelectorsEnum.CancelButton}
           text={t`Cancel`}

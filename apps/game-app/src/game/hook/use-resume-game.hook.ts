@@ -1,15 +1,15 @@
-import { usePathname, useRouter } from "expo-router";
+import { usePathname } from "expo-router";
 import { useEffect, useRef } from "react";
 
 import { emptyFn } from "@rnw-community/shared";
 
 import { runCurrentRunCommand } from "../util/run-current-run-command.util.ts";
 
-import type { OnEventFn } from "@rnw-community/shared";
+import { useOpenBoard } from "./use-open-board.hook.ts";
 
-export const useResumeGame = (): OnEventFn => {
+export const useResumeGame = () => {
   const pathname = usePathname();
-  const router = useRouter();
+  const openBoard = useOpenBoard();
   const pathnameRef = useRef(pathname);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export const useResumeGame = (): OnEventFn => {
   return () =>
     void runCurrentRunCommand((currentRunService) => currentRunService.resume).then(() => {
       if (pathnameRef.current !== "/game") {
-        router.replace("/game");
+        openBoard();
       }
     }, emptyFn);
 };

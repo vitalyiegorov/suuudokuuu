@@ -1,13 +1,12 @@
 import { useLingui } from "@lingui/react/macro";
-import { Redirect } from "expo-router";
 import { View } from "react-native";
 
 import { isNotEmptyString, isPositiveNumber } from "@rnw-community/shared";
 
-import { HomeHrefConstant } from "../../@generic/constant/home-href.constant.ts";
 import { TimeConstant } from "../../@generic/constant/time.constant.ts";
 import { useTimerText } from "../../@generic/hook/use-timer-text.hook.ts";
 import { ChromeScrollPage } from "../../chrome/component/chrome-scroll-page.component.tsx";
+import { DismissToHome } from "../../chrome/component/dismiss-to-home.component.ts";
 import { ScreenActionBar } from "../../chrome/component/screen-action-bar.component.tsx";
 import { WinConfetti } from "../../chrome/component/win-confetti.component.tsx";
 import { UkraineSupportCard } from "../../chrome/component/ukraine-support-card.component.tsx";
@@ -106,7 +105,7 @@ export const ChallengeResultScreen = (props: Props) => {
   const challengeTimeText = useTimerText(challengeTime);
 
   if (!isNotEmptyString(sudokuString) && elapsedTime === 0) {
-    return <Redirect href={HomeHrefConstant} />;
+    return <DismissToHome />;
   }
 
   const marginSeconds = Math.abs(challengeTime - elapsedTime);

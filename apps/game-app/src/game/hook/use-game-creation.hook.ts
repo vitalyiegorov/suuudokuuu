@@ -21,6 +21,7 @@ import { gameGetFieldStatePayload } from "../util/game-get-field-state-payload.u
 
 import { useGameCreationRunner } from "./use-game-creation-runner.hook.ts";
 import { useGameEngineState } from "./use-game-engine-state.hook.ts";
+import { useOpenBoard } from "./use-open-board.hook.ts";
 
 import type { GameContextValueInterface } from "../interface/game-context-value.interface.ts";
 import type { GameSetupInterface } from "../interface/game-setup.interface.ts";
@@ -92,7 +93,8 @@ const dailyGame = Effect.map(Clock.currentTimeMillis, (milliseconds) => {
 });
 
 export const useGameCreation = () => {
-  const { isCreatingGame, router, runGameCreation, handleInvalidGame } = useGameCreationRunner();
+  const { isCreatingGame, runGameCreation, handleInvalidGame } = useGameCreationRunner();
+  const openBoard = useOpenBoard();
   const [engine, setEngine] = useGameEngineState(handleInvalidGame);
 
   const enterRun = Effect.fn("enterRun")(function* <E>(
@@ -109,7 +111,7 @@ export const useGameCreation = () => {
       ),
     );
 
-    router.dismissTo("/game");
+    openBoard();
     yield* Effect.sleep(boardOpenTimeoutMilliseconds);
   });
 

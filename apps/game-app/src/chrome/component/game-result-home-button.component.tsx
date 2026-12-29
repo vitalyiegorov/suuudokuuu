@@ -20,9 +20,9 @@ export const GameResultHomeButton = ({ accessibilityLabel, onPress, testID }: Pr
   return (
     <GlassIconButton
       accessibilityLabel={accessibilityLabel}
+      dismissTo
       href={HomeHrefConstant}
       onPress={onPress}
-      replace
       testID={testID}
     >
       <LucideHouse color={theme.colors.surface.raisedText} />

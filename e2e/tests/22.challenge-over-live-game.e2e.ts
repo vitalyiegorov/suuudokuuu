@@ -11,6 +11,7 @@ test("22 challenge over live game", async ({ suuudokuuu }) => {
     await game.completeWinningSharedChallenge(
       ctx,
       "suuudokuuu://shared/_OWP________9____qXF6FFdMjBWGhJIN-CMqSm5omCUw0KFUm6-t2HxLUAuYMARgH-IAABCg",
+      true,
     );
     await core.scrollToId(ctx, "ChallengeResultFooterSelectors.HomeButton");
     await core.tapId(ctx, "ChallengeResultFooterSelectors.HomeButton");

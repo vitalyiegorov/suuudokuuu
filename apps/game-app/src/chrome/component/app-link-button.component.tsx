@@ -11,10 +11,10 @@ import type { ComponentProps } from "react";
 
 interface Props extends ComponentProps<typeof AppButton> {
   readonly href?: ComponentProps<typeof Link>["href"];
-  readonly replace?: ComponentProps<typeof Link>["replace"];
+  readonly dismissTo?: ComponentProps<typeof Link>["dismissTo"];
 }
 
-export const AppLinkButton = ({ href, onPress, replace, ...restProps }: Props) => {
+export const AppLinkButton = ({ dismissTo, href, onPress, ...restProps }: Props) => {
   const router = useRouter();
   const [, hapticImpact] = useVibration();
 
@@ -24,8 +24,8 @@ export const AppLinkButton = ({ href, onPress, replace, ...restProps }: Props) =
     hapticImpact(ImpactFeedbackStyle.Light);
 
     if (isDefined(href)) {
-      if (replace === true) {
-        router.replace(href);
+      if (dismissTo === true) {
+        router.dismissTo(href);
       } else {
         router.navigate(href);
       }

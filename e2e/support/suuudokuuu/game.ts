@@ -14,6 +14,7 @@ import {
   scrollToId,
   seconds,
   tapId,
+  WAIT_QUICK,
   WAIT_SLOW,
   type Ctx,
 } from "./core.ts";
@@ -101,27 +102,46 @@ export const openHistory = (ctx: Ctx) =>
 export const openSettings = (ctx: Ctx) =>
   openScreen(ctx, "suuudokuuu://settings", "SettingsScreenSelectors.Root");
 
+export async function confirmRunReplacement(ctx: Ctx): Promise<void> {
+  await expectText(ctx, "Stop current run?", WAIT_QUICK);
+  await ctx.screen.getByRole("button", { name: OK }).last().tap();
+}
+
 export async function openSharedChallenge(ctx: Ctx, link: string): Promise<void> {
   await retryOnce(() => openScreen(ctx, link, "ChallengeAcceptScreenSelectors.AcceptButton"));
 }
 
-export async function acceptSharedChallenge(ctx: Ctx): Promise<void> {
+export async function acceptSharedChallenge(ctx: Ctx, replacesRun = false): Promise<void> {
   await tapId(ctx, "ChallengeAcceptScreenSelectors.AcceptButton");
+  if (replacesRun) {
+    await confirmRunReplacement(ctx);
+  }
   await expectId(ctx, "GameScreenSelectors.Root");
 }
 
-export async function completeWinningSharedChallenge(ctx: Ctx, link: string): Promise<void> {
+export async function completeWinningSharedChallenge(
+  ctx: Ctx,
+  link: string,
+  replacesRun = false,
+): Promise<void> {
   await openSharedChallenge(ctx, link);
   await expectText(ctx, "Their time to beat");
-  await acceptSharedChallenge(ctx);
+  await acceptSharedChallenge(ctx, replacesRun);
   await tapId(ctx, "CellSelectors.Cell.6-0");
   await tapId(ctx, "AvailableValueItemSelectors.Button.2");
   await expectId(ctx, "ChallengeResultScreenSelectors.OutcomeValue", WAIT_SLOW);
 }
 
-export async function openSharedHandoff(ctx: Ctx, link: string): Promise<void> {
+export async function openSharedHandoff(
+  ctx: Ctx,
+  link: string,
+  replacesRun = false,
+): Promise<void> {
   await retryOnce(() => openScreen(ctx, link, "SharedScreenSelectors.Root"));
   await tapId(ctx, "SharedScreenSelectors.ConfirmButton");
+  if (replacesRun) {
+    await confirmRunReplacement(ctx);
+  }
   await expectId(ctx, "GameScreenSelectors.Root");
 }
 

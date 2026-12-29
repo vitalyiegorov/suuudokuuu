@@ -1,13 +1,12 @@
 import { useLingui } from "@lingui/react/macro";
 import { SharedPayloadKindEnum, TimelineEventKindEnum } from "@suuudokuuu/encoder";
 import { gameStateToString, getDayStreak, isHintFreeRun } from "@suuudokuuu/progress";
-import { Redirect } from "expo-router";
 
 import { isPositiveNumber } from "@rnw-community/shared";
 
-import { HomeHrefConstant } from "../../@generic/constant/home-href.constant.ts";
 import { getLevelRatingText } from "../../@generic/util/get-level-rating-text.util.ts";
 import { getMistakesValueText } from "../../@generic/util/get-mistakes-value-text.util.ts";
+import { DismissToHome } from "../../chrome/component/dismiss-to-home.component.ts";
 import { UkraineSupportCard } from "../../chrome/component/ukraine-support-card.component.tsx";
 import { WinConfetti } from "../../chrome/component/win-confetti.component.tsx";
 import { ChallengeRunSummary } from "../../challenge/component/challenge-run-summary.component.tsx";
@@ -35,7 +34,7 @@ export const WinnerScreen = () => {
   }
 
   if (completedGameResult.kind === "redirect") {
-    return <Redirect href={HomeHrefConstant} />;
+    return <DismissToHome />;
   }
 
   const { gameState, isCalmMode, retrySetup, timeText } = completedGameResult;

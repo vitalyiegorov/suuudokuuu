@@ -1,7 +1,8 @@
-Skarpare linjer, bättre import och tryggare sparade spel.
+Färgmarkeringar, tydligare ledtrådar och ett lugnare spel.
 
-• Brädets linjer är skarpa oavsett rutavstånd.
-• Fotoimporten hittar suddiga pussel med separat ritade rutor.
-• Inklistrade pussel läses in rätt även med en rubrik eller lösning.
-• Kan ett nytt spel inte starta finns ditt sparade spel kvar.
-• Med Minska rörelse påslaget får en placerad siffra ändå en tydlig bekräftelse.
+• Nytt: markera rutor med fyra färger för att följa en idé.
+• Skärmarna för paus, vinst och statistik är lugnare och lättare att läsa.
+• Ledtrådar visar först vad de kostar i poäng och slutar med förklaringen.
+• En felaktig siffra syns direkt, och snabba tryck går inte längre förlorade.
+• Ett delat pussel frågar innan det ersätter ditt pågående spel.
+• Importen läser fler foton och texter, och brädets linjer är skarpa.

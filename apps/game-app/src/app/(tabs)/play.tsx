@@ -3,7 +3,7 @@ import { DifficultySchema, SettingsService } from "@suuudokuuu/progress";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useNavigation } from "expo-router";
 import { useEffect } from "react";
 
 import { emptyFn, isDefined } from "@rnw-community/shared";
@@ -16,8 +16,11 @@ import { PageHorizontalSafeAreaEdges } from "../../chrome/constant/page-horizont
 import { HomeScreen } from "../../shell/screen/home.screen.tsx";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
 
+import type { NavigationProp } from "expo-router/react-navigation";
+
 export default function PlayPage() {
   const { t } = useLingui();
+  const navigation = useNavigation<NavigationProp<{ play: { difficulty?: string | undefined } }>>();
   const params = useLocalSearchParams<{ difficulty?: string | string[] }>();
   const difficulty = Option.getOrUndefined(
     Schema.decodeUnknownOption(DifficultySchema)(params.difficulty),
@@ -31,11 +34,14 @@ export default function PlayPage() {
     const fiber = appRuntime.runFork(
       Effect.flatMap(SettingsService, (settingsService) =>
         settingsService.update({ lastGameDifficulty: difficulty }),
-      ).pipe(Effect.tapCause(logErrorCause)),
+      ).pipe(
+        Effect.tap(() => Effect.sync(() => navigation.setParams({ difficulty: void 0 }))),
+        Effect.tapCause(logErrorCause),
+      ),
     );
 
     return () => fiber.interruptUnsafe();
-  }, [difficulty]);
+  }, [difficulty, navigation]);
 
   return (
     <Page edges={PageHorizontalSafeAreaEdges}>

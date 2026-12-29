@@ -75,8 +75,7 @@ test("25 import puzzle", async ({ suuudokuuu }) => {
     await core.openLink(ctx, IMPORT_LINK);
     await status(ctx, "Ready to play · Newbie", core.WAIT_DEFAULT);
     await core.tapId(ctx, "ImportScreenSelectors.PlayButton");
-    await core.expectText(ctx, "Stop current run?", core.WAIT_QUICK);
-    await ctx.screen.getByRole("button", { name: "OK" }).last().tap();
+    await game.confirmRunReplacement(ctx);
     await core.expectId(ctx, "GameScreenSelectors.Root");
     await game.quitCurrentGame(ctx);
   });
@@ -92,8 +91,7 @@ test("25 import puzzle", async ({ suuudokuuu }) => {
     await core.expectIdText(ctx, "ImportScreenSelectors.Cell.0-0", /^Row 1, column 1, 5$/u);
     await core.expectIdText(ctx, "ImportScreenSelectors.Cell.8-1", /^Row 9, column 2, 6$/u);
     await core.tapId(ctx, "ImportScreenSelectors.PlayButton");
-    await core.expectText(ctx, "Stop current run?", core.WAIT_QUICK);
-    await ctx.screen.getByRole("button", { name: "OK" }).last().tap();
+    await game.confirmRunReplacement(ctx);
     await core.expectId(ctx, "GameScreenSelectors.Root");
   });
 });

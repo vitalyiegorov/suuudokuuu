@@ -30,6 +30,7 @@ test("records a challenge accepted over a live game once, with its techniques an
     url: SharedLinksConstant.winningChallenge,
   });
   await expect(page.getByTestId(ChallengeAcceptScreenSelectorsEnum.Root)).toBeVisible();
+  page.once("dialog", (dialog) => void dialog.accept());
   await acceptSharedChallenge(page);
 
   await page.getByTestId(getCellTestId(6, 0)).click();

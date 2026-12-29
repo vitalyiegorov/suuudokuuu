@@ -34,6 +34,7 @@ test("14 infinity difficulty run", async ({ suuudokuuu }) => {
     await core.expectId(ctx, "SharedScreenSelectors.Meta");
     await core.expectText(ctx, "Infinity · SE 11.9");
     await core.tapId(ctx, "SharedScreenSelectors.ConfirmButton");
+    await game.confirmRunReplacement(ctx);
     await core.expectId(ctx, "GameScreenSelectors.Root");
     await core.expectNoId(ctx, "GameScreenSelectors.Level");
     await pausedDetails(ctx, /Infinity · SE 11\.9/iu);
