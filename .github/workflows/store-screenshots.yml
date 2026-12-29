@@ -51,7 +51,7 @@ jobs:
       build-runner-labels: '["self-hosted","macOS","ARM64","macos-maestro"]'
       e2e-dir: e2e
       e2e-command: npx e2e run --config media.config.ts --target ios
-      e2e-runner-labels: '["self-hosted","linux-portable-4x8"]'
+      e2e-runner-labels: '["self-hosted","linux-portable-2x4"]'
       e2e-workers: "2"
       e2e-retries: "1"
       simlock-url: https://simlock.vitaliiyehorov.dev
