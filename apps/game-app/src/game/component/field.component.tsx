@@ -83,7 +83,12 @@ export const Field = ({ cellSize, cellMargin, onPressCell, ref }: Props) => {
   const boardAccessibilityLabel = t`Sudoku board, 9 by 9 cells`;
 
   return (
-    <View accessibilityLabel={boardAccessibilityLabel} role="grid" style={styles.wrapper}>
+    <View
+      accessibilityLabel={boardAccessibilityLabel}
+      collapsable={false}
+      role="grid"
+      style={styles.wrapper}
+    >
       {cellRows.map((cells, y) => (
         <View key={`row-${y}`} role="row" style={styles.row}>
           {cells.map(({ cellRef, position }) => {

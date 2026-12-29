@@ -7,9 +7,9 @@ import { AvailableValuesItem } from "../../game/component/available-values-item.
 import { CandidateInputItem } from "../../game/component/candidate-input-item.component.tsx";
 import { DigitButtonExhaustedProgressConstant } from "../../game/constant/digit-button-exhausted-progress.constant.ts";
 import { GameNumpadDigitsConstant } from "../../game/constant/game-numpad-digits.constant.ts";
-import { HiddenFromAccessibilityPropsConstant } from "../../game/constant/hidden-from-accessibility-props.constant.ts";
 import { GameContext } from "../../game/context/game.context.ts";
 import { useGameSnapshot } from "../../game/hook/use-game-snapshot.hook.ts";
+import { gameGetHiddenProps } from "../../game/util/game-get-hidden-props.util.ts";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
 import { GameNumpadStyles as styles } from "../style/game-numpad.style.ts";
 
@@ -57,7 +57,7 @@ export const GameNumpad = ({ availableValuesRefsHandler, onSelectValue }: Props)
     <View
       pointerEvents={numpadPointerEvents}
       style={styles.numpad(isNumpadHidden)}
-      {...(isNumpadHidden && HiddenFromAccessibilityPropsConstant)}
+      {...gameGetHiddenProps(isNumpadHidden)}
     >
       {numpadDigits.map((value) => {
         const isExhausted = !sudoku.PossibleValues.includes(value);

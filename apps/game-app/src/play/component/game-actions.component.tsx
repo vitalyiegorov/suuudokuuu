@@ -11,9 +11,9 @@ import { emptyFn } from "@rnw-community/shared";
 
 import { NarrowScreenWidthConstant } from "../../@generic/constant/narrow-screen-width.constant.ts";
 import { AppIconButton } from "../../chrome/component/app-icon-button.component.tsx";
-import { HiddenFromAccessibilityPropsConstant } from "../../game/constant/hidden-from-accessibility-props.constant.ts";
 import { GameContext } from "../../game/context/game.context.ts";
 import { useCurrentRunValue } from "../../game/hook/use-current-run-value.hook.ts";
+import { gameGetHiddenProps } from "../../game/util/game-get-hidden-props.util.ts";
 import { runCurrentRunCommand } from "../../game/util/run-current-run-command.util.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { GameScreenSelectorsEnum } from "../enum/game-screen-selectors.enum.ts";
@@ -53,7 +53,7 @@ export const GameActions = ({ onExit }: Props) => {
   };
 
   return (
-    <View style={styles.actions} {...(isGameSolved && HiddenFromAccessibilityPropsConstant)}>
+    <View style={styles.actions} {...gameGetHiddenProps(isGameSolved)}>
       {isChallengeRun ? null : (
         <AppIconButton
           accessibilityLabel={t`Pause`}

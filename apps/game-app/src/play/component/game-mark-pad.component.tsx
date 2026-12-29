@@ -6,10 +6,10 @@ import { isDefined } from "@rnw-community/shared";
 
 import { AppLinkButton } from "../../chrome/component/app-link-button.component.tsx";
 import { CellMarksConstant } from "../../game/constant/cell-marks.constant.ts";
-import { HiddenFromAccessibilityPropsConstant } from "../../game/constant/hidden-from-accessibility-props.constant.ts";
 import { PanelControlConstant } from "../../game/constant/panel-control.constant.ts";
 import { GameContext } from "../../game/context/game.context.ts";
 import { useGameSnapshot } from "../../game/hook/use-game-snapshot.hook.ts";
+import { gameGetHiddenProps } from "../../game/util/game-get-hidden-props.util.ts";
 import { gameToggleMarkMode } from "../../game/util/game-toggle-mark-mode.util.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { GameMarkPadSelectorsEnum } from "../../game/enum/game-mark-pad-selectors.enum.ts";
@@ -82,7 +82,7 @@ export const GameMarkPad = () => {
       pointerEvents={padPointerEvents}
       style={styles.pad(layout, isPadHidden)}
       testID={GameMarkPadSelectorsEnum.Root}
-      {...(isPadHidden && HiddenFromAccessibilityPropsConstant)}
+      {...gameGetHiddenProps(isPadHidden)}
     >
       <View accessibilityLabel={t`Mark color`} role="group" style={swatchGroupStyles}>
         {CellMarksConstant.map((mark) => (

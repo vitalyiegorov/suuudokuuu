@@ -11,11 +11,11 @@ import { InputModeButton } from "../../game/component/input-mode-button.componen
 import { MarkModeButton } from "../../game/component/mark-mode-button.component.tsx";
 import { RedoButton } from "../../game/component/redo-button.component.tsx";
 import { UndoButton } from "../../game/component/undo-button.component.tsx";
-import { HiddenFromAccessibilityPropsConstant } from "../../game/constant/hidden-from-accessibility-props.constant.ts";
 import { GameContext } from "../../game/context/game.context.ts";
 import { useCanMarkCells } from "../../game/hook/use-can-mark-cells.hook.ts";
 import { useCurrentRunValue } from "../../game/hook/use-current-run-value.hook.ts";
 import { useGameSnapshot } from "../../game/hook/use-game-snapshot.hook.ts";
+import { gameGetHiddenProps } from "../../game/util/game-get-hidden-props.util.ts";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
 import { GameInputToolsStyles as styles } from "../style/game-input-tools.style.ts";
 
@@ -50,7 +50,7 @@ export const GameInputTools = () => {
     <View
       pointerEvents={toolsPointerEvents}
       style={styles.inputControls(isLeftHanded, areToolsHidden, toolCount)}
-      {...(areToolsHidden && HiddenFromAccessibilityPropsConstant)}
+      {...gameGetHiddenProps(areToolsHidden)}
     >
       <View style={styles.utilityGroup}>
         {canUseHistoryControls ? (
